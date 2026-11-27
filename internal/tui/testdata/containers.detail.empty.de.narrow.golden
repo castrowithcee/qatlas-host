@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
   1 2 3 4 [5 Container] 6 7                                                     
 ────────────────────────────────────────────────────────────────────────────────
+                                              [ X stop ] [ Z restart ] [ o Log ]
   demo-stack-app-1                                                              
                                                                                 
   Gruppe     eigener Stack demo-stack                                           
@@ -20,5 +21,4 @@
 ╭─ Netze ──────────────────────────────────────────────────────────────────────╮
 │ demo-stack_default 172.18.0.2                                                │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  o Log  S start  X stop  Z restart  R Neu laden  1-7 Bereich         
-q Beenden                                                    ↑/↓ Scrollen  19/27
+esc Zurück  S start  R Neu laden  1-7 Bereich  q Beenden     ↑/↓ Scrollen  19/27
