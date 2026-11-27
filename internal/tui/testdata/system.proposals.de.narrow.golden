@@ -2,6 +2,7 @@
   1 2 3 4 5 6 [7 System]                                                        
    Benutzer   Gruppen   Ordner  [Vorschläge]  Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
   VORSCHLAG  ART            VON  EINGEREICHT  LÄUFT AB     ZUSTAND              
   ───────────────────────────────────────────────────────────────────           
 > h-0001     Host-Änderung  ben  10-30 16:00  11-13 16:00  offen                
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-enter Details  / Suchen  A freigeben  N ablehnen  R Neu laden  1-7 Bereich      
-q Beenden                                                     ↑/↓ Auswählen  1/4
+enter Details  / Suchen  R Neu laden  1-7 Bereich  q Beenden  ↑/↓ Auswählen  1/4

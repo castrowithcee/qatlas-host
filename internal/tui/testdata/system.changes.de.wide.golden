@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]        
    Benutzer   Gruppen   Ordner   Vorschläge  [Änderungen]  Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    [ enter rückgängig ]
   ZEIT              VON   ÄNDERUNG                                                        ERGEBNIS            RÜCKGÄNGIG
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the owner gets re…  erledigt            möglich   
@@ -31,10 +32,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 ╭─ 20261102T090000.000000Z-a1b2c3 ─────────────────────────────────────────────────────────────────────────────────────╮
 │ Rückgängig: Restore the previous owner, group and permissions of the folder /srv/media.                              │
 │ $ chown -h -- 1000:1000 /srv/media                                                                                   │
 │ $ chmod -- 0755 /srv/media                                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter rückgängig  / Suchen  R Neu laden  1-7 Bereich  q Beenden                                       ↑/↓ Auswählen  1/3
+/ Suchen  R Neu laden  1-7 Bereich  q Beenden                                                         ↑/↓ Auswählen  1/3

@@ -2,23 +2,23 @@
   1 2 3 4 5 6 [7 System]                                                        
    Benutzer  [Gruppen]  Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+               [ d löschen ] [ r umbenennen ] [ e Mitglieder ] [ n neue Gruppe ]
       NAME         GID    MITGLIEDER                                            
       ──────────────────────────────                                            
-  ▾ ■ Gruppen (5)                                                               
-      ad╔═ Host ändern ════════════════════════════════════════════════╗        
-      be║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
-      cl║   media entfernen.                                           ║        
->     me║                                                              ║        
-      ba║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
-  ▾ ■ Sy║ machen.                                                      ║        
-      ro║ $ gpasswd -a ada media                                       ║        
-      da║ $ gpasswd -a ben media                                       ║        
-      ad║ $ gpasswd -d cleo media                                      ║        
-      su║                                                              ║        
-      us║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-      qh║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-      do╚══════════════════════════════════════════════════════════════╝        
+  ▾ ■ Gr╔═ Host ändern ════════════════════════════════════════════════╗        
+      ad║ ⚠ ada, ben zur Gruppe media hinzufügen. cleo aus der Gruppe  ║        
+      be║   media entfernen.                                           ║        
+      cl║                                                              ║        
+>     me║ Läuft mit sudo, steht im Journal und lässt sich rückgängig   ║        
+      ba║ machen.                                                      ║        
+  ▾ ■ Sy║ $ gpasswd -a ada media                                       ║        
+      ro║ $ gpasswd -a ben media                                       ║        
+      da║ $ gpasswd -d cleo media                                      ║        
+      ad║                                                              ║        
+      su║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+      us║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+      qh╚══════════════════════════════════════════════════════════════╝        
+      docker       999    ada                                                   
       nogroup      65534  nobody                                                
-                                                                                
                                                                                 
                                                                             4/13
