@@ -9,7 +9,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-func barIDs(m *Model) []kittui.ActionID {
+func systemBarIDs(m *Model) []kittui.ActionID {
 	var ids []kittui.ActionID
 	for _, a := range m.systemBarActions() {
 		ids = append(ids, a.Action)
@@ -19,7 +19,7 @@ func barIDs(m *Model) []kittui.ActionID {
 
 func TestSystemPagesBarOnlyTheActionsThatGoForTheRow(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
-	if got, want := barIDs(m), []kittui.ActionID{actAdd, actEdit, actRemove}; !slices.Equal(got, want) {
+	if got, want := systemBarIDs(m), []kittui.ActionID{actAdd, actEdit, actRemove}; !slices.Equal(got, want) {
 		t.Fatalf("users: %v, want %v", got, want)
 	}
 	if b := m.systemBarActions(); b[2].Kind != kittui.ButtonDanger {
@@ -27,35 +27,35 @@ func TestSystemPagesBarOnlyTheActionsThatGoForTheRow(t *testing.T) {
 	}
 	m.setZone(kittui.ZoneSubtabs)
 	send(m, "right", "down")
-	if got, want := barIDs(m), []kittui.ActionID{actAdd, actEdit, actRename, actRemove}; !slices.Equal(got, want) {
+	if got, want := systemBarIDs(m), []kittui.ActionID{actAdd, actEdit, actRename, actRemove}; !slices.Equal(got, want) {
 		t.Fatalf("groups: %v, want %v", got, want)
 	}
 
 	m, _ = systemModel(t, i18n.English, wideWidth, 40)
 	toProposalsPage(t, m, demoHostProposals(t))
 	markProposal(t, m, propDocker)
-	if got, want := barIDs(m), []kittui.ActionID{actApprove, actReject}; !slices.Equal(got, want) {
+	if got, want := systemBarIDs(m), []kittui.ActionID{actApprove, actReject}; !slices.Equal(got, want) {
 		t.Fatalf("open proposal: %v, want %v", got, want)
 	}
 	markProposal(t, m, propLock)
-	if got := barIDs(m); len(got) != 0 {
+	if got := systemBarIDs(m); len(got) != 0 {
 		t.Fatalf("closed proposal: %v, want none", got)
 	}
 
 	m, f = systemModel(t, i18n.English, wideWidth, 40)
 	toChangesPage(t, m)
-	if got := barIDs(m); len(got) != 0 {
+	if got := systemBarIDs(m); len(got) != 0 {
 		t.Fatalf("unread journal: %v, want none", got)
 	}
 	readChanges(t, m, f)
-	if got, want := barIDs(m), []kittui.ActionID{actEnter}; !slices.Equal(got, want) {
+	if got, want := systemBarIDs(m), []kittui.ActionID{actEnter}; !slices.Equal(got, want) {
 		t.Fatalf("changes: %v, want %v", got, want)
 	}
 
 	m, _ = systemModel(t, i18n.English, wideWidth, 40)
 	m.hostLog = demoHostLog()
 	toLogPage(t, m)
-	if got, want := barIDs(m), []kittui.ActionID{actSaveLog}; !slices.Equal(got, want) {
+	if got, want := systemBarIDs(m), []kittui.ActionID{actSaveLog}; !slices.Equal(got, want) {
 		t.Fatalf("log: %v, want %v", got, want)
 	}
 }
