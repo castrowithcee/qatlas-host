@@ -200,7 +200,7 @@ func TestRunsListsActiveAndRecordedRunsNewestFirst(t *testing.T) {
 func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "3", "f")
-	if m.runsOnly || !strings.Contains(m.render(), "wiki") {
+	if m.runsOnly || !strings.Contains(m.render(), "mail-relay") {
 		t.Fatal("the limit was set without a chosen stack")
 	}
 	if !strings.Contains(m.render(), "Choose a stack in Stacks first.") {
@@ -208,11 +208,11 @@ func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
 	}
 	send(m, "1", "enter", "3", "f")
 	screen := m.render()
-	if !m.runsOnly || strings.Contains(screen, "wiki") || !strings.Contains(screen, "Runs of demo-stack only. f shows all stacks.") {
+	if !m.runsOnly || strings.Contains(screen, "mail-relay") || !strings.Contains(screen, "Runs of demo-stack only. f shows all stacks.") {
 		t.Fatalf("limited:\n%s", screen)
 	}
 	send(m, "f")
-	if m.runsOnly || !strings.Contains(m.render(), "wiki") {
+	if m.runsOnly || !strings.Contains(m.render(), "mail-relay") {
 		t.Fatal("the limit stayed")
 	}
 }

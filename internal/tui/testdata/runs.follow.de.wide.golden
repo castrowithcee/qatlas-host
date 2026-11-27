@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks   2 ▣ Stack-Details  [3 ▶ Läufe]  4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     [ W Log speichern ]
   web-shop                                                                              läuft  20261030T150000Z-0000000b
   step check                                                                                                            
   info compose file is valid                                                                                            
@@ -10,5 +11,4 @@
   info pull example/shop:5.2.0                                                                                          
                                                                                                                         
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-6 von 6
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  R Neu laden  1-7 Bereich         
-q Beenden                                                                                                   ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  R Neu laden  1-7 Bereich  q Beenden   ↑/↓ Scrollen
