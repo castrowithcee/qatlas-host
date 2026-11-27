@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                    [?] Hilfe
   [1 Stacks] 2 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
+    [ d lösen ] [ O Remote hinzufügen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
 > ▾ [ ] ■ /srv/local-example (0)   lokal               …
@@ -14,11 +15,10 @@
                                                         
                                                         
                                                         
-                                                        
 ╭─ /srv/local-example ─────────────────────────────────╮
 │ letzter Abruf: Fr 2026-10-30 14:25                   │
 │ Abruf fehlgeschlagen: the working copy has           │
 │ uncommitted changes in demo/compose.yaml             │
 ╰──────────────────────────────────────────────────────╯
-enter Details  / Suchen  O Remote hinzufügen  Q Dateien 
-d lösen  n hinzufügen  R Neu laden  q Beenden           
+enter Details  / Suchen  Q Dateien  R Neu laden         
+1-7 Bereich  q Beenden                ↑/↓ Auswählen  1/6

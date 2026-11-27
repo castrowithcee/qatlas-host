@@ -107,7 +107,11 @@ func TestTabsIgnoreTheMenuKeyAndEnterGoesDown(t *testing.T) {
 }
 
 func TestAClickOnThePathOpensTheOverviewAndAChoiceSwitchesTheArea(t *testing.T) {
-	m := formModel(t, uiprefs.NavigationPathLine)
+	// Two rows more than the golden size: the action bar of the Stacks area takes one of the overview's rows.
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows+2)
+	m.prefs.Navigation, m.mouseOn = uiprefs.NavigationPathLine, true
+	m.setZone(kittui.ZoneTabs)
+	m.render()
 	x, y := cellOf(t, m, "Stacks")
 	clickAt(m, x, y)
 	if !m.navOpen() {

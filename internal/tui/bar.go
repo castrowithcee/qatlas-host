@@ -14,6 +14,9 @@ func (m *Model) barActions() []kittui.BarAction {
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
+	if m.stacksBarShown() {
+		return m.stacksBarActions()
+	}
 	return nil
 }
 

@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
   [1 ▤ Stacks]  2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                    [ d lösen ] [ O Remote hinzufügen ] [ n hinzufügen ]
           STACK                    VERSION      VERFÜGBAR      MODUS        ZUSTAND   BEFUNDE                           
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > ▾ [ ] ■ /srv/local-example (0)   lokal                                              Abruf fehlgeschlagen: the working…
@@ -20,5 +21,4 @@
 │ letzter Abruf: Fr 2026-10-30 14:25                                                                                   │
 │ Abruf fehlgeschlagen: the working copy has uncommitted changes in demo/compose.yaml                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  O Remote hinzufügen  Q Dateien  d lösen  n hinzufügen  R Neu laden  1-7 Bereich  q Beenden     
-                                                                                                      ↑/↓ Auswählen  1/6
+enter Details  / Suchen  Q Dateien  R Neu laden  1-7 Bereich  q Beenden                               ↑/↓ Auswählen  1/6

@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                              [?] help
   [1 ▤ Stacks]  2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                [ d release ] [ O add remote ] [ n add ]
           STACK                    CURRENT      AVAILABLE      MODE       STATE     FINDINGS                            
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > ▾ [ ] ■ /srv/local-example (0)   local                                            poll failed: the working copy has u…
@@ -16,9 +17,8 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 ╭─ /srv/local-example ─────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ last poll: Fri 2026-10-30 14:25                                                                                      │
 │ poll failed: the working copy has uncommitted changes in demo/compose.yaml                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter details  / search  O add remote  Q files  d release  n add  R reload  1-7 area  q quit             ↑/↓ choose  1/6
+enter details  / search  Q files  R reload  1-7 area  q quit                                             ↑/↓ choose  1/6
