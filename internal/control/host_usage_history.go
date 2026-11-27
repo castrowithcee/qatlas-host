@@ -1,6 +1,11 @@
 package control
 
-import "time"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+)
 
 // HostUsageHistoryCommand reads the history of the host load the host service keeps.
 const HostUsageHistoryCommand = "usage.history"
@@ -69,4 +74,29 @@ type HostUsageHistorySettings struct {
 	RawSeconds    int64 `json:"raw_seconds"`
 	MinuteSeconds int64 `json:"minute_seconds"`
 	HourSeconds   int64 `json:"hour_seconds"`
+}
+
+// ParseRetention reads a retention as days (7d) or a Go duration (36h). The host service checks the bounds.
+func ParseRetention(s string) (time.Duration, error) {
+	s = strings.TrimSpace(s)
+	if n, ok := strings.CutSuffix(s, "d"); ok {
+		days, err := strconv.ParseInt(n, 10, 32)
+		if err != nil || days <= 0 {
+			return 0, fmt.Errorf("%q is not a positive number of days", s)
+		}
+		return time.Duration(days) * 24 * time.Hour, nil
+	}
+	d, err := time.ParseDuration(s)
+	if err != nil || d <= 0 {
+		return 0, fmt.Errorf("%q is not a positive duration", s)
+	}
+	return d, nil
+}
+
+// FormatRetention is ParseRetention's reverse: whole days as 7d, anything else as a Go duration.
+func FormatRetention(seconds int64) string {
+	if seconds%86400 == 0 {
+		return strconv.FormatInt(seconds/86400, 10) + "d"
+	}
+	return (time.Duration(seconds) * time.Second).String()
 }

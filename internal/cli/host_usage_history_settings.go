@@ -2,8 +2,6 @@ package cli
 
 import (
 	"fmt"
-	"strconv"
-	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -49,27 +47,8 @@ func newHostUsageHistorySettingsCommand(program *cobracli.Program, state *notRun
 
 func usageHistorySettingsObject(r control.HostUsageHistorySettings) output.Object {
 	return output.Object{Fields: []output.Field{{Name: "enabled", Value: r.Enabled},
-		{Name: "raw", Value: formatRetention(r.RawSeconds)}, {Name: "minutes", Value: formatRetention(r.MinuteSeconds)},
-		{Name: "hours", Value: formatRetention(r.HourSeconds)}}}
-}
-
-// parseRetention reads days (7d) or a Go duration (36h). The service checks the bounds.
-func parseRetention(s string) (time.Duration, error) {
-	if n, ok := strings.CutSuffix(s, "d"); ok {
-		days, err := strconv.ParseInt(n, 10, 32)
-		if err != nil || days <= 0 {
-			return 0, fmt.Errorf("%q is not a positive number of days", s)
-		}
-		return time.Duration(days) * 24 * time.Hour, nil
-	}
-	return parsePositiveDuration(s)
-}
-
-func formatRetention(seconds int64) string {
-	if seconds%86400 == 0 {
-		return strconv.FormatInt(seconds/86400, 10) + "d"
-	}
-	return (time.Duration(seconds) * time.Second).String()
+		{Name: "raw", Value: control.FormatRetention(r.RawSeconds)}, {Name: "minutes", Value: control.FormatRetention(r.MinuteSeconds)},
+		{Name: "hours", Value: control.FormatRetention(r.HourSeconds)}}}
 }
 
 func newUsageHistorySetCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -91,7 +70,7 @@ func newUsageHistorySetCommand(program *cobracli.Program, state *notRunning) *co
 				if !c.Flags().Changed(f.flag) {
 					continue
 				}
-				d, err := parseRetention(f.value)
+				d, err := control.ParseRetention(f.value)
 				if err != nil {
 					return fmt.Errorf("--%s: %w", f.flag, err)
 				}

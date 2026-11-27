@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                          [esc] back  [?] help
+  1 Stacks 2 Stack detail 3 Runs [4 Settings] 5 Containers 6 Proposals 7 System 
+  [General]  Credentials   Maintenance window   Notifications   Webhooks        
+────────────────────────────────────────────────────────────────────────────────
+                  ╔════════════════════════════════════════════════════════════╗
+> Theme           ║ terminal                                                 ▾ ║
+        ╔═ Usage history ══════════════════════════════════════════════╗═══════╝
+        ║ ⚠ Change the settings of the usage history?                  ║        
+        ║                                                              ║───────╮
+  Start ║ The host service follows at once. Turned off, it stops       ║     ▾ │
+        ║ measuring and writing, and existing data is deleted as it    ║───────╯
+        ║ ages past its retention. A shorter retention deletes the     ║───────╮
+  Langua║ surplus within the hour. Runs with sudo.                     ║     ▾ │
+        ║ $ sudo qhost host usage-history-settings set --enabled=false ║───────╯
+        ║   --hours 730d --output json                                 ║───────╮
+  Mouse ║                                                              ║     ▾ │
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
+  …     ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+The settings are saved.                                                         
+                                                                                
