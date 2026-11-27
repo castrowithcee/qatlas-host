@@ -12,25 +12,25 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// fakeHistory is the fake host service with the settings of the usage history.
-type fakeHistory struct {
+// fakeUsageHistory is the fake host service with the settings of the usage history.
+type fakeUsageHistory struct {
 	*fakeHostProposals
 	settings control.HostUsageHistorySettings
 	err      error
 }
 
-func (f *fakeHistory) UsageHistorySettings(context.Context) (control.HostUsageHistorySettings, error) {
+func (f *fakeUsageHistory) UsageHistorySettings(context.Context) (control.HostUsageHistorySettings, error) {
 	return f.settings, f.err
 }
 
-func demoHistory(t *testing.T) *fakeHistory {
+func demoHistory(t *testing.T) *fakeUsageHistory {
 	t.Helper()
-	return &fakeHistory{fakeHostProposals: demoFreeProposals(t, false),
+	return &fakeUsageHistory{fakeHostProposals: demoFreeProposals(t, false),
 		settings: control.HostUsageHistorySettings{Enabled: true, RawSeconds: 86400, MinuteSeconds: 7 * 86400, HourSeconds: 365 * 86400}}
 }
 
 // toHistoryField opens General with the settings read and the cursor on the field of the usage history.
-func toHistoryField(t *testing.T, m *Model, h *fakeHistory) {
+func toHistoryField(t *testing.T, m *Model, h *fakeUsageHistory) {
 	t.Helper()
 	m.hostProps = h
 	drain(m, m.readFreeSwitch())
@@ -171,7 +171,7 @@ func TestUsageHistoryTextsExistInBothLanguages(t *testing.T) {
 }
 
 // bothChanged turns the switch for free proposals on and the history off in one save.
-func bothChanged(t *testing.T, m *Model, h *fakeHistory) {
+func bothChanged(t *testing.T, m *Model, h *fakeUsageHistory) {
 	t.Helper()
 	toHistoryField(t, m, h)
 	send(m, "right", "up", "left", "f2")
