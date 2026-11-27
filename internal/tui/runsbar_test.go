@@ -7,7 +7,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 )
 
-func barIDs(m *Model) []string {
+func runsBarIDs(m *Model) []string {
 	var ids []string
 	for _, a := range m.barActions() {
 		ids = append(ids, string(a.Action))
@@ -24,11 +24,11 @@ func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
 	send(m, "3")
-	if got := strings.Join(barIDs(m), " "); got != "servicelog filter" {
+	if got := strings.Join(runsBarIDs(m), " "); got != "servicelog filter" {
 		t.Fatalf("bar on a run that is no update: %q", got)
 	}
 	send(m, "down")
-	if got := strings.Join(barIDs(m), " "); got != "rollback servicelog filter" {
+	if got := strings.Join(runsBarIDs(m), " "); got != "rollback servicelog filter" {
 		t.Fatalf("bar on an update run: %q", got)
 	}
 	screen := m.render()
@@ -63,12 +63,12 @@ func TestRunsBarOfTheOpenLogIsSave(t *testing.T) {
 	if !m.log.open {
 		t.Fatal("run log is not open")
 	}
-	if got := strings.Join(barIDs(m), " "); got != "savelog" {
+	if got := strings.Join(runsBarIDs(m), " "); got != "savelog" {
 		t.Fatalf("bar in the log: %q", got)
 	}
 	contains(t, m, "[ W save log ]")
 	send(m, "esc", "v")
-	if got := barIDs(m); len(got) != 0 {
+	if got := runsBarIDs(m); len(got) != 0 {
 		t.Fatalf("bar over the service log: %v", got)
 	}
 }
