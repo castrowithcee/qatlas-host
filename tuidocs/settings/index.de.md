@@ -1,12 +1,17 @@
 ---
-title: Verlauf der Auslastung
-keywords: [Verlauf, Auslastung, Aufbewahrung, Last, Einstellungen, Allgemein, sudo]
+title: Einstellungen
+keywords: [Einstellungen, Reiter, Voreinstellungen, Instanz]
 ---
-# Verlauf der Auslastung
+# Einstellungen
 
-Die Frage gehört zu den Feldern Verlauf der Auslastung unter Einstellungen, Allgemein. Sie schalten den Verlauf der Host-Last an oder aus und legen fest, wie lange Rohwerte, Minuten und Stunden behalten werden. Jede gröbere Stufe hält mindestens so lange wie die feinere.
+Die Einstellungen haben für jede Aufgabe einen Reiter: Allgemein, Zugangsdaten, Wartungsfenster, Benachrichtigungen und Webhooks. Bei der Ankunft liegt der Fokus auf der Reiterzeile. Zwischen den Reitern wechselst du mit {left} und {right}, in die Seite eines Reiters kommst du mit {next}.
 
-- Ausgeschaltet misst und schreibt der Host-Dienst sofort nicht mehr. Vorhandene Daten bleiben, bis sie älter als ihre Aufbewahrung sind, dann werden sie gelöscht.
-- Eine kürzere Aufbewahrung löscht das Überzählige innerhalb der Stunde.
-- Ja führt den gezeigten sudo-Befehl aus, und der Host-Dienst folgt sofort. Lehnt er einen Wert ab, erscheint seine Meldung.
-- {yes} führt es aus. {no} bricht ab.
+- Allgemein hält die Voreinstellungen dieser Oberfläche.
+- Zugangsdaten speichert die Logins, die qhost für Registries und GitHub nutzt.
+- Wartungsfenster legt fest, wann Deploy-Dienste aktualisieren dürfen.
+- Benachrichtigungen legt Kanäle an, die Ereignisse melden.
+- Webhooks richtet den Empfänger ein, der mit einem Aufruf sofort einen Stack prüfen lässt.
+
+Jede Änderung am Host wird vorher abgefragt. {yes} bestätigt, {no} bricht ab, und {enter} gibt die vorgewählte Antwort, das ist Abbrechen. Braucht die Änderung root, folgt vor dem Ausführen eine weitere Frage. Ein Geheimnis, das du tippst, wird nie wieder angezeigt.
+
+{reload} liest die Seite neu. {back} verlässt das Formular oder die Seite, auf der du bist.
