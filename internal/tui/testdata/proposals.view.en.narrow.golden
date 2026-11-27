@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
   1 Stacks 2 Stack detail 3 Runs 4 Settings 5 Containers [6 Proposals] 7 System 
 ────────────────────────────────────────────────────────────────────────────────
+                                                      [ N reject ] [ A approve ]
   stack folder                                                            p-0005
                                                                                 
   from       ana (1001)                                                         
@@ -20,5 +21,4 @@
     owner: root, group: root, mode: 0755                                        
     the service can write it: no                                                
     permissions are set: yes                                                    
-                                                                                
-esc back  A approve  N reject  R reload  1-7 area  q quit      ↑/↓ scroll  20/48
+esc back  R reload  1-7 area  q quit                           ↑/↓ scroll  19/48

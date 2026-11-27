@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/i18n"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -66,7 +68,8 @@ func kindsBackend() *fakeBackend {
 
 func TestKindSettingsViewShowsContentAndDifferenceWithTheCommandMarked(t *testing.T) {
 	b := kindsBackend()
-	m := proposalOpen(t, b, true, kindSettingsRow)
+	m := proposalModel(t, i18n.English, b, true, 120, 42) // the bar takes a row of the view
+	send(m, "6", "down", "enter")
 	contains(t, m, "stack settings", "stack: demo", "Proposed", "Effect if applied now", "These settings would change:",
 		"update.mode", "before: \"manual\"", "!! backup.command[0]",
 		"The backup command runs on the host later", "approve", "reject")
