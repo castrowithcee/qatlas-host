@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks  [2 ▣ Stack-Details]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -36,5 +37,4 @@
 ╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                   36/66
+                                                                                                                   35/66

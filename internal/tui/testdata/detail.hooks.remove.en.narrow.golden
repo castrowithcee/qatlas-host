@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
   1 [2 Stack detail] 3 4 5 6 7                          
 ────────────────────────────────────────────────────────
+               [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic, webhook                          
@@ -25,17 +26,17 @@
 │   1.4.3  2026-10-20                                  │
 │     Fixes a crash on empty input.                    │
 │   more at https://example.invalid/app/releases       │
-╰──────────────────────────────────────────────────────╯
-╭─╔═ Remove a webhook ═══════════════════════════════╗─╮
-│ ║ ⚠ Remove the webhook h-a1b2c3d0 of the stack     ║ │
+╰─╔═ Remove a webhook ═══════════════════════════════╗─╯
+╭─║ ⚠ Remove the webhook h-a1b2c3d0 of the stack     ║─╮
 │ ║   demo-stack?                                    ║ │
-╰─║                                                  ║─╯
-╭─║ Its address stops working within ten seconds.    ║─╮
-│ ║ This cannot be undone.                           ║ │
 │ ║                                                  ║ │
-╰─║ [ yes, do it ]  [ enter cancel ]                 ║─╯
-╭─║ y yes, do it  n/esc/enter cancel                 ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
+╰─║ Its address stops working within ten seconds.    ║─╯
+╭─║ This cannot be undone.                           ║─╮
+│ ║                                                  ║ │
+│ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
+╰─║ y yes, do it  n/esc/enter cancel                 ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
 │ No grants for this stack.                            │
 ╰──────────────────────────────────────────────────────╯
@@ -60,5 +61,4 @@
 │ Update  works, automatic                             │
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
-│ Rollback with data  works                            │
-                                                   60/72
+                                                   59/72

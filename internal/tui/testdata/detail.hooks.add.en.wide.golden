@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks  [2 ▣ Stack detail]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic, webhook                                                                                          
@@ -60,5 +61,4 @@
 │ Rollback with data  works                                                                                            │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
 │ Backup  works                                                                                                        │
-│   a backup saves the data directories data/db                                                                        │
-                                                                                                                   60/66
+                                                                                                                   59/66

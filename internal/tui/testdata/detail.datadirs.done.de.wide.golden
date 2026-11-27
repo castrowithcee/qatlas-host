@@ -1,24 +1,24 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks  [2 ▣ Stack-Details]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                       [ + Datenordner anlegen ] [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
-  Zustand  Datenordner fehlen                                                                                           
-  Befunde  1 Warnung        ╔═ Erledigt ═══════════════════════════════════════════════════╗                            
-                            ║ Datenordner für den Stack demo-stack angelegt.               ║                            
-╭─ Fehlende Datenordner ────║                                                              ║───────────────────────────╮
-│ data/db  Besitzer 1000:100║ angelegt: data/db                                            ║                           │
-│ data/files  Besitzer 1000:║ Elternordner: data                                           ║                           │
-│ Der Stack wartet, bis dies║ bereits vorhanden: data/files                                ║ Modus an und rollt den    │
-│ Stack danach aus.         ║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║                           │
-╰───────────────────────────║ gestartet                                                    ║───────────────────────────╯
-╭─ Image-Versionen ─────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ [ enter schließen ]                                          ║                           │
-│   1.4.2 -> 1.5.0  Update v║ n/esc/enter schließen                                        ║                           │
-╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  Zustand  Datenordner fehle╔═ Erledigt ═══════════════════════════════════════════════════╗                            
+  Befunde  1 Warnung        ║ Datenordner für den Stack demo-stack angelegt.               ║                            
+                            ║                                                              ║                            
+╭─ Fehlende Datenordner ────║ angelegt: data/db                                            ║───────────────────────────╮
+│ data/db  Besitzer 1000:100║ Elternordner: data                                           ║                           │
+│ data/files  Besitzer 1000:║ bereits vorhanden: data/files                                ║                           │
+│ Der Stack wartet, bis dies║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║ Modus an und rollt den    │
+│ Stack danach aus.         ║ gestartet                                                    ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Image-Versionen ─────────║ [ enter schließen ]                                          ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ n/esc/enter schließen                                        ║                           │
+│   1.4.2 -> 1.5.0  Update v╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-                                                                                                                   20/72
+                                                                                                                   19/72

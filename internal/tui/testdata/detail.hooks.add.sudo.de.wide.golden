@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks  [2 ▣ Stack-Details]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch, Webhook                                                                                         
@@ -25,17 +26,17 @@
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   mehr unter https://example.invalid/app/releases                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Geheimnisse ─────────────╔═ Webhook anlegen ════════════════════════════════════════════╗───────────────────────────╮
-│ API_SIGNING_KEY           ║ ⚠ Dem Stack demo-stack einen Webhook geben?                  ║                           │
-│ DB_PASSWORD               ║                                                              ║                           │
-╰───────────────────────────║ Es entsteht eine geheime Adresse. Sie wird danach einmal     ║───────────────────────────╯
-╭─ Webhooks ────────────────║ gezeigt und ist nicht wieder lesbar.                         ║───────────────────────────╮
-│ Kein Webhook für diesen St║ $ sudo qhost hook add --output json -- demo-stack            ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Freigaben ───────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╮
-│ Eine Freigabe gilt für den║ y ja, mit sudo  n/esc/enter abbrechen                        ║.                          │
-│ Keine Freigaben für diesen╚══════════════════════════════════════════════════════════════╝                           │
+╰───────────────────────────╔═ Webhook anlegen ════════════════════════════════════════════╗───────────────────────────╯
+╭─ Geheimnisse ─────────────║ ⚠ Dem Stack demo-stack einen Webhook geben?                  ║───────────────────────────╮
+│ API_SIGNING_KEY           ║                                                              ║                           │
+│ DB_PASSWORD               ║ Es entsteht eine geheime Adresse. Sie wird danach einmal     ║                           │
+╰───────────────────────────║ gezeigt und ist nicht wieder lesbar.                         ║───────────────────────────╯
+╭─ Webhooks ────────────────║ $ sudo qhost hook add --output json -- demo-stack            ║───────────────────────────╮
+│ Kein Webhook für diesen St║                                                              ║                           │
+╰───────────────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╯
+╭─ Freigaben ───────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╮
+│ Eine Freigabe gilt für den╚══════════════════════════════════════════════════════════════╝.                          │
+│ Keine Freigaben für diesen Stack.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │
@@ -60,5 +61,4 @@
 │ Rollback mit Daten  geht                                                                                             │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
 │ Backup  geht                                                                                                         │
-│   a backup saves the data directories data/db                                                                        │
-                                                                                                                   60/66
+                                                                                                                   59/66
