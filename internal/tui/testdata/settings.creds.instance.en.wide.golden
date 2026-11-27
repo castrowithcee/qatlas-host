@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
    General  [Credentials]  Maintenance window   Notifications   Webhooks                                                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                   [ H instance ] [ d remove ] [ n add ]
   Instance: system                                                                                                      
   NAME                STORED                                                                                            
   ────────────────────────────────────                                                                                  
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-H instance  n add  d remove  esc back  R reload  1-7 area  q quit                                        ↑/↓ choose  1/1
+esc back  R reload  1-7 area  q quit                                                                     ↑/↓ choose  1/1

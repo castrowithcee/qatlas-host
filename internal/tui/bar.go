@@ -14,6 +14,9 @@ func (m *Model) barActions() []kittui.BarAction {
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
+	if m.area == areaSettings && !m.formShown() && !m.clogShown() && (m.modal == nil || !m.modal.sheet()) {
+		return m.settingsBarActions()
+	}
 	return nil
 }
 

@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
    General   Credentials  [Maintenance window]  Notifications   Webhooks                                                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                       [ H instance ] [ n own window ] [ e host window ]
   Instance: system                                                                                                      
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────── host window ─╮
 │ days: sun                                                                                                            │
@@ -26,5 +27,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-H instance  e host window  n own window  d follow host  esc back  R reload  1-7 area  q quit                            
+d follow host  esc back  R reload  1-7 area  q quit                                                                     

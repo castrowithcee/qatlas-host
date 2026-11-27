@@ -2,6 +2,7 @@
   1 2 3 [4 Settings] 5 6 7                              
   [Maintenance window]                                  
 ────────────────────────────────────────────────────────
+       [ H instance ] [ n own window ] [ e host window ]
   Instance: system                                      
 ╭─ system ─────────────────────────────── host window ─╮
 │ days: sun                                            │
@@ -26,5 +27,4 @@
                                                         
                                                         
                                                         
-H instance  e host window  n own window  d follow host  
-esc back  R reload  1-7 area  q quit                    
+d follow host  esc back  R reload  1-7 area  q quit     

@@ -2,6 +2,7 @@
   1 2 3 [4 Einstellungen] 5 6 7                         
   [Webhooks]                                            
 ────────────────────────────────────────────────────────
+                              [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ ╔═ Webhook-Empfänger ══════════════════════════════╗ │
@@ -18,7 +19,6 @@
   ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
                                                         
                                                         
                                                         

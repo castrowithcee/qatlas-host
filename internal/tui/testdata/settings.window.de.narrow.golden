@@ -2,6 +2,7 @@
   1 2 3 [4 Einstellungen] 5 6 7                         
   [Wartungsfenster]                                     
 ────────────────────────────────────────────────────────
+                [ n eigenes Fenster ] [ e Host-Fenster ]
 ╭─ Wartungsfenster ───────────────────── Host-Fenster ─╮
 │ Tage: so                                             │
 │ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC              │
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-                                                        
-e Host-Fenster  n eigenes Fenster  d Host folgen        
-esc Zurück  R Neu laden  1-7 Bereich  q Beenden         
+d Host folgen  esc Zurück  R Neu laden  1-7 Bereich     
+q Beenden                                               

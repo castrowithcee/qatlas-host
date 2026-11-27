@@ -2,6 +2,7 @@
   1 2 3 [4 Settings] 5 6 7                              
   [Maintenance window]                                  
 ────────────────────────────────────────────────────────
+                      [ n own window ] [ e host window ]
 ╭─ Maintenance window ─────────────────── host window ─╮
 │ days: sun                                            │
 │ start: 03:00, duration: 2h, time zone: UTC           │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-e host window  n own window  d follow host  esc back    
-R reload  1-7 area  q quit                              
+d follow host  esc back  R reload  1-7 area  q quit     

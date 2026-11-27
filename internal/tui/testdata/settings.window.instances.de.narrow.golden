@@ -2,6 +2,7 @@
   1 2 3 [4 Einstellungen] 5 6 7                         
   [Wartungsfenster]                                     
 ────────────────────────────────────────────────────────
+  [ H Instanz ] [ n eigenes Fenster ] [ e Host-Fenster ]
   Instanz: system                                       
 ╭─ system ────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                             │
@@ -25,6 +26,5 @@
                                                         
                                                         
                                                         
-                                                        
-H Instanz  e Host-Fenster  n eigenes Fenster            
-d Host folgen  esc Zurück  R Neu laden  q Beenden       
+d Host folgen  esc Zurück  R Neu laden  1-7 Bereich     
+q Beenden                                               
