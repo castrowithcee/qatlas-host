@@ -45,3 +45,28 @@ type HostUsagePoint struct {
 	Mean  *float64 `json:"mean,omitempty"`
 	Max   *float64 `json:"max,omitempty"`
 }
+
+// The commands for the settings of the history. Setting is root only; reading is for every administrator.
+const (
+	HostUsageHistorySetCommand      = "usage.history.set"
+	HostUsageHistorySettingsCommand = "usage.history.settings"
+)
+
+// HostUsageHistorySetArgs are the arguments of HostUsageHistorySetCommand. A field that is absent keeps its
+// value. The retentions are whole seconds: raw 1 hour to 7 days, minutes 1 to 90 days, hours 7 days to 5 years
+// (1825 days), each at least as long as the one before it. A shorter retention deletes the surplus at the
+// next hourly pruning.
+type HostUsageHistorySetArgs struct {
+	Enabled       *bool  `json:"enabled,omitempty"`
+	RawSeconds    *int64 `json:"raw_seconds,omitempty"`
+	MinuteSeconds *int64 `json:"minute_seconds,omitempty"`
+	HourSeconds   *int64 `json:"hour_seconds,omitempty"`
+}
+
+// HostUsageHistorySettings answers both commands with the values that apply now.
+type HostUsageHistorySettings struct {
+	Enabled       bool  `json:"enabled"`
+	RawSeconds    int64 `json:"raw_seconds"`
+	MinuteSeconds int64 `json:"minute_seconds"`
+	HourSeconds   int64 `json:"hour_seconds"`
+}
