@@ -45,6 +45,9 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 		if i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == home }); i >= 0 && home != m.area {
 			return false, m.text.Lookup(textCmdOpenArea, m.text.Lookup(areas()[i].Title))
 		}
+		if home == areaDetail && home != m.area {
+			return false, m.text.Lookup(textCmdOpenDetail)
+		}
 		return false, m.text.Lookup(textCmdNotHere)
 	}
 }

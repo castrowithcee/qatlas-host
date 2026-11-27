@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-  [1 ▤ Stacks]  2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Uncommitted changes of /srv/stacks-example                                                                            
   [ diff ]  [ discard ]  [ commit ]                                                                                     
@@ -21,4 +21,4 @@
                                                                                                                         
   A commit takes all files of the list. secrets.env, data folders and new files below a bind mount belong to the host   
   and are never part of it.                                                                                             
-enter diff  / search  d discard  > commit  esc back  R reload  1-7 area  q quit                                         
+enter diff  / search  d discard  > commit  esc back  R reload  1-6 area  q quit                                         

@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 3 [4 Settings] 5 6 7                              
+  1 2 [3 Settings] 4 5 6                                
   [Maintenance window]                                  
 ────────────────────────────────────────────────────────
 ╭─ Maintenance window ─────────────────── host window ─╮
@@ -21,4 +21,4 @@
                                                         
                                                         
 e host window  n own window  d follow host  esc back    
-R reload  1-7 area  q quit                              
+R reload  1-6 area  q quit                              

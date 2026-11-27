@@ -70,21 +70,21 @@ func goldenContainers(t *testing.T, prefix string, setup func() *fakeBackend, ke
 }
 
 func TestGoldenContainersList(t *testing.T) {
-	goldenContainers(t, "containers.list", containersBackend, "5")
+	goldenContainers(t, "containers.list", containersBackend, "4")
 }
 
 func TestGoldenContainersFolded(t *testing.T) {
-	goldenContainers(t, "containers.folded", containersBackend, "5", "left")
+	goldenContainers(t, "containers.folded", containersBackend, "4", "left")
 }
 
 func TestGoldenContainerDetail(t *testing.T) {
 	// The kit orders the groups by title: in English the foreign projects come first, so the app of the own
 	// stack is the sixth row below the first container.
-	goldenContainers(t, "containers.detail", containersBackend, "5", "down", "down", "down", "down", "down", "enter")
+	goldenContainers(t, "containers.detail", containersBackend, "4", "down", "down", "down", "down", "down", "enter")
 }
 
 func TestGoldenContainerDetailEmptySections(t *testing.T) {
-	goldenContainers(t, "containers.detail.empty", containersBackend, "5", "enter")
+	goldenContainers(t, "containers.detail.empty", containersBackend, "4", "enter")
 }
 
 func dockerDown(code string) func() *fakeBackend {
@@ -96,7 +96,7 @@ func dockerDown(code string) func() *fakeBackend {
 }
 
 func TestGoldenContainersDockerUnreachable(t *testing.T) {
-	goldenContainers(t, "containers.unreachable", dockerDown(control.CodeDockerUnreachable), "5")
+	goldenContainers(t, "containers.unreachable", dockerDown(control.CodeDockerUnreachable), "4")
 }
 
 func TestGoldenContainersEmpty(t *testing.T) {
@@ -104,7 +104,7 @@ func TestGoldenContainersEmpty(t *testing.T) {
 		b := containersBackend()
 		b.containers = control.ContainerListResult{}
 		return b
-	}, "5")
+	}, "4")
 }
 
 func TestGoldenStackDetailContainers(t *testing.T) {
@@ -124,7 +124,7 @@ func selected(t *testing.T, m *Model) string {
 func TestContainersRefreshKeepsSelectionAndFold(t *testing.T) {
 	b := containersBackend()
 	m := newTestModel(t, i18n.English, b, ctNarrow, ctNarrowRows)
-	send(m, "5")
+	send(m, "4")
 	// Mark the second container of the own stack, then fold the first group.
 	send(m, "down", "down", "down", "down", "down", "down")
 	want := selected(t, m)
@@ -164,12 +164,12 @@ func TestContainersTimerRunsOnlyWhileShown(t *testing.T) {
 	if len(tm.fns) != 0 || b.called("containers") != 0 {
 		t.Fatal("the container list is read before the area is shown")
 	}
-	send(m, "5")
+	send(m, "4")
 	if len(tm.fns) != 1 || tm.waits[0] != containerInterval || b.called("containers") != 1 {
 		t.Fatalf("timers %v, reads %d", tm.waits, b.called("containers"))
 	}
 	// Away and back before the timer fires: the first timer must not run a second chain.
-	send(m, "1", "5")
+	send(m, "1", "4")
 	reads := b.called("containers")
 	tm.fire(t, m)
 	if b.called("containers") != reads || len(tm.fns) != 1 {
@@ -197,7 +197,7 @@ func TestContainersErrorStates(t *testing.T) {
 		b := containersBackend()
 		b.errs["containers:"] = control.NewError(code, "engine message that is not shown")
 		m := newTestModel(t, i18n.English, b, ctNarrow, ctNarrowRows)
-		send(m, "5")
+		send(m, "4")
 		contains(t, m, want)
 		noLeak(t, m.render(), "engine message that is not shown")
 
@@ -212,7 +212,7 @@ func TestContainersErrorStates(t *testing.T) {
 func TestContainersErrorKeepsTheRowsRead(t *testing.T) {
 	b := containersBackend()
 	m := newTestModel(t, i18n.English, b, ctNarrow, ctNarrowRows)
-	send(m, "5")
+	send(m, "4")
 	b.errs["containers:"] = control.NewError(control.CodeDockerUnreachable, "gone")
 	timersOf[m].fire(t, m)
 	contains(t, m, "demo-stack-app-1", "container engine is not reachable")
@@ -224,7 +224,7 @@ func TestContainersErrorKeepsTheRowsRead(t *testing.T) {
 func TestContainerDetailRefreshesAndNamesOnly(t *testing.T) {
 	b := containersBackend()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "5", "down", "down", "down", "down", "down", "enter")
+	send(m, "4", "down", "down", "down", "down", "down", "enter")
 	contains(t, m, "demo-stack-app-1", "APP_MODE", "DB_PASSWORD", "127.0.0.1:8080->8080/tcp", "com.docker.compose.project=demo-stack")
 	reads := b.called("container")
 	timersOf[m].fire(t, m)
@@ -249,7 +249,7 @@ func TestContainerNamesAreNeutralised(t *testing.T) {
 	b.containers.Groups = append(b.containers.Groups, control.ContainerGroup{Kind: control.ContainerKindForeign, Name: "\x1b[2Jproj",
 		Containers: []control.ContainerSummary{summary("proj-1", "x", control.ContainerOK, "running", 1, 0)}})
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "5")
+	send(m, "4")
 	if screen := m.render(); strings.ContainsAny(screen, "\x1b\x07") {
 		t.Errorf("control characters reached the screen: %q", screen)
 	}

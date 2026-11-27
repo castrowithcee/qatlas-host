@@ -278,7 +278,7 @@ func goldenKinds(t *testing.T, prefix string, row int) {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m := proposalModel(t, lang, kindsBackend(), true, dim[0], dim[1])
-				send(m, "6")
+				send(m, "5")
 				for range row {
 					send(m, "down")
 				}

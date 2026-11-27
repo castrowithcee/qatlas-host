@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE       STATE                  LAST RUN                     FINDINGS  
       ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -11,4 +11,4 @@
   [ ] wiki         1.41.0       unchecked      none       pinned                 succeeded 10-27 03:10        2 warnings
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  U update  a deploy  n add  R reload  1-7 area  q quit               ↑/↓ choose  1/6
+enter details  / search  space tick  U update  a deploy  n add  R reload  1-6 area  q quit               ↑/↓ choose  1/6

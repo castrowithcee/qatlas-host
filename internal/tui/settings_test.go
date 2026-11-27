@@ -50,11 +50,11 @@ func keys(k ...string) []string { return k }
 // The ways to a page of the Settings area from the Stacks area: the area opens on the General form; up leaves
 // it for the sub-tab line, the arrows choose a sub-tab, and down enters its content.
 var (
-	toSubtabs = keys("4", "up")
-	toGeneral = keys("4")
-	toCreds   = keys("4", "up", "right", "down")
-	toWindow  = keys("4", "up", "right", "right", "down")
-	toNotify  = keys("4", "up", "right", "right", "right", "down")
+	toSubtabs = keys("3", "up")
+	toGeneral = keys("3")
+	toCreds   = keys("3", "up", "right", "down")
+	toWindow  = keys("3", "up", "right", "right", "down")
+	toNotify  = keys("3", "up", "right", "right", "right", "down")
 )
 
 // The ways to the folders in the Stacks area: the area itself, and the key view of the first folder.
@@ -98,7 +98,7 @@ func contains(t *testing.T, m *Model, want ...string) {
 
 func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, "4")
+	send(m, "3")
 	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Theme")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)

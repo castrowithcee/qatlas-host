@@ -322,7 +322,7 @@ func TestASecondActionIsRefusedWhileOneRuns(t *testing.T) {
 	m = newActionModel(t, demoBackend())
 	press(m, "a", "y")
 	send(m, "2")
-	if m.area != areaDetail {
+	if m.area != areaRuns {
 		t.Error("the interface does not react while an action runs")
 	}
 }
@@ -344,7 +344,7 @@ func TestOnlyAConfirmedKeyTriggersAnAction(t *testing.T) {
 func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	for _, area := range []string{"2", "3"} {
+	for _, area := range []string{"2"} {
 		send(m, area, "a", "U", "p", "y", "u")
 		if m.modal != nil {
 			t.Fatalf("area %s opened a question", area)

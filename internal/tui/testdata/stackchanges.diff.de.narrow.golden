@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
   demo-stack/.env                                       
   diff --git a/demo-stack/.env b/demo-stack/.env        
@@ -21,4 +21,4 @@
                                                         
 [ / Suchen ]  [ w aus ]  [ # aus ]      Zeilen 1-7 von 7
 / Suchen  w Zeilen umbrechen  # Zeilennummern           
-esc Zurück  R Neu laden  1-7 Bereich  q Beenden         
+esc Zurück  R Neu laden  1-6 Bereich  q Beenden         

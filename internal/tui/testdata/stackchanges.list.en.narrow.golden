@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
   Uncommitted changes of /srv/stacks-example            
   [ diff ]  [ discard ]  [ commit ]                     
@@ -21,4 +21,4 @@
   data folders and new files below a bind mount belong  
   to the host and are never part of it.                 
 enter diff  / search  d discard  > commit  esc back     
-R reload  1-7 area  q quit                              
+R reload  1-6 area  q quit                              

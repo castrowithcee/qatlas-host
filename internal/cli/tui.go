@@ -57,19 +57,19 @@ func newTUICommand(state *notRunning) *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
-		Long: "tui opens the terminal interface. It has seven areas, switched with 1 to 7, or with the left and right keys\n" +
+		Long: "tui opens the terminal interface. It has six areas, switched with 1 to 6, or with the left and right keys\n" +
 			"on the tab line, where the interface starts. Down or enter lead into the content; up in the first row or\n" +
 			"at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two\n" +
 			"as well:\n" +
 			"Stacks lists every stack with its current and available version, update mode, state, last run and\n" +
-			"findings, under a row for each stack folder with its kind and last poll; Stack detail shows the chosen\n" +
-			"stack with its image versions, changelog, backups and last runs; Runs lists the runs, and enter opens\n" +
-			"the log of a run, which follows a run in progress; Settings holds what applies to the whole host or\n" +
-			"this device, on four sub-tabs below the tab line: General (the preferences of this device),\n" +
-			"Credentials, Maintenance window and Notifications; Containers lists every container of the\n" +
-			"host; Proposals lists the proposals of agents; System lists the users and groups of the host, its\n" +
-			"latest changes and the action log of the host service and of each deploy service (H chooses the\n" +
-			"service, W saves its entries).\n" +
+			"findings, under a row for each stack folder with its kind and last poll, and enter opens the detail of a\n" +
+			"stack with its image versions, changelog, backups and last runs, which . also opens on its container in\n" +
+			"Containers or its run in Runs, and esc leaves for where it opened; Runs lists the runs, and enter opens\n" +
+			"the log of a run, which follows a run in progress; Settings holds what applies to the whole host or this\n" +
+			"device, on four sub-tabs below the tab line: General (the preferences of this device), Credentials,\n" +
+			"Maintenance window and Notifications; Containers lists every container of the host; Proposals lists the\n" +
+			"proposals of agents; System lists the users and groups of the host, its latest changes and the action log\n" +
+			"of the host service and of each deploy service (H chooses the service, W saves its entries).\n" +
 			"? opens the help, r reads the service again, q quits.\n\n" +
 			"The sub-tabs of Settings are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
@@ -84,7 +84,7 @@ func newTUICommand(state *notRunning) *cobra.Command {
 			"not stop the others; the result lists every stack, the stacks that failed stay ticked, and l opens the\n" +
 			"log of the run an action started, or the Runs list when it started several. One action runs at a time.\n\n" +
 			"B sets a stack back to the versions before a successful update run: in Runs on the run under the cursor, in\n" +
-			"Stack detail on the newest such run of the stack. The dialog lists the versions it sets (as root; otherwise they\n" +
+			"the stack detail on the newest such run of the stack. The dialog lists the versions it sets (as root; otherwise they\n" +
 			"stand in the result) and offers with data, which restores the backup\n" +
 			"that update made and loses everything written since, or version only, which keeps the data and may leave\n" +
 			"it to a version that does not understand it; without a backup of the run only version only is offered. y\n" +

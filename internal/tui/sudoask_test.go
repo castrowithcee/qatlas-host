@@ -27,7 +27,7 @@ func sudoCtModel(t *testing.T, b *fakeBackend, report string) (*Model, *fakeRoot
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{report: report}
 	m.root = f.hook()
-	send(m, "5")
+	send(m, "4")
 	return m, f
 }
 

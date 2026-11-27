@@ -119,7 +119,7 @@ func TestSaveLogEscapesControlCharacters(t *testing.T) {
 	b := demoBackend()
 	b.setLog(finishedRun, "2026-10-30T17:50:00Z info a\x1b[31mred\x1b[0m\n")
 	m := newTestModel(t, i18n.English, b, wideWidth, 20)
-	send(m, "3", "down", "enter", "W")
+	send(m, "2", "down", "enter", "W")
 	_, content := savedFile(t, home)
 	if strings.ContainsRune(content, 0x1b) || !strings.Contains(content, `\x1b[31mred`) {
 		t.Fatalf("content %q", content)
@@ -144,9 +144,9 @@ func TestGoldenLogSaved(t *testing.T) {
 		setup func() *fakeBackend
 		keys  []string
 	}{
-		"run":       {demoBackend, []string{"3", "down", "enter", "W"}},
-		"container": {clogBackend, []string{"5", "down", "down", "down", "down", "down", "o", "W"}},
-		"service":   {svcBackend, []string{"3", "v", "W"}},
+		"run":       {demoBackend, []string{"2", "down", "enter", "W"}},
+		"container": {clogBackend, []string{"4", "down", "down", "down", "down", "down", "o", "W"}},
+		"service":   {svcBackend, []string{"2", "v", "W"}},
 	}
 	for kind, tt := range logs {
 		for name, lang := range goldenLangs {
