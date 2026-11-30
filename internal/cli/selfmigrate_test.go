@@ -112,7 +112,7 @@ func TestMigrateOnAHostWithoutTheDeployServiceChangesNothingAndNeedsRoot(t *test
 	t.Setenv("TMPDIR", t.TempDir())
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already done\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":1,"applied":""}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":2,"applied":""}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)
