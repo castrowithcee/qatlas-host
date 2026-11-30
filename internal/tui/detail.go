@@ -315,8 +315,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 		out = append(out, row(repairLabel, style, text))
 	}
 	if observe != nil {
-		out = append(out, row(observeLabel, kittui.StyleWarn,
-			m.text.Lookup(textObserveUntil, short(observe.Commit), observe.Until.In(m.loc).Format(lastRunLayout))))
+		out = append(out, m.observeLines(*observe, row, width)...)
 	}
 	if failedVersions != "" {
 		out = append(out, row(failedLabel, kittui.StyleWarn, m.text.Lookup(textFailedVersionsLine, failedVersions)))
