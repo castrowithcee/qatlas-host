@@ -528,7 +528,7 @@ EOF2
 	sleep 0.5
 	tui_send F2
 	tui_wait "Save the update rules of the stack $rules_stack?" 10
-	tui_has 'observation: off' || fail "the question does not show the observation: $(tui_screen)"
+	tui_has 'update.observe: 60 -> 0' || fail "the question does not show the observation: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$rules_before" ] || fail 'the question already made a commit'
 	tui_send y
 	tui_wait "Update rules of the stack $rules_stack saved." 60
@@ -675,7 +675,7 @@ EOF2
 	tui_wait '[x] state' 5
 	tui_send F2
 	tui_wait "Save the backup of the stack $vol_stack?" 10
-	tui_has 'volumes: state' || fail "the question does not show the volume: $(tui_screen)"
+	tui_has 'backup.volumes[0]: none -> "state"' || fail "the question does not show the volume: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$vol_before" ] || fail 'the question already made a commit'
 	tui_send y
 	tui_wait "Backup of the stack $vol_stack saved." 60
@@ -777,7 +777,7 @@ scenario_tui_check() {
 	sleep 0.5
 	tui_send F2
 	tui_wait "Save the check of the stack $check_stack?" 10
-	tui_has 'HTTP check: http' || fail "the question does not show the HTTP check: $(tui_screen)"
+	tui_has 'check.http.url: none' || fail "the question does not show the HTTP check: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$check_before" ] || fail 'the question already made a commit'
 	tui_send y
 	tui_wait "Check of the stack $check_stack saved." 60
