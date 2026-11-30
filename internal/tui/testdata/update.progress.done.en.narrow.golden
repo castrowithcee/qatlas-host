@@ -23,4 +23,4 @@
   result succeeded                                      
 [ L on ]  [ / ]  [ w off ]  [ t off ]     lines 3-9 of 9
 enter log  / search  L follow  w wrap lines             
-t timestamps  esc close  R reload  1-7 area  q quit     
+t timestamps  esc close  m menu  R reload  q quit       

@@ -23,4 +23,4 @@
   step   up                                                                                                             
   result succeeded                                                                                                      
 [ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 2-9 of 9
-enter log  / search  L follow  w wrap lines  t timestamps  esc close  R reload  1-7 area  q quit              ↑/↓ scroll
+enter log  / search  L follow  w wrap lines  t timestamps  esc close  m menu  R reload  1-7 area  q quit      ↑/↓ scroll
