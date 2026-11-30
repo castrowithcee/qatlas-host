@@ -468,7 +468,7 @@ func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
 			return tea.Quit
 		case id == actUp && !handled && f.kind == formGeneral:
 			// Up above the first field leaves the form for the sub-tab line.
-			return m.leaveGeneral(func() tea.Cmd { m.setZone(kittui.ZoneSubtabs); return nil })
+			return m.leaveForm(func() tea.Cmd { m.setZone(kittui.ZoneSubtabs); return nil })
 		}
 	}
 	return nil
@@ -501,7 +501,7 @@ func (m *Model) discardForm() tea.Cmd {
 	f := m.set.form
 	if f.kind == formGeneral {
 		// The General page stays its form; discarding starts it again and leaves it for the sub-tab line.
-		return m.leaveGeneral(func() tea.Cmd { m.set.form = m.generalForm(); m.setZone(kittui.ZoneSubtabs); return nil })
+		return m.leaveForm(func() tea.Cmd { m.set.form = m.generalForm(); m.setZone(kittui.ZoneSubtabs); return nil })
 	}
 	if !f.form.Changed() {
 		m.dropForm()

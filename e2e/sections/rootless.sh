@@ -173,7 +173,7 @@ scenario_source_engine() {
 	out=$(qd --output json stack settings demo-rootless) || fail "stack settings of demo-rootless failed after the change: $out"
 	printf '%s' "$out" | jq -e '.configured == true and .settings.check.containers == false' >/dev/null ||
 		fail "the instance does not hold the new settings: $out"
-	docker exec "$host" git -c "safe.directory=$sr_base" -C "$sr_base" log --format=%s | grep -qx 'qhost: settings of demo-rootless' ||
+	docker exec "$host" git -c "safe.directory=$sr_base" -C "$sr_base" log --format=%s | grep -qx 'qhost: settings of demo-rootless: update added, check added' ||
 		fail 'the stack folder of the instance has no settings commit'
 	out=$(qd_fails stack settings demo-rootless --engine system) || fail "the system service answered for demo-rootless: $out"
 
