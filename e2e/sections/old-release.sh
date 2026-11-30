@@ -9,8 +9,11 @@
 # status and the terminal interface answer and the manpage of the setup is the one of the program. The .git that
 # $old_release made group-writable for its service user is root-only without core.sharedRepository, the journal shows
 # the transition stack-git-root-only with the folder, no finding git-unsafe shows and a new run succeeds, all without
-# source secure. After a restart of the host, which makes /run afresh, the services start again and the start step
-# reports both transitions as already done.
+# source secure. A channel added by $old_release for the event failed has the events not-ready and ready after the
+# update (notification format 2 reads format 1), and a stack of a local source whose HTTP check stays red after the
+# start ends its update not-ready: exit code 4, no rollback, the commit deployed, the observation running and the
+# webhook told not-ready. After a restart of the host, which makes /run afresh, the services start again and the
+# start step reports both transitions as already done.
 # Needs no other section, but a host without qhost: it runs alone or after uninstall, the last section of the full
 # run, whose leftover drop-in of the deploy unit it removes.
 # Sourced by run.sh; defines only functions and constants.
@@ -156,6 +159,12 @@ EOF
 	docker exec "$host" cp "$or_page" "$or_saved" || fail "cannot keep $or_page"
 	log "scenario: $old_release runs the deploy service as qhost-deploy; old-demo has $or_runs runs, the newest is $or_run; state in format 1"
 
+	step "$old_release gets a webhook channel for the event failed, which the update must extend"
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add oldhook --type webhook --events failed) || fail "notify add of $old_release failed: $out"
+	qd notify list | grep -q '^oldhook ' || fail "notify list of $old_release does not show the channel: $(qd notify list)"
+
 	step "sudo qhost update of $old_release installs $or_new, which moves the deploy service to root without any other command"
 	release_publish "$or_new"
 	since=$(docker exec "$host" date +%s)
@@ -210,6 +219,67 @@ EOF
 	wait_for "the run $run after the update" 240 run_finished old-demo "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the update did not succeed: $(qd stack log "$run")"
 	or_runs=$(stack_run_count old-demo)
+
+	or_notify_extended
+	or_not_ready
+}
+
+# or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready.
+or_notify_extended() {
+	step 'the channel added by the old release for failed has not-ready and ready after the update'
+	line=$(qd notify list | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list)"
+	printf '%s' "$line" | grep -q 'failed' || fail "the channel oldhook lost failed: $line"
+	printf '%s' "$line" | grep -q 'not-ready' || fail "the channel oldhook has no not-ready after the update: $line"
+	printf '%s' "$line" | grep -Eq '(^|[ ,])ready($|[ ,])' || fail "the channel oldhook has no ready after the update: $line"
+}
+
+# or_not_ready adds the stack old-slow to the local source, deploys it without a check and then gives it an HTTP
+# check nothing answers (5 s timeout). The update that follows starts the containers and ends not-ready: exit code 4, the
+# commit deployed without a revert, the observation running and the webhook told not-ready. About 40 s in all.
+or_not_ready() {
+	step 'the stack old-slow of the local source is deployed with an observation time'
+	docker exec "$host" sh -ec "umask 022 && mkdir -p '$or_base/old-slow' && cd '$or_base' &&
+		printf 'services:\n  app:\n    image: registry.$domain/demo/app:\${DEMO_APP_VERSION}\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: old-slow\n      DEMO_VERSION: \${DEMO_APP_VERSION}\n      DEMO_HEALTH: ok\n' >old-slow/compose.yaml &&
+		printf 'DEMO_APP_VERSION=1.0.0\n' >old-slow/.env &&
+		mkdir -p .qatlas/qhost && printf 'version: 1\nupdate:\n  major: direct\n  observe: 5\n' >.qatlas/qhost/old-slow.yaml &&
+		git add -A && git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the old-slow stack'" ||
+		fail 'cannot add old-slow to the local source'
+	restart_service
+	wait_for 'the first run of old-slow' 120 stack_settled old-slow succeeded
+
+	step 'the HTTP check of old-slow gets an address nothing answers at, with a 5 s timeout'
+	settings_set old-slow 'version: 1
+update:
+  major: direct
+  observe: 5
+check:
+  http:
+    url: http://127.0.0.1:9/
+    timeout: 5s
+'
+	runs_before=$(stack_run_count old-slow)
+
+	step 'an update of old-slow starts the containers and ends not-ready, with exit code 4 and without a rollback'
+	rc=0
+	out=$(qd --output json stack update old-slow --version 1.0.1) || rc=$?
+	[ "$rc" = 4 ] || fail "the update of old-slow exited $rc, not 4: $out"
+	run=$(printf '%s\n' "$out" | sed -n 's/.*"run": *"\([^"]*\)".*/\1/p' | head -n 1)
+	[ -n "$run" ] || fail "the update of old-slow reported no run: $out"
+	wait_for "the run $run" 60 run_finished old-slow "$run"
+	run_log=$(qd stack log "$run")
+	printf '%s' "$run_log" | grep -q ' result not-ready' || fail "the run did not end not-ready: $run_log"
+	if printf '%s' "$run_log" | grep -q -e 'rolled-back' -e ' step rollback' -e ' step revert'; then fail "the not-ready run rolled back: $run_log"; fi
+	qd stack runs old-slow | grep -m 1 "$run" | grep -q 'not-ready' || fail "stack runs does not show not-ready: $(qd stack runs old-slow)"
+	[ "$(stack_run_count old-slow)" = "$((runs_before + 1))" ] || fail "the update made other runs than $run: $(qd stack runs old-slow)"
+	head=$(docker exec "$host" git -c safe.directory="$or_base" -C "$or_base" rev-parse HEAD)
+	[ "$(stack_field old-slow deployed)" = "$head" ] || fail "old-slow is not recorded as deployed at $head: $(stack_field old-slow deployed)"
+	if docker exec "$host" git -c safe.directory="$or_base" -C "$or_base" log --format=%s | grep -q '^Revert'; then
+		fail "a revert commit was made: $(docker exec "$host" git -c safe.directory="$or_base" -C "$or_base" log --format=%s)"
+	fi
+	[ "$(stack_images old-slow)" = "registry.$domain/demo/app:1.0.1" ] || fail "old-slow does not run 1.0.1: $(stack_images old-slow)"
+	[ -n "$(stack_field old-slow observe)" ] || fail "the observation of old-slow does not run: $(qd --output json status | tr ',' '\n' | grep old-slow)"
+	[ -z "$(stack_field old-slow failed_versions)" ] || fail "a version of old-slow is locked: $(stack_field old-slow failed_versions)"
+	wait_for 'the webhook for the not-ready run of old-slow' 60 hook_seen /notify not-ready old-slow
 }
 
 # scenario_old_reboot restarts the host container of scenario_old_update, whose /run is a tmpfs: systemd boots,
