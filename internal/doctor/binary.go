@@ -1,0 +1,95 @@
+package doctor
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+
+	kit "github.com/castrowithcee/qatlas-kit/doctor"
+	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
+)
+
+const areaBinary = "program"
+
+// registerBinary checks the installed program: that it exists, that it is the version the running services
+// report, and that no service still runs a program file that was replaced after its start.
+func registerBinary(reg *kit.Registry, env Env) error {
+	area := func(id, title string) kit.Check { return kit.Check{ID: id, Title: title, Area: areaBinary} }
+	version := area("binary-version", "installed program against the running services")
+	version.Requires = []string{"binary-installed"}
+	version.Run = env.compareVersions
+	return register(reg,
+		kit.Check{ID: "binary-installed", Title: "installed program", Area: areaBinary, Run: env.programPresent},
+		version,
+		syscheck.NewReplacedProgram(area("binary-replaced", "program file of the running host service"), syscheck.ReplacedSpec{
+			Program: filepath.Join(env.Root, ProgramPath), ProcRoot: env.ProcRoot, PID: env.mainPID,
+		}),
+	)
+}
+
+func (e Env) programPresent(context.Context) ([]kit.Finding, error) {
+	info, err := os.Lstat(filepath.Join(e.Root, ProgramPath))
+	bad := func(cause string) ([]kit.Finding, error) {
+		return []kit.Finding{{Severity: kit.SeverityError, Subject: ProgramPath, Cause: cause,
+			NextStep: "Install qhost again with the installer of the release."}}, nil
+	}
+	switch {
+	case errors.Is(err, fs.ErrNotExist):
+		return bad("the program file does not exist")
+	case err != nil:
+		return bad("the program file cannot be examined: " + err.Error())
+	case !info.Mode().IsRegular():
+		return bad("the program path is not a regular file")
+	case info.Mode().Perm()&0o111 == 0:
+		return bad("the program file is not executable")
+	}
+	return nil, nil
+}
+
+// compareVersions reports each running service whose version differs from the installed program. A service that
+// does not run has no version to compare, and one that cannot be asked is unchecked.
+func (e Env) compareVersions(ctx context.Context) ([]kit.Finding, error) {
+	if e.InstalledVersion == nil {
+		return nil, errors.New("no way to read the installed version")
+	}
+	installed, err := e.InstalledVersion(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("read the version of %s: %w", ProgramPath, err)
+	}
+	var out []kit.Finding
+	for _, s := range e.Services {
+		running, err := s.Version(ctx)
+		switch {
+		case err != nil:
+			out = append(out, kit.Finding{ID: "binary-version." + s.Name, Severity: kit.SeverityUnchecked, Subject: s.Name + " service",
+				Reason: "its version could not be read: " + err.Error()})
+		case running != "" && running != installed:
+			out = append(out, kit.Finding{ID: "binary-version." + s.Name, Severity: kit.SeverityWarning, Subject: s.Name + " service",
+				Cause:    fmt.Sprintf("the service runs version %s, the installed program is %s", running, installed),
+				NextStep: "Restart the service so it runs the installed program."})
+		}
+	}
+	return out, nil
+}
+
+// mainPID asks systemd for the process of the host service; zero means it does not run.
+func (e Env) mainPID(ctx context.Context) (int, error) {
+	query := e.Query
+	if query == nil {
+		query = syscheck.ExecQuerier
+	}
+	out, err := query(ctx, "systemctl", "show", "--no-pager", "-p", "MainPID", "--value", HostService+".service")
+	if err != nil {
+		return 0, err
+	}
+	pid, err := strconv.Atoi(strings.TrimSpace(string(out)))
+	if err != nil {
+		return 0, fmt.Errorf("systemd gave no process number: %w", err)
+	}
+	return pid, nil
+}

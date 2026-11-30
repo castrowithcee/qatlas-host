@@ -1,0 +1,124 @@
+package cli
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"testing"
+
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/doctor"
+	"github.com/castrowithcee/qatlas-host/packaging"
+)
+
+// useHealthyHost makes 'qhost doctor' read a copy of a healthy host below a temporary root with a faked systemd;
+// the accounts resolve to the user of the test, so the result does not depend on its rights.
+func useHealthyHost(t *testing.T, root bool, pending ...string) {
+	t.Helper()
+	dir := t.TempDir()
+	write := func(path string, data []byte, mode os.FileMode) {
+		full := filepath.Join(dir, path)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, data, mode); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(full, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mkdir := func(path string, mode os.FileMode) {
+		full := filepath.Join(dir, path)
+		if err := os.MkdirAll(full, mode); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Chmod(full, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(doctor.HostUnitPath, packaging.HostUnit, 0o644)
+	write(doctor.ProgramPath, []byte("program"), 0o755)
+	mkdir(doctor.HostRunDir, 0o750)
+	mkdir("/var/lib/qhost", 0o700)
+	list := []doctor.Transition{{Name: "done-step", Done: func(context.Context, string) (bool, error) { return true, nil }}}
+	for _, name := range pending {
+		list = append(list, doctor.Transition{Name: name, Done: func(context.Context, string) (bool, error) { return false, nil }})
+	}
+	old := doctorEnv
+	doctorEnv = func(*redact.Redactor) doctor.Env {
+		return doctor.Env{
+			Root: dir, IsRoot: func() bool { return root }, ProcRoot: t.TempDir(), Transitions: list,
+			LookupUser:  func(string) (uint32, error) { return uint32(os.Getuid()), nil },
+			LookupGroup: func(string) (uint32, error) { return uint32(os.Getgid()), nil },
+			Query: func(_ context.Context, _ string, args ...string) ([]byte, error) {
+				if strings.Contains(strings.Join(args, " "), "MainPID") {
+					return []byte("0\n"), nil
+				}
+				return []byte("LoadState=loaded\nActiveState=active\nSubState=running\nResult=success\n"), nil
+			},
+			InstalledVersion: func(context.Context) (string, error) { return "v1.0.0", nil },
+		}
+	}
+	t.Cleanup(func() { doctorEnv = old })
+}
+
+func TestDoctorWithoutAnErrorFindingExitsZero(t *testing.T) {
+	useHealthyHost(t, true)
+	code, stdout, stderr := run(t, "doctor")
+	if code != 0 || stderr != "" || !strings.Contains(stdout, "host-unit") || strings.Contains(stdout, "error") {
+		t.Fatalf("code %d\nstdout %s\nstderr %s", code, stdout, stderr)
+	}
+}
+
+func TestDoctorWithAPendingTransitionExitsNonZeroAndReportsJSON(t *testing.T) {
+	useHealthyHost(t, true, "later-step")
+	code, stdout, _ := run(t, "doctor", "--output", "json")
+	if code != 3 {
+		t.Fatalf("code %d, want 3", code)
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal([]byte(stdout), &rows); err != nil {
+		t.Fatalf("invalid JSON %q: %v", stdout, err)
+	}
+	for _, r := range rows {
+		if r["id"] == "transitions.later-step" {
+			if r["severity"] != "error" || r["next_step"] != "Run 'sudo qhost update migrate'." {
+				t.Fatalf("finding %v", r)
+			}
+			return
+		}
+	}
+	t.Fatalf("no finding for the pending transition in %s", stdout)
+}
+
+func TestDoctorWithoutRootLeavesUncheckedAndExitsZero(t *testing.T) {
+	useHealthyHost(t, false, "later-step")
+	code, stdout, _ := run(t, "doctor", "--output", "json")
+	if code != 0 || !strings.Contains(stdout, "sudo qhost doctor") || strings.Contains(stdout, "later-step") {
+		t.Fatalf("code %d\n%s", code, stdout)
+	}
+}
+
+func TestDoctorTakesNoArgumentWithoutFix(t *testing.T) {
+	useHealthyHost(t, true)
+	if code, _, _ := run(t, "doctor", "host-unit"); code != 2 {
+		t.Fatalf("code %d, want 2", code)
+	}
+}
+
+func TestEveryTransitionOfTheRegisterIsAValidFindingID(t *testing.T) {
+	id := regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
+	for _, tr := range transitions {
+		if !id.MatchString(tr.name) {
+			t.Errorf("transition %q cannot be a finding ID", tr.name)
+		}
+	}
+	if got := doctorEnv(nil).Transitions; len(got) != len(transitions) {
+		t.Fatalf("the doctor sees %d transitions, the register has %d", len(got), len(transitions))
+	}
+}

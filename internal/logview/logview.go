@@ -3,6 +3,7 @@
 package logview
 
 import (
+	"fmt"
 	"strings"
 	"time"
 	"unicode"
@@ -79,4 +80,19 @@ func VerifyResult(report kit.Report) control.HostLogVerifyResult {
 		out.Problems = append(out.Problems, control.HostLogProblem{Date: d.Date, Seq: d.ProblemSeq, Line: d.ProblemLine, Code: string(d.Problem)})
 	}
 	return out
+}
+
+// ProblemDetail is the sentence for the first problem of a day.
+func ProblemDetail(p control.HostLogProblem) string {
+	switch p.Code {
+	case "unparsable-line":
+		return fmt.Sprintf("line %d does not parse as a log entry", p.Line)
+	case "bad-genesis":
+		return fmt.Sprintf("the first entry (line %d) does not chain from the genesis hash", p.Line)
+	case "missing-entries":
+		return fmt.Sprintf("entries before sequence %d (line %d) are missing without a retention cut", p.Seq, p.Line)
+	case "chain-broken":
+		return fmt.Sprintf("entry with sequence %d (line %d) does not chain from the previous entry", p.Seq, p.Line)
+	}
+	return fmt.Sprintf("%s at line %d", p.Code, p.Line)
 }
