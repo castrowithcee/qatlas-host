@@ -35,7 +35,7 @@ func spaceRig(t *testing.T, warning string) (*rig, *spaceDeployer) {
 func TestLowSpaceWarnsInTheRunLogAndTheRunGoesOn(t *testing.T) {
 	r, d := spaceRig(t, "little space for the backup: 1.0 KiB free")
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	st := r.stack("web")
 	log := r.runLog(st)
 	if st.Deployed != commit(2) || st.LastRun.Backup != backupID {
@@ -44,8 +44,8 @@ func TestLowSpaceWarnsInTheRunLogAndTheRunGoesOn(t *testing.T) {
 	if !strings.Contains(log, "step backup space") || !strings.Contains(log, "warning: little space for the backup: 1.0 KiB free") {
 		t.Fatalf("log:\n%s", log)
 	}
-	if len(d.asked) != 1 || !d.asked[0] || len(d.before) != 0 {
-		t.Fatalf("asked %v after steps %v; want one look with a backup, before any step of the run", d.asked, d.before)
+	if len(d.asked) != 1 || !d.asked[0] || len(d.before) != 1 || d.before[0] != "pull" {
+		t.Fatalf("asked %v after steps %v; want one look with a backup, after the pull and before the stop", d.asked, d.before)
 	}
 }
 
