@@ -24,9 +24,11 @@ func TestUnsavedProposalIsNeverStored(t *testing.T) {
 	send(m, seq(toTags, keys("enter"))...)
 	contains(t, m, "(suggestion)")
 	send(m, "esc") // leave the editor without taking the proposal over
-	send(m, "f2", "y")
-	if len(b.settingsSets) != 1 || len(b.settingsSets[0].Settings.Update.Tags) != 0 || len(b.settingsSets[0].Settings.Update.Changelog) != 0 {
-		t.Fatalf("saved rules hold a proposal: %+v", b.settingsSets)
+	send(m, "f2")
+	// The proposal changed nothing, so the form has nothing to save.
+	contains(t, m, "Nothing differs from the saved settings")
+	if m.modal != nil || len(b.settingsSets) != 0 {
+		t.Fatalf("an untaken proposal reached the confirmation or the service: %+v", b.settingsSets)
 	}
 }
 
