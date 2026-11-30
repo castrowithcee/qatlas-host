@@ -390,7 +390,14 @@ scenario_tui_setup() {
 	tui_send Enter
 	tui_wait 'Backups' 15
 	tui_send R
-	tui_wait "$newest" 15
+	# The Backups panel ends below the first screen of the detail; Down scrolls it into view.
+	i=0
+	until tui_has "$newest"; do
+		i=$((i + 1))
+		[ "$i" -lt 60 ] || fail "the detail does not show the backup $newest: $(tui_screen)"
+		tui_send Down
+		sleep 0.25
+	done
 	tui_send l
 	tui_wait 'Restore a backup' 10
 	if tui_screen | grep -q "$newest"; then fail 'the newest backup is offered for a restore'; fi
