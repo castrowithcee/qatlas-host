@@ -452,9 +452,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	t := m.text
 	var cmds []tea.Cmd
 	done := func(text string, details ...string) {
-		if s.form == nil || s.form.kind != formGeneral {
-			s.form = nil
-		}
+		m.afterWrite()
 		m.tell(textSettingDoneTitle, text, details)
 	}
 	switch res := msg.res.(type) {
@@ -561,7 +559,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		m.askKeySet(res)
 		return nil
 	case keyExists:
-		m.ask(textTitleKey, t.Lookup(textAskKeyReplace), t.Lookup(textWhatKeyReplace), res.details, true, res.replace)
+		m.ask(textTitleKey, res.question, res.consequence, res.details, res.exists, res.replace)
 		return nil
 	case control.WindowResult:
 		s.window = part{}
