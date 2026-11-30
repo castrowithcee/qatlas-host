@@ -84,6 +84,7 @@ type moveRun struct {
 	runOpen     bool
 	run         control.RunInfo
 	revert      string
+	sizes       []control.StackSize
 
 	steps, back []moveStep
 	failedStep  string
@@ -538,6 +539,7 @@ func (m *moveRun) report(format output.Format) error {
 	result, location := moveMoved, m.target
 	switch {
 	case m.cause == nil:
+		m.sizes = measureStacks(m.ctx, m.c.ErrOrStderr(), m.project)
 	case len(m.remaining) == 0:
 		result, location = moveRolledBack, m.path
 	default:
@@ -587,6 +589,7 @@ func (m *moveRun) object(format output.Format, result, location string) output.O
 	add("project", m.project)
 	add("result", result)
 	add("location", location)
+	f = append(f, sizeFields(format, m.sizes)...)
 	addText("failed_step", m.failedStep)
 	if m.cause != nil {
 		add("error", m.cause.Error())
@@ -612,11 +615,4 @@ func (m *moveRun) object(format output.Format, result, location string) output.O
 		add("remaining", r)
 	}
 	return output.Object{Fields: f}
-}
-
-func nonNil[T any](list []T) []T {
-	if list == nil {
-		return []T{}
-	}
-	return list
 }

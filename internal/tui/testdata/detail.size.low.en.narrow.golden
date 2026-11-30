@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed  [esc] back  [?] help
+  1 [2 Stack detail] 3 4 5 6 7                          
+────────────────────────────────────────────────────────
+│   0 B  incomplete                                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Size ───────────────────────────────────────────────╮
+│ Data (data/): 12.0 MiB                               │
+│ Volume db: at least 2.0 GiB                          │
+│ Images (1): 180.0 MiB, layers that images share      │
+│ count once per image                                 │
+│ Last backup: 1.0 GiB                                 │
+│ Next backup expected: 1.0 GiB (last backup)          │
+│ Free where backups are kept: 3.0 MiB                 │
+│ Little space for the backup: less is free than the   │
+│ next backup is expected to need. The backup is not   │
+│ blocked.                                             │
+│ Measured 10-30 14:30                                 │
+╰──────────────────────────────────────────────────────╯
+╭─ Last runs ──────────────────────────────────────────╮
+│ succeeded  10-30 14:02  update  48s                  │
+│   20261030T140200Z-0000000c                          │
+│ failed  10-29 02:00  poll  850ms                     │
+B back to before update  e update rules  b backup       
+I compose  o log  n set secret  R reload  q quit        

@@ -30,7 +30,7 @@ Findings (rule ID, severity):
 - old-rules-file (warning): the stack folder holds a qhost.yaml, which is no longer read; set the stack settings instead and delete it
 - ignored-stack-folder (warning): a subfolder holds a compose file but is part of the one stack whose compose file is in the root of the stack folder
 
-The warning open-secrets-env means other users can read or write secrets.env (o+r or o+w), also in a folder that was taken over; remove those permissions. A finding is an error only when the stack cannot be deployed or a secret would reach a remote; everything else is a warning or only part of the functions. The exit code is 1 when there is at least one error.
+The warning open-secrets-env means other users can read or write secrets.env (o+r or o+w), also in a folder that was taken over; remove those permissions. A finding is an error only when the stack cannot be deployed or a secret would reach a remote; everything else is a warning or only part of the functions. The exit code is 1 when there is at least one error. Per stack one row also shows the stored sizes and, when the space free for the next backup is low, a warning; neither changes the exit code (see qhost help backups).
 
 Layout of a stack folder:
 - one or more compose files: the list compose.files in the stack settings, else COMPOSE_FILE in .env (entries separated by ':', or by COMPOSE_PATH_SEPARATOR), else the first of compose.yaml, compose.yml, docker-compose.yaml, docker-compose.yml

@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+  1 [2 Stack-Details] 3 4 5 6 7                         
+────────────────────────────────────────────────────────
+│ 20261023T031000Z-4567cdef                            │
+│   10-23 03:10  11.0 MiB                              │
+│ 20261016T031000Z-89abcdef                            │
+│   0 B  unvollständig                                 │
+╰──────────────────────────────────────────────────────╯
+╭─ Größe ──────────────────────────────────────────────╮
+│ Daten (data/): 12.0 MiB                              │
+│ Volume db: mindestens 2.0 GiB                        │
+│ Images (1): 180.0 MiB, Layer, die Images teilen,     │
+│ zählen je Image                                      │
+│ Letztes Backup: 1.0 GiB                              │
+│ Nächstes Backup erwartet: 1.0 GiB (letztes Backup)   │
+│ Frei am Ablageort der Backups: 48.0 GiB              │
+│ Gemessen 10-30 14:30                                 │
+╰──────────────────────────────────────────────────────╯
+╭─ Letzte Läufe ───────────────────────────────────────╮
+│ erfolgreich  10-30 14:02  update  48s                │
+│   20261030T140200Z-0000000c                          │
+│ fehlgeschlagen  10-29 02:00  poll  850ms             │
+B zurück auf Stand davor  e Update-Regeln  b Backup     
+I Compose  o Log  R Neu laden  q Beenden                

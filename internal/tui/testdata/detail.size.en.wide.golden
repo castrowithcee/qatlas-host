@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+   1 ▤ Stacks  [2 ▣ Stack detail]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+│ No grants for this stack.                                                                                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ 20261030T140100Z-0123abcd                                                                                            │
+│   10-30 14:01  12.0 MiB                                                                                              │
+│ 20261023T031000Z-4567cdef                                                                                            │
+│   10-23 03:10  11.0 MiB                                                                                              │
+│ 20261016T031000Z-89abcdef                                                                                            │
+│   0 B  incomplete                                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Size ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Data (data/): 12.0 MiB                                                                                               │
+│ Volume db: at least 2.0 GiB                                                                                          │
+│ Images (1): 180.0 MiB, layers that images share count once per image                                                 │
+│ Last backup: 1.0 GiB                                                                                                 │
+│ Next backup expected: 1.0 GiB (last backup)                                                                          │
+│ Free where backups are kept: 48.0 GiB                                                                                │
+│ Measured 10-30 14:30                                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+B back to before update  e update rules  b backup  I compose  k checks  E clear settings  o log  Q files  n set secret  
+d delete secret  l restore backup  z grant  R reload  1-7 area  q quit                                 ↑/↓ scroll  53/75

@@ -25,7 +25,8 @@ func newCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 			"the answer is the whole report. Secret values are never shown or logged, only key names are read. It\n" +
 			"reads the working copy as it is: it does not fetch and never changes a file. The exit code is 1 when\n" +
 			"at least one finding is an error: a stack that cannot be deployed or a secret that would reach the\n" +
-			"remote; 0 otherwise. See 'qhost help stack-capabilities' for the functions and their conditions. It runs without sudo for an administrator in the group qhost.",
+			"remote; 0 otherwise. Per stack one row shows the stored sizes (see 'qhost stack size') and warns when the\n" +
+			"space for the next backup is low; that is a warning and changes no exit code. See 'qhost help stack-capabilities' for the functions and their conditions. It runs without sudo for an administrator in the group qhost.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) > 1 {
 				return usageFailure("check takes at most one argument, the name of a stack", "Run 'qhost stack check [stack]'.")
@@ -46,7 +47,7 @@ func newCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 			if err := credentialCall(c, state, control.StacksCheckCommand, req, &res); err != nil {
 				return err
 			}
-			if err := encodeCheck(c.OutOrStdout(), program.Format(), res); err != nil {
+			if err := encodeCheck(c.OutOrStdout(), program.Format(), res, checkSizes(c, req.Stack)); err != nil {
 				return err
 			}
 			if res.Errors > 0 {
@@ -63,13 +64,14 @@ func newCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 
 // encodeCheck writes the report: in JSON and TOON the result as it is, as text one row per function and per
 // finding of each stack.
-func encodeCheck(w io.Writer, format output.Format, res control.StacksCheckResult) error {
+func encodeCheck(w io.Writer, format output.Format, res control.StacksCheckResult, sizes []control.StackSize) error {
 	if format == output.FormatJSON || format == output.FormatTOON {
 		return output.Encode(w, format, output.Object{Fields: []output.Field{
 			{Name: "dir", Value: res.Dir},
 			{Name: "stacks", Value: structured(format, res.Stacks)},
 			{Name: "errors", Value: res.Errors},
 			{Name: "warnings", Value: res.Warnings},
+			{Name: "sizes", Value: structured(format, nonNil(sizes))},
 		}})
 	}
 	var rows []output.Row
@@ -87,6 +89,7 @@ func encodeCheck(w io.Writer, format output.Format, res control.StacksCheckResul
 		for _, f := range st.Findings {
 			rows = append(rows, output.Row{"stack": st.Stack, "item": f.Rule, "result": f.Severity, "reason": f.Cause, "action": f.Fix})
 		}
+		rows = append(rows, sizeCheckRows(sizes, st.Stack)...)
 	}
 	return output.Encode(w, format, output.Collection{Columns: []string{"stack", "item", "result", "reason", "action"}, Rows: rows})
 }
