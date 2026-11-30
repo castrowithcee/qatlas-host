@@ -1,0 +1,44 @@
+package helptopics
+
+import "github.com/castrowithcee/qatlas-kit/helptopics"
+
+func init() {
+	register(100, helptopics.Topic{Name: "backups", Short: "Backing up and restoring the data of a stack", Text: backupsTopic})
+}
+
+const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings). Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
+
+Commands (list runs without sudo for an administrator in the group qhost, the rest needs sudo; the service must run):
+- qhost stack backup create <stack>: stop the stack if it runs, save every listed data directory and volume, run the backup command, start the stack again, then remove backups beyond the retention limits
+- qhost stack backup list <stack>: the backups of a stack, newest first, with time, deployed commit, size and number of parts
+- qhost stack backup restore <stack> <backup> [--yes]: replace the data with the content of one backup; the stack is stopped and started again if it ran
+- qhost stack rollback <stack> <run> --restore-data|--keep-data [--yes]: set the stack back to the image versions before an update run and, with --restore-data, restore the backup that update made (see Return below)
+
+How it works:
+- A data directory or volume is packed into a tar archive with owners and permissions by a short-lived helper container without network. The helper image is set with qhost deploy-service run --backup-image; it needs sh, find, rm and a tar that knows --numeric-owner.
+- backup.command runs on the host, not in a container, as a program in the search path or an absolute path, in the stack folder and without a shell; its standard output is saved as command.out in the backup. A relative path such as ./dump.sh is refused.
+- The backup records the stack, the time, the commit deployed at that time, the image versions and the user namespace of the engine it was made in (the ID mapping, read in the helper container).
+- A backup belongs to the engine it was made in, because the owners in its archives are relative to the user namespace. A deploy service for a rootless engine keeps its own backups in its own state directory and pulls the helper image into its own engine on first use; set --backup-image for it in a drop-in if the image is not to come from the registry.
+- A failed backup is removed and a stack that ran is started again.
+- A backup and a deployment of the same stack never run at the same time.
+- Every deployment run of a stack whose settings have a backup section makes a backup after it stopped the stack; when the run is rolled back, that backup is restored. These backups count for retention like any other.
+
+Retention:
+- backup.retention.keep and backup.retention.max_age_days apply after each successful backup; a backup is kept only while it satisfies every limit that is set. The newest backup is never removed.
+
+Restore:
+- The backup id comes from qhost stack backup list; the newest is never chosen for you.
+- At a terminal the command asks first (default no). Without a terminal, and with --agent, it refuses unless --yes is given.
+- Every archive is read through before the first target is emptied. Each target is then emptied and unpacked inside the helper container, on the mounted path only.
+- A backup that holds a data directory or volume the settings no longer list is refused as a whole.
+- A restore in an engine with another user namespace is refused as a whole before the stack is stopped or anything is emptied, also when it is the rollback of a deployment run; the run then stops with a failed rollback and the stack stays stopped. There is no option to override it. A namespace that cannot be read counts as another one. A backup from before the namespace was recorded counts as made by the system engine: it restores there and is refused in a rootless engine.
+- The command output is not restored; the settings have no restore command.
+- A restore that fails after the first target was emptied leaves the stack stopped, because it would run on incomplete data.
+- A volume must exist before it is backed up or restored; deploy the stack first.
+
+Return:
+- qhost stack rollback takes the id of a successful update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.
+- Exactly one of --restore-data and --keep-data is required. --restore-data puts back the backup that update made, so everything written to the data since is lost; it is refused before anything changes when that backup is gone or the stack has no backup rules to save the current data first. --keep-data leaves the data, but the older version may not understand data a newer one migrated.
+- At a terminal the command shows the versions and asks first (default no). Without a terminal, and with --agent, it refuses unless --yes is given.
+- The return is a secured run of its own: it stops the stack, backs up the current data, commits the old versions to .env and pushes, restores the backup with --restore-data, then pulls, starts and checks. A failing run is rolled back with the backup of the current data and a revert of the commit, and the stack is not pinned.
+- After a success the stack is pinned, so the maintenance window, polling and webhooks do not move it on and no observation time begins; qhost stack unpin releases it. A pinned stack can be returned again.`
