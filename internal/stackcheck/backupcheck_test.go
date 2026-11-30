@@ -18,6 +18,8 @@ func TestDefaultBackupFunctions(t *testing.T) {
 	}{
 		{"data and volumes", with(demoFiles(), with(data, map[string]string{"compose.yaml": goodCompose + "volumes:\n  state: {}\n"})),
 			false, FuncBackup, true, "data directories data and the volumes state"},
+		{"no settings file", with(demoFiles(), map[string]string{"data/file.txt": "x"}), false, FuncBackup, true, "data directories data"},
+		{"no settings, host off", with(demoFiles(), map[string]string{"data/file.txt": "x"}), true, FuncBackup, false, "switched off for the host"},
 		{"rollback restores", with(demoFiles(), data), false, FuncRollback, true, "restores the backup"},
 		{"switched off by the stack", with(demoFiles(), with(data, map[string]string{settingsKey: "version: 1\nbackup:\n  enabled: false\n"})),
 			false, FuncBackup, false, "backup.enabled is false"},

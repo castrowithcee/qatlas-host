@@ -87,6 +87,9 @@ type Config struct {
 	// HookDir is the folder the webhook receiver leaves its markers for this instance in, one file per stack to
 	// check at once. Empty means no markers are taken. A folder that does not exist is no error.
 	HookDir string
+	// HostBackupOff tells whether the host switched automatic backups off for all stacks; stack check reports it.
+	// Nil means it did not. The deployer is given the same function.
+	HostBackupOff func() bool
 	// WindowHostFile is the file of the host window every instance follows unless it has an own window; empty
 	// means window.HostFilePath. Tests point it into a temporary folder.
 	WindowHostFile string
@@ -197,7 +200,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerCredentialCommands(registry, store, eng); err != nil {
 		return err
 	}
-	repo := newRepoService(cfg.StateDir, store, eng)
+	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}

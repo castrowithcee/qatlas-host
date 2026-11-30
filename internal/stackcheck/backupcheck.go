@@ -35,10 +35,6 @@ func backupFunction(s stacks.Stack, hostOff bool) Function {
 	case s.Err != nil:
 		f.Reason, f.Action = "the stack cannot be read", fixDeployFirst
 		return f
-	case s.Rules == nil:
-		f.Reason = "the stack settings have no backup section"
-		f.Action = "Add backup.paths, backup.volumes or backup.command to the stack settings " + settings + " (see qhost help backups)."
-		return f
 	case !backup.ValidStack(s.Name):
 		f.Reason = "the stack name " + s.Name + " cannot be used for backups: it needs lowercase letters, digits, - and _ and at most 63 characters"
 		f.Action = "Name the stack so with COMPOSE_PROJECT_NAME in .env or name: in the compose file."
@@ -55,7 +51,7 @@ func backupFunction(s stacks.Stack, hostOff bool) Function {
 		f.Action = "Remove backup.enabled: false from the stack settings " + settings + "."
 		return f
 	case stacks.BackupNone:
-		f.Reason = "the stack settings have no backup section, and the stack has no data/ folder or named volume to save"
+		f.Reason = "the stack has no backup section in its settings, and no data/ folder or named volume to save"
 		f.Action = "Add backup.paths, backup.volumes or backup.command to the stack settings " + settings + " (see qhost help backups)."
 		return f
 	}

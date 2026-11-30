@@ -116,12 +116,13 @@ func newDeployRunCommand() *cobra.Command {
 			backups.Image = backupImage
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
 			deployer.Exec.HelperImage = backupImage
-			// The one place the host-wide backup switch enters the service; it is never switched off yet.
-			deployer.HostBackupOff = hostBackupOff
+			log := slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid())
+			// The one place the host-wide backup switch enters the service; the file is read at every call.
+			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)
+			cfg.HostBackupOff = deployer.HostBackupOff
 			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups = version, target.endpoint, target.stateDir, deployer, backups
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir = target.socket, target.engine, target.hookDir
-			return service.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
-				cfg)
+			return service.Run(ctx, log, cfg)
 		},
 	}
 	cmd.Flags().StringVar(&instance, "instance", "", "run the instance for the rootless engine of this user")
@@ -133,8 +134,15 @@ func newDeployRunCommand() *cobra.Command {
 	return cmd
 }
 
-// hostBackupOff tells whether the host switched backups off for all stacks. Nothing sets that yet.
-func hostBackupOff() bool { return false }
+// hostBackupOff returns the function that tells whether the host switched backups off for all stacks. A file
+// that cannot be used leaves backups on, and every use of it is logged.
+func hostBackupOff(path string, log *slog.Logger) func() bool {
+	return func() bool {
+		return backup.HostOff(path, func(err error) {
+			log.Warn("host backup switch ignored, backups stay on", "error", err)
+		})
+	}
+}
 
 // refreshInstancesCommand is the internal command 'qhost update' runs in the newly installed program.
 const refreshInstancesCommand = "refresh-instances"

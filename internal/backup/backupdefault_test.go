@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 const defaultCompose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_APP_VERSION}\n    volumes: [pgdata:/db]\nvolumes:\n  pgdata: {}\n"
@@ -74,5 +76,22 @@ func TestExistingBackupStaysRestorableAfterTheStackSwitchedOff(t *testing.T) {
 	}
 	if _, err := e.m.Restore(context.Background(), e.stack(), res.Meta.ID, e.log); err != nil {
 		t.Fatalf("restore without data/: %v", err)
+	}
+}
+
+func TestStackWithoutSettingsGetsTheDefaultBackupAndRestore(t *testing.T) {
+	e := defaultEnv(t)
+	if err := os.Remove(filepath.Join(filepath.Dir(e.dir), filepath.FromSlash(stacks.SettingsPath("demo")))); err != nil {
+		t.Fatal(err)
+	}
+	if e.stack().Rules != nil {
+		t.Fatal("the stack still has settings")
+	}
+	res, err := e.create()
+	if err != nil || len(res.Meta.Items) != 2 {
+		t.Fatalf("create: %+v, %v", res.Meta.Items, err)
+	}
+	if _, err := e.m.Restore(context.Background(), e.stack(), res.Meta.ID, e.log); err != nil {
+		t.Fatalf("restore: %v", err)
 	}
 }

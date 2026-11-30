@@ -716,10 +716,13 @@ func TestDeployerBacksUpTheDefaultUnlessSwitchedOff(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(st.Dir, "data"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	st.Rules = &stacks.Rules{}
 	d, _ := newDeployer(&fakeRunner{})
 	b := &fakeBackups{}
 	d.Backups = b
+	if !d.WillBackup(st) {
+		t.Fatal("the default of a stack without settings is not planned")
+	}
+	st.Rules = &stacks.Rules{}
 	if !d.WillBackup(st) {
 		t.Fatal("the default is not planned")
 	}

@@ -103,8 +103,25 @@ func TestEffectiveBackupConfiguredIsUnchanged(t *testing.T) {
 
 func TestEffectiveBackupWithoutSettingsAndEmptySection(t *testing.T) {
 	s := one(t, map[string]string{"compose.yaml": volumesCompose, "data/a": "x"})
-	if p := EffectiveBackup(s, false); p.Source != BackupNone {
+	if s.Rules != nil {
+		t.Fatal("the stack has settings")
+	}
+	p := EffectiveBackup(s, false)
+	if p.Source != BackupDefault || !p.DefaultData || !slices.Equal(p.Rules.Paths, []string{"data"}) ||
+		!slices.Equal(p.Rules.Volumes, []string{"cache", "db-data"}) || p.Rules.Keep != 3 {
 		t.Fatalf("plan = %+v", p)
+	}
+	if p := EffectiveBackup(s, true); p.Source != BackupOffHost {
+		t.Fatalf("host off: %+v", p)
+	}
+	if r := RestoreBackup(s); r == nil || !slices.Equal(r.Paths, []string{"data"}) {
+		t.Fatalf("restore rules = %+v", r)
+	}
+	if p := ManualBackup(s); p.Source != BackupDefault {
+		t.Fatalf("manual = %+v", p)
+	}
+	if p := EffectiveBackup(one(t, map[string]string{"compose.yaml": appCompose}), false); p.Source != BackupNone {
+		t.Fatalf("nothing to save: %+v", p)
 	}
 	for _, body := range []string{"version: 1\nbackup: {}\n", "version: 1\nbackup:\n  retention: {keep: 2}\n"} {
 		if s := backupStack(t, volumesCompose, body, false); s.Err == nil || !strings.Contains(s.Err.Error(), "needs at least one of") {

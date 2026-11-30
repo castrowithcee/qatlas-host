@@ -27,16 +27,13 @@ type BackupPlan struct {
 	DefaultData bool
 }
 
-// EffectiveBackup returns the backup that applies to st. hostOff is the host-wide switch. Without settings a
-// stack is never updated by qhost and has no backup. The default saves only what exists, since a missing path
-// fails a backup.
+// EffectiveBackup returns the backup that applies to st. hostOff is the host-wide switch. A stack without
+// settings has the default. The default saves only what exists, since a missing path fails a backup.
 func EffectiveBackup(st Stack, hostOff bool) BackupPlan {
 	switch {
-	case st.Rules == nil:
-		return BackupPlan{Source: BackupNone}
 	case hostOff:
 		return BackupPlan{Source: BackupOffHost}
-	case st.Rules.BackupOff:
+	case st.Rules != nil && st.Rules.BackupOff:
 		return BackupPlan{Source: BackupOffStack}
 	}
 	return ManualBackup(st)
@@ -46,9 +43,7 @@ func EffectiveBackup(st Stack, hostOff bool) BackupPlan {
 // asks for by name is not an automatic one.
 func ManualBackup(st Stack) BackupPlan {
 	switch {
-	case st.Rules == nil:
-		return BackupPlan{Source: BackupNone}
-	case st.Rules.Backup != nil:
+	case st.Rules != nil && st.Rules.Backup != nil:
 		return BackupPlan{Source: BackupConfigured, Rules: st.Rules.Backup}
 	}
 	return defaultBackup(st, dataExists(st))
@@ -82,12 +77,9 @@ func defaultBackup(st Stack, data bool) BackupPlan {
 
 // RestoreBackup returns the rules a restore checks a backup of st against: the switches that stop new backups
 // do not stop a restore, and the default lists data/ whether or not it exists now, so a backup made with it
-// stays restorable. Nil when the stack has no settings or nothing to save.
+// stays restorable. Nil when there is nothing to save.
 func RestoreBackup(st Stack) *Backup {
-	if st.Rules == nil {
-		return nil
-	}
-	if st.Rules.Backup != nil {
+	if st.Rules != nil && st.Rules.Backup != nil {
 		return st.Rules.Backup
 	}
 	return defaultBackup(st, true).Rules
