@@ -145,10 +145,10 @@ func TestDeployKeyIsGeneratedFromTheFormAndShown(t *testing.T) {
 	send(m, toKey...)
 	contains(t, m, "No deploy key yet")
 	send(m, "e", "right", "esc", "y")
-	if m.set.form != nil || len(b.actions()) != 0 {
+	if m.set.form == nil || m.set.form.form.Changed() || len(b.actions()) != 0 {
 		t.Fatalf("a discarded form acted: %v", b.actions())
 	}
-	send(m, "e", "right", "f2")
+	send(m, "e", "right", "f2", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + stackDir}) {
 		t.Fatalf("calls = %v", got)
 	}
