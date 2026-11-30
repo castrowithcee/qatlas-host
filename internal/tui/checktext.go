@@ -23,6 +23,11 @@ const (
 	textFieldCheckCompare    kittui.TextID = "field.checkcompare"
 	textHintCheckCompare     kittui.TextID = "hint.checkcompare"
 	textHintCheckTimeout     kittui.TextID = "hint.checktimeout"
+	textFieldCheckContains   kittui.TextID = "field.checkcontains"
+	textHintCheckContains    kittui.TextID = "hint.checkcontains"
+	textFieldCheckExcludes   kittui.TextID = "field.checkexcludes"
+	textHintCheckExcludes    kittui.TextID = "hint.checkexcludes"
+	textProblemCheckText     kittui.TextID = "problem.checktext"
 	textProblemCheckURLEmpty kittui.TextID = "problem.checkurlempty"
 	textProblemCheckURL      kittui.TextID = "problem.checkurl"
 	textProblemCheckStatus   kittui.TextID = "problem.checkstatus"
@@ -58,6 +63,11 @@ func checkEnglish() map[kittui.TextID]string {
 		textHintCheckStatus:      "The HTTP status the address must answer, 100 to 599; 200 by default.",
 		textFieldCheckTimeout:    "Timeout",
 		textHintCheckTimeout:     "How long to wait for the answer, from 1s to 10m, for example 10s.",
+		textFieldCheckContains:   "Answer must contain",
+		textHintCheckContains:    "Optional. A fixed text that must appear in the first 64 KiB of the answer; case matters. Empty: not checked.",
+		textFieldCheckExcludes:   "Answer must not contain",
+		textHintCheckExcludes:    "Optional. A fixed text that must not appear in the first 64 KiB of the answer; case matters. Empty: not checked.",
+		textProblemCheckText:     "The text is at most %d bytes long.",
 		textFieldCheckCompare:    "Compare images on promotion",
 		textHintCheckCompare:     "On: a promotion into this stack refuses unless its images are the ones the source runs, by fingerprint. Off by default.",
 		textProblemCheckURLEmpty: "The HTTP check is on, so it needs an address.",
@@ -96,6 +106,11 @@ func checkGerman() map[kittui.TextID]string {
 		textHintCheckStatus:      "Der HTTP-Status, mit dem die Adresse antworten muss, 100 bis 599; Standard 200.",
 		textFieldCheckTimeout:    "Zeitlimit",
 		textHintCheckTimeout:     "Wie lange auf die Antwort gewartet wird, von 1s bis 10m, zum Beispiel 10s.",
+		textFieldCheckContains:   "Antwort muss enthalten",
+		textHintCheckContains:    "Optional. Ein fester Text, der in den ersten 64 KiB der Antwort stehen muss; Groß- und Kleinschreibung zählt. Leer: nicht geprüft.",
+		textFieldCheckExcludes:   "Antwort darf nicht enthalten",
+		textHintCheckExcludes:    "Optional. Ein fester Text, der in den ersten 64 KiB der Antwort nicht stehen darf; Groß- und Kleinschreibung zählt. Leer: nicht geprüft.",
+		textProblemCheckText:     "Der Text ist höchstens %d Byte lang.",
 		textFieldCheckCompare:    "Images bei Übernahme vergleichen",
 		textHintCheckCompare:     "An: eine Übernahme in diesen Stack verweigert, wenn seine Images nicht die der Quelle sind (nach Fingerabdruck). Standard aus.",
 		textProblemCheckURLEmpty: "Die HTTP-Prüfung ist an und braucht deshalb eine Adresse.",

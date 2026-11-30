@@ -21,3 +21,7 @@ This form sets how the stack is updated. Saving changes only the update rules an
 - {back} discards the form and asks first when something changed.
 
 In the editor, {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor and writes the entries to the field. An entry names a variable of the stack and a regular expression, or a GitHub repository as owner/name. {save} applies the entry and {back} discards it. Nothing is stored before the form itself is saved.
+
+For a variable without an entry, the editor lists a suggestion, marked as such. For a tag filter it shows what the filter lets through, for a changelog repository the repository named by the image label of the running version. {edit} on a suggestion opens it as a new entry. A suggestion is no setting: without applying it and saving the form, the variable has no filter or repository, as before.
+
+While a tag filter is edited, a preview shows the matching tags, newest first, and the version qhost would choose. It asks the registry after a short pause in the typing, not per key. If the service cannot answer, the preview says so and the form stays usable. The Template choice fills the pattern with SemVer, CalVer, a prefix or an ending. Edit the pattern freely afterwards.

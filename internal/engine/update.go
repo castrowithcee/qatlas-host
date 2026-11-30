@@ -69,11 +69,11 @@ func (e *Engine) CheckUpdate(ctx context.Context, name string) (stacks.Stack, er
 	return st, nil
 }
 
-// Update runs the steps one after another on the stack, each as a run of its own with trigger update: stop,
-// backup, a commit that sets the variable in the stack's .env pushed to the branch, the working copy moved to
-// it, pull, up and check. A step that fails is rolled back like any run, and the later steps are not
-// attempted; the steps before it stay deployed. The stack's slot is held from the first step to the last, so
-// no other run of it starts in between.
+// Update runs the steps one after another on the stack, each as a run of its own with trigger update: pull of
+// the new version, stop, backup, a commit that sets the variable in the stack's .env pushed to the branch, the
+// working copy moved to it, up and check. A step that fails is rolled back like any run, and the later steps
+// are not attempted; the steps before it stay deployed. The stack's slot is held from the first step to the
+// last, so no other run of it starts in between.
 //
 // Each step's From must be the variable's value in the stack's .env, or the To of the step before it, else
 // ErrStalePlan. The stack is refused as Trigger refuses it, and also when it is pinned (ErrPinned), when it

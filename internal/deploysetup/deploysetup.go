@@ -30,6 +30,8 @@ const (
 	Service = "qhost-deploy"
 	// dockerGroup is the group of the container engine; its existence shows that the engine is installed.
 	dockerGroup = "docker"
+	// DockerGroup is dockerGroup for the checks of the doctor.
+	DockerGroup = dockerGroup
 	// noLogin is the shell of the receiver's user.
 	noLogin = "/usr/sbin/nologin"
 	// tmpfilesConf holds the rule that creates the channel directory at every boot.

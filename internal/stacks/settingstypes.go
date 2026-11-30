@@ -17,6 +17,9 @@ type HTTPSettings struct {
 	URL     string  `yaml:"url" json:"url"`
 	Status  *int    `yaml:"status,omitempty" json:"status,omitempty"`
 	Timeout *string `yaml:"timeout,omitempty" json:"timeout,omitempty"`
+	// Contains and Excludes are fixed texts the start of the response must (not) contain; nil is unset.
+	Contains *string `yaml:"contains,omitempty" json:"contains,omitempty"`
+	Excludes *string `yaml:"excludes,omitempty" json:"excludes,omitempty"`
 }
 
 // PromoteSettings is the promote section of Settings.

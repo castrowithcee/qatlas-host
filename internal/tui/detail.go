@@ -41,6 +41,7 @@ type detailState struct {
 	backups   control.BackupListResult
 	secrets   control.SecretListResult
 	cl, bk    part
+	origin    originState
 	sec       part
 	sizes     sizeState
 	hooks     HookListResult
@@ -55,13 +56,6 @@ type changelogMsg struct {
 	stack string
 	gen   int
 	res   control.ChangelogResult
-	err   error
-}
-
-type backupsMsg struct {
-	stack string
-	gen   int
-	res   control.BackupListResult
 	err   error
 }
 
@@ -87,21 +81,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readBackups(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
-}
-
-// readBackups reads the backups of the stack shown; a read under way is not asked twice.
-func (m *Model) readBackups() tea.Cmd {
-	d := &m.detail
-	if d.stack == "" || d.bk.loading {
-		return nil
-	}
-	d.bk.loading = true
-	ctx, b, stack, gen := m.engineCtx(d.engine), m.backend, d.stack, d.gen
-	return func() tea.Msg {
-		res, err := b.Backups(ctx, stack)
-		return backupsMsg{stack: stack, gen: gen, res: res, err: err}
-	}
+	return tea.Batch(append(cmds, m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -115,19 +95,6 @@ func (m *Model) applyChangelog(msg changelogMsg) {
 		return
 	}
 	d.cl.loaded, d.changelog = true, msg.res
-}
-
-func (m *Model) applyBackups(msg backupsMsg) {
-	d := &m.detail
-	if msg.gen != d.gen || msg.stack != d.stack {
-		return
-	}
-	d.bk.loading = false
-	if d.bk.err = msg.err; msg.err != nil {
-		d.bk.loaded, d.backups = false, control.BackupListResult{}
-		return
-	}
-	d.bk.loaded, d.backups = true, msg.res
 }
 
 // scrollDetail moves the first shown line of the detail and keeps it inside the text.
@@ -551,30 +518,6 @@ func (m *Model) secretLines(width int) []string {
 	out := make([]string, len(d.secrets.Keys))
 	for i, k := range d.secrets.Keys {
 		out[i] = m.line(detailIndent, kittui.StyleText, k, width)
-	}
-	return out
-}
-
-func (m *Model) backupLines(width int) []string {
-	t, d := m.text, &m.detail
-	if note, ready := m.partNote(d.bk, width); !ready {
-		return note
-	}
-	if len(d.backups.Backups) == 0 {
-		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textBackupsNone), width)}
-	}
-	var out []string
-	for _, b := range d.backups.Backups {
-		out = append(out, m.line(detailIndent, kittui.StyleText, b.ID, width))
-		var facts []string
-		if !b.Created.IsZero() {
-			facts = append(facts, b.Created.In(m.loc).Format(lastRunLayout))
-		}
-		facts = append(facts, humanSize(b.Size))
-		out = append(out, m.line(detailIndent+2, kittui.StyleHint, strings.Join(facts, "  "), width))
-		if b.Incomplete {
-			out[len(out)-1] += "  " + m.styles.Render(kittui.StyleWarn, kittui.Escape(t.Lookup(textBackupIncomplete)))
-		}
 	}
 	return out
 }

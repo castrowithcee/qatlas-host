@@ -51,21 +51,21 @@ func registerDeployService(reg *kit.Registry, env Env) error {
 	remains := area("deploy-remains", "user and group of earlier setups")
 	remains.Run = env.checkRemains
 	return register(reg,
-		syscheck.NewUnit(area("deploy-unit", "unit of the deploy service"), syscheck.UnitSpec{
+		env.deployPlan(syscheck.NewUnit(area("deploy-unit", "unit of the deploy service"), syscheck.UnitSpec{
 			Service: deploysetup.Service, Path: deploysetup.UnitPath(), Want: packaging.DeployUnit, Root: env.Root,
-			Validate: deploysetup.ValidateDeployUnit,
-		}),
-		syscheck.NewState(area("deploy-active", "state of the deploy service in systemd"), syscheck.StateSpec{
-			Service: deploysetup.Service, Query: env.Query,
-		}),
-		rule, channel,
-		syscheck.NewPaths(area("deploy-config-dir", "settings directory of the deploy services"), env.paths(syscheck.PathSpec{
-			ID: "dir", Path: DeployConfigDir, Dir: true, Owner: "root", Group: "root", Mode: fs.ModeDir | 0o755,
+			Validate: deploysetup.ValidateDeployUnit, Runner: env.Run,
 		})),
+		env.deployPlan(syscheck.NewState(area("deploy-active", "state of the deploy service in systemd"), syscheck.StateSpec{
+			Service: deploysetup.Service, Query: env.Query, Runner: env.Run,
+		})),
+		env.deployPlan(rule), env.deployPlan(channel),
+		env.deployPlan(syscheck.NewPaths(area("deploy-config-dir", "settings directory of the deploy services"), env.paths(syscheck.PathSpec{
+			ID: "dir", Path: DeployConfigDir, Dir: true, Owner: "root", Group: "root", Mode: fs.ModeDir | 0o755,
+		}))),
 		syscheck.NewPaths(area("deploy-state-dir", "state directory of the deploy service"), env.paths(syscheck.PathSpec{
 			ID: "dir", Path: DeployStateDir, Dir: true, Owner: "root", Mode: fs.ModeDir | 0o700,
 		})),
-		remains,
+		env.deployPlan(remains),
 	)
 }
 

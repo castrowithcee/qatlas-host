@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+  1 [2 Stack-Details] 3 4 5 6 7                                                 
+────────────────────────────────────────────────────────────────────────────────
+  Changelog-Repositories                                                        
+  Die Releases dieses Repositorys werden als Changelog der Variable gezeigt.    
+                                                                                
+  VARIABLE     REPOSITORY                                                       
+  ─────────────────────────────────────                                         
+> APP_VERSION  example/app  (Vorschlag)                                         
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  Das Repository nennt das Image-Label der laufenden Version. e übernimmt ihn   
+  als Eintrag. Er gilt erst, wenn das Formular gespeichert ist.                 
+n hinzufügen  e ändern  d entfernen  esc fertig                                 

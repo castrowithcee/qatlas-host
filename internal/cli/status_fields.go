@@ -100,6 +100,14 @@ func updateFields(p string, s control.StackStatus) []output.Field {
 	var out []output.Field
 	if o := s.Observe; o != nil {
 		out = append(out, output.Field{Name: p + "observe", Value: "until " + o.Until.UTC().Format(time.RFC3339) + ", update " + o.Commit})
+		if !o.Since.IsZero() {
+			out = append(out, output.Field{Name: p + "observe_since", Value: o.Since.UTC().Format(time.RFC3339)})
+		}
+		for _, f := range [][2]string{{"run", o.Run}, {"variable", o.Variable}, {"from_version", o.FromVersion}, {"to_version", o.ToVersion}} {
+			if f[1] != "" {
+				out = append(out, output.Field{Name: p + "observe_" + f[0], Value: f[1]})
+			}
+		}
 	}
 	if len(s.FailedVersions) > 0 {
 		out = append(out, output.Field{Name: p + "failed_versions", Value: control.FailedVersionsText(s.FailedVersions)})

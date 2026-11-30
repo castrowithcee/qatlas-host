@@ -41,7 +41,8 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  backup.paths, backup.volumes, backup.command: data directories below the stack folder, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
 	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
-	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s)\n" +
+	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s),\n" +
+	"  check.http.contains and check.http.excludes: a text the first 64 KiB of the response must or must not contain\n" +
 	"  promote.compare_images: true or false (false), a promotion refuses unless the images are those the source runs\n\n" +
 	"A stack without settings is deployed but never updated."
 
@@ -224,16 +225,27 @@ func settingsOutput(format output.Format, s control.StackSettings) []output.Fiel
 		backupOutput(b, add, list)
 	}
 	if ch := s.Check; ch != nil {
-		if ch.Containers != nil {
-			add("check.containers", *ch.Containers)
-		}
-		if h := ch.HTTP; h != nil {
-			add("check.http.url", h.URL)
-			add("check.http.status", h.Status)
-			add("check.http.timeout", h.Timeout)
-		}
+		checkOutput(ch, add)
 	}
 	return fields
+}
+
+// checkOutput adds the check settings to the text form of the settings.
+func checkOutput(ch *control.StackCheckSettings, add func(string, any)) {
+	if ch.Containers != nil {
+		add("check.containers", *ch.Containers)
+	}
+	if h := ch.HTTP; h != nil {
+		add("check.http.url", h.URL)
+		add("check.http.status", h.Status)
+		add("check.http.timeout", h.Timeout)
+		if h.Contains != "" {
+			add("check.http.contains", h.Contains)
+		}
+		if h.Excludes != "" {
+			add("check.http.excludes", h.Excludes)
+		}
+	}
 }
 
 // backupOutput adds the backup settings to the text form of the settings.

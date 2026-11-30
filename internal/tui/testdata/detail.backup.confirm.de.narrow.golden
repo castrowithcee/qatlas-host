@@ -13,11 +13,11 @@
         ║ beim nächsten Update.                                        ║═══════╗
 > Aufbew║ backup.retention.keep: 3 -> 4                                ║       ║
         ║                                                              ║═══════╝
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║eer     
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║1; leer 
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
         ╚══════════════════════════════════════════════════════════════╝───────╮
-  Höchstalter (Tage)   │ 30                                                    │
-                       ╰───────────────────────────────────────────────────────╯
+  Höchstalter (Tage)       │ 30                                                │
+                           ╰───────────────────────────────────────────────────╯
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

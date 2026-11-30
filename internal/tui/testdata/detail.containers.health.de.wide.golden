@@ -1,0 +1,40 @@
+◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+   1 ▤ Stacks  [2 ▣ Stack-Details]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  demo-stack                                                                                                            
+                                                                                                                        
+  Modus    automatisch                                                                                                  
+  Zustand  deployt                                                                                                      
+  Befunde  1 Warnung                                                                                                    
+                                                                                                                        
+╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                                                             │
+│   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ demo-stack-app-1  ok                                                                                                 │
+│   example.invalid/app:1.4.2  3h2m                                                                                    │
+│   Shell-Kommando: curl --fail --silent --show-error http://localhost:8080/ready --max-time 4 || exit 1               │
+│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: line 1                                                          │
+│ demo-stack-db-1  ungesund                                                                                            │
+│   example.invalid/db:16  1m                                                                                          │
+│   Kommando: pg_isready -h localhost                                                                                  │
+│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no response                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
+│   Quelle example/app                                                                                                 │
+│   1.5.0  Spring release  2026-10-29                                                                                  │
+│     Adds a dark theme.                                                                                               │
+│                                                                                                                      │
+│     - faster start                                                                                                   │
+│     - fixes the upload limit                                                                                         │
+│   1.4.3  2026-10-20                                                                                                  │
+│     Fixes a crash on empty input.                                                                                    │
+│   mehr unter https://example.invalid/app/releases                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ API_SIGNING_KEY                                                                                                      │
+│ DB_PASSWORD                                                                                                          │
+B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  k Prüfung  E Einstellungen entfernen  o Log  Q Dateien  
+n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  z freigeben  m Menü  R Neu laden  1-7 Bereich  q Beenden  

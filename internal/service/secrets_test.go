@@ -119,7 +119,7 @@ func TestSecretValueNeverReachesTheServiceLog(t *testing.T) {
 // printingDeployer prints the secrets of the stack in a step, as Compose output could.
 type printingDeployer struct{ fakeDeployer }
 
-func (d *printingDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d *printingDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
 	values, err := stacks.SecretValues(st.Dir)
 	if err != nil {
 		return err
@@ -127,7 +127,7 @@ func (d *printingDeployer) Pull(ctx context.Context, st stacks.Stack, log *engin
 	for k, v := range values {
 		log.Printf("compose printed %s=%s", k, v)
 	}
-	return d.fakeDeployer.Pull(ctx, st, log)
+	return d.fakeDeployer.Pull(ctx, st, set, log)
 }
 
 func TestRunLogRedactsTheSecretsOfTheStack(t *testing.T) {

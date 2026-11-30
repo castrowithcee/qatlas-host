@@ -77,7 +77,7 @@ func TestGoldenStacksKeyNone(t *testing.T) {
 }
 
 func TestGoldenStacksKeyShown(t *testing.T) {
-	goldenScreens(t, "stacks.key.shown", settingsRows, oneFolderBackend, seq(toKey, keys("e", "right", "f2", "enter"))...)
+	goldenScreens(t, "stacks.key.shown", settingsRows, oneFolderBackend, seq(toKey, keys("e", "right", "f2", "y", "enter"))...)
 }
 
 func TestGoldenStacksKeyForm(t *testing.T) {
@@ -85,11 +85,11 @@ func TestGoldenStacksKeyForm(t *testing.T) {
 }
 
 func TestGoldenStacksKeyStoreForm(t *testing.T) {
-	goldenScreens(t, "stacks.key.store", settingsRows, oneFolderBackend, seq(toKey, keys("e", "f2"), typed(hiddenA))...)
+	goldenScreens(t, "stacks.key.store", settingsRows, oneFolderBackend, seq(toKey, keys("e", "down"), typed(hiddenA))...)
 }
 
 func TestGoldenStacksKeyStoreProblem(t *testing.T) {
-	goldenScreens(t, "stacks.key.problem", settingsRows, oneFolderBackend, seq(toKey, keys("e", "f2", "f2"))...)
+	goldenScreens(t, "stacks.key.problem", settingsRows, oneFolderBackend, seq(toKey, keys("e", "f2"))...)
 }
 
 func TestGoldenStacksKeyReplaceQuestion(t *testing.T) {
@@ -97,7 +97,7 @@ func TestGoldenStacksKeyReplaceQuestion(t *testing.T) {
 		b := oneFolderBackend()
 		b.key = &control.KeyResult{PublicKey: "ssh-ed25519 AAAAexamplekey qhost", Fingerprint: fingerprint}
 		return b
-	}, seq(toKey, keys("e", "f2"), typed(hiddenA), keys("f2"))...)
+	}, seq(toKey, keys("e", "down"), typed(hiddenA), keys("f2"))...)
 }
 
 func unclearBackend() *fakeBackend { return withUnclear(foldersBackend()) }
