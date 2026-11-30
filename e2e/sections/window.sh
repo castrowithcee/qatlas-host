@@ -374,7 +374,10 @@ scenario_tui() {
 
 	step 'two ticked stacks are updated with one question, one after another, and the open progress view shows the result'
 	head_before=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
+	# The progress view of the update of demo-cache stays open in Stacks until esc closes it.
 	tui_send 1
+	tui_wait 'Update of demo-cache' 10
+	tui_send Escape
 	tui_wait '[ ] demo-paused' 10
 	tui_cursor_to demo-paused
 	tui_send Space
