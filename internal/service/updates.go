@@ -60,7 +60,7 @@ func registerUpdateCommands(r *control.Registry, repo *repoService, eng *sourceS
 		control.ChangelogShowCommand:  inStack(changing(s.handleChangelog), stackField),
 		control.UpdatesSuggestCommand: inStack(reading(s.handleSuggest), stackField),
 		control.ReturnCheckCommand:    inStack(reading(s.handleReturnCheck), stackField),
-		control.ReturnRunCommand:      inStack(changing(s.handleReturn), stackField),
+		control.ReturnRunCommand:      inStack(changing(noticed(s.eng, control.ObserveActionRollback, s.handleReturn)), stackField),
 	} {
 		if err := r.Register(name, h); err != nil {
 			return nil, err

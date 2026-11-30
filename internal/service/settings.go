@@ -13,7 +13,7 @@ import (
 )
 
 // registerSettingsCommands registers stack.settings.get, stack.settings.set and stack.settings.remove.
-func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(string) string, log *slog.Logger) error {
+func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff func() bool, redact func(string) string, log *slog.Logger) error {
 	commands := map[string]control.Command{
 		control.StackSettingsGetCommand: inStack(reading(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsArgs
@@ -23,13 +23,13 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 			if !backup.ValidStack(a.Stack) {
 				return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
 			}
-			rules, err := eng.StackSettings(ctx, a.Stack)
+			st, err := eng.LoadStack(ctx, a.Stack)
 			if err != nil {
 				return nil, settingsAnswer(err, redact)
 			}
-			res := control.StackSettingsResult{Stack: a.Stack}
-			if rules != nil {
-				s, err := settingsOf(rules)
+			res := control.StackSettingsResult{Stack: a.Stack, Backup: backupOrigin(stacks.EffectiveBackup(st, hostIsOff(hostBackupOff)))}
+			if st.Rules != nil {
+				s, err := settingsOf(st.Rules)
 				if err != nil {
 					return nil, err
 				}
@@ -37,7 +37,7 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 			}
 			return res, nil
 		}), stackField),
-		control.StackSettingsSetCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.StackSettingsSetCommand: inStack(changing(noticed(eng, control.ObserveActionSettingsSet, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsSetArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -67,7 +67,7 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 				return nil, err
 			}
 			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit}, nil
-		}), stackField),
+		})), stackField),
 		control.StackSettingsRemoveCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsArgs
 			if err := decodeArgs(raw, &a); err != nil {

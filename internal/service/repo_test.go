@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/hostkey/hostkeytest"
+	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
 )
@@ -73,6 +74,8 @@ func (h *harness) run(dep engine.Deployer, opts ...func(*service.Config)) {
 		cfg := service.Config{
 			Endpoint: ep, StateDir: h.state, PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }, Git: h.git, Deployer: dep,
 			WindowHostFile: h.hostWindow, WindowHostPoll: 20 * time.Millisecond,
+			// the check after a first run must not reach the network; tests that want answers set their own
+			Registry: registry.Options{BaseURL: func(string) string { return "http://127.0.0.1:1" }, MinInterval: -1},
 		}
 		for _, o := range opts {
 			o(&cfg)
