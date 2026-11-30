@@ -194,7 +194,7 @@ func (m *Model) grantFormFor(res control.StackSettingsResult) tea.Cmd {
 		return nil
 	}
 	f.stack = stack
-	f.setup = &grantSetup{backup: res.Settings != nil && res.Settings.Backup != nil, check: res.Settings != nil && res.Settings.Check != nil}
+	f.setup = &grantSetup{backup: backupSetUp(res), check: res.Settings != nil && res.Settings.Check != nil}
 	return m.openForm(f)
 }
 

@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                          [esc] back  [?] help
+  1 Stacks 2 Stack detail 3 Runs 4 Settings [5 Containers] 6 Proposals 7 System 
+────────────────────────────────────────────────────────────────────────────────
+  demo-stack-app-1                                                              
+                                                                                
+  group     own stack demo-stack                                                
+  state     ok (running)                                                        
+  image     example.invalid/app:1.4.2                                           
+  uptime    3h2m                                                                
+  restarts  0                                                                   
+                                                                                
+╭─ Health check ───────────────────────────────────────────────────────────────╮
+│ shell command: curl --fail --silent --show-error http://localhost:8080/ready │
+│ --max-time 4 || exit 1                                                       │
+│ every 30s, timeout 5s, retries 3                                             │
+│ last result 2030-01-02 03:04:06, exit code 1                                 │
+│   line 1                                                                     │
+│   line 2                                                                     │
+│   line 3                                                                     │
+│   line 4                                                                     │
+│   line 5                                                                     │
+│   [output shortened]                                                         │
+esc back  o log  S start  X stop  Z restart  m menu  R reload  1-7 area  q quit 
+                                                               ↑/↓ scroll  19/39

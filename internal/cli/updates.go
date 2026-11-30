@@ -20,32 +20,45 @@ const (
 	statusUnreadable   = "unreadable"
 )
 
+const updatesLong = "updates lists, per stack and image version variable, the current version, the version the stack settings\n" +
+	"allow it to move to (available) and, if a newer major version exists, major_available, which is never\n" +
+	"taken automatically. The settings that count are update.ceiling and update.tags; a stack without settings\n" +
+	"is listed too. update.tags is optional: without a filter only complete MAJOR.MINOR.PATCH tags with the\n" +
+	"prefix, variant and build marker of the current tag are candidates, never a pre-release or a moving tag\n" +
+	"such as 'latest' or '2'; a filter narrows that further and is not anchored, so write ^ and $ yourself (see\n" +
+	"qhost help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
+	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n\n" +
+	"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
+	"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +
+	"own; that check only stores the result, updates nothing and sends no notice.\n" +
+	"With --refresh the service asks the registries now and stores the result. Nothing in any stack, in the\n" +
+	"repository or in a deployment is changed. A private registry needs a stored login (see qhost help\n" +
+	"credentials); without one it is asked anonymously. Without --refresh it runs without sudo for an\n" +
+	"administrator in the group qhost; --refresh needs sudo. --refresh for one stack, without --changelog, also runs\n" +
+	"without sudo when a grant for update.check covers the stack (see qhost help grants).\n\n" +
+	"With --changelog the release notes between the current and the available version are shown instead of\n" +
+	"the version table (see qhost stack changelog).\n\n" +
+	"With --suggest and one stack the command shows, per image version variable, the tag filter derived from the\n" +
+	"running version (prefix and ending fixed, the version as MAJOR.MINOR.PATCH) with a sentence on what it\n" +
+	"allows, the registry tags that pass it (newest first, at most 20), the version qhost would choose with it\n" +
+	"and the GitHub repository the image label org.opencontainers.image.source names, which can be set as\n" +
+	"update.changelog. --var limits it to one variable; --filter previews a regular expression of your own,\n" +
+	"at most 512 bytes, instead; it is applied to every variable shown. The registry is asked now, with the\n" +
+	"login and limits of --refresh, but nothing is stored or changed, so it runs without sudo like the listing."
+
 func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var refresh, withChangelog bool
 	var engine string
+	var sg suggestFlags
 	cmd := &cobra.Command{
-		Use:   "updates [stack] [--refresh] [--changelog]",
+		Use:   "updates [stack] [--refresh] [--changelog] | --suggest <stack> [--var <VAR>] [--filter <regex>]",
 		Short: "Show the current and the available image versions of the stacks",
-		Long: "updates lists, per stack and image version variable, the current version, the version the stack settings\n" +
-			"allow it to move to (available) and, if a newer major version exists, major_available, which is never\n" +
-			"taken automatically. The settings that count are update.ceiling and update.tags; a stack without settings\n" +
-			"is listed too. update.tags is optional: without a filter only complete MAJOR.MINOR.PATCH tags with the\n" +
-			"prefix, variant and build marker of the current tag are candidates, never a pre-release or a moving tag\n" +
-			"such as 'latest' or '2'; a filter narrows that further and is not anchored, so write ^ and $ yourself (see\n" +
-			"qhost help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
-			"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n\n" +
-			"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
-			"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +
-			"own; that check only stores the result, updates nothing and sends no notice.\n" +
-			"With --refresh the service asks the registries now and stores the result. Nothing in any stack, in the\n" +
-			"repository or in a deployment is changed. A private registry needs a stored login (see qhost help\n" +
-			"credentials); without one it is asked anonymously. Without --refresh it runs without sudo for an\n" +
-			"administrator in the group qhost; --refresh needs sudo. --refresh for one stack, without --changelog, also runs\n" +
-			"without sudo when a grant for update.check covers the stack (see qhost help grants).\n\n" +
-			"With --changelog the release notes between the current and the available version are shown instead of\n" +
-			"the version table (see qhost stack changelog).",
-		Args: cobra.MaximumNArgs(1),
+		Long:  updatesLong,
+		Args:  cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
+			if err := checkSuggestUsage(sg, refresh, withChangelog, args); err != nil {
+				return err
+			}
 			a := control.UpdatesArgs{Refresh: refresh, Changelog: withChangelog}
 			if len(args) == 1 {
 				a.Stack = args[0]
@@ -62,6 +75,9 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			if withChangelog {
 				limit += control.ChangelogTimeout
 			}
+			if sg.suggest {
+				return runSuggest(c, program, state, a.Stack, sg)
+			}
 			var res control.UpdatesResult
 			if err := callFor(c.Context(), limit, targetOf(c.Context()).endpoint(), control.UpdatesListCommand, a, &res); err != nil {
 				if errors.Is(err, client.ErrNotRunning) {
@@ -77,6 +93,7 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 	}
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "ask the registries now and store the result")
 	cmd.Flags().BoolVar(&withChangelog, "changelog", false, "show the release notes of the available updates instead of the version table")
+	addSuggestFlags(cmd, &sg)
 	addEngineFlag(cmd, &engine, optionalStackEngineUsage, stackEngineNote+" "+wholeEngineNote)
 	return cmd
 }
