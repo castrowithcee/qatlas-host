@@ -3,13 +3,19 @@ package control
 import "time"
 
 // ChangelogShowCommand shows the release notes between the current and the available version of every
-// variable of one stack that has an update. It only reads the stored detection and asks GitHub; it never asks
-// a registry for tags and changes nothing.
+// variable of one stack that has an update. With a version it shows them instead between the current version
+// of one variable in the working copy and that version, also above the ceiling. It only reads the stored
+// detection or the working copy and asks GitHub; it never asks a registry for tags and changes nothing.
 const ChangelogShowCommand = "changelog.show"
 
 // ChangelogArgs are the arguments of ChangelogShowCommand.
 type ChangelogArgs struct {
 	Stack string `json:"stack"`
+	// Version is the target of the release notes instead of the available version; the answer then has exactly
+	// one item, for Variable or for the stack's only image version variable.
+	Version string `json:"version,omitempty"`
+	// Variable names the image version variable Version applies to; it needs Version.
+	Variable string `json:"variable,omitempty"`
 }
 
 // ChangelogResult answers ChangelogShowCommand. Checked is zero for a stack never checked.
