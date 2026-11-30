@@ -10,7 +10,7 @@ Dieses Formular legt fest, wie der Stack aktualisiert wird. Das Speichern änder
 - Modus: automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung.
 - Obergrenze: der größte Versionssprung, der von selbst erfolgt, patch, minor oder major.
 - Major-Sprung: stepwise geht eine Major-Version nach der anderen, direct springt zur neuesten.
-- Beobachtung (Minuten): Ein Ausfall nach einem Update setzt es zurück. 0 ist aus, höchstens 1440.
+- Beobachtung (Minuten): Ein Ausfall in dieser Zeit nach einem Update bekommt zuerst einen Neustart und setzt das Update dann mit seinem Backup zurück, Daten seit dem Update gehen dabei verloren. Wähle sie so, dass sie die Migration nach einem Major-Update abdeckt. Ein Healthcheck, der schon während der Migration grün ist, erkennt deren Fehler nicht, setze daher auch die HTTP-Prüfung im Formular Prüfung. 0 ist aus, höchstens 1440.
 - Auslöser: Wartungsfenster, Abfrage oder Nur Webhook. Der Abstand von 30 bis 86400 Sekunden gilt nur bei Abfrage.
 - Übernahme-Quelle: der Stack, dessen Versionen standardmäßig übernommen werden. Leer für keine.
 - Tag-Filter und Changelog-Repositories sind Listen. {enter} oder ein Klick im Feld öffnet ihren Editor.

@@ -83,6 +83,7 @@ type stackState int
 const (
 	stateNotDeployed stackState = iota
 	stateDeployed
+	stateObserving
 	statePending
 	stateFailed
 	stateNeedsDirs
@@ -127,6 +128,8 @@ type stackRow struct {
 	promoteSource string
 	promote       promoteView // what the row shows of the promote source
 	state         stackState
+	// observeUntil is the end of the running observation; set with stateObserving only.
+	observeUntil time.Time
 	// lastResult is the result of the last finished run, lastAt its start; zero when only the status knew it.
 	lastResult string
 	lastAt     time.Time
@@ -172,7 +175,7 @@ func buildRows(s snapshot) []stackRow {
 		// Another source's entry of the name, such as one blocked by name-collision, adds only its findings.
 		if primary(s.status.Engine.Stacks, i) {
 			source[k] = st.Source
-			r.state = stateOf(st)
+			r.setState(st)
 			r.lastResult = st.LastRun
 		}
 		for _, f := range st.Findings {
@@ -272,6 +275,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateNeedsDirs
 	case slices.Contains(failedResults, st.LastRun):
 		return stateFailed
+	case st.Observe != nil:
+		return stateObserving
 	case st.Pending != "":
 		return statePending
 	case st.Deployed != "":
@@ -322,39 +327,6 @@ func applyUpdates(r *stackRow, su control.StackUpdates) {
 	}
 }
 
-var stateTexts = map[stackState]kittui.TextID{
-	stateRunning: textStateRunning, stateRollbackPause: textStateRollbackPause, stateUnreadable: textStateUnreadable,
-	stateRemoved: textStateRemoved, stateStopped: textStateStopped, statePaused: textStatePaused, statePinned: textStatePinned,
-	stateContainerFailed: textStateCtrFailed, stateRepairHalted: textStateRepairHalted,
-	stateFailed: textStateFailed, statePending: textStatePending, stateDeployed: textStateDeployed,
-	stateNotDeployed: textStateNotDeployed, stateNeedsDirs: textStateNeedsDirs,
-}
-
-var stateTones = map[stackState]kittui.TextStyle{
-	stateRunning: kittui.StyleActive, stateRollbackPause: kittui.StyleFail, stateUnreadable: kittui.StyleFail,
-	stateRemoved: kittui.StyleHint, stateStopped: kittui.StyleWarn, statePaused: kittui.StyleWarn, statePinned: kittui.StyleWarn,
-	stateContainerFailed: kittui.StyleFail, stateRepairHalted: kittui.StyleFail,
-	stateFailed: kittui.StyleFail, statePending: kittui.StyleWarn, stateDeployed: kittui.StyleOK,
-	stateNotDeployed: kittui.StyleHint, stateNeedsDirs: kittui.StyleWarn,
-}
-
-var failureKinds = map[string]kittui.TextID{
-	"exited": textFailureExited, "unhealthy": textFailureUnhealthy, "restart-loop": textFailureRestartLoop,
-	"missing": textFailureMissing,
-}
-
-// lastRunLayout is the time of the last run; the year is left out to keep the column narrow.
-const lastRunLayout = "01-02 15:04"
-
-var resultTexts = map[string]kittui.TextID{
-	"succeeded": textResultSucceeded, "failed": textResultFailed, "rolled-back": textResultRolledBack,
-	"rollback-failed": textResultRollbackFailed,
-}
-
-var modeTexts = map[string]kittui.TextID{
-	"automatic": textModeAutomatic, "manual": textModeManual, "none": textModeNone,
-}
-
 // cells translates a row into the cells of stackColumns and records the tone of the cells that carry one.
 func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string]kittui.TextStyle) []string {
 	none := t.Lookup(textNoValue)
@@ -388,7 +360,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 	case "webhook":
 		mode = t.Lookup(textCellWebhook, mode)
 	}
-	state := t.Lookup(stateTexts[r.state])
+	state := r.stateCell(t, loc)
 	tones[state] = stateTones[r.state]
 
 	last := none

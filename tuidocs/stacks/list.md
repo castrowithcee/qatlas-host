@@ -18,6 +18,8 @@ On a folder row:
 - {delete} releases the folder.
 - {files} opens the files of the folder. {changes} opens its changes, where it has any.
 
+The State column shows "observed until HH:MM" while an update is under observation, unless a run is active or a failure is shown. The detail of the stack explains the observation.
+
 On a stack row:
 
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
