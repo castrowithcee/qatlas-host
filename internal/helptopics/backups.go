@@ -6,7 +6,7 @@ func init() {
 	register(100, helptopics.Topic{Name: "backups", Short: "Backing up and restoring the data of a stack", Text: backupsTopic})
 }
 
-const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings). Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
+const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings); a stack without that section has the default backup, see Default below. Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
 
 Commands (list runs without sudo for an administrator in the group qhost, the rest needs sudo; the service must run):
 - qhost stack backup create <stack>: stop the stack if it runs, save every listed data directory and volume, run the backup command, start the stack again, then remove backups beyond the retention limits
@@ -22,7 +22,14 @@ How it works:
 - A backup belongs to the engine it was made in, because the owners in its archives are relative to the user namespace. A deploy service for a rootless engine keeps its own backups in its own state directory and pulls the helper image into its own engine on first use; set --backup-image for it in a drop-in if the image is not to come from the registry.
 - A failed backup is removed and a stack that ran is started again.
 - A backup and a deployment of the same stack never run at the same time.
-- Every deployment run of a stack whose settings have a backup section makes a backup after it stopped the stack; when the run is rolled back, that backup is restored. These backups count for retention like any other.
+- Every deployment run of a stack that has a backup (a backup section or the default) makes a backup after it stopped the stack; when the run is rolled back, that backup is restored, and without a backup the rollback sets back only the commit. These backups count for retention like any other.
+
+Default:
+- A stack without a backup section, also one without stack settings, saves data/ if it exists in the stack folder and every named volume of its compose files (the top-level volumes: without external), and keeps 3 backups. A stack with neither data/ nor a named volume has no backup.
+- backup.enabled: false in the stack settings switches the automatic backups of the stack off, also with a backup section; a section with only enabled is valid.
+- sudo qhost stack backup host off switches the automatic backups of all stacks of all deploy services of the host off, and sudo qhost stack backup host on switches them on again; qhost stack backup host show prints the state. The switch is the file /etc/qhost-deploy/backup.json, read afresh without a restart; a file that cannot be used leaves backups on.
+- qhost stack backup create and a restore run also while backups are off.
+- qhost stack check names the default with its parts or the switch that stopped the backup, qhost stack settings shows backup_source and backup_saves, and qhost status shows backups on or off.
 
 Sizes:
 - The service measures data/, each named volume and each image of a stack at its first deploy, before the backup of a run and every six hours, and keeps the last result. The measurement reads at most a limited time and number of entries and follows no link; a part cut short shows as 'at least'. Images share layers, so their sum counts shared layers once per image.

@@ -106,6 +106,17 @@ func (d redactingDeployer) BackupSpace(ctx context.Context, st stacks.Stack, bac
 	return c.BackupSpace(ctx, st, backup)
 }
 
+// BackupRules implements engine.BackupRuler; a deployer that cannot tell leaves the settings as written.
+func (d redactingDeployer) BackupRules(st stacks.Stack) *stacks.Backup {
+	if p, ok := d.next.(engine.BackupRuler); ok {
+		return p.BackupRules(st)
+	}
+	if st.Rules == nil {
+		return nil
+	}
+	return st.Rules.Backup
+}
+
 func (d redactingDeployer) Start(ctx context.Context, st stacks.Stack, log *engine.Log) error {
 	registerStackSecrets(d.r, st)
 	return d.next.Start(ctx, st, log)

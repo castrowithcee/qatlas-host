@@ -35,6 +35,8 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"qhost help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
 			"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n\n" +
 			"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
+			"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +
+			"own; that check only stores the result, updates nothing and sends no notice.\n" +
 			"With --refresh the service asks the registries now and stores the result. Nothing in any stack, in the\n" +
 			"repository or in a deployment is changed. A private registry needs a stored login (see qhost help\n" +
 			"credentials); without one it is asked anonymously. Without --refresh it runs without sudo for an\n" +
