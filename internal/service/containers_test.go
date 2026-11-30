@@ -205,7 +205,7 @@ func TestContainerListKindsAndStates(t *testing.T) {
 		t.Fatalf("foreign group = %+v", f)
 	}
 	s := groupByName(t, res, control.ContainerKindSingle, "lonely")
-	if s.State != control.ContainerOK || len(s.Containers) != 1 {
+	if s.State != control.ContainerRunning || len(s.Containers) != 1 {
 		t.Fatalf("single group = %+v", s)
 	}
 	if res.Groups[0].Kind != control.ContainerKindOwn || res.Groups[len(res.Groups)-1].Kind != control.ContainerKindSingle {
@@ -240,8 +240,9 @@ func TestContainerStateOrder(t *testing.T) {
 		cs   []docker.Container
 		want string
 	}{
-		{"ok", []docker.Container{mk("a", "running", "healthy")}, control.ContainerOK},
-		{"starting", []docker.Container{mk("a", "running", "starting"), mk("b", "running", "")}, control.ContainerStarting},
+		{"ok", []docker.Container{mk("a", "running", "healthy"), mk("b", "running", "healthy")}, control.ContainerOK},
+		{"running", []docker.Container{mk("a", "running", "healthy"), mk("b", "running", "")}, control.ContainerRunning},
+		{"starting", []docker.Container{mk("a", "running", "starting"), mk("b", "running", ""), mk("c", "running", "healthy")}, control.ContainerStarting},
 		{"stopped", []docker.Container{mk("a", "running", "starting"), mk("b", "exited", "")}, control.ContainerStopped},
 		{"restarting", []docker.Container{mk("a", "exited", ""), mk("b", "restarting", "")}, control.ContainerRestarting},
 		{"unhealthy", []docker.Container{mk("a", "restarting", ""), mk("b", "running", "unhealthy")}, control.ContainerUnhealthy},
@@ -499,7 +500,7 @@ func TestContainerActionsOnForeignAndSingle(t *testing.T) {
 	if err := h.call(control.ContainerStartCommand, control.ContainerActionArgs{Name: "lonely"}, &res); err != nil {
 		t.Fatal(err)
 	}
-	if res.Kind != control.ContainerKindSingle || res.State != control.ContainerOK || res.EngineState != "running" || res.NotReady != "" {
+	if res.Kind != control.ContainerKindSingle || res.State != control.ContainerRunning || res.EngineState != "running" || res.NotReady != "" {
 		t.Fatalf("start = %+v", res)
 	}
 	if err := h.call(control.ContainerStopCommand, control.ContainerActionArgs{Name: "lonely", GraceSeconds: 3}, &res); err != nil {
@@ -511,7 +512,7 @@ func TestContainerActionsOnForeignAndSingle(t *testing.T) {
 	if err := h.call(control.ContainerRestartCommand, control.ContainerActionArgs{Name: "lonely"}, &res); err != nil {
 		t.Fatal(err)
 	}
-	if res.State != control.ContainerOK {
+	if res.State != control.ContainerRunning {
 		t.Fatalf("restart = %+v", res)
 	}
 	want := "start c1,stop/3s c1,restart/10s c1"
@@ -660,7 +661,7 @@ func TestContainerTextRedactsStackSecrets(t *testing.T) {
 		t.Fatalf("a planted value left the service: %s", raw)
 	}
 	g := groupByName(t, list, control.ContainerKindOwn, "leak-stack")
-	if d.Kind != control.ContainerKindOwn || d.Project != "leak-stack" || len(g.Containers) != 1 || g.Containers[0].State != control.ContainerOK {
+	if d.Kind != control.ContainerKindOwn || d.Project != "leak-stack" || len(g.Containers) != 1 || g.Containers[0].State != control.ContainerRunning {
 		t.Fatalf("grouping changed: %+v %+v", g, d)
 	}
 	if !strings.HasPrefix(d.Labels["demo.tag"], "v-") || !strings.HasPrefix(g.Containers[0].Name, "leak-stack-") {

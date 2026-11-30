@@ -1,7 +1,7 @@
-// Package doctor holds the read-only checks of 'qhost doctor': the host service, the deploy service, the transitions of a
+// Package doctor holds the checks of 'qhost doctor': the host service, the deploy service, the transitions of a
 // release, the stored state and the installed program. It builds a registry for the doctor package of the kit; every check reads files and asks
-// systemd, changes nothing and works below a root directory, so tests run on a copy of the tree with a faked
-// systemd.
+// systemd and works below a root directory, so tests run on a copy of the tree with a faked systemd. Only the
+// checks listed in repairable offer a repair (repair.go); 'qhost doctor --fix' runs it after a confirmation.
 //
 // A further area adds its checks by writing one function beside the ones in New and calling it at its place in the
 // order. A check that needs root says so in its doctor.Check, and reads the root through Env, never through the
@@ -10,12 +10,14 @@ package doctor
 
 import (
 	"context"
+	"time"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/rootless"
 )
 
 // NoRootReason is the reason of every check that is unchecked for lack of root.
@@ -63,13 +65,31 @@ type Env struct {
 	InstalledVersion func(ctx context.Context) (string, error)
 	// Redactor masks the texts of the findings. Nil leaves them unchanged.
 	Redactor *redact.Redactor
+	// Run runs the commands of a repair without a shell. Nil runs the real ones.
+	Run syscheck.Runner
+	// ApplyTransition makes the transition of the register with this name, as the update does. Nil means the
+	// repair of transitions is not offered.
+	ApplyTransition func(ctx context.Context, name string) error
+	// SetAside renames the stored file src to dst, journaled so that it can be undone. Nil means a refused file has no
+	// repair.
+	SetAside func(ctx context.Context, src, dst string) error
+	// Dial connects to the unix socket at path and closes it again, to see that an engine answers. Nil connects
+	// for real.
+	Dial func(ctx context.Context, path string) error
+	// Folders is the code of the commands the checks of the stack folders use.
+	Folders Folders
+	// RootlessScan asks the rootless engines of the host's users. Nil leaves out the check of the engines
+	// that have no deploy instance.
+	RootlessScan func(ctx context.Context) rootless.Scan
+	// Now is the clock of the name of a file set aside. Nil means time.Now.
+	Now func() time.Time
 }
 
 // New returns the registry of all checks, in the order they run and are shown.
 func New(env Env) (*kit.Registry, error) {
 	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
 	for _, add := range []func(*kit.Registry, Env) error{
-		registerHostService, registerDeployService, registerOwners, registerTransitions, registerDeployState, registerBinary,
+		registerHostService, registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerTransitions, registerDeployState, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err
@@ -78,7 +98,7 @@ func New(env Env) (*kit.Registry, error) {
 	return reg, nil
 }
 
-// readOnly drops the repairs of a check: the doctor reports and changes nothing.
+// readOnly drops the repairs of a check that does not offer one.
 func readOnly(c kit.Check) kit.Check {
 	run := c.Run
 	c.Run = func(ctx context.Context) ([]kit.Finding, error) {
@@ -91,10 +111,13 @@ func readOnly(c kit.Check) kit.Check {
 	return c
 }
 
-// register adds the checks without repairs, in order.
+// register adds the checks in order; a check that is not repairable loses its repairs.
 func register(reg *kit.Registry, checks ...kit.Check) error {
 	for _, c := range checks {
-		if err := reg.Register(readOnly(c)); err != nil {
+		if !isRepairable(c.ID) {
+			c = readOnly(c)
+		}
+		if err := reg.Register(c); err != nil {
 			return err
 		}
 	}

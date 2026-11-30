@@ -445,7 +445,7 @@ func (d *fakeDeployer) Backup(ctx context.Context, st stacks.Stack, deployed str
 
 func (d *fakeDeployer) WillBackup(stacks.Stack) bool { return !d.noRules }
 
-func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, log *Log) error {
+func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *Log) error {
 	d.mu.Lock()
 	commit := ""
 	if d.head != nil {
@@ -467,7 +467,7 @@ func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, log *Log) erro
 			return ctx.Err()
 		}
 	}
-	return d.do(ctx, "pull", st)
+	return d.do(ctx, "pull", withVersions(st, set))
 }
 
 func (d *fakeDeployer) Up(ctx context.Context, st stacks.Stack, _ *Log) error {

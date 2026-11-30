@@ -29,17 +29,19 @@ type datadirAPI interface {
 
 var (
 	datadirEuid   = os.Geteuid
-	newDatadirAPI = func(c *cobra.Command, state *notRunning) datadirAPI { return serviceDatadir{c: c, state: state} }
+	newDatadirAPI = func(c *cobra.Command, state *notRunning) datadirAPI {
+		return serviceDatadir{call: func(command string, args, result any) error { return credentialCall(c, state, command, args, result) }}
+	}
 )
 
+// serviceDatadir asks the deploy service through call.
 type serviceDatadir struct {
-	c     *cobra.Command
-	state *notRunning
+	call func(command string, args, result any) error
 }
 
 func (s serviceDatadir) Missing(_ context.Context, stack string) ([]control.DirInfo, bool, error) {
 	var st control.StatusResult
-	if err := credentialCall(s.c, s.state, control.StatusCommand, nil, &st); err != nil {
+	if err := s.call(control.StatusCommand, nil, &st); err != nil {
 		return nil, false, err
 	}
 	for _, sk := range st.Engine.Stacks {
@@ -58,7 +60,7 @@ func (s serviceDatadir) Missing(_ context.Context, stack string) ([]control.DirI
 
 func (s serviceDatadir) StackDir(_ context.Context, stack string) (string, error) {
 	var res control.StacksResult
-	if err := credentialCall(s.c, s.state, control.StacksListCommand, nil, &res); err != nil {
+	if err := s.call(control.StacksListCommand, nil, &res); err != nil {
 		return "", err
 	}
 	dir, ok := res.StackDir(stack)
@@ -70,7 +72,7 @@ func (s serviceDatadir) StackDir(_ context.Context, stack string) (string, error
 
 func (s serviceDatadir) Deploy(_ context.Context, stack string) (control.DeployResult, error) {
 	var res control.DeployResult
-	err := credentialCall(s.c, s.state, control.DeployCommand, control.DeployArgs{Stack: stack}, &res)
+	err := s.call(control.DeployCommand, control.DeployArgs{Stack: stack}, &res)
 	return res, err
 }
 
@@ -136,21 +138,15 @@ func runDatadir(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate
 		}})
 	}
 	paths := make([]string, len(dirs))
-	proposals := map[string]bool{}
 	var shown []string
 	for i, d := range dirs {
 		paths[i] = d.Path
-		proposals[d.Owner] = true
 		shown = append(shown, dirLine(d))
 	}
 	if chosen == nil {
-		if len(proposals) != 1 || proposals[""] {
-			return usageFailure("the finding proposes no single owner for:\n  "+strings.Join(shown, "\n  "),
-				"Run the command again with --owner UID:GID, the user the container runs as.")
-		}
-		o, err := datadir.ParseOwner(dirs[0].Owner)
+		o, err := proposedOwner(dirs, shown)
 		if err != nil {
-			return usageFailure("the proposed owner is not valid: "+err.Error(), "Run the command again with --owner UID:GID.")
+			return err
 		}
 		chosen = &o
 	}
@@ -198,4 +194,21 @@ func dirLine(d control.DirInfo) string {
 		return fmt.Sprintf("%s (container user %s, no host owner: %s)", d.Path, d.Container, d.Warning)
 	}
 	return d.Path
+}
+
+// proposedOwner is the owner every listed directory proposes; shown are the lines that name the directories.
+func proposedOwner(dirs []control.DirInfo, shown []string) (datadir.Owner, error) {
+	proposals := map[string]bool{}
+	for _, d := range dirs {
+		proposals[d.Owner] = true
+	}
+	if len(proposals) != 1 || proposals[""] {
+		return datadir.Owner{}, usageFailure("the finding proposes no single owner for:\n  "+strings.Join(shown, "\n  "),
+			"Run the command again with --owner UID:GID, the user the container runs as.")
+	}
+	o, err := datadir.ParseOwner(dirs[0].Owner)
+	if err != nil {
+		return o, usageFailure("the proposed owner is not valid: "+err.Error(), "Run the command again with --owner UID:GID.")
+	}
+	return o, nil
 }

@@ -25,12 +25,16 @@ type Deployer struct {
 	Checker *Checker
 	// Backups is nil when the service cannot back up: every stack then runs as one without backup rules.
 	Backups Backups
+	// HostBackupOff tells whether the host switched backups off for all stacks; nil means it did not. It is
+	// read at every run, so a change of the host setting needs no restart.
+	HostBackupOff func() bool
 }
 
 var (
 	_ engine.Deployer           = (*Deployer)(nil)
 	_ engine.BackupChecker      = (*Deployer)(nil)
 	_ engine.BackupPlanner      = (*Deployer)(nil)
+	_ engine.BackupRuler        = (*Deployer)(nil)
 	_ engine.ImageFingerprinter = (*Deployer)(nil)
 )
 
@@ -55,9 +59,9 @@ func (d *Deployer) ProjectUp(ctx context.Context, st stacks.Stack, log Logger) e
 	return d.Exec.Up(ctx, st, log)
 }
 
-// Backup implements engine.Deployer; a stack without backup rules is engine.ErrNoBackup.
+// Backup implements engine.Deployer; a stack without effective backup rules is engine.ErrNoBackup.
 func (d *Deployer) Backup(ctx context.Context, st stacks.Stack, deployed string, log *engine.Log) (string, error) {
-	if d.Backups == nil || st.Rules == nil || st.Rules.Backup == nil {
+	if !d.WillBackup(st) {
 		return "", engine.ErrNoBackup
 	}
 	return d.Backups.Create(ctx, st, deployed, log)
@@ -65,12 +69,17 @@ func (d *Deployer) Backup(ctx context.Context, st stacks.Stack, deployed string,
 
 // WillBackup implements engine.BackupPlanner.
 func (d *Deployer) WillBackup(st stacks.Stack) bool {
-	return d.Backups != nil && st.Rules != nil && st.Rules.Backup != nil
+	return d.Backups != nil && d.BackupRules(st) != nil
+}
+
+// BackupRules implements engine.BackupRuler.
+func (d *Deployer) BackupRules(st stacks.Stack) *stacks.Backup {
+	return stacks.EffectiveBackup(st, d.HostBackupOff != nil && d.HostBackupOff()).Rules
 }
 
 // Pull implements engine.Deployer.
-func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	return d.Exec.Pull(ctx, st, log)
+func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
+	return d.Exec.PullVersions(ctx, st, set, log)
 }
 
 // Up implements engine.Deployer.

@@ -11,8 +11,8 @@ const stackCapabilitiesTopic = `qhost stack check reads the working copy of the 
 Functions, in this order:
 - deploy: works when qhost can read the stack: its compose files exist and are safe, its settings are valid, secrets.env, if there is one, is a regular file of at most 1 MiB, and every image version variable has a value. An .env with lines qhost cannot parse still deploys, unless such a line is a COMPOSE_ setting, because Compose reads it itself; the stack is then deploy-only.
 - update, with the mode automatic, manual or none: works when the stack deploys, qhost can read .env, at least one image takes its version from a variable in .env whose value has a MAJOR.MINOR.PATCH core (SemVer or CalVer, x.y.z), and the stack settings exist. Without settings the mode is none and updates are not switched on. An image with a fixed tag, a digest, no tag or a floating tag such as latest is deploy only and is left alone; a version that only comes from a default in the compose file, or a variable that is the tag of two different images, stops the update of the whole stack.
-- rollback: the rollback with data. A failed run of a stack that was deployed before goes back to the previous commit; it restores the data only when the stack settings have a backup section, from the backup the run made before the change.
-- backup: works when the stack settings have a backup section, every backup path lies below data/, and the stack name has lowercase letters, digits, - and _ only and at most 63 characters (see qhost help backups).
+- rollback: the rollback with data. A failed run of a stack that was deployed before goes back to the previous commit; it restores the data only when the stack has a backup (a backup section or the default, see qhost help backups), from the backup the run made before the change; otherwise only the commit goes back.
+- backup: works when the stack has a backup section or the default (data/ if it exists and the named volumes) and neither backup.enabled: false nor the switch of the host turns it off, every backup path lies below data/, and the stack name has lowercase letters, digits, - and _ only and at most 63 characters (see qhost help backups).
 - redact: the values of secrets.env and of the .env keys whose name contains PASSWORD, SECRET, TOKEN or KEY are removed from the service log, the run logs and the notifications. It does not work for a secrets.env that is a link, too large or not readable by the service, and finds nothing when the stack has neither.
 
 Findings (rule ID, severity):
@@ -29,6 +29,7 @@ Findings (rule ID, severity):
 - tracked-data (warning): git tracks files below data/
 - old-rules-file (warning): the stack folder holds a qhost.yaml, which is no longer read; set the stack settings instead and delete it
 - ignored-stack-folder (warning): a subfolder holds a compose file but is part of the one stack whose compose file is in the root of the stack folder
+- weak-healthcheck (warning): the stack has no check.http and every healthcheck of its compose files only tests that something answers (curl or wget, nc -z, a connection to /dev/tcp on localhost), so a deploy counts as healthy while the stack serves an error page; set check.http with contains. A healthcheck that only the image defines is not checked, as qhost reads no image
 
 The warning open-secrets-env means other users can read or write secrets.env (o+r or o+w), also in a folder that was taken over; remove those permissions. A finding is an error only when the stack cannot be deployed or a secret would reach a remote; everything else is a warning or only part of the functions. The exit code is 1 when there is at least one error.
 

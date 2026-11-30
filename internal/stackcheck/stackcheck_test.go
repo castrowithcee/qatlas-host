@@ -523,3 +523,54 @@ func TestSecretsEnvOpenToOthersIsAWarning(t *testing.T) {
 		t.Fatalf("findings %+v", rs[0].Findings)
 	}
 }
+
+func composeWithHealthcheck(test string) string {
+	return goodCompose + "    healthcheck:\n      test: " + test + "\n"
+}
+
+func TestWeakHealthcheck(t *testing.T) {
+	const withHTTP = "version: 1\ncheck:\n  http:\n    url: http://localhost:8080/\n    contains: ok\n"
+	weak := []string{
+		`["CMD", "curl", "-f", "http://localhost:8080"]`,
+		`["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]`,
+		`curl -fsS http://localhost:8080/ > /dev/null`,
+		`["CMD-SHELL", "wget -q --spider http://localhost:8080"]`,
+		`["CMD", "sh", "-c", "nc -z localhost 8080"]`,
+		`["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8080'"]`,
+	}
+	for _, test := range weak {
+		fs := checkFiles(t, with(demoFiles(), map[string]string{"compose.yaml": composeWithHealthcheck(test)}), fakeGit{})
+		if f := has(fs, RuleWeakHealthcheck); f == nil || f.Severity != SeverityWarning ||
+			!strings.Contains(f.Fix, "check.http") || !strings.Contains(f.Fix, "contains") || !strings.Contains(f.Cause, "image") {
+			t.Errorf("%s: findings %v", test, rules(fs))
+		}
+	}
+	quiet := map[string]map[string]string{
+		"content check":   {"compose.yaml": composeWithHealthcheck(`["CMD-SHELL", "curl -sf http://localhost:8080 | grep -q ready"]`)},
+		"unknown command": {"compose.yaml": composeWithHealthcheck(`["CMD", "/app/healthcheck"]`)},
+		"wrong type":      {"compose.yaml": composeWithHealthcheck(`{a: 1}`)},
+		"disabled":        {"compose.yaml": goodCompose + "    healthcheck:\n      test: curl -f http://localhost\n      disable: true\n"},
+		"NONE":            {"compose.yaml": composeWithHealthcheck(`["NONE"]`)},
+		"none at all":     {},
+		"check.http": {"compose.yaml": composeWithHealthcheck(`["CMD", "curl", "-f", "http://localhost:8080"]`),
+			settingsKey: withHTTP},
+		"one strong of two": {"compose.yaml": goodCompose + "    healthcheck:\n      test: curl -f http://localhost\n  db:\n    image: registry.example.test/demo/db:1.0.0\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\"]\n"},
+	}
+	for name, over := range quiet {
+		fs := checkFiles(t, with(demoFiles(), over), fakeGit{})
+		if f := has(fs, RuleWeakHealthcheck); f != nil {
+			t.Errorf("%s: unexpected %+v", name, *f)
+		}
+	}
+}
+
+func TestLaterComposeFileOverridesTheHealthcheck(t *testing.T) {
+	files := with(demoFiles(), map[string]string{
+		"compose.yaml":          composeWithHealthcheck(`curl -f http://localhost`),
+		"compose.override.yaml": "services:\n  app:\n    healthcheck:\n      test: [\"CMD\", \"/app/ready\"]\n",
+		".env":                  goodEnv + "COMPOSE_FILE=compose.yaml:compose.override.yaml\n",
+	})
+	if f := has(checkFiles(t, files, fakeGit{}), RuleWeakHealthcheck); f != nil {
+		t.Fatalf("unexpected %+v", *f)
+	}
+}

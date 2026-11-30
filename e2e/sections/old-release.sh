@@ -20,8 +20,9 @@
 # the sources: the numbers of the removed account are still on /etc/qhost-deploy and the stack folder, and the
 # transition deploy-orphan-ids, which the output of the update shows, gives them to root: /etc/qhost-deploy is
 # root:root 755, nothing outside the data folder carries the numbers any more, the file in the data folder keeps
-# them, the deploy service runs, status shows no pending transition, the terminal interface answers and window set
-# succeeds. After a restart of the host, which makes /run afresh, the services start again and the start step
+# them, the deploy service runs, status shows no pending transition, the terminal interface answers, window set
+# succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
+# After a restart of the host, which makes /run afresh, the services start again and the start step
 # reports all three transitions as already recorded in its log.
 # Needs no other section, but a host without qhost: it runs alone or after uninstall, the last section of the full
 # run, whose leftover drop-in of the deploy unit it removes.
@@ -331,6 +332,8 @@ EOF
 	if printf '%s' "$out" | grep -q pending_transition; then fail "qhost status shows a pending transition: $out"; fi
 	as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m' >/dev/null 2>&1 ||
 		fail "window set fails after the update: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m 2>&1' || true)"
+	# old-demo has no backup section but a data folder, so the default backup of the new release saves it.
+	backup_origin_is old-demo default true || fail "stack check does not report the default backup of old-demo: $(qd --output json stack check old-demo)"
 	log "scenario: updated from $or_fail to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^deploy-orphan-ids: ' | tr '\n' ';')"
 
 	step 'the terminal interface starts and shows the stacks of the deploy service'

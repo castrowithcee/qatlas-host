@@ -30,10 +30,18 @@ func (m *Model) formShown() bool {
 		m.area == areaSystem) && m.set.form != nil
 }
 
-// formFocused reports whether the open form takes the keys. The General form shares the screen with the tab and
-// sub-tab lines and takes keys only while it has the focus; every other form takes them all.
+// formFocused reports whether the open form takes the keys. A page form shares the screen with the tab lines and
+// takes keys only while it has the focus; every other form takes them all.
 func (m *Model) formFocused() bool {
-	return m.formShown() && (m.set.form.kind != formGeneral || m.focus() == kittui.ZoneForm)
+	return m.formShown() && (!m.set.form.isPage() || m.focus() == kittui.ZoneForm)
+}
+
+// formInput is the input focus of the open form: a page form takes keys only while it has the focus.
+func (m *Model) formInput() kittui.InputFocus {
+	if !m.formFocused() {
+		return kittui.InputNavigation
+	}
+	return m.set.form.input()
 }
 
 // mousePart is a widget of the workspace that takes clicks and the wheel itself: a list, a log view, a form
@@ -108,6 +116,19 @@ func (m *Model) overlayOpen() bool {
 	return m.filteringLogView() != nil
 }
 
+// formClick acts on a click in the open settings form; a click on a list field opens its editor like Enter.
+func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
+	act, handled := form.Click(res)
+	if m.set.form.isPage() {
+		m.setZone(kittui.ZoneForm)
+	}
+	if act == actEnter && handled && m.openEditor(m.set.form) {
+		return nil
+	}
+	cmd, _ := m.formAct(act, handled)
+	return cmd
+}
+
 // mouse acts on one mouse event. A click takes the way of the key it stands for, so the mouse can never do more
 // than a key does; a click on an area tab shows the area directly, as a digit typed into a field would be text.
 func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
@@ -146,12 +167,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 			case p.click != nil:
 				return p.click(res)
 			case p.form != nil && m.formTakesMouse(p.form):
-				act, handled := p.form.Click(res)
-				if m.set.form.kind == formGeneral {
-					m.setZone(kittui.ZoneForm)
-				}
-				cmd, _ := m.formAct(act, handled)
-				return cmd
+				return m.formClick(p.form, res)
 			}
 		}
 	case res.Tab != "":
@@ -162,7 +178,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 		return m.actionClick(res.Action)
 	case res.Zone != "":
 		if slices.Contains(m.zones(), res.Zone) {
-			if res.Zone != kittui.ZoneForm && m.formFocused() && m.set.form.kind == formGeneral {
+			if res.Zone != kittui.ZoneForm && m.formFocused() && m.set.form.isPage() {
 				return m.leaveForm(func() tea.Cmd { m.setZone(res.Zone); return nil })
 			}
 			m.setZone(res.Zone)
