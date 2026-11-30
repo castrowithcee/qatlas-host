@@ -2,6 +2,7 @@ package window
 
 import (
 	"bytes"
+	"errors"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -356,5 +357,47 @@ func TestTheStoredWindowOfAnInstanceCarriesTheOriginAndTheFormatNumber(t *testin
 	b, _ = os.ReadFile(filepath.Join(r.state, fileName))
 	if strings.Contains(string(b), `"own"`) {
 		t.Fatalf("the own mark stays after a reset: %s", b)
+	}
+}
+
+func TestAHostFolderOfARemovedAccountIsNamedAsTheCause(t *testing.T) {
+	old := accountExists
+	t.Cleanup(func() { accountExists = old })
+	dir := t.TempDir()
+	if err := os.Chmod(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Lstat(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	euid, egid := os.Geteuid(), os.Getegid()
+	for _, tc := range []struct {
+		name         string
+		uid, gid     int
+		user, group  bool
+		orphan       bool
+		wantContains string
+	}{
+		{"right owner and group", euid, egid, true, true, false, ""},
+		{"group without account", euid, egid + 1, true, false, true, "its group"},
+		{"group with account", euid, egid + 1, true, true, false, "must be a folder owned by root and the group of root"},
+		{"owner without account", euid + 1, egid, false, true, true, "its owner"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			accountExists = func(int, int) (bool, bool) { return tc.user, tc.group }
+			err := checkHostDir(dir, info, tc.uid, tc.gid)
+			if tc.wantContains == "" {
+				if err != nil {
+					t.Fatal(err)
+				}
+				return
+			}
+			var he *HostDirError
+			if !errors.As(err, &he) || he.Orphan != tc.orphan || !strings.Contains(err.Error(), tc.wantContains) ||
+				!strings.Contains(err.Error(), "nothing was written") {
+				t.Fatalf("err = %v", err)
+			}
+		})
 	}
 }
