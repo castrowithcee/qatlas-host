@@ -103,6 +103,13 @@ func failurePhrase(kind string) string {
 	return "failed (" + kind + ")"
 }
 
+func causeNote(cause string) string {
+	if cause == CauseOOM {
+		return ", killed for lack of memory (oom)"
+	}
+	return ""
+}
+
 // Message writes the notification of an event: a subject, a short text and the JSON body of a webhook.
 func Message(ev Event) kitnotify.Message {
 	var subject string
@@ -133,7 +140,7 @@ func Message(ev Event) kitnotify.Message {
 		text = append(text, "The stack is stopped and gets no further runs until an operator acts.")
 	case EventContainerFailed:
 		subject = "Stack " + ev.Stack + ": " + noun(ev.Kind) + nameSuffix(ev.Container) + " failed (" + ev.Kind + ")"
-		text = append(text, noun(ev.Kind)+nameSuffix(ev.Container)+" of stack "+ev.Stack+" "+failurePhrase(ev.Kind)+".",
+		text = append(text, noun(ev.Kind)+nameSuffix(ev.Container)+" of stack "+ev.Stack+" "+failurePhrase(ev.Kind)+causeNote(ev.Cause)+".",
 			"Since: "+utc(ev.Since))
 	case EventRecovered:
 		subject = "Stack " + ev.Stack + ": " + noun(ev.Kind) + nameSuffix(ev.Container) + " recovered"

@@ -47,6 +47,8 @@ const (
 	CauseObservation = "observation"
 	// CauseBackupMissing is a recovery-failed whose update was not rolled back because its backup is gone.
 	CauseBackupMissing = "backup-missing"
+	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
+	CauseOOM = "oom"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
