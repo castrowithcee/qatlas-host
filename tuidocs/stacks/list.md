@@ -22,7 +22,7 @@ The State column shows "observed until HH:MM" while an update is under observati
 
 On a stack row:
 
-- {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
+- {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action. After a run that started the stack without its HTTP check passing, the state reads not ready in the warning colour instead of the green deployed.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 
 On every row:

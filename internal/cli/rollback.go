@@ -15,8 +15,8 @@ import (
 )
 
 const rollbackLong = "rollback sets the image version variables that the update run <run> changed back to the values they had\n" +
-	"before it; run ids come from 'qhost stack runs <stack>'. The run must be a successful update step by qhost,\n" +
-	"an older one is fine. Variables the update did not change stay as they are.\n\n" +
+	"before it; run ids come from 'qhost stack runs <stack>'. The run must be an update step by qhost that\n" +
+	"succeeded or ended not-ready, an older one is fine. Variables the update did not change stay as they are.\n\n" +
 	"One of --restore-data and --keep-data is required, with no default, so no data is lost by accident.\n" +
 	"--restore-data puts back the backup that update made: everything written to the data directories and\n" +
 	"volumes since is lost, and it needs that backup and backup rules for the current data. --keep-data leaves\n" +
@@ -30,7 +30,7 @@ const rollbackLong = "rollback sets the image version variables that the update 
 	"for 'qhost stack update' (never deployed, local changes, run in progress, paused or stopped), but a pinned\n" +
 	"stack is allowed. At a terminal the command shows the versions and asks first (default no); without a\n" +
 	"terminal it refuses unless --yes is given (with --agent, --yes is always needed). It exits with 1 when the\n" +
-	"return did not succeed. Run it with sudo."
+	"return did not succeed, with 4 when it ended not-ready (started and pinned). Run it with sudo."
 
 func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var restore, keep bool
@@ -73,7 +73,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 				if err := remoteCall(c, state, updateCallLimit, control.ReturnRunCommand, a, &res); err != nil {
 					return err
 				}
-				return showReturn(c, program, res)
+				return showReturn(c, program, state, res)
 			})
 		},
 	}
@@ -98,7 +98,7 @@ func returnQuestion(p control.ReturnCheckResult) string {
 		p.Stack, p.Run, strings.Join(steps, ", "), data)
 }
 
-func showReturn(c *cobra.Command, program *cobracli.Program, res control.ReturnRunResult) error {
+func showReturn(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.ReturnRunResult) error {
 	commit := res.Commit
 	if program.Format() == output.FormatTable && len(commit) > maxShownCommit {
 		commit = commit[:maxShownCommit]
@@ -108,20 +108,25 @@ func showReturn(c *cobra.Command, program *cobracli.Program, res control.ReturnR
 		steps = append(steps, fmt.Sprintf("%s %s -> %s", s.Variable, s.From, s.To))
 	}
 	ok := res.Result == engine.ResultSucceeded
+	pinned := ok || res.Result == engine.ResultNotReady
 	fields := []output.Field{
 		{Name: "stack", Value: res.Stack}, {Name: "update_run", Value: res.Run}, {Name: "data", Value: res.Data},
 		{Name: "versions", Value: strings.Join(steps, ", ")}, {Name: "run", Value: res.ReturnRun},
-		{Name: "commit", Value: commit}, {Name: "result", Value: res.Result}, {Name: "pinned", Value: ok},
+		{Name: "commit", Value: commit}, {Name: "result", Value: res.Result}, {Name: "pinned", Value: pinned},
 	}
 	if res.Error != "" {
 		fields = append(fields, output.Field{Name: "error", Value: res.Error})
 	}
-	if ok {
+	if pinned {
 		fields = append(fields, output.Field{Name: "note",
 			Value: "the stack is pinned on these versions; release it with 'qhost stack unpin " + res.Stack + "'"})
 	}
 	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields}); err != nil {
 		return err
+	}
+	if res.Result == engine.ResultNotReady {
+		return notReadyFailure(state, "the return started the stack but it is not ready",
+			"Watch it with 'qhost stack runs "+res.Stack+"'.")
 	}
 	if !ok {
 		return &cli.Failure{Code: output.CodeRuntime, Message: "the return did not succeed: " + res.Result,

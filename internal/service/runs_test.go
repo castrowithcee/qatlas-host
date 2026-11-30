@@ -3,6 +3,7 @@ package service_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -19,6 +20,8 @@ type fakeDeployer struct {
 	block     chan struct{}
 	entered   chan struct{}
 	failCheck bool
+	// notReady makes every check fail the way a red HTTP check does.
+	notReady bool
 	// failChecks is how many of the next checks fail, see failNextChecks.
 	failChecks int
 	calls      []string
@@ -114,6 +117,9 @@ func (d *fakeDeployer) record(call string) {
 func (d *fakeDeployer) Check(context.Context, stacks.Stack, *engine.Log) error {
 	d.mu.Lock()
 	defer d.mu.Unlock()
+	if d.notReady {
+		return fmt.Errorf("check failed: http check failed: %w", engine.ErrNotReady)
+	}
 	if d.failCheck || d.failChecks > 0 {
 		d.failChecks = max(d.failChecks-1, 0)
 		return errors.New("the demo check failed")

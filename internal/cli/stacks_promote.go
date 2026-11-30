@@ -19,6 +19,7 @@ var unprovenTexts = map[string]string{
 	control.UnprovenRun:          "(source not proven: last run did not succeed)",
 	control.UnprovenFailedCommit: "(source not proven: has a failed commit)",
 	control.UnprovenNotHealthy:   "(source not proven: not healthy)",
+	control.UnprovenNotReady:     "(source not proven: last run started, not ready)",
 }
 
 // promoteVersions says, for each stack of the replies that has a promote source, what the list shows beside

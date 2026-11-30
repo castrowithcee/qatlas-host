@@ -33,6 +33,9 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	if code == cli.ExitRuntime && state.seen {
 		return ExitServiceNotRunning
 	}
+	if code == cli.ExitRuntime && state.notReady {
+		return ExitNotReady
+	}
 	return code
 }
 

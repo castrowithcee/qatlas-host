@@ -365,6 +365,9 @@ func TestContainerStates(t *testing.T) {
 			case tc.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tc.wantErr)):
 				t.Fatalf("err = %v, want %q", err, tc.wantErr)
 			}
+			if errors.Is(err, engine.ErrNotReady) {
+				t.Errorf("a container state is never a not-ready: %v", err)
+			}
 			if clk.sleeps != tc.sleeps {
 				t.Errorf("sleeps = %d, want %d", clk.sleeps, tc.sleeps)
 			}
@@ -465,6 +468,9 @@ func TestHTTPCheck(t *testing.T) {
 			case tc.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tc.wantErr)):
 				t.Fatalf("err = %v, want %q", err, tc.wantErr)
 			}
+			if got := errors.Is(err, engine.ErrNotReady); got != (tc.wantErr != "") {
+				t.Errorf("not-ready = %v for %v", got, err)
+			}
 			if clk.sleeps != tc.sleeps {
 				t.Errorf("sleeps = %d, want %d", clk.sleeps, tc.sleeps)
 			}
@@ -479,8 +485,8 @@ func TestHTTPCheckRunsAfterContainers(t *testing.T) {
 	st.Rules = &stacks.Rules{Check: stacks.Check{Containers: true, HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, Timeout: time.Second}}}
 	r := &fakeRunner{ps: []string{`{"Service":"web","State":"exited"}`}}
 	d, _ := newDeployer(r)
-	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil {
-		t.Fatal("exited container must fail before the probe")
+	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil || errors.Is(err, engine.ErrNotReady) {
+		t.Fatalf("an exited container must fail before the probe and is not a not-ready: %v", err)
 	}
 }
 

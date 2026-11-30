@@ -30,7 +30,7 @@ func stackColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []kitt
 		{Title: textColMode, Optional: true},
 		{Title: textColState, Tone: tone, Short: short(textStateRollbackPause, textStateRollbackPauseS,
 			textStateCtrFailed, textStateCtrFailedS, textStateRepairHalted, textStateRepairHaltedS, textStatePending, textStatePendingS, textStateNotDeployed, textStateNotDeployedS,
-			textStateUnreadable, textStateUnreadableS, textStateNeedsDirs, textStateNeedsDirsS, textStateFailed, textStateFailedS)},
+			textStateUnreadable, textStateUnreadableS, textStateNeedsDirs, textStateNeedsDirsS, textStateFailed, textStateFailedS, textStateNotReady, textStateNotReadyS)},
 		{Title: textColLastRun, Optional: true, Tone: tone},
 		{Title: textColFindings, Flex: true, Tone: tone},
 	}

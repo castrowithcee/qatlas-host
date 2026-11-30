@@ -123,6 +123,7 @@ func TestPromoteRefusesAFailedOrUnhealthySourceButNotAnObservedOne(t *testing.T)
 		want   error
 	}{
 		"last run failed":   {func(s *StackState) { s.LastRun.Result = ResultRolledBack }, ErrSourceRun},
+		"not ready":         {func(s *StackState) { s.LastRun.Result = ResultNotReady }, ErrSourceNotReady},
 		"failed commit":     {func(s *StackState) { s.FailedCommit = commit(7) }, ErrSourceFailed},
 		"failure":           {func(s *StackState) { s.Failure = &Failure{Kind: "exited", Since: now} }, ErrSourceUnhealthy},
 		"repair halted":     {func(s *StackState) { s.Repair = &Repair{Halted: &Hold{Since: now}} }, ErrSourceUnhealthy},
