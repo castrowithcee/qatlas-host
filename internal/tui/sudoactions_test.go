@@ -340,7 +340,7 @@ func TestSettingsSaveWithoutRootHandsTheSettingsOnStandardInput(t *testing.T) {
 	b := updateBackend()
 	m, f := sudoDetailModel(t, i18n.English, b, wideWidth, 40)
 	f.report = `{"stack":"demo-stack","changed":true,"commit":"0123456789abcdef","settings":{"version":1}}`
-	send(m, seq(toUpdateForm, keys("f2"))...)
+	send(m, seq(toUpdateForm, keys("right", "f2"))...)
 	command := "sudo qhost stack settings set --file - --output json -- demo-stack"
 	if !shows(m.render(), command) {
 		t.Fatalf("the question lacks %q:\n%s", command, m.render())
@@ -361,7 +361,7 @@ func TestSettingsSaveWithoutRootHandsTheSettingsOnStandardInput(t *testing.T) {
 		t.Fatalf("the command was not run without a prompt: %v", f.bgs)
 	}
 	var sent control.StackSettings
-	if err := json.Unmarshal(f.stdins[0], &sent); err != nil || sent.Update == nil || sent.Update.Mode != "automatic" ||
+	if err := json.Unmarshal(f.stdins[0], &sent); err != nil || sent.Update == nil || sent.Update.Mode != "manual" ||
 		sent.Backup == nil || sent.Compose == nil {
 		t.Fatalf("standard input %s: %v", f.stdins[0], err)
 	}
@@ -376,7 +376,7 @@ func TestSettingsSaveWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
 	f.stderr = "qhost: invalid: stack settings: update.observe: too large\n"
 	f.runErr = exitCode(t, "1")
-	send(m, seq(toUpdateForm, keys("f2", "y"))...)
+	send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
 	contains(t, m, "qhost reported: stack settings: update.observe: too large", "Correct the form")
 	if m.set.form == nil || m.set.busy {
 		t.Fatalf("form %v, busy %v", m.set.form, m.set.busy)
@@ -388,17 +388,18 @@ func TestOtherSettingsFormsWithoutRootUseTheSameCommand(t *testing.T) {
 	for _, tt := range []struct {
 		name string
 		keys []string
+		edit []string
 		done string
 		part func(control.StackSettings) bool
 	}{
-		{"backup", toBackupForm, "Backup of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Backup != nil && s.Update != nil }},
-		{"compose", toComposeForm, "Compose files of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Compose != nil && s.Backup != nil }},
-		{"check", keys("enter", "k"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
+		{"backup", toKeep, keys("backspace", "4"), "Backup of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Backup != nil && s.Update != nil }},
+		{"compose", toComposeForm, keys("enter", "J", "esc"), "Compose files of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Compose != nil && s.Backup != nil }},
+		{"check", keys("enter", "k"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
 			f.report = `{"stack":"demo-stack","changed":true,"commit":"0123456789abcdef","settings":{"version":1}}`
-			send(m, seq(tt.keys, keys("f2", "y"))...)
+			send(m, seq(tt.keys, tt.edit, keys("f2", "y"))...)
 			if len(f.reqs) != 2 || !slices.Equal(f.reqs[1].Args, []string{"stack", "settings", "set", "--file", "-", "--output", "json", "--", "demo-stack"}) {
 				t.Fatalf("requests %+v", f.reqs)
 			}
@@ -510,7 +511,7 @@ func TestGoldenSudoDeploySummary(t *testing.T) {
 }
 
 func TestGoldenSudoUpdateSettingsQuestion(t *testing.T) {
-	goldenSudo(t, "detail.update.sudo", updateBackend, seq(toUpdateForm, keys("f2"))...)
+	goldenSudo(t, "detail.update.sudo", updateBackend, seq(toUpdateForm, keys("right", "f2"))...)
 }
 
 func TestGoldenSudoRestoreQuestion(t *testing.T) {
