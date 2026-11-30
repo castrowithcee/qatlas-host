@@ -128,8 +128,7 @@ func (x *Executor) step(ctx context.Context, st stacks.Stack, log Logger, timeou
 	if err != nil {
 		return err
 	}
-	res, err := x.run(ctx, log, c, timeout, label)
-	logOutput(log, res)
+	_, err = x.runLive(ctx, log, c, timeout, label)
 	return err
 }
 
@@ -145,8 +144,7 @@ func (x *Executor) pulling(ctx context.Context, st stacks.Stack, log Logger, tim
 
 // pullingCommand runs c, a call built for st that may pull images, as pulling does.
 func (x *Executor) pullingCommand(ctx context.Context, st stacks.Stack, log Logger, c Command, timeout time.Duration, label string) error {
-	res, err := x.run(ctx, log, c, timeout, label)
-	logOutput(log, res)
+	res, err := x.runLive(ctx, log, c, timeout, label)
 	if err != nil {
 		err = explainDenied(st, string(res.Output), err)
 	}
