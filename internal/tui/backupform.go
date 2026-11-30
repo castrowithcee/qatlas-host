@@ -137,6 +137,7 @@ func (m *Model) backupFormFor(res control.StackSettingsResult) tea.Cmd {
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
+	before := settingsOf(res)
 	cur, isDefault := backupCurrent(res)
 	pathEd := m.newListEditor(listEditorSpec{field: "paths", title: textTitleBackupPaths, valueLabel: textColPath, valueHint: textHintPath,
 		intro: textPathsIntro, empty: textPathsEmpty, check: checkBackupPath}, plainEntries(cur.Paths))
@@ -158,7 +159,7 @@ func (m *Model) backupFormFor(res control.StackSettingsResult) tea.Cmd {
 	if f == nil {
 		return nil
 	}
-	f.stack = stack
+	f.stack, f.before = stack, before
 	if isDefault {
 		f.backupDefault = m.backupOriginText(res.Backup)
 	}
@@ -172,10 +173,8 @@ func (m *Model) composeFormFor(res control.StackSettingsResult) tea.Cmd {
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
-	var files []string
-	if res.Settings != nil && res.Settings.Compose != nil {
-		files = res.Settings.Compose.Files
-	}
+	before := settingsOf(res)
+	files := composeFilesOf(before)
 	ed := m.newListEditor(listEditorSpec{field: "files", title: textTitleComposeFiles, valueLabel: textColFile, valueHint: textHintFile,
 		intro: textComposeFilesIntro, empty: textComposeFilesEmpty, ordered: true, check: checkComposeFile}, plainEntries(files))
 	if ed == nil {
@@ -185,7 +184,7 @@ func (m *Model) composeFormFor(res control.StackSettingsResult) tea.Cmd {
 	if f == nil {
 		return nil
 	}
-	f.stack = stack
+	f.stack, f.before = stack, before
 	f.lists = map[kittui.FieldID]*listEditor{"files": ed}
 	return m.openForm(f)
 }
@@ -195,6 +194,61 @@ type backupValues struct {
 	paths, volumes, command []string
 	keep, maxAge            int
 	off                     bool // the switch of the form is off
+}
+
+// backupValuesOf are the values the form shows for the settings; a section without a retention shows the
+// default count.
+func backupValuesOf(s control.StackSettings) backupValues {
+	var r backupValues
+	if b := s.Backup; b != nil {
+		r.paths, r.volumes, r.command = b.Paths, b.Volumes, b.Command
+		if rt := b.Retention; rt != nil {
+			r.keep, r.maxAge = max(rt.Keep, 0), max(rt.MaxAgeDays, 0)
+		}
+		r.off = b.Enabled != nil && !*b.Enabled
+	}
+	if r.keep == 0 && r.maxAge == 0 {
+		r.keep = defaultKeep
+	}
+	return r
+}
+
+// backupDoc is what the form shows of the backup, as the settings file names it.
+func backupDoc(r backupValues) any {
+	b := map[string]any{"enabled": !r.off}
+	if r.off && r.empty() { // the section a switch-off alone saves
+		return map[string]any{"backup": b}
+	}
+	for k, v := range map[string][]string{"paths": r.paths, "volumes": r.volumes, "command": r.command} {
+		if len(v) > 0 {
+			b[k] = v
+		}
+	}
+	rt := map[string]any{}
+	if r.keep > 0 {
+		rt["keep"] = r.keep
+	}
+	if r.maxAge > 0 {
+		rt["max_age_days"] = r.maxAge
+	}
+	if len(rt) > 0 {
+		b["retention"] = rt
+	}
+	return map[string]any{"backup": b}
+}
+
+func composeDoc(files []string) any {
+	if len(files) == 0 {
+		return map[string]any{}
+	}
+	return map[string]any{"compose": map[string]any{"files": files}}
+}
+
+func composeFilesOf(s control.StackSettings) []string {
+	if s.Compose == nil {
+		return nil
+	}
+	return s.Compose.Files
 }
 
 // positive reads an optional whole number of at least 1; 0 stands for empty.
@@ -227,42 +281,10 @@ func (m *Model) submitBackup(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		f.problems(ps...)
 		return nil
 	}
-	t := m.text
-	if r.off && r.empty() {
-		stack := f.stack
-		m.askSettingsSet(textTitleBackup, t.Lookup(textAskBackup, stack), m.whatSettings(stack, textWhatBackupAfter),
-			[]string{t.Lookup(textDetailBackupOff)}, stack, backupEdit(r))
-		return nil
-	}
-	details := []string{
-		t.Lookup(textDetailBackupPaths, listText(t, r.paths, ", ")),
-		t.Lookup(textDetailBackupVolumes, listText(t, r.volumes, ", ")),
-		t.Lookup(textDetailBackupCommand, listText(t, r.command, " ")),
-	}
-	if r.off {
-		details = append([]string{t.Lookup(textDetailBackupOff)}, details...)
-	}
-	switch {
-	case r.keep == 0 && r.maxAge == 0:
-		details = append(details, t.Lookup(textDetailKeepDefault, defaultKeep))
-	default:
-		if r.keep > 0 {
-			details = append(details, t.Lookup(textDetailKeep, r.keep))
-		}
-		if r.maxAge > 0 {
-			details = append(details, t.Lookup(textDetailMaxAge, r.maxAge))
-		}
-	}
 	stack := f.stack
-	m.askSettingsSet(textTitleBackup, t.Lookup(textAskBackup, stack), m.whatSettings(stack, textWhatBackupAfter), details, stack, backupEdit(r))
+	m.askSettingsChange(f, textTitleBackup, m.text.Lookup(textAskBackup, stack), m.whatSettings(stack, textWhatBackupAfter),
+		backupDoc(backupValuesOf(f.before)), backupDoc(r), backupEdit(r))
 	return nil
-}
-
-func listText(t kittui.Translator, values []string, sep string) string {
-	if len(values) == 0 {
-		return t.Lookup(textModeNone)
-	}
-	return strings.Join(values, sep)
 }
 
 // whatSettings says where a commit of the stack's settings goes, by the kind of its stack folder, and what
@@ -306,16 +328,9 @@ func (m *Model) submitCompose(f *settingsForm) tea.Cmd {
 		f.problems(ps...)
 		return nil
 	}
-	t := m.text
-	var details []string
-	for i, p := range files {
-		details = append(details, t.Lookup(textDetailComposeFile, i+1, p))
-	}
-	if len(files) == 0 {
-		details = append(details, t.Lookup(textDetailComposeDefault))
-	}
 	stack := f.stack
-	m.askSettingsSet(textTitleCompose, t.Lookup(textAskCompose, stack), m.whatSettings(stack, textWhatComposeAfter), details, stack, composeEdit(files))
+	m.askSettingsChange(f, textTitleCompose, m.text.Lookup(textAskCompose, stack), m.whatSettings(stack, textWhatComposeAfter),
+		composeDoc(composeFilesOf(f.before)), composeDoc(files), composeEdit(files))
 	return nil
 }
 
@@ -325,10 +340,7 @@ func currentSettings(ctx context.Context, b Backend, stack string) (control.Stac
 	if err != nil {
 		return control.StackSettings{}, err
 	}
-	if cur.Settings == nil {
-		return control.StackSettings{Version: 1}, nil
-	}
-	return *cur.Settings, nil
+	return settingsOf(cur), nil
 }
 
 // backupEdit sets the backup section on the settings the service holds now, so that what the form does not

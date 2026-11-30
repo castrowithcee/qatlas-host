@@ -172,16 +172,17 @@ scenario_backup() {
 	log "scenario: backup create refused: $out"
 }
 
-# scenario_updates shows the update detection against the registry: the stored result, the ceiling of the stack,
-# the major hint and a stack without settings. Detection changes nothing; only commits do.
+# scenario_updates shows the update detection against the registry: the result the first run of the stack stored,
+# the ceiling of the stack, the major hint and a stack without settings. Detection changes nothing; only commits do.
 scenario_updates() {
 	# Earlier sections may commit demo-stack/.env too, so the check compares with its last change from here.
 	up_env=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git log --format=%H -n 1 -- demo-stack/.env') ||
 		fail 'cannot read the last change of demo-stack/.env'
 
-	step 'updates says a stack was never checked'
+	step 'the first successful run stored the versions without a refresh, and updated nothing'
 	out=$(qd --output json stack updates demo-stack) || fail "updates failed: $out"
-	[ "$(json_value "$out" status)" = never-checked ] || fail "demo-stack is not reported as never checked: $out"
+	updates_expect "$out" 1.0.1 1.1.0 5.0.0 update
+	[ -n "$(json_value "$out" checked)" ] || fail "the result has no time of the check: $out"
 
 	step 'updates --refresh asks the registry; the default ceiling is minor and a major version is only a hint'
 	out=$(qd --output json stack updates demo-stack --refresh) || fail "updates --refresh failed: $out"

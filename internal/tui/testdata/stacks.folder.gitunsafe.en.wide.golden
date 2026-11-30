@@ -20,5 +20,5 @@
 │ Git is not run in this folder: .git is owned by qhost, not by root                                                   │
 │ Nothing is fetched or deployed from it until its .git is secured.                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter details  / search  F fetch now  e deploy key  & secure  @ history  Q files  d release  n add  R reload  1-7 area  
-q quit                                                                                                   ↑/↓ choose  1/6
+enter details  / search  F fetch now  e deploy key  & secure  @ history  Q files  d release  n add  m menu  R reload    
+1-7 area  q quit                                                                                         ↑/↓ choose  1/6

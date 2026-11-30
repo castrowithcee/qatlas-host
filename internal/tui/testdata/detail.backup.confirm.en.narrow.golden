@@ -3,21 +3,21 @@
 ────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                             
                                                                                 
-  Backup╔═ Backup of a stack ══════════════════════════════════════════╗stay as 
-  they a║ ⚠ Save the backup of the stack demo-stack?                   ║        
-        ║                                                              ║        
-        ║ A commit with the new settings is created in the stack       ║═══════╗
-> Backup║ repository and pushed to its remote. The backup acts on the  ║     ▾ ║
-        ║ next update.                                                 ║═══════╝
-        ║ data directories: data/db                                    ║efore a 
-        ║ volumes: app-data, old-volume                                ║        
-        ║ command: pg_dump --clean                                     ║───────╮
-  Data d║ keep the newest 3                                            ║       │
-        ║ remove after 30 days                                         ║───────╯
+  Backup of the stack demo-stack. Update rules, check and compose files stay as 
+  they are.                                                                     
+        ╔═ Backup of a stack ══════════════════════════════════════════╗        
+  …     ║ ⚠ Save the backup of the stack demo-stack?                   ║        
         ║                                                              ║───────╮
-  Volume║ [ yes, do it ]  [ enter cancel ]                             ║a      │
-        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
-  …     ╚══════════════════════════════════════════════════════════════╝        
+  Comman║ A commit with the new settings is created in the stack       ║       │
+        ║ repository and pushed to its remote. The backup acts on the  ║───────╯
+        ║ next update.                                                 ║═══════╗
+> Keep (║ backup.retention.keep: 3 -> 4                                ║       ║
+        ║                                                              ║═══════╝
+        ║ [ yes, do it ]  [ enter cancel ]                             ║s 7     
+        ║ y yes, do it  n/esc/enter cancel                             ║        
+        ╚══════════════════════════════════════════════════════════════╝───────╮
+  Maximum age (days)     │ 30                                                  │
+                         ╰─────────────────────────────────────────────────────╯
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

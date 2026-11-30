@@ -308,11 +308,9 @@ cx internal/tui/systemgroups.go:Model.guardMembers 18
 cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
 cx internal/tui/systemusers.go:Model.changesFor 18
 cx internal/tui/systemusers.go:Model.pickChange 16
-cx internal/tui/updateform.go:Model.submitUpdate 16
 cx internal/uninstall/uninstall.go:Host.Plan 62
 cx internal/updates/plan.go:Detector.Plan 20
-cx internal/version/version.go:Path 21
-cx internal/version/version.go:Select 23
+cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
 file internal/cli/proposal.go 556
@@ -347,8 +345,8 @@ file internal/tui/detail.go 647
 file internal/tui/fakebackend_test.go 1192
 file internal/tui/folders.go 786
 file internal/tui/model.go 1405
-file internal/tui/settings.go 922
-file internal/tui/settingsform.go 533
+file internal/tui/settings.go 907
+file internal/tui/settingsform.go 532
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/system.go 603
 file internal/tui/systemproposals.go 617
@@ -506,8 +504,6 @@ len internal/stacks/rules.go:validateRules 115
 len internal/stacks/settings_test.go:TestEncodeSettingsIsCanonicalBlockYAML 62
 len internal/stacks/stacks.go:loadStack 116
 len internal/tui/backend_test.go:TestChannelBackendSpeaksTheServiceCommands 76
-len internal/tui/backuptext.go:backupEnglish permanent: text catalog of the terminal interface, pure data
-len internal/tui/backuptext.go:backupGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/containertext.go:containerEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/containertext.go:containerGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/detailtext.go:detailEnglish permanent: text catalog of the terminal interface, pure data

@@ -19,8 +19,8 @@
                             ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                            
                             ║ Einstellungen und wird zum Remote gepusht. Die Dateien       ║                            
                             ║ wirken beim nächsten Deploy.                                 ║                            
-                            ║ 1. compose.prod.yaml                                         ║                            
-                            ║ 2. compose.yaml                                              ║                            
+                            ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║                            
+                            ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║                            
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            

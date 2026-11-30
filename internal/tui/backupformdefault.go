@@ -112,3 +112,11 @@ func (m *Model) backupOriginText(o *control.BackupOrigin) string {
 	}
 	return strings.Join(parts, "; ")
 }
+
+// listText joins values with sep, or says there are none.
+func listText(t kittui.Translator, values []string, sep string) string {
+	if len(values) == 0 {
+		return t.Lookup(textModeNone)
+	}
+	return strings.Join(values, sep)
+}

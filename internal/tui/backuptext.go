@@ -58,16 +58,10 @@ const (
 	textWhatComposeAfter         kittui.TextID = "what.composeafter"
 	textDetailBackupPaths        kittui.TextID = "detail.backuppaths"
 	textDetailBackupVolumes      kittui.TextID = "detail.backupvolumes"
-	textDetailBackupCommand      kittui.TextID = "detail.backupcommand"
 	textDetailKeep               kittui.TextID = "detail.keep"
-	textDetailKeepDefault        kittui.TextID = "detail.keepdefault"
-	textDetailMaxAge             kittui.TextID = "detail.maxage"
-	textDetailComposeFile        kittui.TextID = "detail.composefile"
-	textDetailComposeDefault     kittui.TextID = "detail.composedefault"
 	textFieldBackupEnabled       kittui.TextID = "field.backupenabled"
 	textHintBackupEnabled        kittui.TextID = "hint.backupenabled"
 	textBackupDefaultNote        kittui.TextID = "backup.defaultnote"
-	textDetailBackupOff          kittui.TextID = "detail.backupoff"
 	textOriginConfigured         kittui.TextID = "origin.configured"
 	textOriginDefault            kittui.TextID = "origin.default"
 	textOriginOffStack           kittui.TextID = "origin.offstack"
@@ -79,7 +73,7 @@ const (
 	textDoneComposeSame          kittui.TextID = "done.composesame"
 )
 
-func backupEnglish() map[kittui.TextID]string {
+func backupFormEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyBackupForm:            "backup",
 		textKeyComposeForm:           "compose",
@@ -133,23 +127,6 @@ func backupEnglish() map[kittui.TextID]string {
 		textWhatSettingsUnknown:      "A commit with the new settings is created in the stack repository.",
 		textWhatBackupAfter:          "The backup acts on the next update.",
 		textWhatComposeAfter:         "The files act on the next deployment.",
-		textFieldBackupEnabled:       "Backups for this stack",
-		textHintBackupEnabled:        "off stops the automatic backups of this stack before a run; the lists below stay as they are",
-		textBackupDefaultNote:        "Default backup: %s. Saving stores it as the stack's own setting.",
-		textDetailBackupOff:          "backups of this stack are switched off",
-		textOriginConfigured:         "Set for this stack: %s",
-		textOriginDefault:            "Default: %s",
-		textOriginOffStack:           "Switched off for this stack.",
-		textOriginOffHost:            "Switched off for the whole host.",
-		textOriginNone:               "No backup: the stack has no data/ folder and no named volume.",
-		textDetailBackupPaths:        "data directories: %s",
-		textDetailBackupVolumes:      "volumes: %s",
-		textDetailBackupCommand:      "command: %s",
-		textDetailKeep:               "keep the newest %d",
-		textDetailKeepDefault:        "keep the newest %d (default)",
-		textDetailMaxAge:             "remove after %d days",
-		textDetailComposeFile:        "%d. %s",
-		textDetailComposeDefault:     "no list: the files Compose finds itself",
 		textDoneBackup:               "Backup of the stack %s saved.",
 		textDoneBackupSame:           "The backup of the stack %s was already set; nothing was committed.",
 		textDoneCompose:              "Compose files of the stack %s saved.",
@@ -157,7 +134,7 @@ func backupEnglish() map[kittui.TextID]string {
 	}
 }
 
-func backupGerman() map[kittui.TextID]string {
+func backupFormGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyBackupForm:            "Backup",
 		textKeyComposeForm:           "Compose",
@@ -211,23 +188,6 @@ func backupGerman() map[kittui.TextID]string {
 		textWhatSettingsUnknown:      "Im Stack-Repository entsteht ein Commit mit den neuen Einstellungen.",
 		textWhatBackupAfter:          "Das Backup wirkt beim nächsten Update.",
 		textWhatComposeAfter:         "Die Dateien wirken beim nächsten Deploy.",
-		textFieldBackupEnabled:       "Backups für diesen Stack",
-		textHintBackupEnabled:        "aus stoppt die automatischen Backups dieses Stacks vor einem Lauf; die Listen unten bleiben erhalten",
-		textBackupDefaultNote:        "Standard-Backup: %s. Beim Speichern wird es zur eigenen Einstellung des Stacks.",
-		textDetailBackupOff:          "Backups dieses Stacks sind abgeschaltet",
-		textOriginConfigured:         "Für diesen Stack eingestellt: %s",
-		textOriginDefault:            "Standard: %s",
-		textOriginOffStack:           "Für diesen Stack abgeschaltet.",
-		textOriginOffHost:            "Für den ganzen Host abgeschaltet.",
-		textOriginNone:               "Kein Backup: Der Stack hat weder einen Ordner data/ noch ein benanntes Volume.",
-		textDetailBackupPaths:        "Datenordner: %s",
-		textDetailBackupVolumes:      "Volumes: %s",
-		textDetailBackupCommand:      "Befehl: %s",
-		textDetailKeep:               "die neuesten %d behalten",
-		textDetailKeepDefault:        "die neuesten %d behalten (Standard)",
-		textDetailMaxAge:             "nach %d Tagen entfernen",
-		textDetailComposeFile:        "%d. %s",
-		textDetailComposeDefault:     "keine Liste: die Dateien, die Compose selbst findet",
 		textDoneBackup:               "Backup des Stacks %s gespeichert.",
 		textDoneBackupSame:           "Das Backup des Stacks %s war schon gesetzt; es wurde nichts committet.",
 		textDoneCompose:              "Compose-Dateien des Stacks %s gespeichert.",

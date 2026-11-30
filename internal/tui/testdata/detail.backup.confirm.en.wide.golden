@@ -5,27 +5,27 @@
                                                                                                                         
   Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
                                                                                                                         
-                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
-> Backups for this stack ║ on                                                                                        ▾ ║
-                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         off stops the automatic backups of this stack before a run; the lists below stay as they are   
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Backups for this stack │ on                                                                                        ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Data directories       │ data/db                                                                                     │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Volumes                │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              │
                          ╰──╔═ Backup of a stack ══════════════════════════════════════════╗───────────────────────────╯
                          ╭──║ ⚠ Save the backup of the stack demo-stack?                   ║───────────────────────────╮
-  Volumes                │  ║                                                              ║                           │
+  Command                │ p║                                                              ║                           │
                          ╰──║ A commit with the new settings is created in the stack       ║───────────────────────────╯
-                         ╭──║ repository and pushed to its remote. The backup acts on the  ║───────────────────────────╮
-  Command                │ p║ next update.                                                 ║                           │
-                         ╰──║ data directories: data/db                                    ║───────────────────────────╯
-                         ╭──║ volumes: app-data, old-volume                                ║───────────────────────────╮
-  Keep (number)          │ 3║ command: pg_dump --clean                                     ║                           │
-                         ╰──║ keep the newest 3                                            ║───────────────────────────╯
-                         ╭──║ remove after 30 days                                         ║───────────────────────────╮
-  Maximum age (days)     │ 3║                                                              ║                           │
-                         ╰──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
+                         ╔══║ repository and pushed to its remote. The backup acts on the  ║═══════════════════════════╗
+> Keep (number)          ║ 4║ next update.                                                 ║                           ║
+                         ╚══║ backup.retention.keep: 3 -> 4                                ║═══════════════════════════╝
+                         the║                                                              ║ set                        
+                         ╭──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
+  Maximum age (days)     │ 3║ y yes, do it  n/esc/enter cancel                             ║                           │
+                         ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

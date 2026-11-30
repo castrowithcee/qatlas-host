@@ -71,6 +71,11 @@ func Open(stateDir string) (*Store, error) {
 	return &Store{store: st}, nil
 }
 
+// CheckFormat checks the format number of the grants file in stateDir without changing it.
+func CheckFormat(stateDir string) error {
+	return formatnum.CheckFile(filepath.Join(stateDir, fileName), "schema", fileSchema)
+}
+
 // validate checks the shape of every grant: the form of its parts and the uniqueness of its ID and of its
 // user, action and stack. What the parts mean is the business of the caller.
 func validate(list []control.Grant) error {

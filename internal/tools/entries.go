@@ -211,6 +211,7 @@ var entries = []Entry{
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
 	local("hook.list", ClassRead, ScopeHost, "List the webhooks of the stacks without hashes or secrets.", none, "hook list"),
+	local("host.doctor", ClassRead, ScopeHost, "Check the host and the qhost services and report each finding with its cause and next step.", none, "doctor"),
 	local("host.diagnose", ClassRead, ScopeHost, "Write a diagnostic package.", object(nil, props{"out": str()}), "diagnose"),
 	local("host.update.status", ClassRead, ScopeHost, "Show the installed version and the latest stable release.", none, "update status"),
 

@@ -48,7 +48,7 @@ func TestBackupSwitchOffWithoutListsSavesOnlyTheSwitch(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
 	send(m, "right", "f2") // the switch is the first field: on to off
-	contains(t, m, "backups of this stack are switched off")
+	contains(t, m, "backup.enabled")
 	send(m, "y")
 	off := false
 	want := &control.StackBackupSettings{Enabled: &off}

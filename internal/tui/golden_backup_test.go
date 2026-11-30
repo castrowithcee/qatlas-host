@@ -57,11 +57,11 @@ func TestGoldenBackupServiceProblem(t *testing.T) {
 		b := backupBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: backup.volumes[1]: \"old volume\" is not a volume name")
 		return b
-	}, seq(toBackupForm, keys("f2", "y"))...)
+	}, seq(toKeep, keys("backspace", "4", "f2", "y"))...)
 }
 
 func TestGoldenBackupConfirm(t *testing.T) {
-	goldenUpdate(t, "detail.backup.confirm", backupBackend, seq(toBackupForm, keys("f2"))...)
+	goldenUpdate(t, "detail.backup.confirm", backupBackend, seq(toKeep, keys("backspace", "4", "f2"))...)
 }
 
 func TestGoldenBackupDone(t *testing.T) {
