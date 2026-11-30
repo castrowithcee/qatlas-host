@@ -224,6 +224,8 @@ var entries = []Entry{
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),
 	local("host.file.write", ClassRoot, ScopeHost, "Write, create, copy, move or remove files and folders of the host, as the file actions of host.apply.",
 		object([]string{"action"}, props{"action": str(), "args": strList()}), "host apply"),
+	local("host.doctor.fix", ClassRoot, ScopeHost, "Repair the findings of the doctor that offer a repair, after the plan and a confirmation.",
+		object(nil, props{"findings": strList()}), "doctor"),
 	local("host.deploy-service.setup", ClassRoot, ScopeHost, "Set up the deploy service as its own system user or for a rootless engine.",
 		object(nil, props{"rootless": str()}), "deploy-service setup"),
 	local("host.deploy-service.refresh", ClassRoot, ScopeHost, "Bring the deploy service instances to the template of this program.",

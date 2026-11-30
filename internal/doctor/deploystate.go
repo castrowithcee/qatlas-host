@@ -56,7 +56,8 @@ func (e Env) refusalFinding(err error, slugs slugger) kit.Finding {
 			cause = fmt.Sprintf("the file has no format number (field %q), this version reads %d", fe.Field, fe.Expected)
 		}
 		return kit.Finding{ID: "deploy-stored." + slugs.of(file), Severity: kit.SeverityError, Subject: file, Cause: cause,
-			NextStep: "Use the qhost version that wrote the file, or move the file aside next to itself, never delete it, and restart the deploy service."}
+			NextStep: "Use the qhost version that wrote the file, or set it aside with 'sudo qhost doctor --fix', which keeps it.",
+			Repair:   e.asideRepair(file)}
 	case errors.As(err, &pe):
 		file := strip(pe.Path)
 		return kit.Finding{ID: "deploy-stored." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
