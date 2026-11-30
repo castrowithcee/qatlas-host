@@ -36,7 +36,9 @@ func newStackActionCommand(program *cobracli.Program, state *notRunning, verb st
 		Long: long + "\n\nThe command is refused while a run of the stack is active. At a terminal it asks first (default no);\n" +
 			"without a terminal it refuses unless --yes is given (with --agent, --yes is always needed). Run it with\n" +
 			"sudo; a restart also runs without sudo when a grant for stack.restart covers the stack. See 'qhost help\n" +
-			"containers' and 'qhost help grants'.",
+			"containers' and 'qhost help grants'. While the observation after an update runs, the question first\n" +
+			"says when it ends and what the action does to it: stop turns off the monitoring and with it the\n" +
+			"automatic return, restart interrupts a data migration that still runs.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
@@ -46,6 +48,7 @@ func newStackActionCommand(program *cobracli.Program, state *notRunning, verb st
 			if verb == "stop" {
 				question = "Stop stack " + args[0] + " and keep it stopped until it is started?"
 			}
+			question = withObserveNotice(c, question, verb, args[0])
 			return gate.Run(cobracli.Request{Question: question}, func() error {
 				var res control.StackActionResult
 				err := callFor(c.Context(), control.StackActionTimeout, targetOf(c.Context()).endpoint(), stackActionCommands[verb],

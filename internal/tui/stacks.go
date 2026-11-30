@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -394,46 +393,4 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 		}
 	}
 	return []string{r.name, current, available, mode, state, last, findings}
-}
-
-// itemIDs gives every row a list ID that holds no control character. Names that escape to the same text get a
-// counter, so no row is lost.
-func itemIDs(rows []stackRow) []kittui.ItemID {
-	names := make([]string, len(rows))
-	for i, r := range rows {
-		names[i] = r.name
-	}
-	ids := uniqueIDs(names)
-	// A name that two engines have gets the engine in its ID, so the ID names one stack of one engine.
-	count := map[string]int{}
-	for _, r := range rows {
-		count[r.name]++
-	}
-	var dup []string
-	var at []int
-	for i, r := range rows {
-		if count[r.name] > 1 {
-			dup, at = append(dup, r.engine+"\x00"+r.name), append(at, i)
-		}
-	}
-	for j, id := range uniqueIDs(dup) {
-		ids[at[j]] = id
-	}
-	return ids
-}
-
-// uniqueIDs is itemIDs for any names.
-func uniqueIDs(names []string) []kittui.ItemID {
-	ids := make([]kittui.ItemID, len(names))
-	used := map[kittui.ItemID]bool{}
-	for i, name := range names {
-		base := kittui.Escape(name)
-		id := kittui.ItemID(base)
-		for n := 2; used[id] || id == ""; n++ {
-			id = kittui.ItemID(base + "#" + strconv.Itoa(n))
-		}
-		used[id] = true
-		ids[i] = id
-	}
-	return ids
 }

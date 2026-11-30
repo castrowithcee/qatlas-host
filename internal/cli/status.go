@@ -43,7 +43,8 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"and start time; for a user of the group qhost who is no administrator it shows that it runs and is reserved for administrators. The deploy\n" +
 			"service is shown as not set up until 'sudo qhost deploy-service setup'; then status asks it for its version and start time, the state of the last poll of each stack folder\n" +
 			"and, per stack, what is deployed, pending or running, the last run result, a pause after a failed rollback, the operator's pause and pin, the observation time after an update, and the findings,\n" +
-			"and whether the maintenance window is open and when it opens next (see 'qhost window'). A stack is listed as\n" +
+			"whether the maintenance window is open and when it opens next (see 'qhost window'), and backups: on or off, the host's switch for all stacks\n" +
+			"(see 'qhost stack backup host'); where a stack's backup comes from is in 'qhost stack settings'. A stack is listed as\n" +
 			"stack.<name>; when another stack folder holds its name, as source.<id>.stack.<name> (see 'qhost help sources').\n" +
 			"A stack folder of the system engine with the finding git-unsafe shows the reason in git_unsafe and the next step in\n" +
 			"git_unsafe_fix: 'sudo qhost source secure <path>' (see 'Git in a stack folder' in 'qhost help sources').\n" +
@@ -83,6 +84,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 				fields = append(fields, output.Field{Name: "window_open", Value: w.Open},
 					output.Field{Name: "window_next_opening", Value: w.NextOpening.Format(time.RFC3339)})
 			}
+			fields = append(fields, backupsFields("", st.Backups)...)
 			fields = append(fields, output.Field{Name: "deploy_service", Value: "running"})
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: append(fields, host...)})
 		},
@@ -165,6 +167,7 @@ func instanceFields(ctx context.Context) []output.Field {
 			out = append(out, output.Field{Name: p + "deploy_service", Value: "running"},
 				output.Field{Name: p + "version", Value: st.Version},
 				output.Field{Name: p + "started_at", Value: st.StartedAt.UTC().Format(time.RFC3339)})
+			out = append(out, backupsFields(p, st.Backups)...)
 			out = append(out, entryFields(p, rootlessPrefix+inst.User(), st.Engine)...)
 			continue
 		case errors.Is(err, client.ErrNotRunning):
@@ -182,6 +185,15 @@ func instanceFields(ctx context.Context) []output.Field {
 		out = append(out, output.Field{Name: p + "deploy_service", Value: state})
 	}
 	return out
+}
+
+// backupsFields is the host-wide backup switch of a deploy service, "on" or "off"; a service that does not tell
+// shows nothing.
+func backupsFields(prefix, state string) []output.Field {
+	if state == "" {
+		return nil
+	}
+	return []output.Field{{Name: prefix + "backups", Value: state}}
 }
 
 // stateHint is shown where the state files of a service that does not run could not be checked.
@@ -345,7 +357,7 @@ func failureOf(err error) error {
 			NextStep: "Update the service to a version that can back up stacks.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeNoBackupRules:
 		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "Add a backup section to the stack settings in the qhost TUI or with 'qhost stack settings set' (see 'qhost help stack-settings').", Cause: err}
+			NextStep: "The stack has no backup section, no data/ directory and no named volume of its own, so there is nothing to save. Add a backup section to the stack settings (qhost TUI or 'qhost stack settings set'), or a data/ directory or a named volume to the stack; see 'qhost help backups'.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchBackup:
 		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
 			NextStep: "List the backups with 'qhost stack backup list <stack>'.", Cause: err}

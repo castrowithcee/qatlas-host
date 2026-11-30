@@ -21,26 +21,36 @@ var ErrNoSettings = errors.New("the stack has no settings")
 // StackSettings returns the settings of the stack as the working copy has them, nil when it has none. A stack
 // that cannot be read is refused with ErrUnreadable.
 func (e *Engine) StackSettings(ctx context.Context, name string) (*stacks.Rules, error) {
-	b, err := e.cfg.Source()
+	st, err := e.LoadStack(ctx, name)
 	if err != nil {
 		return nil, err
 	}
+	return st.Rules, nil
+}
+
+// LoadStack returns the stack as the working copy has it, with its settings. A stack that cannot be read is
+// refused with ErrUnreadable.
+func (e *Engine) LoadStack(ctx context.Context, name string) (stacks.Stack, error) {
+	b, err := e.cfg.Source()
+	if err != nil {
+		return stacks.Stack{}, err
+	}
 	if err := e.lockCommand(ctx); err != nil {
-		return nil, err
+		return stacks.Stack{}, err
 	}
 	defer e.lock.Unlock()
 	list, err := stacks.Load(b.Dir)
 	if err != nil {
-		return nil, fmt.Errorf("read stacks: %w", err)
+		return stacks.Stack{}, fmt.Errorf("read stacks: %w", err)
 	}
 	i := slices.IndexFunc(list, func(s stacks.Stack) bool { return s.Name == name })
 	switch {
 	case i < 0:
-		return nil, ErrUnknownStack
+		return stacks.Stack{}, ErrUnknownStack
 	case list[i].Err != nil:
-		return nil, fmt.Errorf("%w: %s", ErrUnreadable, e.text(list[i].Err.Error()))
+		return stacks.Stack{}, fmt.Errorf("%w: %s", ErrUnreadable, e.text(list[i].Err.Error()))
 	}
-	return list[i].Rules, nil
+	return list[i], nil
 }
 
 // SetSettings makes rules the settings of the stack: a commit that writes them to the stack's settings file
