@@ -697,22 +697,7 @@ func yesNo(t kittui.Translator, v bool) string {
 // ask opens the confirmation of a change. Cancel is the default answer; a destructive change also marks the
 // yes answer.
 func (m *Model) ask(title kittui.TextID, question, consequence string, details []string, destructive bool, yes func() tea.Cmd) {
-	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
-		return
-	}
-	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: dialogLines(details),
-		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
-	if destructive {
-		spec.Danger, spec.Irreversible = actYes, true
-	}
-	dialog, err := newDialog(spec, m.keys, m.text)
-	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-		return
-	}
-	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes}
+	m.askLines(title, question, consequence, dialogLines(details), destructive, yes)
 }
 
 // askSheet opens a question that fills the workspace, for one with more to read than a dialog holds; body

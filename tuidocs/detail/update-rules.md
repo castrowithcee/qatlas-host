@@ -6,7 +6,7 @@ screens: ["title:title.updaterules", "title:title.tags", "title:title.changelog"
 ---
 # Update rules of a stack
 
-This form sets how the stack is updated. Saving changes only the update rules and leaves backup, check and compose files as they are. {save} checks the values and opens a question. Its {yes} creates a commit with the new rules in the stack folder and pushes it where the folder has a remote. The rules act from the next update. {no} or {enter} cancels.
+This form sets how the stack is updated. Saving changes only the update rules and leaves backup, check and compose files as they are. {save} checks the values and opens a question that lists only the changed fields, each with its old and new value. A save without a change is refused. A change to mode automatic, ceiling major, major jump direct or observation off is marked. Its {yes} creates a commit with the new rules in the stack folder and pushes it where the folder has a remote. The rules act from the next update. {no} or {enter} cancels.
 
 - {next} and {prev} move between the fields. {enter} chooses a value in a choice field.
 - Mode: automatic updates in the maintenance window, manual only on request.

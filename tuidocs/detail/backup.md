@@ -6,7 +6,7 @@ screens: ["title:title.backup", "title:title.backuppaths", "title:title.backupco
 ---
 # Backup of a stack
 
-This form sets what is saved in a backup of the stack and how long backups are kept. A backup needs at least one data directory, volume or command. Saving changes only the backup and leaves update rules, check and compose files as they are. {save} checks the values and opens a question. Its {yes} creates a commit with the new settings in the stack folder and pushes it where the folder has a remote. The backup acts on the next update. {no} or {enter} cancels.
+This form sets what is saved in a backup of the stack and how long backups are kept. A backup needs at least one data directory, volume or command. Saving changes only the backup and leaves update rules, check and compose files as they are. {save} checks the values and opens a question that lists only the changed fields, each with its old and new value. A save without a change is refused. Its {yes} creates a commit with the new settings in the stack folder and pushes it where the folder has a remote. The backup acts on the next update. {no} or {enter} cancels.
 
 - {next} and {prev} move between the fields.
 - Data directories: folders below the stack folder that are saved. A list, {enter} on the field opens its editor.
