@@ -32,6 +32,14 @@ func SeeStackChecks(cfg *Config, passed func(time.Time)) func(ctx context.Contex
 	return func(ctx context.Context, name string) { p.Load().CheckStack(ctx, name) }
 }
 
+// FirstChecksIdle returns the option that makes Run hand over its check after the first run of a stack, and the
+// function that tells whether every such check has ended or waits for a repeat.
+func FirstChecksIdle() (opt func(*Config), idle func() bool) {
+	var f atomic.Pointer[firstCheck]
+	opt = func(c *Config) { c.firstHook = func(fc *firstCheck) { f.Store(fc) } }
+	return opt, func() bool { fc := f.Load(); return fc == nil || fc.idle() }
+}
+
 // RunAsRoot makes the service judge write access as the root service of the system engine for one test.
 func RunAsRoot(t interface{ Cleanup(func()) }) {
 	old := runsAsRoot

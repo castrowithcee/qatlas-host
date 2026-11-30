@@ -111,6 +111,8 @@ type Config struct {
 	registryHook func(*control.Registry)
 	// pollHook, when set, sees the regular registry check before it starts. Tests only.
 	pollHook func(*pollService)
+	// firstHook, when set, sees the check after a stack's first run before any run. Tests only.
+	firstHook func(*firstCheck)
 }
 
 // Run serves the channel until ctx ends and then returns nil: a stop request is the normal way for the service
@@ -187,8 +189,12 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if deployer != nil {
 		deployer = redactingDeployer{next: deployer, r: secrets}
 	}
+	first := newFirstCheck(log)
+	if cfg.firstHook != nil {
+		cfg.firstHook(first)
+	}
 	eng, err := openSources(cfg.StateDir, store, cfg.Git, engine.Config{
-		Deployer: deployer, Events: notifier.runEvent, Redact: secrets.Apply, Interval: cfg.PollInterval, Clock: cfg.Clock,
+		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, Interval: cfg.PollInterval, Clock: cfg.Clock,
 	}, log)
 	if err != nil {
 		return fmt.Errorf("prepare the stack folders: %w", err)
@@ -205,6 +211,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
+	defer first.bind(ctx, upd, cfg.Clock)()
 	win, err := newWindowService(cfg.StateDir, cmp.Or(cfg.WindowHostFile, window.HostFilePath), cfg.WindowHostPoll, upd, cfg.Clock, log, func(n UpdateNotice) {
 		if cfg.OnUpdateAvailable != nil {
 			cfg.OnUpdateAvailable(n)
@@ -214,6 +221,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return fmt.Errorf("prepare the maintenance window: %w", err)
 	}
+	poll := newPollService(win, cfg.Clock)
+	first.poll = poll
 	if err := registerWindowCommands(registry, win); err != nil {
 		return err
 	}
@@ -231,14 +240,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	db := groupDB{group: cmp.Or(cfg.GroupFile, defaultGroupFile), passwd: cmp.Or(cfg.PasswdFile, defaultPasswdFile)}
-	var proposalNow func() time.Time
-	if cfg.Clock != nil {
-		proposalNow = cfg.Clock.Now
-	}
-	grantNow := proposalNow
-	if grantNow == nil {
-		grantNow = time.Now
-	}
+	proposalNow, grantNow := clockNows(cfg.Clock)
 	grantStore, err := grants.Open(cfg.StateDir)
 	if err != nil {
 		return fmt.Errorf("prepare the grants: %w", err)
@@ -317,7 +319,6 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		win.sched.Run(ctx)
 	}()
 	defer func() { <-windowDone }()
-	poll := newPollService(win, cfg.Clock)
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)
 	}
@@ -347,4 +348,13 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, log, audit)
 	log.Info("service stopped")
 	return nil
+}
+
+// clockNows returns the clock's reading of now, nil for the system clock, and the same with the system clock
+// filled in.
+func clockNows(c window.Clock) (proposal, grant func() time.Time) {
+	if c == nil {
+		return nil, time.Now
+	}
+	return c.Now, c.Now
 }
