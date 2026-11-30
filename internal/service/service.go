@@ -26,6 +26,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	registryclient "github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/stacksize"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -58,6 +59,9 @@ type Config struct {
 	// Backups saves and restores the data of a stack. Nil means the backup commands answer that backups are
 	// not available.
 	Backups Backups
+	// Sizes measures the stacks and keeps their last measurement. Nil means the size commands answer that sizes
+	// are not available.
+	Sizes *stacksize.Service
 	// Registry configures the registry clients of the update detection; tests point it at a local server. Its
 	// Credential is ignored: logins come from registryCredential.
 	Registry registryclient.Options
@@ -223,7 +227,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerChangeCommands(registry, eng); err != nil {
 		return err
 	}
-	if err := registerBackupCommands(registry, eng, cfg.Backups, secrets.Apply,
+	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
 		func(st stacks.Stack) { registerStackSecrets(secrets, st) }, log); err != nil {
 		return err
 	}
@@ -305,12 +309,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		eng.run(ctx)
 	}()
 	defer func() { <-engineDone }()
-	monitorDone := make(chan struct{})
-	go func() {
-		defer close(monitorDone)
-		mon.run(ctx)
-	}()
-	defer func() { <-monitorDone }()
+	defer background(ctx, mon.run)()
+	defer background(ctx, cfg.Sizes.Run)()
 	windowDone := make(chan struct{})
 	go func() {
 		defer close(windowDone)

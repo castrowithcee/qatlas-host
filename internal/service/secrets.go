@@ -96,6 +96,16 @@ func (d redactingDeployer) WillBackup(st stacks.Stack) bool {
 	return !ok || p.WillBackup(st)
 }
 
+// BackupSpace implements engine.BackupSpaceChecker; a deployer that cannot look has no warning.
+func (d redactingDeployer) BackupSpace(ctx context.Context, st stacks.Stack, backup bool) string {
+	c, ok := d.next.(engine.BackupSpaceChecker)
+	if !ok {
+		return ""
+	}
+	registerStackSecrets(d.r, st)
+	return c.BackupSpace(ctx, st, backup)
+}
+
 func (d redactingDeployer) Start(ctx context.Context, st stacks.Stack, log *engine.Log) error {
 	registerStackSecrets(d.r, st)
 	return d.next.Start(ctx, st, log)

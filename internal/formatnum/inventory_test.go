@@ -47,6 +47,7 @@ var stores = []store{
 	{"service", "service/logstore.go", "service-log/<id>.jsonl (first line)", "schema", true},
 	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true},
 	{"deploylog", "deploylog/deploylog.go", "<state>/audit/<day>.jsonl (every line)", "format", true},
+	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true},
 	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true},
 }
 

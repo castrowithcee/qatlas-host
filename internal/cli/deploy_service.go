@@ -117,9 +117,14 @@ func newDeployRunCommand() *cobra.Command {
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
 			deployer.Exec.HelperImage = backupImage
 			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups = version, target.endpoint, target.stateDir, deployer, backups
+			logger := slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid())
+			sizes, err := newStackSizes(target, backups, logger)
+			if err != nil {
+				return err
+			}
+			cfg.Sizes, deployer.Space = sizes, sizes.Warn
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir = target.socket, target.engine, target.hookDir
-			return service.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
-				cfg)
+			return service.Run(ctx, logger, cfg)
 		},
 	}
 	cmd.Flags().StringVar(&instance, "instance", "", "run the instance for the rootless engine of this user")
