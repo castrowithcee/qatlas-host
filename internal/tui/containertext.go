@@ -16,6 +16,7 @@ const (
 	textCtRestarting kittui.TextID = "ct.state.restarting"
 	textCtStopped    kittui.TextID = "ct.state.stopped"
 	textCtStarting   kittui.TextID = "ct.state.starting"
+	textCtRunning    kittui.TextID = "ct.state.running"
 
 	textCtGroupOwn      kittui.TextID = "ct.group.own"
 	textCtGroupForeign  kittui.TextID = "ct.group.foreign"
@@ -45,6 +46,16 @@ const (
 	textCtNetworks kittui.TextID = "ct.networks"
 	textCtLabels   kittui.TextID = "ct.labels"
 	textCtEnvNames kittui.TextID = "ct.envnames"
+
+	textCtHealth     kittui.TextID = "ct.health"
+	textCtNoHealth   kittui.TextID = "ct.health.none"
+	textCtHcShell    kittui.TextID = "ct.health.shell"
+	textCtHcExec     kittui.TextID = "ct.health.exec"
+	textCtHcParams   kittui.TextID = "ct.health.params"
+	textCtHcDefault  kittui.TextID = "ct.health.default"
+	textCtHcResult   kittui.TextID = "ct.health.result"
+	textCtHcNoResult kittui.TextID = "ct.health.noresult"
+	textCtHcCut      kittui.TextID = "ct.health.cut"
 
 	textDetailContainers kittui.TextID = "detail.containers"
 
@@ -138,6 +149,7 @@ func containerEnglish() map[kittui.TextID]string {
 		textCtRestarting: "restarting",
 		textCtStopped:    "stopped",
 		textCtStarting:   "starting",
+		textCtRunning:    "running",
 
 		textCtGroupOwn:      "own stack %s",
 		textCtGroupForeign:  "foreign project %s",
@@ -167,6 +179,16 @@ func containerEnglish() map[kittui.TextID]string {
 		textCtNetworks: "Networks",
 		textCtLabels:   "Labels",
 		textCtEnvNames: "Environment variables (names only)",
+
+		textCtHealth:     "Health check",
+		textCtNoHealth:   "no health check",
+		textCtHcShell:    "shell command: %s",
+		textCtHcExec:     "command: %s",
+		textCtHcParams:   "every %s, timeout %s, retries %s",
+		textCtHcDefault:  "default",
+		textCtHcResult:   "last result %s, exit code %d",
+		textCtHcNoResult: "no result yet",
+		textCtHcCut:      "[output shortened]",
 
 		textDetailContainers: "Containers",
 
@@ -261,6 +283,7 @@ func containerGerman() map[kittui.TextID]string {
 		textCtRestarting: "Neustart",
 		textCtStopped:    "gestoppt",
 		textCtStarting:   "startet",
+		textCtRunning:    "läuft",
 
 		textCtGroupOwn:      "eigener Stack %s",
 		textCtGroupForeign:  "fremdes Projekt %s",
@@ -290,6 +313,16 @@ func containerGerman() map[kittui.TextID]string {
 		textCtNetworks: "Netze",
 		textCtLabels:   "Labels",
 		textCtEnvNames: "Umgebungsvariablen (nur Namen)",
+
+		textCtHealth:     "Healthcheck",
+		textCtNoHealth:   "kein Healthcheck",
+		textCtHcShell:    "Shell-Kommando: %s",
+		textCtHcExec:     "Kommando: %s",
+		textCtHcParams:   "alle %s, Timeout %s, Wiederholungen %s",
+		textCtHcDefault:  "Standard",
+		textCtHcResult:   "letztes Ergebnis %s, Exit-Code %d",
+		textCtHcNoResult: "noch kein Ergebnis",
+		textCtHcCut:      "[Ausgabe gekürzt]",
 
 		textDetailContainers: "Container",
 
