@@ -13,9 +13,9 @@ import (
 )
 
 // CheckState reads the files that hold the core state of a deploy service in stateDir and returns the first
-// format number refusal, which names the file, or the first read error, such as a missing permission. It uses
-// the readers of the service and changes nothing, so it can run while the service does not. A new file of the
-// core state belongs in coreRefusals, or 'qhost status' cannot name it.
+// format number refusal or damaged file, which names the file, or the first read error, such as a missing
+// permission. It uses the readers of the service and changes nothing, so it can run while the service does not. A
+// new file of the core state belongs in coreRefusals, or 'qhost status' cannot name it.
 func CheckState(stateDir string) error {
 	if errs := coreRefusals(stateDir); len(errs) > 0 {
 		return errs[0]
@@ -24,8 +24,8 @@ func CheckState(stateDir string) error {
 }
 
 // StateRefusals is CheckState with every refusal instead of the first, in the order of the files, and with the
-// grants file besides the core state. Each is a format number refusal (errors.As to *formatnum.Error) or a read
-// error. It changes nothing.
+// grants file besides the core state. Each is a format number refusal (errors.As to *formatnum.Error), a damaged
+// file (*formatnum.DamagedError) or a read error. It changes nothing.
 func StateRefusals(stateDir string) []error {
 	errs := coreRefusals(stateDir)
 	if err := grants.CheckFormat(stateDir); err != nil {

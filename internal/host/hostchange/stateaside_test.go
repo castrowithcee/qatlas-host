@@ -31,11 +31,16 @@ func (f *fileFixture) stateFile(t *testing.T, rel, text string) string {
 
 func TestStateAsideRenamesJournalsAndUndoes(t *testing.T) {
 	f := asideFixture(t)
-	for _, rel := range []string{
+	// The last file is damaged: the action moves it as it is, whatever it holds.
+	for i, rel := range []string{
 		"var/lib/qhost-deploy/sources.json", "var/lib/qhost-deploy-alice/grants.json", "etc/qhost-hook/config.json",
-		"etc/qhost-deploy/window.json", "var/lib/qhost-deploy/sources/ab12/engine.json",
+		"etc/qhost-deploy/window.json", "var/lib/qhost-deploy/sources/ab12/engine.json", "var/lib/qhost-deploy/notify.json",
 	} {
-		p := f.stateFile(t, rel, `{"version":99}`)
+		text := `{"version":99}`
+		if i == 5 {
+			text = `{"schema":2,"channels":[`
+		}
+		p := f.stateFile(t, rel, text)
 		q := AsideName(p, asideStamp)
 		ino := statOf(t, p).Ino
 		res := f.change(t, ActionStateAside, p, q)
@@ -47,7 +52,7 @@ func TestStateAsideRenamesJournalsAndUndoes(t *testing.T) {
 			t.Fatalf("%s: journal %+v, error %v", rel, got, err)
 		}
 		wantGone(t, p)
-		if content(t, q) != `{"version":99}` || statOf(t, q).Ino != ino {
+		if content(t, q) != text || statOf(t, q).Ino != ino {
 			t.Fatalf("%s: the file must be kept as it is", rel)
 		}
 		if undo := f.undo(t, res.Entry.ID); undo.Entry.Result != ResultApplied {
@@ -58,8 +63,8 @@ func TestStateAsideRenamesJournalsAndUndoes(t *testing.T) {
 			t.Fatalf("%s: the undo must bring the same file back", rel)
 		}
 	}
-	if len(f.audited) != 10 {
-		t.Errorf("audited %d entries, want 10", len(f.audited))
+	if len(f.audited) != 12 {
+		t.Errorf("audited %d entries, want 12", len(f.audited))
 	}
 }
 

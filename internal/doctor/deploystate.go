@@ -16,8 +16,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/service"
 )
 
-// registerDeployState reports every stored file of the deploy service that this version refuses or cannot read,
-// each as a finding of its own. Root reads the state directory, so the check needs root.
+// registerDeployState reports every stored file of the deploy service that this version refuses, finds damaged or
+// cannot read, each as a finding of its own. Root reads the state directory, so the check needs root.
 func registerDeployState(reg *kit.Registry, env Env) error {
 	if !env.deploySetUp() {
 		return nil
@@ -47,7 +47,8 @@ func (e Env) refusalFindings(errs []error, sc stateScope) []kit.Finding {
 	return out
 }
 
-// refusalFinding names the file and, for a format number, the number found and the number this version reads.
+// refusalFinding names the file and, for a format number, the number found and the number this version reads. A
+// refused or damaged file can be set aside.
 func (e Env) refusalFinding(err error, slugs slugger, sc stateScope) kit.Finding {
 	strip := func(s string) string {
 		if e.Root == "" {
@@ -56,6 +57,7 @@ func (e Env) refusalFinding(err error, slugs slugger, sc stateScope) kit.Finding
 		return strings.ReplaceAll(s, e.Root, "")
 	}
 	var fe *formatnum.Error
+	var de *formatnum.DamagedError
 	var pe *fs.PathError
 	switch {
 	case errors.As(err, &fe):
@@ -66,6 +68,12 @@ func (e Env) refusalFinding(err error, slugs slugger, sc stateScope) kit.Finding
 		}
 		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file, Cause: cause,
 			NextStep: "Use the qhost version that wrote the file, or set it aside with 'sudo qhost doctor --fix', which keeps it.",
+			Repair:   e.asideRepair(file, sc.service)}
+	case errors.As(err, &de):
+		file := strip(de.File)
+		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
+			Cause:    "the file is damaged: it holds no JSON object, so this version cannot read it",
+			NextStep: "Restore the file from a copy, or set it aside with 'sudo qhost doctor --fix', which keeps it.",
 			Repair:   e.asideRepair(file, sc.service)}
 	case errors.As(err, &pe):
 		file := strip(pe.Path)
