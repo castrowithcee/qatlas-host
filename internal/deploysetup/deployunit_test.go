@@ -71,3 +71,19 @@ func TestDeployUnitRefusesAnyStartStepButThePreparation(t *testing.T) {
 		}
 	}
 }
+
+func TestDeployUnitAllowsOnlyTheStepAfterTheStartAsItsOneExecStartPost(t *testing.T) {
+	const started = "ExecStartPost=-+/usr/local/bin/qhost deploy-service started\n"
+	if !strings.Contains(string(packaging.DeployUnit), started) {
+		t.Fatal("the shipped unit lacks the step after the start")
+	}
+	if err := ValidateDeployUnit([]byte(strings.Replace(string(packaging.DeployUnit), started, "", 1))); err != nil {
+		t.Fatalf("a unit of an earlier release without the step is refused: %v", err)
+	}
+	for _, extra := range []string{"ExecStartPost=+/bin/sh -c id", "ExecStartPost=/usr/local/bin/qhost deploy-service started", "ExecStartPost="} {
+		unit := strings.Replace(string(packaging.DeployUnit), started, started+extra+"\n", 1)
+		if err := ValidateDeployUnit([]byte(unit)); err == nil {
+			t.Errorf("a unit with %q passed", extra)
+		}
+	}
+}

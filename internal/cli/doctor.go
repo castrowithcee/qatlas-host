@@ -70,13 +70,19 @@ func doctorTransitions() []doctor.Transition {
 // applyTransition makes one transition of 'update migrate' with the code of the update; a transition the host has
 // already is not made again.
 func applyTransition(ctx context.Context, name string) error {
-	for _, t := range transitions {
-		if t.name == name {
-			_, err := runTransitions(ctx, selfUpdate.root, []transition{t}, os.Stderr)
-			return err
-		}
+	root := selfUpdate.root
+	if _, err := runTransition(ctx, root, transitions, name, os.Stderr); err != nil {
+		return err
 	}
-	return fmt.Errorf("transition %s is not one of 'update migrate'", name)
+	// As in 'update migrate': a run that went forward lets the deploy service start again, and the move to root is
+	// done once the old account is gone.
+	if err := clearTakenBack(root); err != nil {
+		return err
+	}
+	if name == deployRootTransition.name {
+		return deployHost(root).RemoveOldAccount(ctx, os.Stderr)
+	}
+	return nil
 }
 
 // setAside renames a stored state file next to itself with the action of the journal of the host changes, which keeps

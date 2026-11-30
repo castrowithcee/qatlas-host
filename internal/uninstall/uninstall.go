@@ -48,7 +48,8 @@ const (
 	deployStateDir = "/var/lib/qhost-deploy"
 	// deployConfigDir is the configuration every deploy service reads, the host window among it.
 	deployConfigDir = "/etc/qhost-deploy"
-	// journalDir is the root-only journal of the changes of the host, below the folder of that name.
+	// journalDir is the root-only folder of the journal of the changes of the host and of the log and backups of the
+	// transitions.
 	journalDir = "/var/lib/qhost-host"
 )
 

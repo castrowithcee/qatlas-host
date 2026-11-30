@@ -229,15 +229,23 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"older installed version is refused, and the message names the release to update to first; a release that needs a\n" +
 	"fresh setup instead of an update is refused with that step. After the files are replaced and before the services\n" +
 	"restart, the newly installed program runs the transitions of its release for the setup and the stored state, each\n" +
-	"once and reported on standard error; a failure there is a warning and does not undo the update, and\n" +
-	"'sudo qhost update migrate' repeats that step. That program also renews every installed manpage that differs\n" +
+	"once, recorded in /var/lib/qhost-host/transitions/log.json and reported on standard error; before a transition\n" +
+	"changes anything, what it changes is backed up. If one fails, every transition of that run is taken back and the\n" +
+	"previous program and its files are put back, the services do not restart, and 'sudo qhost doctor' names the cause\n" +
+	"and the next step. If a part cannot be taken back, the new program stays, the update warns with what is left, and\n" +
+	"'sudo qhost update migrate' repeats the step. An update from a release before that step keeps the new program\n" +
+	"after a run that was taken back; the deploy service then does not start until 'sudo qhost update migrate'\n" +
+	"goes forward. The user and group qhost-deploy of older releases are removed only once the deploy service runs\n" +
+	"as root, by the step after its start or by the step of the update after its restart. That program also renews every\n" +
+	"installed manpage that differs\n" +
 	"from its own, so the pages match the program even after an update from an older release that replaced only the\n" +
-	"main one. The deploy service also runs its own transitions and the manpage renewal in the start\n" +
-	"step of its unit, before it opens its channel, so the restart finishes them even where an older program replaced\n" +
-	"the files and did not run this step. There it also hands the user and group number of the removed account qhost-deploy\n" +
-	"back to root where /etc/qhost-deploy and stack folders of the system engine still carry it. It also makes the .git of the stack folders root-only that an earlier\n" +
-	"release shared with its service account, so they deploy again without 'qhost source secure'; a folder it cannot\n" +
-	"secure keeps the finding git-unsafe, and 'qhost status' names the next step.\n" +
+	"main one. The deploy service also runs its own transitions and the manpage renewal in the start step of its unit,\n" +
+	"before it opens its channel, with the same log, so the restart finishes them even where an older program replaced\n" +
+	"the files and did not run this step; if one fails there, the run is taken back and the service does not start.\n" +
+	"There it also hands the user and group number of the account qhost-deploy back to root where /etc/qhost-deploy\n" +
+	"and stack folders of the system engine still carry it, and makes the .git of the stack folders root-only that an\n" +
+	"earlier release shared with its service account, so they deploy again without 'qhost source secure'; a folder it\n" +
+	"cannot secure keeps the finding git-unsafe, and 'qhost status' names the next step.\n" +
 	"If deploy service instances for rootless engines are set up, the newly installed program then replaces the\n" +
 	"template unit qhost-deploy@.service where it differs, reloads systemd and restarts every instance; a failure there is a\n" +
 	"warning and does not undo the update, and 'sudo qhost deploy-service refresh-instances' repeats that step. Where the\n" +

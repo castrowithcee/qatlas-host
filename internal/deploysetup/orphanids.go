@@ -10,8 +10,8 @@ import (
 	"syscall"
 )
 
-// OrphanIDs are the user and group number that the removed account qhost-deploy left behind: the owner and group
-// of the configuration folder when no account or group has that number. A field is -1 when there is none.
+// OrphanIDs are the user and group number that the account qhost-deploy of earlier releases leaves behind: the
+// owner and group of the configuration folder (see Host.OrphanIDs). A field is -1 when there is none.
 type OrphanIDs struct {
 	UID, GID int
 }
@@ -19,9 +19,10 @@ type OrphanIDs struct {
 // None reports whether there is no number left behind.
 func (o OrphanIDs) None() bool { return o.UID < 0 && o.GID < 0 }
 
-// OrphanIDs reads the numbers from the configuration folder /etc/qhost-deploy. Only a number without an account
-// or group counts: one a later account or group has cannot be told from a rightful owner. A missing folder, a link
-// or a folder of root has none.
+// OrphanIDs reads the numbers from the configuration folder /etc/qhost-deploy. A number counts when no account or
+// group has it, or when it is the one of the user or group qhost-deploy of earlier releases, which RemoveOldAccount
+// removes only after the transitions; one a later account or group has cannot be told from a rightful owner. A
+// missing folder, a link or a folder of root has none.
 func (h Host) OrphanIDs() (OrphanIDs, error) {
 	none := OrphanIDs{UID: -1, GID: -1}
 	info, err := h.lstat(h.path(configDir))
@@ -44,10 +45,10 @@ func (h Host) OrphanIDs() (OrphanIDs, error) {
 		return none, err
 	}
 	out := none
-	if !hasUID(accounts, st.Uid) {
+	if a, ok := accounts[Service]; ok && a.uid == st.Uid || !hasUID(accounts, st.Uid) {
 		out.UID = int(st.Uid)
 	}
-	if !hasGID(groups, st.Gid) {
+	if g, ok := groups[Service]; ok && g.gid == st.Gid || !hasGID(groups, st.Gid) {
 		out.GID = int(st.Gid)
 	}
 	return out, nil

@@ -41,12 +41,18 @@ func deployUnitLines() []string {
 	}
 }
 
+// startedLine is the step after the start, which runs outside the sandbox too; a unit of an earlier release lacks it.
+func startedLine() string {
+	return "ExecStartPost=-+" + sysservice.ServicePaths(Program, "").Program + " deploy-service started"
+}
+
 // ValidateDeployUnit checks the unit of the deploy service of the system engine: no user, group or additional
 // capability, and every line of the sandbox. A line may only be missing or wrong, never replaced by another that
 // widens the sandbox: a second CapabilityBoundingSet= or ReadWritePaths= is refused, and so is any ExecStartPre=
-// line but the one that prepares the service.
+// line but the one that prepares the service and any ExecStartPost= line but the step after the start.
 func ValidateDeployUnit(unit []byte) error {
 	want := deployUnitLines()
+	allowed := append(slices.Clone(want), startedLine())
 	var got []string
 	for _, l := range strings.Split(string(unit), "\n") {
 		got = append(got, strings.TrimSpace(l))
@@ -62,8 +68,8 @@ func ValidateDeployUnit(unit []byte) error {
 				return fmt.Errorf("the line %q is not allowed", l)
 			}
 		}
-		for _, only := range []string{"ExecStartPre=", "CapabilityBoundingSet=", "ReadWritePaths=", "ProtectHome=", "ProtectSystem="} {
-			if strings.HasPrefix(l, only) && !slices.Contains(want, l) {
+		for _, only := range []string{"ExecStartPre=", "ExecStartPost=", "CapabilityBoundingSet=", "ReadWritePaths=", "ProtectHome=", "ProtectSystem="} {
+			if strings.HasPrefix(l, only) && !slices.Contains(allowed, l) {
 				return fmt.Errorf("the line %q is not allowed", l)
 			}
 		}

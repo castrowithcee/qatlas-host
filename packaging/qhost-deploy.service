@@ -7,6 +7,7 @@ Wants=network-online.target
 Type=exec
 ExecStartPre=+/usr/local/bin/qhost deploy-service prepare
 ExecStart=/usr/local/bin/qhost deploy-service run
+ExecStartPost=-+/usr/local/bin/qhost deploy-service started
 ReadWritePaths=/run/qhost-deploy
 ReadWritePaths=-/run/qhost-hook/system
 InaccessiblePaths=-/var/lib/qhost

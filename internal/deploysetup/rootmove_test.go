@@ -58,7 +58,13 @@ func moveToRoot(f *fakeHost) (string, error) {
 	return report.String(), err
 }
 
-func TestMoveToRootConvertsTheOldSetupInOrderAndARepeatChangesNothing(t *testing.T) {
+func removeOldAccount(f *fakeHost) (string, error) {
+	var report bytes.Buffer
+	err := f.host.RemoveOldAccount(context.Background(), &report)
+	return report.String(), err
+}
+
+func TestMoveToRootConvertsTheOldSetupAndKeepsTheAccount(t *testing.T) {
 	f, chowns := oldHost(t)
 	if old, err := f.host.HasAccountSetup(); err != nil || !old {
 		t.Fatalf("old setup not found: %v %v", old, err)
@@ -67,13 +73,7 @@ func TestMoveToRootConvertsTheOldSetupInOrderAndARepeatChangesNothing(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := []string{
-		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf",
-		"systemctl daemon-reload",
-		"systemctl try-restart qhost-deploy",
-		"userdel qhost-deploy",
-	}
-	if !slices.Equal(f.calls, want) {
+	if want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf"}; !slices.Equal(f.calls, want) {
 		t.Fatalf("commands:\n%v\nwant\n%v", f.calls, want)
 	}
 	if got := f.read("/etc/tmpfiles.d/qhost-deploy.conf"); got != "d /run/qhost-deploy 2750 root qhost -\n" {
@@ -82,19 +82,66 @@ func TestMoveToRootConvertsTheOldSetupInOrderAndARepeatChangesNothing(t *testing
 	if wantOwn := []string{"/var/lib/qhost-deploy 0:0", "/var/lib/qhost-deploy/runs 0:0", "/var/lib/qhost-deploy/runs/one.json 0:0"}; !slices.Equal(*chowns, wantOwn) {
 		t.Fatalf("chowns %v, want %v", *chowns, wantOwn)
 	}
-	if strings.Count(report, "\n") != 7 || !strings.Contains(report, "deploy service to root: userdel qhost-deploy\n") {
+	if strings.Count(report, "\n") != 3 || strings.Contains(report, "userdel") {
+		t.Fatalf("report %q", report)
+	}
+	if old, err := f.host.HasAccountSetup(); err != nil || !old || !strings.Contains(f.read("/etc/passwd"), "qhost-deploy") {
+		t.Fatalf("the move removed the account: %v %v", old, err)
+	}
+}
+
+func TestRemoveOldAccountRemovesItAfterTheRestartAndARepeatChangesNothing(t *testing.T) {
+	f, _ := oldHost(t)
+	if _, err := moveToRoot(f); err != nil {
+		t.Fatal(err)
+	}
+	f.calls = nil
+	report, err := removeOldAccount(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
+	if !slices.Equal(f.calls, want) {
+		t.Fatalf("commands:\n%v\nwant\n%v", f.calls, want)
+	}
+	if !strings.Contains(report, "deploy service to root: userdel qhost-deploy\n") {
 		t.Fatalf("report %q", report)
 	}
 	if old, err := f.host.HasAccountSetup(); err != nil || old {
-		t.Fatalf("still old after the move: %v %v", old, err)
+		t.Fatalf("still old after the removal: %v %v", old, err)
 	}
 	if got := f.read("/etc/passwd") + f.read("/etc/group"); strings.Contains(got, "qhost-deploy") {
 		t.Fatalf("account database: %q", got)
 	}
+	f.calls = nil
+	if _, err := removeOldAccount(f); err != nil || len(f.calls) != 0 {
+		t.Fatalf("repeat: %v %v", f.calls, err)
+	}
 }
 
-func TestMoveToRootRemovesAGroupThatUserdelLeaves(t *testing.T) {
+func TestRemoveOldAccountKeepsTheAccountUntilTheMoveIsMadeAndTheServiceIsActive(t *testing.T) {
 	f, _ := oldHost(t)
+	if _, err := removeOldAccount(f); err != nil || len(f.calls) != 0 {
+		t.Fatalf("before the move: %v %v", f.calls, err)
+	}
+	if _, err := moveToRoot(f); err != nil {
+		t.Fatal(err)
+	}
+	f.failOn, f.calls = "systemctl is-active", nil
+	report, err := removeOldAccount(f)
+	if err != nil || slices.Contains(f.calls, "userdel qhost-deploy") || !strings.Contains(report, "qhost-deploy is not active") {
+		t.Fatalf("inactive: err %v, commands %v, report %q", err, f.calls, report)
+	}
+	if !strings.Contains(f.read("/etc/passwd"), "qhost-deploy") {
+		t.Fatal("the account went although the service is not active")
+	}
+}
+
+func TestRemoveOldAccountRemovesAGroupThatUserdelLeaves(t *testing.T) {
+	f, _ := oldHost(t)
+	if _, err := moveToRoot(f); err != nil {
+		t.Fatal(err)
+	}
 	f.put("/etc/passwd", basePasswd) // the user is gone, the group stays
 	if old, err := f.host.HasAccountSetup(); err != nil || !old {
 		t.Fatalf("a leftover group is not found: %v %v", old, err)
@@ -103,7 +150,7 @@ func TestMoveToRootRemovesAGroupThatUserdelLeaves(t *testing.T) {
 		f.calls = append(f.calls, name+" "+strings.Join(args, " "))
 		return nil
 	}
-	if _, err := moveToRoot(f); err != nil {
+	if _, err := removeOldAccount(f); err != nil {
 		t.Fatal(err)
 	}
 	if f.calls[len(f.calls)-1] != "groupdel qhost-deploy" || slices.Contains(f.calls, "userdel qhost-deploy") {
@@ -111,28 +158,25 @@ func TestMoveToRootRemovesAGroupThatUserdelLeaves(t *testing.T) {
 	}
 }
 
-func TestMoveToRootAfterAFailureStopsThereAndARepeatReachesTheTarget(t *testing.T) {
-	f, chowns := oldHost(t)
+func TestRemoveOldAccountAfterAFailedRestartKeepsTheAccountAndARepeatRemovesIt(t *testing.T) {
+	f, _ := oldHost(t)
+	if _, err := moveToRoot(f); err != nil {
+		t.Fatal(err)
+	}
 	f.failOn = "systemctl try-restart"
-	_, err := moveToRoot(f)
+	_, err := removeOldAccount(f)
 	if err == nil || !strings.Contains(err.Error(), "systemctl try-restart qhost-deploy") {
 		t.Fatalf("error %v", err)
 	}
 	if slices.Contains(f.calls, "userdel qhost-deploy") || !strings.Contains(f.read("/etc/passwd"), "qhost-deploy") {
 		t.Fatalf("the account went although the restart failed: %v", f.calls)
 	}
-	if old, err := f.host.HasAccountSetup(); err != nil || !old {
-		t.Fatal("a half-done move is not repeated")
-	}
-	f.failOn, f.calls, *chowns = "", nil, nil
-	if _, err := moveToRoot(f); err != nil {
+	f.failOn, f.calls = "", nil
+	if _, err := removeOldAccount(f); err != nil {
 		t.Fatal(err)
 	}
-	if !slices.Contains(f.calls, "userdel qhost-deploy") || len(*chowns) != 3 {
-		t.Fatalf("commands %v, chowns %v", f.calls, *chowns)
-	}
-	if old, _ := f.host.HasAccountSetup(); old || strings.Contains(f.read("/etc/passwd"), "qhost-deploy") {
-		t.Fatal("the repeat did not reach the target")
+	if old, _ := f.host.HasAccountSetup(); old || !slices.Contains(f.calls, "userdel qhost-deploy") {
+		t.Fatalf("the repeat did not remove the account: %v", f.calls)
 	}
 }
 
@@ -219,28 +263,67 @@ func TestMoveToRootRefusesAUnitThatStillRunsAsTheAccount(t *testing.T) {
 	}
 }
 
-func TestMoveToRootAtStartNeitherReloadsNorRestartsAndAnOuterRunAfterItSucceeds(t *testing.T) {
-	f, chowns := oldHost(t)
-	f.put("/run/qhost-deploy/.keep", "") // the channel folder the old rule left to qhost-deploy:qhost
+func removeAfterStart(f *fakeHost, pid string) (string, error) {
 	var report bytes.Buffer
-	if err := f.host.MoveToRootAtStart(context.Background(), &report); err != nil {
+	err := f.host.RemoveOldAccountAfterStart(context.Background(), &report, pid)
+	return report.String(), err
+}
+
+func TestRemoveOldAccountAfterStartRemovesItOnlyWhenTheMainProcessRunsAsRoot(t *testing.T) {
+	f, _ := oldHost(t)
+	f.put("/proc/4242/status", "Name:\tqhost\nUid:\t0\t0\t0\t0\n")
+	f.put("/proc/4343/status", "Name:\tqhost\nUid:\t996\t996\t996\t996\n")
+	if _, err := removeAfterStart(f, "4242"); err != nil || len(f.calls) != 0 {
+		t.Fatalf("before the move: %v %v", f.calls, err)
+	}
+	if _, err := moveToRoot(f); err != nil {
 		t.Fatal(err)
 	}
-	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "userdel qhost-deploy"}
-	if !slices.Equal(f.calls, want) {
-		t.Fatalf("commands:\n%v\nwant\n%v", f.calls, want)
+	for _, pid := range []string{"4343", "", "4444", "../4242"} {
+		f.calls = nil
+		report, err := removeAfterStart(f, pid)
+		if err != nil || len(f.calls) != 0 || !strings.Contains(report, "does not run as root") {
+			t.Fatalf("main process %q: err %v, commands %v, report %q", pid, err, f.calls, report)
+		}
 	}
-	if got := f.read("/etc/tmpfiles.d/qhost-deploy.conf"); got != "d /run/qhost-deploy 2750 root qhost -\n" || len(*chowns) != 3 {
-		t.Fatalf("rule %q, chowns %v", got, *chowns)
-	}
-	// The outer run of the update calls try-restart, whose start step ran the code above; its own account steps
-	// then find nothing left and do not fail.
 	f.calls = nil
-	if err := f.host.MoveToRoot(context.Background(), &report); err != nil {
+	if _, err := removeAfterStart(f, "4242"); err != nil || !slices.Equal(f.calls, []string{"userdel qhost-deploy"}) {
+		t.Fatalf("commands %v, %v", f.calls, err)
+	}
+	if old, _ := f.host.HasAccountSetup(); old {
+		t.Fatal("the account stays")
+	}
+	f.calls = nil
+	if _, err := removeAfterStart(f, "4242"); err != nil || len(f.calls) != 0 {
+		t.Fatalf("repeat: %v %v", f.calls, err)
+	}
+}
+
+func TestUndoMoveToRootAppliesTheRestoredRulesAgain(t *testing.T) {
+	f, _ := oldHost(t)
+	f.put("/etc/group", oldGroups+"qhost-hook:x:995:\n")
+	f.put("/etc/passwd", oldPasswd+"qhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\n")
+	f.put(HookUnitPath(), string(packaging.HookUnit))
+	f.put(HookTmpfilesConf, "d /run/qhost-hook/system 0770 qhost-hook qhost-deploy -\n")
+	if _, err := moveToRoot(f); err != nil {
 		t.Fatal(err)
 	}
-	want = []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload", "systemctl try-restart qhost-deploy"}
-	if !slices.Equal(f.calls, want) {
-		t.Fatalf("outer commands:\n%v\nwant\n%v", f.calls, want)
+	// What a rollback puts back before the undo.
+	f.put("/etc/tmpfiles.d/qhost-deploy.conf", "d /run/qhost-deploy 2750 qhost-deploy qhost -\n")
+	f.calls = nil
+	var report bytes.Buffer
+	if err := f.host.UndoMoveToRoot(context.Background(), &report); err != nil {
+		t.Fatal(err)
+	}
+	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemd-tmpfiles --create " + HookTmpfilesConf}
+	if !slices.Equal(f.calls, want) || strings.Count(report.String(), "taken back") != 2 {
+		t.Fatalf("commands %v, report %q", f.calls, report.String())
+	}
+	if err := os.Remove(filepath.Join(f.root, HookTmpfilesConf)); err != nil {
+		t.Fatal(err)
+	}
+	f.calls = nil
+	if err := f.host.UndoMoveToRoot(context.Background(), &report); err != nil || len(f.calls) != 1 {
+		t.Fatalf("without the receiver rule: %v %v", f.calls, err)
 	}
 }

@@ -42,14 +42,15 @@ func (h Host) channelDirOK(dir, user, group string) bool {
 }
 
 // planAccountRemains adds the steps that remove what the setup of earlier releases left, the user and group
-// qhost-deploy with the state they own. They are the steps of MoveToRoot; those the plan has already stay as they
-// are. They come after the unit is written and the service started, so that userdel finds no process of the user.
+// qhost-deploy with the state they own. They are the steps of MoveToRoot and RemoveOldAccount; those the plan has
+// already stay as they are. They come after the unit is written and the service started, so that userdel finds no
+// process of the user.
 func (h Host) planAccountRemains(ctx context.Context, plan *Plan) error {
 	old, err := h.HasAccountSetup()
 	if err != nil || !old {
 		return err
 	}
-	move, err := h.rootMovePlan(ctx, true)
+	move, err := h.rootMovePlan()
 	if err != nil {
 		return err
 	}
