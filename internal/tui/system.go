@@ -319,16 +319,6 @@ func (m *Model) findUser(name string) (hostadmin.User, bool) {
 	return hostadmin.User{}, false
 }
 
-// systemGroup reports whether the group read last is a system group; an unknown group counts as one.
-func (m *Model) systemGroup(name string) bool {
-	for _, g := range m.sys.groups {
-		if g.Name == name {
-			return g.System
-		}
-	}
-	return true
-}
-
 // selectSystemTab shows the page of a sub-tab and gives the focus to the sub-tab line.
 func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 	page := systemPage(id)
