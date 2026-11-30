@@ -1,5 +1,5 @@
-// Package doctor holds the read-only checks of 'qhost doctor': the host service, the transitions of a release and
-// the installed program. It builds a registry for the doctor package of the kit; every check reads files and asks
+// Package doctor holds the read-only checks of 'qhost doctor': the host service, the deploy service, the transitions of a
+// release, the stored state and the installed program. It builds a registry for the doctor package of the kit; every check reads files and asks
 // systemd, changes nothing and works below a root directory, so tests run on a copy of the tree with a faked
 // systemd.
 //
@@ -14,16 +14,20 @@ import (
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
 	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
 // NoRootReason is the reason of every check that is unchecked for lack of root.
 const NoRootReason = "needs root to read this; run 'sudo qhost doctor'"
 
 // Transition is one step of a release for a host that ran an earlier one, as the register of the program holds it.
-// Done reports whether the host already has the step; root is Env.Root.
+// Done reports whether the host already has the step; root is Env.Root. StartOnly marks a step that only the start
+// step of the deploy service runs, so a restart of that service, not 'update migrate', brings it.
 type Transition struct {
-	Name string
-	Done func(ctx context.Context, root string) (bool, error)
+	Name      string
+	StartOnly bool
+	Done      func(ctx context.Context, root string) (bool, error)
 }
 
 // Service is a running service whose version is compared with the installed program. Version returns the empty
@@ -43,6 +47,12 @@ type Env struct {
 	Query syscheck.Querier
 	// LookupUser and LookupGroup resolve a name to an id. Nil uses the system databases.
 	LookupUser, LookupGroup func(name string) (uint32, error)
+	// UserIDExists and GroupIDExists tell whether an account or group with the number exists. Nil uses the
+	// system databases.
+	UserIDExists, GroupIDExists func(id uint32) (bool, error)
+	// Deploy is the host of the setup of the deploy service, whose detection the checks share with the setup
+	// plan; its Root is replaced by Root. The zero value is the real host.
+	Deploy deploysetup.Host
 	// ProcRoot is the process information tree. Empty means /proc.
 	ProcRoot string
 	// Transitions is the register of the release.
@@ -58,7 +68,9 @@ type Env struct {
 // New returns the registry of all checks, in the order they run and are shown.
 func New(env Env) (*kit.Registry, error) {
 	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
-	for _, add := range []func(*kit.Registry, Env) error{registerHostService, registerTransitions, registerBinary} {
+	for _, add := range []func(*kit.Registry, Env) error{
+		registerHostService, registerDeployService, registerOwners, registerTransitions, registerDeployState, registerBinary,
+	} {
 		if err := add(reg, env); err != nil {
 			return nil, err
 		}

@@ -113,12 +113,14 @@ func TestDoctorTakesNoArgumentWithoutFix(t *testing.T) {
 
 func TestEveryTransitionOfTheRegisterIsAValidFindingID(t *testing.T) {
 	id := regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)
-	for _, tr := range transitions {
+	names := map[string]bool{}
+	for _, tr := range append(append([]transition(nil), transitions...), deployServiceTransitions...) {
 		if !id.MatchString(tr.name) {
 			t.Errorf("transition %q cannot be a finding ID", tr.name)
 		}
+		names[tr.name] = true
 	}
-	if got := doctorEnv(nil).Transitions; len(got) != len(transitions) {
-		t.Fatalf("the doctor sees %d transitions, the register has %d", len(got), len(transitions))
+	if got := doctorEnv(nil).Transitions; len(got) != len(names) {
+		t.Fatalf("the doctor sees %d transitions, the registers have %d", len(got), len(names))
 	}
 }

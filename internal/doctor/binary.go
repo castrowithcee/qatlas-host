@@ -12,6 +12,8 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
+
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
 const areaBinary = "program"
@@ -23,13 +25,20 @@ func registerBinary(reg *kit.Registry, env Env) error {
 	version := area("binary-version", "installed program against the running services")
 	version.Requires = []string{"binary-installed"}
 	version.Run = env.compareVersions
-	return register(reg,
-		kit.Check{ID: "binary-installed", Title: "installed program", Area: areaBinary, Run: env.programPresent},
+	replaced := func(id, title, service string) kit.Check {
+		return syscheck.NewReplacedProgram(area(id, title), syscheck.ReplacedSpec{
+			Program: filepath.Join(env.Root, ProgramPath), ProcRoot: env.ProcRoot, PID: env.mainPID(service),
+		})
+	}
+	checks := []kit.Check{
+		{ID: "binary-installed", Title: "installed program", Area: areaBinary, Run: env.programPresent},
 		version,
-		syscheck.NewReplacedProgram(area("binary-replaced", "program file of the running host service"), syscheck.ReplacedSpec{
-			Program: filepath.Join(env.Root, ProgramPath), ProcRoot: env.ProcRoot, PID: env.mainPID,
-		}),
-	)
+		replaced("binary-replaced", "program file of the running host service", HostService),
+	}
+	if env.deploySetUp() {
+		checks = append(checks, replaced("binary-replaced-deploy", "program file of the running deploy service", deploysetup.Service))
+	}
+	return register(reg, checks...)
 }
 
 func (e Env) programPresent(context.Context) ([]kit.Finding, error) {
@@ -77,19 +86,21 @@ func (e Env) compareVersions(ctx context.Context) ([]kit.Finding, error) {
 	return out, nil
 }
 
-// mainPID asks systemd for the process of the host service; zero means it does not run.
-func (e Env) mainPID(ctx context.Context) (int, error) {
-	query := e.Query
-	if query == nil {
-		query = syscheck.ExecQuerier
+// mainPID returns the function that asks systemd for the process of a service; zero means it does not run.
+func (e Env) mainPID(service string) func(context.Context) (int, error) {
+	return func(ctx context.Context) (int, error) {
+		query := e.Query
+		if query == nil {
+			query = syscheck.ExecQuerier
+		}
+		out, err := query(ctx, "systemctl", "show", "--no-pager", "-p", "MainPID", "--value", service+".service")
+		if err != nil {
+			return 0, err
+		}
+		pid, err := strconv.Atoi(strings.TrimSpace(string(out)))
+		if err != nil {
+			return 0, fmt.Errorf("systemd gave no process number: %w", err)
+		}
+		return pid, nil
 	}
-	out, err := query(ctx, "systemctl", "show", "--no-pager", "-p", "MainPID", "--value", HostService+".service")
-	if err != nil {
-		return 0, err
-	}
-	pid, err := strconv.Atoi(strings.TrimSpace(string(out)))
-	if err != nil {
-		return 0, fmt.Errorf("systemd gave no process number: %w", err)
-	}
-	return pid, nil
 }

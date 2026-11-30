@@ -25,6 +25,8 @@ type fixture struct {
 	state string
 	pid   string
 	root0 bool
+	// channel is the channel directory of the deploy service, see setUpDeploy.
+	channel channelInfo
 }
 
 func newFixture(t *testing.T) *fixture {
@@ -39,8 +41,10 @@ func newFixture(t *testing.T) *fixture {
 	}
 	f.env = Env{
 		Root: f.root, IsRoot: func() bool { return f.root0 }, ProcRoot: f.proc,
-		LookupUser:  func(string) (uint32, error) { return uint32(os.Getuid()), nil },
-		LookupGroup: func(string) (uint32, error) { return uint32(os.Getgid()), nil },
+		LookupUser:    func(string) (uint32, error) { return uint32(os.Getuid()), nil },
+		LookupGroup:   func(string) (uint32, error) { return uint32(os.Getgid()), nil },
+		UserIDExists:  func(id uint32) (bool, error) { return id == uint32(os.Getuid()), nil },
+		GroupIDExists: func(id uint32) (bool, error) { return id == uint32(os.Getgid()), nil },
 		Query: func(_ context.Context, _ string, args ...string) ([]byte, error) {
 			if strings.Contains(strings.Join(args, " "), "MainPID") {
 				return []byte(f.pid + "\n"), nil
@@ -123,11 +127,12 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 	f := newFixture(t)
 	r := f.run()
 	for _, x := range r.Findings {
-		if x.Severity != kit.SeverityOK {
+		// The deploy service is not set up in this fixture, which one info finding says.
+		if x.Severity != kit.SeverityOK && x.ID != "deploy-setup" {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 9 || r.HasError() {
+	if len(r.Findings) != 11 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

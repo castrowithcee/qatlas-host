@@ -5,6 +5,8 @@ import (
 	"fmt"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
+
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
 const areaTransitions = "transitions"
@@ -24,9 +26,13 @@ func registerTransitions(reg *kit.Registry, env Env) error {
 						Cause:    fmt.Sprintf("it cannot be told whether the host has this transition: %v", err),
 						NextStep: "Fix the cause named here, then run 'qhost doctor' again."})
 				case !done:
+					next := "Run 'sudo qhost update migrate'."
+					if t.StartOnly {
+						next = "Restart the deploy service, which runs this transition in its start step: 'sudo systemctl restart " + deploysetup.Service + "'."
+					}
 					out = append(out, kit.Finding{ID: "transitions." + t.Name, Severity: kit.SeverityError, Subject: "transition " + t.Name,
 						Cause:    "the host has not had this transition of the installed release yet",
-						NextStep: "Run 'sudo qhost update migrate'."})
+						NextStep: next})
 				}
 			}
 			return out, nil
