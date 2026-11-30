@@ -81,7 +81,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 			err := eng.WithStack(ctx, a.Stack, "backup", func(ctx context.Context, st stacks.Stack, deployed string) error {
 				register(st)
 				var err error
-				res, err = backups.Create(ctx, st, deployed, backupLog{log, a.Stack})
+				res, err = backups.Create(sparingObserved(ctx, eng, a.Stack), st, deployed, backupLog{log, a.Stack})
 				return err
 			})
 			if err != nil {

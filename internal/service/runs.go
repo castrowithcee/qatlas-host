@@ -168,6 +168,9 @@ func engineStatus(snaps []sourceSnapshot) control.EngineStatus {
 			Note: printable(st.Note), GitUnsafe: printable(st.GitUnsafe), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead),
 		})
 		for _, item := range stackStatuses(ss.snap) {
+			if item.Observe != nil && ss.log != nil {
+				item.Observe.FromVersion = observedFrom(item.Observe, ss.log)
+			}
 			item.Source = ss.conf.ID
 			res.Stacks = append(res.Stacks, item)
 		}
@@ -241,7 +244,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		if o := s.Observe; o != nil && time.Now().Before(o.Until) && o.Commit == s.Deployed {
-			item.Observe = &control.ObserveInfo{Commit: printable(o.Commit), Until: o.Until}
+			item.Observe = observeInfo(o)
 		}
 		res = append(res, item)
 	}

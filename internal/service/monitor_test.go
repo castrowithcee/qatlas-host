@@ -647,12 +647,16 @@ func TestObservationShownInStatusOnlyWhileActive(t *testing.T) {
 	until := time.Now().Add(time.Hour)
 	stack := func(deployed string, until time.Time) engine.Snapshot {
 		return engine.Snapshot{State: engine.State{Stacks: map[string]engine.StackState{"web": {
-			Deployed: deployed, Observe: &engine.Observation{Commit: commit, Until: until},
+			Deployed: deployed, Observe: &engine.Observation{Run: "20260504T025500Z-00000001", Commit: commit, Since: until.Add(-time.Hour),
+				Variable: "APP_VERSION", Version: "2.0.0", Until: until},
 		}}}}
 	}
 	o := stackStatuses(stack(commit, until))[0].Observe
 	if o == nil || o.Commit != commit || !o.Until.Equal(until) {
 		t.Fatalf("active observation = %+v", o)
+	}
+	if o.Run != "20260504T025500Z-00000001" || !o.Since.Equal(until.Add(-time.Hour)) || o.Variable != "APP_VERSION" || o.ToVersion != "2.0.0" {
+		t.Fatalf("observation fields = %+v", o)
 	}
 	if o := stackStatuses(stack(commit, time.Now().Add(-time.Minute)))[0].Observe; o != nil {
 		t.Fatalf("expired observation = %+v", o)

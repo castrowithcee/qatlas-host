@@ -208,7 +208,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		return Result{}, err
 	}
 	log.Step("retention")
-	removed, rerr := m.retain(st.Name, b.Keep, b.MaxAgeDays, id)
+	removed, rerr := m.retain(st.Name, b.Keep, b.MaxAgeDays, id, spareFrom(ctx))
 	if rerr != nil {
 		// The backup itself succeeded; a leftover old backup must not fail it.
 		log.Printf("an old backup could not be removed: %v", rerr)
