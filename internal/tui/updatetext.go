@@ -80,7 +80,7 @@ const (
 )
 
 func updateEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "update rules",
 		textKeyApply:       "apply",
 		textKeyDone:        "done",
@@ -153,11 +153,11 @@ func updateEnglish() map[kittui.TextID]string {
 		textObserveMinutes:      "%d min",
 		textDoneUpdate:          "Update rules of the stack %s saved.",
 		textDoneUpdateSame:      "The update rules of the stack %s were already set; nothing was committed.",
-	}
+	}, suggestEnglish())
 }
 
 func updateGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "Update-Regeln",
 		textKeyApply:       "übernehmen",
 		textKeyDone:        "fertig",
@@ -230,5 +230,5 @@ func updateGerman() map[kittui.TextID]string {
 		textObserveMinutes:      "%d Min.",
 		textDoneUpdate:          "Update-Regeln des Stacks %s gespeichert.",
 		textDoneUpdateSame:      "Die Update-Regeln des Stacks %s waren schon gesetzt; es wurde nichts committet.",
-	}
+	}, suggestGerman())
 }

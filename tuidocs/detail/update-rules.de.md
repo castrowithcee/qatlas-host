@@ -17,3 +17,7 @@ Dieses Formular legt fest, wie der Stack aktualisiert wird. Das Speichern änder
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
 
 Im Editor fügt {new} einen Eintrag hinzu, {edit} ändert den unter dem Cursor, {delete} entfernt ihn und {back} schließt den Editor und schreibt die Einträge ins Feld. Ein Eintrag nennt eine Variable des Stacks und einen regulären Ausdruck oder ein GitHub-Repository als owner/name. {save} übernimmt den Eintrag und {back} verwirft ihn. Gespeichert wird erst mit dem Formular selbst.
+
+Für eine Variable ohne Eintrag zeigt der Editor einen Vorschlag, als solcher gekennzeichnet. Bei einem Tag-Filter sagt er, was der Filter zulässt, bei einem Changelog-Repository nennt er das Repository aus dem Image-Label der laufenden Version. {edit} auf einem Vorschlag öffnet ihn als neuen Eintrag. Ein Vorschlag ist keine Einstellung: Ohne Übernehmen und Speichern des Formulars hat die Variable wie bisher keinen Filter und kein Repository.
+
+Beim Bearbeiten eines Tag-Filters zeigt eine Vorschau die passenden Tags, neueste zuerst, und die Version, die qhost wählen würde. Sie fragt die Registry nach einer kurzen Pause beim Tippen ab, nicht je Taste. Kann der Dienst nicht antworten, sagt die Vorschau es und das Formular bleibt bedienbar. Die Auswahl Vorlage füllt das Muster mit SemVer, CalVer, einem Präfix oder einer Endung. Danach lässt sich das Muster frei ändern.

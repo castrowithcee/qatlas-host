@@ -34,6 +34,8 @@ type listEditorSpec struct {
 	choices []string
 	// check returns the problems of one entry, by field "key" or "value".
 	check func(m *Model, e listEntry) []kittui.FormProblem
+	// preview shows the tags a filter lets through while it is edited; templates add a choice that fills it.
+	preview, templates bool
 }
 
 type listEditor struct {
@@ -43,6 +45,8 @@ type listEditor struct {
 	// entry is the open form of one entry; editing is the index it changes, -1 for a new one.
 	entry   *kittui.Form
 	editing int
+	// sug holds the proposals and the preview of the editor.
+	sug editorSuggest
 }
 
 func (m *Model) newListEditor(spec listEditorSpec, entries []listEntry) *listEditor {
@@ -57,6 +61,7 @@ func (m *Model) newListEditor(spec listEditorSpec, entries []listEntry) *listEdi
 	}
 	list.SetFocused(true)
 	e := &listEditor{spec: spec, list: list, editing: -1}
+	e.sug.mark = m.text.Lookup(textSuggestMark)
 	e.set(entries)
 	return e
 }
@@ -75,6 +80,7 @@ func (e *listEditor) set(entries []listEntry) {
 		}
 		items[i] = kittui.ListItem{ID: kittui.ItemID(strconv.Itoa(i)), Cells: cells}
 	}
+	items = append(items, e.suggestItems()...)
 	// The items are built here and fit the columns, so the kit has nothing to refuse.
 	_ = e.list.SetItems(items)
 }
@@ -122,6 +128,9 @@ func (m *Model) entryForm(e *listEditor, en listEntry) *kittui.Form {
 				Value: kittui.FormValue{Choice: kittui.ChoiceID(first)}}
 		}
 		fields = []kittui.FormField{key, textField("value", s.valueLabel, s.valueHint, en.value)}
+		if s.templates {
+			fields = append(fields, templateField())
+		}
 	}
 	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Buttons: []kittui.FormButton{
 		{Action: actSave, Label: textKeyApply, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.keys, m.text)
@@ -143,27 +152,47 @@ func (m *Model) openEntry(e *listEditor, index int) {
 	}
 }
 
-// editorKey handles a key of the open editor of a form.
-func (m *Model) editorKey(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
-	e := f.editor
-	if e.entry != nil {
-		act, handled := e.entry.Update(msg)
-		switch {
-		case act == actSave && handled:
-			m.submitEntry(e)
-		case act == actBack:
-			e.entry = nil
-		default:
-			if id, ok := m.keys.Match(msg, e.entry.Input()); ok && id == actForceQuit {
-				return tea.Quit
-			}
-		}
-		return nil
+// editorStep handles a key of the open editor of a form.
+func (m *Model) editorStep(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
+	if e := f.editor; e.entry != nil {
+		return m.entryStep(e, msg)
 	}
+	return m.listStep(f, msg)
+}
+
+// entryStep handles a key of the open form of one entry.
+func (m *Model) entryStep(e *listEditor, msg tea.KeyPressMsg) tea.Cmd {
+	act, handled := e.entry.Update(msg)
+	switch {
+	case act == actSave && handled:
+		m.submitEntry(e)
+	case act == actBack:
+		e.entry = nil
+	default:
+		if id, ok := m.keys.Match(msg, e.entry.Input()); ok && id == actForceQuit {
+			return tea.Quit
+		}
+	}
+	return nil
+}
+
+// selectedIndex is the row the cursor is on.
+func (e *listEditor) selectedIndex() (int, bool) {
+	sel, ok := e.list.Selected()
+	if !ok {
+		return 0, false
+	}
+	i, err := strconv.Atoi(string(sel))
+	return i, err == nil
+}
+
+// listStep handles a key of the list of the editor.
+func (m *Model) listStep(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
+	e := f.editor
 	open, handled := e.list.Update(msg)
 	if open != "" {
-		if i, err := strconv.Atoi(string(open)); err == nil && i < len(e.entries) {
-			m.openEntry(e, i)
+		if i, err := strconv.Atoi(string(open)); err == nil {
+			m.openAt(e, i)
 		}
 		return nil
 	}
@@ -174,40 +203,35 @@ func (m *Model) editorKey(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
 	if !ok {
 		return nil
 	}
-	switch id {
-	case actForceQuit:
+	if id == actForceQuit {
 		return tea.Quit
+	}
+	m.listAction(f, id)
+	return nil
+}
+
+// listAction does what a key of the list asks for.
+func (m *Model) listAction(f *settingsForm, id kittui.ActionID) {
+	e := f.editor
+	i, onRow := e.selectedIndex()
+	switch id {
 	case actBack:
 		m.closeEditor(f)
 	case actAdd:
 		m.openEntry(e, -1)
 	case actEdit:
-		if sel, ok := e.list.Selected(); ok {
-			if i, err := strconv.Atoi(string(sel)); err == nil && i < len(e.entries) {
-				m.openEntry(e, i)
-			}
+		if onRow {
+			m.openAt(e, i)
 		}
 	case actRemove:
-		if sel, ok := e.list.Selected(); ok {
-			if i, err := strconv.Atoi(string(sel)); err == nil && i < len(e.entries) {
-				e.set(slices.Delete(slices.Clone(e.entries), i, i+1))
-			}
+		if onRow && i < len(e.entries) {
+			e.set(slices.Delete(slices.Clone(e.entries), i, i+1))
 		}
 	case actMoveUp, actMoveDown:
-		if !e.spec.ordered {
-			return nil
-		}
-		by := 1
-		if id == actMoveUp {
-			by = -1
-		}
-		if sel, ok := e.list.Selected(); ok {
-			if i, err := strconv.Atoi(string(sel)); err == nil && i < len(e.entries) {
-				e.move(i, by)
-			}
+		if onRow && e.spec.ordered && i < len(e.entries) {
+			e.move(i, map[kittui.ActionID]int{actMoveUp: -1, actMoveDown: 1}[id])
 		}
 	}
-	return nil
 }
 
 // move swaps the entry at i with its neighbour in the direction by and keeps the cursor on it.
@@ -289,13 +313,15 @@ func (m *Model) editorView(e *listEditor, width, height int) string {
 	head := []string{m.heading(e.spec.title, width)}
 	if e.entry != nil {
 		head = append(head, "")
-		view, _ := e.entry.View(m.styles, width, max(height-len(head), 1))
-		return strings.Join(head, "\n") + "\n" + view
+		pre := m.filterPreviewLines(e, width)
+		view, _ := e.entry.View(m.styles, width, max(height-len(head)-len(pre), 1))
+		return strings.Join(append(append(head, view), pre...), "\n")
 	}
 	head = append(head, m.wrapped(detailMargin, kittui.StyleHint, m.text.Lookup(e.spec.intro), width)...)
 	head = append(head, "")
-	view, _ := e.list.View(m.styles, width, max(height-len(head), 1))
-	return strings.Join(head, "\n") + "\n" + view
+	note := m.listNote(e, width)
+	view, _ := e.list.View(m.styles, width, max(height-len(head)-len(note), 1))
+	return strings.Join(append(append(head, view), note...), "\n")
 }
 
 // editorHints are the keys of the open editor.
