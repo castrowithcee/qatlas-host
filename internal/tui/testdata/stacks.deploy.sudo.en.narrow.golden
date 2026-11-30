@@ -7,17 +7,17 @@
   [ ] ma╔═ deploy ═════════════════════════════════════════════════════╗        
   [ ] ol║ ⚠ Deploy demo-stack?                                         ║        
   [ ] ph║                                                              ║ror     
-  [ ] we║ Starts a run at once: a stack with backup rules is stopped   ║        
-  [ ] wi║ and backed up first, then it pulls, starts and checks the    ║rnings  
-        ║ stack, and rolls back if a step fails. Without backup rules  ║        
-        ║ the stack keeps running and only changed containers are      ║        
-        ║ recreated.                                                   ║        
+  [ ] we║ Starts a run at once: it pulls the images first while the    ║        
+  [ ] wi║ stack keeps running, then a stack with backup rules is       ║rnings  
+        ║ stopped and backed up, and the run starts and checks the     ║        
+        ║ stack and rolls back if a later step fails. Without backup   ║        
+        ║ rules the stack keeps running and only changed containers    ║        
+        ║ are recreated.                                               ║        
         ║ $ sudo qhost stack deploy --output json -- demo-stack        ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

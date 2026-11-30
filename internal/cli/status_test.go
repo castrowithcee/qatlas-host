@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -37,6 +38,9 @@ var testDeployer engine.Deployer
 
 // testBackups is the backup manager of the next service a test starts; nil means none.
 var testBackups service.Backups
+
+// testHostBackupOff is the host-wide backup switch of the service under test.
+var testHostBackupOff atomic.Bool
 
 // testDocker reads the containers of the next service a test starts; nil means the engine at the default socket.
 var testDocker service.Docker
@@ -108,7 +112,8 @@ func startServiceLogged(t *testing.T, check service.PeerCheck, logOut io.Writer)
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(logOut, &slog.HandlerOptions{Level: slog.LevelDebug})),
-			service.Config{Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Registry: testRegistry, Changelog: testChangelog, Docker: testDocker, GroupFile: testGroupFile, PasswdFile: testPasswdFile})
+			service.Config{Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Registry: testRegistry, Changelog: testChangelog, Docker: testDocker, GroupFile: testGroupFile, PasswdFile: testPasswdFile,
+				HostBackupOff: func() bool { return testHostBackupOff.Load() }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)
@@ -243,6 +248,31 @@ func TestObservationInStatusFields(t *testing.T) {
 	}
 	if want := "until 2026-05-04T03:02:01Z, update " + commit; got["stack.web.observe"] != want {
 		t.Errorf("observe = %v, want %q", got["stack.web.observe"], want)
+	}
+}
+
+func TestObservationInStatusFieldsHasEveryField(t *testing.T) {
+	at := time.Date(2026, 5, 4, 3, 2, 1, 0, time.UTC)
+	got := map[string]any{}
+	for _, f := range engineFields(control.EngineSystem, control.EngineStatus{Stacks: []control.StackStatus{
+		{Name: "web", Source: "srv", Observe: &control.ObserveInfo{Run: "20260504T030201Z-00000001", Commit: strings.Repeat("b", 40),
+			Since: at, Until: at.Add(time.Hour), Variable: "APP_VERSION", FromVersion: "1.9.0", ToVersion: "2.0.0"}},
+		{Name: "db", Source: "srv"},
+	}}) {
+		got[f.Name] = f.Value
+	}
+	for name, want := range map[string]string{
+		"run": "20260504T030201Z-00000001", "since": "2026-05-04T03:02:01Z", "variable": "APP_VERSION",
+		"from_version": "1.9.0", "to_version": "2.0.0",
+	} {
+		if got["stack.web.observe_"+name] != want {
+			t.Errorf("observe_%s = %v, want %q", name, got["stack.web.observe_"+name], want)
+		}
+	}
+	for name := range got {
+		if strings.HasPrefix(name, "stack.db.observe") {
+			t.Errorf("a stack without observation has %s", name)
+		}
 	}
 }
 

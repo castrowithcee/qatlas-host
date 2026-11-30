@@ -71,6 +71,8 @@ type Function struct {
 	Mode   string
 	Reason string
 	Action string
+	// Source is where the backup comes from, for FuncBackup only; one of the stacks.Backup constants.
+	Source string
 }
 
 // Report is the answer for one stack: its functions in the order deploy, update, rollback, backup, redact, and
@@ -95,13 +97,25 @@ func isComplete(tag string) bool {
 	return ok
 }
 
+// Option changes what Check assumes about the host.
+type Option func(*options)
+
+type options struct{ hostBackupOff bool }
+
+// HostBackupOff tells Check that the host switched backups off for all stacks.
+func HostBackupOff(off bool) Option { return func(o *options) { o.hostBackupOff = off } }
+
 // Check returns one report per stack, in the order of list. remote says the repository pushes to a remote, so a
 // versioned secret leaves the host. It fails only when git cannot answer; a stack that cannot be read is a
 // finding.
-func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool) ([]Report, error) {
+func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool, opts ...Option) ([]Report, error) {
+	var o options
+	for _, f := range opts {
+		f(&o)
+	}
 	out := make([]Report, 0, len(list))
 	for _, s := range list {
-		r, err := checkStack(ctx, s, git, remote)
+		r, err := checkStack(ctx, s, git, remote, o)
 		if err != nil {
 			return nil, err
 		}
@@ -110,7 +124,7 @@ func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool) ([]Re
 	return out, nil
 }
 
-func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool) (Report, error) {
+func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o options) (Report, error) {
 	var out []Finding
 	add := func(rule, severity, cause, fix string) {
 		out = append(out, Finding{Stack: s.Name, Rule: rule, Severity: severity, Cause: cause, Fix: fix})
@@ -181,7 +195,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool) (Repo
 	})
 
 	deploy := deployFunction(s, out)
-	bk := backupFunction(s)
+	bk := backupFunction(s, o.hostBackupOff)
 	return Report{Stack: s.Name, Findings: out, Functions: []Function{
 		deploy,
 		updateFunction(s, deploy.Works, keys),
@@ -240,6 +254,28 @@ func secretsFileFindings(s stacks.Stack, readErr error) []Finding {
 
 var fixSecretsUnreadable = "Give the group of the deploy service read permission on secrets.env, for example 'chgrp <group> secrets.env' and " +
 	"'chmod g+r secrets.env' in the stack folder; qhost source add does this when it takes a folder over. qhost does not change the file itself."
+
+// deployFunction: every error finding keeps the stack from being deployed, except a versioned secrets.env.
+func deployFunction(s stacks.Stack, findings []Finding) Function {
+	var blockers []Finding
+	for _, f := range findings {
+		if f.Severity == SeverityError && f.Rule != RuleTrackedSecretsEnv {
+			blockers = append(blockers, f)
+		}
+	}
+	if len(blockers) > 0 {
+		reason := blockers[0].Cause
+		if len(blockers) > 1 {
+			reason += fmt.Sprintf(" (%d more error(s) in the findings)", len(blockers)-1)
+		}
+		return Function{Name: FuncDeploy, Reason: reason, Action: blockers[0].Fix}
+	}
+	reason := "Compose starts the stack from " + strings.Join(s.ComposeFiles, ", ")
+	if s.EnvErr != nil {
+		reason += "; qhost cannot read .env, Compose reads it itself"
+	}
+	return Function{Name: FuncDeploy, Works: true, Reason: reason}
+}
 
 // problem is why an image is not updated, and what a person would change.
 type problem struct{ cause, fix string }
@@ -329,6 +365,40 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 			f.Reason += fmt.Sprintf(" (%d more image(s))", len(skipped)-1)
 		}
 		f.Action = skipped[0].fix
+	}
+	return f
+}
+
+// redactFunction: the service redacts the values of secrets.env and of the .env keys named like a secret.
+func redactFunction(s stacks.Stack, secretKeys int, secretsExist bool, secretsErr error) Function {
+	f := Function{Name: FuncRedact}
+	var envKeys []string
+	for k := range s.Env {
+		if stacks.SecretLikeKey(k) {
+			envKeys = append(envKeys, k)
+		}
+	}
+	sort.Strings(envKeys)
+	keepInSecrets := "Keep the secrets in secrets.env: set them in the stack detail of the qhost TUI or with 'qhost stack secret set " + s.Name + " <KEY>'."
+	switch {
+	case secretsErr != nil:
+		f.Reason = "secrets.env cannot be read, so its values are not redacted: " + secretsErr.Error()
+		f.Action = fixSecretsFile
+	case secretsExist:
+		f.Works = true
+		f.Reason = fmt.Sprintf("the values of secrets.env (%d key(s))", secretKeys)
+		if len(envKeys) > 0 {
+			f.Reason += " and of the .env keys named like a secret (" + strings.Join(envKeys, ", ") + ")"
+		}
+		f.Reason += " are redacted in logs and messages"
+	case len(envKeys) > 0:
+		f.Works = true
+		f.Reason = "the stack has no secrets.env; the values of the .env keys named like a secret (" + strings.Join(envKeys, ", ") +
+			") are redacted, other .env values are not"
+		f.Action = keepInSecrets
+	default:
+		f.Reason = "the stack has no secrets.env and no .env key named like a secret (PASSWORD, SECRET, TOKEN, KEY), so no value is redacted"
+		f.Action = "If the stack has secrets: " + keepInSecrets
 	}
 	return f
 }

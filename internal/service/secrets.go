@@ -49,9 +49,9 @@ func (d redactingDeployer) Backup(ctx context.Context, st stacks.Stack, deployed
 	return d.next.Backup(ctx, st, deployed, log)
 }
 
-func (d redactingDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d redactingDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
 	registerStackSecrets(d.r, st)
-	return d.next.Pull(ctx, st, log)
+	return d.next.Pull(ctx, st, set, log)
 }
 
 func (d redactingDeployer) Up(ctx context.Context, st stacks.Stack, log *engine.Log) error {
@@ -94,6 +94,17 @@ func (d redactingDeployer) LoadedImage(ctx context.Context, ref string, log *eng
 func (d redactingDeployer) WillBackup(st stacks.Stack) bool {
 	p, ok := d.next.(engine.BackupPlanner)
 	return !ok || p.WillBackup(st)
+}
+
+// BackupRules implements engine.BackupRuler; a deployer that cannot tell leaves the settings as written.
+func (d redactingDeployer) BackupRules(st stacks.Stack) *stacks.Backup {
+	if p, ok := d.next.(engine.BackupRuler); ok {
+		return p.BackupRules(st)
+	}
+	if st.Rules == nil {
+		return nil
+	}
+	return st.Rules.Backup
 }
 
 func (d redactingDeployer) Start(ctx context.Context, st stacks.Stack, log *engine.Log) error {

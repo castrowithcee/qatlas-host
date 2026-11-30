@@ -20,7 +20,7 @@ On a folder row:
 
 On a stack row:
 
-- {enter} opens the stack. {toggle} ticks it for an action.
+- {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 
 On every row:

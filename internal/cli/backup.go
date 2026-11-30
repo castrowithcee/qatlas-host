@@ -99,7 +99,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"is overwritten. At a terminal the command asks first (default no); without a terminal it refuses\n" +
 			"unless --yes is given (with --agent, --yes is always needed). A backup that holds a part the stack's rules no longer list is refused. The\n" +
 			"output of the backup command is not restored. If the restore fails after the first target was\n" +
-			"emptied the stack stays stopped. It needs sudo. See 'qhost help backups'.",
+			"emptied the stack stays stopped. It needs sudo. See 'qhost help backups'." + restoreObserveHelp,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("backup restore takes exactly two arguments, the stack and the backup id",
@@ -115,7 +115,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	addEngineFlag(list, &listEngine, stackEngineUsage, stackEngineNote)
 	addEngineFlag(restore, &restoreEngine, stackEngineUsage, stackEngineNote)
 	gate = program.AddGate(restore, cobracli.Gates{Question: true})
-	group.AddCommand(create, list, restore)
+	group.AddCommand(create, list, restore, newBackupHostCommand(program))
 	return group
 }
 
@@ -128,6 +128,7 @@ func runBackupRestore(c *cobra.Command, program *cobracli.Program, gate *cobracl
 		return err
 	}
 	question := fmt.Sprintf("Restore backup %s of stack %s? The stack is stopped and its current data is overwritten.", id, stack)
+	question = withObserveNotice(c, question, control.ObserveActionBackupRestore, stack)
 	return gate.Run(cobracli.Request{Question: question}, func() error {
 		var res control.BackupRestoreResult
 		args := control.BackupRestoreArgs{Stack: stack, ID: id, Confirm: true}

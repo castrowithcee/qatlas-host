@@ -210,6 +210,28 @@ func (m *Model) editorKey(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
 	return nil
 }
 
+// entryClick is a click in the form of an entry; save and discard take the way of their keys.
+func (m *Model) entryClick(e *listEditor, res kittui.MouseResult) tea.Cmd {
+	act, handled := e.entry.Click(res)
+	switch {
+	case act == actSave && handled:
+		m.submitEntry(e)
+	case act == actBack:
+		e.entry = nil
+	}
+	return nil
+}
+
+// editorRowClick marks the clicked entry; a second click on it opens it, as the key that opens a row does.
+func (m *Model) editorRowClick(e *listEditor, res kittui.MouseResult) tea.Cmd {
+	if open, _ := e.list.Click(res); open != "" {
+		if key, ok := m.keyOf(res.Action); ok {
+			return m.press(key)
+		}
+	}
+	return nil
+}
+
 // move swaps the entry at i with its neighbour in the direction by and keeps the cursor on it.
 func (e *listEditor) move(i, by int) {
 	j := i + by
@@ -289,12 +311,18 @@ func (m *Model) editorView(e *listEditor, width, height int) string {
 	head := []string{m.heading(e.spec.title, width)}
 	if e.entry != nil {
 		head = append(head, "")
-		view, _ := e.entry.View(m.styles, width, max(height-len(head), 1))
+		room := max(height-len(head), 1)
+		view, targets := e.entry.View(m.styles, width, room)
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: len(head), Width: width, Height: room}, targets: targets,
+			click: func(res kittui.MouseResult) tea.Cmd { return m.entryClick(e, res) }})
 		return strings.Join(head, "\n") + "\n" + view
 	}
 	head = append(head, m.wrapped(detailMargin, kittui.StyleHint, m.text.Lookup(e.spec.intro), width)...)
 	head = append(head, "")
-	view, _ := e.list.View(m.styles, width, max(height-len(head), 1))
+	room := max(height-len(head), 1)
+	view, targets := e.list.View(m.styles, width, room)
+	m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: len(head), Width: width, Height: room}, targets: targets,
+		click: func(res kittui.MouseResult) tea.Cmd { return m.editorRowClick(e, res) }})
 	return strings.Join(head, "\n") + "\n" + view
 }
 

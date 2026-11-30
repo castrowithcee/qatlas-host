@@ -30,7 +30,7 @@ func (s *Stack) readComposeFacts(root, folder string, files []string, env map[st
 	dir := filepath.Join(root, folder)
 	s.BindMounts = readBindMounts(dir, files, env)
 	s.Refs = readRefs(root, folder, files, env)
-	s.Volumes = readVolumes(dir, files)
+	s.Volumes, _ = readVolumes(dir, files)
 	s.Healthchecks = readHealthchecks(dir, files)
 }
 

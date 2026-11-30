@@ -131,16 +131,18 @@ func readBindMounts(dir string, files []string, env map[string]string) []string 
 
 // readVolumes returns the sorted names of the named volumes of the compose files: the keys of the top-level
 // volumes and the sources of the services' volumes that are no bind mounts. A source with a variable is left
-// out, as its name is not known here. A file that cannot be read or parsed adds nothing.
-func readVolumes(dir string, files []string) []string {
+// out, as its name is not known here. A file that cannot be read or parsed adds nothing. owned are the
+// top-level volumes that are not external: the ones the stack itself creates.
+func readVolumes(dir string, files []string) (all, owned []string) {
 	set := map[string]bool{}
+	own := map[string]bool{}
 	for _, f := range files {
 		data, err := readBounded(dir, f)
 		if err != nil {
 			continue
 		}
 		var doc struct {
-			Volumes  map[string]any `yaml:"volumes"`
+			Volumes  map[string]map[string]any `yaml:"volumes"`
 			Services map[string]struct {
 				Volumes []any `yaml:"volumes"`
 			} `yaml:"services"`
@@ -148,8 +150,13 @@ func readVolumes(dir string, files []string) []string {
 		if err := yaml.NewDecoder(bytes.NewReader(data)).Decode(&doc); err != nil {
 			continue
 		}
-		for name := range doc.Volumes {
+		for name, def := range doc.Volumes {
 			set[name] = true
+			if ext, ok := def["external"]; !ok || ext == false || ext == nil {
+				own[name] = true
+			} else {
+				delete(own, name)
+			}
 		}
 		for _, svc := range doc.Services {
 			for _, v := range svc.Volumes {
@@ -159,6 +166,10 @@ func readVolumes(dir string, files []string) []string {
 			}
 		}
 	}
+	return sortedNames(set), sortedNames(own)
+}
+
+func sortedNames(set map[string]bool) []string {
 	out := make([]string, 0, len(set))
 	for n := range set {
 		if volumeName.MatchString(n) {

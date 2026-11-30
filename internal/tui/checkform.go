@@ -22,13 +22,13 @@ const formCheck formKind = formCompose + 1
 // The limits of the probe and its defaults, as the service enforces and applies them; the form checks them
 // early so a refusal comes at the field. The interface cannot import the rules, so they are repeated here.
 const (
-	maxProbeText   = 1024
 	minStatus      = 100
 	maxStatus      = 599
 	defaultStatus  = 200
 	minTimeout     = time.Second
 	maxTimeout     = 10 * time.Minute
 	defaultTimeout = "10s"
+	maxProbeText   = 1024
 	choiceOn       = "on"
 	choiceOff      = "off"
 )
@@ -50,6 +50,23 @@ func parseTimeout(s string) (time.Duration, bool) {
 
 func (m *Model) openCheckForm() tea.Cmd { return m.openSettingsRead(opStackSettingsCheck) }
 
+// checkDoc is what the form shows of the check, as the settings file names it; the probe fields count only while
+// the probe is on.
+func checkDoc(r checkValues) any {
+	c := map[string]any{"containers": r.containers}
+	if r.http {
+		h := map[string]any{"url": r.url, "status": r.status, "timeout": r.timeout}
+		if r.contains != "" {
+			h["contains"] = r.contains
+		}
+		if r.excludes != "" {
+			h["excludes"] = r.excludes
+		}
+		c["http"] = h
+	}
+	return map[string]any{"check": c, "promote": map[string]any{"compare_images": r.compare}}
+}
+
 func onOff(on bool) string {
 	if on {
 		return choiceOn
@@ -63,47 +80,27 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
-	containers, http, compare := true, false, false
-	probeURL, status, timeout := "", strconv.Itoa(defaultStatus), defaultTimeout
-	contains, excludes := "", ""
-	if res.Settings != nil && res.Settings.Check != nil {
-		c := res.Settings.Check
-		if c.Containers != nil {
-			containers = *c.Containers
-		}
-		if h := c.HTTP; h != nil {
-			http, probeURL = true, h.URL
-			if h.Status != 0 {
-				status = strconv.Itoa(h.Status)
-			}
-			if h.Timeout != "" {
-				timeout = h.Timeout
-			}
-			contains, excludes = h.Contains, h.Excludes
-		}
-	}
+	before := settingsOf(res)
+	cv := checkValuesOf(before)
 	pick := func(id string, label, hint kittui.TextID, cur bool) kittui.FormField {
 		return kittui.FormField{ID: kittui.FieldID(id), Kind: kittui.FieldChoice, Label: label, Hint: hint,
 			Choices: []kittui.Choice{choice(choiceOn, textCheckOn), choice(choiceOff, textCheckOff)},
 			Value:   kittui.FormValue{Choice: kittui.ChoiceID(onOff(cur))}}
 	}
-	if res.Settings != nil && res.Settings.Promote != nil && res.Settings.Promote.CompareImages != nil {
-		compare = *res.Settings.Promote.CompareImages
-	}
 	f := m.newSettingsForm(formCheck, textTitleCheckForm, []kittui.FormField{
-		pick("containers", textFieldCheckContainers, textHintCheckContainers, containers),
-		pick("http", textFieldCheckHTTP, textHintCheckHTTP, http),
-		textField("url", textFieldCheckURL, textHintCheckURL, probeURL),
-		textField("status", textFieldCheckStatus, textHintCheckStatus, status),
-		textField("timeout", textFieldCheckTimeout, textHintCheckTimeout, timeout),
-		textField("contains", textFieldCheckContains, textHintCheckContains, contains),
-		textField("excludes", textFieldCheckExcludes, textHintCheckExcludes, excludes),
-		pick("compare", textFieldCheckCompare, textHintCheckCompare, compare),
+		pick("containers", textFieldCheckContainers, textHintCheckContainers, cv.containers),
+		pick("http", textFieldCheckHTTP, textHintCheckHTTP, cv.http),
+		textField("url", textFieldCheckURL, textHintCheckURL, cv.url),
+		textField("status", textFieldCheckStatus, textHintCheckStatus, strconv.Itoa(cv.status)),
+		textField("timeout", textFieldCheckTimeout, textHintCheckTimeout, cv.timeout),
+		textField("contains", textFieldCheckContains, textHintCheckContains, cv.contains),
+		textField("excludes", textFieldCheckExcludes, textHintCheckExcludes, cv.excludes),
+		pick("compare", textFieldCheckCompare, textHintCheckCompare, cv.compare),
 	})
 	if f == nil {
 		return nil
 	}
-	f.stack = stack
+	f.stack, f.before = stack, before
 	return m.openForm(f)
 }
 
@@ -114,6 +111,30 @@ type checkValues struct {
 	status                    int
 	timeout                   string
 	contains, excludes        string
+}
+
+// checkValuesOf are the values the form shows for the settings: the stored ones, the defaults for what they leave out.
+func checkValuesOf(s control.StackSettings) checkValues {
+	r := checkValues{containers: true, status: defaultStatus, timeout: defaultTimeout}
+	if c := s.Check; c != nil {
+		if c.Containers != nil {
+			r.containers = *c.Containers
+		}
+		if h := c.HTTP; h != nil {
+			r.http, r.url = true, h.URL
+			if h.Status != 0 {
+				r.status = h.Status
+			}
+			if h.Timeout != "" {
+				r.timeout = h.Timeout
+			}
+			r.contains, r.excludes = h.Contains, h.Excludes
+		}
+	}
+	if s.Promote != nil && s.Promote.CompareImages != nil {
+		r.compare = *s.Promote.CompareImages
+	}
+	return r
 }
 
 // submitCheck checks the form like the service checks the section and, when it holds up, asks for the
@@ -148,30 +169,10 @@ func (m *Model) submitCheck(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 		f.problems(ps...)
 		return nil
 	}
-	t := m.text
-	details := []string{t.Lookup(textDetailCheckContainers, t.Lookup(onOffText(r.containers)))}
-	if r.http {
-		details = append(details, t.Lookup(textDetailCheckHTTP, r.url, r.status, r.timeout))
-		if r.contains != "" {
-			details = append(details, t.Lookup(textDetailCheckContains, r.contains))
-		}
-		if r.excludes != "" {
-			details = append(details, t.Lookup(textDetailCheckExcludes, r.excludes))
-		}
-	} else {
-		details = append(details, t.Lookup(textDetailCheckNoHTTP))
-	}
-	details = append(details, t.Lookup(textDetailCheckCompare, t.Lookup(onOffText(r.compare))))
 	stack := f.stack
-	m.askSettingsSet(textTitleCheckForm, t.Lookup(textAskCheckForm, stack), m.whatSettings(stack, textWhatCheckAfter), details, stack, checkEdit(r))
+	m.askSettingsChange(f, textTitleCheckForm, m.text.Lookup(textAskCheckForm, stack), m.whatSettings(stack, textWhatCheckAfter),
+		checkDoc(checkValuesOf(f.before)), checkDoc(r), checkEdit(r))
 	return nil
-}
-
-func onOffText(on bool) kittui.TextID {
-	if on {
-		return textCheckOn
-	}
-	return textCheckOff
 }
 
 // checkEdit sets the check on the settings the service holds now, so that what the form does not show stays
