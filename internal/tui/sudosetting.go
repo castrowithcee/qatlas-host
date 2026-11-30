@@ -77,7 +77,7 @@ type settingsEdit func(s *control.StackSettings)
 // askSettingsSet asks for the replacement of the settings of stack by what edit makes of the ones held now.
 func (m *Model) askSettingsSet(title kittui.TextID, question, consequence string, details []string, stack string, edit settingsEdit) {
 	ctx := m.engineCtx(m.stackEngineOf(stack))
-	m.askSetting(settingChange{title: title, question: question, consequence: consequence, details: details,
+	m.askSetting(settingChange{title: title, question: question, consequence: m.stackObserve(consequence, control.ObserveActionSettingsSet, stack), details: details,
 		op: opStackSettingsSet, name: stack,
 		direct: func(b Backend) (any, error) {
 			s, err := currentSettings(ctx, b, stack)
