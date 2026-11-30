@@ -241,6 +241,8 @@ type StatusResult struct {
 	Version   string       `json:"version"`
 	StartedAt time.Time    `json:"started_at"`
 	Engine    EngineStatus `json:"engine"`
+	// Backups is "on" or "off" for the host-wide backup switch; empty from a service that does not tell.
+	Backups string `json:"backups,omitempty"`
 	// Window is the maintenance window; nil when its setting cannot be read.
 	Window *WindowResult `json:"window,omitempty"`
 	// NotChecked is set only by a client that merges the answers of several deploy services: the engines whose
@@ -372,6 +374,7 @@ type StackActionResult struct {
 	Stack   string `json:"stack"`
 	Action  string `json:"action"`
 	Stopped bool   `json:"stopped"`
+	Notice  string `json:"notice,omitempty"`
 }
 
 // StackSettingsGetCommand answers the settings of a stack with every default written out. StackSettingsSetCommand
@@ -410,13 +413,6 @@ type StackSettingsRemoveResult struct {
 	Commit string `json:"commit"`
 }
 
-// StackSettingsResult answers StackSettingsGetCommand. Settings is absent for a stack without settings, which
-// is deployed but never updated.
-type StackSettingsResult struct {
-	Stack    string         `json:"stack"`
-	Settings *StackSettings `json:"settings,omitempty"`
-}
-
 // StackSettingsSetResult answers StackSettingsSetCommand with the settings as stored. Commit is the pushed
 // commit; it is empty when Changed is false.
 type StackSettingsSetResult struct {
@@ -424,6 +420,7 @@ type StackSettingsSetResult struct {
 	Settings StackSettings `json:"settings"`
 	Changed  bool          `json:"changed"`
 	Commit   string        `json:"commit,omitempty"`
+	Notice   string        `json:"notice,omitempty"`
 }
 
 // ResumeArgs are the arguments of ResumeCommand.
@@ -448,6 +445,7 @@ type DeployResult struct {
 	ID     string `json:"id"`
 	Stack  string `json:"stack"`
 	Commit string `json:"commit"`
+	Notice string `json:"notice,omitempty"`
 }
 
 // RunsArgs are the arguments of RunsCommand; an empty Stack means all stacks.
@@ -722,6 +720,8 @@ type StackFunction struct {
 	Mode     string `json:"mode,omitempty"`
 	Reason   string `json:"reason"`
 	Action   string `json:"action,omitempty"`
+	// Source is where the backup comes from, for the function backup only: one of the BackupSource values.
+	Source string `json:"source,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -1273,6 +1273,7 @@ type BackupListResult struct {
 // BackupRestoreResult answers BackupRestoreCommand with the backup that was restored.
 type BackupRestoreResult struct {
 	Backup BackupInfo `json:"backup"`
+	Notice string     `json:"notice,omitempty"`
 }
 
 // UpdatesListCommand shows the update detection results of the stacks; with Refresh it asks the registries
@@ -1367,101 +1368,6 @@ type UpdateStepInfo struct {
 	Result   string `json:"result,omitempty"`
 	Error    string `json:"error,omitempty"`
 }
-
-// The commands that set a stack back to the versions before an update run. ReturnCheckCommand changes
-// nothing: it refuses as ReturnRunCommand would and tells which versions the return sets. ReturnRunCommand
-// runs the return as a secured run and, after a success, pins the stack. ReturnCheckCommand reads only image
-// versions of the .env, so it needs no right to change; ReturnRunCommand does.
-const (
-	ReturnCheckCommand = "return.check"
-	ReturnRunCommand   = "return.run"
-)
-
-// The data choices of ReturnArgs.
-const (
-	ReturnRestoreData = "restore"
-	ReturnKeepData    = "keep"
-)
-
-// ReturnArgs are the arguments of ReturnCheckCommand and ReturnRunCommand. Run is the id of a successful update
-// run of the stack; Data is ReturnRestoreData, which restores the backup that update made, or ReturnKeepData.
-type ReturnArgs struct {
-	Stack string `json:"stack"`
-	Run   string `json:"run"`
-	Data  string `json:"data"`
-}
-
-// ReturnStepInfo is one version variable a return sets, from the value the stack has to the one it gets.
-type ReturnStepInfo struct {
-	Variable string `json:"variable"`
-	From     string `json:"from"`
-	To       string `json:"to"`
-}
-
-// ReturnCheckResult answers ReturnCheckCommand. Backup is the backup a restore puts back, empty with
-// ReturnKeepData.
-type ReturnCheckResult struct {
-	Stack  string           `json:"stack"`
-	Run    string           `json:"run"`
-	Data   string           `json:"data"`
-	Backup string           `json:"backup,omitempty"`
-	Steps  []ReturnStepInfo `json:"steps"`
-}
-
-// ReturnRunResult answers ReturnRunCommand for a return that was started. ReturnRun is the id of the
-// return's own run; Result is a run result and Commit the pushed commit, or the deployed one when the return
-// failed before its push. A succeeded return leaves the stack pinned.
-type ReturnRunResult struct {
-	ReturnCheckResult
-	ReturnRun string `json:"return_run"`
-	Commit    string `json:"commit,omitempty"`
-	Result    string `json:"result"`
-	Error     string `json:"error,omitempty"`
-}
-
-// ChangelogShowCommand shows the release notes between the current and the available version of every
-// variable of one stack that has an update. It only reads the stored detection and asks GitHub; it never asks
-// a registry for tags and changes nothing.
-const ChangelogShowCommand = "changelog.show"
-
-// ChangelogArgs are the arguments of ChangelogShowCommand.
-type ChangelogArgs struct {
-	Stack string `json:"stack"`
-}
-
-// ChangelogResult answers ChangelogShowCommand. Checked is zero for a stack never checked.
-type ChangelogResult struct {
-	Stack   string          `json:"stack"`
-	Checked time.Time       `json:"checked,omitzero"`
-	Items   []ChangelogInfo `json:"items"`
-}
-
-// ChangelogInfo is the release notes of one image variable with an available update. Source is the GitHub
-// repository as owner/name, empty when none is known. Link is the page to read instead of or besides the
-// releases. Reason is a fixed short text that says why Releases is empty.
-type ChangelogInfo struct {
-	Variable string             `json:"variable"`
-	Current  string             `json:"current"`
-	Target   string             `json:"target"`
-	Source   string             `json:"source,omitempty"`
-	Link     string             `json:"link,omitempty"`
-	Reason   string             `json:"reason,omitempty"`
-	Releases []ChangelogRelease `json:"releases"`
-	// Omitted counts releases left out to keep the answer small.
-	Omitted int `json:"omitted,omitempty"`
-}
-
-// ChangelogRelease is one release; the texts are untrusted plain text from GitHub.
-type ChangelogRelease struct {
-	Version   string    `json:"version"`
-	Name      string    `json:"name,omitempty"`
-	Published time.Time `json:"published,omitzero"`
-	URL       string    `json:"url,omitempty"`
-	Body      string    `json:"body,omitempty"`
-}
-
-// ChangelogTimeout bounds how long the service spends on the GitHub and label lookups of one request.
-const ChangelogTimeout = 2 * time.Minute
 
 // The commands of the maintenance window of one deploy service. WindowShowCommand answers the window that
 // applies, its origin and its openings; WindowSetCommand replaces the parts it names and makes the result the

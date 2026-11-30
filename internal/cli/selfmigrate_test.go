@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -40,31 +39,29 @@ func useTestTransition(t *testing.T, fail error) (marker string, applied *int) {
 	return "invented-marker", applied
 }
 
-func TestSelfUpdateRunsTheTransitionsOfTheNewProgramBeforeTheRestart(t *testing.T) {
+func TestSelfUpdateRunsTheTransitionStepOnceWithThePreviousVersion(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0", "v0.2.0"), signer, "v0.1.0", true)
 	code, stdout, stderr := run(t, "update", "--yes", "--confirm")
 	if code != 0 {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if len(h.migrated) != 1 || h.migrated[0].exe != h.exe || h.migrated[0].restarts != 0 {
-		t.Fatalf("transitions ran %+v, want once by the installed program before any restart", h.migrated)
+	if got := h.steps(t); !slices.Equal(got, []string{"update migrate v0.1.0"}) {
+		t.Fatalf("transition steps = %q, want one with the previous version", got)
 	}
 	if got := h.restarted(); !slices.Equal(got, []string{"qhost", "qhost-deploy"}) {
 		t.Fatalf("restarted = %q", got)
 	}
+	if got := selfUpdate.client().TransitionArgs; !slices.Equal(got, []string{"update", "migrate"}) {
+		t.Fatalf("TransitionArgs = %q", got)
+	}
 }
 
-func TestSelfUpdateTransitionRunsOnceAndARepeatChangesNothing(t *testing.T) {
+func TestMigrateWithThePreviousVersionRunsTheTransitionsAndARepeatChangesNothing(t *testing.T) {
 	signer := releasetest.NewSigner(t)
-	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0", "v0.2.0"), signer, "v0.1.0")
+	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0"), signer, "v0.1.0")
 	marker, applied := useTestTransition(t, nil)
-	// The new program runs in process, against the root of the fake host.
-	selfUpdate.migrateRun = func(ctx context.Context, _ string, stderr io.Writer) error {
-		_, err := runTransitions(ctx, h.dir, transitions, stderr)
-		return err
-	}
-	code, _, stderr := run(t, "update", "--yes", "--confirm")
+	code, _, stderr := run(t, "update", "migrate", "v0.1.0")
 	if code != 0 || *applied != 1 || !strings.Contains(stderr, "transition invented-marker: applied\n") {
 		t.Fatalf("code %d, applied %d, stderr %q", code, *applied, stderr)
 	}
@@ -79,18 +76,23 @@ func TestSelfUpdateTransitionRunsOnceAndARepeatChangesNothing(t *testing.T) {
 	if err := json.Unmarshal([]byte(stdout), &got); err != nil || got["transitions"] != float64(1) || got["applied"] != "" {
 		t.Fatalf("repeat: stdout %q, %v", stdout, err)
 	}
+	if code, _, _ := run(t, "update", "migrate", "v0.1.0", "v0.0.9"); code == 0 {
+		t.Fatal("two arguments were accepted")
+	}
 }
 
 func TestSelfUpdateWarnsWhenTheTransitionsFail(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0", "v0.2.0"), signer, "v0.1.0")
-	selfUpdate.migrateRun = func(context.Context, string, io.Writer) error { return errors.New("exit status 1") }
+	if err := os.WriteFile(h.exe+".fail", nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
 	code, _, stderr := run(t, "update", "--yes", "--confirm")
 	if code != 0 || !strings.Contains(stderr, "transitions of the new release did not all run") ||
 		!strings.Contains(stderr, "Run 'sudo qhost update migrate' to retry.") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	if h.program(t) != "new program v0.2.0" || !slices.Equal(h.restarted(), []string{"qhost"}) {
+	if !strings.HasSuffix(h.program(t), "# new program v0.2.0\n") || !slices.Equal(h.restarted(), []string{"qhost"}) {
 		t.Fatalf("program %q, restarted %q", h.program(t), h.restarted())
 	}
 }
@@ -112,7 +114,7 @@ func TestMigrateOnAHostWithoutTheDeployServiceChangesNothingAndNeedsRoot(t *test
 	t.Setenv("TMPDIR", t.TempDir())
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already done\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":1,"applied":""}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":2,"applied":""}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)
@@ -135,7 +137,7 @@ func TestSelfUpdateRefusesAnInstalledVersionOlderThanTheReleaseUpdatesFrom(t *te
 		!strings.Contains(stderr, "Update to v0.2.5 first with 'sudo qhost update v0.2.5 --confirm'") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	if h.program(t) != "old program" || len(h.calls) != 0 || len(h.migrated) != 0 {
+	if h.program(t) != "old program" || len(h.calls) != 0 {
 		t.Fatal("a refused update changed the installation")
 	}
 }
@@ -150,7 +152,7 @@ func TestSelfUpdateRefusesAReleaseThatNeedsAFreshSetup(t *testing.T) {
 	if code != 2 || !strings.Contains(stderr, "needs a fresh setup") || !strings.Contains(stderr, step) {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	if h.program(t) != "old program" || len(h.calls) != 0 || len(h.migrated) != 0 {
+	if h.program(t) != "old program" || len(h.calls) != 0 {
 		t.Fatal("a refused update changed the installation")
 	}
 }

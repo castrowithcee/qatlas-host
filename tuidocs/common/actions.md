@@ -11,6 +11,8 @@ Every action on stacks asks first. The question names the stack, or the number o
 - {yes} runs the action.
 - {no} cancels. {enter} also cancels, so a stray key does nothing.
 
+During the observation after an update, the question of stop, restart, deploy, return, backup restore and saving the settings of a stack also says when the observation ends and what the action does to it. It only warns and blocks nothing.
+
 Without root, a second question follows. It shows the exact sudo command of each stack, and the actions then run one after another.
 
 ## Update preview

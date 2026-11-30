@@ -39,7 +39,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 	cmd := &cobra.Command{
 		Use:   "rollback <stack> <run> --restore-data|--keep-data [--yes]",
 		Short: "Set a stack back to the image versions before an update, with or without its data",
-		Long:  rollbackLong,
+		Long:  rollbackLong + rollbackObserveHelp,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("rollback takes exactly two arguments, the stack and the update run",
@@ -68,7 +68,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			if err := remoteCall(c, state, updateCallLimit, control.ReturnCheckCommand, a, &plan); err != nil {
 				return err
 			}
-			return gate.Run(cobracli.Request{Question: returnQuestion(plan)}, func() error {
+			return gate.Run(cobracli.Request{Question: withObserveNotice(c, returnQuestion(plan), control.ObserveActionRollback, stack)}, func() error {
 				var res control.ReturnRunResult
 				if err := remoteCall(c, state, updateCallLimit, control.ReturnRunCommand, a, &res); err != nil {
 					return err

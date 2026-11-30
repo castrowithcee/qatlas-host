@@ -449,6 +449,7 @@ func TestUnusableNamesAndRules(t *testing.T) {
 	}
 	st = e.stack()
 	st.Rules = nil
+	st.Dir = t.TempDir() // nothing to save without settings
 	if _, err := e.m.Create(context.Background(), st, testCommit, e.log); !errors.Is(err, ErrNoRules) {
 		t.Fatalf("err = %v", err)
 	}
@@ -800,7 +801,7 @@ func TestForRunsWithoutRules(t *testing.T) {
 	if _, err := m.ForRuns().Create(context.Background(), st, "", nil); !errors.Is(err, ErrNoRules) {
 		t.Fatalf("create err = %v", err)
 	}
-	if err := m.ForRuns().Restore(context.Background(), st, "x", nil); !errors.Is(err, ErrNoRules) {
+	if err := m.ForRuns().Restore(context.Background(), st, "x", nil); !errors.Is(err, ErrNoSuchBackup) {
 		t.Fatalf("restore err = %v", err)
 	}
 }

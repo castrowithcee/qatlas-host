@@ -56,8 +56,6 @@ type selfUpdateHost struct {
 	// refreshHook runs the internal command of the newly installed program that renews the unit of the webhook
 	// receiver and restarts it; nil starts that program.
 	refreshHook func(ctx context.Context, exe string, stderr io.Writer) error
-	// migrateRun runs the transitions of the newly installed program; nil starts that program.
-	migrateRun func(ctx context.Context, exe string, stderr io.Writer) error
 }
 
 var selfUpdate = selfUpdateHost{
@@ -220,6 +218,8 @@ func (h selfUpdateHost) client() *selfupdate.Client {
 		TrustedKeys:    h.keys(),
 		ProgramName:    programName,
 		Companions:     h.companions(),
+		// The kit runs this step in the new program after every install, with the previous version appended.
+		TransitionArgs: []string{"update", migrateCommand},
 	}
 }
 
@@ -234,7 +234,8 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"from its own, so the pages match the program even after an update from an older release that replaced only the\n" +
 	"main one. The deploy service also runs its own transitions and the manpage renewal in the start\n" +
 	"step of its unit, before it opens its channel, so the restart finishes them even where an older program replaced\n" +
-	"the files and did not run this step. There it also makes the .git of the stack folders root-only that an earlier\n" +
+	"the files and did not run this step. There it also hands the user and group number of the removed account qhost-deploy\n" +
+	"back to root where /etc/qhost-deploy and stack folders of the system engine still carry it. It also makes the .git of the stack folders root-only that an earlier\n" +
 	"release shared with its service account, so they deploy again without 'qhost source secure'; a folder it cannot\n" +
 	"secure keeps the finding git-unsafe, and 'qhost status' names the next step.\n" +
 	"If deploy service instances for rootless engines are set up, the newly installed program then replaces the\n" +
@@ -370,14 +371,20 @@ func installSelfUpdate(c *cobra.Command, program *cobracli.Program, updater *sel
 	if err := checkRequirements(prepared); err != nil {
 		return err
 	}
+	updater.TransitionStderr = stderr
 	result, err := updater.InstallPrepared(ctx, prepared)
-	if err != nil {
+	var transition *selfupdate.TransitionError
+	switch {
+	case errors.As(err, &transition) && !transition.Reverted && result.Updated:
+		// The program is installed by then, like a failed refresh of the instances: warn, and the command repeats the step.
+		_, _ = fmt.Fprintf(stderr, "warning: the transitions of the new release did not all run: %v\n"+
+			"Run 'sudo qhost update %s' to retry.\n", transition.Err, migrateCommand)
+	case err != nil:
 		return selfUpdateFailure(err)
 	}
 	for _, service := range selfUpdate.shadowed(services) {
 		fmt.Fprintf(stderr, "warning: a unit in /etc/systemd/system overrides the installed unit of %s\n", service)
 	}
-	selfUpdate.migrate(ctx, exe, stderr)
 	if err := selfUpdate.restart(ctx, services, result); err != nil {
 		return selfUpdateFailure(err)
 	}

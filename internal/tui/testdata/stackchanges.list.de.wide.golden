@@ -21,4 +21,4 @@
                                                                                                                         
   Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter einem Bind-Mount gehören dem 
   Host und sind nie Teil davon.                                                                                         
-enter Unterschied  / Suchen  d verwerfen  > committen  esc Zurück  R Neu laden  1-7 Bereich  q Beenden                  
+enter Unterschied  / Suchen  d verwerfen  > committen  esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden          

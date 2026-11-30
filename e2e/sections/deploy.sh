@@ -1,7 +1,8 @@
 #!/bin/sh
 # Section deploy: the stacks repository is bound with its own deploy key and a confirmed host key, the stacks are
 # listed and a new commit is deployed; a commit with a failing healthcheck is rolled back with a revert commit on the
-# remote. Notification channels (webhook, Slack, Telegram, e-mail) are added with qhost notify: a webhook hears of a
+# remote (demo-cache has neither data/ nor a volume: stack check reports no backup, and the rollback restores no
+# data). Notification channels (webhook, Slack, Telegram, e-mail) are added with qhost notify: a webhook hears of a
 # deployed and of a rolled-back run, and every channel type delivers a test message. Containers, their logs and
 # actions, read access without sudo, proposals and the stack actions follow. The deploy service runs as root: a
 # folder of root does not stop a run, and its sandbox refuses writes outside the stack folders.
@@ -355,6 +356,7 @@ scenario_deploy() {
 	printf '%s' "$failed_log" | grep -q 'unhealthy' || fail "the run log does not name the unhealthy container: $failed_log"
 	[ "$(log_steps "$failed_log")" = "$rolled_back_plain_steps" ] || fail "unexpected steps of the rolled-back run: $(log_steps "$failed_log")"
 	printf '%s' "$failed_log" | grep -q 'skipped: the stack has no backup rules' || fail "the rollback did not skip the data restore for a stack without backup rules: $failed_log"
+	backup_origin_is demo-cache none false || fail "stack check does not report no backup for demo-cache, which has neither data/ nor a volume: $(qd --output json stack check demo-cache)"
 	revert=$(as_admin "cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD")
 	[ "$revert" != "$bad" ] || fail 'no revert commit reached the remote branch'
 	[ "$(as_admin "git ls-remote $repo refs/heads/main" | cut -f 1)" = "$revert" ] || fail 'the revert commit is not the head of the remote branch'

@@ -61,6 +61,11 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 		newTUICommand(), newSelfUpdateCommand(program), newDeployServiceCommand(program), newHookServiceCommand(program), newHookCommand(program, state),
 		newContainerCommand(program, state), newGrantCommand(program, state), newServiceCommand(program, state), newAuditCommand(program, state), newHostCommand(program, state, secrets), newDiagnoseCommand(program),
 		newUninstallCommand(program), newManpageCommand(program))
+	doctorCmd, err := newDoctorCommand(program, secrets)
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	root.AddCommand(doctorCmd)
 	addYesFlags(program, root)
 	return root, program, state, nil
 }
