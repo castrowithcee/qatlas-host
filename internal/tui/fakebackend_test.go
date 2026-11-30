@@ -1096,7 +1096,7 @@ func (f *fakeBackend) Diagnose(ctx context.Context) *diagnose.Package {
 		call = func(context.Context, string, any, any) error { return nil }
 	}
 	return diagnose.Build(ctx, diagnose.Options{Call: call, Version: "1.2.3", Now: func() time.Time { return clogStart },
-		Hostname: func() (string, error) { return "demo", nil }})
+		Hostname: func() (string, error) { return "demo", nil }, Doctor: fakeDoctor})
 }
 
 // noteEngine records the engine a read was addressed to, as "<call>:<arg>@<engine>".

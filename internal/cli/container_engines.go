@@ -277,7 +277,7 @@ func locateContainer(c *cobra.Command, state *notRunning, engine, name string, a
 	case len(found) == 0 && len(unchecked) > 0:
 		return d, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the container %s is in none of the engines that answered; %s", name, uncheckedList(answersOf(unchecked))),
-			NextStep: "Start that deploy service and run the command again, or name its engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name its engine with --engine " +
 				unchecked[0].target.id() + ".", Cause: unchecked[0].err}
 	case len(found) == 0:
 		return d, &cli.Failure{Code: output.CodeNotFound, Message: "no such container",
@@ -286,7 +286,7 @@ func locateContainer(c *cobra.Command, state *notRunning, engine, name string, a
 		return d, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the container %s is in the engine %s, but %s, and it might have a container of that name too",
 				name, found[0].target.id(), uncheckedList(answersOf(unchecked))),
-			NextStep: "Start that deploy service and run the command again, or name the engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name the engine with --engine " +
 				found[0].target.id() + ".", Cause: unchecked[0].err}
 	}
 	for _, u := range unchecked {

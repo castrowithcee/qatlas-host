@@ -99,7 +99,7 @@ func deployPresent() bool {
 // nothing answers, and only the next step differs.
 func notSetUp(cause error) *cli.Failure {
 	return &cli.Failure{Code: output.CodeUnreachable, Message: "the deploy service is not set up; run sudo qhost deploy-service setup",
-		NextStep: "Run 'sudo qhost deploy-service setup', then run the command again.", Cause: cause}
+		NextStep: "Run 'sudo qhost deploy-service setup', then run the command again; 'qhost doctor' checks the result.", Cause: cause}
 }
 
 func (h deploySetupHost) requireRoot() error {
