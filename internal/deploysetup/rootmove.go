@@ -7,6 +7,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -79,11 +80,7 @@ func (h Host) UndoMoveToRoot(ctx context.Context, report io.Writer) error {
 // without that account, or one whose channel rule is not the one of the move yet, has nothing to do. Each step is
 // written to report before it runs.
 func (h Host) RemoveOldAccount(ctx context.Context, report io.Writer) error {
-	old, err := h.HasAccountSetup()
-	if err != nil || !old || !h.ChannelRuleCurrent() {
-		return err
-	}
-	if err := h.checkRootUnit(); err != nil {
+	if left, err := h.oldAccountLeft(); err != nil || !left {
 		return err
 	}
 	if err := (Plan{Steps: h.restartSteps()}).runReported(ctx, report); err != nil {
@@ -95,6 +92,48 @@ func (h Host) RemoveOldAccount(ctx context.Context, report io.Writer) error {
 		return nil
 	}
 	return (Plan{Steps: h.accountSteps()}).runReported(ctx, report)
+}
+
+// RemoveOldAccountAfterStart is RemoveOldAccount for the step after the start of the deploy service, whose main
+// process is mainPID: it neither reloads systemd nor restarts the service, which has just started, and removes the
+// user and group only if that process runs as root. A repeat, or a host without them, has nothing to do.
+func (h Host) RemoveOldAccountAfterStart(ctx context.Context, report io.Writer, mainPID string) error {
+	if left, err := h.oldAccountLeft(); err != nil || !left {
+		return err
+	}
+	if !h.runsAsRoot(mainPID) {
+		_, _ = fmt.Fprintf(report, "deploy service to root: the main process %q of %s does not run as root, so the user and group %s stay\n",
+			mainPID, Service, Service)
+		return nil
+	}
+	return (Plan{Steps: h.accountSteps()}).runReported(ctx, report)
+}
+
+// oldAccountLeft reports whether the user or group qhost-deploy is left after the move to root, whose channel rule
+// is in place, with a deploy unit that runs as root.
+func (h Host) oldAccountLeft() (bool, error) {
+	old, err := h.HasAccountSetup()
+	if err != nil || !old || !h.ChannelRuleCurrent() {
+		return false, err
+	}
+	return true, h.checkRootUnit()
+}
+
+// runsAsRoot reports whether the process pid exists and runs with the real and effective user root.
+func (h Host) runsAsRoot(pid string) bool {
+	if n, err := strconv.Atoi(pid); err != nil || n <= 0 {
+		return false
+	}
+	data, err := os.ReadFile(h.path("/proc/" + pid + "/status"))
+	if err != nil {
+		return false
+	}
+	for _, l := range strings.Split(string(data), "\n") {
+		if f := strings.Fields(l); len(f) >= 3 && f[0] == "Uid:" {
+			return f[1] == "0" && f[2] == "0"
+		}
+	}
+	return false
 }
 
 // checkRootUnit refuses an installed deploy unit that still runs as the account: a restart would fail as a user

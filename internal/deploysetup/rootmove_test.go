@@ -263,6 +263,42 @@ func TestMoveToRootRefusesAUnitThatStillRunsAsTheAccount(t *testing.T) {
 	}
 }
 
+func removeAfterStart(f *fakeHost, pid string) (string, error) {
+	var report bytes.Buffer
+	err := f.host.RemoveOldAccountAfterStart(context.Background(), &report, pid)
+	return report.String(), err
+}
+
+func TestRemoveOldAccountAfterStartRemovesItOnlyWhenTheMainProcessRunsAsRoot(t *testing.T) {
+	f, _ := oldHost(t)
+	f.put("/proc/4242/status", "Name:\tqhost\nUid:\t0\t0\t0\t0\n")
+	f.put("/proc/4343/status", "Name:\tqhost\nUid:\t996\t996\t996\t996\n")
+	if _, err := removeAfterStart(f, "4242"); err != nil || len(f.calls) != 0 {
+		t.Fatalf("before the move: %v %v", f.calls, err)
+	}
+	if _, err := moveToRoot(f); err != nil {
+		t.Fatal(err)
+	}
+	for _, pid := range []string{"4343", "", "4444", "../4242"} {
+		f.calls = nil
+		report, err := removeAfterStart(f, pid)
+		if err != nil || len(f.calls) != 0 || !strings.Contains(report, "does not run as root") {
+			t.Fatalf("main process %q: err %v, commands %v, report %q", pid, err, f.calls, report)
+		}
+	}
+	f.calls = nil
+	if _, err := removeAfterStart(f, "4242"); err != nil || !slices.Equal(f.calls, []string{"userdel qhost-deploy"}) {
+		t.Fatalf("commands %v, %v", f.calls, err)
+	}
+	if old, _ := f.host.HasAccountSetup(); old {
+		t.Fatal("the account stays")
+	}
+	f.calls = nil
+	if _, err := removeAfterStart(f, "4242"); err != nil || len(f.calls) != 0 {
+		t.Fatalf("repeat: %v %v", f.calls, err)
+	}
+}
+
 func TestUndoMoveToRootAppliesTheRestoredRulesAgain(t *testing.T) {
 	f, _ := oldHost(t)
 	f.put("/etc/group", oldGroups+"qhost-hook:x:995:\n")

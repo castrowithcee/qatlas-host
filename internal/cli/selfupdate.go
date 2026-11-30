@@ -233,8 +233,10 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"changes anything, what it changes is backed up. If one fails, every transition of that run is taken back and the\n" +
 	"previous program and its files are put back, the services do not restart, and 'sudo qhost doctor' names the cause\n" +
 	"and the next step. If a part cannot be taken back, the new program stays, the update warns with what is left, and\n" +
-	"'sudo qhost update migrate' repeats the step. Where the user and group qhost-deploy of older releases are left,\n" +
-	"the step then restarts the deploy service and removes them once it runs as root. That program also renews every\n" +
+	"'sudo qhost update migrate' repeats the step. An update from a release before that step keeps the new program\n" +
+	"after a run that was taken back; the deploy service then does not start until 'sudo qhost update migrate'\n" +
+	"goes forward. The user and group qhost-deploy of older releases are removed only once the deploy service runs\n" +
+	"as root, by the step after its start or by the step of the update after its restart. That program also renews every\n" +
 	"installed manpage that differs\n" +
 	"from its own, so the pages match the program even after an update from an older release that replaced only the\n" +
 	"main one. The deploy service also runs its own transitions and the manpage renewal in the start step of its unit,\n" +

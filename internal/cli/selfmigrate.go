@@ -135,8 +135,10 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"any other transition runs, the files it changes are backed up below /var/lib/qhost-host/transitions/backups,\n" +
 			"large trees only with owners and permissions. If a transition fails, every transition of the run is taken\n" +
 			"back, with the service states it changed, and the command ends with exit code 79, so that the update puts\n" +
-			"the previous program and its files back; 'sudo qhost doctor' names the cause and the next step. If a part\n" +
-			"cannot be taken back, the command names what is left and ends with another non-zero code. A repeated run\n" +
+			"the previous program and its files back; 'sudo qhost doctor' names the cause and the next step. An update of\n" +
+			"a release before that step keeps this program instead, so the run also leaves a mark beside the log, and the\n" +
+			"start step of the deploy service of this version refuses until a later run of this command goes forward. If a\n" +
+			"part cannot be taken back, the command names what is left and ends with another non-zero code. A repeated run\n" +
 			"changes nothing more, and a release without transitions changes nothing.\n" +
 			"Where the move of the deploy service to root is made and its old user and group qhost-deploy still exist, it\n" +
 			"then reloads systemd, restarts the deploy service if it runs and removes them only if the service is active\n" +
@@ -152,28 +154,43 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 				return &cli.Failure{Code: output.CodePermission, Message: "running the transitions needs root; run with sudo",
 					NextStep: "Run the same command with sudo."}
 			}
-			ctx, root, stderr := c.Context(), selfUpdate.root, c.ErrOrStderr()
-			applied, err := runTransitions(ctx, root, transitions, stderr)
-			if err != nil {
-				f, reverted := transitionFailure("update "+migrateCommand, err)
-				if reverted {
-					return &cobracli.Exit{Code: selfupdate.ExitTransitionReverted, Err: f}
-				}
-				f.NextStep = "Run 'sudo qhost doctor' for the cause and the next step, then run 'sudo qhost update " +
-					migrateCommand + "' again."
-				return f
-			}
-			if err := deployHost(root).RemoveOldAccount(ctx, stderr); err != nil {
-				return &cli.Failure{Code: output.CodeRuntime, Cause: err,
-					Message: "update " + migrateCommand + ": the transitions are made, but the old account of the deploy service stays: " +
-						err.Error(),
-					NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
-			}
-			reportManpages(program, root, stderr)
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-				{Name: "transitions", Value: len(transitions)},
-				{Name: "applied", Value: strings.Join(applied, ", ")},
-			}})
+			return runMigrate(c, program)
 		},
 	}
+}
+
+// runMigrate runs the transitions for 'update migrate' and maps the result to its exit code, then removes the old
+// account of the deploy service and renews the manpages.
+func runMigrate(c *cobra.Command, program *cobracli.Program) error {
+	ctx, root, stderr := c.Context(), selfUpdate.root, c.ErrOrStderr()
+	applied, err := runTransitions(ctx, root, transitions, stderr)
+	if err != nil {
+		f, reverted := transitionFailure("update "+migrateCommand, err)
+		if reverted {
+			if err := markTakenBack(root); err != nil {
+				f.Message += "; the mark that keeps the deploy service from starting is missing: " + err.Error()
+			}
+			return &cobracli.Exit{Code: selfupdate.ExitTransitionReverted, Err: f}
+		}
+		f.NextStep = "Run 'sudo qhost doctor' for the cause and the next step, then run 'sudo qhost update " +
+			migrateCommand + "' again."
+		return f
+	}
+	// Before the restart below, whose start step would refuse.
+	if err := clearTakenBack(root); err != nil {
+		return &cli.Failure{Code: output.CodeRuntime, Cause: err,
+			Message:  "update " + migrateCommand + ": the transitions are made, but the deploy service would still refuse to start: " + err.Error(),
+			NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
+	}
+	if err := deployHost(root).RemoveOldAccount(ctx, stderr); err != nil {
+		return &cli.Failure{Code: output.CodeRuntime, Cause: err,
+			Message: "update " + migrateCommand + ": the transitions are made, but the old account of the deploy service stays: " +
+				err.Error(),
+			NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
+	}
+	reportManpages(program, root, stderr)
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+		{Name: "transitions", Value: len(transitions)},
+		{Name: "applied", Value: strings.Join(applied, ", ")},
+	}})
 }

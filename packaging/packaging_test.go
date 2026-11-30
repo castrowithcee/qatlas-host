@@ -98,6 +98,7 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 	for _, want := range []string{
 		"ExecStartPre=+/usr/local/bin/qhost deploy-service prepare",
 		"ExecStart=/usr/local/bin/qhost deploy-service run",
+		"ExecStartPost=-+/usr/local/bin/qhost deploy-service started",
 		"ReadWritePaths=/run/qhost-deploy",
 		"ReadWritePaths=-/run/qhost-hook/system",
 		"StateDirectory=qhost-deploy",
@@ -117,6 +118,9 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 		}
 		if strings.HasPrefix(l, "ExecStartPre=") && l != "ExecStartPre=+/usr/local/bin/qhost deploy-service prepare" {
 			t.Errorf("deploy unit has the start step %q; a + step runs outside the sandbox and the lock", l)
+		}
+		if strings.HasPrefix(l, "ExecStartPost=") && l != "ExecStartPost=-+/usr/local/bin/qhost deploy-service started" {
+			t.Errorf("deploy unit has the step after the start %q; a + step runs outside the sandbox", l)
 		}
 		if strings.HasPrefix(l, "RuntimeDirectory") {
 			t.Errorf("deploy unit lets systemd create its runtime directory: %q", l)

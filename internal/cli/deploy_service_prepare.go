@@ -22,8 +22,11 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 			"/var/lib/qhost-host/transitions/log.json does not name yet, in order, the way 'qhost update migrate' does with\n" +
 			"the same log, and reports each on standard error, which is the service log: a transition the host already has\n" +
 			"is recorded without a backup, any other one is backed up first. A transition changes only what belongs to it\n" +
-			"and follows no links. The move of an older setup to root keeps the user and group qhost-deploy; 'sudo qhost\n" +
-			"update migrate' removes them once the service has restarted as root. In the stack folders the step touches\n" +
+			"and follows no links. The move of an older setup to root keeps the user and group qhost-deploy; the step after\n" +
+			"the start, 'qhost deploy-service started', removes them once the service runs as root. Where 'sudo qhost update\n" +
+			"migrate' of this version took its run back and left its mark, the step refuses before any transition, the\n" +
+			"service does not start, and only a later run of that command that goes forward lets it start again. In the\n" +
+			"stack folders the step touches\n" +
 			"only two things. The first: where /etc/qhost-deploy belongs to the user or group number of qhost-deploy, or to\n" +
 			"one that no account has any more, it gives that number back to root, in /etc/qhost-deploy (root:root, mode\n" +
 			"0755) and in the bound folders of the system engine outside their data folders, owner and group each on their\n" +
@@ -43,6 +46,12 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 			if deploySetup.euid() != 0 {
 				return &cli.Failure{Code: output.CodePermission, Message: "preparing the deploy service needs root; run with sudo",
 					NextStep: "Start the service through its unit: sudo systemctl start qhost-deploy"}
+			}
+			if isTakenBack(deploySetup.host.Root) {
+				return &cli.Failure{Code: output.CodeRuntime,
+					Message: "deploy-service prepare: the update to " + version + " took its transitions back, so the deploy service does not start",
+					NextStep: "Run 'sudo qhost doctor' for the cause and the next step, then 'sudo qhost update " + migrateCommand +
+						"', then start the service: sudo systemctl start qhost-deploy"}
 			}
 			_, err := runTransitions(c.Context(), deploySetup.host.Root, deployServiceTransitions, c.ErrOrStderr())
 			switch {

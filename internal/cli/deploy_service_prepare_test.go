@@ -9,6 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/selfupdate"
+
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
@@ -139,5 +141,58 @@ func TestDeployServicePrepareTakesTheWholeRunBackWhenALaterTransitionFailsAndDoe
 	deployServiceTransitions = []transition{deployRootTransition}
 	if code, _, stderr := run(t, "deploy-service", "prepare"); code != 0 || !strings.Contains(stderr, "transition deploy-service-as-root: applied\n") {
 		t.Fatalf("next start: code %d, stderr %q", code, stderr)
+	}
+}
+
+func TestDeployServiceStartedRemovesTheOldAccountWhenTheServiceRunsAsRoot(t *testing.T) {
+	root, commands, _ := useOldDeployHost(t, 0)
+	if code, _, stderr := run(t, "deploy-service", "prepare"); code != 0 {
+		t.Fatalf("prepare: code %d, stderr %q", code, stderr)
+	}
+	writeTestFile(t, filepath.Join(root, "proc/4242/status"), "Name:\tqhost\nUid:\t0\t0\t0\t0\n")
+	t.Setenv("MAINPID", "4242")
+	n := len(*commands)
+	code, _, stderr := run(t, "deploy-service", "started")
+	if code != 0 || !slices.Equal((*commands)[n:], []string{"userdel qhost-deploy"}) {
+		t.Fatalf("code %d, stderr %q, commands %v", code, stderr, (*commands)[n:])
+	}
+	if got, _ := os.ReadFile(filepath.Join(root, "etc/passwd")); strings.Contains(string(got), "qhost-deploy") {
+		t.Fatalf("passwd %q", got)
+	}
+	if code, _, _ := run(t, "deploy-service", "started"); code != 0 || len(*commands) != n+1 {
+		t.Fatalf("repeat: code %d, commands %v", code, (*commands)[n:])
+	}
+	deploySetup.euid = func() int { return 1000 }
+	if code, _, _ := run(t, "deploy-service", "started"); code == 0 {
+		t.Fatal("ran without root")
+	}
+}
+
+func TestDeployServicePrepareRefusesAfterATakenBackUpdateUntilMigrateGoesForward(t *testing.T) {
+	root, commands, _ := useOldDeployHost(t, 0)
+	useInventedTransitions(t, invented("invented-failure", failing))
+	selfUpdate.root = root
+	if code, _, stderr := run(t, "update", "migrate"); code != selfupdate.ExitTransitionReverted {
+		t.Fatalf("migrate: code %d, stderr %q", code, stderr)
+	}
+	code, _, stderr := run(t, "deploy-service", "prepare")
+	if code == 0 || !strings.Contains(stderr, "took its transitions back, so the deploy service does not start") ||
+		!strings.Contains(stderr, "sudo qhost doctor") || len(*commands) != 0 {
+		t.Fatalf("prepare: code %d, stderr %q, commands %v", code, stderr, *commands)
+	}
+	// A program of another version, as the kit puts back, does not see the mark.
+	oldVersion := version
+	t.Cleanup(func() { version = oldVersion })
+	version = "v9.9.9"
+	if code, _, stderr := run(t, "deploy-service", "prepare"); code != 0 {
+		t.Fatalf("another version: code %d, stderr %q", code, stderr)
+	}
+	version = oldVersion
+	transitions = nil
+	if code, _, stderr := run(t, "update", "migrate"); code != 0 {
+		t.Fatalf("migrate forward: code %d, stderr %q", code, stderr)
+	}
+	if code, _, stderr := run(t, "deploy-service", "prepare"); code != 0 || strings.Contains(stderr, "took its transitions back") {
+		t.Fatalf("after migrate: code %d, stderr %q", code, stderr)
 	}
 }
