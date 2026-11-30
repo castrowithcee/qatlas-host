@@ -548,3 +548,20 @@ func TestObservationMessagesTellTheCause(t *testing.T) {
 		t.Errorf("recovery-failed json = %s, %v", halted.JSON, err)
 	}
 }
+
+func TestContainerFailedNamesTheOOMCause(t *testing.T) {
+	since := time.Date(2026, 3, 1, 10, 0, 0, 0, time.UTC)
+	msg := notifier.Message(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1",
+		Cause: notifier.CauseOOM, Since: since, Time: since})
+	if !strings.Contains(msg.Text, "web-app-1 of stack web has exited, killed for lack of memory (oom).") {
+		t.Errorf("text = %q", msg.Text)
+	}
+	var body map[string]any
+	if err := json.Unmarshal(msg.JSON, &body); err != nil || body["cause"] != "oom" {
+		t.Errorf("json = %s, %v", msg.JSON, err)
+	}
+	plain := notifier.Message(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1", Since: since})
+	if strings.Contains(plain.Text, "memory") || strings.Contains(string(plain.JSON), "cause") {
+		t.Errorf("a failure without cause names one: %q, %s", plain.Text, plain.JSON)
+	}
+}

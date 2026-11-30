@@ -253,6 +253,8 @@ type sourceSet struct {
 	// engine is what every source's engine starts from; StateDir, Source, Lock, Refs and Logger are its own.
 	engine engine.Config
 	log    *slog.Logger
+	// changes counts the changes of the engine state and of the containers, see changeSignal.
+	changes changeSignal
 
 	mu     sync.Mutex // guards list, ctx, closed and wg.Add
 	list   []*source
@@ -312,6 +314,7 @@ func (s *sourceSet) newSource(c sourceConfig) (*source, error) {
 	if err != nil {
 		return nil, err
 	}
+	eng.OnChange(s.changes.Bump)
 	src.eng = eng
 	return src, nil
 }

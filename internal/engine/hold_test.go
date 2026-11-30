@@ -157,3 +157,16 @@ func TestInvalidHoldIsRejectedByValidation(t *testing.T) {
 		t.Fatal("zero hold accepted")
 	}
 }
+
+func TestEngineTellsEveryStoredChange(t *testing.T) {
+	r := newRig(t, "web")
+	n := 0
+	r.eng.OnChange(func() { n++ })
+	if _, err := r.eng.SetPause(context.Background(), "web", true); err != nil || n == 0 {
+		t.Fatalf("a stored pause told %d changes, err %v", n, err)
+	}
+	before := n
+	if _, err := r.eng.SetPause(context.Background(), "nope", true); err == nil || n != before {
+		t.Fatalf("a refused change told one: %d, err %v", n, err)
+	}
+}

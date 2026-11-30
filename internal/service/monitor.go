@@ -62,8 +62,9 @@ type MonitorEvent struct {
 	// Halted is set when the repair attempts did not end the failure; Attempts is how many were made.
 	Halted   bool
 	Attempts int
-	// Cause is notifier.CauseBackupMissing on a halt because the update under observation could not be rolled
-	// back; Error then says why.
+	// Cause is notifier.CauseOOM on a failure whose container was killed for lack of memory, and
+	// notifier.CauseBackupMissing on a halt because the update under observation could not be rolled back; Error
+	// then says why.
 	Cause, Error string
 	// Since is when the failure was first observed; Time is when this transition was found.
 	Since, Time time.Time
@@ -80,7 +81,7 @@ func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
 			"container", ev.Container, "attempts", ev.Attempts, "cause", ev.Cause, "error", ev.Error)
 		return
 	}
-	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container)
+	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container, "cause", ev.Cause)
 }
 
 // monitorEngine is the part of the engine the monitor uses.
@@ -103,6 +104,7 @@ type monitorConfig struct {
 	UnhealthyAfter time.Duration
 	StackDirs      func() map[string]string
 	Hook           func(MonitorEvent)
+	Changed        func() // told when a container differs from the last reading; may be nil
 	Log            *slog.Logger
 }
 
@@ -128,6 +130,8 @@ type containerMonitor struct {
 	failing bool
 	// repairErr is the last refusal of a repair attempt per stack, so a lasting one is logged once.
 	repairErr map[string]string
+	events    monitorEvents
+	digest    containerDigest
 }
 
 // repairAttempt is a repair attempt that is due. containers are the IDs to restart, none for the whole stack;
@@ -161,18 +165,6 @@ func newContainerMonitor(cfg monitorConfig) *containerMonitor {
 		restarts: map[string][]restartSample{}, clean: map[string]int{}, repairErr: map[string]string{}}
 }
 
-// run reads until ctx ends.
-func (m *containerMonitor) run(ctx context.Context) {
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-m.Clock.After(m.Interval):
-		}
-		m.step(ctx)
-	}
-}
-
 func (m *containerMonitor) streak(err error, what string) {
 	if err == nil {
 		m.failing = false
@@ -187,6 +179,7 @@ func (m *containerMonitor) streak(err error, what string) {
 // step makes one reading and evaluates it.
 func (m *containerMonitor) step(ctx context.Context) {
 	dirs := m.StackDirs()
+	m.events.setOwn(dirs)
 	if len(dirs) == 0 {
 		// No binding or an unreadable working copy: nothing is known to be own, so nothing is touched.
 		return
@@ -210,6 +203,7 @@ func (m *containerMonitor) step(ctx context.Context) {
 		return
 	}
 	m.streak(nil, "")
+	m.noteContainers(all)
 	busy := busyStacks(before, after)
 	// The attempts run after the evaluation, so a slow restart does not age the reading of the other stacks.
 	for _, a := range m.evaluate(m.Clock.Now(), dirs, after.State.Stacks, busy, all) {
@@ -295,7 +289,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 			if !m.record(name, &f, st.Services) {
 				continue
 			}
-			m.Hook(MonitorEvent{Stack: name, Kind: kind, Container: container, Since: f.Since, Time: now.UTC()})
+			m.Hook(MonitorEvent{Stack: name, Kind: kind, Container: container, Cause: m.events.cause(now, cs, failed, container), Since: f.Since, Time: now.UTC()})
 			open = &f
 		case kind != "":
 			m.clean[name] = 0

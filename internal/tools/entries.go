@@ -37,6 +37,8 @@ var entries = []Entry{
 	deployCmd("deploy", ClassChange, ScopeStack, "Start a manual run of a stack.", stackArg, "stack deploy", "stack datadir"),
 	deployCmd("runs", ClassRead, ScopeStack, "List the recorded runs, newest first.",
 		object(nil, props{"stack": str()}), "stack runs"),
+	deployCmd("changes.wait", ClassRead, ScopeDeploy, "Wait until the state of the stacks or containers changes, at most a few seconds, and answer a version number only.",
+		object(nil, props{"since": integer()})),
 	deployCmd("log", ClassRead, ScopeDeploy, "Show the protocol of one run.", object([]string{"id"}, props{"id": str()}), "stack log"),
 	deployCmd("resume", ClassChange, ScopeStack, "Clear the pause after a failed rollback or a halted repair.", stackArg, "stack resume"),
 	deployCmd("pause", ClassChange, ScopeStack, "Keep the maintenance window from running a stack.", stackArg, "stack pause"),

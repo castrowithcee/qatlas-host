@@ -19,13 +19,13 @@ Events (--events takes a comma list; without it a new channel receives all; a st
 - rollback-failed: a run failed and the rollback failed too; the stack is stopped and paused
 - not-ready: a run started the stack but its HTTP check did not get the expected answer; nothing was rolled back (see qhost help runs). A run that ended not-ready sends no succeeded
 - ready: a stack that a run left not ready is ready
-- container-failed: the failure monitor found a container of an own stack failed (see qhost help containers); one message per failure with stack, kind, container and the time since which it failed
+- container-failed: the failure monitor found a container of an own stack failed (see qhost help containers); one message per failure with stack, kind, container and the time since which it failed; with cause oom, the container was killed for lack of memory shortly before
 - recovered: that failure ended; names the same container and how long it lasted, and whether qhost restarted it
 - recovery-failed: three repair attempts did not end the failure (see qhost help containers); sent once, names stack, kind, container, the time since which it failed and the number of attempts; with cause backup-missing, the stack failed in the observation time but the backup of the update is missing, so the update was not rolled back and nothing was changed
 - update-available: a newer image version was found for a stack in manual mode, once per version
 
 Channel types and settings:
-- webhook: posts JSON (event, stack, run, commit, error, items; for container-failed, recovered and recovery-failed also kind, container and since; recovered and recovery-failed also at; recovered also restarted, recovery-failed also attempts; cause is observation for rolled-back and rollback-failed after a failure in the observation time, backup-missing with error for recovery-failed) to an https URL (plain http only to the local machine), signed with a key. The headers X-Qhost-Event, X-Qhost-Timestamp and X-Qhost-Signature carry the event, the Unix time and the signature over the timestamp and the body.
+- webhook: posts JSON (event, stack, run, commit, error, items; for container-failed, recovered and recovery-failed also kind, container and since; recovered and recovery-failed also at; recovered also restarted, recovery-failed also attempts; cause is observation for rolled-back and rollback-failed after a failure in the observation time, oom for container-failed after a kill for lack of memory, backup-missing with error for recovery-failed) to an https URL (plain http only to the local machine), signed with a key. The headers X-Qhost-Event, X-Qhost-Timestamp and X-Qhost-Signature carry the event, the Unix time and the signature over the timestamp and the body.
 - slack: posts text to an incoming-webhook URL.
 - telegram: sends text to a chat; needs --chat-id, and --base-url for a Bot API server of your own.
 - smtp: sends an e-mail; needs --host, --from and --to (comma list or repeated); --port (default 587 with starttls, 465 with tls), --security starttls (default) or tls, and --user for a login. The connection is always encrypted.
