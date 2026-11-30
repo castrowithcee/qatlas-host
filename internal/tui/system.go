@@ -335,9 +335,12 @@ func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 	if !slices.ContainsFunc(systemPages, func(e systemEntry) bool { return e.page == page }) {
 		return nil
 	}
-	m.setZone(kittui.ZoneSubtabs)
-	m.sys.page, m.sys.changes = page, nil
-	return m.showSystemPage()
+	return m.leaveForm(func() tea.Cmd {
+		m.dropForm()
+		m.setZone(kittui.ZoneSubtabs)
+		m.sys.page, m.sys.changes = page, nil
+		return m.showSystemPage()
+	})
 }
 
 // showSystemPage starts what the page shown reads on its own. The action log is read when its page opens for the

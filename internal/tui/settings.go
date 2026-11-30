@@ -198,7 +198,7 @@ func (m *Model) showPage(force bool) tea.Cmd {
 	return m.loadPage(force)
 }
 
-// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the General
+// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	if m.area == areaSystem {
@@ -208,7 +208,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) {
 		return nil
 	}
-	return m.leaveGeneral(func() tea.Cmd {
+	return m.leaveForm(func() tea.Cmd {
 		m.setZone(kittui.ZoneSubtabs)
 		if page == m.set.page {
 			return nil
@@ -231,16 +231,20 @@ func (m *Model) stepTab(step int) tea.Cmd {
 	return nil
 }
 
-// leaveGeneral runs leave at once, or, while the General form holds unsaved changes, after the question about
-// discarding them; the form then starts again from the saved values.
-func (m *Model) leaveGeneral(leave func() tea.Cmd) tea.Cmd {
+// leaveForm runs leave at once, or, while the open form holds unsaved changes, after the question about
+// discarding them; the General form then starts again from the saved values and any other form is closed.
+func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 	f := m.set.form
-	if f == nil || f.kind != formGeneral || !f.form.Changed() {
+	if f == nil || !f.form.Changed() {
 		return leave()
 	}
 	m.ask(textTitleDiscard, m.text.Lookup(textAskDiscard), m.text.Lookup(textWhatDiscard), nil, true, func() tea.Cmd {
 		if m.set.form == f {
-			m.set.form = m.generalForm()
+			if f.kind == formGeneral {
+				m.set.form = m.generalForm()
+			} else {
+				m.dropForm()
+			}
 		}
 		return leave()
 	})
