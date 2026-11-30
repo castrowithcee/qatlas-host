@@ -59,7 +59,12 @@ func (m *containerMonitor) readiness(ctx context.Context, dirs map[string]string
 		wg.Go(func() { due[i].ready = probe(ctx, due[i].h) })
 	}
 	wg.Wait()
-	// An action through qhost that began and ended during the requests is no loss of readiness either.
+	m.judgeAll(ctx, snap, due)
+}
+
+// judgeAll judges the answers of one reading. An action through qhost that began and ended during the requests
+// is no loss of readiness either, so a stack whose slot was taken meanwhile is left to the next reading.
+func (m *containerMonitor) judgeAll(ctx context.Context, before engine.Snapshot, due []readyCheck) {
 	after, err := m.Engine.Snapshot()
 	if err != nil {
 		m.streak(err, "the engine state")
@@ -67,7 +72,7 @@ func (m *containerMonitor) readiness(ctx context.Context, dirs map[string]string
 	}
 	now := m.Clock.Now().UTC()
 	for _, c := range due {
-		if after.Active[c.name] == "" && after.Claims[c.name] == snap.Claims[c.name] {
+		if after.Active[c.name] == "" && after.Claims[c.name] == before.Claims[c.name] {
 			m.judgeReadiness(ctx, now, c)
 		}
 	}
