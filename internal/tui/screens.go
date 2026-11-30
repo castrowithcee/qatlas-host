@@ -72,6 +72,8 @@ func (m *Model) helpState() string {
 
 func (m *Model) stacksState() string {
 	switch {
+	case m.shownProgress() != nil:
+		return "progress"
 	case m.set.keyOpen:
 		return "key"
 	case m.shownChanges() != nil:

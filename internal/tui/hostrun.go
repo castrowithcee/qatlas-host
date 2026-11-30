@@ -32,8 +32,9 @@ type HostRequest struct {
 	// this request without a prompt (sudo -n) with Secret as the standard input of the command. The hook returns
 	// a command whose Stdin carries it; it never goes into the arguments or the environment.
 	Secret []byte
-	// EmptyInput says the command reads standard input and gets none, as file.write for an empty file; it runs in
-	// the two steps of a Secret, so that the terminal stays with sudo.
+	// EmptyInput says the command gets an empty standard input and runs in the two steps of a Secret, so that the
+	// terminal stays with sudo for the password and then with the interface: as file.write for an empty file, or an
+	// update whose progress the interface shows while it runs.
 	EmptyInput bool
 }
 

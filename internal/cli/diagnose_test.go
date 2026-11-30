@@ -140,7 +140,7 @@ type leakyDeployer struct {
 	secrets []string
 }
 
-func (d leakyDeployer) Pull(_ context.Context, st stacks.Stack, log *engine.Log) error {
+func (d leakyDeployer) Pull(_ context.Context, st stacks.Stack, _ map[string]string, log *engine.Log) error {
 	if !d.armed.Load() {
 		return nil
 	}

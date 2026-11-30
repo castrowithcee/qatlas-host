@@ -105,7 +105,7 @@ func TestCheckFailureRollsBackWithData(t *testing.T) {
 	events := r.withEvents()
 	r.dep.fail("check", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check")
 	st := wantRolledBack(t, r, commit(1001))
 	if st.LastRun.Backup != backupID {
 		t.Fatalf("backup = %q", st.LastRun.Backup)
@@ -133,18 +133,22 @@ func TestUpFailureRestoresTheData(t *testing.T) {
 	r := rollbackRig(t, "web")
 	r.dep.fail("up", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "stop", "restore "+backupID, "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "stop", "restore "+backupID, "up", "check")
 	wantRolledBack(t, r, commit(1001))
 }
 
-func TestPullFailureSkipsTheRestore(t *testing.T) {
+func TestPullFailureFailsTheRunBeforeTheStackIsStopped(t *testing.T) {
 	r := rollbackRig(t, "web")
 	r.dep.fail("pull", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "stop", "up", "check")
-	st := wantRolledBack(t, r, commit(1001))
-	if !strings.Contains(r.runLog(st), "skipped: the new version was never started") {
-		t.Fatalf("log:\n%s", r.runLog(st))
+	wantSteps(t, r, "pull")
+	st := r.stack("web")
+	if st.LastRun.Result != ResultFailed || st.Deployed != commit(1) || st.FailedCommit != commit(2) || st.LastRun.Backup != "" ||
+		st.LastRun.Error != "pull: boom from the demo stack; nothing was stopped, the stack keeps running unchanged" {
+		t.Fatalf("web = %+v / %+v", st, st.LastRun)
+	}
+	if r.copy.called("revert") != 0 || !strings.Contains(r.runLog(st), "step pull") {
+		t.Fatalf("reverted, or log:\n%s", r.runLog(st))
 	}
 }
 
@@ -152,7 +156,7 @@ func TestBackupFailureRollsBackWithoutRestore(t *testing.T) {
 	r := rollbackRig(t, "web")
 	r.dep.fail("backup", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "stop", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "stop", "up", "check")
 	st := wantRolledBack(t, r, commit(1001))
 	if st.LastRun.Backup != "" || !strings.Contains(r.runLog(st), "skipped: the backup failed") {
 		t.Fatalf("run = %+v\n%s", st.LastRun, r.runLog(st))
@@ -175,7 +179,7 @@ func TestSucceededRunReportsAnEvent(t *testing.T) {
 	r := rollbackRig(t, "web")
 	events := r.withEvents()
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	st := r.stack("web")
 	if st.Deployed != commit(2) || st.LastRun.Result != ResultSucceeded || st.LastRun.Backup != backupID {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)
@@ -190,7 +194,7 @@ func TestStopFailureFailsTheRunWithoutRollback(t *testing.T) {
 	events := r.withEvents()
 	r.dep.fail("stop", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop")
+	wantSteps(t, r, "pull", "stop")
 	st := r.stack("web")
 	if st.LastRun.Result != ResultFailed || st.Deployed != commit(1) || st.FailedCommit != commit(2) || st.Paused != nil {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)
@@ -209,7 +213,7 @@ func TestRestoreFailurePausesTheStack(t *testing.T) {
 	r.dep.fail("check", errBoom)
 	r.dep.fail("restore "+backupID, errors.New("archive unreadable"))
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "stop")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "stop")
 	st := wantPaused(t, r, "archive unreadable")
 	if r.copy.called("revert")+r.copy.called("push") != 0 {
 		t.Fatal("reverted after a failed restore")
@@ -225,7 +229,7 @@ func TestRevertConflictPausesTheStack(t *testing.T) {
 	r.dep.fail("check", errBoom)
 	r.copy.revertErrs = []error{gitrepo.ErrRevertConflict}
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "stop")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "stop")
 	wantPaused(t, r, "changed after the failed commit")
 	if r.copy.called("push") != 0 || r.copy.called("ff") != 1 { // the poll's fast-forward only
 		t.Fatal("pushed or moved after a conflict")
@@ -311,7 +315,7 @@ func TestFailedFastForwardPausesTheStack(t *testing.T) {
 		return nil
 	}
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "stop")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "stop")
 	wantPaused(t, r, "fast-forward failed")
 }
 
@@ -319,7 +323,7 @@ func TestCheckAfterRollbackFailurePausesTheStack(t *testing.T) {
 	r := rollbackRig(t, "web")
 	r.dep.fail("check", errBoom, errors.New("still unhealthy"))
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "up", "check", "stop")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check", "stop")
 	wantPaused(t, r, "still unhealthy")
 	// the revert is published and followed; the stack still counts as deployed at its old state
 	if head, _ := r.copy.Head(context.Background()); head != commit(1001) {
@@ -340,7 +344,7 @@ func TestNothingToRevertFollowsTheBranch(t *testing.T) {
 	if r.copy.called("push") != 0 {
 		t.Fatal("pushed without a revert commit")
 	}
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check")
 	r.copy.onFetch = nil
 	wantRolledBack(t, r, commit(4))
 }

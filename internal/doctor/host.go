@@ -50,19 +50,19 @@ func registerHostService(reg *kit.Registry, env Env) error {
 		syscheck.NewState(area("host-state", "state of the host service in systemd"), syscheck.StateSpec{
 			Service: HostService, Query: env.Query,
 		}),
-		syscheck.NewPaths(runDir, env.paths(syscheck.PathSpec{
+		env.restartAfter(syscheck.NewPaths(runDir, env.paths(syscheck.PathSpec{
 			ID: "dir", Path: HostRunDir, Dir: true, Owner: HostService, Group: HostService, Mode: fs.ModeDir | 0o750,
-		})),
+		})), HostService),
 		// The service runs as its owner and needs the directory for its state and log, so owner and mode decide.
-		syscheck.NewPaths(stateDir, env.paths(syscheck.PathSpec{
+		env.restartAfter(syscheck.NewPaths(stateDir, env.paths(syscheck.PathSpec{
 			ID: "dir", Path: hostservice.DefaultStateDir, Dir: true, Owner: HostService, Mode: fs.ModeDir | 0o700,
-		})),
+		})), HostService),
 		audit,
 	)
 }
 
 func (e Env) paths(p ...syscheck.PathSpec) syscheck.PathsSpec {
-	return syscheck.PathsSpec{Paths: p, Root: e.Root, LookupUser: e.LookupUser, LookupGroup: e.LookupGroup}
+	return syscheck.PathsSpec{Paths: p, Root: e.Root, LookupUser: e.LookupUser, LookupGroup: e.LookupGroup, Runner: e.Run}
 }
 
 // verifyAuditLog walks the chain the way 'qhost audit verify' does, without the service: a missing log is intact.

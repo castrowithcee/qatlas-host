@@ -98,21 +98,6 @@ func expectImage(ctx context.Context, img stacks.ImageVar, tag string, src Promo
 	return imageExpect{Image: img.Image, Tag: tag, RepoDigest: d, ImageID: id}, nil
 }
 
-// pullAndVerify pulls the images of the stack and, for a promotion that compares fingerprints, checks that the
-// loaded images are the source's before anything starts. It returns the step that failed.
-func (r *run) pullAndVerify(ctx context.Context, st stacks.Stack) (string, error) {
-	if err := r.step("pull", func() error { return r.e.cfg.Deployer.Pull(ctx, st, r.log) }); err != nil {
-		return "pull", err
-	}
-	if len(r.expect) == 0 {
-		return "", nil
-	}
-	if err := r.step("verify", func() error { return r.verifyLoaded(ctx) }); err != nil {
-		return "verify", err
-	}
-	return "", nil
-}
-
 // judge decides one variable of the target the promotion would move to to: the version check, the .env
 // requirement and, when the target compares fingerprints, the source's image against the registry's tag.
 func (p *PromotePreview) judge(ctx context.Context, img stacks.ImageVar, to string, src PromoteSource, check VersionCheck, digest ManifestDigest) error {
