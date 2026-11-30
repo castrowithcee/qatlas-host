@@ -43,7 +43,7 @@ func undoable(cur StackState, run, commit string) error {
 }
 
 // RollbackUpdate rolls back the update under observation of the stack, whose containers failed with f in the
-// observation time, as a run of its own with trigger observe: stop, restore exactly the update's backup,
+// observation time or which was not ready at its end (f of kind FailureNotReady), as a run of its own with trigger observe: stop, restore exactly the update's backup,
 // revert exactly the update's commit and follow it, up and check, as the rollback of a failed run does. When
 // the stack changed on the branch since the update, the revert refuses and the rollback fails. A failed
 // rollback stops and pauses the stack. commit is the update the caller saw. It returns once the run is
@@ -111,13 +111,18 @@ func (r *run) reverse(ctx context.Context) outcome {
 	if u.failure.Container != "" {
 		what += " " + u.failure.Container
 	}
-	out := outcome{cause: fmt.Errorf("the stack failed within the observation time of update run %s (%s)", u.Run, r.e.text(what))}
+	reason := fmt.Sprintf("the stack failed within the observation time of update run %s", u.Run)
+	out := outcome{cause: fmt.Errorf("%s (%s)", reason, r.e.text(what))}
+	if u.failure.Kind == FailureNotReady {
+		reason = fmt.Sprintf("the stack was not ready at the end of the observation time of update run %s", u.Run)
+		out.cause = errors.New(reason)
+	}
 	log.Printf("%v", out.cause)
 	skip := ""
 	if u.Backup == "" {
 		skip = "the update made no backup: the stack has no backup rules"
 	}
-	at, err := r.rollback(ctx, fmt.Sprintf("the stack failed within the observation time of update run %s", u.Run), u.Backup, skip)
+	at, err := r.rollback(ctx, reason, u.Backup, skip)
 	if err != nil {
 		out.result, out.rollbackErr = ResultRollbackFailed, err
 		log.Printf("rollback failed: %v", err)

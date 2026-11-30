@@ -24,7 +24,7 @@ type Event struct {
 	Commit string
 	// Error is the redacted reason of a run that did not succeed.
 	Error string
-	// Cause is CauseObservation for the rollback of an update under observation, empty otherwise.
+	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, empty otherwise.
 	Cause string
 }
 
@@ -80,7 +80,7 @@ func (r *run) execute() {
 	rec := r.record(out, true)
 	ev := Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error}
 	if r.undo != nil {
-		ev.Cause = CauseObservation
+		ev.Cause = r.undo.cause()
 	}
 	e.notify(ev)
 }
@@ -176,7 +176,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 					Detail: e.text("old run tags were not deleted: " + pruneErr.Error())})
 			}
 		}
-		r.trackVersions(&cur, rec, now)
+		r.track(&cur, rec, now)
 		if rolledOut(rec.Result) && rec.Trigger == TriggerReturn && cur.Pin == nil {
 			cur.Pin = &Hold{Since: now}
 		}

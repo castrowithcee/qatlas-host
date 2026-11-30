@@ -757,6 +757,10 @@ func (s *sourceSet) RecordMonitor(name string, failure *engine.Failure, services
 	return routedErr(s, name, func(e *engine.Engine) error { return e.RecordMonitor(name, failure, services) })
 }
 
+func (s *sourceSet) RecordReadiness(name, run string, r *engine.Readiness) (bool, error) {
+	return routed(s, name, func(e *engine.Engine) (bool, error) { return e.RecordReadiness(name, run, r) })
+}
+
 func (s *sourceSet) Repair(ctx context.Context, name string, rec engine.Repair, restart func(ctx context.Context) error) (bool, error) {
 	return routed(s, name, func(e *engine.Engine) (bool, error) { return e.Repair(ctx, name, rec, restart) })
 }

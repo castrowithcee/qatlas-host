@@ -220,8 +220,7 @@ func (k *Checker) client() *http.Client {
 // checkHTTP polls the URL of the stack settings until it answers with the wanted status; the configured timeout is
 // the whole time allowed for the check.
 func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger) error {
-	u, err := url.Parse(h.URL)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+	if !absoluteHTTP(h.URL) {
 		return errors.New("http check: the URL is not an absolute http or https URL")
 	}
 	client := k.client()
@@ -241,6 +240,20 @@ func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger)
 			return fmt.Errorf("canceled during the http check (%v): %w", last, err)
 		}
 	}
+}
+
+// Ready makes one request of the HTTP check h, bounded as one try of the check is, and tells whether the
+// stack answered with the wanted status. Nothing of the answer is returned or logged.
+func (k *Checker) Ready(ctx context.Context, h stacks.HTTPCheck) bool {
+	c := k.client()
+	// The client is made per call; a kept connection would only wait for its idle timeout.
+	defer c.CloseIdleConnections()
+	return absoluteHTTP(h.URL) && probe(ctx, c, h.URL, h.Status, min(h.Timeout, maxRequestTimeout)) == nil
+}
+
+func absoluteHTTP(raw string) bool {
+	u, err := url.Parse(raw)
+	return err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Host != ""
 }
 
 // probe performs one GET. The error text names the status or the cause, never the URL again.

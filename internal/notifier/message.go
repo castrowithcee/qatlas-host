@@ -116,17 +116,15 @@ func Message(ev Event) kitnotify.Message {
 		text = append(text, "Run "+ev.Run+" failed at commit "+short(ev.Commit)+".")
 	case EventRolledBack:
 		subject = "Stack " + ev.Stack + " rolled back"
-		if ev.Cause == CauseObservation {
-			text = append(text, "Stack "+ev.Stack+" failed in the observation time after its update to commit "+short(ev.Commit)+
-				"; run "+ev.Run+" rolled the update back.")
+		if t, ok := observedText(ev, "rolled the update back"); ok {
+			text = append(text, t)
 			break
 		}
 		text = append(text, "Run "+ev.Run+" failed at commit "+short(ev.Commit)+" and the stack was rolled back.")
 	case EventRollbackFailed:
 		subject = "Stack " + ev.Stack + ": rollback failed"
-		if ev.Cause == CauseObservation {
-			text = append(text, "Stack "+ev.Stack+" failed in the observation time after its update to commit "+short(ev.Commit)+
-				"; run "+ev.Run+" could not roll the update back.")
+		if t, ok := observedText(ev, "could not roll the update back"); ok {
+			text = append(text, t)
 		} else {
 			text = append(text, "Run "+ev.Run+" failed at commit "+short(ev.Commit)+" and the rollback failed too.")
 		}
