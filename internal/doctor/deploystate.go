@@ -1,0 +1,68 @@
+package doctor
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io/fs"
+	"path/filepath"
+	"strings"
+
+	kit "github.com/castrowithcee/qatlas-kit/doctor"
+
+	"github.com/castrowithcee/qatlas-host/internal/formatnum"
+	"github.com/castrowithcee/qatlas-host/internal/hookservice"
+	"github.com/castrowithcee/qatlas-host/internal/service"
+)
+
+// registerDeployState reports every stored file of the deploy service that this version refuses or cannot read,
+// each as a finding of its own. Root reads the state directory, so the check needs root.
+func registerDeployState(reg *kit.Registry, env Env) error {
+	if !env.deploySetUp() {
+		return nil
+	}
+	return register(reg, kit.Check{ID: "deploy-stored", Title: "stored state of the deploy service", Area: areaDeploy,
+		NeedsRoot: true, Run: env.checkStoredState})
+}
+
+func (e Env) checkStoredState(context.Context) ([]kit.Finding, error) {
+	errs := service.StateRefusals(filepath.Join(e.Root, DeployStateDir))
+	if err := hookservice.CheckFormat(filepath.Join(e.Root, hookservice.DefaultConfigPath)); err != nil {
+		errs = append(errs, err)
+	}
+	var out []kit.Finding
+	slugs := slugger{}
+	for _, err := range errs {
+		out = append(out, e.refusalFinding(err, slugs))
+	}
+	return out, nil
+}
+
+// refusalFinding names the file and, for a format number, the number found and the number this version reads.
+func (e Env) refusalFinding(err error, slugs slugger) kit.Finding {
+	strip := func(s string) string {
+		if e.Root == "" {
+			return s
+		}
+		return strings.ReplaceAll(s, e.Root, "")
+	}
+	var fe *formatnum.Error
+	var pe *fs.PathError
+	switch {
+	case errors.As(err, &fe):
+		file := strip(fe.File)
+		cause := fmt.Sprintf("the file has format number %d, this version reads %d", fe.Found, fe.Expected)
+		if !fe.Present {
+			cause = fmt.Sprintf("the file has no format number (field %q), this version reads %d", fe.Field, fe.Expected)
+		}
+		return kit.Finding{ID: "deploy-stored." + slugs.of(file), Severity: kit.SeverityError, Subject: file, Cause: cause,
+			NextStep: "Use the qhost version that wrote the file, or move the file aside next to itself, never delete it, and restart the deploy service."}
+	case errors.As(err, &pe):
+		file := strip(pe.Path)
+		return kit.Finding{ID: "deploy-stored." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
+			Cause:    "the file cannot be read: " + strip(pe.Err.Error()),
+			NextStep: "Fix the access to the file, then run 'qhost doctor' again."}
+	}
+	return kit.Finding{ID: "deploy-stored." + slugs.of(DeployStateDir), Severity: kit.SeverityError, Subject: DeployStateDir,
+		Cause: "the state cannot be read: " + strip(err.Error()), NextStep: "Fix the cause named here, then run 'qhost doctor' again."}
+}
