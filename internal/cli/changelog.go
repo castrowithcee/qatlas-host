@@ -37,7 +37,8 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"this never affects a deployment. Only the stored update check is used (see qhost stack updates --refresh).\n" +
 			"The table and compact formats show the first line of each release's notes; json and toon carry the\n" +
 			"full text as body. A GitHub token may be stored as the credential github.com (see qhost help\n" +
-			"credentials).",
+			"credentials). 'qhost stack updates --changelog' shows the notes for all stacks. The command asks GitHub, so it\n" +
+			"needs sudo.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
