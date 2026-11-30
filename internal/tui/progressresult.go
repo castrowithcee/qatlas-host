@@ -36,8 +36,11 @@ func (m *Model) endProgress(r *running) {
 			break
 		}
 		word, style := t.Lookup(textOutcomeOK), kittui.StyleText
-		if o.failed {
+		switch {
+		case o.failed:
 			word, style = t.Lookup(textOutcomeFailed), kittui.StyleFail
+		case o.notReady:
+			word, style = t.Lookup(textOutcomeNotReady), kittui.StyleWarn
 		}
 		details = append(details, kittui.DialogLine{Text: t.Lookup(textProgressNoticeStack, o.stack, word), Style: style})
 	}
@@ -57,13 +60,13 @@ func (m *Model) endProgress(r *running) {
 	m.modal = md
 }
 
-// countOutcomes counts the stacks that ended well and those that failed.
+// countOutcomes counts the stacks that ended well and those that failed; a not-ready stack is neither.
 func countOutcomes(outcomes []outcome) (ok, failed int) {
 	for _, o := range outcomes {
 		switch {
 		case o.failed:
 			failed++
-		case !o.notRun:
+		case !o.notRun && !o.notReady:
 			ok++
 		}
 	}
@@ -88,23 +91,5 @@ func (m *Model) updateOutcome(o *outcome, res control.UpdateRunResult) {
 	case len(run.Steps) == 0:
 		o.lines = []string{t.Lookup(textDoneCurrent)}
 	}
-	for _, st := range run.Steps {
-		result := t.Lookup(textStepSkipped)
-		if st.Result != "" {
-			result = st.Result
-			if id, ok := resultTexts[st.Result]; ok {
-				result = t.Lookup(id)
-			}
-		}
-		o.lines = append(o.lines, t.Lookup(textDoneStep, st.Variable, st.From, st.To, result))
-		if st.Error != "" {
-			o.lines = append(o.lines, st.Error)
-		}
-		if st.Result != "succeeded" {
-			o.failed = true
-		}
-		if st.Run != "" {
-			o.runs = append(o.runs, runRef{id: st.Run, stack: o.stack})
-		}
-	}
+	m.stepLines(o, run.Steps)
 }

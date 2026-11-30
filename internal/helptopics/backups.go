@@ -12,6 +12,7 @@ Commands (list runs without sudo for an administrator in the group qhost, the re
 - qhost stack backup create <stack>: stop the stack if it runs, save every listed data directory and volume, run the backup command, start the stack again, then remove backups beyond the retention limits
 - qhost stack backup list <stack>: the backups of a stack, newest first, with time, deployed commit, size and number of parts
 - qhost stack backup restore <stack> <backup> [--yes]: replace the data with the content of one backup; the stack is stopped and started again if it ran
+- qhost stack size [<stack>] [--measure]: the sizes of data/, volumes and images of a stack and the space for its backup (see Sizes below)
 - qhost stack rollback <stack> <run> --restore-data|--keep-data [--yes]: set the stack back to the image versions before an update run and, with --restore-data, restore the backup that update made (see Return below)
 
 How it works:
@@ -30,6 +31,11 @@ Default:
 - qhost stack backup create and a restore run also while backups are off.
 - qhost stack check names the default with its parts or the switch that stopped the backup, qhost stack settings shows backup_source and backup_saves, and qhost status shows backups on or off.
 
+Sizes:
+- The service measures data/, each named volume and each image of a stack at its first deploy, before the backup of a run and every six hours, and keeps the last result. The measurement reads at most a limited time and number of entries and follows no link; a part cut short shows as 'at least'. Images share layers, so their sum counts shared layers once per image.
+- The expected size of the next backup is that of the last backup, else the sum of the parts the next backup saves (its settings or the default); a stack whose backups are off expects none. When the space free where backups are kept is below it, a run warns in its log before the backup, and qhost stack check and qhost stack size warn. Nothing is blocked: the backup runs anyway.
+- qhost stack size shows the stored measurement; with --measure it measures that stack now. qhost source move and source add measure the stacks they take over and show the sizes in their result. The stack detail of the TUI shows the stored measurement and its time.
+
 Retention:
 - backup.retention.keep and backup.retention.max_age_days apply after each successful backup; a backup is kept only while it satisfies every limit that is set. The newest backup is never removed.
 
@@ -44,8 +50,8 @@ Restore:
 - A volume must exist before it is backed up or restored; deploy the stack first.
 
 Return:
-- qhost stack rollback takes the id of a successful update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.
+- qhost stack rollback takes the id of a successful or not-ready update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.
 - Exactly one of --restore-data and --keep-data is required. --restore-data puts back the backup that update made, so everything written to the data since is lost; it is refused before anything changes when that backup is gone or the stack has no backup rules to save the current data first. --keep-data leaves the data, but the older version may not understand data a newer one migrated.
 - At a terminal the command shows the versions and asks first (default no). Without a terminal, and with --agent, it refuses unless --yes is given.
 - The return is a secured run of its own: it pulls the old versions first, and a failed pull fails the run before anything is stopped. Then it stops the stack, backs up the current data, commits the old versions to .env and pushes, restores the backup with --restore-data, then starts and checks. A failing run is rolled back with the backup of the current data and a revert of the commit, and the stack is not pinned.
-- After a success the stack is pinned, so the maintenance window, polling and webhooks do not move it on and no observation time begins; qhost stack unpin releases it. A pinned stack can be returned again.`
+- After a success, and after a return that ends not-ready, the stack is pinned, so the maintenance window, polling and webhooks do not move it on and no observation time begins; qhost stack unpin releases it. A pinned stack can be returned again.`

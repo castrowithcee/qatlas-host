@@ -71,10 +71,10 @@ type moveRun struct {
 	res                                 control.SourceMoveResult
 	path, into, target, folder, project string
 	wasRunning                          bool
-
-	ignore  fileState
-	perms   []pathMode
-	renamed bool
+	state                               *notRunning
+	ignore                              fileState
+	perms                               []pathMode
+	renamed                             bool
 	// head is the head of the source the commit was asked to build on; landed says a commit may hold the
 	// folder, commit is it when it is known.
 	head        string
@@ -84,6 +84,7 @@ type moveRun struct {
 	runOpen     bool
 	run         control.RunInfo
 	revert      string
+	sizes       []control.StackSize
 
 	steps, back []moveStep
 	failedStep  string
@@ -99,7 +100,7 @@ func moveQuestion(res control.SourceMoveResult) string {
 
 // runConfirmedMove decides between the preview and the move. Without --yes and without a terminal it is the
 // preview only; otherwise the preview is shown, a block stops, and the move runs after the confirmation.
-func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, res control.SourceMoveResult) error {
+func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, res control.SourceMoveResult) error {
 	format := program.Format()
 	yes, _ := c.Flags().GetBool("yes")
 	if !yes && !stdinIsTerminal() {
@@ -118,7 +119,7 @@ func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracl
 			"Fix each block as 'qhost source move "+res.Path+" --into "+res.Into+"' names it, then run the command again.")
 	}
 	return gate.Run(cobracli.Request{Question: moveQuestion(res)}, func() error {
-		return executeMove(c, program, res)
+		return executeMove(c, program, state, res)
 	})
 }
 
@@ -131,9 +132,9 @@ func issueCodesOf(list []control.SourceMoveIssue) []string {
 }
 
 // executeMove moves the project, or takes back what it did, and reports either.
-func executeMove(c *cobra.Command, program *cobracli.Program, res control.SourceMoveResult) error {
+func executeMove(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.SourceMoveResult) error {
 	m := &moveRun{c: c, ctx: c.Context(), res: res, path: res.Path, into: res.Into, target: res.Target,
-		folder: filepath.Base(res.Path), project: res.NewProject, wasRunning: len(res.Running) > 0}
+		folder: filepath.Base(res.Path), project: res.NewProject, wasRunning: len(res.Running) > 0, state: state}
 	if err := m.check(); err != nil {
 		return err
 	}
@@ -336,7 +337,7 @@ func (m *moveRun) deploy(before map[string]bool) error {
 		for _, r := range runs.Runs {
 			if (started.ID != "" && r.ID == started.ID) || (started.ID == "" && !before[r.ID]) {
 				m.run = r
-				if r.Result != engine.ResultSucceeded {
+				if !startedResult(r.Result) {
 					return fmt.Errorf("the run %s ended %s: %s", r.ID, r.Result, r.Error)
 				}
 				return nil
@@ -533,11 +534,12 @@ func replaceFile(path string, want fileState) error {
 	return os.Rename(tmp.Name(), path)
 }
 
-// report prints the outcome, and fails unless the project moved.
+// report prints the outcome, and fails unless the project moved and its run succeeded.
 func (m *moveRun) report(format output.Format) error {
 	result, location := moveMoved, m.target
 	switch {
 	case m.cause == nil:
+		m.sizes = measureStacks(m.ctx, m.c.ErrOrStderr(), m.project)
 	case len(m.remaining) == 0:
 		result, location = moveRolledBack, m.path
 	default:
@@ -570,7 +572,7 @@ func (m *moveRun) report(format output.Format) error {
 				m.failedStep, m.cause, strings.Join(failed, "; "), location),
 			NextStep: "Finish the way back by hand: " + strings.Join(m.remaining, "; ") + "."}
 	}
-	return nil
+	return m.notReadyEnd()
 }
 
 func (m *moveRun) object(format output.Format, result, location string) output.Object {
@@ -587,6 +589,7 @@ func (m *moveRun) object(format output.Format, result, location string) output.O
 	add("project", m.project)
 	add("result", result)
 	add("location", location)
+	f = append(f, sizeFields(format, m.sizes)...)
 	addText("failed_step", m.failedStep)
 	if m.cause != nil {
 		add("error", m.cause.Error())
@@ -612,11 +615,4 @@ func (m *moveRun) object(format output.Format, result, location string) output.O
 		add("remaining", r)
 	}
 	return output.Object{Fields: f}
-}
-
-func nonNil[T any](list []T) []T {
-	if list == nil {
-		return []T{}
-	}
-	return list
 }

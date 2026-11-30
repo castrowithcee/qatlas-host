@@ -37,6 +37,8 @@ type moveFake struct {
 	occupyOldPlace        bool
 	targetGroupWritable   bool
 	headReadWithFolderOut []bool
+	sizes                 []control.StackSize
+	sizeErr               *control.Error
 }
 
 func (f *moveFake) record(e string) {
@@ -84,12 +86,8 @@ func startMove(t *testing.T, change func(*moveFake), inSystemEngine ...bool) *mo
 			res.Path, res.Into, res.Target = a.Path, a.Into, filepath.Join(a.Into, filepath.Base(a.Path))
 			return res
 		},
-		control.SourceListCommand: func(json.RawMessage) any {
-			f.mu.Lock()
-			defer f.mu.Unlock()
-			f.headReadWithFolderOut = append(f.headReadWithFolderOut, exists(f.target) && !exists(f.path))
-			return control.SourceListResult{Sources: []control.SourceStatus{{Path: f.into, Head: f.head}}}
-		},
+		control.SourceListCommand:       f.sourceList,
+		control.StackSizeMeasureCommand: f.measured,
 		control.RunsCommand: func(json.RawMessage) any {
 			f.mu.Lock()
 			defer f.mu.Unlock()
@@ -167,6 +165,21 @@ func startMove(t *testing.T, change func(*moveFake), inSystemEngine ...bool) *mo
 		},
 	})
 	return f
+}
+
+func (f *moveFake) sourceList(json.RawMessage) any {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.headReadWithFolderOut = append(f.headReadWithFolderOut, exists(f.target) && !exists(f.path))
+	return control.SourceListResult{Sources: []control.SourceStatus{{Path: f.into, Head: f.head}}}
+}
+
+// measured answers stack.size.measure with the sizes the test set, or its refusal.
+func (f *moveFake) measured(json.RawMessage) any {
+	if f.sizeErr != nil {
+		return f.sizeErr
+	}
+	return control.StackSizeResult{Sizes: f.sizes}
 }
 
 // newMoveFake lays out the project folder with its files and the source folder below a temporary folder.

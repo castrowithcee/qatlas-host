@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
@@ -196,6 +197,12 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 	}
 }
 
+// notReadyError is the HTTP check that stayed red until its timeout: the containers run, but the application
+// does not answer as wanted. It matches engine.ErrNotReady.
+type notReadyError struct{ error }
+
+func (e notReadyError) Unwrap() []error { return []error{e.error, engine.ErrNotReady} }
+
 func (k *Checker) client() *http.Client {
 	var c http.Client
 	if k.HTTPClient != nil {
@@ -228,7 +235,7 @@ func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger)
 		}
 		log.Printf("http check: %v", last)
 		if !k.now().Before(deadline) {
-			return fmt.Errorf("http check failed: %w", last)
+			return notReadyError{fmt.Errorf("http check failed: %w", last)}
 		}
 		if err := k.sleep(ctx, k.interval()); err != nil {
 			return fmt.Errorf("canceled during the http check (%v): %w", last, err)

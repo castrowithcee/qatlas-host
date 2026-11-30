@@ -18,6 +18,7 @@ const TriggerPromote = "promote"
 var (
 	ErrSourceNotDeployed = errors.New("the source stack was never deployed successfully")
 	ErrSourceRun         = errors.New("the last run of the source stack did not succeed")
+	ErrSourceNotReady    = errors.New("the source is started but not ready")
 	ErrSourceFailed      = errors.New("the source stack has a commit its last run failed at")
 	ErrSourceUnhealthy   = errors.New("the source stack is not healthy: it has a failure, a halted repair, or is paused or stopped")
 	ErrSourceChanged     = errors.New("the source stack deployed another commit since the preview; preview again")
@@ -105,6 +106,8 @@ func checkSource(s StackState) error {
 	switch {
 	case s.Deployed == "" || s.LastRun == nil:
 		return ErrSourceNotDeployed
+	case s.LastRun.Result == ResultNotReady:
+		return ErrSourceNotReady
 	case s.LastRun.Result != ResultSucceeded:
 		return ErrSourceRun
 	case s.FailedCommit != "":

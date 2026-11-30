@@ -14,4 +14,4 @@ Choose what happens to the data:
 - {rollbackkeep} starts the old versions and keeps the data as it is. The old version may not understand data that the update migrated.
 - {no} cancels.
 
-A second question follows with the sentence for your choice. It works like the other questions: {yes} runs the return and {no} cancels. Without root it shows the exact sudo command. A failed return names the run whose log tells why.
+A second question follows with the sentence for your choice. It works like the other questions: {yes} runs the return and {no} cancels. Without root it shows the exact sudo command. A failed return names the run whose log tells why. A return that starts the stack but ends not ready pins it all the same and names the run.

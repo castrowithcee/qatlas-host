@@ -12,13 +12,13 @@ import (
 )
 
 // The return to before an update run: from the Runs list on the run under the cursor, from the stack detail on the
-// newest successful update run of the stack. The dialog chooses what happens to the data, then the confirmation shows
-// the command. The service checks every other condition.
+// newest successful or not-ready update run of the stack. The dialog chooses what happens to the data, then the
+// confirmation shows the command. The service checks every other condition.
 
-// returnable reports whether a run is a successful run that set image versions, an update or a promotion, the only
-// kinds a return applies to.
+// returnable reports whether a run is a successful or not-ready run that set image versions, an update or a
+// promotion, the only kinds a return applies to.
 func returnable(r runRow) bool {
-	return (r.trigger == "update" || r.trigger == "promote") && r.result == "succeeded" && !r.active
+	return (r.trigger == "update" || r.trigger == "promote") && (r.result == "succeeded" || r.result == "not-ready") && !r.active
 }
 
 // lastUpdateRun is the newest returnable run of the stack, as runData is newest first.
@@ -195,6 +195,10 @@ func returnVersions(steps []control.ReturnStepInfo) string {
 // names the run whose log tells why.
 func (m *Model) returnDone(res control.ReturnRunResult, done func(string, ...string)) tea.Cmd {
 	t := m.text
+	if res.Result == "not-ready" {
+		m.warn(t.Lookup(textRollbackNotReady, res.Stack, res.ReturnRun))
+		return m.reloadNow()
+	}
 	if res.Result != "succeeded" {
 		// The refresh that follows would wipe the failure, so it is kept.
 		m.failure = t.Lookup(kittui.TextError, t.Lookup(textRollbackFailed, res.Stack, res.Result, res.ReturnRun))

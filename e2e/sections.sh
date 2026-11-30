@@ -46,6 +46,7 @@ tui-sudo       scenario_tui_stack_files
 tui-sudo       scenario_tui_stack_changes
 tui-sudo       scenario_tui_folder_sudo
 update         scenario_backup
+update         scenario_backup_space
 update         scenario_updates
 update         scenario_rollback
 update         scenario_diagnose

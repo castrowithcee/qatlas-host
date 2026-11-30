@@ -122,6 +122,11 @@ func newDeployRunCommand() *cobra.Command {
 			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)
 			cfg.HostBackupOff = deployer.HostBackupOff
 			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups = version, target.endpoint, target.stateDir, deployer, backups
+			sizes, err := newStackSizes(target, backups, deployer.HostBackupOff, log)
+			if err != nil {
+				return err
+			}
+			cfg.Sizes, deployer.Space = sizes, sizes.Warn
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir = target.socket, target.engine, target.hookDir
 			return service.Run(ctx, log, cfg)
 		},

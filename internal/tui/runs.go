@@ -84,7 +84,7 @@ func runColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []kittui
 
 var resultTones = map[string]kittui.TextStyle{
 	"succeeded": kittui.StyleOK, "failed": kittui.StyleFail, "rolled-back": kittui.StyleFail,
-	"rollback-failed": kittui.StyleFail,
+	"rollback-failed": kittui.StyleFail, "not-ready": kittui.StyleWarn,
 }
 
 // runResult is the result word of a run and its tone; an active run reads as running.
