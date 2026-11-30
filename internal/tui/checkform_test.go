@@ -2,7 +2,10 @@ package tui
 
 import (
 	"reflect"
+	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-kit/approval"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -42,13 +45,26 @@ func TestCheckFormOfAStackWithoutSettingsShowsTheDefaults(t *testing.T) {
 	contains(t, m, "Container check", "on", "200", "10s")
 }
 
-func TestCheckSavedAsShownCommitsNothingNew(t *testing.T) {
+func TestCheckSavedWithoutChangeIsRefused(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
 	send(m, "f2")
-	contains(t, m, "Save the check of the stack demo-stack?", "pushed to its remote", "container check: on",
-		"HTTP check: http://localhost:8080/health answers 200")
+	contains(t, m, "Nothing differs from the saved settings")
+	if m.modal != nil || len(b.settingsSets) != 0 {
+		t.Fatal("a save without a change reached the confirmation or the service")
+	}
+}
+
+func TestCheckSavedWithAChangeListsOnlyThatChange(t *testing.T) {
+	b := updateBackend()
+	m := newSettingsModel(t, b)
+	send(m, toCheckForm...)
+	send(m, "right", "f2")
+	contains(t, m, "Save the check of the stack demo-stack?", "pushed to its remote", "check.containers: true -> false")
+	if screen := m.render(); strings.Contains(screen, "check.http") {
+		t.Fatalf("an unchanged field is listed:\n%s", screen)
+	}
 	if len(b.settingsSets) != 0 {
 		t.Fatal("saved before the confirmation")
 	}
@@ -56,10 +72,27 @@ func TestCheckSavedAsShownCommitsNothingNew(t *testing.T) {
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}
-	if want := updateBackend().stackSettings["demo-stack"]; !reflect.DeepEqual(b.settingsSets[0].Settings, want) {
+	off := false
+	want := updateBackend().stackSettings["demo-stack"]
+	want.Check.Containers = &off
+	if !reflect.DeepEqual(b.settingsSets[0].Settings, want) {
 		t.Fatalf("set %+v\nwant %+v", b.settingsSets[0].Settings, want)
 	}
-	contains(t, m, "was already set", "nothing was committed")
+}
+
+func TestCheckConfirmationShowsAnAddressWithCredentialsOnlyAsChanged(t *testing.T) {
+	b := updateBackend()
+	m := newSettingsModel(t, b)
+	send(m, toURL...)
+	send(m, backspaces(40)...)
+	send(m, typed("https://demo-user:demo-pass@example.test/up")...)
+	send(m, "f2")
+	contains(t, m, "check.http.url: changed")
+	// The form itself shows what is typed; the confirmation must not.
+	lines, _ := m.settingsChangeLines([]approval.Change{{Path: "check.http.url", Before: `"http://example.test/"`, After: `"https://demo-user:demo-pass@example.test/up"`}})
+	if len(lines) != 1 || strings.Contains(lines[0].Text, "demo-") || !strings.Contains(lines[0].Text, "changed") {
+		t.Fatalf("lines %+v", lines)
+	}
 }
 
 func TestCheckSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
@@ -92,7 +125,7 @@ func TestCheckWithTheHTTPCheckOffDropsTheProbe(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toHTTP...)
 	send(m, "right", "f2")
-	contains(t, m, "HTTP check: off")
+	contains(t, m, "check.http.url:", "check.http.status:")
 	send(m, "y")
 	if got := b.settingsSets[0].Settings; got.Check != nil || got.Backup == nil {
 		t.Fatalf("set %+v", got)
@@ -136,10 +169,9 @@ func TestCheckIgnoresTheProbeFieldsWhileTheProbeIsOff(t *testing.T) {
 	send(m, toStatus...)
 	send(m, backspaces(3)...)
 	send(m, "f2")
-	contains(t, m, "HTTP check: off")
-	send(m, "y")
-	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Check != nil {
-		t.Fatalf("sets %+v", b.settingsSets)
+	contains(t, m, "Nothing differs from the saved settings")
+	if m.modal != nil || len(b.settingsSets) != 0 {
+		t.Fatalf("the probe fields counted while the probe is off: %+v", b.settingsSets)
 	}
 }
 
@@ -154,7 +186,7 @@ func TestCheckRefusesWhatTheServiceRefusesAtTheField(t *testing.T) {
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, msg)
 		m := newSettingsModel(t, b)
 		send(m, toCheckForm...)
-		send(m, "f2", "y")
+		send(m, "right", "f2", "y")
 		contains(t, m, "the service refused the request", "check.")
 		if m.set.form == nil || string(m.set.form.form.Focused()) != field {
 			t.Fatalf("%s: the problem is not at the %s field", msg, field)
@@ -167,7 +199,7 @@ func TestCheckShowsAnotherServiceRefusalAboveTheForm(t *testing.T) {
 	b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: update.mode: unknown")
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
-	send(m, "f2", "y")
+	send(m, "right", "f2", "y")
 	if m.set.form == nil || m.set.form.form.Focused() != "containers" {
 		t.Fatal("an unrelated refusal moved to a field")
 	}
