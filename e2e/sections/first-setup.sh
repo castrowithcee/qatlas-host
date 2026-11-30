@@ -667,11 +667,9 @@ EOF2
 	tui_wait 'Image versions' 15
 	tui_send b
 	tui_wait 'Backup of a stack' 10
-	# The stack has no backup section yet: the volume list offers the named volume of the compose file, unticked.
-	# Tab leaves the data directories for the volumes; space ticks the volume under the cursor.
-	tui_send Tab
-	tui_wait '[ ] state' 5
-	tui_send Space
+	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
+	# of the compose file, and saving stores that default as the stack's own setting.
+	tui_wait 'Default backup: data directories: none; volumes: state' 5
 	tui_wait '[x] state' 5
 	tui_send F2
 	tui_wait "Save the backup of the stack $vol_stack?" 10
