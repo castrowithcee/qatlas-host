@@ -1,0 +1,33 @@
+package helptopics
+
+import "github.com/castrowithcee/qatlas-kit/helptopics"
+
+func init() {
+	register(130, helptopics.Topic{Name: "notifications", Short: "Notification channels: events, types and secrets", Text: notificationsTopic})
+}
+
+const notificationsTopic = `A notification channel receives the events it selected. Channels belong to a deploy service, not to a stack: the one of the system engine and the instance of each rootless engine keep their own, and the commands take --engine as qhost credential does (see qhost help credentials). Commands (list runs without sudo for an administrator in the group qhost, the rest needs sudo; the service must run):
+- qhost notify list: the channels with type, events and settings, never their secrets
+- qhost notify add <name> --type webhook|slack|telegram|smtp [--events <list>] [settings]: add a channel
+- qhost notify remove <name> [--yes]: remove a channel and its stored secrets after a question (--yes answers it; without a terminal it is required)
+- qhost notify test <name>: send one test message once, without retries; a failure carries the error class of the delivery (auth, permission, not-found, rate-limited, unreachable, timeout, tls, config-invalid, invalid-request or runtime) in its message and exit code
+
+Events (--events takes a comma list; without it a new channel receives all; a stored channel keeps the events it selected):
+- succeeded: a run deployed a commit
+- failed: a run failed and no rollback was made
+- rolled-back: a run failed and the stack was rolled back to the previous state; with cause observation, the stack failed in the observation time after an update and qhost rolled that update back
+- rollback-failed: a run failed and the rollback failed too; the stack is stopped and paused
+- container-failed: the failure monitor found a container of an own stack failed (see qhost help containers); one message per failure with stack, kind, container and the time since which it failed
+- recovered: that failure ended; names the same container and how long it lasted, and whether qhost restarted it
+- recovery-failed: three repair attempts did not end the failure (see qhost help containers); sent once, names stack, kind, container, the time since which it failed and the number of attempts; with cause backup-missing, the stack failed in the observation time but the backup of the update is missing, so the update was not rolled back and nothing was changed
+- update-available: a newer image version was found for a stack in manual mode, once per version
+
+Channel types and settings:
+- webhook: posts JSON (event, stack, run, commit, error, items; for container-failed, recovered and recovery-failed also kind, container and since; recovered and recovery-failed also at; recovered also restarted, recovery-failed also attempts; cause is observation for rolled-back and rollback-failed after a failure in the observation time, backup-missing with error for recovery-failed) to an https URL (plain http only to the local machine), signed with a key. The headers X-Qhost-Event, X-Qhost-Timestamp and X-Qhost-Signature carry the event, the Unix time and the signature over the timestamp and the body.
+- slack: posts text to an incoming-webhook URL.
+- telegram: sends text to a chat; needs --chat-id, and --base-url for a Bot API server of your own.
+- smtp: sends an e-mail; needs --host, --from and --to (comma list or repeated); --port (default 587 with starttls, 465 with tls), --security starttls (default) or tls, and --user for a login. The connection is always encrypted.
+
+Secrets: the webhook URL and its signing key, the Slack URL, the Telegram bot token and the SMTP password. They are never an argument or a flag value. At a terminal they are asked for without echo; piped on standard input they are lines in that order (webhook: URL, then key; smtp: the password only with --user). The service stores them as credentials, shows them nowhere and removes them from its log output.
+
+Delivery runs in the background after the event; a failing channel is retried a few times and never delays or fails a run. A delivery that still fails is noted in the log of its run (qhost stack log <run>) and in the service log.`

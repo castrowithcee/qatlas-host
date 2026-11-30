@@ -11,12 +11,13 @@ import (
 )
 
 // setMouse replaces the map with the targets of the frame just drawn. The map is off while a key or text is
-// captured and while the preference is off; a nil map acts on nothing. An open form is the exception for
-// text: its fields are the targets, and the input filter keeps mouse reports out of them.
+// captured and while the preference is off; a nil map acts on nothing. An open form and the open help are the
+// exceptions for text: the fields of the form and the hits of the help search are the targets, and the input
+// filter keeps mouse reports out of the text.
 func (m *Model) setMouse(targets []kittui.Target) {
 	in := m.input()
-	on := in == kittui.InputNavigation || in == kittui.InputText && m.formShown()
-	if m.modal != nil {
+	on := in == kittui.InputNavigation || in == kittui.InputText && (m.formShown() || m.helpOpen)
+	if m.modal != nil && !m.helpOpen {
 		// The dialog decides, not the form behind it: its own text input takes no click.
 		on = m.modal.dialog.Input() == kittui.InputNavigation
 	}
