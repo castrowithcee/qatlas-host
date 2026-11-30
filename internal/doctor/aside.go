@@ -9,7 +9,6 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 
-	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
@@ -36,12 +35,13 @@ func (e Env) asideName(file string) string {
 }
 
 // asideRepair sets a stored file that this version refuses aside next to itself and restarts the service that
-// reads it. It is offered only when the code of the command can make the change, which journals it for 'host undo'.
-func (e Env) asideRepair(file string) *kit.Repair {
+// reads it (the receiver for its own configuration file). It is offered only when the code of the command can
+// make the change, which journals it for 'host undo'.
+func (e Env) asideRepair(file, service string) *kit.Repair {
 	if e.SetAside == nil {
 		return nil
 	}
-	service, name := deploysetup.Service, e.asideName(file)
+	name := e.asideName(file)
 	if file == hookservice.DefaultConfigPath {
 		service = hookService
 	}
