@@ -91,12 +91,23 @@ func WriteHost(path string, w Window) error {
 	if err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(dir, ".window-*")
+	return WriteHostFile(path, append(data, '\n'))
+}
+
+// WriteHostFile writes data to path as the host files of the deploy services are written: the folder is
+// checked as WriteHost does, and the file is written whole to a temporary file next to it and moved over, mode
+// 0644. The caller has checked that the file it replaces, if any, can be replaced.
+func WriteHostFile(path string, data []byte) error {
+	dir := filepath.Dir(path)
+	if err := hostDir(dir); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, ".host-*")
 	if err != nil {
 		return err
 	}
 	defer os.Remove(tmp.Name())
-	_, err = tmp.Write(append(data, '\n'))
+	_, err = tmp.Write(data)
 	if err == nil {
 		err = tmp.Chmod(hostFileMode)
 	}

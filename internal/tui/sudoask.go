@@ -45,6 +45,9 @@ type sudoAsk struct {
 	input func(ctx context.Context, b Backend) ([]byte, error)
 	// begin, where set, runs on y before the command, as to mark the action busy.
 	begin func()
+	// run, where set, runs on y in place of the command and of done: it runs the commands itself, as the sequence
+	// of a stack action does.
+	run func() tea.Cmd
 	// done gets the end of the run.
 	done func(sudoRun) tea.Cmd
 	// drop, where set, runs on every other answer.
@@ -100,6 +103,9 @@ func (m *Model) askSudo(a sudoAsk) {
 		commands = append(commands, sudoCommand(more))
 	}
 	yes := func() tea.Cmd {
+		if a.run != nil {
+			return a.run()
+		}
 		if a.begin != nil {
 			a.begin()
 		}

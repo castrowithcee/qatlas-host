@@ -288,6 +288,16 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 	p.upd.recheck(ctx, updated)
 }
 
+// unreported makes the stack in manual mode, if the check does not know it yet, start with no version found,
+// so the first regular check reports what an earlier check that only stored found. A restart forgets this.
+func (p *pollService) unreported(name string) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if _, ok := p.known[name]; !ok {
+		p.known[name] = map[string]string{}
+	}
+}
+
 // remember takes, for a stack in manual mode seen for the first time, the versions of the stored check as
 // found, so a restart reports no version again. It runs before the new results are stored.
 func (p *pollService) remember(list []stacks.Stack) {

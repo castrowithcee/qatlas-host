@@ -639,7 +639,7 @@ func TestDeployerSteps(t *testing.T) {
 	// a nil run log discards the lines
 	for _, step := range []func() error{
 		func() error { return d.Stop(ctx, st, nil) },
-		func() error { return d.Pull(ctx, st, nil) },
+		func() error { return d.Pull(ctx, st, nil, nil) },
 		func() error { return d.Up(ctx, st, nil) },
 		func() error { return d.Check(ctx, st, nil) },
 	} {
@@ -708,5 +708,38 @@ func TestInputsOfMatchesTheDeployCall(t *testing.T) {
 	}
 	if _, err := InputsOf(stacks.Stack{Name: "Bad Name", Dir: dir, ComposeFiles: []string{"compose.yaml"}}); err == nil {
 		t.Fatal("an invalid project name was accepted")
+	}
+}
+
+func TestDeployerBacksUpTheDefaultUnlessSwitchedOff(t *testing.T) {
+	st := newStack(t, true)
+	if err := os.MkdirAll(filepath.Join(st.Dir, "data"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	d, _ := newDeployer(&fakeRunner{})
+	b := &fakeBackups{}
+	d.Backups = b
+	if !d.WillBackup(st) {
+		t.Fatal("the default of a stack without settings is not planned")
+	}
+	st.Rules = &stacks.Rules{}
+	if !d.WillBackup(st) {
+		t.Fatal("the default is not planned")
+	}
+	if _, err := d.Backup(context.Background(), st, strings.Repeat("a", 40), nil); err != nil || len(b.created) != 1 {
+		t.Fatalf("default backup: %v %v", err, b.created)
+	}
+	off := false
+	d.HostBackupOff = func() bool { return !off }
+	if d.WillBackup(st) {
+		t.Fatal("the host switch does not stop the backup")
+	}
+	if _, err := d.Backup(context.Background(), st, strings.Repeat("a", 40), nil); !errors.Is(err, engine.ErrNoBackup) || len(b.created) != 1 {
+		t.Fatalf("host off: %v %v", err, b.created)
+	}
+	off = true
+	st.Rules = &stacks.Rules{BackupOff: true}
+	if d.WillBackup(st) {
+		t.Fatal("backup.enabled: false does not stop the backup")
 	}
 }

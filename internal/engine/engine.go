@@ -22,6 +22,7 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -125,18 +126,18 @@ func (b Binding) blocked(name string) error {
 	return nil
 }
 
-// Deployer carries out the steps of a run on one stack. A run calls Stop and Backup only when a backup follows
-// (see BackupPlanner), then Pull, Up and Check in this order and stops at the first error; its rollback calls
-// Stop, Restore, Up and Check. While a step runs, the working copy is not moved, so the stack folder is the one
-// the step was given.
+// Deployer carries out the steps of a run on one stack. A run calls Pull, then Stop and Backup only when a
+// backup follows (see BackupPlanner), then Up and Check in this order and stops at the first error; its rollback
+// calls Stop, Restore, Up and Check. While a step runs, the working copy is not moved, so the stack folder is
+// the one the step was given.
 type Deployer interface {
 	// Stop stops the containers of the stack; a stack that does not run is no error.
 	Stop(ctx context.Context, stack stacks.Stack, log *Log) error
 	// Backup saves the data of the stopped stack, which belongs to the commit deployed, and returns the id of
 	// the backup; ErrNoBackup when the stack has no backup rules. It leaves the stack stopped.
 	Backup(ctx context.Context, stack stacks.Stack, deployed string, log *Log) (string, error)
-	// Pull fetches the images of the stack; nothing is started.
-	Pull(ctx context.Context, stack stacks.Stack, log *Log) error
+	// Pull fetches the images of the stack with the variables of set as its .env will have them; nothing starts.
+	Pull(ctx context.Context, stack stacks.Stack, set map[string]string, log *Log) error
 	// Up starts the stack.
 	Up(ctx context.Context, stack stacks.Stack, log *Log) error
 	// Start starts the existing, stopped containers of the stack without recreating them.
@@ -237,6 +238,7 @@ type Engine struct {
 
 	mu     sync.Mutex // guards active, closed, holds, idle and wg.Add
 	active map[string]string
+	claims map[string]uint64 // takes and frees of claim per stack, see Snapshot.Claims
 	closed bool
 	wg     sync.WaitGroup
 	// holds counts the runs and claims that rely on the working copy staying where it is; idle is closed and
@@ -291,7 +293,7 @@ func New(cfg Config) (*Engine, error) {
 	}
 	e := &Engine{
 		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: &stateStore{Store: store}, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, idle: make(chan struct{}),
+		wake: make(chan struct{}, 1), active: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {
 		e.lock = &sync.Mutex{}
@@ -979,6 +981,9 @@ func (e *Engine) UpdateStoppedContainers(stack string, add, remove []string) err
 type Snapshot struct {
 	State  State
 	Active map[string]string
+	// Claims counts, per stack, the starts and ends of work under the run slot that is no run (an action, a
+	// backup). A change between two snapshots tells that such work overlapped the time between them.
+	Claims map[string]uint64
 }
 
 // Snapshot returns a copy of the engine's state.
@@ -988,9 +993,10 @@ func (e *Engine) Snapshot() (Snapshot, error) {
 	for k, v := range e.active {
 		active[k] = v
 	}
+	claims := maps.Clone(e.claims)
 	e.mu.Unlock()
 	s, err := e.snapshot()
-	return Snapshot{State: s, Active: active}, err
+	return Snapshot{State: s, Active: active, Claims: claims}, err
 }
 
 // update changes the state. The store's lock orders writers too, but the first write creates the state
@@ -1120,50 +1126,6 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 	defer cancel()
 	defer context.AfterFunc(e.base, cancel)()
 	return fn(stacks.WithDeployedTag(ctx, cur.Deployed, cur.DeployedTag), st, cur.Deployed)
-}
-
-// claim takes the run slot of a stack for work that is no deployment run.
-func (e *Engine) claim(name, label string) (release func(), err error) {
-	if err := e.take(name, label); err != nil {
-		return nil, err
-	}
-	return func() { e.free(name, true) }, nil
-}
-
-// take takes the run slot of a stack and a hold on the working copy.
-func (e *Engine) take(name, label string) error {
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	if e.closed {
-		return ErrStopped
-	}
-	if _, busy := e.active[name]; busy {
-		return ErrRunActive
-	}
-	e.active[name] = label
-	e.holds++
-	e.wg.Add(1)
-	return nil
-}
-
-// free gives up what take took; held is false when the hold was given up already.
-func (e *Engine) free(name string, held bool) {
-	e.unslot(name)
-	e.finish(held)
-}
-
-func (e *Engine) unslot(name string) {
-	e.mu.Lock()
-	delete(e.active, name)
-	e.mu.Unlock()
-}
-
-// finish gives up the hold, if still held, and the run's place in the wait group.
-func (e *Engine) finish(held bool) {
-	if held {
-		e.releaseHold()
-	}
-	e.wg.Done()
 }
 
 // CheckFormat checks the format number of the engine state below stateDir, the state directory the engine is
