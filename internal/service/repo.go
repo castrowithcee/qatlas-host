@@ -113,11 +113,12 @@ type repoService struct {
 	// stopped tells whether the engine holds the stopped mark of a stack.
 	stopped func(name string) *control.HoldInfo
 	// probe reads the host key of a server; tests replace it.
-	probe func(ctx context.Context, host, port string) (hostkey.Key, error)
+	probe         func(ctx context.Context, host, port string) (hostkey.Key, error)
+	hostBackupOff func() bool
 }
 
-func newRepoService(stateDir string, keys *credentials.Store, set *sourceSet) *repoService {
-	return &repoService{stateDir: stateDir, keys: keys, set: set, probe: hostkey.Probe}
+func newRepoService(stateDir string, keys *credentials.Store, set *sourceSet, hostBackupOff func() bool) *repoService {
+	return &repoService{stateDir: stateDir, keys: keys, set: set, probe: hostkey.Probe, hostBackupOff: hostBackupOff}
 }
 
 func (s *repoService) knownHosts() string { return filepath.Join(s.stateDir, knownHostsFile) }
@@ -517,7 +518,7 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 			return nil, gitFailure(err)
 		}
 		// Only the local mode has no remote a versioned secret could reach.
-		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local)
+		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.backupOff())
 		if err != nil {
 			return nil, gitFailure(err)
 		}
@@ -533,7 +534,7 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 			Findings: make([]control.CheckFinding, 0, len(r.Findings))}
 		for _, f := range r.Functions {
 			rep.Functions = append(rep.Functions, control.StackFunction{
-				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: printable(f.Reason), Action: printable(f.Action),
+				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: printable(f.Reason), Action: printable(f.Action), Source: f.Source,
 			})
 		}
 		for _, f := range r.Findings {

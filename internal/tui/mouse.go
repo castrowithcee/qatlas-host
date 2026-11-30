@@ -116,6 +116,19 @@ func (m *Model) overlayOpen() bool {
 	return m.filteringLogView() != nil
 }
 
+// formClick acts on a click in the open settings form; a click on a list field opens its editor like Enter.
+func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
+	act, handled := form.Click(res)
+	if m.set.form.isPage() {
+		m.setZone(kittui.ZoneForm)
+	}
+	if act == actEnter && handled && m.openEditor(m.set.form) {
+		return nil
+	}
+	cmd, _ := m.formAct(act, handled)
+	return cmd
+}
+
 // mouse acts on one mouse event. A click takes the way of the key it stands for, so the mouse can never do more
 // than a key does; a click on an area tab shows the area directly, as a digit typed into a field would be text.
 func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
@@ -154,12 +167,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 			case p.click != nil:
 				return p.click(res)
 			case p.form != nil && m.formTakesMouse(p.form):
-				act, handled := p.form.Click(res)
-				if m.set.form.isPage() {
-					m.setZone(kittui.ZoneForm)
-				}
-				cmd, _ := m.formAct(act, handled)
-				return cmd
+				return m.formClick(p.form, res)
 			}
 		}
 	case res.Tab != "":
