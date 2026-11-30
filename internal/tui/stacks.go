@@ -86,6 +86,7 @@ const (
 	stateObserving
 	statePending
 	stateFailed
+	stateNotReady
 	stateNeedsDirs
 	statePinned
 	stateContainerFailed
@@ -273,16 +274,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateContainerFailed
 	case slices.ContainsFunc(st.Findings, func(f control.FindingInfo) bool { return f.Kind == findingDataDirMissing }):
 		return stateNeedsDirs
-	case slices.Contains(failedResults, st.LastRun):
-		return stateFailed
-	case st.Observe != nil:
-		return stateObserving
-	case st.Pending != "":
-		return statePending
-	case st.Deployed != "":
-		return stateDeployed
 	}
-	return stateNotDeployed
+	return runState(st)
 }
 
 // applyUpdates takes the versions of the update detection, which are newer than the working copy's when the
@@ -363,19 +356,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 	state := r.stateCell(t, loc)
 	tones[state] = stateTones[r.state]
 
-	last := none
-	if r.lastResult != "" {
-		last = r.lastResult
-		if id, ok := resultTexts[last]; ok {
-			last = t.Lookup(id)
-		}
-		if !r.lastAt.IsZero() {
-			last += " " + r.lastAt.In(loc).Format(lastRunLayout)
-		}
-		if slices.Contains(failedResults, r.lastResult) {
-			tones[last] = kittui.StyleFail
-		}
-	}
+	last := lastRunCell(r, t, loc, tones, none)
 
 	var parts []string
 	if r.errors > 0 {

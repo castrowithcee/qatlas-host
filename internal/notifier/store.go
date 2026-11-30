@@ -18,8 +18,10 @@ import (
 const (
 	settingsFile = "notify.json"
 	seenFile     = "notify-updates.json"
-	fileSchema   = 1
-	maxSeen      = 4096
+	fileSchema   = 1 // notify-updates.json
+	// settingsSchema is the format number of notify.json.
+	settingsSchema = 2
+	maxSeen        = 4096
 )
 
 // The failures a caller tells apart.
@@ -27,6 +29,10 @@ var (
 	ErrExists   = errors.New("a channel of this name exists")
 	ErrNotFound = errors.New("no such channel")
 )
+
+// fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
+// events; reading it gives them to every channel that selected failed, and only format 2 is written.
+var fileOlder = []int{1}
 
 type settingsDoc struct {
 	Schema   int       `json:"schema"`
@@ -50,7 +56,7 @@ func OpenSettings(stateDir string) (*Settings, error) {
 	path := filepath.Join(stateDir, settingsFile)
 	st, err := configfile.NewStore(path, configfile.Codec[settingsDoc]{
 		Validate: func(d settingsDoc) error {
-			if err := formatnum.Check(path, "schema", d.Schema, fileSchema); err != nil {
+			if err := formatnum.Check(path, "schema", d.Schema, settingsSchema, fileOlder...); err != nil {
 				return err
 			}
 			if len(d.Channels) > MaxChannels {
@@ -71,10 +77,13 @@ func OpenSettings(stateDir string) (*Settings, error) {
 		Encode: func(d settingsDoc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (settingsDoc, error) {
 			var d settingsDoc
-			if err := formatnum.CheckJSON(path, "schema", b, fileSchema); err != nil {
+			if err := formatnum.CheckJSON(path, "schema", b, settingsSchema, fileOlder...); err != nil {
 				return d, err
 			}
-			return d, strictDecode(b, &d)
+			if err := strictDecode(b, &d); err != nil {
+				return d, err
+			}
+			return upgradeDoc(d), nil
 		},
 	})
 	if err != nil {
@@ -112,7 +121,7 @@ func (s *Settings) Get(name string) (Channel, error) {
 // Add stores a validated channel; ErrExists when the name is taken.
 func (s *Settings) Add(c Channel) error {
 	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {
-		d.Schema = fileSchema
+		d.Schema = settingsSchema
 		if slices.ContainsFunc(d.Channels, func(x Channel) bool { return x.Name == c.Name }) {
 			return d, ErrExists
 		}
@@ -133,7 +142,7 @@ func (s *Settings) Remove(name string) error {
 		if i < 0 {
 			return d, ErrNotFound
 		}
-		d.Schema = fileSchema
+		d.Schema = settingsSchema
 		d.Channels = slices.Delete(d.Channels, i, i+1)
 		return d, nil
 	})
@@ -218,13 +227,32 @@ func CheckFormat(stateDir string) error {
 	return nil
 }
 
+// upgradeDoc turns a document in format 1 into format 2: a channel that selected failed also selects not-ready
+// and ready, in canonical order. A channel that selected something else, or nothing, is left as it is.
+func upgradeDoc(d settingsDoc) settingsDoc {
+	if d.Schema != 1 {
+		return d
+	}
+	d.Schema = settingsSchema
+	for i, c := range d.Channels {
+		if !c.Subscribes(EventFailed) {
+			continue
+		}
+		if ev, err := NormalizeEvents(append(slices.Clone(c.Events), EventNotReady, EventReady)); err == nil {
+			d.Channels[i].Events = ev
+		}
+	}
+	return d
+}
+
 // CheckFormats is CheckFormat with every refusal, one per file, in the order of the files.
 func CheckFormats(stateDir string) []error {
 	var errs []error
-	for _, name := range []string{settingsFile, seenFile} {
-		if err := formatnum.CheckFile(filepath.Join(stateDir, name), "schema", fileSchema); err != nil {
-			errs = append(errs, err)
-		}
+	if err := formatnum.CheckFile(filepath.Join(stateDir, settingsFile), "schema", settingsSchema, fileOlder...); err != nil {
+		errs = append(errs, err)
+	}
+	if err := formatnum.CheckFile(filepath.Join(stateDir, seenFile), "schema", fileSchema); err != nil {
+		errs = append(errs, err)
 	}
 	return errs
 }

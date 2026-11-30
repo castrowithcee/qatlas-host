@@ -50,8 +50,8 @@ Restore:
 - A volume must exist before it is backed up or restored; deploy the stack first.
 
 Return:
-- qhost stack rollback takes the id of a successful update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.
+- qhost stack rollback takes the id of a successful or not-ready update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.
 - Exactly one of --restore-data and --keep-data is required. --restore-data puts back the backup that update made, so everything written to the data since is lost; it is refused before anything changes when that backup is gone or the stack has no backup rules to save the current data first. --keep-data leaves the data, but the older version may not understand data a newer one migrated.
 - At a terminal the command shows the versions and asks first (default no). Without a terminal, and with --agent, it refuses unless --yes is given.
 - The return is a secured run of its own: it pulls the old versions first, and a failed pull fails the run before anything is stopped. Then it stops the stack, backs up the current data, commits the old versions to .env and pushes, restores the backup with --restore-data, then starts and checks. A failing run is rolled back with the backup of the current data and a revert of the commit, and the stack is not pinned.
-- After a success the stack is pinned, so the maintenance window, polling and webhooks do not move it on and no observation time begins; qhost stack unpin releases it. A pinned stack can be returned again.`
+- After a success, and after a return that ends not-ready, the stack is pinned, so the maintenance window, polling and webhooks do not move it on and no observation time begins; qhost stack unpin releases it. A pinned stack can be returned again.`
