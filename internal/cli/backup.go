@@ -115,7 +115,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	addEngineFlag(list, &listEngine, stackEngineUsage, stackEngineNote)
 	addEngineFlag(restore, &restoreEngine, stackEngineUsage, stackEngineNote)
 	gate = program.AddGate(restore, cobracli.Gates{Question: true})
-	group.AddCommand(create, list, restore)
+	group.AddCommand(create, list, restore, newBackupHostCommand(program))
 	return group
 }
 

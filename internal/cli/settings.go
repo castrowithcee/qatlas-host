@@ -21,6 +21,14 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
+// settingsLong is the description of the show command.
+const settingsLong = "settings shows the settings of the stack with every default written out. The service keeps them in\n" +
+	"the stacks repository and changes them only on request, from the TUI or with 'qhost stack settings\n" +
+	"set' and 'remove'; they are not edited by hand. --output json gives the object 'qhost stack\n" +
+	"settings set' takes as its settings member.\n" +
+	"For a human format it also shows backup_source (configured, default, off-stack, off-host or none) and\n" +
+	"backup_saves, what the backup saves and keeps.\n\n"
+
 const settingsFields = "The settings are one object with these members, each optional except version:\n\n" +
 	"  version: 1\n" +
 	"  compose.files: the compose files in merge order, relative to the stack folder\n" +
@@ -31,7 +39,8 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  expression its tags must match; update.changelog: image version variable to a GitHub repository;\n" +
 	"  update.promote_source: the stack whose versions 'qhost stack promote <stack>' takes over\n" +
 	"  backup.paths, backup.volumes, backup.command: data directories below the stack folder, named volumes\n" +
-	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7)\n" +
+	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
+	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
 	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s)\n" +
 	"  promote.compare_images: true or false (false), a promotion refuses unless the images are those the source runs\n\n" +
 	"A stack without settings is deployed but never updated."
@@ -41,10 +50,7 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 	show := &cobra.Command{
 		Use:   "settings <stack>",
 		Short: "Show, replace or remove the settings of a stack: update, backup, check and compose files",
-		Long: "settings shows the settings of the stack with every default written out. The service keeps them in\n" +
-			"the stacks repository and changes them only on request, from the TUI or with 'qhost stack settings\n" +
-			"set' and 'remove'; they are not edited by hand. --output json gives the object 'qhost stack\n" +
-			"settings set' takes as its settings member.\n\n" + settingsFields,
+		Long:  settingsLong + settingsFields,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("settings takes exactly one stack", "Run 'qhost stack settings <stack>'; 'qhost stack list' names the stacks.")
@@ -59,7 +65,7 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			if err := credentialCall(c, state, control.StackSettingsGetCommand, control.StackSettingsArgs{Stack: args[0]}, &res); err != nil {
 				return err
 			}
-			fields := []output.Field{{Name: "stack", Value: res.Stack}, {Name: "configured", Value: res.Settings != nil}}
+			fields := settingsHead(program.Format(), res)
 			if res.Settings != nil {
 				fields = append(fields, settingsOutput(program.Format(), *res.Settings)...)
 			}
@@ -220,20 +226,7 @@ func settingsOutput(format output.Format, s control.StackSettings) []output.Fiel
 		updateOutput(u, add, byKey)
 	}
 	if b := s.Backup; b != nil {
-		add("backup.paths", list(b.Paths))
-		add("backup.volumes", list(b.Volumes))
-		if len(b.Command) > 0 {
-			cmd, _ := json.Marshal(b.Command)
-			add("backup.command", string(cmd))
-		}
-		if r := b.Retention; r != nil {
-			if r.Keep > 0 {
-				add("backup.retention.keep", r.Keep)
-			}
-			if r.MaxAgeDays > 0 {
-				add("backup.retention.max_age_days", r.MaxAgeDays)
-			}
-		}
+		backupOutput(b, add, list)
 	}
 	if ch := s.Check; ch != nil {
 		if ch.Containers != nil {
@@ -246,6 +239,27 @@ func settingsOutput(format output.Format, s control.StackSettings) []output.Fiel
 		}
 	}
 	return fields
+}
+
+// backupOutput adds the backup settings to the text form of the settings.
+func backupOutput(b *control.StackBackupSettings, add func(string, any), list func([]string) string) {
+	if b.Enabled != nil {
+		add("backup.enabled", *b.Enabled)
+	}
+	add("backup.paths", list(b.Paths))
+	add("backup.volumes", list(b.Volumes))
+	if len(b.Command) > 0 {
+		cmd, _ := json.Marshal(b.Command)
+		add("backup.command", string(cmd))
+	}
+	if r := b.Retention; r != nil {
+		if r.Keep > 0 {
+			add("backup.retention.keep", r.Keep)
+		}
+		if r.MaxAgeDays > 0 {
+			add("backup.retention.max_age_days", r.MaxAgeDays)
+		}
+	}
 }
 
 // updateOutput adds the update settings to the text form of the settings.

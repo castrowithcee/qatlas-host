@@ -241,6 +241,8 @@ type StatusResult struct {
 	Version   string       `json:"version"`
 	StartedAt time.Time    `json:"started_at"`
 	Engine    EngineStatus `json:"engine"`
+	// Backups is "on" or "off" for the host-wide backup switch; empty from a service that does not tell.
+	Backups string `json:"backups,omitempty"`
 	// Window is the maintenance window; nil when its setting cannot be read.
 	Window *WindowResult `json:"window,omitempty"`
 	// NotChecked is set only by a client that merges the answers of several deploy services: the engines whose
@@ -408,13 +410,6 @@ type StackSettingsSetArgs struct {
 type StackSettingsRemoveResult struct {
 	Stack  string `json:"stack"`
 	Commit string `json:"commit"`
-}
-
-// StackSettingsResult answers StackSettingsGetCommand. Settings is absent for a stack without settings, which
-// is deployed but never updated.
-type StackSettingsResult struct {
-	Stack    string         `json:"stack"`
-	Settings *StackSettings `json:"settings,omitempty"`
 }
 
 // StackSettingsSetResult answers StackSettingsSetCommand with the settings as stored. Commit is the pushed
@@ -722,6 +717,8 @@ type StackFunction struct {
 	Mode     string `json:"mode,omitempty"`
 	Reason   string `json:"reason"`
 	Action   string `json:"action,omitempty"`
+	// Source is where the backup comes from, for the function backup only: one of the BackupSource values.
+	Source string `json:"source,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a

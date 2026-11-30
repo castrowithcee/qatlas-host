@@ -76,3 +76,22 @@ func TestStackSettingsProposalNeedsAStackCheck(t *testing.T) {
 		t.Fatalf("without a stack check = %v", err)
 	}
 }
+
+func TestStackSettingsProposalKeepsBackupEnabledFalse(t *testing.T) {
+	h := settingsHarness(t)
+	info, err := h.submit(admin, control.ProposalKindStackSettings, `{"stack":"web","settings":{"version":1,"backup":{"enabled":false}}}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := h.show(info.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var c control.ProposalStackSettings
+	if err := json.Unmarshal(got.Content, &c); err != nil {
+		t.Fatal(err)
+	}
+	if c.Settings.Backup == nil || c.Settings.Backup.Enabled == nil || *c.Settings.Backup.Enabled {
+		t.Fatalf("content = %s", got.Content)
+	}
+}
