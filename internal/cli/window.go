@@ -71,7 +71,7 @@ func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"start time HH:MM on the 24-hour clock. --duration takes whole minutes such as 2h, 90m or 1h30m, from 1m\n" +
 			"to 12h. --zone takes local (the host's time zone) or an IANA time zone name such as Europe/Berlin or\n" +
 			"UTC. The duration is elapsed time, also on a day the clocks change. The default window is daily at 03:00\n" +
-			"for 2h, local time.",
+			"for 2h, local time." + hostWindowFolderHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			var a control.WindowSetArgs
@@ -170,7 +170,7 @@ func changeHostWindow(a control.WindowSetArgs) (window.Window, error) {
 		return window.Window{}, usageFailure(invalid.Text, "Run 'qhost window set --help' for the accepted values.")
 	case err != nil:
 		return window.Window{}, &cli.Failure{Code: output.CodeRuntime, Message: "the host window was not changed: " + err.Error(),
-			NextStep: "Fix or move aside " + windowHostFile() + " if it is damaged, then run the command again.", Cause: err}
+			NextStep: hostWindowNextStep(err, "run the command again"), Cause: err}
 	}
 	return w, nil
 }
@@ -240,3 +240,21 @@ func windowFields(w control.WindowResult) []output.Field {
 	}
 	return fields
 }
+
+// hostWindowNextStep names what fixes the failure to use the host window: the folder it lies in when that is the
+// cause, with the command that hands back a number a removed account left behind, else the file.
+func hostWindowNextStep(err error, then string) string {
+	var dir *window.HostDirError
+	switch {
+	case errors.As(err, &dir) && dir.Orphan:
+		return "Run 'sudo qhost update " + migrateCommand + "' or 'sudo qhost doctor --fix', then " + then + "."
+	case errors.As(err, &dir):
+		return "Run 'sudo qhost doctor --fix' to set " + dir.Dir + " right, then " + then + "."
+	}
+	return "Fix or move aside " + windowHostFile() + " if it is damaged, then " + then + "."
+}
+
+// hostWindowFolderHelp ends the help of 'window set'.
+const hostWindowFolderHelp = " The host window is refused, with nothing written, when /etc/qhost-deploy is not owned by root\n" +
+	"and the group of root, for instance after the removed account qhost-deploy left its number there; the message\n" +
+	"then names 'sudo qhost update migrate' or 'sudo qhost doctor --fix'."

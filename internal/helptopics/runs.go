@@ -1,5 +1,11 @@
 package helptopics
 
+import "github.com/castrowithcee/qatlas-kit/helptopics"
+
+func init() {
+	register(90, helptopics.Topic{Name: "runs", Short: "Runs of a stack: the fixed Git tag after a successful run and rollback, and the tag-rejected finding", Text: runsTopic})
+}
+
 const runsTopic = `A run deploys a stack at one commit: manually, on a new commit, by the maintenance window, by a webhook, or as the rollback of a failed update. qhost stack runs lists the recorded runs and qhost stack log <run> prints the log of one.
 
 Tag:
