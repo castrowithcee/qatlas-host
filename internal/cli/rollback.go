@@ -27,7 +27,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"One of --restore-data and --keep-data is required, with no default, so no data is lost by accident.\n" +
 			"--restore-data puts back the backup that update made: everything written to the data directories and\n" +
 			"volumes since is lost, and it needs that backup and backup rules for the current data. --keep-data leaves\n" +
-			"the data as it is, but the older version may not understand data a newer one migrated.\n\n" +
+			"the data as it is, but the older version may not understand data a newer one migrated. See 'qhost help backups'.\n\n" +
 			"The return is a secured run of its own: it stops the stack and backs up its current data when the stack has\n" +
 			"backup rules, commits the old versions to the stack's .env and pushes the commit, restores the backup with\n" +
 			"--restore-data, then pulls, starts and checks the stack. A failing run is rolled back like any run, with\n" +
@@ -36,7 +36,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"for 'qhost stack update' (never deployed, local changes, run in progress, paused or stopped), but a pinned\n" +
 			"stack is allowed. At a terminal the command shows the versions and asks first (default no); without a\n" +
 			"terminal it refuses unless --yes is given (with --agent, --yes is always needed). It exits with 1 when the\n" +
-			"return did not succeed.",
+			"return did not succeed. Run it with sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("rollback takes exactly two arguments, the stack and the update run",
