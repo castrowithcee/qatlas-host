@@ -1,15 +1,112 @@
 name: Release
 
+# The only way to a release tag v*. Started by hand: starting it is the release approval for exactly that version.
+# It reads the CI and the final-check status of the tip of main and never runs a check again, sets the tag only if
+# both are green for that commit, then builds and publishes in the same run. A dry run does everything except the
+# tag and the publication.
 on:
-  push:
-    tags:
-      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, as vX.Y.Z
+        required: true
+        type: string
+      dry_run:
+        description: Verify and build, but set no tag and publish nothing
+        required: true
+        type: boolean
+        default: true
 
 permissions: {}
 
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+    outputs:
+      version: ${{ steps.verify.outputs.version }}
+      commit: ${{ steps.verify.outputs.commit }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify the commit may be tagged
+        id: verify
+        env:
+          VERSION: ${{ inputs.version }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: go run ./internal/releasegate verify
+      # The step names of a job can be read where the text of the annotation cannot, so the failing step
+      # names the reason of a refusal.
+      - name: "Refused: the version is not a valid vX.Y.Z"
+        if: failure() && steps.verify.outputs.reason == 'version'
+        run: exit 1
+      - name: "Refused: the workflow did not start on main"
+        if: failure() && steps.verify.outputs.reason == 'ref'
+        run: exit 1
+      - name: "Refused: the tag already exists"
+        if: failure() && steps.verify.outputs.reason == 'tag-exists'
+        run: exit 1
+      - name: "Refused: the commit has no CI run"
+        if: failure() && steps.verify.outputs.reason == 'no-ci'
+        run: exit 1
+      - name: "Refused: the CI of the commit is still running"
+        if: failure() && steps.verify.outputs.reason == 'ci-running'
+        run: exit 1
+      - name: "Refused: the CI of the commit did not succeed"
+        if: failure() && steps.verify.outputs.reason == 'ci-failed'
+        run: exit 1
+      - name: "Refused: the commit has no final-check status"
+        if: failure() && steps.verify.outputs.reason == 'no-proof'
+        run: exit 1
+      - name: "Refused: the final-check status is still pending"
+        if: failure() && steps.verify.outputs.reason == 'proof-running'
+        run: exit 1
+      - name: "Refused: the final-check status is not green"
+        if: failure() && steps.verify.outputs.reason == 'proof-failed'
+        run: exit 1
+      - name: "Refused: the final-check status is for another tree"
+        if: failure() && steps.verify.outputs.reason == 'proof-tree'
+        run: exit 1
+      - name: "Refused: the tag, the checks or the statuses could not be read"
+        if: failure() && steps.verify.outputs.reason == 'unreadable'
+        run: exit 1
+
+  tag:
+    name: tag
+    needs: verify
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # Creating the ref fails if the tag appeared since the verification, so a tag is never moved.
+      - name: Create the tag on the verified commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.version }}
+          COMMIT: ${{ needs.verify.outputs.commit }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$COMMIT"
+
   release:
-    uses: castrowithcee/qatlas-kit/.github/workflows/release.yml@22175dcfe29eb8966c9c6ea83d6af384a92d18a0 # v0.13.0
+    name: release
+    needs: [verify, tag]
+    if: ${{ !cancelled() && needs.verify.result == 'success' && (inputs.dry_run || needs.tag.result == 'success') }}
+    uses: castrowithcee/qatlas-kit/.github/workflows/release.yml@23713703d7b7a53c7f956164c383b1937bd77862 # v0.32.0
     permissions:
       contents: write
     with:
@@ -17,5 +114,8 @@ jobs:
       namespace: qhost-release
       signature-asset: checksums.txt.sig
       environment: release
+      dry-run: ${{ inputs.dry_run }}
+      version: ${{ needs.verify.outputs.version }}
+      commit: ${{ inputs.dry_run == false && needs.verify.outputs.commit || '' }}
     secrets:
       RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}

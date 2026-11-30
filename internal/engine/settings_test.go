@@ -38,7 +38,7 @@ func TestSetSettingsCommitsPushesAndFollows(t *testing.T) {
 		t.Fatalf("set = %q, %v", c, err)
 	}
 	want, _ := stacks.EncodeSettings(rulesOf(t, automaticSettings))
-	if cs := r.copy.commits; len(cs) != 1 || cs[0].Path != ".qatlas/qhost/web.yaml" || cs[0].Message != "qhost: settings of web" ||
+	if cs := r.copy.commits; len(cs) != 1 || cs[0].Path != ".qatlas/qhost/web.yaml" || cs[0].Message != "qhost: settings of web: update added, check added" ||
 		cs[0].Old != nil || string(cs[0].New) != string(want) || cs[0].Base != commit(1) {
 		t.Fatalf("commits = %+v", cs)
 	}

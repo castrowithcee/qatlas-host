@@ -40,7 +40,7 @@ func clickAt(m *Model, x, y int) {
 	m.render()
 }
 
-func TestAClickOnATabSwitchesTheAreaLikeADigit(t *testing.T) {
+func TestAClickOnATabSwitchesTheArea(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "Runs")
 	clickAt(m, x, y)
