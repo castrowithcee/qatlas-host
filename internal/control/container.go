@@ -11,12 +11,15 @@ const (
 	ContainerKindSingle  = "single"
 )
 
-// The states of a container or group, worst first: unhealthy, restarting, stopped, starting, ok.
+// The states of a container or group, worst first: unhealthy, restarting, stopped, starting, running, ok. ok is
+// a running container whose health check passes; running is one without a health check. A group is ok only
+// when all its containers are.
 const (
 	ContainerUnhealthy  = "unhealthy"
 	ContainerRestarting = "restarting"
 	ContainerStopped    = "stopped"
 	ContainerStarting   = "starting"
+	ContainerRunning    = "running"
 	ContainerOK         = "ok"
 )
 
@@ -83,9 +86,12 @@ type ContainerMetrics struct {
 // ContainerGetArgs names a container by name or ID.
 type ContainerGetArgs struct {
 	Name string `json:"name"`
+	// Reveal asks for the health check command and output as the container holds them, for every kind of
+	// container. Only the TUI sets it; it is not part of the tool schema, so MCP refuses it.
+	Reveal bool `json:"reveal,omitempty"`
 }
 
-// ContainerDetail answers ContainerGetCommand. Project, Kind and Conflict classify the container like its
+// ContainerDetail answers ContainerGetCommand. HealthCheck is nil without a health check. Project, Kind and Conflict classify the container like its
 // group in ContainerListResult. EnvNames are the names of the environment variables; their values never
 // leave the service. WorkingDir, ConfigFiles and EnvFiles come from the Compose labels of a container of a
 // foreign project, as in ContainerGroup. Engine is the container engine the container runs in, as in
@@ -102,6 +108,8 @@ type ContainerDetail struct {
 	Networks []ContainerNetwork `json:"networks"`
 	Labels   map[string]string  `json:"labels"`
 	EnvNames []string           `json:"env_names"`
+
+	HealthCheck *ContainerHealthCheck `json:"health_check,omitempty"`
 
 	WorkingDir  string   `json:"working_dir,omitempty"`
 	ConfigFiles []string `json:"config_files,omitempty"`
@@ -129,4 +137,28 @@ type ContainerMount struct {
 type ContainerNetwork struct {
 	Name      string `json:"name"`
 	IPAddress string `json:"ip_address,omitempty"`
+}
+
+// ContainerHealthCheck is the health check of a container. Test and the Output of the results are fixed text
+// of the container and can hold secrets, so the service masks them (own stacks) or leaves them out (foreign
+// and single containers) unless ContainerGetArgs.Reveal is set. Durations are in seconds, zero meaning the
+// engine's default. Results are the latest, oldest first.
+type ContainerHealthCheck struct {
+	Test            []string                `json:"test,omitempty"`
+	IntervalSecs    int64                   `json:"interval_seconds,omitempty"`
+	TimeoutSecs     int64                   `json:"timeout_seconds,omitempty"`
+	StartPeriodSecs int64                   `json:"start_period_seconds,omitempty"`
+	Retries         int                     `json:"retries,omitempty"`
+	FailingStreak   int                     `json:"failing_streak"`
+	Results         []ContainerHealthResult `json:"results"`
+}
+
+// ContainerHealthResult is one run of a health check. Output is empty when the service leaves it out;
+// Truncated says the engine's text was cut.
+type ContainerHealthResult struct {
+	Start     time.Time `json:"start"`
+	End       time.Time `json:"end"`
+	ExitCode  int       `json:"exit_code"`
+	Output    string    `json:"output,omitempty"`
+	Truncated bool      `json:"truncated,omitempty"`
 }
