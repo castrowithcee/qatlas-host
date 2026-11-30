@@ -10,6 +10,7 @@ package doctor
 
 import (
 	"context"
+	"time"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
@@ -68,6 +69,11 @@ type Env struct {
 	// ApplyTransition makes the transition of the register with this name, as the update does. Nil means the
 	// repair of transitions is not offered.
 	ApplyTransition func(ctx context.Context, name string) error
+	// SetAside renames the stored file src to dst, journaled so that it can be undone. Nil means a refused file has no
+	// repair.
+	SetAside func(ctx context.Context, src, dst string) error
+	// Now is the clock of the name of a file set aside. Nil means time.Now.
+	Now func() time.Time
 }
 
 // New returns the registry of all checks, in the order they run and are shown.

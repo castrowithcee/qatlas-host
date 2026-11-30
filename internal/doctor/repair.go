@@ -15,7 +15,7 @@ import (
 var repairable = map[string]bool{
 	"host-run-dir": true, "host-state-dir": true,
 	"deploy-unit": true, "deploy-active": true, "deploy-rule": true, "deploy-channel": true,
-	"deploy-config-dir": true, "deploy-state-dir": true, "deploy-remains": true,
+	"deploy-config-dir": true, "deploy-state-dir": true, "deploy-remains": true, "deploy-stored": true,
 	"transitions":     true,
 	"binary-replaced": true, "binary-replaced-deploy": true,
 }

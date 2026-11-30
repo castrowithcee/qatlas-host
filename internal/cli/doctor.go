@@ -28,7 +28,7 @@ import (
 var doctorEnv = func(secrets *redact.Redactor) doctor.Env {
 	env := doctor.Env{
 		Root: selfUpdate.root, IsRoot: func() bool { return selfUpdate.euid() == 0 },
-		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition,
+		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition, SetAside: setAside,
 		Services: []doctor.Service{{Name: "host", Version: hostServiceVersion}, {Name: "deploy", Version: deployServiceVersion}},
 	}
 	env.InstalledVersion = func(ctx context.Context) (string, error) {
@@ -74,6 +74,23 @@ func applyTransition(ctx context.Context, name string) error {
 		}
 	}
 	return fmt.Errorf("transition %s is not one of 'update migrate'", name)
+}
+
+// setAside renames a stored state file next to itself with the action of the journal of the host changes, which keeps
+// the file and lets 'qhost host undo' move it back. The action refuses a link, a taken name and any other file.
+func setAside(ctx context.Context, src, dst string) error {
+	journal, err := changeEnv.openJournal()
+	if err != nil {
+		return err
+	}
+	res, err := changeEnv.runner(journal).Apply(ctx, hostchange.ActionStateAside, []string{src, dst}, nil)
+	switch {
+	case err != nil:
+		return err
+	case res.Entry.Result != hostchange.ResultApplied:
+		return fmt.Errorf("the file %s was not set aside: %s", src, res.Entry.Error)
+	}
+	return nil
 }
 
 // recordRepair journals a repair of 'qhost doctor --fix' and hands it to the action log of the host service; an
@@ -176,6 +193,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
+	"  stored state     a stored file that this version refuses by its format number is renamed next to itself\n" +
+	"                   (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the journal of\n" +
+	"                   the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old name is free.\n" +
+	"                   The service that reads it, qhost-deploy or qhost-hook, then restarts and starts afresh\n" +
 	"A finding without a repair is not named by --fix; naming it is a wrong use."
 
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {
