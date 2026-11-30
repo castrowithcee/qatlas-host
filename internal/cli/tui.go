@@ -66,12 +66,12 @@ func newTUICommand() *cobra.Command {
 			"findings, under a row for each stack folder with its kind and last poll; Stack detail shows the chosen\n" +
 			"stack with its image versions, changelog, backups and last runs; Runs lists the runs, and enter opens\n" +
 			"the log of a run, which follows a run in progress; Settings holds what applies to the whole host or\n" +
-			"this device, on four sub-tabs below the tab line: General (the preferences of this device),\n" +
-			"Credentials, Maintenance window and Notifications; Containers lists every container of the\n" +
+			"this device, on five sub-tabs below the tab line: General (the preferences of this device),\n" +
+			"Credentials, Maintenance window, Webhooks and Notifications; Containers lists every container of the\n" +
 			"host; Proposals lists the proposals of agents; System lists the users and groups of the host, its\n" +
 			"latest changes and the action log of the host service and of each deploy service (H chooses the\n" +
 			"service, W saves its entries).\n" +
-			"? opens the help, r reads the service again, q quits.\n\n" +
+			"? opens the help, r reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
 			"The sub-tabs of Settings are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
 			"tab lead into the content, and up in its first row or field, at the top of a text, or esc lead back to\n" +
@@ -142,7 +142,7 @@ func newTUICommand() *cobra.Command {
 			"what the setup finds wrong. The service log of System names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
 			"the defaults. Change them in Settings under General (theme, start area, language, icons and mouse)\n" +
-			"instead of editing the file by hand.",
+			"instead of editing the file by hand." + tuiLongMore,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			in, out, ok := terminalStreams(c.OutOrStdout())
