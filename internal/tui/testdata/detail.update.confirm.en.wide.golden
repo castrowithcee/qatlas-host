@@ -5,28 +5,28 @@
                                                                                                                         
   Rules of the stack demo-stack. Backup, check and compose files stay as they are.                                      
                                                                                                                         
-                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
-> Mode                   ║ automatic                                                                                 ▾ ║
-                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         automatic updates in the maintenance window, manual only on request                            
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Ceiling                │ patch                                                                                     ▾ │
-                         ╰──╔═ Update rules of a stack ════════════════════════════════════╗───────────────────────────╯
-                         ╭──║ ⚠ Save the update rules of the stack demo-stack?             ║───────────────────────────╮
-  Major jump             │ d║                                                              ║                         ▾ │
-                         ╰──║ A commit with the new rules is created in the stack          ║───────────────────────────╯
-                         ╭──║ repository and pushed to its remote. The rules act on the    ║───────────────────────────╮
-  Observation (minutes)  │ 1║ next update.                                                 ║                           │
-                         ╰──║ mode: automatic, ceiling: patch, major jump: direct          ║───────────────────────────╯
-                         ╭──║ observation: 15 min                                          ║───────────────────────────╮
-  Trigger                │ M║ trigger: Maintenance window                                  ║                         ▾ │
-                         ╰──║ promote source: mail-relay                                   ║───────────────────────────╯
-                         ╭──║ tag filter APP_VERSION: ^1\.[0-9.]+$                         ║───────────────────────────╮
-  Interval (seconds)     │ 6║ changelog APP_VERSION: example/app                           ║                           │
+  Mode                   │ automatic                                                                                 ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
+> Ceiling                ║ major                                                                                     ▾ ║
+                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+                         the largest version step taken by itself                                                       
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Major jump             │ d╔═ Update rules of a stack ════════════════════════════════════╗                         ▾ │
+                         ╰──║ ⚠ Save the update rules of the stack demo-stack?             ║───────────────────────────╯
+                         ╭──║                                                              ║───────────────────────────╮
+  Observation (minutes)  │ 1║ A commit with the new rules is created in the stack          ║                           │
+                         ╰──║ repository and pushed to its remote. The rules act on the    ║───────────────────────────╯
+                         ╭──║ next update.                                                 ║───────────────────────────╮
+  Trigger                │ M║ ! update.ceiling: "patch" -> "major"                         ║                         ▾ │
                          ╰──║                                                              ║───────────────────────────╯
                          ╭──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
-  Tag filters            │ A║ y yes, do it  n/esc/enter cancel                             ║                           │
+  Interval (seconds)     │ 6║ y yes, do it  n/esc/enter cancel                             ║                           │
                          ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                                                  │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Changelog repositories │ APP_VERSION → example/app                                                                   │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯

@@ -89,6 +89,18 @@ func TestCallDiagnoseWritesThePackageLikeTheCommand(t *testing.T) {
 	}
 }
 
+func TestCallDoctorAnswersWhatTheCommandPrints(t *testing.T) {
+	useHealthyHost(t, true, "later-step")
+	got, err := invoke(t, "host.doctor", `{}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The command ends with its error exit code but prints the same report.
+	if _, out, _ := run(t, "doctor", "--output", "json"); got != strings.TrimSpace(out) {
+		t.Errorf("call %s\ncommand %s", got, out)
+	}
+}
+
 func TestCallUpdateStatusAnswersWhatTheCommandPrints(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0", "v0.2.0"), signer, "v0.1.0")

@@ -4,7 +4,7 @@ keywords: [Backup, Aufbewahrung, Volumes, Datenordner, Befehl]
 ---
 # Backup eines Stacks
 
-Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backups bleiben. Ein Backup braucht mindestens einen Datenordner, ein Volume oder einen Befehl. Das Speichern ändert nur das Backup und lässt Update-Regeln, Prüfung und Compose-Dateien, wie sie sind. {save} prüft die Werte und öffnet eine Frage. Ihr {yes} erzeugt im Stack-Ordner einen Commit mit den neuen Einstellungen und pusht ihn, wenn der Ordner einen Remote hat. Das Backup wirkt beim nächsten Update. {no} oder {enter} bricht ab.
+Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backups bleiben. Ein Backup braucht mindestens einen Datenordner, ein Volume oder einen Befehl. Das Speichern ändert nur das Backup und lässt Update-Regeln, Prüfung und Compose-Dateien, wie sie sind. {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen. Ihr {yes} erzeugt im Stack-Ordner einen Commit mit den neuen Einstellungen und pusht ihn, wenn der Ordner einen Remote hat. Das Backup wirkt beim nächsten Update. {no} oder {enter} bricht ab.
 
 - {next} und {prev} wechseln zwischen den Feldern.
 - Datenordner: Ordner unterhalb des Stack-Ordners, die gesichert werden. Eine Liste, {enter} im Feld öffnet ihren Editor.

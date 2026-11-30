@@ -46,12 +46,6 @@ const (
 	defaultObserve = 60
 )
 
-// ruleTexts name the values of the three choices.
-var ruleTexts = map[string]kittui.TextID{"automatic": textModeAutomatic, "manual": textModeManual,
-	"patch": textCeilingPatch, "minor": textCeilingMinor, "major": textCeilingMajor,
-	"stepwise": textMajorStepwise, "direct": textMajorDirect,
-	"window": textTriggerWindow, "interval": textTriggerInterval, "webhook": textTriggerWebhook}
-
 // validRepo reports whether s is a GitHub repository as owner/name.
 func validRepo(s string) bool {
 	owner, name, ok := strings.Cut(s, "/")
@@ -169,22 +163,9 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
-	u := control.StackUpdateSettings{Mode: defaultMode, Ceiling: defaultCeiling, Major: defaultMajor}
-	observe := defaultObserve
-	trigger, interval := defaultTrigger, defaultIntervalSecs
-	if res.Settings != nil && res.Settings.Update != nil {
-		cur := res.Settings.Update
-		u.Mode, u.Ceiling, u.Major = cmpOr(cur.Mode, defaultMode), cmpOr(cur.Ceiling, defaultCeiling), cmpOr(cur.Major, defaultMajor)
-		if cur.Observe != nil {
-			observe = *cur.Observe
-		}
-		trigger = cmpOr(cur.Trigger, defaultTrigger)
-		if cur.Interval != nil {
-			interval = *cur.Interval
-		}
-		u.Tags, u.Changelog, u.PromoteSource = cur.Tags, cur.Changelog, cur.PromoteSource
-	}
-	tags, logs := entriesOf(u.Tags), entriesOf(u.Changelog)
+	before := settingsOf(res)
+	u := updateRulesOf(before)
+	tags, logs := u.tags, u.changelog
 	vars := m.stackVars(stack)
 	tagEd := m.newListEditor(listEditorSpec{field: "tags", title: textTitleTags, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColPattern, valueHint: textHintPattern, intro: textTagsIntro, empty: textTagsEmpty,
@@ -203,22 +184,22 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 		return kittui.FormField{ID: ed.spec.field, Kind: kittui.FieldList, Label: label, Hint: hint, Value: kittui.FormValue{Text: ed.summary()}}
 	}
 	f := m.newSettingsForm(formUpdate, textTitleUpdate, []kittui.FormField{
-		pick("mode", textFieldUpdateMode, textHintUpdateMode, u.Mode, choice("automatic", textModeAutomatic), choice("manual", textModeManual)),
-		pick("ceiling", textFieldCeiling, textHintCeiling, u.Ceiling, choice("patch", textCeilingPatch), choice("minor", textCeilingMinor),
+		pick("mode", textFieldUpdateMode, textHintUpdateMode, u.mode, choice("automatic", textModeAutomatic), choice("manual", textModeManual)),
+		pick("ceiling", textFieldCeiling, textHintCeiling, u.ceiling, choice("patch", textCeilingPatch), choice("minor", textCeilingMinor),
 			choice("major", textCeilingMajor)),
-		pick("major", textFieldMajor, textHintMajor, u.Major, choice("stepwise", textMajorStepwise), choice("direct", textMajorDirect)),
-		textField("observe", textFieldObserve, textHintObserve, strconv.Itoa(observe)),
-		pick("trigger", textFieldTrigger, textHintTrigger, trigger, choice("window", textTriggerWindow), choice("interval", textTriggerInterval),
+		pick("major", textFieldMajor, textHintMajor, u.major, choice("stepwise", textMajorStepwise), choice("direct", textMajorDirect)),
+		textField("observe", textFieldObserve, textHintObserve, strconv.Itoa(u.observe)),
+		pick("trigger", textFieldTrigger, textHintTrigger, u.trigger, choice("window", textTriggerWindow), choice("interval", textTriggerInterval),
 			choice("webhook", textTriggerWebhook)),
-		textField("interval", textFieldInterval, textHintInterval, strconv.Itoa(interval)),
+		textField("interval", textFieldInterval, textHintInterval, strconv.Itoa(u.interval)),
 		list(tagEd, textFieldTags, textHintTags),
 		list(logEd, textFieldChangelog, textHintChangelog),
-		textField("promote_source", textFieldPromoteSource, textHintPromoteSource, u.PromoteSource),
+		textField("promote_source", textFieldPromoteSource, textHintPromoteSource, u.promoteSource),
 	})
 	if f == nil {
 		return nil
 	}
-	f.stack = stack
+	f.stack, f.before = stack, before
 	f.lists = map[kittui.FieldID]*listEditor{"tags": tagEd, "changelog": logEd}
 	m.openForm(f)
 	return m.askSuggest(f)
@@ -239,6 +220,24 @@ type updateRules struct {
 	trigger              string
 	interval             int
 	tags, changelog      []listEntry
+}
+
+// updateRulesOf are the rules the form shows for the settings: the stored ones, the defaults for what they leave out.
+func updateRulesOf(s control.StackSettings) updateRules {
+	r := updateRules{mode: defaultMode, ceiling: defaultCeiling, major: defaultMajor, observe: defaultObserve,
+		trigger: defaultTrigger, interval: defaultIntervalSecs}
+	if cur := s.Update; cur != nil {
+		r.mode, r.ceiling, r.major = cmpOr(cur.Mode, defaultMode), cmpOr(cur.Ceiling, defaultCeiling), cmpOr(cur.Major, defaultMajor)
+		if cur.Observe != nil {
+			r.observe = *cur.Observe
+		}
+		r.trigger = cmpOr(cur.Trigger, defaultTrigger)
+		if cur.Interval != nil {
+			r.interval = *cur.Interval
+		}
+		r.tags, r.changelog, r.promoteSource = entriesOf(cur.Tags), entriesOf(cur.Changelog), cur.PromoteSource
+	}
+	return r
 }
 
 // submitUpdate checks the form like the service checks the rules and, when they hold up, asks for the
@@ -277,14 +276,6 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 	}
 	t := m.text
 	stack := f.stack
-	details := []string{t.Lookup(textDetailRuleModes, t.Lookup(ruleTexts[r.mode]), t.Lookup(ruleTexts[r.ceiling]), t.Lookup(ruleTexts[r.major])), t.Lookup(textDetailRuleObserve, observeText(t, r.observe)), t.Lookup(textDetailRuleTrigger, triggerText(t, r))}
-	details = append(details, promoteDetails(t, r)...)
-	for _, e := range r.tags {
-		details = append(details, t.Lookup(textDetailRuleTag, e.key, e.value))
-	}
-	for _, e := range r.changelog {
-		details = append(details, t.Lookup(textDetailRuleChangelog, e.key, e.value))
-	}
 	what := textWhatUpdateUnknown
 	switch m.sourceKind(stack) {
 	case control.SourceKindRemote:
@@ -292,23 +283,8 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 	case control.SourceKindLocal:
 		what = textWhatUpdateLocal
 	}
-	m.askSettingsSet(textTitleUpdate, t.Lookup(textAskUpdateRules, stack), t.Lookup(what), details, stack, updateEdit(r))
+	m.askSettingsChange(f, textTitleUpdate, t.Lookup(textAskUpdateRules, stack), t.Lookup(what), updateDoc(updateRulesOf(f.before)), updateDoc(r), updateEdit(r))
 	return nil
-}
-
-// triggerText is the trigger of the rules with the interval when it polls.
-func triggerText(t kittui.Translator, r updateRules) string {
-	if r.trigger == "interval" {
-		return t.Lookup(textTriggerPolling, r.interval)
-	}
-	return t.Lookup(ruleTexts[r.trigger])
-}
-
-func observeText(t kittui.Translator, minutes int) string {
-	if minutes == 0 {
-		return t.Lookup(textObserveOff)
-	}
-	return t.Lookup(textObserveMinutes, minutes)
 }
 
 // updateEdit sets the update rules on the settings the service holds now, so that what the form does not
@@ -324,6 +300,24 @@ func updateEdit(r updateRules) settingsEdit {
 		}
 		s.Update = u
 	}
+}
+
+// updateDoc is what the form shows of the rules, as the settings file names it.
+func updateDoc(r updateRules) any {
+	u := map[string]any{"mode": r.mode, "ceiling": r.ceiling, "major": r.major, "observe": r.observe, "trigger": r.trigger}
+	if r.trigger == "interval" {
+		u["interval"] = r.interval
+	}
+	if len(r.tags) > 0 {
+		u["tags"] = mapOf(r.tags)
+	}
+	if len(r.changelog) > 0 {
+		u["changelog"] = mapOf(r.changelog)
+	}
+	if r.promoteSource != "" {
+		u["promote_source"] = r.promoteSource
+	}
+	return map[string]any{"update": u}
 }
 
 // updateProblems places a refusal of the service at the field its path names; ok is false for any other
@@ -352,11 +346,4 @@ func (m *Model) checkPromoteSource(source, stack string) []kittui.FormProblem {
 		return []kittui.FormProblem{m.bad("promote_source", textProblemPromoteSource)}
 	}
 	return nil
-}
-
-func promoteDetails(t kittui.Translator, r updateRules) []string {
-	if r.promoteSource == "" {
-		return nil
-	}
-	return []string{t.Lookup(textDetailRulePromote, r.promoteSource)}
 }

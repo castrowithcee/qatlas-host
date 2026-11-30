@@ -52,6 +52,8 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"set up is listed as instance.<user>, with its unit, whether it runs and, when it does, its version and start time,\n" +
 			"and its stack folders and stacks as instance.<user>.source.<id> and instance.<user>.stack.<name>, in the same form\n" +
 			"with the field engine rootless:<user>. An instance that cannot be asked shows its state in instance.<user>.deploy_service.\n" +
+			"A transition of the release that is still pending shows as pending_transition, with the command that runs it in\n" +
+			"pending_transition_fix (see 'qhost help deploy-setup').\n" +
 			"The webhook receiver is shown as hook_service: not set up until 'sudo qhost hook-service setup', then running or not running\n" +
 			"as systemd reports it, with its address (hook_listen) and the number of hooks (hook_count); it needs no root.\n" +
 			"Root and administrators in the group qhost may read; run it without sudo. A set up deploy service that is not running ends with exit code 3.",
@@ -59,6 +61,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		RunE: func(c *cobra.Command, _ []string) error {
 			host := append(hostFields(c.Context()), instanceFields(c.Context())...)
 			host = append(host, hookFields(c.Context())...)
+			host = append(host, pendingTransitionFields()...)
 			if !deployInstalled() {
 				fields := append([]output.Field{{Name: "running", Value: false}, {Name: "deploy_service", Value: "not set up"}}, host...)
 				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
@@ -130,6 +133,17 @@ func hookFields(ctx context.Context) []output.Field {
 		return append(out, output.Field{Name: "hook_config", Value: "unreadable: " + err.Error()})
 	}
 	return append(out, output.Field{Name: "hook_listen", Value: cfg.Listen}, output.Field{Name: "hook_count", Value: len(cfg.Hooks)})
+}
+
+// pendingTransitionFields names a transition of this release that is still pending, with the command that runs it,
+// as git_unsafe does for its finding. It changes nothing and needs no root.
+func pendingTransitionFields() []output.Field {
+	cause := orphanIDsPending(deploySetup.host.Root)
+	if cause == "" {
+		return nil
+	}
+	return []output.Field{{Name: "pending_transition", Value: orphanIDsName + ": " + cause},
+		{Name: "pending_transition_fix", Value: "sudo qhost update " + migrateCommand}}
 }
 
 // instanceFields describes every deploy service instance set up on the host. As for the host service, a failed

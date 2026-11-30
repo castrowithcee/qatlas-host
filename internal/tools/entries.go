@@ -121,7 +121,8 @@ var entries = []Entry{
 	deployCmd("promote.run", ClassChange, ScopeStack, "Set the image versions of a stack to those another stack runs.", promoteArg, "stack promote"),
 	deployCmd("return.check", ClassRead, ScopeStack, "Show the versions a return to before an update would set.", returnArg, "stack rollback"),
 	deployCmd("return.run", ClassChange, ScopeStack, "Set a stack back to the image versions before an update run, then pin it.", returnArg, "stack rollback"),
-	deployCmd("changelog.show", ClassChange, ScopeStack, "Show the release notes of an available update.", stackArg, "stack changelog"),
+	deployCmd("changelog.show", ClassChange, ScopeStack, "Show the release notes of an available update, or up to a chosen version.",
+		object([]string{"stack"}, props{"stack": str(), "version": str(), "variable": str()}), "stack changelog"),
 	deployCmd("window.show", ClassRead, ScopeDeploy, "Show the maintenance window that applies and where it comes from.", none, "window show"),
 	deployCmd("window.set", ClassChange, ScopeDeploy, "Set the own maintenance window of this service.",
 		object(nil, props{"days": strList(), "start": str(), "duration": str(), "zone": str()}), "window set"),
@@ -212,6 +213,7 @@ var entries = []Entry{
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
 	local("hook.list", ClassRead, ScopeHost, "List the webhooks of the stacks without hashes or secrets.", none, "hook list"),
+	local("host.doctor", ClassRead, ScopeHost, "Check the host and the qhost services and report each finding with its cause and next step.", none, "doctor"),
 	local("host.diagnose", ClassRead, ScopeHost, "Write a diagnostic package.", object(nil, props{"out": str()}), "diagnose"),
 	local("host.update.status", ClassRead, ScopeHost, "Show the installed version and the latest stable release.", none, "update status"),
 

@@ -198,7 +198,7 @@ func (m *Model) showPage(force bool) tea.Cmd {
 	return m.loadPage(force)
 }
 
-// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the General
+// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	if m.area == areaSystem {
@@ -208,7 +208,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) {
 		return nil
 	}
-	return m.leaveGeneral(func() tea.Cmd {
+	return m.leaveForm(func() tea.Cmd {
 		m.setZone(kittui.ZoneSubtabs)
 		if page == m.set.page {
 			return nil
@@ -228,22 +228,6 @@ func (m *Model) stepTab(step int) tea.Cmd {
 			return m.selectTab(kittui.StepTab(a, kittui.TabID(m.set.page), step))
 		}
 	}
-	return nil
-}
-
-// leaveGeneral runs leave at once, or, while the General form holds unsaved changes, after the question about
-// discarding them; the form then starts again from the saved values.
-func (m *Model) leaveGeneral(leave func() tea.Cmd) tea.Cmd {
-	f := m.set.form
-	if f == nil || f.kind != formGeneral || !f.form.Changed() {
-		return leave()
-	}
-	m.ask(textTitleDiscard, m.text.Lookup(textAskDiscard), m.text.Lookup(textWhatDiscard), nil, true, func() tea.Cmd {
-		if m.set.form == f {
-			m.set.form = m.generalForm()
-		}
-		return leave()
-	})
 	return nil
 }
 
@@ -697,22 +681,7 @@ func yesNo(t kittui.Translator, v bool) string {
 // ask opens the confirmation of a change. Cancel is the default answer; a destructive change also marks the
 // yes answer.
 func (m *Model) ask(title kittui.TextID, question, consequence string, details []string, destructive bool, yes func() tea.Cmd) {
-	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
-		return
-	}
-	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: dialogLines(details),
-		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
-	if destructive {
-		spec.Danger, spec.Irreversible = actYes, true
-	}
-	dialog, err := newDialog(spec, m.keys, m.text)
-	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-		return
-	}
-	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes}
+	m.askLines(title, question, consequence, dialogLines(details), destructive, yes)
 }
 
 // askSheet opens a question that fills the workspace, for one with more to read than a dialog holds; body

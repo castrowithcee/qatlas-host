@@ -1,56 +1,10 @@
 package helptopics
 
-const hostAdminTopic = `The host commands read the local users, groups and folder permissions and change them through registered actions. Reading changes nothing and runs without sudo for root and for the administrators of the group qhost, everyone else gets one line and exit code 1. Changing needs root.
+import "github.com/castrowithcee/qatlas-kit/helptopics"
 
-Reading:
-  qhost host users
-  qhost host user <name>
-  qhost host groups
-  qhost host group <name>
-  qhost host folder <path>
-  sudo qhost host file <path>
-
-A user or group is a system user or group when its ID lies outside 1000 to 60000, so root and nobody count as system accounts. A user is an admin in the group sudo, a docker user in the group docker, and enabled in the group qhost. A group lists the users whose primary group it is as members.
-
-Whether an account is locked or expired and which SSH keys it has are only readable as root. Otherwise they are unknown: absent in JSON and 'unknown' in the other formats. Keys are shown as type, comment and SHA256 fingerprint, never as the key itself.
-
-host file reads as root and changes nothing: a folder is listed with name, kind (file, folder, link or other), size, owner, group, permissions and modification time of each entry, a link with its target as text. A file shows the same and its content; a file over 1 MiB or with binary content (a NUL byte or no valid UTF-8) shows only that, with too_large or binary set and an empty content. A link is never followed, neither on the way nor as the path itself.
-
-A folder or file shows owner, group and the level of owner, group and others: nothing, read, or read and write. For a directory read and write both need the right to enter it; write without read counts as nothing. It also shows whether ACLs are set, the special bits setuid, setgid and sticky, and whether the path is protected: /, /etc, /usr, /boot, /proc, /sys and everything below the last five. Links and .. are resolved before that check.
-
-Changing:
-  sudo qhost host apply <action> [args...] --confirm
-  sudo qhost host undo <journal-id> --confirm
-  sudo qhost host journal
-
-apply and undo ask no question. Without --confirm they show the sentence and the exact commands on standard error, change nothing, read no secret input, and exit with code 2; a secret input is shown as a placeholder. With --confirm they run. sudo qhost host apply --proposal <id> applies a proposal of the host instead of an action typed by hand, with the same journal, check, restore, protection rules and report; it is described in qhost help proposals. A change first records the previous state in the journal, then runs its commands, checks the result and, when a later command or the check fails, restores the previous state. A first command that fails changed nothing and is not taken back. The report shows the sentence, the exact commands, the check and the result applied, failed or restored, and a failed or restored change ends with exit code 1. A protection rule refuses a change before anything runs, shows the reason with the result refused and ends with exit code 1; it leaves no journal entry. Put -- before the action when an argument starts with a dash.
-
-The journal lives in /var/lib/qhost-host/journal (folder 0700, files 0600, readable by root only), holds the latest 50 changes and, for each, what an undo would do. Secrets, passwords and key texts are read from standard input only, never from an argument, and appear nowhere in the report, the journal or the action log. Each change is reported to the host service, so qhost audit lists it with the action, the journal entry and the person behind sudo (SUDO_UID). When the host service is not running the change still stands, and the report warns that the audit entry is missing.
-
-Actions (a secret input is marked with stdin):
-  user.create <name> [admin] [docker] [group=<name>]...  (stdin: JSON {"password": "...", "keys": ["..."]}, keys optional)
-  user.create-service <name> [home] [docker] [group=<name>]...
-  user.set-password <name> [must-change]  (stdin: the new password)
-  user.set-admin <name> on|off [without-qhost]
-  user.set-docker <name> on|off
-  user.enable <name>
-  user.lock <name>, user.unlock <name>
-  user.delete <name> [with-home]
-  user.add-groups <name> <group>..., user.remove-groups <name> <group>...
-  user.add-key <name>  (stdin: one public key line)
-  user.remove-key <name> <SHA256 fingerprint>
-  group.create <name>, group.delete <name>, group.rename <old> <new>
-  group.set-members <group> +<user>|-<user>...
-  folder.set-permissions <path> <owner> <group> <user-level> <group-level> <other-level> [recursive] [system-path]  (levels: nothing, read, read-write)
-  file.write <path> [system-path]  (stdin: the content, text up to 1 MiB)
-  file.create-folder <path> [system-path]
-  file.rename <source> <target> [system-path]
-  file.copy <source> <target> [permanent] [system-path]
-  file.remove <path> [permanent] [system-path]
-
-File actions: the path is absolute and clean. file.write writes an existing file in place, so its inode, owner, group, permissions and hard links stay, and creates a missing file in an existing folder with the owner and group of that folder; the content is never an argument and appears nowhere but in the journal. file.create-folder creates one folder in an existing folder the same way. No link is followed, on the way or at the end: a link in the path is refused. Nothing is written in a .git folder, in .qatlas/qhost of a stack folder or in /var/lib/qhost-host, which holds the journal of the host changes and is the way back; /proc and /sys are never written, and any other system path needs system-path. Content over 1 MiB or binary content is refused, and so is a file that already holds either. Undo puts the previous content, owner and permissions back, or removes what the change created, only as long as the file is unchanged since; a folder is removed only while empty. file.rename moves within one file system and mount, and the target must not exist; its undo moves it back while the target is still the renamed entry, the same inode created at the same time (the birth time, where the file system reports it, else the change time of its metadata, so a later change of owner, mode or link count refuses the undo), and the source is free. file.copy and file.remove work on a file or a folder with everything below it. A copy keeps links as links, takes owner and group from the target folder and the mode of the source without setuid, setgid and sticky bit, appears only when complete, and refuses devices, FIFOs and sockets. The plan names the number of entries and the size. Up to 5000 entries and 10 MiB the undo of a copy removes it while it is unchanged, each entry with the same inode, content and creation time, and the undo of a remove builds the tree again while the path is free, with content, links, owner, group, mode and time; hard links come back as separate files, ACLs and extended attributes do not. Larger trees are refused unless permanent is given: then the change is final, the journal keeps nothing, and there is no undo; more than 100000 entries are refused in any case. A folder that holds .git, .qatlas/qhost or the journal folder is not removed or renamed, and one that holds .git or .qatlas/qhost is not copied, copying out of one is allowed. A system folder such as /etc or /usr is never removed, renamed or taken as a target. The file actions cannot be proposed.
-
-Protection rules: nobody takes administrator rights or access to qhost from themselves, locks or deletes their own account, and the last administrator stays; the groups sudo and qhost are neither renamed nor deleted; a user with running processes and a group that is the primary group of a user are not deleted; a system path is changed only with system-path and never together with everything below it. Lock is the normal way to stop someone: it blocks every login, also by SSH key, while running sessions stay open. Deleting a user keeps the home by default and can be undone, which creates the account again with the same UID, groups and password; with-home deletes the home and mail spool and cannot be undone.`
+func init() {
+	register(190, helptopics.Topic{Name: "host-tui", Short: "The area System of the terminal interface: the users and groups of the host, its files and folder permissions, its latest changes with undo and the action log", Text: hostTUITopic})
+}
 
 const hostTUITopic = `System shows the local users and groups of this host on the sub-tabs Users and Groups, its files and the permissions of a folder on Folders, the proposals of administrators on Proposals, the latest changes of the host on Changes and the action log of the host service on Log. It reads the account files and the file system of the host, so it works without the deploy service and without sudo. What only root can read, the login state and the SSH keys of a user, shows as unknown unless the interface runs with sudo. Admin means the groups sudo and qhost together; an administrator without the group qhost shows as "yes, without qhost" and has no access to qhost yet. Docker means the group docker, which is practically root. System accounts and system groups, whose ID lies outside 1000 to 60000, are listed in a group of their own below the regular ones. r reads the users and groups again.
 

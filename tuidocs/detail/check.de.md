@@ -4,7 +4,7 @@ keywords: [Prüfung, Gesundheit, HTTP, Container, Zeitlimit, Images vergleichen]
 ---
 # Prüfung eines Stacks
 
-Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das Speichern ändert nur die Prüfung und lässt Update-Regeln, Backup und Compose-Dateien, wie sie sind. {save} prüft die Werte und öffnet eine Frage. Ihr {yes} erzeugt im Stack-Ordner einen Commit mit den neuen Einstellungen und pusht ihn, wenn der Ordner einen Remote hat. Die Prüfung wirkt ab dem nächsten Deploy, der Vergleich ab der nächsten Übernahme. {no} oder {enter} bricht ab.
+Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das Speichern ändert nur die Prüfung und lässt Update-Regeln, Backup und Compose-Dateien, wie sie sind. {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen. Ihr {yes} erzeugt im Stack-Ordner einen Commit mit den neuen Einstellungen und pusht ihn, wenn der Ordner einen Remote hat. Die Prüfung wirkt ab dem nächsten Deploy, der Vergleich ab der nächsten Übernahme. {no} oder {enter} bricht ab.
 
 - {next} und {prev} wechseln zwischen den Feldern. {enter} wählt in einem Auswahlfeld an oder aus.
 - Container-Prüfung: An heißt, der Stack gilt nur als gesund, solange alle seine Container laufen.

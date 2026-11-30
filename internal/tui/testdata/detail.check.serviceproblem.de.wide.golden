@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                 [esc] Zurück
+◆ qhost  Wartungsfenster zu                                                                     [esc] Zurück  [F9] Hilfe
    1 ▤ Stacks  [2 ▣ Stack-Details]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                                                                  
@@ -6,7 +6,7 @@
   Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben unverändert.                         
                                                                                                                         
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
-  Container-Prüfung                │ an                                                                              ▾ │
+  Container-Prüfung                │ aus                                                                             ▾ │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
   HTTP-Prüfung                     │ an                                                                              ▾ │
