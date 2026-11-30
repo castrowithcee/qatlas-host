@@ -22,6 +22,7 @@ const formCheck formKind = formCompose + 1
 // The limits of the probe and its defaults, as the service enforces and applies them; the form checks them
 // early so a refusal comes at the field. The interface cannot import the rules, so they are repeated here.
 const (
+	maxProbeText   = 1024
 	minStatus      = 100
 	maxStatus      = 599
 	defaultStatus  = 200
@@ -33,7 +34,7 @@ const (
 )
 
 // checkPathRe finds the field path the service names in a refusal, such as "check.http.url:".
-var checkPathRe = regexp.MustCompile(`check(?:\.(containers|http(?:\.(?:url|status|timeout))?))?:`)
+var checkPathRe = regexp.MustCompile(`check(?:\.(containers|http(?:\.(?:url|status|timeout|contains|excludes))?))?:`)
 
 // validProbeURL reports whether s is an absolute http or https URL.
 func validProbeURL(s string) bool {
@@ -64,6 +65,7 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 	}
 	containers, http, compare := true, false, false
 	probeURL, status, timeout := "", strconv.Itoa(defaultStatus), defaultTimeout
+	contains, excludes := "", ""
 	if res.Settings != nil && res.Settings.Check != nil {
 		c := res.Settings.Check
 		if c.Containers != nil {
@@ -77,6 +79,7 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 			if h.Timeout != "" {
 				timeout = h.Timeout
 			}
+			contains, excludes = h.Contains, h.Excludes
 		}
 	}
 	pick := func(id string, label, hint kittui.TextID, cur bool) kittui.FormField {
@@ -93,6 +96,8 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 		textField("url", textFieldCheckURL, textHintCheckURL, probeURL),
 		textField("status", textFieldCheckStatus, textHintCheckStatus, status),
 		textField("timeout", textFieldCheckTimeout, textHintCheckTimeout, timeout),
+		textField("contains", textFieldCheckContains, textHintCheckContains, contains),
+		textField("excludes", textFieldCheckExcludes, textHintCheckExcludes, excludes),
 		pick("compare", textFieldCheckCompare, textHintCheckCompare, compare),
 	})
 	if f == nil {
@@ -108,6 +113,7 @@ type checkValues struct {
 	url                       string
 	status                    int
 	timeout                   string
+	contains, excludes        string
 }
 
 // submitCheck checks the form like the service checks the section and, when it holds up, asks for the
@@ -115,7 +121,8 @@ type checkValues struct {
 func (m *Model) submitCheck(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	r := checkValues{containers: v["containers"].Choice == choiceOn, http: v["http"].Choice == choiceOn,
 		compare: v["compare"].Choice == choiceOn,
-		url:     strings.TrimSpace(v["url"].Text), timeout: strings.TrimSpace(v["timeout"].Text)}
+		url:     strings.TrimSpace(v["url"].Text), timeout: strings.TrimSpace(v["timeout"].Text),
+		contains: v["contains"].Text, excludes: v["excludes"].Text}
 	var ps []kittui.FormProblem
 	if r.http {
 		if r.url == "" {
@@ -131,6 +138,11 @@ func (m *Model) submitCheck(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 		if _, ok := parseTimeout(r.timeout); !ok {
 			ps = append(ps, m.bad("timeout", textProblemCheckTimeout))
 		}
+		for _, t := range []struct{ id, text string }{{"contains", r.contains}, {"excludes", r.excludes}} {
+			if len(t.text) > maxProbeText {
+				ps = append(ps, m.bad(t.id, textProblemCheckText, maxProbeText))
+			}
+		}
 	}
 	if len(ps) > 0 {
 		f.problems(ps...)
@@ -140,6 +152,12 @@ func (m *Model) submitCheck(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 	details := []string{t.Lookup(textDetailCheckContainers, t.Lookup(onOffText(r.containers)))}
 	if r.http {
 		details = append(details, t.Lookup(textDetailCheckHTTP, r.url, r.status, r.timeout))
+		if r.contains != "" {
+			details = append(details, t.Lookup(textDetailCheckContains, r.contains))
+		}
+		if r.excludes != "" {
+			details = append(details, t.Lookup(textDetailCheckExcludes, r.excludes))
+		}
 	} else {
 		details = append(details, t.Lookup(textDetailCheckNoHTTP))
 	}
@@ -187,6 +205,7 @@ func editCheck(s *control.StackSettings, r checkValues) {
 				h.Timeout = oh.Timeout
 			}
 		}
+		h.Contains, h.Excludes = r.contains, r.excludes
 		c.HTTP = h
 	}
 	s.Check = c
@@ -217,7 +236,7 @@ func (m *Model) checkProblems(msg string, err error) (kittui.FormProblem, bool) 
 		return kittui.FormProblem{}, false
 	}
 	field := map[string]kittui.FieldID{"": "containers", "containers": "containers", "http": "url", "http.url": "url",
-		"http.status": "status", "http.timeout": "timeout"}[sub[1]]
+		"http.status": "status", "http.timeout": "timeout", "http.contains": "contains", "http.excludes": "excludes"}[sub[1]]
 	return kittui.FormProblem{Field: field, Cause: m.serviceText(err), NextStep: m.text.Lookup(textFormFix)}, true
 }
 

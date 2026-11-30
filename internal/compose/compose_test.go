@@ -710,3 +710,53 @@ func TestInputsOfMatchesTheDeployCall(t *testing.T) {
 		t.Fatal("an invalid project name was accepted")
 	}
 }
+
+func TestHTTPCheckJudgesBodyText(t *testing.T) {
+	const secret = "tok-ZZ-demo-secret"
+	long := strings.Repeat("a", 64<<10) + "late-marker"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/long":
+			_, _ = io.WriteString(w, long)
+		default:
+			_, _ = io.WriteString(w, "Migration is in progress "+secret)
+		}
+	}))
+	defer srv.Close()
+	tests := []struct {
+		name, path, contains, excludes, wantErr string
+	}{
+		{"both met", "/", "in progress", "ready", ""},
+		{"status right, text missing", "/", "ready", "", "does not contain the expected text"},
+		{"excluded text present", "/", "", "in progress", "contains the excluded text"},
+		{"case counts", "/", "migration", "", "does not contain the expected text"},
+		{"text behind 64 KiB", "/long", "late-marker", "", "does not contain the expected text"},
+		{"excluded behind 64 KiB is not seen", "/long", "", "late-marker", ""},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			st := newStack(t, true)
+			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: 200,
+				Timeout: time.Second, Contains: tc.contains, Excludes: tc.excludes}}}
+			d, _ := newDeployer(&fakeRunner{})
+			log := &fakeLog{}
+			err := d.Checker.Check(context.Background(), st, log)
+			if tc.wantErr == "" {
+				if err != nil {
+					t.Fatalf("err = %v", err)
+				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("err = %v, want %q", err, tc.wantErr)
+			}
+			for _, s := range []string{err.Error(), log.text()} {
+				for _, leak := range []string{secret, "Migration", "progress"} {
+					if strings.Contains(s, leak) {
+						t.Errorf("message leaks the response (%q): %s", leak, s)
+					}
+				}
+			}
+		})
+	}
+}

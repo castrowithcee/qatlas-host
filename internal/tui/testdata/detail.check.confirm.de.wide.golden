@@ -22,14 +22,14 @@
   Zeitlimit                 ║ HTTP-Prüfung: http://localhost:8080/health antwortet mit 200 ║                           │
                             ║ innerhalb von 10s                                            ║───────────────────────────╯
                             ║ Images bei Übernahme vergleichen: aus                        ║───────────────────────────╮
-  Images bei Übernahme vergl║                                                              ║                         ▾ │
+  Antwort muss enthalten    ║                                                              ║                           │
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
+  Antwort darf nicht enthalt╚══════════════════════════════════════════════════════════════╝                           │
+                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
+                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
+  Images bei Übernahme vergleichen │ aus                                                                             ▾ │
+                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

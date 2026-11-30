@@ -243,3 +243,22 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 		t.Fatal("the click removed without the question")
 	}
 }
+
+func TestCheckSavesTheResponseTexts(t *testing.T) {
+	b := updateBackend()
+	m := newSettingsModel(t, b)
+	send(m, toCheckForm...)
+	send(m, "down", "down", "down", "down", "down") // to contains
+	send(m, typed("ready")...)
+	send(m, "down")
+	send(m, typed("in progress")...)
+	send(m, "f2")
+	contains(t, m, "answer must contain: ready", "answer must not contain: in progress")
+	send(m, "y")
+	if len(b.settingsSets) != 1 {
+		t.Fatalf("sets %+v", b.settingsSets)
+	}
+	if h := b.settingsSets[0].Settings.Check.HTTP; h.Contains != "ready" || h.Excludes != "in progress" {
+		t.Fatalf("http %+v", *h)
+	}
+}
