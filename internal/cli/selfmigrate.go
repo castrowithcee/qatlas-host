@@ -84,7 +84,9 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"transition the host does not have yet, in order, reports each on standard error and stops at the first\n" +
 			"failure; a repeated run changes nothing more. A release without transitions changes nothing. It then renews\n" +
 			"the installed manpages that differ from those of the program, all pages, not only the main one that an\n" +
-			"older self-update replaces; a failure there is a warning. Needs root.\n" +
+			"older self-update replaces; a failure there is a warning. It ends with 'qhost doctor' read-only, without the checks of the\n" +
+			"version and of the running services, which still see the old state before the restart; a finding of the severity\n" +
+			"error is a warning with the next step, and the doctor repairs nothing and never fails the step. Needs root.\n" +
 			"The deploy service runs its own transitions in the start step of its unit, so a transition that failed there\n" +
 			"is continued by a new start of the service or by this command. Securing the .git of stack folders that an\n" +
 			"earlier release shared with its service account runs only in that start step, after the service of the earlier\n" +
@@ -101,6 +103,7 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 					NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
 			}
 			reportManpages(program, selfUpdate.root, c.ErrOrStderr())
+			warnAfterUpdate(c.Context(), c.ErrOrStderr(), doctorSkipRunning...)
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "transitions", Value: len(transitions)},
 				{Name: "applied", Value: strings.Join(applied, ", ")},

@@ -346,7 +346,7 @@ func TestStatusShowsTheWebhookReceiverWithStateAddressAndHooks(t *testing.T) {
 	}
 }
 
-func TestStatusNamesTheStateFileThatKeepsTheDeployServiceFromStarting(t *testing.T) {
+func TestStatusPointsToTheDoctorWhenTheStateKeepsTheDeployServiceFromStarting(t *testing.T) {
 	useEndpoint(t, channeltest.Endpoint(t))
 	dir := useStateDir(t)
 	path := filepath.Join(dir, "sources.json")
@@ -354,20 +354,11 @@ func TestStatusNamesTheStateFileThatKeepsTheDeployServiceFromStarting(t *testing
 	writeTestFile(t, path, doc)
 	code, stdout, stderr := run(t, "status")
 	if code != ExitServiceNotRunning || stdout != "" || !strings.Contains(stderr, "not running") ||
-		!strings.Contains(stderr, path) || !strings.Contains(stderr, "troubleshooting") {
+		!strings.Contains(stderr, "qhost doctor") || strings.Contains(stderr, path) {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	if got, err := os.ReadFile(path); err != nil || string(got) != doc {
 		t.Fatalf("status changed the file: %q, %v", got, err)
-	}
-}
-
-func TestStatusStaysAsItWasWhenTheStateIsReadable(t *testing.T) {
-	useEndpoint(t, channeltest.Endpoint(t))
-	useStateDir(t)
-	code, _, stderr := run(t, "status")
-	if code != ExitServiceNotRunning || strings.Contains(stderr, "state cannot be read") {
-		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 }
 

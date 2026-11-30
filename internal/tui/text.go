@@ -268,6 +268,8 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 
 // addLateCatalogs adds the texts of the later areas to the catalog.
 func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
+	maps.Copy(c[i18n.English], observeViewEnglish())
+	maps.Copy(c[i18n.German], observeViewGerman())
 	maps.Copy(c[i18n.English], freeEnglish())
 	maps.Copy(c[i18n.German], freeGerman())
 	maps.Copy(c[i18n.English], secureEnglish())

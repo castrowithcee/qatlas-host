@@ -270,7 +270,7 @@ func (h folderHost) restart(ctx context.Context, notice io.Writer) error {
 	}
 	if err := h.waitService(ctx); err != nil {
 		return &cli.Failure{Code: output.CodeUnreachable, Message: err.Error(), Cause: err,
-			NextStep: "Check 'systemctl status " + unit + "', then run the command again."}
+			NextStep: "Run 'qhost doctor' to find the cause, or check 'systemctl status " + unit + "', then run the command again."}
 	}
 	return nil
 }
@@ -319,7 +319,7 @@ func (h folderHost) tryRestart(ctx context.Context, notice io.Writer) error {
 	_, _ = fmt.Fprintln(notice, "Restarted the qhost-deploy service.")
 	if err := h.waitService(ctx); err != nil {
 		return &cli.Failure{Code: output.CodeUnreachable, Message: err.Error(), Cause: err,
-			NextStep: "Check 'systemctl status qhost-deploy'."}
+			NextStep: "Run 'qhost doctor' to find the cause, or check 'systemctl status qhost-deploy'."}
 	}
 	return nil
 }

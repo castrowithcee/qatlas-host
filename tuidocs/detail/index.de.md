@@ -4,7 +4,7 @@ keywords: [Stack-Details, Versionen, Backups, Geheimnisse, Webhooks, Freigaben, 
 ---
 # Stack-Details
 
-Die Details zeigen den Stack, den du in Stacks mit {enter} gewählt hast: Modus, Zustand und Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Geheimnisse, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen für einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen stehen über den Feldern, solange sie zutreffen.
+Die Details zeigen den Stack, den du in Stacks mit {enter} gewählt hast: Modus, Zustand und Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Geheimnisse, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen für einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung (Restzeit, Ende, Versionen von und auf und was ein Ausfall bewirkt) und übersprungene Versionen stehen über den Feldern, solange sie zutreffen.
 
 Blättere mit {up}, {down}, {pageup}, {pagedown}, {first} und {last}. Das Feld Größe zeigt die letzte Messung von data/, Volumes und Images, das erwartete Backup, den freien Platz am Ablageort der Backups und die Zeit der Messung und warnt, wenn dieser Platz unter dem erwarteten Backup liegt. Es erscheint, sobald der Dienst den Stack gemessen hat. {reload} liest alles neu. {back} führt zurück zu Stacks.
 

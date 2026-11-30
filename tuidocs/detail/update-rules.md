@@ -12,7 +12,7 @@ This form sets how the stack is updated. Saving changes only the update rules an
 - Mode: automatic updates in the maintenance window, manual only on request.
 - Ceiling: the largest version step taken by itself, patch, minor or major.
 - Major jump: stepwise goes one major version at a time, direct jumps to the newest.
-- Observation (minutes): a failure after an update rolls it back. 0 is off, at most 1440.
+- Observation (minutes): a failure within this time after an update first gets a restart and then rolls the update back with its backup, so data written since the update is lost. Set it to cover the migration after a major update. A healthcheck that is already green during the migration does not catch its errors, so also set the HTTP check in the check form. 0 is off, at most 1440.
 - Trigger: Maintenance window, Polling or Webhook only. The interval of 30 to 86400 seconds counts with Polling only.
 - Promote source: the stack whose versions are taken over by default. Empty for none.
 - Tag filters and Changelog repositories are lists. {enter} or a click on the field opens its editor.

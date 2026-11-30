@@ -151,7 +151,7 @@ func targetFailure(ctx context.Context, err error) error {
 	if t.inst != nil && errors.Is(err, client.ErrNotRunning) {
 		return &cli.Failure{Code: output.CodeUnreachable, Cause: err,
 			Message:  "the deploy service for the rootless engine of " + t.inst.User() + " is not running",
-			NextStep: "Start it with 'sudo systemctl start " + t.inst.Unit() + "', then run the command again."}
+			NextStep: "Run 'qhost doctor' to find the cause, or start it with 'sudo systemctl start " + t.inst.Unit() + "', then run the command again."}
 	}
 	return failureOf(err)
 }

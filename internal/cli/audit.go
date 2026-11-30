@@ -187,7 +187,7 @@ func hostFailure(err error) error {
 	switch {
 	case errors.Is(err, client.ErrNotRunning):
 		return &cli.Failure{Code: output.CodeUnreachable, Message: "the host service is not running",
-			NextStep: "Start it with 'sudo systemctl start qhost', then run the command again.", Cause: err}
+			NextStep: "Run 'qhost doctor' to find the cause, or start it with 'sudo systemctl start qhost', then run the command again.", Cause: err}
 	case errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
 		return &cli.Failure{Code: output.CodePermission, Message: "qhost is reserved for administrators (sudo)",
 			NextStep: "Ask an administrator for access, or run the command as root.", Cause: err}
