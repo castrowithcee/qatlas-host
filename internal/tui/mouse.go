@@ -149,6 +149,9 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 				if m.set.form.kind == formGeneral {
 					m.setZone(kittui.ZoneForm)
 				}
+				if act == actEnter && handled && m.openEditor(m.set.form) {
+					return nil
+				}
 				cmd, _ := m.formAct(act, handled)
 				return cmd
 			}

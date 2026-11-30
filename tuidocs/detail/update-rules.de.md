@@ -13,7 +13,7 @@ Dieses Formular legt fest, wie der Stack aktualisiert wird. Das Speichern änder
 - Beobachtung (Minuten): Ein Ausfall nach einem Update setzt es zurück. 0 ist aus, höchstens 1440.
 - Auslöser: Wartungsfenster, Abfrage oder Nur Webhook. Der Abstand von 30 bis 86400 Sekunden gilt nur bei Abfrage.
 - Übernahme-Quelle: der Stack, dessen Versionen standardmäßig übernommen werden. Leer für keine.
-- Tag-Filter und Changelog-Repositories sind Listen. {enter} im Feld öffnet ihren Editor.
+- Tag-Filter und Changelog-Repositories sind Listen. {enter} oder ein Klick im Feld öffnet ihren Editor.
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
 
 Im Editor fügt {new} einen Eintrag hinzu, {edit} ändert den unter dem Cursor, {delete} entfernt ihn und {back} schließt den Editor und schreibt die Einträge ins Feld. Ein Eintrag nennt eine Variable des Stacks und einen regulären Ausdruck oder ein GitHub-Repository als owner/name. {save} übernimmt den Eintrag und {back} verwirft ihn. Gespeichert wird erst mit dem Formular selbst.
