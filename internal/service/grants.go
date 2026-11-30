@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // userDirectory is what the grant commands ask the user database. admins.Database is the real one; its answers
@@ -214,14 +215,29 @@ func (g *grantService) nameOf(uid uint32) (string, bool) {
 	return name, ok && err == nil
 }
 
+// stackSetupWith is stackSetup with the host-wide backup switch bound, as a grantService takes it.
+func (s *sourceSet) stackSetupWith(hostBackupOff func() bool) func(ctx context.Context, name string) (bool, bool, bool) {
+	return func(ctx context.Context, name string) (bool, bool, bool) {
+		return s.stackSetup(ctx, name, hostBackupOff)
+	}
+}
+
 // stackSetup reads the settings of a stack for the plan of a grant. A stack whose settings cannot be read has
-// none for this purpose: the plan then shows no backup and no check, which is the cautious answer.
-func (s *sourceSet) stackSetup(ctx context.Context, name string) (settings, backup, check bool) {
+// none for this purpose: the plan then shows no backup and no check, which is the cautious answer. The backup
+// is the effective one: the default counts, a switch that turns backups off does not.
+func (s *sourceSet) stackSetup(ctx context.Context, name string, hostBackupOff func() bool) (settings, backup, check bool) {
 	ctx, cancel := context.WithTimeout(ctx, control.StackSettingsTimeout)
 	defer cancel()
-	rules, err := s.StackSettings(ctx, name)
-	if err != nil || rules == nil {
+	st, err := s.LoadStack(ctx, name)
+	if err != nil {
 		return false, false, false
 	}
-	return true, rules.Backup != nil, rules.Check.Containers || rules.Check.HTTP != nil
+	switch stacks.EffectiveBackup(st, hostIsOff(hostBackupOff)).Source {
+	case stacks.BackupConfigured, stacks.BackupDefault:
+		backup = true
+	}
+	if st.Rules == nil {
+		return false, backup, false
+	}
+	return true, backup, st.Rules.Check.Containers || st.Rules.Check.HTTP != nil
 }

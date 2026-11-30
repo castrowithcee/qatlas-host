@@ -120,7 +120,7 @@ type Result struct {
 // is removed. When only the start after a successful backup fails, the backup stays and is returned with the
 // error.
 func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, log Logger) (res Result, err error) {
-	b, stackAbs, err := m.prepare(st)
+	b, stackAbs, err := m.prepare(st, false)
 	if err != nil {
 		return Result{}, err
 	}
@@ -208,7 +208,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		return Result{}, err
 	}
 	log.Step("retention")
-	removed, rerr := m.retain(st.Name, b.Keep, b.MaxAgeDays, id)
+	removed, rerr := m.retain(st.Name, b.Keep, b.MaxAgeDays, id, spareFrom(ctx))
 	if rerr != nil {
 		// The backup itself succeeded; a leftover old backup must not fail it.
 		log.Printf("an old backup could not be removed: %v", rerr)
@@ -226,7 +226,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 // A failure after the first target was emptied leaves the stack stopped, because it would run on half-restored
 // data; the error says so.
 func (m *Manager) Restore(ctx context.Context, st stacks.Stack, id string, log Logger) (meta Meta, err error) {
-	b, stackAbs, err := m.prepare(st)
+	b, stackAbs, err := m.prepare(st, true)
 	if err != nil {
 		return Meta{}, err
 	}
@@ -368,26 +368,6 @@ func kindName(k string) string {
 		return EngineRootless
 	}
 	return EngineSystem
-}
-
-func (m *Manager) prepare(st stacks.Stack) (*stacks.Backup, string, error) {
-	if m.Exec == nil {
-		return nil, "", errors.New("backup manager has no executor")
-	}
-	if st.Err != nil {
-		return nil, "", fmt.Errorf("stack %s cannot be backed up: %w", st.Name, st.Err)
-	}
-	if !ValidStack(st.Name) {
-		return nil, "", fmt.Errorf("stack name %q cannot be used for backups", st.Name)
-	}
-	if st.Rules == nil || st.Rules.Backup == nil {
-		return nil, "", ErrNoRules
-	}
-	abs, err := filepath.Abs(st.Dir)
-	if err != nil || st.Dir == "" {
-		return nil, "", errors.New("stack has no usable directory")
-	}
-	return st.Rules.Backup, abs, nil
 }
 
 func contains(list []string, s string) bool {

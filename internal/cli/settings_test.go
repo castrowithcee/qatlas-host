@@ -79,7 +79,7 @@ func TestStackSettingsSetFromFileAndStdin(t *testing.T) {
 	if got["stack"] != "plain-stack" || got["changed"] != true || got["commit"] == nil || update["ceiling"] != "patch" {
 		t.Fatalf("set = %v", got)
 	}
-	if p := e.git.Pushed(); !slices.Equal(p, []string{"qhost: settings of plain-stack"}) {
+	if p := e.git.Pushed(); !slices.Equal(p, []string{"qhost: settings of plain-stack: update added, backup added, check added"}) {
 		t.Fatalf("pushed = %v", p)
 	}
 	written, err := os.ReadFile(filepath.Join(e.dir, filepath.FromSlash(servicetest.Settings("plain-stack"))))

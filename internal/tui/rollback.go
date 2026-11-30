@@ -150,7 +150,7 @@ func (m *Model) confirmRollback(r runRow, data string) {
 	args := control.ReturnArgs{Stack: r.stack, Run: r.id, Data: data}
 	ctx := m.engineCtx(r.engine)
 	m.askSetting(settingChange{title: textTitleRollback, question: t.Lookup(textAskRollbackRun, r.stack, r.id),
-		consequence: t.Lookup(what), danger: data == control.ReturnRestoreData, op: opReturn, name: r.stack,
+		consequence: m.stackObserve(t.Lookup(what), control.ObserveActionRollback, r.stack), danger: data == control.ReturnRestoreData, op: opReturn, name: r.stack,
 		direct: func(b Backend) (any, error) { return b.Return(ctx, args) },
 		args:   m.engineArgs(r.engine, []string{"stack", "rollback", flag, "--yes", "--output", "json", "--", r.stack, r.id}),
 		decode: decodeReturn})

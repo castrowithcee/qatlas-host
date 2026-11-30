@@ -108,8 +108,21 @@ func (m *Model) overlayOpen() bool {
 	return m.filteringLogView() != nil
 }
 
-// mouse acts on one mouse event. Every click is turned into the key press it stands for and takes the way of
-// that key, so the mouse can never do more than a key does.
+// formClick acts on a click in the open settings form; a click on a list field opens its editor like Enter.
+func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
+	act, handled := form.Click(res)
+	if m.set.form.kind == formGeneral {
+		m.setZone(kittui.ZoneForm)
+	}
+	if act == actEnter && handled && m.openEditor(m.set.form) {
+		return nil
+	}
+	cmd, _ := m.formAct(act, handled)
+	return cmd
+}
+
+// mouse acts on one mouse event. A click takes the way of the key it stands for, so the mouse can never do more
+// than a key does; a click on an area tab shows the area directly, as a digit typed into a field would be text.
 func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	res := m.mouseMap.Handle(msg)
 	if !res.Handled {
@@ -146,12 +159,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 			case p.click != nil:
 				return p.click(res)
 			case p.form != nil && m.formTakesMouse(p.form):
-				act, handled := p.form.Click(res)
-				if m.set.form.kind == formGeneral {
-					m.setZone(kittui.ZoneForm)
-				}
-				cmd, _ := m.formAct(act, handled)
-				return cmd
+				return m.formClick(p.form, res)
 			}
 		}
 	case res.Tab != "":
@@ -163,7 +171,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	case res.Zone != "":
 		if slices.Contains(m.zones(), res.Zone) {
 			if res.Zone != kittui.ZoneForm && m.formFocused() && m.set.form.kind == formGeneral {
-				return m.leaveGeneral(func() tea.Cmd { m.setZone(res.Zone); return nil })
+				return m.leaveForm(func() tea.Cmd { m.setZone(res.Zone); return nil })
 			}
 			m.setZone(res.Zone)
 		}
@@ -171,16 +179,12 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	return nil
 }
 
-// areaClick is a click on the tab of an area, which the command of the area takes as well.
+// areaClick shows an area for a click on its tab, a choice of the path overlay and the command of the area. It
+// never presses the digit of the area: a focused text field would take that as typing.
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
-	if m.formShown() && m.set.form.kind == formGeneral {
-		// A key would go to the form, which is no way to another area.
-		return m.enter(area)
-	}
-	if i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == area }); i >= 0 && i < len(areaKeys) {
-		return m.pressName(areaKeys[i])
-	}
-	return nil
+	m.sel.Clear()
+	m.notice, m.result, m.keep = "", "", ""
+	return m.enter(area)
 }
 
 // modalMouse is the mouse while a question or sheet is open: only the answers of its dialog take clicks, and

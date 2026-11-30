@@ -328,7 +328,7 @@ func loadStack(root, folder string, settingsOf func(name string) (*Rules, error)
 	s.ComposeFiles = files
 	s.BindMounts = readBindMounts(dir, files, env)
 	s.Refs = readRefs(root, folder, files, env)
-	s.Volumes = readVolumes(dir, files)
+	s.Volumes, _ = readVolumes(dir, files)
 
 	if s.EnvErr == nil {
 		images, err := readImages(dir, files)

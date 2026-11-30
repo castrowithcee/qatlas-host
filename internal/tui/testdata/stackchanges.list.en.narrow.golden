@@ -21,4 +21,4 @@
   data folders and new files below a bind mount belong  
   to the host and are never part of it.                 
 enter diff  / search  d discard  > commit  esc back     
-R reload  1-7 area  q quit                              
+m menu  R reload  1-7 area  q quit                      

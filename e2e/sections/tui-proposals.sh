@@ -235,8 +235,9 @@ scenario_tui_proposal_kinds() {
 		fail 'a proposal is open before the section'
 
 	step 'stack settings: the difference to the settings in force shows, yes saves them'
+	pk_old_ceiling=$(printf '%s' "$pk_settings" | jq -r '.update.ceiling // "minor"')
 	pk_ceiling=patch
-	[ "$(printf '%s' "$pk_settings" | jq -r '.update.ceiling // ""')" != patch ] || pk_ceiling=minor
+	[ "$pk_old_ceiling" != patch ] || pk_ceiling=minor
 	pk_proposed=$(printf '%s' "$pk_settings" | jq -c --arg c "$pk_ceiling" '.update.ceiling = $c')
 	id=$(prop_submit_kind stack-settings "{\"stack\":\"$pk_stack\",\"settings\":$pk_proposed}")
 	[ -n "$id" ] || fail 'the settings proposal has no id'
@@ -264,7 +265,7 @@ scenario_tui_proposal_kinds() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	out=$(qd --output json stack settings "$pk_stack") || fail "stack settings failed: $out"
 	[ "$(printf '%s' "$out" | jq -r '.settings.update.ceiling')" = "$pk_ceiling" ] || fail "the settings do not hold the ceiling $pk_ceiling: $out"
-	[ "$(docker exec "$host" git -C /opt/stacks log -1 --format=%s)" = "qhost: settings of $pk_stack" ] ||
+	[ "$(docker exec "$host" git -C /opt/stacks log -1 --format=%s)" = "qhost: settings of $pk_stack: update.ceiling $pk_old_ceiling -> $pk_ceiling" ] ||
 		fail 'the settings were not committed by the service'
 
 	step 'stack settings are put back'
