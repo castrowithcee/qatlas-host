@@ -9,8 +9,9 @@
 # status and the terminal interface answer and the manpage of the setup is the one of the program. The .git that
 # $old_release made group-writable for its service user is root-only without core.sharedRepository, the journal shows
 # the transition stack-git-root-only with the folder, no finding git-unsafe shows and a new run succeeds, all without
-# source secure. After a restart of the host, which makes /run afresh, the services start again and the start step
-# reports both transitions as already done.
+# source secure. old-demo has no backup section, no data/ and no volume: stack check reports that it has no backup
+# (none), and the new run makes none. After a restart of the host, which makes /run afresh, the services start again
+# and the start step reports both transitions as already done.
 # Needs no other section, but a host without qhost: it runs alone or after uninstall, the last section of the full
 # run, whose leftover drop-in of the deploy unit it removes.
 # Sourced by run.sh; defines only functions and constants.
@@ -209,6 +210,9 @@ EOF
 	[ -n "$run" ] || fail "deploy after the update reported no run: $out"
 	wait_for "the run $run after the update" 240 run_finished old-demo "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the update did not succeed: $(qd stack log "$run")"
+	# old-demo has no backup section, no data/ and no volume, so the default backup of the new release saves nothing.
+	backup_origin_is old-demo none false || fail "stack check does not report no backup for old-demo: $(qd --output json stack check old-demo)"
+	if qd stack log "$run" | grep -q ' info backup [0-9]\{8\}T'; then fail "the run after the update made a backup of old-demo: $(qd stack log "$run")"; fi
 	or_runs=$(stack_run_count old-demo)
 }
 
