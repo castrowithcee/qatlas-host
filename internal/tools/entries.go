@@ -112,6 +112,8 @@ var entries = []Entry{
 		object([]string{"stack", "key"}, props{"stack": str(), "key": str()}), "stack secret delete"),
 	deployCmd("updates.list", ClassRead, ScopeStack, "Show the current and available image versions.",
 		object(nil, props{"stack": str(), "refresh": boolean(), "changelog": boolean()}), "stack updates"),
+	deployCmd("updates.suggest", ClassRead, ScopeStack, "Suggest the tag filter of an image version variable and preview the registry tags that pass a given or the suggested filter.",
+		object([]string{"stack"}, props{"stack": str(), "variable": str(), "filter": str()}), "stack updates"),
 	deployCmd("update.run", ClassChange, ScopeStack, "Update the image versions of stacks.",
 		object([]string{"stacks"}, props{"stacks": strList(), "version": str(), "variable": str()}), "stack update"),
 	deployCmd("promote.source", ClassRead, ScopeStack, "Read the image versions a stack runs, as the source of a promotion.", stackArg, "stack promote"),

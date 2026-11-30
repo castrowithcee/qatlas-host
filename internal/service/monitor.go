@@ -203,20 +203,14 @@ func (m *containerMonitor) step(ctx context.Context) {
 		m.streak(err, "the containers")
 		return
 	}
-	// A run that ended between the two snapshots may have left the containers mid-change in the reading.
+	// A run or action that began or ended between the two snapshots may have left the containers mid-change in the reading.
 	after, err := m.Engine.Snapshot()
 	if err != nil {
 		m.streak(err, "the engine state")
 		return
 	}
 	m.streak(nil, "")
-	busy := map[string]bool{}
-	for n := range before.Active {
-		busy[n] = true
-	}
-	for n := range after.Active {
-		busy[n] = true
-	}
+	busy := busyStacks(before, after)
 	// The attempts run after the evaluation, so a slow restart does not age the reading of the other stacks.
 	for _, a := range m.evaluate(m.Clock.Now(), dirs, after.State.Stacks, busy, all) {
 		m.attempt(ctx, a)

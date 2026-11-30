@@ -65,7 +65,7 @@ func TestUpdateCommitsPushesAndDeploysOneStep(t *testing.T) {
 	if len(res) != 1 || res[0].Result != ResultSucceeded || res[0].Commit != commit(2001) || res[0].Run == "" || res[0].Error != "" {
 		t.Fatalf("results = %+v", res)
 	}
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	if c := r.copy.commits; len(c) != 1 || c[0].Path != "web/.env" || c[0].Base != commit(1) ||
 		c[0].Message != "Update web APP_VERSION from 1.0.0 to 1.1.0" || string(c[0].New) != envWith("1.1.0") {
 		t.Fatalf("commits = %+v", c)
@@ -73,7 +73,7 @@ func TestUpdateCommitsPushesAndDeploysOneStep(t *testing.T) {
 	if !slices.Equal(r.copy.pushed, []string{commit(2001)}) || r.env() != envWith("1.1.0") || !slices.Equal(pulled, []string{"1.1.0"}) {
 		t.Fatalf("pushed %v, env %q, pulled %v", r.copy.pushed, r.env(), pulled)
 	}
-	if got := r.dep.got(); len(got) != 1 || got[0].Commit != commit(2001) {
+	if got := r.dep.got(); len(got) != 1 || got[0].Commit != commit(1) {
 		t.Fatalf("pull ran at %v", got)
 	}
 	st := r.stack("web")
@@ -135,8 +135,8 @@ func TestUpdateFailureInTheMiddleStepRevertsOnlyThatStep(t *testing.T) {
 		res[1].Commit != commit(2002) || res[2].Run != "" || res[2].Result != "" || res[2].To != "3.1.0" {
 		t.Fatalf("results = %+v", res)
 	}
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check",
-		"stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check",
+		"pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check")
 	if rv := r.copy.reverts; len(rv) != 1 || rv[0].Deployed != commit(2001) || rv[0].Failed != commit(2002) {
 		t.Fatalf("reverts = %+v", rv)
 	}
@@ -188,7 +188,7 @@ func TestUpdatePushRejectedTwiceStartsThePreviousStateAgain(t *testing.T) {
 	r := updateRig(t)
 	r.copy.pushErrs = []error{gitrepo.ErrPushRejected, gitrepo.ErrPushRejected}
 	res := r.update(step("1.0.0", "1.1.0"))
-	wantSteps(t, r, "stop", "backup", "stop", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "stop", "up", "check")
 	wantRestarted(t, r, res, "rejected")
 }
 
@@ -215,7 +215,7 @@ func TestUpdateBackupFailureStartsThePreviousStateAgain(t *testing.T) {
 	r := updateRig(t)
 	r.dep.fail("backup", errBoom)
 	res := r.update(step("1.0.0", "1.1.0"))
-	wantSteps(t, r, "stop", "backup", "stop", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "stop", "up", "check")
 	wantRestarted(t, r, res, "backup")
 	if r.copy.called("commit") != 0 {
 		t.Fatal("committed after a failed backup")
@@ -354,7 +354,7 @@ func TestUpdateWhileBeginsNoStepOnceToldToStop(t *testing.T) {
 	if res[0].Result != ResultSucceeded || res[0].Commit != commit(2001) || res[1].Run != "" || res[1].Result != "" || res[1].To != "2.3.0" || asked != 2 {
 		t.Fatalf("results = %+v, asked %d", res, asked)
 	}
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	if len(r.copy.commits) != 1 || r.env() != envWith("1.2.0") || r.stack("web").Deployed != commit(2001) {
 		t.Fatalf("commits %d, env %q, deployed %s", len(r.copy.commits), r.env(), r.stack("web").Deployed)
 	}

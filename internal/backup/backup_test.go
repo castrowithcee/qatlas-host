@@ -530,7 +530,7 @@ func TestRetentionByAgeNeverRemovesTheNewestAndSweepsIncomplete(t *testing.T) {
 
 	// Even when every backup is older than the limit, the newest successful one stays.
 	e.now = e.now.Add(30 * 24 * time.Hour)
-	if removed, err := e.m.retain("demo", 10, 2, ""); err != nil || len(removed) != 0 {
+	if removed, err := e.m.retain("demo", 10, 2, "", ""); err != nil || len(removed) != 0 {
 		t.Fatalf("removed %v, %v", removed, err)
 	}
 	if list, _ := e.m.List("demo"); len(list) != 1 || list[0].ID != res.Meta.ID {
@@ -549,6 +549,37 @@ func TestRetentionRequiresEveryLimit(t *testing.T) {
 	if len(second.Removed) != 1 || second.Removed[0] != first.Meta.ID {
 		t.Fatalf("removed = %v", second.Removed)
 	}
+}
+
+func TestRetentionSparesTheBackupOfAnObservedUpdate(t *testing.T) {
+	e := newEnv(t, "version: 1\nbackup:\n  paths: [data/db]\n  retention: {keep: 1}\n")
+	update, err := e.create()
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.now = e.now.Add(time.Minute)
+	ctx := WithSpare(context.Background(), update.Meta.ID)
+	manual, err := e.m.Create(ctx, e.stack(), testCommit, e.log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(manual.Removed) != 0 {
+		t.Fatalf("removed = %v", manual.Removed)
+	}
+	// The rollback of the observed update checks this and goes on.
+	if ok, err := e.m.Exists("demo", update.Meta.ID); err != nil || !ok {
+		t.Fatalf("backup of the update present = %v, %v", ok, err)
+	}
+	// Once the observation is over, retention takes it again.
+	e.now = e.now.Add(time.Minute)
+	last, err := e.create()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(last.Removed) != 2 {
+		t.Fatalf("removed = %v", last.Removed)
+	}
+	equal(t, e.backupDirs(), []string{last.Meta.ID})
 }
 
 func TestListIgnoresForeignEntriesAndOrdersNewestFirst(t *testing.T) {
