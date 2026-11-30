@@ -17,7 +17,7 @@
 # Sourced by run.sh; defines only functions and constants.
 
 # scenario_diagnose proves qhost diagnose as an administrator without sudo: the package is a new file of mode 0600
-# owned by the administrator, holds all twenty files with the log of a failed run, the service log and the
+# owned by the administrator, holds all twenty-two files with the log of a failed run, the service log and the
 # containers, and holds neither the stack secret nor a registry token. It needs a failed run and a secret of demo-stack.
 scenario_diagnose() {
 	step 'qhost diagnose writes a package for an administrator without sudo that holds no secret value'
@@ -36,8 +36,8 @@ scenario_diagnose() {
 	printf '%s' "$out" | grep -qF 'holds the host name and paths' || fail "qhost diagnose gives no notice about the host name and paths: $out"
 	[ "$(as_admin "stat -c %a:%U $file")" = "600:$admin" ] || fail "the package has the wrong mode or owner: $(as_admin "stat -c %a:%U $file")"
 	names=$(as_admin "tar -tzf $file") || fail 'the package is not a readable archive'
-	[ "$(printf '%s\n' "$names" | grep -c .)" = 20 ] || fail "the package does not hold 20 files: $names"
-	for part in manifest version services sources stacks check runs run-logs service-log containers; do
+	[ "$(printf '%s\n' "$names" | grep -c .)" = 22 ] || fail "the package does not hold 22 files: $names"
+	for part in manifest version services sources stacks check runs run-logs service-log containers doctor; do
 		for ext in txt json; do
 			printf '%s\n' "$names" | grep -qx "$part.$ext" || fail "the package lacks $part.$ext: $names"
 		done
@@ -52,7 +52,7 @@ scenario_diagnose() {
 	for value in "$diag_secret" "$token"; do
 		if as_admin "grep -rqF -- '$value' ~/diag-e2e"; then fail 'a secret value or a registry token shows in the package'; fi
 	done
-	log "scenario: qhost diagnose wrote $file without sudo, with 20 files, the log of $failed_run and no secret value"
+	log "scenario: qhost diagnose wrote $file without sudo, with 22 files, the log of $failed_run and no secret value"
 
 	step 'a second qhost diagnose with the same --out fails and leaves the file unchanged'
 	sum=$(as_admin "sha256sum $file")
