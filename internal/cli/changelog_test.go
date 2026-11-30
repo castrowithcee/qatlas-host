@@ -105,3 +105,26 @@ func TestChangelogUnknownStack(t *testing.T) {
 		t.Fatal("a missing stack argument must fail")
 	}
 }
+
+func TestChangelogCommandToChosenVersion(t *testing.T) {
+	startChangelog(t)
+
+	// A chosen version needs no stored detection.
+	code, out, stderr := run(t, "stack", "changelog", "demo-stack", "--version", "1.3.0", "--output", "json")
+	rows := rowsOf(t, out)
+	if code != 0 || len(rows) != 2 || rows[0]["version"] != "1.3.0" || rows[1]["version"] != "1.2.4" || rows[0]["target"] != "1.3.0" ||
+		rows[0]["variable"] != "DEMO_APP_VERSION" {
+		t.Fatalf("--version: %d %s %s", code, out, stderr)
+	}
+	code, out, stderr = run(t, "stack", "changelog", "demo-stack", "--version", "1.2.4", "--var", "DEMO_APP_VERSION", "--output", "json")
+	if rows := rowsOf(t, out); code != 0 || len(rows) != 1 || rows[0]["version"] != "1.2.4" {
+		t.Fatalf("--version --var: %d %s %s", code, out, stderr)
+	}
+	if code, _, stderr := run(t, "stack", "changelog", "demo-stack", "--var", "DEMO_APP_VERSION"); code == 0 || !strings.Contains(stderr, "--var needs --version") {
+		t.Fatalf("--var alone: %d %q", code, stderr)
+	}
+	if code, _, stderr := run(t, "stack", "changelog", "demo-stack", "--version", "1.3.0", "--var", "OTHER_VERSION"); code == 0 ||
+		!strings.Contains(stderr, "no image version variable OTHER_VERSION") {
+		t.Fatalf("unknown --var: %d %q", code, stderr)
+	}
+}

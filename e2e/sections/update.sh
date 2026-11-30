@@ -376,7 +376,10 @@ scenario_update() {
 	[ "$(as_admin "git ls-remote $repo refs/heads/main" | cut -f 1)" = "$commit" ] || fail "the settings commit $commit is not the head of the remote branch"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	meta=$(as_admin "cd ~/stacks && git log -1 --format='%s|%P' $commit")
-	[ "$meta" = "qhost: settings of demo-stack|$head_before" ] || fail "the settings commit has the wrong subject or parent: $meta"
+	case $meta in
+	"qhost: settings of demo-stack: update.major "*" -> direct|$head_before") ;;
+	*) fail "the settings commit has the wrong subject or parent: $meta" ;;
+	esac
 	files=$(as_admin "cd ~/stacks && git show --format= --name-only $commit")
 	[ "$files" = .qatlas/qhost/demo-stack.yaml ] || fail "the settings commit touches more than the settings file: $files"
 	as_admin 'cd ~/stacks && grep -qx "  major: direct" .qatlas/qhost/demo-stack.yaml' ||

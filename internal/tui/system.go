@@ -319,25 +319,18 @@ func (m *Model) findUser(name string) (hostadmin.User, bool) {
 	return hostadmin.User{}, false
 }
 
-// systemGroup reports whether the group read last is a system group; an unknown group counts as one.
-func (m *Model) systemGroup(name string) bool {
-	for _, g := range m.sys.groups {
-		if g.Name == name {
-			return g.System
-		}
-	}
-	return true
-}
-
 // selectSystemTab shows the page of a sub-tab and gives the focus to the sub-tab line.
 func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 	page := systemPage(id)
 	if !slices.ContainsFunc(systemPages, func(e systemEntry) bool { return e.page == page }) {
 		return nil
 	}
-	m.setZone(kittui.ZoneSubtabs)
-	m.sys.page, m.sys.changes = page, nil
-	return m.showSystemPage()
+	return m.leaveForm(func() tea.Cmd {
+		m.dropForm()
+		m.setZone(kittui.ZoneSubtabs)
+		m.sys.page, m.sys.changes = page, nil
+		return m.showSystemPage()
+	})
 }
 
 // showSystemPage starts what the page shown reads on its own. The action log is read when its page opens for the
