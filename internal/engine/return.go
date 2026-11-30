@@ -179,7 +179,7 @@ func (e *Engine) returnPlan(ctx context.Context, b Binding, st stacks.Stack, run
 		return ReturnPlan{}, ErrNoSuchRun
 	}
 	target := runs[i]
-	if !changesVersions(target.Trigger) || target.Result != ResultSucceeded {
+	if !changesVersions(target.Trigger) || !rolledOut(target.Result) {
 		return ReturnPlan{}, ErrNotReturnable
 	}
 	steps, err := e.returnSteps(ctx, b, st, target.Commit)

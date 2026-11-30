@@ -33,8 +33,8 @@ var serviceEndpoint = control.DeployEndpoint
 // instanceEndpoint names the channel of a deploy service instance; tests replace it.
 var instanceEndpoint = deploysetup.Instance.Endpoint
 
-// notRunning records that the command failed because no service listens.
-type notRunning struct{ seen bool }
+// notRunning records that the command failed because no service listens, or ended not-ready.
+type notRunning struct{ seen, notReady bool }
 
 func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return &cobra.Command{

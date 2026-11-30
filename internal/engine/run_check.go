@@ -25,3 +25,6 @@ func (r *run) check(ctx context.Context, st stacks.Stack, out *outcome) error {
 	}
 	return err
 }
+
+// rolledOut tells whether a run with this result left its commit deployed with the stack started.
+func rolledOut(result string) bool { return result == ResultSucceeded || result == ResultNotReady }

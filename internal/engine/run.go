@@ -177,7 +177,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			}
 		}
 		r.trackVersions(&cur, rec, now)
-		if rec.Result == ResultSucceeded && rec.Trigger == TriggerReturn && cur.Pin == nil {
+		if rolledOut(rec.Result) && rec.Trigger == TriggerReturn && cur.Pin == nil {
 			cur.Pin = &Hold{Since: now}
 		}
 		if cur.Pending != "" && (cur.Pending == rec.Commit || cur.Pending == out.at) {

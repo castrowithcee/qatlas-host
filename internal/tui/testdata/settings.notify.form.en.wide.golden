@@ -12,7 +12,7 @@
          ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
          ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Events ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered       ║
-         ║  [ ] recovery-failed  [ ] update-available                                                                  ║
+         ║  [ ] recovery-failed  [ ] update-available  [ ] not-ready  [ ] ready                                        ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
          space ticks; none ticked means all                                                                             
                                                                                                                         

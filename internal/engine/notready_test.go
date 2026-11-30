@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"context"
 	"fmt"
 	"strings"
 	"testing"
@@ -98,5 +99,25 @@ func TestRedHTTPCheckSetsNoRunTag(t *testing.T) {
 	// The tag of the previous commit no longer marks what runs.
 	if st := r.stack("web"); st.LastRun.Result != ResultNotReady || st.LastRun.Tag != "" || st.DeployedTag != "" || len(r.copy.tags) != tags {
 		t.Fatalf("web = %+v / %+v, tags %d, before %d", st, st.LastRun, len(r.copy.tags), tags)
+	}
+}
+
+func TestANotReadyUpdateCanBeReturnedAndANotReadyReturnIsPinned(t *testing.T) {
+	r, _, _, _ := returnRig(t)
+	r.dep.fail("check", errRed)
+	res := r.update(VersionStep{Variable: "DB_VERSION", From: "5.1.0", To: "5.2.0"})
+	if res[0].Result != ResultNotReady {
+		t.Fatalf("update = %+v", res)
+	}
+	if _, err := r.eng.CheckReturn(context.Background(), "web", res[0].Run, DataKeep); err != nil {
+		t.Fatalf("a not-ready update is not returnable: %v", err)
+	}
+	r.dep.fail("check", errRed)
+	back, err := r.doReturn(res[0].Run, DataKeep)
+	if err != nil || back.Result != ResultNotReady {
+		t.Fatalf("return = %+v, %v", back, err)
+	}
+	if st := r.stack("web"); st.Pin == nil || st.LastRun.Trigger != TriggerReturn || len(r.copy.reverts) != 0 {
+		t.Fatalf("web = %+v / %+v", st, st.LastRun)
 	}
 }

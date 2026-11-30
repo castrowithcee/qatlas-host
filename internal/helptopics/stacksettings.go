@@ -18,7 +18,7 @@ Fields (all optional except version):
 - update.interval: seconds between two registry queries, from 30 to 86400 (default 60); allowed only with update.trigger: interval and refused otherwise
 - update.ceiling: patch, minor (default) or major; the largest version step taken; versions are MAJOR.MINOR.PATCH (SemVer or CalVer), and with CalVer the first part, for example the year, counts as major
 - update.major: stepwise (default, one major version at a time) or direct
-- update.observe: observation time in minutes after an update by qhost (default 60, 0 off, at most 1440); a failure of the stack in it rolls the update back (see qhost help containers); a commit that did not come from qhost starts none; qhost status shows a running one as observe with its end and the update commit; a version whose update failed or was rolled back in it is locked for its variable and automatic updates skip it (qhost status shows failed_versions) until a higher version succeeds or qhost stack update <stack> --version <that version> succeeds
+- update.observe: observation time in minutes after an update by qhost (default 60, 0 off, at most 1440); a failure of the stack in it rolls the update back (see qhost help containers); an update run that ended not-ready (see qhost help runs) starts it like a succeeded one; a commit that did not come from qhost starts none; qhost status shows a running one as observe with its end and the update commit; a version whose update failed or was rolled back in it is locked for its variable and automatic updates skip it (qhost status shows failed_versions) until a higher version succeeds or qhost stack update <stack> --version <that version> succeeds
 - update.tags.<VARIABLE>: regular expression a candidate tag must match; VARIABLE is the image version variable in .env
 - update.changelog.<VARIABLE>: GitHub repository (owner/name or a github.com address) whose releases are shown as changelog; it takes precedence over the image label org.opencontainers.image.source
 - backup.paths: data directories below data/ in the stack folder, for example data/db; other paths are refused when a backup runs
@@ -29,7 +29,7 @@ Fields (all optional except version):
 - check.containers: require all containers to be running (default true)
 - check.http.url: http or https URL to probe
 - check.http.status: expected status code (default 200)
-- check.http.timeout: probe timeout from 1s to 10m (default 10s)
+- check.http.timeout: probe timeout from 1s to 10m (default 10s); a probe that does not get the expected answer in that time, while the containers run, ends the run as not-ready and does not roll it back (see qhost help runs)
 - promote.compare_images: true or false (default false); a promotion into the stack compares the image fingerprints with the source (see qhost help promote)
 - backup needs at least one of paths, volumes, command
 

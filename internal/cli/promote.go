@@ -42,14 +42,14 @@ func newPromoteCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"a source overrules it. The target is refused as for 'qhost stack update <target> --version': no settings, never deployed,\n" +
 			"local changes, paused, stopped, pinned, or a run in progress. Each version must be in the registry's tag\n" +
 			"list, of the same variant and higher than the target's; a lower version is refused. The same version\n" +
-			"is nothing to do and succeeds. The source is refused when its last run did not succeed, when it has a\n" +
+			"is nothing to do and succeeds. The source is refused when its last run did not succeed or ended not-ready, when it has a\n" +
 			"commit its last run failed at, or when it is not healthy (failure, halted repair, paused or stopped); an\n" +
 			"observation time that still runs does not stop the promotion and is shown.\n\n" +
 			"Without --confirm the command shows the versions and the source and changes nothing. With --confirm it\n" +
 			"runs, bound to the source commit that was shown: when the source deployed another commit since, it\n" +
 			"refuses and a new preview is needed. The preview names the full commit and the command to confirm it:\n" +
 			"--source-commit <commit> runs with exactly that commit; without it --confirm reads the source commit\n" +
-			"when it runs. It exits with 1 when the run did not succeed. Needs sudo.",
+			"when it runs. It exits with 1 when the run did not succeed, and with 4 when it ended not-ready (started, nothing rolled back). Needs sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 && len(args) != 2 {
 				return usageFailure("promote takes the target stack, or the source and the target stack",
@@ -128,19 +128,22 @@ func encodePromoteRows(c *cobra.Command, program *cobracli.Program, rows []outpu
 }
 
 // showPromote prints the steps of the run like 'stack update' does.
-func showPromote(c *cobra.Command, program *cobracli.Program, res control.PromoteRunResult) error {
+func showPromote(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.PromoteRunResult) error {
 	item := control.StackUpdateRun{Name: res.Stack, Steps: make([]control.UpdateStepInfo, 0, len(res.Steps))}
 	for _, s := range res.Steps {
 		item.Steps = append(item.Steps, control.UpdateStepInfo{Variable: s.Variable, From: s.From, To: s.To, Run: res.Run,
 			Commit: res.Commit, Result: res.Result, Error: res.Error})
 	}
-	rows, failed := updateRunRows(control.UpdateRunResult{Stacks: []control.StackUpdateRun{item}}, program.Format() == output.FormatTable)
+	rows, failed, notReady := updateRunRows(control.UpdateRunResult{Stacks: []control.StackUpdateRun{item}}, program.Format() == output.FormatTable)
 	if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: updateRunColumns, Rows: rows}); err != nil {
 		return err
 	}
 	if failed > 0 {
 		return &cli.Failure{Code: output.CodeRuntime, Message: "the promotion did not succeed: " + res.Result,
 			NextStep: "Find out why with 'qhost stack log " + res.Run + "'."}
+	}
+	if notReady > 0 {
+		return notReadyFailure(state, "the promotion started the stack but it is not ready", "Watch it with 'qhost stack runs "+res.Stack+"'.")
 	}
 	return nil
 }
@@ -194,7 +197,7 @@ func runPromote(c *cobra.Command, program *cobracli.Program, state *notRunning, 
 	if err := remoteCall(c, state, updateCallLimit, control.PromoteRunCommand, a, &res); err != nil {
 		return err
 	}
-	return showPromote(c, program, res)
+	return showPromote(c, program, state, res)
 }
 
 // storedPromoteSource reads the source set for the target in its settings; without one the command is refused.

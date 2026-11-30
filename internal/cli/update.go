@@ -47,12 +47,15 @@ func newUpdateCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"Each step stops the stack and backs up its data if the stack has backup rules, commits the new version\n" +
 			"to the stack's .env (only that line changes), pushes the commit to the branch, then pulls, starts and\n" +
 			"checks the stack. A step that fails is rolled back like any run, and the later steps are not attempted;\n" +
-			"the earlier steps stay. A failure before the push leaves the branch as it was and starts the previous\n" +
+			"the earlier steps stay. A step whose containers run but whose HTTP check stays red ends not-ready: it\n" +
+			"is not rolled back, and the later steps are not attempted either. A failure before the push leaves\n" +
+			"the branch as it was and starts the previous\n" +
 			"state again. " + updateLockHelp + " The stacks run\n" +
 			"one after another. Every stack is checked first: one that has no settings, was never deployed, has\n" +
 			"local changes or undeployed commits, is paused or has a run in progress refuses the whole call before\n" +
 			"anything changes. The deploy key needs write access to the branch. The command waits until the last\n" +
-			"step is done and exits with 1 when a stack was not updated. Run it with sudo; one stack without --version and --var also\n" +
+			"step is done and exits with 1 when a stack was not updated, otherwise with 4 when one ended not-ready.\n" +
+			"Run it with sudo; one stack without --version and --var also\n" +
 			"runs without sudo when a grant for update.run covers it (see qhost help grants).",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) == 0 {
@@ -75,16 +78,11 @@ func newUpdateCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if err := remoteCall(c, state, updateCallLimit, control.UpdateRunCommand, a, &res); err != nil {
 				return err
 			}
-			rows, failed := updateRunRows(res, program.Format() == output.FormatTable)
+			rows, failed, notReady := updateRunRows(res, program.Format() == output.FormatTable)
 			if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: updateRunColumns, Rows: rows}); err != nil {
 				return err
 			}
-			if failed > 0 {
-				return &cli.Failure{Code: output.CodeRuntime,
-					Message:  fmt.Sprintf("%d of %d stack(s) were not updated completely", failed, len(res.Stacks)),
-					NextStep: "Find out why with 'qhost stack runs <stack>' and 'qhost stack log <run>'."}
-			}
-			return nil
+			return updateFailure(state, len(res.Stacks), failed, notReady)
 		},
 	}
 	cmd.Flags().StringVar(&target, "version", "", "the version to move to instead of the one the rules allow")
@@ -93,10 +91,26 @@ func newUpdateCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	return cmd
 }
 
-// updateRunRows lists one row per step, or one per stack without steps, and counts the stacks not updated.
-func updateRunRows(res control.UpdateRunResult, short bool) ([]output.Row, int) {
+// updateFailure ends an update with 1 when a stack was not updated, else with ExitNotReady when one ended
+// not-ready.
+func updateFailure(state *notRunning, stacks, failed, notReady int) error {
+	switch {
+	case failed > 0:
+		return &cli.Failure{Code: output.CodeRuntime,
+			Message:  fmt.Sprintf("%d of %d stack(s) were not updated completely", failed, stacks),
+			NextStep: "Find out why with 'qhost stack runs <stack>' and 'qhost stack log <run>'."}
+	case notReady > 0:
+		return notReadyFailure(state, fmt.Sprintf("%d of %d stack(s) started but are not ready", notReady, stacks),
+			"Watch it with 'qhost stack runs <stack>' and 'qhost status'.")
+	}
+	return nil
+}
+
+// updateRunRows lists one row per step, or one per stack without steps, and counts the stacks not updated
+// and the stacks that ended not-ready, which are updated but not known to be ready.
+func updateRunRows(res control.UpdateRunResult, short bool) ([]output.Row, int, int) {
 	var rows []output.Row
-	failed := 0
+	failed, notReady := 0, 0
 	for _, s := range res.Stacks {
 		switch {
 		case s.Error != "":
@@ -107,7 +121,7 @@ func updateRunRows(res control.UpdateRunResult, short bool) ([]output.Row, int) 
 			rows = append(rows, output.Row{"stack": s.Name, "result": resultCurrent})
 			continue
 		}
-		ok := true
+		ok, held := true, false
 		for _, st := range s.Steps {
 			result, commit := st.Result, st.Commit
 			if result == "" {
@@ -116,13 +130,18 @@ func updateRunRows(res control.UpdateRunResult, short bool) ([]output.Row, int) 
 			if short && len(commit) > maxShownCommit {
 				commit = commit[:maxShownCommit]
 			}
-			ok = ok && result == engine.ResultSucceeded
+			// The steps after a not-ready step are held back, not failed.
+			ok = ok && (result == engine.ResultSucceeded || result == engine.ResultNotReady || (held && result == resultSkipped))
+			held = held || result == engine.ResultNotReady
 			rows = append(rows, output.Row{"stack": s.Name, "variable": st.Variable, "from": st.From, "to": st.To,
 				"run": st.Run, "commit": commit, "result": result, "error": st.Error})
 		}
-		if !ok {
+		switch {
+		case !ok:
 			failed++
+		case held:
+			notReady++
 		}
 	}
-	return rows, failed
+	return rows, failed, notReady
 }

@@ -531,7 +531,6 @@ len internal/tui/settingsform.go:Model.submitForm 63
 len internal/tui/settingstext.go:settingsEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/settingstext.go:settingsGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/stacks.go:buildRows 107
-len internal/tui/stacks.go:cells 66
 len internal/tui/stacks80_test.go:TestStacks80NoCutWords 63
 len internal/tui/sudoconfig_test.go:TestFolderAndSettingsActionsWithoutRootRunTheirCommand 65
 len internal/tui/systemtext.go:systemEnglish permanent: text catalog of the terminal interface, pure data

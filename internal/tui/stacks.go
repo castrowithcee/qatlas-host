@@ -86,6 +86,7 @@ const (
 	stateDeployed
 	statePending
 	stateFailed
+	stateNotReady
 	stateNeedsDirs
 	statePinned
 	stateContainerFailed
@@ -273,6 +274,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateNeedsDirs
 	case slices.Contains(failedResults, st.LastRun):
 		return stateFailed
+	case st.LastRun == "not-ready":
+		return stateNotReady
 	case st.Pending != "":
 		return statePending
 	case st.Deployed != "":
@@ -347,7 +350,7 @@ func stackColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []kitt
 		{Title: textColMode, Optional: true},
 		{Title: textColState, Tone: tone, Short: short(textStateRollbackPause, textStateRollbackPauseS,
 			textStateCtrFailed, textStateCtrFailedS, textStateRepairHalted, textStateRepairHaltedS, textStatePending, textStatePendingS, textStateNotDeployed, textStateNotDeployedS,
-			textStateUnreadable, textStateUnreadableS, textStateNeedsDirs, textStateNeedsDirsS, textStateFailed, textStateFailedS)},
+			textStateUnreadable, textStateUnreadableS, textStateNeedsDirs, textStateNeedsDirsS, textStateFailed, textStateFailedS, textStateNotReady, textStateNotReadyS)},
 		{Title: textColLastRun, Optional: true, Tone: tone},
 		{Title: textColFindings, Flex: true, Tone: tone},
 	}
@@ -357,7 +360,7 @@ var stateTexts = map[stackState]kittui.TextID{
 	stateRunning: textStateRunning, stateRollbackPause: textStateRollbackPause, stateUnreadable: textStateUnreadable,
 	stateRemoved: textStateRemoved, stateStopped: textStateStopped, statePaused: textStatePaused, statePinned: textStatePinned,
 	stateContainerFailed: textStateCtrFailed, stateRepairHalted: textStateRepairHalted,
-	stateFailed: textStateFailed, statePending: textStatePending, stateDeployed: textStateDeployed,
+	stateFailed: textStateFailed, stateNotReady: textStateNotReady, statePending: textStatePending, stateDeployed: textStateDeployed,
 	stateNotDeployed: textStateNotDeployed, stateNeedsDirs: textStateNeedsDirs,
 }
 
@@ -365,7 +368,7 @@ var stateTones = map[stackState]kittui.TextStyle{
 	stateRunning: kittui.StyleActive, stateRollbackPause: kittui.StyleFail, stateUnreadable: kittui.StyleFail,
 	stateRemoved: kittui.StyleHint, stateStopped: kittui.StyleWarn, statePaused: kittui.StyleWarn, statePinned: kittui.StyleWarn,
 	stateContainerFailed: kittui.StyleFail, stateRepairHalted: kittui.StyleFail,
-	stateFailed: kittui.StyleFail, statePending: kittui.StyleWarn, stateDeployed: kittui.StyleOK,
+	stateFailed: kittui.StyleFail, stateNotReady: kittui.StyleWarn, statePending: kittui.StyleWarn, stateDeployed: kittui.StyleOK,
 	stateNotDeployed: kittui.StyleHint, stateNeedsDirs: kittui.StyleWarn,
 }
 
@@ -379,7 +382,7 @@ const lastRunLayout = "01-02 15:04"
 
 var resultTexts = map[string]kittui.TextID{
 	"succeeded": textResultSucceeded, "failed": textResultFailed, "rolled-back": textResultRolledBack,
-	"rollback-failed": textResultRollbackFailed,
+	"rollback-failed": textResultRollbackFailed, "not-ready": textResultNotReady,
 }
 
 var modeTexts = map[string]kittui.TextID{
@@ -422,19 +425,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 	state := t.Lookup(stateTexts[r.state])
 	tones[state] = stateTones[r.state]
 
-	last := none
-	if r.lastResult != "" {
-		last = r.lastResult
-		if id, ok := resultTexts[last]; ok {
-			last = t.Lookup(id)
-		}
-		if !r.lastAt.IsZero() {
-			last += " " + r.lastAt.In(loc).Format(lastRunLayout)
-		}
-		if slices.Contains(failedResults, r.lastResult) {
-			tones[last] = kittui.StyleFail
-		}
-	}
+	last := lastRunCell(r, t, loc, tones, none)
 
 	var parts []string
 	if r.errors > 0 {

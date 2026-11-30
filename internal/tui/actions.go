@@ -94,10 +94,11 @@ type outcome struct {
 	stack  string
 	engine string
 	failed bool
-	// notRun marks a stack the sequence ended before; it is neither ok nor failed.
-	notRun bool
-	lines  []string
-	runs   []runRef
+	// notRun marks a stack the sequence ended before, notReady one whose run started it without seeing it ready;
+	// both are neither ok nor failed.
+	notRun, notReady bool
+	lines            []string
+	runs             []runRef
 }
 
 // running is the sequence of calls under way; only one exists at a time.
@@ -536,10 +537,10 @@ func (m *Model) finish() tea.Cmd {
 	failed, notRun := 0, 0
 	var again []kittui.ItemID
 	for _, o := range r.outcomes {
-		if !o.failed && !o.notRun {
+		if !o.failed && !o.notRun && !o.notReady {
 			continue
 		}
-		if o.notRun {
+		if o.notRun || o.notReady {
 			notRun++
 		} else {
 			failed++
@@ -665,25 +666,7 @@ func (m *Model) updateOutcome(o *outcome, res control.UpdateRunResult) {
 	case len(run.Steps) == 0:
 		o.lines = []string{t.Lookup(textDoneCurrent)}
 	}
-	for _, st := range run.Steps {
-		result := t.Lookup(textStepSkipped)
-		if st.Result != "" {
-			result = st.Result
-			if id, ok := resultTexts[st.Result]; ok {
-				result = t.Lookup(id)
-			}
-		}
-		o.lines = append(o.lines, t.Lookup(textDoneStep, st.Variable, st.From, st.To, result))
-		if st.Error != "" {
-			o.lines = append(o.lines, st.Error)
-		}
-		if st.Result != "succeeded" {
-			o.failed = true
-		}
-		if st.Run != "" {
-			o.runs = append(o.runs, runRef{id: st.Run, stack: o.stack})
-		}
-	}
+	m.stepLines(o, run.Steps)
 }
 
 // showRuns opens the Runs area: on the log when the action started exactly one run, on the list otherwise.
@@ -836,6 +819,8 @@ func (m *Model) summaryLinesOf(width int) []string {
 			word, tone = t.Lookup(textOutcomeFailed), kittui.StyleFail
 		case o.notRun:
 			word, tone = t.Lookup(textOutcomeNotRun), kittui.StyleHint
+		case o.notReady:
+			word, tone = t.Lookup(textOutcomeNotReady), kittui.StyleWarn
 		}
 		lines = append(lines, "", m.pair(detailMargin, o.stack, word, tone, width))
 		for _, l := range o.lines {
