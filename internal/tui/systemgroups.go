@@ -334,3 +334,13 @@ func (m *Model) askGroupDelete() tea.Cmd {
 		risk: m.groupRisk(g), danger: true}, nil)
 	return nil
 }
+
+// systemGroup reports whether the group read last is a system group; an unknown group counts as one.
+func (m *Model) systemGroup(name string) bool {
+	for _, g := range m.sys.groups {
+		if g.Name == name {
+			return g.System
+		}
+	}
+	return true
+}

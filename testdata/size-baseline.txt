@@ -275,8 +275,6 @@ cx internal/stacks/rules.go:validateRules 37
 cx internal/stacks/stacks.go:composeFiles 19
 cx internal/stacks/stacks.go:loadStack 32
 cx internal/tools/tools_test.go:TestEveryEntryIsWellFormed 19
-cx internal/tui/backupform.go:Model.backupFormFor 19
-cx internal/tui/backupform.go:Model.submitBackup 18
 cx internal/tui/containerlogs.go:Model.containerLogKey 18
 cx internal/tui/containersections.go:Model.ctUpdate 19
 cx internal/tui/detailhook_test.go:holds 25
@@ -286,7 +284,6 @@ cx internal/tui/general.go:Model.relocalize 18
 cx internal/tui/hostask.go:Model.hostFailed 19
 cx internal/tui/listeditor.go:Model.editorKey 29
 cx internal/tui/model.go:Model.dispatch 45
-cx internal/tui/model.go:Model.enter 16
 cx internal/tui/model.go:Model.footer 37
 cx internal/tui/model.go:Model.frameSpec 17
 cx internal/tui/model.go:Model.input 20
@@ -311,7 +308,6 @@ cx internal/tui/systemgroups.go:Model.guardMembers 18
 cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
 cx internal/tui/systemusers.go:Model.changesFor 18
 cx internal/tui/systemusers.go:Model.pickChange 16
-cx internal/tui/updateform.go:Model.submitUpdate 16
 cx internal/uninstall/uninstall.go:Host.Plan 62
 cx internal/updates/plan.go:Detector.Plan 20
 cx internal/version/version.go:Select 18
@@ -348,11 +344,11 @@ file internal/tui/backend.go 582
 file internal/tui/detail.go 647
 file internal/tui/fakebackend_test.go 1192
 file internal/tui/folders.go 786
-file internal/tui/model.go 1411
-file internal/tui/settings.go 938
-file internal/tui/settingsform.go 533
+file internal/tui/model.go 1405
+file internal/tui/settings.go 907
+file internal/tui/settingsform.go 532
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
-file internal/tui/system.go 610
+file internal/tui/system.go 603
 file internal/tui/systemproposals.go 617
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/systemusers.go 562
@@ -508,8 +504,6 @@ len internal/stacks/rules.go:validateRules 115
 len internal/stacks/settings_test.go:TestEncodeSettingsIsCanonicalBlockYAML 62
 len internal/stacks/stacks.go:loadStack 116
 len internal/tui/backend_test.go:TestChannelBackendSpeaksTheServiceCommands 76
-len internal/tui/backuptext.go:backupEnglish permanent: text catalog of the terminal interface, pure data
-len internal/tui/backuptext.go:backupGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/containertext.go:containerEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/containertext.go:containerGerman permanent: text catalog of the terminal interface, pure data
 len internal/tui/detailtext.go:detailEnglish permanent: text catalog of the terminal interface, pure data

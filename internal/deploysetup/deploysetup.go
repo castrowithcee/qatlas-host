@@ -194,15 +194,15 @@ func tmpfilesRule(dir, user, group string) []byte {
 	return []byte(fmt.Sprintf("d %s 2750 %s %s -\n", dir, user, group))
 }
 
-// ownDir reports whether the host path p is a folder with mode perm owned by the user running the setup (root in
-// production).
+// ownDir reports whether the host path p is a folder with mode perm owned by the user running the setup and its
+// group (root and the group of root in production).
 func (h Host) ownDir(p string, perm os.FileMode) bool {
-	info, err := os.Lstat(h.path(p))
+	info, err := h.lstat(h.path(p))
 	if err != nil || !info.IsDir() || info.Mode().Perm() != perm {
 		return false
 	}
 	st, ok := info.Sys().(*syscall.Stat_t)
-	return ok && int(st.Uid) == os.Geteuid()
+	return ok && int(st.Uid) == os.Geteuid() && int(st.Gid) == os.Getegid()
 }
 
 // differs reports whether the file at the host path p is missing or holds other content than want.
