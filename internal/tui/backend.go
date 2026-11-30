@@ -454,7 +454,7 @@ type ContainerList struct {
 }
 
 func (b *ChannelBackend) Container(ctx context.Context, name string) (res control.ContainerDetail, err error) {
-	err = client.Do(ctx, b.endpoint, containerCallLimit, control.ContainerGetCommand, control.ContainerGetArgs{Name: name}, &res)
+	err = client.Do(ctx, b.endpoint, containerCallLimit, control.ContainerGetCommand, control.ContainerGetArgs{Name: name, Reveal: true}, &res)
 	return res, err
 }
 
