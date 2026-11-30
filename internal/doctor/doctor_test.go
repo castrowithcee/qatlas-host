@@ -319,3 +319,53 @@ func TestWithoutRootTheChecksThatNeedItAreUnchecked(t *testing.T) {
 	}
 	f.want("host-unit", kit.SeverityOK)
 }
+
+func TestRunLeavesOutTheFindingsOfSkippedChecks(t *testing.T) {
+	f := newFixture(t)
+	f.state = "failed"
+	f.env.Services[0].Version = func(context.Context) (string, error) { return "v1.1.0", nil }
+	reg, err := New(f.env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	all, err := Run(context.Background(), reg)
+	if err != nil || len(all.Findings) != len(f.run().Findings) {
+		t.Fatalf("without a selection every finding stays: %v, %v", err, severities(all))
+	}
+	got, err := Run(context.Background(), reg, "host-state", "binary-version", "binary-replaced*")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := severities(got)
+	for _, id := range []string{"host-state.failed", "binary-version.host", "binary-replaced"} {
+		if _, ok := ids[id]; ok {
+			t.Errorf("%s is reported: %v", id, ids)
+		}
+	}
+	if _, ok := ids["host-unit"]; !ok {
+		t.Errorf("a check that is not skipped is missing: %v", ids)
+	}
+	if _, ok := ids["host-state-dir"]; !ok {
+		t.Errorf("the ID of a check is no prefix: %v", ids)
+	}
+}
+
+func TestRunSkipsAWholeArea(t *testing.T) {
+	f := newFixture(t)
+	reg, err := New(f.env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := Run(context.Background(), reg, areaBinary)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, x := range got.Findings {
+		if x.Area == areaBinary {
+			t.Errorf("%s of the skipped area is reported", x.ID)
+		}
+	}
+	if len(got.Findings) == 0 {
+		t.Fatal("nothing is reported")
+	}
+}

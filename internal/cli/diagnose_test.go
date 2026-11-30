@@ -24,6 +24,7 @@ import (
 func useHome(t *testing.T) string {
 	t.Helper()
 	home := t.TempDir()
+	useHealthyHost(t, true)
 	old := diagnoseEnv
 	diagnoseEnv = func() userfile.Env {
 		return userfile.Env{Getenv: func(string) string { return "" }, Euid: os.Geteuid, Egid: os.Getegid,

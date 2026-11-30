@@ -215,3 +215,6 @@ func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cob
 	}
 	return cmd, nil
 }
+
+// tuiDoctor is the report of the doctor in a diagnostic package of the terminal interface.
+func tuiDoctor(ctx context.Context) (output.Result, error) { return doctorResult(ctx, nil) }
