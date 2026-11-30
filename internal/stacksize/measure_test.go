@@ -171,11 +171,32 @@ func TestExpectedSizeFromTheBackupSettings(t *testing.T) {
 	}
 }
 
-func TestNoBackupSettingsNeverMeansLowSpace(t *testing.T) {
-	m := &Measurer{BackupDir: t.TempDir(), Free: fixedFree(0)}
+func TestExpectedSizeOfTheDefaultBackup(t *testing.T) {
+	m := &Measurer{BackupDir: t.TempDir(), Free: fixedFree(1000)}
 	got := m.Measure(context.Background(), newStack(t))
+	if got.Expected.From != control.ExpectedFromDefault || got.Expected.Bytes != 1300 || !got.Low {
+		t.Fatalf("expected = %+v, low %v; want the default backup of data/ and low space", got.Expected, got.Low)
+	}
+}
+
+func TestNoBackupNeverMeansLowSpace(t *testing.T) {
+	m := &Measurer{BackupDir: t.TempDir(), Free: fixedFree(0)}
+	got := m.Measure(context.Background(), stacks.Stack{Name: "demo-stack", Dir: t.TempDir()})
 	if got.Expected.From != control.ExpectedFromNone || got.Low {
-		t.Fatalf("got = %+v", got)
+		t.Fatalf("nothing to save: got = %+v", got)
+	}
+}
+
+func TestSwitchedOffBackupsExpectNone(t *testing.T) {
+	off := newStack(t)
+	off.Rules = &stacks.Rules{BackupOff: true}
+	m := &Measurer{BackupDir: t.TempDir(), Free: fixedFree(0), Backups: backups(backupOf(5000))}
+	if got := m.Measure(context.Background(), off); got.Expected.From != control.ExpectedFromNone || got.Low || got.LastBackup == nil {
+		t.Fatalf("stack switch off: got = %+v", got)
+	}
+	m.HostBackupOff = func() bool { return true }
+	if got := m.Measure(context.Background(), newStack(t)); got.Expected.From != control.ExpectedFromNone || got.Low {
+		t.Fatalf("host switch off: got = %+v", got)
 	}
 }
 

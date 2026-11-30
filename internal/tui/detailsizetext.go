@@ -15,6 +15,7 @@ const (
 	textSizeAtLeast  kittui.TextID = "size.atleast"
 	textSizeFromBkp  kittui.TextID = "size.from.backup"
 	textSizeFromSet  kittui.TextID = "size.from.settings"
+	textSizeFromDef  kittui.TextID = "size.from.default"
 	textSizeFromNone kittui.TextID = "size.from.none"
 	textSizeLow      kittui.TextID = "size.low"
 	textSizeMissing  kittui.TextID = "size.missing"
@@ -33,7 +34,8 @@ func detailSizeEnglish() map[kittui.TextID]string {
 		textSizeAtLeast:  "at least %s",
 		textSizeFromBkp:  "last backup",
 		textSizeFromSet:  "backup settings",
-		textSizeFromNone: "no backup settings",
+		textSizeFromDef:  "default backup",
+		textSizeFromNone: "no backup",
 		textSizeLow:      "Little space for the backup: less is free than the next backup is expected to need. The backup is not blocked.",
 		textSizeMissing:  "Not determined: %s",
 	}
@@ -52,7 +54,8 @@ func detailSizeGerman() map[kittui.TextID]string {
 		textSizeAtLeast:  "mindestens %s",
 		textSizeFromBkp:  "letztes Backup",
 		textSizeFromSet:  "Backup-Einstellungen",
-		textSizeFromNone: "keine Backup-Einstellungen",
+		textSizeFromDef:  "Standard-Backup",
+		textSizeFromNone: "kein Backup",
 		textSizeLow:      "Wenig Platz für das Backup: Es ist weniger frei, als das nächste Backup voraussichtlich braucht. Das Backup wird nicht blockiert.",
 		textSizeMissing:  "Nicht ermittelt: %s",
 	}

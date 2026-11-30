@@ -33,7 +33,7 @@ Default:
 
 Sizes:
 - The service measures data/, each named volume and each image of a stack at its first deploy, before the backup of a run and every six hours, and keeps the last result. The measurement reads at most a limited time and number of entries and follows no link; a part cut short shows as 'at least'. Images share layers, so their sum counts shared layers once per image.
-- The expected size of the next backup is that of the last backup, else the sum of the parts the stack settings back up. When the space free where backups are kept is below it, a run warns in its log before the backup, and qhost stack check and qhost stack size warn. Nothing is blocked: the backup runs anyway.
+- The expected size of the next backup is that of the last backup, else the sum of the parts the next backup saves (its settings or the default); a stack whose backups are off expects none. When the space free where backups are kept is below it, a run warns in its log before the backup, and qhost stack check and qhost stack size warn. Nothing is blocked: the backup runs anyway.
 - qhost stack size shows the stored measurement; with --measure it measures that stack now. qhost source move and source add measure the stacks they take over and show the sizes in their result. The stack detail of the TUI shows the stored measurement and its time.
 
 Retention:

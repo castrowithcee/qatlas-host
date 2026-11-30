@@ -45,8 +45,10 @@ func expectedSource(from string) string {
 		return "last backup"
 	case control.ExpectedFromSettings:
 		return "backup settings"
+	case control.ExpectedFromDefault:
+		return "default backup"
 	}
-	return "no backup settings"
+	return "no backup"
 }
 
 // sizeLow is the warning for a stack whose backup location has less space than the next backup is expected

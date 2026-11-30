@@ -17,10 +17,11 @@ const (
 )
 
 // Where the expected size of a backup comes from: the last backup, the sum of the parts the backup settings
-// name, or nothing because the stack has no backup settings.
+// name or the default backup saves, or nothing because no backup is made: none to save, or switched off.
 const (
 	ExpectedFromBackup   = "last_backup"
 	ExpectedFromSettings = "settings"
+	ExpectedFromDefault  = "default"
 	ExpectedFromNone     = "none"
 )
 

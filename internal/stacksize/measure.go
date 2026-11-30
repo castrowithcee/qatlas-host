@@ -38,9 +38,11 @@ type Measurer struct {
 	Backups func(stack string) ([]backup.Meta, error)
 	// Free returns the bytes available to a process at path; statfs through the nearest existing folder when
 	// nil. Tests replace it.
-	Free   func(path string) (uint64, error)
-	Limits Limits
-	Now    func() time.Time
+	Free func(path string) (uint64, error)
+	// HostBackupOff tells whether the host switched backups off for all stacks; nil means it did not.
+	HostBackupOff func() bool
+	Limits        Limits
+	Now           func() time.Time
 }
 
 // Measure measures st. It never fails: a part that cannot be determined is left out and named in Missing, a
@@ -123,6 +125,7 @@ func (m *Measurer) volume(ctx context.Context, key, name string) control.VolumeS
 
 func (m *Measurer) measureBackups(ctx context.Context, st stacks.Stack, abs string, out *control.StackSize) {
 	out.Expected.From = control.ExpectedFromNone
+	plan := stacks.EffectiveBackup(st, m.HostBackupOff != nil && m.HostBackupOff())
 	if m.Backups != nil {
 		list, _ := m.Backups(st.Name)
 		for _, b := range list {
@@ -130,12 +133,17 @@ func (m *Measurer) measureBackups(ctx context.Context, st stacks.Stack, abs stri
 				continue
 			}
 			out.LastBackup = &control.BackupSize{ID: b.ID, Created: b.Created, Bytes: b.Size()}
-			out.Expected = control.ExpectedBackup{SizePart: control.SizePart{Bytes: b.Size()}, From: control.ExpectedFromBackup}
+			if plan.Rules != nil {
+				out.Expected = control.ExpectedBackup{SizePart: control.SizePart{Bytes: b.Size()}, From: control.ExpectedFromBackup}
+			}
 			break
 		}
 	}
-	if out.LastBackup == nil && st.Rules != nil && st.Rules.Backup != nil {
-		out.Expected = m.fromSettings(ctx, st.Rules.Backup, abs, out.Volumes)
+	if out.LastBackup == nil && plan.Rules != nil {
+		out.Expected = m.fromSettings(ctx, plan.Rules, abs, out.Volumes)
+		if plan.Source == stacks.BackupDefault {
+			out.Expected.From = control.ExpectedFromDefault
+		}
 	}
 	free := m.Free
 	if free == nil {
@@ -150,7 +158,7 @@ func (m *Measurer) measureBackups(ctx context.Context, st stacks.Stack, abs stri
 	}
 }
 
-// fromSettings adds up the data folders and volumes the backup settings name; a part that cannot be sized
+// fromSettings adds up the data folders and volumes the backup rules name; a part that cannot be sized
 // makes the sum a lower bound. The command output of a backup is not known beforehand and not counted.
 func (m *Measurer) fromSettings(ctx context.Context, b *stacks.Backup, abs string, vols []control.VolumeSize) control.ExpectedBackup {
 	e := control.ExpectedBackup{From: control.ExpectedFromSettings}

@@ -118,6 +118,8 @@ func (m *Model) sizeFrom(from string) string {
 		return m.text.Lookup(textSizeFromBkp)
 	case control.ExpectedFromSettings:
 		return m.text.Lookup(textSizeFromSet)
+	case control.ExpectedFromDefault:
+		return m.text.Lookup(textSizeFromDef)
 	}
 	return m.text.Lookup(textSizeFromNone)
 }
