@@ -71,7 +71,7 @@ const (
 )
 
 func updateEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "update rules",
 		textKeyApply:       "apply",
 		textKeyDone:        "done",
@@ -135,11 +135,11 @@ func updateEnglish() map[kittui.TextID]string {
 		textWhatUpdateUnknown: "A commit with the new rules is created in the stack repository. The rules act on the next update.",
 		textDoneUpdate:        "Update rules of the stack %s saved.",
 		textDoneUpdateSame:    "The update rules of the stack %s were already set; nothing was committed.",
-	}
+	}, suggestEnglish())
 }
 
 func updateGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "Update-Regeln",
 		textKeyApply:       "übernehmen",
 		textKeyDone:        "fertig",
@@ -203,5 +203,5 @@ func updateGerman() map[kittui.TextID]string {
 		textWhatUpdateUnknown: "Im Stack-Repository entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
 		textDoneUpdate:        "Update-Regeln des Stacks %s gespeichert.",
 		textDoneUpdateSame:    "Die Update-Regeln des Stacks %s waren schon gesetzt; es wurde nichts committet.",
-	}
+	}, suggestGerman())
 }

@@ -28,6 +28,8 @@ var riskyChanges = map[string]string{
 type stackSettings struct {
 	stack  string
 	before control.StackSettings
+	// backupDefault is the default a backup form was filled with.
+	backupDefault string
 }
 
 // settingsOf are the settings a read gave; a stack without any has the empty ones.

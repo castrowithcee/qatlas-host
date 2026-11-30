@@ -360,13 +360,13 @@ func TestFolderDeployKeyOpensTheKeyViewOfThatFolder(t *testing.T) {
 	if _, ok := m.set.form.form.Values()["folder"]; ok {
 		t.Fatal("the form offers a folder choice")
 	}
-	send(m, "right", "f2")
+	send(m, "right", "f2", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + stackDir}) {
 		t.Fatalf("calls = %v", got)
 	}
 	send(m, "enter")
 	contains(t, m, "SHA256:ExampleKey")
-	send(m, "esc")
+	send(m, "esc", "esc")
 	if m.set.keyOpen {
 		t.Fatal("esc leaves the key view open")
 	}

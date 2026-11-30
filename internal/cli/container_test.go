@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net"
 	"strings"
@@ -183,5 +184,32 @@ func TestContainerActionNeedsYesWithoutTerminal(t *testing.T) {
 	}
 	if code, _, stderr := run(t, "container", "stop", "nope", "--yes"); code == 0 || !strings.Contains(stderr, "no such container") {
 		t.Fatalf("unknown: %d %q", code, stderr)
+	}
+}
+
+func TestContainerShowHealthOrigin(t *testing.T) {
+	f := sampleEngine()
+	secret := fmt.Sprintf("pw-%d-demo", time.Now().UnixNano())
+	at := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	lone := f.details["lonely"]
+	lone.Health = "healthy"
+	lone.HealthCheck = &docker.HealthCheck{Test: []string{"CMD-SHELL", "check --password " + secret}, Interval: 30 * time.Second, Retries: 3,
+		Results: []docker.HealthResult{{Start: at, End: at.Add(time.Second), ExitCode: 7, Output: "denied " + secret}}}
+	f.details["lonely"] = lone
+	f.details["other-web-1"] = docker.Details{Container: f.list[0]}
+	startContainers(t, f)
+
+	for _, args := range [][]string{{"container", "show", "lonely"}, {"container", "show", "lonely", "--output", "json"}} {
+		code, out, stderr := run(t, args...)
+		if code != 0 || strings.Contains(out, secret) || strings.Contains(out, "check --password") {
+			t.Fatalf("%v: %d %q %s", args, code, out, stderr)
+		}
+		if !strings.Contains(out, "2030-01-02T03:04:05Z") || !strings.Contains(out, "7") || !strings.Contains(out, "30") {
+			t.Errorf("%v lacks the last run:\n%s", args, out)
+		}
+	}
+	code, out, _ := run(t, "container", "show", "other-web-1")
+	if code != 0 || !strings.Contains(out, "no health check") || !strings.Contains(out, "running") {
+		t.Fatalf("without a health check: %d %q", code, out)
 	}
 }

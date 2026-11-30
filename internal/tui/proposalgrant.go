@@ -58,9 +58,8 @@ func grantKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
 		}
 		return nil
 	}
-	eff.backup, eff.check = setUpNo, setUpNo
+	eff.backup, eff.check = boolSetUp(backupSetUp(res)), setUpNo
 	if s := res.Settings; s != nil {
-		eff.backup = boolSetUp(s.Backup != nil)
 		eff.check = boolSetUp(s.Check != nil && (s.Check.Containers != nil && *s.Check.Containers || s.Check.HTTP != nil))
 	}
 	return nil

@@ -14,11 +14,11 @@
 ╭─ Container ──────────────────────────────────────────────────────────────────╮
 │ demo-stack-app-1  ok                                                         │
 │   example.invalid/app:1.4.2  3h2m                                            │
+│   kein Healthcheck                                                           │
 │ demo-stack-db-1  ungesund                                                    │
 │   example.invalid/db:16  1m                                                  │
+│   Kommando: pg_isready -h localhost                                          │
+│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no re… │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   Quelle example/app                                                         │
 B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  o Log           
 n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden                 
