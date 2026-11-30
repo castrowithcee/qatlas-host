@@ -72,6 +72,9 @@ type Env struct {
 	// SetAside renames the stored file src to dst, journaled so that it can be undone. Nil means a refused file has no
 	// repair.
 	SetAside func(ctx context.Context, src, dst string) error
+	// Dial connects to the unix socket at path and closes it again, to see that an engine answers. Nil connects
+	// for real.
+	Dial func(ctx context.Context, path string) error
 	// Now is the clock of the name of a file set aside. Nil means time.Now.
 	Now func() time.Time
 }
@@ -80,7 +83,7 @@ type Env struct {
 func New(env Env) (*kit.Registry, error) {
 	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
 	for _, add := range []func(*kit.Registry, Env) error{
-		registerHostService, registerDeployService, registerOwners, registerTransitions, registerDeployState, registerBinary,
+		registerHostService, registerDeployService, registerInstances, registerHook, registerOwners, registerTransitions, registerDeployState, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err
@@ -105,7 +108,7 @@ func readOnly(c kit.Check) kit.Check {
 // register adds the checks in order; a check that is not repairable loses its repairs.
 func register(reg *kit.Registry, checks ...kit.Check) error {
 	for _, c := range checks {
-		if !repairable[c.ID] {
+		if !isRepairable(c.ID) {
 			c = readOnly(c)
 		}
 		if err := reg.Register(c); err != nil {

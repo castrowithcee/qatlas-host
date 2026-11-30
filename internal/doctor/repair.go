@@ -3,6 +3,7 @@ package doctor
 import (
 	"context"
 	"slices"
+	"strings"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
@@ -18,6 +19,19 @@ var repairable = map[string]bool{
 	"deploy-config-dir": true, "deploy-state-dir": true, "deploy-remains": true, "deploy-stored": true,
 	"transitions":     true,
 	"binary-replaced": true, "binary-replaced-deploy": true,
+	"hook-unit": true, "hook-active": true, "hook-rule": true, "hook-config-dir": true, "hook-folders": true,
+}
+
+// instanceRepairable are the kinds of the checks of a rootless instance that offer a repair; the engine and the
+// groups of the user have none, since nothing is repaired at Docker or at the groups of a user.
+var instanceRepairable = map[string]bool{"unit": true, "active": true, "linger": true, "channel": true, "state": true, "stored": true}
+
+// isRepairable reports whether the check keeps the repairs of its findings.
+func isRepairable(id string) bool {
+	if rest, ok := strings.CutPrefix(id, "instance-"); ok {
+		return instanceRepairable[rest[strings.LastIndex(rest, "-")+1:]]
+	}
+	return repairable[id]
 }
 
 func (e Env) runner() syscheck.Runner {
@@ -69,20 +83,26 @@ func (e Env) restartAfter(c kit.Check, service string) kit.Check {
 // host as it is. When the plan has nothing to do, the repair the check had stays. The repair plans again when it
 // runs, so a second finding of the same plan finds its steps done.
 func (e Env) deployPlan(c kit.Check) kit.Check {
+	return withPlan(c, "Bring the deploy service to the setup of this release with the steps of 'qhost deploy-service setup'",
+		e.deployHost().Plan)
+}
+
+// withPlan is deployPlan for any setup plan.
+func withPlan(c kit.Check, summary string, planFn func(context.Context) (deploysetup.Plan, error)) kit.Check {
 	return editFindings(c, func(ctx context.Context, fs []kit.Finding) {
 		if !slices.ContainsFunc(fs, problem) {
 			return
 		}
-		plan, err := e.deployHost().Plan(ctx)
+		plan, err := planFn(ctx)
 		if err != nil || plan.Empty() {
 			return
 		}
 		rep := &kit.Repair{
-			Summary:   "Bring the deploy service to the setup of this release with the steps of 'qhost deploy-service setup'",
+			Summary:   summary,
 			Display:   plan.Commands(),
 			NeedsRoot: true,
 			Run: func(ctx context.Context) error {
-				p, err := e.deployHost().Plan(ctx)
+				p, err := planFn(ctx)
 				if err != nil {
 					return err
 				}

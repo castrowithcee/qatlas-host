@@ -70,6 +70,9 @@ func (i Instance) TmpfilesConf() string { return tmpfilesDir + "/" + i.name() + 
 // DropInDir is the drop-in directory of the instance's unit.
 func (i Instance) DropInDir() string { return "/etc/systemd/system/" + i.Unit() + ".d" }
 
+// LingerFile is the file that shows the user manager of the owner runs without a login.
+func (i Instance) LingerFile() string { return path.Join(lingerDir, i.user) }
+
 // StackFoldersDropIn is the drop-in that lists the stack folders the instance may write.
 func (i Instance) StackFoldersDropIn() string { return i.DropInDir() + "/10-stack-folders.conf" }
 
@@ -197,6 +200,52 @@ func (h Host) hasSubIDs(p, user string, uid uint32) (bool, error) {
 		return false, nil
 	}
 	return found, err
+}
+
+// MemberOf returns those of the groups that the user is a member of, as a supplementary or the primary group.
+func (h Host) MemberOf(user string, names ...string) ([]string, error) {
+	groups, err := h.readGroupDB()
+	if err != nil {
+		return nil, err
+	}
+	users, err := h.readAccounts()
+	if err != nil {
+		return nil, err
+	}
+	a, ok := users[user]
+	if !ok {
+		return nil, fmt.Errorf("the user %s does not exist", user)
+	}
+	var out []string
+	for _, n := range names {
+		if inGroup(groups, n, user, a) {
+			out = append(out, n)
+		}
+	}
+	return out, nil
+}
+
+// MissingSubIDs returns those of /etc/subuid and /etc/subgid that name no range for the user.
+func (h Host) MissingSubIDs(user string) ([]string, error) {
+	users, err := h.readAccounts()
+	if err != nil {
+		return nil, err
+	}
+	a, ok := users[user]
+	if !ok {
+		return nil, fmt.Errorf("the user %s does not exist", user)
+	}
+	var out []string
+	for _, p := range []string{"/etc/subuid", "/etc/subgid"} {
+		have, err := h.hasSubIDs(p, user, a.uid)
+		if err != nil {
+			return nil, err
+		}
+		if !have {
+			out = append(out, p)
+		}
+	}
+	return out, nil
 }
 
 // hasRootlessEngine reports whether the account has a rootless engine: its socket or its user unit exists.
