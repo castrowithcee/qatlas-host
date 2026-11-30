@@ -1012,9 +1012,9 @@ type SourceChange struct {
 	Stack string `json:"stack,omitempty"`
 }
 
-// SourceChangesResult answers SourceChangesCommand, sorted by path. The list stops at a byte budget well below
-// MaxResponseBytes, and Truncated says changes were left out. A path with characters that cannot be shown is
-// listed with them replaced and is not one SourceDiscardCommand accepts.
+// SourceChangesResult answers SourceChangesCommand, sorted by path. The list stops at a budget of encoded bytes
+// well below MaxResponseBytes, and Truncated says changes were left out. A path with characters that cannot be
+// shown is listed with them replaced and is not one SourceDiscardCommand accepts.
 type SourceChangesResult struct {
 	Path      string         `json:"path"`
 	Changes   []SourceChange `json:"changes"`
@@ -1033,8 +1033,8 @@ type SourceDiffArgs struct {
 	File string `json:"file"`
 }
 
-// SourceDiffResult answers SourceDiffCommand. Diff is cut at a fixed size, well below MaxResponseBytes, and
-// Truncated says so.
+// SourceDiffResult answers SourceDiffCommand. Diff is cut at a git output size and at a budget of
+// encoded bytes, both well below MaxResponseBytes, and Truncated says so.
 type SourceDiffResult struct {
 	Path      string `json:"path"`
 	File      string `json:"file"`

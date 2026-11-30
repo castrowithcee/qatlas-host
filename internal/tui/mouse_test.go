@@ -330,6 +330,24 @@ func TestOnlyTheHelpTakesClicksAndTheWheelWhileItIsOpen(t *testing.T) {
 	}
 }
 
+func TestTheWheelAndAClickActOnTheHitsOfTheHelpSearch(t *testing.T) {
+	m, _ := newMouseModel(t)
+	send(m, "?", "/", "s", "t", "a", "c", "k")
+	if m.input() != kittui.InputText {
+		t.Fatal("the help search does not take text")
+	}
+	_, first := cellOf(t, m, "▸")
+	wheelAt(m, 40, first, tea.MouseWheelDown)
+	if _, y := cellOf(t, m, "▸"); y <= first {
+		t.Fatal("the wheel did not move the choice among the hits")
+	}
+	x, y := cellOf(t, m, "Backup of a [stack]")
+	clickAt(m, x, y)
+	if !m.helpOpen || m.input() != kittui.InputNavigation || !strings.Contains(m.render(), "Backup") {
+		t.Fatalf("a click on a hit did not open it: open %v, input %v", m.helpOpen, m.input())
+	}
+}
+
 func TestAStaleRowAndTheWheelOfAnOpenQuestionDoNotAct(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "photo-album")

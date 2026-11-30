@@ -38,7 +38,8 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"org.opencontainers.image.source. If no notes can be read, the row says why and shows a link instead;\n" +
 			"this never affects a deployment. The table and compact formats show the first line of each release's\n" +
 			"notes; json and toon carry the full text as body. A GitHub token may be stored as the credential\n" +
-			"github.com (see qhost help credentials).",
+			"github.com (see qhost help credentials). 'qhost stack updates --changelog' shows the notes for all\n" +
+			"stacks. The command asks GitHub, so it needs sudo.",
 		Args: func(c *cobra.Command, args []string) error {
 			if err := cobra.ExactArgs(1)(c, args); err != nil {
 				return err
