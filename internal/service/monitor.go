@@ -104,6 +104,7 @@ type monitorConfig struct {
 	UnhealthyAfter time.Duration
 	StackDirs      func() map[string]string
 	Hook           func(MonitorEvent)
+	Changed        func() // told when a container differs from the last reading; may be nil
 	Log            *slog.Logger
 }
 
@@ -130,6 +131,7 @@ type containerMonitor struct {
 	// repairErr is the last refusal of a repair attempt per stack, so a lasting one is logged once.
 	repairErr map[string]string
 	events    monitorEvents
+	digest    containerDigest
 }
 
 // repairAttempt is a repair attempt that is due. containers are the IDs to restart, none for the whole stack;
@@ -201,6 +203,7 @@ func (m *containerMonitor) step(ctx context.Context) {
 		return
 	}
 	m.streak(nil, "")
+	m.noteContainers(all)
 	busy := map[string]bool{}
 	for n := range before.Active {
 		busy[n] = true

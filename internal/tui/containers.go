@@ -171,6 +171,9 @@ func (m *Model) containerTick(msg containerTickMsg) tea.Cmd {
 	if msg.gen != m.ct.gen || m.area != areaContainers {
 		return nil
 	}
+	if m.pushing() {
+		return m.containerTimer()
+	}
 	return tea.Batch(m.readContainers(), m.readContainer(), m.containerTimer())
 }
 

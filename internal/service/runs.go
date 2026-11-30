@@ -130,7 +130,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 			return err
 		}
 	}
-	return nil
+	return registerChangeWait(r, &eng.changes)
 }
 
 // holdHandler serves a command that sets or clears an operator mark.

@@ -219,7 +219,7 @@ type Engine struct {
 	cfg   Config
 	lock  sync.Locker
 	refs  sync.Locker
-	store *configfile.Store[State]
+	store *stateStore
 	logs  logStore
 
 	base   context.Context
@@ -290,7 +290,7 @@ func New(cfg Config) (*Engine, error) {
 		return nil, err
 	}
 	e := &Engine{
-		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
+		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: &stateStore{Store: store}, logs: logStore{dir: filepath.Join(dir, runsDir)},
 		wake: make(chan struct{}, 1), active: map[string]string{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {

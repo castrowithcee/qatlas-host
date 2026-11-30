@@ -289,7 +289,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
-		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log,
+		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
 		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) },
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)

@@ -200,8 +200,7 @@ func TestReadAnswersHoldNoSecretValue(t *testing.T) {
 		control.GrantListCommand:        {nil, control.GrantListArgs{Stack: "plain-stack"}},
 		control.ContainerLogsCommand:    {control.ContainerLogsArgs{Stack: "plain-stack"}, control.ContainerLogsArgs{Name: app.Name}},
 	}
-	maps.Copy(reads, promoteReads(dep.ID))
-	maps.Copy(reads, folderReads(h.dir))
+	maps.Copy(reads, moreReads(dep.ID, h.dir))
 	if got, want := slices.Sorted(maps.Keys(reads)), commandsOf(reg, control.ClassRead); !slices.Equal(got, want) {
 		t.Fatalf("the test covers %v, the service reads with %v", got, want)
 	}
