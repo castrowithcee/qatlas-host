@@ -22,8 +22,8 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 		Use:   "rollback <stack> <run> --restore-data|--keep-data [--yes]",
 		Short: "Set a stack back to the image versions before an update, with or without its data",
 		Long: "rollback sets the image version variables that the update run <run> changed back to the values they had\n" +
-			"before it; run ids come from 'qhost stack runs <stack>'. The run must be a successful update step by qhost,\n" +
-			"an older one is fine. Variables the update did not change stay as they are.\n\n" +
+			"before it; run ids come from 'qhost stack runs <stack>'. The run must be an update step by qhost that\n" +
+			"succeeded or ended not-ready, an older one is fine. Variables the update did not change stay as they are.\n\n" +
 			"One of --restore-data and --keep-data is required, with no default, so no data is lost by accident.\n" +
 			"--restore-data puts back the backup that update made: everything written to the data directories and\n" +
 			"volumes since is lost, and it needs that backup and backup rules for the current data. --keep-data leaves\n" +
@@ -36,8 +36,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"for 'qhost stack update' (never deployed, local changes, run in progress, paused or stopped), but a pinned\n" +
 			"stack is allowed. At a terminal the command shows the versions and asks first (default no); without a\n" +
 			"terminal it refuses unless --yes is given (with --agent, --yes is always needed). It exits with 1 when the\n" +
-			"return did not succeed, with 4 when it ended not-ready (started and pinned, nothing rolled back). Run it\n" +
-			"with sudo." + rollbackObserveHelp,
+			"return did not succeed, with 4 when it ended not-ready (started and pinned). Run it with sudo." + rollbackObserveHelp,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("rollback takes exactly two arguments, the stack and the update run",
