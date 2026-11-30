@@ -27,8 +27,9 @@ type monEngine struct {
 	stackRestarts int
 	// onRestart runs inside an attempt, as the restart would.
 	onRestart func()
-	// rollbacks are the updates rolled back, rollbackErr the refusal of RollbackUpdate.
+	// rollbacks are the updates rolled back and failures why, rollbackErr the refusal of RollbackUpdate.
 	rollbacks   []string
+	failures    []engine.Failure
 	rollbackErr error
 	now         func() time.Time
 }
@@ -46,7 +47,7 @@ func (e *monEngine) RollbackUpdate(_ context.Context, stack, commit string, f en
 	if o := cur.Observe; o == nil || o.Commit != commit {
 		return engine.RunInfo{}, engine.ErrNoObservation
 	}
-	e.rollbacks = append(e.rollbacks, commit)
+	e.rollbacks, e.failures = append(e.rollbacks, commit), append(e.failures, f)
 	cur.Observe = nil
 	cur.LastRun = &engine.RunRecord{ID: "20260504T030000Z-0000abcd", Stack: stack, Trigger: engine.TriggerObserve,
 		Result: engine.ResultRolledBack, Started: e.now()}
@@ -118,6 +119,28 @@ func (e *monEngine) RecordMonitor(stack string, f *engine.Failure, services []st
 	cur.Failure, cur.Services = f, append([]string(nil), services...)
 	e.states[stack] = cur
 	return nil
+}
+
+// RecordReadiness mirrors the engine: a busy slot or another last run refuses without an error.
+func (e *monEngine) RecordReadiness(stack, run string, r *engine.Readiness) (bool, error) {
+	if e.err != nil {
+		return false, e.err
+	}
+	cur, ok := e.states[stack]
+	last := ""
+	if cur.LastRun != nil {
+		last = cur.LastRun.ID
+	}
+	if _, busy := e.active[stack]; busy || !ok || last != run {
+		return false, nil
+	}
+	if r != nil {
+		c := *r
+		r = &c
+	}
+	cur.Readiness = r
+	e.states[stack] = cur
+	return true, nil
 }
 
 func (e *monEngine) UpdateStoppedContainers(stack string, add, remove []string) error {

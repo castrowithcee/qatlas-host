@@ -64,7 +64,7 @@ func entryFields(prefix, engine string, e control.EngineStatus) []output.Field {
 		if r := s.Repair; r != nil {
 			out = append(out, output.Field{Name: p + "repair", Value: repairText(r)})
 		}
-		out = append(out, updateFields(p, s)...)
+		out = append(append(out, notReadyFields(p, s)...), updateFields(p, s)...)
 	}
 	return out
 }

@@ -56,6 +56,7 @@ window         scenario_window_instances
 window         scenario_tui
 host-key       scenario_host_key
 heal           scenario_observe_start
+heal           scenario_ready_start
 sources        scenario_sources
 sources        scenario_root_source
 sources        scenario_source_inspect
@@ -69,6 +70,7 @@ rootless       scenario_proposal_engine
 rootless       scenario_tui_engine_choice
 sources        scenario_key_set
 heal           scenario_observe_end
+heal           scenario_ready_end
 heal           scenario_repair_end
 heal           demo_leftovers_clean
 source-local   scenario_source_local

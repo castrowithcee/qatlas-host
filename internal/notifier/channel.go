@@ -49,8 +49,12 @@ const (
 	// CauseObservation is a rolled-back or rollback-failed run that rolled back an update because the stack
 	// failed in its observation time.
 	CauseObservation = "observation"
-	// CauseBackupMissing is a recovery-failed whose update was not rolled back because its backup is gone.
+	// CauseBackupMissing is a recovery-failed or a not-ready whose update was not rolled back because its backup
+	// is gone.
 	CauseBackupMissing = "backup-missing"
+	// CauseNotReady is a rolled-back or rollback-failed run that rolled back an update because the stack was not
+	// ready at the end of its observation time.
+	CauseNotReady = "not-ready"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
 	CauseOOM = "oom"
 )

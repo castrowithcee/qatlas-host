@@ -163,6 +163,9 @@ type StackState struct {
 	FailedVersions map[string]string `json:"failed_versions,omitempty"`
 	// Images are the image fingerprints after the last run that left the stack running, empty when unread.
 	Images []ImageFingerprint `json:"images,omitempty"`
+	// Readiness is set for a stack with an HTTP check by its last run and the monitor's checks; nil for one
+	// without, and in a state written before the field existed.
+	Readiness *Readiness `json:"readiness,omitempty"`
 }
 
 // MaxRepairAttempts is how many restarts the monitor makes before it halts the repair of a stack.
@@ -345,7 +348,8 @@ func validateState(s State) error {
 		if err := validateMonitor(st); err != nil {
 			return err
 		}
-		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions)); err != nil {
+		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions),
+			validateReadiness(st.Readiness)); err != nil {
 			return err
 		}
 	}
@@ -431,7 +435,7 @@ func (s State) clone() State {
 			}
 			v.Repair = &r
 		}
-		v.Observe = clonePtr(v.Observe)
+		v.Observe, v.Readiness = clonePtr(v.Observe), clonePtr(v.Readiness)
 		v.FailedVersions = maps.Clone(v.FailedVersions)
 		out.Stacks[k] = v
 	}

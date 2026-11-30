@@ -41,13 +41,13 @@ var modeTexts = map[string]kittui.TextID{
 	"automatic": textModeAutomatic, "manual": textModeManual, "none": textModeNone,
 }
 
-// runState is the state of a stack that nothing holds or blocks, from its last run and its deployment. A not-ready
-// run ranks above a running observation, which it starts as well.
+// runState is the state of a stack that nothing holds or blocks, from its last run, its readiness and its
+// deployment. Not being ready ranks above a running observation, which a not-ready run starts as well.
 func runState(st control.StackStatus) stackState {
 	switch {
 	case slices.Contains(failedResults, st.LastRun):
 		return stateFailed
-	case st.LastRun == "not-ready":
+	case st.NotReady != nil:
 		return stateNotReady
 	case st.Observe != nil:
 		return stateObserving

@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
@@ -71,5 +72,31 @@ func TestReadinessEventsAreSelectableAndHaveTexts(t *testing.T) {
 	ev.Type = notifier.EventReady
 	if m := notifier.Message(ev); m.Event != "ready" || !strings.Contains(m.Subject, "is ready") {
 		t.Fatalf("ready message = %+v", m)
+	}
+}
+
+func TestReadinessTextsOfTheMonitorAndOfANotReadyRollback(t *testing.T) {
+	since := time.Date(2026, 5, 4, 3, 0, 0, 0, time.UTC)
+	lost := notifier.Message(notifier.Event{Type: notifier.EventNotReady, Stack: "web", Since: since, Time: since})
+	if !strings.Contains(lost.Subject, "not ready") || strings.Contains(lost.Subject, "started") ||
+		!strings.Contains(lost.Text, "no longer passes its HTTP check") || !strings.Contains(lost.Text, "2026-05-04T03:00:00Z") {
+		t.Fatalf("lost = %+v", lost)
+	}
+	back := notifier.Message(notifier.Event{Type: notifier.EventReady, Stack: "web", Since: since, Time: since.Add(90 * time.Second)})
+	if !strings.Contains(back.Subject, "is ready") || !strings.Contains(back.Text, "1m30s") {
+		t.Fatalf("ready = %+v", back)
+	}
+	halt := notifier.Message(notifier.Event{Type: notifier.EventNotReady, Stack: "web", Cause: notifier.CauseBackupMissing,
+		Error: "the backup of the update is missing", Since: since})
+	if !strings.Contains(halt.Text, "not rolled back: the backup of the update is missing") || !strings.Contains(string(halt.JSON), `"cause":"backup-missing"`) {
+		t.Fatalf("halt = %+v", halt)
+	}
+	commit := strings.Repeat("a", 40)
+	for typ, did := range map[string]string{notifier.EventRolledBack: "rolled the update back", notifier.EventRollbackFailed: "could not roll the update back"} {
+		m := notifier.Message(notifier.Event{Type: typ, Stack: "web", Run: "r1", Commit: commit, Cause: notifier.CauseNotReady})
+		if !strings.Contains(m.Text, "was not ready at the end of the observation time") || !strings.Contains(m.Text, did) ||
+			!strings.Contains(string(m.JSON), `"cause":"not-ready"`) {
+			t.Fatalf("%s = %+v", typ, m)
+		}
 	}
 }
