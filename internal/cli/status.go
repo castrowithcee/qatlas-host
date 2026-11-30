@@ -454,7 +454,7 @@ func failureOf(err error) error {
 			NextStep: "Update the service to a version that can back up stacks.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeNoBackupRules:
 		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "Add a backup section to the stack settings in the qhost TUI or with 'qhost stack settings set' (see 'qhost help stack-settings').", Cause: err}
+			NextStep: "The stack has no backup section, no data/ directory and no named volume of its own, so there is nothing to save. Add a backup section to the stack settings (qhost TUI or 'qhost stack settings set'), or a data/ directory or a named volume to the stack; see 'qhost help backups'.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchBackup:
 		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
 			NextStep: "List the backups with 'qhost stack backup list <stack>'.", Cause: err}

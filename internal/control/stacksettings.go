@@ -38,8 +38,10 @@ type StackUpdateSettings struct {
 }
 
 // StackBackupSettings say what is saved before an update: data directories relative to the stack folder,
-// named volumes and a command as an argument vector. At least one of them is needed.
+// named volumes and a command as an argument vector. At least one of them is needed unless only Enabled is set.
 type StackBackupSettings struct {
+	// Enabled false switches the backups of the stack off; nil and true leave them on.
+	Enabled   *bool                   `json:"enabled,omitempty"`
 	Paths     []string                `json:"paths,omitempty"`
 	Volumes   []string                `json:"volumes,omitempty"`
 	Command   []string                `json:"command,omitempty"`

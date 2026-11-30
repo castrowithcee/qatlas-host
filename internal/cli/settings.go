@@ -226,20 +226,7 @@ func settingsOutput(format output.Format, s control.StackSettings) []output.Fiel
 		updateOutput(u, add, byKey)
 	}
 	if b := s.Backup; b != nil {
-		add("backup.paths", list(b.Paths))
-		add("backup.volumes", list(b.Volumes))
-		if len(b.Command) > 0 {
-			cmd, _ := json.Marshal(b.Command)
-			add("backup.command", string(cmd))
-		}
-		if r := b.Retention; r != nil {
-			if r.Keep > 0 {
-				add("backup.retention.keep", r.Keep)
-			}
-			if r.MaxAgeDays > 0 {
-				add("backup.retention.max_age_days", r.MaxAgeDays)
-			}
-		}
+		backupOutput(b, add, list)
 	}
 	if ch := s.Check; ch != nil {
 		if ch.Containers != nil {
@@ -252,6 +239,27 @@ func settingsOutput(format output.Format, s control.StackSettings) []output.Fiel
 		}
 	}
 	return fields
+}
+
+// backupOutput adds the backup settings to the text form of the settings.
+func backupOutput(b *control.StackBackupSettings, add func(string, any), list func([]string) string) {
+	if b.Enabled != nil {
+		add("backup.enabled", *b.Enabled)
+	}
+	add("backup.paths", list(b.Paths))
+	add("backup.volumes", list(b.Volumes))
+	if len(b.Command) > 0 {
+		cmd, _ := json.Marshal(b.Command)
+		add("backup.command", string(cmd))
+	}
+	if r := b.Retention; r != nil {
+		if r.Keep > 0 {
+			add("backup.retention.keep", r.Keep)
+		}
+		if r.MaxAgeDays > 0 {
+			add("backup.retention.max_age_days", r.MaxAgeDays)
+		}
+	}
 }
 
 // updateOutput adds the update settings to the text form of the settings.
