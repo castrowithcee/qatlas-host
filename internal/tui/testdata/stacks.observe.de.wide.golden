@@ -1,0 +1,47 @@
+◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+  [1 ▤ Stacks]  2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      STACK        VERSION      VERFÜGBAR      MODUS        ZUSTAND               BEFUNDE                               
+      ───────────────────────────────────────────────────────────────────────────────────────                           
+> [ ] demo-stack   1.4.2        1.5.0          automatisch  deployt               1 Warnung                             
+  [ ] mail-relay   3.1          aktuell        manuell      beobachtet bis 12:00  keine                                 
+  [ ] old-tool     -            ungeprüft      -            entfernt              keine                                 
+  [ ] photo-album  2.0.1        Fehler         automatisch  Rollback              1 Fehler                              
+  [ ] web-shop     5.2.0, 16.4  6.0.0 (Major)  automatisch  läuft                 keine                                 
+  [ ] wiki         1.41.0       ungeprüft      keiner       gepinnt               2 Warnungen                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen  R Neu laden  1-7 Bereich  q Beenden         
+                                                                                                      ↑/↓ Auswählen  1/6

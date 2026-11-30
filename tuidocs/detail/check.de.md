@@ -12,5 +12,6 @@ Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das
 - Adresse (URL): eine absolute http- oder https-URL.
 - Erwarteter Status: der HTTP-Status, mit dem die Adresse antworten muss, 100 bis 599. Standard 200.
 - Zeitlimit: wie lange auf die Antwort gewartet wird, von 1s bis 10m, zum Beispiel 10s.
+- Was die HTTP-Prüfung für die Beobachtung nach einem Major-Update bedeutet, steht beim Feld Beobachtung im Formular Update-Regeln.
 - Images bei Übernahme vergleichen: An heißt, eine Übernahme von Versionen in diesen Stack wird verweigert, wenn seine Images nicht die der Quelle sind, nach Fingerabdruck. Standard aus.
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.

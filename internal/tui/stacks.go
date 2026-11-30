@@ -84,6 +84,7 @@ type stackState int
 const (
 	stateNotDeployed stackState = iota
 	stateDeployed
+	stateObserving
 	statePending
 	stateFailed
 	stateNeedsDirs
@@ -128,6 +129,8 @@ type stackRow struct {
 	promoteSource string
 	promote       promoteView // what the row shows of the promote source
 	state         stackState
+	// observeUntil is the end of the running observation; set with stateObserving only.
+	observeUntil time.Time
 	// lastResult is the result of the last finished run, lastAt its start; zero when only the status knew it.
 	lastResult string
 	lastAt     time.Time
@@ -173,7 +176,7 @@ func buildRows(s snapshot) []stackRow {
 		// Another source's entry of the name, such as one blocked by name-collision, adds only its findings.
 		if primary(s.status.Engine.Stacks, i) {
 			source[k] = st.Source
-			r.state = stateOf(st)
+			r.setState(st)
 			r.lastResult = st.LastRun
 		}
 		for _, f := range st.Findings {
@@ -273,6 +276,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateNeedsDirs
 	case slices.Contains(failedResults, st.LastRun):
 		return stateFailed
+	case st.Observe != nil:
+		return stateObserving
 	case st.Pending != "":
 		return statePending
 	case st.Deployed != "":
@@ -356,7 +361,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 	case "webhook":
 		mode = t.Lookup(textCellWebhook, mode)
 	}
-	state := t.Lookup(stateTexts[r.state])
+	state := r.stateCell(t, loc)
 	tones[state] = stateTones[r.state]
 
 	last := none
