@@ -56,14 +56,6 @@ const (
 	textWhatSettingsUnknown      kittui.TextID = "what.settings.unknown"
 	textWhatBackupAfter          kittui.TextID = "what.backupafter"
 	textWhatComposeAfter         kittui.TextID = "what.composeafter"
-	textDetailBackupPaths        kittui.TextID = "detail.backuppaths"
-	textDetailBackupVolumes      kittui.TextID = "detail.backupvolumes"
-	textDetailBackupCommand      kittui.TextID = "detail.backupcommand"
-	textDetailKeep               kittui.TextID = "detail.keep"
-	textDetailKeepDefault        kittui.TextID = "detail.keepdefault"
-	textDetailMaxAge             kittui.TextID = "detail.maxage"
-	textDetailComposeFile        kittui.TextID = "detail.composefile"
-	textDetailComposeDefault     kittui.TextID = "detail.composedefault"
 	textDoneBackup               kittui.TextID = "done.backup"
 	textDoneBackupSame           kittui.TextID = "done.backupsame"
 	textDoneCompose              kittui.TextID = "done.compose"
@@ -124,14 +116,6 @@ func backupEnglish() map[kittui.TextID]string {
 		textWhatSettingsUnknown:      "A commit with the new settings is created in the stack repository.",
 		textWhatBackupAfter:          "The backup acts on the next update.",
 		textWhatComposeAfter:         "The files act on the next deployment.",
-		textDetailBackupPaths:        "data directories: %s",
-		textDetailBackupVolumes:      "volumes: %s",
-		textDetailBackupCommand:      "command: %s",
-		textDetailKeep:               "keep the newest %d",
-		textDetailKeepDefault:        "keep the newest %d (default)",
-		textDetailMaxAge:             "remove after %d days",
-		textDetailComposeFile:        "%d. %s",
-		textDetailComposeDefault:     "no list: the files Compose finds itself",
 		textDoneBackup:               "Backup of the stack %s saved.",
 		textDoneBackupSame:           "The backup of the stack %s was already set; nothing was committed.",
 		textDoneCompose:              "Compose files of the stack %s saved.",
@@ -193,14 +177,6 @@ func backupGerman() map[kittui.TextID]string {
 		textWhatSettingsUnknown:      "Im Stack-Repository entsteht ein Commit mit den neuen Einstellungen.",
 		textWhatBackupAfter:          "Das Backup wirkt beim nächsten Update.",
 		textWhatComposeAfter:         "Die Dateien wirken beim nächsten Deploy.",
-		textDetailBackupPaths:        "Datenordner: %s",
-		textDetailBackupVolumes:      "Volumes: %s",
-		textDetailBackupCommand:      "Befehl: %s",
-		textDetailKeep:               "die neuesten %d behalten",
-		textDetailKeepDefault:        "die neuesten %d behalten (Standard)",
-		textDetailMaxAge:             "nach %d Tagen entfernen",
-		textDetailComposeFile:        "%d. %s",
-		textDetailComposeDefault:     "keine Liste: die Dateien, die Compose selbst findet",
 		textDoneBackup:               "Backup des Stacks %s gespeichert.",
 		textDoneBackupSame:           "Das Backup des Stacks %s war schon gesetzt; es wurde nichts committet.",
 		textDoneCompose:              "Compose-Dateien des Stacks %s gespeichert.",

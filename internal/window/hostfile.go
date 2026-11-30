@@ -7,7 +7,9 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	osuser "os/user"
 	"path/filepath"
+	"strconv"
 	"syscall"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -110,9 +112,29 @@ func WriteHost(path string, w Window) error {
 	return os.Rename(tmp.Name(), path)
 }
 
+// HostDirError says the folder of the host file is not one the deploy services can rely on. Orphan is set when
+// its owner or group is a number without an account, which a removed service account leaves behind.
+type HostDirError struct {
+	Dir    string
+	Orphan bool
+	text   string
+}
+
+func (e *HostDirError) Error() string { return e.text }
+
+// accountExists tells whether the user and the group have an entry in the user and group database; tests replace it.
+var accountExists = func(uid, gid int) (user, group bool) {
+	_, uerr := osuser.LookupId(strconv.Itoa(uid))
+	_, gerr := osuser.LookupGroupId(strconv.Itoa(gid))
+	var u osuser.UnknownUserIdError
+	var g osuser.UnknownGroupIdError
+	return !errors.As(uerr, &u), !errors.As(gerr, &g)
+}
+
 // hostDir creates the folder of the host file when it is missing and refuses one that is not a plain folder of
-// the writing user (root in production, since only root writes the host window), that others can write, or that
-// others cannot enter and read: every deploy service runs as a user of its own and must read the file.
+// the writing user and its group (root and the group of root in production, since only root writes the host
+// window), that others can write, or that others cannot enter and read: every deploy service runs as a user of
+// its own and must read the file.
 func hostDir(dir string) error {
 	if _, err := os.Lstat(dir); errors.Is(err, fs.ErrNotExist) {
 		if err := os.MkdirAll(dir, hostDirMode); err != nil {
@@ -127,13 +149,29 @@ func hostDir(dir string) error {
 	if err != nil {
 		return err
 	}
+	return checkHostDir(dir, info, os.Geteuid(), os.Getegid())
+}
+
+// checkHostDir judges info, the Lstat of dir, for the writing user euid with the group egid.
+func checkHostDir(dir string, info os.FileInfo, euid, egid int) error {
 	st, ok := info.Sys().(*syscall.Stat_t)
 	perm := info.Mode().Perm()
-	if !info.IsDir() || !ok || int(st.Uid) != os.Geteuid() || perm&0o022 != 0 || perm&0o005 != 0o005 {
-		return fmt.Errorf("%s must be a folder owned by root that only root can write and every user can read and enter "+
-			"(like mode 0755), because every deploy service reads the host window there; nothing was written", dir)
+	if info.IsDir() && ok && int(st.Uid) == euid && int(st.Gid) == egid && perm&0o022 == 0 && perm&0o005 == 0o005 {
+		return nil
 	}
-	return nil
+	e := &HostDirError{Dir: dir, text: dir + " must be a folder owned by root and the group of root that only root can write and every user can read and enter " +
+		"(like mode 0755), because every deploy service reads the host window there"}
+	if ok && info.IsDir() {
+		hasUser, hasGroup := accountExists(int(st.Uid), int(st.Gid))
+		switch {
+		case !hasUser:
+			e.Orphan, e.text = true, e.text+"; its owner "+strconv.Itoa(int(st.Uid))+" has no account"
+		case !hasGroup:
+			e.Orphan, e.text = true, e.text+"; its group "+strconv.Itoa(int(st.Gid))+" has no account"
+		}
+	}
+	e.text += "; nothing was written"
+	return e
 }
 
 // Apply returns w with the named parts replaced and checks the result. A zone is checked against the zone database.

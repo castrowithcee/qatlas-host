@@ -6,7 +6,7 @@ screens: ["title:title.checkform"]
 ---
 # Check of a stack
 
-This form sets when the stack counts as healthy after a deployment. Saving changes only the check and leaves update rules, backup and compose files as they are. {save} checks the values and opens a question. Its {yes} creates a commit with the new settings in the stack folder and pushes it where the folder has a remote. The check acts from the next deployment, the comparison from the next promotion. {no} or {enter} cancels.
+This form sets when the stack counts as healthy after a deployment. Saving changes only the check and leaves update rules, backup and compose files as they are. {save} checks the values and opens a question that lists only the changed fields, each with its old and new value. A save without a change is refused. Its {yes} creates a commit with the new settings in the stack folder and pushes it where the folder has a remote. The check acts from the next deployment, the comparison from the next promotion. {no} or {enter} cancels.
 
 - {next} and {prev} move between the fields. {enter} chooses on or off in a choice field.
 - Container check: on means the stack counts as healthy only while all its containers run.

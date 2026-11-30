@@ -2,15 +2,21 @@
 # Section old-release: the release $old_release, built from its tag and signed with the test key, is installed with
 # its own installer on a host without qhost. Its deploy service is set up the way it did that, as the user
 # qhost-deploy, with the webhook receiver beside it, and deploys a stack of a local source, which gives a run history;
-# the engine state is then put into format 1. The real self-update of $old_release then installs a test release of
-# the sources: without any other command the deploy service runs as root, the tmpfiles rules, the channel and the
-# marker folder name root and qhost-hook, the account and the group qhost-deploy are gone, the state belongs to
-# root, the run history stays, the state in format 1 is read, the journal shows the transition deploy-service-as-root,
-# status and the terminal interface answer and the manpage of the setup is the one of the program. The .git that
-# $old_release made group-writable for its service user is root-only without core.sharedRepository, the journal shows
-# the transition stack-git-root-only with the folder, no finding git-unsafe shows and a new run succeeds, all without
-# source secure. After a restart of the host, which makes /run afresh, the services start again and the start step
-# reports both transitions as already done.
+# the engine state is then put into format 1. /etc/qhost-deploy is given to qhost-deploy, as a setup before v0.4.0
+# left it, and the stack folder gets a data folder and a secrets.env with its number.
+# The real self-update of $old_release installs $mid_release, built from its tag: without any other command the
+# deploy service runs as root, the tmpfiles rules, the channel and the marker folder name root and qhost-hook, the
+# account and the group qhost-deploy are gone, the state belongs to root, the run history stays, the state in format
+# 1 is read, the journal shows the transition deploy-service-as-root, status answers and the manpage of the setup is
+# the one of the program. The .git that $old_release made group-writable for its service user is root-only without
+# core.sharedRepository, the journal shows the transition stack-git-root-only with the folder, no finding git-unsafe
+# shows and a new run succeeds, all without source secure.
+# The real self-update of $mid_release then installs a test release of the sources: the numbers of the removed
+# account are still on /etc/qhost-deploy and the stack folder, and the transition deploy-orphan-ids, which the output
+# of the update shows, gives them to root: /etc/qhost-deploy is root:root 755, nothing outside the data folder
+# carries the numbers any more, the file in the data folder keeps them, status shows no pending transition, the
+# terminal interface answers and window set succeeds. After a restart of the host, which makes /run afresh, the
+# services start again and the start step reports all three transitions as already done.
 # Needs no other section, but a host without qhost: it runs alone or after uninstall, the last section of the full
 # run, whose leftover drop-in of the deploy unit it removes.
 # Sourced by run.sh; defines only functions and constants.
@@ -21,20 +27,21 @@ or_base=/srv/qd-old
 or_state=/var/lib/qhost-deploy/sources/srv-qd-old/deploy/state.json
 or_page=/usr/local/share/man/man1/qhost-deploy-service-setup.1
 or_saved=/root/qhost-deploy-service-setup.1.old
-# or_new is the version of the test release of the sources, newer than $old_release.
+# or_new is the version of the test release of the sources, newer than $mid_release.
 or_new=v0.9.0
 
-# old_release_build builds the release $old_release from its tag in the code repository, signed and trusted like
-# the test releases of release_build, with the modules of its own go.mod.
+# old_release_build builds the release $1 from its tag in the code repository, signed and trusted like the test
+# releases of release_build, with the modules of its own go.mod.
 old_release_build() {
-	src=$work/oldrelease/src
-	rm -rf "$work/oldrelease"
+	dir=$work/oldrelease/$1
+	src=$dir/src
+	rm -rf "$dir"
 	mkdir -p "$src"
-	git -C "$root" archive "$old_release" | tar -x -C "$src" || fail "cannot unpack the tag $old_release"
-	release_trust "$src" "$work/oldrelease"
+	git -C "$root" archive "$1" | tar -x -C "$src" || fail "cannot unpack the tag $1"
+	release_trust "$src" "$dir"
 	sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" \
-		"$src/release.json" >"$work/oldrelease/release.json"
-	release_make "$src" "$work/oldrelease/release.json" "$work/oldrelease/overlay.json" "$old_release"
+		"$src/release.json" >"$dir/release.json"
+	release_make "$src" "$dir/release.json" "$dir/overlay.json" "$1"
 }
 
 # or_git_safe succeeds when source list shows no finding git-unsafe for the local source.
@@ -50,6 +57,13 @@ or_journal() {
 # or_owner prints owner, group and mode of the path $1 on the host.
 or_owner() {
 	docker exec "$host" stat -c %U:%G:%a "$1"
+}
+
+# or_orphans prints the entries of /etc/qhost-deploy and of the stack folder outside its data folder that belong to
+# the user or the group of the removed account, with the numbers $or_uid and $or_gid.
+or_orphans() {
+	docker exec "$host" find /etc/qhost-deploy "$or_base/old-demo" -path "$or_base/old-demo/data" -prune -o \
+		\( -uid "$or_uid" -o -gid "$or_gid" \) -print
 }
 
 # or_moved checks what the move of the deploy service to root leaves, after the update and after a restart of the
@@ -76,14 +90,16 @@ or_moved() {
 }
 
 # scenario_old_update installs $old_release, sets up its deploy service as the user qhost-deploy with a run history,
-# puts the engine state into format 1 and updates with the self-update of $old_release to the test release $or_new
-# of the sources, then checks the host without any other command.
+# puts the engine state into format 1 and the numbers of qhost-deploy onto /etc/qhost-deploy and the stack folder,
+# updates with the self-update of $old_release to $mid_release and with that of $mid_release to the test release
+# $or_new of the sources, and checks the host after each update without any other command.
 scenario_old_update() {
-	step "the release $old_release is built from its tag and the test release $or_new from the sources"
+	step "the releases $old_release and $mid_release are built from their tags and the test release $or_new from the sources"
 	if docker exec "$host" test -e /usr/local/bin/qhost; then
 		fail 'qhost is installed; the section old-release needs a host without it, so run it alone or after uninstall'
 	fi
-	old_release_build
+	old_release_build "$old_release"
+	old_release_build "$mid_release"
 	release_build "$or_new"
 	# The drop-in of the scenario that uninstall leaves names flags $old_release may not know.
 	docker exec "$host" sh -ec 'rm -rf /etc/systemd/system/qhost-deploy.service.d && systemctl daemon-reload' ||
@@ -126,6 +142,8 @@ services:
       DEMO_VERSION: 1.0.0
       DEMO_HEALTH: ok
 EOF
+	# The data folder and secrets.env of the later steps stay out of the repository.
+	printf 'data/\nsecrets.env\n' | docker exec -i "$host" sh -ec "umask 022 && cat >'$or_base/old-demo/.gitignore'"
 	docker exec "$host" sh -ec "umask 022 && cd '$or_base' && git init -q -b main && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the old-demo stack'" ||
 		fail "cannot create the repository $or_base"
@@ -156,12 +174,31 @@ EOF
 	docker exec "$host" cp "$or_page" "$or_saved" || fail "cannot keep $or_page"
 	log "scenario: $old_release runs the deploy service as qhost-deploy; old-demo has $or_runs runs, the newest is $or_run; state in format 1"
 
-	step "sudo qhost update of $old_release installs $or_new, which moves the deploy service to root without any other command"
-	release_publish "$or_new"
+	step 'the numbers of qhost-deploy are put onto /etc/qhost-deploy, secrets.env and a file in the data folder'
+	or_uid=$(docker exec "$host" id -u qhost-deploy) or_gid=$(docker exec "$host" id -g qhost-deploy)
+	[ -n "$or_uid" ] && [ -n "$or_gid" ] || fail 'cannot read the numbers of qhost-deploy'
+	# A setup before v0.4.0 left /etc/qhost-deploy to the service user; a source add of $old_release gave the stack
+	# folder a group, and secrets.env belonged to the account. The file in the data folder is the one of a container
+	# with the same number, which no update may touch.
+	docker exec "$host" sh -ec "
+		chown $or_uid:$or_gid /etc/qhost-deploy
+		cd '$or_base/old-demo'
+		mkdir -p data
+		printf 'DEMO_SECRET=%s\n' not-a-real-secret-e2e >secrets.env
+		chown $or_uid:$or_gid secrets.env
+		chmod 640 secrets.env
+		echo kept >data/kept.txt
+		chown -h $or_uid:$or_gid data data/kept.txt" || fail 'cannot set the numbers of qhost-deploy'
+	[ "$(or_owner /etc/qhost-deploy)" = qhost-deploy:qhost-deploy:755 ] ||
+		fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want qhost-deploy:qhost-deploy:755"
+	[ -n "$(or_orphans)" ] || fail 'nothing carries the numbers of qhost-deploy'
+
+	step "sudo qhost update of $old_release installs $mid_release, which moves the deploy service to root without any other command"
+	release_publish "$mid_release"
 	since=$(docker exec "$host" date +%s)
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $old_release failed: $out"
 	wait_for 'the updated services' 60 service_serving
-	docker exec "$host" qhost version 2>&1 | grep -q "$or_new" || fail "the installed version is not $or_new: $(docker exec "$host" qhost version 2>&1)"
+	docker exec "$host" qhost version 2>&1 | grep -q "$mid_release" || fail "the installed version is not $mid_release: $(docker exec "$host" qhost version 2>&1)"
 	wait_for 'the webhook receiver after the update' 30 hook_listening
 	if printf '%s' "$out" | grep -q -e 'was not renewed' -e 'were not all renewed'; then fail "the renewal by the new program failed: $out"; fi
 	or_moved
@@ -169,7 +206,7 @@ EOF
 		fail "the journal does not show the transition: $(or_journal "$since")"
 	or_journal "$since" | grep -q 'deploy service to root: userdel qhost-deploy' ||
 		fail "the journal does not show the steps of the transition: $(or_journal "$since")"
-	log "scenario: updated from $old_release to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^manpages: ' | tr '\n' ';')"
+	log "scenario: updated from $old_release to $mid_release; start step: $(or_journal "$since" | grep -e '^transition ' -e '^manpages: ' | tr '\n' ';')"
 
 	step 'the manpage of the setup is the one of the program, which the self-update left as it was'
 	# Only the .TH line carries the date the page was made.
@@ -183,15 +220,6 @@ EOF
 	[ "$pages" = 'differs same ' ] ||
 		fail "want the page of $old_release to differ from the one of the program and the installed one to equal it, got: $pages"
 	docker exec "$host" rm -f "$or_saved"
-
-	step 'the terminal interface starts and shows the stacks of the deploy service'
-	tui_tmux kill-server >/dev/null 2>&1 || true
-	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
-		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_wait old-demo 30
-	if tui_has 'qhost-exit='; then fail "the interface ended: $(tui_screen)"; fi
-	tui_tmux kill-server >/dev/null 2>&1 || true
 
 	step "the .git that $old_release made group-writable is root-only after the update without any other command, and a run succeeds"
 	or_journal "$since" | grep -q 'transition stack-git-root-only: applied' ||
@@ -210,20 +238,54 @@ EOF
 	wait_for "the run $run after the update" 240 run_finished old-demo "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the update did not succeed: $(qd stack log "$run")"
 	or_runs=$(stack_run_count old-demo)
+
+	step "sudo qhost update of $mid_release installs $or_new, which gives the numbers of the removed account to root"
+	release_publish "$or_new"
+	since=$(docker exec "$host" date +%s)
+	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $mid_release failed: $out"
+	wait_for 'the updated services' 60 service_serving
+	docker exec "$host" qhost version 2>&1 | grep -q "$or_new" || fail "the installed version is not $or_new: $(docker exec "$host" qhost version 2>&1)"
+	wait_for 'the webhook receiver after the update' 30 hook_listening
+	if printf '%s' "$out" | grep -q -e 'was not renewed' -e 'were not all renewed'; then fail "the renewal by the new program failed: $out"; fi
+	# or_moved sets out, so the check of the update output comes first.
+	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition deploy-orphan-ids: applied' ||
+		fail "neither the update nor the journal shows the transition deploy-orphan-ids: $out $(or_journal "$since")"
+	or_moved
+	[ "$(or_owner /etc/qhost-deploy)" = root:root:755 ] || fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want root:root:755"
+	[ -z "$(or_orphans)" ] || fail "entries still carry the numbers of qhost-deploy: $(or_orphans)"
+	[ "$(or_owner "$or_base/old-demo/secrets.env")" = root:root:640 ] ||
+		fail "secrets.env is $(or_owner "$or_base/old-demo/secrets.env"), want root:root:640"
+	[ "$(docker exec "$host" stat -c %u:%g "$or_base/old-demo/data/kept.txt")" = "$or_uid:$or_gid" ] ||
+		fail "the file in the data folder changed its owner: $(docker exec "$host" stat -c %u:%g "$or_base/old-demo/data/kept.txt")"
+	[ "$(docker exec "$host" cat "$or_base/old-demo/data/kept.txt")" = kept ] || fail 'the file in the data folder changed'
+	out=$(as_admin 'qhost --output json status 2>&1') || fail "qhost status without sudo fails: $out"
+	if printf '%s' "$out" | grep -q pending_transition; then fail "qhost status shows a pending transition: $out"; fi
+	as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m' >/dev/null 2>&1 ||
+		fail "window set fails after the update: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m 2>&1' || true)"
+	log "scenario: updated from $mid_release to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^deploy-orphan-ids: ' | tr '\n' ';')"
+
+	step 'the terminal interface starts and shows the stacks of the deploy service'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_stacks Stacks" 30
+	tui_wait old-demo 30
+	if tui_has 'qhost-exit='; then fail "the interface ended: $(tui_screen)"; fi
+	tui_tmux kill-server >/dev/null 2>&1 || true
 }
 
 # scenario_old_reboot restarts the host container of scenario_old_update, whose /run is a tmpfs: systemd boots,
 # the tmpfiles rules make the channel and the marker folder afresh, and the services start; the start step of the
-# deploy service reports both transitions as already done.
+# deploy service reports all three transitions as already done.
 scenario_old_reboot() {
-	step 'after a restart of the host the services start again and the start step reports the transition as already done'
+	step 'after a restart of the host the services start again and the start step reports the transitions as already done'
 	since=$(docker exec "$host" date +%s)
 	docker restart -t 60 "$host" >/dev/null || fail 'cannot restart the host'
 	wait_for 'the host to boot' 90 host_booted
 	wait_for 'the services after the restart' 90 service_serving
 	wait_for 'the webhook receiver after the restart' 30 hook_listening
 	or_moved
-	for t in deploy-service-as-root stack-git-root-only; do
+	for t in deploy-service-as-root stack-git-root-only deploy-orphan-ids; do
 		or_journal "$since" | grep -q "transition $t: already done" ||
 			fail "the start step after the restart does not report the done transition $t: $(or_journal "$since")"
 	done
