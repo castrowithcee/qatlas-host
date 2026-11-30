@@ -28,12 +28,13 @@ const (
 	minTimeout     = time.Second
 	maxTimeout     = 10 * time.Minute
 	defaultTimeout = "10s"
+	maxProbeText   = 1024
 	choiceOn       = "on"
 	choiceOff      = "off"
 )
 
 // checkPathRe finds the field path the service names in a refusal, such as "check.http.url:".
-var checkPathRe = regexp.MustCompile(`check(?:\.(containers|http(?:\.(?:url|status|timeout))?))?:`)
+var checkPathRe = regexp.MustCompile(`check(?:\.(containers|http(?:\.(?:url|status|timeout|contains|excludes))?))?:`)
 
 // validProbeURL reports whether s is an absolute http or https URL.
 func validProbeURL(s string) bool {
@@ -54,7 +55,14 @@ func (m *Model) openCheckForm() tea.Cmd { return m.openSettingsRead(opStackSetti
 func checkDoc(r checkValues) any {
 	c := map[string]any{"containers": r.containers}
 	if r.http {
-		c["http"] = map[string]any{"url": r.url, "status": r.status, "timeout": r.timeout}
+		h := map[string]any{"url": r.url, "status": r.status, "timeout": r.timeout}
+		if r.contains != "" {
+			h["contains"] = r.contains
+		}
+		if r.excludes != "" {
+			h["excludes"] = r.excludes
+		}
+		c["http"] = h
 	}
 	return map[string]any{"check": c, "promote": map[string]any{"compare_images": r.compare}}
 }
@@ -85,6 +93,8 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 		textField("url", textFieldCheckURL, textHintCheckURL, cv.url),
 		textField("status", textFieldCheckStatus, textHintCheckStatus, strconv.Itoa(cv.status)),
 		textField("timeout", textFieldCheckTimeout, textHintCheckTimeout, cv.timeout),
+		textField("contains", textFieldCheckContains, textHintCheckContains, cv.contains),
+		textField("excludes", textFieldCheckExcludes, textHintCheckExcludes, cv.excludes),
 		pick("compare", textFieldCheckCompare, textHintCheckCompare, cv.compare),
 	})
 	if f == nil {
@@ -100,6 +110,7 @@ type checkValues struct {
 	url                       string
 	status                    int
 	timeout                   string
+	contains, excludes        string
 }
 
 // checkValuesOf are the values the form shows for the settings: the stored ones, the defaults for what they leave out.
@@ -117,6 +128,7 @@ func checkValuesOf(s control.StackSettings) checkValues {
 			if h.Timeout != "" {
 				r.timeout = h.Timeout
 			}
+			r.contains, r.excludes = h.Contains, h.Excludes
 		}
 	}
 	if s.Promote != nil && s.Promote.CompareImages != nil {
@@ -130,7 +142,8 @@ func checkValuesOf(s control.StackSettings) checkValues {
 func (m *Model) submitCheck(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	r := checkValues{containers: v["containers"].Choice == choiceOn, http: v["http"].Choice == choiceOn,
 		compare: v["compare"].Choice == choiceOn,
-		url:     strings.TrimSpace(v["url"].Text), timeout: strings.TrimSpace(v["timeout"].Text)}
+		url:     strings.TrimSpace(v["url"].Text), timeout: strings.TrimSpace(v["timeout"].Text),
+		contains: v["contains"].Text, excludes: v["excludes"].Text}
 	var ps []kittui.FormProblem
 	if r.http {
 		if r.url == "" {
@@ -145,6 +158,11 @@ func (m *Model) submitCheck(f *settingsForm, v map[kittui.FieldID]kittui.FormVal
 		r.status = n
 		if _, ok := parseTimeout(r.timeout); !ok {
 			ps = append(ps, m.bad("timeout", textProblemCheckTimeout))
+		}
+		for _, t := range []struct{ id, text string }{{"contains", r.contains}, {"excludes", r.excludes}} {
+			if len(t.text) > maxProbeText {
+				ps = append(ps, m.bad(t.id, textProblemCheckText, maxProbeText))
+			}
 		}
 	}
 	if len(ps) > 0 {
@@ -188,6 +206,7 @@ func editCheck(s *control.StackSettings, r checkValues) {
 				h.Timeout = oh.Timeout
 			}
 		}
+		h.Contains, h.Excludes = r.contains, r.excludes
 		c.HTTP = h
 	}
 	s.Check = c
@@ -218,7 +237,7 @@ func (m *Model) checkProblems(msg string, err error) (kittui.FormProblem, bool) 
 		return kittui.FormProblem{}, false
 	}
 	field := map[string]kittui.FieldID{"": "containers", "containers": "containers", "http": "url", "http.url": "url",
-		"http.status": "status", "http.timeout": "timeout"}[sub[1]]
+		"http.status": "status", "http.timeout": "timeout", "http.contains": "contains", "http.excludes": "excludes"}[sub[1]]
 	return kittui.FormProblem{Field: field, Cause: m.serviceText(err), NextStep: m.text.Lookup(textFormFix)}, true
 }
 
