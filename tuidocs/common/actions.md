@@ -24,4 +24,6 @@ The result lists every stack as ok, failed or not run, with a line on what happe
 - {no} closes the result.
 - {showlog} opens the run in Runs. It is offered only where a run was started.
 
+An update shows no result page: its progress view shows how it ends, or a message does when the view is closed.
+
 Resume only clears a pause or a halted repair and starts nothing. The key check registries asks the registries and changes nothing in the stacks.

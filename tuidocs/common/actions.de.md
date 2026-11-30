@@ -22,4 +22,6 @@ Das Ergebnis listet jeden Stack als ok, fehlgeschlagen oder nicht ausgeführt, m
 - {no} schließt das Ergebnis.
 - {showlog} öffnet den Lauf in Läufe. Es wird nur angeboten, wo ein Lauf gestartet wurde.
 
+Ein Update zeigt kein Ergebnis: Seine Fortschrittsansicht zeigt, wie es endet, oder eine Meldung, wenn die Ansicht geschlossen ist.
+
 Fortsetzen hebt nur eine Pause oder eine angehaltene Reparatur auf und startet nichts. Registries prüfen fragt die Registries und ändert nichts an den Stacks.

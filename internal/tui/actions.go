@@ -441,10 +441,13 @@ func (md *modal) runs() []runRef {
 }
 
 // start runs the confirmed plan: one call per stack, the next when the previous answered.
-func (m *Model) start(p plan) tea.Cmd {
+func (m *Model) start(p plan) tea.Cmd { return m.startPlan(p, false) }
+
+// startPlan runs the plan, through sudo where sudo is set; an update opens its progress view.
+func (m *Model) startPlan(p plan, sudo bool) tea.Cmd {
 	m.runGen++
-	m.run = &running{gen: m.runGen, plan: p}
-	return m.step()
+	m.run = &running{gen: m.runGen, plan: p, sudo: sudo}
+	return tea.Batch(m.step(), m.startProgress())
 }
 
 // step makes the next call of the sequence off the event loop.
@@ -461,7 +464,7 @@ func (m *Model) step() tea.Cmd {
 	}
 	ctx, b, kind, gen := m.engineCtx(engine), m.backend, r.plan.kind, r.gen
 	if r.sudo {
-		return m.runSudo(m.engineArgs(engine, sudoPlanArgs(kind, stack)), m.sudoStepDone(gen, index, kind, stack))
+		return m.runPlanSudo(kind, m.engineArgs(engine, sudoPlanArgs(kind, stack)), m.sudoStepDone(gen, index, kind, stack))
 	}
 	return func() tea.Msg {
 		res, err := callService(ctx, b, kind, stack)
@@ -554,6 +557,11 @@ func (m *Model) finish() tea.Cmd {
 		m.setTickedStacks(again)
 	}
 	m.detail = detailState{gen: m.detail.gen + 1}
+	if r.plan.kind == kindUpdate {
+		// The result of an update stands in its progress view.
+		m.endProgress(r)
+		return tea.Batch(m.reloadNow(), m.followProgress())
+	}
 	md := &modal{kind: modalSummary, screen: r.plan.kind.screen(), plan: r.plan, outcomes: r.outcomes}
 	md.title = m.text.Lookup(textSummaryTitle, m.text.Lookup(kindTexts[r.plan.kind].word), len(r.outcomes)-failed-notRun, failed)
 	answers := []kittui.Answer{{Action: actNo, Label: textAnswerClose}}
@@ -646,45 +654,6 @@ func (m *Model) stackActionError(kind actionKind, err error) string {
 
 // maxShownCommit is how many characters of a commit a result shows.
 const maxShownCommit = 12
-
-// updateOutcome reads the answer to a one-stack update. The stack failed when it was refused or a step did not
-// succeed.
-func (m *Model) updateOutcome(o *outcome, res control.UpdateRunResult) {
-	t := m.text
-	i := slices.IndexFunc(res.Stacks, func(s control.StackUpdateRun) bool { return s.Name == o.stack })
-	if i < 0 {
-		o.failed = true
-		o.lines = []string{t.Lookup(textDoneNoAnswer)}
-		return
-	}
-	run := res.Stacks[i]
-	switch {
-	case run.Error != "":
-		o.failed = true
-		o.lines = []string{t.Lookup(textDoneRefused, run.Error)}
-	case len(run.Steps) == 0:
-		o.lines = []string{t.Lookup(textDoneCurrent)}
-	}
-	for _, st := range run.Steps {
-		result := t.Lookup(textStepSkipped)
-		if st.Result != "" {
-			result = st.Result
-			if id, ok := resultTexts[st.Result]; ok {
-				result = t.Lookup(id)
-			}
-		}
-		o.lines = append(o.lines, t.Lookup(textDoneStep, st.Variable, st.From, st.To, result))
-		if st.Error != "" {
-			o.lines = append(o.lines, st.Error)
-		}
-		if st.Result != "succeeded" {
-			o.failed = true
-		}
-		if st.Run != "" {
-			o.runs = append(o.runs, runRef{id: st.Run, stack: o.stack})
-		}
-	}
-}
 
 // showRuns opens the Runs area: on the log when the action started exactly one run, on the list otherwise.
 func (m *Model) showRuns(refs []runRef) tea.Cmd {

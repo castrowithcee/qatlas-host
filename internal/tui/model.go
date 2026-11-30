@@ -421,6 +421,8 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.applyLog(msg)
 	case logTickMsg:
 		return m, m.logTick(msg)
+	case progressMsg:
+		return m, m.applyProgress(msg)
 	case containerLogMsg:
 		return m, m.applyContainerLog(msg)
 	case containerLogTickMsg:
