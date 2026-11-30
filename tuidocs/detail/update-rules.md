@@ -6,7 +6,7 @@ screens: ["title:title.updaterules", "title:title.tags", "title:title.changelog"
 ---
 # Update rules of a stack
 
-This form sets how the stack is updated. Saving changes only the update rules and leaves backup, check and compose files as they are. {save} checks the values and opens a question. Its {yes} creates a commit with the new rules in the stack folder and pushes it where the folder has a remote. The rules act from the next update. {no} or {enter} cancels.
+This form sets how the stack is updated. Saving changes only the update rules and leaves backup, check and compose files as they are. {save} checks the values and opens a question that lists only the changed fields, each with its old and new value. A save without a change is refused. A change to mode automatic, ceiling major, major jump direct or observation off is marked. Its {yes} creates a commit with the new rules in the stack folder and pushes it where the folder has a remote. The rules act from the next update. {no} or {enter} cancels.
 
 - {next} and {prev} move between the fields. {enter} chooses a value in a choice field.
 - Mode: automatic updates in the maintenance window, manual only on request.
@@ -15,8 +15,8 @@ This form sets how the stack is updated. Saving changes only the update rules an
 - Observation (minutes): a failure after an update rolls it back. 0 is off, at most 1440.
 - Trigger: Maintenance window, Polling or Webhook only. The interval of 30 to 86400 seconds counts with Polling only.
 - Promote source: the stack whose versions are taken over by default. Empty for none.
-- Tag filters and Changelog repositories are lists. {enter} on the field opens its editor.
-- Tag filters are optional. Without one, qhost takes only complete versions MAJOR.MINOR.PATCH, never a pre-release and never a moving tag such as latest or 2, and only tags with the same prefix (a leading v or none) and the same variant (the text after the first -, such as alpine) as the running version. A filter narrows that further and is not anchored: it matches anywhere in the tag, so write ^ and $ yourself.
+- Tag filters and Changelog repositories are lists. {enter} or a click on the field opens its editor.
+- Tag filters are optional. Without one, qhost takes only complete versions MAJOR.MINOR.PATCH, never a pre-release and never a moving tag such as latest or 2, and only tags with the same prefix (the text before the version, such as v, version-v or none), the same variant (the text after the version, such as -alpine) and the same build marker (-ls<n>, -r<n> or none) as the running version. A higher build of the same version counts as an update. A filter narrows that further and is not anchored: it matches anywhere in the tag, so write ^ and $ yourself.
 - Changelog repositories are optional. Without an entry, qhost takes the repository from the image label org.opencontainers.image.source.
 - {back} discards the form and asks first when something changed.
 

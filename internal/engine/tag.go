@@ -49,6 +49,12 @@ func staleRunIDs(ids []string, b *stacks.Backup, now time.Time) []string {
 	return stale
 }
 
+// BackupRuler is implemented by a Deployer that knows the backup rules in effect for a stack, with the
+// defaults and switches applied; nil when the stack is not backed up. The pruning of run tags follows it.
+type BackupRuler interface {
+	BackupRules(stack stacks.Stack) *stacks.Backup
+}
+
 // pruneTags deletes the old tags of this host and stack after the tag of a run was pushed. Its error never
 // touches the run's result.
 func (r *run) pruneTags() error {
@@ -56,7 +62,9 @@ func (r *run) pruneTags() error {
 	ctx, cancel := context.WithTimeout(e.base, tagTimeout)
 	defer cancel()
 	var rules *stacks.Backup
-	if r.st.Rules != nil {
+	if br, ok := e.cfg.Deployer.(BackupRuler); ok {
+		rules = br.BackupRules(r.st)
+	} else if r.st.Rules != nil {
 		rules = r.st.Rules.Backup
 	}
 	_, err := r.b.Copy.PruneTags(ctx, e.cfg.Host, r.rec.Stack, func(ids []string) []string {
