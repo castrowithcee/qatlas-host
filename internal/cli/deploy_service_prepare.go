@@ -16,7 +16,11 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 		Long: "prepare is the start step of the deploy service unit (ExecStartPre=+), which systemd runs as root before the\n" +
 			"service opens its channel. It runs the transitions of the deploy service that the host does not have yet,\n" +
 			"in order, and reports each on standard error, which is the service log. A transition changes only what\n" +
-			"belongs to it and follows no links. Of the stack folders the step touches only the .git of a bound folder of\n" +
+			"belongs to it and follows no links. In the stack folders the step touches only two things. The first: where\n" +
+			"/etc/qhost-deploy belongs to a user or group number that no account has any more (the removed account\n" +
+			"qhost-deploy), it gives that number back to root, in /etc/qhost-deploy (root:root, mode 0755) and in the bound folders of\n" +
+			"the system engine outside their data folders, owner and group each on their own, modes unchanged; a folder\n" +
+			"whose data folders cannot be told is reported and left, and the step stays pending. The second: the .git of a bound folder of\n" +
 			"the system engine that an earlier release shared with the group of its service account\n" +
 			"(core.sharedRepository=group): it makes it root-only as 'qhost source secure' does and reports each folder. A\n" +
 			"folder whose .git differs from that setup in anything else, or cannot be secured, is reported with the next\n" +

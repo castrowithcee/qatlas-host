@@ -56,11 +56,16 @@ func TestGoldenUpdateServiceProblem(t *testing.T) {
 		b := updateBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: update.tags.APP_VERSION: not an image variable of the stack")
 		return b
-	}, seq(toUpdateForm, keys("f2", "y"))...)
+	}, seq(toUpdateForm, keys("right", "f2", "y"))...)
 }
 
 func TestGoldenUpdateConfirm(t *testing.T) {
-	goldenUpdate(t, "detail.update.confirm", updateBackend, seq(toUpdateForm, keys("f2"))...)
+	// The ceiling goes to major, which is marked.
+	goldenUpdate(t, "detail.update.confirm", updateBackend, seq(toUpdateForm, keys("down", "right", "right", "f2"))...)
+}
+
+func TestGoldenUpdateSame(t *testing.T) {
+	goldenUpdate(t, "detail.update.same", updateBackend, seq(toUpdateForm, keys("f2"))...)
 }
 
 func TestGoldenUpdateConfirmLocal(t *testing.T) {
@@ -68,7 +73,7 @@ func TestGoldenUpdateConfirmLocal(t *testing.T) {
 		b := updateBackend()
 		b.status.Engine.Sources[0].Kind = control.SourceKindLocal
 		return b
-	}, seq(toUpdateForm, keys("f2"))...)
+	}, seq(toUpdateForm, keys("right", "f2"))...)
 }
 
 func TestGoldenUpdateDone(t *testing.T) {

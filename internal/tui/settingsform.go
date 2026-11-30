@@ -33,8 +33,7 @@ type settingsForm struct {
 	pathState
 	// notify is what the first step of a channel collected.
 	notify control.NotifyAddArgs
-	// stack is the stack a secret form belongs to.
-	stack string
+	stackSettings
 	// dirs and stackDir are the missing directories and the stack folder a data directory form is about.
 	dirs     []control.DirInfo
 	stackDir string
@@ -468,7 +467,7 @@ func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
 			return tea.Quit
 		case id == actUp && !handled && f.kind == formGeneral:
 			// Up above the first field leaves the form for the sub-tab line.
-			return m.leaveGeneral(func() tea.Cmd { m.setZone(kittui.ZoneSubtabs); return nil })
+			return m.leaveForm(func() tea.Cmd { m.setZone(kittui.ZoneSubtabs); return nil })
 		}
 	}
 	return nil
@@ -501,7 +500,7 @@ func (m *Model) discardForm() tea.Cmd {
 	f := m.set.form
 	if f.kind == formGeneral {
 		// The General page stays its form; discarding starts it again and leaves it for the sub-tab line.
-		return m.leaveGeneral(func() tea.Cmd { m.set.form = m.generalForm(); m.setZone(kittui.ZoneSubtabs); return nil })
+		return m.leaveForm(func() tea.Cmd { m.set.form = m.generalForm(); m.setZone(kittui.ZoneSubtabs); return nil })
 	}
 	if !f.form.Changed() {
 		m.dropForm()

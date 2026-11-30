@@ -76,7 +76,8 @@ func (e *Engine) SetSettings(ctx context.Context, name string, rules *stacks.Rul
 		}
 		return content, nil
 	}
-	return e.commitSettings(ctx, name, rules, edit, "qhost: settings of "+name)
+	message := func(old []byte) string { return settingsMessage(name, old, rules) }
+	return e.commitSettings(ctx, name, rules, edit, message)
 }
 
 // refuseUnknownFormat keeps a settings file with a format number this version does not read from being
@@ -105,7 +106,8 @@ func (e *Engine) RemoveSettings(ctx context.Context, name string) (string, error
 		}
 		return nil, nil
 	}
-	c, err := e.commitSettings(ctx, name, nil, edit, "qhost: remove settings of "+name)
+	message := func([]byte) string { return "qhost: remove settings of " + name }
+	c, err := e.commitSettings(ctx, name, nil, edit, message)
 	if err == nil && c == "" {
 		return "", ErrNoSettings
 	}
@@ -113,8 +115,9 @@ func (e *Engine) RemoveSettings(ctx context.Context, name string) (string, error
 }
 
 // commitSettings commits the settings file of the stack with the content edit makes of it (nil removes it)
-// and pushes the commit. rules are what the stack gets, checked against it; nil when the file is removed.
-func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.Rules, edit func([]byte) ([]byte, error), message string) (string, error) {
+// and pushes the commit. rules are what the stack gets, checked against it; nil when the file is removed. message
+// makes the commit message of the file as the branch has it.
+func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.Rules, edit func([]byte) ([]byte, error), message func([]byte) string) (string, error) {
 	b, err := e.cfg.Source()
 	if err != nil {
 		return "", err
@@ -137,7 +140,7 @@ func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.
 		if err := e.settingsBase(ctx, b, name, rules); err != nil {
 			return "", err
 		}
-		c, err := wc.CommitFile(ctx, stacks.SettingsPath(name), edit, message)
+		c, err := commitSettingsFile(ctx, wc, name, edit, message)
 		if errors.Is(err, gitrepo.ErrUnchanged) {
 			return "", nil
 		}
@@ -227,6 +230,20 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(with.Err.Error()))
 	}
 	return nil
+}
+
+// commitSettingsFile builds the commit of the settings file of the stack on the branch, with the message made of
+// the file as the branch has it. The caller holds the ref lock.
+func commitSettingsFile(ctx context.Context, wc WorkingCopy, name string, edit func([]byte) ([]byte, error), message func([]byte) string) (string, error) {
+	base, err := wc.RemoteHead(ctx)
+	if err != nil {
+		return "", err
+	}
+	old, err := wc.FileAt(ctx, base, stacks.SettingsPath(name))
+	if err != nil {
+		return "", fmt.Errorf("read the settings on the branch: %w", err)
+	}
+	return wc.CommitFile(ctx, stacks.SettingsPath(name), edit, message(old))
 }
 
 // landed fetches and reports whether the branch is at commit c. The caller holds the ref lock.

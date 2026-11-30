@@ -22,6 +22,8 @@ type settingChange struct {
 	// remote, when set, says that the command asks a server outside the host; it leads the consequence.
 	remote  string
 	details []string
+	// lines, where set, are the detail lines instead of details, as when some are marked.
+	lines []kittui.DialogLine
 	// danger marks a change that cannot be undone.
 	danger bool
 	op     settingOp
@@ -39,8 +41,12 @@ type settingChange struct {
 
 // askSetting asks for the confirmation of a change; without root the question shows the command.
 func (m *Model) askSetting(c settingChange) {
+	lines := c.lines
+	if lines == nil {
+		lines = dialogLines(c.details)
+	}
 	if m.euid() == 0 {
-		m.ask(c.title, c.question, c.consequence, c.details, c.danger, func() tea.Cmd {
+		m.askLines(c.title, c.question, c.consequence, lines, c.danger, func() tea.Cmd {
 			return m.writeCall(c.op, c.name, c.direct)
 		})
 		return
@@ -50,7 +56,7 @@ func (m *Model) askSetting(c settingChange) {
 		return
 	}
 	var gen int
-	m.askSudo(sudoAsk{title: c.title, question: c.question, consequence: c.consequence, remote: c.remote, lead: dialogLines(c.details),
+	m.askSudo(sudoAsk{title: c.title, question: c.question, consequence: c.consequence, remote: c.remote, lead: lines,
 		danger: c.danger, args: c.args, input: c.input,
 		begin: func() { gen = m.beginSetting() },
 		done: func(r sudoRun) tea.Cmd {
@@ -75,9 +81,10 @@ func (m *Model) beginSetting() int {
 type settingsEdit func(s *control.StackSettings)
 
 // askSettingsSet asks for the replacement of the settings of stack by what edit makes of the ones held now.
-func (m *Model) askSettingsSet(title kittui.TextID, question, consequence string, details []string, stack string, edit settingsEdit) {
+func (m *Model) askSettingsSet(title kittui.TextID, question, consequence string, lines []kittui.DialogLine, danger bool, stack string, edit settingsEdit) {
 	ctx := m.engineCtx(m.stackEngineOf(stack))
-	m.askSetting(settingChange{title: title, question: question, consequence: m.stackObserve(consequence, control.ObserveActionSettingsSet, stack), details: details,
+	m.askSetting(settingChange{title: title, question: question, consequence: m.stackObserve(consequence, control.ObserveActionSettingsSet, stack),
+		lines: lines, danger: danger,
 		op: opStackSettingsSet, name: stack,
 		direct: func(b Backend) (any, error) {
 			s, err := currentSettings(ctx, b, stack)

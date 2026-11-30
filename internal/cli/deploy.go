@@ -23,13 +23,15 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Short: "Start a manual run of a stack",
 		Long: "deploy starts a run of the stack at the commit the working copy has now; it does not fetch. It returns as\n" +
 			"soon as the run is started and prints its id; follow it with 'qhost stack runs' and 'qhost stack log <run>'. A\n" +
-			"stack with a run in progress, with local changes, that cannot be read or that is paused is refused.\n\n" +
+			"stack with a run in progress, with local changes, that cannot be read or that is paused is refused. The stack\n" +
+			"is named by its Compose project (see 'qhost help stack-capabilities'); for a stack with the finding\n" +
+			"project-renamed this decides to start the new project, next to the old one, which keeps running.\n\n" +
 			"A run of a stack that is deployed and has backup rules stops the stack and backs up its data first; any\n" +
 			"other run leaves it running. Then it pulls, starts and checks the new version, and starting recreates\n" +
 			"only the containers whose configuration or image changed. When a later step fails, the run is rolled\n" +
 			"back: the data is restored from the run's backup if there is one, a commit that puts the stack folder back\n" +
 			"to its deployed state is pushed to the branch, and that state is started and checked.\n" +
-			"A stack whose rollback fails is left stopped and paused until 'qhost stack resume' is run.\n\n" +
+			"A stack whose rollback fails is left stopped and paused until 'qhost stack resume' is run. Run it with sudo.\n\n" +
 			"A run ends the observation after an update, and nothing returns that update automatically afterwards.\n" +
 			"While the observation runs, a warning with its end goes to standard error; the command asks nothing\n" +
 			"and is not stopped.",
@@ -61,7 +63,7 @@ func newResumeCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"pause a failed rollback left on the stack, so polls and manual runs reach it again. It\n" +
 			"starts nothing and leaves the stack as it is: the failed commit stays marked, so the stack runs again on\n" +
 			"a new commit or with 'qhost stack deploy <stack>'. Find out first why the rollback failed with\n" +
-			"'qhost stack runs <stack>' and 'qhost stack log <run>'.",
+			"'qhost stack runs <stack>' and 'qhost stack log <run>'. Run it with sudo.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
@@ -92,7 +94,7 @@ func newRunsCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 		Use:   "runs [stack]",
 		Short: "List the recorded runs, newest first",
 		Long: "runs lists the recorded runs of all stacks, or of one stack, newest first, with trigger, result, duration, the Git tag the run set on its commit and the repository digest of the image of each service after the run (missing when there is none).\n" +
-			"The runs are those of one deploy service: without a stack all stacks of that service.",
+			"The runs are those of one deploy service: without a stack all stacks of that service. It runs without sudo for an administrator in the group qhost.",
 		Args: cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			var a control.RunsArgs
@@ -137,7 +139,7 @@ func newLogCommand(_ *cobracli.Program, state *notRunning) *cobra.Command {
 	logCmd := &cobra.Command{
 		Use:   "log <run>",
 		Short: "Print the log of one run",
-		Long:  "log prints the log of the run with the given id, as listed by 'qhost stack runs'.",
+		Long:  "log prints the log of the run with the given id, as listed by 'qhost stack runs'. It runs without sudo for an administrator in the group qhost.",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if !runIDShape.MatchString(args[0]) {

@@ -47,7 +47,7 @@ func newServiceLog(program *cobracli.Program, state *notRunning) *cobra.Command 
 			"entries of at least that level: debug, info, warn or error. --tail shows the last n entries (default\n" +
 			"100, 0 for all). --source names the service whose log is read; without it all are shown, and today\n" +
 			"the only one is qhost. --follow keeps running, asks about once a second for new entries and ends\n" +
-			"with Ctrl-C. With --output json every entry is an object.",
+			"with Ctrl-C. With --output json every entry is an object. The terminal interface shows the log with v in Runs.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			a := control.ServiceLogArgs{Source: source, Level: level, Tail: tail}
