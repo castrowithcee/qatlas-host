@@ -237,22 +237,27 @@ func settingsOutput(format output.Format, s control.StackSettings) []output.Fiel
 		}
 	}
 	if ch := s.Check; ch != nil {
-		if ch.Containers != nil {
-			add("check.containers", *ch.Containers)
-		}
-		if h := ch.HTTP; h != nil {
-			add("check.http.url", h.URL)
-			add("check.http.status", h.Status)
-			add("check.http.timeout", h.Timeout)
-			if h.Contains != "" {
-				add("check.http.contains", h.Contains)
-			}
-			if h.Excludes != "" {
-				add("check.http.excludes", h.Excludes)
-			}
-		}
+		checkOutput(ch, add)
 	}
 	return fields
+}
+
+// checkOutput adds the check settings to the text form of the settings.
+func checkOutput(ch *control.StackCheckSettings, add func(string, any)) {
+	if ch.Containers != nil {
+		add("check.containers", *ch.Containers)
+	}
+	if h := ch.HTTP; h != nil {
+		add("check.http.url", h.URL)
+		add("check.http.status", h.Status)
+		add("check.http.timeout", h.Timeout)
+		if h.Contains != "" {
+			add("check.http.contains", h.Contains)
+		}
+		if h.Excludes != "" {
+			add("check.http.excludes", h.Excludes)
+		}
+	}
 }
 
 // updateOutput adds the update settings to the text form of the settings.
