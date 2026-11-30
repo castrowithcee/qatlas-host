@@ -19,6 +19,22 @@ func listClickModel(t *testing.T, b *fakeBackend, to ...string) *Model {
 	return m
 }
 
+// addTagFilterByClick adds one entry to the open editor: the add hint opens the entry form, save takes it.
+func addTagFilterByClick(t *testing.T, m *Model, pattern string) {
+	t.Helper()
+	clickOn(t, m, "n add  e")
+	if m.set.form.editor.entry == nil {
+		t.Fatal("a click on add did not open the entry")
+	}
+	send(m, "down")
+	send(m, typed(pattern)...)
+	n := len(m.set.form.editor.entries)
+	clickOn(t, m, "F2 save")
+	if m.set.form.editor.entry != nil || len(m.set.form.editor.entries) != n+1 {
+		t.Fatal("a click on save did not add the entry")
+	}
+}
+
 func TestAClickOnTheTagFiltersOpensTheEditorAndSavesAfterConfirmation(t *testing.T) {
 	b := settingsBackend()
 	m := listClickModel(t, b, toUpdateForm...)
@@ -27,17 +43,8 @@ func TestAClickOnTheTagFiltersOpensTheEditorAndSavesAfterConfirmation(t *testing
 		t.Fatal("a click on the tag filters did not open the editor")
 	}
 	contains(t, m, "No tag filters")
-	// Add: the hint opens the entry form, a click on its first field takes the focus there.
-	clickOn(t, m, "n add  e")
-	if m.set.form.editor.entry == nil {
-		t.Fatal("a click on add did not open the entry")
-	}
-	send(m, "down")
-	send(m, typed("^2")...)
-	clickOn(t, m, "F2 save")
-	if m.set.form.editor.entry != nil || len(m.set.form.editor.entries) != 1 {
-		t.Fatal("a click on save did not add the entry")
-	}
+	// Add by the hint, save by a click.
+	addTagFilterByClick(t, m, "^2")
 	contains(t, m, "APP_VERSION  ^2")
 	// Change by a click on the row: a click on a marked entry opens it, one on an unmarked entry marks it first.
 	clickOn(t, m, "APP_VERSION")
@@ -66,10 +73,7 @@ func TestAClickOnTheTagFiltersOpensTheEditorAndSavesAfterConfirmation(t *testing
 	// Remove.
 	clickOn(t, m, "d remove")
 	contains(t, m, "No tag filters")
-	clickOn(t, m, "n add  e")
-	send(m, "down")
-	send(m, typed("^5")...)
-	clickOn(t, m, "F2 save")
+	addTagFilterByClick(t, m, "^5")
 	clickOn(t, m, "esc done")
 	contains(t, m, "APP_VERSION → ^5")
 	clickOn(t, m, saveButton)
