@@ -198,7 +198,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 		s := st.Stacks[n]
 		item := control.StackStatus{
 			Name: printable(n), Deployed: printable(s.Deployed), Pending: printable(s.Pending), Images: fingerprintInfos(s.Images),
-			ActiveRun: printable(snap.Active[n]), Findings: []control.FindingInfo{}, Removed: s.Removed, FailedVersions: printableMap(s.FailedVersions),
+			ActiveRun: printable(snap.Active[n]), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
 		}
 		if s.LastRun != nil {
 			item.LastRun = printable(s.LastRun.Result)

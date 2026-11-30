@@ -15,10 +15,10 @@ const notificationsTopic = `A notification channel receives the events it select
 Events (--events takes a comma list; without it a new channel receives all; a stored channel keeps the events it selected, except that a channel stored by an earlier release that selected failed also receives not-ready and ready):
 - succeeded: a run deployed a commit
 - failed: a run failed and no rollback was made
-- rolled-back: a run failed and the stack was rolled back to the previous state; with cause observation, the stack failed in the observation time after an update and qhost rolled that update back
+- rolled-back: a run failed and the stack was rolled back to the previous state; with cause observation, the stack failed in the observation time after an update, with cause not-ready it was still not ready at its end, and qhost rolled that update back
 - rollback-failed: a run failed and the rollback failed too; the stack is stopped and paused
-- not-ready: a run started the stack but its HTTP check did not get the expected answer; nothing was rolled back (see qhost help runs). A run that ended not-ready sends no succeeded
-- ready: a stack that a run left not ready is ready
+- not-ready: a run started the stack but its HTTP check did not get the expected answer, or the monitor found that a started stack no longer passes it (qhost help containers); nothing was rolled back or restarted (see qhost help runs). A run that ended not-ready sends no succeeded. With cause backup-missing, the stack was not ready at the end of the observation time but the backup of the update is missing, so nothing was changed
+- ready: a stack that was not ready passes its HTTP check again, with the time since which it was not
 - container-failed: the failure monitor found a container of an own stack failed (see qhost help containers); one message per failure with stack, kind, container and the time since which it failed
 - recovered: that failure ended; names the same container and how long it lasted, and whether qhost restarted it
 - recovery-failed: three repair attempts did not end the failure (see qhost help containers); sent once, names stack, kind, container, the time since which it failed and the number of attempts; with cause backup-missing, the stack failed in the observation time but the backup of the update is missing, so the update was not rolled back and nothing was changed

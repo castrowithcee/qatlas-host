@@ -43,7 +43,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Long: "status shows the host service and the deploy service. For the host service it shows whether it runs and its version\n" +
 			"and start time; for a user of the group qhost who is no administrator it shows that it runs and is reserved for administrators. The deploy\n" +
 			"service is shown as not set up until 'sudo qhost deploy-service setup'; then status asks it for its version and start time, the state of the last poll of each stack folder\n" +
-			"and, per stack, what is deployed, pending or running, the last run result, a pause after a failed rollback, the operator's pause and pin, the observation time after an update, and the findings,\n" +
+			"and, per stack, what is deployed, pending or running, the last run result, a pause after a failed rollback, the operator's pause and pin, the observation time after an update, not_ready since when its HTTP check fails, and the findings,\n" +
 			"and whether the maintenance window is open and when it opens next (see 'qhost window'). A stack is listed as\n" +
 			"stack.<name>; when another stack folder holds its name, as source.<id>.stack.<name> (see 'qhost help sources').\n" +
 			"A stack folder of the system engine with the finding git-unsafe shows the reason in git_unsafe and the next step in\n" +
@@ -273,7 +273,7 @@ func entryFields(prefix, engine string, e control.EngineStatus) []output.Field {
 		if r := s.Repair; r != nil {
 			out = append(out, output.Field{Name: p + "repair", Value: repairText(r)})
 		}
-		out = append(out, updateFields(p, s)...)
+		out = append(append(out, notReadyFields(p, s)...), updateFields(p, s)...)
 	}
 	return out
 }

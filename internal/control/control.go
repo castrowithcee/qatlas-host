@@ -309,6 +309,8 @@ type StackStatus struct {
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Failure is the container failure the monitoring found; it is cleared when the monitoring finds it recovered.
 	Failure *FailureInfo `json:"failure,omitempty"`
+	// NotReady is set while the stack's HTTP check does not pass; Since is when that began. Nothing of the answer.
+	NotReady *HoldInfo `json:"not_ready,omitempty"`
 	// Repair is the state of the automatic repair of a failure; nil when there is none.
 	Repair *RepairInfo `json:"repair,omitempty"`
 	// Observe is the update by qhost whose observation time is running; nil when none is.

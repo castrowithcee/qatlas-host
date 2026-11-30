@@ -20,7 +20,7 @@ On a folder row:
 
 On a stack row:
 
-- {enter} opens the stack. {toggle} ticks it for an action. After a run that started the stack without its HTTP check passing, the state reads not ready in the warning colour instead of the green deployed.
+- {enter} opens the stack. {toggle} ticks it for an action. While the HTTP check of the stack does not pass, after a run that started it or when the monitor finds it failing, the state reads not ready in the warning colour instead of the green deployed. It ends when the check passes again, or with the rollback at the end of the observation time.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 
 On every row:

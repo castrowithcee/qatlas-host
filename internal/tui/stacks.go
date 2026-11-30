@@ -274,7 +274,7 @@ func stateOf(st control.StackStatus) stackState {
 		return stateNeedsDirs
 	case slices.Contains(failedResults, st.LastRun):
 		return stateFailed
-	case st.LastRun == "not-ready":
+	case st.NotReady != nil:
 		return stateNotReady
 	case st.Pending != "":
 		return statePending
