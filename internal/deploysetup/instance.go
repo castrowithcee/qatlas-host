@@ -141,6 +141,19 @@ func (h Host) UserID(user string) (uint32, error) {
 	return a.uid, nil
 }
 
+// UserIDs returns the uid and the primary gid of user from /etc/passwd below root.
+func (h Host) UserIDs(user string) (uid, gid uint32, err error) {
+	users, err := h.readAccounts()
+	if err != nil {
+		return 0, 0, err
+	}
+	a, ok := users[user]
+	if !ok {
+		return 0, 0, fmt.Errorf("the user %s does not exist", user)
+	}
+	return a.uid, a.gid, nil
+}
+
 func (h Host) readAccounts() (map[string]account, error) {
 	out := map[string]account{}
 	err := h.readColon("/etc/passwd", 7, func(f []string) {

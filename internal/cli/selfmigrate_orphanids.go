@@ -2,9 +2,7 @@ package cli
 
 import (
 	"context"
-	"errors"
 	"fmt"
-	"io/fs"
 	"path/filepath"
 	"strings"
 
@@ -37,7 +35,7 @@ var orphanIDsTransition = transition{
 		report := reportOf(ctx)
 		var unjudged []string
 		for _, dir := range service.BoundDirs(filepath.Join(root, service.DefaultStateDir)) {
-			keep, err := dataPaths(filepath.Join(root, dir))
+			keep, err := stacks.DataPaths(filepath.Join(root, dir))
 			if err != nil {
 				_, _ = fmt.Fprintf(report, "%s: left %q as it is: %s\n", orphanIDsName, dir, err)
 				unjudged = append(unjudged, fmt.Sprintf("%q: %s", dir, err))
@@ -61,30 +59,6 @@ var orphanIDsTransition = transition{
 		}
 		return err
 	},
-}
-
-// dataPaths lists the paths below the stack folder dir that hold data and stay as they are: <stack>/data and the
-// sources of the bind mounts of every stack. A folder without stacks has none. It fails when a stack cannot be
-// read, because its bind mounts are not known then.
-func dataPaths(dir string) ([]string, error) {
-	list, err := stacks.Load(dir)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil
-	}
-	if err != nil {
-		return nil, err
-	}
-	var keep []string
-	for _, st := range list {
-		if st.Err != nil {
-			return nil, fmt.Errorf("stack %s cannot be read: %w", st.Name, st.Err)
-		}
-		keep = append(keep, st.RepoPath("data"))
-		for _, bm := range st.BindMounts {
-			keep = append(keep, st.RepoPath(bm))
-		}
-	}
-	return keep, nil
 }
 
 // orphanIDsPending says what the step still has to hand back, for 'qhost status'; empty when nothing.

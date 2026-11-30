@@ -26,10 +26,17 @@ var repairable = map[string]bool{
 // groups of the user have none, since nothing is repaired at Docker or at the groups of a user.
 var instanceRepairable = map[string]bool{"unit": true, "active": true, "linger": true, "channel": true, "state": true, "stored": true}
 
+// folderRepairable are the kinds of the checks of the stack folders of an engine that offer a repair; the report
+// of 'stack check' has none.
+var folderRepairable = map[string]bool{"grant": true, "git": true, "data": true, "owners": true}
+
 // isRepairable reports whether the check keeps the repairs of its findings.
 func isRepairable(id string) bool {
 	if rest, ok := strings.CutPrefix(id, "instance-"); ok {
 		return instanceRepairable[rest[strings.LastIndex(rest, "-")+1:]]
+	}
+	if rest, ok := strings.CutPrefix(id, "folders-"); ok {
+		return folderRepairable[rest[strings.LastIndex(rest, "-")+1:]]
 	}
 	return repairable[id]
 }

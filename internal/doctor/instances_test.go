@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -137,8 +138,10 @@ func TestInstanceEngineCheckSendsNothingToDocker(t *testing.T) {
 	var asked []string
 	f.env.Dial = func(_ context.Context, p string) error { asked = append(asked, p); return nil }
 	f.run()
-	if len(asked) != 1 || asked[0] != filepath.Join(f.root, "/run/user/1001/docker.sock") {
-		t.Errorf("sockets %v", asked)
+	// The instance asks only the socket of its own engine; the engines area asks the one of the system engine.
+	want := []string{filepath.Join(f.root, "/run/user/1001/docker.sock"), filepath.Join(f.root, "/var/run/docker.sock")}
+	if !slices.Equal(asked, want) {
+		t.Errorf("sockets %v, want %v", asked, want)
 	}
 }
 

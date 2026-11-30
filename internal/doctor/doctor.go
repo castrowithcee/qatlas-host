@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/rootless"
 )
 
 // NoRootReason is the reason of every check that is unchecked for lack of root.
@@ -75,6 +76,11 @@ type Env struct {
 	// Dial connects to the unix socket at path and closes it again, to see that an engine answers. Nil connects
 	// for real.
 	Dial func(ctx context.Context, path string) error
+	// Folders is the code of the commands the checks of the stack folders use.
+	Folders Folders
+	// RootlessScan asks the rootless engines of the host's users. Nil leaves out the check of the engines
+	// that have no deploy instance.
+	RootlessScan func(ctx context.Context) rootless.Scan
 	// Now is the clock of the name of a file set aside. Nil means time.Now.
 	Now func() time.Time
 }
@@ -83,7 +89,7 @@ type Env struct {
 func New(env Env) (*kit.Registry, error) {
 	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
 	for _, add := range []func(*kit.Registry, Env) error{
-		registerHostService, registerDeployService, registerInstances, registerHook, registerOwners, registerTransitions, registerDeployState, registerBinary,
+		registerHostService, registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerTransitions, registerDeployState, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err

@@ -151,17 +151,7 @@ func (e Env) checkEngine(ctx context.Context, inst deploysetup.Instance) ([]kit.
 		return []kit.Finding{{Severity: kit.SeverityError, Subject: sock, Cause: cause,
 			NextStep: "Start the rootless Docker engine of " + inst.User() + " (user unit docker.service); qhost does not repair Docker."}}, nil
 	}
-	dial := e.Dial
-	if dial == nil {
-		dial = func(ctx context.Context, path string) error {
-			c, err := (&net.Dialer{Timeout: 2 * time.Second}).DialContext(ctx, "unix", path)
-			if err == nil {
-				err = c.Close()
-			}
-			return err
-		}
-	}
-	switch err := dial(ctx, filepath.Join(e.Root, sock)); {
+	switch err := e.dial(ctx, filepath.Join(e.Root, sock)); {
 	case err == nil:
 		return nil, nil
 	case errors.Is(err, fs.ErrNotExist):
@@ -169,4 +159,16 @@ func (e Env) checkEngine(ctx context.Context, inst deploysetup.Instance) ([]kit.
 	default:
 		return bad("the socket does not accept a connection: " + err.Error())
 	}
+}
+
+// dial connects to the unix socket at path and closes it again, with the dial of Env when it has one.
+func (e Env) dial(ctx context.Context, path string) error {
+	if e.Dial != nil {
+		return e.Dial(ctx, path)
+	}
+	c, err := (&net.Dialer{Timeout: 2 * time.Second}).DialContext(ctx, "unix", path)
+	if err == nil {
+		err = c.Close()
+	}
+	return err
 }
