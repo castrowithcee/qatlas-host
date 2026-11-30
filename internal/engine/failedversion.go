@@ -45,8 +45,9 @@ func validateFailedVersions(m map[string]string) error {
 }
 
 // trackVersions updates what the run's result means for the versions of an update: a rolled-back step or
-// observed update locks its version, a successful update of a variable lifts its lock, and a successful step
-// starts the observation of the stack when its settings ask for one.
+// observed update locks its version, a successful update of a variable lifts its lock, and a successful or
+// not-ready step starts the observation of the stack when its settings ask for one. A not-ready step neither
+// locks nor lifts a lock.
 func (r *run) trackVersions(cur *StackState, rec RunRecord, now time.Time) {
 	cur.Observe = nil
 	switch {
@@ -59,7 +60,7 @@ func (r *run) trackVersions(cur *StackState, rec RunRecord, now time.Time) {
 	case rec.Result == ResultRolledBack && r.change != nil && r.back == nil:
 		cur.lockVersion(r.change.Variable, r.change.To)
 	}
-	if d := r.st.ObserveTime(); rec.Result == ResultSucceeded && changesVersions(rec.Trigger) && d > 0 {
+	if d := r.st.ObserveTime(); (rec.Result == ResultSucceeded || rec.Result == ResultNotReady) && changesVersions(rec.Trigger) && d > 0 {
 		cur.Observe = &Observation{Run: rec.ID, From: r.deployed, Commit: rec.Commit, Backup: rec.Backup,
 			Since: now, Until: now.Add(d)}
 		if r.change != nil {

@@ -17,7 +17,7 @@ const stopTimeout = 5 * time.Minute
 
 // Event is the outcome of one finished run, for notifications.
 type Event struct {
-	// Kind is the run's result: ResultSucceeded, ResultFailed, ResultRolledBack or ResultRollbackFailed.
+	// Kind is the run's result: ResultSucceeded, ResultFailed, ResultRolledBack, ResultRollbackFailed or ResultNotReady.
 	Kind   string
 	Stack  string
 	Run    string
@@ -109,7 +109,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 	rec.Duration = e.cfg.Clock.Now().Sub(rec.Started)
 	rec.Result, rec.Backup = out.result, out.backup
 	switch out.result {
-	case ResultFailed, ResultRolledBack:
+	case ResultFailed, ResultRolledBack, ResultNotReady:
 		rec.Error = e.text(out.cause.Error())
 	case ResultRollbackFailed:
 		rec.Error = e.text(out.cause.Error() + "; rollback failed: " + out.rollbackErr.Error())
@@ -141,7 +141,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			cur.Findings = append([]Finding{dataDirFinding(out.dirs)}, cur.Findings...)
 		}
 		switch rec.Result {
-		case ResultSucceeded:
+		case ResultSucceeded, ResultNotReady:
 			cur.Deployed, cur.FailedCommit = out.at, ""
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingProjectRenamed })
 		case ResultFailed:
@@ -163,7 +163,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			cur.Paused = &Pause{Time: now, Run: rec.ID, Reason: e.text(out.rollbackErr.Error())}
 			cur.Findings = append([]Finding{{Kind: FindingPaused, Detail: e.pauseDetail(cur.Paused)}}, cur.Findings...)
 		}
-		if rec.Result == ResultSucceeded || rec.Result == ResultRolledBack {
+		if slices.Contains([]string{ResultSucceeded, ResultRolledBack, ResultNotReady}, rec.Result) {
 			cur.DeployedTag = rec.Tag
 			cur.Images = rec.Images
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingTagRejected })
@@ -311,12 +311,12 @@ func (r *run) secured(ctx context.Context) outcome {
 		}
 	}
 	if err == nil {
-		if err = r.step("check", func() error { return d.Check(ctx, st, log) }); err != nil {
+		if err = r.check(ctx, st, &out); err != nil {
 			failedAt = "check"
 		}
 	}
 	if err == nil {
-		out.result, out.at = ResultSucceeded, r.rec.Commit
+		out.at = r.rec.Commit
 		return out
 	}
 	out.cause = fmt.Errorf("%s: %w", failedAt, err)

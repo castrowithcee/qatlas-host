@@ -257,6 +257,27 @@ func TestWindowUpdatesAutomaticStacksOneAfterAnother(t *testing.T) {
 	}
 }
 
+func TestWindowDoesNotCountANotReadyRunAsASuccess(t *testing.T) {
+	dep := &sequentialDeployer{}
+	h, clock, _ := windowHarness(t, dep, map[string]string{servicetest.Settings("plain-stack"): automaticRules})
+	dep.mu.Lock()
+	dep.notReady = true
+	dep.mu.Unlock()
+
+	openWindow(t, h, clock)
+	var runs control.RunsResult
+	if err := h.call(control.RunsCommand, control.RunsArgs{}, &runs); err != nil {
+		t.Fatal(err)
+	}
+	if runs.Runs[0].Trigger != engine.TriggerUpdate || runs.Runs[0].Result != engine.ResultNotReady {
+		t.Fatalf("runs = %+v", runs.Runs)
+	}
+	// a stack that did not succeed is not detected again: its stored result still offers the update
+	if s := storedUpdates(t, h, "demo-stack"); s.Items[0].Status != "update" {
+		t.Fatalf("demo-stack updates = %+v", s)
+	}
+}
+
 func TestWindowEndBeginsNothingNewAndAbortsNothing(t *testing.T) {
 	dep := &sequentialDeployer{}
 	majorRules := "version: 1\nupdate:\n  mode: automatic\n  ceiling: major\n"

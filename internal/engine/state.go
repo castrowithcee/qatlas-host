@@ -14,14 +14,15 @@ import (
 )
 
 const (
-	stateSchema = 2
+	stateSchema = 3
 	// keepRuns bounds the run history, and with it the run logs, per stack.
 	keepRuns = 50
 )
 
-// stateOlder are the older numbers of the state that are still read. Format 2 only added optional fields, so
-// a file in format 1 is a valid format 2; it is rewritten with stateSchema on the next change.
-var stateOlder = []int{1}
+// stateOlder are the older numbers of the state that are still read. Formats 2 and 3 only added optional
+// fields and a result word, so an older file is valid as it is; it is rewritten with stateSchema on the next
+// change.
+var stateOlder = []int{1, 2}
 
 // Results of a run.
 const (
@@ -33,6 +34,9 @@ const (
 	ResultRolledBack = "rolled-back"
 	// ResultRollbackFailed is a failed run whose rollback failed too; the stack is stopped and paused.
 	ResultRollbackFailed = "rollback-failed"
+	// ResultNotReady is a run whose containers run but whose HTTP check stayed red until its timeout. The
+	// commit counts as rolled out; the stack is neither rolled back nor locked, and it is not proven.
+	ResultNotReady = "not-ready"
 )
 
 // What started a run.

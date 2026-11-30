@@ -449,7 +449,7 @@ func (c *collector) runs() ([]control.RunInfo, Part) {
 // failedRun says whether a recorded result is a failure; a run still in progress has none yet.
 func failedRun(r control.RunInfo) bool {
 	switch r.Result {
-	case "failed", "rolled-back", "rollback-failed":
+	case "failed", "rolled-back", "rollback-failed", "not-ready":
 		return true
 	}
 	return false
