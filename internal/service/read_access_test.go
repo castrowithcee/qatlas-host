@@ -134,7 +134,7 @@ func TestReadAnswersHoldNoSecretValue(t *testing.T) {
 	h := boundWith(t, &printingDeployer{}, map[string]string{
 		// A versioned secrets file is a finding of the check, which names the place only.
 		"demo-stack/secrets.env": "VERSIONED_TOKEN=" + handSecret + "\n",
-	}, withPeers(t, p, &seen), withDocker(fd), withNotify(rcv), withBackups(&fakeBackups{}))
+	}, withPeers(t, p, &seen), withDocker(fd), withNotify(rcv), withBackups(&fakeBackups{}), withSizes(t))
 
 	// Root sets up a value of every kind the service keeps.
 	if err := h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "plain-stack", Key: "PLAIN_TOKEN", Value: stackSecret}, nil); err != nil {
@@ -200,6 +200,7 @@ func TestReadAnswersHoldNoSecretValue(t *testing.T) {
 		control.GrantListCommand:        {nil, control.GrantListArgs{Stack: "plain-stack"}},
 		control.ContainerLogsCommand:    {control.ContainerLogsArgs{Stack: "plain-stack"}, control.ContainerLogsArgs{Name: app.Name}},
 	}
+	maps.Copy(reads, otherReads(dep.ID, h.dir))
 	maps.Copy(reads, moreReads(dep.ID, h.dir))
 	if got, want := slices.Sorted(maps.Keys(reads)), commandsOf(reg, control.ClassRead); !slices.Equal(got, want) {
 		t.Fatalf("the test covers %v, the service reads with %v", got, want)
@@ -284,6 +285,14 @@ func TestProposalsOverTheChannelUseThePeerOfTheRequest(t *testing.T) {
 var refusingReads = []string{control.ReturnCheckCommand, control.PromoteCheckCommand, control.UpdatesSuggestCommand}
 
 // promoteReads are the calls of the reads that refuse here: the return check, and the promotion's; the target has no settings, so its check refuses.
+// otherReads are the reads of the features that keep their own cases.
+func otherReads(depID, dir string) map[string][]any {
+	reads := promoteReads(depID)
+	maps.Copy(reads, folderReads(dir))
+	maps.Copy(reads, sizeReads())
+	return reads
+}
+
 func promoteReads(depID string) map[string][]any {
 	return map[string][]any{
 		// The deploy run is no update run, so the check refuses.

@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/stacksize"
 )
 
 // testGit is the git layer of the next service a test starts; nil means the system git.
@@ -38,6 +39,9 @@ var testDeployer engine.Deployer
 
 // testBackups is the backup manager of the next service a test starts; nil means none.
 var testBackups service.Backups
+
+// testSizes is the size measurement of the next service a test starts; nil means none.
+var testSizes *stacksize.Service
 
 // testHostBackupOff is the host-wide backup switch of the service under test.
 var testHostBackupOff atomic.Bool
@@ -112,7 +116,7 @@ func startServiceLogged(t *testing.T, check service.PeerCheck, logOut io.Writer)
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(logOut, &slog.HandlerOptions{Level: slog.LevelDebug})),
-			service.Config{Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Registry: testRegistry, Changelog: testChangelog, Docker: testDocker, GroupFile: testGroupFile, PasswdFile: testPasswdFile,
+			service.Config{Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Sizes: testSizes, Registry: testRegistry, Changelog: testChangelog, Docker: testDocker, GroupFile: testGroupFile, PasswdFile: testPasswdFile,
 				HostBackupOff: func() bool { return testHostBackupOff.Load() }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })

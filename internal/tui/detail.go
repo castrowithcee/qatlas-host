@@ -43,6 +43,7 @@ type detailState struct {
 	cl, bk    part
 	origin    originState
 	sec       part
+	sizes     sizeState
 	hooks     HookListResult
 	hk        part
 	grants    control.GrantListResult
@@ -55,13 +56,6 @@ type changelogMsg struct {
 	stack string
 	gen   int
 	res   control.ChangelogResult
-	err   error
-}
-
-type secretsMsg struct {
-	stack string
-	gen   int
-	res   control.SecretListResult
 	err   error
 }
 
@@ -87,34 +81,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants())...)
-}
-
-// readSecrets reads the key names of the secrets of the stack shown.
-func (m *Model) readSecrets() tea.Cmd {
-	d := &m.detail
-	if d.stack == "" || d.sec.loading {
-		return nil
-	}
-	d.sec.loading = true
-	ctx, b, stack, gen := m.engineCtx(d.engine), m.backend, d.stack, d.gen
-	return func() tea.Msg {
-		res, err := b.Secrets(ctx, stack)
-		return secretsMsg{stack: stack, gen: gen, res: res, err: err}
-	}
-}
-
-func (m *Model) applySecrets(msg secretsMsg) {
-	d := &m.detail
-	if msg.gen != d.gen || msg.stack != d.stack {
-		return
-	}
-	d.sec.loading = false
-	if d.sec.err = msg.err; msg.err != nil {
-		d.sec.loaded, d.secrets = false, control.SecretListResult{}
-		return
-	}
-	d.sec.loaded, d.secrets = true, msg.res
+	return tea.Batch(append(cmds, m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -242,6 +209,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	section(textDetailHooks, func(w int) []string { return m.hookSectionLines(r, w) })
 	section(textDetailGrants, m.grantSectionLines)
 	section(textDetailBackups, m.backupLines)
+	lines = append(lines, m.sizeSection(width)...)
 	section(textDetailRuns, func(w int) []string { return m.runLines(r.engine, r.name, w) })
 	section(textDetailCapabilities, func(w int) []string { return m.capabilityLines(r.name, w) })
 	return lines
