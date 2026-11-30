@@ -49,7 +49,7 @@ const updateLong = "update moves the image version variables of each named stack
 	"one after another. Every stack is checked first: one that has no settings, was never deployed, has\n" +
 	"local changes or undeployed commits, is paused or has a run in progress refuses the whole call before\n" +
 	"anything changes. The deploy key needs write access to the branch. The command waits until the last\n" +
-	"step is done and exits with 1 when a stack was not updated. One stack without --version and --var also\n" +
+	"step is done and exits with 1 when a stack was not updated. Run it with sudo; one stack without --version and --var also\n" +
 	"runs without sudo when a grant for update.run covers it (see qhost help grants)."
 
 func newUpdateCommand(program *cobracli.Program, state *notRunning) *cobra.Command {

@@ -20,7 +20,7 @@ const rollbackLong = "rollback sets the image version variables that the update 
 	"One of --restore-data and --keep-data is required, with no default, so no data is lost by accident.\n" +
 	"--restore-data puts back the backup that update made: everything written to the data directories and\n" +
 	"volumes since is lost, and it needs that backup and backup rules for the current data. --keep-data leaves\n" +
-	"the data as it is, but the older version may not understand data a newer one migrated.\n\n" +
+	"the data as it is, but the older version may not understand data a newer one migrated. See 'qhost help backups'.\n\n" +
 	"The return is a secured run of its own: it pulls the old versions first, and a failed pull fails the run\n" +
 	"before anything is stopped. Then it stops the stack and backs up its current data when the stack has\n" +
 	"backup rules, commits the old versions to the stack's .env and pushes the commit, restores the backup with\n" +
@@ -30,7 +30,7 @@ const rollbackLong = "rollback sets the image version variables that the update 
 	"for 'qhost stack update' (never deployed, local changes, run in progress, paused or stopped), but a pinned\n" +
 	"stack is allowed. At a terminal the command shows the versions and asks first (default no); without a\n" +
 	"terminal it refuses unless --yes is given (with --agent, --yes is always needed). It exits with 1 when the\n" +
-	"return did not succeed."
+	"return did not succeed. Run it with sudo."
 
 func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var restore, keep bool
