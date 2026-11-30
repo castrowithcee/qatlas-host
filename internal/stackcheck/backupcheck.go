@@ -41,10 +41,11 @@ func backupFunction(s stacks.Stack, hostOff bool) Function {
 		return f
 	}
 	plan := stacks.EffectiveBackup(s, hostOff)
+	f.Source = plan.Source
 	switch plan.Source {
 	case stacks.BackupOffHost:
 		f.Reason = "backups are switched off for the host"
-		f.Action = "Switch the host's backups on again."
+		f.Action = "Run 'sudo qhost stack backup host on' to switch the host's backups on again."
 		return f
 	case stacks.BackupOffStack:
 		f.Reason = "backup.enabled is false in the stack settings"
@@ -63,6 +64,13 @@ func backupFunction(s stacks.Stack, hostOff bool) Function {
 			return f
 		}
 	}
+	f.Works, f.Reason = true, savesText(plan)
+	return f
+}
+
+// savesText says what a backup of the plan saves; for the default it also says how to change or switch it off.
+func savesText(plan stacks.BackupPlan) string {
+	b := plan.Rules
 	var parts []string
 	if len(b.Paths) > 0 {
 		parts = append(parts, "the data directories "+strings.Join(b.Paths, ", "))
@@ -73,6 +81,10 @@ func backupFunction(s stacks.Stack, hostOff bool) Function {
 	if len(b.Command) > 0 {
 		parts = append(parts, "the output of the backup command")
 	}
-	f.Works, f.Reason = true, "a backup saves "+strings.Join(parts, " and ")
-	return f
+	saves := strings.Join(parts, " and ")
+	if plan.Source != stacks.BackupDefault {
+		return "a backup saves " + saves
+	}
+	return "the default backup saves " + strings.Replace(saves, "directories", "directory", 1) +
+		"; set backup in the stack settings to change it, or backup.enabled: false to switch it off"
 }

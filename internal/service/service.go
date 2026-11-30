@@ -220,7 +220,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerWindowCommands(registry, win); err != nil {
 		return err
 	}
-	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status); err != nil {
+	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
 	if err := registerChangeCommands(registry, eng); err != nil {
@@ -248,13 +248,13 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	grantSvc := &grantService{
 		store: grantStore, users: admins.Database{Group: db.group, Passwd: db.passwd}, now: grantNow,
-		stackKnown: eng.hasStack, stackSetup: eng.stackSetup, log: log,
+		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
-	if err := registerSettingsCommands(registry, eng, secrets.Apply, log); err != nil {
+	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, secrets.Apply, log); err != nil {
 		return err
 	}
 	if err := registerGrantCommands(registry, grantSvc); err != nil {

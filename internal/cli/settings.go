@@ -59,7 +59,7 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			if err := credentialCall(c, state, control.StackSettingsGetCommand, control.StackSettingsArgs{Stack: args[0]}, &res); err != nil {
 				return err
 			}
-			fields := []output.Field{{Name: "stack", Value: res.Stack}, {Name: "configured", Value: res.Settings != nil}}
+			fields := settingsHead(program.Format(), res)
 			if res.Settings != nil {
 				fields = append(fields, settingsOutput(program.Format(), *res.Settings)...)
 			}

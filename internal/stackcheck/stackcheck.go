@@ -70,6 +70,8 @@ type Function struct {
 	Mode   string
 	Reason string
 	Action string
+	// Source is where the backup comes from, for FuncBackup only; one of the stacks.Backup constants.
+	Source string
 }
 
 // Report is the answer for one stack: its functions in the order deploy, update, rollback, backup, redact, and

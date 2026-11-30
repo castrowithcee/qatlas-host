@@ -44,10 +44,10 @@ func runsAnswer(err error) error {
 	return err
 }
 
-func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult) error {
+func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult, hostBackupOff func() bool) error {
 	commands := map[string]control.Command{
 		control.StatusCommand: reading(func(context.Context, json.RawMessage) (any, error) {
-			return control.StatusResult{Version: version, StartedAt: started, Engine: engineStatus(eng.snapshotsEach()), Window: window()}, nil
+			return control.StatusResult{Version: version, StartedAt: started, Engine: engineStatus(eng.snapshotsEach()), Backups: backupSwitch(hostBackupOff), Window: window()}, nil
 		}),
 		control.DeployCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.DeployArgs

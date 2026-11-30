@@ -786,7 +786,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		}
 		for _, f := range rep.Functions {
 			out.Functions = append(out.Functions, control.StackFunction{
-				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: text(f.Reason), Action: text(f.Action),
+				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: text(f.Reason), Action: text(f.Action), Source: f.Source,
 			})
 		}
 		for _, f := range rep.Findings {
