@@ -43,6 +43,9 @@ func TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents(t *testing.T) {
 	if b, _ := os.ReadFile(path); string(b) != settingsFormat1 {
 		t.Fatalf("a read changed the file:\n%s", b)
 	}
+	if errs := notifier.CheckFormats(dir); len(errs) != 0 {
+		t.Fatalf("format 1 refused: %v", errs)
+	}
 	// only format 2 is written
 	if err := s.Remove("quiet"); err != nil {
 		t.Fatal(err)
@@ -51,8 +54,8 @@ func TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents(t *testing.T) {
 	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":2`) || !strings.Contains(string(b), "not-ready") {
 		t.Fatalf("written file:\n%s", b)
 	}
-	if err := notifier.CheckFormat(dir); err != nil {
-		t.Fatal(err)
+	if errs := notifier.CheckFormats(dir); len(errs) != 0 {
+		t.Fatalf("format 2 refused: %v", errs)
 	}
 }
 
