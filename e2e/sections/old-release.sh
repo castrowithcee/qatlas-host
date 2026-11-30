@@ -11,12 +11,18 @@
 # the one of the program. The .git that $old_release made group-writable for its service user is root-only without
 # core.sharedRepository, the journal shows the transition stack-git-root-only with the folder, no finding git-unsafe
 # shows and a new run succeeds, all without source secure.
-# The real self-update of $mid_release then installs a test release of the sources: the numbers of the removed
-# account are still on /etc/qhost-deploy and the stack folder, and the transition deploy-orphan-ids, which the output
-# of the update shows, gives them to root: /etc/qhost-deploy is root:root 755, nothing outside the data folder
-# carries the numbers any more, the file in the data folder keeps them, status shows no pending transition, the
-# terminal interface answers and window set succeeds. After a restart of the host, which makes /run afresh, the
-# services start again and the start step reports all three transitions as already done.
+# The real self-update of $mid_release then installs $or_fail, a test release of the sources whose register of
+# 'update migrate' ends with a transition that always fails: the run takes back what deploy-orphan-ids did and ends
+# with exit code 79, the self-update of $mid_release only warns, keeps $or_fail and restarts, and the deploy service
+# does not start, because its start step sees the mark of the run that was taken back and names 'sudo qhost doctor'.
+# /etc/qhost-deploy, the stack folder and the tmpfiles rules are as before that update, and the transitions have no
+# log. The self-update of $or_fail, which runs the transition step of the kit, then installs $or_new, a test release of
+# the sources: the numbers of the removed account are still on /etc/qhost-deploy and the stack folder, and the
+# transition deploy-orphan-ids, which the output of the update shows, gives them to root: /etc/qhost-deploy is
+# root:root 755, nothing outside the data folder carries the numbers any more, the file in the data folder keeps
+# them, the deploy service runs, status shows no pending transition, the terminal interface answers and window set
+# succeeds. After a restart of the host, which makes /run afresh, the services start again and the start step
+# reports all three transitions as already recorded in its log.
 # Needs no other section, but a host without qhost: it runs alone or after uninstall, the last section of the full
 # run, whose leftover drop-in of the deploy unit it removes.
 # Sourced by run.sh; defines only functions and constants.
@@ -27,8 +33,12 @@ or_base=/srv/qd-old
 or_state=/var/lib/qhost-deploy/sources/srv-qd-old/deploy/state.json
 or_page=/usr/local/share/man/man1/qhost-deploy-service-setup.1
 or_saved=/root/qhost-deploy-service-setup.1.old
-# or_new is the version of the test release of the sources, newer than $mid_release.
+# or_fail is the version of the test release of the sources with the failing transition, newer than $mid_release;
+# or_new is the version of the test release of the sources, newer than $or_fail.
+or_fail=v0.8.9
 or_new=v0.9.0
+# or_transitions is the folder of the log of the transitions on the host.
+or_transitions=/var/lib/qhost-host/transitions
 
 # old_release_build builds the release $1 from its tag in the code repository, signed and trusted like the test
 # releases of release_build, with the modules of its own go.mod.
@@ -42,6 +52,36 @@ old_release_build() {
 	sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" \
 		"$src/release.json" >"$dir/release.json"
 	release_make "$src" "$dir/release.json" "$dir/overlay.json" "$1"
+}
+
+# or_failing_build builds the test release $or_fail of the sources, the way release_build does after it built
+# $or_new, with a register of 'update migrate' whose last transition always fails.
+or_failing_build() {
+	dir=$work/releasebuild
+	cat >"$dir/transitions-failing.go" <<'EOF'
+package cli
+
+import (
+	"context"
+	"errors"
+)
+
+var transitions = []transition{deployRootTransition, orphanIDsTransition, {
+	name:  "e2e-failure",
+	done:  func(context.Context, string) (bool, error) { return false, nil },
+	apply: func(context.Context, string) error { return errors.New("invented failure of the e2e scenario") },
+}}
+EOF
+	printf '{"Replace":{"%s":"%s","%s":"%s"}}' "$root/internal/release/release.go" "$dir/release.go" \
+		"$root/internal/cli/selfmigrate_transitions.go" "$dir/transitions-failing.go" >"$dir/overlay-failing.json"
+	release_make "$root" "$dir/release.json" "$dir/overlay-failing.json" "$or_fail"
+}
+
+# or_snapshot prints the tmpfiles rules and owner, group and mode of /etc/qhost-deploy and of the stack folder
+# outside its data folder and .git, which a run that was taken back leaves as they were.
+or_snapshot() {
+	docker exec "$host" sh -c 'cat /etc/tmpfiles.d/qhost-deploy.conf /etc/tmpfiles.d/qhost-hook.conf &&
+		find /etc/qhost-deploy "$1" -path "$1/.git" -prune -o -path "$1/old-demo/data" -prune -o -printf "%p %u %g %m\n" | sort' sh "$or_base"
 }
 
 # or_git_safe succeeds when source list shows no finding git-unsafe for the local source.
@@ -91,16 +131,18 @@ or_moved() {
 
 # scenario_old_update installs $old_release, sets up its deploy service as the user qhost-deploy with a run history,
 # puts the engine state into format 1 and the numbers of qhost-deploy onto /etc/qhost-deploy and the stack folder,
-# updates with the self-update of $old_release to $mid_release and with that of $mid_release to the test release
-# $or_new of the sources, and checks the host after each update without any other command.
+# updates with the self-update of $old_release to $mid_release, with that of $mid_release to the test release $or_fail
+# of the sources, whose run is taken back, and with that of $or_fail to the test release $or_new, and checks the host
+# after each update without any other command.
 scenario_old_update() {
-	step "the releases $old_release and $mid_release are built from their tags and the test release $or_new from the sources"
+	step "the releases $old_release and $mid_release are built from their tags and the test releases $or_new and $or_fail from the sources"
 	if docker exec "$host" test -e /usr/local/bin/qhost; then
 		fail 'qhost is installed; the section old-release needs a host without it, so run it alone or after uninstall'
 	fi
 	old_release_build "$old_release"
 	old_release_build "$mid_release"
 	release_build "$or_new"
+	or_failing_build
 	# The drop-in of the scenario that uninstall leaves names flags $old_release may not know.
 	docker exec "$host" sh -ec 'rm -rf /etc/systemd/system/qhost-deploy.service.d && systemctl daemon-reload' ||
 		fail 'cannot remove the drop-in of the deploy unit'
@@ -239,10 +281,37 @@ EOF
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the update did not succeed: $(qd stack log "$run")"
 	or_runs=$(stack_run_count old-demo)
 
-	step "sudo qhost update of $mid_release installs $or_new, which gives the numbers of the removed account to root"
+	step "sudo qhost update of $mid_release installs $or_fail, whose failing transition takes the run back, and the deploy service does not start"
+	before=$(or_snapshot) || fail "cannot read the state before the update to $or_fail"
+	[ -n "$(or_orphans)" ] || fail 'nothing carries the numbers of qhost-deploy before the update'
+	release_publish "$or_fail"
+	since=$(docker exec "$host" date +%s)
+	# $mid_release takes the failure of the transition step as a warning, restarts, and the start of the deploy service fails.
+	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') && fail "the update to $or_fail succeeded: $out"
+	for want in 'transition e2e-failure: failed: apply: invented failure of the e2e scenario' 'transition deploy-orphan-ids: taken back' \
+		'the run was taken back' "Run 'sudo qhost doctor' for the cause and the next step." \
+		'warning: the transitions of the new release did not all run: exit status 79' "systemctl restart qhost-deploy failed"; do
+		printf '%s' "$out" | grep -qF "$want" || fail "the update to $or_fail does not report '$want': $out"
+	done
+	docker exec "$host" qhost version 2>&1 | grep -q "$or_fail" || fail "the installed version is not $or_fail: $(docker exec "$host" qhost version 2>&1)"
+	[ "$(docker exec "$host" systemctl is-active qhost-deploy || true)" != active ] || fail 'the deploy service runs after the run was taken back'
+	or_journal "$since" | grep -qF "the update to $or_fail took its transitions back, so the deploy service does not start" ||
+		fail "the journal does not show the refused start: $(or_journal "$since")"
+	or_journal "$since" | grep -qF "Run 'sudo qhost doctor' for the cause and the next step" ||
+		fail "the refused start does not name the doctor: $(or_journal "$since")"
+	if or_journal "$since" | grep -q '^transition '; then fail "the refused start ran transitions: $(or_journal "$since")"; fi
+	[ "$(or_snapshot)" = "$before" ] || fail "the run that was taken back left changes: $(or_snapshot)"
+	docker exec "$host" test -e "$or_transitions/taken-back-$or_fail" || fail "the mark taken-back-$or_fail is missing"
+	if docker exec "$host" test -e "$or_transitions/log.json"; then fail 'the run that was taken back left a log of the transitions'; fi
+	log "scenario: updated from $mid_release to $or_fail, taken back; start step: $(or_journal "$since" | grep '^qhost: ' | sort -u | tr '\n' ';')"
+	# The unit keeps restarting the refused start until its start limit; an administrator stops it and clears that.
+	docker exec "$host" sh -ec 'systemctl stop qhost-deploy && systemctl reset-failed qhost-deploy' ||
+		fail 'cannot stop and reset the refused deploy service'
+
+	step "sudo qhost update of $or_fail installs $or_new, which gives the numbers of the removed account to root"
 	release_publish "$or_new"
 	since=$(docker exec "$host" date +%s)
-	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $mid_release failed: $out"
+	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $or_fail failed: $out; journal: $(or_journal "$since")"
 	wait_for 'the updated services' 60 service_serving
 	docker exec "$host" qhost version 2>&1 | grep -q "$or_new" || fail "the installed version is not $or_new: $(docker exec "$host" qhost version 2>&1)"
 	wait_for 'the webhook receiver after the update' 30 hook_listening
@@ -262,7 +331,7 @@ EOF
 	if printf '%s' "$out" | grep -q pending_transition; then fail "qhost status shows a pending transition: $out"; fi
 	as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m' >/dev/null 2>&1 ||
 		fail "window set fails after the update: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m 2>&1' || true)"
-	log "scenario: updated from $mid_release to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^deploy-orphan-ids: ' | tr '\n' ';')"
+	log "scenario: updated from $or_fail to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^deploy-orphan-ids: ' | tr '\n' ';')"
 
 	step 'the terminal interface starts and shows the stacks of the deploy service'
 	tui_tmux kill-server >/dev/null 2>&1 || true
@@ -276,9 +345,9 @@ EOF
 
 # scenario_old_reboot restarts the host container of scenario_old_update, whose /run is a tmpfs: systemd boots,
 # the tmpfiles rules make the channel and the marker folder afresh, and the services start; the start step of the
-# deploy service reports all three transitions as already done.
+# deploy service reports all three transitions as already recorded in its log.
 scenario_old_reboot() {
-	step 'after a restart of the host the services start again and the start step reports the transitions as already done'
+	step 'after a restart of the host the services start again and the start step reports the transitions as already recorded'
 	since=$(docker exec "$host" date +%s)
 	docker restart -t 60 "$host" >/dev/null || fail 'cannot restart the host'
 	wait_for 'the host to boot' 90 host_booted
@@ -286,7 +355,7 @@ scenario_old_reboot() {
 	wait_for 'the webhook receiver after the restart' 30 hook_listening
 	or_moved
 	for t in deploy-service-as-root stack-git-root-only deploy-orphan-ids; do
-		or_journal "$since" | grep -q "transition $t: already done" ||
+		or_journal "$since" | grep -q "transition $t: already recorded" ||
 			fail "the start step after the restart does not report the done transition $t: $(or_journal "$since")"
 	done
 	if or_journal "$since" | grep -q -e 'transition .*: applied' -e 'manpages: updated'; then

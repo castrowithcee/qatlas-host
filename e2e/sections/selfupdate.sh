@@ -291,7 +291,7 @@ scenario_selfupdate() {
 	if printf '%s' "$out" | grep -q 'did not all run'; then fail "the transitions of v0.2.0 failed: $out"; fi
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] ||
 		fail "the transition did not run exactly once: $(docker exec "$host" cat "$transition_marker" 2>&1)"
-	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already done' || fail "the update does not report the done move of the deploy service: $out"
+	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the update does not report the done move of the deploy service: $out"
 	as_admin 'qhost status >/dev/null 2>&1' || fail "qhost status fails after the update: $(as_admin 'qhost status 2>&1')"
 	qd source list >/dev/null || fail "qhost source list fails after the update: $(qd source list)"
 	log "scenario: updated to v0.2.0, host service pid $hpid -> $(service_pid qhost), deploy service pid $pid -> $(service_pid), instance pid $ipid -> $(service_pid "$su_unit"), services answering: $out"
@@ -303,8 +303,8 @@ scenario_selfupdate() {
 
 	step 'sudo qhost update migrate repeats the transitions of the installed release without a second effect'
 	out=$(as_admin 'sudo qhost update migrate 2>&1') || fail "the repeated transitions failed: $out"
-	printf '%s' "$out" | grep -q 'transition e2e-marker: already done' || fail "the repeat does not report the done transition: $out"
-	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already done' || fail "the repeat does not report the moved deploy service: $out"
+	printf '%s' "$out" | grep -q 'transition e2e-marker: already recorded' || fail "the repeat does not report the done transition: $out"
+	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the repeat does not report the moved deploy service: $out"
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] || fail 'the repeated transitions ran the transition again'
 
 	step 'a release with a tampered checksums.txt is refused and changes nothing'
@@ -359,7 +359,7 @@ scenario_selfupdate() {
 	if printf '%s' "$out" | grep -qF "overrides the installed unit of $su_unit"; then fail "the update warns about an instance unit that is not overridden: $out"; fi
 	if printf '%s' "$out" | grep -q 'instances were not all renewed'; then fail "the renewal of the instance failed: $out"; fi
 	# v0.3.0 has only the transition of the sources, which has nothing to do without a deploy service.
-	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already done' || fail "the update to v0.3.0 does not report the done transition: $out"
+	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the update to v0.3.0 does not report the done transition: $out"
 	if printf '%s' "$out" | grep -q -e 'transition .*applied' -e 'transition e2e-marker' -e 'did not all run'; then fail "v0.3.0 applies no transition, but the update reports one: $out"; fi
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] || fail 'the update to v0.3.0 touched the marker of the transition'
 	[ "$(service_pid qhost)" != "$hpid" ] && [ "$(service_entered qhost)" != "$hentered" ] || fail 'the host service was not restarted by the update'
