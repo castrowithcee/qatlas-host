@@ -13,7 +13,7 @@ import (
 // deployed commit. Nil when none is.
 func runningObserve(s engine.StackState, now time.Time) *control.ObserveInfo {
 	if o := s.Observe; o != nil && now.Before(o.Until) && o.Commit == s.Deployed {
-		return &control.ObserveInfo{Commit: printable(o.Commit), Until: o.Until}
+		return observeInfo(o)
 	}
 	return nil
 }
