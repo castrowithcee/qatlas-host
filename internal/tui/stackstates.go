@@ -1,6 +1,12 @@
 package tui
 
-import kittui "github.com/castrowithcee/qatlas-kit/tui"
+import (
+	"slices"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+)
 
 var stateTexts = map[stackState]kittui.TextID{
 	stateRunning: textStateRunning, stateRollbackPause: textStateRollbackPause, stateUnreadable: textStateUnreadable,
@@ -33,4 +39,22 @@ var resultTexts = map[string]kittui.TextID{
 
 var modeTexts = map[string]kittui.TextID{
 	"automatic": textModeAutomatic, "manual": textModeManual, "none": textModeNone,
+}
+
+// runState is the state of a stack that nothing holds or blocks, from its last run and its deployment. A not-ready
+// run ranks above a running observation, which it starts as well.
+func runState(st control.StackStatus) stackState {
+	switch {
+	case slices.Contains(failedResults, st.LastRun):
+		return stateFailed
+	case st.LastRun == "not-ready":
+		return stateNotReady
+	case st.Observe != nil:
+		return stateObserving
+	case st.Pending != "":
+		return statePending
+	case st.Deployed != "":
+		return stateDeployed
+	}
+	return stateNotDeployed
 }

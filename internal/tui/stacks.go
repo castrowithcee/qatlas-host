@@ -274,18 +274,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateContainerFailed
 	case slices.ContainsFunc(st.Findings, func(f control.FindingInfo) bool { return f.Kind == findingDataDirMissing }):
 		return stateNeedsDirs
-	case slices.Contains(failedResults, st.LastRun):
-		return stateFailed
-	case st.LastRun == "not-ready":
-		return stateNotReady
-	case st.Observe != nil:
-		return stateObserving
-	case st.Pending != "":
-		return statePending
-	case st.Deployed != "":
-		return stateDeployed
 	}
-	return stateNotDeployed
+	return runState(st)
 }
 
 // applyUpdates takes the versions of the update detection, which are newer than the working copy's when the
