@@ -73,15 +73,16 @@ func (o *ownerHost) dir(p string, uid, gid int) {
 	o.owners[full] = [2]int{uid, gid}
 }
 
-func TestOrphanIDsAreTheNumbersOfTheConfigFolderThatNoAccountHas(t *testing.T) {
+func TestOrphanIDsAreTheNumbersOfTheConfigFolderThatNoAccountOrTheOldOneHas(t *testing.T) {
 	for _, tc := range []struct {
 		name, passwd, groups string
 		uid, gid             int
 		want                 OrphanIDs
 	}{
 		{"both gone", basePasswd, baseGroups, 996, 996, OrphanIDs{996, 996}},
-		{"account has the uid", oldPasswd, baseGroups, 996, 996, OrphanIDs{-1, 996}},
-		{"group has the gid", basePasswd, oldGroups, 996, 996, OrphanIDs{996, -1}},
+		{"another account has the uid", basePasswd + "newcomer:x:996:996::/home/n:/bin/bash\n", baseGroups, 996, 996, OrphanIDs{-1, 996}},
+		{"another group has the gid", basePasswd, baseGroups + "newcomer:x:996:\n", 996, 996, OrphanIDs{996, -1}},
+		{"the old account and group still have them", oldPasswd, oldGroups, 996, 996, OrphanIDs{996, 996}},
 		{"only the group is gone", basePasswd, baseGroups, 0, 996, OrphanIDs{-1, 996}},
 		{"root owns it", basePasswd, baseGroups, 0, 0, OrphanIDs{-1, -1}},
 	} {

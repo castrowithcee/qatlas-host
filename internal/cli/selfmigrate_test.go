@@ -4,13 +4,16 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/release/releasetest"
+	"github.com/castrowithcee/qatlas-kit/selfupdate"
 )
 
 // useTestTransition registers one transition that writes a marker below the root and counts its runs.
@@ -69,7 +72,7 @@ func TestMigrateWithThePreviousVersionRunsTheTransitionsAndARepeatChangesNothing
 		t.Fatal(err)
 	}
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
-	if code != 0 || *applied != 1 || !strings.Contains(stderr, "transition invented-marker: already done\n") {
+	if code != 0 || *applied != 1 || !strings.Contains(stderr, "transition invented-marker: already recorded\n") {
 		t.Fatalf("repeat: code %d, applied %d, stderr %q", code, *applied, stderr)
 	}
 	var got map[string]any
@@ -97,14 +100,154 @@ func TestSelfUpdateWarnsWhenTheTransitionsFail(t *testing.T) {
 	}
 }
 
-func TestMigrateNamesTheCommandToRetryAfterAFailure(t *testing.T) {
+func TestMigrateEndsWithTheRevertCodeAfterARunThatWasTakenBackAndNamesTheDoctor(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0"), signer, "v0.1.0")
 	useTestTransition(t, errors.New("invented failure"))
 	code, _, stderr := run(t, "update", "migrate")
-	if code == 0 || !strings.Contains(stderr, "transition invented-marker: invented failure") ||
-		!strings.Contains(stderr, "sudo qhost update migrate") {
+	if code != selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "transition invented-marker failed: apply: invented failure") ||
+		!strings.Contains(stderr, "the run was taken back") || !strings.Contains(stderr, "sudo qhost doctor") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+}
+
+// useInventedTransitions lets 'update migrate' run list below a temporary root, which it returns.
+func useInventedTransitions(t *testing.T, list ...transition) string {
+	t.Helper()
+	root := useMigrateHost(t)
+	transitions = list
+	return root
+}
+
+func invented(name string, apply func(ctx context.Context, root string) error) transition {
+	return transition{name: name, done: func(context.Context, string) (bool, error) { return false, nil }, apply: apply}
+}
+
+var errInvented = errors.New("invented failure")
+
+func failing(context.Context, string) error { return errInvented }
+
+func TestMigrateBacksUpEachTransitionAndALaterFailureTakesTheWholeRunBack(t *testing.T) {
+	undone := false
+	first := invented("first-step", func(ctx context.Context, root string) error {
+		onUndo(ctx, func(context.Context) error { undone = true; return nil })
+		if err := os.WriteFile(filepath.Join(root, "etc/invented.conf"), []byte("after\n"), 0o644); err != nil {
+			return err
+		}
+		return os.Chmod(filepath.Join(root, "var/lib/invented"), 0o700)
+	})
+	first.paths = func(context.Context, string) ([]string, []string) {
+		return []string{"/etc/invented.conf"}, []string{"/var/lib/invented"}
+	}
+	root := useInventedTransitions(t, first, invented("second-step", failing))
+	writeTestFile(t, filepath.Join(root, "etc/invented.conf"), "before\n")
+	writeTestFile(t, filepath.Join(root, "var/lib/invented/state"), "kept\n")
+	if err := os.Chmod(filepath.Join(root, "var/lib/invented"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	code, _, stderr := run(t, "update", "migrate")
+	if code != selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "transition first-step: applied\n") ||
+		!strings.Contains(stderr, "transition first-step: taken back\n") {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+	if got, _ := os.ReadFile(filepath.Join(root, "etc/invented.conf")); string(got) != "before\n" || !undone {
+		t.Fatalf("file %q, undo called %v", got, undone)
+	}
+	if info, err := os.Stat(filepath.Join(root, "var/lib/invented")); err != nil || info.Mode().Perm() != 0o755 {
+		t.Fatalf("mode not restored: %v %v", info, err)
+	}
+	if _, err := os.Lstat(filepath.Join(root, transitionLog)); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("log: %v", err)
+	}
+}
+
+func TestMigrateNamesWhatARollbackLeftAndKeepsTheNewProgram(t *testing.T) {
+	first := invented("first-step", func(ctx context.Context, _ string) error {
+		onUndo(ctx, func(context.Context) error { return errors.New("invented undo failure") })
+		return nil
+	})
+	useInventedTransitions(t, first, invented("second-step", failing))
+	code, _, stderr := run(t, "update", "migrate")
+	if code == 0 || code == selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "not taken back: first-step") ||
+		!strings.Contains(stderr, "invented undo failure") || !strings.Contains(stderr, "sudo qhost doctor") {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+}
+
+func TestMigrateRecordsATransitionTheHostHasWithoutABackup(t *testing.T) {
+	had := transition{name: "had-step", done: func(context.Context, string) (bool, error) { return true, nil },
+		apply: failing,
+		// A FIFO cannot be backed up: the run only succeeds if nothing is backed up.
+		paths: func(context.Context, string) ([]string, []string) { return []string{"/run/invented.fifo"}, nil }}
+	root := useInventedTransitions(t, had)
+	if err := os.MkdirAll(filepath.Join(root, "run"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := syscall.Mkfifo(filepath.Join(root, "run/invented.fifo"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	code, _, stderr := run(t, "update", "migrate")
+	if code != 0 || !strings.Contains(stderr, "transition had-step: already present, recorded\n") {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+	if log, err := os.ReadFile(filepath.Join(root, transitionLog)); err != nil || !strings.Contains(string(log), `"had-step"`) {
+		t.Fatalf("log %q, %v", log, err)
+	}
+	if entries, _ := os.ReadDir(filepath.Join(root, transitionBackups)); len(entries) != 0 {
+		t.Fatalf("backups %v", entries)
+	}
+}
+
+func TestMigrateEndsWithTheRevertCodeWhenTheLogCannotBeRead(t *testing.T) {
+	root := useInventedTransitions(t, invented("first-step", func(context.Context, string) error { return nil }))
+	log := filepath.Join(root, transitionLog)
+	if err := os.MkdirAll(filepath.Dir(log), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(log, []byte("damaged"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if code, _, stderr := run(t, "update", "migrate"); code != selfupdate.ExitTransitionReverted || !strings.Contains(stderr, "damaged") {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+	if got, _ := os.ReadFile(log); string(got) != "damaged" {
+		t.Fatalf("the log changed: %q", got)
+	}
+}
+
+func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *testing.T) {
+	root, commands, _ := useOldDeployHost(t, 0)
+	t.Setenv("TMPDIR", t.TempDir())
+	old := selfUpdate
+	t.Cleanup(func() { selfUpdate = old })
+	selfUpdate = selfUpdateHost{euid: func() int { return 0 }, root: root}
+	code, _, stderr := run(t, "update", "migrate")
+	if code != 0 || !strings.Contains(stderr, "transition deploy-service-as-root: applied\n") {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload",
+		"systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
+	if !slices.Equal(*commands, want) {
+		t.Fatalf("commands:\n%v\nwant\n%v", *commands, want)
+	}
+	// The doctor no longer sees the transition.
+	if done, err := deployRootTransition.done(context.Background(), root); err != nil || !done {
+		t.Fatalf("done = %v, %v", done, err)
+	}
+}
+
+func TestRunTransitionRunsOnlyTheNamedOne(t *testing.T) {
+	var ran []string
+	step := func(name string) transition {
+		return invented(name, func(context.Context, string) error { ran = append(ran, name); return nil })
+	}
+	list := []transition{step("first-step"), step("second-step")}
+	root := t.TempDir()
+	if _, err := runTransition(context.Background(), root, list, "second-step", io.Discard); err != nil || !slices.Equal(ran, []string{"second-step"}) {
+		t.Fatalf("ran %v, %v", ran, err)
+	}
+	if _, err := runTransition(context.Background(), root, list, "unknown-step", io.Discard); err == nil {
+		t.Fatal("an unknown transition ran")
 	}
 }
 
@@ -113,7 +256,7 @@ func TestMigrateOnAHostWithoutTheDeployServiceChangesNothingAndNeedsRoot(t *test
 	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0"), signer, "v0.1.0")
 	t.Setenv("TMPDIR", t.TempDir())
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
-	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already done\n") ||
+	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already present, recorded\n") ||
 		strings.ReplaceAll(stdout, " ", "") != `{"transitions":2,"applied":""}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}

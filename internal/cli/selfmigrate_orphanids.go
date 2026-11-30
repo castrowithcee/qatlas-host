@@ -5,23 +5,28 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"os"
 	"path/filepath"
 	"strings"
+	"syscall"
 
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 const orphanIDsName = "deploy-orphan-ids"
 
-// orphanIDsTransition hands the user and group number that the removed account qhost-deploy left behind back to
-// root: the configuration folder of the deploy services and, in the bound stack folders of the system engine,
-// every entry with that number outside the data folders. The number is the owner or group of the configuration
-// folder when no account or group has it; any other number stays. A stack folder whose data folders cannot be
-// told is left as it is and reported, and the configuration folder, which names the number, stays too, so that the
-// step is still pending, and the step fails with the folders and the reason. Entries in the configuration folder
-// that carry the number go to root before the folder itself. The step is done when the configuration folder names no such number, which is why it
-// changes that folder last. It follows no link and keeps every mode.
+// orphanIDsTransition hands the user and group number of the account qhost-deploy of earlier releases back to root:
+// the configuration folder of the deploy services and, in the bound stack folders of the system engine, every entry
+// with that number outside the data folders. The number is the owner or group of the configuration folder when no
+// account or group has it, or when it is the one of qhost-deploy, which 'update migrate' removes after the run; any
+// other number stays. A stack folder whose data folders cannot be told is left as it is and reported, and the
+// configuration folder, which names the number, stays too, so that the step is still pending, and the step fails with
+// the folders and the reason. Entries in the configuration folder that carry the number go to root before the folder
+// itself. The step is done when the configuration folder names no such number, which is why it changes that folder
+// last. It follows no link and keeps every mode. The configuration folder is backed up with its contents; the owner
+// and group of each entry it changes in a stack folder are taken back one by one.
 var orphanIDsTransition = transition{
 	name: orphanIDsName,
 	done: func(_ context.Context, root string) (bool, error) {
@@ -29,7 +34,7 @@ var orphanIDsTransition = transition{
 		return ids.None(), err
 	},
 	apply: func(ctx context.Context, root string) error {
-		h := deployHost(root)
+		h := undoableChowns(ctx, deployHost(root))
 		ids, err := h.OrphanIDs()
 		if err != nil || ids.None() {
 			return err
@@ -61,6 +66,34 @@ var orphanIDsTransition = transition{
 		}
 		return err
 	},
+	paths: func(context.Context, string) ([]string, []string) { return []string{"/etc/qhost-deploy"}, nil },
+}
+
+// undoableChowns is h whose every change of an owner registers its own undo with the owner and group before.
+func undoableChowns(ctx context.Context, h deploysetup.Host) deploysetup.Host {
+	chown, lstat := h.Chown, h.Lstat
+	if chown == nil {
+		chown = os.Lchown
+	}
+	if lstat == nil {
+		lstat = os.Lstat
+	}
+	h.Chown = func(p string, uid, gid int) error {
+		info, err := lstat(p)
+		if err != nil {
+			return err
+		}
+		st, ok := info.Sys().(*syscall.Stat_t)
+		if !ok {
+			return fmt.Errorf("no owner of %s", p)
+		}
+		if err := chown(p, uid, gid); err != nil {
+			return err
+		}
+		onUndo(ctx, func(context.Context) error { return chown(p, int(st.Uid), int(st.Gid)) })
+		return nil
+	}
+	return h
 }
 
 // dataPaths lists the paths below the stack folder dir that hold data and stay as they are: <stack>/data and the
@@ -100,5 +133,5 @@ func orphanIDsPending(root string) string {
 	if ids.GID >= 0 {
 		parts = append(parts, fmt.Sprintf("group %d", ids.GID))
 	}
-	return "/etc/qhost-deploy has " + strings.Join(parts, " and ") + " without an account"
+	return "/etc/qhost-deploy has " + strings.Join(parts, " and ") + " of the account qhost-deploy of earlier releases"
 }

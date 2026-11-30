@@ -138,7 +138,7 @@ func TestDeployServicePrepareSecuresTheGitThatEarlierReleasesSharedAndARepeatCha
 			requireRootOnly(t, path)
 			n := len(d.lchowns)
 			code, _, stderr = run(t, "deploy-service", "prepare")
-			if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: already done\n") ||
+			if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: already recorded\n") ||
 				strings.Contains(stderr, "made .git") || len(d.lchowns) != n {
 				t.Fatalf("repeat: code %d, stderr %q", code, stderr)
 			}
@@ -202,12 +202,13 @@ func requireLeftReported(t *testing.T, stderr string) {
 
 func TestDeployServicePrepareLeavesAGitItCannotSecureAndStartsAnyway(t *testing.T) {
 	root, target, before := useUnsecurableFolders(t)
-	for i, state := range []string{"applied", "already done"} {
-		code, _, stderr := run(t, "deploy-service", "prepare")
-		if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: "+state+"\n") {
-			t.Fatalf("run %d: code %d, want the transition %s: %q", i, code, state, stderr)
-		}
-		requireLeftReported(t, stderr)
+	code, _, stderr := run(t, "deploy-service", "prepare")
+	if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: applied\n") {
+		t.Fatalf("code %d, want the transition applied: %q", code, stderr)
+	}
+	requireLeftReported(t, stderr)
+	if code, _, stderr := run(t, "deploy-service", "prepare"); code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: already recorded\n") {
+		t.Fatalf("repeat: code %d, stderr %q", code, stderr)
 	}
 	requireRootOnly(t, filepath.Join(root, "srv/good"))
 	for dir, modes := range before {
@@ -234,13 +235,13 @@ func TestDeployServicePrepareLeavesAGitWithAnotherExistingGroup(t *testing.T) {
 	before := gitModes(t, path)
 	code, _, stderr := run(t, "deploy-service", "prepare")
 	if code != 0 || !strings.Contains(stderr, `left .git of "/srv/old" as it is: entries have the group staff, which is neither root nor qhost-deploy`) ||
-		!strings.Contains(stderr, "transition stack-git-root-only: already done\n") || len(d.lchowns) != 0 {
+		!strings.Contains(stderr, "transition stack-git-root-only: already present, recorded\n") || len(d.lchowns) != 0 {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 	requireUnchanged(t, path, before)
 }
 
-func TestDeployServicePrepareSecuresTheNextFolderAfterAFailureAndTheNextStartTheRest(t *testing.T) {
+func TestDeployServicePrepareSecuresTheNextFolderAfterAFailureAndLeavesTheFirstToSourceSecure(t *testing.T) {
 	root, _ := useStackGitHost(t, fmt.Sprintf("qhost:x:%d:\n", os.Getgid()+1), "/srv/a", "/srv/b")
 	for _, dir := range []string{"srv/a", "srv/b"} {
 		oldStackFolder(t, filepath.Join(root, dir))
@@ -259,12 +260,29 @@ func TestDeployServicePrepareSecuresTheNextFolderAfterAFailureAndTheNextStartThe
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 	requireRootOnly(t, filepath.Join(root, "srv/b"))
+	// The transition is recorded; the folder it could not secure is left to the command it named.
 	folders.lchown = lchown
 	code, _, stderr = run(t, "deploy-service", "prepare")
-	if code != 0 || !strings.Contains(stderr, `made .git of "/srv/a" root-only`) || strings.Contains(stderr, `"/srv/b"`) {
+	if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: already recorded\n") || strings.Contains(stderr, "made .git") {
 		t.Fatalf("next start: code %d, stderr %q", code, stderr)
 	}
-	requireRootOnly(t, filepath.Join(root, "srv/a"))
+	if out, err := gitOut(filepath.Join(root, "srv/a"), "config", "--local", "--get", "core.sharedRepository"); err != nil || strings.TrimSpace(out) != "group" {
+		t.Fatalf("/srv/a changed: %q %v", out, err)
+	}
+}
+
+func TestDeployServicePrepareTakesTheSecuredGitBackWhenALaterTransitionFails(t *testing.T) {
+	root, _ := useStackGitHost(t, fmt.Sprintf("qhost:x:%d:\n", os.Getgid()+1), "/srv/old")
+	path := filepath.Join(root, "srv/old")
+	oldStackFolder(t, path)
+	before := gitModes(t, path)
+	useInventedFailureAtStart(t, stackGitTransition)
+	code, _, stderr := run(t, "deploy-service", "prepare")
+	if code == 0 || !strings.Contains(stderr, `made .git of "/srv/old" root-only`) ||
+		!strings.Contains(stderr, "transition stack-git-root-only: taken back\n") {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+	requireUnchanged(t, path, before)
 }
 
 func TestDeployServicePrepareLeavesTheFoldersOfARootlessInstance(t *testing.T) {
@@ -278,7 +296,7 @@ func TestDeployServicePrepareLeavesTheFoldersOfARootlessInstance(t *testing.T) {
 	oldStackFolder(t, path)
 	before := gitModes(t, path)
 	code, _, stderr := run(t, "deploy-service", "prepare")
-	if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: already done\n") || strings.Contains(stderr, "alice") ||
+	if code != 0 || !strings.Contains(stderr, "transition stack-git-root-only: already present, recorded\n") || strings.Contains(stderr, "alice") ||
 		len(d.lchowns) != 0 {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}

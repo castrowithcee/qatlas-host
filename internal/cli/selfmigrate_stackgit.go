@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"syscall"
 
 	"github.com/castrowithcee/qatlas-kit/cli"
 
@@ -22,7 +23,8 @@ const stackGitName = "stack-git-root-only"
 // root-only .git, so such a folder would otherwise stay at the finding git-unsafe after the update. It runs in the
 // start step only, before the service runs git, and never fails: a folder it cannot secure keeps the finding and
 // is reported with the next step. Folders it refuses are reported by done, so that a start that secures nothing
-// does not show the step as applied.
+// does not show the step as applied. Each .git it secures is backed up with owners and modes, and the git
+// configuration, which loses core.sharedRepository, is put back as it was if the run is taken back.
 var stackGitTransition = transition{
 	name: stackGitName,
 	done: func(ctx context.Context, root string) (bool, error) {
@@ -31,6 +33,10 @@ var stackGitTransition = transition{
 	apply: func(ctx context.Context, root string) error {
 		report := reportOf(ctx)
 		for _, g := range oldStackGits(ctx, root, io.Discard) {
+			config := filepath.Join(g.plan.root, ".git", "config")
+			if before, err := os.ReadFile(config); err == nil {
+				onUndo(ctx, func(context.Context) error { return rewriteInPlace(config, before) })
+			}
 			if err := folders.secureGit(ctx, g.plan); err != nil {
 				_, _ = fmt.Fprintf(report, "%s: could not make .git of %q root-only: %s; run 'sudo qhost source secure %s'\n",
 					stackGitName, g.dir, reasonOf(err), g.dir)
@@ -41,6 +47,29 @@ var stackGitTransition = transition{
 		}
 		return nil
 	},
+	paths: func(ctx context.Context, root string) (_, metadata []string) {
+		for _, g := range oldStackGits(ctx, root, io.Discard) {
+			// A path the transition package refuses would refuse the whole run; such a folder is secured without backup.
+			if p := filepath.Join(g.dir, ".git"); filepath.IsAbs(g.dir) && filepath.Clean(g.dir) == g.dir {
+				metadata = append(metadata, p)
+			}
+		}
+		return nil, metadata
+	},
+}
+
+// rewriteInPlace writes data into the existing regular file path, so that it keeps its owner and mode. A link at path
+// is refused.
+func rewriteInPlace(path string, data []byte) error {
+	f, err := os.OpenFile(path, os.O_WRONLY|os.O_TRUNC|syscall.O_NOFOLLOW, 0)
+	if err != nil {
+		return err
+	}
+	_, err = f.Write(data)
+	if closeErr := f.Close(); err == nil {
+		err = closeErr
+	}
+	return err
 }
 
 // oldStackGit is a stack folder of the system engine, as the host names it, with the plan that secures its .git.

@@ -146,7 +146,7 @@ func TestOrphanIDsTransitionHandsTheNumbersBackOnceOutsideTheDataFolders(t *test
 		t.Fatalf("done after = %v, %v", done, err)
 	}
 	o.chowns = nil
-	if report := o.migrate(t); !strings.Contains(report, "already done") || len(o.chowns) != 0 {
+	if report := o.migrate(t); !strings.Contains(report, "already recorded") || len(o.chowns) != 0 {
 		t.Fatalf("repeat: %q %v", report, o.chowns)
 	}
 }
@@ -154,7 +154,7 @@ func TestOrphanIDsTransitionHandsTheNumbersBackOnceOutsideTheDataFolders(t *test
 func TestOrphanIDsTransitionLeavesNumbersWithAnAccountAlone(t *testing.T) {
 	o := useOrphanHost(t, noAccountPasswd+"newcomer:x:996:996::/home/n:/bin/bash\n", noAccountGroups+"newcomer:x:996:\n")
 	o.file(t, "srv/stacks/demo/compose.yaml", orphanCompose, 996, 996)
-	if report := o.migrate(t); !strings.Contains(report, "already done") || len(o.chowns) != 0 {
+	if report := o.migrate(t); !strings.Contains(report, "already present, recorded") || len(o.chowns) != 0 {
 		t.Fatalf("report %q, changed %v", report, o.chowns)
 	}
 }
@@ -173,7 +173,7 @@ func TestStatusNamesTheTransitionThatIsStillPending(t *testing.T) {
 	o := useOrphanHost(t, noAccountPasswd, noAccountGroups)
 	fields := pendingTransitionFields()
 	if len(fields) != 2 || fields[0].Name != "pending_transition" ||
-		!strings.Contains(fields[0].Value.(string), orphanIDsName+": /etc/qhost-deploy has owner 996 and group 996 without an account") ||
+		!strings.Contains(fields[0].Value.(string), orphanIDsName+": /etc/qhost-deploy has owner 996 and group 996 of the account qhost-deploy of earlier releases") ||
 		fields[1].Value != "sudo qhost update migrate" {
 		t.Fatalf("fields = %v", fields)
 	}

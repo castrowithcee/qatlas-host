@@ -2,13 +2,16 @@ package cli
 
 import (
 	"context"
-	"os"
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
 // deployRootTransition and deployServiceTransitions live apart from the register so that a test release can
 // replace the register file and keep them.
+//
+// deployRootTransition moves the deploy service of earlier releases to root. It keeps the user and group
+// qhost-deploy: 'update migrate' removes them after the run, once the service has restarted as root. It is done when
+// they are gone, so a host that keeps them names the transition until then.
 var deployRootTransition = transition{
 	name: "deploy-service-as-root",
 	done: func(_ context.Context, root string) (bool, error) {
@@ -16,11 +19,12 @@ var deployRootTransition = transition{
 		return !old, err
 	},
 	apply: func(ctx context.Context, root string) error {
-		return deployHost(root).MoveToRoot(ctx, os.Stderr)
+		h := deployHost(root)
+		// Before the move, so that a move that fails half way applies the restored rules again too.
+		onUndo(ctx, func(ctx context.Context) error { return h.UndoMoveToRoot(ctx, reportOf(ctx)) })
+		return h.MoveToRoot(ctx, reportOf(ctx))
 	},
-	applyAtStart: func(ctx context.Context, root string) error {
-		return deployHost(root).MoveToRootAtStart(ctx, os.Stderr)
-	},
+	paths: func(context.Context, string) ([]string, []string) { return deploysetup.MoveToRootPaths() },
 }
 
 // deployServiceTransitions are the transitions of the deploy service, which its start step runs. They change only
