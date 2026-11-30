@@ -645,7 +645,7 @@ func TestDeployerSteps(t *testing.T) {
 	// a nil run log discards the lines
 	for _, step := range []func() error{
 		func() error { return d.Stop(ctx, st, nil) },
-		func() error { return d.Pull(ctx, st, nil) },
+		func() error { return d.Pull(ctx, st, nil, nil) },
 		func() error { return d.Up(ctx, st, nil) },
 		func() error { return d.Check(ctx, st, nil) },
 	} {

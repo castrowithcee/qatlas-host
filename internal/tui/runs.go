@@ -315,11 +315,16 @@ func (m *Model) appendLog(delta string) {
 	if delta == "" {
 		return
 	}
+	m.log.view.Append(m.logLines(delta)...)
+}
+
+// logLines are the complete lines of a run log as a log view takes them.
+func (m *Model) logLines(delta string) []kittui.LogLine {
 	var lines []kittui.LogLine
 	for _, raw := range strings.Split(strings.TrimSuffix(delta, "\n"), "\n") {
 		lines = append(lines, m.logLine(raw))
 	}
-	m.log.view.Append(lines...)
+	return lines
 }
 
 // logLine splits a line of the service's run log into its time, its kind and its text.

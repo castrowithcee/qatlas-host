@@ -47,7 +47,10 @@ func RegisterFileActions(r *Registry) error {
 	if err := r.Register(Definition{ID: ActionFileCreateFolder, Plan: planCreateFolder, Inverse: inverseCreateFolder}); err != nil {
 		return err
 	}
-	return registerTreeActions(r)
+	if err := registerTreeActions(r); err != nil {
+		return err
+	}
+	return registerStateAsideAction(r)
 }
 
 // isText accepts content without a NUL byte that is valid UTF-8.

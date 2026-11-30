@@ -119,7 +119,7 @@ EOF2
 		sleep 1
 	done
 	run_log=$(qd stack log "$(newest_run demo-live)")
-	[ "$(log_steps "$run_log")" = backup,pull,up,check ] || fail "unexpected steps of the first run of demo-live: $(log_steps "$run_log")"
+	[ "$(log_steps "$run_log")" = pull,backup,up,check ] || fail "unexpected steps of the first run of demo-live: $(log_steps "$run_log")"
 	if printf '%s\n' "$run_log" | grep -q '^[^ ]* step stop$'; then fail "the first run of demo-live stopped the stack: $run_log"; fi
 	[ "$(live_containers)" = "$live_before" ] || fail "the first run changed the containers of demo-live: before $live_before, now $(live_containers)"
 	# The runs of demo-stack with its backup rules keep the stop before the backup: see the good run of scenario_backup.
@@ -374,7 +374,7 @@ EOF2
 	wait_for "the run $run" 240 run_finished demo-private "$run"
 	run_log=$(qd stack log "$run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the run with the stored login did not succeed: $run_log"
-	[ "$(log_steps "$run_log")" = backup,pull,up,check ] || fail "unexpected steps of the run: $(log_steps "$run_log")"
+	[ "$(log_steps "$run_log")" = pull,backup,up,check ] || fail "unexpected steps of the run: $(log_steps "$run_log")"
 	[ "$(stack_images demo-private)" = "$image:1.0.0" ] || fail "demo-private does not run 1.0.0: $(stack_images demo-private)"
 	stack_healthy demo-private || fail 'demo-private is not healthy'
 

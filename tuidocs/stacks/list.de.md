@@ -18,7 +18,7 @@ Auf einer Ordnerzeile:
 
 Auf einer Stack-Zeile:
 
-- {enter} öffnet den Stack. {toggle} markiert ihn für eine Aktion. Nach einem Lauf, der den Stack gestartet hat, ohne dass die HTTP-Prüfung bestand, steht der Zustand als nicht bereit in der Warnfarbe statt des grünen deployt.
+- {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion. Nach einem Lauf, der den Stack gestartet hat, ohne dass die HTTP-Prüfung bestand, steht der Zustand als nicht bereit in der Warnfarbe statt des grünen deployt.
 - {update}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
 
 Auf jeder Zeile:

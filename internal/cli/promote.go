@@ -35,8 +35,8 @@ func newPromoteCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 		Long: "promote sets every image version variable of <target> whose image <source> also runs to the version the\n" +
 			"source runs. The versions come from the commit the source deployed last, not from its working copy, and\n" +
 			"images are matched by repository, not by variable name; images only one of the stacks has stay as they\n" +
-			"are. The run is an update of the target: it stops the stack and backs up its data if it has backup rules,\n" +
-			"commits all new versions to its .env in one commit, pushes it, then pulls, starts and checks the stack,\n" +
+			"are. The run is an update of the target: it pulls the new versions first, stops the stack and backs up its\n" +
+			"data if it has backup rules, commits all new versions to its .env in one commit, pushes it, starts and checks the stack,\n" +
 			"and a failing run is rolled back; 'qhost stack rollback' goes back afterwards.\n\n" +
 			"With one argument the source is the one in the update.promote_source setting of the target; naming\n" +
 			"a source overrules it. The target is refused as for 'qhost stack update <target> --version': no settings, never deployed,\n" +

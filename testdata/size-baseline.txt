@@ -380,7 +380,6 @@ len internal/cli/proposal_approve_test.go:approveEnv.handlers 69
 len internal/cli/proposal_approve_window.go:approveWindow 71
 len internal/cli/proposal_run.go:runCommandProposal 97
 len internal/cli/repo.go:newRepoCommand 126
-len internal/cli/rollback.go:newRollbackCommand 66
 len internal/cli/secret.go:newSecretCommand 100
 len internal/cli/settings.go:newSettingsCommand 105
 len internal/cli/source.go:newSourceCommand 66

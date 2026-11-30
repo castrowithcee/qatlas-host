@@ -32,7 +32,7 @@ func registerTransitions(reg *kit.Registry, env Env) error {
 					}
 					out = append(out, kit.Finding{ID: "transitions." + t.Name, Severity: kit.SeverityError, Subject: "transition " + t.Name,
 						Cause:    "the host has not had this transition of the installed release yet",
-						NextStep: next})
+						NextStep: next, Repair: env.transitionRepair(t)})
 				}
 			}
 			return out, nil

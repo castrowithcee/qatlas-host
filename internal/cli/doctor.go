@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"os"
 	"os/exec"
 	"path/filepath"
 
@@ -17,6 +19,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/doctor"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
@@ -25,7 +28,7 @@ import (
 var doctorEnv = func(secrets *redact.Redactor) doctor.Env {
 	env := doctor.Env{
 		Root: selfUpdate.root, IsRoot: func() bool { return selfUpdate.euid() == 0 },
-		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host,
+		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition, SetAside: setAside,
 		Services: []doctor.Service{{Name: "host", Version: hostServiceVersion}, {Name: "deploy", Version: deployServiceVersion}},
 	}
 	env.InstalledVersion = func(ctx context.Context) (string, error) {
@@ -59,6 +62,48 @@ func doctorTransitions() []doctor.Transition {
 		}
 	}
 	return list
+}
+
+// applyTransition makes one transition of 'update migrate' with the code of the update; a transition the host has
+// already is not made again.
+func applyTransition(ctx context.Context, name string) error {
+	for _, t := range transitions {
+		if t.name == name {
+			_, err := runTransitions(ctx, selfUpdate.root, []transition{t}, os.Stderr)
+			return err
+		}
+	}
+	return fmt.Errorf("transition %s is not one of 'update migrate'", name)
+}
+
+// setAside renames a stored state file next to itself with the action of the journal of the host changes, which keeps
+// the file and lets 'qhost host undo' move it back. The action refuses a link, a taken name and any other file.
+func setAside(ctx context.Context, src, dst string) error {
+	journal, err := changeEnv.openJournal()
+	if err != nil {
+		return err
+	}
+	res, err := changeEnv.runner(journal).Apply(ctx, hostchange.ActionStateAside, []string{src, dst}, nil)
+	switch {
+	case err != nil:
+		return err
+	case res.Entry.Result != hostchange.ResultApplied:
+		return fmt.Errorf("the file %s was not set aside: %s", src, res.Entry.Error)
+	}
+	return nil
+}
+
+// recordRepair journals a repair of 'qhost doctor --fix' and hands it to the action log of the host service; an
+// error is a warning of the command, since the repair stands.
+func recordRepair(_ context.Context, a kit.Applied) error {
+	journal, err := changeEnv.openJournal()
+	if err != nil {
+		return err
+	}
+	_, err = changeEnv.runner(journal).NoteRepair(hostchange.RepairNote{
+		FindingID: a.ID, Sentence: a.Summary, Commands: a.Steps, Error: a.Error,
+	})
+	return err
 }
 
 // deployServiceVersion asks the deploy service of the system engine for its version; a service that does not run
@@ -102,51 +147,70 @@ func init() {
 	})
 }
 
+// doctorLong is the help text of 'qhost doctor'.
+const doctorLong = "doctor checks the host without asking a service that may not run: it reads files and asks systemd. It reports\n" +
+	"each finding with its severity (ok, info, warning, error or unchecked), what was examined, the cause and the\n" +
+	"next step, as a table or with --output json. Without --fix it changes nothing.\n\n" +
+	"The checks, in this order:\n" +
+	"  host service   the unit is installed, equal to the one of this release, valid and not hidden by a complete\n" +
+	"                 unit under /etc/systemd/system; systemd reports the service active; /run/qhost belongs to\n" +
+	"                 qhost:qhost with mode 0750; /var/lib/qhost belongs to qhost with mode 0700; the hash chain\n" +
+	"                 of the action log is intact, as 'qhost audit verify' checks it\n" +
+	"  deploy service only when 'deploy-service setup' ran, else one info finding says so: the\n" +
+	"                 unit equals the one of this release and is valid; systemd reports it active; the tmpfiles rule\n" +
+	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; /etc/qhost-deploy\n" +
+	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
+	"                 group qhost-deploy of earlier setups are gone\n" +
+	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
+	"                 an error, since the services read them as root and a later account would inherit the number\n" +
+	"  transitions    every step of this release that the host does not have yet is an error; the next step is\n" +
+	"                 'sudo qhost update migrate', for a step that only the deploy service runs at its start\n" +
+	"                 'sudo systemctl restart qhost-deploy'\n" +
+	"  stored state   every stored file of the deploy service that this version refuses by its format number or\n" +
+	"                 cannot read is an error of its own, with the file and the number found and the number read, over\n" +
+	"                 sources, grants, notifications, window, hook configuration and the engine state of each source\n" +
+	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
+	"                 runs a program file that was replaced after its start\n\n" +
+	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
+	"Without sudo an administrator in the group qhost sees everything that is readable. A check that needs root\n" +
+	"(the action log, the transitions and the stored state) shows as unchecked with the hint to run\n" +
+	"'sudo qhost doctor'; so does a service process that only root can inspect.\n\n" +
+	"Exit codes: 0 when no finding has the severity error, also with warnings and unchecked checks; 3 when at\n" +
+	"least one has; 1 when the command itself fails; 2 for a wrong use. The report is on standard output, so a\n" +
+	"script reads the severity column.\n\n" +
+	"--fix [<finding>...] repairs the findings that offer a repair, or only those named, as root. It shows the\n" +
+	"plan on standard error, for each finding the sentence and the exact commands, and stops there without\n" +
+	"--confirm (exit code 2). With --confirm it asks at the terminal, which --yes answers, as 'deploy-service\n" +
+	"setup' does; it then runs the repairs, runs the checks again and writes the report of that run. A repair\n" +
+	"that needs root is not run without it. Every repair that ran is written to the journal of the changes\n" +
+	"of the host and to the action log of the host service; with the host service not running that is a\n" +
+	"warning, and the repair stands. The repairs:\n" +
+	"  deploy service   the steps 'deploy-service setup' plans: unit, tmpfiles rule, channel directory,\n" +
+	"                   settings directory, and the user and group of earlier setups with their state; the\n" +
+	"                   state directory gets owner and mode\n" +
+	"  host service     owner and mode of /run/qhost and /var/lib/qhost, then a restart of the service; a\n" +
+	"                   broken hash chain of the action log has no repair\n" +
+	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
+	"                   deploy service runs at its start by a restart of that service\n" +
+	"  program          a restart of each service that runs a replaced program file\n" +
+	"  stored state     a stored file that this version refuses by its format number is renamed next to itself\n" +
+	"                   (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the journal of\n" +
+	"                   the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old name is free.\n" +
+	"                   The service that reads it, qhost-deploy or qhost-hook, then restarts and starts afresh\n" +
+	"A finding without a repair is not named by --fix; naming it is a wrong use."
+
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {
 	cmd := &cobra.Command{
 		Use:   "doctor",
 		Short: "Check the host and the qhost services and name the cause and the next step of each finding",
-		Long: "doctor checks the host without asking a service that may not run: it reads files and asks systemd. It reports\n" +
-			"each finding with its severity (ok, info, warning, error or unchecked), what was examined, the cause and the\n" +
-			"next step, as a table or with --output json. It changes nothing.\n\n" +
-			"The checks, in this order:\n" +
-			"  host service   the unit is installed, equal to the one of this release, valid and not hidden by a complete\n" +
-			"                 unit under /etc/systemd/system; systemd reports the service active; /run/qhost belongs to\n" +
-			"                 qhost:qhost with mode 0750; /var/lib/qhost belongs to qhost with mode 0700; the hash chain\n" +
-			"                 of the action log is intact, as 'qhost audit verify' checks it\n" +
-			"  deploy service only when 'deploy-service setup' ran, else one info finding says so: the\n" +
-			"                 unit equals the one of this release and is valid; systemd reports it active; the tmpfiles rule\n" +
-			"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; /etc/qhost-deploy\n" +
-			"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
-			"                 group qhost-deploy of earlier setups are gone\n" +
-			"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
-			"                 an error, since the services read them as root and a later account would inherit the number\n" +
-			"  transitions    every step of this release that the host does not have yet is an error; the next step is\n" +
-			"                 'sudo qhost update migrate', for a step that only the deploy service runs at its start\n" +
-			"                 'sudo systemctl restart qhost-deploy'\n" +
-			"  stored state   every stored file of the deploy service that this version refuses by its format number or\n" +
-			"                 cannot read is an error of its own, with the file and the number found and the number read, over\n" +
-			"                 sources, grants, notifications, window, hook configuration and the engine state of each source\n" +
-			"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
-			"                 runs a program file that was replaced after its start\n\n" +
-			"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
-			"Without sudo an administrator in the group qhost sees everything that is readable. A check that needs root\n" +
-			"(the action log, the transitions and the stored state) shows as unchecked with the hint to run\n" +
-			"'sudo qhost doctor'; so does a service process that only root can inspect.\n\n" +
-			"Exit codes: 0 when no finding has the severity error, also with warnings and unchecked checks; 3 when at\n" +
-			"least one has; 1 when the command itself fails; 2 for a wrong use. The report is on standard output, so a\n" +
-			"script reads the severity column. This release repairs nothing, so --fix finds nothing to do.",
+		Long:  doctorLong,
 	}
 	env := doctorEnv(secrets)
 	reg, err := doctor.New(env)
 	if err != nil {
 		return nil, err
 	}
-	if err := kit.Attach(cmd, program, reg, kit.CommandOptions{}); err != nil {
-		return nil, err
-	}
-	// Not offered yet: no check carries a repair.
-	if err := cmd.Flags().MarkHidden("fix"); err != nil {
+	if err := kit.Attach(cmd, program, reg, kit.CommandOptions{Applied: recordRepair}); err != nil {
 		return nil, err
 	}
 	return cmd, nil

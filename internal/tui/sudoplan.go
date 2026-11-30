@@ -41,14 +41,19 @@ func (m *Model) askSudoPlan(p plan) {
 		}
 	}
 	a.args = m.engineArgs(p.engineAt(0), sudoPlanArgs(p.kind, first))
-	var gen int
-	a.begin = func() {
-		m.runGen++
-		gen = m.runGen
-		m.run = &running{gen: gen, plan: p, sudo: true}
-	}
-	a.done = func(r sudoRun) tea.Cmd { return m.sudoStepDone(gen, 0, p.kind, first)(r) }
+	a.run = func() tea.Cmd { return m.startPlan(p, true) }
 	m.askSudo(a)
+}
+
+// runPlanSudo runs the command of one stack of a plan through sudo. An update runs without the terminal once sudo
+// has checked the password, so the interface shows its progress while it lasts.
+func (m *Model) runPlanSudo(kind actionKind, args []string, done func(sudoRun) tea.Cmd) tea.Cmd {
+	if kind != kindUpdate {
+		return m.runSudo(args, done)
+	}
+	return m.runHost(HostRequest{Args: args, EmptyInput: true}, func(out []byte, err error) tea.Cmd {
+		return done(sudoRun{out: out, problem: m.sudoProblem(out, err), code: commandCode(err)})
+	})
 }
 
 // sudoStepDone takes what the command of one step printed as the answer of that step.

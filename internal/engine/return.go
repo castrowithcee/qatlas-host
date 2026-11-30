@@ -88,10 +88,10 @@ func (e *Engine) CheckReturn(ctx context.Context, name, runID string, data Retur
 }
 
 // Return sets the stack back to the image versions it had before the update run runID, as a run of its own with
-// trigger return under the stack's slot: stop, backup of the current data, a commit that sets exactly the
-// version variables that update changed to their value before it, pushed like an update's, with DataRestore
-// the update's backup restored, then pull, up and check. A failing run is rolled back like any run, with the
-// backup of the current data and a revert of the return's commit. After a success the stack is pinned, so no
+// trigger return under the stack's slot: pull of the old versions, stop, backup of the current data, a commit
+// that sets exactly the version variables that update changed to their value before it, pushed like an
+// update's, with DataRestore the update's backup restored, then up and check. A failing run is rolled back like
+// any run, with the backup of the current data and a revert of the return's commit. After a success the stack is pinned, so no
 // window, poll or webhook moves it on; no observation time begins.
 //
 // runID must be a successful update step of the stack (ErrNoSuchRun, ErrNotReturnable); a stack the update

@@ -228,13 +228,13 @@ func (r *run) step(name string, fn func() error) (err error) {
 	return fn()
 }
 
-// secured is the run itself: stop and backup when a backup is planned, pull, up, check, and the rollback when
-// a later step fails.
+// secured is the run itself: pull the new version (see prepare), stop and backup when a backup is planned, up,
+// check, and the rollback when a later step fails.
 // An update step commits and pushes its version change after the backup; see advance. A return does too and
 // then restores the target update's backup, see returnJob.
 func (r *run) secured(ctx context.Context) outcome {
 	d, st, log := r.e.cfg.Deployer, r.st, r.log
-	if out, stop := r.checkDataDirs(ctx); stop {
+	if out, stop := r.prepare(ctx); stop {
 		return out
 	}
 	// The stack is stopped only for a backup of its data; otherwise Up recreates just what changed.
@@ -300,9 +300,6 @@ func (r *run) secured(ctx context.Context) outcome {
 		if err = r.restoreTarget(ctx, st); err != nil {
 			failedAt = "restore"
 		}
-	}
-	if err == nil {
-		failedAt, err = r.pullAndVerify(ctx, st)
 	}
 	if err == nil {
 		started = true
