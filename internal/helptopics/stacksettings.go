@@ -31,6 +31,8 @@ Fields (all optional except version):
 - check.http.url: http or https URL to probe
 - check.http.status: expected status code (default 200)
 - check.http.timeout: probe timeout from 1s to 10m (default 10s); a probe that does not get the expected answer in that time, while the containers run, ends the run as not-ready and does not roll it back (see qhost help runs)
+- check.http.contains: fixed text (1 to 1024 bytes, case matters) the first 64 KiB of the response must contain
+- check.http.excludes: fixed text (1 to 1024 bytes, case matters) the first 64 KiB of the response must not contain; the check is green only when status and both texts match, and its messages never quote the response
 - promote.compare_images: true or false (default false); a promotion into the stack compares the image fingerprints with the source (see qhost help promote)
 - backup needs at least one of paths, volumes, command, unless the section holds only enabled (and no retention)
 

@@ -282,7 +282,6 @@ cx internal/tui/enginesections.go:Model.fillSections 18
 cx internal/tui/enginesections.go:Model.stackUpdate 19
 cx internal/tui/general.go:Model.relocalize 18
 cx internal/tui/hostask.go:Model.hostFailed 19
-cx internal/tui/listeditor.go:Model.editorKey 29
 cx internal/tui/model.go:Model.dispatch 45
 cx internal/tui/model.go:Model.footer 37
 cx internal/tui/model.go:Model.frameSpec 17
@@ -510,7 +509,6 @@ len internal/tui/enginesections.go:Model.fillSections 68
 len internal/tui/fakebackend_test.go:demoBackend 94
 len internal/tui/general.go:Model.relocalize 76
 len internal/tui/keys.go:keyTable 74
-len internal/tui/listeditor.go:Model.editorKey 65
 len internal/tui/model.go:Model.dispatch 101
 len internal/tui/model.go:Model.footer 76
 len internal/tui/model.go:Model.key 236

@@ -56,13 +56,24 @@ const (
 	textWhatSettingsUnknown      kittui.TextID = "what.settings.unknown"
 	textWhatBackupAfter          kittui.TextID = "what.backupafter"
 	textWhatComposeAfter         kittui.TextID = "what.composeafter"
+	textDetailBackupPaths        kittui.TextID = "detail.backuppaths"
+	textDetailBackupVolumes      kittui.TextID = "detail.backupvolumes"
+	textDetailKeep               kittui.TextID = "detail.keep"
+	textFieldBackupEnabled       kittui.TextID = "field.backupenabled"
+	textHintBackupEnabled        kittui.TextID = "hint.backupenabled"
+	textBackupDefaultNote        kittui.TextID = "backup.defaultnote"
+	textOriginConfigured         kittui.TextID = "origin.configured"
+	textOriginDefault            kittui.TextID = "origin.default"
+	textOriginOffStack           kittui.TextID = "origin.offstack"
+	textOriginOffHost            kittui.TextID = "origin.offhost"
+	textOriginNone               kittui.TextID = "origin.none"
 	textDoneBackup               kittui.TextID = "done.backup"
 	textDoneBackupSame           kittui.TextID = "done.backupsame"
 	textDoneCompose              kittui.TextID = "done.compose"
 	textDoneComposeSame          kittui.TextID = "done.composesame"
 )
 
-func backupEnglish() map[kittui.TextID]string {
+func backupFormEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyBackupForm:            "backup",
 		textKeyComposeForm:           "compose",
@@ -123,7 +134,7 @@ func backupEnglish() map[kittui.TextID]string {
 	}
 }
 
-func backupGerman() map[kittui.TextID]string {
+func backupFormGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeyBackupForm:            "Backup",
 		textKeyComposeForm:           "Compose",

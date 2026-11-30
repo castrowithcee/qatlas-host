@@ -169,7 +169,7 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	vars := m.stackVars(stack)
 	tagEd := m.newListEditor(listEditorSpec{field: "tags", title: textTitleTags, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColPattern, valueHint: textHintPattern, intro: textTagsIntro, empty: textTagsEmpty,
-		choices: choicesWith(vars, tags), check: checkTag}, tags)
+		choices: choicesWith(vars, tags), check: checkTag, preview: true, templates: true}, tags)
 	logEd := m.newListEditor(listEditorSpec{field: "changelog", title: textTitleChangelog, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColRepository, valueHint: textHintRepository, intro: textChangelogIntro, empty: textChangelogEmpty,
 		choices: choicesWith(vars, logs), check: checkChangelog}, logs)
@@ -201,7 +201,8 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	}
 	f.stack, f.before = stack, before
 	f.lists = map[kittui.FieldID]*listEditor{"tags": tagEd, "changelog": logEd}
-	return m.openForm(f)
+	m.openForm(f)
+	return m.askSuggest(f)
 }
 
 func cmpOr(v, def string) string {

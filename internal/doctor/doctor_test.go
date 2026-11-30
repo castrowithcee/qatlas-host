@@ -123,16 +123,21 @@ func (f *fixture) want(id string, sev kit.Severity) kit.Finding {
 	return got
 }
 
+// notSetUp are the info findings of the areas that a fixture host does not have, and the checks that wait for the
+// system engine, which it has not either.
+var notSetUp = map[string]bool{"deploy-setup": true, "instances-setup": true, "hook-setup": true, "folders-setup": true,
+	"engines-group": true, "engines-active": true, "engines-socket": true}
+
 func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 	f := newFixture(t)
 	r := f.run()
 	for _, x := range r.Findings {
-		// The deploy service is not set up in this fixture, which one info finding says.
-		if x.Severity != kit.SeverityOK && x.ID != "deploy-setup" {
+		// The deploy service, the instances and the receiver are not set up in this fixture, which one info finding each says.
+		if x.Severity != kit.SeverityOK && !notSetUp[x.ID] {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 11 || r.HasError() {
+	if len(r.Findings) != 17 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

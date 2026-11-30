@@ -115,6 +115,9 @@ type HTTPCheck struct {
 	URL     string
 	Status  int
 	Timeout time.Duration
+	// Contains must appear, Excludes must not appear, in the first 64 KiB of the response; empty is unset.
+	Contains string
+	Excludes string
 }
 
 // Settings is the file form of a stack's settings: the schema of .qatlas/qhost/<stack>.yaml and of the
@@ -279,6 +282,12 @@ func (r *Rules) Settings() Settings {
 	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
 	if h := r.Check.HTTP; h != nil {
 		s.Check.HTTP = &HTTPSettings{URL: h.URL, Status: ptr(h.Status), Timeout: ptr(h.Timeout.String())}
+		if h.Contains != "" {
+			s.Check.HTTP.Contains = ptr(h.Contains)
+		}
+		if h.Excludes != "" {
+			s.Check.HTTP.Excludes = ptr(h.Excludes)
+		}
 	}
 	return s
 }
@@ -398,7 +407,7 @@ func validateRules(raw Settings) (*Rules, error) {
 			r.Check.Containers = *c.Containers
 		}
 		if h := c.HTTP; h != nil {
-			hc, err := validateHTTP(h.URL, h.Status, h.Timeout)
+			hc, err := validateHTTP(*h)
 			if err != nil {
 				return nil, err
 			}
