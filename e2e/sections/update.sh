@@ -231,7 +231,7 @@ scenario_rollback() {
 	wait_for "the run $run" 240 run_finished demo-stack "$run"
 	run_log=$(qd stack log "$run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the good run did not succeed: $run_log"
-	[ "$(log_steps "$run_log")" = stop,backup,pull,up,check ] || fail "unexpected steps of the good run: $(log_steps "$run_log")"
+	[ "$(log_steps "$run_log")" = pull,stop,backup,up,check ] || fail "unexpected steps of the good run: $(log_steps "$run_log")"
 	good_backup=$(printf '%s\n' "$run_log" | sed -n 's/^[^ ]* info backup \([0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}\)$/\1/p')
 	[ -n "$good_backup" ] || fail "the good run made no backup: $run_log"
 	[ "$(backup_ids demo-stack | head -n 1)" = "$good_backup" ] || fail "backup list does not show $good_backup first: $(qd stack backup list demo-stack)"
@@ -309,7 +309,7 @@ scenario_rollback() {
 	wait_for "the run $run" 240 run_finished demo-stack "$run"
 	run_log=$(qd stack log "$run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the run with the host switch off did not succeed: $run_log"
-	[ "$(log_steps "$run_log")" = backup,pull,up,check ] || fail "unexpected steps of the run with the host switch off: $(log_steps "$run_log")"
+	[ "$(log_steps "$run_log")" = pull,backup,up,check ] || fail "unexpected steps of the run with the host switch off: $(log_steps "$run_log")"
 	[ -z "$(update_run_backup "$run_log")" ] || fail "the run made a backup although the host switch is off: $run_log"
 	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$backups_before" ] || fail "the backups changed with the host switch off: $(qd stack backup list demo-stack)"
 	out=$(qd stack backup host on) || fail "stack backup host on failed: $out"
@@ -450,7 +450,7 @@ scenario_update() {
 	run_log=$(qd stack log "$run")
 	log "scenario: direct update steps: $(update_steps "$run_log")"
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the update run did not succeed: $run_log"
-	[ "$(update_steps "$run_log")" = stop,backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
+	[ "$(update_steps "$run_log")" = pull,stop,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 1 ] || fail 'the update did not create exactly one commit'
 	[ "$(as_admin 'cd ~/stacks && git rev-parse HEAD')" = "$commit" ] || fail "the head of the branch is not the update commit $commit"
@@ -486,7 +486,7 @@ scenario_update() {
 	for id in $runs; do
 		run_log=$(qd stack log "$id")
 		printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the step run $id did not succeed: $run_log"
-		[ "$(update_steps "$run_log")" = stop,backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the run $id: $(update_steps "$run_log")"
+		[ "$(update_steps "$run_log")" = pull,stop,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the run $id: $(update_steps "$run_log")"
 		this_backup=$(update_run_backup "$run_log")
 		[ -n "$this_backup" ] || fail "the step run $id made no backup"
 		case " $backups " in *" $this_backup "*) fail "the step runs share the backup $this_backup" ;; esac
@@ -516,7 +516,7 @@ scenario_update() {
 	printf '%s' "$bad_log" | grep -q ' result rolled-back' || fail "the run of the 4.0.0 step did not end rolled-back: $bad_log"
 	printf '%s' "$bad_log" | grep -q 'unhealthy' || fail "the failed run does not name the unhealthy container: $bad_log"
 	log "scenario: failed step steps: $(update_steps "$bad_log")"
-	[ "$(update_steps "$bad_log")" = stop,backup,commit,push,fast-forward,pull,up,check,rollback,stop,restore,revert,push,fast-forward,up,check ] ||
+	[ "$(update_steps "$bad_log")" = pull,stop,backup,commit,push,fast-forward,up,check,rollback,stop,restore,revert,push,fast-forward,up,check ] ||
 		fail "unexpected steps of the failed step: $(update_steps "$bad_log")"
 	[ -n "$(update_run_backup "$bad_log")" ] || fail "the failed step made no backup: $bad_log"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
