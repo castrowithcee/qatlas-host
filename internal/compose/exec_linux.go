@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"os/exec"
 	"sync"
 	"syscall"
@@ -43,10 +44,7 @@ func (r *ExecRunner) Run(ctx context.Context, c Command) (Result, error) {
 	if cmd.Env == nil {
 		cmd.Env = []string{} // an empty environment, not the service's
 	}
-	cmd.Stdout, cmd.Stderr = out, out
-	if c.Stdout != nil {
-		cmd.Stdout = c.Stdout
-	}
+	cmd.Stdout, cmd.Stderr = streamsOf(c, out)
 	cmd.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 
 	var mu sync.Mutex
@@ -87,6 +85,19 @@ func (r *ExecRunner) Run(ctx context.Context, c Command) (Result, error) {
 		return res, &ExitError{Code: ee.ExitCode()}
 	}
 	return res, fmt.Errorf("%s: %w", c.Name, err)
+}
+
+// streamsOf returns the writers for standard output and error: both feed out and c.Live, except that standard
+// output goes to c.Stdout alone when that is set.
+func streamsOf(c Command, out *boundedWriter) (stdout, stderr io.Writer) {
+	stderr = out
+	if c.Live != nil {
+		stderr = io.MultiWriter(out, c.Live)
+	}
+	if stdout = stderr; c.Stdout != nil {
+		stdout = c.Stdout
+	}
+	return stdout, stderr
 }
 
 // boundedWriter keeps the first and the last half of the limit and counts what lies between. It accepts every
