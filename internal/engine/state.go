@@ -5,10 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"maps"
-	"path"
 	"regexp"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -350,18 +348,6 @@ func validateState(s State) error {
 	return validateHistory(s)
 }
 
-func validateDataDirs(w DataDirWait) error {
-	if !commitRe.MatchString(w.Commit) || len(w.Dirs) == 0 || len(w.Dirs) > maxDataDirs {
-		return errors.New("invalid data directory wait")
-	}
-	for _, d := range w.Dirs {
-		if !ValidDirPath(d.Path) || !ownerRe.MatchString(d.Owner) {
-			return errors.New("invalid data directory")
-		}
-	}
-	return nil
-}
-
 func validateMonitor(st StackState) error {
 	if f := st.Failure; f != nil {
 		switch f.Kind {
@@ -391,34 +377,6 @@ func validateMonitor(st StackState) error {
 	}
 	if r := st.Repair; r != nil && (r.Attempts < 0 || r.Attempts > MaxRepairAttempts || (r.Halted != nil && r.Halted.Since.IsZero())) {
 		return errors.New("invalid repair")
-	}
-	return nil
-}
-
-// ValidDirPath accepts only a clean, slash-separated path below the stack folder.
-func ValidDirPath(p string) bool {
-	return p != "" && p != "." && len(p) <= 1024 && !strings.ContainsAny(p, "\\\x00\n") && path.Clean(p) == p &&
-		!path.IsAbs(p) && p != ".." && !strings.HasPrefix(p, "../")
-}
-
-func validateUpdates(u UpdateCheck) error {
-	if u.Checked.IsZero() || len(u.Items) > MaxUpdateItems {
-		return errors.New("invalid update check")
-	}
-	for _, it := range u.Items {
-		switch it.Status {
-		case UpdateCurrent, UpdateAvailable, UpdateNotComparable, UpdateError:
-		default:
-			return errors.New("invalid update status")
-		}
-		if it.Variable == "" || it.Image == "" {
-			return errors.New("invalid update item")
-		}
-		for _, t := range []string{it.Variable, it.Image, it.Current, it.Selected, it.MajorAvailable, it.Error} {
-			if len(t) > MaxUpdateText {
-				return errors.New("update text too long")
-			}
-		}
 	}
 	return nil
 }
