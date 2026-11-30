@@ -63,7 +63,9 @@ unhealthy_tags='4.0.0'
 # The registry with a login: private.$domain, image demo/app, these tags; the user is fixed and the token is made per run.
 private_user=demo-user
 private_tags='1.0.0 1.1.0'
-# Tags of the repository demo/late: 1.0.0 is a healthy demo, 1.1.0 fails 100 seconds after its start.
+# Tags of the repository demo/late: 1.0.0 is a healthy demo, 1.1.0 fails 100 seconds after its start. Tags of
+# demo/ready: 1.0.0 answers /ready at once, 1.2.0 only 75 seconds after its start and 1.3.0 never; all of them stay
+# healthy by their Docker healthcheck.
 # Real images copied into the registry as "<source>|<path in the registry>:<tag>", and test images derived from
 # one of them as "<registry path>:<base tag>|<new tag>".
 real_images='n8nio/n8n:2.46.4|n8nio/n8n:2.46.4
@@ -434,13 +436,13 @@ push_images() {
 			docker push -q registry.$domain/demo/app:$tag >/dev/null
 			docker rmi registry.$domain/demo/app:$tag >/dev/null"
 	done
-	for tag in 1.0.0 1.1.0; do
-		target=healthy
-		[ "$tag" != 1.1.0 ] || target=late
+	for image in late:1.0.0:healthy late:1.1.0:late ready:1.0.0:healthy ready:1.2.0:slow ready:1.3.0:never; do
+		repo=${image%%:*} tag=${image#*:} target=${image##*:}
+		tag=${tag%:*}
 		docker exec -w /tmp/demo-image "$host" sh -ec "
-			docker build -q --target $target --build-arg VERSION=$tag -t registry.$domain/demo/late:$tag . >/dev/null
-			docker push -q registry.$domain/demo/late:$tag >/dev/null
-			docker rmi registry.$domain/demo/late:$tag >/dev/null"
+			docker build -q --target $target --build-arg VERSION=$tag -t registry.$domain/demo/$repo:$tag . >/dev/null
+			docker push -q registry.$domain/demo/$repo:$tag >/dev/null
+			docker rmi registry.$domain/demo/$repo:$tag >/dev/null"
 	done
 	docker exec "$host" rm -rf /tmp/demo-image
 }

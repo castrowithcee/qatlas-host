@@ -15,3 +15,10 @@ HEALTHCHECK --interval=2s --timeout=3s --start-period=1s --retries=2 CMD ["/fake
 # Healthy for 100 seconds after its start, then unhealthy for good until its data is replaced.
 FROM healthy AS late
 ENV DEMO_FAIL_AFTER=100s
+
+# Healthy, but GET /ready answers 500 for 75 seconds after the start of the app, and for good in the never target.
+FROM healthy AS slow
+ENV DEMO_READY_AFTER=75s
+
+FROM healthy AS never
+ENV DEMO_READY_AFTER=24h
