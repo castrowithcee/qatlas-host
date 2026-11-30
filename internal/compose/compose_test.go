@@ -710,3 +710,33 @@ func TestInputsOfMatchesTheDeployCall(t *testing.T) {
 		t.Fatal("an invalid project name was accepted")
 	}
 }
+
+func TestDeployerBacksUpTheDefaultUnlessSwitchedOff(t *testing.T) {
+	st := newStack(t, true)
+	if err := os.MkdirAll(filepath.Join(st.Dir, "data"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	st.Rules = &stacks.Rules{}
+	d, _ := newDeployer(&fakeRunner{})
+	b := &fakeBackups{}
+	d.Backups = b
+	if !d.WillBackup(st) {
+		t.Fatal("the default is not planned")
+	}
+	if _, err := d.Backup(context.Background(), st, strings.Repeat("a", 40), nil); err != nil || len(b.created) != 1 {
+		t.Fatalf("default backup: %v %v", err, b.created)
+	}
+	off := false
+	d.HostBackupOff = func() bool { return !off }
+	if d.WillBackup(st) {
+		t.Fatal("the host switch does not stop the backup")
+	}
+	if _, err := d.Backup(context.Background(), st, strings.Repeat("a", 40), nil); !errors.Is(err, engine.ErrNoBackup) || len(b.created) != 1 {
+		t.Fatalf("host off: %v %v", err, b.created)
+	}
+	off = true
+	st.Rules = &stacks.Rules{BackupOff: true}
+	if d.WillBackup(st) {
+		t.Fatal("backup.enabled: false does not stop the backup")
+	}
+}

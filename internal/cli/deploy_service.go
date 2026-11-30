@@ -116,6 +116,8 @@ func newDeployRunCommand() *cobra.Command {
 			backups.Image = backupImage
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
 			deployer.Exec.HelperImage = backupImage
+			// The one place the host-wide backup switch enters the service; it is never switched off yet.
+			deployer.HostBackupOff = hostBackupOff
 			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups = version, target.endpoint, target.stateDir, deployer, backups
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir = target.socket, target.engine, target.hookDir
 			return service.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
@@ -130,6 +132,9 @@ func newDeployRunCommand() *cobra.Command {
 	timing.addFlags(cmd)
 	return cmd
 }
+
+// hostBackupOff tells whether the host switched backups off for all stacks. Nothing sets that yet.
+func hostBackupOff() bool { return false }
 
 // refreshInstancesCommand is the internal command 'qhost update' runs in the newly installed program.
 const refreshInstancesCommand = "refresh-instances"

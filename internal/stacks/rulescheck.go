@@ -78,6 +78,36 @@ func validateBackup(paths, volumes, command []string) (*Backup, error) {
 	return &Backup{Paths: paths, Volumes: volumes, Command: command}, nil
 }
 
+// validateBackupSection returns the configured backup of the section with its retention; nil when the section
+// only sets enabled, which keeps the default (or, with false, switches the stack off).
+func validateBackupSection(b *BackupSettings) (*Backup, error) {
+	if b.Enabled != nil && b.Retention == nil && len(b.Paths)+len(b.Volumes)+len(b.Command) == 0 {
+		return nil, nil
+	}
+	out, err := validateBackup(b.Paths, b.Volumes, b.Command)
+	if err != nil {
+		return nil, err
+	}
+	if rt := b.Retention; rt != nil {
+		if rt.Keep != nil {
+			if *rt.Keep < 1 {
+				return nil, errors.New("backup.retention.keep: must be at least 1")
+			}
+			out.Keep = *rt.Keep
+		}
+		if rt.MaxAgeDays != nil {
+			if *rt.MaxAgeDays < 1 {
+				return nil, errors.New("backup.retention.max_age_days: must be at least 1")
+			}
+			out.MaxAgeDays = *rt.MaxAgeDays
+		}
+	}
+	if out.Keep == 0 && out.MaxAgeDays == 0 {
+		out.Keep = defaultKeep
+	}
+	return out, nil
+}
+
 func validateHTTP(rawURL string, status *int, timeout *string) (*HTTPCheck, error) {
 	u, err := url.Parse(rawURL)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
