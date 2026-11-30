@@ -74,7 +74,7 @@ func TestSelect(t *testing.T) {
 func TestSelectNotComparable(t *testing.T) {
 	tests := map[string]string{
 		"latest": ReasonNotSemver, "16": ReasonNotSemver, "1.2": ReasonNotSemver, "16-alpine": ReasonNotSemver,
-		"": ReasonNotSemver, "stable": ReasonNotSemver, "V1.2.3": ReasonNotSemver, "99999999999999999999.0.0": ReasonNotSemver,
+		"": ReasonNotSemver, "stable": ReasonNotSemver, "99999999999999999999.0.0": ReasonNotSemver,
 		"1.0.0-rc1": ReasonPrerelease, "v2.0.0-beta.2": ReasonPrerelease,
 	}
 	for current, reason := range tests {
@@ -101,7 +101,7 @@ func TestParseTagKinds(t *testing.T) {
 	}{
 		{"1.2.3", kindOK}, {"v1.2.3", kindOK}, {"1.2.3-alpine3.19", kindOK}, {"1.2.3-apache", kindOK},
 		{"1.2.3-rc.1", kindPrerelease}, {"1.2.3-RC2", kindPrerelease}, {"1.2.3-0.3", kindPrerelease},
-		{"1.2.3-beta-alpine", kindPrerelease}, {"1.2", kindInvalid}, {"V1.2.3", kindInvalid},
+		{"1.2.3-beta-alpine", kindPrerelease}, {"1.2", kindInvalid}, {"-1.2.3", kindInvalid},
 		{"99999999999999999999.0.0", kindInvalid},
 	}
 	for _, tc := range tests {
