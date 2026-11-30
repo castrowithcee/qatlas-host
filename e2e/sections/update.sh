@@ -5,7 +5,8 @@
 # update: qhost stack settings set commits and pushes the settings of a stack without a run, and they act on the next
 # update: one direct step, a stepwise major jump and a jump whose middle step fails. qhost stack rollback then sets
 # the stack back to the version before an update: with --restore-data the file written since is gone and the stack is
-# pinned and refuses an update; after unpin and a new update, --keep-data leaves such a file.
+# pinned and refuses an update; after unpin and a new update, --keep-data leaves such a file. With little space for
+# the next backup, stack size and stack check warn and a run writes the warning and goes on.
 # The default backup: demo-stack with its settings reduced to the version has no backup section, and stack check and
 # stack settings name the default; the failing run of the rollback then saves data/ and the volume in one backup and
 # restores both. The switches follow: the host switch (qhost stack backup host off) and backup.enabled: false of the
@@ -170,6 +171,72 @@ scenario_backup() {
 	printf '%s' "$out" | grep -q -- 'config-invalid' || fail "backup create does not refuse the invalid settings: $out"
 	if docker exec "$host" test -e /var/lib/qhost-deploy/backups/demo-badpath; then fail 'a refused backup left a store directory'; fi
 	log "scenario: backup create refused: $out"
+}
+
+# scenario_backup_space proves the warning for little space for the next backup, without a refusal. demo-stack gets a
+# backup with 8 MiB in data/, then the file is removed. The backup store moves onto a tmpfs that holds the stored
+# backups and 2 MiB more, so the free space is below the size of the last backup, which is the expected size of the next
+# one, while a backup of the small data still fits. Then stack size --measure reports low, stack check warns with the
+# row backup-space and keeps its exit code, and a deploy run with its backup writes the warning into the run log and
+# succeeds. At the end the backups lie on the disk again and the service runs on it. Needs scenario_backup first:
+# demo-stack with backup settings and the helper image.
+scenario_backup_space() {
+	store=/var/lib/qhost-deploy/backups
+	keep=/var/tmp/qd-space-keep
+
+	step 'a backup with 8 MiB in data/ is the last backup, then the file is gone'
+	wait_for 'demo-stack to be idle' 120 stack_idle demo-stack
+	docker exec "$host" sh -ec 'head -c 8388608 /dev/urandom >/opt/stacks/demo-stack/data/space-big.bin' || fail 'cannot write the big file'
+	out=$(qd --output json stack backup create demo-stack) || fail "backup create with the big file failed: $out"
+	space_b1=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
+	[ -n "$space_b1" ] || fail "backup create reported no id: $out"
+	docker exec "$host" rm -f /opt/stacks/demo-stack/data/space-big.bin || fail 'cannot remove the big file'
+	check_rc=0
+	qd stack check demo-stack >/dev/null || check_rc=$?
+
+	step 'the backup store moves onto a tmpfs with 2 MiB of free space'
+	docker exec "$host" sh -ec "systemctl stop qhost-deploy && rm -rf '$keep' && cp -a '$store' '$keep' &&
+		kib=\$(du -sk '$keep' | cut -f 1) &&
+		mount -t tmpfs -o size=\$((kib + 2048))k tmpfs '$store' &&
+		chmod --reference='$keep' '$store' && chown --reference='$keep' '$store' &&
+		cp -a '$keep/.' '$store/'" || fail 'cannot move the backup store onto a tmpfs'
+	docker exec "$host" systemctl start qhost-deploy || fail 'cannot start the deploy service'
+	wait_service
+	space_free=$(docker exec "$host" df -k --output=avail "$store" | tail -n 1 | tr -d ' ')
+	log "scenario: free space at the backup store: $space_free KiB; last backup $space_b1"
+
+	step 'a deploy of demo-stack with a backup runs on without refusal and writes the warning'
+	size_rc=0
+	size_out=$(docker exec -i "$host" qhost --output json stack size demo-stack --measure 2>/dev/null </dev/null) || size_rc=$?
+	size_text=$(qd stack size demo-stack --measure) || fail "stack size --measure in text failed: $size_text"
+	space_rc=0
+	space_check=$(qd stack check demo-stack) || space_rc=$?
+	prev=$(newest_run demo-stack)
+	admin_commit demo-stack/.env '$a # space check' 'Note a space check in demo-stack'
+	restart_service
+	run=$(next_run demo-stack "$prev") || fail 'no run of demo-stack started for the space check'
+	wait_for "the run $run" 240 run_finished demo-stack "$run"
+	run_log=$(qd stack log "$run")
+	space_ids=$(backup_ids demo-stack | tr '\n' ' ')
+
+	step 'the backups move back onto the disk and the service restarts'
+	docker exec "$host" sh -ec "systemctl stop qhost-deploy && rm -rf '$keep' && mkdir '$keep' && cp -a '$store/.' '$keep/' &&
+		umount '$store' && rm -rf '$store'/* && cp -a '$keep/.' '$store/' && rm -rf '$keep'" || fail 'cannot move the backup store back onto the disk'
+	[ "$(docker exec "$host" stat -f -c %T "$store")" != tmpfs ] || fail 'the backup store is still a tmpfs'
+	restart_service
+
+	[ "$size_rc" = 0 ] && printf '%s' "$size_out" | jq -e '.sizes[0].low == true and .sizes[0].measured != null and
+		.sizes[0].free_bytes < .sizes[0].expected_backup.bytes and .sizes[0].expected_backup.from == "last_backup"' >/dev/null ||
+		fail "stack size --measure does not report low space: $size_out"
+	printf '%s' "$size_text" | grep -q 'little space for the backup of demo-stack' || fail "the text of stack size lacks the warning: $size_text"
+	printf '%s' "$space_check" | grep -q 'backup-space' || fail "stack check lacks the row backup-space: $space_check"
+	[ "$space_rc" = "$check_rc" ] || fail "little space changed the exit code of stack check from $check_rc to $space_rc: $space_check"
+	printf '%s' "$run_log" | grep -q ' step backup space' || fail "the run log lacks the step backup space: $run_log"
+	printf '%s' "$run_log" | grep -q 'warning: little space for the backup: ' || fail "the run log lacks the warning: $run_log"
+	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the run did not succeed: $run_log"
+	printf '%s' "$run_log" | grep -q ' info backup [0-9]\{8\}T' || fail "the run made no backup: $run_log"
+	stack_healthy demo-stack || fail 'demo-stack is not healthy after the run'
+	log "scenario: little space: stack size, stack check and run $run warn; the run made its backup; backups $space_ids"
 }
 
 # scenario_updates shows the update detection against the registry: the result the first run of the stack stored,

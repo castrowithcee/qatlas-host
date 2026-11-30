@@ -226,6 +226,8 @@ move_meta() {
 # the named volume is the same, the working copy of the source is clean, and a commit pushed from outside is taken over
 # by fast-forward. A second project whose image tag exists only on the host fails its run at the pull: the move is taken
 # back, the project runs in its old folder with its data, the remote holds a revert of the commit and the source is clean.
+# The data folder holds a file of 64 KiB: the result of the move and then stack size show data of at least that size,
+# the named volume, the image, the expected backup and the free space.
 scenario_source_move() {
 	base=/opt/qd-move/moveapp
 	into=/opt/stacks
@@ -236,6 +238,9 @@ scenario_source_move() {
 	step 'a person starts a foreign Compose project with a data folder outside every source'
 	docker exec "$host" rm -rf /opt/qd-move || fail 'cannot clear /opt/qd-move'
 	move_project "$base" 1.0.0
+	# A data file of a known size: the sizes shown after the move must cover at least this much.
+	docker exec "$host" sh -ec "head -c 65536 /dev/zero >'$base/data/ballast.bin' && chmod 0644 '$base/data/ballast.bin'" ||
+		fail 'cannot write the data file of known size'
 	ids_before=$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=moveapp | sort)
 	[ -n "$ids_before" ] || fail 'the project to move has no running container'
 	sums_project=$(tree_sums "$base")
@@ -308,6 +313,11 @@ scenario_source_move() {
 		'.result == "moved" and .moved == true and .location == $t and .project == "moveapp" and .run_result == "succeeded" and (.commit | length) >= 7 and has("revert") == false and
 		([.steps[] | .step + ":" + .result] == ["down:done", "rename:done", "permissions:done", "commit:done", "deploy:done"]) and (.rollback | length) == 0 and (.remaining | length) == 0' >/dev/null ||
 		fail "unexpected source move --yes result: $out"
+	printf '%s' "$out" | jq -e '(.sizes | length) == 1 and .sizes[0].stack == "moveapp" and .sizes[0].data.bytes >= 65536 and
+		(.sizes[0].volumes | length) == 1 and .sizes[0].volumes[0].key == "state" and .sizes[0].volumes[0].volume == "moveapp_state" and
+		(.sizes[0].images | length) == 1 and .sizes[0].images[0].bytes > 0 and
+		(.sizes[0].expected_backup.from | length) > 0 and .sizes[0].free_bytes > 0 and (.sizes[0].measured | length) > 0' >/dev/null ||
+		fail "the result of the move shows no sizes of data, volume and image with the expected backup and the free space: $out"
 	move_commit=$(printf '%s' "$out" | jq -r .commit)
 	move_head=$(remote_head "$move_url")
 	commit_has_prefix "$move_head" "$move_commit" || fail "the remote head $move_head is not the commit $move_commit"
@@ -326,6 +336,11 @@ scenario_source_move() {
 	[ "$(docker exec "$host" sh -c "sha256sum <'$into/moveapp/data/records.txt'")" = "$data_sum" ] || fail 'the data file changed'
 	[ "$(docker exec "$host" docker volume inspect -f '{{.CreatedAt}}' moveapp_state)" = "$volume_created" ] || fail 'the named volume is not the same'
 	[ "$(stack_field moveapp deployed)" = "$move_head" ] || fail "moveapp is not recorded as deployed at $move_head: $(stack_field moveapp deployed)"
+	out=$(docker exec -i "$host" qhost --output json stack size moveapp 2>/dev/null </dev/null) || fail "stack size of moveapp failed: $out"
+	printf '%s' "$out" | jq -e '(.sizes | length) == 1 and .sizes[0].stack == "moveapp" and .sizes[0].data.bytes >= 65536 and
+		(.sizes[0].volumes | length) == 1 and (.sizes[0].images | length) == 1 and .sizes[0].free_bytes > 0' >/dev/null ||
+		fail "stack size does not show the sizes of the moved stack: $out"
+	qd stack size moveapp | grep -q 'expected backup' || fail "the text of stack size lacks the expected backup: $(qd stack size moveapp)"
 
 	step 'the working copy of the source is clean and a commit from outside is taken over by fast-forward'
 	[ "$(folder_git "$into" status --porcelain)" = "$source_status" ] || fail "the move left changes in the source: $(folder_git "$into" status --porcelain)"
