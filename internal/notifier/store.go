@@ -209,12 +209,22 @@ func (s *Seen) Mark(stack string, items []Item) error {
 	return err
 }
 
-// CheckFormat checks the format numbers of the files the notifications keep in stateDir without changing them.
+// CheckFormat checks the format numbers of the files the notifications keep in stateDir without changing them and
+// returns the first refusal.
 func CheckFormat(stateDir string) error {
-	for _, name := range []string{settingsFile, seenFile} {
-		if err := formatnum.CheckFile(filepath.Join(stateDir, name), "schema", fileSchema); err != nil {
-			return err
-		}
+	if errs := CheckFormats(stateDir); len(errs) > 0 {
+		return errs[0]
 	}
 	return nil
+}
+
+// CheckFormats is CheckFormat with every refusal, one per file, in the order of the files.
+func CheckFormats(stateDir string) []error {
+	var errs []error
+	for _, name := range []string{settingsFile, seenFile} {
+		if err := formatnum.CheckFile(filepath.Join(stateDir, name), "schema", fileSchema); err != nil {
+			errs = append(errs, err)
+		}
+	}
+	return errs
 }

@@ -1,0 +1,102 @@
+// Package doctor holds the read-only checks of 'qhost doctor': the host service, the deploy service, the transitions of a
+// release, the stored state and the installed program. It builds a registry for the doctor package of the kit; every check reads files and asks
+// systemd, changes nothing and works below a root directory, so tests run on a copy of the tree with a faked
+// systemd.
+//
+// A further area adds its checks by writing one function beside the ones in New and calling it at its place in the
+// order. A check that needs root says so in its doctor.Check, and reads the root through Env, never through the
+// file system root.
+package doctor
+
+import (
+	"context"
+
+	kit "github.com/castrowithcee/qatlas-kit/doctor"
+	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+)
+
+// NoRootReason is the reason of every check that is unchecked for lack of root.
+const NoRootReason = "needs root to read this; run 'sudo qhost doctor'"
+
+// Transition is one step of a release for a host that ran an earlier one, as the register of the program holds it.
+// Done reports whether the host already has the step; root is Env.Root. StartOnly marks a step that only the start
+// step of the deploy service runs, so a restart of that service, not 'update migrate', brings it.
+type Transition struct {
+	Name      string
+	StartOnly bool
+	Done      func(ctx context.Context, root string) (bool, error)
+}
+
+// Service is a running service whose version is compared with the installed program. Version returns the empty
+// string when the service does not run; an error means it could not be asked.
+type Service struct {
+	Name    string
+	Version func(ctx context.Context) (string, error)
+}
+
+// Env is everything the checks read from outside. The zero value of each optional field is the real host.
+type Env struct {
+	// Root is prepended to every host path. Empty in production.
+	Root string
+	// IsRoot reports whether the process has root. Nil means no.
+	IsRoot func() bool
+	// Query asks systemd. Nil runs systemctl.
+	Query syscheck.Querier
+	// LookupUser and LookupGroup resolve a name to an id. Nil uses the system databases.
+	LookupUser, LookupGroup func(name string) (uint32, error)
+	// UserIDExists and GroupIDExists tell whether an account or group with the number exists. Nil uses the
+	// system databases.
+	UserIDExists, GroupIDExists func(id uint32) (bool, error)
+	// Deploy is the host of the setup of the deploy service, whose detection the checks share with the setup
+	// plan; its Root is replaced by Root. The zero value is the real host.
+	Deploy deploysetup.Host
+	// ProcRoot is the process information tree. Empty means /proc.
+	ProcRoot string
+	// Transitions is the register of the release.
+	Transitions []Transition
+	// Services are the running services whose version is compared with the installed program.
+	Services []Service
+	// InstalledVersion returns the version of the program file at ProgramPath.
+	InstalledVersion func(ctx context.Context) (string, error)
+	// Redactor masks the texts of the findings. Nil leaves them unchanged.
+	Redactor *redact.Redactor
+}
+
+// New returns the registry of all checks, in the order they run and are shown.
+func New(env Env) (*kit.Registry, error) {
+	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
+	for _, add := range []func(*kit.Registry, Env) error{
+		registerHostService, registerDeployService, registerOwners, registerTransitions, registerDeployState, registerBinary,
+	} {
+		if err := add(reg, env); err != nil {
+			return nil, err
+		}
+	}
+	return reg, nil
+}
+
+// readOnly drops the repairs of a check: the doctor reports and changes nothing.
+func readOnly(c kit.Check) kit.Check {
+	run := c.Run
+	c.Run = func(ctx context.Context) ([]kit.Finding, error) {
+		fs, err := run(ctx)
+		for i := range fs {
+			fs[i].Repair = nil
+		}
+		return fs, err
+	}
+	return c
+}
+
+// register adds the checks without repairs, in order.
+func register(reg *kit.Registry, checks ...kit.Check) error {
+	for _, c := range checks {
+		if err := reg.Register(readOnly(c)); err != nil {
+			return err
+		}
+	}
+	return nil
+}
