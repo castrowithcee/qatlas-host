@@ -58,6 +58,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"cli/manpage_refresh.go", "the installed manpages, in roff format"},
 	{"cli/hostproposal.go", "opens the terminal device to ask a question; it stores nothing"},
 	{"cli/source_move_run.go", "puts back the .gitignore of a moved folder as it was, a file in git's format"},
+	{"compose/pullversions.go", "a temporary env file with the image versions of a pull for Docker Compose, removed after it"},
 	{"credentials/credentials.go", "deploy keys in OpenSSH format and raw secret values, which are no document"},
 	{"deploysetup/deploysetup.go", "unit files and rules for systemd, sudo and polkit; the hook configuration it writes is numbered"},
 	{"gitrepo/commit.go", "files of a stack's repository, in their own formats"},

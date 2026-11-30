@@ -45,6 +45,23 @@ func TestUpdateWithAnImageThatCannotBeLoadedFailsBeforeTheStop(t *testing.T) {
 		len(r.dep.backedUp) != 0 || r.env() != demoEnv {
 		t.Fatalf("pulled %v, commits %d, pushed %v, backups %v, env %q", pulled, len(r.copy.commits), r.copy.pushed, r.dep.backedUp, r.env())
 	}
+	checkFailedPullKeptTheStack(t, r, want, events())
+
+	// the version is not locked: once it loads, the same step runs
+	r.dep.hook = nil
+	if res := r.update(step("1.0.0", "1.1.0")); len(res) != 1 || res[0].Result != ResultSucceeded {
+		t.Fatalf("second attempt = %+v", res)
+	}
+}
+
+// checkFailedPullKeptTheStack checks that a run whose pull failed with want sent one failed event and left
+// the stack web as before: not locked, not observed, and the run log names the pull and its output but no
+// step that touches the stack.
+func checkFailedPullKeptTheStack(t *testing.T, r *rig, want string, ev []Event) {
+	t.Helper()
+	if len(ev) != 1 || ev[0].Kind != ResultFailed || ev[0].Error != want {
+		t.Fatalf("events = %+v", ev)
+	}
 	st := r.stack("web")
 	if st.Deployed != commit(1) || st.FailedCommit != "" || len(st.FailedVersions) != 0 || st.Observe != nil || st.LastRun.Result != ResultFailed {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)
@@ -57,15 +74,6 @@ func TestUpdateWithAnImageThatCannotBeLoadedFailsBeforeTheStop(t *testing.T) {
 	}
 	if strings.Contains(text, "step stop") || strings.Contains(text, "step backup") || strings.Contains(text, "step commit") {
 		t.Fatalf("the stack was touched:\n%s", text)
-	}
-	if ev := events(); len(ev) != 1 || ev[0].Kind != ResultFailed || ev[0].Error != want {
-		t.Fatalf("events = %+v", ev)
-	}
-
-	// the version is not locked: once it loads, the same step runs
-	r.dep.hook = nil
-	if res := r.update(step("1.0.0", "1.1.0")); len(res) != 1 || res[0].Result != ResultSucceeded {
-		t.Fatalf("second attempt = %+v", res)
 	}
 }
 
