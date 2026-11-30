@@ -85,20 +85,21 @@ func TestPromoteCompareRefusesAnOverwrittenTagBeforeAnyStep(t *testing.T) {
 	}
 }
 
-func TestPromoteCompareDifferingLoadedImageRollsBack(t *testing.T) {
+func TestPromoteCompareDifferingLoadedImageFailsBeforeTheStop(t *testing.T) {
 	r := compareRig(t, true)
 	r.dep.loaded = map[string]ImageFingerprint{appRepo + ":1.2.0": {RepoDigest: otherDigest, ImageID: fpID}}
 	src := printed(ImageFingerprint{RepoDigest: regDigest})
 	res, err := r.eng.Promote(context.Background(), "web", src, commit(9), registryCheck, digestIs(regDigest))
-	if err != nil || res.Result != ResultRolledBack || !strings.Contains(res.Error, "verify") {
+	if err != nil || res.Result != ResultFailed || !strings.HasPrefix(res.Error, "verify: ") ||
+		!strings.HasSuffix(res.Error, "the stack keeps running unchanged; a later attempt may take the version again") {
 		t.Fatalf("promote: %v %+v", err, res)
 	}
-	// the new version is pulled but never started: the rollback stops the stack before its first up
-	if steps := r.dep.stepsOf("web"); len(steps) < 5 || !slices.Equal(steps[:4], []string{"stop", "backup", "pull", "stop"}) || slices.Contains(steps[:4], "up") {
-		t.Fatalf("steps = %v", steps)
+	// the new version is pulled and refused before the stack is stopped, backed up or committed
+	if steps := r.dep.stepsOf("web"); !slices.Equal(steps, []string{"pull"}) || r.copy.called("commit") != 0 {
+		t.Fatalf("steps = %v, commits %d", steps, r.copy.called("commit"))
 	}
-	if !strings.Contains(r.env(), "APP_VERSION=1.0.0") {
-		t.Fatalf("env %q", r.env())
+	if st := r.stack("web"); !strings.Contains(r.env(), "APP_VERSION=1.0.0") || st.Deployed != commit(1) || len(st.FailedVersions) != 0 {
+		t.Fatalf("env %q, web %+v", r.env(), st)
 	}
 }
 
@@ -116,7 +117,7 @@ func TestPromoteCompareLocalImageUsesTheImageID(t *testing.T) {
 	r = compareRig(t, true)
 	r.dep.loaded = map[string]ImageFingerprint{appRepo + ":1.2.0": {ImageID: fpDigest}}
 	res, err = r.eng.Promote(context.Background(), "web", src, commit(9), registryCheck, digest)
-	if err != nil || res.Result != ResultRolledBack {
+	if err != nil || res.Result != ResultFailed {
 		t.Fatalf("other ID: %v %+v", err, res)
 	}
 }

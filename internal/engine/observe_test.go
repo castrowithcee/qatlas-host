@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -265,5 +266,21 @@ func TestStateWithoutObservationLoads(t *testing.T) {
 	bad := StackState{Deployed: commit(1), Observe: &Observation{Run: "x", From: commit(1), Commit: commit(2)}}
 	if err := validateState(State{Schema: stateSchema, Stacks: map[string]StackState{"web": bad}}); err == nil {
 		t.Fatal("an invalid observation was accepted")
+	}
+}
+
+// The head line of the log of an update names the version step; the service reads the version the observed
+// update started from out of it, so the format is part of a contract.
+func TestUpdateRunLogHeadNamesTheVersionStep(t *testing.T) {
+	r := updateRig(t)
+	res := r.update(step("1.0.0", "1.1.0"))
+	text, err := r.eng.Log(res[0].Run)
+	if err != nil {
+		t.Fatal(err)
+	}
+	head, _, _ := strings.Cut(text, "\n")
+	want := regexp.MustCompile(`^\S+ step run web at [0-9a-f]{40} \(update \S+ 1\.0\.0 -> 1\.1\.0\)$`)
+	if !want.MatchString(head) {
+		t.Fatalf("head line %q", head)
 	}
 }

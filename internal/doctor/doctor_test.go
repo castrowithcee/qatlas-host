@@ -299,8 +299,8 @@ func TestReplacedProgramOfARunningService(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := f.want("binary-replaced", kit.SeverityWarning)
-	if got.Repair != nil {
-		t.Error("the doctor offers a repair")
+	if got.Repair == nil {
+		t.Fatal("the doctor offers no repair")
 	}
 
 	f = newFixture(t)

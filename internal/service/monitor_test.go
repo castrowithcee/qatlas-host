@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"log/slog"
+	"maps"
 	"slices"
 	"strings"
 	"testing"
@@ -19,6 +20,7 @@ import (
 type monEngine struct {
 	states map[string]engine.StackState
 	active map[string]string
+	claims map[string]uint64
 	err    error
 	// repairs are the attempts made; stackRestarts counts those that restarted the whole stack.
 	repairs       []engine.Repair
@@ -102,7 +104,7 @@ func (e *monEngine) Snapshot() (engine.Snapshot, error) {
 	for k, v := range e.active {
 		act[k] = v
 	}
-	return engine.Snapshot{State: engine.State{Stacks: st}, Active: act}, nil
+	return engine.Snapshot{State: engine.State{Stacks: st}, Active: act, Claims: maps.Clone(e.claims)}, nil
 }
 
 func (e *monEngine) RecordMonitor(stack string, f *engine.Failure, services []string) error {
@@ -138,11 +140,18 @@ type monDocker struct {
 	Docker
 	list []docker.Container
 	err  error
+	// onList runs inside List, as an action of the stack would between the two snapshots of a reading.
+	onList func()
 	// restarted are the container IDs restarted, in order.
 	restarted []string
 }
 
-func (d *monDocker) List(context.Context) ([]docker.Container, error) { return d.list, d.err }
+func (d *monDocker) List(context.Context) ([]docker.Container, error) {
+	if d.onList != nil {
+		d.onList()
+	}
+	return d.list, d.err
+}
 
 func (d *monDocker) Restart(_ context.Context, ref string, _ time.Duration) error {
 	d.restarted = append(d.restarted, ref)
@@ -172,7 +181,7 @@ func newMonRig(t *testing.T) *monRig {
 	t.Helper()
 	r := &monRig{t: t, eng: &monEngine{states: map[string]engine.StackState{
 		"web": {Deployed: strings.Repeat("a", 40)},
-	}, active: map[string]string{}}, dock: &monDocker{},
+	}, active: map[string]string{}, claims: map[string]uint64{}}, dock: &monDocker{},
 		clock: &monClock{now: time.Date(2026, 5, 4, 3, 0, 0, 0, time.UTC)}, logs: &bytes.Buffer{}}
 	r.mon = newContainerMonitor(monitorConfig{
 		Docker: r.dock, Engine: r.eng, Clock: r.clock, Log: slog.New(slog.NewTextHandler(r.logs, nil)),
@@ -647,12 +656,16 @@ func TestObservationShownInStatusOnlyWhileActive(t *testing.T) {
 	until := time.Now().Add(time.Hour)
 	stack := func(deployed string, until time.Time) engine.Snapshot {
 		return engine.Snapshot{State: engine.State{Stacks: map[string]engine.StackState{"web": {
-			Deployed: deployed, Observe: &engine.Observation{Commit: commit, Until: until},
+			Deployed: deployed, Observe: &engine.Observation{Run: "20260504T025500Z-00000001", Commit: commit, Since: until.Add(-time.Hour),
+				Variable: "APP_VERSION", Version: "2.0.0", Until: until},
 		}}}}
 	}
 	o := stackStatuses(stack(commit, until))[0].Observe
 	if o == nil || o.Commit != commit || !o.Until.Equal(until) {
 		t.Fatalf("active observation = %+v", o)
+	}
+	if o.Run != "20260504T025500Z-00000001" || !o.Since.Equal(until.Add(-time.Hour)) || o.Variable != "APP_VERSION" || o.ToVersion != "2.0.0" {
+		t.Fatalf("observation fields = %+v", o)
 	}
 	if o := stackStatuses(stack(commit, time.Now().Add(-time.Minute)))[0].Observe; o != nil {
 		t.Fatalf("expired observation = %+v", o)

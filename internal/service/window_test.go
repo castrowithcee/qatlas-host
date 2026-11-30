@@ -195,7 +195,7 @@ type sequentialDeployer struct {
 	onPull  func(stack string)
 }
 
-func (d *sequentialDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d *sequentialDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
 	d.mu.Lock()
 	d.active++
 	d.overlap = d.overlap || d.active > 1
@@ -205,7 +205,7 @@ func (d *sequentialDeployer) Pull(ctx context.Context, st stacks.Stack, log *eng
 	if hook != nil {
 		hook(st.Name)
 	}
-	err := d.fakeDeployer.Pull(ctx, st, log)
+	err := d.fakeDeployer.Pull(ctx, st, set, log)
 	d.mu.Lock()
 	d.active--
 	d.mu.Unlock()
