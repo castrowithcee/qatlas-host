@@ -71,7 +71,7 @@ const (
 )
 
 func updateEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "update rules",
 		textKeyApply:       "apply",
 		textKeyDone:        "done",
@@ -90,7 +90,7 @@ func updateEnglish() map[kittui.TextID]string {
 		textFieldPromoteSource:   "Promote source",
 		textHintPromoteSource:    "stack whose versions 'promote' takes over by default; empty for none, it restricts nothing",
 		textProblemPromoteSource: "The source is the name of another stack, not this one.",
-		textHintObserve:          "after an update a failure rolls it back; 0 is off, at most 1440",
+		textHintObserve:          "after an update a failure within this time rolls it back; cover migrations after major updates, as a healthcheck that is green during the migration misses their errors (see check.http); 0 is off, at most 1440",
 		textFieldTrigger:         "Trigger",
 		textHintTrigger:          "what makes qhost look for updates: the maintenance window, a regular poll or only a webhook",
 		textFieldInterval:        "Interval (seconds)",
@@ -135,11 +135,11 @@ func updateEnglish() map[kittui.TextID]string {
 		textWhatUpdateUnknown: "A commit with the new rules is created in the stack repository. The rules act on the next update.",
 		textDoneUpdate:        "Update rules of the stack %s saved.",
 		textDoneUpdateSame:    "The update rules of the stack %s were already set; nothing was committed.",
-	}
+	}, suggestEnglish())
 }
 
 func updateGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "Update-Regeln",
 		textKeyApply:       "übernehmen",
 		textKeyDone:        "fertig",
@@ -158,7 +158,7 @@ func updateGerman() map[kittui.TextID]string {
 		textFieldPromoteSource:   "Übernahme-Quelle",
 		textHintPromoteSource:    "Stack, dessen Versionen 'Übernehmen' standardmäßig nimmt; leer für keine, sie schränkt nichts ein",
 		textProblemPromoteSource: "Die Quelle ist der Name eines anderen Stacks, nicht dieses.",
-		textHintObserve:          "ein Ausfall nach einem Update setzt es zurück; 0 ist aus, höchstens 1440",
+		textHintObserve:          "ein Ausfall in dieser Zeit nach einem Update setzt es zurück; decke Migrationen nach Major-Updates ab, denn ein Healthcheck, der während der Migration schon grün ist, erkennt deren Fehler nicht (siehe check.http); 0 ist aus, höchstens 1440",
 		textFieldTrigger:         "Auslöser",
 		textHintTrigger:          "was qhost nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder nur ein Webhook",
 		textFieldInterval:        "Abstand (Sekunden)",
@@ -203,5 +203,5 @@ func updateGerman() map[kittui.TextID]string {
 		textWhatUpdateUnknown: "Im Stack-Repository entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
 		textDoneUpdate:        "Update-Regeln des Stacks %s gespeichert.",
 		textDoneUpdateSame:    "Die Update-Regeln des Stacks %s waren schon gesetzt; es wurde nichts committet.",
-	}
+	}, suggestGerman())
 }

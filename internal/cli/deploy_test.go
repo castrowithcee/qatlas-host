@@ -19,7 +19,7 @@ func (okDeployer) Stop(context.Context, stacks.Stack, *engine.Log) error { retur
 func (okDeployer) Backup(context.Context, stacks.Stack, string, *engine.Log) (string, error) {
 	return "", engine.ErrNoBackup
 }
-func (okDeployer) Pull(_ context.Context, st stacks.Stack, log *engine.Log) error {
+func (okDeployer) Pull(_ context.Context, st stacks.Stack, _ map[string]string, log *engine.Log) error {
 	log.Step("deploy " + st.Name)
 	return nil
 }

@@ -16,9 +16,11 @@ Auf einer Ordnerzeile:
 - {delete} löst den Ordner.
 - {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat.
 
+Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird, außer ein Lauf ist aktiv oder ein Fehler wird gezeigt. Die Details des Stacks erklären die Beobachtung.
+
 Auf einer Stack-Zeile:
 
-- {enter} öffnet den Stack. {toggle} markiert ihn für eine Aktion. Solange die HTTP-Prüfung des Stacks nicht besteht, nach einem Lauf, der ihn gestartet hat, oder wenn der Monitor sie scheitern sieht, steht der Zustand als nicht bereit in der Warnfarbe statt des grünen deployt. Er endet, sobald die Prüfung wieder besteht, oder mit dem Zurückrollen am Ende der Beobachtungszeit.
+- {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion. Solange die HTTP-Prüfung des Stacks nicht besteht, nach einem Lauf, der ihn gestartet hat, oder wenn der Monitor sie scheitern sieht, steht der Zustand als nicht bereit in der Warnfarbe statt des grünen deployt. Er endet, sobald die Prüfung wieder besteht, oder mit dem Zurückrollen am Ende der Beobachtungszeit.
 - {update}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
 
 Auf jeder Zeile:

@@ -7,11 +7,12 @@ hook_signing_value=demo-signing-value-e2e
 
 tui_registry_host=quay.other.example.test
 
-rolled_back_steps=stop,backup,pull,up,check,rollback,stop,restore,revert,push,fast-forward,up,check
-# A stack without backup rules is not stopped for a backup, so its run starts at the backup step.
-rolled_back_plain_steps=backup,pull,up,check,rollback,stop,restore,revert,push,fast-forward,up,check
-# The rollback-failed run is one of demo-cache, which has no backup rules either.
-rollback_failed_steps=backup,pull,up,check,rollback,stop,restore,revert,push,stop
+rolled_back_steps=pull,stop,backup,up,check,rollback,stop,restore,revert,push,fast-forward,up,check
+# A stack without backup (no section, and neither data/ nor a named volume) is not stopped for a backup, so its
+# pull is followed by the backup step.
+rolled_back_plain_steps=pull,backup,up,check,rollback,stop,restore,revert,push,fast-forward,up,check
+# The rollback-failed run is one of demo-cache, which has no backup either.
+rollback_failed_steps=pull,backup,up,check,rollback,stop,restore,revert,push,stop
 
 # stack_field prints one flat field of a stack from qhost status (empty when it is absent).
 stack_field() {
@@ -137,6 +138,13 @@ fixture_change_script() {
 
 backup_ids() {
 	qd stack backup list "$1" | grep -o '^[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}'
+}
+
+# backup_origin_is succeeds when stack check names the source $2 (default, configured, off-stack, off-host or none)
+# for the backup of the stack $1 and says it works ($3 true) or not (false).
+backup_origin_is() {
+	qd --output json stack check "$1" | jq -e --arg s "$2" --argjson w "$3" \
+		'.stacks[0].functions[] | select(.function == "backup") | .source == $s and .works == $w' >/dev/null
 }
 
 # updates_expect checks the single row of a 'qhost stack updates' JSON output: current, available, major_available

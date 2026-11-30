@@ -737,6 +737,10 @@ func (s *sourceSet) StackSettings(ctx context.Context, name string) (*stacks.Rul
 	return routed(s, name, func(e *engine.Engine) (*stacks.Rules, error) { return e.StackSettings(ctx, name) })
 }
 
+func (s *sourceSet) LoadStack(ctx context.Context, name string) (stacks.Stack, error) {
+	return routed(s, name, func(e *engine.Engine) (stacks.Stack, error) { return e.LoadStack(ctx, name) })
+}
+
 func (s *sourceSet) RemoveSettings(ctx context.Context, name string) (string, error) {
 	return routed(s, name, func(e *engine.Engine) (string, error) { return e.RemoveSettings(ctx, name) })
 }

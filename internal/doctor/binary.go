@@ -28,6 +28,7 @@ func registerBinary(reg *kit.Registry, env Env) error {
 	replaced := func(id, title, service string) kit.Check {
 		return syscheck.NewReplacedProgram(area(id, title), syscheck.ReplacedSpec{
 			Program: filepath.Join(env.Root, ProgramPath), ProcRoot: env.ProcRoot, PID: env.mainPID(service),
+			Service: service, Runner: env.Run,
 		})
 	}
 	checks := []kit.Check{

@@ -2,10 +2,17 @@ package control
 
 import "time"
 
-// ObserveInfo is a running observation time: the update commit and when the time ends.
+// ObserveInfo is a running observation time: the update run and commit, when the time began and ends, and the
+// step the update took (the image version variable and its versions before and after). A field the service
+// does not know is left out; FromVersion is derived from the update's run log and is empty when that is gone.
 type ObserveInfo struct {
-	Commit string    `json:"commit"`
-	Until  time.Time `json:"until"`
+	Run         string    `json:"run,omitempty"`
+	Commit      string    `json:"commit"`
+	Since       time.Time `json:"since,omitzero"`
+	Until       time.Time `json:"until"`
+	Variable    string    `json:"variable,omitempty"`
+	FromVersion string    `json:"from_version,omitempty"`
+	ToVersion   string    `json:"to_version,omitempty"`
 }
 
 // RepairInfo is the state of the automatic repair: the attempts made of Max, when the last was made and the

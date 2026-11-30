@@ -55,8 +55,10 @@ const (
 
 // Rules are the validated settings of a stack with defaults applied.
 type Rules struct {
-	Update         Update
-	Backup         *Backup // nil: no backup configured
+	Update Update
+	Backup *Backup // nil: no backup configured
+	// BackupOff is backup.enabled: false: the stack is not backed up, even with a backup section.
+	BackupOff      bool
 	Check          Check
 	PromoteCompare bool // a promotion into the stack compares the image fingerprints with the source's
 	// ComposeFiles are the compose files in merge order from compose.files; nil leaves the choice to
@@ -113,6 +115,9 @@ type HTTPCheck struct {
 	URL     string
 	Status  int
 	Timeout time.Duration
+	// Contains must appear, Excludes must not appear, in the first 64 KiB of the response; empty is unset.
+	Contains string
+	Excludes string
 }
 
 // Settings is the file form of a stack's settings: the schema of .qatlas/qhost/<stack>.yaml and of the
@@ -148,6 +153,8 @@ type UpdateSettings struct {
 
 // BackupSettings is the backup section of Settings.
 type BackupSettings struct {
+	// Enabled false switches the backups of the stack off; nil and true leave them on.
+	Enabled   *bool              `yaml:"enabled,omitempty" json:"enabled,omitempty"`
 	Paths     []string           `yaml:"paths,omitempty" json:"paths,omitempty"`
 	Volumes   []string           `yaml:"volumes,omitempty" json:"volumes,omitempty"`
 	Command   []string           `yaml:"command,omitempty" json:"command,omitempty"`
@@ -254,6 +261,9 @@ func (r *Rules) Settings() Settings {
 		s.Update.Changelog = maps.Clone(r.Update.Changelog)
 	}
 	s.Update.PromoteSource = r.Update.PromoteSource
+	if r.Backup == nil && r.BackupOff {
+		s.Backup = &BackupSettings{Enabled: ptr(false)}
+	}
 	if b := r.Backup; b != nil {
 		bs := &BackupSettings{Paths: slices.Clone(b.Paths), Volumes: slices.Clone(b.Volumes), Command: slices.Clone(b.Command),
 			Retention: &RetentionSettings{}}
@@ -263,12 +273,21 @@ func (r *Rules) Settings() Settings {
 		if b.MaxAgeDays > 0 {
 			bs.Retention.MaxAgeDays = ptr(b.MaxAgeDays)
 		}
+		if r.BackupOff {
+			bs.Enabled = ptr(false)
+		}
 		s.Backup = bs
 	}
 	s.Promote = r.promoteSettings()
 	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
 	if h := r.Check.HTTP; h != nil {
 		s.Check.HTTP = &HTTPSettings{URL: h.URL, Status: ptr(h.Status), Timeout: ptr(h.Timeout.String())}
+		if h.Contains != "" {
+			s.Check.HTTP.Contains = ptr(h.Contains)
+		}
+		if h.Excludes != "" {
+			s.Check.HTTP.Excludes = ptr(h.Excludes)
+		}
 	}
 	return s
 }
@@ -375,27 +394,10 @@ func validateRules(raw Settings) (*Rules, error) {
 	}
 
 	if b := raw.Backup; b != nil {
-		out, err := validateBackup(b.Paths, b.Volumes, b.Command)
+		r.BackupOff = b.Enabled != nil && !*b.Enabled
+		out, err := validateBackupSection(b)
 		if err != nil {
 			return nil, err
-		}
-		out.Keep = 0
-		if rt := b.Retention; rt != nil {
-			if rt.Keep != nil {
-				if *rt.Keep < 1 {
-					return nil, errors.New("backup.retention.keep: must be at least 1")
-				}
-				out.Keep = *rt.Keep
-			}
-			if rt.MaxAgeDays != nil {
-				if *rt.MaxAgeDays < 1 {
-					return nil, errors.New("backup.retention.max_age_days: must be at least 1")
-				}
-				out.MaxAgeDays = *rt.MaxAgeDays
-			}
-		}
-		if out.Keep == 0 && out.MaxAgeDays == 0 {
-			out.Keep = defaultKeep
 		}
 		r.Backup = out
 	}
@@ -405,7 +407,7 @@ func validateRules(raw Settings) (*Rules, error) {
 			r.Check.Containers = *c.Containers
 		}
 		if h := c.HTTP; h != nil {
-			hc, err := validateHTTP(h.URL, h.Status, h.Timeout)
+			hc, err := validateHTTP(*h)
 			if err != nil {
 				return nil, err
 			}

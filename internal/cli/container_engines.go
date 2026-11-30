@@ -102,11 +102,12 @@ func readUnattended(ctx context.Context, covered []engineTarget) unattended {
 	return out
 }
 
-// listedState maps the state word of an engine's list to the states of a group; a list has no health.
+// listedState maps the state word of an engine's list to the states of a group. The list carries no health, so
+// a running container is running, never ok: nothing here shows that a health check passes.
 func listedState(engineState string) string {
 	switch engineState {
 	case "running":
-		return control.ContainerOK
+		return control.ContainerRunning
 	case "restarting":
 		return control.ContainerRestarting
 	}
@@ -114,8 +115,8 @@ func listedState(engineState string) string {
 }
 
 var stateRank = map[string]int{
-	control.ContainerUnhealthy: 4, control.ContainerRestarting: 3, control.ContainerStopped: 2,
-	control.ContainerStarting: 1, control.ContainerOK: 0,
+	control.ContainerUnhealthy: 5, control.ContainerRestarting: 4, control.ContainerStopped: 3,
+	control.ContainerStarting: 2, control.ContainerRunning: 1, control.ContainerOK: 0,
 }
 
 // engineGroups turns the containers of an engine without a deploy service into read-only groups: one per
@@ -276,7 +277,7 @@ func locateContainer(c *cobra.Command, state *notRunning, engine, name string, a
 	case len(found) == 0 && len(unchecked) > 0:
 		return d, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the container %s is in none of the engines that answered; %s", name, uncheckedList(answersOf(unchecked))),
-			NextStep: "Start that deploy service and run the command again, or name its engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name its engine with --engine " +
 				unchecked[0].target.id() + ".", Cause: unchecked[0].err}
 	case len(found) == 0:
 		return d, &cli.Failure{Code: output.CodeNotFound, Message: "no such container",
@@ -285,7 +286,7 @@ func locateContainer(c *cobra.Command, state *notRunning, engine, name string, a
 		return d, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the container %s is in the engine %s, but %s, and it might have a container of that name too",
 				name, found[0].target.id(), uncheckedList(answersOf(unchecked))),
-			NextStep: "Start that deploy service and run the command again, or name the engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name the engine with --engine " +
 				found[0].target.id() + ".", Cause: unchecked[0].err}
 	}
 	for _, u := range unchecked {

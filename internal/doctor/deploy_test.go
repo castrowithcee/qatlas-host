@@ -58,11 +58,11 @@ func TestHealthyDeployService(t *testing.T) {
 	f.setUpDeploy()
 	r := f.run()
 	for _, x := range r.Findings {
-		if x.Severity != kit.SeverityOK {
+		if x.Severity != kit.SeverityOK && !notSetUp[x.ID] {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 19 {
+	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 25 {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

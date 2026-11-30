@@ -213,8 +213,8 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 }
 
 // Promote sets every variable of the target that PreviewPromote names to the source's version, as one run of
-// the target with trigger promote: stop, backup, one commit that sets all the variables, pushed like an
-// update's, then pull, up and check; a failing run is rolled back like any run. The run is bound to the
+// the target with trigger promote: pull and check of the new images, stop, backup, one commit that sets all the
+// variables, pushed like an update's, then up and check; a failing run is rolled back like any run. The run is bound to the
 // preview: commit is the PreviewPromote's Commit, and when src is not at that commit (the source deployed
 // another one) nothing is done and the answer is ErrSourceChanged. The target is refused as in PreviewPromote
 // and as Update refuses it; with no variable to set no run is made. The run goes on in the caller's goroutine

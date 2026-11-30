@@ -15,6 +15,7 @@ const setupPage = "qhost-deploy-service-setup.1"
 func useMigrateHost(t *testing.T) string {
 	t.Helper()
 	useTestTransition(t, nil)
+	useHealthyHost(t, true)
 	t.Setenv("TMPDIR", t.TempDir())
 	root := t.TempDir()
 	old := selfUpdate

@@ -6,7 +6,7 @@ func init() {
 	register(100, helptopics.Topic{Name: "backups", Short: "Backing up and restoring the data of a stack", Text: backupsTopic})
 }
 
-const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings). Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
+const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings); a stack without that section has the default backup, see Default below. Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.
 
 Commands (list runs without sudo for an administrator in the group qhost, the rest needs sudo; the service must run):
 - qhost stack backup create <stack>: stop the stack if it runs, save every listed data directory and volume, run the backup command, start the stack again, then remove backups beyond the retention limits
@@ -21,7 +21,14 @@ How it works:
 - A backup belongs to the engine it was made in, because the owners in its archives are relative to the user namespace. A deploy service for a rootless engine keeps its own backups in its own state directory and pulls the helper image into its own engine on first use; set --backup-image for it in a drop-in if the image is not to come from the registry.
 - A failed backup is removed and a stack that ran is started again.
 - A backup and a deployment of the same stack never run at the same time.
-- Every deployment run of a stack whose settings have a backup section makes a backup after it stopped the stack; when the run is rolled back, that backup is restored. These backups count for retention like any other.
+- Every deployment run of a stack that has a backup (a backup section or the default) makes a backup after it stopped the stack; when the run is rolled back, that backup is restored, and without a backup the rollback sets back only the commit. These backups count for retention like any other.
+
+Default:
+- A stack without a backup section, also one without stack settings, saves data/ if it exists in the stack folder and every named volume of its compose files (the top-level volumes: without external), and keeps 3 backups. A stack with neither data/ nor a named volume has no backup.
+- backup.enabled: false in the stack settings switches the automatic backups of the stack off, also with a backup section; a section with only enabled is valid.
+- sudo qhost stack backup host off switches the automatic backups of all stacks of all deploy services of the host off, and sudo qhost stack backup host on switches them on again; qhost stack backup host show prints the state. The switch is the file /etc/qhost-deploy/backup.json, read afresh without a restart; a file that cannot be used leaves backups on.
+- qhost stack backup create and a restore run also while backups are off.
+- qhost stack check names the default with its parts or the switch that stopped the backup, qhost stack settings shows backup_source and backup_saves, and qhost status shows backups on or off.
 
 Retention:
 - backup.retention.keep and backup.retention.max_age_days apply after each successful backup; a backup is kept only while it satisfies every limit that is set. The newest backup is never removed.
@@ -40,5 +47,5 @@ Return:
 - qhost stack rollback takes the id of a successful or not-ready update run by qhost from qhost stack runs; an older run is fine. The image version variables that update changed go back to their value before it; other variables stay.
 - Exactly one of --restore-data and --keep-data is required. --restore-data puts back the backup that update made, so everything written to the data since is lost; it is refused before anything changes when that backup is gone or the stack has no backup rules to save the current data first. --keep-data leaves the data, but the older version may not understand data a newer one migrated.
 - At a terminal the command shows the versions and asks first (default no). Without a terminal, and with --agent, it refuses unless --yes is given.
-- The return is a secured run of its own: it stops the stack, backs up the current data, commits the old versions to .env and pushes, restores the backup with --restore-data, then pulls, starts and checks. A failing run is rolled back with the backup of the current data and a revert of the commit, and the stack is not pinned.
+- The return is a secured run of its own: it pulls the old versions first, and a failed pull fails the run before anything is stopped. Then it stops the stack, backs up the current data, commits the old versions to .env and pushes, restores the backup with --restore-data, then starts and checks. A failing run is rolled back with the backup of the current data and a revert of the commit, and the stack is not pinned.
 - After a success, and after a return that ends not-ready, the stack is pinned, so the maintenance window, polling and webhooks do not move it on and no observation time begins; qhost stack unpin releases it. A pinned stack can be returned again.`

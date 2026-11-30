@@ -152,6 +152,7 @@ func (h *fakeHost) restarted() []string {
 func useFakeHost(t *testing.T, f *fakeReleases, signer ssh.Signer, running string, withDeploy ...bool) *fakeHost {
 	t.Helper()
 	h := &fakeHost{dir: t.TempDir()}
+	useHealthyHost(t, true)
 	h.exe = filepath.Join(h.dir, "qhost")
 	unitDir := filepath.Join(h.dir, "usr/local/lib/systemd/system")
 	h.unit = filepath.Join(unitDir, "qhost.service")

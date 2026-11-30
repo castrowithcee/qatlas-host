@@ -59,16 +59,23 @@ func (m *containerMonitor) readiness(ctx context.Context, dirs map[string]string
 		wg.Go(func() { due[i].ready = probe(ctx, due[i].h) })
 	}
 	wg.Wait()
+	// An action through qhost that began and ended during the requests is no loss of readiness either.
+	after, err := m.Engine.Snapshot()
+	if err != nil {
+		m.streak(err, "the engine state")
+		return
+	}
 	now := m.Clock.Now().UTC()
 	for _, c := range due {
-		m.judgeReadiness(ctx, now, c)
+		if after.Active[c.name] == "" && after.Claims[c.name] == snap.Claims[c.name] {
+			m.judgeReadiness(ctx, now, c)
+		}
 	}
 }
 
 // readinessCheckable tells whether the readiness of a stack is checked: it was deployed and is not stopped
 // through qhost or paused. An open container failure goes first, its repair restarts the stack. A run or an
-// action through qhost holds the stack's slot and suspends the check as well; an exception for other actions
-// by hand belongs here.
+// action through qhost holds the stack's slot and suspends the check as well.
 func readinessCheckable(st engine.StackState) bool {
 	return st.Deployed != "" && !st.Removed && st.Stopped == nil && st.Paused == nil && st.OperatorPause == nil &&
 		st.Failure == nil

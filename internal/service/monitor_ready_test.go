@@ -223,3 +223,21 @@ func TestMonitorDropsAReadingWhenARunTakesTheStackDuringIt(t *testing.T) {
 		t.Fatalf("events %+v, readiness %+v", r.events, rd)
 	}
 }
+
+func TestMonitorDropsAReadingWhenAnActionByHandRanDuringIt(t *testing.T) {
+	r := newReadyRig(t)
+	r.green.Store(true)
+	r.poll(30 * time.Second)
+	r.green.Store(false)
+	// A restart through qhost took and freed the slot while the request ran.
+	r.onProbe = func() { r.eng.claims["web"] += 2 }
+	r.poll(30 * time.Second)
+	if rd := r.readiness(); len(r.events) != 0 || !rd.Ready {
+		t.Fatalf("events %+v, readiness %+v", r.events, rd)
+	}
+	r.onProbe = nil
+	r.poll(30 * time.Second)
+	if len(r.events) != 1 || r.events[0].Kind != engine.FailureNotReady {
+		t.Fatalf("a loss after the action is reported as always: %+v", r.events)
+	}
+}

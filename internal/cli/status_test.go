@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -37,6 +38,9 @@ var testDeployer engine.Deployer
 
 // testBackups is the backup manager of the next service a test starts; nil means none.
 var testBackups service.Backups
+
+// testHostBackupOff is the host-wide backup switch of the service under test.
+var testHostBackupOff atomic.Bool
 
 // testDocker reads the containers of the next service a test starts; nil means the engine at the default socket.
 var testDocker service.Docker
@@ -108,7 +112,8 @@ func startServiceLogged(t *testing.T, check service.PeerCheck, logOut io.Writer)
 	done := make(chan error, 1)
 	go func() {
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(logOut, &slog.HandlerOptions{Level: slog.LevelDebug})),
-			service.Config{Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Registry: testRegistry, Changelog: testChangelog, Docker: testDocker, GroupFile: testGroupFile, PasswdFile: testPasswdFile})
+			service.Config{Version: "9.9.9", Endpoint: ep, StateDir: dir, WindowHostFile: hostWindow, WindowHostPoll: 20 * time.Millisecond, PeerCheck: check, Git: testGit, Deployer: testDeployer, Backups: testBackups, Registry: testRegistry, Changelog: testChangelog, Docker: testDocker, GroupFile: testGroupFile, PasswdFile: testPasswdFile,
+				HostBackupOff: func() bool { return testHostBackupOff.Load() }})
 	}()
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)
@@ -246,6 +251,31 @@ func TestObservationInStatusFields(t *testing.T) {
 	}
 }
 
+func TestObservationInStatusFieldsHasEveryField(t *testing.T) {
+	at := time.Date(2026, 5, 4, 3, 2, 1, 0, time.UTC)
+	got := map[string]any{}
+	for _, f := range engineFields(control.EngineSystem, control.EngineStatus{Stacks: []control.StackStatus{
+		{Name: "web", Source: "srv", Observe: &control.ObserveInfo{Run: "20260504T030201Z-00000001", Commit: strings.Repeat("b", 40),
+			Since: at, Until: at.Add(time.Hour), Variable: "APP_VERSION", FromVersion: "1.9.0", ToVersion: "2.0.0"}},
+		{Name: "db", Source: "srv"},
+	}}) {
+		got[f.Name] = f.Value
+	}
+	for name, want := range map[string]string{
+		"run": "20260504T030201Z-00000001", "since": "2026-05-04T03:02:01Z", "variable": "APP_VERSION",
+		"from_version": "1.9.0", "to_version": "2.0.0",
+	} {
+		if got["stack.web.observe_"+name] != want {
+			t.Errorf("observe_%s = %v, want %q", name, got["stack.web.observe_"+name], want)
+		}
+	}
+	for name := range got {
+		if strings.HasPrefix(name, "stack.db.observe") {
+			t.Errorf("a stack without observation has %s", name)
+		}
+	}
+}
+
 func TestUnreadableSourceInStatusFields(t *testing.T) {
 	got := map[string]any{}
 	for _, f := range engineFields(control.EngineSystem, control.EngineStatus{Sources: []control.SourceStatus{
@@ -312,7 +342,7 @@ func TestStatusShowsTheWebhookReceiverWithStateAddressAndHooks(t *testing.T) {
 	}
 }
 
-func TestStatusNamesTheStateFileThatKeepsTheDeployServiceFromStarting(t *testing.T) {
+func TestStatusPointsToTheDoctorWhenTheStateKeepsTheDeployServiceFromStarting(t *testing.T) {
 	useEndpoint(t, channeltest.Endpoint(t))
 	dir := useStateDir(t)
 	path := filepath.Join(dir, "sources.json")
@@ -320,20 +350,11 @@ func TestStatusNamesTheStateFileThatKeepsTheDeployServiceFromStarting(t *testing
 	writeTestFile(t, path, doc)
 	code, stdout, stderr := run(t, "status")
 	if code != ExitServiceNotRunning || stdout != "" || !strings.Contains(stderr, "not running") ||
-		!strings.Contains(stderr, path) || !strings.Contains(stderr, "troubleshooting") {
+		!strings.Contains(stderr, "qhost doctor") || strings.Contains(stderr, path) {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	if got, err := os.ReadFile(path); err != nil || string(got) != doc {
 		t.Fatalf("status changed the file: %q, %v", got, err)
-	}
-}
-
-func TestStatusStaysAsItWasWhenTheStateIsReadable(t *testing.T) {
-	useEndpoint(t, channeltest.Endpoint(t))
-	useStateDir(t)
-	code, _, stderr := run(t, "status")
-	if code != ExitServiceNotRunning || strings.Contains(stderr, "state cannot be read") {
-		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
 }
 

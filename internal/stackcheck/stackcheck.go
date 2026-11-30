@@ -15,7 +15,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 	"github.com/castrowithcee/qatlas-host/internal/version"
 )
@@ -43,6 +42,7 @@ const (
 	RuleOldRulesFile       = "old-rules-file"
 	RuleUnreadableStack    = "unreadable-stack"
 	RuleIgnoredFolder      = "ignored-stack-folder"
+	RuleWeakHealthcheck    = "weak-healthcheck"
 )
 
 // Functions, in the order of a report.
@@ -71,6 +71,8 @@ type Function struct {
 	Mode   string
 	Reason string
 	Action string
+	// Source is where the backup comes from, for FuncBackup only; one of the stacks.Backup constants.
+	Source string
 }
 
 // Report is the answer for one stack: its functions in the order deploy, update, rollback, backup, redact, and
@@ -95,13 +97,25 @@ func isComplete(tag string) bool {
 	return ok
 }
 
+// Option changes what Check assumes about the host.
+type Option func(*options)
+
+type options struct{ hostBackupOff bool }
+
+// HostBackupOff tells Check that the host switched backups off for all stacks.
+func HostBackupOff(off bool) Option { return func(o *options) { o.hostBackupOff = off } }
+
 // Check returns one report per stack, in the order of list. remote says the repository pushes to a remote, so a
 // versioned secret leaves the host. It fails only when git cannot answer; a stack that cannot be read is a
 // finding.
-func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool) ([]Report, error) {
+func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool, opts ...Option) ([]Report, error) {
+	var o options
+	for _, f := range opts {
+		f(&o)
+	}
 	out := make([]Report, 0, len(list))
 	for _, s := range list {
-		r, err := checkStack(ctx, s, git, remote)
+		r, err := checkStack(ctx, s, git, remote, o)
 		if err != nil {
 			return nil, err
 		}
@@ -110,23 +124,14 @@ func Check(ctx context.Context, list []stacks.Stack, git Git, remote bool) ([]Re
 	return out, nil
 }
 
-func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool) (Report, error) {
+func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o options) (Report, error) {
 	var out []Finding
 	add := func(rule, severity, cause, fix string) {
 		out = append(out, Finding{Stack: s.Name, Rule: rule, Severity: severity, Cause: cause, Fix: fix})
 	}
 	out = append(out, errFindings(s)...)
-	if s.OldRulesFile {
-		add(RuleOldRulesFile, SeverityWarning,
-			stacks.OldRulesFile+" in the stack folder is no longer read; the stack has "+settingsState(s),
-			"Set the stack settings in the qhost TUI or with 'qhost stack settings set "+s.Name+" --file <file>', then delete "+
-				stacks.OldRulesFile+" from the stack folder.")
-	}
-	for _, f := range s.Ignored {
-		add(RuleIgnoredFolder, SeverityWarning,
-			"the folder "+f+" holds a compose file but is not a stack of its own: the root of the stack folder holds a compose file, so the whole folder is one stack",
-			"To deploy "+f+" as a stack of its own, move the compose files of the root into a subfolder; otherwise nothing needs to change.")
-	}
+	out = append(out, folderFindings(s)...)
+	out = append(out, healthFindings(s)...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
 	out = append(out, secretsFileFindings(s, secretsErr)...)
@@ -190,7 +195,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool) (Repo
 	})
 
 	deploy := deployFunction(s, out)
-	bk := backupFunction(s)
+	bk := backupFunction(s, o.hostBackupOff)
 	return Report{Stack: s.Name, Findings: out, Functions: []Function{
 		deploy,
 		updateFunction(s, deploy.Works, keys),
@@ -198,6 +203,26 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool) (Repo
 		bk,
 		redactFunction(s, len(keys), secretsExist, secretsErr),
 	}}, nil
+}
+
+// folderFindings reports an old settings file and subfolders that are not stacks of their own.
+func folderFindings(s stacks.Stack) []Finding {
+	var out []Finding
+	add := func(rule, severity, cause, fix string) {
+		out = append(out, Finding{Stack: s.Name, Rule: rule, Severity: severity, Cause: cause, Fix: fix})
+	}
+	if s.OldRulesFile {
+		add(RuleOldRulesFile, SeverityWarning,
+			stacks.OldRulesFile+" in the stack folder is no longer read; the stack has "+settingsState(s),
+			"Set the stack settings in the qhost TUI or with 'qhost stack settings set "+s.Name+" --file <file>', then delete "+
+				stacks.OldRulesFile+" from the stack folder.")
+	}
+	for _, f := range s.Ignored {
+		add(RuleIgnoredFolder, SeverityWarning,
+			"the folder "+f+" holds a compose file but is not a stack of its own: the root of the stack folder holds a compose file, so the whole folder is one stack",
+			"To deploy "+f+" as a stack of its own, move the compose files of the root into a subfolder; otherwise nothing needs to change.")
+	}
+	return out
 }
 
 const (
@@ -341,64 +366,6 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		}
 		f.Action = skipped[0].fix
 	}
-	return f
-}
-
-// rollbackFunction is the rollback with data: a failed run always goes back to the previous commit, and
-// restores the data only from the backup the run made.
-func rollbackFunction(deployOK bool, bk Function) Function {
-	f := Function{Name: FuncRollback}
-	switch {
-	case !deployOK:
-		f.Reason, f.Action = "the stack cannot be deployed", fixDeployFirst
-	case !bk.Works:
-		f.Reason = "a failed run goes back to the previous commit, but leaves the data as the failed run changed it: " + bk.Reason
-		f.Action = bk.Action
-	default:
-		f.Works = true
-		f.Reason = "a failed run goes back to the previous commit and restores the backup it made before the change"
-	}
-	return f
-}
-
-// dataRoot is the only folder below which a backup saves data directories.
-const dataRoot = "data"
-
-func backupFunction(s stacks.Stack) Function {
-	f := Function{Name: FuncBackup}
-	settings := "in the qhost TUI or with 'qhost stack settings set " + s.Name + " --file <file>'"
-	switch {
-	case s.Err != nil:
-		f.Reason, f.Action = "the stack cannot be read", fixDeployFirst
-		return f
-	case s.Rules == nil || s.Rules.Backup == nil:
-		f.Reason = "the stack settings have no backup section"
-		f.Action = "Add backup.paths, backup.volumes or backup.command to the stack settings " + settings + " (see qhost help backups)."
-		return f
-	case !backup.ValidStack(s.Name):
-		f.Reason = "the stack name " + s.Name + " cannot be used for backups: it needs lowercase letters, digits, - and _ and at most 63 characters"
-		f.Action = "Name the stack so with COMPOSE_PROJECT_NAME in .env or name: in the compose file."
-		return f
-	}
-	b := s.Rules.Backup
-	for _, p := range b.Paths {
-		if p != dataRoot && !strings.HasPrefix(p, dataRoot+"/") {
-			f.Reason = fmt.Sprintf("backup path %s is not below %s/, and a backup saves only data directories", p, dataRoot)
-			f.Action = "List only data directories below " + dataRoot + "/ in backup.paths of the stack settings " + settings + "."
-			return f
-		}
-	}
-	var parts []string
-	if len(b.Paths) > 0 {
-		parts = append(parts, "the data directories "+strings.Join(b.Paths, ", "))
-	}
-	if len(b.Volumes) > 0 {
-		parts = append(parts, "the volumes "+strings.Join(b.Volumes, ", "))
-	}
-	if len(b.Command) > 0 {
-		parts = append(parts, "the output of the backup command")
-	}
-	f.Works, f.Reason = true, "a backup saves "+strings.Join(parts, " and ")
 	return f
 }
 

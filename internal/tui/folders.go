@@ -100,11 +100,12 @@ func (e keptChanges) Error() string { return e.err.Error() }
 func (e keptChanges) Unwrap() error { return e.err }
 
 // folderAction takes a key of the folder row in the Stacks area; handled is false where the key does nothing: on a
-// stack row, and in the key view, where only the key to set the key counts.
+// stack row, and in the key view, where only the key to set the key counts: it moves the focus into the form.
 func (m *Model) folderAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if m.set.keyOpen {
 		if id == actEdit {
-			return m.openKeyForm(), true
+			m.setZone(kittui.ZoneForm)
+			return nil, true
 		}
 		return nil, false
 	}
@@ -192,19 +193,6 @@ func (m *Model) openFolderKey() tea.Cmd {
 		return nil
 	}
 	return m.openKeyPage(f.Path)
-}
-
-// openKeyPage shows the key view of the Stacks area for exactly the folder dir.
-func (m *Model) openKeyPage(dir string) tea.Cmd {
-	s := m.set
-	m.enter(areaStacks)
-	s.keyOpen, s.keyFor, s.key, s.noKey = true, dir, part{}, false
-	return m.loadKey()
-}
-
-// closeKeyView leaves the key view for the list; the marked row is still the folder.
-func (m *Model) closeKeyView() {
-	m.set.keyOpen, m.set.keyFor = false, ""
 }
 
 // keyLoadMsg carries the answer of the read of the deploy key of the folder dir.

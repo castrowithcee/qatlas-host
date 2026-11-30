@@ -26,12 +26,16 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"stack with a run in progress, with local changes, that cannot be read or that is paused is refused. The stack\n" +
 			"is named by its Compose project (see 'qhost help stack-capabilities'); for a stack with the finding\n" +
 			"project-renamed this decides to start the new project, next to the old one, which keeps running.\n\n" +
-			"A run of a stack that is deployed and has backup rules stops the stack and backs up its data first; any\n" +
-			"other run leaves it running. Then it pulls, starts and checks the new version, and starting recreates\n" +
-			"only the containers whose configuration or image changed. When a later step fails, the run is rolled\n" +
+			"A run first pulls the images while the stack keeps running; a failed pull fails it before anything stops.\n" +
+			"Then a deployed stack with backup rules is stopped and its data backed up; any other run leaves it running.\n" +
+			"It starts and checks the new version, and starting recreates only the containers whose configuration or\n" +
+			"image changed. When a later step fails, the run is rolled\n" +
 			"back: the data is restored from the run's backup if there is one, a commit that puts the stack folder back\n" +
 			"to its deployed state is pushed to the branch, and that state is started and checked.\n" +
-			"A stack whose rollback fails is left stopped and paused until 'qhost stack resume' is run. Run it with sudo.",
+			"A stack whose rollback fails is left stopped and paused until 'qhost stack resume' is run. Run it with sudo.\n\n" +
+			"A run ends the observation after an update, and nothing returns that update automatically afterwards.\n" +
+			"While the observation runs, a warning with its end goes to standard error; the command asks nothing\n" +
+			"and is not stopped.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
@@ -41,6 +45,7 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if err := credentialCall(c, state, control.DeployCommand, control.DeployArgs{Stack: args[0]}, &res); err != nil {
 				return err
 			}
+			writeNotice(c, res.Notice)
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "run", Value: res.ID}, {Name: "stack", Value: res.Stack}, {Name: "commit", Value: res.Commit},
 			}})

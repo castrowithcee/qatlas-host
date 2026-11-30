@@ -16,7 +16,7 @@ func TestRedHTTPCheckEndsNotReadyWithoutRollbackOrLock(t *testing.T) {
 	r.dep.fail("check", errRed)
 	r.poll()
 
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	st := r.stack("web")
 	if st.LastRun.Result != ResultNotReady || st.Deployed != commit(2) || st.FailedCommit != "" || st.Paused != nil ||
 		st.LastRun.RolledBackTo != "" || st.LastRun.Tag != "" || st.LastRun.Images != nil || st.LastRun.Error == "" {
@@ -73,7 +73,7 @@ func TestNotReadyUpdateStartsTheObservationAndLocksNothing(t *testing.T) {
 	if st.Deployed != commit(2001) || len(st.FailedVersions) != 0 || len(r.copy.reverts) != 0 {
 		t.Fatalf("web = %+v, reverts = %+v", st, r.copy.reverts)
 	}
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 }
 
 func TestNotReadyStopsAChainOfMajorSteps(t *testing.T) {

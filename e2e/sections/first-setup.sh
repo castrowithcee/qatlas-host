@@ -704,7 +704,7 @@ EOF2
 	[ -n "$vol_run" ] || fail "update reported no run: $out"
 	run_log=$(qd stack log "$vol_run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the update run did not succeed: $run_log"
-	[ "$(update_steps "$run_log")" = stop,backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
+	[ "$(update_steps "$run_log")" = pull,stop,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
 	[ "$(stack_run_count "$vol_stack")" = "$((vol_runs + 1))" ] || fail 'the update did not make exactly one run'
 	[ "$(stack_images "$vol_stack")" = "$image:1.1.0" ] || fail "demo-vol does not run 1.1.0: $(stack_images "$vol_stack")"
 	stack_healthy "$vol_stack" || fail 'demo-vol is not healthy after the update'

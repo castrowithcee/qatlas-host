@@ -282,7 +282,6 @@ cx internal/tui/enginesections.go:Model.fillSections 18
 cx internal/tui/enginesections.go:Model.stackUpdate 19
 cx internal/tui/general.go:Model.relocalize 18
 cx internal/tui/hostask.go:Model.hostFailed 19
-cx internal/tui/listeditor.go:Model.editorKey 29
 cx internal/tui/model.go:Model.dispatch 45
 cx internal/tui/model.go:Model.footer 37
 cx internal/tui/model.go:Model.frameSpec 17
@@ -310,8 +309,7 @@ cx internal/tui/systemusers.go:Model.changesFor 18
 cx internal/tui/systemusers.go:Model.pickChange 16
 cx internal/uninstall/uninstall.go:Host.Plan 62
 cx internal/updates/plan.go:Detector.Plan 20
-cx internal/version/version.go:Path 21
-cx internal/version/version.go:Select 23
+cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
 file internal/cli/proposal.go 556
@@ -381,7 +379,6 @@ len internal/cli/proposal_approve_test.go:approveEnv.handlers 69
 len internal/cli/proposal_approve_window.go:approveWindow 71
 len internal/cli/proposal_run.go:runCommandProposal 97
 len internal/cli/repo.go:newRepoCommand 126
-len internal/cli/rollback.go:newRollbackCommand 66
 len internal/cli/secret.go:newSecretCommand 100
 len internal/cli/settings.go:newSettingsCommand 105
 len internal/cli/source.go:newSourceCommand 66
@@ -512,7 +509,6 @@ len internal/tui/enginesections.go:Model.fillSections 68
 len internal/tui/fakebackend_test.go:demoBackend 94
 len internal/tui/general.go:Model.relocalize 76
 len internal/tui/keys.go:keyTable 74
-len internal/tui/listeditor.go:Model.editorKey 65
 len internal/tui/model.go:Model.dispatch 101
 len internal/tui/model.go:Model.footer 76
 len internal/tui/model.go:Model.key 236
