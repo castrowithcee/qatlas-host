@@ -25,6 +25,8 @@ type Deployer struct {
 	Checker *Checker
 	// Backups is nil when the service cannot back up: every stack then runs as one without backup rules.
 	Backups Backups
+	// Space, when set, looks at the space for a backup before a run; see engine.BackupSpaceChecker.
+	Space func(ctx context.Context, st stacks.Stack, backup bool) string
 	// HostBackupOff tells whether the host switched backups off for all stacks; nil means it did not. It is
 	// read at every run, so a change of the host setting needs no restart.
 	HostBackupOff func() bool
@@ -36,6 +38,7 @@ var (
 	_ engine.BackupPlanner      = (*Deployer)(nil)
 	_ engine.BackupRuler        = (*Deployer)(nil)
 	_ engine.ImageFingerprinter = (*Deployer)(nil)
+	_ engine.BackupSpaceChecker = (*Deployer)(nil)
 )
 
 // New returns the production deployer: docker through os/exec with ProductionEnv for the state directory and
@@ -75,6 +78,14 @@ func (d *Deployer) WillBackup(st stacks.Stack) bool {
 // BackupRules implements engine.BackupRuler.
 func (d *Deployer) BackupRules(st stacks.Stack) *stacks.Backup {
 	return stacks.EffectiveBackup(st, d.HostBackupOff != nil && d.HostBackupOff()).Rules
+}
+
+// BackupSpace implements engine.BackupSpaceChecker.
+func (d *Deployer) BackupSpace(ctx context.Context, st stacks.Stack, backup bool) string {
+	if d.Space == nil {
+		return ""
+	}
+	return d.Space(ctx, st, backup)
 }
 
 // Pull implements engine.Deployer.

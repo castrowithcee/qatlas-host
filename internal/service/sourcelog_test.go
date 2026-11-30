@@ -2,6 +2,7 @@ package service_test
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -140,4 +141,13 @@ func folderReads(dir string) map[string][]any {
 		control.SourceChangesCommand: {control.SourceChangesArgs{Path: dir}},
 		control.SourceLogCommand:     {control.SourceLogArgs{Path: dir}},
 	}
+}
+
+// moreReads are the read commands TestReadAnswersHoldNoSecretValue covers beyond its own list: promotion,
+// stack folder and the wait, which answers at once for a version no service has.
+func moreReads(id, dir string) map[string][]any {
+	reads := map[string][]any{control.ChangesWaitCommand: {control.ChangesWaitArgs{Since: 1}}}
+	maps.Copy(reads, promoteReads(id))
+	maps.Copy(reads, folderReads(dir))
+	return reads
 }

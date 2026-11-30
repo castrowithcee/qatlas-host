@@ -23,8 +23,9 @@ type MonitorEvent struct {
 	// Halted is set when the repair attempts did not end the failure; Attempts is how many were made.
 	Halted   bool
 	Attempts int
-	// Cause is notifier.CauseBackupMissing on a halt because the update under observation could not be rolled
-	// back; Error then says why.
+	// Cause is notifier.CauseOOM on a failure whose container was killed for lack of memory, and
+	// notifier.CauseBackupMissing on a halt because the update under observation could not be rolled back; Error
+	// then says why.
 	Cause, Error string
 	// Since is when the failure was first observed; Time is when this transition was found.
 	Since, Time time.Time
@@ -54,5 +55,5 @@ func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
 			"container", ev.Container, "attempts", ev.Attempts, "cause", ev.Cause, "error", ev.Error)
 		return
 	}
-	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container)
+	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container, "cause", ev.Cause)
 }

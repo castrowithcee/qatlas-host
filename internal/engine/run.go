@@ -238,10 +238,7 @@ func (r *run) secured(ctx context.Context) outcome {
 		return out
 	}
 	// The stack is stopped only for a backup of its data; otherwise Up recreates just what changed.
-	planned := r.deployed != ""
-	if p, ok := d.(BackupPlanner); ok && planned {
-		planned = p.WillBackup(st)
-	}
+	planned := r.planBackup(ctx)
 	if planned {
 		if err := r.step("stop", func() error { return d.Stop(ctx, st, log) }); err != nil {
 			return outcome{result: ResultFailed, cause: fmt.Errorf("stop: %w", err)}

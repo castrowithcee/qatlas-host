@@ -93,9 +93,6 @@ type config struct {
 	hostProps HostProposals
 }
 
-// tickMsg starts a periodic refresh.
-type tickMsg struct{}
-
 // Model is the state of the interface. An action reaches the service only after the person confirmed it; the
 // periodic refresh never triggers one, and a click only presses the key it stands for.
 type Model struct {
@@ -167,6 +164,7 @@ type Model struct {
 	sf stackFiles
 	// The Containers area: the list read, its rows and the container whose detail is open.
 	ct      containerState
+	cw      changeWaits
 	ctv     containerView
 	ctList  *kittui.List
 	ctTones map[string]kittui.TextStyle
@@ -310,7 +308,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -342,9 +340,9 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
 	case tickMsg:
-		return m, tea.Batch(m.reload(), m.tick())
-	case containerTickMsg:
-		return m, m.containerTick(msg)
+		return m, m.onTick()
+	case interface{ step(*Model) tea.Cmd }:
+		return m, msg.step(m)
 	case diagnoseMsg:
 		m.applyDiagnose(msg)
 	case containersMsg:

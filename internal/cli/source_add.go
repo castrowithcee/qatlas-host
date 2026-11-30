@@ -304,7 +304,7 @@ func executeSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 			return err
 		}
 		fields := append(repoSetFields(set), output.Field{Name: "changed_paths", Value: changed})
-		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+		return encodeAdded(c, program, path, fields)
 	}
 
 	if err := applyPlan(c, plan); err != nil {
@@ -317,13 +317,13 @@ func executeSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err := credentialCall(c, state, control.SourceAddCommand, control.SourceAddArgs{Path: path}, &added); err != nil {
 		return err
 	}
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+	return encodeAdded(c, program, path, []output.Field{
 		{Name: "id", Value: added.ID},
 		{Name: "path", Value: added.Path},
 		{Name: "kind", Value: added.Kind},
 		{Name: "head", Value: added.Head},
 		{Name: "changed_paths", Value: changed},
-	}})
+	})
 }
 
 // executeSourceFiles starts a repository in a folder of files. It looks at the folder once more first: what
@@ -387,7 +387,7 @@ func executeSourceFiles(c *cobra.Command, program *cobracli.Program, state *notR
 			output.Field{Name: "pushed", Value: added.Pushed})
 	}
 	fields = append(fields, output.Field{Name: "changed_paths", Value: changed})
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+	return encodeAdded(c, program, path, fields)
 }
 
 // filesRemote is the comparison of a folder of files with the repository it is to join, as the operator saw
