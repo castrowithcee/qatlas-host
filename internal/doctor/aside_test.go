@@ -89,3 +89,34 @@ func TestAsideNameIsFreeAndWithoutTheCodeThereIsNoRepair(t *testing.T) {
 		t.Error("a repair without the action of the host changes")
 	}
 }
+
+func TestDamagedStateFileIsAFindingOfItsOwnThatIsSetAside(t *testing.T) {
+	f := newFixture(t)
+	f.setUpDeploy()
+	f.stored("sources.json", `{"version":2,"sources":[{"id":`)
+	got := f.want("deploy-stored.var-lib-qhost-deploy-sources-json", kit.SeverityError)
+	if !strings.Contains(got.Cause, "damaged") || strings.Contains(got.Cause, "format number") ||
+		!strings.Contains(got.NextStep, "sudo qhost doctor --fix") {
+		t.Errorf("finding %+v", got)
+	}
+	a, c := f.asideEnv()
+	file := DeployStateDir + "/sources.json"
+	_, rep := f.repair("deploy-stored.var-lib-qhost-deploy-sources-json")
+	if rep.Display[0] != "qhost host apply state.set-aside "+file+" "+file+".aside-"+asideStamp {
+		t.Errorf("display %q", rep.Display)
+	}
+	if err := rep.Run(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if len(a.moves) != 1 || len(*c) != 1 || (*c)[0] != "systemctl restart qhost-deploy" {
+		t.Errorf("moves %v, commands %v", a.moves, *c)
+	}
+}
+
+func TestEmptyOrMissingStateFileIsNoFinding(t *testing.T) {
+	f := newFixture(t)
+	f.setUpDeploy()
+	f.stored("grants.json", "")
+	f.stored("notify.json", " \n")
+	f.want("deploy-stored", kit.SeverityOK)
+}

@@ -196,9 +196,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  transitions    every step of this release that the host does not have yet is an error; the next step is\n" +
 	"                 'sudo qhost update migrate', for a step that only the deploy service runs at its start\n" +
 	"                 'sudo systemctl restart qhost-deploy'\n" +
-	"  stored state   every stored file of the deploy service that this version refuses by its format number or\n" +
-	"                 cannot read is an error of its own, with the file and the number found and the number read, over\n" +
-	"                 sources, grants, notifications, window, hook configuration and the engine state of each source\n" +
+	"  stored state   every stored file of the deploy service that this version refuses by its format number, that\n" +
+	"                 is damaged (not empty and no JSON object) or that it cannot read is an error of its own, with the\n" +
+	"                 file and the number found and the number read, over sources, grants, notifications, window, hook\n" +
+	"                 configuration and the engine state of each source; a missing or empty file is none\n" +
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
 	"                 runs a program file that was replaced after its start\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
@@ -236,11 +237,11 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
-	"  stored state     a stored file that this version refuses by its format number is renamed next to itself\n" +
-	"                   (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the journal of\n" +
-	"                   the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old name is free.\n" +
-	"                   The service that reads it, qhost-deploy, qhost-deploy@<user> or qhost-hook, then restarts and\n" +
-	"                   starts afresh\n" +
+	"  stored state     a stored file that this version refuses by its format number or that is damaged is renamed\n" +
+	"                   next to itself (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the\n" +
+	"                   journal of the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old\n" +
+	"                   name is free. The service that reads it, qhost-deploy, qhost-deploy@<user> or qhost-hook, then\n" +
+	"                   restarts and starts afresh\n" +
 	"A finding without a repair is not named by --fix; naming it is a wrong use."
 
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {
