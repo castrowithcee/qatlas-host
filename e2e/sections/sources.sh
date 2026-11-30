@@ -265,8 +265,8 @@ scenario_key_set() {
 	tui_wait 'stack folder: /opt/stacks3' 10
 	tui_send e
 	tui_wait 'store an existing key' 10
-	tui_send F2
-	tui_wait 'Store the deploy key' 10
+	tui_send Down
+	tui_wait 'paste the OpenSSH private key' 10
 	docker exec "$host" cat "$kdir/b" | docker exec -i -u "$admin" "$host" tmux -L qdtui load-buffer - || fail 'cannot load the test key into tmux'
 	tui_tmux paste-buffer -p -t qdtui || fail 'cannot paste the test key'
 	tui_wait '(hidden; lines: ' 10
@@ -275,7 +275,7 @@ scenario_key_set() {
 	tui_wait 'Replace the existing deploy key?' 10
 	tui_send n
 	sleep 0.5
-	tui_has 'Store the deploy key' || fail "answering n closed the form: $(tui_screen)"
+	tui_has '(hidden; lines: ' || fail "answering n closed the form: $(tui_screen)"
 	[ "$(key_fp_field "$(qd --output json key show --dir /opt/stacks3)")" = "$fp_old3" ] || fail 'the answer n changed the key of /opt/stacks3'
 	tui_send F2
 	tui_wait 'Replace the existing deploy key?' 10

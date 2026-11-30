@@ -231,13 +231,16 @@ tui_subtab() {
 	sleep 0.3
 }
 
-# tui_key_generate runs the form of the deploy key view and chooses to generate; the result dialog is closed.
+# tui_key_generate runs the form of the deploy key view and chooses to generate; the question is answered with y,
+# the result dialog is closed and the focus leaves the form, so that one esc closes the view.
 tui_key_generate() {
 	tui_send e
 	tui_wait 'store an existing key' 10
 	tui_send Right
 	sleep 0.3
 	tui_send F2
+	tui_wait 'Generate the deploy key for' 15
+	tui_send y
 	tui_wait 'The deploy key is generated' 30
-	tui_send Enter
+	tui_send Enter Escape
 }
