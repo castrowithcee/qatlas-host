@@ -65,12 +65,12 @@ func (h Host) planAccountRemains(ctx context.Context, plan *Plan) error {
 // planChannelDir adds the steps for the rule of the channel directory and for the directory itself.
 func (h Host) planChannelDir(plan *Plan, ep localipc.ServiceEndpoint) {
 	rule := tmpfilesRule(ep.Dir, ep.ServiceUser, ep.Group)
-	ruleChanged := h.differs(tmpfilesConf, rule)
+	ruleChanged := !h.ChannelRuleCurrent()
 	if ruleChanged {
 		plan.Steps = append(plan.Steps, Step{Command: "write " + tmpfilesConf + " (mode 0644): " + strings.TrimSpace(string(rule)),
 			do: func(context.Context) error { return h.write(tmpfilesConf, rule) }})
 	}
-	if ruleChanged || !h.channelDirOK(ep.Dir, ep.ServiceUser, ep.Group) {
+	if ruleChanged || !h.ChannelDirCurrent() {
 		plan.Steps = append(plan.Steps, Step{Command: "systemd-tmpfiles --create " + tmpfilesConf,
 			do: func(ctx context.Context) error { return h.run(ctx, "systemd-tmpfiles", "--create", tmpfilesConf) }})
 	}

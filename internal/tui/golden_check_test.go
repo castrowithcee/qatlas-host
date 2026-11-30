@@ -26,11 +26,11 @@ func TestGoldenCheckServiceProblem(t *testing.T) {
 		b := updateBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: check.http.url: must be an absolute http or https URL (got \"x\")")
 		return b
-	}, seq(toCheckForm, keys("f2", "y"))...)
+	}, seq(toCheckForm, keys("right", "f2", "y"))...)
 }
 
 func TestGoldenCheckConfirm(t *testing.T) {
-	goldenUpdate(t, "detail.check.confirm", updateBackend, seq(toCheckForm, keys("f2"))...)
+	goldenUpdate(t, "detail.check.confirm", updateBackend, seq(toCheckForm, keys("right", "f2"))...)
 }
 
 func TestGoldenCheckConfirmLocal(t *testing.T) {
@@ -38,7 +38,7 @@ func TestGoldenCheckConfirmLocal(t *testing.T) {
 		b := updateBackend()
 		b.status.Engine.Sources[0].Kind = control.SourceKindLocal
 		return b
-	}, seq(toCheckForm, keys("f2"))...)
+	}, seq(toCheckForm, keys("right", "f2"))...)
 }
 
 func TestGoldenSettingsRemoveAsk(t *testing.T) {

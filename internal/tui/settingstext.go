@@ -199,6 +199,9 @@ const (
 	textProblemUser           kittui.TextID = "problem.user"
 	textProblemSecret         kittui.TextID = "problem.secret"
 	textProblemNoChange       kittui.TextID = "problem.nochange"
+	textProblemSettingsSame   kittui.TextID = "problem.settingssame"
+	textChangeLine            kittui.TextID = "change.line"
+	textChangeMasked          kittui.TextID = "change.masked"
 	textProblemChannelName    kittui.TextID = "problem.channelname"
 	textProblemRequired       kittui.TextID = "problem.required"
 	textProblemPort           kittui.TextID = "problem.port"
@@ -500,6 +503,9 @@ func settingsEnglish() map[kittui.TextID]string {
 		textProblemUser:           "The user is required and holds no colon.",
 		textProblemSecret:         "A value of 4 to 8192 characters without control characters is required.",
 		textProblemNoChange:       "Nothing differs from the current window.",
+		textProblemSettingsSame:   "Nothing differs from the saved settings.",
+		textChangeLine:            "%s: %s -> %s",
+		textChangeMasked:          "%s: changed",
 		textProblemChannelName:    "A name has 1 to 32 characters: lowercase letters, digits and -, starting with a letter.",
 		textProblemRequired:       "This field is required.",
 		textProblemPort:           "The port is a number from 1 to 65535.",
@@ -802,6 +808,9 @@ func settingsGerman() map[kittui.TextID]string {
 		textProblemUser:           "Der Benutzer ist nötig und enthält keinen Doppelpunkt.",
 		textProblemSecret:         "Nötig ist ein Wert von 4 bis 8192 Zeichen ohne Steuerzeichen.",
 		textProblemNoChange:       "Nichts weicht vom jetzigen Fenster ab.",
+		textProblemSettingsSame:   "Nichts weicht von den gespeicherten Einstellungen ab.",
+		textChangeLine:            "%s: %s -> %s",
+		textChangeMasked:          "%s: geändert",
 		textProblemChannelName:    "Ein Name hat 1 bis 32 Zeichen: Kleinbuchstaben, Ziffern und -, beginnend mit einem Buchstaben.",
 		textProblemRequired:       "Dieses Feld ist nötig.",
 		textProblemPort:           "Der Port ist eine Zahl von 1 bis 65535.",
