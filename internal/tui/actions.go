@@ -230,7 +230,7 @@ func (m *Model) confirmDialog(p plan, answers []kittui.Answer) (*kittui.Dialog, 
 		answers = []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}}
 	}
 	return newDialog(kittui.DialogSpec{Title: info.word, Question: t.Lookup(info.ask, m.subject(p)),
-		Consequence: t.Lookup(info.consequence), Details: dialogLines(details), Answers: answers, Default: actNo,
+		Consequence: m.planConsequence(p), Details: dialogLines(details), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, t)
 }
 

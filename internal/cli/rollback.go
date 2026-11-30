@@ -36,7 +36,8 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"for 'qhost stack update' (never deployed, local changes, run in progress, paused or stopped), but a pinned\n" +
 			"stack is allowed. At a terminal the command shows the versions and asks first (default no); without a\n" +
 			"terminal it refuses unless --yes is given (with --agent, --yes is always needed). It exits with 1 when the\n" +
-			"return did not succeed, with 4 when it ended not-ready (started and pinned, nothing rolled back). Run it with sudo.",
+			"return did not succeed, with 4 when it ended not-ready (started and pinned, nothing rolled back). Run it\n" +
+			"with sudo." + rollbackObserveHelp,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("rollback takes exactly two arguments, the stack and the update run",
@@ -65,7 +66,7 @@ func newRollbackCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			if err := remoteCall(c, state, updateCallLimit, control.ReturnCheckCommand, a, &plan); err != nil {
 				return err
 			}
-			return gate.Run(cobracli.Request{Question: returnQuestion(plan)}, func() error {
+			return gate.Run(cobracli.Request{Question: withObserveNotice(c, returnQuestion(plan), control.ObserveActionRollback, stack)}, func() error {
 				var res control.ReturnRunResult
 				if err := remoteCall(c, state, updateCallLimit, control.ReturnRunCommand, a, &res); err != nil {
 					return err

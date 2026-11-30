@@ -29,7 +29,7 @@ func sudoPlanArgs(kind actionKind, stack string) []string {
 func (m *Model) askSudoPlan(p plan) {
 	info := kindTexts[p.kind]
 	t := m.text
-	a := sudoAsk{title: info.word, question: t.Lookup(info.ask, m.subject(p)), consequence: t.Lookup(info.consequence),
+	a := sudoAsk{title: info.word, question: t.Lookup(info.ask, m.subject(p)), consequence: m.planConsequence(p),
 		lead: dialogLines(m.targetDetails(p.stacks))}
 	first := ""
 	if p.kind == kindCheck {

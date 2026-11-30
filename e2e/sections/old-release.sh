@@ -15,7 +15,8 @@
 # account are still on /etc/qhost-deploy and the stack folder, and the transition deploy-orphan-ids, which the output
 # of the update shows, gives them to root: /etc/qhost-deploy is root:root 755, nothing outside the data folder
 # carries the numbers any more, the file in the data folder keeps them, status shows no pending transition, the
-# terminal interface answers and window set succeeds. A channel added by $old_release for the event failed has the
+# terminal interface answers and window set succeeds, and stack check reports the default backup of old-demo,
+# which has no backup section but a data folder. A channel added by $old_release for the event failed has the
 # events not-ready and ready after the update (notification format 2 reads format 1), and a stack of a local source
 # whose HTTP check stays red after the start ends its update not-ready: exit code 4, no rollback, the commit deployed,
 # the observation running and the webhook told not-ready. After a restart of the host, which makes /run afresh, the
@@ -271,6 +272,8 @@ $hook_signing_value
 	if printf '%s' "$out" | grep -q pending_transition; then fail "qhost status shows a pending transition: $out"; fi
 	as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m' >/dev/null 2>&1 ||
 		fail "window set fails after the update: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m 2>&1' || true)"
+	# old-demo has no backup section but a data folder, so the default backup of the new release saves it.
+	backup_origin_is old-demo default true || fail "stack check does not report the default backup of old-demo: $(qd --output json stack check old-demo)"
 	log "scenario: updated from $mid_release to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^deploy-orphan-ids: ' | tr '\n' ';')"
 
 	step 'the terminal interface starts and shows the stacks of the deploy service'
