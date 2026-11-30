@@ -146,6 +146,19 @@ func TestAFormTargetOfAnEarlierFrameDoesNotAct(t *testing.T) {
 	}
 }
 
+func TestAClickInTheValueListOfTheModeShowsInTheConfirmation(t *testing.T) {
+	m := newSettingsModel(t, manualBackend())
+	m.mouseOn = true
+	send(m, toUpdateForm...)
+	m.render()
+	// The click opens the list, which covers the fields below the mode; the second click lands in it.
+	clickOn(t, m, "manual")
+	m.render()
+	clickOn(t, m, "automatic")
+	send(m, "f2")
+	wantRiskyModeChange(t, m)
+}
+
 // areaEntries are the three ways to show another area that are not a key press.
 var areaEntries = map[string]func(t *testing.T, m *Model){
 	"click":   func(t *testing.T, m *Model) { clickOn(t, m, "Runs") },
