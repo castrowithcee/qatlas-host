@@ -22,6 +22,7 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -237,6 +238,7 @@ type Engine struct {
 
 	mu     sync.Mutex // guards active, closed, holds, idle and wg.Add
 	active map[string]string
+	claims map[string]uint64 // takes and frees of claim per stack, see Snapshot.Claims
 	closed bool
 	wg     sync.WaitGroup
 	// holds counts the runs and claims that rely on the working copy staying where it is; idle is closed and
@@ -291,7 +293,7 @@ func New(cfg Config) (*Engine, error) {
 	}
 	e := &Engine{
 		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, idle: make(chan struct{}),
+		wake: make(chan struct{}, 1), active: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {
 		e.lock = &sync.Mutex{}
@@ -979,6 +981,9 @@ func (e *Engine) UpdateStoppedContainers(stack string, add, remove []string) err
 type Snapshot struct {
 	State  State
 	Active map[string]string
+	// Claims counts, per stack, the starts and ends of work under the run slot that is no run (an action, a
+	// backup). A change between two snapshots tells that such work overlapped the time between them.
+	Claims map[string]uint64
 }
 
 // Snapshot returns a copy of the engine's state.
@@ -988,9 +993,10 @@ func (e *Engine) Snapshot() (Snapshot, error) {
 	for k, v := range e.active {
 		active[k] = v
 	}
+	claims := maps.Clone(e.claims)
 	e.mu.Unlock()
 	s, err := e.snapshot()
-	return Snapshot{State: s, Active: active}, err
+	return Snapshot{State: s, Active: active, Claims: claims}, err
 }
 
 // update changes the state. The store's lock orders writers too, but the first write creates the state
@@ -1127,7 +1133,17 @@ func (e *Engine) claim(name, label string) (release func(), err error) {
 	if err := e.take(name, label); err != nil {
 		return nil, err
 	}
-	return func() { e.free(name, true) }, nil
+	e.countClaim(name)
+	return func() {
+		e.countClaim(name)
+		e.free(name, true)
+	}, nil
+}
+
+func (e *Engine) countClaim(name string) {
+	e.mu.Lock()
+	e.claims[name]++
+	e.mu.Unlock()
 }
 
 // take takes the run slot of a stack and a hold on the working copy.
