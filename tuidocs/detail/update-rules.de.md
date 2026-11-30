@@ -14,7 +14,7 @@ Dieses Formular legt fest, wie der Stack aktualisiert wird. Das Speichern änder
 - Auslöser: Wartungsfenster, Abfrage oder Nur Webhook. Der Abstand von 30 bis 86400 Sekunden gilt nur bei Abfrage.
 - Übernahme-Quelle: der Stack, dessen Versionen standardmäßig übernommen werden. Leer für keine.
 - Tag-Filter und Changelog-Repositories sind Listen. {enter} im Feld öffnet ihren Editor.
-- Tag-Filter sind optional. Ohne Filter nimmt qhost nur vollständige Versionen MAJOR.MINOR.PATCH, nie eine Vorabversion und nie einen gleitenden Tag wie latest oder 2, und nur Tags mit demselben Präfix (ein führendes v oder keines) und derselben Variante (der Text nach dem ersten -, etwa alpine) wie die laufende Version. Ein Filter schränkt das weiter ein und ist nicht verankert: Er passt an jeder Stelle des Tags, setze ^ und $ also selbst.
+- Tag-Filter sind optional. Ohne Filter nimmt qhost nur vollständige Versionen MAJOR.MINOR.PATCH, nie eine Vorabversion und nie einen gleitenden Tag wie latest oder 2, und nur Tags mit demselben Präfix (der Text vor der Version, etwa v, version-v oder keiner), derselben Variante (der Text nach der Version, etwa -alpine) und demselben Build-Kennzeichen (-ls<n>, -r<n> oder keines) wie die laufende Version. Ein höherer Build derselben Version gilt als Update. Ein Filter schränkt das weiter ein und ist nicht verankert: Er passt an jeder Stelle des Tags, setze ^ und $ also selbst.
 - Changelog-Repositories sind optional. Ohne Eintrag nimmt qhost das Repository aus dem Image-Label org.opencontainers.image.source.
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
 

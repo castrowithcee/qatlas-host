@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"os/exec"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -75,11 +74,13 @@ func atStart(list []transition) []transition {
 
 func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
-		Use:    migrateCommand,
+		Use:    migrateCommand + " [previous-version]",
 		Short:  "Run the transitions of this release for a host that ran an earlier one",
 		Hidden: true,
-		Long: "migrate is run by 'qhost update' in the newly installed program after the files are replaced and before\n" +
-			"the services restart, because only that program knows the transitions of its release. It runs every\n" +
+		Long: "migrate is run by the self-update in the newly installed program after the files are replaced and before\n" +
+			"the services restart, because only that program knows the transitions of its release; the update passes the\n" +
+			"version that was installed before as the optional argument previous-version, and a run without it, such as a\n" +
+			"manual one, does the same. It runs every\n" +
 			"transition the host does not have yet, in order, reports each on standard error and stops at the first\n" +
 			"failure; a repeated run changes nothing more. A release without transitions changes nothing. It then renews\n" +
 			"the installed manpages that differ from those of the program, all pages, not only the main one that an\n" +
@@ -88,7 +89,7 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"is continued by a new start of the service or by this command. Securing the .git of stack folders that an\n" +
 			"earlier release shared with its service account runs only in that start step, after the service of the earlier\n" +
 			"release has stopped (see 'qhost deploy-service prepare'). Updates from v0.7.0 to v0.8.0 call this command.",
-		Args: cobra.NoArgs,
+		Args: cobra.MaximumNArgs(1),
 		RunE: func(c *cobra.Command, _ []string) error {
 			if selfUpdate.euid() != 0 {
 				return &cli.Failure{Code: output.CodePermission, Message: "running the transitions needs root; run with sudo",
@@ -105,22 +106,5 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 				{Name: "applied", Value: strings.Join(applied, ", ")},
 			}})
 		},
-	}
-}
-
-// migrate lets the newly installed program run the transitions of its release. A failure is a warning like that
-// of the instances: the program is installed by then, and the command repeats the step.
-func (h selfUpdateHost) migrate(ctx context.Context, exe string, stderr io.Writer) {
-	run := h.migrateRun
-	if run == nil {
-		run = func(ctx context.Context, exe string, stderr io.Writer) error {
-			cmd := exec.CommandContext(ctx, exe, "update", migrateCommand)
-			cmd.Stdout, cmd.Stderr = io.Discard, stderr
-			return cmd.Run()
-		}
-	}
-	if err := run(ctx, exe, stderr); err != nil {
-		_, _ = fmt.Fprintf(stderr, "warning: the transitions of the new release did not all run: %v\n"+
-			"Run 'sudo qhost update %s' to retry.\n", err, migrateCommand)
 	}
 }

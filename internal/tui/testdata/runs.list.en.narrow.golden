@@ -10,5 +10,5 @@
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
   wiki         10-27 03:10  succeeded        manual     
-enter log  / search  f this stack  v service log        
+enter log  / search  f this stack  v service log  m menu
 R reload  1-7 area  q quit               ↑/↓ choose  1/7
