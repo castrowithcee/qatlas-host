@@ -309,17 +309,6 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 	return l, err
 }
 
-// restyle resolves the styles of the theme under the terminal; false when the theme is unknown.
-func (m *Model) restyle() bool {
-	var terminal *kittui.TerminalColors
-	if m.haveFG && m.haveBG {
-		terminal = &m.terminal
-	}
-	styles, known := m.themes.Resolve(m.theme, m.profile, m.charset, terminal)
-	m.styles = styles
-	return known
-}
-
 func (m *Model) Init() tea.Cmd {
 	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals()}
 	if m.area == areaContainers {
@@ -427,12 +416,8 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.applyContainerLog(msg)
 	case containerLogTickMsg:
 		return m, m.containerLogTick(msg)
-	case tea.ForegroundColorMsg:
-		m.terminal.Foreground, m.haveFG = kittui.ColorOf(msg.Color), true
-		m.restyle()
-	case tea.BackgroundColorMsg:
-		m.terminal.Background, m.haveBG = kittui.ColorOf(msg.Color), true
-		m.restyle()
+	case tea.ForegroundColorMsg, tea.BackgroundColorMsg:
+		m.terminalColor(msg)
 	case kittui.InputBatch:
 		var cmds []tea.Cmd
 		for _, sub := range msg {
