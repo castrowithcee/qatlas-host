@@ -24,18 +24,24 @@ func historyAnswer(err error) error {
 	return changesAnswer(err)
 }
 
-// logCommit masks the foreign text of a commit and adds its encoded size to used.
-func logCommit(c gitrepo.Commit, used *int) control.SourceLogCommit {
+// logCommit masks the foreign text of a commit.
+func logCommit(c gitrepo.Commit) control.SourceLogCommit {
 	out := control.SourceLogCommit{
 		ID: c.ID, Author: printable(c.Author), Date: c.Date.Format(time.RFC3339), Subject: printable(c.Subject),
 		Paths: make([]control.SourceLogPath, len(c.Paths)), PathsTruncated: c.PathsTruncated,
 	}
-	*used += len(out.ID) + len(out.Author) + len(out.Subject) + 128
 	for i, p := range c.Paths {
 		out.Paths[i] = control.SourceLogPath{Path: shown(p.Path, false), Kind: string(p.Kind)}
-		*used += len(p.Path) + 48
 	}
 	return out
+}
+
+// fitPaths drops paths from the end of a commit that alone exceeds the budget.
+func fitPaths(c *control.SourceLogCommit) {
+	for encodedLen(*c) > logBudget && len(c.Paths) > 0 {
+		c.Paths = c.Paths[:len(c.Paths)/2]
+		c.PathsTruncated = true
+	}
 }
 
 func logHandler(eng *sourceSet) control.Command {
@@ -61,8 +67,11 @@ func logHandler(eng *sourceSet) control.Command {
 		res := control.SourceLogResult{Path: a.Path, Commits: make([]control.SourceLogCommit, 0, len(commits)), Truncated: truncated}
 		used := 0
 		for _, c := range commits {
-			entry := logCommit(c, &used)
-			if used > logBudget {
+			entry := logCommit(c)
+			if len(res.Commits) == 0 {
+				fitPaths(&entry)
+			}
+			if used += encodedLen(entry); used > logBudget {
 				res.Truncated = true
 				break
 			}
@@ -87,6 +96,7 @@ func showHandler(eng *sourceSet) control.Command {
 		if err != nil {
 			return nil, historyAnswer(err)
 		}
-		return control.SourceShowResult{Path: a.Path, Commit: shown(a.Commit, false), Diff: shown(text, true), Truncated: truncated}, nil
+		diff, truncated := shownDiff(text, truncated)
+		return control.SourceShowResult{Path: a.Path, Commit: shown(a.Commit, false), Diff: diff, Truncated: truncated}, nil
 	})
 }

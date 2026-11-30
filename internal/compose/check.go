@@ -59,8 +59,7 @@ func (x *Executor) Ps(ctx context.Context, st stacks.Stack, log Logger) ([]Conta
 	// Only standard output is the listing; a warning of Compose on standard error would break the JSON.
 	buf := &limitBuffer{limit: maxPSOutput}
 	c.Stdout = buf
-	res, err := x.run(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "ps")
-	logOutput(log, res)
+	_, err = x.runLive(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "ps")
 	if err != nil {
 		return nil, err
 	}

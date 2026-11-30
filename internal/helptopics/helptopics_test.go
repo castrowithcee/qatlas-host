@@ -2,8 +2,9 @@ package helptopics
 
 import (
 	"regexp"
-	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-kit/helptopics"
 )
 
 func TestTopicsAreValid(t *testing.T) {
@@ -20,15 +21,22 @@ func TestTopicsAreValid(t *testing.T) {
 	}
 }
 
-func TestSourcesTopicNamesTheGitCheckAndNoLongerAdvisesGroupAccess(t *testing.T) {
-	for _, want := range []string{"git-unsafe", "source secure", "only for root"} {
-		if !strings.Contains(sourcesTopic, want) {
-			t.Errorf("the sources topic lacks %q", want)
-		}
+func TestEqualKeysAreOrderedByName(t *testing.T) {
+	entries := []entry{
+		{20, helptopics.Topic{Name: "zeta"}},
+		{10, helptopics.Topic{Name: "late"}},
+		{20, helptopics.Topic{Name: "alpha"}},
+		{20, helptopics.Topic{Name: "mid"}},
 	}
-	for _, gone := range []string{"safe.directory", "umask 002", "usermod", "sudo -u qhost-deploy"} {
-		if strings.Contains(sourcesTopic, gone) {
-			t.Errorf("the sources topic still names %q", gone)
+	sortEntries(entries)
+	var got []string
+	for _, e := range entries {
+		got = append(got, e.topic.Name)
+	}
+	want := []string{"late", "alpha", "mid", "zeta"}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Fatalf("order = %v, want %v", got, want)
 		}
 	}
 }

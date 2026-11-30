@@ -58,7 +58,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"service restarts once. A host that is pinned with another key is refused and the pinned key is never\n" +
 			"replaced. Each further folder becomes a further source next to those bound earlier; a folder bound\n" +
 			"earlier is never rebound to another URL. The first folder uses the deploy key of 'qhost key\n" +
-			"generate', every further one its own key from 'qhost key generate --dir <path>'.",
+			"generate', every further one its own key from 'qhost key generate --dir <path>'. See 'qhost help sources'.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("repo set takes exactly one argument, the SSH URL of the stacks repository",
@@ -131,7 +131,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"port, key_type, public_key, the SHA256 fingerprint and whether that key is pinned already. Compare the\n" +
 			"fingerprint with the git platform before you pass it to --fingerprint of 'repo set', 'source add',\n" +
 			"'source remote' or 'source compare'. Nothing is stored: no key is pinned and no file is changed. The URL\n" +
-			"is user@host:path or ssh://[user@]host[:port]/path. Run it with sudo.",
+			"is user@host:path or ssh://[user@]host[:port]/path. Run it with sudo. See 'qhost help repository'.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("repo probe takes exactly one argument, the SSH URL of the repository",
