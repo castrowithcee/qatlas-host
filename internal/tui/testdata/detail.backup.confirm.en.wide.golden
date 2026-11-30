@@ -5,27 +5,27 @@
                                                                                                                         
   Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
                                                                                                                         
-                     ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Data directories   ║ data/db                                                                                         ║
-                     ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝
-                     folders below the stack folder that are saved                                                      
+                     ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Data directories   │ data/db                                                                                         │
+                     ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
                      ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮
   Volumes            │  [x] app-data  [x] old-volume (!)  [ ] db-data                                                  │
+                     ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
+                     ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Command            │ pg_dump, --clean                                                                                │
                      ╰──────╔═ Backup of a stack ══════════════════════════════════════════╗───────────────────────────╯
-                     ╭──────║ ⚠ Save the backup of the stack demo-stack?                   ║───────────────────────────╮
-  Command            │ pg_du║                                                              ║                           │
-                     ╰──────║ A commit with the new settings is created in the stack       ║───────────────────────────╯
-                     ╭──────║ repository and pushed to its remote. The backup acts on the  ║───────────────────────────╮
-  Keep (number)      │ 3    ║ next update.                                                 ║                           │
-                     ╰──────║ data directories: data/db                                    ║───────────────────────────╯
-                     ╭──────║ volumes: app-data, old-volume                                ║───────────────────────────╮
-  Maximum age (days) │ 30   ║ command: pg_dump --clean                                     ║                           │
-                     ╰──────║ keep the newest 3                                            ║───────────────────────────╯
-                            ║ remove after 30 days                                         ║                            
-                            ║                                                              ║                            
+                     ╔══════║ ⚠ Save the backup of the stack demo-stack?                   ║═══════════════════════════╗
+> Keep (number)      ║ 4_   ║                                                              ║                           ║
+                     ╚══════║ A commit with the new settings is created in the stack       ║═══════════════════════════╝
+                     the new║ repository and pushed to its remote. The backup acts on the  ║                            
+                     ╭──────║ next update.                                                 ║───────────────────────────╮
+  Maximum age (days) │ 30   ║ backup.retention.keep: 3 -> 4                                ║                           │
+                     ╰──────║                                                              ║───────────────────────────╯
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

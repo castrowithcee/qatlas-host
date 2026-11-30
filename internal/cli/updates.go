@@ -29,7 +29,10 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 		Long: "updates lists, per stack and image version variable, the current version, the version the stack settings\n" +
 			"allow it to move to (available) and, if a newer major version exists, major_available, which is never\n" +
 			"taken automatically. The settings that count are update.ceiling and update.tags; a stack without settings\n" +
-			"is listed too. Statuses: current, update, not-comparable (the current tag cannot be\n" +
+			"is listed too. update.tags is optional: without a filter only complete MAJOR.MINOR.PATCH tags with the\n" +
+			"prefix and the variant of the current tag are candidates, never a pre-release or a moving tag such as\n" +
+			"'latest' or '2'; a filter narrows that further and is not anchored, so write ^ and $ yourself (see qhost\n" +
+			"help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
 			"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n\n" +
 			"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
 			"With --refresh the service asks the registries now and stores the result. Nothing in any stack, in the\n" +
