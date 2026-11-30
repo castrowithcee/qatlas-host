@@ -69,8 +69,8 @@ func (d *Deployer) WillBackup(st stacks.Stack) bool {
 }
 
 // Pull implements engine.Deployer.
-func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	return d.Exec.Pull(ctx, st, log)
+func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
+	return d.Exec.PullVersions(ctx, st, set, log)
 }
 
 // Up implements engine.Deployer.

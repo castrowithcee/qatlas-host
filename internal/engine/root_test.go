@@ -4,7 +4,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
@@ -124,7 +123,7 @@ func TestRootStackUpdateCommitsItsEnvAndRevertsTheWholeStack(t *testing.T) {
 	if rv := r.copy.reverts; len(rv) != 1 || rv[0].Stack != stacks.RootFolder || rv[0].Failed != commit(2001) {
 		t.Fatalf("reverts = %+v", rv)
 	}
-	if !slices.Contains(r.dep.stepsOf("web"), "backup") || !strings.HasPrefix(r.dep.stepsOf("web")[0], "stop") {
+	if !slices.Contains(r.dep.stepsOf("web"), "backup") || r.dep.stepsOf("web")[0] != "pull" {
 		t.Fatalf("steps = %v", r.dep.stepsOf("web"))
 	}
 	env, err := os.ReadFile(filepath.Join(r.wc, ".env"))

@@ -125,18 +125,18 @@ func (b Binding) blocked(name string) error {
 	return nil
 }
 
-// Deployer carries out the steps of a run on one stack. A run calls Stop and Backup only when a backup follows
-// (see BackupPlanner), then Pull, Up and Check in this order and stops at the first error; its rollback calls
-// Stop, Restore, Up and Check. While a step runs, the working copy is not moved, so the stack folder is the one
-// the step was given.
+// Deployer carries out the steps of a run on one stack. A run calls Pull, then Stop and Backup only when a
+// backup follows (see BackupPlanner), then Up and Check in this order and stops at the first error; its rollback
+// calls Stop, Restore, Up and Check. While a step runs, the working copy is not moved, so the stack folder is
+// the one the step was given.
 type Deployer interface {
 	// Stop stops the containers of the stack; a stack that does not run is no error.
 	Stop(ctx context.Context, stack stacks.Stack, log *Log) error
 	// Backup saves the data of the stopped stack, which belongs to the commit deployed, and returns the id of
 	// the backup; ErrNoBackup when the stack has no backup rules. It leaves the stack stopped.
 	Backup(ctx context.Context, stack stacks.Stack, deployed string, log *Log) (string, error)
-	// Pull fetches the images of the stack; nothing is started.
-	Pull(ctx context.Context, stack stacks.Stack, log *Log) error
+	// Pull fetches the images of the stack with the variables of set as its .env will have them; nothing starts.
+	Pull(ctx context.Context, stack stacks.Stack, set map[string]string, log *Log) error
 	// Up starts the stack.
 	Up(ctx context.Context, stack stacks.Stack, log *Log) error
 	// Start starts the existing, stopped containers of the stack without recreating them.

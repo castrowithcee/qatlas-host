@@ -140,6 +140,11 @@ func (x *Executor) pulling(ctx context.Context, st stacks.Stack, log Logger, tim
 	if err != nil {
 		return err
 	}
+	return x.pullingCommand(ctx, st, log, c, timeout, label)
+}
+
+// pullingCommand runs c, a call built for st that may pull images, as pulling does.
+func (x *Executor) pullingCommand(ctx context.Context, st stacks.Stack, log Logger, c Command, timeout time.Duration, label string) error {
 	res, err := x.run(ctx, log, c, timeout, label)
 	logOutput(log, res)
 	if err != nil {

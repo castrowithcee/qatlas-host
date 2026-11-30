@@ -49,9 +49,9 @@ func (d redactingDeployer) Backup(ctx context.Context, st stacks.Stack, deployed
 	return d.next.Backup(ctx, st, deployed, log)
 }
 
-func (d redactingDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d redactingDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
 	registerStackSecrets(d.r, st)
-	return d.next.Pull(ctx, st, log)
+	return d.next.Pull(ctx, st, set, log)
 }
 
 func (d redactingDeployer) Up(ctx context.Context, st stacks.Stack, log *engine.Log) error {

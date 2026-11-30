@@ -56,7 +56,7 @@ func (d *fakeDeployer) Backup(context.Context, stacks.Stack, string, *engine.Log
 	return "", engine.ErrNoBackup
 }
 
-func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, _ map[string]string, log *engine.Log) error {
 	log.Step("deploy " + st.Name)
 	d.mu.Lock()
 	d.pulled = append(d.pulled, st.Name)
