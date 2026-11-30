@@ -21,7 +21,7 @@ var observeAsks = []struct {
 	{"deploy", keys("a"), "A run ends the observation", "Ein Lauf beendet die Beobachtung"},
 	{"rollback", seq(rollbackFromRuns, keys("v")), "The return is a run", "Der Rückweg ist ein Lauf"},
 	{"restore", seq(toRestore, keys("enter")), "Restoring replaces the current data", "Wiederherstellen ersetzt die aktuellen Daten"},
-	{"settings", seq(toCheckForm, keys("f2")), "committed to the stack's repository", "in das Repository des Stacks committet"},
+	{"settings", seq(toCheckForm, keys("right", "f2")), "committed to the stack's repository", "in das Repository des Stacks committet"},
 }
 
 // unwrapped is the text inside the dialog borders without the blanks and hyphens it wraps its lines at, so a sentence
