@@ -74,7 +74,8 @@ type Stack struct {
 	Refs Refs
 	// Volumes are the sorted names of the named volumes of the compose files: the top-level volumes and the
 	// volume sources of the services that are no paths. Names are as written; Compose prefixes the project.
-	Volumes []string
+	Volumes      []string
+	Healthchecks []Healthcheck // what the compose files define for their services, sorted by service
 	// Env holds the values of .env; never of secrets.env.
 	Env map[string]string
 	// Images lists every service image whose tag is a variable.
@@ -326,9 +327,7 @@ func loadStack(root, folder string, settingsOf func(name string) (*Rules, error)
 		return s, false
 	}
 	s.ComposeFiles = files
-	s.BindMounts = readBindMounts(dir, files, env)
-	s.Refs = readRefs(root, folder, files, env)
-	s.Volumes, _ = readVolumes(dir, files)
+	s.readComposeFacts(root, folder, files, env)
 
 	if s.EnvErr == nil {
 		images, err := readImages(dir, files)
