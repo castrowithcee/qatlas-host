@@ -917,13 +917,9 @@ func (m *Model) reloadAll() tea.Cmd {
 
 // enter shows an area and starts what that area reads on its own.
 func (m *Model) enter(area kittui.AreaID) tea.Cmd {
-	if m.area == areaSettings && area != areaSettings {
-		if f := m.set.form; f != nil && f.kind == formGeneral && f.form.Changed() {
-			return m.leaveGeneral(func() tea.Cmd { return m.enter(area) })
-		}
-		if f := m.set.form; f != nil && f.kind == formGeneral {
-			m.set.form = nil
-		}
+	if area != m.area && m.set.form != nil {
+		// A form belongs to its area and must not stay open behind another one.
+		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.enter(area) })
 	}
 	m.setZone(kittui.ZoneRows)
 	if m.clog.open && area != m.clog.area {
