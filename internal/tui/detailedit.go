@@ -243,7 +243,7 @@ func (m *Model) picked(id kittui.ItemID) tea.Cmd {
 		b := p.backups[id]
 		details := []string{b.Created.In(m.loc).Format(lastRunLayout), humanSize(b.Size)}
 		m.askSetting(settingChange{title: textTitleRestore, question: m.text.Lookup(textAskRestore, key, stack),
-			consequence: m.text.Lookup(textWhatRestore), details: details, danger: true, op: opRestore, name: key,
+			consequence: m.stackObserve(m.text.Lookup(textWhatRestore), control.ObserveActionBackupRestore, stack), details: details, danger: true, op: opRestore, name: key,
 			direct: func(b Backend) (any, error) { return b.BackupRestore(ctx, stack, key) },
 			args:   m.engineArgs(m.stackEngineOf(stack), []string{"stack", "backup", "restore", "--yes", "--output", "json", "--", stack, key}),
 			decode: decodeRestore})

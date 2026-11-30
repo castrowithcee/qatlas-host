@@ -756,7 +756,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		res.StacksError = "the stacks of the folder cannot be read: " + printable(v.loadErr.Error())
 		return nil
 	}
-	reports, err := stackcheck.Check(ctx, list, v.view, v.remote)
+	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.backupOff())
 	if err != nil {
 		return gitFailure(err)
 	}
@@ -786,7 +786,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		}
 		for _, f := range rep.Functions {
 			out.Functions = append(out.Functions, control.StackFunction{
-				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: text(f.Reason), Action: text(f.Action),
+				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: text(f.Reason), Action: text(f.Action), Source: f.Source,
 			})
 		}
 		for _, f := range rep.Findings {
