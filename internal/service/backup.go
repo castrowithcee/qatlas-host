@@ -115,7 +115,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 			}
 			return out, nil
 		}), stackField),
-		control.BackupRestoreCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.BackupRestoreCommand: inStack(changing(noticed(eng, control.ObserveActionBackupRestore, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.BackupRestoreArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -147,7 +147,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 				return nil, answer(err)
 			}
 			return control.BackupRestoreResult{Backup: backupInfo(meta)}, nil
-		}), stackField),
+		})), stackField),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {

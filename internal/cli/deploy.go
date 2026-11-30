@@ -31,7 +31,10 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"only the containers whose configuration or image changed. When a later step fails, the run is rolled\n" +
 			"back: the data is restored from the run's backup if there is one, a commit that puts the stack folder back\n" +
 			"to its deployed state is pushed to the branch, and that state is started and checked.\n" +
-			"A stack whose rollback fails is left stopped and paused until 'qhost stack resume' is run. Run it with sudo.",
+			"A stack whose rollback fails is left stopped and paused until 'qhost stack resume' is run. Run it with sudo.\n\n" +
+			"A run ends the observation after an update, and nothing returns that update automatically afterwards.\n" +
+			"While the observation runs, a warning with its end goes to standard error; the command asks nothing\n" +
+			"and is not stopped.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
@@ -41,6 +44,7 @@ func newDeployCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if err := credentialCall(c, state, control.DeployCommand, control.DeployArgs{Stack: args[0]}, &res); err != nil {
 				return err
 			}
+			writeNotice(c, res.Notice)
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "run", Value: res.ID}, {Name: "stack", Value: res.Stack}, {Name: "commit", Value: res.Commit},
 			}})
