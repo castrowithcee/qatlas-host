@@ -82,7 +82,7 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"checks the settings against the stack, commits them to the stacks repository, pushes the commit and\n" +
 			"moves the working copy to it; the deploy key needs write access to the branch. It waits until no run\n" +
 			"is active. Settings that do not fit change nothing, and settings equal to the present ones commit\n" +
-			"nothing (changed false).\n\n" + settingsFields,
+			"nothing (changed false)." + settingsObserveHelp + "\n\n" + settingsFields,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("settings set takes exactly one stack", "Run 'qhost stack settings set <stack> --file <path>'.")
@@ -105,12 +105,7 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 				control.StackSettingsSetArgs{Stack: args[0], Settings: s}, &res); err != nil {
 				return err
 			}
-			fields := []output.Field{{Name: "stack", Value: res.Stack}, {Name: "changed", Value: res.Changed}}
-			if res.Commit != "" {
-				fields = append(fields, output.Field{Name: "commit", Value: res.Commit})
-			}
-			fields = append(fields, settingsOutput(program.Format(), res.Settings)...)
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: settingsSetFields(c, program.Format(), res)})
 		},
 	}
 	remove := &cobra.Command{

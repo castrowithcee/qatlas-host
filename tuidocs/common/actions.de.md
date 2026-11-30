@@ -9,6 +9,8 @@ Jede Aktion auf Stacks fragt zuerst. Die Frage nennt den Stack, oder die Zahl de
 - {yes} führt die Aktion aus.
 - {no} bricht ab. {enter} bricht ebenfalls ab, ein versehentlicher Tastendruck bewirkt also nichts.
 
+Während der Beobachtung nach einem Update sagt die Frage vor Stopp, Neustart, Deploy, Rückweg, Backup-Wiederherstellung und dem Speichern der Einstellungen eines Stacks zusätzlich, wann die Beobachtung endet und was die Aktion mit ihr macht. Sie warnt nur und unterbindet nichts.
+
 Ohne root folgt eine zweite Frage. Sie zeigt den genauen sudo-Befehl jedes Stacks, und die Aktionen laufen dann nacheinander.
 
 ## Update-Vorschau
