@@ -10,14 +10,14 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The ways to the backup and the compose files form of the first stack, and from there to the fields: data
-// directories, volumes, command, keep and maximum age.
+// The ways to the backup and the compose files form of the first stack, and from there to the fields: the
+// switch comes first, then data directories, volumes, command, keep and maximum age.
 var (
 	toBackupForm  = keys("enter", "b")
-	toVolumes     = seq(toBackupForm, keys("down"))
-	toCommand     = seq(toBackupForm, keys("down", "down"))
-	toKeep        = seq(toBackupForm, keys("down", "down", "down"))
-	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down"))
+	toVolumes     = seq(toBackupForm, keys("down", "down"))
+	toCommand     = seq(toBackupForm, keys("down", "down", "down"))
+	toKeep        = seq(toBackupForm, keys("down", "down", "down", "down"))
+	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down", "down"))
 	toComposeForm = keys("enter", "I")
 )
 
@@ -121,7 +121,7 @@ func TestBackupEditsTheListsOfPathsAndCommand(t *testing.T) {
 	b := backupBackend()
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
-	send(m, "enter", "n")
+	send(m, "down", "enter", "n")
 	send(m, typed("data/files")...)
 	send(m, "f2", "esc")
 	contains(t, m, "data/db, data/files")

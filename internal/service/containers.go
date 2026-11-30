@@ -178,8 +178,8 @@ func classify(project, workingDir string, own map[string]string) (kind string, c
 }
 
 var stateRank = map[string]int{
-	control.ContainerUnhealthy: 4, control.ContainerRestarting: 3, control.ContainerStopped: 2,
-	control.ContainerStarting: 1, control.ContainerOK: 0,
+	control.ContainerUnhealthy: 5, control.ContainerRestarting: 4, control.ContainerStopped: 3,
+	control.ContainerStarting: 2, control.ContainerRunning: 1, control.ContainerOK: 0,
 }
 
 func stateOf(c docker.Container) string {
@@ -193,6 +193,8 @@ func stateOf(c docker.Container) string {
 		return control.ContainerStopped
 	case c.Health == "starting":
 		return control.ContainerStarting
+	case c.Health == "":
+		return control.ContainerRunning
 	}
 	return control.ContainerOK
 }
@@ -359,6 +361,7 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 		res.ConfigFiles = s.texts(labelList(d.Labels["com.docker.compose.project.config_files"]))
 		res.EnvFiles = s.texts(labelList(d.Labels[labelEnvFiles]))
 	}
+	res.HealthCheck = s.healthDetail(d.HealthCheck, kind, a.Reveal)
 	for _, p := range d.Ports {
 		res.Ports = append(res.Ports, control.ContainerPort{PrivatePort: p.PrivatePort, PublicPort: p.PublicPort,
 			Protocol: s.text(p.Protocol), HostIP: s.text(p.HostIP)})

@@ -83,12 +83,27 @@ func (h Host) ReleaseOrphans(ids OrphanIDs, dir string, keep []string) (int, err
 // releaseBelow is ReleaseOrphans; without withTop the folder dir itself is left as it is.
 func (h Host) releaseBelow(ids OrphanIDs, dir string, keep []string, withTop bool) (int, error) {
 	n := 0
+	err := h.walkBelow(dir, keep, withTop, func(p string, st *syscall.Stat_t) error {
+		uid, gid := ids.release(st)
+		if uid < 0 && gid < 0 {
+			return nil
+		}
+		n++
+		return h.chown(p, uid, gid)
+	})
+	return n, err
+}
+
+// walkBelow calls visit with the host path and the owner of dir and every entry below it, without following a
+// link, a folder before what it holds. Paths below dir in keep (with slashes) are skipped with everything below
+// them. A missing dir, or one that is no folder, has nothing to visit. Without withTop dir itself is not visited.
+func (h Host) walkBelow(dir string, keep []string, withTop bool, visit func(p string, st *syscall.Stat_t) error) error {
 	top := h.path(dir)
 	info, err := h.lstat(top)
 	if err != nil || !info.IsDir() {
-		return 0, ignoreMissing(err)
+		return ignoreMissing(err)
 	}
-	err = filepath.WalkDir(top, func(p string, d fs.DirEntry, err error) error {
+	return filepath.WalkDir(top, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
 		}
@@ -113,14 +128,8 @@ func (h Host) releaseBelow(ids OrphanIDs, dir string, keep []string, withTop boo
 		if !ok {
 			return fmt.Errorf("no owner of %s", p)
 		}
-		uid, gid := ids.release(st)
-		if uid < 0 && gid < 0 {
-			return nil
-		}
-		n++
-		return h.chown(p, uid, gid)
+		return visit(p, st)
 	})
-	return n, err
 }
 
 // ReleaseConfigDir gives /etc/qhost-deploy to root and the group of root with mode 0755, after the entries in it

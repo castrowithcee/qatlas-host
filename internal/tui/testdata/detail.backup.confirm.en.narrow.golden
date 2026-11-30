@@ -13,11 +13,11 @@
         ║ next update.                                                 ║═══════╗
 > Keep (║ backup.retention.keep: 3 -> 4                                ║       ║
         ║                                                              ║═══════╝
-        ║ [ yes, do it ]  [ enter cancel ]                             ║unless  
+        ║ [ yes, do it ]  [ enter cancel ]                             ║s 7     
         ║ y yes, do it  n/esc/enter cancel                             ║        
         ╚══════════════════════════════════════════════════════════════╝───────╮
-  Maximum age (days) │ 30                                                      │
-                     ╰─────────────────────────────────────────────────────────╯
+  Maximum age (days)     │ 30                                                  │
+                         ╰─────────────────────────────────────────────────────╯
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

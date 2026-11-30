@@ -32,6 +32,14 @@ func TestGoldenBackupFormDefaults(t *testing.T) {
 	}, toBackupForm...)
 }
 
+func TestGoldenBackupFormEffectiveDefault(t *testing.T) {
+	goldenUpdate(t, "detail.backup.default", defaultBackupBackend, toBackupForm...)
+}
+
+func TestGoldenBackupFormSwitchedOff(t *testing.T) {
+	goldenUpdate(t, "detail.backup.off", switchedOffBackupBackend, toBackupForm...)
+}
+
 func TestGoldenBackupCommandEditor(t *testing.T) {
 	goldenUpdate(t, "detail.backup.editor", backupBackend, seq(toCommand, keys("enter"))...)
 }

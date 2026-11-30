@@ -101,10 +101,10 @@ type fakeBackend struct {
 	checks    []control.ReturnArgs
 	returnRes *control.ReturnRunResult
 	promoteFake
-	// stackSettings holds the settings by stack; a stack without an entry is only deployed. settingsSets and
-	// settingsRemoves record the writes in order; errs "settings:<stack>", "settingsset:<stack>" and
-	// "settingsremove:<stack>" fail the calls.
+	// stackSettings: settings by stack (none: only deployed); stackBackup: the effective backup the read reports (none: older
+	// service); settingsSets, settingsRemoves: the writes; errs "settings:<stack>", "settingsset:<stack>", "settingsremove:<stack>".
 	stackSettings   map[string]control.StackSettings
+	stackBackup     map[string]*control.BackupOrigin
 	settingsSets    []control.StackSettingsSetArgs
 	settingsRemoves []string
 
@@ -832,7 +832,7 @@ func (f *fakeBackend) StackSettings(ctx context.Context, stack string) (control.
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	res := control.StackSettingsResult{Stack: stack}
+	res := control.StackSettingsResult{Stack: stack, Backup: f.stackBackup[stack]}
 	if s, ok := f.stackSettings[stack]; ok {
 		res.Settings = &s
 	}

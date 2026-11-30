@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/doctor"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
+	"github.com/castrowithcee/qatlas-host/internal/rootless"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
 
@@ -31,6 +32,8 @@ var doctorEnv = func(secrets *redact.Redactor) doctor.Env {
 		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition, SetAside: setAside,
 		Services: []doctor.Service{{Name: "host", Version: hostServiceVersion}, {Name: "deploy", Version: deployServiceVersion}},
 	}
+	env.Folders = doctorFolders(env.Root)
+	env.RootlessScan = func(ctx context.Context) rootless.Scan { return folders.detector.Scan(ctx) }
 	env.InstalledVersion = func(ctx context.Context) (string, error) {
 		out, err := exec.CommandContext(ctx, filepath.Join(env.Root, doctor.ProgramPath), "version", "--output", "json").Output()
 		if err != nil {
@@ -161,6 +164,27 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; /etc/qhost-deploy\n" +
 	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
 	"                 group qhost-deploy of earlier setups are gone\n" +
+	"  deploy instances  for each rootless engine set up with 'deploy-service setup --rootless', else one info\n" +
+	"                 finding says so: the template unit equals the one of this release; qhost-deploy@<user> is\n" +
+	"                 active; linger is on; the user has subordinate ids; /run/qhost-deploy-<user> is <user>:qhost\n" +
+	"                 with mode 2750 and /var/lib/qhost-deploy-<user> belongs to the user with mode 0700; the engine\n" +
+	"                 socket accepts a connection (checked as root, nothing is sent); the user is in neither qhost nor\n" +
+	"                 docker; every stored file of the instance that this version refuses is an error of its own\n" +
+	"  webhook receiver only when 'hook-service setup' ran, else one info finding says so: the unit equals the\n" +
+	"                 one of this release and is valid; systemd reports it active; the tmpfiles rule and the marker\n" +
+	"                 folders /run/qhost-hook and /run/qhost-hook/<instance> are as the setup makes them;\n" +
+	"                 /etc/qhost-hook is root:qhost-hook with mode 0755\n" +
+	"  docker engines the group docker exists, else one info finding says there is no system engine; docker is\n" +
+	"                 active; /var/run/docker.sock accepts a connection (checked as root, nothing is sent); a\n" +
+	"                 rootless engine without a deploy service that is set up but cannot be asked is a warning\n" +
+	"                 (as root). Nothing here has a repair\n" +
+	"  stack folders  for the system engine when its deploy service is set up and for each instance, else one info\n" +
+	"                 finding says so, as root: every bound folder has the write grant in the drop-in, else one info\n" +
+	"                 finding says none is bound; .git of a folder of the system engine is root-only, as\n" +
+	"                 'qhost source secure' makes it; no data directory of a stack is missing; the findings of\n" +
+	"                 'qhost stack check' of the engine are taken over with their severity; no entry of a folder,\n" +
+	"                 the folder itself included and .qatlas, .env and secrets.env first, has an owner or group\n" +
+	"                 without an account (an error), outside the data folders and the sources of bind mounts\n" +
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
 	"  transitions    every step of this release that the host does not have yet is an error; the next step is\n" +
@@ -173,7 +197,7 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 runs a program file that was replaced after its start\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
 	"Without sudo an administrator in the group qhost sees everything that is readable. A check that needs root\n" +
-	"(the action log, the transitions and the stored state) shows as unchecked with the hint to run\n" +
+	"(the action log, the transitions, the stored state, the engine sockets and the stack folders) shows as unchecked with the hint to run\n" +
 	"'sudo qhost doctor'; so does a service process that only root can inspect.\n\n" +
 	"Exit codes: 0 when no finding has the severity error, also with warnings and unchecked checks; 3 when at\n" +
 	"least one has; 1 when the command itself fails; 2 for a wrong use. The report is on standard output, so a\n" +
@@ -188,6 +212,19 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  deploy service   the steps 'deploy-service setup' plans: unit, tmpfiles rule, channel directory,\n" +
 	"                   settings directory, and the user and group of earlier setups with their state; the\n" +
 	"                   state directory gets owner and mode\n" +
+	"  deploy instances the steps 'deploy-service setup --rootless <user>' plans: template unit, linger, tmpfiles\n" +
+	"                   rule, channel directory, start; the unit then restarts. The state directory gets owner and\n" +
+	"                   mode. The engine, the subordinate ids and the groups of the user have no repair: nothing is\n" +
+	"                   repaired at Docker, and qhost does not change the groups of a user\n" +
+	"  webhook receiver the steps 'hook-service setup' plans with the stored address: unit, tmpfiles rule, marker\n" +
+	"                   folders, settings directory, start\n" +
+	"  stack folders    the write grant of the bound folders of the system engine, as every command as root gives it;\n" +
+	"                   'qhost source secure' for .git; 'qhost stack datadir <stack>' for missing data directories,\n" +
+	"                   with the owner the finding proposes, which also deploys the stack; an owner or group\n" +
+	"                   without an account goes to root in a folder of the system engine and to the user of the\n" +
+	"                   instance and its group in a rootless one, only the number without an account, links not\n" +
+	"                   followed, modes and data folders as they are. 'stack check' findings have no repair\n" +
+	"  docker engines   none: nothing is repaired at Docker\n" +
 	"  host service     owner and mode of /run/qhost and /var/lib/qhost, then a restart of the service; a\n" +
 	"                   broken hash chain of the action log has no repair\n" +
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
@@ -196,7 +233,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  stored state     a stored file that this version refuses by its format number is renamed next to itself\n" +
 	"                   (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the journal of\n" +
 	"                   the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old name is free.\n" +
-	"                   The service that reads it, qhost-deploy or qhost-hook, then restarts and starts afresh\n" +
+	"                   The service that reads it, qhost-deploy, qhost-deploy@<user> or qhost-hook, then restarts and\n" +
+	"                   starts afresh\n" +
 	"A finding without a repair is not named by --fix; naming it is a wrong use."
 
 func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cobra.Command, error) {

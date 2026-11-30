@@ -556,7 +556,7 @@ func (m *Model) input() kittui.InputFocus {
 	case areaStacks:
 		switch {
 		case m.set.form != nil:
-			return m.set.form.input()
+			return m.formInput()
 		case m.set.keyOpen:
 			return kittui.InputNavigation
 		}
@@ -904,7 +904,7 @@ func (m *Model) reloadAll() tea.Cmd {
 
 // enter shows an area and starts what that area reads on its own.
 func (m *Model) enter(area kittui.AreaID) tea.Cmd {
-	if area != m.area && m.set.form != nil {
+	if m.set.form != nil && (area != m.area || m.set.form.kind == formKey) {
 		// A form belongs to its area and must not stay open behind another one.
 		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.enter(area) })
 	}
@@ -935,9 +935,9 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 // zones are the focus zones of the screen in their fixed order: the tab line and the content.
 func (m *Model) zones() []kittui.FocusZone {
 	switch {
-	case m.formShown() && m.set.form.kind == formGeneral:
-		// The General page is its form, and the focus can leave it for the lines above.
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneForm}
+	case m.formShown() && m.set.form.isPage():
+		// A page is its form, and the focus can leave it for the lines above.
+		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
 	case m.clogShown():
@@ -1051,7 +1051,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(m.clog.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaSettings:
 		return m.settingsFooter(common, nav)
-	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.set.form != nil:
+	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.formFocused():
 		if e := m.set.form.editor; e != nil {
 			return m.editorHints(e)
 		}

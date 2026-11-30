@@ -8,9 +8,10 @@ Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das
 
 - {next} und {prev} wechseln zwischen den Feldern. {enter} wählt in einem Auswahlfeld an oder aus.
 - Container-Prüfung: An heißt, der Stack gilt nur als gesund, solange alle seine Container laufen.
-- HTTP-Prüfung: An heißt, die Adresse darunter muss wie erwartet antworten. Aus lässt die drei Felder darunter unbeachtet.
+- HTTP-Prüfung: An heißt, die Adresse darunter muss wie erwartet antworten. Aus lässt die fünf Felder darunter unbeachtet.
 - Adresse (URL): eine absolute http- oder https-URL.
 - Erwarteter Status: der HTTP-Status, mit dem die Adresse antworten muss, 100 bis 599. Standard 200.
 - Zeitlimit: wie lange auf die Antwort gewartet wird, von 1s bis 10m, zum Beispiel 10s.
+- Antwort muss enthalten und Antwort darf nicht enthalten: optionale feste Texte bis 1024 Byte, geprüft in den ersten 64 KiB der Antwort. Groß- und Kleinschreibung zählt. Die Prüfung ist nur grün, wenn Status und beide Texte stimmen. Ein Fehlschlag nennt die fehlende Bedingung, nie den Inhalt der Antwort. Leer heißt nicht geprüft.
 - Images bei Übernahme vergleichen: An heißt, eine Übernahme von Versionen in diesen Stack wird verweigert, wenn seine Images nicht die der Quelle sind, nach Fingerabdruck. Standard aus.
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
