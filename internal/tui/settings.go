@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -23,6 +22,7 @@ const (
 	pageWindow  settingsPage = "window"
 	pageNotify  settingsPage = "notifications"
 	pageHooks   settingsPage = "webhooks"
+	pageBackups settingsPage = "backups"
 )
 
 type settingsEntry struct {
@@ -37,6 +37,7 @@ var settingsPages = []settingsEntry{
 	{pageWindow, textPageWindow},
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
+	{pageBackups, textPageBackups},
 }
 
 // settingsTabs are the sub-tabs of the Settings area.
@@ -90,6 +91,10 @@ type settingsState struct {
 	// hooks is the read of the webhook receiver, hookInfo what it answered.
 	hooks    part
 	hookInfo HookServiceInfo
+
+	// backups is the read of the backup switch of the host, backupInfo what it answered.
+	backups    part
+	backupInfo HostBackupInfo
 }
 
 // settingsLoadMsg carries the answer of a read of one page.
@@ -144,6 +149,7 @@ const (
 	opReturn
 	opMovePreview
 	opMove
+	opHostBackups
 )
 
 // settingMsg carries the answer of a write. A write answers with the name it concerned, never with a value.
@@ -261,6 +267,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.notify, func() (any, error) { return b.Notifications(ctx) })
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
+	case pageBackups:
+		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
 	}
 	return nil
 }
@@ -276,6 +284,8 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.notify
 	case pageHooks:
 		return &s.hooks
+	case pageBackups:
+		return &s.backups
 	}
 	return nil
 }
@@ -313,6 +323,8 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		if msg.err == nil {
 			s.hookInfo = res
 		}
+	case HostBackupInfo:
+		s.backupInfo = res
 	}
 }
 
@@ -393,8 +405,8 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if chooses(s.page) && (id == actAdd || id == actRemove || id == actTest) && m.needInstance() {
 		return nil, true
 	}
-	if s.page == pageHooks {
-		return m.hookAction(id)
+	if h := m.pageHandler(); h != nil {
+		return h(id)
 	}
 	switch {
 	case id == actAdd && s.page == pageCreds:
@@ -796,6 +808,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
 	case pageHooks:
 		own = append(own, m.hookHints()...)
+	case pageBackups:
+		own = append(own, m.hostBackupHints()...)
 	}
 	hints := append(own, back)
 	if s.activeList() != nil {
@@ -846,6 +860,8 @@ func (m *Model) pageLines(width, height int) []string {
 		return m.windowLines(width, height)
 	case pageHooks:
 		return m.hookLines(width)
+	case pageBackups:
+		return m.hostBackupLines(width)
 	}
 	return nil
 }
@@ -880,26 +896,4 @@ func (m *Model) settingsPosition() string {
 		return l.Position()
 	}
 	return ""
-}
-
-var weekdayTexts = [...]kittui.TextID{textWeekdaySun, textWeekdayMon, textWeekdayTue, textWeekdayWed, textWeekdayThu, textWeekdayFri, textWeekdaySat}
-
-var dayWords = map[string]time.Weekday{"mon": time.Monday, "tue": time.Tuesday, "wed": time.Wednesday,
-	"thu": time.Thursday, "fri": time.Friday, "sat": time.Saturday, "sun": time.Sunday}
-
-// stamp formats a time with the weekday in the UI language.
-func (m *Model) stamp(t time.Time) string {
-	return m.text.Lookup(weekdayTexts[t.Weekday()]) + " " + t.Format("2006-01-02 15:04")
-}
-
-// dayList shows command day words in the UI language, lower case; an unknown word stays as given.
-func (m *Model) dayList(days []string) string {
-	out := make([]string, len(days))
-	for i, d := range days {
-		out[i] = d
-		if wd, ok := dayWords[d]; ok {
-			out[i] = strings.ToLower(m.text.Lookup(weekdayTexts[wd]))
-		}
-	}
-	return strings.Join(out, ",")
 }
