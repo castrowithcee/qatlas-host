@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -96,14 +97,38 @@ func TestChoiceFormEnterOpensTheAreasAndLeftRightStepThem(t *testing.T) {
 	}
 }
 
-func TestTabsIgnoreTheMenuKeyAndEnterGoesDown(t *testing.T) {
+func TestTabsOpenTheMenuAndEnterGoesDown(t *testing.T) {
 	m := formModel(t, uiprefs.NavigationTabs)
 	send(m, "m")
-	if m.navOpen() {
-		t.Fatal("m opens an overview on tabs")
+	if !m.navOpen() {
+		t.Fatal("m opens no overview on tabs")
 	}
+	send(m, "esc")
 	send(m, "enter")
 	wantZone(t, m, kittui.ZoneRows)
+}
+
+func TestMenuChoiceSwitchesTheAreaOnTabs(t *testing.T) {
+	m := formModel(t, uiprefs.NavigationTabs)
+	send(m, "m")
+	// The tab line behind the overlay also says Runs: click the last occurrence, which is the overlay's.
+	var x, y int
+	for row, line := range strings.Split(m.render(), "\n") {
+		if i := strings.Index(line, "Runs"); i >= 0 {
+			x, y = len([]rune(line[:i])), row
+		}
+	}
+	clickAt(m, x, y)
+	if m.navOpen() || m.area != areaRuns {
+		t.Fatalf("open %v, area %s", m.navOpen(), m.area)
+	}
+	m = formModel(t, uiprefs.NavigationTabs)
+	send(m, "m")
+	send(m, "down")
+	send(m, "enter")
+	if m.navOpen() {
+		t.Fatal("a keyboard choice left the overview open")
+	}
 }
 
 func TestAClickOnThePathOpensTheOverviewAndAChoiceSwitchesTheArea(t *testing.T) {
@@ -150,7 +175,7 @@ func TestGoldenNavigationForms(t *testing.T) {
 	}
 }
 
-func TestTheMenuCommandOpensTheOverviewWhereMDoes(t *testing.T) {
+func TestTheMenuCommandOpensTheOverviewInEveryForm(t *testing.T) {
 	m := formModel(t, uiprefs.NavigationPathLine)
 	runCommand(m, "menu")
 	if !m.navOpen() {
@@ -158,7 +183,7 @@ func TestTheMenuCommandOpensTheOverviewWhereMDoes(t *testing.T) {
 	}
 	m = formModel(t, uiprefs.NavigationTabs)
 	runCommand(m, "menu")
-	if m.navOpen() {
-		t.Fatal("the menu command opened an overview on the tab line, where m does nothing")
+	if !m.navOpen() {
+		t.Fatal("the menu command opens no overview on the tab line")
 	}
 }
