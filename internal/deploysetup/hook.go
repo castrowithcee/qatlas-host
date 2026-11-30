@@ -115,6 +115,23 @@ func validateHookUnit(unit []byte) error {
 	return nil
 }
 
+// ValidateHookUnit is validateHookUnit for the checks of the doctor.
+func ValidateHookUnit(unit []byte) error { return validateHookUnit(unit) }
+
+// HookFolders returns the tmpfiles rule the setup of the receiver wants and the folders it creates, the root
+// folder first, read from the accounts and instances of the host.
+func (h Host) HookFolders() ([]byte, []string, error) {
+	groups, err := h.readGroupDB()
+	if err != nil {
+		return nil, nil, err
+	}
+	accounts, err := h.readAccounts()
+	if err != nil {
+		return nil, nil, err
+	}
+	return h.hookRule(groups, accounts)
+}
+
 func (h Host) chown(p string, uid, gid int) error {
 	if h.Chown != nil {
 		return h.Chown(p, uid, gid)

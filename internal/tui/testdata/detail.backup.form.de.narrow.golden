@@ -6,19 +6,19 @@
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-                       ╔═══════════════════════════════════════════════════════╗
-> Datenordner          ║ data/db                                               ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       Ordner unterhalb des Stack-Ordners, die gesichert werden 
-                       ╭───────────────────────────────────────────────────────╮
-  Volumes              │  [x] app-data  [x] old-volume (!)  [ ] db-data        │
-                       ╰───────────────────────────────────────────────────────╯
-                       ╭───────────────────────────────────────────────────────╮
-  Befehl               │ pg_dump, --clean                                      │
-                       ╰───────────────────────────────────────────────────────╯
+                           ╔═══════════════════════════════════════════════════╗
+> Backups für diesen Stack ║ an                                              ▾ ║
+                           ╚═══════════════════════════════════════════════════╝
+                           aus stoppt die automatischen Backups dieses Stacks   
+                           vor einem Lauf; die Listen unten bleiben erhalten    
+                           ╭───────────────────────────────────────────────────╮
+  Datenordner              │ data/db                                           │
+                           ╰───────────────────────────────────────────────────╯
+                           ╭───────────────────────────────────────────────────╮
+  Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data    │
+                           ╰───────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Bearbeiten  F2 Speichern  esc verwerfen                                   
+enter Auswählen  F2 Speichern  esc verwerfen                                    
                                        tab Nächstes Feld  shift+tab Voriges Feld

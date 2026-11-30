@@ -81,3 +81,35 @@ func TestUpdatesUnknownAndUnreadableStack(t *testing.T) {
 		t.Fatalf("unreadable: %d %q", code, stderr)
 	}
 }
+
+func TestUpdatesSuggest(t *testing.T) {
+	startUpdates(t)
+	code, out, stderr := run(t, "stack", "updates", "--suggest", "demo-stack", "--output", "json")
+	if code != 0 {
+		t.Fatalf("suggest: %d %s", code, stderr)
+	}
+	rows := rowsOf(t, out)
+	if len(rows) != 1 || rows[0]["variable"] != "DEMO_APP_VERSION" || rows[0]["filter"] != `^[0-9]+\.[0-9]+\.[0-9]+$` ||
+		rows[0]["tags"] != "2.0.0 1.3.0 1.2.4 1.2.3" || rows[0]["selected"] != "1.3.0" {
+		t.Fatalf("suggest = %s", out)
+	}
+	code, out, stderr = run(t, "stack", "updates", "--suggest", "demo-stack", "--var", "DEMO_APP_VERSION", "--filter", `^1\.2\.`, "--output", "json")
+	if rows = rowsOf(t, out); code != 0 || rows[0]["filter"] != `^1\.2\.` || rows[0]["tags"] != "1.2.4 1.2.3" || rows[0]["selected"] != "1.2.4" {
+		t.Fatalf("filter: %d %s %s", code, out, stderr)
+	}
+}
+
+func TestUpdatesSuggestUsage(t *testing.T) {
+	startUpdates(t)
+	for _, args := range [][]string{
+		{"stack", "updates", "--suggest"}, {"stack", "updates", "--suggest", "demo-stack", "--refresh"},
+		{"stack", "updates", "demo-stack", "--filter", "x"}, {"stack", "updates", "demo-stack", "--var", "X"},
+	} {
+		if code, _, _ := run(t, args...); code != 2 {
+			t.Errorf("%v: code %d, want 2", args, code)
+		}
+	}
+	if code, _, stderr := run(t, "stack", "updates", "--suggest", "demo-stack", "--filter", "("); code == 0 || !strings.Contains(stderr, "regular expression") {
+		t.Fatalf("bad filter: %d %q", code, stderr)
+	}
+}

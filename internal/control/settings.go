@@ -14,11 +14,14 @@ type StackCheckSettings struct {
 }
 
 // StackHTTPSettings are an HTTP probe: the URL must answer Status (200 by default) within Timeout, a Go
-// duration from 1s to 10m (10s by default).
+// duration from 1s to 10m (10s by default). Contains must appear and Excludes must not appear in the first
+// 64 KiB of the response; both are fixed texts that count case.
 type StackHTTPSettings struct {
-	URL     string `json:"url"`
-	Status  int    `json:"status,omitempty"`
-	Timeout string `json:"timeout,omitempty"`
+	URL      string `json:"url"`
+	Status   int    `json:"status,omitempty"`
+	Timeout  string `json:"timeout,omitempty"`
+	Contains string `json:"contains,omitempty"`
+	Excludes string `json:"excludes,omitempty"`
 }
 
 // StackPromoteSettings say how a promotion into the stack is judged. CompareImages (false when left out) makes

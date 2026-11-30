@@ -66,7 +66,7 @@ func newSourceMoveCommand(program *cobracli.Program, state *notRunning) *cobra.C
 			"that ran is started in its old folder with docker compose up -d. The output lists every step and every\n" +
 			"step of the way back with its result; result is moved, rolled-back or rollback-incomplete, location says\n" +
 			"where the folder is, and for rollback-incomplete remaining says what is left to do by hand. A move that was\n" +
-			"taken back or not finished exits 1. Data is never copied or deleted. Run it with sudo.",
+			"taken back or not finished exits 1; one whose run ended not-ready stays moved and exits 4. Data is never copied or deleted. Run it with sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("source move takes exactly one argument, the path of the project folder",
@@ -101,7 +101,7 @@ func runSourceMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 	if err != nil {
 		return err
 	}
-	return runConfirmedMove(c, program, gate, res)
+	return runConfirmedMove(c, program, gate, state, res)
 }
 
 // addMoveHost adds to the answer of the service what only a client on the host can tell: the file system, the

@@ -12,11 +12,13 @@ const notificationsTopic = `A notification channel receives the events it select
 - qhost notify remove <name> [--yes]: remove a channel and its stored secrets after a question (--yes answers it; without a terminal it is required)
 - qhost notify test <name>: send one test message once, without retries; a failure carries the error class of the delivery (auth, permission, not-found, rate-limited, unreachable, timeout, tls, config-invalid, invalid-request or runtime) in its message and exit code
 
-Events (--events takes a comma list; without it a new channel receives all; a stored channel keeps the events it selected):
+Events (--events takes a comma list; without it a new channel receives all; a stored channel keeps the events it selected, except that a channel stored by an earlier release that selected failed also receives not-ready and ready):
 - succeeded: a run deployed a commit
 - failed: a run failed and no rollback was made
 - rolled-back: a run failed and the stack was rolled back to the previous state; with cause observation, the stack failed in the observation time after an update and qhost rolled that update back
 - rollback-failed: a run failed and the rollback failed too; the stack is stopped and paused
+- not-ready: a run started the stack but its HTTP check did not get the expected answer; nothing was rolled back (see qhost help runs). A run that ended not-ready sends no succeeded
+- ready: a stack that a run left not ready is ready
 - container-failed: the failure monitor found a container of an own stack failed (see qhost help containers); one message per failure with stack, kind, container and the time since which it failed; with cause oom, the container was killed for lack of memory shortly before
 - recovered: that failure ended; names the same container and how long it lasted, and whether qhost restarted it
 - recovery-failed: three repair attempts did not end the failure (see qhost help containers); sent once, names stack, kind, container, the time since which it failed and the number of attempts; with cause backup-missing, the stack failed in the observation time but the backup of the update is missing, so the update was not rolled back and nothing was changed

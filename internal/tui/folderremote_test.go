@@ -164,7 +164,7 @@ func TestRemoteWithoutDeployKeyOpensTheKeyViewAndComparesNothing(t *testing.T) {
 	}
 	noChange(t, b)
 	// The key view of a local folder offers to generate the key; its public part is shown after.
-	send(m, "enter", "e", "right", "f2", "enter")
+	send(m, "enter", "e", "right", "f2", "y", "enter")
 	contains(t, m, "SHA256:ExampleKey", "public key")
 }
 

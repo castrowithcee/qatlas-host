@@ -6,7 +6,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textKeySetKey        kittui.TextID = "key.setkey"
 	textTitleKey         kittui.TextID = "title.key"
-	textTitleKeyStore    kittui.TextID = "title.keystore"
 	textFieldKeyMode     kittui.TextID = "field.keymode"
 	textHintKeyMode      kittui.TextID = "hint.keymode"
 	textKeyModeStore     kittui.TextID = "key.modestore"
@@ -17,6 +16,8 @@ const (
 	textHintKeyPath      kittui.TextID = "hint.keypath"
 	textProblemKeyNone   kittui.TextID = "problem.keynone"
 	textProblemKeyBoth   kittui.TextID = "problem.keyboth"
+	textProblemKeyMode   kittui.TextID = "problem.keygenerate"
+	textKeyNew           kittui.TextID = "key.new"
 	textProblemKeyFile   kittui.TextID = "problem.keyfile"
 	textProblemKeyTooBig kittui.TextID = "problem.keytoobig"
 	textDoneKeySet       kittui.TextID = "done.keyset"
@@ -30,7 +31,6 @@ func keyEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeySetKey:        "set key",
 		textTitleKey:         "Deploy key",
-		textTitleKeyStore:    "Store the deploy key",
 		textFieldKeyMode:     "Key",
 		textHintKeyMode:      "store a key you have, or let the service create a new one",
 		textKeyModeStore:     "store an existing key",
@@ -41,6 +41,8 @@ func keyEnglish() map[kittui.TextID]string {
 		textHintKeyPath:      "or the path of a key file; leave empty when you paste the key",
 		textProblemKeyNone:   "Paste the private key or give the path of a key file.",
 		textProblemKeyBoth:   "Give either the pasted key or a key file, not both.",
+		textProblemKeyMode:   "A generated key takes no pasted key or key file. Clear them or choose to store a key.",
+		textKeyNew:           "new key",
 		textProblemKeyFile:   "The key file cannot be read; check the path and the permissions.",
 		textProblemKeyTooBig: "The key is larger than 16 KiB.",
 		textDoneKeySet:       "The deploy key is stored.",
@@ -55,7 +57,6 @@ func keyGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textKeySetKey:        "Schlüssel setzen",
 		textTitleKey:         "Deploy-Schlüssel",
-		textTitleKeyStore:    "Deploy-Schlüssel hinterlegen",
 		textFieldKeyMode:     "Schlüssel",
 		textHintKeyMode:      "einen vorhandenen Schlüssel hinterlegen oder vom Dienst einen neuen erzeugen lassen",
 		textKeyModeStore:     "vorhandenen Schlüssel hinterlegen",
@@ -66,6 +67,8 @@ func keyGerman() map[kittui.TextID]string {
 		textHintKeyPath:      "oder der Pfad einer Schlüsseldatei; leer lassen, wenn der Schlüssel eingefügt wird",
 		textProblemKeyNone:   "Füge den privaten Schlüssel ein oder gib den Pfad einer Schlüsseldatei an.",
 		textProblemKeyBoth:   "Gib entweder den eingefügten Schlüssel oder eine Schlüsseldatei an, nicht beides.",
+		textProblemKeyMode:   "Ein erzeugter Schlüssel nimmt keinen eingefügten Schlüssel und keine Schlüsseldatei. Leere sie oder wähle, einen Schlüssel zu hinterlegen.",
+		textKeyNew:           "neuer Schlüssel",
 		textProblemKeyFile:   "Die Schlüsseldatei lässt sich nicht lesen; prüfe Pfad und Rechte.",
 		textProblemKeyTooBig: "Der Schlüssel ist größer als 16 KiB.",
 		textDoneKeySet:       "Der Deploy-Schlüssel ist hinterlegt.",

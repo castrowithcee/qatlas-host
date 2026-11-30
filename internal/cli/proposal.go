@@ -208,7 +208,7 @@ func listProposals(c *cobra.Command, state *notRunning) ([]listedProposal, error
 			who = "any deploy service"
 		}
 		return nil, &cli.Failure{Code: output.CodeUnreachable, Message: "neither the host service nor " + who + " answers",
-			NextStep: "Start the host service with 'sudo systemctl start qhost', then run the command again.", Cause: missing[0]}
+			NextStep: "Run 'qhost doctor' to find the cause, or start the host service with 'sudo systemctl start qhost', then run the command again.", Cause: missing[0]}
 	}
 	for _, err := range missing {
 		var f *cli.Failure
@@ -284,7 +284,7 @@ func (h folderHost) locateProposal(ctx context.Context, warn io.Writer, engine, 
 	case len(found) == 0 && len(unchecked) > 0:
 		return engineTarget{}, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the proposal %s is in none of the engines that answered; %s", name, uncheckedList(unchecked)),
-			NextStep: "Start that deploy service and run the command again, or name its engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name its engine with --engine " +
 				unchecked[0].engine() + ".", Cause: unchecked[0].err}
 	case len(found) == 0:
 		return engineTarget{}, &cli.Failure{Code: output.CodeNotFound,

@@ -29,6 +29,7 @@ Findings (rule ID, severity):
 - tracked-data (warning): git tracks files below data/
 - old-rules-file (warning): the stack folder holds a qhost.yaml, which is no longer read; set the stack settings instead and delete it
 - ignored-stack-folder (warning): a subfolder holds a compose file but is part of the one stack whose compose file is in the root of the stack folder
+- weak-healthcheck (warning): the stack has no check.http and every healthcheck of its compose files only tests that something answers (curl or wget, nc -z, a connection to /dev/tcp on localhost), so a deploy counts as healthy while the stack serves an error page; set check.http with contains. A healthcheck that only the image defines is not checked, as qhost reads no image
 
 The warning open-secrets-env means other users can read or write secrets.env (o+r or o+w), also in a folder that was taken over; remove those permissions. A finding is an error only when the stack cannot be deployed or a secret would reach a remote; everything else is a warning or only part of the functions. The exit code is 1 when there is at least one error.
 

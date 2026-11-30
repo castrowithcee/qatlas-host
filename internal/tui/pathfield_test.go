@@ -99,7 +99,7 @@ func TestKeyFieldSuggestsFilesToo(t *testing.T) {
 	root := pathTree(t)
 	m := newSettingsModel(t, keyBackend())
 	send(m, toKey...)
-	send(m, "e", "f2", "down")
+	send(m, "e", "down", "down")
 	send(m, typed(root+"/ke")...)
 	contains(t, m, "key-file")
 }

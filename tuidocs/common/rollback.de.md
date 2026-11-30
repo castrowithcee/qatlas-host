@@ -12,4 +12,4 @@ Wähle, was mit den Daten geschieht:
 - {rollbackkeep} startet die alten Versionen und behält die Daten, wie sie sind. Die alte Version versteht vom Update migrierte Daten womöglich nicht.
 - {no} bricht ab.
 
-Es folgt eine zweite Frage mit dem Satz zu deiner Wahl. Sie funktioniert wie die anderen Fragen: {yes} führt das Zurücksetzen aus und {no} bricht ab. Ohne root zeigt sie den genauen sudo-Befehl. Ein gescheitertes Zurücksetzen nennt den Lauf, dessen Log den Grund zeigt.
+Es folgt eine zweite Frage mit dem Satz zu deiner Wahl. Sie funktioniert wie die anderen Fragen: {yes} führt das Zurücksetzen aus und {no} bricht ab. Ohne root zeigt sie den genauen sudo-Befehl. Ein gescheitertes Zurücksetzen nennt den Lauf, dessen Log den Grund zeigt. Ein Zurücksetzen, das den Stack startet, aber nicht bereit endet, hält ihn trotzdem fest und nennt den Lauf.

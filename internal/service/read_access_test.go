@@ -281,7 +281,7 @@ func TestProposalsOverTheChannelUseThePeerOfTheRequest(t *testing.T) {
 }
 
 // refusingReads are the reads whose answer here is a refusal, which is checked for secrets as well.
-var refusingReads = []string{control.ReturnCheckCommand, control.PromoteCheckCommand}
+var refusingReads = []string{control.ReturnCheckCommand, control.PromoteCheckCommand, control.UpdatesSuggestCommand}
 
 // promoteReads are the calls of the reads that refuse here: the return check, and the promotion's; the target has no settings, so its check refuses.
 func promoteReads(depID string) map[string][]any {
@@ -290,5 +290,7 @@ func promoteReads(depID string) map[string][]any {
 		control.ReturnCheckCommand:   {control.ReturnArgs{Stack: "plain-stack", Run: depID, Data: control.ReturnKeepData}},
 		control.PromoteSourceCommand: {control.PromoteSourceArgs{Stack: "demo-stack"}},
 		control.PromoteCheckCommand:  {control.PromoteArgs{Stack: "plain-stack", Source: control.PromoteSource{Stack: "demo-stack"}}},
+		// An invalid filter is refused before any registry is asked.
+		control.UpdatesSuggestCommand: {control.UpdatesSuggestArgs{Stack: "demo-stack", Filter: "("}},
 	}
 }

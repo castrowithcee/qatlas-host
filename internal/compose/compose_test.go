@@ -365,6 +365,9 @@ func TestContainerStates(t *testing.T) {
 			case tc.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tc.wantErr)):
 				t.Fatalf("err = %v, want %q", err, tc.wantErr)
 			}
+			if errors.Is(err, engine.ErrNotReady) {
+				t.Errorf("a container state is never a not-ready: %v", err)
+			}
 			if clk.sleeps != tc.sleeps {
 				t.Errorf("sleeps = %d, want %d", clk.sleeps, tc.sleeps)
 			}
@@ -465,6 +468,9 @@ func TestHTTPCheck(t *testing.T) {
 			case tc.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tc.wantErr)):
 				t.Fatalf("err = %v, want %q", err, tc.wantErr)
 			}
+			if got := errors.Is(err, engine.ErrNotReady); got != (tc.wantErr != "") {
+				t.Errorf("not-ready = %v for %v", got, err)
+			}
 			if clk.sleeps != tc.sleeps {
 				t.Errorf("sleeps = %d, want %d", clk.sleeps, tc.sleeps)
 			}
@@ -479,8 +485,8 @@ func TestHTTPCheckRunsAfterContainers(t *testing.T) {
 	st.Rules = &stacks.Rules{Check: stacks.Check{Containers: true, HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, Timeout: time.Second}}}
 	r := &fakeRunner{ps: []string{`{"Service":"web","State":"exited"}`}}
 	d, _ := newDeployer(r)
-	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil {
-		t.Fatal("exited container must fail before the probe")
+	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil || errors.Is(err, engine.ErrNotReady) {
+		t.Fatalf("an exited container must fail before the probe and is not a not-ready: %v", err)
 	}
 }
 
@@ -708,6 +714,56 @@ func TestInputsOfMatchesTheDeployCall(t *testing.T) {
 	}
 	if _, err := InputsOf(stacks.Stack{Name: "Bad Name", Dir: dir, ComposeFiles: []string{"compose.yaml"}}); err == nil {
 		t.Fatal("an invalid project name was accepted")
+	}
+}
+
+func TestHTTPCheckJudgesBodyText(t *testing.T) {
+	const secret = "tok-ZZ-demo-secret"
+	long := strings.Repeat("a", 64<<10) + "late-marker"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/long":
+			_, _ = io.WriteString(w, long)
+		default:
+			_, _ = io.WriteString(w, "Migration is in progress "+secret)
+		}
+	}))
+	defer srv.Close()
+	tests := []struct {
+		name, path, contains, excludes, wantErr string
+	}{
+		{"both met", "/", "in progress", "ready", ""},
+		{"status right, text missing", "/", "ready", "", "does not contain the expected text"},
+		{"excluded text present", "/", "", "in progress", "contains the excluded text"},
+		{"case counts", "/", "migration", "", "does not contain the expected text"},
+		{"text behind 64 KiB", "/long", "late-marker", "", "does not contain the expected text"},
+		{"excluded behind 64 KiB is not seen", "/long", "", "late-marker", ""},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			st := newStack(t, true)
+			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: 200,
+				Timeout: time.Second, Contains: tc.contains, Excludes: tc.excludes}}}
+			d, _ := newDeployer(&fakeRunner{})
+			log := &fakeLog{}
+			err := d.Checker.Check(context.Background(), st, log)
+			if tc.wantErr == "" {
+				if err != nil {
+					t.Fatalf("err = %v", err)
+				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("err = %v, want %q", err, tc.wantErr)
+			}
+			for _, s := range []string{err.Error(), log.text()} {
+				for _, leak := range []string{secret, "Migration", "progress"} {
+					if strings.Contains(s, leak) {
+						t.Errorf("message leaks the response (%q): %s", leak, s)
+					}
+				}
+			}
+		})
 	}
 }
 

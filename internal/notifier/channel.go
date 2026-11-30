@@ -27,8 +27,8 @@ const (
 	TypeSMTP     = "smtp"
 )
 
-// The events a channel can select. The first four are the result words of a run; container-failed, recovered
-// and recovery-failed come from the failure monitor.
+// The events a channel can select. The first four and not-ready are the result words of a run;
+// container-failed, recovered and recovery-failed come from the failure monitor.
 const (
 	EventSucceeded       = "succeeded"
 	EventFailed          = "failed"
@@ -38,6 +38,10 @@ const (
 	EventRecovered       = "recovered"
 	EventRecoveryFailed  = "recovery-failed"
 	EventUpdateAvailable = "update-available"
+	// EventNotReady is a run that started the stack but whose HTTP check stayed red; EventReady is the stack
+	// answering as wanted afterwards.
+	EventNotReady = "not-ready"
+	EventReady    = "ready"
 )
 
 // The causes an event carries in addition to its type.
@@ -53,7 +57,7 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable}
+	EventRecoveryFailed, EventUpdateAvailable, EventNotReady, EventReady}
 
 // The security of an SMTP channel.
 const (
@@ -135,7 +139,7 @@ func NormalizeEvents(events []string) ([]string, error) {
 	}
 	for _, e := range events {
 		if !slices.Contains(AllEvents, e) {
-			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available")
+			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available, not-ready, ready")
 		}
 	}
 	return out, nil

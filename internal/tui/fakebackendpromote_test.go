@@ -13,6 +13,7 @@ type promoteFake struct {
 	promoteReads []string
 	promoteCheck *control.PromoteCheckResult
 	promoteRes   *control.PromoteRunResult
+	suggestFake
 }
 
 const promoteCommit = "89abcdef0123456789abcdef0123456789abcdef"

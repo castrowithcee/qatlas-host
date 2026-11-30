@@ -3,7 +3,6 @@ package cli
 import (
 	"context"
 	"errors"
-	"io/fs"
 	"os/exec"
 	"strings"
 	"time"
@@ -19,7 +18,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
-	"github.com/castrowithcee/qatlas-host/internal/service"
 )
 
 // ExitServiceNotRunning is the exit code of a command that found no running service. The kit's exit contract
@@ -32,8 +30,8 @@ var serviceEndpoint = control.DeployEndpoint
 // instanceEndpoint names the channel of a deploy service instance; tests replace it.
 var instanceEndpoint = deploysetup.Instance.Endpoint
 
-// notRunning records that the command failed because no service listens.
-type notRunning struct{ seen bool }
+// notRunning records that the command failed because no service listens, or ended not-ready.
+type notRunning struct{ seen, notReady bool }
 
 func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return &cobra.Command{
@@ -56,7 +54,8 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"pending_transition_fix (see 'qhost help deploy-setup').\n" +
 			"The webhook receiver is shown as hook_service: not set up until 'sudo qhost hook-service setup', then running or not running\n" +
 			"as systemd reports it, with its address (hook_listen) and the number of hooks (hook_count); it needs no root.\n" +
-			"Root and administrators in the group qhost may read; run it without sudo. A set up deploy service that is not running ends with exit code 3.",
+			"Root and administrators in the group qhost may read; run it without sudo. A set up deploy service that is not running ends with exit code 3; its message and a service that shows as not running name\n" +
+			"'qhost doctor' as the next step, which finds the cause, also a stored file the service refuses (see 'qhost help troubleshooting').",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			host := append(hostFields(c.Context()), instanceFields(c.Context())...)
@@ -70,7 +69,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if err := call(c.Context(), serviceEndpoint(), control.StatusCommand, nil, &st); err != nil {
 				if errors.Is(err, client.ErrNotRunning) {
 					state.seen = true
-					return withStateCause(failureOf(err), stateDir())
+					return failureOf(err)
 				}
 				return failureOf(err)
 			}
@@ -90,6 +89,10 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		},
 	}
 }
+
+// doctorHint is the next step shown for a service that does not run; the doctor finds the cause, such as a stored
+// file the service refuses.
+const doctorHint = "run 'qhost doctor' to find the cause"
 
 // hostFields describes the host service. A failed reading is a state of the host service, never a failure of
 // the command: a user who reaches the channel but is no administrator gets "running" without details.
@@ -172,11 +175,7 @@ func instanceFields(ctx context.Context) []output.Field {
 			continue
 		case errors.Is(err, client.ErrNotRunning):
 			state = "not running"
-			if cause, readable := stateCause(inst.StateDir()); cause != "" {
-				out = append(out, output.Field{Name: p + "state", Value: "unreadable: " + cause})
-			} else if !readable {
-				out = append(out, output.Field{Name: p + "state", Value: stateHint})
-			}
+			out = append(out, output.Field{Name: p + "next_step", Value: doctorHint})
 		case errors.As(err, &remote) && (remote.Code == control.CodeNoAccess || remote.Code == control.CodeNotAdmin):
 			state = "running (reserved for administrators)"
 		case errors.Is(err, client.ErrNoAccess):
@@ -194,39 +193,6 @@ func backupsFields(prefix, state string) []output.Field {
 		return nil
 	}
 	return []output.Field{{Name: prefix + "backups", Value: state}}
-}
-
-// stateHint is shown where the state files of a service that does not run could not be checked.
-const stateHint = "unknown (run 'sudo qhost status' to check its state files)"
-
-// stateCause checks the state files of a deploy service that does not run, changing nothing. cause names the
-// file when a format number refusal or another read error is found; readable is false when the files could not
-// be read for lack of permission, which only root has.
-func stateCause(dir string) (cause string, readable bool) {
-	err := service.CheckState(dir)
-	switch {
-	case err == nil:
-		return "", true
-	case errors.Is(err, fs.ErrPermission):
-		return "", false
-	}
-	return err.Error(), true
-}
-
-// withStateCause adds to the failure of a deploy service that is not running the file that keeps it from starting,
-// or the way to find out.
-func withStateCause(err error, dir string) error {
-	var f *cli.Failure
-	if !deployInstalled() || !errors.As(err, &f) {
-		return err
-	}
-	if cause, readable := stateCause(dir); cause != "" {
-		f.Message += "; its state cannot be read: " + cause
-		f.NextStep = "Fix or move aside the file named above (see 'qhost help troubleshooting'), then start it with 'sudo systemctl start qhost-deploy'."
-	} else if !readable {
-		f.NextStep += " If it does not start, run 'sudo qhost status' to check its state files."
-	}
-	return err
 }
 
 func call(ctx context.Context, ep localipc.ServiceEndpoint, command string, args, result any) error {
@@ -259,7 +225,7 @@ func failureOf(err error) error {
 			return notSetUp(err)
 		}
 		return &cli.Failure{Code: output.CodeUnreachable, Message: "the deploy service is not running",
-			NextStep: "Start it with 'sudo systemctl start qhost-deploy', then run the command again.", Cause: err}
+			NextStep: "Run 'qhost doctor' to find the cause, or start it with 'sudo systemctl start qhost-deploy', then run the command again.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeNotRoot:
 		return &cli.Failure{Code: output.CodePermission, Message: "only root may use the service; run the command with sudo",
 			NextStep: "Run the same command with sudo.", Cause: err}
@@ -307,7 +273,7 @@ func failureOf(err error) error {
 			Cause:    err}
 	case errors.As(err, &remote) && remote.Code == control.CodeRemote:
 		return &cli.Failure{Code: output.CodeUnreachable, Message: remote.Message,
-			NextStep: "Check the URL, the network and that the deploy key is entered in the git platform ('qhost key show').", Cause: err}
+			NextStep: "Run 'qhost doctor' if the service itself may be the cause. Check the URL, the network and that the deploy key is entered in the git platform ('qhost key show').", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeSecrets:
 		f := secretsFailure(remote.Message)
 		f.Cause = err
@@ -372,7 +338,7 @@ func failureOf(err error) error {
 			NextStep: "Choose a version of the same variant above the current one; 'qhost stack updates <stack> --refresh' shows them.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeRegistry:
 		return &cli.Failure{Code: output.CodeUnreachable, Message: remote.Message,
-			NextStep: "Check the network and the registry login (see 'qhost help credentials'), then run the command again.", Cause: err}
+			NextStep: "Run 'qhost doctor' if the service itself may be the cause. Check the network and the registry login (see 'qhost help credentials'), then run the command again.", Cause: err}
 	case errors.As(err, &remote) && remote.Code == control.CodeNotUpdatable:
 		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
 			NextStep: "Resolve the cause named in the message (see 'qhost status' and 'qhost help stack-settings'), then run the command again.", Cause: err}

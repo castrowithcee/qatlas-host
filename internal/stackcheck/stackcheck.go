@@ -42,6 +42,7 @@ const (
 	RuleOldRulesFile       = "old-rules-file"
 	RuleUnreadableStack    = "unreadable-stack"
 	RuleIgnoredFolder      = "ignored-stack-folder"
+	RuleWeakHealthcheck    = "weak-healthcheck"
 )
 
 // Functions, in the order of a report.
@@ -129,17 +130,8 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 		out = append(out, Finding{Stack: s.Name, Rule: rule, Severity: severity, Cause: cause, Fix: fix})
 	}
 	out = append(out, errFindings(s)...)
-	if s.OldRulesFile {
-		add(RuleOldRulesFile, SeverityWarning,
-			stacks.OldRulesFile+" in the stack folder is no longer read; the stack has "+settingsState(s),
-			"Set the stack settings in the qhost TUI or with 'qhost stack settings set "+s.Name+" --file <file>', then delete "+
-				stacks.OldRulesFile+" from the stack folder.")
-	}
-	for _, f := range s.Ignored {
-		add(RuleIgnoredFolder, SeverityWarning,
-			"the folder "+f+" holds a compose file but is not a stack of its own: the root of the stack folder holds a compose file, so the whole folder is one stack",
-			"To deploy "+f+" as a stack of its own, move the compose files of the root into a subfolder; otherwise nothing needs to change.")
-	}
+	out = append(out, folderFindings(s)...)
+	out = append(out, healthFindings(s)...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
 	out = append(out, secretsFileFindings(s, secretsErr)...)
@@ -211,6 +203,26 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 		bk,
 		redactFunction(s, len(keys), secretsExist, secretsErr),
 	}}, nil
+}
+
+// folderFindings reports an old settings file and subfolders that are not stacks of their own.
+func folderFindings(s stacks.Stack) []Finding {
+	var out []Finding
+	add := func(rule, severity, cause, fix string) {
+		out = append(out, Finding{Stack: s.Name, Rule: rule, Severity: severity, Cause: cause, Fix: fix})
+	}
+	if s.OldRulesFile {
+		add(RuleOldRulesFile, SeverityWarning,
+			stacks.OldRulesFile+" in the stack folder is no longer read; the stack has "+settingsState(s),
+			"Set the stack settings in the qhost TUI or with 'qhost stack settings set "+s.Name+" --file <file>', then delete "+
+				stacks.OldRulesFile+" from the stack folder.")
+	}
+	for _, f := range s.Ignored {
+		add(RuleIgnoredFolder, SeverityWarning,
+			"the folder "+f+" holds a compose file but is not a stack of its own: the root of the stack folder holds a compose file, so the whole folder is one stack",
+			"To deploy "+f+" as a stack of its own, move the compose files of the root into a subfolder; otherwise nothing needs to change.")
+	}
+	return out
 }
 
 const (

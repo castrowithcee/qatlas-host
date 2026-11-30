@@ -149,7 +149,7 @@ func askRun(c *cobra.Command, state *notRunning, targets []engineTarget, id stri
 	case len(unchecked) > 0:
 		return engineTarget{}, control.LogResult{}, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the run %s is in none of the engines that answered; %s", id, uncheckedList(unchecked)),
-			NextStep: "Start that deploy service and run the command again, or name its engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name its engine with --engine " +
 				unchecked[0].engine() + ".", Cause: unchecked[0].err}
 	}
 	return engineTarget{}, control.LogResult{}, failureOf(first)

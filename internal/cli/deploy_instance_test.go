@@ -260,7 +260,8 @@ func TestStatusShowsEveryInstance(t *testing.T) {
 	}
 	if got["deploy_service"] != "not set up" || got["instance.alice.unit"] != instanceUnit("alice") ||
 		got["instance.alice.deploy_service"] != "running" || got["instance.alice.version"] != "7.7.7" ||
-		got["instance.bob.deploy_service"] != "not running" || got["instance.bob.unit"] != instanceUnit("bob") {
+		got["instance.bob.deploy_service"] != "not running" || got["instance.bob.unit"] != instanceUnit("bob") ||
+		!strings.Contains(got["instance.bob.next_step"].(string), "qhost doctor") || got["instance.alice.next_step"] != nil {
 		t.Fatalf("status = %v", got)
 	}
 }

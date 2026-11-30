@@ -413,3 +413,20 @@ func TestDemoStacks(t *testing.T) {
 		}
 	}
 }
+
+func TestRulesHTTPTexts(t *testing.T) {
+	s := one(t, map[string]string{"compose.yaml": appCompose, settingsKey: "version: 1\ncheck: {http: {url: 'https://demo.example.test/', contains: ready, excludes: 'in progress'}}\n"})
+	if s.Err != nil || s.Rules.Check.HTTP.Contains != "ready" || s.Rules.Check.HTTP.Excludes != "in progress" {
+		t.Fatalf("stack = %+v", s)
+	}
+	enc, err := EncodeSettings(s.Rules)
+	if err != nil || !strings.Contains(string(enc), "contains: ready") || !strings.Contains(string(enc), "excludes: in progress") {
+		t.Fatalf("encoded = %s, err = %v", enc, err)
+	}
+	for _, bad := range []string{"contains: ''", "excludes: ''", "contains: '" + strings.Repeat("x", 1025) + "'"} {
+		s := one(t, map[string]string{"compose.yaml": appCompose, settingsKey: "version: 1\ncheck: {http: {url: 'https://demo.example.test/', " + bad + "}}\n"})
+		if s.Err == nil || !strings.Contains(s.Err.Error(), "check.http.") {
+			t.Errorf("%.30s: err = %v", bad, s.Err)
+		}
+	}
+}

@@ -242,7 +242,10 @@ const selfUpdateLong = "update replaces the installed program, its systemd unit 
 	"template unit qhost-deploy@.service where it differs, reloads systemd and restarts every instance; a failure there is a\n" +
 	"warning and does not undo the update, and 'sudo qhost deploy-service refresh-instances' repeats that step. Where the\n" +
 	"webhook receiver is set up, the newly installed program likewise replaces qhost-hook.service where it differs and\n" +
-	"restarts it, which is not in the release archive; a failure is a warning, and 'sudo qhost hook-service refresh' repeats it. A unit of\n" +
+	"restarts it, which is not in the release archive; a failure is a warning, and 'sudo qhost hook-service refresh' repeats it.\n" +
+	"Last, the update runs 'qhost doctor' read-only over the whole host, so it sees whether the services run; a finding of the\n" +
+	"severity error is a warning on standard error with the next step, 'sudo qhost doctor' or 'sudo qhost doctor --fix'. The\n" +
+	"doctor repairs nothing there and never fails the update. A unit of\n" +
 	"the same name in /etc/systemd/system overrides the installed one, and the update warns about it. Without an argument it\n" +
 	"installs the newest stable release if that is newer than the running version; with a version such as\n" +
 	"v1.2.3 it installs exactly that release, which must be newer than the running one. Updating never\n" +
@@ -390,6 +393,7 @@ func installSelfUpdate(c *cobra.Command, program *cobracli.Program, updater *sel
 	}
 	selfUpdate.refreshInstances(ctx, exe, stderr)
 	selfUpdate.refreshHookService(ctx, exe, stderr)
+	warnAfterUpdate(ctx, stderr)
 	return emitSelfUpdate(c, program, result.Current, result.Latest, true, true)
 }
 

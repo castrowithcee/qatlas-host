@@ -26,6 +26,9 @@ type containerState struct {
 	groups          []control.ContainerGroup
 	loaded, loading bool
 	err             error
+	// health are the health checks of the stack the stack detail shows, read with the list; inflight is the
+	// read under way that takes them.
+	health, inflight *stackHealth
 	// gen separates the refresh timer of the current visit to the area from those of earlier visits.
 	gen int
 	// actGen separates the answer of the detail read before a question from an older one; readGen separates the
@@ -56,9 +59,10 @@ type containerView struct {
 }
 
 type containersMsg struct {
-	gen int
-	res ContainerList
-	err error
+	gen    int
+	res    ContainerList
+	err    error
+	health *stackHealth
 }
 
 type containerDetailMsg struct {
@@ -88,12 +92,12 @@ func containerColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []
 
 var containerStateTexts = map[string]kittui.TextID{
 	control.ContainerOK: textCtOK, control.ContainerUnhealthy: textCtUnhealthy, control.ContainerRestarting: textCtRestarting,
-	control.ContainerStopped: textCtStopped, control.ContainerStarting: textCtStarting,
+	control.ContainerStopped: textCtStopped, control.ContainerStarting: textCtStarting, control.ContainerRunning: textCtRunning,
 }
 
 var containerStateTones = map[string]kittui.TextStyle{
 	control.ContainerOK: kittui.StyleOK, control.ContainerUnhealthy: kittui.StyleFail, control.ContainerRestarting: kittui.StyleFail,
-	control.ContainerStopped: kittui.StyleWarn, control.ContainerStarting: kittui.StyleActive,
+	control.ContainerStopped: kittui.StyleWarn, control.ContainerStarting: kittui.StyleActive, control.ContainerRunning: kittui.StyleText,
 }
 
 // stateWord is the word of a container state; a state this version does not know shows as the service wrote it.
@@ -177,16 +181,17 @@ func (m *Model) containerTick(msg containerTickMsg) tea.Cmd {
 	return tea.Batch(m.readContainers(), m.readContainer(), m.containerTimer())
 }
 
-// readContainers reads the container list unless a read is under way.
+// readContainers reads the container list unless a read is under way. In the stack detail it also reads the
+// health checks of the stack's containers.
 func (m *Model) readContainers() tea.Cmd {
-	if m.ct.loading {
+	probe, ok := m.beginContainerRead()
+	if !ok {
 		return nil
 	}
-	m.ct.loading = true
 	ctx, b, gen := m.ctx, m.backend, m.ct.readGen
 	return func() tea.Msg {
 		res, err := b.Containers(ctx)
-		return containersMsg{gen: gen, res: res, err: err}
+		return containersMsg{gen: gen, res: res, err: err, health: probe.read(b, res, err)}
 	}
 }
 
@@ -194,10 +199,13 @@ func (m *Model) applyContainers(msg containersMsg) {
 	if msg.gen != m.ct.readGen {
 		return
 	}
-	m.ct.loading = false
+	m.ct.loading, m.ct.inflight = false, nil
 	if msg.err != nil {
 		m.ct.err = msg.err
 		return
+	}
+	if msg.health != nil {
+		m.ct.health = msg.health
 	}
 	m.ct.err, m.ct.loaded, m.ct.groups, m.ct.down, m.ct.unread = nil, true, msg.res.Groups, msg.res.NotChecked, msg.res.EnginesUnread
 	m.fillContainers()
@@ -392,6 +400,7 @@ func (m *Model) containerLines(width int) []string {
 		section(textCtComposeFiles, plain(d.ConfigFiles))
 		section(textCtEnvFiles, plain(d.EnvFiles))
 	}
+	section(textCtHealth, func(w int) []string { return m.healthLines(d.HealthCheck, w) })
 	section(textCtPorts, plain(portTexts(d.Ports)))
 	section(textCtMounts, plain(m.mountTexts(d.Mounts)))
 	section(textCtNetworks, plain(networkTexts(d.Networks)))
@@ -458,36 +467,5 @@ func labelTexts(labels map[string]string) []string {
 		out = append(out, k+"="+v)
 	}
 	sort.Strings(out)
-	return out
-}
-
-// stackContainerLines are the containers of one stack in the stack detail, from the list the Containers area
-// reads. The stack is the group of the own kind with its name, in the engine of the stack when engines are told apart.
-func (m *Model) stackContainerLines(engine, stack string, width int) []string {
-	t := m.text
-	var out []string
-	if m.ct.err != nil {
-		out = m.wrapped(detailIndent, kittui.StyleFail, m.containerErrorText(m.ct.err), width)
-		if !m.ct.loaded {
-			return out
-		}
-	} else if !m.ct.loaded {
-		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textDetailLoading), width)}
-	}
-	found := false
-	for _, g := range m.ct.groups {
-		if g.Kind != control.ContainerKindOwn || g.Name != stack || engine != "" && g.Engine != "" && g.Engine != engine {
-			continue
-		}
-		for _, c := range g.Containers {
-			found = true
-			word, tone := m.stateWord(c.State)
-			out = append(out, m.pair(detailIndent, c.Name, word, tone, width))
-			out = append(out, m.line(detailIndent+2, kittui.StyleHint, c.Image+"  "+m.uptimeText(c.UptimeSeconds), width))
-		}
-	}
-	if !found {
-		out = append(out, m.line(detailIndent, kittui.StyleHint, t.Lookup(textCtNoneOfStack), width))
-	}
 	return out
 }
