@@ -24,14 +24,15 @@ Fields (all optional except version):
 - backup.paths: data directories below data/ in the stack folder, for example data/db; other paths are refused when a backup runs
 - backup.volumes: volume keys of the Compose file (the top-level volumes: names), not Docker volume names
 - backup.command: a command as a list of arguments, never a shell line (see qhost help backups)
-- backup.retention.keep: number of newest backups to keep (default 7 when no retention is set)
+- backup.enabled: true (default) or false; false switches the automatic backups of the stack off, also with a backup section; older qhost versions reject this field as unknown
+- backup.retention.keep: number of newest backups to keep (default 7 when no retention is set; the default backup without a backup section keeps 3)
 - backup.retention.max_age_days: age limit in days; a backup is kept only while it satisfies every limit that is set
 - check.containers: require all containers to be running (default true)
 - check.http.url: http or https URL to probe
 - check.http.status: expected status code (default 200)
 - check.http.timeout: probe timeout from 1s to 10m (default 10s)
 - promote.compare_images: true or false (default false); a promotion into the stack compares the image fingerprints with the source (see qhost help promote)
-- backup needs at least one of paths, volumes, command
+- backup needs at least one of paths, volumes, command, unless the section holds only enabled (and no retention)
 
 Example:
 version: 1
