@@ -24,7 +24,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"versions the source runs, or that the source is missing or not proven (see 'qhost help promote'). Each\n" +
 			"variable shows once, as VAR=a (web) / b (worker) when services give it different values. A\n" +
 			"stack that cannot be read shows its problem and does not hide the others. Run it\n" +
-			"after 'qhost repo set'; it reads the working copy as it is and does not fetch.\n\n" + wrapHelp(overviewEngineNote),
+			"after 'qhost repo set'; it reads the working copy as it is and does not fetch. It runs without sudo for an administrator in the group qhost.\n\n" + wrapHelp(overviewEngineNote),
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			replies, err := askOverview[control.StacksResult](c, state, control.StacksListCommand)
