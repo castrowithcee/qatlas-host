@@ -64,6 +64,15 @@ const (
 	textDetailMaxAge             kittui.TextID = "detail.maxage"
 	textDetailComposeFile        kittui.TextID = "detail.composefile"
 	textDetailComposeDefault     kittui.TextID = "detail.composedefault"
+	textFieldBackupEnabled       kittui.TextID = "field.backupenabled"
+	textHintBackupEnabled        kittui.TextID = "hint.backupenabled"
+	textBackupDefaultNote        kittui.TextID = "backup.defaultnote"
+	textDetailBackupOff          kittui.TextID = "detail.backupoff"
+	textOriginConfigured         kittui.TextID = "origin.configured"
+	textOriginDefault            kittui.TextID = "origin.default"
+	textOriginOffStack           kittui.TextID = "origin.offstack"
+	textOriginOffHost            kittui.TextID = "origin.offhost"
+	textOriginNone               kittui.TextID = "origin.none"
 	textDoneBackup               kittui.TextID = "done.backup"
 	textDoneBackupSame           kittui.TextID = "done.backupsame"
 	textDoneCompose              kittui.TextID = "done.compose"
@@ -124,6 +133,15 @@ func backupEnglish() map[kittui.TextID]string {
 		textWhatSettingsUnknown:      "A commit with the new settings is created in the stack repository.",
 		textWhatBackupAfter:          "The backup acts on the next update.",
 		textWhatComposeAfter:         "The files act on the next deployment.",
+		textFieldBackupEnabled:       "Backups for this stack",
+		textHintBackupEnabled:        "off stops the automatic backups of this stack before a run; the lists below stay as they are",
+		textBackupDefaultNote:        "Default backup: %s. Saving stores it as the stack's own setting.",
+		textDetailBackupOff:          "backups of this stack are switched off",
+		textOriginConfigured:         "Set for this stack: %s",
+		textOriginDefault:            "Default: %s",
+		textOriginOffStack:           "Switched off for this stack.",
+		textOriginOffHost:            "Switched off for the whole host.",
+		textOriginNone:               "No backup: the stack has no data/ folder and no named volume.",
 		textDetailBackupPaths:        "data directories: %s",
 		textDetailBackupVolumes:      "volumes: %s",
 		textDetailBackupCommand:      "command: %s",
@@ -193,6 +211,15 @@ func backupGerman() map[kittui.TextID]string {
 		textWhatSettingsUnknown:      "Im Stack-Repository entsteht ein Commit mit den neuen Einstellungen.",
 		textWhatBackupAfter:          "Das Backup wirkt beim nächsten Update.",
 		textWhatComposeAfter:         "Die Dateien wirken beim nächsten Deploy.",
+		textFieldBackupEnabled:       "Backups für diesen Stack",
+		textHintBackupEnabled:        "aus stoppt die automatischen Backups dieses Stacks vor einem Lauf; die Listen unten bleiben erhalten",
+		textBackupDefaultNote:        "Standard-Backup: %s. Beim Speichern wird es zur eigenen Einstellung des Stacks.",
+		textDetailBackupOff:          "Backups dieses Stacks sind abgeschaltet",
+		textOriginConfigured:         "Für diesen Stack eingestellt: %s",
+		textOriginDefault:            "Standard: %s",
+		textOriginOffStack:           "Für diesen Stack abgeschaltet.",
+		textOriginOffHost:            "Für den ganzen Host abgeschaltet.",
+		textOriginNone:               "Kein Backup: Der Stack hat weder einen Ordner data/ noch ein benanntes Volume.",
 		textDetailBackupPaths:        "Datenordner: %s",
 		textDetailBackupVolumes:      "Volumes: %s",
 		textDetailBackupCommand:      "Befehl: %s",

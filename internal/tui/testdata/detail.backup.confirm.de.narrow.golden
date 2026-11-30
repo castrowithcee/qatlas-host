@@ -7,17 +7,17 @@
   bleibe║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
         ║                                                              ║        
         ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╗
-> Dateno║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║       ║
+> Backup║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║     ▾ ║
         ║ beim nächsten Update.                                        ║═══════╝
-        ║ Datenordner: data/db                                         ║ werden 
-        ║ Volumes: app-data, old-volume                                ║───────╮
-  Volume║ Befehl: pg_dump --clean                                      ║       │
-        ║ die neuesten 3 behalten                                      ║───────╯
-        ║ nach 30 Tagen entfernen                                      ║───────╮
-  Befehl║                                                              ║       │
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-  …     ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ║ Datenordner: data/db                                         ║tacks   
+        ║ Volumes: app-data, old-volume                                ║lten    
+        ║ Befehl: pg_dump --clean                                      ║───────╮
+  Dateno║ die neuesten 3 behalten                                      ║       │
+        ║ nach 30 Tagen entfernen                                      ║───────╯
+        ║                                                              ║───────╮
+  Volume║ [ ja, ausführen ]  [ enter abbrechen ]                       ║ata    │
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╯
+  …     ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

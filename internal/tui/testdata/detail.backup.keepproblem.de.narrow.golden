@@ -7,16 +7,16 @@
   bleiben unverändert.                                                          
                                                                                 
   …                                                                             
-                       ╔═══════════════════════════════════════════════════════╗
-> Aufbewahren (Anzahl) ║ 0_                                                    ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       so viele neueste Backups bleiben, mindestens 1; leer     
-                       behält 7, wenn kein Alter gesetzt ist                    
-                       [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. -     
-                       Korrigiere das Feld.                                     
-                       ╭───────────────────────────────────────────────────────╮
-  Höchstalter (Tage)   │ 30                                                    │
-                       ╰───────────────────────────────────────────────────────╯
+                           ╔═══════════════════════════════════════════════════╗
+> Aufbewahren (Anzahl)     ║ 0_                                                ║
+                           ╚═══════════════════════════════════════════════════╝
+                           so viele neueste Backups bleiben, mindestens 1; leer 
+                           behält 7, wenn kein Alter gesetzt ist                
+                           [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. - 
+                           Korrigiere das Feld.                                 
+                           ╭───────────────────────────────────────────────────╮
+  Höchstalter (Tage)       │ 30                                                │
+                           ╰───────────────────────────────────────────────────╯
                                                                                 
                                                                                 
                                                                                 

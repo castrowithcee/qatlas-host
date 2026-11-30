@@ -275,8 +275,6 @@ cx internal/stacks/rules.go:validateRules 37
 cx internal/stacks/stacks.go:composeFiles 19
 cx internal/stacks/stacks.go:loadStack 32
 cx internal/tools/tools_test.go:TestEveryEntryIsWellFormed 19
-cx internal/tui/backupform.go:Model.backupFormFor 19
-cx internal/tui/backupform.go:Model.submitBackup 18
 cx internal/tui/containerlogs.go:Model.containerLogKey 18
 cx internal/tui/containersections.go:Model.ctUpdate 19
 cx internal/tui/detailhook_test.go:holds 25

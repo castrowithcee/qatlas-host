@@ -7,17 +7,17 @@
   they a║ ⚠ Save the backup of the stack demo-stack?                   ║        
         ║                                                              ║        
         ║ A commit with the new settings is created in the stack       ║═══════╗
-> Data d║ repository and pushed to its remote. The backup acts on the  ║       ║
+> Backup║ repository and pushed to its remote. The backup acts on the  ║     ▾ ║
         ║ next update.                                                 ║═══════╝
-        ║ data directories: data/db                                    ║        
-        ║ volumes: app-data, old-volume                                ║───────╮
-  Volume║ command: pg_dump --clean                                     ║       │
-        ║ keep the newest 3                                            ║───────╯
-        ║ remove after 30 days                                         ║───────╮
-  Comman║                                                              ║       │
-        ║ [ yes, do it ]  [ enter cancel ]                             ║───────╯
-  …     ║ y yes, do it  n/esc/enter cancel                             ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ║ data directories: data/db                                    ║efore a 
+        ║ volumes: app-data, old-volume                                ║        
+        ║ command: pg_dump --clean                                     ║───────╮
+  Data d║ keep the newest 3                                            ║       │
+        ║ remove after 30 days                                         ║───────╯
+        ║                                                              ║───────╮
+  Volume║ [ yes, do it ]  [ enter cancel ]                             ║a      │
+        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
+  …     ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

@@ -33,8 +33,8 @@ type settingsForm struct {
 	pathState
 	// notify is what the first step of a channel collected.
 	notify control.NotifyAddArgs
-	// stack is the stack a secret form belongs to.
-	stack string
+	// stack is the stack a secret form belongs to; backupDefault is the default a backup form was filled with.
+	stack, backupDefault string
 	// dirs and stackDir are the missing directories and the stack folder a data directory form is about.
 	dirs     []control.DirInfo
 	stackDir string
