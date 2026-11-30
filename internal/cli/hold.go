@@ -10,7 +10,7 @@ import (
 )
 
 const holdNote = "It is kept in the service's own state, survives a restart and is shown by 'qhost status'. It has nothing\n" +
-	"to do with the pause 'qhost stack resume' clears after a failed rollback. Repeating the command changes nothing."
+	"to do with the pause 'qhost stack resume' clears after a failed rollback. Repeating the command changes nothing. Run it with sudo."
 
 func newPauseCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	return newHoldCommand(program, state, "pause", control.PauseCommand, "Keep the maintenance window from running a stack",
