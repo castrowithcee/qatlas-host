@@ -119,7 +119,7 @@ type Backend interface {
 	NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (control.NotifyChannelInfo, error)
 	NotifyRemove(ctx context.Context, name string) error
 	NotifyTest(ctx context.Context, name string) (control.NotifyTestResult, error)
-
+	HostBackupBackend
 	// HookService reads the state of the webhook receiver from systemd and its configuration, which everybody
 	// may read; it reaches no deploy service and needs no root. It never carries a secret or a hash.
 	HookService(ctx context.Context) (HookServiceInfo, error)
