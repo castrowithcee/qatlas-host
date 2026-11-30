@@ -49,7 +49,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 		control.StatusCommand: reading(func(context.Context, json.RawMessage) (any, error) {
 			return control.StatusResult{Version: version, StartedAt: started, Engine: engineStatus(eng.snapshotsEach()), Window: window()}, nil
 		}),
-		control.DeployCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.DeployCommand: inStack(changing(noticed(eng, control.ObserveActionDeploy, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.DeployArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -59,7 +59,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 				return nil, runsAnswer(err)
 			}
 			return control.DeployResult{ID: printable(info.ID), Stack: printable(info.Stack), Commit: printable(info.Commit)}, nil
-		}), stackField),
+		})), stackField),
 		control.RunsCommand: inStack(reading(func(_ context.Context, raw json.RawMessage) (any, error) {
 			var a control.RunsArgs
 			if err := decodeArgs(raw, &a); err != nil {
@@ -240,9 +240,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 				item.Repair.Halted = &control.HoldInfo{Since: r.Halted.Since}
 			}
 		}
-		if o := s.Observe; o != nil && time.Now().Before(o.Until) && o.Commit == s.Deployed {
-			item.Observe = &control.ObserveInfo{Commit: printable(o.Commit), Until: o.Until}
-		}
+		item.Observe = runningObserve(s, time.Now())
 		res = append(res, item)
 	}
 	return res

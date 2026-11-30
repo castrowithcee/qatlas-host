@@ -37,7 +37,7 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 			}
 			return res, nil
 		}), stackField),
-		control.StackSettingsSetCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.StackSettingsSetCommand: inStack(changing(noticed(eng, control.ObserveActionSettingsSet, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsSetArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -67,7 +67,7 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 				return nil, err
 			}
 			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit}, nil
-		}), stackField),
+		})), stackField),
 		control.StackSettingsRemoveCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsArgs
 			if err := decodeArgs(raw, &a); err != nil {
