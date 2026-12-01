@@ -63,15 +63,16 @@ func TestQuestionsNameTheRunningObservation(t *testing.T) {
 
 func TestToolResultsCarryTheNoticeOnlyDuringObservation(t *testing.T) {
 	id := updatedDemo(t)
-	for name, tc := range map[string]struct{ command, action string }{
-		"restart": {control.StackRestartCommand, "interrupts a data migration"},
-		"stop":    {control.StackStopCommand, "turns off the monitoring"},
-		"start":   {control.StackStartCommand, "does not end the observation"},
+	// In this order, because a stack stopped through qhost refuses the return below until it is started.
+	for _, tc := range []struct{ name, command, action string }{
+		{"restart", control.StackRestartCommand, "interrupts a data migration"},
+		{"stop", control.StackStopCommand, "turns off the monitoring"},
+		{"start", control.StackStartCommand, "does not end the observation"},
 	} {
 		var res control.StackActionResult
 		toolCall(t, tc.command, control.StackActionArgs{Stack: "demo-stack"}, &res)
 		if !strings.HasPrefix(res.Notice, observeFragment) || !strings.Contains(res.Notice, tc.action) {
-			t.Fatalf("%s notice = %q", name, res.Notice)
+			t.Fatalf("%s notice = %q", tc.name, res.Notice)
 		}
 	}
 	var plain control.StackActionResult
