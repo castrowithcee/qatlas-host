@@ -88,15 +88,8 @@ func wantSame(t *testing.T, what string, before, after map[string]fileState) {
 	}
 }
 
-func wantNoTempLeft(t *testing.T) {
-	t.Helper()
-	left, _ := filepath.Glob(filepath.Join(os.TempDir(), "qhost-compare-*"))
-	if len(left) > 0 {
-		t.Fatalf("temporary repositories left: %v", left)
-	}
-}
-
 func TestCompareRemoteOfARepository(t *testing.T) {
+	isolateTempDir(t, "qhost-compare-*")
 	ctx := context.Background()
 	remote := newRemote(t)
 	remoteHead := fixtureGit(t, remote.work, "rev-parse", "HEAD")
@@ -152,7 +145,6 @@ func TestCompareRemoteOfARepository(t *testing.T) {
 		t.Fatalf("equal: %+v, %v", got, err)
 	}
 	wantSame(t, "equal", before, snapshot(t, same.dir))
-	wantNoTempLeft(t)
 
 	files := map[string]string{}
 	for i := range MaxListedPaths + 5 {
@@ -176,6 +168,7 @@ func TestCompareRemoteOfARepository(t *testing.T) {
 }
 
 func TestCompareFolderOfFilesWithoutGit(t *testing.T) {
+	isolateTempDir(t, "qhost-compare-*")
 	ctx := context.Background()
 	remote := newRemote(t)
 	remoteHead := fixtureGit(t, remote.work, "rev-parse", "HEAD")
@@ -231,7 +224,6 @@ func TestCompareFolderOfFilesWithoutGit(t *testing.T) {
 		t.Fatalf("empty: %+v, %v", got, err)
 	}
 	wantSame(t, "folder", before, snapshot(t, dir))
-	wantNoTempLeft(t)
 
 	for name, c := range map[string]struct {
 		dir   string
@@ -256,6 +248,7 @@ func excludingPlan(files, excluded []string) FolderPlan {
 }
 
 func TestCompareFolderPlansWithTheFilesOfTheRemote(t *testing.T) {
+	isolateTempDir(t, "qhost-compare-*")
 	ctx := context.Background()
 	remote := newRemote(t)
 	dir := filepath.Join(t.TempDir(), "stacks")
@@ -294,7 +287,6 @@ func TestCompareFolderPlansWithTheFilesOfTheRemote(t *testing.T) {
 	if _, err := CompareFolder(ctx, cfg, dir, remote.bare, nil); err == nil {
 		t.Fatal("compared without a plan")
 	}
-	wantNoTempLeft(t)
 }
 
 func TestAddRemoteFetchBranchAndLocalHistory(t *testing.T) {
@@ -358,6 +350,7 @@ func TestAddRemoteFetchBranchAndLocalHistory(t *testing.T) {
 }
 
 func TestAdoptTheRemoteHistoryWithTheTreeOfTheHost(t *testing.T) {
+	isolateTempDir(t, "qhost-compare-*")
 	ctx := context.Background()
 	remote := newRemote(t)
 	remoteHead := fixtureGit(t, remote.work, "rev-parse", "HEAD")
@@ -469,7 +462,6 @@ func TestAdoptTheRemoteHistoryWithTheTreeOfTheHost(t *testing.T) {
 	if got, err := r.CompareRemote(ctx, remote.bare); err != nil || got.State != RemoteEqual || got.Commit != adopted {
 		t.Fatalf("after: %+v, %v", got, err)
 	}
-	wantNoTempLeft(t)
 }
 
 func TestAdoptARemoteWithTheSameFilesMovesTheBranchToItsCommit(t *testing.T) {
