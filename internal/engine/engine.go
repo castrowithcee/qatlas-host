@@ -247,7 +247,7 @@ type Engine struct {
 	idle  chan struct{}
 }
 
-// New prepares the engine; it creates no files before the first state change.
+// New prepares the engine; it creates the state directory, but no file before the first state change.
 func New(cfg Config) (*Engine, error) {
 	if cfg.StateDir == "" || cfg.Source == nil {
 		return nil, errors.New("engine: state directory and source are required")
@@ -278,6 +278,31 @@ func New(cfg Config) (*Engine, error) {
 		cfg.Redact = func(s string) string { return s }
 	}
 	dir := filepath.Join(cfg.StateDir, engineDir)
+	store, err := openState(dir)
+	if err != nil {
+		return nil, err
+	}
+	e := &Engine{
+		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
+		wake: make(chan struct{}, 1), active: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
+	}
+	if e.lock == nil {
+		e.lock = &sync.Mutex{}
+	}
+	if e.refs == nil {
+		e.refs = &sync.Mutex{}
+	}
+	e.base, e.cancel = context.WithCancel(context.Background())
+	return e, nil
+}
+
+// openState creates the state directory dir and returns the store of the state file in it. The store creates
+// a missing directory on its first write but resolves it outside its lock, so a first access racing a creation
+// of the same directory or a parent can fail.
+func openState(dir string) (*stateStore, error) {
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return nil, fmt.Errorf("create state directory: %w", err)
+	}
 	statePath := filepath.Join(dir, stateFile)
 	store, err := configfile.NewStore(statePath, configfile.Codec[State]{
 		Validate: validateState, Encode: encodeState,
@@ -291,18 +316,7 @@ func New(cfg Config) (*Engine, error) {
 	if err != nil {
 		return nil, err
 	}
-	e := &Engine{
-		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: &stateStore{Store: store}, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
-	}
-	if e.lock == nil {
-		e.lock = &sync.Mutex{}
-	}
-	if e.refs == nil {
-		e.refs = &sync.Mutex{}
-	}
-	e.base, e.cancel = context.WithCancel(context.Background())
-	return e, nil
+	return &stateStore{Store: store}, nil
 }
 
 func randomDelay(max time.Duration) time.Duration {
@@ -999,8 +1013,7 @@ func (e *Engine) Snapshot() (Snapshot, error) {
 	return Snapshot{State: s, Active: active, Claims: claims}, err
 }
 
-// update changes the state. The store's lock orders writers too, but the first write creates the state
-// directory, and two writers doing that at once can fail; the engine's own writers therefore go one at a time.
+// update changes the state, one write of this engine at a time.
 func (e *Engine) update(change func(State) (State, error)) error {
 	e.stateMu.Lock()
 	defer e.stateMu.Unlock()
