@@ -11,14 +11,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-func wantNoCommitTempLeft(t *testing.T) {
-	t.Helper()
-	if left, _ := filepath.Glob(filepath.Join(os.TempDir(), "qhost-commit-*")); len(left) > 0 {
-		t.Fatalf("temporary directories left: %v", left)
-	}
-}
-
 func TestCommitPathsCommitsExactlyThePathsAndMovesTheBranch(t *testing.T) {
+	isolateTempDir(t, "qhost-commit-*")
 	ctx := context.Background()
 	f := newRemote(t)
 	r, _ := cloneFixture(t, f)
@@ -68,7 +62,6 @@ func TestCommitPathsCommitsExactlyThePathsAndMovesTheBranch(t *testing.T) {
 	if got := readFile(t, filepath.Join(r.dir, "README.md")); got != "foreign edit\n" {
 		t.Fatalf("README = %q", got)
 	}
-	wantNoCommitTempLeft(t)
 }
 
 func TestCommitPathsKeepsTheHostsOwnFilesOut(t *testing.T) {
@@ -104,6 +97,7 @@ func TestCommitPathsKeepsTheHostsOwnFilesOut(t *testing.T) {
 }
 
 func TestCommitPathsRefusals(t *testing.T) {
+	isolateTempDir(t, "qhost-commit-*")
 	ctx := context.Background()
 	f := newRemote(t)
 	r, _ := cloneFixture(t, f)
@@ -138,7 +132,6 @@ func TestCommitPathsRefusals(t *testing.T) {
 	if _, err := r.CommitPaths(ctx, head, []string{"web/link"}, nil, "m"); !errors.Is(err, ErrNotRegular) {
 		t.Fatalf("link: err = %v", err)
 	}
-	wantNoCommitTempLeft(t)
 }
 
 func TestCommitPathsRefusesASecretBeforeAnythingIsPushed(t *testing.T) {
