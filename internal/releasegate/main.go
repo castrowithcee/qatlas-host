@@ -7,8 +7,6 @@ import (
 	"strings"
 )
 
-const defaultRepo = "castrowithcee/qatlas-host"
-
 func main() {
 	if err := run(os.Args[1:]); err != nil {
 		// Newlines would end the annotation early.
@@ -49,56 +47,30 @@ func envOr(key, fallback string) string {
 }
 
 func run(args []string) error {
-	usage := errors.New("usage: releasegate verify | record scenario|acceptance | attest [commit]")
-	if len(args) == 0 {
-		return usage
+	if len(args) != 1 || args[0] != "verify" {
+		return errors.New("usage: releasegate verify")
 	}
-	base := strings.TrimRight(envOr("GITHUB_API_URL", "https://api.github.com"), "/")
-	switch args[0] {
-	case "verify":
-		return runVerify(base)
-	case "record":
-		if len(args) != 2 {
-			return usage
-		}
-		return record(".", args[1])
-	case "attest":
-		token := os.Getenv("QHOST_STATUS_TOKEN")
-		if token == "" {
-			return errors.New("QHOST_STATUS_TOKEN must be set to a token that may write commit statuses")
-		}
-		commit := "HEAD"
-		if len(args) > 1 {
-			commit = args[1]
-		}
-		return attest(".", commit, newClient(base, envOr("QHOST_REPOSITORY", defaultRepo), token), true)
-	}
-	return usage
+	return runVerify(strings.TrimRight(envOr("GITHUB_API_URL", "https://api.github.com"), "/"))
 }
 
 func runVerify(base string) error {
-	version, ref, sha := os.Getenv("VERSION"), os.Getenv("GITHUB_REF"), os.Getenv("GITHUB_SHA")
+	version, ref, commit := os.Getenv("VERSION"), os.Getenv("GITHUB_REF"), strings.TrimSpace(os.Getenv("COMMIT"))
 	repo, token := os.Getenv("GITHUB_REPOSITORY"), os.Getenv("GITHUB_TOKEN")
-	if repo == "" || token == "" || sha == "" {
-		return errors.New("GITHUB_REPOSITORY, GITHUB_TOKEN and GITHUB_SHA must be set")
+	if repo == "" || token == "" {
+		return errors.New("GITHUB_REPOSITORY and GITHUB_TOKEN must be set")
 	}
 	api := newClient(base, repo, token)
-	err := verify(version, ref, lookups{
+	sha, err := verify(version, ref, commit, lookups{
 		tagExists: func() (bool, error) { return api.tagExists(version) },
-		checks:    func() ([]checkRun, error) { return api.checkRuns(sha) },
-		statuses:  func() ([]commitStatus, error) { return api.statuses(sha) },
-		tree: func() (string, error) {
-			tree, known, err := api.commitTree(sha)
-			if err == nil && !known {
-				err = errors.New("commit not found")
-			}
-			return tree, err
-		},
+		onMain:    api.onMain,
+		mainTip:   api.mainTip,
+		checks:    api.checkRuns,
+		statuses:  api.statuses,
 	})
 	if err != nil {
 		return err
 	}
-	fmt.Printf("%s may be tagged on %s: CI and the final check succeeded\n", version, sha)
+	fmt.Printf("%s may be tagged on %s: the final check succeeded\n", version, sha)
 	if err := writeOutput("commit", sha); err != nil {
 		return err
 	}

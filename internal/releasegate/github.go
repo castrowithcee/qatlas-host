@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// client reads and writes one repository over the GitHub REST API. The token never appears in errors or output.
+// client reads one repository over the GitHub REST API. The token never appears in errors or output.
 type client struct {
 	base, repo, token string
 	http              *http.Client
@@ -114,22 +114,30 @@ func (c *client) statuses(sha string) ([]commitStatus, error) {
 	}
 }
 
-// commitTree returns the tree of a commit, and false when GitHub does not know the commit.
-func (c *client) commitTree(sha string) (string, bool, error) {
+// onMain reports whether commit is main or an ancestor of it; GitHub answers 404 or 422 for an unknown commit.
+func (c *client) onMain(commit string) (bool, error) {
 	var res struct {
-		Tree struct {
-			SHA string `json:"sha"`
-		} `json:"tree"`
+		Status string `json:"status"`
 	}
-	code, err := c.do(http.MethodGet, "/git/commits/"+url.PathEscape(sha), nil, &res, http.StatusNotFound, http.StatusUnprocessableEntity)
+	path := "/compare/" + url.PathEscape(commit) + "...main?per_page=1"
+	code, err := c.do(http.MethodGet, path, nil, &res, http.StatusNotFound, http.StatusUnprocessableEntity)
 	if code == http.StatusNotFound || code == http.StatusUnprocessableEntity {
-		return "", false, nil
+		return false, nil
 	}
-	return res.Tree.SHA, err == nil, err
+	return res.Status == "ahead" || res.Status == "identical", err
 }
 
-func (c *client) setStatus(sha, description string) error {
-	in := map[string]string{"state": "success", "context": statusContext, "description": description}
-	_, err := c.do(http.MethodPost, "/statuses/"+url.PathEscape(sha), in, nil)
-	return err
+// mainTip returns the SHAs of the newest commits of main, newest first.
+func (c *client) mainTip(limit int) ([]string, error) {
+	var res []struct {
+		SHA string `json:"sha"`
+	}
+	if _, err := c.do(http.MethodGet, fmt.Sprintf("/commits?sha=main&per_page=%d", limit), nil, &res); err != nil {
+		return nil, err
+	}
+	shas := make([]string, len(res))
+	for i, r := range res {
+		shas[i] = r.SHA
+	}
+	return shas, nil
 }
