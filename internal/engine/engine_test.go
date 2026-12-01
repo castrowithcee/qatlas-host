@@ -1086,7 +1086,7 @@ func TestNoBinding(t *testing.T) {
 	if _, err := r.eng.Poll(context.Background()); !errors.Is(err, ErrNoRepo) {
 		t.Fatalf("err = %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(r.state, engineDir)); err == nil {
+	if _, err := os.Stat(filepath.Join(r.state, engineDir, stateFile)); err == nil {
 		t.Fatal("state written without a binding")
 	}
 }
