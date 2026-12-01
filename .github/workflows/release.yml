@@ -1,9 +1,9 @@
 name: Release
 
 # The only way to a release tag v*. Started by hand: starting it is the release approval for exactly that version.
-# It reads the CI and the final-check status of the tip of main and never runs a check again, sets the tag only if
-# both are green for that commit, then builds and publishes in the same run. A dry run does everything except the
-# tag and the publication.
+# It takes the commit of the input, or else the newest commit of main with a green final-check, and checks that the
+# commit is on main and that its final-check run or status is green. It never runs a check itself. It sets the tag only
+# then, and builds and publishes in the same run. A dry run does everything except the tag and the publication.
 on:
   workflow_dispatch:
     inputs:
@@ -11,6 +11,11 @@ on:
         description: Version to release, as vX.Y.Z
         required: true
         type: string
+      commit:
+        description: Full SHA of the commit to release; empty means the newest commit of main with a green final-check
+        required: false
+        type: string
+        default: ""
       dry_run:
         description: Verify and build, but set no tag and publish nothing
         required: true
@@ -47,6 +52,7 @@ jobs:
         id: verify
         env:
           VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
           GITHUB_TOKEN: ${{ github.token }}
         run: go run ./internal/releasegate verify
       # The step names of a job can be read where the text of the annotation cannot, so the failing step
@@ -60,28 +66,25 @@ jobs:
       - name: "Refused: the tag already exists"
         if: failure() && steps.verify.outputs.reason == 'tag-exists'
         run: exit 1
-      - name: "Refused: the commit has no CI run"
-        if: failure() && steps.verify.outputs.reason == 'no-ci'
+      - name: "Refused: the commit is not a full 40-digit SHA"
+        if: failure() && steps.verify.outputs.reason == 'bad-commit'
         run: exit 1
-      - name: "Refused: the CI of the commit is still running"
-        if: failure() && steps.verify.outputs.reason == 'ci-running'
+      - name: "Refused: the commit is not on main"
+        if: failure() && steps.verify.outputs.reason == 'not-on-main'
         run: exit 1
-      - name: "Refused: the CI of the commit did not succeed"
-        if: failure() && steps.verify.outputs.reason == 'ci-failed'
+      - name: "Refused: the commit has no final-check"
+        if: failure() && steps.verify.outputs.reason == 'no-final-check'
         run: exit 1
-      - name: "Refused: the commit has no final-check status"
-        if: failure() && steps.verify.outputs.reason == 'no-proof'
+      - name: "Refused: the final-check of the commit is still running"
+        if: failure() && steps.verify.outputs.reason == 'final-check-running'
         run: exit 1
-      - name: "Refused: the final-check status is still pending"
-        if: failure() && steps.verify.outputs.reason == 'proof-running'
+      - name: "Refused: the final-check of the commit did not succeed"
+        if: failure() && steps.verify.outputs.reason == 'final-check-failed'
         run: exit 1
-      - name: "Refused: the final-check status is not green"
-        if: failure() && steps.verify.outputs.reason == 'proof-failed'
+      - name: "Refused: no recent commit of main has a green final-check"
+        if: failure() && steps.verify.outputs.reason == 'no-green-commit'
         run: exit 1
-      - name: "Refused: the final-check status is for another tree"
-        if: failure() && steps.verify.outputs.reason == 'proof-tree'
-        run: exit 1
-      - name: "Refused: the tag, the checks or the statuses could not be read"
+      - name: "Refused: the tag, the commits or the checks could not be read"
         if: failure() && steps.verify.outputs.reason == 'unreadable'
         run: exit 1
 

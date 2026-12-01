@@ -8,112 +8,163 @@ import (
 	"testing"
 )
 
-const tree = "1111111111111111111111111111111111111111"
+const (
+	sha1    = "1111111111111111111111111111111111111111"
+	sha2    = "2222222222222222222222222222222222222222"
+	sha3    = "3333333333333333333333333333333333333333"
+	mainRef = "refs/heads/main"
+)
 
-func greenRuns() []checkRun {
-	return []checkRun{{ID: 1, Name: "test", Status: "completed", Conclusion: "success"}, {ID: 2, Name: "other", Status: "completed", Conclusion: "failure"}}
+func runOf(id int64, status, conclusion string) checkRun {
+	return checkRun{ID: id, Name: finalCheck, Status: status, Conclusion: conclusion}
 }
 
-func proofStatus(id int64, state, tree string) commitStatus {
-	return commitStatus{ID: id, Context: statusContext, State: state, Description: "tree=" + tree + " scenario and acceptance passed"}
+func statusOf(id int64, state string) commitStatus {
+	return commitStatus{ID: id, Context: finalCheck, State: state}
 }
 
-type verifyCase struct {
-	name     string
-	version  string
-	ref      string
+// world is a canned repository: commits of main newest first, and the checks and statuses of each commit.
+type world struct {
 	exists   bool
-	runs     []checkRun
-	statuses []commitStatus
-	want     string // empty means success
-	reason   string
+	onMain   map[string]bool
+	tip      []string
+	runs     map[string][]checkRun
+	statuses map[string][]commitStatus
 }
 
-func verifyCases() []verifyCase {
-	const main = "refs/heads/main"
-	green := []commitStatus{proofStatus(5, "success", tree)}
-	return []verifyCase{
-		{"success", "v1.2.3", main, false, greenRuns(), green, "", ""},
-		{"newest CI rerun green", "v1.2.3", main, false,
-			[]checkRun{{ID: 1, Name: "test", Status: "completed", Conclusion: "failure"}, {ID: 7, Name: "test", Status: "completed", Conclusion: "success"}}, green, "", ""},
-		{"newest proof green after red", "v1.2.3", main, false, greenRuns(),
-			[]commitStatus{proofStatus(9, "success", tree), proofStatus(3, "failure", tree)}, "", ""},
-		{"bad version", "v1.2", main, false, greenRuns(), green, "not a valid", reasonVersion},
-		{"prerelease", "v1.2.3-rc1", main, false, greenRuns(), green, "not a valid", reasonVersion},
-		{"other branch", "v1.2.3", "refs/heads/x", false, greenRuns(), green, "refs/heads/main", reasonRef},
-		{"existing tag", "v1.2.3", main, true, greenRuns(), green, "already exists", reasonTagExists},
-		{"no CI", "v1.2.3", main, false, nil, green, "no CI run", reasonNoCI},
-		{"CI running", "v1.2.3", main, false, []checkRun{{ID: 1, Name: "test", Status: "in_progress"}}, green, "still in_progress", reasonCIRunning},
-		{"CI red", "v1.2.3", main, false, []checkRun{{ID: 1, Name: "test", Status: "completed", Conclusion: "failure"}}, green, "ended with failure", reasonCIFailed},
-		{"CI newest rerun red", "v1.2.3", main, false,
-			[]checkRun{{ID: 1, Name: "test", Status: "completed", Conclusion: "success"}, {ID: 2, Name: "test", Status: "completed", Conclusion: "failure"}}, green, "ended with failure", reasonCIFailed},
-		{"green CI without proof", "v1.2.3", main, false, greenRuns(), nil, "no \"qhost/final-check\" status", reasonNoProof},
-		{"foreign status only", "v1.2.3", main, false, greenRuns(), []commitStatus{{ID: 1, Context: "other", State: "success"}}, "no \"qhost", reasonNoProof},
-		{"proof pending", "v1.2.3", main, false, greenRuns(), []commitStatus{proofStatus(1, "pending", tree)}, "pending", reasonProofRunning},
-		{"proof red", "v1.2.3", main, false, greenRuns(), []commitStatus{proofStatus(1, "failure", tree)}, "is failure", reasonProofFailed},
-		{"proof error", "v1.2.3", main, false, greenRuns(), []commitStatus{proofStatus(1, "error", tree)}, "is error", reasonProofFailed},
-		{"newest proof red after green", "v1.2.3", main, false, greenRuns(),
-			[]commitStatus{proofStatus(3, "success", tree), proofStatus(4, "failure", tree)}, "is failure", reasonProofFailed},
-		{"proof for another tree", "v1.2.3", main, false, greenRuns(),
-			[]commitStatus{proofStatus(1, "success", strings.Repeat("2", 40))}, "does not attest the tree", reasonProofTree},
-		{"proof without tree", "v1.2.3", main, false, greenRuns(),
-			[]commitStatus{{ID: 1, Context: statusContext, State: "success", Description: "ok"}}, "does not attest the tree", reasonProofTree},
+func (w world) lookups() lookups {
+	return lookups{
+		tagExists: func() (bool, error) { return w.exists, nil },
+		onMain:    func(c string) (bool, error) { return w.onMain[c], nil },
+		mainTip:   func(int) ([]string, error) { return w.tip, nil },
+		checks:    func(c string) ([]checkRun, error) { return w.runs[c], nil },
+		statuses:  func(c string) ([]commitStatus, error) { return w.statuses[c], nil },
 	}
 }
 
-func TestVerify(t *testing.T) {
-	for _, tt := range verifyCases() {
+func one(runs []checkRun, statuses []commitStatus) world {
+	return world{
+		onMain: map[string]bool{sha1: true}, tip: []string{sha1},
+		runs: map[string][]checkRun{sha1: runs}, statuses: map[string][]commitStatus{sha1: statuses},
+	}
+}
+
+func TestVerifyGivenCommit(t *testing.T) {
+	green, red := []checkRun{runOf(1, "completed", "success")}, []checkRun{runOf(1, "completed", "failure")}
+	other := []checkRun{{ID: 9, Name: "checks", Status: "completed", Conclusion: "success"}}
+	notMain := one(green, nil)
+	notMain.onMain = nil
+	tagged := one(green, nil)
+	tagged.exists = true
+	tests := []struct {
+		name, version, ref, commit string
+		w                          world
+		reason, want               string // empty reason means success
+	}{
+		{"green check", "v1.2.3", mainRef, sha1, one(green, nil), "", ""},
+		{"green status", "v1.2.3", mainRef, sha1, one(nil, []commitStatus{statusOf(1, "success")}), "", ""},
+		{"both green", "v1.2.3", mainRef, sha1, one(green, []commitStatus{statusOf(1, "success")}), "", ""},
+		{"uppercase SHA", "v1.2.3", mainRef, strings.ToUpper(sha1), one(green, nil), "", ""},
+		{"newest rerun green", "v1.2.3", mainRef, sha1, one([]checkRun{runOf(1, "completed", "failure"), runOf(7, "completed", "success")}, nil), "", ""},
+		{"newest status green after red", "v1.2.3", mainRef, sha1, one(nil, []commitStatus{statusOf(9, "success"), statusOf(3, "failure")}), "", ""},
+		{"check green, status red", "v1.2.3", mainRef, sha1, one(green, []commitStatus{statusOf(1, "failure")}), reasonCheckFailed, "status of"},
+		{"check red, status green", "v1.2.3", mainRef, sha1, one(red, []commitStatus{statusOf(1, "success")}), reasonCheckFailed, "check run of"},
+		{"check green, status pending", "v1.2.3", mainRef, sha1, one(green, []commitStatus{statusOf(1, "pending")}), reasonCheckRunning, "still pending"},
+		{"missing", "v1.2.3", mainRef, sha1, one(other, []commitStatus{{ID: 1, Context: "other", State: "success"}}), reasonNoCheck, "no final-check"},
+		{"check running", "v1.2.3", mainRef, sha1, one([]checkRun{runOf(1, "in_progress", "")}, nil), reasonCheckRunning, "still in_progress"},
+		{"status pending", "v1.2.3", mainRef, sha1, one(nil, []commitStatus{statusOf(1, "pending")}), reasonCheckRunning, "still pending"},
+		{"check red", "v1.2.3", mainRef, sha1, one(red, nil), reasonCheckFailed, "ended with failure"},
+		{"status red", "v1.2.3", mainRef, sha1, one(nil, []commitStatus{statusOf(1, "error")}), reasonCheckFailed, "is error"},
+		{"newest rerun red", "v1.2.3", mainRef, sha1, one([]checkRun{runOf(1, "completed", "success"), runOf(2, "completed", "failure")}, nil), reasonCheckFailed, "ended with failure"},
+		{"not on main", "v1.2.3", mainRef, sha1, notMain, reasonNotOnMain, "not on main"},
+		{"tag exists", "v1.2.3", mainRef, sha1, tagged, reasonTagExists, "already exists"},
+		{"bad version", "v1.2", mainRef, sha1, one(green, nil), reasonVersion, "not a valid"},
+		{"prerelease", "v1.2.3-rc1", mainRef, sha1, one(green, nil), reasonVersion, "not a valid"},
+		{"other ref", "v1.2.3", "refs/heads/x", sha1, one(green, nil), reasonRef, "refs/heads/main"},
+		{"short commit", "v1.2.3", mainRef, sha1[:7], one(green, nil), reasonBadCommit, "40-digit"},
+		{"non-hex commit", "v1.2.3", mainRef, strings.Repeat("g", 40), one(green, nil), reasonBadCommit, "40-digit"},
+		{"branch name as commit", "v1.2.3", mainRef, "main", one(green, nil), reasonBadCommit, "40-digit"},
+	}
+	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			err := verify(tt.version, tt.ref, lookups{
-				tagExists: func() (bool, error) { return tt.exists, nil },
-				checks:    func() ([]checkRun, error) { return tt.runs, nil },
-				statuses:  func() ([]commitStatus, error) { return tt.statuses, nil },
-				tree:      func() (string, error) { return tree, nil },
-			})
-			if tt.want == "" {
-				if err != nil {
-					t.Fatalf("unexpected refusal: %v", err)
+			got, err := verify(tt.version, tt.ref, tt.commit, tt.w.lookups())
+			if tt.reason == "" {
+				if err != nil || got != strings.ToLower(tt.commit) {
+					t.Fatalf("verify = %q, %v; want %s", got, err, strings.ToLower(tt.commit))
 				}
 				return
 			}
-			if err == nil || !strings.Contains(err.Error(), tt.want) {
-				t.Fatalf("error = %v, want it to contain %q", err, tt.want)
-			}
-			if r, ok := errors.AsType[*refusal](err); !ok || r.reason != tt.reason {
-				t.Fatalf("refusal of %v, want reason %q", err, tt.reason)
+			wantRefusal(t, err, tt.reason, tt.want)
+			if got != "" {
+				t.Fatalf("commit %q returned with a refusal", got)
 			}
 		})
 	}
 }
 
-func TestVerifySkipsLookupsForInvalidRequests(t *testing.T) {
-	l := lookups{
-		tagExists: func() (bool, error) { t.Fatal("lookup must not run"); return false, nil },
+func wantRefusal(t *testing.T, err error, reason, text string) {
+	t.Helper()
+	r, ok := errors.AsType[*refusal](err)
+	if !ok || r.reason != reason || !strings.Contains(err.Error(), text) {
+		t.Fatalf("error = %v, want reason %q containing %q", err, reason, text)
 	}
-	if verify("bad", releaseRef, l) == nil || verify("v1.0.0", "refs/heads/x", l) == nil {
-		t.Fatal("invalid request accepted")
+}
+
+func TestVerifyDefaultsToNewestGreenCommit(t *testing.T) {
+	green := []checkRun{runOf(1, "completed", "success")}
+	red := []checkRun{runOf(1, "completed", "failure")}
+	w := world{
+		tip:  []string{sha1, sha2, sha3},
+		runs: map[string][]checkRun{sha1: red, sha3: green, sha2: green},
+	}
+	if got, err := verify("v1.0.0", mainRef, "", w.lookups()); err != nil || got != sha2 {
+		t.Fatalf("red tip: got %q, %v; want %s", got, err, sha2)
+	}
+	w.runs = map[string][]checkRun{sha3: green}
+	if got, err := verify("v1.0.0", mainRef, "", w.lookups()); err != nil || got != sha3 {
+		t.Fatalf("tip without final-check: got %q, %v; want %s", got, err, sha3)
+	}
+	w.runs = map[string][]checkRun{sha1: green, sha2: green}
+	w.statuses = map[string][]commitStatus{sha1: {statusOf(1, "pending")}}
+	if got, err := verify("v1.0.0", mainRef, "", w.lookups()); err != nil || got != sha2 {
+		t.Fatalf("running tip: got %q, %v; want %s", got, err, sha2)
+	}
+	w.runs, w.statuses = map[string][]checkRun{sha1: red, sha2: {runOf(1, "queued", "")}}, nil
+	_, err := verify("v1.0.0", mainRef, "", w.lookups())
+	wantRefusal(t, err, reasonNoGreen, "none of the newest")
+	w.tip = nil
+	_, err = verify("v1.0.0", mainRef, "", w.lookups())
+	wantRefusal(t, err, reasonNoGreen, "none of the newest")
+}
+
+func TestVerifySkipsLookupsForInvalidRequests(t *testing.T) {
+	l := lookups{tagExists: func() (bool, error) { t.Fatal("lookup must not run"); return false, nil }}
+	for _, c := range [][3]string{{"bad", mainRef, ""}, {"v1.0.0", "refs/heads/x", ""}, {"v1.0.0", mainRef, "abc"}} {
+		if _, err := verify(c[0], c[1], c[2], l); err == nil {
+			t.Fatalf("invalid request %v accepted", c)
+		}
 	}
 }
 
 func TestVerifyRefusesWhenStateCannotBeRead(t *testing.T) {
 	boom := errors.New("network down")
-	ok := lookups{
-		tagExists: func() (bool, error) { return false, nil },
-		checks:    func() ([]checkRun, error) { return greenRuns(), nil },
-		statuses:  func() ([]commitStatus, error) { return []commitStatus{proofStatus(1, "success", tree)}, nil },
-		tree:      func() (string, error) { return tree, nil },
-	}
 	for name, mutate := range map[string]func(*lookups){
 		"tag":      func(l *lookups) { l.tagExists = func() (bool, error) { return false, boom } },
-		"checks":   func(l *lookups) { l.checks = func() ([]checkRun, error) { return nil, boom } },
-		"statuses": func(l *lookups) { l.statuses = func() ([]commitStatus, error) { return nil, boom } },
-		"tree":     func(l *lookups) { l.tree = func() (string, error) { return "", boom } },
+		"main":     func(l *lookups) { l.onMain = func(string) (bool, error) { return false, boom } },
+		"tip":      func(l *lookups) { l.mainTip = func(int) ([]string, error) { return nil, boom } },
+		"checks":   func(l *lookups) { l.checks = func(string) ([]checkRun, error) { return nil, boom } },
+		"statuses": func(l *lookups) { l.statuses = func(string) ([]commitStatus, error) { return nil, boom } },
 	} {
-		l := ok
-		mutate(&l)
-		err := verify("v1.0.0", releaseRef, l)
-		if r, isRefusal := errors.AsType[*refusal](err); !errors.Is(err, boom) || !isRefusal || r.reason != reasonUnreadable {
-			t.Fatalf("%s lookup error = %v", name, err)
+		for _, commit := range []string{"", sha1} {
+			l := one([]checkRun{runOf(1, "completed", "success")}, nil).lookups()
+			mutate(&l)
+			_, err := verify("v1.0.0", mainRef, commit, l)
+			if (commit == "") == (name == "main") && name != "tip" || commit != "" && name == "tip" { // a path never asks the other path's lookup
+				continue
+			}
+			if r, ok := errors.AsType[*refusal](err); !errors.Is(err, boom) || !ok || r.reason != reasonUnreadable {
+				t.Fatalf("%s lookup error with commit %q = %v", name, commit, err)
+			}
 		}
 	}
 }
@@ -124,8 +175,8 @@ func TestWorkflowNamesEveryReason(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, reason := range []string{reasonVersion, reasonRef, reasonTagExists, reasonUnreadable, reasonNoCI, reasonCIRunning,
-		reasonCIFailed, reasonNoProof, reasonProofRunning, reasonProofFailed, reasonProofTree} {
+	for _, reason := range []string{reasonVersion, reasonRef, reasonTagExists, reasonUnreadable, reasonBadCommit, reasonNotOnMain,
+		reasonNoCheck, reasonCheckRunning, reasonCheckFailed, reasonNoGreen} {
 		if !strings.Contains(string(data), "steps.verify.outputs.reason == '"+reason+"'") {
 			t.Errorf("release.yml has no step for reason %q", reason)
 		}
