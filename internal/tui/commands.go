@@ -37,6 +37,9 @@ func (m *Model) commands() []kittui.Command {
 // it. Elsewhere the reason names the area it belongs to, when there is one.
 func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(kittui.Context) (bool, string) {
 	return func(kittui.Context) (bool, string) {
+		if id == actDoctor {
+			return true, ""
+		}
 		// The tab of an area takes a click while the General form has the keys, and the click is its way there.
 		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) ||
 			id == actArea && m.formShown() && m.set.form.isPage() {
@@ -96,6 +99,9 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	if c.Area != "" {
 		return m.areaClick(c.Area)
 	}
+	if c.Action == actDoctor {
+		return m.openDoctor("")
+	}
 	if key, ok := m.keyOf(c.Action); ok {
 		return m.press(key)
 	}
@@ -115,6 +121,9 @@ func (m *Model) pointer(msg tea.MouseMsg) tea.Cmd {
 
 // paint draws the open command line over the screen and sets what takes clicks.
 func (m *Model) paint(view string, targets []kittui.Target) string {
+	if m.doctorConfirming() {
+		view, targets = m.doctorScreen(view)
+	}
 	if m.cmdline == nil {
 		m.setMouse(targets)
 	} else {

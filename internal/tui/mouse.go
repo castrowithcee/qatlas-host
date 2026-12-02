@@ -136,6 +136,9 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	if !res.Handled {
 		return nil
 	}
+	if m.doctorConfirming() {
+		return m.doctorMouse(res)
+	}
 	if m.modal != nil {
 		return m.modalMouse(res)
 	}
@@ -268,6 +271,9 @@ func (m *Model) press(msg tea.KeyPressMsg) tea.Cmd {
 		return m.navKeyOpen(msg)
 	}
 	if cmd, taken := m.commandKey(msg); taken {
+		return cmd
+	}
+	if cmd, taken := m.doctorKey(msg); taken {
 		return cmd
 	}
 	cmd := m.key(msg)

@@ -263,3 +263,12 @@ func newDoctorCommand(program *cobracli.Program, secrets *redact.Redactor) (*cob
 
 // tuiDoctor is the report of the doctor in a diagnostic package of the terminal interface.
 func tuiDoctor(ctx context.Context) (output.Result, error) { return doctorResult(ctx, nil) }
+
+// tuiDoctorRun runs the checks of the findings view of the terminal interface, all or only those named by ID.
+func tuiDoctorRun(ctx context.Context, ids ...string) (kit.Report, error) {
+	reg, err := doctor.New(doctorEnv(nil))
+	if err != nil {
+		return kit.Report{}, err
+	}
+	return reg.Run(ctx, ids...)
+}

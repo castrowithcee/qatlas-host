@@ -288,6 +288,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], detailSizeGerman())
 	maps.Copy(c[i18n.English], commandEnglish())
 	maps.Copy(c[i18n.German], commandGerman())
+	maps.Copy(c[i18n.English], doctorEnglish())
+	maps.Copy(c[i18n.German], doctorGerman())
 	maps.Copy(c[i18n.English], stackFilesEnglish())
 	maps.Copy(c[i18n.German], stackFilesGerman())
 	maps.Copy(c[i18n.English], stackChangesEnglish())
