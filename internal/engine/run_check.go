@@ -27,6 +27,10 @@ func (r *run) check(ctx context.Context, st stacks.Stack, out *outcome) error {
 	return err
 }
 
+// LongestRunTimeout is the most a run may take with the default limit: DefaultRunTimeout plus the longest
+// wait for readiness an HTTP check may set.
+const LongestRunTimeout = DefaultRunTimeout + stacks.MaxReadyWithin
+
 // timeLimit is the time one run may take: the limit of the engine plus the time the stack's HTTP check waits
 // for the answer, which the limit must not eat.
 func (r *run) timeLimit() time.Duration {

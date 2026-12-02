@@ -123,3 +123,14 @@ func TestStackSettingsProposalOfFormat1IsReadAsFormat2(t *testing.T) {
 		}
 	}
 }
+
+func TestNewStackSettingsHaveTheFormatTheServiceReads(t *testing.T) {
+	data, err := json.Marshal(control.StackSettings{Version: control.StackSettingsVersion,
+		Check: &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "http://demo.example.test/health", ReadyWithin: "5s"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := stacks.ParseSettings(data); err != nil {
+		t.Fatalf("settings of the current format are refused: %v", err)
+	}
+}
