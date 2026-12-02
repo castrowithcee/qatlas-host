@@ -92,6 +92,7 @@ func TestPromoteForwardsTheRefusals(t *testing.T) {
 		text   string
 	}{
 		{"last run failed", "plain-stack", func(s *control.PromoteSource) { s.LastResult = engine.ResultFailed }, control.CodeNotUpdatable, "last run"},
+		{"not ready", "plain-stack", func(s *control.PromoteSource) { s.LastResult = engine.ResultNotReady }, control.CodeNotUpdatable, "started but not ready"},
 		{"failed commit", "plain-stack", func(s *control.PromoteSource) { s.FailedCommit = strings.Repeat("b", 40) }, control.CodeNotUpdatable, "failed"},
 		{"unhealthy", "plain-stack", func(s *control.PromoteSource) { s.Unhealthy = true }, control.CodeNotUpdatable, "not healthy"},
 		{"never deployed", "plain-stack", func(s *control.PromoteSource) { *s = control.PromoteSource{Stack: "demo-stack"} }, control.CodeNotUpdatable, "never deployed"},

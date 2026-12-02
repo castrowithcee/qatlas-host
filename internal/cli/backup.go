@@ -31,11 +31,11 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	create := &cobra.Command{
 		Use:   "create <stack>",
 		Short: "Stop a stack, back up its data and start it again",
-		Long: "create stops the stack if it runs, saves each listed data directory (below data/) and volume with a\n" +
+		Long: "create stops the stack if it runs, saves each listed data directory (a data folder of the stack or a path below one) and volume with a\n" +
 			"helper container without network, runs the backup command if the rules define one, starts the stack\n" +
 			"again and then removes the backups beyond the retention limits. It refuses a stack with a run in\n" +
 			"progress or local changes. If anything fails the partial backup is removed and the stack is started\n" +
-			"again. The command waits until the backup is finished.",
+			"again. The command waits until the backup is finished. It needs sudo. See 'qhost help backups'.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, createEngine, args[0]); err != nil {
@@ -59,7 +59,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Use:   "list <stack>",
 		Short: "List the backups of a stack, newest first",
 		Long: "list shows the backups of a stack with creation time, deployed commit and its tag, size and number of parts. A\n" +
-			"directory of the store without valid metadata shows as incomplete.",
+			"directory of the store without valid metadata shows as incomplete. It runs without sudo for an administrator in the group qhost. See 'qhost help backups'.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, listEngine, args[0]); err != nil {
@@ -99,7 +99,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"is overwritten. At a terminal the command asks first (default no); without a terminal it refuses\n" +
 			"unless --yes is given (with --agent, --yes is always needed). A backup that holds a part the stack's rules no longer list is refused. The\n" +
 			"output of the backup command is not restored. If the restore fails after the first target was\n" +
-			"emptied the stack stays stopped.",
+			"emptied the stack stays stopped. It needs sudo. See 'qhost help backups'." + restoreObserveHelp,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("backup restore takes exactly two arguments, the stack and the backup id",
@@ -115,7 +115,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	addEngineFlag(list, &listEngine, stackEngineUsage, stackEngineNote)
 	addEngineFlag(restore, &restoreEngine, stackEngineUsage, stackEngineNote)
 	gate = program.AddGate(restore, cobracli.Gates{Question: true})
-	group.AddCommand(create, list, restore)
+	group.AddCommand(create, list, restore, newBackupHostCommand(program))
 	return group
 }
 
@@ -128,6 +128,7 @@ func runBackupRestore(c *cobra.Command, program *cobracli.Program, gate *cobracl
 		return err
 	}
 	question := fmt.Sprintf("Restore backup %s of stack %s? The stack is stopped and its current data is overwritten.", id, stack)
+	question = withObserveNotice(c, question, control.ObserveActionBackupRestore, stack)
 	return gate.Run(cobracli.Request{Question: question}, func() error {
 		var res control.BackupRestoreResult
 		args := control.BackupRestoreArgs{Stack: stack, ID: id, Confirm: true}

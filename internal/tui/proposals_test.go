@@ -32,6 +32,8 @@ func proposalBackend() *fakeBackend {
 		info("p-0002", control.ProposalKindSourceAdd, control.ProposalRejected, "ben", 1002, 28, 8, "the folder holds another project"),
 		info("p-0001", control.ProposalKindSourceAdd, control.ProposalFailed, "ana", 1001, 27, 15, "cannot clone: host key mismatch"),
 	}
+	b.proposals[0].Reason = "The demo stacks live in this folder and should be deployed from it."
+	b.proposals[1].Reason = "Clone the shared demo stacks \x1b[31mso the team can deploy them."
 	b.proposalContents = map[string]string{
 		"p-0005": `{"path":"` + filesDir + `"}`,
 		"p-0004": `{"path":"` + cloneDir + `","url":"` + proposalURL + `"}`,
@@ -73,20 +75,20 @@ func goldenProposals(t *testing.T, prefix string, root bool, keys ...string) {
 
 func TestGoldenProposalsNotice(t *testing.T) { goldenProposals(t, "proposals.notice", true) }
 
-func TestGoldenProposalsList(t *testing.T) { goldenProposals(t, "proposals.list", true, "6") }
+func TestGoldenProposalsList(t *testing.T) { goldenProposals(t, "proposals.list", true, "5") }
 
-func TestGoldenProposalsView(t *testing.T) { goldenProposals(t, "proposals.view", true, "6", "enter") }
+func TestGoldenProposalsView(t *testing.T) { goldenProposals(t, "proposals.view", true, "5", "enter") }
 
 func TestGoldenProposalsViewClone(t *testing.T) {
-	goldenProposals(t, "proposals.view.clone", true, "6", "down", "enter")
+	goldenProposals(t, "proposals.view.clone", true, "5", "down", "enter")
 }
 
 func TestGoldenProposalsViewRejected(t *testing.T) {
-	goldenProposals(t, "proposals.view.rejected", true, "6", "down", "down", "down", "enter")
+	goldenProposals(t, "proposals.view.rejected", true, "5", "down", "down", "down", "enter")
 }
 
 func TestGoldenProposalsViewWithoutSudo(t *testing.T) {
-	goldenProposals(t, "proposals.view.nosudo", false, "6", "enter")
+	goldenProposals(t, "proposals.view.nosudo", false, "5", "enter")
 }
 
 func TestProposalsNoticeOnlyWithOpenProposals(t *testing.T) {
@@ -119,7 +121,7 @@ func TestProposalsNoticeComesOnlyOnce(t *testing.T) {
 func TestProposalViewWorksOutTheEffectOnlyAsRoot(t *testing.T) {
 	b := proposalBackend()
 	m := proposalModel(t, i18n.English, b, true, 120, 40)
-	send(m, "6", "enter")
+	send(m, "5", "enter")
 	screen := m.render()
 	for _, want := range []string{"Effect if applied now", "demo/compose.yaml", "path: " + filesDir} {
 		if !strings.Contains(screen, want) {
@@ -132,7 +134,7 @@ func TestProposalViewWorksOutTheEffectOnlyAsRoot(t *testing.T) {
 
 	b = proposalBackend()
 	m = proposalModel(t, i18n.English, b, false, 120, 40)
-	send(m, "6", "enter")
+	send(m, "5", "enter")
 	screen = m.render()
 	if !strings.Contains(screen, "worked out when you approve it") || strings.Contains(screen, "demo/compose.yaml") {
 		t.Errorf("without sudo the view shows the effect or no hint:\n%s", screen)
@@ -145,7 +147,7 @@ func TestProposalViewWorksOutTheEffectOnlyAsRoot(t *testing.T) {
 func TestProposalViewChangesNothing(t *testing.T) {
 	b := proposalBackend()
 	m := proposalModel(t, i18n.English, b, true, 120, 40)
-	send(m, "6", "enter", "down", "esc", "enter", "y", "r", "R")
+	send(m, "5", "enter", "down", "esc", "enter", "y", "r", "R")
 	if len(b.proposalActs) != 0 || len(b.sourceAdds) != 0 {
 		t.Fatalf("a call that changes something: %v %v", b.proposalActs, b.sourceAdds)
 	}
@@ -158,7 +160,7 @@ func TestProposalViewShowsNoControlCharactersAndCutsLongValues(t *testing.T) {
 	b.proposals[0].Message = ""
 	b.proposalContents["p-0005"] = `{"path":"/srv/evil\u001b]0;owned\u0007","url":"ssh://git.example.test/` + long + `"}`
 	m := proposalModel(t, i18n.English, b, true, 120, 40)
-	send(m, "6")
+	send(m, "5")
 	list := m.render()
 	send(m, "enter")
 	for _, screen := range []string{list, m.render()} {
@@ -177,7 +179,7 @@ func TestProposalViewShowsNoControlCharactersAndCutsLongValues(t *testing.T) {
 
 func TestProposalViewShowsReasonAndFailure(t *testing.T) {
 	m := proposalModel(t, i18n.English, proposalBackend(), true, 120, 40)
-	send(m, "6", "down", "down", "down", "enter")
+	send(m, "5", "down", "down", "down", "enter")
 	if !strings.Contains(m.render(), "reason: the folder holds another project") {
 		t.Errorf("no reason:\n%s", m.render())
 	}
@@ -189,7 +191,7 @@ func TestProposalViewShowsReasonAndFailure(t *testing.T) {
 
 func TestProposalViewLeavesWithEsc(t *testing.T) {
 	m := proposalModel(t, i18n.English, proposalBackend(), true, 120, 40)
-	send(m, "6", "enter")
+	send(m, "5", "enter")
 	if !m.pv.open {
 		t.Fatal("the proposal did not open")
 	}
@@ -203,7 +205,7 @@ func TestProposalListFailureShowsInTheArea(t *testing.T) {
 	b := proposalBackend()
 	b.errs = map[string]error{"proposals:": control.NewError(control.CodeNoAccess, "reserved")}
 	m := proposalModel(t, i18n.English, b, true, 120, 40)
-	send(m, "6")
+	send(m, "5")
 	if !strings.Contains(m.render(), "reserved for administrators") {
 		t.Errorf("no failure shown:\n%s", m.render())
 	}

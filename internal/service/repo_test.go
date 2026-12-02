@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/hostkey/hostkeytest"
+	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
 )
@@ -73,6 +74,8 @@ func (h *harness) run(dep engine.Deployer, opts ...func(*service.Config)) {
 		cfg := service.Config{
 			Endpoint: ep, StateDir: h.state, PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }, Git: h.git, Deployer: dep,
 			WindowHostFile: h.hostWindow, WindowHostPoll: 20 * time.Millisecond,
+			// the check after a first run must not reach the network; tests that want answers set their own
+			Registry: registry.Options{BaseURL: func(string) string { return "http://127.0.0.1:1" }, MinInterval: -1},
 		}
 		for _, o := range opts {
 			o(&cfg)
@@ -568,4 +571,29 @@ func rsaKeyPEM(t *testing.T) string {
 		t.Fatal(err)
 	}
 	return string(pem.EncodeToMemory(block))
+}
+
+func TestStacksListCountsTheErrorsAndWarningsOfTheCheck(t *testing.T) {
+	h := start(t)
+	h.withKey()
+	h.git.Files = map[string]string{
+		// Fixed tags are no finding.
+		"fixed-stack/compose.yaml": "services:\n  db:\n    image: registry.example.test/demo/db:11.8.3\n  cache:\n    image: registry.example.test/demo/cache:7.2.1\n",
+		// A version variable without a value is an error of the check.
+		"unset-stack/compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_APP_VERSION}\n",
+	}
+	if _, err := h.set(h.srv.Key().Fingerprint); err != nil {
+		t.Fatal(err)
+	}
+	var res control.StacksResult
+	if err := h.call(control.StacksListCommand, nil, &res); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]int{}
+	for _, s := range res.Stacks {
+		got[s.Name] = s.Findings
+	}
+	if got["fixed-stack"] != 0 || got["unset-stack"] != 1 {
+		t.Fatalf("findings = %v", got)
+	}
 }

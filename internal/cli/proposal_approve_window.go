@@ -104,7 +104,7 @@ func windowEffect(c *cobra.Command, state *notRunning, content control.WindowSet
 		w, err := window.HostBase(windowHostFile(), stateDir())
 		if err != nil {
 			return "", &cli.Failure{Code: output.CodeRuntime, Message: "the host window cannot be read: " + err.Error(),
-				NextStep: "Fix or move aside " + windowHostFile() + ", then approve the proposal again."}
+				NextStep: hostWindowNextStep(err, "approve the proposal again")}
 		}
 		cur = control.WindowResult{Days: w.Days.Names(), Start: window.FormatStart(w.Start),
 			Duration: window.FormatDuration(w.Duration), Zone: w.Zone}

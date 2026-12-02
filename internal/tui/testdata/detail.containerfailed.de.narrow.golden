@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                         
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
               [ b Backup ] [ e Update-Regeln ] [ o Log ]
   mail-relay                                            
@@ -44,4 +44,4 @@
 │ Nicht geprüft.                                       │
 ╰──────────────────────────────────────────────────────╯
 I Compose  n Geheimnis setzen  d Geheimnis löschen      
-l Backup einspielen  R Neu laden  1-7 Bereich  q Beenden
+l Backup einspielen  m Menü  R Neu laden  q Beenden     

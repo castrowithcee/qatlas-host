@@ -46,7 +46,7 @@ scenario_window() {
 	done
 	for stack in demo-paused demo-pinned; do
 		wait_for "the first run of $stack" 120 stack_idle "$stack"
-		docker exec -u qhost-deploy "$host" sh -ec "umask 077 && printf 'DEMO_SECRET=%s\n' not-a-real-secret-e2e >/opt/stacks/$stack/secrets.env"
+		docker exec "$host" sh -ec "umask 077 && printf 'DEMO_SECRET=%s\n' not-a-real-secret-e2e >/opt/stacks/$stack/secrets.env"
 		out=$(qd --output json stack deploy "$stack") || fail "deploy of $stack failed: $out"
 		run=$(printf '%s\n' "$out" | sed -n 's/.*"run": *"\([^"]*\)".*/\1/p')
 		wait_for "the run $run" 240 run_finished "$stack" "$run"
@@ -195,7 +195,7 @@ scenario_window_instances() {
 	[ "$(docker exec "$host" stat -c %U:%G:%a "${wi_file%/*}")" = root:root:755 ] ||
 		fail "${wi_file%/*} is $(docker exec "$host" stat -c %U:%G:%a "${wi_file%/*}"), want root:root:755"
 	docker exec "$host" grep -q '"schema": 1' "$wi_file" || fail "$wi_file carries no format number: $(docker exec "$host" cat "$wi_file")"
-	for u in qhost-deploy "$rootless_user"; do
+	for u in root "$rootless_user"; do
 		docker exec -u "$u" "$host" grep -q "\"start\": \"$wi_a\"" "$wi_file" || fail "the user $u of a deploy service cannot read $wi_file"
 	done
 	for e in system "$wi_engine"; do
@@ -278,7 +278,7 @@ scenario_tui() {
 	log 'scenario: interface open, stacks listed'
 
 	step 'a click on a tab switches the area and a click on a stack row marks it'
-	tui_click "3 $tui_icon_runs Runs"
+	tui_click "2 $tui_icon_runs Runs"
 	tui_wait 'TRIGGER' 10
 	tui_click "1 $tui_icon_stacks Stacks"
 	tui_wait 'CURRENT' 10
@@ -312,9 +312,10 @@ scenario_tui() {
 	[ "$(as_admin "git ls-remote $repo refs/heads/main" | cut -f 1)" = "$head_before" ] || fail 'the question already made a commit'
 	[ "$(stack_run_count demo-cache)" = "$runs_before" ] || fail 'the question already started a run'
 
-	step 'a click on the answer runs the update as y does; while it runs the Runs area lists the run and opens its log, which follows it'
+	step 'a click on the answer runs the update as y does and opens its progress; while it runs the Runs area lists the run and opens its log, which follows it'
 	tui_click 'yes, do it'
-	tui_send 3
+	tui_wait 'Update of demo-cache' 15
+	tui_send 2
 	# The list is read again on R. The run lasts a few seconds, long enough for a poll every 0.3 seconds.
 	i=0
 	until tui_screen | grep -qE 'demo-cache +[0-9-]+ +[0-9:]+ +running'; do
@@ -329,7 +330,8 @@ scenario_tui() {
 	tui_wait 'step ' 10
 	log 'scenario: live run log of the update:'
 	tui_excerpt 'demo-cache  ' 8
-	tui_wait 'update finished: 1 ok, 0 failed' 120
+	# The progress view is behind Runs, so the end comes as a message.
+	tui_wait 'Update of demo-cache finished: 1 ok, 0 failed' 120
 
 	step 'l opens the log of the finished run; the update made one commit and the stack runs 1.1.0'
 	tui_send l
@@ -339,7 +341,7 @@ scenario_tui() {
 		fail "the log on the screen is not the newest run of demo-cache ($screen_run): $(tui_screen)"
 	run_log=$(qd stack log "$screen_run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the update run did not succeed: $run_log"
-	[ "$(update_steps "$run_log")" = backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
+	[ "$(update_steps "$run_log")" = pull,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 1 ] || fail 'the update did not create exactly one commit'
 	tui_commit_only_version "$(as_admin 'cd ~/stacks && git rev-parse HEAD')" demo-cache 1.0.1 1.1.0
@@ -370,9 +372,12 @@ scenario_tui() {
 	tui_wait "$screen_run" 10
 	log 'scenario: the wheel scrolled the run log up and back down'
 
-	step 'two ticked stacks are updated with one question, one after another'
+	step 'two ticked stacks are updated with one question, one after another, and the open progress view shows the result'
 	head_before=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
+	# The progress view of the update of demo-cache stays open in Stacks until esc closes it.
 	tui_send 1
+	tui_wait 'Update of demo-cache' 10
+	tui_send Escape
 	tui_wait '[ ] demo-paused' 10
 	tui_cursor_to demo-paused
 	tui_send Space
@@ -390,9 +395,10 @@ scenario_tui() {
 	[ "$(stack_images demo-paused)" = "$image:1.0.0" ] && [ "$(stack_images demo-pinned)" = "$image:1.0.0" ] ||
 		fail 'a stack changed before the answer'
 	tui_send y
-	tui_wait 'update finished: 2 ok, 0 failed' 180
+	tui_wait 'Update of 2 stacks' 15
+	tui_wait 'finished: 2 ok, 0 failed' 180
 	log 'scenario: result of the two-stack update:'
-	tui_excerpt 'update finished' 8
+	tui_excerpt 'Update of 2 stacks' 12
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 2 ] || fail 'the multi-update did not create exactly two commits'
 	first_commit=$(as_admin "cd ~/stacks && git log --reverse --format=%H $head_before..HEAD" | sed -n 1p)
@@ -409,10 +415,15 @@ scenario_tui() {
 	first_end=$(printf '%s\n' "$first_log" | tail -n 1 | cut -d ' ' -f 1) second_start=$(printf '%s\n' "$second_log" | head -n 1 | cut -d ' ' -f 1)
 	[ "$(printf '%s\n%s\n' "$first_end" "$second_start" | sort | head -n 1)" = "$first_end" ] ||
 		fail "the second run started before the first ended: $first_end, $second_start"
-	log "scenario: two stacks updated one after another: $first_commit, $second_commit"
+	# The second run waited for the gap after the first, with the reason in its log and in the service log.
+	printf '%s\n' "$second_log" | grep -q ' info waited [0-9.ms]* for the gap after the run before' ||
+		fail "the log of the second run does not name its wait: $second_log"
+	window_log | grep 'run waited for its turn' | grep -q 'stack=demo-pinned' ||
+		fail "the service log does not name the wait of demo-pinned: $(window_log | grep 'waited' | tail -n 3)"
+	log "scenario: two stacks updated one after another: $first_commit, $second_commit; $(printf '%s\n' "$second_log" | grep -m 1 ' info waited ')"
 
 	step 'X asks first and stops demo-cache; status, stack list and the interface show it as stopped'
-	# The summary of the update above is still open and takes every key.
+	# The progress view of the update above is still open; esc closes it.
 	tui_send Escape
 	tui_send 1
 	tui_wait '[ ] demo-cache' 10
@@ -485,8 +496,8 @@ scenario_tui() {
 		fail 'cannot start the single container for the Containers area'
 	wait_for 'the single container' 30 health_is "$single" healthy
 	tui_send Escape
-	tui_send 5
-	tui_wait "5 $tui_icon_containers Containers" 10
+	tui_send 4
+	tui_wait "4 $tui_icon_containers Containers" 10
 	tui_wait 'single containers' 15
 	running_seen=0 stopped_seen=0
 	tui_screen | grep -qE " $single +ok " && running_seen=1
@@ -512,7 +523,7 @@ scenario_tui() {
 	docker exec "$host" docker restart "$ctname" >/dev/null || fail 'cannot restart the container for the log of the interface'
 	wait_for 'demo-stack healthy' 60 stack_healthy demo-stack
 	tui_send Escape
-	tui_send 5
+	tui_send 4
 	tui_wait 'own stack demo-stack' 15
 	tui_send Home
 	tui_walk_down "$ctname" tui_ct_cursor_on "$ctname"
@@ -567,8 +578,8 @@ scenario_tui() {
 		fail 'cannot start the foreign container for the container actions'
 	wait_for 'the foreign container' 30 health_is "$foreign" healthy
 	tui_send Escape
-	tui_send 5
-	tui_wait "5 $tui_icon_containers Containers" 10
+	tui_send 4
+	tui_wait "4 $tui_icon_containers Containers" 10
 	tui_wait 'foreign project demo-foreign-tui' 15
 	# ct_action presses the action key $1 on the row of $foreign (the group order depends on the language, so the
 	# cursor is found by name), confirms the question that starts with $2 and closes the result sheet of the
@@ -584,7 +595,7 @@ scenario_tui() {
 		tui_wait "$3 finished: 1 ok, 0 failed" 60
 		tui_has "$foreign" || fail "the result sheet of $3 does not name $foreign: $(tui_screen)"
 		tui_send Escape
-		tui_wait "5 $tui_icon_containers Containers" 10
+		tui_wait "4 $tui_icon_containers Containers" 10
 	}
 	# ct_expect waits without a key press for the row of $foreign to show the state $1 and checks the engine state $2.
 	ct_expect() {
@@ -618,38 +629,25 @@ scenario_tui() {
 	step 'Tab focuses the tab line, Right and Left switch the area without digits, and Tab leads back to the content'
 	tui_send Escape
 	# An earlier step left a run log open in Runs; close it so Runs shows its list.
-	tui_send 3
+	tui_send 2
 	tui_send Escape
 	tui_wait 'STARTED' 10
 	tui_send 1
 	tui_wait "1 $tui_icon_stacks Stacks" 10
 	# The tab line has the focus while the footer offers "next area"; the area shows in its content: the
-	# Stacks list has the CURRENT column, Stack detail a "mode" row (or the hint that no stack is chosen),
-	# Runs the STARTED column.
+	# Stacks list has the CURRENT column, Runs the STARTED column.
 	tui_send Tab
 	tui_wait 'next area' 10
 	tui_has 'CURRENT' || fail "the Stacks area is not shown with the focus on the tab line: $(tui_screen)"
 	tui_send Right
-	i=0
-	until tui_screen | grep -qE '^ +(mode +|No stack chosen)'; do
-		i=$((i + 1))
-		[ "$i" -lt 40 ] || fail "Right did not show the Stack detail area: $(tui_screen)"
-		sleep 0.25
-	done
-	tui_send Right
 	tui_wait 'STARTED' 10
 	tui_send Left
-	i=0
-	until tui_screen | grep -qE '^ +(mode +|No stack chosen)'; do
-		i=$((i + 1))
-		[ "$i" -lt 40 ] || fail "Left did not lead back to the Stack detail area: $(tui_screen)"
-		sleep 0.25
-	done
+	tui_wait 'CURRENT' 10
 	tui_has 'next area' || fail "the tab line lost the focus while switching: $(tui_screen)"
 	tui_send Tab
 	sleep 0.5
 	tui_has 'next area' && fail "Tab does not lead back to the content: $(tui_screen)"
-	tui_screen | grep -qE '^ +(mode +|No stack chosen)' || fail "the area changed with Tab: $(tui_screen)"
+	tui_has 'CURRENT' || fail "the area changed with Tab: $(tui_screen)"
 	log 'scenario: Tab, Right and Left switched the area without digits and Tab led back to the content'
 
 	step 'the arrows lead between the tab line and the content: Down into the list, Up in the first row back, Escape in Runs stays in Runs'
@@ -658,7 +656,7 @@ scenario_tui() {
 	tui_send Home
 	tui_send Up
 	tui_wait 'next area' 10
-	tui_send Right Right
+	tui_send Right
 	tui_wait 'STARTED' 10
 	tui_has 'next area' || fail "Right did not keep the focus on the tab line: $(tui_screen)"
 	tui_send Down
@@ -687,11 +685,11 @@ scenario_tui() {
 	tui_wait 'Deutsch' 10
 	tui_send F2
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
-	tui_wait "4 $tui_icon_settings Einstellungen" 10
+	tui_wait "3 $tui_icon_settings Einstellungen" 10
 	tui_send Escape
 	tui_wait 'Zugangsdaten' 10
 	tui_send 1
-	tui_wait "2 $tui_icon_detail Stack-Details" 10
+	tui_wait "2 $tui_icon_runs Läufe" 10
 	tui_wait 'q Beenden' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
 	tui_excerpt 'qhost' 4
@@ -700,7 +698,7 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "2 $tui_icon_detail Stack-Details" 30
+	tui_wait "2 $tui_icon_runs Läufe" 30
 	tui_wait 'demo-stack' 30
 	tui_wait 'q Beenden' 10
 	tui_subtab Allgemein
@@ -714,13 +712,13 @@ scenario_tui() {
 	tui_send Escape
 	tui_wait 'Credentials' 10
 	tui_send 1
-	tui_wait "2 $tui_icon_detail Stack detail" 10
-	tui_has 'Stack-Details' && fail "the interface still shows German after English was saved: $(tui_screen)"
+	tui_wait "2 $tui_icon_runs Runs" 10
+	tui_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_screen)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
 	step 'the navigation form chosen on Settings, General applies at once, stays after a restart and tabs come back'
 	# The digit opens Settings on the General page with the focus on its first field.
-	tui_send 4
+	tui_send 3
 	tui_wait '> Theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
 	tui_send Right
@@ -737,7 +735,7 @@ scenario_tui() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait 'demo-stack' 30
-	tui_send 4
+	tui_send 3
 	tui_wait 'Settings ▾ ›' 10
 	tui_wait '> Theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> Navigation'

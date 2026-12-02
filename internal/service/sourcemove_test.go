@@ -248,8 +248,58 @@ func TestMoveWarnsOfFixedTags(t *testing.T) {
 	if !ok || len(res.Blocks) != 0 || len(w.Items) != 1 || !strings.Contains(w.Items[0], "app: registry.example.test/demo/web") {
 		t.Fatalf("result = %+v", res)
 	}
+	if !strings.Contains(w.Reason, "counts as deploy only") {
+		t.Fatalf("a stack of fixed tags only is not deploy only: %q", w.Reason)
+	}
 	if _, ok := issue(h.move(project(t, "plain", projectFiles()), into).Warnings, control.MoveFixedTags); ok {
 		t.Fatal("a tag variable counts as fixed")
+	}
+}
+
+func TestMoveFixedTagsOfAMixedStackDoNotMakeItDeployOnly(t *testing.T) {
+	h, into := moveSource(t, &fakeDocker{}, nil)
+	files := projectFiles()
+	files["compose.yaml"] = moveCompose + "  db:\n    image: registry.example.test/demo/db:10.5\n"
+	res := h.move(project(t, "mixed", files), into)
+	w, ok := issue(res.Warnings, control.MoveFixedTags)
+	if !ok || len(w.Items) != 1 || !strings.Contains(w.Items[0], "db: registry.example.test/demo/db") || strings.Contains(w.Items[0], "web") {
+		t.Fatalf("warnings = %+v", res.Warnings)
+	}
+	if strings.Contains(w.Reason, "counts as deploy only") {
+		t.Fatalf("a mixed stack counts as deploy only: %q", w.Reason)
+	}
+	if res.Stack == nil || len(res.Blocks) != 0 {
+		t.Fatalf("stack = %+v, blocks = %+v", res.Stack, res.Blocks)
+	}
+	var update *control.StackFunction
+	for i, f := range res.Stack.Functions {
+		if f.Function == "update" {
+			update = &res.Stack.Functions[i]
+		}
+	}
+	if update == nil || !strings.Contains(update.Reason, "WEB_VERSION") || !strings.Contains(update.Reason, "demo/db") {
+		t.Fatalf("functions = %+v", res.Stack.Functions)
+	}
+}
+
+func TestMovePreviewShowsTheCheckOfTheStackWithoutBlocking(t *testing.T) {
+	h, into := moveSource(t, &fakeDocker{}, nil)
+	files := projectFiles()
+	files["secrets.env"] = "API_PASSWORD=" + "hunter2-example\n"
+	res := h.move(project(t, "secretive", files), into)
+	if res.Stack == nil || len(res.Blocks) != 0 {
+		t.Fatalf("stack = %+v, blocks = %+v", res.Stack, res.Blocks)
+	}
+	var rules []string
+	for _, f := range res.Stack.Findings {
+		rules = append(rules, f.Rule)
+	}
+	if !slices.Contains(rules, "open-secrets-env") {
+		t.Fatalf("findings = %v", rules)
+	}
+	raw, _ := json.Marshal(res)
+	if strings.Contains(string(raw), "hunter2-example") {
+		t.Fatalf("a secret value reached the answer: %s", raw)
 	}
 }
 

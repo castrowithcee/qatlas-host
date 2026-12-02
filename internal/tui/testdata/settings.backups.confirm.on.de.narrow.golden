@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+  1 2 [3 Einstellungen] 4 5 6                           
+  [Backups]                                             
+────────────────────────────────────────────────────────
+╭─ Backups ────────────────────────────────────── aus ─╮
+│ Backups auf diesem Host sind für alle Stacks aus.    │
+│ Kein Lauf sichert vorher die Daten eines Stacks, und │
+│ ein Rollback stellt nur den Commit wieder her. Ein   │
+│ ╔═ Backups auf diesem Host ════════════════════════╗ │
+│ ║ ⚠ Die Backups aller Stacks auf diesem Host       ║ │
+╰─║   wieder einschalten?                            ║─╯
+  ║                                                  ║  
+  ║ Ein Lauf, der einen Stack ändert, sichert seine  ║  
+  ║ Daten wieder vorher, außer der Stack hat seine   ║  
+  ║ Backups selbst ausgeschaltet.                    ║  
+  ║                                                  ║  
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
+  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        

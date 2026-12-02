@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▣ Stack-Details  [3 ▶ Läufe]  4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
+   1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                         [ f dieser Stack ] [ v Dienstlog ] [ B zurück auf Stand davor ]
   STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                                              
   ──────────────────────────╔═ Zurück auf den Stand davor ═════════════════════════════════╗───                         
   web-shop     10-30 15:00  ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║00b                         
@@ -19,6 +20,5 @@
                             ║ [ mit Daten ]  [ nur Version ]  [ enter abbrechen ]          ║                            
                             ║ d mit Daten  v nur Version  n/esc/enter abbrechen            ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                      2/7

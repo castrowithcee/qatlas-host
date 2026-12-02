@@ -247,7 +247,7 @@ func TestKeySetWithoutRootHandsTheWholeKeyOnStandardInput(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, b, wideWidth, 40)
 	f.report = `{"public_key":"ssh-ed25519 AAAAexamplekey qhost","fingerprint":"` + fingerprint + `"}`
 	sendKeyChecked(t, m, key, toKey...)
-	sendKeyChecked(t, m, key, "e", "f2")
+	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
 	sendKeyChecked(t, m, key, "f2")
 	if m.modal == nil || len(f.reqs) != 0 {
@@ -285,7 +285,7 @@ func TestKeySetWithoutRootReplacesOnlyAfterTheQuestionAndScrubsMessages(t *testi
 	f.stderr = "qhost: invalid: no key like " + line + "\n"
 	f.runErr = exitCode(t, "1")
 	sendKeyChecked(t, m, key, toKey...)
-	sendKeyChecked(t, m, key, "e", "f2")
+	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
 	sendKeyChecked(t, m, key, "f2")
 	contains(t, m, "Replace the existing deploy key?", "--replace")

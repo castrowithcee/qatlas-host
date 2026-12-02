@@ -77,10 +77,10 @@ func TestInspectRefusesAChoiceThatIsNotUnclear(t *testing.T) {
 	h := realGitService(t)
 	dir := newFolder(t)
 	writeTree(t, dir, unclearFiles())
-	for _, bad := range []string{"web/notes.txt", "web/compose.yaml", "web/.env", "web/missing.json", "web/data", "../x"} {
+	for _, bad := range []string{"web/compose.yaml", "web/.env", "web/missing.json", "web/data", "../x"} {
 		_, err := h.inspectWith(dir, []string{"web/acme.json", bad})
 		wantCode(t, err, control.CodeInvalid)
-		if !strings.Contains(err.Error(), "not an unclear file") {
+		if !strings.Contains(err.Error(), "cannot be chosen") {
 			t.Errorf("%s: err = %v", bad, err)
 		}
 	}
@@ -106,7 +106,7 @@ func TestSourceAddTakesChosenUnclearFilesAndOnlyThem(t *testing.T) {
 	}{
 		{"choice missing", shown.PlannedFiles, nil},
 		{"file missing", h.inspect(dir, "").PlannedFiles, include},
-		{"not unclear", shown.PlannedFiles, []string{"web/acme.json", "web/notes.txt"}},
+		{"not choosable", shown.PlannedFiles, []string{"web/acme.json", "web/.env"}},
 	} {
 		var res control.SourceAddResult
 		err := h.call(control.SourceAddCommand, control.SourceAddArgs{Path: dir, Files: c.files, Include: c.include}, &res)

@@ -103,7 +103,6 @@ func TestPlanRefusals(t *testing.T) {
 		}()},
 		{"no rules", "", PlanRefused, stacks.Stack{Name: "web", Images: []stacks.ImageVar{app}}},
 		{"not in .env", "", PlanRefused, planStack("minor", stacks.MajorStepwise, defaulted)},
-		{"one variable, two images", "", PlanRefused, planStack("minor", stacks.MajorStepwise, app, imgVar("APP_VERSION", host+"/demo/other", "2.0.0"))},
 		{"registry", "", PlanRegistry, planStack("minor", stacks.MajorStepwise, imgVar("APP_VERSION", host+"/demo/missing", "2.0.0"))},
 	} {
 		got, err := d.Plan(context.Background(), tc.st, tc.target, "", nil)

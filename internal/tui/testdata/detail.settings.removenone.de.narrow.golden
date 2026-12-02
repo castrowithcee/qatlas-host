@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
          [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                    
@@ -20,5 +20,5 @@
 │   Quelle example/app                                                         │
 Warnung: Der Stack demo-stack hat keine Einstellungen. Er ist schon nur Deploy; 
 es wurde nichts entfernt.                                                       
-I Compose  k Prüfung  E Einstellungen entfernen  Q Dateien  n Geheimnis setzen  
-d Geheimnis löschen  l Backup einspielen  R Neu laden  1-7 Bereich  q Beenden   
+I Compose  k Prüfung  n Geheimnis setzen  d Geheimnis löschen                   
+l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden                

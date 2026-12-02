@@ -1,0 +1,18 @@
+---
+title: Benachrichtigungen
+keywords: [Benachrichtigungen, Kanäle, Webhook, Slack, Telegram, SMTP, Ereignisse, Test, Instanz]
+---
+# Benachrichtigungen
+
+Dieser Reiter listet die Benachrichtigungskanäle mit Name, Typ, Ereignissen und Ziel. Ein Kanal meldet Ereignisse eines Deploy-Dienstes.
+
+- {up} und {down} wählen einen Kanal.
+- {new} legt einen Kanal in zwei Schritten an. Das erste Formular fragt Name, Typ (webhook, slack, telegram oder smtp) und Ereignisse ab. {left} und {right} wählen den Typ, {toggle} hakt ein Ereignis an, und keines angehakt heißt alle. {save} führt weiter zu Einstellungen des Kanals, das fragt, was der Typ braucht. {next} und {prev} wechseln zwischen den Feldern, {save} prüft das Formular, {back} verwirft es.
+- Das letzte {save} fragt, ob der Kanal angelegt wird. {yes} legt ihn an, {no} bricht ab.
+- {test} fragt, ob eine kurze Testnachricht über den gewählten Kanal gesendet wird, ohne Wiederholung. {yes} sendet sie.
+- {delete} fragt, ob der gewählte Kanal mit seinen gespeicherten Geheimnissen entfernt wird. {yes} entfernt ihn.
+- {instance} wählt den Deploy-Dienst, dessen Kanäle der Reiter zeigt, wo mehrere existieren. {reload} liest die Liste neu.
+
+Die geheimen Teile eines Kanals sind verborgen und werden nie wieder angezeigt.
+
+Details: `qhost help notifications`, `man qhost-notify`.

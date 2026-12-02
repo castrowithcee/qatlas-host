@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail  [3 ▶ Runs]  4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+   1 ▤ Stacks  [2 ▶ Runs]  3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                          [ W save log ]
   demo-stack                                                                        succeeded  20261030T140200Z-0000000c
   info middle line                                                                                                      
   info late line                                                                                                        
@@ -9,6 +10,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 [ L following ]  [ / search ]  [ T period: last 2 h ]  [ w wrap lines off ]  [ t timestamps off ]         lines 1-2 of 2
-/ search  L follow  T period  w wrap lines  t timestamps  W save log  R reload  1-7 area  q quit              ↑/↓ scroll
+/ search  L follow  T period  w wrap lines  t timestamps  m menu  R reload  1-6 area  q quit                  ↑/↓ scroll

@@ -84,8 +84,16 @@ func CheckJSONMissing(file, field string, data []byte, missing, current int, old
 // Is reports whether err is a format number refusal.
 func Is(err error) bool { return errors.Is(err, ErrFormat) }
 
-// CheckFile reads the JSON file at path and checks its number, changing nothing. A file that does not exist
-// passes, since the service creates it on the first change; any other read error is returned as it is.
+// DamagedError names a stored file that is not empty and holds no JSON object, so its decoder cannot read it.
+type DamagedError struct{ File string }
+
+func (e *DamagedError) Error() string {
+	return e.File + ": the file is damaged and holds no JSON object; the file is left unchanged, move it aside to start afresh"
+}
+
+// CheckFile reads the JSON file at path and checks its number, changing nothing. A file that does not exist or
+// is empty passes, since the service creates it on the first change; a file that holds no JSON object is a
+// *DamagedError; any other read error is returned as it is.
 func CheckFile(path, field string, current int, older ...int) error {
 	data, err := os.ReadFile(path)
 	if errors.Is(err, fs.ErrNotExist) {
@@ -93,6 +101,10 @@ func CheckFile(path, field string, current int, older ...int) error {
 	}
 	if err != nil {
 		return err
+	}
+	var top map[string]json.RawMessage
+	if len(bytes.TrimSpace(data)) > 0 && (json.Unmarshal(data, &top) != nil || top == nil) {
+		return &DamagedError{File: path}
 	}
 	return CheckJSON(path, field, data, current, older...)
 }

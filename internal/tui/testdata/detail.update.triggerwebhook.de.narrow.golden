@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -7,15 +7,15 @@
   unverändert.                                                                  
                                                                                 
   …                                                                             
-                         ╔═════════════════════════════════════════════════════╗
-> Auslöser               ║ Nur Webhook                                       ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         was qhost nach Updates suchen lässt: das               
-                         Wartungsfenster, eine regelmäßige Abfrage oder nur ein 
-                         Webhook                                                
-                         ╭─────────────────────────────────────────────────────╮
-  Abstand (Sekunden)     │ 60                                                  │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔════════════════════════════════════════════════════╗
+> Auslöser                ║ Nur Webhook                                      ▾ ║
+                          ╚════════════════════════════════════════════════════╝
+                          was qhost nach Updates suchen lässt: das              
+                          Wartungsfenster, eine regelmäßige Abfrage oder nur ein
+                          Webhook                                               
+                          ╭────────────────────────────────────────────────────╮
+  Abstand (Sekunden)      │ 60                                                 │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

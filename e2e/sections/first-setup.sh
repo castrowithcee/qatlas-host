@@ -85,9 +85,9 @@ services:
 EOF2
 	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$local_dir/demo-tui-local/.env'"
 	printf 'secrets.env\ndata/\n' | docker exec -i "$host" sh -ec "cat >'$local_dir/demo-tui-local/.gitignore'"
-	docker exec "$host" sh -ec "cd '$local_dir' && git init -q -b main && git add -A &&
+	docker exec "$host" sh -ec "umask 022 && cd '$local_dir' && git init -q -b main && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the demo-tui-local stack' &&
-		printf 'DEMO_SECRET=not-a-real-secret\n' >demo-tui-local/secrets.env && chgrp qhost-deploy demo-tui-local/secrets.env &&
+		printf 'DEMO_SECRET=not-a-real-secret\n' >demo-tui-local/secrets.env &&
 		chmod 0640 demo-tui-local/secrets.env" ||
 		fail 'cannot create the local repository'
 	[ -z "$(docker exec "$host" git -C "$local_dir" remote)" ] || fail 'the local repository has a remote'
@@ -143,7 +143,7 @@ scenario_tui_setup() {
 	tui_wait 'Clone a repository into /opt/stacks?' 10
 	tui_send y
 	tui_wait 'Address of the repository to clone' 10
-	tui_type "git.$domain:stacks.git"
+	tui_type "git@git.$domain:stacks.git"
 	tui_send F2
 	tui_wait 'ssh-ed25519' 60
 	tui_send y
@@ -279,14 +279,14 @@ scenario_tui_setup() {
 	tui_wait 'Clone a repository into /opt/stacks?' 10
 	tui_send y
 	tui_wait 'Address of the repository to clone' 10
-	tui_type "git.$domain:stacks.git"
+	tui_type "git@git.$domain:stacks.git"
 	tui_send F2
 	expected=$(git_ed25519_fingerprint)
 	tui_wait "$(printf '%s' "$expected" | cut -c 1-30)" 60
 	tui_wait 'ssh-ed25519' 10
 	before=$(known_hosts_sum)
 	tui_send y
-	tui_wait "Clone git.$domain:stacks.git into /opt/stacks?" 30
+	tui_wait "Clone git@git.$domain:stacks.git into /opt/stacks?" 30
 	[ "$(known_hosts_sum)" = "$before" ] || fail 'the host key was pinned before the last question'
 	tui_send y
 	tui_wait 'The stack folder /opt/stacks is bound' 120
@@ -349,8 +349,8 @@ scenario_tui_setup() {
 	tui_wait 'DEMO_ECHO_TAG' 10
 	[ "$(docker exec "$host" cat /opt/stacks/demo-echo/secrets.env)" = "DEMO_ECHO_TAG='$tui_stack_value'" ] ||
 		fail "secrets.env does not hold the secret: $(docker exec "$host" cat /opt/stacks/demo-echo/secrets.env)"
-	[ "$(docker exec "$host" stat -c %U:%a /opt/stacks/demo-echo/secrets.env)" = qhost-deploy:600 ] || fail 'secrets.env has the wrong owner or mode'
-	[ -z "$(docker exec -u qhost-deploy "$host" git -C /opt/stacks status --porcelain)" ] || fail 'the secret made the working copy dirty'
+	[ "$(docker exec "$host" stat -c %U:%a /opt/stacks/demo-echo/secrets.env)" = root:600 ] || fail 'secrets.env has the wrong owner or mode'
+	[ -z "$(docker exec "$host" git -C /opt/stacks status --porcelain)" ] || fail 'the secret made the working copy dirty'
 
 	step 'Stacks: the first deploy of demo-echo succeeds; Compose prints the value and the run log hides it'
 	prev=$(newest_run demo-echo)
@@ -390,7 +390,14 @@ scenario_tui_setup() {
 	tui_send Enter
 	tui_wait 'Backups' 15
 	tui_send R
-	tui_wait "$newest" 15
+	# The Backups panel ends below the first screen of the detail; Down scrolls it into view.
+	i=0
+	until tui_has "$newest"; do
+		i=$((i + 1))
+		[ "$i" -lt 60 ] || fail "the detail does not show the backup $newest: $(tui_screen)"
+		tui_send Down
+		sleep 0.25
+	done
 	tui_send l
 	tui_wait 'Restore a backup' 10
 	if tui_screen | grep -q "$newest"; then fail 'the newest backup is offered for a restore'; fi
@@ -521,7 +528,7 @@ EOF2
 	sleep 0.5
 	tui_send F2
 	tui_wait "Save the update rules of the stack $rules_stack?" 10
-	tui_has 'observation: off' || fail "the question does not show the observation: $(tui_screen)"
+	tui_has 'update.observe: 60 -> 0' || fail "the question does not show the observation: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$rules_before" ] || fail 'the question already made a commit'
 	tui_send y
 	tui_wait "Update rules of the stack $rules_stack saved." 60
@@ -660,15 +667,13 @@ EOF2
 	tui_wait 'Image versions' 15
 	tui_send b
 	tui_wait 'Backup of a stack' 10
-	# The stack has no backup section yet: the volume list offers the named volume of the compose file, unticked.
-	# Tab leaves the data directories for the volumes; space ticks the volume under the cursor.
-	tui_send Tab
-	tui_wait '[ ] state' 5
-	tui_send Space
+	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
+	# of the compose file, and saving stores that default as the stack's own setting.
+	tui_wait 'Default backup: data directories: none; volumes: state' 5
 	tui_wait '[x] state' 5
 	tui_send F2
 	tui_wait "Save the backup of the stack $vol_stack?" 10
-	tui_has 'volumes: state' || fail "the question does not show the volume: $(tui_screen)"
+	tui_has 'backup.volumes[0]: none -> "state"' || fail "the question does not show the volume: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$vol_before" ] || fail 'the question already made a commit'
 	tui_send y
 	tui_wait "Backup of the stack $vol_stack saved." 60
@@ -704,7 +709,7 @@ EOF2
 	[ -n "$vol_run" ] || fail "update reported no run: $out"
 	run_log=$(qd stack log "$vol_run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the update run did not succeed: $run_log"
-	[ "$(update_steps "$run_log")" = stop,backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
+	[ "$(update_steps "$run_log")" = pull,stop,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
 	[ "$(stack_run_count "$vol_stack")" = "$((vol_runs + 1))" ] || fail 'the update did not make exactly one run'
 	[ "$(stack_images "$vol_stack")" = "$image:1.1.0" ] || fail "demo-vol does not run 1.1.0: $(stack_images "$vol_stack")"
 	stack_healthy "$vol_stack" || fail 'demo-vol is not healthy after the update'
@@ -751,7 +756,7 @@ scenario_tui_check() {
 	tui_send k
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
-	# check; Right steps through its choices; the next fields are the address, the status and the timeout.
+	# check; Right steps through its choices; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
 	tui_screen | grep -q 'HTTP check .*off' || fail "the HTTP check of an unconfigured stack does not start off: $(tui_screen)"
 	tui_send Tab
 	i=0
@@ -764,13 +769,13 @@ scenario_tui_check() {
 	tui_send Tab
 	tui_clear
 	tui_type "$check_url"
-	tui_send Tab Tab
+	tui_send Tab Tab Tab Tab Tab Tab
 	tui_clear
 	tui_type 5s
 	sleep 0.5
 	tui_send F2
 	tui_wait "Save the check of the stack $check_stack?" 10
-	tui_has 'HTTP check: http' || fail "the question does not show the HTTP check: $(tui_screen)"
+	tui_has 'check.http.url: none' || fail "the question does not show the HTTP check: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$check_before" ] || fail 'the question already made a commit'
 	tui_send y
 	tui_wait "Check of the stack $check_stack saved." 60
@@ -786,7 +791,7 @@ scenario_tui_check() {
 	printf '%s\n' "$check_yaml" | grep -Eq '^check:$' || fail "the settings file has no check section: $check_yaml"
 	printf '%s\n' "$check_yaml" | grep -Eq '^ +http:$' || fail "the check section has no http probe: $check_yaml"
 	printf '%s\n' "$check_yaml" | grep -Eq "^ +url: $check_url\$" || fail "the settings file does not set the address $check_url: $check_yaml"
-	printf '%s\n' "$check_yaml" | grep -Eq '^ +timeout: 5s$' || fail "the settings file does not set the timeout 5s: $check_yaml"
+	printf '%s\n' "$check_yaml" | grep -Eq '^ +ready_within: 5s$' || fail "the settings file does not set ready_within 5s: $check_yaml"
 	out=$(qd --output json stack settings "$check_stack") || fail "stack settings failed: $out"
 	printf '%s' "$out" | grep -q '"configured": *true' || fail "the service does not show the settings of demo-rules: $out"
 	printf '%s' "$out" | grep -qF "$check_url" || fail "the service does not show the address in the settings of demo-rules: $out"

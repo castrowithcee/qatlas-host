@@ -1,0 +1,127 @@
+# Full check of main, started on demand at the end of a run and before a release. The check "final-check" is
+# the evidence release.yml reads.
+name: Final check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push replaces a waiting run, a running one is never cancelled. A skipped commit gets no
+# evidence and so can never be tagged.
+concurrency:
+  group: final-check
+  cancel-in-progress: false
+
+jobs:
+  part:
+    name: part (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "8G"
+      TEST_TIMEOUT: "15m"
+      TEST_TIMEOUT_E2E: "45m"
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every section of scenario_register in e2e/sections.sh must be in a part; TestFinalCheckCoverage
+        # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9.
+        include:
+          - part: unit
+          - part: e2e-first-setup
+            sections: first-setup
+          - part: e2e-heal
+            sections: heal
+          - part: e2e-tui
+            sections: tui-sudo access host-key host-tui
+          - part: e2e-rootless
+            sections: rootless tui-proposals
+          - part: e2e-sources
+            sections: source-git
+          - part: e2e-selfupdate
+            sections: selfupdate uninstall
+          - part: e2e-old-release
+            sections: old-release
+          - part: acceptance
+    steps:
+      # Full history: deps and the section old-release build the old releases from their tags.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install just
+        run: sudo apt-get update -q && sudo apt-get install -y -q just
+
+      - name: Unit tests
+        if: matrix.part == 'unit'
+        run: |
+          go mod download
+          just test
+          GOOS=linux GOARCH=amd64 go build -o /dev/null .
+          GOOS=linux GOARCH=arm64 go build -o /dev/null .
+
+      - name: Scenario
+        if: matrix.sections != ''
+        env:
+          SECTIONS: ${{ matrix.sections }}
+        run: |
+          just deps
+          just test-e2e $SECTIONS
+
+      - name: Acceptance
+        if: matrix.part == 'acceptance'
+        run: |
+          just deps
+          just test-ext
+
+  final-check:
+    name: final-check
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: All parts green
+        env:
+          RESULT: ${{ needs.part.result }}
+        run: |
+          if [ "$RESULT" != success ]; then
+            echo "::error::full check result: $RESULT"
+            exit 1
+          fi
+
+  report:
+    needs: final-check
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - name: Open an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          last=$(gh run list --workflow final-check.yml --branch main --status success --limit 1 \
+            --json headSha --jq '.[0].headSha // ""')
+          if [ -n "$last" ]; then
+            commits=$(gh api "repos/$GH_REPO/compare/$last...$SHA" \
+              --jq '.commits[] | "- " + .sha[0:12] + " " + (.commit.message | split("\n")[0])')
+          else
+            commits="- no green final check on main yet"
+          fi
+          body=$(printf 'The final check of main failed at %s.\n\nRun: %s\n\nCommits since the last green final check:\n\n%s\n\nRead the log of the failed parts and fix the cause in a pull request, then run the final check again.\n' \
+            "$SHA" "$RUN_URL" "$commits")
+          gh issue create --title "Final check failed on main at ${SHA:0:12}" --body "$body"

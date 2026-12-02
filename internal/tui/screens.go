@@ -1,6 +1,7 @@
 package tui
 
 import (
+	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
@@ -25,6 +26,9 @@ func (k actionKind) screen() string {
 // of footer, so the help opened from a screen shows the page of the keys the footer names.
 func (m *Model) helpScreens() []string {
 	var ids []string
+	if m.doctorShown() {
+		ids = append(ids, kitview.ScreenID)
+	}
 	if m.modal != nil && m.modal.screen != "" {
 		ids = append(ids, m.modal.screen)
 	}
@@ -72,10 +76,14 @@ func (m *Model) helpState() string {
 
 func (m *Model) stacksState() string {
 	switch {
+	case m.shownProgress() != nil:
+		return "progress"
 	case m.set.keyOpen:
 		return "key"
 	case m.shownChanges() != nil:
 		return "changes"
+	case m.shownHistory() != nil:
+		return "history"
 	case m.shownStackFiles() != nil:
 		return filesState(m.shownStackFiles())
 	}

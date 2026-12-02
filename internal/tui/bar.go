@@ -11,11 +11,26 @@ import (
 // barActions are the actions of the shown screen for the action bar of the frame. An area whose screen has
 // actions of its own adds them here; the footer leaves out the hints of the actions that stand in the bar.
 func (m *Model) barActions() []kittui.BarAction {
+	if m.doctorShown() {
+		return m.dv.view.BarActions()
+	}
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
-	if _, ok := m.rows[m.chosen]; ok && m.area == areaDetail && m.pick == nil && !m.formShown() && !m.clogShown() && !(m.modal != nil && m.modal.sheet()) {
-		return m.detailBarActions()
+	if m.clogShown() || m.formShown() || (m.modal != nil && m.modal.sheet()) {
+		return nil
+	}
+	switch {
+	case m.area == areaDetail && m.pick == nil:
+		if _, ok := m.rows[m.chosen]; ok {
+			return m.detailBarActions()
+		}
+	case m.area == areaContainers:
+		return m.containerBarActions()
+	case m.area == areaRuns:
+		return m.runsBarActions()
+	case m.area == areaProposals && m.pv.open:
+		return m.proposalBarActions()
 	}
 	return nil
 }
@@ -24,7 +39,7 @@ func (m *Model) barActions() []kittui.BarAction {
 func (m *Model) shownFiles() *fileView {
 	var v *fileView
 	switch {
-	case m.modal != nil && m.modal.sheet(), m.clogShown(), m.formShown():
+	case m.modal != nil && m.modal.sheet(), m.clogShown(), m.doctorShown(), m.formShown():
 		return nil
 	case m.area == areaSystem:
 		s := m.sys

@@ -1,26 +1,26 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System         
+   1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ N ablehnen ] [ A freigeben ]
   Wartungsfenster                                                                                                 p-0012
+                                                                                                                        
+  Begründung: Quiet hours for the demo team.                                                                            
                                                                                                                         
   von          ana (1001)                                                                                               
   eingereicht  10-30 18:00                                                                                              
   läuft ab     11-13 18:00                                                                                              
   Zustand      offen                                                                                                    
                                                                                                                         
-  Vorgeschlagen                                                                                                         
-    days[0]: "mon"                                                                                                      
-    days[1]: "thu"                                                                                                      
-    start: "02:30"                                                                                                      
-                                                                                                                        
   Wirkung bei Anwendung jetzt                                                                                           
     Das Wartungsfenster des Hosts würde sich ändern:                                                                    
        days                                                                                                             
-       vorher:  "sun"                                                                                                   
-       nachher: "mon,thu"                                                                                               
+       - vorher:  "sun"                                                                                                 
+       + nachher: "mon,thu"                                                                                             
        start                                                                                                            
-       vorher:  "03:00"                                                                                                 
-       nachher: "02:30"                                                                                                 
+       - vorher:  "03:00"                                                                                               
+       + nachher: "02:30"                                                                                               
+                                                                                                                        
+  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                                                                       
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  A freigeben  N ablehnen  R Neu laden  1-7 Bereich  q Beenden                                    ↑/↓ Scrollen
+esc Zurück  space Inhalt zeigen  m Menü  R Neu laden  1-6 Bereich  q Beenden                                ↑/↓ Scrollen

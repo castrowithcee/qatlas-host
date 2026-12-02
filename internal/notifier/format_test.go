@@ -8,7 +8,7 @@ import (
 )
 
 func TestUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
-	for name, doc := range formatnumtest.Cases("schema", fileSchema, `"channels":[]`) {
+	for name, doc := range formatnumtest.Cases("schema", settingsSchema, `"channels":[]`) {
 		t.Run("settings/"+name, func(t *testing.T) {
 			dir := t.TempDir()
 			path := filepath.Join(dir, settingsFile)

@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 3 [4 Einstellungen] 5 6 7                         
+  1 2 [3 Einstellungen] 4 5 6                           
   [Webhooks]                                            
 ────────────────────────────────────────────────────────
 ╭─ Webhooks ─────────────────────────────────── läuft ─╮
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-e Adresse  esc Zurück  R Neu laden  1-7 Bereich         
+e Adresse  esc Zurück  m Menü  R Neu laden  1-6 Bereich 
 q Beenden                                               

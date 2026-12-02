@@ -14,23 +14,28 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/service"
 )
 
-// runTiming holds the hidden flags of 'deploy-service run' that shorten the waits of the container monitor for
-// tests. The zero value means the product values.
+// runTiming holds the hidden flags of 'deploy-service run' that shorten the waits of the container monitor and
+// the gap between two runs (--run-gap min,max) for tests. The zero value means the product values.
 type runTiming struct {
-	repairDelays, unhealthyAfter, monitorInterval string
+	repairDelays, unhealthyAfter, monitorInterval, runGap string
 }
 
 func (t *runTiming) addFlags(cmd *cobra.Command) {
 	for name, v := range map[string]*string{"repair-delays": &t.repairDelays, "unhealthy-after": &t.unhealthyAfter,
-		"monitor-interval": &t.monitorInterval} {
+		"monitor-interval": &t.monitorInterval, "run-gap": &t.runGap} {
 		cmd.Flags().StringVar(v, name, "", "")
 		_ = cmd.Flags().MarkHidden(name)
 	}
 }
 
-// apply sets the monitor waits of cfg from the flags that were given; a bad value fails before the service starts.
+// apply sets the monitor waits of cfg from the flags that were given and the gap between runs; a bad value fails
+// before the service starts.
 func (t *runTiming) apply(cfg *service.Config) error {
-	var err error
+	gap, err := parseRunGap(t.runGap)
+	if err != nil {
+		return timingFailure("--run-gap", err)
+	}
+	cfg.RunGap = engine.HostGap(gap[0], gap[1])
 	if t.repairDelays != "" {
 		if cfg.RepairDelays, err = parseRepairDelays(t.repairDelays); err != nil {
 			return timingFailure("--repair-delays", err)
@@ -78,6 +83,26 @@ func parseRepairDelays(s string) ([engine.MaxRepairAttempts]time.Duration, error
 		}
 		if i > 0 && d <= out[i-1] {
 			return out, fmt.Errorf("%q does not rise strictly: %s is not above %s", s, d, out[i-1])
+		}
+		out[i] = d
+	}
+	return out, nil
+}
+
+// parseRunGap reads "min,max"; empty means the product values.
+func parseRunGap(s string) ([2]time.Duration, error) {
+	var out [2]time.Duration
+	if s == "" {
+		return out, nil
+	}
+	parts := strings.Split(s, ",")
+	if len(parts) != len(out) {
+		return out, fmt.Errorf("%q has %d values, want min,max", s, len(parts))
+	}
+	for i, p := range parts {
+		d, err := parsePositiveDuration(strings.TrimSpace(p))
+		if err != nil {
+			return out, err
 		}
 		out[i] = d
 	}

@@ -199,7 +199,7 @@ func containerRef(d control.ContainerDetail) string {
 // returns the generation of the run.
 func (m *Model) beginContainerRun(kind actionKind, d control.ContainerDetail) int {
 	m.runGen++
-	m.run = &running{gen: m.runGen, plan: plan{kind: kind, stacks: []string{d.Name}}}
+	m.run = &running{gen: m.runGen, plan: plan{kind: kind, stacks: []string{d.Name}}, container: true}
 	return m.runGen
 }
 

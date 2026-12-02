@@ -14,6 +14,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"golang.org/x/crypto/ssh"
 
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
@@ -78,11 +80,16 @@ func TestPastedKeyIsStoredAndNeverShown(t *testing.T) {
 	b := keyBackend()
 	m := newSettingsModel(t, b)
 	sendKeyChecked(t, m, key, toKey...)
-	sendKeyChecked(t, m, key, "e", "f2")
+	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
 	noKeyText(t, m.render(), key)
 	contains(t, m, "(hidden; lines: ", "Private key")
 	sendKeyChecked(t, m, key, "f2")
+	contains(t, m, "Store the private key as the deploy", "deploy key: none -> new key")
+	if len(b.actions()) != 0 {
+		t.Fatalf("something was sent before the answer: %v", b.actions())
+	}
+	sendKeyChecked(t, m, key, "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keyset:" + stackDir}) {
 		t.Fatalf("calls = %v", got)
 	}
@@ -92,6 +99,9 @@ func TestPastedKeyIsStoredAndNeverShown(t *testing.T) {
 	contains(t, m, "The deploy key is stored.", "SHA256:StoredKey")
 	sendKeyChecked(t, m, key, "enter")
 	contains(t, m, "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIStoredKey")
+	if m.set.form == nil || m.set.form.form.Changed() || m.focus() != kittui.ZoneTabs && m.focus() != kittui.ZoneForm {
+		t.Fatal("the page did not start again from the saved state")
+	}
 }
 
 func TestKeyIsStoredFromAFile(t *testing.T) {
@@ -103,9 +113,9 @@ func TestKeyIsStoredFromAFile(t *testing.T) {
 	b := keyBackend()
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
-	sendKeyChecked(t, m, key, "e", "f2", "down")
+	sendKeyChecked(t, m, key, "e", "down", "down")
 	sendKeyChecked(t, m, key, typed(path)...)
-	sendKeyChecked(t, m, key, "f2")
+	sendKeyChecked(t, m, key, "f2", "y")
 	if len(b.keyArgs) != 1 || b.keyArgs[0].Key != key {
 		t.Fatalf("the service got %+v", b.keyArgs)
 	}
@@ -136,7 +146,7 @@ func TestKeyFormRefusesWhatIsNoSingleKeySource(t *testing.T) {
 			m := newSettingsModel(t, b)
 			send(m, toKey...)
 			shown := b.called("keyshow")
-			send(m, "e", "f2")
+			send(m, "e", "down")
 			if c.paste != "" {
 				paste(m, c.paste)
 			}
@@ -169,7 +179,7 @@ func TestKeyViewIsForTheMarkedFolderAlone(t *testing.T) {
 	if _, ok := m.set.form.form.Values()["folder"]; ok {
 		t.Fatal("the form offers a folder choice")
 	}
-	send(m, "right", "f2")
+	send(m, "right", "f2", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + second}) {
 		t.Fatalf("calls = %v", got)
 	}
@@ -178,8 +188,8 @@ func TestKeyViewIsForTheMarkedFolderAlone(t *testing.T) {
 	}
 	send(m, "enter")
 	contains(t, m, "SHA256:ExampleKey")
-	// Esc leaves the view with the marked row still on the folder.
-	send(m, "esc")
+	// Esc leaves the form for the tab line and once more the view, with the marked row still on the folder.
+	send(m, "esc", "esc")
 	if key, ok := m.list.SelectedGroup(); m.set.keyOpen || !ok || key != second {
 		t.Fatalf("key view %v, marked folder %q (%v)", m.set.keyOpen, key, ok)
 	}
@@ -192,10 +202,10 @@ func TestReplacingAKeyAsksFirstAndOnlyYesReplaces(t *testing.T) {
 	b.key = &old
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
-	sendKeyChecked(t, m, key, "e", "f2")
+	sendKeyChecked(t, m, key, "e", "down")
 	paste(m, key)
 	sendKeyChecked(t, m, key, "f2")
-	contains(t, m, "Replace the existing deploy key?", "stops working at once")
+	contains(t, m, "Replace the existing deploy key?", "stops working at once", "deploy key: "+fingerprint, "-> new key")
 	if len(b.actions()) != 0 {
 		t.Fatalf("something was sent before the answer: %v", b.actions())
 	}
@@ -218,7 +228,7 @@ func TestReplacingAGeneratedKeyAsksToo(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
 	send(m, "e", "right", "f2")
-	contains(t, m, "Replace the existing deploy key?")
+	contains(t, m, "Replace the existing deploy key?", "deploy key: "+fingerprint, "-> new key")
 	send(m, "y")
 	if len(b.keyArgs) != 1 || !b.keyArgs[0].Replace {
 		t.Fatalf("the service got %+v", b.keyArgs)
@@ -239,11 +249,11 @@ func TestRefusedKeyIsShownAtTheKeyField(t *testing.T) {
 			b.errs["keyset:"+stackDir] = c.err
 			m := newSettingsModel(t, b)
 			send(m, toKey...)
-			send(m, "e", "f2")
+			send(m, "e", "down")
 			paste(m, key)
-			sendKeyChecked(t, m, key, "f2")
+			sendKeyChecked(t, m, key, "f2", "y")
 			contains(t, m, c.want)
-			if m.set.form == nil || m.set.form.kind != formKeyStore {
+			if m.set.form == nil || m.set.form.kind != formKey {
 				t.Fatal("the form was dropped")
 			}
 			if name == "invalid" {
@@ -260,9 +270,61 @@ func TestKeyFormGoldenFramesHideTheKey(t *testing.T) {
 	b := keyBackend()
 	m := newSettingsModel(t, b)
 	send(m, toKey...)
-	send(m, "e", "f2")
+	send(m, "e", "down")
 	paste(m, key)
 	for _, l := range strings.Split(m.render(), "\n") {
 		noKeyText(t, l, key)
+	}
+}
+
+func TestKeyPageShowsItsFieldsAndTakesInputOnlyAfterDown(t *testing.T) {
+	b := keyBackend()
+	m := newSettingsModel(t, b)
+	send(m, toKey...)
+	contains(t, m, "Private key", "Key file")
+	wantZone(t, m, kittui.ZoneTabs)
+	send(m, "x")
+	if m.set.form.form.Changed() {
+		t.Fatal("a key typed outside the form changed it")
+	}
+	send(m, "down")
+	wantZone(t, m, kittui.ZoneForm)
+	send(m, "esc")
+	wantZone(t, m, kittui.ZoneTabs)
+	send(m, "e")
+	wantZone(t, m, kittui.ZoneForm)
+}
+
+func TestKeyPageLeavingWithChangesAsksAndDiscards(t *testing.T) {
+	key := testKeyPEM(t)
+	m := newSettingsModel(t, keyBackend())
+	send(m, toKey...)
+	send(m, "e", "down")
+	paste(m, key)
+	send(m, "up", "up")
+	if m.modal == nil {
+		t.Fatal("leaving the changed form did not ask")
+	}
+	send(m, "n")
+	wantZone(t, m, kittui.ZoneForm)
+	send(m, "up", "up", "y")
+	wantZone(t, m, kittui.ZoneTabs)
+	if m.set.form == nil || m.set.form.form.Changed() {
+		t.Fatal("the page did not start again from the saved state")
+	}
+	send(m, "2")
+	if m.area != areaRuns || m.set.form != nil {
+		t.Fatalf("area %s, form open %v", m.area, m.set.form != nil)
+	}
+}
+
+func TestKeyPageSaveWithoutChangeIsRefused(t *testing.T) {
+	b := keyBackend()
+	m := newSettingsModel(t, b)
+	send(m, toKey...)
+	send(m, "e", "f2")
+	contains(t, m, "Paste the private key or give the path")
+	if len(b.actions()) != 0 || m.modal != nil {
+		t.Fatalf("an unchanged save reached the service: %v", b.actions())
 	}
 }

@@ -168,9 +168,8 @@ func grantProposalFields(c *cobra.Command, state *notRunning, format output.Form
 	backup, check := "unknown", "unknown"
 	var settings control.StackSettingsResult
 	if err := credentialCall(c, state, control.StackSettingsGetCommand, control.StackSettingsArgs{Stack: content.Stack}, &settings); err == nil {
-		backup, check = setUpText(false), setUpText(false)
+		backup, check = setUpText(backupApplies(settings)), setUpText(false)
 		if s := settings.Settings; s != nil {
-			backup = setUpText(s.Backup != nil)
 			check = setUpText(s.Check != nil && (s.Check.Containers != nil && *s.Check.Containers || s.Check.HTTP != nil))
 		}
 	}

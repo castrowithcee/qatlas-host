@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                          [esc] back  [?] help
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+────────────────────────────────────────────────────────────────────────────────
+           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
+  demo-stack                                                                    
+                                                                                
+  mode      automatic                                                           
+  state     deployed                                                            
+  findings  1 warning                                                           
+                                                                                
+╭─ Image versions ─────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                     │
+│   1.4.2 -> 1.5.0  update available                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Containers ─────────────────────────────────────────────────────────────────╮
+│ demo-stack-app-1  ok                                                         │
+│   example.invalid/app:1.4.2  3h2m                                            │
+│   shell command: curl --fail --silent --show-error http://localhost:8080/re… │
+│   last result 2030-01-02 03:04:06, exit code 1: line 1                       │
+│ demo-stack-db-1  unhealthy                                                   │
+│   example.invalid/db:16  1m                                                  │
+│   command: pg_isready -h localhost                                           │
+I compose  k checks  E clear settings  Q files  n set secret  d delete secret   
+l restore backup  z grant  m menu  R reload  1-6 area  q quit  ↑/↓ scroll  18/75

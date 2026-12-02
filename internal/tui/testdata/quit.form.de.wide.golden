@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+   1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  [Allgemein]  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+               ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Design       ║ catppuccin mocha                                                                                    ▾ ║
+               ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════╝
+               die Farben der Oberfläche                                                                                
+               ╭────────────╔═ Beenden ════════════════════════════════════════════════════╗───────────────────────────╮
+  Startbereich │ Stacks     ║ ⚠ Trotzdem beenden?                                          ║                         ▾ │
+               ╰────────────║                                                              ║───────────────────────────╯
+               ╭────────────║ Das Beenden verliert oder bricht ab, was hier steht.         ║───────────────────────────╮
+  Sprache      │ English    ║ Das offene Formular hat Änderungen, die nicht gespeichert    ║                         ▾ │
+               ╰────────────║ sind. Sie gehen verloren.                                    ║───────────────────────────╯
+               ╭────────────║                                                              ║───────────────────────────╮
+  Maus         │ an         ║ [ Beenden ]  [ enter Bleiben ]                               ║                         ▾ │
+               ╰────────────║ y Beenden  n/esc/enter Bleiben                               ║───────────────────────────╯
+               ╭────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+  Symbole      │ Unicode                                                                                             ▾ │
+               ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+                                                                                                                        

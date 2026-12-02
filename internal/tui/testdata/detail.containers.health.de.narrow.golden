@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+         [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
+  demo-stack                                                                    
+                                                                                
+  Modus    automatisch                                                          
+  Zustand  deployt                                                              
+  Befunde  1 Warnung                                                            
+                                                                                
+╭─ Image-Versionen ────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                     │
+│   1.4.2 -> 1.5.0  Update verfügbar                                           │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────────────────────────────╮
+│ demo-stack-app-1  ok                                                         │
+│   example.invalid/app:1.4.2  3h2m                                            │
+│   Shell-Kommando: curl --fail --silent --show-error http://localhost:8080/r… │
+│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: line 1                  │
+│ demo-stack-db-1  ungesund                                                    │
+│   example.invalid/db:16  1m                                                  │
+│   Kommando: pg_isready -h localhost                                          │
+I Compose  k Prüfung  n Geheimnis setzen  d Geheimnis löschen                   
+l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden                

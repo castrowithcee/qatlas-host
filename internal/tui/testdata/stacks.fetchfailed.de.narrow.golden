@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
@@ -21,4 +21,4 @@ Fehler: der Abruf von /srv/stacks-example ist
 fehlgeschlagen: der Dienst hat die Anfrage abgelehnt:   
 cannot reach git.example.test: connection refused       
 enter Details  / Suchen  F jetzt abrufen                
-e Deploy-Schlüssel  Q Dateien  R Neu laden  q Beenden   
+e Deploy-Schlüssel  @ Verlauf  R Neu laden  q Beenden   

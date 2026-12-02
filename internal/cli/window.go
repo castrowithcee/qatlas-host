@@ -16,25 +16,29 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
+const windowLong = "In the maintenance window the service asks the registries for the versions of every stack and stores\n" +
+	"the result, as 'qhost stack updates --refresh' does. Then it updates the stacks in automatic mode one after\n" +
+	"another in name order, as 'qhost stack update <stack>' would, within the ceiling of each stack; each update\n" +
+	"waits for the run before and for the host to calm down, as every run does (see 'qhost help runs'). A stack in\n" +
+	"manual mode is only reported in the service log. A stack is skipped, with a log line that says why, when it is\n" +
+	"paused or pinned ('qhost stack pause', 'qhost stack pin'), paused after a failed rollback, removed, has local\n" +
+	"changes, a run in progress, was never deployed or has nothing to update.\n\n" +
+	"Nothing new begins once the window has closed, neither a stack nor a further version step of a stepwise\n" +
+	"update; a step that has begun runs to its end. Once a run of the window ends not-ready, no further stack\n" +
+	"begins in this opening either. What did not begin waits for the next window. The work runs\n" +
+	"once per opening, also across a restart of the service. 'qhost stack update', 'qhost stack updates --refresh' and\n" +
+	"'qhost stack deploy' work at any time.\n\n" +
+	"The window is one for the whole host, shared by every deploy service, unless a service has an own one. 'sudo qhost\n" +
+	"window set' without --engine changes the host window; with --engine it sets the own window of that service, and\n" +
+	"'sudo qhost window reset --engine <id>' lets it follow the host again. show lists the window of every deploy\n" +
+	"service with its origin, host or own. show needs no sudo for an administrator in the group qhost; set and\n" +
+	"reset need sudo. See 'qhost help window'."
+
 func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "window",
 		Short: "Show or change the maintenance window of the host or of one deploy service",
-		Long: "In the maintenance window the service asks the registries for the versions of every stack and stores\n" +
-			"the result, as 'qhost stack updates --refresh' does. Then it updates the stacks in automatic mode one after\n" +
-			"another, as 'qhost stack update <stack>' would, within the ceiling of each stack. A stack in manual mode is\n" +
-			"only reported in the service log. A stack is skipped, with a log line that says why, when it is paused or\n" +
-			"pinned ('qhost stack pause', 'qhost stack pin'), paused after a failed rollback, removed, has local changes, a run\n" +
-			"in progress, was never deployed or has nothing to update.\n\n" +
-			"Nothing new begins once the window has closed, neither a stack nor a further version step of a stepwise\n" +
-			"update; a step that has begun runs to its end. What did not begin waits for the next window. The work runs\n" +
-			"once per opening, also across a restart of the service. 'qhost stack update', 'qhost stack updates --refresh' and\n" +
-			"'qhost stack deploy' work at any time.\n\n" +
-			"The window is one for the whole host, shared by every deploy service, unless a service has an own one. 'sudo qhost\n" +
-			"window set' without --engine changes the host window; with --engine it sets the own window of that service, and\n" +
-			"'sudo qhost window reset --engine <id>' lets it follow the host again. show lists the window of every deploy\n" +
-			"service with its origin, host or own. show needs no sudo for an administrator in the group qhost; set and\n" +
-			"reset need sudo. See 'qhost help window'.",
+		Long:  windowLong,
 	}
 	show := &cobra.Command{
 		Use:   "show",
@@ -71,7 +75,7 @@ func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"start time HH:MM on the 24-hour clock. --duration takes whole minutes such as 2h, 90m or 1h30m, from 1m\n" +
 			"to 12h. --zone takes local (the host's time zone) or an IANA time zone name such as Europe/Berlin or\n" +
 			"UTC. The duration is elapsed time, also on a day the clocks change. The default window is daily at 03:00\n" +
-			"for 2h, local time.",
+			"for 2h, local time." + hostWindowFolderHelp,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			var a control.WindowSetArgs
@@ -170,7 +174,7 @@ func changeHostWindow(a control.WindowSetArgs) (window.Window, error) {
 		return window.Window{}, usageFailure(invalid.Text, "Run 'qhost window set --help' for the accepted values.")
 	case err != nil:
 		return window.Window{}, &cli.Failure{Code: output.CodeRuntime, Message: "the host window was not changed: " + err.Error(),
-			NextStep: "Fix or move aside " + windowHostFile() + " if it is damaged, then run the command again.", Cause: err}
+			NextStep: hostWindowNextStep(err, "run the command again"), Cause: err}
 	}
 	return w, nil
 }
@@ -240,3 +244,21 @@ func windowFields(w control.WindowResult) []output.Field {
 	}
 	return fields
 }
+
+// hostWindowNextStep names what fixes the failure to use the host window: the folder it lies in when that is the
+// cause, with the command that hands back a number a removed account left behind, else the file.
+func hostWindowNextStep(err error, then string) string {
+	var dir *window.HostDirError
+	switch {
+	case errors.As(err, &dir) && dir.Orphan:
+		return "Run 'sudo qhost update " + migrateCommand + "' or 'sudo qhost doctor --fix', then " + then + "."
+	case errors.As(err, &dir):
+		return "Run 'sudo qhost doctor --fix' to set " + dir.Dir + " right, then " + then + "."
+	}
+	return "Fix or move aside " + windowHostFile() + " if it is damaged, then " + then + "."
+}
+
+// hostWindowFolderHelp ends the help of 'window set'.
+const hostWindowFolderHelp = " The host window is refused, with nothing written, when /etc/qhost-deploy is not owned by root\n" +
+	"and the group of root, for instance after the removed account qhost-deploy left its number there; the message\n" +
+	"then names 'sudo qhost update migrate' or 'sudo qhost doctor --fix'."

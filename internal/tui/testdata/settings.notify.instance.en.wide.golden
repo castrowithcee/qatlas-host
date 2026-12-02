@@ -1,6 +1,6 @@
 ◆ qhost                                                                                             [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
-   General  [Credentials]  Maintenance window   Notifications   Webhooks                                                
+   1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   General  [Credentials]  Maintenance window   Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Instance: rootless:alice                                                                                              
   NAME     STORED                                                                                                       
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-H instance  n add  d remove  esc back  R reload  1-7 area  q quit                                        ↑/↓ choose  1/1
+H instance  n add  d remove  esc back  m menu  R reload  1-6 area  q quit                                ↑/↓ choose  1/1

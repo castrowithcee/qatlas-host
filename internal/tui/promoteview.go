@@ -121,7 +121,7 @@ func (m *Model) sourceLines(r stackRow, width int) []string {
 
 // setRules takes the update rules of a listed stack, with its promote source as the refresh read it.
 func (r *stackRow) setRules(si control.StackInfo, read sourceRead) {
-	r.mode, r.trigger, r.interval, r.promoteSource = si.Update, si.Trigger, si.Interval, si.PromoteSource
+	r.mode, r.ceiling, r.trigger, r.interval, r.promoteSource = si.Update, si.Ceiling, si.Trigger, si.Interval, si.PromoteSource
 	if si.PromoteSource != "" {
 		r.promote = viewOf(si, read)
 	}

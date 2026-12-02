@@ -321,9 +321,10 @@ func (m *Manager) List(stack string) ([]Meta, error) {
 }
 
 // retain removes the backups beyond the limits of the rules and the incomplete ones, except current and the
-// ones with a format number this version does not read, which it never touches. A backup
+// ones with a format number this version does not read, which it never touches. spare, the backup of an update
+// under observation, is never removed but takes its place in the order. A backup
 // is kept only while it satisfies every limit that is set; the newest complete backup is never removed.
-func (m *Manager) retain(stack string, keep, maxAgeDays int, current string) (removed []string, err error) {
+func (m *Manager) retain(stack string, keep, maxAgeDays int, current, spare string) (removed []string, err error) {
 	list, err := m.List(stack)
 	if err != nil {
 		return nil, err
@@ -336,7 +337,7 @@ func (m *Manager) retain(stack string, keep, maxAgeDays int, current string) (re
 		switch {
 		case meta.Unsupported != nil:
 			continue
-		case meta.ID == current:
+		case meta.ID == current, meta.ID == spare:
 			rank++
 		case meta.Incomplete:
 			drop = true

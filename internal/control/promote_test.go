@@ -10,6 +10,7 @@ func TestPromoteSourceIsProvenOnlyWhenAPromotionWouldTakeIt(t *testing.T) {
 	for want, mutate := range map[string]func(*PromoteSource){
 		UnprovenNotDeployed:  func(p *PromoteSource) { p.Commit = "" },
 		UnprovenRun:          func(p *PromoteSource) { p.LastResult = "failed" },
+		UnprovenNotReady:     func(p *PromoteSource) { p.LastResult = "not-ready" },
 		UnprovenFailedCommit: func(p *PromoteSource) { p.FailedCommit = "89abcdef0123456789abcdef0123456789abcdef" },
 		UnprovenNotHealthy:   func(p *PromoteSource) { p.Unhealthy = true },
 	} {

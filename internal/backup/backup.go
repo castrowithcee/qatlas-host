@@ -4,7 +4,7 @@
 // private to the service user.
 //
 // What may be touched is decided by the stack settings and nothing else: the listed data directories
-// below data/ and the listed volumes. Every path is checked again right before it is mounted, a target is
+// (data folders of the stack, see stacks.Stack.DataDirs) and the listed volumes. Every path is checked again right before it is mounted, a target is
 // emptied only inside the helper container on the mounted path, and no value from the working copy reaches a
 // shell: all calls are argv, the one helper script is a constant.
 package backup
@@ -35,10 +35,6 @@ const DefaultCallTimeout = time.Hour
 
 // restartTimeout bounds the start of the stack after a failure, independent of a canceled caller.
 const restartTimeout = 10 * time.Minute
-
-// dataRoot is the only folder below which data directories are backed up and restored: it is the host's own
-// area in the stacks working copy, never tracked by git.
-const dataRoot = "data"
 
 // Errors the callers can tell apart.
 var (
@@ -120,7 +116,7 @@ type Result struct {
 // is removed. When only the start after a successful backup fails, the backup stays and is returned with the
 // error.
 func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, log Logger) (res Result, err error) {
-	b, stackAbs, err := m.prepare(st)
+	b, stackAbs, err := m.prepare(st, false)
 	if err != nil {
 		return Result{}, err
 	}
@@ -208,7 +204,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 		return Result{}, err
 	}
 	log.Step("retention")
-	removed, rerr := m.retain(st.Name, b.Keep, b.MaxAgeDays, id)
+	removed, rerr := m.retain(st.Name, b.Keep, b.MaxAgeDays, id, spareFrom(ctx))
 	if rerr != nil {
 		// The backup itself succeeded; a leftover old backup must not fail it.
 		log.Printf("an old backup could not be removed: %v", rerr)
@@ -226,7 +222,7 @@ func (m *Manager) Create(ctx context.Context, st stacks.Stack, commit string, lo
 // A failure after the first target was emptied leaves the stack stopped, because it would run on half-restored
 // data; the error says so.
 func (m *Manager) Restore(ctx context.Context, st stacks.Stack, id string, log Logger) (meta Meta, err error) {
-	b, stackAbs, err := m.prepare(st)
+	b, stackAbs, err := m.prepare(st, true)
 	if err != nil {
 		return Meta{}, err
 	}
@@ -370,26 +366,6 @@ func kindName(k string) string {
 	return EngineSystem
 }
 
-func (m *Manager) prepare(st stacks.Stack) (*stacks.Backup, string, error) {
-	if m.Exec == nil {
-		return nil, "", errors.New("backup manager has no executor")
-	}
-	if st.Err != nil {
-		return nil, "", fmt.Errorf("stack %s cannot be backed up: %w", st.Name, st.Err)
-	}
-	if !ValidStack(st.Name) {
-		return nil, "", fmt.Errorf("stack name %q cannot be used for backups", st.Name)
-	}
-	if st.Rules == nil || st.Rules.Backup == nil {
-		return nil, "", ErrNoRules
-	}
-	abs, err := filepath.Abs(st.Dir)
-	if err != nil || st.Dir == "" {
-		return nil, "", errors.New("stack has no usable directory")
-	}
-	return st.Rules.Backup, abs, nil
-}
-
 func contains(list []string, s string) bool {
 	for _, x := range list {
 		if x == s {
@@ -450,18 +426,9 @@ func (m *Manager) resolve(ctx context.Context, st stacks.Stack, stackAbs string,
 		}
 		switch w.Kind {
 		case KindPath:
-			if w.Name != dataRoot && !strings.HasPrefix(w.Name, dataRoot+"/") {
-				return nil, fmt.Errorf("backup path %q is not below %s/; only data directories are backed up and restored", w.Name, dataRoot)
-			}
-			abs, exists, err := stacks.ResolveDir(stackAbs, w.Name)
+			abs, exists, err := resolvePath(st, stackAbs, w.Name, strict)
 			if err != nil {
-				return nil, fmt.Errorf("backup path %q: %w", w.Name, err)
-			}
-			if !mountPath.MatchString(abs) {
-				return nil, fmt.Errorf("backup path %q cannot be mounted (letters, digits and ._/@+- only)", w.Name)
-			}
-			if !exists && strict {
-				return nil, fmt.Errorf("backup path %q does not exist", w.Name)
+				return nil, err
 			}
 			t.abs, t.exists = abs, exists
 		case KindVolume:
@@ -488,6 +455,25 @@ func (m *Manager) resolve(ctx context.Context, st stacks.Stack, stackAbs string,
 		out = append(out, t)
 	}
 	return out, nil
+}
+
+// resolvePath checks a backup path against the data folders of the stack and resolves it below the stack
+// directory. A backup (strict) needs the folder to exist.
+func resolvePath(st stacks.Stack, stackAbs, name string, strict bool) (abs string, exists bool, err error) {
+	if !st.InDataDir(name) {
+		return "", false, fmt.Errorf("backup path %q is not a data folder of the stack or below one; only data folders are backed up and restored", name)
+	}
+	abs, exists, err = stacks.ResolveDir(stackAbs, name)
+	if err != nil {
+		return "", false, fmt.Errorf("backup path %q: %w", name, err)
+	}
+	if !mountPath.MatchString(abs) {
+		return "", false, fmt.Errorf("backup path %q cannot be mounted (letters, digits and ._/@+- only)", name)
+	}
+	if !exists && strict {
+		return "", false, fmt.Errorf("backup path %q does not exist", name)
+	}
+	return abs, exists, nil
 }
 
 func (m *Manager) volumeExists(ctx context.Context, log Logger, stackAbs, name string) error {

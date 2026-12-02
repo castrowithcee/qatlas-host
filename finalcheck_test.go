@@ -1,0 +1,177 @@
+package main
+
+import (
+	"fmt"
+	"os"
+	"regexp"
+	"slices"
+	"strings"
+	"testing"
+
+	"go.yaml.in/yaml/v3"
+)
+
+type finalCheckFile struct {
+	Jobs struct {
+		Part struct {
+			Strategy struct {
+				Matrix struct {
+					Include []map[string]string `yaml:"include"`
+				} `yaml:"matrix"`
+			} `yaml:"strategy"`
+			Steps []struct {
+				If  string            `yaml:"if"`
+				Env map[string]string `yaml:"env"`
+				Run string            `yaml:"run"`
+			} `yaml:"steps"`
+		} `yaml:"part"`
+	} `yaml:"jobs"`
+}
+
+func TestFinalCheckCoverage(t *testing.T) {
+	workflow, err := os.ReadFile(".github/workflows/final-check.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sections, err := os.ReadFile("e2e/sections.sh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, gap := range finalCheckGaps(workflow, sections) {
+		t.Error(gap)
+	}
+}
+
+// shellBlock returns the lines of the single-quoted assignment name='...' in a shell script.
+func shellBlock(script, name string) []string {
+	_, rest, ok := strings.Cut(script, "\n"+name+"='")
+	if !ok {
+		return nil
+	}
+	body, _, _ := strings.Cut(rest, "\n'")
+	return strings.Split(strings.TrimSpace(body), "\n")
+}
+
+// finalCheckGaps lists what the parts of the final check leave uncovered.
+func finalCheckGaps(workflow, sectionsScript []byte) []string {
+	var wf finalCheckFile
+	if err := yaml.Unmarshal(workflow, &wf); err != nil {
+		return []string{"final-check.yml does not parse: " + err.Error()}
+	}
+	script := string(sectionsScript)
+	needs := map[string][]string{}
+	for _, line := range shellBlock(script, "scenario_needs") {
+		if f := strings.Fields(line); len(f) > 0 {
+			needs[f[0]] = f[1:]
+		}
+	}
+	var registered []string
+	for _, line := range shellBlock(script, "scenario_register") {
+		if f := strings.Fields(line); len(f) > 0 {
+			registered = append(registered, f[0])
+		}
+	}
+	if len(needs) == 0 || len(registered) == 0 {
+		return []string{"scenario_register or scenario_needs not found in e2e/sections.sh"}
+	}
+	gaps := sectionGaps(wf, needs, registered)
+	gaps = append(gaps, commandGaps(wf)...)
+	return append(gaps, scenarioStepGaps(wf)...)
+}
+
+// sectionGaps checks that the parts together run every registered section, with the sections they need.
+func sectionGaps(wf finalCheckFile, needs map[string][]string, registered []string) []string {
+	var gaps []string
+	covered := map[string]bool{}
+	var add func(string)
+	add = func(s string) {
+		if covered[s] {
+			return
+		}
+		covered[s] = true
+		for _, n := range needs[s] {
+			add(n)
+		}
+	}
+	for _, p := range wf.Jobs.Part.Strategy.Matrix.Include {
+		for _, s := range strings.Fields(p["sections"]) {
+			if _, ok := needs[s]; !ok {
+				gaps = append(gaps, fmt.Sprintf("part %q names the unknown section %q", p["part"], s))
+				continue
+			}
+			add(s)
+		}
+	}
+	var missing []string
+	for _, s := range slices.Compact(slices.Sorted(slices.Values(registered))) {
+		if !covered[s] {
+			missing = append(missing, s)
+		}
+	}
+	if len(missing) > 0 {
+		gaps = append(gaps, "no part of final-check.yml runs the sections "+strings.Join(missing, ", "))
+	}
+	return gaps
+}
+
+// commandGaps checks that an existing part runs `just test` and one runs `just test-ext`.
+func commandGaps(wf finalCheckFile) []string {
+	parts := map[string]bool{}
+	for _, p := range wf.Jobs.Part.Strategy.Matrix.Include {
+		parts[p["part"]] = true
+	}
+	ifPart := regexp.MustCompile(`matrix\.part == '([^']+)'`)
+	var gaps []string
+	for _, cmd := range []string{"just test", "just test-ext"} {
+		found := false
+		for _, st := range wf.Jobs.Part.Steps {
+			m := ifPart.FindStringSubmatch(st.If)
+			for _, line := range strings.Split(st.Run, "\n") {
+				if strings.TrimSpace(line) == cmd && m != nil && parts[m[1]] {
+					found = true
+				}
+			}
+		}
+		if !found {
+			gaps = append(gaps, fmt.Sprintf("no part runs %q: need a step with `if: matrix.part == '<part>'` of an existing part", cmd))
+		}
+	}
+	return gaps
+}
+
+// scenarioStepGaps checks that a step hands matrix.sections to `just test-e2e` through an env variable.
+func scenarioStepGaps(wf finalCheckFile) []string {
+	for _, st := range wf.Jobs.Part.Steps {
+		for k, v := range st.Env {
+			if strings.Contains(v, "matrix.sections") && regexp.MustCompile(`just test-e2e \$`+k+`\b`).MatchString(st.Run) {
+				return nil
+			}
+		}
+	}
+	return []string{"no step passes matrix.sections through an env variable to `just test-e2e $VAR`"}
+}
+
+func TestFinalCheckGapsDetected(t *testing.T) {
+	workflow, err := os.ReadFile(".github/workflows/final-check.yml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sections, err := os.ReadFile("e2e/sections.sh")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, mutate := range map[string]func(string) string{
+		"part removed":    func(s string) string { return strings.Replace(s, "sections: source-git", "sections: source-local", 1) },
+		"unknown section": func(s string) string { return strings.Replace(s, "sections: heal", "sections: no-such-section", 1) },
+		"test-ext gone":   func(s string) string { return strings.Replace(s, "just test-ext", "true", 1) },
+		"sections unused": func(s string) string { return strings.Replace(s, "just test-e2e $SECTIONS", "just test-e2e", 1) },
+	} {
+		mutated := mutate(string(workflow))
+		if mutated == string(workflow) {
+			t.Fatalf("%s: mutation did not apply", name)
+		}
+		if len(finalCheckGaps([]byte(mutated), sections)) == 0 {
+			t.Errorf("%s: no gap reported", name)
+		}
+	}
+}

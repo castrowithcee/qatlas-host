@@ -45,7 +45,8 @@ func newContainerList(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Short: "List all containers of the host, grouped into own stacks, foreign projects and single containers",
 		Long: "list shows each group with its kind, name, state, uptime and restart count, and below a stack or project\n" +
 			"its containers with their images. The state is the worst of the group: unhealthy, restarting, stopped,\n" +
-			"starting or ok. A foreign project shows its working directory and compose files; a foreign project that\n" +
+			"starting, running or ok. ok is a running container whose health check passes, running one without a\n" +
+			"health check, so a group is ok only when all its containers are. A foreign project shows its working directory and compose files; a foreign project that\n" +
 			"has the name of a stack of this host but was started from another folder is marked as a conflict.\n\n" +
 			"--metrics adds CPU and memory of the running containers. Reading them takes about two seconds per\n" +
 			"running container, so the command may wait up to two minutes; if a reading fails or time runs out, the\n" +
@@ -76,7 +77,11 @@ func newContainerShow(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Use:   "show <name>",
 		Short: "Show the details of one container: ports, mounts, networks, labels and variable names",
 		Long: "show takes the name or the ID of a container and shows its group, state, ports, mounts, networks and\n" +
-			"labels, and the names of its environment variables. The values of the variables are never shown.",
+			"labels, and the names of its environment variables. The values of the variables are never shown.\n" +
+			"It also shows where the state comes from: the health check command, its interval, timeout and retries,\n" +
+			"and the last run with its time, exit code and output, or 'no health check'. The state is ok for a running\n" +
+			"container whose health check passes, running for one without a health check. Command and output are\n" +
+			"masked: secret values of an own stack are replaced, and a foreign or single container shows neither.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			d, err := locateContainer(c, state, engine, args[0], false)
@@ -187,7 +192,7 @@ func containerFailure(ctx context.Context, err error) error {
 		switch remote.Code {
 		case control.CodeDockerUnreachable:
 			return &cli.Failure{Code: output.CodeUnreachable, Message: "the container engine is not reachable",
-				NextStep: "Start the container engine, or point the service at its socket with 'qhost deploy-service run --docker-socket'.", Cause: err}
+				NextStep: "Run 'qhost doctor' to find the cause. Start the container engine, or point the service at its socket with 'qhost deploy-service run --docker-socket'.", Cause: err}
 		case control.CodeDockerPermission:
 			return &cli.Failure{Code: output.CodePermission, Message: "the service may not use the container engine",
 				NextStep: "Give the service user access to the engine's socket, then run the command again.", Cause: err}
@@ -314,7 +319,8 @@ func encodeContainerDetail(w io.Writer, format output.Format, d control.Containe
 			{Name: "name", Value: d.Name}, {Name: "id", Value: d.ID}, {Name: "engine", Value: d.Engine}, {Name: "kind", Value: d.Kind},
 			{Name: "project", Value: d.Project}, {Name: "conflict", Value: d.Conflict},
 			{Name: "image", Value: d.Image}, {Name: "state", Value: d.State}, {Name: "engine_state", Value: d.EngineState},
-			{Name: "health", Value: d.Health}, {Name: "uptime_seconds", Value: d.UptimeSeconds}, {Name: "restarts", Value: d.Restarts},
+			{Name: "health", Value: d.Health}, {Name: "health_check", Value: structured(format, d.HealthCheck)},
+			{Name: "uptime_seconds", Value: d.UptimeSeconds}, {Name: "restarts", Value: d.Restarts},
 			{Name: "metrics", Value: structured(format, d.Metrics)},
 			{Name: "ports", Value: structured(format, d.Ports)}, {Name: "mounts", Value: structured(format, d.Mounts)}, {Name: "networks", Value: structured(format, d.Networks)},
 			{Name: "labels", Value: d.Labels}, {Name: "env_names", Value: d.EnvNames},
@@ -358,6 +364,11 @@ func encodeContainerDetail(w io.Writer, format output.Format, d control.Containe
 		{Name: "ports", Value: strings.Join(ports, ", ")}, {Name: "mounts", Value: strings.Join(mounts, ", ")},
 		{Name: "networks", Value: strings.Join(networks, ", ")}, {Name: "labels", Value: strings.Join(labels, ", ")},
 		{Name: "env_names", Value: strings.Join(d.EnvNames, ", ")},
+	}
+	check, last := healthLines(d.HealthCheck)
+	fields = append(fields, output.Field{Name: "health_check", Value: check})
+	if last != "" {
+		fields = append(fields, output.Field{Name: "last_health_run", Value: last})
 	}
 	return output.Encode(w, format, output.Object{Fields: fields})
 }

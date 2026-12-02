@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                                            [?] Hilfe
-> [1 Stacks] 2 3 4 5 6 7                                                        
+> [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
           STACK                    VERSION     VERFÜGBAR  ZUSTAND   BEFUNDE     
           ──────────────────────────────────────────────────────────────────────
@@ -18,7 +18,7 @@
                                                                                 
                                                                                 
                                                                                 
-Warnung: 5 offene Vorschläge warten auf dich: 3 unter 6 (Vorschläge), 2 unter 7 
+Warnung: 5 offene Vorschläge warten auf dich: 3 unter 5 (Vorschläge), 2 unter 6 
 (System).                                                                       
 enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen      
-← voriger Bereich  → nächster Bereich  tab Zone  R Neu laden  q Beenden         
+← voriger Bereich  → nächster Bereich  tab Zone  m Menü  R Neu laden  q Beenden 

@@ -41,7 +41,9 @@ type detailState struct {
 	backups   control.BackupListResult
 	secrets   control.SecretListResult
 	cl, bk    part
+	origin    originState
 	sec       part
+	sizes     sizeState
 	hooks     HookListResult
 	hk        part
 	grants    control.GrantListResult
@@ -54,20 +56,6 @@ type changelogMsg struct {
 	stack string
 	gen   int
 	res   control.ChangelogResult
-	err   error
-}
-
-type backupsMsg struct {
-	stack string
-	gen   int
-	res   control.BackupListResult
-	err   error
-}
-
-type secretsMsg struct {
-	stack string
-	gen   int
-	res   control.SecretListResult
 	err   error
 }
 
@@ -93,48 +81,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readBackups(), m.readSecrets(), m.readHooks(), m.readGrants())...)
-}
-
-// readBackups reads the backups of the stack shown; a read under way is not asked twice.
-func (m *Model) readBackups() tea.Cmd {
-	d := &m.detail
-	if d.stack == "" || d.bk.loading {
-		return nil
-	}
-	d.bk.loading = true
-	ctx, b, stack, gen := m.engineCtx(d.engine), m.backend, d.stack, d.gen
-	return func() tea.Msg {
-		res, err := b.Backups(ctx, stack)
-		return backupsMsg{stack: stack, gen: gen, res: res, err: err}
-	}
-}
-
-// readSecrets reads the key names of the secrets of the stack shown.
-func (m *Model) readSecrets() tea.Cmd {
-	d := &m.detail
-	if d.stack == "" || d.sec.loading {
-		return nil
-	}
-	d.sec.loading = true
-	ctx, b, stack, gen := m.engineCtx(d.engine), m.backend, d.stack, d.gen
-	return func() tea.Msg {
-		res, err := b.Secrets(ctx, stack)
-		return secretsMsg{stack: stack, gen: gen, res: res, err: err}
-	}
-}
-
-func (m *Model) applySecrets(msg secretsMsg) {
-	d := &m.detail
-	if msg.gen != d.gen || msg.stack != d.stack {
-		return
-	}
-	d.sec.loading = false
-	if d.sec.err = msg.err; msg.err != nil {
-		d.sec.loaded, d.secrets = false, control.SecretListResult{}
-		return
-	}
-	d.sec.loaded, d.secrets = true, msg.res
+	return tea.Batch(append(cmds, m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -148,19 +95,6 @@ func (m *Model) applyChangelog(msg changelogMsg) {
 		return
 	}
 	d.cl.loaded, d.changelog = true, msg.res
-}
-
-func (m *Model) applyBackups(msg backupsMsg) {
-	d := &m.detail
-	if msg.gen != d.gen || msg.stack != d.stack {
-		return
-	}
-	d.bk.loading = false
-	if d.bk.err = msg.err; msg.err != nil {
-		d.bk.loaded, d.backups = false, control.BackupListResult{}
-		return
-	}
-	d.bk.loaded, d.backups = true, msg.res
 }
 
 // scrollDetail moves the first shown line of the detail and keeps it inside the text.
@@ -275,6 +209,7 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	section(textDetailHooks, func(w int) []string { return m.hookSectionLines(r, w) })
 	section(textDetailGrants, m.grantSectionLines)
 	section(textDetailBackups, m.backupLines)
+	lines = append(lines, m.sizeSection(width)...)
 	section(textDetailRuns, func(w int) []string { return m.runLines(r.engine, r.name, w) })
 	section(textDetailCapabilities, func(w int) []string { return m.capabilityLines(r.name, w) })
 	return lines
@@ -303,6 +238,7 @@ func (m *Model) stoppedSection(r stackRow, width int) []string {
 
 // summaryLines are the update mode, the state and the findings of the stack as the Stacks area has them.
 func (m *Model) summaryLines(r stackRow, width int) []string {
+	r.ceiling = "" // the ceiling belongs to the table cell only
 	values := cells(r, m.text, m.loc, map[string]kittui.TextStyle{})
 	columns := stackColumns(m.text, nil)
 	var labels []string
@@ -348,8 +284,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 		out = append(out, row(repairLabel, style, text))
 	}
 	if observe != nil {
-		out = append(out, row(observeLabel, kittui.StyleWarn,
-			m.text.Lookup(textObserveUntil, short(observe.Commit), observe.Until.In(m.loc).Format(lastRunLayout))))
+		out = append(out, m.observeLines(*observe, row, width)...)
 	}
 	if failedVersions != "" {
 		out = append(out, row(failedLabel, kittui.StyleWarn, m.text.Lookup(textFailedVersionsLine, failedVersions)))
@@ -583,30 +518,6 @@ func (m *Model) secretLines(width int) []string {
 	out := make([]string, len(d.secrets.Keys))
 	for i, k := range d.secrets.Keys {
 		out[i] = m.line(detailIndent, kittui.StyleText, k, width)
-	}
-	return out
-}
-
-func (m *Model) backupLines(width int) []string {
-	t, d := m.text, &m.detail
-	if note, ready := m.partNote(d.bk, width); !ready {
-		return note
-	}
-	if len(d.backups.Backups) == 0 {
-		return []string{m.line(detailIndent, kittui.StyleHint, t.Lookup(textBackupsNone), width)}
-	}
-	var out []string
-	for _, b := range d.backups.Backups {
-		out = append(out, m.line(detailIndent, kittui.StyleText, b.ID, width))
-		var facts []string
-		if !b.Created.IsZero() {
-			facts = append(facts, b.Created.In(m.loc).Format(lastRunLayout))
-		}
-		facts = append(facts, humanSize(b.Size))
-		out = append(out, m.line(detailIndent+2, kittui.StyleHint, strings.Join(facts, "  "), width))
-		if b.Incomplete {
-			out[len(out)-1] += "  " + m.styles.Render(kittui.StyleWarn, kittui.Escape(t.Lookup(textBackupIncomplete)))
-		}
 	}
 	return out
 }

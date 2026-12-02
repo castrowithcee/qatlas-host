@@ -27,7 +27,7 @@ type SourceLogPath struct {
 
 // SourceLogCommit is one commit. ID is the full commit id and Date the author date in RFC 3339. Author, Subject
 // and Paths are foreign text with the characters replaced that a terminal would act on. PathsTruncated says
-// more paths changed than are listed.
+// more paths changed than are listed, also when the byte budget of the answer cut the list.
 type SourceLogCommit struct {
 	ID             string          `json:"id"`
 	Author         string          `json:"author"`
@@ -37,7 +37,7 @@ type SourceLogCommit struct {
 	PathsTruncated bool            `json:"paths_truncated,omitempty"`
 }
 
-// SourceLogResult answers SourceLogCommand, newest first. The list stops at a byte budget well below
+// SourceLogResult answers SourceLogCommand, newest first. The list stops at a budget of encoded bytes well below
 // MaxResponseBytes, and Truncated says commits were left out, also when the git output limit ended the list.
 type SourceLogResult struct {
 	Path      string            `json:"path"`
@@ -57,8 +57,8 @@ type SourceShowArgs struct {
 	Commit string `json:"commit"`
 }
 
-// SourceShowResult answers SourceShowCommand. Diff is cut at a fixed size, well below MaxResponseBytes, and
-// Truncated says so.
+// SourceShowResult answers SourceShowCommand. Diff is cut at a git output size and at a budget of
+// encoded bytes, both well below MaxResponseBytes, and Truncated says so.
 type SourceShowResult struct {
 	Path      string `json:"path"`
 	Commit    string `json:"commit"`

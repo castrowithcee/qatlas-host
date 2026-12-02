@@ -41,7 +41,7 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"without a repository; the first commit would take the listed files and leave out the listed ones with\n" +
 			"the reason) or reject (with the reason and what to do). It shows the owner, group and mode of the\n" +
 			"folder, whether the service can write there and whether source add would have to set permissions\n" +
-			"(group qhost-deploy, group write, setgid), and per stack the functions, the findings and the containers\n" +
+			"(only for a rootless engine: group of the instance user, group write, setgid), and per stack the functions, the findings and the containers\n" +
 			"that run in the stack's folder: those of other Compose projects in the Docker engine of the service,\n" +
 			"and every container of the folder, also under the stack's own project name, in the rootless Docker\n" +
 			"engines of the host's users. Each conflict names its engine, system or rootless:<user>. A rootless\n" +
@@ -51,17 +51,17 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"--url is the SSH address to clone or to expect as origin; for a folder of files the list does not look\n" +
 			"at it, and the files the remote versions join the plan only when 'source add --url' compares. A\n" +
 			"folder on a read-only file system is rejected. A rejection is a complete answer and exits 0; read the\n" +
-			"case. Nothing is created, changed or fetched, and no value of an env file is shown. Run it with sudo.\n" +
+			"case. Nothing is created, changed or fetched, and no value of secrets.env or of a secret-like .env key is shown. Run it with sudo.\n" +
 			"As root, inspect adds what 'source add' would do to the folder: missing (the folder does not exist yet,\n" +
 			"which matters for clone), permissions (changed paths and a summary, only when source add would change\n" +
 			"permissions) and effect, a fingerprint of the case, missing, the listed and the left-out files and the\n" +
 			"permission changes. Pass the effect to 'source add --expect-effect' to apply exactly what was shown:\n" +
 			"add stops with the code state-changed when the effect differs by then. The address, the stacks and the\n" +
 			"containers are not part of the effect. A rejected folder has none of these fields.\n" +
-			"--include <path> (repeatable) plans a folder of files as if you had chosen that unclear file for the first\n" +
-			"commit, as 'source add --include' does: a file a stack mounts writable or names as a secrets file. The\n" +
+			"--include <path> (repeatable) plans a folder of files as if you had chosen that file for the first\n" +
+			"commit, as 'source add --include' does: a file a stack mounts writable or names as a secrets file, or a file no stack refers to (selectable) outside data folders and not secrets.env. The\n" +
 			"choice is part of the effect, so pass the same --include to 'source add' together with the effect; an\n" +
-			"effect worked out with another choice makes add stop with state-changed. A path that is not unclear is\n" +
+			"effect worked out with another choice makes add stop with state-changed. A path that cannot be chosen is\n" +
 			"refused.\n" +
 			"--engine inspects the folder as it would be taken over into that Docker engine: system (the default) or\n" +
 			"rootless:<user>. The deploy service and the service account of that engine decide the permissions and the\n" +
@@ -86,7 +86,7 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	inspect.Flags().StringVar(&engine, "engine", "", "Docker engine the folder would be taken over into: system (default) or rootless:<user>")
 	group.AddCommand(inspect, newSourceAddCommand(program, state), newSourceRemoteCommand(program, state), newSourceCompareCommand(program, state), newSourceListCommand(program, state),
 		newSourceRemoveCommand(program, state), newSourceMoveCommand(program, state), newSourceChangesCommand(program, state),
-		newSourceDiffCommand(program, state), newSourceLogCommand(program, state), newSourceShowCommand(program, state), newSourceDiscardCommand(program, state), newSourceCommitCommand(program, state))
+		newSourceDiffCommand(program, state), newSourceLogCommand(program, state), newSourceShowCommand(program, state), newSourceDiscardCommand(program, state), newSourceCommitCommand(program, state), newSourceSecureCommand(program, state))
 	return group
 }
 
@@ -95,7 +95,7 @@ func runSourceInspect(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err != nil {
 		return err
 	}
-	if !structuredFormat(program.Format()) && res.Access != nil && res.Access.GitWritable != nil && !*res.Access.GitWritable {
+	if !structuredFormat(program.Format()) && targetOf(c.Context()).inst != nil && res.Access != nil && res.Access.GitWritable != nil && !*res.Access.GitWritable {
 		_, _ = fmt.Fprintln(c.ErrOrStderr(), gitNotWritableWarning)
 	}
 	obj := sourceResult(program.Format(), res)
@@ -112,8 +112,8 @@ func runSourceInspect(c *cobra.Command, program *cobracli.Program, state *notRun
 	return output.Encode(c.OutOrStdout(), program.Format(), obj)
 }
 
-const gitNotWritableWarning = "warning: the service cannot write .git; source add sets the group permissions, " +
-	"or commit as a member of the group qhost-deploy or with sudo -u qhost-deploy git"
+// gitNotWritableWarning is for a rootless engine; the service of the system engine is root and needs no access.
+const gitNotWritableWarning = "warning: the service cannot write .git; source add sets the group permissions"
 
 func structuredFormat(f output.Format) bool { return f == output.FormatJSON || f == output.FormatTOON }
 
@@ -130,6 +130,9 @@ func inspectSource(c *cobra.Command, state *notRunning, path, url string, includ
 	}
 	if err := credentialCall(c, state, control.SourceInspectCommand, control.SourceInspectArgs{Path: path, URL: url, Include: include}, &res); err != nil {
 		return res, err
+	}
+	if res.Case == control.SourceCaseReject && gitUnsafeFor(c, path) {
+		res.Fix = secureCommandHint(path)
 	}
 	// The service is sandboxed and sees every path that is not granted as read-only, so only this client can tell.
 	if res.Case != control.SourceCaseReject {
@@ -250,11 +253,7 @@ func sourceResult(format output.Format, res control.SourceInspectResult) output.
 		add("planned_file", p)
 	}
 	for _, e := range res.Excluded {
-		value := e.Path + ": " + e.Reason
-		if e.Stack != "" {
-			value += " (stack " + e.Stack + ")"
-		}
-		add("excluded", value)
+		add("excluded", excludedText(e))
 	}
 	for _, e := range res.Included {
 		add("included", e.Path+": "+e.Reason+" (chosen)")
@@ -266,30 +265,8 @@ func sourceResult(format output.Format, res control.SourceInspectResult) output.
 		}
 	}
 	for _, st := range res.Stacks {
-		p := "stack." + st.Name + "."
-		add(p+"folder", st.Folder)
-		for _, fn := range st.Functions {
-			value := "no"
-			if fn.Works {
-				value = "yes"
-			}
-			if fn.Mode != "" {
-				value += ", " + fn.Mode
-			}
-			value += ": " + fn.Reason
-			if fn.Action != "" {
-				value += " Action: " + fn.Action
-			}
-			add(p+fn.Function, value)
-		}
-		for _, fd := range st.Findings {
-			add(p+"finding."+fd.Rule, fd.Severity+": "+fd.Cause+" Fix: "+fd.Fix)
-		}
-		for _, u := range st.Unresolved {
-			add(p+"unresolved", u)
-		}
-		for _, cf := range st.Conflicts {
-			add(p+"conflict", conflictText(cf))
+		for _, sf := range stackFields(st) {
+			add(sf.Name, sf.Value)
 		}
 	}
 	for _, nc := range res.EnginesNotChecked {
@@ -305,6 +282,38 @@ func sourceResult(format output.Format, res control.SourceInspectResult) output.
 		add("containers_error", res.ContainersError)
 	}
 	return output.Object{Fields: f}
+}
+
+// stackFields are the text fields of one checked stack: its folder, the verdict per function and the findings.
+func stackFields(st control.SourceStack) []output.Field {
+	var f []output.Field
+	add := func(name string, value any) { f = append(f, output.Field{Name: name, Value: value}) }
+	p := "stack." + st.Name + "."
+	add(p+"folder", st.Folder)
+	for _, fn := range st.Functions {
+		value := "no"
+		if fn.Works {
+			value = "yes"
+		}
+		if fn.Mode != "" {
+			value += ", " + fn.Mode
+		}
+		value += ": " + fn.Reason
+		if fn.Action != "" {
+			value += " Action: " + fn.Action
+		}
+		add(p+fn.Function, value)
+	}
+	for _, fd := range st.Findings {
+		add(p+"finding."+fd.Rule, fd.Severity+": "+fd.Cause+" Fix: "+fd.Fix)
+	}
+	for _, u := range st.Unresolved {
+		add(p+"unresolved", u)
+	}
+	for _, cf := range st.Conflicts {
+		add(p+"conflict", conflictText(cf))
+	}
+	return f
 }
 
 func nameOrID(name string, id uint32) string {

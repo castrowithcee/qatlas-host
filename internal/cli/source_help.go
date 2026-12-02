@@ -1,0 +1,158 @@
+package cli
+
+import (
+	"strings"
+
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/helptopics"
+)
+
+// sourceShortHelp is the short form of every source command, by name. The Long of the command stays the complete
+// text: the manpage and --agent show it, 'help' and --help show the short form.
+var sourceShortHelp = map[string]string{
+	"inspect": `inspect tells which case applies to a folder (clone, adopt-clone, local, files or reject), shows its permissions, files, stacks and container conflicts, and changes nothing.
+
+- A rejection is a complete answer and exits 0; read the case.
+- As root it also shows the effect: pass it to 'source add --expect-effect' to apply exactly what was shown.
+- --include <path> plans a file of a folder of files into the first commit; --engine inspects for another Docker engine.
+- Run it with sudo.
+
+Example:
+  sudo qhost source inspect /opt/stacks/shop --url git@example.com:acme/shop.git`,
+
+	"add": `add inspects a folder like 'source inspect', shows the case and the changes it would make, and applies them only after you confirm: at a terminal by answering, without one with --yes.
+
+- A missing or empty folder is cloned from --url, a clone is taken over, a repository without a remote is bound locally, a folder of files gets a first commit of the files its stacks refer to.
+- Files left out go into a block of the .gitignore; --include <path> chooses an unclear file in advance.
+- --expect-effect applies exactly the effect that 'source inspect' showed; --engine names the Docker engine.
+- Run it with sudo. --yes never confirms a host key.
+
+Example:
+  sudo qhost source add /opt/stacks --url git@example.com:acme/stacks.git`,
+
+	"list": `list shows every bound stack folder: path, id, kind, repository address, head commit, last poll, poll error and engine. It changes nothing.
+
+- Root and administrators in the group qhost may read; run it without sudo.
+- With several deploy services it asks all of them and names one that cannot be asked.
+
+Example:
+  qhost source list`,
+
+	"remove": `remove releases the binding of a folder and drops the engine state of the source.
+
+- No file is deleted or changed and no container is stopped; the folder can be bound again with 'source add'.
+- It asks first, or needs --yes without a terminal. A source with an active run is refused.
+- Run it with sudo.
+
+Example:
+  sudo qhost source remove opt-stacks`,
+
+	"move": `move shows what moving the project in <folder> into the source <source> would do, and does it after you confirm.
+
+- Without --yes and without a terminal it is the preview only and changes nothing.
+- The preview shows the target folder, the files a commit takes, the check of the stack and the blocks and warnings with cause and fix. Blocks stop the move.
+- The folder is renamed into the source; data is never copied or deleted. --include <path> takes a file into the commit.
+- Steps: down, rename, permissions, commit, deploy. If one fails, everything is taken back.
+- Run it with sudo.
+
+Example:
+  sudo qhost source move /home/alice/shop --into /opt/stacks`,
+
+	"changes": `changes lists the files of a stack folder that differ from the last commit, with kind and stack.
+
+- A change in a stack keeps that stack out of a run until it is committed or discarded.
+- Root and administrators in the group qhost may read; run it without sudo.
+- --output json gives the list as data.
+
+Example:
+  qhost source changes opt-stacks`,
+
+	"diff": `diff shows what one file of a stack folder changed against the last commit as a unified diff.
+
+- Only root may ask for it, because it holds file contents: run it with sudo.
+- The text is cut after 256 KiB; truncated says so.
+
+Example:
+  sudo qhost source diff opt-stacks shop/compose.yaml`,
+
+	"discard": `discard takes the changes at the named files back: a modified or deleted file is restored, a new file is removed.
+
+- The edit is gone afterwards. It asks first (default no); without a terminal it needs --yes, with --agent always.
+- Each file must be one 'source changes' lists. A stack with an active run is refused.
+- Run it with sudo.
+
+Example:
+  sudo qhost source discard opt-stacks shop/compose.yaml`,
+
+	"commit": `commit makes one commit of exactly the named files and pushes it when the source has a remote.
+
+- --head is the full commit id that 'source changes' was read at; when the branch moved, nothing is committed.
+- Secret-like files stop the commit. A stack with an active run is refused.
+- Afterwards the normal run starts at once. Run it with sudo.
+
+Example:
+  sudo qhost source commit opt-stacks shop/compose.yaml --head <commit>`,
+
+	"log": `log lists the latest commits of a stack folder, newest first, with author, subject and changed paths.
+
+- --limit sets the number of commits (default 20, at most 200).
+- Root and administrators in the group qhost may read; run it without sudo.
+
+Example:
+  qhost source log opt-stacks --limit 5`,
+
+	"show": `show prints what one commit of a stack folder changed against its first parent as a unified diff.
+
+- <commit> is an id of at least 7 hexadecimal digits that 'source log' lists.
+- Only root may ask for it: run it with sudo.
+
+Example:
+  sudo qhost source show opt-stacks 1a2b3c4`,
+
+	"remote": `remote compares the history of a local source with the repository at the address and, after you confirm, makes it a remote source.
+
+- The state is empty, equal or different; the host never overwrites the remote.
+- Secret-like files in the commits to push stop the command.
+- --expect-state and --expect-commit apply exactly the comparison that 'source compare' showed.
+- Run it with sudo.
+
+Example:
+  sudo qhost source remote opt-stacks git@example.com:acme/stacks.git`,
+
+	"compare": `compare shows how the history of the repository at the address relates to a folder and changes nothing in it.
+
+- It shows the state, the branch and commit of the remote and secret-like files a push would publish.
+- The host key is confirmed at a terminal or with --fingerprint, and then pinned.
+- Run it with sudo.
+
+Example:
+  sudo qhost source compare /opt/stacks git@example.com:acme/stacks.git`,
+
+	"secure": `secure makes the .git of a stack folder of the system engine one that only root can change.
+
+- It shows what it changes and asks first, or needs --yes without a terminal.
+- Any other .git gives the folder the finding git-unsafe and stops fetch and run.
+- A rootless engine is refused. Run it with sudo.
+
+Example:
+  sudo qhost source secure /opt/stacks`,
+}
+
+// withSourceHelp moves the Long of each source command into its full help, sets the short form as Long and
+// returns the group.
+func withSourceHelp(group *cobra.Command) *cobra.Command {
+	for _, c := range group.Commands() {
+		short, ok := sourceShortHelp[c.Name()]
+		if !ok {
+			continue
+		}
+		if c.Annotations == nil {
+			c.Annotations = map[string]string{}
+		}
+		c.Annotations[cobracli.FullHelpAnnotation] = c.Long
+		c.Long = helptopics.Wrap(short+"\n\nThe complete text is in the manual: man qhost-source-"+strings.ToLower(c.Name())+".", 80)
+	}
+	return group
+}
