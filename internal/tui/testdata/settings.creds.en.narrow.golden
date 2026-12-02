@@ -2,6 +2,7 @@
   1 2 3 [4 Settings] 5 6 7                              
   [Credentials]                                         
 ────────────────────────────────────────────────────────
+                                  [ d remove ] [ n add ]
   NAME                STORED                            
   ────────────────────────────────────                  
 > registry.docker.io  2026-10-30 09:00                  
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-                                                        
-n add  d remove  esc back  m menu  R reload  1-7 area   
-q quit                                   ↑/↓ choose  1/2
+esc back  m menu  R reload  1-7 area  q quit            
+                                         ↑/↓ choose  1/2

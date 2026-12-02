@@ -2,6 +2,7 @@
   1 2 3 [4 Settings] 5 6 7                              
   [Notifications]                                       
 ────────────────────────────────────────────────────────
+                  [ d remove ] [ s send test ] [ n add ]
   NAME      TYPE     EVENTS              TARGET         
   ──────────────────────────────────────────────────────
   ops-hook  webhook  failed,rolled-back  -              
@@ -15,7 +16,6 @@
   ║ [ yes, do it ]  [ enter cancel ]                 ║  
   ║ y yes, do it  n/esc/enter cancel                 ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
                                                         
                                                         
                                                         

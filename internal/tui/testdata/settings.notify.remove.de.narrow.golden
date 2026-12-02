@@ -2,11 +2,11 @@
   1 2 3 [4 Einstellungen] 5 6 7                         
   [Benachrichtigungen]                                  
 ────────────────────────────────────────────────────────
+      [ d entfernen ] [ s Test senden ] [ n hinzufügen ]
   NAME      TYP      EREIGNISSE          ZIEL           
   ──────────────────────────────────────────────────────
   ops-hook  webhook  failed,rolled-back  -              
 > ops-mail  smtp     alle                mail.example.t…
-                                                        
   ╔═ Benachrichtigungen ═════════════════════════════╗  
   ║ ⚠ Den Kanal ops-mail entfernen?                  ║  
   ║                                                  ║  

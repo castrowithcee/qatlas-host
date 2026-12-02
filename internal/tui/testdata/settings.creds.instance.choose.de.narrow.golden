@@ -2,6 +2,7 @@
   1 2 3 [4 Einstellungen] 5 6 7                         
   [Zugangsdaten]                                        
 ────────────────────────────────────────────────────────
+                                           [ H Instanz ]
   Es gibt mehrere Deploy-Dienste, und keiner ist der    
   Standard. H wählt die Instanz, deren Einstellungen    
   diese Seite zeigt.                                    
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-                                                        
-H Instanz  n hinzufügen  d entfernen  esc Zurück  m Menü
+n hinzufügen  d entfernen  esc Zurück  m Menü           
 R Neu laden  1-7 Bereich  q Beenden        ↑/↓ Auswählen
