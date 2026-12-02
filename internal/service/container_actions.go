@@ -108,7 +108,7 @@ func (s *containerService) act(ctx context.Context, verb, ref string, grace time
 		if err != nil {
 			return err
 		}
-		res.ContainerSummary = s.summary(after.Container)
+		res.ContainerSummary = s.summary(after.Container, kind, project)
 		if kind == control.ContainerKindOwn {
 			var add, remove []string
 			if verb == "stop" {

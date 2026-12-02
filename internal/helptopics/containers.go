@@ -22,7 +22,7 @@ Kinds of a group:
 - single: a container that belongs to no Compose project
 - conflict: a foreign project that has the name of a stack of this host but was started from another folder; it is not the stack and is marked in the list
 
-Logs: --since and --until take a duration back from now (90s, 15m, 2h) or an RFC 3339 time; --tail shows the last n lines (default 100, at most 5000, 0 for all); --follow asks about once a second for new lines until Ctrl-C (exit code 0). Secret values of the stacks are masked and control characters replaced; --output json prints one object per line. The service answers in pages and the command continues at the time of the last line, so no line is repeated or missed; lines with the same time are never split between pages.
+Logs: --since and --until take a duration back from now (90s, 15m, 2h) or an RFC 3339 time; --tail shows the last n lines (default 100, at most 5000, 0 for all); --follow asks about once a second for new lines until Ctrl-C (exit code 0). Secret values are masked (those of the stack for a container of a stack, those of every stack for any other container) and control characters replaced; --output json prints one object per line. The service answers in pages and the command continues at the time of the last line, so no line is repeated or missed; lines with the same time are never split between pages.
 
 State of a group is the worst state of its containers, in this order: unhealthy, restarting, stopped, starting, running, ok (running is a container without a health check, ok one with a passing check). The uptime of a group is that of its youngest running container; restarts are summed.
 

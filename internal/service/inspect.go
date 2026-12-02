@@ -757,13 +757,11 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 	if err != nil {
 		return gitFailure(err)
 	}
-	// Values of the env files must not reach the answer, however a rule's text came to quote them.
+	// Secrets must not reach the answer, however a rule's text came to quote them. The other values of .env
+	// are not secret, and the file is committed on a move.
 	red := &redact.Redactor{}
 	for _, st := range list {
 		registerStackSecrets(red, st)
-		for _, val := range st.Env {
-			red.Add(val)
-		}
 	}
 	text := func(t string) string { return printable(red.Apply(t)) }
 	for i, rep := range reports {
