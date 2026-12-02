@@ -178,6 +178,7 @@ func (m *Model) moveLines(f *moveFlow, width int) []string {
 		lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadExcluded, len(left)), width))
 		lines = append(lines, m.entryLines(left, width)...)
 	}
+	lines = append(lines, m.moveSecretsLines(res.SecretsEnv, width)...)
 	issues := func(list []control.SourceMoveIssue, style kittui.TextStyle) {
 		for _, i := range list {
 			lines = append(lines, text(style, t.Lookup(textMoveIssue, i.Code, i.Reason))...)
@@ -196,6 +197,20 @@ func (m *Model) moveLines(f *moveFlow, width int) []string {
 	if len(res.Warnings) > 0 {
 		lines = append(lines, "", m.heading(textHeadWarning, width))
 		issues(res.Warnings, kittui.StyleWarn)
+	}
+	return lines
+}
+
+// moveSecretsLines names the planned change of a secrets.env that other users can reach.
+func (m *Model) moveSecretsLines(sc *control.SecretsEnvChange, width int) []string {
+	if sc == nil {
+		return nil
+	}
+	t := m.text
+	lines := []string{"", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadMoveSecrets), width)}
+	lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textMoveSecrets, sc.Path, sc.From, sc.To), width)...)
+	if sc.GroupRead {
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textMoveSecretsRead), width)...)
 	}
 	return lines
 }

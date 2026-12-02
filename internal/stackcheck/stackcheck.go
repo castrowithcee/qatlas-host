@@ -43,6 +43,9 @@ const (
 	RuleUnreadableStack    = "unreadable-stack"
 	RuleIgnoredFolder      = "ignored-stack-folder"
 	RuleWeakHealthcheck    = "weak-healthcheck"
+
+	RuleWritableFileNotSaved = "writable-file-not-saved"
+	RuleDataDirNotSaved      = "data-dir-not-saved"
 )
 
 // Functions, in the order of a report.
@@ -92,15 +95,19 @@ type Git interface {
 	IsIgnored(ctx context.Context, path string) (bool, error)
 }
 
+// isComplete reports whether tag is a stable version with a MAJOR.MINOR.PATCH core, which version.Select compares.
 func isComplete(tag string) bool {
-	_, ok := version.ParseCore(tag)
-	return ok
+	p, ok := version.Split(tag)
+	return ok && !p.Prerelease
 }
 
 // Option changes what Check assumes about the host.
 type Option func(*options)
 
-type options struct{ hostBackupOff bool }
+type options struct {
+	hostBackupOff bool
+	slowProbes    map[string][]SlowProbe
+}
 
 // HostBackupOff tells Check that the host switched backups off for all stacks.
 func HostBackupOff(off bool) Option { return func(o *options) { o.hostBackupOff = off } }
@@ -132,6 +139,10 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	out = append(out, errFindings(s)...)
 	out = append(out, folderFindings(s)...)
 	out = append(out, healthFindings(s)...)
+	if s.Err == nil {
+		out = append(out, backupFindings(s)...)
+	}
+	out = append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
 	out = append(out, secretsFileFindings(s, secretsErr)...)
@@ -245,12 +256,16 @@ func secretsFileFindings(s stacks.Stack, readErr error) []Finding {
 	case readErr != nil:
 		add(RuleUnreadableSecrets, SeverityError, readErr.Error(), fixSecretsFile)
 	}
-	if info, err := os.Lstat(filepath.Join(s.Dir, stacks.SecretsFile)); err == nil && info.Mode().IsRegular() && info.Mode().Perm()&0o006 != 0 {
+	if info, err := os.Lstat(filepath.Join(s.Dir, stacks.SecretsFile)); err == nil && info.Mode().IsRegular() && OpenSecretsMode(info.Mode().Perm()) {
 		add(RuleOpenSecretsEnv, SeverityWarning, fmt.Sprintf("secrets.env can be read or written by other users: its mode is %04o", info.Mode().Perm()),
 			"Remove the permissions of others, for example 'chmod o-rw secrets.env' in the stack folder.")
 	}
 	return out
 }
+
+// OpenSecretsMode reports whether a secrets.env with this mode can be read or written by other users: the
+// condition of the rule open-secrets-env, also what source add and source move put right.
+func OpenSecretsMode(perm fs.FileMode) bool { return perm&0o006 != 0 }
 
 var fixSecretsUnreadable = "Give the group of the deploy service read permission on secrets.env, for example 'chgrp <group> secrets.env' and " +
 	"'chmod g+r secrets.env' in the stack folder; qhost source add does this when it takes a folder over. qhost does not change the file itself."
@@ -317,8 +332,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 					"Set " + img.Var + " in .env and drop the default from the image reference."}
 			}
 		case !isComplete(img.Value):
-			skipped = append(skipped, problem{fmt.Sprintf("service %s, image %s: variable %s holds %q, which has no MAJOR.MINOR.PATCH core", img.Service, img.Image, img.Var, img.Value),
-				"Set " + img.Var + " in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3."})
+			skipped = append(skipped, incompleteProblem(img))
 		case !slices.Contains(vars, img.Var):
 			vars = append(vars, img.Var)
 		}
@@ -404,7 +418,11 @@ func errFindings(s stacks.Stack) []Finding {
 			Fix: "Correct .env (KEY=VALUE per line); the stack is deployed, but not updated, until it parses."}}
 	}
 	if s.Err == nil {
-		return nil
+		var out []Finding
+		for _, u := range s.UnusedRules {
+			out = append(out, Finding{Stack: s.Name, Rule: RuleUnknownRulesVar, Severity: SeverityWarning, Cause: u.String(), Fix: stacks.UnusedRuleFix})
+		}
+		return out
 	}
 	mk := func(rule, cause, fix string) Finding {
 		return Finding{Stack: s.Name, Rule: rule, Severity: SeverityError, Cause: cause, Fix: fix}
@@ -429,9 +447,6 @@ func errFindings(s stacks.Stack) []Finding {
 				"Name regular files inside the stack folder by relative path, without '..' and without links."))
 		}
 		return out
-	case errors.As(s.Err, &rules) && rules.Variable != "":
-		return []Finding{mk(RuleUnknownRulesVar, cause,
-			"Name an image version variable of this stack in the stack settings ('qhost stack settings set'), or add the variable to the image reference.")}
 	case errors.As(s.Err, &rules):
 		return []Finding{mk(RuleInvalidRules, cause, "Correct the stack settings in the qhost TUI or with 'qhost stack settings set'; 'qhost help stack-settings' lists the fields.")}
 	}

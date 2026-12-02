@@ -14,9 +14,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-// dataFolder is the stack folder the host keeps the data of a stack in, as in the backup rules.
-const dataFolder = "data"
-
 // Engine is what the measurement asks the container engine of the service, and only that engine.
 type Engine interface {
 	// VolumeNames maps each volume key of the Compose file to the name of the Docker volume.
@@ -57,7 +54,7 @@ func (m *Measurer) Measure(ctx context.Context, st stacks.Stack) control.StackSi
 	if err != nil || st.Dir == "" {
 		abs = ""
 	}
-	m.measureData(ctx, abs, &out)
+	m.measureData(ctx, st, abs, &out)
 	m.measureEngine(ctx, st, &out)
 	m.measureBackups(ctx, st, abs, &out)
 	return out
@@ -67,17 +64,29 @@ func (m *Measurer) tree(ctx context.Context, path string) (control.SizePart, err
 	return Tree(ctx, path, m.Limits)
 }
 
-func (m *Measurer) measureData(ctx context.Context, abs string, out *control.StackSize) {
-	dir, exists, err := stacks.ResolveDir(abs, dataFolder)
-	switch {
-	case err != nil:
-		out.Missing = append(out.Missing, control.SizeMissingData)
-	case exists:
+// measureData adds up the data folders of the stack, the ones a default backup saves; see stacks.Stack.DataDirs.
+func (m *Measurer) measureData(ctx context.Context, st stacks.Stack, abs string, out *control.StackSize) {
+	var sum control.SizePart
+	found := false
+	for _, rel := range st.DataDirs() {
+		dir, exists, err := stacks.ResolveDir(abs, rel)
+		if err != nil {
+			out.Missing = append(out.Missing, control.SizeMissingData)
+			continue
+		}
+		if !exists {
+			continue
+		}
 		p, err := m.tree(ctx, dir)
 		if err != nil {
-			return
+			continue
 		}
-		out.Data = &p
+		sum.Bytes += p.Bytes
+		sum.AtLeast = sum.AtLeast || p.AtLeast
+		found = true
+	}
+	if found {
+		out.Data = &sum
 	}
 }
 

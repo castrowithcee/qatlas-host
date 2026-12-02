@@ -96,6 +96,18 @@ type SourceMoveResult struct {
 	ContainersChecked bool                `json:"containers_checked"`
 	ContainersError   string              `json:"containers_error,omitempty"`
 	EnginesNotChecked []EngineNotChecked  `json:"engines_not_checked,omitempty"`
+	SecretsEnv        *SecretsEnvChange   `json:"secrets_env,omitempty"`
+}
+
+// SecretsEnvChange is the change the move plans for a secrets.env that other users can reach: Path is the file in
+// the folder as it is now, From and To its mode before and after, as four octal digits, GroupRead whether the
+// group of the service account also gets read permission (a rootless engine). The owner never changes. The client
+// adds it to the preview; no content is part of it.
+type SecretsEnvChange struct {
+	Path      string `json:"path"`
+	From      string `json:"from"`
+	To        string `json:"to"`
+	GroupRead bool   `json:"group_read"`
 }
 
 // SourceFolderCommitCommand commits a project folder that lies in a source and is not versioned yet, with a
