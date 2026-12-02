@@ -6,7 +6,7 @@ screens: [stacks/changes, title:title.diff]
 ---
 # Uncommitted changes
 
-The view lists the files of a stack folder that differ from its last commit, each marked modified, new or deleted, with its stack.
+The view lists the files of a stack folder that differ from its last commit, each marked modified, new or deleted, with its stack, empty for a file outside the stacks.
 
 - {enter} shows the diff of the marked file. Without root it is read through sudo after a question. Nothing changes.
 - {delete} discards the change of the marked file, after a question.

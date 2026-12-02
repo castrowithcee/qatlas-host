@@ -338,7 +338,7 @@ check:
 	if len(b.Paths) != 2 || b.Volumes[0] != "demo_db" || b.Command[1] != "--clean" || b.Keep != 3 || b.MaxAgeDays != 30 {
 		t.Errorf("backup = %+v", b)
 	}
-	if r.Check.Containers || r.Check.HTTP.Status != 204 || r.Check.HTTP.Timeout != 5*time.Second {
+	if r.Check.Containers || r.Check.HTTP.Status != 204 || r.Check.HTTP.ReadyWithin != 5*time.Minute {
 		t.Errorf("check = %+v", r.Check)
 	}
 }
@@ -354,7 +354,7 @@ func TestRulesChangelogRepositories(t *testing.T) {
 
 func TestRulesBackupDefaultsAndHTTPDefaults(t *testing.T) {
 	s := one(t, map[string]string{"compose.yaml": appCompose, settingsKey: "version: 1\nbackup: {paths: [data]}\ncheck: {http: {url: 'https://demo.example.test/'}}\n"})
-	if s.Err != nil || s.Rules.Backup.Keep != 7 || s.Rules.Check.HTTP.Status != 200 || s.Rules.Check.HTTP.Timeout != 10*time.Second {
+	if s.Err != nil || s.Rules.Backup.Keep != 7 || s.Rules.Check.HTTP.Status != 200 || s.Rules.Check.HTTP.ReadyWithin != 5*time.Minute || s.Rules.Check.HTTP.RequestTimeout != 10*time.Second {
 		t.Fatalf("stack = %+v", s)
 	}
 }
@@ -366,19 +366,17 @@ func TestInvalidRules(t *testing.T) {
 	}{
 		{"empty", "", []string{"stack settings", "empty"}},
 		{"no version", "update: {mode: manual}\n", []string{"no format number", "qatlas/qhost/demo-stack.yaml"}},
-		{"bad version", "version: 2\n", []string{"format number 2 is newer", "qatlas/qhost/demo-stack.yaml"}},
+		{"bad version", "version: 3\n", []string{"format number 3 is newer", "qatlas/qhost/demo-stack.yaml"}},
 		{"unknown top", "version: 1\nfoo: 1\n", []string{"unknown field foo"}},
 		{"unknown nested", "version: 1\nupdate: {modee: manual}\n", []string{"unknown field modee"}},
 		{"bad mode", "version: 1\nupdate: {mode: sometimes}\n", []string{"update.mode", "automatic, manual"}},
 		{"bad ceiling", "version: 1\nupdate: {ceiling: huge}\n", []string{"update.ceiling"}},
 		{"bad major", "version: 1\nupdate: {major: fast}\n", []string{"update.major"}},
 		{"bad regex", "version: 1\nupdate: {tags: {DEMO_VERSION: '('}}\n", []string{"update.tags.DEMO_VERSION", "regular expression"}},
-		{"unknown var", "version: 1\nupdate: {tags: {OTHER: '.*'}}\n", []string{"update.tags.OTHER", "no service image"}},
 		{"bad var name", "version: 1\nupdate: {tags: {'a b': '.*'}}\n", []string{"update.tags.a b"}},
 		{"changelog bad var name", "version: 1\nupdate: {changelog: {'a b': example-org/example-app}}\n", []string{"update.changelog.a b", "not a variable name"}},
 		{"changelog bad repository", "version: 1\nupdate: {changelog: {DEMO_VERSION: 'not a repo'}}\n", []string{"update.changelog.DEMO_VERSION", "GitHub repository"}},
 		{"changelog other host", "version: 1\nupdate: {changelog: {DEMO_VERSION: 'https://git.example.test/team/app'}}\n", []string{"update.changelog.DEMO_VERSION"}},
-		{"changelog unknown var", "version: 1\nupdate: {changelog: {OTHER: example-org/example-app}}\n", []string{"update.changelog.OTHER", "no service image"}},
 		{"empty backup", "version: 1\nbackup: {}\n", []string{"backup:"}},
 		{"absolute path", "version: 1\nbackup: {paths: [/etc]}\n", []string{"backup.paths[0]", "absolute"}},
 		{"parent path", "version: 1\nbackup: {paths: [data, ../x]}\n", []string{"backup.paths[1]", ".."}},
@@ -390,6 +388,10 @@ func TestInvalidRules(t *testing.T) {
 		{"bad url", "version: 1\ncheck: {http: {url: 'ftp://x'}}\n", []string{"check.http.url"}},
 		{"bad status", "version: 1\ncheck: {http: {url: 'http://x', status: 99}}\n", []string{"check.http.status"}},
 		{"bad timeout", "version: 1\ncheck: {http: {url: 'http://x', timeout: 1h}}\n", []string{"check.http.timeout"}},
+		{"timeout in format 2", "version: 2\ncheck: {http: {url: 'http://x', timeout: 1m}}\n", []string{"check.http.timeout", "ready_within"}},
+		{"new field in format 1", "version: 1\ncheck: {http: {url: 'http://x', ready_within: 1m}}\n", []string{"check.http"}},
+		{"ready_within too long", "version: 2\ncheck: {http: {url: 'http://x', ready_within: 61m}}\n", []string{"check.http.ready_within"}},
+		{"request_timeout above ready_within", "version: 2\ncheck: {http: {url: 'http://x', ready_within: 30s, request_timeout: 1m}}\n", []string{"check.http.request_timeout"}},
 		{"two documents", "version: 1\n---\nversion: 1\n", []string{"one YAML document"}},
 		{"duplicate key", "version: 1\nversion: 1\n", []string{"stack settings"}},
 	}

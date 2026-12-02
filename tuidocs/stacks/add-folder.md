@@ -19,7 +19,7 @@ Keys of a question:
 - {yes} makes the changes listed below. The last question shows the command it runs, and without root it asks for the sudo password first.
 - {no} cancels. {enter} takes the marked answer, which is cancel.
 - {withremote} takes a folder of files in together with a remote, and asks for its address.
-- {choose} picks unclear files for the first commit.
+- {choose} picks unclear files, and files no stack refers to, for the first commit.
 - {up} and {down} scroll the question.
 
 Compare the fingerprint of the host key with the git platform before {yes}.

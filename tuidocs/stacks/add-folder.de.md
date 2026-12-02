@@ -17,7 +17,7 @@ Tasten einer Frage:
 - {yes} macht die darunter aufgelisteten Änderungen. Die letzte Frage zeigt den Befehl, den sie ausführt, und fragt ohne root zuerst nach dem sudo-Passwort.
 - {no} bricht ab. {enter} nimmt die markierte Antwort, nämlich Abbrechen.
 - {withremote} nimmt einen Ordner mit Dateien zusammen mit einem Remote auf und fragt nach dessen Adresse.
-- {choose} wählt unklare Dateien für den ersten Commit.
+- {choose} wählt unklare Dateien und Dateien, auf die kein Stack verweist, für den ersten Commit.
 - {up} und {down} blättern in der Frage.
 
 Vergleiche den Fingerabdruck des Host-Schlüssels vor {yes} mit der Git-Plattform.

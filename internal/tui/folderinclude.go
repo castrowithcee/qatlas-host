@@ -21,7 +21,7 @@ const actChoose kittui.ActionID = "choose"
 func unclear(res control.SourceInspectResult) []control.SourceExcluded {
 	var out []control.SourceExcluded
 	for _, e := range res.Excluded {
-		if control.SourceUnclear(e.Reason) {
+		if control.SourceChoosable(e) {
 			out = append(out, e)
 		}
 	}

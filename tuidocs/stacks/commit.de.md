@@ -4,7 +4,7 @@ keywords: [committen, Push, abgelehnt, Secrets, geschützter Branch, Läufe]
 ---
 # Änderungen committen
 
-Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. Der normale Lauf rollt danach ihre Stacks aus.
+Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. Der normale Lauf rollt danach ihre Stacks aus, Dateien außerhalb der Stacks lösen keinen Lauf aus.
 
 - {yes} committet und pusht bei einem Klon. Ohne root zeigt die Frage den sudo-Befehl, den Ja ausführt.
 - {no} bricht ab, und {enter} nimmt die markierte Antwort, nämlich Abbrechen.

@@ -1,0 +1,66 @@
+package updates
+
+import (
+	"context"
+	"slices"
+
+	"github.com/castrowithcee/qatlas-host/internal/registry"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
+)
+
+// textPeerFailed is stored for an image whose variable is shared with an image that could not be judged: the
+// variable gets no version then, whatever this image's own registry answered.
+const textPeerFailed = "another image of the version variable could not be checked"
+
+// variableImages returns the distinct images that use the variable as their tag, in the stack's order.
+func variableImages(images []stacks.ImageVar, name string) []stacks.ImageVar {
+	var out []stacks.ImageVar
+	for _, img := range images {
+		if img.Var == name && !slices.ContainsFunc(out, func(o stacks.ImageVar) bool { return o.Image == img.Image }) {
+			out = append(out, img)
+		}
+	}
+	return out
+}
+
+// common returns the tags that every one of the images lists, in the order of the first listing. A listing
+// that failed, or an invalid image reference (textBadImage), stops it: failed is then the index of that image
+// and text says why, and there are no tags. Otherwise failed is -1. One image gives its listing as it is.
+func (r *run) common(ctx context.Context, imgs []stacks.ImageVar) (tags []string, failed int, text string) {
+	for i, img := range imgs {
+		repo, err := registry.ParseRepo(img.Image)
+		if err != nil {
+			return nil, i, textBadImage
+		}
+		res := r.list(ctx, repo)
+		if res.text != "" {
+			return nil, i, res.text
+		}
+		if i == 0 {
+			tags = res.tags
+			continue
+		}
+		has := make(map[string]bool, len(res.tags))
+		for _, t := range res.tags {
+			has[t] = true
+		}
+		tags = slices.DeleteFunc(slices.Clone(tags), func(t string) bool { return !has[t] })
+	}
+	return tags, -1, ""
+}
+
+// variableTags is common for Plan: the tags of the variable's images as candidates, or the PlanError, or the
+// context's error.
+func (r *run) variableTags(ctx context.Context, st stacks.Stack, name string) ([]string, error) {
+	tags, failed, text := r.common(ctx, variableImages(st.Images, name))
+	if failed >= 0 && text == textBadImage {
+		return nil, &PlanError{Kind: PlanRefused, Variable: name, Text: text}
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if failed >= 0 {
+		return nil, &PlanError{Kind: PlanRegistry, Variable: name, Text: text}
+	}
+	return tags, nil
+}

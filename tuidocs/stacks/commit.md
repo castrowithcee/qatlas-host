@@ -6,7 +6,7 @@ screens: [title:title.commit, title:title.commitrefused]
 ---
 # Commit the changes
 
-The question names the number of files and the folder, and lists the files. The normal run then deploys their stacks.
+The question names the number of files and the folder, and lists the files. The normal run then deploys their stacks; files outside the stacks start no run.
 
 - {yes} commits, and for a clone pushes. Without root the question shows the sudo command that Yes runs.
 - {no} cancels, and {enter} takes the marked answer, which is cancel.

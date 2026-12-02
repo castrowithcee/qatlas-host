@@ -17,6 +17,7 @@ Stored source:
 What is taken:
 - The versions come from the .env of the commit the source deployed last, not from its working copy.
 - Images are matched by their repository, not by the name of the variable. Every image version variable of the target whose image the source also runs gets the version of the source. An image only the target runs stays as it is, an image only the source runs is ignored. When the match is ambiguous, because a repository appears in several variables of one stack, the command refuses and names the images.
+- A variable that is the tag of several images of the target moves in one step. Each of its images is judged on its own, by the version check and, with compare_images, by the fingerprint; the source must run every image of the variable in the same version. When it runs them in different versions, or runs only some of them, the command refuses and names the variable and the images.
 - Source and target must be on the same host. They may be in different stack folders and in different engines; --engine names the engine of the target and --source-engine that of the source, each needed only when several engines have a stack of that name. Taking over between hosts stays qhost stack update --version.
 
 Rules at the target, the same as for qhost stack update <target> --version:

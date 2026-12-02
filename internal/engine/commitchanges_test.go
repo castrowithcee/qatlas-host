@@ -37,7 +37,7 @@ func TestCommitChangesCommitsTheSortedPathsAndNamesThePerson(t *testing.T) {
 func TestCommitChangesRefusesAListThatIsNotExactlyChangesAndAStackThatDoesNotLoad(t *testing.T) {
 	r := commitRig(t)
 	for _, p := range []string{"web/secrets.env", "web/missing.txt", "../db/.env", "", "web"} {
-		if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env", p}, "x"); err != ErrNotChanged {
+		if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env", p}, "x"); !errors.Is(err, ErrNotChanged) {
 			t.Errorf("commit with %q = %v", p, err)
 		}
 	}

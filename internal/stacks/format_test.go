@@ -10,7 +10,7 @@ import (
 
 func TestUnknownSettingsFormatNumberIsRefusedAndKept(t *testing.T) {
 	for name, doc := range map[string]string{
-		"higher":  "version: 2\nupdate:\n  mode: manual\n  added_later: true\n",
+		"higher":  "version: 3\nupdate:\n  mode: manual\n  added_later: true\n",
 		"missing": "update:\n  mode: manual\n",
 	} {
 		t.Run(name, func(t *testing.T) {

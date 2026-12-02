@@ -6,7 +6,7 @@ screens: [title:title.include]
 ---
 # Choose unclear files
 
-A folder of files gets a first commit of the files its stacks need. Unclear files, which a stack mounts writable or names as a secrets file, stay out unless you choose them, because data or a secret may be in them. The form lists each one with its reason.
+A folder of files gets a first commit of the files its stacks need. Unclear files, which a stack mounts writable or names as a secrets file, stay out unless you choose them, because data or a secret may be in them. A file no stack refers to, such as a README, can be chosen as well. The form lists each one with its reason.
 
 - {toggle} ticks or unticks the file under the cursor. Ticked files go into the first commit.
 - {up} and {down} move between the files.

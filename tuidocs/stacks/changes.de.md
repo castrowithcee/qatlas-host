@@ -4,7 +4,7 @@ keywords: [Änderungen, nicht committet, committen, geändert, neu, gelöscht]
 ---
 # Nicht committete Änderungen
 
-Die Ansicht listet die Dateien eines Stack-Ordners, die von seinem letzten Commit abweichen, jede als geändert, neu oder gelöscht markiert, mit ihrem Stack.
+Die Ansicht listet die Dateien eines Stack-Ordners, die von seinem letzten Commit abweichen, jede als geändert, neu oder gelöscht markiert, mit ihrem Stack, leer bei einer Datei außerhalb der Stacks.
 
 - {enter} zeigt den Diff der markierten Datei. Ohne root wird er nach einer Frage über sudo gelesen. Nichts ändert sich.
 - {delete} verwirft die Änderung der markierten Datei, nach einer Frage.

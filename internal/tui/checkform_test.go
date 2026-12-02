@@ -32,7 +32,7 @@ func TestCheckFormShowsTheStoredValues(t *testing.T) {
 	b := updateBackend()
 	s := b.stackSettings["demo-stack"]
 	f := false
-	s.Check = &control.StackCheckSettings{Containers: &f, HTTP: &control.StackHTTPSettings{URL: "http://localhost:8080/health", Status: 204, Timeout: "30s"}}
+	s.Check = &control.StackCheckSettings{Containers: &f, HTTP: &control.StackHTTPSettings{URL: "http://localhost:8080/health", Status: 204, ReadyWithin: "30s"}}
 	b.stackSettings["demo-stack"] = s
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
@@ -42,7 +42,7 @@ func TestCheckFormShowsTheStoredValues(t *testing.T) {
 func TestCheckFormOfAStackWithoutSettingsShowsTheDefaults(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toCheckForm...)
-	contains(t, m, "Container check", "on", "200", "10s")
+	contains(t, m, "Container check", "on", "200", "5m")
 }
 
 func TestCheckSavedWithoutChangeIsRefused(t *testing.T) {
@@ -110,7 +110,7 @@ func TestCheckSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
 	}
 	off := false
 	want := updateBackend().stackSettings["demo-stack"]
-	want.Check = &control.StackCheckSettings{Containers: &off, HTTP: &control.StackHTTPSettings{URL: "https://example.test/up", Status: 204, Timeout: "30s"}}
+	want.Check = &control.StackCheckSettings{Containers: &off, HTTP: &control.StackHTTPSettings{URL: "https://example.test/up", Status: 204, ReadyWithin: "30s"}}
 	if got := b.settingsSets[0].Settings; !reflect.DeepEqual(got, want) {
 		t.Fatalf("set %+v %+v\nwant %+v %+v", *got.Check.Containers, *got.Check.HTTP, *want.Check.Containers, *want.Check.HTTP)
 	}
@@ -142,9 +142,9 @@ func TestCheckRefusesLocalErrorsAtTheField(t *testing.T) {
 		"status low":   {toStatus, append(backspaces(3), "9", "9"), "whole number from 100 to 599", "status"},
 		"status high":  {toStatus, append(backspaces(3), "6", "0", "0"), "whole number from 100 to 599", "status"},
 		"status text":  {toStatus, append(backspaces(3), "x"), "whole number from 100 to 599", "status"},
-		"timeout low":  {toTimeout, append(backspaces(3), "5", "0", "0", "m", "s"), "duration from 1s to 10m", "timeout"},
-		"timeout high": {toTimeout, append(backspaces(3), "1", "1", "m"), "duration from 1s to 10m", "timeout"},
-		"timeout text": {toTimeout, append(backspaces(3), "s", "o", "o", "n"), "duration from 1s to 10m", "timeout"},
+		"timeout low":  {toTimeout, append(backspaces(3), "5", "0", "0", "m", "s"), "duration from 1s to 60m", "timeout"},
+		"timeout high": {toTimeout, append(backspaces(3), "6", "1", "m"), "duration from 1s to 60m", "timeout"},
+		"timeout text": {toTimeout, append(backspaces(3), "s", "o", "o", "n"), "duration from 1s to 60m", "timeout"},
 		"url empty":    {toURL, backspaces(40), "needs an address", "url"},
 		"url relative": {toURL, append(backspaces(40), typed("/health")...), "absolute http or https URL", "url"},
 		"url scheme":   {toURL, append(backspaces(40), typed("ftp://example.test/")...), "absolute http or https URL", "url"},
@@ -177,10 +177,10 @@ func TestCheckIgnoresTheProbeFieldsWhileTheProbeIsOff(t *testing.T) {
 
 func TestCheckRefusesWhatTheServiceRefusesAtTheField(t *testing.T) {
 	for msg, field := range map[string]string{
-		"stack settings: check.http.url: must be an absolute http or https URL (got \"x\")":    "url",
-		"stack settings: check.http.status: must be between 100 and 599 (got 7)":               "status",
-		"stack settings: check.http.timeout: must be a duration between 1s and 10m (got \"\")": "timeout",
-		"stack settings: check.containers: not a boolean":                                      "containers",
+		"stack settings: check.http.url: must be an absolute http or https URL (got \"x\")":            "url",
+		"stack settings: check.http.status: must be between 100 and 599 (got 7)":                       "status",
+		"stack settings: check.http.ready_within: must be a duration between 1s and 1h0m0s (got \"\")": "timeout",
+		"stack settings: check.containers: not a boolean":                                              "containers",
 	} {
 		b := updateBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, msg)

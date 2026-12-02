@@ -4,7 +4,7 @@ keywords: [unklare Dateien, Secrets, wählen]
 ---
 # Unklare Dateien wählen
 
-Ein Ordner mit Dateien erhält einen ersten Commit der Dateien, die seine Stacks brauchen. Unklare Dateien, die ein Stack beschreibbar einbindet oder als Secrets-Datei nennt, bleiben draußen, solange du sie nicht wählst, weil Daten oder ein Geheimnis darin sein können. Das Formular listet jede mit ihrem Grund.
+Ein Ordner mit Dateien erhält einen ersten Commit der Dateien, die seine Stacks brauchen. Unklare Dateien, die ein Stack beschreibbar einbindet oder als Secrets-Datei nennt, bleiben draußen, solange du sie nicht wählst, weil Daten oder ein Geheimnis darin sein können. Auch eine Datei, auf die kein Stack verweist, etwa eine README, lässt sich wählen. Das Formular listet jede mit ihrem Grund.
 
 - {toggle} hakt die Datei unter dem Cursor an oder ab. Angehakte Dateien kommen in den ersten Commit.
 - {up} und {down} wechseln zwischen den Dateien.
