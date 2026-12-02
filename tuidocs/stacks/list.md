@@ -11,29 +11,31 @@ Every stack folder is a row with its kind (clone or local) and its last poll, an
 On a folder row:
 
 - {new} adds a stack folder. {enter}, {left} and {right} fold and unfold the folder.
-- {fetch} fetches the remote now. Only for a clone.
-- {edit} opens the deploy key of the folder. Only for a clone.
+- {fetch} fetches the remote now and {edit} opens the deploy key of the folder. Both only for a clone.
 - {remote} adds a remote to a local folder.
 - {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs sudo qhost source secure.
 - {delete} releases the folder.
 - {files} opens the files of the folder. {changes} opens its changes, where it has any.
 
-The State column shows "observed until HH:MM" while an update is under observation, unless a run is active or a failure is shown. The detail of the stack explains the observation.
-
 On a stack row:
 
-- {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action. While the HTTP check of the stack does not pass, after a run that started it or when the monitor finds it failing, the state reads not ready in the warning colour instead of the green deployed. It ends when the check passes again, or with the rollback at the end of the observation time.
+- {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 
 On every row:
 
 - {search} filters the list. {reload} reads it again.
-- {setupdeploy} sets up a deploy service, shown where one can be added, or opens the findings for one that does not answer.
+- {setupdeploy} sets up a deploy service, or opens the findings for one that does not answer.
 - {area} switches the area.
 
 In the file view of a folder, opened with {files}:
 
 - {enter} opens a folder or a file. {search} filters the entries. A filter that starts with an asterisk searches below the shown folder.
 - {back} clears the filter, goes up one folder, and at the root returns to the list.
-- {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. The folder .git and the settings in .qatlas/qhost are only read here.
-- {changes} opens the uncommitted changes, where there are any. {reload} reads the folder again.
+- {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. {changes} opens the uncommitted changes, where there are any. {reload} reads the folder again.
+
+The State column shows "observed until HH:MM" while an update is under observation.
+While the HTTP check of a stack does not pass, its state reads not ready in the warning colour. It ends when the check passes again, or with the rollback at the end of the observation time.
+The folder .git and the settings in .qatlas/qhost are only read in the file view.
+
+Details: `qhost help sources`, `qhost help stack-settings`, `qhost help containers`
