@@ -4,14 +4,17 @@ keywords: [Rechte, Besitzer, Gruppe, Modus, ACL, ändern]
 ---
 # Rechte eines Ordners
 
-Die Seite zeigt, was für den markierten Eintrag gelesen wurde: den echten Pfad hinter einem Link, die Art, was der Besitzer, die Gruppe und alle anderen dürfen, den Modus, einen Hinweis zu ACLs und zu Sonderbits. Ein Systempfad ist als solcher gekennzeichnet.
+Die Seite zeigt, was für den markierten Eintrag gelesen wurde: den echten Pfad hinter einem Link, den Typ, was Besitzer, Gruppe und alle anderen dürfen, den Modus, einen Hinweis zu ACLs und zu Sonderbits.
 
-- {edit} öffnet das Formular, das einen Ordner ändert. Eine Datei lässt sich hier nicht ändern, ebenso nichts in einem .git-Ordner.
+- {edit} öffnet das Formular zum Ändern eines Ordners. Eine Datei lässt sich hier nicht ändern, und nichts in einem .git-Ordner.
 - {reload} liest die Rechte neu.
-- {back} kehrt zum Browser zurück.
+- {back} führt zurück zum Browser.
 
-## Formular
+Im Änderungsformular:
 
-Besitzer und Gruppe werden aus den Konten des Hosts gewählt. Besitzer darf, Gruppe darf und Alle anderen dürfen nehmen je nichts, lesen oder lesen und schreiben. Steht Alles darunter auf Ja, ändert das auch jede Datei und jeden Ordner darin, und die Rückfrage zeigt zuerst ihre Anzahl.
+- {left} und {right} wechseln die Auswahl, {next} und {prev} wechseln zwischen Feldern.
+- {save} führt zur Frage mit den Befehlen, und {back} verwirft das Formular.
 
-{left} und {right} gehen durch eine Auswahl, {next} und {prev} wechseln zwischen den Feldern, {save} führt zur Rückfrage mit den Befehlen und {back} verwirft das Formular. Ein Systempfad fragt in Rot.
+Alles darunter auf ja ändert auch jede Datei und jeden Ordner darin, und die Frage zeigt zuerst deren Zahl.
+
+Details: `qhost help host-tui`, `man qhost-host-folder`.
