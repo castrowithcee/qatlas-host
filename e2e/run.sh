@@ -24,7 +24,7 @@
 # 5.0.0); a demo container turns unhealthy with DEMO_HEALTH=fail, and the image 4.0.0 is always unhealthy.
 # For the acceptance scenario only, it also holds two versions each of the real images of the stacks n8n and
 # bookstack (n8nio/n8n, linuxserver/bookstack, library/mariadb), copied from the internet by skopeo when
-# acceptance starts; up and scenario need no internet. The newer test tags
+# acceptance starts, retrying a failed copy a few times; up and scenario need no internet. The newer test tags
 # n8nio/n8n:2.48.0 and linuxserver/bookstack:26.10.0, derived images whose healthcheck always fails, are pushed
 # only by the acceptance scenario, after its successful update, so the update ceiling cannot reach them earlier.
 # A second registry, private.qhoste2e.test, asks for a login (htpasswd with bcrypt, made for the run; the user is
@@ -477,15 +477,32 @@ backup_helper_ref() {
 }
 
 # copy_image copies one image between registries with skopeo in a short-lived container on the simulated
-# network; further arguments go to skopeo copy.
+# network; further arguments go to skopeo copy. A failed copy is retried with a fresh container and a growing
+# wait (E2E_COPY_WAIT seconds times the retry number), because the source registries time out or rate-limit
+# now and then; only this network step is retried, never a check.
 copy_image() {
 	from=$1 to=$2
 	shift 2
-	docker create --rm --label "$label" --name "$prefix-skopeo" --network "$net" "$prefix-skopeo:latest" \
-		skopeo copy "$@" "docker://$from" "docker://registry.$domain/$to" >/dev/null
-	# The test network is internal; only skopeo gets a way out, to reach the source registry.
-	docker network connect bridge "$prefix-skopeo"
-	docker start -a "$prefix-skopeo" >/dev/null || fail "copying $from failed"
+	attempts=4 n=1
+	while :; do
+		docker rm -f "$prefix-skopeo" >/dev/null 2>&1 || true
+		docker create --rm --label "$label" --name "$prefix-skopeo" --network "$net" "$prefix-skopeo:latest" \
+			skopeo copy "$@" "docker://$from" "docker://registry.$domain/$to" >/dev/null
+		# The test network is internal; only skopeo gets a way out, to reach the source registry.
+		docker network connect bridge "$prefix-skopeo"
+		# The status is caught so that set -e does not end the script before the next attempt.
+		if docker start -a "$prefix-skopeo" >/dev/null; then
+			return 0
+		fi
+		log "copying $from failed (attempt $n of $attempts)"
+		[ "$n" -lt "$attempts" ] || break
+		wait=$((${E2E_COPY_WAIT:-15} * n))
+		log "retrying $from in ${wait}s"
+		sleep "$wait"
+		n=$((n + 1))
+	done
+	docker rm -f "$prefix-skopeo" >/dev/null 2>&1 || true
+	fail "copying $from failed after $attempts attempts"
 }
 
 # push_real_images fills the registry with the real images of the stacks n8n and bookstack and with the

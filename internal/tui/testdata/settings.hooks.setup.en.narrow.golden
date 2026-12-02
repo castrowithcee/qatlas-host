@@ -2,13 +2,13 @@
   1 2 [3 Settings] 4 5 6                                
   [Webhooks]                                            
 ────────────────────────────────────────────────────────
+                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call   │
 │ of a secret address make qhost check a stack at      │
-│ once. A first setup listens only on this host, on    │
 │ ╔═ Webhook receiver ═══════════════════════════════╗ │
-╰─║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║─╯
-  ║                                                  ║  
+│ ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480? ║ │
+╰─║                                                  ║─╯
   ║ This creates the system user qhost-hook, its     ║  
   ║ configuration and the unit qhost-hook.service    ║  
   ║ and starts it. It changes nothing for the        ║  

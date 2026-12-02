@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
    General   Credentials   Maintenance window  [Notifications]  Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                  [ d remove ] [ s send test ] [ n add ]
   NAME      TYPE     EVENTS              TARGET                                                                         
   ────────────────────────────────────────────────────────────────────────────────                                      
 > ops-hook  webhook  failed,rolled-back  -                                                                              
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-n add  s send test  d remove  esc back  m menu  R reload  1-6 area  q quit                               ↑/↓ choose  1/2
+esc back  m menu  R reload  1-6 area  q quit                                                             ↑/↓ choose  1/2

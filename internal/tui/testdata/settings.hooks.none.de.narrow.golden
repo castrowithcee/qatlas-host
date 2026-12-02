@@ -2,6 +2,7 @@
   1 2 [3 Einstellungen] 4 5 6                           
   [Webhooks]                                            
 ────────────────────────────────────────────────────────
+                              [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ lässt den Aufruf einer geheimen Adresse qhost sofort │
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-                                                        
-n Empfänger einrichten  e Adresse  esc Zurück  m Menü   
-R Neu laden  1-6 Bereich  q Beenden                     
+e Adresse  esc Zurück  m Menü  R Neu laden  1-6 Bereich 
+q Beenden                                               

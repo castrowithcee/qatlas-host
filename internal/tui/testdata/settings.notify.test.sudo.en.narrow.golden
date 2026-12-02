@@ -2,11 +2,11 @@
   1 2 [3 Settings] 4 5 6                                
   [Notifications]                                       
 ────────────────────────────────────────────────────────
+                  [ d remove ] [ s send test ] [ n add ]
   NAME      TYPE     EVENTS              TARGET         
   ──────────────────────────────────────────────────────
 > ops-hook  webhook  failed,rolled-back  -              
-  ops-mail  smtp     all                 mail.example.t…
-  ╔═ Notifications ══════════════════════════════════╗  
+  ╔═ Notifications ══════════════════════════════════╗t…
   ║ ⚠ Send a test message through ops-hook?          ║  
   ║                                                  ║  
   ║ One short message is sent to the channel,        ║  

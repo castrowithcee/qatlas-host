@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
   [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   ╔═ Versionen übernehmen ═══════════════════════════╗  
   ║ ⚠ Die Image-Versionen von demo-stack auf die     ║  
   ║   setzen, die mail-relay betreibt?               ║  
@@ -15,10 +16,9 @@
 │ ║ Quelle mail-relay bei Commit 89abcdef0123:       ║ │
 ╰─║ letzter Lauf erfolgreich, gesund.                ║─╯
 ╭─║ Die Fingerabdrücke der Images werden nicht       ║─╮
-│ ║ verglichen (Einstellung promote.compare_images   ║ │
-│ ║ Zeilen 1-4 von 6                                 ║ │
+│ ║ Zeilen 1-3 von 6                                 ║ │
 │ ║                                                  ║ │
 │ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
 │ ║ y ja, ausführen  n/esc/enter abbrechen           ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-                                                   20/72
+                                                   19/72
