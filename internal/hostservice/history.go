@@ -3,10 +3,12 @@ package hostservice
 import (
 	"context"
 	"log/slog"
+	"os"
 	"path/filepath"
 	"sync"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 )
@@ -53,6 +55,9 @@ type collector struct {
 	now   func() time.Time
 	hooks historyHooks
 	cfgs  chan usagehistory.Config
+	// offErr, set before run, is why the history is off although nobody turned it off: the settings file is
+	// unusable. The store then stays closed, because pruning under a guessed retention could delete data.
+	offErr *control.Error
 
 	// readMu guards reader, the store as readers see it, and readErr, why there is none. A reader holds the
 	// read lock for its query, so the loop closes the store only after the last one is done.
@@ -131,10 +136,22 @@ func (c *collector) run(ctx context.Context) {
 	}
 }
 
-// reopen opens the store for cfg and reports whether the history is on.
+// reopen opens the store for cfg and reports whether the history is on. A history that is off keeps an
+// existing database open without a reader, so the hourly pruning goes on and the data ages out.
 func (c *collector) reopen(cfg usagehistory.Config) bool {
 	if !cfg.Enabled {
+		if c.offErr != nil {
+			c.setReader(nil, c.offErr)
+			return false
+		}
 		c.setReader(nil, errHistoryOff)
+		if _, err := os.Stat(c.path); err == nil {
+			if store, err := c.hooks.Open(c.path, cfg); err != nil {
+				c.warn("open", "cannot prune the turned-off usage history", err)
+			} else {
+				c.store = store
+			}
+		}
 		return false
 	}
 	store, err := c.hooks.Open(c.path, cfg)

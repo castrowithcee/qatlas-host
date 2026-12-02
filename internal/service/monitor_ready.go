@@ -52,11 +52,11 @@ func (m *containerMonitor) readiness(ctx context.Context, dirs map[string]string
 	}
 	probe := m.Probe
 	if probe == nil {
-		probe = (&compose.Checker{}).Ready
+		probe = (&compose.Checker{Containers: m.Docker, Rootless: m.Rootless}).Ready
 	}
 	var wg sync.WaitGroup
 	for i := range due {
-		wg.Go(func() { due[i].ready = probe(ctx, due[i].h) })
+		wg.Go(func() { due[i].ready = probe(ctx, due[i].name, due[i].h) })
 	}
 	wg.Wait()
 	m.judgeAll(ctx, snap, due)

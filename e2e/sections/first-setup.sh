@@ -756,7 +756,7 @@ scenario_tui_check() {
 	tui_send k
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
-	# check; Right steps through its choices; the next fields are the address, the status and the wait for readiness.
+	# check; Right steps through its choices; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
 	tui_screen | grep -q 'HTTP check .*off' || fail "the HTTP check of an unconfigured stack does not start off: $(tui_screen)"
 	tui_send Tab
 	i=0
@@ -769,7 +769,7 @@ scenario_tui_check() {
 	tui_send Tab
 	tui_clear
 	tui_type "$check_url"
-	tui_send Tab Tab
+	tui_send Tab Tab Tab Tab Tab Tab
 	tui_clear
 	tui_type 5s
 	sleep 0.5
