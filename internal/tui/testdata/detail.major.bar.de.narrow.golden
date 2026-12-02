@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+        [ b Backup ] [ e Update-Regeln ] [ * Auf Major aktualisieren ] [ o Log ]
+  demo-stack                                                                    
+                                                                                
+  Modus    automatisch                                                          
+  Zustand  deployt                                                              
+  Befunde  1 Warnung                                                            
+                                                                                
+╭─ Image-Versionen ────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                     │
+│   1.4.2 -> 1.5.0  neuere Major-Version 2.0.0  Update verfügbar               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────────────────────────────╮
+│ Keine Container dieses Stacks.                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 2.0.0                                                  │
+│   Quelle example/app                                                         │
+│   2.0.0  Big release                                                         │
+│     Drops the old API.                                                       │
+B zurück auf Stand davor  I Compose  n Geheimnis setzen  d Geheimnis löschen    
+l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden                

@@ -13,6 +13,7 @@ The detail is the view of one stack, not an area. It shows the stack you chose i
 These keys open a form, a list or a question. Nothing changes before its answer:
 
 - {edit} sets the update rules. {backupform} sets the backup. {composeform} sets the compose files. {checkform} sets the check.
+- {updatemajor} updates once to the newest major version. It works only while a newer major version is known. The ceiling stays.
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.
 - {new} sets a secret and {delete} deletes one.

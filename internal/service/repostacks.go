@@ -41,6 +41,7 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 		if st.Rules != nil {
 			info.PromoteSource = st.Rules.Update.PromoteSource
 			info.Ceiling = st.Rules.Update.Ceiling
+			info.Major = st.Rules.Update.Major
 		}
 		for _, img := range st.Images {
 			info.Images = append(info.Images, control.ImageInfo{

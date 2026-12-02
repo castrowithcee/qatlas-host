@@ -6,18 +6,18 @@
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
   unverändert.                                                                  
         ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗        
-        ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────╮
-  Modus ║                                                              ║     ▾ │
-        ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────╯
-        ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╗
-> Obergr║ Update.                                                      ║     ▾ ║
-        ║ ! update.ceiling: "patch" -> "major"                         ║═══════╝
-        ║                                                              ║lgt     
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╮
-  Major-║ y ja, ausführen  n/esc/enter abbrechen                       ║     ▾ │
-        ╚══════════════════════════════════════════════════════════════╝───────╯
+  …     ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║        
+        ║                                                              ║═══════╗
+> Obergr║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║     ▾ ║
+        ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╝
+        ║ Update.                                                      ║lgt;    
+        ║ ! update.ceiling: "patch" -> "major"                         ║ber     
+        ║                                                              ║        
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
+  Major-╚══════════════════════════════════════════════════════════════╝     ▾ │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

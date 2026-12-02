@@ -11,19 +11,20 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ceiling                ║ major                                                                                     ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         the largest version step taken by itself                                                       
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Major jump             │ d╔═ Update rules of a stack ════════════════════════════════════╗                         ▾ │
-                         ╰──║ ⚠ Save the update rules of the stack demo-stack?             ║───────────────────────────╯
-                         ╭──║                                                              ║───────────────────────────╮
-  Observation (minutes)  │ 1║ A commit with the new rules is created in the stack          ║                           │
-                         ╰──║ repository and pushed to its remote. The rules act on the    ║───────────────────────────╯
-                         ╭──║ next update.                                                 ║───────────────────────────╮
-  Run time limit         │ 3║ ! update.ceiling: "patch" -> "major"                         ║                           │
+                         the largest version step taken by itself; major always follows the newest version, also across 
+                         majors (a single jump: Update to major in the stack view)                                      
+                         ╭──╔═ Update rules of a stack ════════════════════════════════════╗───────────────────────────╮
+  Major jump             │ d║ ⚠ Save the update rules of the stack demo-stack?             ║                         ▾ │
                          ╰──║                                                              ║───────────────────────────╯
-                         ╭──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
-  Trigger                │ M║ y yes, do it  n/esc/enter cancel                             ║                         ▾ │
-                         ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                         ╭──║ A commit with the new rules is created in the stack          ║───────────────────────────╮
+  Observation (minutes)  │ 1║ repository and pushed to its remote. The rules act on the    ║                           │
+                         ╰──║ next update.                                                 ║───────────────────────────╯
+                         ╭──║ ! update.ceiling: "patch" -> "major"                         ║───────────────────────────╮
+  Run time limit         │ 3║                                                              ║                           │
+                         ╰──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
+                         ╭──║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
+  Trigger                │ M╚══════════════════════════════════════════════════════════════╝                         ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Interval (seconds)     │ 60                                                                                          │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -34,7 +35,6 @@
   Changelog repositories │ APP_VERSION → example/app                                                                   │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
                                                                                                                         

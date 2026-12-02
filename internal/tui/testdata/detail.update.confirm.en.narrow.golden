@@ -12,13 +12,13 @@
         ║ repository and pushed to its remote. The rules act on the    ║═══════╗
 > Ceilin║ next update.                                                 ║     ▾ ║
         ║ ! update.ceiling: "patch" -> "major"                         ║═══════╝
-        ║                                                              ║        
-        ║ [ yes, do it ]  [ enter cancel ]                             ║───────╮
-  Major ║ y yes, do it  n/esc/enter cancel                             ║     ▾ │
-        ╚══════════════════════════════════════════════════════════════╝───────╯
+        ║                                                              ║ always 
+        ║ [ yes, do it ]  [ enter cancel ]                             ║(a      
+        ║ y yes, do it  n/esc/enter cancel                             ║        
+        ╚══════════════════════════════════════════════════════════════╝───────╮
+  Major jump             │ direct                                            ▾ │
+                         ╰─────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
-                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
                                                                                 

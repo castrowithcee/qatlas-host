@@ -78,6 +78,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.grantAction(id), true
 	case actRollback, actPromote:
 		return m.versionAction(id), true
+	case actMajor:
+		return m.beginMajor(), true
 	}
 	if open := m.detailOpener(id); open != nil {
 		return open(), true
@@ -311,6 +313,11 @@ func (m *Model) detailHints() []kittui.Hint {
 	if stack, ok := m.detailStack(); ok {
 		if _, found := m.lastUpdateRun(stack, m.stackEngineOf(stack)); found {
 			hints = append(hints, kittui.Hint{Action: actRollback, Label: textKeyRollback, Priority: 3})
+		}
+	}
+	if stack, ok := m.detailStack(); ok {
+		if _, found := m.majorTarget(m.stackEngineOf(stack), stack); found {
+			hints = append(hints, kittui.Hint{Action: actMajor, Label: textKeyMajor, Priority: 2})
 		}
 	}
 	hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyUpdateRules, Priority: 3},
