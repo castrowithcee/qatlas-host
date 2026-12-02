@@ -356,3 +356,86 @@ func TestChangelogDoesNotTouchStackDeployState(t *testing.T) {
 		t.Fatalf("runs = %+v, %v", runs, err)
 	}
 }
+
+// showChangelog calls ChangelogShowCommand and fails the test on an error.
+func showChangelog(t *testing.T, h *harness, a control.ChangelogArgs) control.ChangelogResult {
+	t.Helper()
+	var res control.ChangelogResult
+	if err := h.call(control.ChangelogShowCommand, a, &res); err != nil {
+		t.Fatal(err)
+	}
+	return res
+}
+
+func TestChangelogToChosenVersion(t *testing.T) {
+	h, _ := changelogHarness(t, map[string]string{sourceLabel: demoSourceURL}, nil)
+
+	// A chosen version needs no stored detection and may lie above the minor ceiling.
+	above := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0"})
+	if !above.Checked.IsZero() || len(above.Items) != 1 {
+		t.Fatalf("above ceiling = %+v", above)
+	}
+	if c := above.Items[0]; c.Variable != demoDetectedVar || c.Current != "1.2.3" || c.Target != "2.0.0" || c.Source != demoRepo ||
+		releaseVersions(c) != "2.0.0,1.4.0,1.3.0,1.2.4" || c.Reason != "" {
+		t.Fatalf("above ceiling = %+v", c)
+	}
+
+	within := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack", Version: "1.2.4", Variable: demoDetectedVar})
+	if len(within.Items) != 1 || within.Items[0].Target != "1.2.4" || releaseVersions(within.Items[0]) != "1.2.4" {
+		t.Fatalf("within ceiling = %+v", within)
+	}
+
+	wantCode(t, h.call(control.ChangelogShowCommand, control.ChangelogArgs{Stack: "demo-stack", Variable: demoDetectedVar}, nil), control.CodeInvalid)
+	wantCode(t, h.call(control.ChangelogShowCommand, control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0", Variable: "OTHER_VERSION"}, nil), control.CodeInvalid)
+}
+
+func TestChangelogChosenVersionAfterCheck(t *testing.T) {
+	h, _ := changelogHarness(t, map[string]string{sourceLabel: demoSourceURL}, nil)
+	refreshWithChangelog(t, h)
+
+	// Without a version the stored detection decides, as before.
+	plain := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack"})
+	if plain.Checked.IsZero() || len(plain.Items) != 1 || plain.Items[0].Target != "1.3.0" || releaseVersions(plain.Items[0]) != "1.3.0,1.2.4" {
+		t.Fatalf("without version = %+v", plain)
+	}
+	if c := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0"}); c.Checked.IsZero() ||
+		releaseVersions(c.Items[0]) != "2.0.0,1.4.0,1.3.0,1.2.4" {
+		t.Fatalf("after a check = %+v", c)
+	}
+	if c := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack", Version: "1.2.3"}); len(c.Items) != 1 ||
+		len(c.Items[0].Releases) != 0 || c.Items[0].Reason != string(changelog.ReasonNoReleases) {
+		t.Fatalf("current version = %+v", c)
+	}
+}
+
+func TestChangelogChosenVersionNeedsVariableOfSeveral(t *testing.T) {
+	files := map[string]string{
+		"demo-stack/compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_APP_VERSION}\n" +
+			"  db:\n    image: registry.example.test/demo/db:${DEMO_DB_VERSION}\n",
+		"demo-stack/.env": "DEMO_APP_VERSION=1.2.3\nDEMO_DB_VERSION=4.0.0\n",
+	}
+	h, _ := changelogHarness(t, map[string]string{sourceLabel: demoSourceURL}, files)
+	wantCode(t, h.call(control.ChangelogShowCommand, control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0"}, nil), control.CodeInvalid)
+	res := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0", Variable: demoDetectedVar})
+	if len(res.Items) != 1 || res.Items[0].Variable != demoDetectedVar || releaseVersions(res.Items[0]) != "2.0.0,1.4.0,1.3.0,1.2.4" {
+		t.Fatalf("named variable = %+v", res)
+	}
+}
+
+func TestChangelogOnceForAVariableSharedByImages(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{
+		Repos:  map[string][]string{"demo/app": demoTags, "demo/web": demoTags},
+		Labels: map[string]string{sourceLabel: demoSourceURL},
+	})
+	gh := newFakeGitHub(t)
+	h := boundWith(t, nil, map[string]string{
+		"demo-stack/compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_APP_VERSION}\n" +
+			"  web:\n    image: registry.example.test/demo/web:${DEMO_APP_VERSION}\n",
+		"demo-stack/.env": "DEMO_APP_VERSION=1.2.3\n",
+	}, withRegistry(srv.URL), withGitHub(gh))
+	s := refreshWithChangelog(t, h)
+	if len(s.Items) != 2 || len(s.Changelogs) != 1 || s.Changelogs[0].Variable != demoDetectedVar ||
+		releaseVersions(s.Changelogs[0]) != "1.3.0,1.2.4" {
+		t.Fatalf("items = %+v, changelogs = %+v", s.Items, s.Changelogs)
+	}
+}

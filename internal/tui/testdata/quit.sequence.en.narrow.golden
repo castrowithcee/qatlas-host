@@ -1,0 +1,24 @@
+◆ qhost  ● deploy 1/2  window closed            [?] help
+  [1 Stacks] 2 3 4 5 6                                  
+────────────────────────────────────────────────────────
+      STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
+      ──────────────────────────────────────────────────
+  [x] demo-stack   1.4.2    1.5.0      depl…  1 warning 
+> [x] mail-relay   3.1      up to da…  pend…  none      
+  [ ] old-tool     -        unchecked  remo…  none      
+  ╔═ Quit ═══════════════════════════════════════════╗  
+  ║ ⚠ Quit anyway?                                   ║  
+  ║                                                  ║gs
+  ║ Quitting now loses or breaks off what is listed. ║  
+  ║ Stacks the action deploy has not started yet: 1. ║  
+  ║ Without the interface they do not start.         ║  
+  ║                                                  ║  
+  ║ [ Quit ]  [ enter Stay ]                         ║  
+  ║ y Quit  n/esc/enter Stay                         ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                     2/6

@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -24,6 +25,9 @@ const formUpdate formKind = formFolderURL + 1
 // field. The interface cannot import the rules, so they are repeated here.
 const (
 	maxObserveMinutes   = 1440
+	minRunLimit         = 5 * time.Minute
+	maxRunLimit         = 6 * time.Hour
+	defaultRunLimit     = "30m"
 	minIntervalSecs     = 30
 	maxIntervalSecs     = 86400
 	defaultIntervalSecs = 60
@@ -35,7 +39,7 @@ var (
 	repoOwnerRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]{0,38}$`)
 	repoNameRe  = regexp.MustCompile(`^[A-Za-z0-9._-]{1,100}$`)
 	// fieldPathRe finds the field path the service names in a refusal, such as "update.tags.APP_VERSION:".
-	fieldPathRe = regexp.MustCompile(`update\.(mode|ceiling|major|observe|trigger|interval|tags|changelog|promote_source)(?:\.([A-Za-z0-9_.-]+?))?:`)
+	fieldPathRe = regexp.MustCompile(`update\.(mode|ceiling|major|observe|run_limit|trigger|interval|tags|changelog|promote_source)(?:\.([A-Za-z0-9_.-]+?))?:`)
 )
 
 // Defaults of a stack's rules when it has none, as the service applies them.
@@ -45,12 +49,6 @@ const (
 	defaultMajor   = "stepwise"
 	defaultObserve = 60
 )
-
-// ruleTexts name the values of the three choices.
-var ruleTexts = map[string]kittui.TextID{"automatic": textModeAutomatic, "manual": textModeManual,
-	"patch": textCeilingPatch, "minor": textCeilingMinor, "major": textCeilingMajor,
-	"stepwise": textMajorStepwise, "direct": textMajorDirect,
-	"window": textTriggerWindow, "interval": textTriggerInterval, "webhook": textTriggerWebhook}
 
 // validRepo reports whether s is a GitHub repository as owner/name.
 func validRepo(s string) bool {
@@ -105,20 +103,26 @@ func (m *Model) stackVars(stack string) []string {
 
 // sourceKind is the kind of the stack folder a stack comes from, empty when it is not known.
 func (m *Model) sourceKind(stack string) string {
+	s, _ := m.sourceOf(stack)
+	return s.Kind
+}
+
+// sourceOf is the stack folder a stack comes from; false when it is not known.
+func (m *Model) sourceOf(stack string) (control.SourceStatus, bool) {
 	info, ok := m.stackInfo(stack)
 	if !ok {
-		return ""
+		return control.SourceStatus{}, false
 	}
 	sources := m.snap.status.Engine.Sources
 	for _, s := range sources {
 		if s.ID == info.Source && inEngine(s.Engine, info.Engine) {
-			return s.Kind
+			return s, true
 		}
 	}
 	if len(sources) == 1 {
-		return sources[0].Kind
+		return sources[0], true
 	}
-	return ""
+	return control.SourceStatus{}, false
 }
 
 func entriesOf(m map[string]string) []listEntry {
@@ -169,26 +173,13 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
-	u := control.StackUpdateSettings{Mode: defaultMode, Ceiling: defaultCeiling, Major: defaultMajor}
-	observe := defaultObserve
-	trigger, interval := defaultTrigger, defaultIntervalSecs
-	if res.Settings != nil && res.Settings.Update != nil {
-		cur := res.Settings.Update
-		u.Mode, u.Ceiling, u.Major = cmpOr(cur.Mode, defaultMode), cmpOr(cur.Ceiling, defaultCeiling), cmpOr(cur.Major, defaultMajor)
-		if cur.Observe != nil {
-			observe = *cur.Observe
-		}
-		trigger = cmpOr(cur.Trigger, defaultTrigger)
-		if cur.Interval != nil {
-			interval = *cur.Interval
-		}
-		u.Tags, u.Changelog, u.PromoteSource = cur.Tags, cur.Changelog, cur.PromoteSource
-	}
-	tags, logs := entriesOf(u.Tags), entriesOf(u.Changelog)
+	before := settingsOf(res)
+	u := updateRulesOf(before)
+	tags, logs := u.tags, u.changelog
 	vars := m.stackVars(stack)
 	tagEd := m.newListEditor(listEditorSpec{field: "tags", title: textTitleTags, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColPattern, valueHint: textHintPattern, intro: textTagsIntro, empty: textTagsEmpty,
-		choices: choicesWith(vars, tags), check: checkTag}, tags)
+		choices: choicesWith(vars, tags), check: checkTag, preview: true, templates: true}, tags)
 	logEd := m.newListEditor(listEditorSpec{field: "changelog", title: textTitleChangelog, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColRepository, valueHint: textHintRepository, intro: textChangelogIntro, empty: textChangelogEmpty,
 		choices: choicesWith(vars, logs), check: checkChangelog}, logs)
@@ -203,24 +194,26 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 		return kittui.FormField{ID: ed.spec.field, Kind: kittui.FieldList, Label: label, Hint: hint, Value: kittui.FormValue{Text: ed.summary()}}
 	}
 	f := m.newSettingsForm(formUpdate, textTitleUpdate, []kittui.FormField{
-		pick("mode", textFieldUpdateMode, textHintUpdateMode, u.Mode, choice("automatic", textModeAutomatic), choice("manual", textModeManual)),
-		pick("ceiling", textFieldCeiling, textHintCeiling, u.Ceiling, choice("patch", textCeilingPatch), choice("minor", textCeilingMinor),
+		pick("mode", textFieldUpdateMode, textHintUpdateMode, u.mode, choice("automatic", textModeAutomatic), choice("manual", textModeManual)),
+		pick("ceiling", textFieldCeiling, textHintCeiling, u.ceiling, choice("patch", textCeilingPatch), choice("minor", textCeilingMinor),
 			choice("major", textCeilingMajor)),
-		pick("major", textFieldMajor, textHintMajor, u.Major, choice("stepwise", textMajorStepwise), choice("direct", textMajorDirect)),
-		textField("observe", textFieldObserve, textHintObserve, strconv.Itoa(observe)),
-		pick("trigger", textFieldTrigger, textHintTrigger, trigger, choice("window", textTriggerWindow), choice("interval", textTriggerInterval),
+		pick("major", textFieldMajor, textHintMajor, u.major, choice("stepwise", textMajorStepwise), choice("direct", textMajorDirect)),
+		textField("observe", textFieldObserve, textHintObserve, strconv.Itoa(u.observe)),
+		textField("run_limit", textFieldRunLimit, textHintRunLimit, u.runLimit),
+		pick("trigger", textFieldTrigger, textHintTrigger, u.trigger, choice("window", textTriggerWindow), choice("interval", textTriggerInterval),
 			choice("webhook", textTriggerWebhook)),
-		textField("interval", textFieldInterval, textHintInterval, strconv.Itoa(interval)),
+		textField("interval", textFieldInterval, textHintInterval, strconv.Itoa(u.interval)),
 		list(tagEd, textFieldTags, textHintTags),
 		list(logEd, textFieldChangelog, textHintChangelog),
-		textField("promote_source", textFieldPromoteSource, textHintPromoteSource, u.PromoteSource),
+		textField("promote_source", textFieldPromoteSource, textHintPromoteSource, u.promoteSource),
 	})
 	if f == nil {
 		return nil
 	}
-	f.stack = stack
+	f.stack, f.before = stack, before
 	f.lists = map[kittui.FieldID]*listEditor{"tags": tagEd, "changelog": logEd}
-	return m.openForm(f)
+	m.openForm(f)
+	return m.askSuggest(f)
 }
 
 func cmpOr(v, def string) string {
@@ -235,9 +228,29 @@ type updateRules struct {
 	mode, ceiling, major string
 	promoteSource        string
 	observe              int
+	runLimit             string
 	trigger              string
 	interval             int
 	tags, changelog      []listEntry
+}
+
+// updateRulesOf are the rules the form shows for the settings: the stored ones, the defaults for what they leave out.
+func updateRulesOf(s control.StackSettings) updateRules {
+	r := updateRules{mode: defaultMode, ceiling: defaultCeiling, major: defaultMajor, observe: defaultObserve,
+		runLimit: defaultRunLimit, trigger: defaultTrigger, interval: defaultIntervalSecs}
+	if cur := s.Update; cur != nil {
+		r.mode, r.ceiling, r.major = cmpOr(cur.Mode, defaultMode), cmpOr(cur.Ceiling, defaultCeiling), cmpOr(cur.Major, defaultMajor)
+		if cur.Observe != nil {
+			r.observe = *cur.Observe
+		}
+		r.runLimit = cmpOr(cur.RunLimit, defaultRunLimit)
+		r.trigger = cmpOr(cur.Trigger, defaultTrigger)
+		if cur.Interval != nil {
+			r.interval = *cur.Interval
+		}
+		r.tags, r.changelog, r.promoteSource = entriesOf(cur.Tags), entriesOf(cur.Changelog), cur.PromoteSource
+	}
+	return r
 }
 
 // submitUpdate checks the form like the service checks the rules and, when they hold up, asks for the
@@ -251,6 +264,8 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		ps = append(ps, m.bad("observe", textProblemObserve, maxObserveMinutes))
 	}
 	r.observe = n
+	r.runLimit = strings.TrimSpace(v["run_limit"].Text)
+	ps = append(ps, m.checkRunLimit(r.runLimit)...)
 	ps = append(ps, m.checkPromoteSource(r.promoteSource, f.stack)...)
 	if r.trigger == "interval" {
 		iv, err := strconv.Atoi(strings.TrimSpace(v["interval"].Text))
@@ -276,14 +291,6 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 	}
 	t := m.text
 	stack := f.stack
-	details := []string{t.Lookup(textDetailRuleModes, t.Lookup(ruleTexts[r.mode]), t.Lookup(ruleTexts[r.ceiling]), t.Lookup(ruleTexts[r.major])), t.Lookup(textDetailRuleObserve, observeText(t, r.observe)), t.Lookup(textDetailRuleTrigger, triggerText(t, r))}
-	details = append(details, promoteDetails(t, r)...)
-	for _, e := range r.tags {
-		details = append(details, t.Lookup(textDetailRuleTag, e.key, e.value))
-	}
-	for _, e := range r.changelog {
-		details = append(details, t.Lookup(textDetailRuleChangelog, e.key, e.value))
-	}
 	what := textWhatUpdateUnknown
 	switch m.sourceKind(stack) {
 	case control.SourceKindRemote:
@@ -291,23 +298,8 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 	case control.SourceKindLocal:
 		what = textWhatUpdateLocal
 	}
-	m.askSettingsSet(textTitleUpdate, t.Lookup(textAskUpdateRules, stack), t.Lookup(what), details, stack, updateEdit(r))
+	m.askSettingsChange(f, textTitleUpdate, t.Lookup(textAskUpdateRules, stack), t.Lookup(what), updateDoc(updateRulesOf(f.before)), updateDoc(r), updateEdit(r))
 	return nil
-}
-
-// triggerText is the trigger of the rules with the interval when it polls.
-func triggerText(t kittui.Translator, r updateRules) string {
-	if r.trigger == "interval" {
-		return t.Lookup(textTriggerPolling, r.interval)
-	}
-	return t.Lookup(ruleTexts[r.trigger])
-}
-
-func observeText(t kittui.Translator, minutes int) string {
-	if minutes == 0 {
-		return t.Lookup(textObserveOff)
-	}
-	return t.Lookup(textObserveMinutes, minutes)
 }
 
 // updateEdit sets the update rules on the settings the service holds now, so that what the form does not
@@ -315,7 +307,7 @@ func observeText(t kittui.Translator, minutes int) string {
 func updateEdit(r updateRules) settingsEdit {
 	return func(s *control.StackSettings) {
 		u := &control.StackUpdateSettings{Mode: r.mode, Ceiling: r.ceiling, Major: r.major, Observe: &r.observe,
-			Tags: mapOf(r.tags), Changelog: mapOf(r.changelog), PromoteSource: r.promoteSource}
+			RunLimit: r.runLimit, Tags: mapOf(r.tags), Changelog: mapOf(r.changelog), PromoteSource: r.promoteSource}
 		if r.trigger == "interval" {
 			u.Trigger, u.Interval = r.trigger, &r.interval
 		} else if r.trigger != defaultTrigger {
@@ -323,6 +315,24 @@ func updateEdit(r updateRules) settingsEdit {
 		}
 		s.Update = u
 	}
+}
+
+// updateDoc is what the form shows of the rules, as the settings file names it.
+func updateDoc(r updateRules) any {
+	u := map[string]any{"mode": r.mode, "ceiling": r.ceiling, "major": r.major, "observe": r.observe, "run_limit": r.runLimit, "trigger": r.trigger}
+	if r.trigger == "interval" {
+		u["interval"] = r.interval
+	}
+	if len(r.tags) > 0 {
+		u["tags"] = mapOf(r.tags)
+	}
+	if len(r.changelog) > 0 {
+		u["changelog"] = mapOf(r.changelog)
+	}
+	if r.promoteSource != "" {
+		u["promote_source"] = r.promoteSource
+	}
+	return map[string]any{"update": u}
 }
 
 // updateProblems places a refusal of the service at the field its path names; ok is false for any other
@@ -353,9 +363,10 @@ func (m *Model) checkPromoteSource(source, stack string) []kittui.FormProblem {
 	return nil
 }
 
-func promoteDetails(t kittui.Translator, r updateRules) []string {
-	if r.promoteSource == "" {
-		return nil
+// checkRunLimit refuses a run time limit outside the bounds of the rules.
+func (m *Model) checkRunLimit(text string) []kittui.FormProblem {
+	if d, err := time.ParseDuration(text); err != nil || d < minRunLimit || d > maxRunLimit {
+		return []kittui.FormProblem{m.bad("run_limit", textProblemRunLimit)}
 	}
-	return []string{t.Lookup(textDetailRulePromote, r.promoteSource)}
+	return nil
 }

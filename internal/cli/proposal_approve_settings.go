@@ -37,11 +37,12 @@ func approveStackSettings(c *cobra.Command, program *cobracli.Program, state *no
 	notice := c.ErrOrStderr()
 	_, _ = fmt.Fprintf(notice, "Proposal %s, kind %s, from %s, submitted %s, expires %s:\n",
 		plainText(first.ID), shortText(first.Kind), shortText(first.SubmitterName), proposalTime(first.Submitted), proposalTime(first.Expires))
-	shownEffect, err := settingsEffect(c, state, content)
+	shownEffect, hold, err := settingsEffect(c, state, content)
 	if err != nil {
 		return err
 	}
 	_, _ = io.WriteString(notice, shownEffect)
+	_, _ = io.WriteString(notice, holdNotice(hold))
 	if err := o.decide(c, "Approve proposal "+first.ID+" and apply these settings?"); err != nil {
 		return err
 	}
@@ -55,7 +56,7 @@ func approveStackSettings(c *cobra.Command, program *cobracli.Program, state *no
 		return usageFailure("the proposal changed since it was shown; nothing was applied",
 			"Run 'sudo qhost proposal approve "+id+"' again and review it.")
 	}
-	again, err := settingsEffect(c, state, content)
+	again, _, err := settingsEffect(c, state, content)
 	if err != nil {
 		return err
 	}
@@ -69,19 +70,9 @@ func approveStackSettings(c *cobra.Command, program *cobracli.Program, state *no
 		control.ProposalApproveArgs{ID: id, Fingerprint: first.Fingerprint}, &control.ProposalInfo{}); err != nil {
 		return err
 	}
-	var res control.StackSettingsSetResult
-	applyErr := remoteCall(c, state, control.StackSettingsTimeout, control.StackSettingsSetCommand,
-		control.StackSettingsSetArgs{Stack: content.Stack, Settings: content.Settings}, &res)
-	result := control.ProposalResultArgs{ID: id, Fingerprint: first.Fingerprint, Applied: applyErr == nil}
-	if applyErr != nil {
-		result.Message = failureText(applyErr)
-	}
-	if err := proposalCall(c, state, control.ProposalResultCommand, result, &control.ProposalInfo{}); err != nil {
-		note := "the settings were applied, but the result could not be kept on the proposal"
-		if applyErr != nil {
-			note = "the change failed, and its result could not be kept on the proposal"
-		}
-		return &cli.Failure{Code: output.CodeRuntime, Message: note, NextStep: "Run 'qhost proposal show " + id + "' to see its state.", Cause: err}
+	res, applyErr := applySettingsProposal(c, state, content)
+	if err := keepSettingsResult(c, state, id, first.Fingerprint, applyErr); err != nil {
+		return err
 	}
 	if applyErr != nil {
 		return applyErr
@@ -93,6 +84,23 @@ func approveStackSettings(c *cobra.Command, program *cobracli.Program, state *no
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 }
 
+// keepSettingsResult keeps the outcome of the write on the proposal. A refusal that may pass later leaves the
+// proposal open, so it can be approved again.
+func keepSettingsResult(c *cobra.Command, state *notRunning, id, fingerprint string, applyErr error) error {
+	result := control.ProposalResultArgs{ID: id, Fingerprint: fingerprint, Applied: applyErr == nil}
+	if applyErr != nil {
+		result.Message, result.Retry = failureText(applyErr), control.TurnedAwayForNow(applyErr)
+	}
+	if err := proposalCall(c, state, control.ProposalResultCommand, result, &control.ProposalInfo{}); err != nil {
+		note := "the settings were applied, but the result could not be kept on the proposal"
+		if applyErr != nil {
+			note = "the change failed, and its result could not be kept on the proposal"
+		}
+		return &cli.Failure{Code: output.CodeRuntime, Message: note, NextStep: "Run 'qhost proposal show " + id + "' to see its state.", Cause: err}
+	}
+	return nil
+}
+
 func decodeSettingsProposal(res control.ProposalShowResult) (control.ProposalStackSettings, error) {
 	var content control.ProposalStackSettings
 	if err := json.Unmarshal(res.Content, &content); err != nil || !backup.ValidStack(content.Stack) {
@@ -101,32 +109,55 @@ func decodeSettingsProposal(res control.ProposalShowResult) (control.ProposalSta
 	return content, nil
 }
 
-// settingsEffect reads the settings that apply now and renders the difference to the proposed ones. A stack
+// settingsEffect reads the settings that apply now and renders the difference to what the proposed sections
+// would make of them. A stack
 // that does not exist refuses the approval.
-func settingsEffect(c *cobra.Command, state *notRunning, content control.ProposalStackSettings) (string, error) {
+func settingsEffect(c *cobra.Command, state *notRunning, content control.ProposalStackSettings) (string, *control.StackSettingsHold, error) {
 	var cur control.StackSettingsResult
 	if err := credentialCall(c, state, control.StackSettingsGetCommand, control.StackSettingsArgs{Stack: content.Stack}, &cur); err != nil {
 		var f *cli.Failure
 		var remote *control.Error
 		if errors.As(err, &f) && errors.As(f.Cause, &remote) && remote.Code == control.CodeNoSuchStack {
-			return "", usageFailure("the stack "+shortText(content.Stack)+" does not exist; nothing was applied",
+			return "", nil, usageFailure("the stack "+shortText(content.Stack)+" does not exist; nothing was applied",
 				"Reject the proposal with 'sudo qhost proposal reject <id>'.")
 		}
-		return "", err
+		return "", nil, err
 	}
 	var before []byte
 	if cur.Settings != nil {
 		before, _ = json.Marshal(cur.Settings)
 	}
-	after, err := json.Marshal(content.Settings)
+	merged, err := content.Merge(cur.Settings)
 	if err != nil {
-		return "", err
+		return "", nil, err
+	}
+	after, err := json.Marshal(merged)
+	if err != nil {
+		return "", nil, err
 	}
 	changes, err := approval.Diff(before, after)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
-	return renderSettingsDiff(content.Stack, cur.Settings != nil, changes), nil
+	return renderSettingsDiff(content.Stack, cur.Settings != nil, changes), cur.Hold, nil
+}
+
+// holdNotice says what would turn the write away now, so the person knows before answering; empty when nothing
+// is in the way.
+func holdNotice(h *control.StackSettingsHold) string {
+	if h == nil {
+		return ""
+	}
+	var b strings.Builder
+	if len(h.Runs) > 0 {
+		fmt.Fprintf(&b, "Note: a run of %s is active now. The write waits up to 20 s for the working copy; if it stays busy, the proposal stays open.\n",
+			plainText(strings.Join(h.Runs, ", ")))
+	}
+	if h.Local != "" {
+		fmt.Fprintf(&b, "Note: the stack has uncommitted changes (%s). Commit them in the working copy of the stacks repository first, or the proposal stays open.\n",
+			plainText(h.Local))
+	}
+	return b.String()
 }
 
 // renderSettingsDiff shows every changed value in full, broken into lines and never cut. A backup command is

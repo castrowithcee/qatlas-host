@@ -35,6 +35,8 @@ type Refs struct {
 	Dirs []string
 	// Writable are existing files that are bind-mounted writable. They may hold data, so they are not taken.
 	Writable []string
+	// WritableDirs are existing folders bind-mounted writable: data, also when something else refers to them.
+	WritableDirs []string
 	// Secrets are the files of the top-level secrets. They may hold secrets, so they are not taken.
 	Secrets []string
 	// Unresolved describes references whose path uses a variable that has no value in .env. It names the
@@ -44,15 +46,15 @@ type Refs struct {
 
 // refCollector walks the compose documents of one stack.
 type refCollector struct {
-	root, folder string
-	env          map[string]string
-	files, dirs  map[string]bool
-	writable     map[string]bool
-	envFiles     map[string]bool
-	secrets      map[string]bool
-	unresolved   map[string]bool
-	seen         map[string]bool
-	docs         int
+	root, folder           string
+	env                    map[string]string
+	files, dirs            map[string]bool
+	writable, writableDirs map[string]bool
+	envFiles               map[string]bool
+	secrets                map[string]bool
+	unresolved             map[string]bool
+	seen                   map[string]bool
+	docs                   int
 }
 
 // readRefs collects the references of the stack in folder below root from its compose files, given relative to
@@ -61,7 +63,7 @@ type refCollector struct {
 func readRefs(root, folder string, files []string, env map[string]string) Refs {
 	c := &refCollector{
 		root: root, folder: folder, env: env,
-		files: map[string]bool{}, dirs: map[string]bool{}, writable: map[string]bool{}, envFiles: map[string]bool{},
+		files: map[string]bool{}, dirs: map[string]bool{}, writable: map[string]bool{}, writableDirs: map[string]bool{}, envFiles: map[string]bool{},
 		secrets: map[string]bool{}, unresolved: map[string]bool{}, seen: map[string]bool{},
 	}
 	c.addFile(folder, envFile)
@@ -72,7 +74,7 @@ func readRefs(root, folder string, files []string, env map[string]string) Refs {
 	}
 	r := Refs{
 		Files: sortedKeys(c.files), EnvFiles: sortedKeys(c.envFiles), Dirs: sortedKeys(c.dirs), Writable: sortedKeys(c.writable),
-		Secrets: sortedKeys(c.secrets), Unresolved: sortedKeys(c.unresolved),
+		WritableDirs: sortedKeys(c.writableDirs), Secrets: sortedKeys(c.secrets), Unresolved: sortedKeys(c.unresolved),
 	}
 	if len(r.Unresolved) > maxUnresolved {
 		r.Unresolved = r.Unresolved[:maxUnresolved]
@@ -242,9 +244,11 @@ func (c *refCollector) volume(v any, base string) {
 			c.writable[p] = true
 		}
 	case kindDir:
+		set := c.writableDirs
 		if bind.readOnly {
-			c.dirs[p] = true
+			set = c.dirs
 		}
+		set[p] = true
 	}
 }
 

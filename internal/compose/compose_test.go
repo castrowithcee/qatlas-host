@@ -365,6 +365,9 @@ func TestContainerStates(t *testing.T) {
 			case tc.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tc.wantErr)):
 				t.Fatalf("err = %v, want %q", err, tc.wantErr)
 			}
+			if errors.Is(err, engine.ErrNotReady) {
+				t.Errorf("a container state is never a not-ready: %v", err)
+			}
 			if clk.sleeps != tc.sleeps {
 				t.Errorf("sleeps = %d, want %d", clk.sleeps, tc.sleeps)
 			}
@@ -454,7 +457,7 @@ func TestHTTPCheck(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			hits.Store(0)
 			st := newStack(t, true)
-			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: tc.status, Timeout: 15 * time.Second}}}
+			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: tc.status, ReadyWithin: 15 * time.Second, RequestTimeout: 10 * time.Second}}}
 			r := &fakeRunner{}
 			d, clk := newDeployer(r)
 			d.Checker.Interval = 5 * time.Second
@@ -465,6 +468,9 @@ func TestHTTPCheck(t *testing.T) {
 			case tc.wantErr != "" && (err == nil || !strings.Contains(err.Error(), tc.wantErr)):
 				t.Fatalf("err = %v, want %q", err, tc.wantErr)
 			}
+			if got := errors.Is(err, engine.ErrNotReady); got != (tc.wantErr != "") {
+				t.Errorf("not-ready = %v for %v", got, err)
+			}
 			if clk.sleeps != tc.sleeps {
 				t.Errorf("sleeps = %d, want %d", clk.sleeps, tc.sleeps)
 			}
@@ -472,15 +478,29 @@ func TestHTTPCheck(t *testing.T) {
 	}
 }
 
+func TestCanceledHTTPCheckIsNotReady(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(503) }))
+	defer srv.Close()
+	st := newStack(t, true)
+	st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, ReadyWithin: time.Hour, RequestTimeout: time.Second}}}
+	d, _ := newDeployer(&fakeRunner{})
+	ctx, cancel := context.WithCancel(context.Background())
+	d.Checker.Sleep = func(context.Context, time.Duration) error { cancel(); return ctx.Err() }
+	err := d.Checker.Check(ctx, st, &fakeLog{})
+	if !errors.Is(err, engine.ErrNotReady) || !errors.Is(err, context.Canceled) {
+		t.Fatalf("err = %v", err)
+	}
+}
+
 func TestHTTPCheckRunsAfterContainers(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(200) }))
 	defer srv.Close()
 	st := newStack(t, true)
-	st.Rules = &stacks.Rules{Check: stacks.Check{Containers: true, HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, Timeout: time.Second}}}
+	st.Rules = &stacks.Rules{Check: stacks.Check{Containers: true, HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, ReadyWithin: time.Second, RequestTimeout: time.Second}}}
 	r := &fakeRunner{ps: []string{`{"Service":"web","State":"exited"}`}}
 	d, _ := newDeployer(r)
-	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil {
-		t.Fatal("exited container must fail before the probe")
+	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil || errors.Is(err, engine.ErrNotReady) {
+		t.Fatalf("an exited container must fail before the probe and is not a not-ready: %v", err)
 	}
 }
 
@@ -639,7 +659,7 @@ func TestDeployerSteps(t *testing.T) {
 	// a nil run log discards the lines
 	for _, step := range []func() error{
 		func() error { return d.Stop(ctx, st, nil) },
-		func() error { return d.Pull(ctx, st, nil) },
+		func() error { return d.Pull(ctx, st, nil, nil) },
 		func() error { return d.Up(ctx, st, nil) },
 		func() error { return d.Check(ctx, st, nil) },
 	} {
@@ -708,5 +728,88 @@ func TestInputsOfMatchesTheDeployCall(t *testing.T) {
 	}
 	if _, err := InputsOf(stacks.Stack{Name: "Bad Name", Dir: dir, ComposeFiles: []string{"compose.yaml"}}); err == nil {
 		t.Fatal("an invalid project name was accepted")
+	}
+}
+
+func TestHTTPCheckJudgesBodyText(t *testing.T) {
+	const secret = "tok-ZZ-demo-secret"
+	long := strings.Repeat("a", 64<<10) + "late-marker"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/long":
+			_, _ = io.WriteString(w, long)
+		default:
+			_, _ = io.WriteString(w, "Migration is in progress "+secret)
+		}
+	}))
+	defer srv.Close()
+	tests := []struct {
+		name, path, contains, excludes, wantErr string
+	}{
+		{"both met", "/", "in progress", "ready", ""},
+		{"status right, text missing", "/", "ready", "", "does not contain the expected text"},
+		{"excluded text present", "/", "", "in progress", "contains the excluded text"},
+		{"case counts", "/", "migration", "", "does not contain the expected text"},
+		{"text behind 64 KiB", "/long", "late-marker", "", "does not contain the expected text"},
+		{"excluded behind 64 KiB is not seen", "/long", "", "late-marker", ""},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			st := newStack(t, true)
+			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: 200,
+				ReadyWithin: time.Second, RequestTimeout: time.Second, Contains: tc.contains, Excludes: tc.excludes}}}
+			d, _ := newDeployer(&fakeRunner{})
+			log := &fakeLog{}
+			err := d.Checker.Check(context.Background(), st, log)
+			if tc.wantErr == "" {
+				if err != nil {
+					t.Fatalf("err = %v", err)
+				}
+				return
+			}
+			if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
+				t.Fatalf("err = %v, want %q", err, tc.wantErr)
+			}
+			for _, s := range []string{err.Error(), log.text()} {
+				for _, leak := range []string{secret, "Migration", "progress"} {
+					if strings.Contains(s, leak) {
+						t.Errorf("message leaks the response (%q): %s", leak, s)
+					}
+				}
+			}
+		})
+	}
+}
+
+func TestDeployerBacksUpTheDefaultUnlessSwitchedOff(t *testing.T) {
+	st := newStack(t, true)
+	if err := os.MkdirAll(filepath.Join(st.Dir, "data"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	d, _ := newDeployer(&fakeRunner{})
+	b := &fakeBackups{}
+	d.Backups = b
+	if !d.WillBackup(st) {
+		t.Fatal("the default of a stack without settings is not planned")
+	}
+	st.Rules = &stacks.Rules{}
+	if !d.WillBackup(st) {
+		t.Fatal("the default is not planned")
+	}
+	if _, err := d.Backup(context.Background(), st, strings.Repeat("a", 40), nil); err != nil || len(b.created) != 1 {
+		t.Fatalf("default backup: %v %v", err, b.created)
+	}
+	off := false
+	d.HostBackupOff = func() bool { return !off }
+	if d.WillBackup(st) {
+		t.Fatal("the host switch does not stop the backup")
+	}
+	if _, err := d.Backup(context.Background(), st, strings.Repeat("a", 40), nil); !errors.Is(err, engine.ErrNoBackup) || len(b.created) != 1 {
+		t.Fatalf("host off: %v %v", err, b.created)
+	}
+	off = true
+	st.Rules = &stacks.Rules{BackupOff: true}
+	if d.WillBackup(st) {
+		t.Fatal("backup.enabled: false does not stop the backup")
 	}
 }

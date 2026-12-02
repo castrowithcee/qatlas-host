@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
 
 func TestNotifyChannelProposalIsStoredCanonically(t *testing.T) {
@@ -33,7 +34,7 @@ func TestNotifyChannelProposalIsStoredCanonically(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, _ = h.show(info.ID)
-	if err := json.Unmarshal(got.Content, &c); err != nil || len(c.Events) != 8 {
+	if err := json.Unmarshal(got.Content, &c); err != nil || len(c.Events) != len(notifier.AllEvents) {
 		t.Fatalf("all events are written out: %s", got.Content)
 	}
 }

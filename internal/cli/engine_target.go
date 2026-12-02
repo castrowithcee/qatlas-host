@@ -69,10 +69,11 @@ func (t engineTarget) unit() string {
 	return t.inst.Unit()
 }
 
-// account is the user the deploy service runs as; it owns the stack folders the client creates.
+// account is the user that owns the stack folders the client creates: root for the system engine, whose deploy
+// service runs as root, and the user of the instance for a rootless engine.
 func (t engineTarget) account() string {
 	if t.inst == nil {
-		return serviceAccount
+		return "root"
 	}
 	return t.inst.User()
 }
@@ -150,7 +151,7 @@ func targetFailure(ctx context.Context, err error) error {
 	if t.inst != nil && errors.Is(err, client.ErrNotRunning) {
 		return &cli.Failure{Code: output.CodeUnreachable, Cause: err,
 			Message:  "the deploy service for the rootless engine of " + t.inst.User() + " is not running",
-			NextStep: "Start it with 'sudo systemctl start " + t.inst.Unit() + "', then run the command again."}
+			NextStep: "Run 'qhost doctor' to find the cause, or start it with 'sudo systemctl start " + t.inst.Unit() + "', then run the command again."}
 	}
 	return failureOf(err)
 }

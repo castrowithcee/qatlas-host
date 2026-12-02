@@ -289,14 +289,14 @@ func TestInspectPlansTheFirstCommitOfAFolderWithoutGit(t *testing.T) {
 	}
 	wantPlanned := []string{".gitignore", "exact.bin", "noread.txt", "web/.env", "web/compose.yaml"}
 	notRef := func(p string) control.SourceExcluded {
-		return control.SourceExcluded{Path: p, Reason: control.SourceExcludedNotReferenced}
+		return control.SourceExcluded{Path: p, Reason: control.SourceExcludedNotReferenced, Selectable: true}
 	}
 	wantExcluded := []control.SourceExcluded{
 		{Path: "big.bin", Reason: control.SourceExcludedTooLarge},
 		{Path: "inner", Reason: control.SourceExcludedNestedRepo},
 		{Path: "link", Reason: control.SourceExcludedNotRegular},
 		{Path: "locked", Reason: control.SourceExcludedUnreadable},
-		notRef("logs"),
+		{Path: "logs", Reason: control.SourceExcludedNotReferenced}, // a collapsed folder is not selectable
 		notRef("notes.txt"),
 		{Path: "pipe", Reason: control.SourceExcludedNotRegular},
 		notRef("web/app.log"),
@@ -439,6 +439,20 @@ func TestInspectWithoutWriteAccessIsNotARejection(t *testing.T) {
 	}
 }
 
+func TestInspectOfTheRootServiceWritesAReadOnlyFolder(t *testing.T) {
+	service.RunAsRoot(t)
+	h := realGitService(t)
+	dir := newFolder(t)
+	writeTree(t, dir, map[string]string{"web/compose.yaml": webCompose, "web/.env": "WEB_VERSION=1.2.3\n"})
+	if err := os.Chmod(dir, 0o555); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o755) })
+	if res := h.inspect(dir, ""); res.Access == nil || !res.Access.ServiceCanWrite || res.Access.SetsPermissions {
+		t.Fatalf("read-only folder for the root service = %+v", res.Access)
+	}
+}
+
 func TestInspectReportsContainersOfOtherProjectsInTheStackFolders(t *testing.T) {
 	fd := &fakeDocker{}
 	h := realGitService(t, withDocker(fd))
@@ -481,7 +495,7 @@ func TestInspectReportsContainersOfOtherProjectsInTheStackFolders(t *testing.T) 
 	}
 }
 
-func TestInspectShowsNoValueOfAnEnvFile(t *testing.T) {
+func TestInspectShowsNoSecretButQuotesOtherEnvValues(t *testing.T) {
 	h := realGitService(t)
 	dir := newFolder(t)
 	writeTree(t, dir, map[string]string{
@@ -497,13 +511,11 @@ func TestInspectShowsNoValueOfAnEnvFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, v := range []string{"sentinelfloat", "sentinel-env-value-1234", "sentinel-secret-value-5678"} {
-		if strings.Contains(string(raw), v) {
-			t.Errorf("the answer carries %q: %s", v, raw)
-		}
+	if strings.Contains(string(raw), "sentinel-secret-value-5678") {
+		t.Errorf("the answer carries a secret: %s", raw)
 	}
-	if !strings.Contains(string(raw), "[redacted]") {
-		t.Errorf("the quoted .env value was not redacted: %s", raw)
+	if !strings.Contains(string(raw), "sentinelfloat") {
+		t.Errorf("a non-secret .env value was replaced in the text: %s", raw)
 	}
 }
 

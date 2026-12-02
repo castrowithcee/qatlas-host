@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                      [?] help
-  [1 Stacks] 2 Stack detail 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
                     [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
           STACK                    CURRENT     AVAILABLE  STATE     FINDINGS    
@@ -19,6 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-warning: 3 open proposals wait for you. Press 6 to review them.                 
-enter details  / search  space tick  n add  R reload  1-7 area  q quit          
+warning: 3 open proposals wait for you. Press 5 to review them.                 
+enter details  / search  space tick  n add  m menu  R reload  1-6 area  q quit  
                                                                  ↑/↓ choose  1/6

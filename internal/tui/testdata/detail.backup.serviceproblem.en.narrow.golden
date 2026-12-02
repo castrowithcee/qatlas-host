@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Stacks [2 Stack detail] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                             
                                                                                 
@@ -7,16 +7,16 @@
   they are.                                                                     
                                                                                 
   …                                                                             
-                     ╔═════════════════════════════════════════════════════════╗
-> Volumes            ║ >[x] app-data  [x] old-volume (!)  [ ] db-data          ║
-                     ╚═════════════════════════════════════════════════════════╝
-                     (!) is saved but not in the compose files; space ticks     
-                     [!] the service refused the request: stack settings:       
-                     backup.volumes[1]: "old volume" is not a volume name -     
-                     Correct the field.                                         
-                     ╭─────────────────────────────────────────────────────────╮
-  Command            │ pg_dump, --clean                                        │
-                     ╰─────────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════╗
+> Volumes                ║ >[x] app-data  [x] old-volume (!)  [ ] db-data      ║
+                         ╚═════════════════════════════════════════════════════╝
+                         (!) is saved but not in the compose files; space ticks 
+                         [!] the service refused the request: stack settings:   
+                         backup.volumes[1]: "old volume" is not a volume name - 
+                         Correct the field.                                     
+                         ╭─────────────────────────────────────────────────────╮
+  Command                │ pg_dump, --clean                                    │
+                         ╰─────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

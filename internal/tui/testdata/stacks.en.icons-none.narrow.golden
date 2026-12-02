@@ -1,5 +1,5 @@
 qhost  maintenance window closed                [?] help
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
@@ -10,5 +10,5 @@ qhost  maintenance window closed                [?] help
   [ ] photo-album  2.0.1    error      roll…  1 error   
   [ ] web-shop     5.2.0,…  6.0.0 (m…  runn…  none      
   [ ] wiki         1.41.0   unchecked  pinn…  2 warnings
-enter details  / search  space tick  n add  R reload    
-1-7 area  q quit                         ↑/↓ choose  1/6
+enter details  / search  space tick  n add  m menu      
+R reload  1-6 area  q quit               ↑/↓ choose  1/6

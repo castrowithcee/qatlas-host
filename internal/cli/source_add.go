@@ -30,8 +30,7 @@ func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"with --yes. It never overwrites silently. A folder that is missing or empty is cloned from --url like\n" +
 			"'repo set' (and created with the owner and group of the service account and mode 0755 when missing); a clone with an origin\n" +
 			"remote is taken over with that address; a repository without a remote is bound as a local source; a\n" +
-			"folder with files and no repository gets a repository with a first commit of the files its stacks refer\n" +
-			"to (compose files, .env, env_file, configs, build contexts, include and extends, read-only mounts; also\n" +
+			"folder with files and no repository gets a repository with a first commit of the files its stacks refer to (compose files, .env, env_file, configs, build contexts, include and extends, read-only mounts; also\n" +
 			".gitignore, .gitattributes and the stack settings), branch main, as qhost; everything else is left out\n" +
 			"with its reason. Each path left out becomes a line of a block marked by qhost in the .gitignore of the\n" +
 			"folder, so every clone ignores it too: a missing .gitignore is created, an existing one keeps its own\n" +
@@ -47,20 +46,20 @@ func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"host becomes one commit and is pushed when the files differ) and binds it as a remote source. If the\n" +
 			"list changed since it was shown, add stops before it changes anything.\n" +
 			"A file that may be data or a secret is unclear: a file a stack mounts writable (writable-file) and the\n" +
-			"file of a Compose secret (secrets-file). The preview lists these apart from the other left-out files\n" +
-			"with their reason, and they stay out unless you choose them. At a terminal without --yes add asks for\n" +
+			"file of a Compose secret (secrets-file). A file no stack refers to (not-referenced, such as a README)\n" +
+			"can be chosen as well, unless it lies in a data folder or is secrets.env. The preview lists these\n" +
+			"apart from the other left-out files with their reason, and they stay out unless you choose them. At a terminal without --yes add asks for\n" +
 			"each one (default no). --include <path> (repeatable, a path below the folder) chooses a file in advance,\n" +
-			"also with --yes and without a terminal; a path that is not unclear is refused and nothing changes. A\n" +
+			"also with --yes and without a terminal; a path that cannot be chosen (a file in a data folder, secrets.env,\n" +
+			"a link, a folder, a path outside the folder) is refused with the reason and nothing changes. A\n" +
 			"chosen file with a secret in it is taken like any other, and with --url the check of what a push would\n" +
 			"publish still applies to it. --expect-effect covers the choice: take the effect from 'source inspect'\n" +
 			"with the same --include, or add stops with state-changed. Only a folder of files has unclear files.\n" +
 			"A folder that is rejected is refused and nothing changes.\n" +
-			"Like 'source inspect', add checks the Docker engine of the service and the rootless engines of the\n" +
-			"users for containers of the stack folders and names each conflict with its engine, and the engines it\n" +
+			"Like 'source inspect', add checks the Docker engine of the service and the rootless engines of the users for containers of the stack folders and names each conflict with its engine, and the engines it\n" +
 			"could not check. Conflicts only warn: the question says deploying would create duplicate containers\n" +
-			"and take their ports twice, and the folder can still be taken over.\n" +
-			"When the service cannot write the folder or its .git, add gives them to the group of the service account\n" +
-			"as root: the group of the folder, of the folders of versioned files and of .git, group write and setgid\n" +
+			"and take their ports twice, and the folder can still be taken over.\nFor the system engine add changes only .git, and only for root: an existing one gets the owner and group root, no write for group and others and loses core.sharedRepository (see 'source secure'); a new repository or a clone is made that way. The service inspects no other .git, so add first shows that change, asks and makes .git root-only before it inspects; --expect-effect refuses instead and names 'source secure'. For a rootless engine, when its service cannot write the folder or its .git, add gives them to the group\n" +
+			"of the user of the instance as root: the group of the folder, of the folders of versioned files and of .git, group write and setgid\n" +
 			"on folders, group read and write on versioned files (for a folder of files, the listed files) and on\n" +
 			"files in .git, and core.sharedRepository group. The owner never changes. Bind-mount sources of the stacks and everything below, unversioned\n" +
 			"files and folders, symbolic links and paths outside the folder stay as they are. The folder is then added\n" +
@@ -110,6 +109,9 @@ func runSourceAdd(c *cobra.Command, program *cobracli.Program, gate *cobracli.Ga
 	if _, err := folders.selectEngine(c, engine); err != nil {
 		return err
 	}
+	if err := secureGitFirst(c, gate, path, expectEffect); err != nil {
+		return err
+	}
 	// At a terminal without --yes the operator is asked about each unclear file.
 	yes, _ := c.Flags().GetBool("yes")
 	plan, err := prepareSourceAdd(c, program, state, c.ErrOrStderr(), path, url, fingerprint,
@@ -141,7 +143,7 @@ type sourceAdd struct {
 }
 
 // includeUsage is the help of --include.
-const includeUsage = "unclear file (a writable mount or a secrets file) of a folder of files to take into the first commit; repeatable"
+const includeUsage = "file of a folder of files to take into the first commit although it is left out (a writable mount, a secrets file or a file no stack refers to, such as a README); repeatable"
 
 // prepareSourceAdd inspects the folder, shows the case and the changes on notice and returns what applying
 // would do. It changes nothing. needURL is the advice when the case needs an address that was not given.
@@ -184,15 +186,8 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 			}
 		}
 	}
-	if !structuredFormat(program.Format()) {
-		shown := res
-		if res.Case == control.SourceCaseFiles {
-			// The preview lists the files, what is left out and the lines for .gitignore, limited to the first ones.
-			shown.PlannedFiles, shown.Excluded, shown.Ignore = nil, nil, nil
-		}
-		if err := output.Encode(notice, program.Format(), sourceResult(program.Format(), shown)); err != nil {
-			return nil, err
-		}
+	if err := showAddInspection(program, notice, addQuiet(c, program), res); err != nil {
+		return nil, err
 	}
 	switch res.Case {
 	case control.SourceCaseReject:
@@ -237,7 +232,7 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err != nil {
 		return nil, err
 	}
-	question := previewSourceAdd(notice, targetOf(c.Context()), res, repoURL, perms, remote, unchecked)
+	question := previewSourceAdd(notice, addQuiet(c, program), targetOf(c.Context()), res, repoURL, perms, remote, unchecked)
 	return &sourceAdd{res: res, inspected: inspected, repoURL: repoURL, perms: perms, remote: remote, question: question, include: include}, nil
 }
 
@@ -304,7 +299,7 @@ func executeSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 			return err
 		}
 		fields := append(repoSetFields(set), output.Field{Name: "changed_paths", Value: changed})
-		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+		return encodeAdded(c, program, path, fields)
 	}
 
 	if err := applyPlan(c, plan); err != nil {
@@ -317,13 +312,13 @@ func executeSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err := credentialCall(c, state, control.SourceAddCommand, control.SourceAddArgs{Path: path}, &added); err != nil {
 		return err
 	}
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+	return encodeAdded(c, program, path, []output.Field{
 		{Name: "id", Value: added.ID},
 		{Name: "path", Value: added.Path},
 		{Name: "kind", Value: added.Kind},
 		{Name: "head", Value: added.Head},
 		{Name: "changed_paths", Value: changed},
-	}})
+	})
 }
 
 // executeSourceFiles starts a repository in a folder of files. It looks at the folder once more first: what
@@ -387,7 +382,7 @@ func executeSourceFiles(c *cobra.Command, program *cobracli.Program, state *notR
 			output.Field{Name: "pushed", Value: added.Pushed})
 	}
 	fields = append(fields, output.Field{Name: "changed_paths", Value: changed})
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+	return encodeAdded(c, program, path, fields)
 }
 
 // filesRemote is the comparison of a folder of files with the repository it is to join, as the operator saw
@@ -519,7 +514,7 @@ func applyPlan(c *cobra.Command, plan *permPlan) error {
 	if err := folders.applyPermissions(c.Context(), plan); err != nil {
 		return err
 	}
-	_, _ = fmt.Fprintf(c.ErrOrStderr(), "Changed the group and the mode of %d paths in %s.\n", plan.changed(), plan.dir)
+	_, _ = fmt.Fprintf(c.ErrOrStderr(), "Changed the permissions of %d paths in %s.\n", plan.changed(), plan.dir)
 	return nil
 }
 
@@ -534,7 +529,7 @@ func bindMounts(res control.SourceInspectResult) []string {
 
 // previewSourceAdd shows what will change and returns the question for the confirmation. Without a terminal
 // the confirmation needs --yes; --yes never confirms a host key. Nothing has been changed by then.
-func previewSourceAdd(w io.Writer, t engineTarget, res control.SourceInspectResult, url string, plan *permPlan, remote *filesRemote, unchecked []string) string {
+func previewSourceAdd(w io.Writer, quiet bool, t engineTarget, res control.SourceInspectResult, url string, plan *permPlan, remote *filesRemote, unchecked []string) string {
 	var lines []string
 	switch res.Case {
 	case control.SourceCaseClone:
@@ -557,9 +552,11 @@ func previewSourceAdd(w io.Writer, t engineTarget, res control.SourceInspectResu
 	lines = append(lines, "The first run deploys every stack: containers whose configuration and image are unchanged keep running, and a stack stopped by hand is started.")
 	lines = append(lines, fmt.Sprintf("The folder belongs to the %s engine, is added to %s and the %s service restarts.",
 		t.id(), folders.dropIn(t), t.unit()))
-	_, _ = fmt.Fprintf(w, "Case %s, folder %s:\n", res.Case, res.Path)
-	for _, l := range lines {
-		_, _ = fmt.Fprintln(w, "  "+l)
+	if !quiet {
+		_, _ = fmt.Fprintf(w, "Case %s, folder %s:\n", res.Case, res.Path)
+		for _, l := range lines {
+			_, _ = fmt.Fprintln(w, "  "+l)
+		}
 	}
 	warn := conflictConsequence(res)
 	if warn != "" {
@@ -582,7 +579,7 @@ func previewSourceAdd(w io.Writer, t engineTarget, res control.SourceInspectResu
 // out with the reason, and where each part is recorded.
 func filesPreview(res control.SourceInspectResult) []string {
 	lines := []string{
-		fmt.Sprintf("Start a git repository in %s (branch main, core.sharedRepository=group) and bind it as a local source.", res.Path),
+		fmt.Sprintf("Start a git repository in %s (branch main) and bind it as a local source.", res.Path),
 		"The first commit is made as " + commitAuthor + ".",
 	}
 	lines = append(lines, fileListLines(res, "The first commit takes", nil)...)
@@ -593,7 +590,7 @@ func filesPreview(res control.SourceInspectResult) []string {
 func filesRemotePreview(res control.SourceInspectResult, remote *filesRemote) []string {
 	branch := remote.cmp.Branch
 	lines := []string{
-		fmt.Sprintf("Start a git repository in %s (branch %s, core.sharedRepository=group) on the history of %s and bind it as a remote source.",
+		fmt.Sprintf("Start a git repository in %s (branch %s) on the history of %s and bind it as a remote source.",
 			res.Path, branch, remote.address),
 	}
 	if remote.cmp.State == control.SourceRemoteDifferent {
@@ -640,14 +637,14 @@ func fileListLines(res control.SourceInspectResult, takes string, remote []strin
 	lines = append(lines, unresolvedLines(res)...)
 	var unclear, others []control.SourceExcluded
 	for _, e := range res.Excluded {
-		if control.SourceUnclear(e.Reason) {
+		if control.SourceChoosable(e) {
 			unclear = append(unclear, e)
 		} else {
 			others = append(others, e)
 		}
 	}
 	if len(unclear) > 0 {
-		lines = append(lines, fmt.Sprintf("Unclear (%d), may hold data or a secret, left out unless chosen with --include <path>:", len(unclear)))
+		lines = append(lines, fmt.Sprintf("Can be chosen (%d), may hold data or a secret, left out unless chosen with --include <path>:", len(unclear)))
 		lines = append(lines, excludedLines(unclear)...)
 	}
 	if len(others) == 0 {
@@ -675,47 +672,6 @@ func excludedLines(list []control.SourceExcluded) []string {
 		lines = append(lines, line)
 	}
 	return lines
-}
-
-// askUnclear asks, for each unclear file the plan leaves out, whether the first commit takes it. Anything but y or
-// yes is no, so an unreadable answer leaves the file out. It returns the paths answered with yes. Standard input
-// is read byte by byte so that the answers after it still reach the next question.
-func askUnclear(c *cobra.Command, res control.SourceInspectResult) ([]string, error) {
-	var chosen []string
-	for _, e := range res.Excluded {
-		if !control.SourceUnclear(e.Reason) {
-			continue
-		}
-		what := "a file mounted writable, which may hold data"
-		if e.Reason == control.SourceExcludedSecretsFile {
-			what = "the file of a secret"
-		}
-		_, _ = fmt.Fprintf(c.ErrOrStderr(), "%s is %s (%s, stack %s). Take it into the first commit? [y/N] ", e.Path, what, e.Reason, e.Stack)
-		answer := strings.ToLower(strings.TrimSpace(readLine(stdinStream())))
-		if answer == "y" || answer == "yes" {
-			chosen = append(chosen, e.Path)
-		}
-	}
-	return chosen, nil
-}
-
-// readLine reads up to the next newline without reading beyond it.
-func readLine(r io.Reader) string {
-	var sb strings.Builder
-	buf := make([]byte, 1)
-	for {
-		n, err := r.Read(buf)
-		if n == 1 {
-			if buf[0] == '\n' {
-				break
-			}
-			sb.WriteByte(buf[0])
-		}
-		if err != nil {
-			break
-		}
-	}
-	return sb.String()
 }
 
 // ignoreLines says what is written to the .gitignore of the folder, the only file of the folder that can change,

@@ -74,7 +74,7 @@ func TestSelect(t *testing.T) {
 func TestSelectNotComparable(t *testing.T) {
 	tests := map[string]string{
 		"latest": ReasonNotSemver, "16": ReasonNotSemver, "1.2": ReasonNotSemver, "16-alpine": ReasonNotSemver,
-		"": ReasonNotSemver, "stable": ReasonNotSemver, "V1.2.3": ReasonNotSemver, "99999999999999999999.0.0": ReasonNotSemver,
+		"": ReasonNotSemver, "stable": ReasonNotSemver, "99999999999999999999.0.0": ReasonNotSemver,
 		"1.0.0-rc1": ReasonPrerelease, "v2.0.0-beta.2": ReasonPrerelease,
 	}
 	for current, reason := range tests {
@@ -101,7 +101,7 @@ func TestParseTagKinds(t *testing.T) {
 	}{
 		{"1.2.3", kindOK}, {"v1.2.3", kindOK}, {"1.2.3-alpine3.19", kindOK}, {"1.2.3-apache", kindOK},
 		{"1.2.3-rc.1", kindPrerelease}, {"1.2.3-RC2", kindPrerelease}, {"1.2.3-0.3", kindPrerelease},
-		{"1.2.3-beta-alpine", kindPrerelease}, {"1.2", kindInvalid}, {"V1.2.3", kindInvalid},
+		{"1.2.3-beta-alpine", kindPrerelease}, {"1.2", kindInvalid}, {"-1.2.3", kindInvalid},
 		{"99999999999999999999.0.0", kindInvalid},
 	}
 	for _, tc := range tests {
@@ -147,30 +147,10 @@ func TestPath(t *testing.T) {
 	}
 }
 
-func TestParseCore(t *testing.T) {
-	for tag, want := range map[string]Core{
-		"1.2.3":         {1, 2, 3, false},
-		"v1.2.3":        {1, 2, 3, false},
-		"v1.2.3-alpine": {1, 2, 3, false},
-		"1.2.3-rc1":     {1, 2, 3, true},
-		"1.2.3-1":       {1, 2, 3, true},
-	} {
-		got, ok := ParseCore(tag)
-		if !ok || got != want {
-			t.Errorf("%s: %+v %v", tag, got, ok)
-		}
-	}
-	for _, tag := range []string{"", "latest", "1.2", "16", "20240101", "22.04"} {
-		if _, ok := ParseCore(tag); ok {
-			t.Errorf("%q parsed", tag)
-		}
-	}
-	if c, ok := ParseCore("v26.09.1-ls287"); !ok || c != (Core{26, 9, 1, false}) || c.String() != "26.9.1" {
-		t.Errorf("calver: %+v %v", c, ok)
-	}
-	a, _ := ParseCore("1.9.0")
-	b, _ := ParseCore("v1.10.0")
-	if a.Compare(b) != -1 || b.Compare(a) != 1 || a.Compare(a) != 0 || b.String() != "1.10.0" {
+func TestCoreCompareAndString(t *testing.T) {
+	a, _ := Split("1.9.0")
+	b, _ := Split("apache-1.10.0")
+	if a.Compare(b.Core) != -1 || b.Compare(a.Core) != 1 || a.Compare(a.Core) != 0 || b.String() != "1.10.0" {
 		t.Error("Compare or String")
 	}
 }

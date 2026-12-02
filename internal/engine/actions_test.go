@@ -128,3 +128,25 @@ func TestStoppedStackRefusesEveryRunUntilStarted(t *testing.T) {
 		t.Fatal("update after start did nothing")
 	}
 }
+
+func TestStackActionCountsItsClaimOfTheSlot(t *testing.T) {
+	ctx := context.Background()
+	r := newRig(t, "web")
+	r.deployAll()
+	claims := func() uint64 {
+		snap, err := r.eng.Snapshot()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return snap.Claims["web"]
+	}
+	for _, a := range []string{ActionStop, ActionStart, ActionRestart} {
+		before := claims()
+		if err := r.eng.StackAction(ctx, "web", a); err != nil {
+			t.Fatal(err)
+		}
+		if got := claims(); got != before+2 {
+			t.Fatalf("%s: claims %d -> %d, want two more", a, before, got)
+		}
+	}
+}

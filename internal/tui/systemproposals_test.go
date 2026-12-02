@@ -79,7 +79,7 @@ func demoHostProposals(t *testing.T) *fakeHostProposals {
 		return control.ProposalInfo{ID: id, Kind: control.ProposalKindHostChange, State: state, Fingerprint: "fp-" + id,
 			SubmitterUID: uid, SubmitterName: who, Submitted: s, Expires: s.Add(control.ProposalLifetime), Message: msg}
 	}
-	return &fakeHostProposals{
+	h := &fakeHostProposals{
 		list: []control.ProposalInfo{
 			info(propDocker, control.ProposalOpen, "ben", 1001, 30, 16, ""),
 			info(propCreate, control.ProposalOpen, "ada", 1000, 30, 9, ""),
@@ -93,6 +93,8 @@ func demoHostProposals(t *testing.T) *fakeHostProposals {
 			propLock:   {Action: hostchange.ActionUserLock, Args: []string{"cleo"}},
 		},
 	}
+	h.list[0].Reason = "Cleo needs to build images for the demo stacks."
+	return h
 }
 
 // toProposalsPage opens the proposals page of the System area with the invented proposals of the host service.
@@ -123,7 +125,7 @@ func TestProposalsPageNeedsNeitherSudoNorTheDeployService(t *testing.T) {
 	m, f := notSetUpModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, 40)
 	h := demoHostProposals(t)
 	m.hostProps = h
-	send(m, "7")
+	send(m, "6")
 	toProposalsPage(t, m, h)
 	screen := m.render()
 	for _, want := range []string{"h-0001", "h-0002", "ben", "ada", "open", "applied", "rejected"} {
@@ -460,12 +462,12 @@ func TestStartNoticeNamesTheKeyOfEachKind(t *testing.T) {
 		host   HostProposals
 		en, de string
 	}{
-		{"deploy plural", proposalBackend(), nil, "3 open proposals wait for you. Press 6 to review them.", "3 offene Vorschläge warten auf dich. Mit 6 prüfst du sie."},
-		{"deploy singular", oneDeploy(), nil, "1 open proposal waits for you. Press 6 to review it.", "1 offener Vorschlag wartet auf dich. Mit 6 prüfst du ihn."},
-		{"host plural", noDeploy(), hostOnlyProposals(t, 2), "2 open proposals wait for you. Press 7 to review them.", "2 offene Vorschläge warten auf dich. Mit 7 prüfst du sie."},
-		{"host singular", noDeploy(), hostOnlyProposals(t, 1), "1 open proposal waits for you. Press 7 to review it.", "1 offener Vorschlag wartet auf dich. Mit 7 prüfst du ihn."},
-		{"both", twoDeploy(), hostOnlyProposals(t, 1), "3 open proposals wait for you: 2 under 6 (Proposals), 1 under 7 (System).",
-			"3 offene Vorschläge warten auf dich: 2 unter 6 (Vorschläge), 1 unter 7 (System)."},
+		{"deploy plural", proposalBackend(), nil, "3 open proposals wait for you. Press 5 to review them.", "3 offene Vorschläge warten auf dich. Mit 5 prüfst du sie."},
+		{"deploy singular", oneDeploy(), nil, "1 open proposal waits for you. Press 5 to review it.", "1 offener Vorschlag wartet auf dich. Mit 5 prüfst du ihn."},
+		{"host plural", noDeploy(), hostOnlyProposals(t, 2), "2 open proposals wait for you. Press 6 to review them.", "2 offene Vorschläge warten auf dich. Mit 6 prüfst du sie."},
+		{"host singular", noDeploy(), hostOnlyProposals(t, 1), "1 open proposal waits for you. Press 6 to review it.", "1 offener Vorschlag wartet auf dich. Mit 6 prüfst du ihn."},
+		{"both", twoDeploy(), hostOnlyProposals(t, 1), "3 open proposals wait for you: 2 under 5 (Proposals), 1 under 6 (System).",
+			"3 offene Vorschläge warten auf dich: 2 unter 5 (Vorschläge), 1 unter 6 (System)."},
 	}
 	for _, c := range cases {
 		for lang, want := range map[i18n.Lang]string{i18n.English: c.en, i18n.German: c.de} {
@@ -478,7 +480,7 @@ func TestStartNoticeNamesTheKeyOfEachKind(t *testing.T) {
 }
 
 func TestNoticeKeysOpenTheirAreas(t *testing.T) {
-	if k := areaKey(areaProposals); k != "6" {
+	if k := areaKey(areaProposals); k != "5" {
 		t.Fatalf("key of the proposals area %q", k)
 	}
 	for id, key := range map[kittui.AreaID]string{areaProposals: areaKey(areaProposals), areaSystem: areaKey(areaSystem)} {

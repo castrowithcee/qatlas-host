@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"context"
 	"encoding/json"
 	"slices"
 	"strings"
@@ -49,6 +50,7 @@ func kindsBackend() *fakeBackend {
 		info("p-0011", control.ProposalKindStackSettings, 17),
 		info("p-0010", control.ProposalKindStackSettings, 16),
 	}
+	b.proposals[0].Reason = "Quiet hours for the demo team."
 	settings := func(stack string) string {
 		raw, _ := json.Marshal(control.ProposalStackSettings{Stack: stack, Settings: kindStackSettings()})
 		return string(raw)
@@ -67,6 +69,7 @@ func kindsBackend() *fakeBackend {
 func TestKindSettingsViewShowsContentAndDifferenceWithTheCommandMarked(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, " ")
 	contains(t, m, "stack settings", "stack: demo", "Proposed", "Effect if applied now", "These settings would change:",
 		"update.mode", "before: \"manual\"", "!! backup.command[0]",
 		"The backup command runs on the host later", "approve", "reject")
@@ -82,6 +85,7 @@ func TestKindSettingsViewNeverCutsTheBackupCommandOrAnAddress(t *testing.T) {
 	raw, _ := json.Marshal(long)
 	b.proposalContents["p-0011"] = string(raw)
 	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, " ")
 	var all strings.Builder
 	for _, l := range m.proposalLines(116) {
 		all.WriteString(strings.TrimSpace(l))
@@ -194,7 +198,7 @@ func TestKindSettingsFailedWriteIsKeptAsFailedResult(t *testing.T) {
 func TestKindWindowViewAndApprove(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindWindowRow)
-	contains(t, m, "maintenance window", "The maintenance window of the host would change:", "days[0]", "start", "before: \"03:00\"", "after:  \"02:30\"")
+	contains(t, m, "maintenance window", "The maintenance window of the host would change:", "days", "start", "before: \"03:00\"", "after:  \"02:30\"")
 	send(m, "A")
 	contains(t, m, "Approve proposal p-0012 and set this maintenance window?", "after:  \"02:30\"")
 	if len(b.hostWindows) != 0 {
@@ -272,21 +276,120 @@ func TestGoldenProposalsViewWindow(t *testing.T) {
 	goldenKinds(t, "proposals.view.window", kindWindowRow)
 }
 
-func goldenKinds(t *testing.T, prefix string, row int) {
+func goldenKinds(t *testing.T, prefix string, row int, keys ...string) {
+	goldenKindsWith(t, prefix, row, nil, keys...)
+}
+
+// goldenKindsWith draws the proposal of row after setup changed the backend and keys were sent in the view.
+func goldenKindsWith(t *testing.T, prefix string, row int, setup func(*fakeBackend), keys ...string) {
 	t.Helper()
 	for name, lang := range goldenLangs {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
-				m := proposalModel(t, lang, kindsBackend(), true, dim[0], dim[1])
-				send(m, "6")
+				b := kindsBackend()
+				if setup != nil {
+					setup(b)
+				}
+				m := proposalModel(t, lang, b, true, dim[0], dim[1])
+				send(m, "5")
 				for range row {
 					send(m, "down")
 				}
 				send(m, "enter")
+				send(m, keys...)
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")
 			})
 		}
+	}
+}
+
+// holdBackend reports hold as what is in the way of a write of the settings.
+type holdBackend struct {
+	*fakeBackend
+	hold *control.StackSettingsHold
+}
+
+func (h holdBackend) StackSettings(ctx context.Context, stack string) (control.StackSettingsResult, error) {
+	res, err := h.fakeBackend.StackSettings(ctx, stack)
+	res.Hold = h.hold
+	return res, err
+}
+
+func TestKindSettingsEffectNamesABusyWorkingCopyAndLocalChangesBeforeApproving(t *testing.T) {
+	b := kindsBackend()
+	hold := &control.StackSettingsHold{Runs: []string{"web"}, Local: "2 local change(s): .env, a.yml"}
+	eff := &kindEffect{kind: control.ProposalKindStackSettings, stack: "demo",
+		content: control.ProposalStackSettings{Stack: "demo", Settings: kindStackSettings()}}
+	if err := kindEffectOf(context.Background(), holdBackend{b, hold}, eff); err != nil {
+		t.Fatal(err)
+	}
+	m := proposalOpen(t, b, true, kindSettingsRow)
+	text := strings.Join(m.kindEffectLines(eff, 200), " ")
+	for _, want := range []string{"a run of web is active", "stays open", "uncommitted changes (2 local change(s): .env, a.yml)", "Commit them"} {
+		if !strings.Contains(text, want) {
+			t.Errorf("the effect lacks %q:\n%s", want, text)
+		}
+	}
+	// Without a hold the effect says nothing of it.
+	eff.hold = nil
+	if text := strings.Join(m.kindEffectLines(eff, 200), " "); strings.Contains(text, "stays open") {
+		t.Errorf("the effect names a hold that is not there:\n%s", text)
+	}
+}
+
+func TestKindSettingsBusyWorkingCopyLeavesTheProposalOpenToRetry(t *testing.T) {
+	b := kindsBackend()
+	b.errs["settingsset:demo"] = control.NewError(control.CodeBusy, "the working copy is busy: a run of web is active; try again")
+	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, "A", "y")
+	if len(b.proposalResults) != 1 || b.proposalResults[0].Applied || !b.proposalResults[0].Retry ||
+		!strings.Contains(b.proposalResults[0].Message, "a run of web is active") {
+		t.Fatalf("results = %+v", b.proposalResults)
+	}
+	// A refusal that stays is final.
+	b = kindsBackend()
+	b.errs["settingsset:demo"] = control.NewError(control.CodeInvalid, "update.tags.X: does not fit")
+	m = proposalOpen(t, b, true, kindSettingsRow)
+	send(m, "A", "y")
+	if len(b.proposalResults) != 1 || b.proposalResults[0].Retry {
+		t.Fatalf("results = %+v", b.proposalResults)
+	}
+}
+
+// partialSettings makes p-0011 propose only the update section, with the stand of that section at submission.
+func partialSettings(t *testing.T, b *fakeBackend, submittedAt control.StackSettings) {
+	t.Helper()
+	c := control.ProposalStackSettings{Stack: "demo", Settings: control.StackSettings{Version: 1,
+		Update: &control.StackUpdateSettings{Mode: "automatic", Ceiling: "minor"}}}
+	var err error
+	if c.Base, err = c.SectionBase(&submittedAt); err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(c)
+	b.proposalContents["p-0011"] = string(raw)
+}
+
+func TestKindSettingsSectionProposalWritesOnlyItsSectionIntoTheCurrentSettings(t *testing.T) {
+	b := kindsBackend()
+	b.stackSettings["demo"] = control.StackSettings{Version: 1, Update: &control.StackUpdateSettings{Mode: "manual", Ceiling: "minor"},
+		Check: &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "http://demo.example.test/"}}}
+	partialSettings(t, b, b.stackSettings["demo"])
+	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, "A", "y")
+	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update.Mode != "automatic" || b.settingsSets[0].Settings.Check == nil {
+		t.Fatalf("writes = %+v", b.settingsSets)
+	}
+}
+
+func TestKindSettingsSectionChangedSinceSubmissionFailsForGood(t *testing.T) {
+	b := kindsBackend()
+	partialSettings(t, b, control.StackSettings{Version: 1, Update: &control.StackUpdateSettings{Mode: "automatic", Ceiling: "major"}})
+	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, "A", "y")
+	if len(b.settingsSets) != 0 || len(b.proposalResults) != 1 || b.proposalResults[0].Applied || b.proposalResults[0].Retry ||
+		!strings.Contains(b.proposalResults[0].Message, "section update changed") {
+		t.Fatalf("writes %+v, results %+v", b.settingsSets, b.proposalResults)
 	}
 }

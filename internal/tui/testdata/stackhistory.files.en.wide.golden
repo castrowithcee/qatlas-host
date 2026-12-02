@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                [ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
+  Files of commit 111111111111: Add the demo stack                                                                      
+  More files changed than are listed.                                                                                   
+                                                                                                                        
+  FILE                     KIND                                                                                         
+  ────────────────────────────────                                                                                      
+> demo-stack/compose.yaml  new                                                                                          
+  demo-stack/old.txt       deleted                                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+< diff  / search  esc back  m menu  R reload  1-6 area  q quit                                                          

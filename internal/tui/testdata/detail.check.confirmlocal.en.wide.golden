@@ -1,39 +1,39 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks  [2 ▣ Stack detail]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Check of a stack                                                                                                      
                                                                                                                         
   Check of the stack demo-stack. Update rules, backup and compose files stay as they are.                               
                                                                                                                         
                               ╔════════════════════════════════════════════════════════════════════════════════════════╗
-> Container check             ║ on                                                                                   ▾ ║
+> Container check             ║ off                                                                                  ▾ ║
                               ╚════════════════════════════════════════════════════════════════════════════════════════╝
                               On: the stack counts as healthy only while all its containers run.                        
                               ╭────────────────────────────────────────────────────────────────────────────────────────╮
   HTTP check                  │ on                                                                                   ▾ │
                               ╰────────────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Check of a stack ═══════════════════════════════════════════╗───────────────────────────╮
-  Address (URL)             ║ ⚠ Save the check of the stack demo-stack?                    ║                           │
+                              ╭────────────────────────────────────────────────────────────────────────────────────────╮
+  Address (URL)             ╔═ Check of a stack ═══════════════════════════════════════════╗                           │
+                            ║ ⚠ Save the check of the stack demo-stack?                    ║───────────────────────────╯
+                            ║                                                              ║───────────────────────────╮
+  Service                   ║ A commit with the new settings is created in the local stack ║                           │
+                            ║ folder. The check acts on the next deployment, the           ║───────────────────────────╯
+                            ║ comparison on the next promotion.                            ║───────────────────────────╮
+  Port of the service       ║ check.containers: true -> false                              ║                           │
                             ║                                                              ║───────────────────────────╯
-                            ║ A commit with the new settings is created in the local stack ║───────────────────────────╮
-  Expected status           ║ folder. The check acts on the next deployment, the           ║                           │
-                            ║ comparison on the next promotion.                            ║───────────────────────────╯
-                            ║ container check: on                                          ║───────────────────────────╮
-  Timeout                   ║ HTTP check: http://localhost:8080/health answers 200 within  ║                           │
-                            ║ 10s                                                          ║───────────────────────────╯
-                            ║ compare images on promotion: off                             ║───────────────────────────╮
-  Compare images on promotio║                                                              ║                         ▾ │
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                            ║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
+  Path                      ║ y yes, do it  n/esc/enter cancel                             ║                           │
+                            ╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                              ╭────────────────────────────────────────────────────────────────────────────────────────╮
+  Scheme                      │ http                                                                                 ▾ │
+                              ╰────────────────────────────────────────────────────────────────────────────────────────╯
+                              ╭────────────────────────────────────────────────────────────────────────────────────────╮
+  Expected status             │ 200                                                                                    │
+                              ╰────────────────────────────────────────────────────────────────────────────────────────╯
+                              ╭────────────────────────────────────────────────────────────────────────────────────────╮
+  Ready within                │ 5m                                                                                     │
+                              ╰────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            

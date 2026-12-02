@@ -63,7 +63,7 @@ func (m *Model) submitProposalSecrets(f *settingsForm, v map[kittui.FieldID]kitt
 
 func (m *Model) askProposalChannel(eff *kindEffect, shown *proposalCtx, add control.NotifyAddArgs) {
 	t := m.text
-	question := t.Lookup(textAskProposalChannel, kittui.Escape(proposalShort(shown.id)), eff.channel.Name, kittui.Escape(eff.channel.Type))
+	question := m.askedWithReason(m.openReason(shown.id), t.Lookup(textAskProposalChannel, kittui.Escape(proposalShort(shown.id)), eff.channel.Name, kittui.Escape(eff.channel.Type)))
 	if m.euid() != 0 {
 		var input func() []byte
 		if len(channelSecretsInput(add)) > 0 {

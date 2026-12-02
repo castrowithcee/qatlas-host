@@ -11,12 +11,13 @@ import (
 )
 
 // setMouse replaces the map with the targets of the frame just drawn. The map is off while a key or text is
-// captured and while the preference is off; a nil map acts on nothing. An open form is the exception for
-// text: its fields are the targets, and the input filter keeps mouse reports out of them.
+// captured and while the preference is off; a nil map acts on nothing. An open form and the open help are the
+// exceptions for text: the fields of the form and the hits of the help search are the targets, and the input
+// filter keeps mouse reports out of the text.
 func (m *Model) setMouse(targets []kittui.Target) {
 	in := m.input()
-	on := in == kittui.InputNavigation || in == kittui.InputText && m.formShown()
-	if m.modal != nil {
+	on := in == kittui.InputNavigation || in == kittui.InputText && (m.formShown() || m.helpOpen)
+	if m.modal != nil && !m.helpOpen {
 		// The dialog decides, not the form behind it: its own text input takes no click.
 		on = m.modal.dialog.Input() == kittui.InputNavigation
 	}
@@ -29,10 +30,18 @@ func (m *Model) formShown() bool {
 		m.area == areaSystem) && m.set.form != nil
 }
 
-// formFocused reports whether the open form takes the keys. The General form shares the screen with the tab and
-// sub-tab lines and takes keys only while it has the focus; every other form takes them all.
+// formFocused reports whether the open form takes the keys. A page form shares the screen with the tab lines and
+// takes keys only while it has the focus; every other form takes them all.
 func (m *Model) formFocused() bool {
-	return m.formShown() && (m.set.form.kind != formGeneral || m.focus() == kittui.ZoneForm)
+	return m.formShown() && (!m.set.form.isPage() || m.focus() == kittui.ZoneForm)
+}
+
+// formInput is the input focus of the open form: a page form takes keys only while it has the focus.
+func (m *Model) formInput() kittui.InputFocus {
+	if !m.formFocused() {
+		return kittui.InputNavigation
+	}
+	return m.set.form.input()
 }
 
 // mousePart is a widget of the workspace that takes clicks and the wheel itself: a list, a log view, a form
@@ -107,12 +116,28 @@ func (m *Model) overlayOpen() bool {
 	return m.filteringLogView() != nil
 }
 
-// mouse acts on one mouse event. Every click is turned into the key press it stands for and takes the way of
-// that key, so the mouse can never do more than a key does.
+// formClick acts on a click in the open settings form; a click on a list field opens its editor like Enter.
+func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
+	act, handled := form.Click(res)
+	if m.set.form.isPage() {
+		m.setZone(kittui.ZoneForm)
+	}
+	if act == actEnter && handled && m.openEditor(m.set.form) {
+		return nil
+	}
+	cmd, _ := m.formAct(act, handled)
+	return cmd
+}
+
+// mouse acts on one mouse event. A click takes the way of the key it stands for, so the mouse can never do more
+// than a key does; a click on an area tab shows the area directly, as a digit typed into a field would be text.
 func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	res := m.mouseMap.Handle(msg)
 	if !res.Handled {
 		return nil
+	}
+	if m.doctorConfirming() {
+		return m.doctorMouse(res)
 	}
 	if m.modal != nil {
 		return m.modalMouse(res)
@@ -145,12 +170,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 			case p.click != nil:
 				return p.click(res)
 			case p.form != nil && m.formTakesMouse(p.form):
-				act, handled := p.form.Click(res)
-				if m.set.form.kind == formGeneral {
-					m.setZone(kittui.ZoneForm)
-				}
-				cmd, _ := m.formAct(act, handled)
-				return cmd
+				return m.formClick(p.form, res)
 			}
 		}
 	case res.Tab != "":
@@ -161,8 +181,8 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 		return m.actionClick(res.Action)
 	case res.Zone != "":
 		if slices.Contains(m.zones(), res.Zone) {
-			if res.Zone != kittui.ZoneForm && m.formFocused() && m.set.form.kind == formGeneral {
-				return m.leaveGeneral(func() tea.Cmd { m.setZone(res.Zone); return nil })
+			if res.Zone != kittui.ZoneForm && m.formFocused() && m.set.form.isPage() {
+				return m.leaveForm(func() tea.Cmd { m.setZone(res.Zone); return nil })
 			}
 			m.setZone(res.Zone)
 		}
@@ -170,16 +190,12 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	return nil
 }
 
-// areaClick is a click on the tab of an area, which the command of the area takes as well.
+// areaClick shows an area for a click on its tab, a choice of the path overlay and the command of the area. It
+// never presses the digit of the area: a focused text field would take that as typing.
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
-	if m.formShown() && m.set.form.kind == formGeneral {
-		// A key would go to the form, which is no way to another area.
-		return m.enter(area)
-	}
-	if i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == area }); i >= 0 && i < len(areaKeys) {
-		return m.pressName(areaKeys[i])
-	}
-	return nil
+	m.sel.Clear()
+	m.notice, m.result, m.keep = "", "", ""
+	return m.enter(area)
 }
 
 // modalMouse is the mouse while a question or sheet is open: only the answers of its dialog take clicks, and
@@ -255,6 +271,9 @@ func (m *Model) press(msg tea.KeyPressMsg) tea.Cmd {
 		return m.navKeyOpen(msg)
 	}
 	if cmd, taken := m.commandKey(msg); taken {
+		return cmd
+	}
+	if cmd, taken := m.doctorKey(msg); taken {
 		return cmd
 	}
 	cmd := m.key(msg)

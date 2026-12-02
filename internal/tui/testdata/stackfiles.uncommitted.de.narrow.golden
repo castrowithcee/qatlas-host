@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
                     [ F jetzt abrufen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
@@ -21,4 +21,4 @@
 │ verworfen sind.                                      │
 ╰──────────────────────────────────────────────────────╯
 enter Details  / Suchen  e Deploy-Schlüssel             
-= Änderungen  Q Dateien  d lösen  R Neu laden  q Beenden
+= Änderungen  @ Verlauf  R Neu laden  q Beenden         

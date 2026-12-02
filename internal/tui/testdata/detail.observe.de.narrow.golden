@@ -1,0 +1,47 @@
+◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+  [1 Stacks] 2 3 4 5 6                                  
+────────────────────────────────────────────────────────
+  mail-relay                                            
+                                                        
+  Modus        manuell                                  
+  Zustand      beobachtet bis 12:00                     
+  Befunde      keine                                    
+  Beobachtung  Update bbbbbbbbbbbb bis 12:00, noch 35 M…
+  Update       APP_VERSION von 1.0.0 auf 2.0.0          
+    Ein Ausfall bis zum Ende bekommt einen Neustart.    
+    Hält er an, rollt qhost das Update mit dem Backup   
+    zurück, und Daten seit dem Update gehen dabei       
+    verloren. Nach dem Ende gilt die normale Reparatur, 
+    nur mit Neustarts.                                  
+                                                        
+╭─ Image-Versionen ────────────────────────────────────╮
+│ RELAY_VERSION  example/relay                         │
+│   3.1  aktuell                                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────╮
+│ Keine Container dieses Stacks.                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────╮
+│ Nie auf Updates geprüft, daher gibt es keine         │
+│ Release-Notes.                                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Geheimnisse ────────────────────────────────────────╮
+│ Keine Geheimnisse.                                   │
+╰──────────────────────────────────────────────────────╯
+╭─ Webhooks ───────────────────────────────────────────╮
+│ Kein Webhook-Empfänger eingerichtet. Richte ihn      │
+│ unter Einstellungen, Webhooks ein.                   │
+╰──────────────────────────────────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────╮
+│ Eine Freigabe gilt für den Benutzer und für jeden    │
+│ Agenten, der unter seinem Konto arbeitet.            │
+│ Keine Freigaben für diesen Stack.                    │
+╰──────────────────────────────────────────────────────╯
+╭─ Backups ────────────────────────────────────────────╮
+│ Keine Backups.                                       │
+╰──────────────────────────────────────────────────────╯
+╭─ Letzte Läufe ───────────────────────────────────────╮
+│ erfolgreich  10-28 03:10  poll  31s                  │
+│   20261028T031000Z-0000000e                          │
+e Update-Regeln  b Backup  I Compose  o Log             
+n Geheimnis setzen  R Neu laden  q Beenden              

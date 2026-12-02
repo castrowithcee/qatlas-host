@@ -39,3 +39,12 @@ func TestGoldenMoveBlocked(t *testing.T) {
 func TestGoldenMoveConfirm(t *testing.T) {
 	goldenMove(t, "containers.move.confirm", movePreview(nil), "right", "f2")
 }
+
+func TestGoldenMoveStackCheck(t *testing.T) {
+	goldenMove(t, "containers.move.stack", movePreview(func(r *control.SourceMoveResult) {
+		r.Stack = &control.SourceStack{Name: "legacy-blog", Folder: ".",
+			Functions: []control.StackFunction{{Function: "deploy", Works: true}, {Function: "update", Works: true, Mode: "all"}, {Function: "backup", Works: false}},
+			Findings: []control.CheckFinding{{Stack: "legacy-blog", Rule: "open-secrets-env", Severity: "warning",
+				Cause: "secrets.env can be read or written by other users: its mode is 0644", Fix: "chmod o-rw secrets.env"}}}
+	}), "right", "f2")
+}

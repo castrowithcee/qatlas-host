@@ -55,7 +55,7 @@ func navForm(name string) kittui.NavForm {
 	return kittui.NavTabs
 }
 
-// actMenu opens the overview of the path forms; the navigation forms without a path ignore it.
+// actMenu opens the overview of all areas in every navigation form.
 const actMenu = kittui.ActionMenu
 
 // navActions are the actions the navigation forms add to the key table.
@@ -119,9 +119,6 @@ func (m *Model) pathZones() []kittui.FocusZone {
 func (m *Model) zoneKey(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
 	case id == actMenu:
-		if !m.pathForm() && !m.choiceForm() {
-			return nil, false
-		}
 		m.openNav((*kittui.PathNav).OpenOverview)
 		return nil, true
 	case m.pathForm() && (m.onNavLine() || id == actNext || id == actPrev):
@@ -197,7 +194,7 @@ func (m *Model) stepLine(id kittui.ActionID, sub bool) tea.Cmd {
 	if sub {
 		return m.stepTab(step)
 	}
-	cmd := m.enter(kittui.StepArea(areas(), m.area, step))
+	cmd := m.enter(kittui.StepArea(areas(), m.tabArea(), step))
 	m.setZone(kittui.ZoneTabs)
 	return cmd
 }
@@ -214,16 +211,14 @@ func (m *Model) navCommon(common []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRight, Label: textKeyNextArea, Priority: 3},
 			kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
-	if m.pathForm() || m.choiceForm() {
-		nav = append(nav, kittui.Hint{Action: actMenu, Label: kittui.TextKeyMenu, Priority: 3})
-	}
+	nav = append(nav, kittui.Hint{Action: actMenu, Label: kittui.TextKeyMenu, Priority: 3})
 	return append(nav, common...)
 }
 
 // navKeyOpen gives a key to the open overlay; no key reaches the screen behind it.
 func (m *Model) navKeyOpen(msg tea.KeyPressMsg) tea.Cmd {
 	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-		return tea.Quit
+		return m.quit()
 	}
 	choice, _ := m.pnav.Update(msg)
 	return m.choose(choice)

@@ -3,6 +3,7 @@ package service_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -19,6 +20,8 @@ type fakeDeployer struct {
 	block     chan struct{}
 	entered   chan struct{}
 	failCheck bool
+	// notReady makes every check fail the way a red HTTP check does.
+	notReady bool
 	// failChecks is how many of the next checks fail, see failNextChecks.
 	failChecks int
 	calls      []string
@@ -56,7 +59,7 @@ func (d *fakeDeployer) Backup(context.Context, stacks.Stack, string, *engine.Log
 	return "", engine.ErrNoBackup
 }
 
-func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d *fakeDeployer) Pull(ctx context.Context, st stacks.Stack, _ map[string]string, log *engine.Log) error {
 	log.Step("deploy " + st.Name)
 	d.mu.Lock()
 	d.pulled = append(d.pulled, st.Name)
@@ -114,6 +117,9 @@ func (d *fakeDeployer) record(call string) {
 func (d *fakeDeployer) Check(context.Context, stacks.Stack, *engine.Log) error {
 	d.mu.Lock()
 	defer d.mu.Unlock()
+	if d.notReady {
+		return fmt.Errorf("check failed: http check failed: %w", engine.ErrNotReady)
+	}
 	if d.failCheck || d.failChecks > 0 {
 		d.failChecks = max(d.failChecks-1, 0)
 		return errors.New("the demo check failed")
@@ -131,7 +137,8 @@ func bound(t *testing.T, dep engine.Deployer) *harness {
 // boundWith is bound with extra files in the working copy and options for the service.
 func boundWith(t *testing.T, dep engine.Deployer, files map[string]string, opts ...func(*service.Config)) *harness {
 	t.Helper()
-	h := startWith(t, dep, opts...)
+	seeChecks, idle := service.FirstChecksIdle()
+	h := startWith(t, dep, append(opts[:len(opts):len(opts)], seeChecks)...)
 	for k, v := range files {
 		h.git.Files[k] = v
 	}
@@ -159,6 +166,7 @@ func boundWith(t *testing.T, dep engine.Deployer, files map[string]string, opts 
 				t.Fatalf("poll did not settle: %+v", st.Engine)
 			}
 		}
+		awaitFirstChecks(t, h, idle)
 	}
 	return h
 }
@@ -331,5 +339,33 @@ func TestFailedRollbackPausesUntilResumed(t *testing.T) {
 	}
 	if r := waitRun(t, h, dep.ID); r.Result != engine.ResultSucceeded {
 		t.Fatalf("run = %+v", r)
+	}
+}
+
+// awaitFirstChecks waits until each stack with a successful run has a stored check, which the service makes after
+// the run, and every such check has ended or waits to ask again.
+func awaitFirstChecks(t *testing.T, h *harness, idle func() bool) {
+	t.Helper()
+	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(time.Millisecond) {
+		var st control.StatusResult
+		var up control.UpdatesResult
+		if err := h.call(control.StatusCommand, nil, &st); err != nil {
+			t.Fatal(err)
+		}
+		if err := h.call(control.UpdatesListCommand, control.UpdatesArgs{}, &up); err != nil {
+			t.Fatal(err)
+		}
+		missing := 0
+		for _, s := range st.Engine.Stacks {
+			if s.Deployed != "" && stackNamed(up, s.Name).Checked.IsZero() {
+				missing++
+			}
+		}
+		if missing == 0 && idle() {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("the first checks did not settle: %d stacks without a stored check", missing)
+		}
 	}
 }

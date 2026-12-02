@@ -1,0 +1,26 @@
+◆ qhost  ● update 1/2               [esc] back  [?] help
+  [1 Stacks] 2 3 4 5 6                                  
+────────────────────────────────────────────────────────
+                   [ p pause ] [ U update ] [ a deploy ]
+  Update of 2 stacks                         running 1/2
+                                                        
+  demo-stack  running                                   
+    APP_VERSION 1.4.2 -> 1.5.0  running                 
+      data-dirs  1s                                     
+      backup  9s                                        
+      pull  running 20s                                 
+  mail-relay  waiting                                   
+                                                        
+  Log of run 20261031T100000Z-demo-stack                
+  step run demo-stack at 0123456789ab (update APP_VERSI…
+  step data-dirs                                        
+  step backup                                           
+  info backup 20261031T100001Z-0123abcd, 12.0 MiB       
+  step pull                                             
+  info pulling example/app:1.5.0                        
+                                                        
+                                                        
+                                                        
+[ L on ]  [ / ]  [ w off ]  [ t off ]     lines 1-6 of 6
+enter log  / search  L follow  w wrap lines             
+t timestamps  esc close  m menu  R reload  q quit       

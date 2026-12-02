@@ -34,7 +34,8 @@ func newSecretCommand(program *cobracli.Program, state *notRunning, secrets *red
 			"'_', '.' or '-', starting with a letter or '_'. A value has 4 to 8192 bytes of text without control\n" +
 			"characters; a value with a single quote must not contain '$'. The file is created with mode 0600 if it\n" +
 			"does not exist, and an existing key is replaced. A key that already stands in .env is refused. The\n" +
-			"command waits for a run of the stack to end.",
+			"command waits for a run of the stack to end. Replacing an existing secrets.env keeps its group and\n" +
+			"its mode without rights for others.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("secret set takes exactly two arguments, the stack and the key; the value is never accepted as an argument",

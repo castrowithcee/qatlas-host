@@ -1,0 +1,23 @@
+---
+title: Backup eines Stacks
+keywords: [Backup, Standard, Volumes, Datenordner, Befehl]
+---
+# Backup eines Stacks
+
+Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backups bleiben. Das Speichern ändert nur das Backup. Das Backup wirkt beim nächsten Update.
+
+- {next} und {prev} wechseln zwischen den Feldern.
+- Backups für diesen Stack: an oder aus. Aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Ein selbst erstelltes Backup funktioniert weiterhin.
+- Datenordner: Ordner unterhalb des Stack-Ordners, die gesichert werden. Eine Liste, {enter} im Feld öffnet ihren Editor.
+- Volumes: benannte Volumes der Compose-Dateien. {toggle} hakt eines ab. Ein (!) sagt, es ist gespeichert, steht aber nicht mehr in den Compose-Dateien.
+- Befehl: Programm und Argumente, auf dem Host ohne Shell ausgeführt. Der erste Eintrag ist das Programm. Eine Liste.
+- Aufbewahren (Anzahl): so viele neueste Backups bleiben, mindestens 1. Höchstalter (Tage): ältere Backups werden entfernt, mindestens 1.
+- {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
+- {yes} committet die neuen Einstellungen im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
+- {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
+- In einem Editor fügt {new} einen Eintrag hinzu, {edit} ändert den unter dem Cursor, {delete} entfernt ihn und {back} schließt den Editor. Beim Befehl verschieben {moveup} und {movedown} den Eintrag. {save} übernimmt einen Eintrag und {back} verwirft ihn.
+
+Ein Stack ohne Backup-Einstellung startet mit dem Standard vorbelegt, markiert durch einen Hinweis über den Feldern. Das Speichern legt ihn als eigene Einstellung des Stacks ab.
+Der Abschnitt Backup des Stacks zeigt, woher sein Backup kommt. Der Schalter für den ganzen Host liegt in Einstellungen, Backups.
+
+Details: `qhost help backups`, `qhost help stack-settings`

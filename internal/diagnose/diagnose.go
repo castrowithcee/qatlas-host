@@ -56,14 +56,15 @@ const (
 
 // Parts lists the part names in archive order.
 var Parts = []string{PartManifest, PartVersion, PartServices, PartSources, PartStacks, PartCheck, PartRuns,
-	PartRunLogs, PartServiceLog, PartContainers}
+	PartRunLogs, PartServiceLog, PartContainers, PartDoctor}
 
 // Call sends one read-only command to the service and decodes its answer into result.
 type Call func(ctx context.Context, command string, args, result any) error
 
 // Options say how a package is built. Call is required.
 type Options struct {
-	Call Call
+	Call   Call
+	Doctor DoctorRun // the report of 'qhost doctor'; nil leaves that part with a reason
 	// Version is the version of this qhost binary.
 	Version string
 	// Now returns the current time; the zero value uses the clock.
@@ -105,7 +106,6 @@ func Build(ctx context.Context, o Options) *Package {
 	}
 	pkg.Hostname = host
 	c.pkg = pkg
-
 	status, statusErr := c.status()
 	pkg.Parts = append(pkg.Parts,
 		c.version(host),
@@ -115,7 +115,7 @@ func Build(ctx context.Context, o Options) *Package {
 		c.check(),
 	)
 	runs, runsPart := c.runs()
-	pkg.Parts = append(pkg.Parts, runsPart, c.runLogs(runs, runsPart.Err), c.serviceLog(), c.containers())
+	pkg.Parts = append(pkg.Parts, runsPart, c.runLogs(runs, runsPart.Err), c.serviceLog(), c.containers(), c.doctor())
 	pkg.Parts = append([]Part{c.manifest(pkg.Parts)}, pkg.Parts...)
 	return pkg
 }
@@ -449,7 +449,7 @@ func (c *collector) runs() ([]control.RunInfo, Part) {
 // failedRun says whether a recorded result is a failure; a run still in progress has none yet.
 func failedRun(r control.RunInfo) bool {
 	switch r.Result {
-	case "failed", "rolled-back", "rollback-failed":
+	case "failed", "rolled-back", "rollback-failed", "not-ready":
 		return true
 	}
 	return false

@@ -5,13 +5,19 @@
 # update: qhost stack settings set commits and pushes the settings of a stack without a run, and they act on the next
 # update: one direct step, a stepwise major jump and a jump whose middle step fails. qhost stack rollback then sets
 # the stack back to the version before an update: with --restore-data the file written since is gone and the stack is
-# pinned and refuses an update; after unpin and a new update, --keep-data leaves such a file.
+# pinned and refuses an update; after unpin and a new update, --keep-data leaves such a file. With little space for
+# the next backup, stack size and stack check warn and a run writes the warning and goes on.
+# The default backup: demo-stack with its settings reduced to the version has no backup section, and stack check and
+# stack settings name the default; the failing run of the rollback then saves data/ and the volume in one backup and
+# restores both. The switches follow: the host switch (qhost stack backup host off) and backup.enabled: false of the
+# stack make no backup, and stack check names them off-host and off-stack. A stack without data/ and volume (demo-shop)
+# reports none.
 # Needs deploy: demo-stack on 1.0.1 with secrets.env (secret), and the rolled-back run of deploy that
 # scenario_diagnose looks for.
 # Sourced by run.sh; defines only functions and constants.
 
 # scenario_diagnose proves qhost diagnose as an administrator without sudo: the package is a new file of mode 0600
-# owned by the administrator, holds all twenty files with the log of a failed run, the service log and the
+# owned by the administrator, holds all twenty-two files with the log of a failed run, the service log and the
 # containers, and holds neither the stack secret nor a registry token. It needs a failed run and a secret of demo-stack.
 scenario_diagnose() {
 	step 'qhost diagnose writes a package for an administrator without sudo that holds no secret value'
@@ -30,8 +36,8 @@ scenario_diagnose() {
 	printf '%s' "$out" | grep -qF 'holds the host name and paths' || fail "qhost diagnose gives no notice about the host name and paths: $out"
 	[ "$(as_admin "stat -c %a:%U $file")" = "600:$admin" ] || fail "the package has the wrong mode or owner: $(as_admin "stat -c %a:%U $file")"
 	names=$(as_admin "tar -tzf $file") || fail 'the package is not a readable archive'
-	[ "$(printf '%s\n' "$names" | grep -c .)" = 20 ] || fail "the package does not hold 20 files: $names"
-	for part in manifest version services sources stacks check runs run-logs service-log containers; do
+	[ "$(printf '%s\n' "$names" | grep -c .)" = 22 ] || fail "the package does not hold 22 files: $names"
+	for part in manifest version services sources stacks check runs run-logs service-log containers doctor; do
 		for ext in txt json; do
 			printf '%s\n' "$names" | grep -qx "$part.$ext" || fail "the package lacks $part.$ext: $names"
 		done
@@ -46,7 +52,7 @@ scenario_diagnose() {
 	for value in "$diag_secret" "$token"; do
 		if as_admin "grep -rqF -- '$value' ~/diag-e2e"; then fail 'a secret value or a registry token shows in the package'; fi
 	done
-	log "scenario: qhost diagnose wrote $file without sudo, with 20 files, the log of $failed_run and no secret value"
+	log "scenario: qhost diagnose wrote $file without sudo, with 22 files, the log of $failed_run and no secret value"
 
 	step 'a second qhost diagnose with the same --out fails and leaves the file unchanged'
 	sum=$(as_admin "sha256sum $file")
@@ -106,8 +112,8 @@ scenario_backup() {
 	printf '%s' "$out" | grep -q '"items": *3' || fail "the backup does not hold three items: $out"
 	stack_running demo-stack || fail "demo-stack is not running after the backup: $(stack_images demo-stack)"
 	[ "$(docker exec "$host" cat "$store/$b1/command.out")" = backup-command-output ] || fail "command.out of $b1 is wrong: $(docker exec "$host" ls -l "$store/$b1")"
-	[ "$(docker exec "$host" stat -c %a:%U "$store/$b1/path-0.tar" "$store/$b1/volume-0.tar" | sort -u)" = 600:qhost-deploy ] ||
-		fail "the archives are not private to the service user: $(docker exec "$host" ls -ln "$store/$b1")"
+	[ "$(docker exec "$host" stat -c %a:%U "$store/$b1/path-0.tar" "$store/$b1/volume-0.tar" | sort -u)" = 600:root ] ||
+		fail "the archives are not private to root: $(docker exec "$host" ls -ln "$store/$b1")"
 	log "scenario: backup $b1: $(docker exec "$host" sh -c "cd $store/$b1 && ls | tr '\n' ' '")"
 
 	step 'the data changes after the backup'
@@ -157,6 +163,7 @@ scenario_backup() {
 	out=$(qd --output json stack check demo-shop) || fail "stack check of demo-shop failed: $out"
 	printf '%s' "$out" | jq -e '.errors == 0 and
 		([.stacks[0].functions[] | {(.function): .works}] | add) == {deploy: true, update: false, rollback: false, backup: false, redact: true} and
+		.stacks[0].functions[3].source == "none" and
 		.stacks[0].functions[1].mode == "none" and (.stacks[0].functions[1].action | length) > 0' >/dev/null ||
 		fail "unexpected check of demo-shop: $out"
 	log "scenario: check of demo-stack and demo-shop as expected"
@@ -166,16 +173,83 @@ scenario_backup() {
 	log "scenario: backup create refused: $out"
 }
 
-# scenario_updates shows the update detection against the registry: the stored result, the ceiling of the stack,
-# the major hint and a stack without settings. Detection changes nothing; only commits do.
+# scenario_backup_space proves the warning for little space for the next backup, without a refusal. demo-stack gets a
+# backup with 8 MiB in data/, then the file is removed. The backup store moves onto a tmpfs that holds the stored
+# backups and 2 MiB more, so the free space is below the size of the last backup, which is the expected size of the next
+# one, while a backup of the small data still fits. Then stack size --measure reports low, stack check warns with the
+# row backup-space and keeps its exit code, and a deploy run with its backup writes the warning into the run log and
+# succeeds. At the end the backups lie on the disk again and the service runs on it. Needs scenario_backup first:
+# demo-stack with backup settings and the helper image.
+scenario_backup_space() {
+	store=/var/lib/qhost-deploy/backups
+	keep=/var/tmp/qd-space-keep
+
+	step 'a backup with 8 MiB in data/ is the last backup, then the file is gone'
+	wait_for 'demo-stack to be idle' 120 stack_idle demo-stack
+	docker exec "$host" sh -ec 'head -c 8388608 /dev/urandom >/opt/stacks/demo-stack/data/space-big.bin' || fail 'cannot write the big file'
+	out=$(qd --output json stack backup create demo-stack) || fail "backup create with the big file failed: $out"
+	space_b1=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
+	[ -n "$space_b1" ] || fail "backup create reported no id: $out"
+	docker exec "$host" rm -f /opt/stacks/demo-stack/data/space-big.bin || fail 'cannot remove the big file'
+	check_rc=0
+	qd stack check demo-stack >/dev/null || check_rc=$?
+
+	step 'the backup store moves onto a tmpfs with 2 MiB of free space'
+	docker exec "$host" sh -ec "systemctl stop qhost-deploy && rm -rf '$keep' && cp -a '$store' '$keep' &&
+		kib=\$(du -sk '$keep' | cut -f 1) &&
+		mount -t tmpfs -o size=\$((kib + 2048))k tmpfs '$store' &&
+		chmod --reference='$keep' '$store' && chown --reference='$keep' '$store' &&
+		cp -a '$keep/.' '$store/'" || fail 'cannot move the backup store onto a tmpfs'
+	docker exec "$host" systemctl start qhost-deploy || fail 'cannot start the deploy service'
+	wait_service
+	space_free=$(docker exec "$host" df -k --output=avail "$store" | tail -n 1 | tr -d ' ')
+	log "scenario: free space at the backup store: $space_free KiB; last backup $space_b1"
+
+	step 'a deploy of demo-stack with a backup runs on without refusal and writes the warning'
+	size_rc=0
+	size_out=$(docker exec -i "$host" qhost --output json stack size demo-stack --measure 2>/dev/null </dev/null) || size_rc=$?
+	size_text=$(qd stack size demo-stack --measure) || fail "stack size --measure in text failed: $size_text"
+	space_rc=0
+	space_check=$(qd stack check demo-stack) || space_rc=$?
+	prev=$(newest_run demo-stack)
+	admin_commit demo-stack/.env '$a # space check' 'Note a space check in demo-stack'
+	restart_service
+	run=$(next_run demo-stack "$prev") || fail 'no run of demo-stack started for the space check'
+	wait_for "the run $run" 240 run_finished demo-stack "$run"
+	run_log=$(qd stack log "$run")
+	space_ids=$(backup_ids demo-stack | tr '\n' ' ')
+
+	step 'the backups move back onto the disk and the service restarts'
+	docker exec "$host" sh -ec "systemctl stop qhost-deploy && rm -rf '$keep' && mkdir '$keep' && cp -a '$store/.' '$keep/' &&
+		umount '$store' && rm -rf '$store'/* && cp -a '$keep/.' '$store/' && rm -rf '$keep'" || fail 'cannot move the backup store back onto the disk'
+	[ "$(docker exec "$host" stat -f -c %T "$store")" != tmpfs ] || fail 'the backup store is still a tmpfs'
+	restart_service
+
+	[ "$size_rc" = 0 ] && printf '%s' "$size_out" | jq -e '.sizes[0].low == true and .sizes[0].measured != null and
+		.sizes[0].free_bytes < .sizes[0].expected_backup.bytes and .sizes[0].expected_backup.from == "last_backup"' >/dev/null ||
+		fail "stack size --measure does not report low space: $size_out"
+	printf '%s' "$size_text" | grep -q 'little space for the backup of demo-stack' || fail "the text of stack size lacks the warning: $size_text"
+	printf '%s' "$space_check" | grep -q 'backup-space' || fail "stack check lacks the row backup-space: $space_check"
+	[ "$space_rc" = "$check_rc" ] || fail "little space changed the exit code of stack check from $check_rc to $space_rc: $space_check"
+	printf '%s' "$run_log" | grep -q ' step backup space' || fail "the run log lacks the step backup space: $run_log"
+	printf '%s' "$run_log" | grep -q 'warning: little space for the backup: ' || fail "the run log lacks the warning: $run_log"
+	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the run did not succeed: $run_log"
+	printf '%s' "$run_log" | grep -q ' info backup [0-9]\{8\}T' || fail "the run made no backup: $run_log"
+	stack_healthy demo-stack || fail 'demo-stack is not healthy after the run'
+	log "scenario: little space: stack size, stack check and run $run warn; the run made its backup; backups $space_ids"
+}
+
+# scenario_updates shows the update detection against the registry: the result the first run of the stack stored,
+# the ceiling of the stack, the major hint and a stack without settings. Detection changes nothing; only commits do.
 scenario_updates() {
 	# Earlier sections may commit demo-stack/.env too, so the check compares with its last change from here.
 	up_env=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git log --format=%H -n 1 -- demo-stack/.env') ||
 		fail 'cannot read the last change of demo-stack/.env'
 
-	step 'updates says a stack was never checked'
+	step 'the first successful run stored the versions without a refresh, and updated nothing'
 	out=$(qd --output json stack updates demo-stack) || fail "updates failed: $out"
-	[ "$(json_value "$out" status)" = never-checked ] || fail "demo-stack is not reported as never checked: $out"
+	updates_expect "$out" 1.0.1 1.1.0 5.0.0 update
+	[ -n "$(json_value "$out" checked)" ] || fail "the result has no time of the check: $out"
 
 	step 'updates --refresh asks the registry; the default ceiling is minor and a major version is only a hint'
 	out=$(qd --output json stack updates demo-stack --refresh) || fail "updates --refresh failed: $out"
@@ -212,6 +286,7 @@ scenario_updates() {
 scenario_rollback() {
 	bind=/opt/stacks/demo-stack/data
 	vol=demo-stack_state
+	store=/var/lib/qhost-deploy/backups/demo-stack
 	image=registry.$domain/demo/app
 
 	step 'a good commit deploys demo-stack with a backup of its data'
@@ -223,7 +298,7 @@ scenario_rollback() {
 	wait_for "the run $run" 240 run_finished demo-stack "$run"
 	run_log=$(qd stack log "$run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the good run did not succeed: $run_log"
-	[ "$(log_steps "$run_log")" = stop,backup,pull,up,check ] || fail "unexpected steps of the good run: $(log_steps "$run_log")"
+	[ "$(log_steps "$run_log")" = pull,stop,backup,up,check ] || fail "unexpected steps of the good run: $(log_steps "$run_log")"
 	good_backup=$(printf '%s\n' "$run_log" | sed -n 's/^[^ ]* info backup \([0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}\)$/\1/p')
 	[ -n "$good_backup" ] || fail "the good run made no backup: $run_log"
 	[ "$(backup_ids demo-stack | head -n 1)" = "$good_backup" ] || fail "backup list does not show $good_backup first: $(qd stack backup list demo-stack)"
@@ -232,6 +307,12 @@ scenario_rollback() {
 	log "scenario: good run $run deployed $good_stack, backup $good_backup"
 
 	step 'a failing commit restores the data of the run backup, reverts the commit and runs the previous state'
+	# Without a backup section the stack has the default backup: data/ and its named volume, keeping 3.
+	settings_set demo-stack "$(printf 'version: 1\n')"
+	backup_origin_is demo-stack default true || fail "stack check does not report the default backup: $(qd --output json stack check demo-stack)"
+	out=$(qd --output json stack settings demo-stack) || fail "stack settings failed: $out"
+	printf '%s' "$out" | jq -e '.backup.source == "default" and .backup.paths == ["data"] and .backup.volumes == ["state"] and .backup.keep == 3' >/dev/null ||
+		fail "stack settings does not show the default backup: $out"
 	marker=marker-$run
 	for target in "$bind" "$vol"; do
 		fixture_run "$target" "printf '%s\n' $marker >/data/marker.txt && chown 4242:4242 /data/marker.txt && chmod 604 /data/marker.txt" ||
@@ -281,6 +362,34 @@ scenario_rollback() {
 	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run the previous image 1.1.0: $(stack_images demo-stack)"
 	stack_healthy demo-stack || fail 'demo-stack is not healthy after the rollback'
 	log "scenario: run $run rolled back; restored $run_backup (not among $old_backups); revert $revert; data identical to the backed-up state"
+	items=$(docker exec "$host" ls "$store/$run_backup" | grep -x -e 'volume-[0-9]*\.tar' -e 'path-[0-9]*\.tar' -e command.out | tr '\n' ' ')
+	[ "$items" = 'path-0.tar volume-0.tar ' ] || fail "the default backup $run_backup does not hold exactly data/ and the volume: $items"
+
+	step 'the host switch and the stack switch stop the automatic backups, and stack check names them'
+	backups_before=$(backup_ids demo-stack | tr '\n' ' ')
+	out=$(qd stack backup host off) || fail "stack backup host off failed: $out"
+	qd --output json stack backup host show | jq -e '.host_backups == "off"' >/dev/null || fail "stack backup host show does not say off: $(qd stack backup host show)"
+	backup_origin_is demo-stack off-host false || fail "stack check does not report off-host: $(qd --output json stack check demo-stack)"
+	out=$(qd --output json stack deploy demo-stack) || fail "deploy failed: $out"
+	run=$(json_values "$out" run | head -n 1)
+	[ -n "$run" ] || fail "deploy reported no run: $out"
+	wait_for "the run $run" 240 run_finished demo-stack "$run"
+	run_log=$(qd stack log "$run")
+	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the run with the host switch off did not succeed: $run_log"
+	[ "$(log_steps "$run_log")" = pull,backup,up,check ] || fail "unexpected steps of the run with the host switch off: $(log_steps "$run_log")"
+	[ -z "$(update_run_backup "$run_log")" ] || fail "the run made a backup although the host switch is off: $run_log"
+	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$backups_before" ] || fail "the backups changed with the host switch off: $(qd stack backup list demo-stack)"
+	out=$(qd stack backup host on) || fail "stack backup host on failed: $out"
+	backup_origin_is demo-stack default true || fail "stack check does not report the default after host on: $(qd --output json stack check demo-stack)"
+	# stack settings set cannot write backup.enabled, so the file is committed as heal does.
+	as_admin 'cd ~/stacks && git pull -q --ff-only &&
+		printf "version: 1\nbackup:\n  enabled: false\n" >.qatlas/qhost/demo-stack.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -am "Switch the backups of demo-stack off" && git push -q origin main'
+	restart_service
+	wait_for 'the poll after the restart' 60 poll_done
+	backup_origin_is demo-stack off-stack false || fail "stack check does not report off-stack: $(qd --output json stack check demo-stack)"
+	settings_set demo-stack "$(demo_stack_settings)"
+	backup_origin_is demo-stack configured true || fail "stack check does not report the configured backup again: $(qd --output json stack check demo-stack)"
 
 	step 'a failing rollback leaves the stack stopped and paused'
 	cache_good=$(stack_field demo-cache deployed)
@@ -375,13 +484,16 @@ scenario_update() {
 	[ "$(as_admin "git ls-remote $repo refs/heads/main" | cut -f 1)" = "$commit" ] || fail "the settings commit $commit is not the head of the remote branch"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	meta=$(as_admin "cd ~/stacks && git log -1 --format='%s|%P' $commit")
-	[ "$meta" = "qhost: settings of demo-stack|$head_before" ] || fail "the settings commit has the wrong subject or parent: $meta"
+	case $meta in
+	"qhost: settings of demo-stack: update.major "*" -> direct|$head_before") ;;
+	*) fail "the settings commit has the wrong subject or parent: $meta" ;;
+	esac
 	files=$(as_admin "cd ~/stacks && git show --format= --name-only $commit")
 	[ "$files" = .qatlas/qhost/demo-stack.yaml ] || fail "the settings commit touches more than the settings file: $files"
 	as_admin 'cd ~/stacks && grep -qx "  major: direct" .qatlas/qhost/demo-stack.yaml' ||
 		fail "the settings file does not hold major direct: $(as_admin 'cat ~/stacks/.qatlas/qhost/demo-stack.yaml')"
-	[ "$(docker exec -u qhost-deploy "$host" git -C /opt/stacks rev-parse HEAD)" = "$commit" ] || fail 'the working copy on the host did not follow the settings commit'
-	dirty=$(docker exec -u qhost-deploy "$host" git -C /opt/stacks status --porcelain 2>&1) || fail "git status failed: $dirty"
+	[ "$(docker exec "$host" git -C /opt/stacks rev-parse HEAD)" = "$commit" ] || fail 'the working copy on the host did not follow the settings commit'
+	dirty=$(docker exec "$host" git -C /opt/stacks status --porcelain 2>&1) || fail "git status failed: $dirty"
 	[ -z "$dirty" ] || fail "the settings left the working copy on the host dirty: $dirty"
 	out=$(qd --output json stack settings demo-stack) || fail "stack settings failed: $out"
 	printf '%s' "$out" | grep -q '"major": *"direct"' || fail "stack settings does not show major direct: $out"
@@ -405,7 +517,7 @@ scenario_update() {
 	run_log=$(qd stack log "$run")
 	log "scenario: direct update steps: $(update_steps "$run_log")"
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the update run did not succeed: $run_log"
-	[ "$(update_steps "$run_log")" = stop,backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
+	[ "$(update_steps "$run_log")" = pull,stop,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 1 ] || fail 'the update did not create exactly one commit'
 	[ "$(as_admin 'cd ~/stacks && git rev-parse HEAD')" = "$commit" ] || fail "the head of the branch is not the update commit $commit"
@@ -441,7 +553,7 @@ scenario_update() {
 	for id in $runs; do
 		run_log=$(qd stack log "$id")
 		printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the step run $id did not succeed: $run_log"
-		[ "$(update_steps "$run_log")" = stop,backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the run $id: $(update_steps "$run_log")"
+		[ "$(update_steps "$run_log")" = pull,stop,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the run $id: $(update_steps "$run_log")"
 		this_backup=$(update_run_backup "$run_log")
 		[ -n "$this_backup" ] || fail "the step run $id made no backup"
 		case " $backups " in *" $this_backup "*) fail "the step runs share the backup $this_backup" ;; esac
@@ -471,7 +583,7 @@ scenario_update() {
 	printf '%s' "$bad_log" | grep -q ' result rolled-back' || fail "the run of the 4.0.0 step did not end rolled-back: $bad_log"
 	printf '%s' "$bad_log" | grep -q 'unhealthy' || fail "the failed run does not name the unhealthy container: $bad_log"
 	log "scenario: failed step steps: $(update_steps "$bad_log")"
-	[ "$(update_steps "$bad_log")" = stop,backup,commit,push,fast-forward,pull,up,check,rollback,stop,restore,revert,push,fast-forward,up,check ] ||
+	[ "$(update_steps "$bad_log")" = pull,stop,backup,commit,push,fast-forward,up,check,rollback,stop,restore,revert,push,fast-forward,up,check ] ||
 		fail "unexpected steps of the failed step: $(update_steps "$bad_log")"
 	[ -n "$(update_run_backup "$bad_log")" ] || fail "the failed step made no backup: $bad_log"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'

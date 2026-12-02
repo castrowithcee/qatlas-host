@@ -55,6 +55,10 @@ type proposalView struct {
 	top       int
 	total     int
 	rows      int
+	// full is set while the content of a proposal shown difference first is unfolded; foldAt is the line of the
+	// fold heading in the lines last built, -1 for none.
+	full   bool
+	foldAt int
 }
 
 // proposalMsg is the answer of reading one proposal and, for an open one, working out its effect.
@@ -80,7 +84,8 @@ func proposalColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []k
 	}
 	return []kittui.Column{
 		{Title: textColKind},
-		{Title: textColSubmitter, Flex: true},
+		{Title: textColSubmitter},
+		{Title: textColReason, Flex: true},
 		{Title: textColSubmitted},
 		{Title: textColExpires, Optional: true},
 		{Title: textColState, Tone: tone},
@@ -176,7 +181,7 @@ func (m *Model) fillProposals() {
 		word, tone := m.proposalStateWord(p.State)
 		m.propTones[word] = tone
 		items[i] = kittui.ListItem{ID: id, Cells: []string{m.proposalKindWord(p.Kind), proposalShort(p.SubmitterName),
-			m.proposalTime(p.Submitted), m.proposalTime(p.Expires), word}}
+			m.reasonCell(p.Reason), m.proposalTime(p.Submitted), m.proposalTime(p.Expires), word}}
 		m.propByID[id] = p
 	}
 	if err := m.propList.SetItems(items); err != nil {
@@ -331,14 +336,20 @@ func (m *Model) proposalsView(width, height int) string {
 }
 
 func (m *Model) proposalDetailView(width, height int) string {
-	lines := m.proposalLines(width)
 	v := &m.pv
+	v.foldAt = -1
+	lines := m.proposalLines(width)
 	v.total, v.rows = len(lines), height
 	v.top = max(min(v.top, v.total-v.rows), 0)
 	if v.total > v.rows {
 		m.scrollNote = fmt.Sprintf("%d/%d", v.top+v.rows, v.total)
 	}
-	m.textPart(func(steps int) { v.top = wheeled(v.top, v.total, v.rows, steps) }, width, height, 0)
+	scroll := func(steps int) { v.top = wheeled(v.top, v.total, v.rows, steps) }
+	m.textPart(scroll, width, height, 0)
+	if y := v.foldAt - v.top; v.foldAt >= 0 && y >= 0 && y < height {
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: 1}, scroll: scroll,
+			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: 1}, Zone: kittui.ZoneDetail, Action: actToggle}}})
+	}
 	return strings.Join(lines[v.top:min(v.top+height, len(lines))], "\n")
 }
 
@@ -354,27 +365,7 @@ func (m *Model) proposalLines(width int) []string {
 		return append(lines, m.line(detailMargin, kittui.StyleHint, t.Lookup(textDetailLoading), width))
 	}
 	p := v.info
-	state, tone := m.proposalStateWord(p.State)
-	fields := []field{
-		{t.Lookup(textPropFieldSubmitter), fmt.Sprintf("%s (%d)", proposalShort(p.SubmitterName), p.SubmitterUID), kittui.StyleText},
-		{t.Lookup(textPropFieldSubmitted), m.proposalTime(p.Submitted), kittui.StyleText},
-		{t.Lookup(textPropFieldExpires), m.proposalTime(p.Expires), kittui.StyleText},
-		{t.Lookup(textPropFieldState), state, tone},
-	}
-	if v.engine != "" {
-		fields = append(fields, field{t.Lookup(textPropFieldEngine), v.engine, kittui.StyleText})
-	}
-	lines = append(lines, m.fieldLines(fields, width)...)
-	if p.Message != "" {
-		style, label := kittui.StyleText, textPropMessage
-		switch p.State {
-		case control.ProposalFailed:
-			style, label = kittui.StyleFail, textPropFailure
-		case control.ProposalRejected:
-			label = textPropReason
-		}
-		lines = append(lines, m.wrapped(detailIndent, style, t.Lookup(label, proposalShort(p.Message)), width)...)
-	}
+	lines = append(lines, m.proposalHeader(p.ProposalInfo, v.engine, width)...)
 	lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textPropHeadContent), width))
 	if isKindProposal(p.Kind) {
 		if v.contentBad {

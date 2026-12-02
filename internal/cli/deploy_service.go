@@ -34,14 +34,15 @@ func newDeployServiceCommand(program *cobracli.Program) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "deploy-service",
 		Short: "Set up the deploy service",
-		Long: "The deploy service rolls out the stacks. It runs as its own system user qhost-deploy beside the host service\n" +
+		Long: "The deploy service rolls out the stacks. It runs as root in a systemd sandbox beside the host service\n" +
 			"and exists only after 'sudo qhost deploy-service setup'. The rootless Docker engine of a user gets its own\n" +
 			"instance, which runs as that user, after 'sudo qhost deploy-service setup --rootless <user>'; see\n" +
 			"'qhost help deploy-setup'.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
-	cmd.AddCommand(run, newDeploySetupCommand(program), newRefreshInstancesCommand(program))
+	cmd.AddCommand(run, newDeploySetupCommand(program), newRefreshInstancesCommand(program), newDeployPrepareCommand(program),
+		newDeployStartedCommand())
 	return cmd
 }
 
@@ -115,11 +116,19 @@ func newDeployRunCommand() *cobra.Command {
 			backups := backup.NewManager(filepath.Join(target.stateDir, "backups"), target.stateDir, target.socket)
 			backups.Image = backupImage
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
-			deployer.Exec.HelperImage = backupImage
+			deployer.Exec.HelperImage, deployer.Checker.Rootless = backupImage, target.engine != control.EngineSystem
+			log := slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid())
+			// The one place the host-wide backup switch enters the service; the file is read at every call.
+			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)
+			cfg.HostBackupOff = deployer.HostBackupOff
 			cfg.Version, cfg.Endpoint, cfg.StateDir, cfg.Deployer, cfg.Backups = version, target.endpoint, target.stateDir, deployer, backups
+			sizes, err := newStackSizes(target, backups, deployer.HostBackupOff, log)
+			if err != nil {
+				return err
+			}
+			cfg.Sizes, deployer.Space = sizes, sizes.Warn
 			cfg.DockerSocket, cfg.Engine, cfg.HookDir = target.socket, target.engine, target.hookDir
-			return service.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
-				cfg)
+			return service.Run(ctx, log, cfg)
 		},
 	}
 	cmd.Flags().StringVar(&instance, "instance", "", "run the instance for the rootless engine of this user")
@@ -129,6 +138,16 @@ func newDeployRunCommand() *cobra.Command {
 		"socket of the container engine for every Docker access of the service")
 	timing.addFlags(cmd)
 	return cmd
+}
+
+// hostBackupOff returns the function that tells whether the host switched backups off for all stacks. A file
+// that cannot be used leaves backups on, and every use of it is logged.
+func hostBackupOff(path string, log *slog.Logger) func() bool {
+	return func() bool {
+		return backup.HostOff(path, func(err error) {
+			log.Warn("host backup switch ignored, backups stay on", "error", err)
+		})
+	}
 }
 
 // refreshInstancesCommand is the internal command 'qhost update' runs in the newly installed program.

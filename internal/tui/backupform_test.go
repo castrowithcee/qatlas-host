@@ -4,19 +4,20 @@ import (
 	"fmt"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The ways to the backup and the compose files form of the first stack, and from there to the fields: data
-// directories, volumes, command, keep and maximum age.
+// The ways to the backup and the compose files form of the first stack, and from there to the fields: the
+// switch comes first, then data directories, volumes, command, keep and maximum age.
 var (
 	toBackupForm  = keys("enter", "b")
-	toVolumes     = seq(toBackupForm, keys("down"))
-	toCommand     = seq(toBackupForm, keys("down", "down"))
-	toKeep        = seq(toBackupForm, keys("down", "down", "down"))
-	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down"))
+	toVolumes     = seq(toBackupForm, keys("down", "down"))
+	toCommand     = seq(toBackupForm, keys("down", "down", "down"))
+	toKeep        = seq(toBackupForm, keys("down", "down", "down", "down"))
+	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down", "down"))
 	toComposeForm = keys("enter", "I")
 )
 
@@ -52,13 +53,15 @@ func TestBackupFormOfAStackWithoutVolumesSaysSo(t *testing.T) {
 	contains(t, m, "none in the compose files")
 }
 
-func TestBackupSavedAsShownKeepsTheUnknownVolumeAndTheRest(t *testing.T) {
+func TestBackupSavedWithAChangeKeepsTheUnknownVolumeAndTheRest(t *testing.T) {
 	b := backupBackend()
 	m := newSettingsModel(t, b)
-	send(m, toBackupForm...)
-	send(m, "f2")
-	contains(t, m, "Save the backup of the stack demo-stack?", "pushed to its remote", "data directories: data/db",
-		"volumes: app-data, old-volume", "command: pg_dump --clean", "keep the newest 3", "remove after 30 days")
+	send(m, toKeep...)
+	send(m, "backspace", "4", "f2")
+	contains(t, m, "Save the backup of the stack demo-stack?", "pushed to its remote", "backup.retention.keep: 3 -> 4")
+	if screen := m.render(); strings.Contains(screen, "backup.paths") || strings.Contains(screen, "backup.volumes") {
+		t.Fatalf("an unchanged field is listed:\n%s", screen)
+	}
 	if len(b.settingsSets) != 0 {
 		t.Fatal("saved before the confirmation")
 	}
@@ -66,10 +69,26 @@ func TestBackupSavedAsShownKeepsTheUnknownVolumeAndTheRest(t *testing.T) {
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)
 	}
-	if want := backupBackend().stackSettings["demo-stack"]; !reflect.DeepEqual(b.settingsSets[0].Settings, want) {
+	want := backupBackend().stackSettings["demo-stack"]
+	want.Backup.Retention.Keep = 4
+	if !reflect.DeepEqual(b.settingsSets[0].Settings, want) {
 		t.Fatalf("set %+v\nwant %+v", b.settingsSets[0].Settings, want)
 	}
-	contains(t, m, "was already set", "nothing was committed")
+}
+
+func TestBackupAndComposeSavedWithoutChangeAreRefused(t *testing.T) {
+	for name, to := range map[string][]string{"backup": toBackupForm, "compose": toComposeForm} {
+		t.Run(name, func(t *testing.T) {
+			b := backupBackend()
+			m := newSettingsModel(t, b)
+			send(m, to...)
+			send(m, "f2")
+			contains(t, m, "Nothing differs from the saved settings")
+			if m.modal != nil || len(b.settingsSets) != 0 {
+				t.Fatal("a save without a change reached the confirmation or the service")
+			}
+		})
+	}
 }
 
 func TestBackupSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
@@ -102,7 +121,7 @@ func TestBackupEditsTheListsOfPathsAndCommand(t *testing.T) {
 	b := backupBackend()
 	m := newSettingsModel(t, b)
 	send(m, toBackupForm...)
-	send(m, "enter", "n")
+	send(m, "down", "enter", "n")
 	send(m, typed("data/files")...)
 	send(m, "f2", "esc")
 	contains(t, m, "data/db, data/files")
@@ -175,8 +194,8 @@ func TestBackupRefusesWhatTheServiceRefusesAtTheField(t *testing.T) {
 		b := backupBackend()
 		b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, msg)
 		m := newSettingsModel(t, b)
-		send(m, toBackupForm...)
-		send(m, "f2", "y")
+		send(m, toKeep...)
+		send(m, "backspace", "4", "f2", "y")
 		contains(t, m, "the service refused the request")
 		if m.set.form == nil || string(m.set.form.form.Focused()) != field {
 			t.Fatalf("%s: the problem is not at the %s field", msg, field)
@@ -197,7 +216,8 @@ func TestComposeFilesAreMovedAndSavedAfterConfirmation(t *testing.T) {
 	send(m, "enter", "J", "esc")
 	contains(t, m, "compose.prod.yaml, compose.yaml")
 	send(m, "f2")
-	contains(t, m, "Save the compose files of the stack demo-stack?", "1. compose.prod.yaml", "2. compose.yaml", "next deployment")
+	contains(t, m, "Save the compose files of the stack demo-stack?", `compose.files[0]: "compose.yaml" -> "compose.prod.yaml"`,
+		`compose.files[1]: "compose.prod.yaml" -> "compose.yaml"`, "next deployment")
 	if len(b.settingsSets) != 0 {
 		t.Fatal("saved before the confirmation")
 	}
@@ -218,7 +238,7 @@ func TestComposeFilesTakeTheSectionOutWhenEmptied(t *testing.T) {
 	m := newSettingsModel(t, b)
 	send(m, toComposeForm...)
 	send(m, "enter", "d", "d", "esc", "f2")
-	contains(t, m, "the files Compose finds itself")
+	contains(t, m, `compose.files[0]: "compose.yaml" -> none`)
 	send(m, "y")
 	if got := b.settingsSets[0].Settings; got.Compose != nil || got.Backup == nil {
 		t.Fatalf("set %+v", got)
@@ -261,7 +281,7 @@ func TestComposeRefusesWhatTheServiceRefusesAtTheField(t *testing.T) {
 	b.errs["settingsset:demo-stack"] = control.NewError(control.CodeInvalid, "stack settings: compose.files[1]: \"compose.prod.yaml\" is listed twice")
 	m := newSettingsModel(t, b)
 	send(m, toComposeForm...)
-	send(m, "f2", "y")
+	send(m, "enter", "J", "esc", "f2", "y")
 	contains(t, m, "compose.files[1]")
 	if m.set.form == nil || m.set.form.form.Focused() != "files" {
 		t.Fatal("the problem is not at the files field")

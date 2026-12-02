@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ 20261030T140100Z-0123abcd                                                                                            │
+│   10-30 14:01  12.0 MiB                                                                                              │
+│ 20261023T031000Z-4567cdef                                                                                            │
+│   10-23 03:10  11.0 MiB                                                                                              │
+│ 20261016T031000Z-89abcdef                                                                                            │
+│   0 B  unvollständig                                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Größe ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Daten (data/): 12.0 MiB                                                                                              │
+│ Volume db: mindestens 2.0 GiB                                                                                        │
+│ Images (1): 180.0 MiB, Layer, die Images teilen, zählen je Image                                                     │
+│ Letztes Backup: 1.0 GiB                                                                                              │
+│ Nächstes Backup erwartet: 1.0 GiB (letztes Backup)                                                                   │
+│ Frei am Ablageort der Backups: 3.0 MiB                                                                               │
+│ Wenig Platz für das Backup: Es ist weniger frei, als das nächste Backup voraussichtlich braucht. Das Backup wird     │
+│ nicht blockiert.                                                                                                     │
+│ Gemessen 10-30 14:30                                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  k Prüfung  E Einstellungen entfernen  o Log  Q Dateien  
+n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  z freigeben  m Menü  R Neu laden  1-6 Bereich  q Beenden  

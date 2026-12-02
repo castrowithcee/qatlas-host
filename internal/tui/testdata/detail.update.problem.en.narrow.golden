@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                    [esc] back
-  1 Stacks [2 Stack detail] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+◆ qhost  maintenance window closed                         [esc] back  [F9] help
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
                                                                                 
@@ -10,14 +10,14 @@
                          ╔═════════════════════════════════════════════════════╗
 > Observation (minutes)  ║ 9999_                                               ║
                          ╚═════════════════════════════════════════════════════╝
-                         after an update a failure rolls it back; 0 is off, at  
-                         most 1440                                              
+                         after an update a failure within this time rolls it    
+                         back; cover migrations after major updates, as a       
+                         healthcheck that is green during the migration misses  
+                         their errors (see check.http); 0 is off, at most 1440  
                          [!] The observation time is a whole number of minutes  
                          from 0 to 1440. - Correct the field.                   
-                         ╭─────────────────────────────────────────────────────╮
-  Trigger                │ Maintenance window                                ▾ │
-                         ╰─────────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

@@ -1,0 +1,22 @@
+---
+title: Container details
+order: 1
+keywords: [detail, health check, ports, mounts, networks, labels, compose files, env files]
+screens: [containers/detail]
+---
+# Container details
+
+The detail shows one container: its group, state, image, uptime and restarts, then the sections Health check, Ports, Mounts, Networks, Labels and Environment variables. The screen reads again every few seconds.
+
+- {up}, {down}, {pageup} and {pagedown} scroll the page.
+- {containerlogs} opens the log of this container.
+- {stackstart}, {stackstop} and {stackrestart} start, stop or restart it, after a question as in the list. The detail shows the new state afterwards.
+- {new} takes over the foreign project of this container, see the page on adopting a project.
+- {stackdetail} opens the detail of the own stack of this container.
+- {reload} reads the detail now.
+- {back} returns to the list.
+
+The command and the output of the health check are shown as the container produced them and can hold secrets.
+A container of a foreign project also shows its folder and the sections Compose files and Env files, as the project's labels name them.
+
+Details: `qhost help containers`, `man qhost-container-show`.

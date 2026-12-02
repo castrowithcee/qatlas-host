@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Compose-Dateien eines Stacks                                                  
                                                                                 
@@ -11,8 +11,8 @@
         ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╝
         ║ Einstellungen und wird zum Remote gepusht. Die Dateien       ║        
         ║ wirken beim nächsten Deploy.                                 ║        
-        ║ 1. compose.prod.yaml                                         ║        
-        ║ 2. compose.yaml                                              ║        
+        ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║        
+        ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║        
         ║                                                              ║        
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
