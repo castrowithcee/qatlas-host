@@ -205,6 +205,9 @@ type Config struct {
 	Host string
 	// Redact is applied to every text stored in the state and the run logs. Nil means none.
 	Redact func(string) string
+	// RedactStack, when set, replaces Redact for the texts and run logs of one stack, so a stack's output is
+	// redacted with that stack's secrets only. Redact still serves texts of no single stack.
+	RedactStack func(stack, text string) string
 	// Interval between polls, DefaultInterval when zero, at least MinInterval.
 	Interval time.Duration
 	// RunTimeout bounds one run, DefaultRunTimeout when zero.
@@ -611,9 +614,23 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	return res, nil
 }
 
+// stackRedactor returns the redaction of the texts of one stack.
+func (e *Engine) stackRedactor(stack string) func(string) string {
+	if e.cfg.RedactStack == nil {
+		return e.cfg.Redact
+	}
+	return func(s string) string { return e.cfg.RedactStack(stack, s) }
+}
+
+// stackText is text for a text of one stack's run.
+func (e *Engine) stackText(stack, s string) string {
+	return fit(printableLine(e.stackRedactor(stack)(s)))
+}
+
 // text makes a text from an error or the working copy fit for the state: redacted, printable and short.
-func (e *Engine) text(s string) string {
-	s = printableLine(e.cfg.Redact(s))
+func (e *Engine) text(s string) string { return fit(printableLine(e.cfg.Redact(s))) }
+
+func fit(s string) string {
 	s = strings.Join(strings.Fields(s), " ")
 	if len(s) > 400 {
 		s = s[:400] + "..."
@@ -875,7 +892,7 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 
 	r := &run{
 		e: e, b: b, st: st, deployed: deployed, held: true, undo: u,
-		log: &Log{w: w, redact: e.cfg.Redact, now: e.cfg.Clock.Now},
+		log: &Log{w: w, redact: e.stackRedactor(st.Name), now: e.cfg.Clock.Now},
 		rec: RunRecord{ID: id, Stack: st.Name, Commit: commit, Trigger: trigger, Started: now},
 	}
 	go r.execute()

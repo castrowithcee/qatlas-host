@@ -634,7 +634,7 @@ func TestContainerActionErrors(t *testing.T) {
 	}
 }
 
-func TestContainerTextRedactsStackSecrets(t *testing.T) {
+func TestContainerTextRedactsOwnStackSecretsInFreeTextOnly(t *testing.T) {
 	const planted = "invented-value-0001"
 	fd := &fakeDocker{}
 	files := map[string]string{
@@ -656,16 +656,53 @@ func TestContainerTextRedactsStackSecrets(t *testing.T) {
 	if err := h.call(control.ContainerGetCommand, control.ContainerGetArgs{Name: c.Name}, &d); err != nil {
 		t.Fatal(err)
 	}
-	raw, _ := json.Marshal([]any{list, d})
-	if strings.Contains(string(raw), planted) {
-		t.Fatalf("a planted value left the service: %s", raw)
-	}
 	g := groupByName(t, list, control.ContainerKindOwn, "leak-stack")
 	if d.Kind != control.ContainerKindOwn || d.Project != "leak-stack" || len(g.Containers) != 1 || g.Containers[0].State != control.ContainerRunning {
 		t.Fatalf("grouping changed: %+v %+v", g, d)
 	}
-	if !strings.HasPrefix(d.Labels["demo.tag"], "v-") || !strings.HasPrefix(g.Containers[0].Name, "leak-stack-") {
-		t.Fatalf("other text changed: %+v %+v", g, d.Labels)
+	if g.Containers[0].Name != c.Name || g.Containers[0].Image != c.Image || d.Name != c.Name || d.Image != c.Image {
+		t.Errorf("an identity field was replaced: %+v %+v", g.Containers[0], d.ContainerSummary)
+	}
+	if d.Labels["demo.tag"] != "v-[redacted]" {
+		t.Errorf("the free text of an own container keeps its stack's secret: %q", d.Labels["demo.tag"])
+	}
+}
+
+// A secret of one stack never changes the output of another stack's container, and a foreign container's
+// free text keeps every secret.
+func TestContainerSecretOfOtherStackLeavesIdentityAlone(t *testing.T) {
+	fd := &fakeDocker{}
+	files := map[string]string{
+		"db/compose.yaml":  "services:\n  db:\n    image: invented-db:16\n",
+		"db/secrets.env":   "DB_USER=invented-db\n",
+		"web/compose.yaml": "services:\n  web:\n    image: invented-db:16\n",
+	}
+	h := boundWith(t, nil, files, withDocker(fd))
+	web := running("w1", "web-1", map[string]string{lblProject: "web", lblDir: filepath.Join(h.dir, "web"), "note": "uses invented-db"})
+	web.Image = "invented-db:16"
+	other := running("o1", "other-1", map[string]string{lblProject: "elsewhere", lblDir: "/srv/elsewhere", "note": "uses invented-db"})
+	fd.list = []docker.Container{web, other}
+	fd.details = map[string]docker.Details{web.Name: {Container: web}, other.Name: {Container: other}}
+
+	var list control.ContainerListResult
+	if err := h.call(control.ContainerListCommand, control.ContainerListArgs{}, &list); err != nil {
+		t.Fatal(err)
+	}
+	if g := groupByName(t, list, control.ContainerKindOwn, "web"); g.Containers[0].Image != "invented-db:16" {
+		t.Errorf("image of another stack was replaced: %+v", g.Containers[0])
+	}
+	var d control.ContainerDetail
+	if err := h.call(control.ContainerGetCommand, control.ContainerGetArgs{Name: web.Name}, &d); err != nil {
+		t.Fatal(err)
+	}
+	if d.Labels["note"] != "uses invented-db" {
+		t.Errorf("free text of web carries the secret of db: %q", d.Labels["note"])
+	}
+	if err := h.call(control.ContainerGetCommand, control.ContainerGetArgs{Name: other.Name}, &d); err != nil {
+		t.Fatal(err)
+	}
+	if d.Labels["note"] != "uses [redacted]" || d.Project != "elsewhere" {
+		t.Errorf("a foreign container's free text keeps every secret: %q %q", d.Labels["note"], d.Project)
 	}
 }
 

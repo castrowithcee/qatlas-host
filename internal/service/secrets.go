@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
+	"sync"
 
 	"github.com/castrowithcee/qatlas-kit/redact"
 
@@ -17,7 +18,8 @@ import (
 // registerStackSecrets puts the values of the stack's secrets.env and of its .env variables with a secret-like
 // name into the redactor. The values stay in memory; a file that cannot be read adds nothing, and the Compose
 // call reports the problem itself.
-func registerStackSecrets(r *redact.Redactor, st stacks.Stack) {
+// It reports whether secrets.env could be read.
+func registerStackSecrets(r *redact.Redactor, st stacks.Stack) bool {
 	for k, v := range st.Env {
 		if stacks.SecretLikeKey(k) {
 			r.Add(v)
@@ -25,37 +27,81 @@ func registerStackSecrets(r *redact.Redactor, st stacks.Stack) {
 	}
 	values, err := stacks.SecretValues(st.Dir)
 	if err != nil {
-		return
+		return false
 	}
 	for _, v := range values {
 		r.Add(v)
 	}
+	return true
+}
+
+// secretBook holds the secrets of every stack twice: all is the redactor for outputs that span stacks, such as
+// the service log, and only grows until the service restarts. The per-stack redactors serve the outputs of one
+// stack and are rebuilt on every fill, so a value that left the stack's secrets is no longer replaced there.
+type secretBook struct {
+	all *redact.Redactor
+	// host holds the secrets of no stack, such as notification and registry credentials. It applies to every
+	// output of a stack too.
+	host *redact.Redactor
+	mu   sync.Mutex
+	by   map[string]*redact.Redactor
+}
+
+// register fills all and replaces the redactor of the stack. A secrets.env that cannot be read keeps the
+// stack's previous redactor, so a failed read never unredacts its output.
+func (b *secretBook) register(st stacks.Stack) {
+	registerStackSecrets(b.all, st)
+	own := &redact.Redactor{}
+	ok := registerStackSecrets(own, st)
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if _, had := b.by[st.Name]; ok || !had {
+		if b.by == nil {
+			b.by = map[string]*redact.Redactor{}
+		}
+		b.by[st.Name] = own
+	}
+}
+
+// apply redacts text of the stack with its own secrets. A stack without a fill gets all: the narrower reading
+// for secrets, which may falsify a text but never shows a secret.
+func (b *secretBook) apply(stack, text string) string {
+	b.mu.Lock()
+	r := b.by[stack]
+	b.mu.Unlock()
+	if r == nil {
+		r = b.all
+	}
+	if b.host != nil && r != b.all {
+		text = b.host.Apply(text)
+	}
+	return r.Apply(text)
 }
 
 // redactingDeployer registers the secrets of the stack before every step, so a value Compose prints is
 // redacted in the run log.
 type redactingDeployer struct {
 	next engine.Deployer
-	r    *redact.Redactor
+	r    *secretBook
 }
 
 func (d redactingDeployer) Stop(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Stop(ctx, st, log)
 }
 
 func (d redactingDeployer) Backup(ctx context.Context, st stacks.Stack, deployed string, log *engine.Log) (string, error) {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Backup(ctx, st, deployed, log)
 }
 
 func (d redactingDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Pull(ctx, st, set, log)
 }
 
 func (d redactingDeployer) Up(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Up(ctx, st, log)
 }
 
@@ -66,7 +112,7 @@ func (d redactingDeployer) MissingDataDirs(ctx context.Context, st stacks.Stack,
 	if !ok {
 		return nil, nil
 	}
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return c.MissingDataDirs(ctx, st, versioned, log)
 }
 
@@ -76,7 +122,7 @@ func (d redactingDeployer) ImageFingerprints(ctx context.Context, st stacks.Stac
 	if !ok {
 		return nil, nil
 	}
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return c.ImageFingerprints(ctx, st, log)
 }
 
@@ -102,7 +148,7 @@ func (d redactingDeployer) BackupSpace(ctx context.Context, st stacks.Stack, bac
 	if !ok {
 		return ""
 	}
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return c.BackupSpace(ctx, st, backup)
 }
 
@@ -118,22 +164,22 @@ func (d redactingDeployer) BackupRules(st stacks.Stack) *stacks.Backup {
 }
 
 func (d redactingDeployer) Start(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Start(ctx, st, log)
 }
 
 func (d redactingDeployer) Restart(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Restart(ctx, st, log)
 }
 
 func (d redactingDeployer) Check(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Check(ctx, st, log)
 }
 
 func (d redactingDeployer) Restore(ctx context.Context, st stacks.Stack, id string, log *engine.Log) error {
-	registerStackSecrets(d.r, st)
+	d.r.register(st)
 	return d.next.Restore(ctx, st, id, log)
 }
 
@@ -146,8 +192,28 @@ func (d redactingDeployer) HasBackup(ctx context.Context, st stacks.Stack, id st
 	return c.HasBackup(ctx, st, id)
 }
 
+// setSecretIn sets a secret and refreshes the book before and after: the old values are known while the file
+// is read, and the new value is replaced from then on.
+func setSecretIn(book *secretBook, st stacks.Stack, key, value string) (bool, error) {
+	book.register(st)
+	replaced, err := stacks.SetSecret(st, key, value)
+	if err == nil {
+		book.register(st)
+	}
+	return replaced, err
+}
+
+// deleteSecretIn deletes a secret; the stack's own redactor drops the value, the service log keeps it.
+func deleteSecretIn(book *secretBook, st stacks.Stack, key string) error {
+	err := stacks.DeleteSecret(st, key)
+	if err == nil {
+		book.register(st)
+	}
+	return err
+}
+
 func registerSecretCommands(r *control.Registry, eng *sourceSet,
-	secrets *redact.Redactor, log *slog.Logger) error {
+	secrets *redact.Redactor, book *secretBook, log *slog.Logger) error {
 	checkStack := func(name string) error {
 		if !backup.ValidStack(name) {
 			return control.NewError(control.CodeInvalid, "the stack name is not valid")
@@ -185,9 +251,8 @@ func registerSecretCommands(r *control.Registry, eng *sourceSet,
 			}
 			replaced := false
 			err := eng.WithStack(ctx, a.Stack, "secret", func(_ context.Context, st stacks.Stack, _ string) error {
-				registerStackSecrets(secrets, st)
 				var err error
-				replaced, err = stacks.SetSecret(st, a.Key, a.Value)
+				replaced, err = setSecretIn(book, st, a.Key, a.Value)
 				return err
 			})
 			if err != nil {
@@ -204,7 +269,7 @@ func registerSecretCommands(r *control.Registry, eng *sourceSet,
 				return nil, err
 			}
 			err := eng.WithStack(ctx, a.Stack, "secret", func(_ context.Context, st stacks.Stack, _ string) error {
-				return stacks.DeleteSecret(st, a.Key)
+				return deleteSecretIn(book, st, a.Key)
 			})
 			if err != nil {
 				return nil, answer(a.Stack, err)

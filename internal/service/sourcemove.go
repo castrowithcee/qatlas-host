@@ -192,9 +192,6 @@ func (m *mover) checkProject(list []stacks.Stack) {
 	m.res.BindMounts = mapAll(st.BindMounts, maskControl)
 	red := &redact.Redactor{}
 	registerStackSecrets(red, st)
-	for _, val := range st.Env {
-		red.Add(val)
-	}
 	text := func(t string) string { return printable(red.Apply(t)) }
 	if st.Err != nil {
 		m.block(control.MoveStackUnreadable, "the project cannot be read: "+text(st.Err.Error()),

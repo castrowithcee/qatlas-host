@@ -11,13 +11,13 @@ import (
 // healthDetail maps a health check to the answer. Command and output are text of the container that can hold
 // secrets: reveal gives them with control characters masked, an own stack's are redacted too, and those of
 // every other kind are left out. State, times and exit codes always stay.
-func (s *containerService) healthDetail(h *docker.HealthCheck, kind string, reveal bool) *control.ContainerHealthCheck {
+func (s *containerService) healthDetail(h *docker.HealthCheck, kind, project string, reveal bool) *control.ContainerHealthCheck {
 	if h == nil {
 		return nil
 	}
 	secs := func(d time.Duration) int64 { return int64(d / time.Second) }
 	show := reveal || kind == control.ContainerKindOwn
-	text := s.text
+	text := s.freeText(kind, project)
 	if reveal {
 		text = maskControl
 	}

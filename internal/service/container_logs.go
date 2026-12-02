@@ -44,14 +44,36 @@ func (c engineClient) Logs(ctx context.Context, ref string, opts docker.LogOptio
 // logSource is one container's stream with its next unread line.
 type logSource struct {
 	name   string
+	owner  string // the stack that owns the container, empty if none
 	stream LogReader
 	head   *docker.LogLine
 	done   bool
 }
 
 type logEntry struct {
-	line docker.LogLine
-	name string
+	line  docker.LogLine
+	name  string
+	owner string
+}
+
+// ownerOf returns the stack that owns a container with these labels, empty if none.
+func ownerOf(labels map[string]string, dirs map[string]string) string {
+	project := labels["com.docker.compose.project"]
+	if kind, _ := classify(project, labels["com.docker.compose.project.working_dir"], dirs); kind == control.ContainerKindOwn {
+		return project
+	}
+	return ""
+}
+
+// logLine makes the answer line of an entry: the container name is identity, the text is redacted with the
+// secrets of the owning stack, or with all secrets if no stack owns the container.
+func (s *containerService) logLine(e logEntry) control.ContainerLogLine {
+	kind := control.ContainerKindForeign
+	if e.owner != "" {
+		kind = control.ContainerKindOwn
+	}
+	return control.ContainerLogLine{Time: e.line.Time.UTC(), Source: s.ident(e.name), Stream: string(e.line.Source),
+		Text: s.freeText(kind, e.owner)(e.line.Text), Truncated: e.line.Truncated}
 }
 
 func (s *containerService) handleLogs(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -74,14 +96,14 @@ func (s *containerService) handleLogs(ctx context.Context, raw json.RawMessage) 
 	// Stack secrets are registered before any line is read, also those of stacks never deployed since start.
 	dirs := s.stackDirs()
 
-	type target struct{ id, name string }
+	type target struct{ id, name, owner string }
 	var targets []target
 	if a.Name != "" {
 		d, err := s.docker.Inspect(ctx, a.Name)
 		if err != nil {
 			return nil, s.dockerAnswer(err)
 		}
-		targets = append(targets, target{d.ID, d.Name})
+		targets = append(targets, target{d.ID, d.Name, ownerOf(d.Labels, dirs)})
 	} else {
 		if _, ok := dirs[a.Stack]; !ok {
 			return nil, control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
@@ -93,7 +115,7 @@ func (s *containerService) handleLogs(ctx context.Context, raw json.RawMessage) 
 		for _, c := range all {
 			kind, _ := classify(c.Labels["com.docker.compose.project"], c.Labels["com.docker.compose.project.working_dir"], dirs)
 			if kind == control.ContainerKindOwn && c.Labels["com.docker.compose.project"] == a.Stack {
-				targets = append(targets, target{c.ID, c.Name})
+				targets = append(targets, target{c.ID, c.Name, a.Stack})
 			}
 		}
 		sort.Slice(targets, func(i, j int) bool { return targets[i].name < targets[j].name })
@@ -121,7 +143,7 @@ func (s *containerService) handleLogs(ctx context.Context, raw json.RawMessage) 
 			}
 			return nil, s.dockerAnswer(err)
 		}
-		sources = append(sources, &logSource{name: t.name, stream: st})
+		sources = append(sources, &logSource{name: t.name, owner: t.owner, stream: st})
 	}
 
 	// pull returns the earliest unread line over all sources; equal times keep the order of the names.
@@ -146,7 +168,7 @@ func (s *containerService) handleLogs(ctx context.Context, raw json.RawMessage) 
 			return logEntry{}, false, nil
 		}
 		src := sources[best]
-		e := logEntry{line: *src.head, name: src.name}
+		e := logEntry{line: *src.head, name: src.name, owner: src.owner}
 		src.head = nil
 		return e, true, nil
 	}
@@ -185,8 +207,7 @@ func (s *containerService) handleLogs(ctx context.Context, raw json.RawMessage) 
 		if !ok {
 			break
 		}
-		line := control.ContainerLogLine{Time: e.line.Time.UTC(), Source: s.text(e.name), Stream: string(e.line.Source),
-			Text: s.text(e.line.Text), Truncated: e.line.Truncated}
+		line := s.logLine(e)
 		b, err := json.Marshal(line)
 		if err != nil {
 			return nil, err

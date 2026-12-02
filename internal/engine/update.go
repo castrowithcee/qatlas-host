@@ -258,7 +258,7 @@ func (e *Engine) stepRun(b Binding, st stacks.Stack, deployed, trigger string) (
 	e.mu.Unlock()
 	return &run{
 		e: e, b: b, st: st, deployed: deployed,
-		log: &Log{w: w, redact: e.cfg.Redact, now: e.cfg.Clock.Now},
+		log: &Log{w: w, redact: e.stackRedactor(st.Name), now: e.cfg.Clock.Now},
 		rec: RunRecord{ID: id, Stack: st.Name, Commit: deployed, Trigger: trigger, Started: now},
 	}, nil
 }
