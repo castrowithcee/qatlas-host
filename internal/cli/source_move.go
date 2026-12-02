@@ -55,7 +55,7 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"on the folder, the folders of the listed files and the listed files, as source add does; both engines: a\n" +
 	"secrets.env that other users can read or write loses the permissions of others, and with a rootless engine\n" +
 	"gets the group of the service account with group read, as the preview says; the owner, bind-mount sources\n" +
-	"and unlisted files stay), commit (the listed files and the .gitignore lines in one commit as the person\n" +
+	"that hold data and unlisted files stay; a read-only mounted configuration file or folder is listed and changes like any listed file), commit (the listed files and the .gitignore lines in one commit as the person\n" +
 	"behind sudo, pushed when the source has a remote) and deploy (the normal run of the new stack with its\n" +
 	"check; the command waits for its result). The folder lies in the source uncommitted only between rename\n" +
 	"and commit; meanwhile the source skips its fast-forwards and catches up right after the commit.\n" +
