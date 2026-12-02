@@ -3,6 +3,9 @@
 ────────────────────────────────────────────────────────
   Stack-Ordner                                    p-0005
                                                         
+  Begründung: The demo stacks live in this folder and   
+  should be deployed from it.                           
+                                                        
   von          ana (1001)                               
   eingereicht  10-30 16:00                              
   läuft ab     11-13 16:00                              
@@ -10,13 +13,10 @@
                                                         
   Vorgeschlagen                                         
     Pfad: /srv/files-example                            
-    Adresse: keine vorgeschlagen                        
-                                                        
-  Wirkung bei Anwendung jetzt                           
-  ╔═ Vorschlag freigeben ════════════════════════════╗e 
+  ╔═ Vorschlag freigeben ════════════════════════════╗  
   ║ Der Ordner /srv/files-example oder sein Remote   ║  
   ║ hat sich seit der Prüfung des Vorschlags         ║  
-  ║ geändert. Es wurde nichts angewendet.            ║  
+  ║ geändert. Es wurde nichts angewendet.            ║e 
   ║                                                  ║  
   ║ Gib den Vorschlag erneut frei, um ihn im         ║  
   ║ aktuellen Stand zu prüfen.                       ║  

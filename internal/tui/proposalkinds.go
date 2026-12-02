@@ -318,6 +318,7 @@ func (m *Model) approveKind() tea.Cmd {
 	if eff.kind == control.ProposalKindWindow {
 		question, consequence = t.Lookup(textAskProposalWindow, kittui.Escape(proposalShort(v.id))), textWhatProposalWindow
 	}
+	question = m.askedWithReason(v.info.Reason, question)
 	if m.euid() != 0 {
 		sudoWhat := textWhatProposalSettingsSudo
 		if eff.kind == control.ProposalKindWindow {

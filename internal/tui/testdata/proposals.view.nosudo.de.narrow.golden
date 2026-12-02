@@ -3,6 +3,9 @@
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                            p-0005
                                                                                 
+  Begründung: The demo stacks live in this folder and should be deployed from   
+  it.                                                                           
+                                                                                
   von          ana (1001)                                                       
   eingereicht  10-30 16:00                                                      
   läuft ab     11-13 16:00                                                      
@@ -15,9 +18,6 @@
   Wirkung bei Anwendung jetzt                                                   
     Die Wirkung dieses Vorschlags wird bei der Freigabe berechnet. Dafür fragt  
     sudo nach deinem Passwort, und bis zu deiner Bestätigung ändert sich nichts.
-                                                                                
-                                                                                
-                                                                                
                                                                                 
                                                                                 
 esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-7 Bereich  q Beenden

@@ -3,6 +3,9 @@
 ────────────────────────────────────────────────────────────────────────────────
   stack folder                                                            p-0005
                                                                                 
+  why proposed: The demo stacks live in this folder and should be deployed from 
+  it.                                                                           
+                                                                                
   from       ana (1001)                                                         
   submitted  10-30 16:00                                                        
   expires    11-13 16:00                                                        
@@ -17,8 +20,5 @@
     folder: /srv/files-example                                                  
     case: files (files without a repository; a first commit takes the listed    
     files)                                                                      
-    owner: root, group: root, mode: 0755                                        
-    the service can write it: no                                                
-    permissions are set: yes                                                    
 esc back  A approve  N reject  m menu  R reload  1-7 area  q quit               
-                                                               ↑/↓ scroll  19/48
+                                                               ↑/↓ scroll  19/51

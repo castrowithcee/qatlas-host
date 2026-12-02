@@ -3,6 +3,9 @@
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                            p-0005
                                                                                 
+  Begründung: The demo stacks live in this folder and should be deployed from   
+  it.                                                                           
+                                                                                
   von          ana (1001)                                                       
   eingereicht  10-30 16:00                                                      
   läuft ab     11-13 16:00                                                      
@@ -17,8 +20,5 @@
     Ordner: /srv/files-example                                                  
     Fall: files (Dateien ohne Repository; ein erster Commit nimmt die           
     aufgeführten Dateien)                                                       
-    Eigentümer: root, Gruppe: root, Modus: 0755                                 
-    der Dienst kann ihn schreiben: nein                                         
-    Rechte werden gesetzt: ja                                                   
 esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-7 Bereich  q Beenden
-                                                             ↑/↓ Scrollen  19/49
+                                                             ↑/↓ Scrollen  19/52

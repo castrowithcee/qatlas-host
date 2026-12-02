@@ -3,6 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                            p-0004
                                                                                 
+  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy them. 
+                                                                                
   von          ben (1002)                                                       
   eingereicht  10-30 09:00                                                      
   läuft ab     11-13 09:00                                                      
@@ -18,7 +20,5 @@
     Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines    
     Repositorys)                                                                
     der Ordner fehlt; der nächste vorhandene Ordner ist /srv                    
-    Eigentümer: root, Gruppe: root, Modus: 0755                                 
-    der Dienst kann ihn schreiben: nein                                         
 esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-7 Bereich  q Beenden
-                                                             ↑/↓ Scrollen  19/27
+                                                             ↑/↓ Scrollen  19/29

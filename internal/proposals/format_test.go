@@ -37,7 +37,7 @@ func TestProposalWithoutFormatNumberIsReadAsFormat1AndKept(t *testing.T) {
 func TestUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
 	for name, build := range map[string]func(id string) string{
 		"higher": func(id string) string {
-			return `{"schema":2,"id":"` + id + `","kind":"example","added_later":true}`
+			return `{"schema":3,"id":"` + id + `","kind":"example","added_later":true}`
 		},
 	} {
 		t.Run(name, func(t *testing.T) {

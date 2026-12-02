@@ -1,7 +1,8 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ⚠ Approve proposal p-0005 and apply these changes to /srv/files-example?                                              
+  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and     
+    apply these changes to /srv/files-example?                                                                          
                                                                                                                         
   Yes marks the proposal as approved and then makes the changes shown, the way adding the folder by hand makes them.    
   Right before that the proposal and its effect are read again, and nothing is applied if either differs from what you  
@@ -36,5 +37,4 @@
     A .gitignore is created with the 2 paths left out in a block marked by qhost, and the first commit holds it. No     
     other file in the folder is written.                                                                                
     No permission changes: the service can write already.                                                               
-    The folder is added to the systemd drop-in of the service, which restarts once.                                     
-y yes, do it  w with a remote  n/esc/enter cancel                                                      ↑/↓ scroll  36/39
+y yes, do it  w with a remote  n/esc/enter cancel                                                      ↑/↓ scroll  36/40

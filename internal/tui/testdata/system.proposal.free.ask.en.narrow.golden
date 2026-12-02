@@ -2,13 +2,13 @@
   1 Stacks 2 Stack detail 3 Runs 4 Settings 5 Containers 6 Proposals [7 System] 
    Users   Groups   Folders  [Proposals]  Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
-  PROPOSAL  KIND           FROM  SUBMITTED    EXPIRES      STATE                
-  ─────────────────────────────────────────────────────────────────             
-  h-0001    host change    ben   10-30 16:00  11-13 16:00  open                 
-  h-0002╔═ Run free commands ══════════════════════════════════════════╗        
-  h-0003║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║        
-  h-0004║                                                              ║        
-> h-0005║ The submitter wrote them and nothing checks them. They run   ║        
+  PROPOSAL  KIND           FROM  REASON                    SUBMITTED    STATE   
+  ──────────────────────────────────────────────────────────────────────────────
+  h-0001    host change    ben   Cleo needs to build ima…  10-30 16:00  open    
+  h-0002╔═ Run free commands ══════════════════════════════════════════╗open    
+  h-0003║ ⚠ Run the 3 commands of proposal h-0005 as root?             ║applied 
+  h-0004║                                                              ║rejected
+> h-0005║ The submitter wrote them and nothing checks them. They run   ║open    
         ║ one after the other, the run stops at the first one that     ║        
         ║ fails, and nothing can be undone. Runs with sudo.            ║        
         ║ $ sudo qhost proposal run h-0005 --fingerprint fp-h-0005     ║        

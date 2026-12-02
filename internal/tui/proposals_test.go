@@ -32,6 +32,8 @@ func proposalBackend() *fakeBackend {
 		info("p-0002", control.ProposalKindSourceAdd, control.ProposalRejected, "ben", 1002, 28, 8, "the folder holds another project"),
 		info("p-0001", control.ProposalKindSourceAdd, control.ProposalFailed, "ana", 1001, 27, 15, "cannot clone: host key mismatch"),
 	}
+	b.proposals[0].Reason = "The demo stacks live in this folder and should be deployed from it."
+	b.proposals[1].Reason = "Clone the shared demo stacks \x1b[31mso the team can deploy them."
 	b.proposalContents = map[string]string{
 		"p-0005": `{"path":"` + filesDir + `"}`,
 		"p-0004": `{"path":"` + cloneDir + `","url":"` + proposalURL + `"}`,

@@ -3,6 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   maintenance window                                                                                              p-0012
                                                                                                                         
+  why proposed: Quiet hours for the demo team.                                                                          
+                                                                                                                        
   from       ana (1001)                                                                                                 
   submitted  10-30 18:00                                                                                                
   expires    11-13 18:00                                                                                                
@@ -21,8 +23,6 @@
        start                                                                                                            
        before: "03:00"                                                                                                  
        after:  "02:30"                                                                                                  
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

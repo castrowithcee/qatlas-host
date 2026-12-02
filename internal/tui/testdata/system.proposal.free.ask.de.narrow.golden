@@ -2,13 +2,13 @@
   1 2 3 4 5 6 [7 System]                                                        
    Benutzer   Gruppen   Ordner  [Vorschläge]  Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
-  VORSCHLAG  ART            VON  EINGEREICHT  LÄUFT AB     ZUSTAND              
-  ───────────────────────────────────────────────────────────────────           
-  h-0001     Host-Änderung  ben  10-30 16:00  11-13 16:00  offen                
-  h-0002╔═ Freie Befehle ausführen ════════════════════════════════════╗        
-  h-0003║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║        
-  h-0004║                                                              ║        
-> h-0005║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║        
+  VORSCHLAG  ART            VON  BEGRÜNDUNG              EINGEREICHT  ZUSTAND   
+  ──────────────────────────────────────────────────────────────────────────────
+  h-0001     Host-Änderung  ben  Cleo needs to build i…  10-30 16:00  offen     
+  h-0002╔═ Freie Befehle ausführen ════════════════════════════════════╗fen     
+  h-0003║ ⚠ Die 3 Befehle von Vorschlag h-0005 als root ausführen?     ║gewendet
+  h-0004║                                                              ║gelehnt 
+> h-0005║ Der Einreicher hat sie geschrieben und nichts prüft sie. Sie ║fen     
         ║ laufen nacheinander, der Lauf endet beim ersten, der         ║        
         ║ scheitert, und nichts lässt sich rückgängig machen. Das      ║        
         ║ läuft mit sudo.                                              ║        

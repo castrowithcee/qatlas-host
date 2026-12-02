@@ -3,6 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   stack folder                                                                                                    p-0004
                                                                                                                         
+  why proposed: Clone the shared demo stacks \x1b[31mso the team can deploy them.                                       
+                                                                                                                        
   from       ben (1002)                                                                                                 
   submitted  10-30 09:00                                                                                                
   expires    11-13 09:00                                                                                                
@@ -26,8 +28,6 @@
     The host key is stored and the repository is cloned into the folder.                                                
     No permission changes: the service can write already.                                                               
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

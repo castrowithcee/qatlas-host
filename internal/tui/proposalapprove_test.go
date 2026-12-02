@@ -39,6 +39,7 @@ func noProposalChange(t *testing.T, b *fakeBackend) {
 
 func TestProposalApproveFilesShowsApprovesAppliesAndKeepsTheResult(t *testing.T) {
 	b := approveBackend()
+	b.proposals[0].Reason = "" // the reason has its own test; a long one wraps the question
 	m := proposalOpen(t, b, true, 0)
 	contains(t, m, "approve", "reject")
 	send(m, "A")
@@ -64,6 +65,7 @@ func TestProposalApproveFilesShowsApprovesAppliesAndKeepsTheResult(t *testing.T)
 
 func TestProposalApproveCloneCarriesTheContextThroughTheHandSteps(t *testing.T) {
 	b := approveBackend()
+	b.proposals[1].Reason = "" // a long reason wraps the question
 	m := proposalOpen(t, b, true, 1)
 	send(m, "A")
 	contains(t, m, "Clone a repository into "+cloneDir)

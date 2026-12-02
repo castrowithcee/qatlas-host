@@ -6,7 +6,7 @@ keywords: [Vorschlag, freigeben, Startpasswort, freie Befehle, ausführen, Ergeb
 
 ## Vorschlag
 
-Das Blatt zeigt, wer ihn vorgeschlagen hat und in welchem Zustand er ist, die Änderung als Satz, eine rote Warnung, wo sie root, ein Systemkonto, das Docker-Recht oder einen Systempfad berührt, und die genauen Befehle, wie von Hand eingegeben. {up} und {down} blättern.
+Das Blatt beginnt mit der Begründung des Einreichers, als Text des Einreichers. Dann zeigt es, wer ihn vorgeschlagen hat und in welchem Zustand er ist, die Änderung als Satz, eine rote Warnung, wo sie root, ein Systemkonto, das Docker-Recht oder einen Systempfad berührt, und die genauen Befehle, wie von Hand eingegeben. {up} und {down} blättern.
 
 - {yes} gibt einen offenen Vorschlag frei, der die Prüfung besteht. Das führt nur zur Rückfrage mit den Befehlen, und vorher wird nichts angewendet.
 - {no} schließt das Blatt. Das tun auch {back} und {enter}.

@@ -1,7 +1,9 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
   1 Stacks 2 Stack detail 3 Runs 4 Settings 5 Containers [6 Proposals] 7 System 
 ────────────────────────────────────────────────────────────────────────────────
-  ⚠ Approve proposal p-0005 and apply these changes to /srv/files-example?      
+  ⚠ Why proposed: “The demo stacks live in this folder and should be deployed   
+    from it.” Approve proposal p-0005 and apply these changes to /srv/files-    
+    example?                                                                    
                                                                                 
   Yes marks the proposal as approved and then makes the changes shown, the way  
   adding the folder by hand makes them. Right before that the proposal and its  
@@ -19,6 +21,4 @@
                                                                                 
   Files of the first commit (2)                                                 
     demo/.env                                                                   
-    demo/compose.yaml                                                           
-                                                                                
-y yes, do it  w with a remote  n/esc/enter cancel              ↑/↓ scroll  20/44
+y yes, do it  w with a remote  n/esc/enter cancel              ↑/↓ scroll  20/46
