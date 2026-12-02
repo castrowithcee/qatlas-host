@@ -9,6 +9,7 @@ import (
 )
 
 func TestUsageHistorySettingsSetNeedsRoot(t *testing.T) {
+	useHostFixture(t, 1000)
 	startFakeService(t, fakeHandlers{})
 	svc := startFakeHostService(t, fakeHandlers{control.HostUsageHistorySetCommand: func(json.RawMessage) any { return control.ErrNotRoot() }})
 	code, _, stderr := run(t, "host", "usage-history-settings", "set", "--enabled=false")
@@ -18,6 +19,7 @@ func TestUsageHistorySettingsSetNeedsRoot(t *testing.T) {
 }
 
 func TestUsageHistorySettingsSetSendsOnlyTheGivenValues(t *testing.T) {
+	useHostFixture(t, 1000)
 	var got control.HostUsageHistorySetArgs
 	startFakeService(t, fakeHandlers{})
 	startFakeHostService(t, fakeHandlers{control.HostUsageHistorySetCommand: func(raw json.RawMessage) any {
@@ -39,6 +41,7 @@ func TestUsageHistorySettingsSetSendsOnlyTheGivenValues(t *testing.T) {
 }
 
 func TestUsageHistorySettingsSetRefusesBadInputWithoutAsking(t *testing.T) {
+	useHostFixture(t, 1000)
 	startFakeService(t, fakeHandlers{})
 	svc := startFakeHostService(t, fakeHandlers{})
 	for _, args := range [][]string{{}, {"--raw", "soon"}, {"--minutes", "0d"}, {"--hours", "-3d"}} {
@@ -52,6 +55,7 @@ func TestUsageHistorySettingsSetRefusesBadInputWithoutAsking(t *testing.T) {
 }
 
 func TestUsageHistorySettingsShow(t *testing.T) {
+	useHostFixture(t, 1000)
 	startFakeService(t, fakeHandlers{})
 	startFakeHostService(t, fakeHandlers{control.HostUsageHistorySettingsCommand: func(json.RawMessage) any {
 		return control.HostUsageHistorySettings{Enabled: true, RawSeconds: 86400, MinuteSeconds: 7 * 86400, HourSeconds: 365 * 86400}
