@@ -15,3 +15,5 @@ Approving a stack folder can take several steps first: a continue question after
 - {up} and {down} scroll the details.
 
 If the state changed while you decided, a message says that nothing was applied.
+
+If the working copy of the stacks is busy or the stack has uncommitted changes, the effect says so before you answer. When the working copy stays busy for 20 seconds, or the stack has uncommitted changes, the proposal stays open with the reason as its note, and you can approve it again later.

@@ -2,7 +2,6 @@ package cli
 
 import (
 	"fmt"
-	"path/filepath"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -72,7 +71,7 @@ func newSourceRemoveCommand(program *cobracli.Program, state *notRunning) *cobra
 	var gate *cobracli.Gate
 	var engine string
 	remove := &cobra.Command{
-		Use:   "remove <path>",
+		Use:   "remove <id|path>",
 		Short: "Release a bound stack folder; no file is deleted and no container is stopped",
 		Long: "remove releases the binding of the folder and drops the engine state of the source. No file in the folder\n" +
 			"is deleted or changed, no container is stopped, and the permissions, the systemd drop-in entry and the\n" +
@@ -81,17 +80,14 @@ func newSourceRemoveCommand(program *cobracli.Program, state *notRunning) *cobra
 			"with sudo.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
-				return usageFailure("source remove takes exactly one argument, the path of the folder",
-					"Run 'qhost source remove <path>'.")
+				return usageFailure("source remove takes exactly one argument, the id or path of the source",
+					"Run 'qhost source remove <id|path>'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			path := args[0]
-			if !filepath.IsAbs(path) || filepath.Clean(path) != path {
-				return usageFailure("the path must be absolute and clean", "Pass the absolute path of the folder.")
-			}
-			if err := routeFolder(c, state, engine, path); err != nil {
+			path, err := routeSource(c, state, engine, args[0])
+			if err != nil {
 				return err
 			}
 			w := c.ErrOrStderr()

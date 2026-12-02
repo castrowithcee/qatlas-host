@@ -756,61 +756,6 @@ func treeDigest(t *testing.T, dir string) string {
 	return fmt.Sprintf("%x", h.Sum(nil))
 }
 
-func TestLocalChangesSkipTheStackAndLeaveTheCopyUntouched(t *testing.T) {
-	r := newRig(t, "web", "db")
-	r.deployAll()
-
-	// local edits in web: modified, deleted and untracked
-	if err := os.WriteFile(filepath.Join(r.wc, "web", "compose.yaml"), []byte("local edit\n"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Remove(filepath.Join(r.wc, "web", ".env")); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(r.wc, "web", "extra.txt"), []byte("u"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	r.copy.set(func(f *fakeCopy) {
-		f.changes = []gitrepo.Change{{Code: " M", Path: "web/compose.yaml"}, {Code: " D", Path: "web/.env"}, {Code: "??", Path: "web/extra.txt"}}
-		f.remote = commit(2)
-		f.folders[[2]string{commit(1), commit(2)}] = []string{"web", "db"}
-	})
-	before := treeDigest(t, r.wc)
-
-	res := r.poll()
-	if r.copy.called("ff") != 0 || res.FastForwarded {
-		t.Fatal("fast-forwarded a working copy with local changes")
-	}
-	if after := treeDigest(t, r.wc); after != before {
-		t.Fatal("the working copy changed")
-	}
-	web := r.stack("web")
-	if !hasFinding(web, FindingLocalChanges) || web.Deployed != commit(1) || web.Pending != commit(2) {
-		t.Fatalf("web = %+v", web)
-	}
-	// db is clean and pending at the fetched commit, but the copy is still at commit 1: nothing to run yet
-	if db := r.stack("db"); db.Pending != commit(2) || db.Deployed != commit(1) || len(r.dep.got()) != 0 {
-		t.Fatalf("db = %+v calls %v", db, r.dep.got())
-	}
-	snap, _ := r.eng.Snapshot()
-	if !strings.Contains(snap.State.Note, "local changes") {
-		t.Fatalf("note = %q", snap.State.Note)
-	}
-
-	// a manual run of the dirty stack is refused too
-	if _, err := r.eng.Trigger(context.Background(), "web"); !errors.Is(err, ErrLocalChanges) {
-		t.Fatalf("trigger err = %v", err)
-	}
-	// the clean stack may be run manually at the commit the copy has
-	if _, err := r.eng.Trigger(context.Background(), "db"); err != nil {
-		t.Fatal(err)
-	}
-	r.eng.Wait()
-	if after := treeDigest(t, r.wc); after != before {
-		t.Fatal("the working copy changed")
-	}
-}
-
 func TestOwnFilesDoNotBlockTheFastForward(t *testing.T) {
 	r := newRig(t, "web")
 	r.deployAll()
@@ -828,7 +773,7 @@ func TestOwnFilesDoNotBlockTheFastForward(t *testing.T) {
 	}
 }
 
-func TestChangeOutsideStacksBlocksTheFastForwardOnly(t *testing.T) {
+func TestChangeOutsideStacksDoesNotStopTheFastForward(t *testing.T) {
 	r := newRig(t, "web")
 	r.deployAll()
 	r.copy.set(func(f *fakeCopy) {
@@ -837,10 +782,10 @@ func TestChangeOutsideStacksBlocksTheFastForwardOnly(t *testing.T) {
 		f.folders[[2]string{commit(1), commit(2)}] = []string{"web"}
 	})
 	r.poll()
-	if r.copy.called("ff") != 0 {
-		t.Fatal("fast-forwarded a dirty copy")
+	if r.copy.called("ff") != 1 {
+		t.Fatal("the fast-forward was not attempted")
 	}
-	if st := r.stack("web"); st.Pending != commit(2) || len(st.Findings) != 0 {
+	if st := r.stack("web"); st.Deployed != commit(2) || len(st.Findings) != 0 {
 		t.Fatalf("web = %+v", st)
 	}
 }

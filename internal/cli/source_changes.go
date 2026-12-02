@@ -13,10 +13,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-const changesNote = "<path> is the path of a bound stack folder, as 'qhost source list' shows it; the files are paths relative to " +
-	"that folder, as 'qhost source changes' lists them. Only the files that hold a stack back count, as the finding " +
-	"local-changes names them: secrets.env, the data folder of a stack and new files below a bind mount of a stack are " +
-	"the host's own and never appear."
+const changesNote = "<id|path> is the id or the absolute path of a bound stack folder, as 'qhost source list' shows them; the files " +
+	"are paths relative to that folder, as 'qhost source changes' lists them. Files outside the stacks, such as a README or a " +
+	"dot folder, count too, without a stack; they start no run and hold no stack back. secrets.env, the data folder of a " +
+	"stack and new files below a bind mount of a stack are the host's own and never appear."
 
 // folderArg checks the stack folder of a source command: absolute and clean.
 func folderArg(path string) error {
@@ -29,30 +29,28 @@ func folderArg(path string) error {
 func newSourceChangesCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
 	cmd := &cobra.Command{
-		Use:   "changes <path>",
+		Use:   "changes <id|path>",
 		Short: "List the uncommitted changes of a stack folder with their kind",
 		Long: "changes lists the files of the stack folder that differ from the last commit, for all its stacks in one list, each\n" +
 			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, or deleted) and\n" +
-			"the stack it lies in. They are the changes that keep a stack out of a run and hold back the fast-forward of the\n" +
-			"whole folder until they are committed or discarded with 'qhost source discard'. It changes nothing. Root and\n" +
+			"the stack it lies in, empty for a file outside the stacks. A change in a stack keeps that stack out of a run until\n" +
+			"it is committed or discarded with 'qhost source discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
 			"administrators in the group qhost may read; run it without sudo. --output json gives the list as data.\n\n" +
 			wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
-				return usageFailure("source changes takes exactly one argument, the path of the stack folder",
-					"Run 'qhost source changes <path>'.")
+				return usageFailure("source changes takes exactly one argument, the id or path of the stack folder",
+					"Run 'qhost source changes <id|path>'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := folderArg(args[0]); err != nil {
-				return err
-			}
-			if err := routeFolder(c, state, engine, args[0]); err != nil {
+			path, err := routeSource(c, state, engine, args[0])
+			if err != nil {
 				return err
 			}
 			var res control.SourceChangesResult
-			if err := credentialCall(c, state, control.SourceChangesCommand, control.SourceChangesArgs{Path: args[0]}, &res); err != nil {
+			if err := credentialCall(c, state, control.SourceChangesCommand, control.SourceChangesArgs{Path: path}, &res); err != nil {
 				return err
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), changesResult(program.Format(), res))
@@ -90,7 +88,7 @@ func changesResult(format output.Format, res control.SourceChangesResult) output
 func newSourceDiffCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
 	cmd := &cobra.Command{
-		Use:   "diff <path> <file>",
+		Use:   "diff <id|path> <file>",
 		Short: "Show the diff of one uncommitted change of a stack folder",
 		Long: "diff shows what one file of the stack folder changed against the last commit as a unified diff; a new file\n" +
 			"is shown against nothing. <file> is one the list of 'qhost source changes' shows. The diff holds file\n" +
@@ -99,19 +97,17 @@ func newSourceDiffCommand(program *cobracli.Program, state *notRunning) *cobra.C
 			wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
-				return usageFailure("source diff takes the stack folder and one file", "Run 'qhost source diff <path> <file>'.")
+				return usageFailure("source diff takes the stack folder and one file", "Run 'qhost source diff <id|path> <file>'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := folderArg(args[0]); err != nil {
-				return err
-			}
-			if err := routeFolder(c, state, engine, args[0]); err != nil {
+			path, err := routeSource(c, state, engine, args[0])
+			if err != nil {
 				return err
 			}
 			var res control.SourceDiffResult
-			if err := credentialCall(c, state, control.SourceDiffCommand, control.SourceDiffArgs{Path: args[0], File: args[1]}, &res); err != nil {
+			if err := credentialCall(c, state, control.SourceDiffCommand, control.SourceDiffArgs{Path: path, File: args[1]}, &res); err != nil {
 				return err
 			}
 			fields := []output.Field{{Name: "path", Value: res.Path}, {Name: "file", Value: res.File}, {Name: "diff", Value: res.Diff}}
@@ -129,7 +125,7 @@ func newSourceDiscardCommand(program *cobracli.Program, state *notRunning) *cobr
 	var engine string
 	var gate *cobracli.Gate
 	cmd := &cobra.Command{
-		Use:   "discard <path> <file>... [--yes]",
+		Use:   "discard <id|path> <file>... [--yes]",
 		Short: "Take uncommitted changes of a stack folder back, for the named files only",
 		Long: "discard takes the changes at the named files back. A modified or deleted file is restored to the last\n" +
 			"commit. A new file is removed, because you named it; nothing else is ever removed, and a folder, a pattern,\n" +
@@ -142,22 +138,20 @@ func newSourceDiscardCommand(program *cobracli.Program, state *notRunning) *cobr
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) < 2 || len(args) > control.MaxDiscardPaths+1 {
 				return usageFailure("source discard takes the stack folder and between one and 200 files",
-					"Run 'qhost source discard <path> <file>...'.")
+					"Run 'qhost source discard <id|path> <file>...'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := folderArg(args[0]); err != nil {
-				return err
-			}
-			if err := routeFolder(c, state, engine, args[0]); err != nil {
+			path, err := routeSource(c, state, engine, args[0])
+			if err != nil {
 				return err
 			}
 			question := fmt.Sprintf("Discard the changes at %s in %s? The edits are lost and cannot be brought back.",
-				strings.Join(args[1:], ", "), args[0])
+				strings.Join(args[1:], ", "), path)
 			return gate.Run(cobracli.Request{Question: question}, func() error {
 				var res control.SourceDiscardResult
-				if err := credentialCall(c, state, control.SourceDiscardCommand, control.SourceDiscardArgs{Path: args[0], Files: args[1:]}, &res); err != nil {
+				if err := credentialCall(c, state, control.SourceDiscardCommand, control.SourceDiscardArgs{Path: path, Files: args[1:]}, &res); err != nil {
 					return err
 				}
 				if res.Discarded == nil {
@@ -183,7 +177,7 @@ func newSourceDiscardCommand(program *cobracli.Program, state *notRunning) *cobr
 func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine, head string
 	cmd := &cobra.Command{
-		Use:   "commit <path> <file>... --head <commit>",
+		Use:   "commit <id|path> <file>... --head <commit>",
 		Short: "Commit the named uncommitted changes of a stack folder",
 		Long: "commit makes one commit of exactly the named files, deletions included, as the stack folder has them now, and\n" +
 			"pushes it when the source has a remote. Nothing else of the folder is committed. --head is the full commit id\n" +
@@ -196,22 +190,20 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) < 2 || len(args) > control.MaxDiscardPaths+1 {
 				return usageFailure("source commit takes the stack folder and between one and 200 files",
-					"Run 'qhost source commit <path> <file>... --head <commit>'.")
+					"Run 'qhost source commit <id|path> <file>... --head <commit>'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := folderArg(args[0]); err != nil {
-				return err
-			}
 			if head == "" {
 				return usageFailure("--head is required", "Pass the commit id the changes were read at.")
 			}
-			if err := routeFolder(c, state, engine, args[0]); err != nil {
+			path, err := routeSource(c, state, engine, args[0])
+			if err != nil {
 				return err
 			}
 			var res control.SourceCommitResult
-			a := control.SourceCommitArgs{Path: args[0], Files: args[1:], Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+			a := control.SourceCommitArgs{Path: path, Files: args[1:], Head: head, SudoUID: uint32(changeEnv.sudoUID())}
 			if err := credentialCall(c, state, control.SourceCommitCommand, a, &res); err != nil {
 				return err
 			}

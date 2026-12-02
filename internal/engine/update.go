@@ -19,7 +19,6 @@ const envName = ".env"
 var (
 	ErrNotDeployed = errors.New("the stack was never deployed; deploy it first")
 	ErrUndeployed  = errors.New("the stack has changes on the branch that are not deployed; deploy them first")
-	ErrCopyChanges = errors.New("the working copy has local changes outside the stack and cannot follow a new commit")
 	ErrStalePlan   = errors.New("the stack changed since its update was planned")
 )
 
@@ -78,7 +77,7 @@ func (e *Engine) CheckUpdate(ctx context.Context, name string) (stacks.Stack, er
 // Each step's From must be the variable's value in the stack's .env, or the To of the step before it, else
 // ErrStalePlan. The stack is refused as Trigger refuses it, and also when it is pinned (ErrPinned), when it
 // was never deployed (ErrNotDeployed), when its folder differs between the deployed commit and the working
-// copy (ErrUndeployed) or when the working copy has other local changes (ErrCopyChanges). The steps run in
+// copy (ErrUndeployed) The steps run in
 // the caller's goroutine, each under the run time limit and independent of ctx.
 func (e *Engine) Update(ctx context.Context, name string, steps []VersionStep) ([]StepResult, error) {
 	return e.UpdateWhile(ctx, name, steps, nil)
@@ -171,13 +170,10 @@ func (e *Engine) updatable(ctx context.Context, b Binding, name string) (stacks.
 		return stacks.Stack{}, "", err
 	}
 	list, loadErr := stacks.Load(b.Dir)
-	local, dirty := classify(changes, list)
+	local := classify(changes, list)
 	folder := folderOf(list, name)
-	switch {
-	case len(local[folder]) > 0:
+	if len(local[folder]) > 0 {
 		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folder]))
-	case dirty:
-		return stacks.Stack{}, "", ErrCopyChanges
 	}
 	head, err := b.Copy.Head(ctx)
 	if err != nil {
@@ -353,20 +349,12 @@ func (r *run) landed(ctx context.Context, c string) bool {
 	return err == nil && remote == c
 }
 
-// unchangedOnBranch fetches and makes sure that the working copy can follow a new commit and that the stack
-// folder on the branch is still the deployed one, so the commit carries the version change and nothing else
-// of the stack.
+// unchangedOnBranch fetches and makes sure that the stack folder on the
+// branch is still the deployed one, so the commit carries the version change and nothing else of the stack.
 func (r *run) unchangedOnBranch(ctx context.Context) error {
 	wc := r.b.Copy
 	if err := wc.Fetch(ctx); err != nil {
 		return fmt.Errorf("fetch: %w", err)
-	}
-	changes, err := wc.Status(ctx)
-	if err != nil {
-		return fmt.Errorf("status: %w", err)
-	}
-	if _, dirty := classify(changes, r.stackList()); dirty {
-		return errors.New("the working copy has local changes and cannot follow a new commit; nothing was pushed")
 	}
 	remote, err := wc.RemoteHead(ctx)
 	if err != nil {
