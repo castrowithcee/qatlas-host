@@ -1,14 +1,14 @@
 ◆ qhost  maintenance window closed                                                                             [F9] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT      AVAILABLE      MODE       STATE                  LAST RUN                     FINDINGS  
-      ────────────────╔═ Help ═══════════════════════════════════════════════════════════════════╗──────────────────────
-> [ ] demo-stack   1.4║ backup_                                                                  ║4:02        1 warning 
-  [ ] mail-relay   3.1║ ▸ Stack detail › [Backup] of a stack                                     ║3:10        none      
-  [ ] old-tool     -  ║   [Backup] of a stack                                                    ║            none      
-  [ ] photo-album  2.0║                                                                          ║0-29 03:10  1 error   
-  [ ] web-shop     5.2║ enter choose  esc back                                      ↑ up  ↓ down ║ 12:00      none      
-  [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝3:10        2 warnings
+      STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
+      ────────────────╔═ Help ═══════════════════════════════════════════════════════════════════╗────────────          
+> [ ] demo-stack   1.4║ backup_                                                                  ║  1 warning           
+  [ ] mail-relay   3.1║ ▸ Stack detail › [Backup] of a stack                                     ║  none                
+  [ ] old-tool     -  ║   [Backup] of a stack                                                    ║  none                
+  [ ] photo-album  2.0║                                                                          ║  1 error             
+  [ ] web-shop     5.2║ enter choose  esc back                                      ↑ up  ↓ down ║  none                
+  [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝  2 warnings          
                                                                                                                         
                                                                                                                         
 enter details                                                                                            ↑/↓ choose  1/6

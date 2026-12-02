@@ -35,6 +35,8 @@ const (
 	textTriggerWebhook       kittui.TextID = "trigger.webhook"
 	textCellInterval         kittui.TextID = "cell.interval"
 	textCellWebhook          kittui.TextID = "cell.webhook"
+	textModeAutomaticShort   kittui.TextID = "mode.automatic.short"
+	textModeManualShort      kittui.TextID = "mode.manual.short"
 	textProblemInterval      kittui.TextID = "problem.interval"
 	textFieldTags            kittui.TextID = "field.tags"
 	textHintTags             kittui.TextID = "hint.tags"
@@ -105,6 +107,8 @@ func updateEnglish() map[kittui.TextID]string {
 		textTriggerWebhook:       "Webhook only",
 		textCellInterval:         "%s, polling %ds",
 		textCellWebhook:          "%s, webhook",
+		textModeAutomaticShort:   "auto",
+		textModeManualShort:      "man",
 		textProblemInterval:      "The interval is a whole number of seconds from %d to %d.",
 		textFieldTags:            "Tag filters",
 		textHintTags:             "per version variable a regular expression the tags must match",
@@ -176,6 +180,8 @@ func updateGerman() map[kittui.TextID]string {
 		textTriggerWebhook:       "Nur Webhook",
 		textCellInterval:         "%s, Abfrage %ds",
 		textCellWebhook:          "%s, Webhook",
+		textModeAutomaticShort:   "auto",
+		textModeManualShort:      "man",
 		textProblemInterval:      "Der Abstand ist eine ganze Zahl von Sekunden von %d bis %d.",
 		textFieldTags:            "Tag-Filter",
 		textHintTags:             "je Versionsvariable ein regulärer Ausdruck, den die Tags erfüllen müssen",

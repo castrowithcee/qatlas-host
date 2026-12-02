@@ -1,14 +1,14 @@
 ◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        VERSION      VERFÜGBAR      MODUS        ZUSTAND   LETZTER LAUF                         BEFUNDE      
-      ────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
-> [ ] demo-stack   1.4.2    ╔═ stop ═══════════════════════════════════════════════════════╗2              1 Warnung    
-  [ ] mail-relay   3.1      ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, bis er      ║0              keine        
-  [ ] old-tool     -        ║   gestartet wird?                                            ║               keine        
-  [ ] photo-album  2.0.1    ║                                                              ║n 10-29 03:10  1 Fehler     
-  [ ] web-shop     5.2.0, 16║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║:00            keine        
-  [ ] wiki         1.41.0   ║ Stack bleibt gestoppt, bis er gestartet wird: Commits, das   ║0              2 Warnungen  
+      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
+      ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+> [ ] demo-stack   1.4.2    ╔═ stop ═══════════════════════════════════════════════════════╗02              1 Warnung   
+  [ ] mail-relay   3.1      ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, bis er      ║10              keine       
+  [ ] old-tool     -        ║   gestartet wird?                                            ║                keine       
+  [ ] photo-album  2.0.1    ║                                                              ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║ Stoppt die Container des Stacks, ohne sie zu entfernen. Der  ║2:00            keine       
+  [ ] wiki         1.41.0   ║ Stack bleibt gestoppt, bis er gestartet wird: Commits, das   ║10              2 Warnungen 
                             ║ Wartungsfenster und Updates lassen ihn aus.                  ║                            
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            

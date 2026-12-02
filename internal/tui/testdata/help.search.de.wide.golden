@@ -1,14 +1,14 @@
 ◆ qhost  Wartungsfenster zu                                                                                   [F9] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        VERSION      VERFÜGBAR      MODUS        ZUSTAND   LETZTER LAUF                         BEFUNDE      
-      ────────────────╔═ Hilfe ══════════════════════════════════════════════════════════════════╗────────────────────  
-> [ ] demo-stack   1.4║ backup_                                                                  ║         1 Warnung    
-  [ ] mail-relay   3.1║ ▸ Stack-Details › [Backup] eines Stacks                                  ║         keine        
-  [ ] old-tool     -  ║   [Backup] eines Stacks                                                  ║         keine        
-  [ ] photo-album  2.0║                                                                          ║9 03:10  1 Fehler     
-  [ ] web-shop     5.2║ enter Auswählen  esc Zurück                             ↑ Hoch  ↓ Runter ║         keine        
-  [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝         2 Warnungen  
+      STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
+      ────────────────╔═ Hilfe ══════════════════════════════════════════════════════════════════╗───────────────────── 
+> [ ] demo-stack   1.4║ backup_                                                                  ║          1 Warnung   
+  [ ] mail-relay   3.1║ ▸ Stack-Details › [Backup] eines Stacks                                  ║          keine       
+  [ ] old-tool     -  ║   [Backup] eines Stacks                                                  ║          keine       
+  [ ] photo-album  2.0║                                                                          ║29 03:10  1 Fehler    
+  [ ] web-shop     5.2║ enter Auswählen  esc Zurück                             ↑ Hoch  ↓ Runter ║          keine       
+  [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝          2 Warnungen 
                                                                                                                         
                                                                                                                         
 enter Details                                                                                         ↑/↓ Auswählen  1/6

@@ -34,7 +34,7 @@ In the file view of a folder, opened with {files}:
 - {back} clears the filter, goes up one folder, and at the root returns to the list.
 - {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. {changes} opens the uncommitted changes, where there are any. {reload} reads the folder again.
 
-The State column shows "observed until HH:MM" while an update is under observation.
+The Mode column adds, after a dot, the highest release step the stack updates to by itself: patch, minor or major, with major in the warning colour in the mode automatic. The State column shows "observed until HH:MM" while an update is under observation.
 While the HTTP check of a stack does not pass, its state reads not ready in the warning colour. It ends when the check passes again, or with the rollback at the end of the observation time.
 The folder .git and the settings in .qatlas/qhost are only read in the file view.
 

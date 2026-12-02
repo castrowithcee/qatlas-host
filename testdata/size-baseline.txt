@@ -287,7 +287,6 @@ cx internal/tui/settings.go:Model.applySetting 65
 cx internal/tui/settings.go:Model.settingsAction 24
 cx internal/tui/settingsform.go:Model.submitForm 29
 cx internal/tui/stacks.go:buildRows 29
-cx internal/tui/stacks.go:cells 20
 cx internal/tui/stacks80_test.go:TestStacks80NoCutWords 18
 cx internal/tui/sudoactions_test.go:TestSettingsSaveWithoutRootHandsTheSettingsOnStandardInput 16
 cx internal/tui/sudoactions_test.go:TestStackActionWithoutRootRunsTheCommandThroughSudo 16

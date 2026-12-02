@@ -340,7 +340,7 @@ func TestUpdateFormWritesNoIntervalForOtherTriggers(t *testing.T) {
 
 func TestStackOverviewShowsTheTrigger(t *testing.T) {
 	m := newTestModel(t, goldenLangs["en"], updateBackend(), 120, 40)
-	contains(t, m, "automatic, polling 120s", "manual, webhook")
+	contains(t, m, "automatic, polling 120s", "man · major, webhook")
 }
 
 func TestUpdateFormSetsAndClearsThePromoteSource(t *testing.T) {

@@ -1,16 +1,16 @@
 ◆ qhost  maintenance window closed                                                                              [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-          STACK                    CURRENT      AVAILABLE      MODE       STATE     FINDINGS                            
+          STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ [ ] ■ /srv/local-example╔═ Add a stack folder ═════════════════════════════════════════╗led: the working copy has u…
-  ▾ [ ] ■ /srv/stacks-exampl║ ⚠ Trust this host key for                                    ║026-10-30 14:30             
->     [ ] demo-stack        ║   ssh://git.example.test/ops/stacks.git?                     ║g                           
+  ▾ [ ] ■ /srv/local-example╔═ Add a stack folder ═════════════════════════════════════════╗failed: the working copy ha…
+  ▾ [ ] ■ /srv/stacks-exampl║ ⚠ Trust this host key for                                    ║d 2026-10-30 14:30          
+>     [ ] demo-stack        ║   ssh://git.example.test/ops/stacks.git?                     ║ning                        
       [ ] mail-relay        ║                                                              ║                            
       [ ] old-tool          ║ Compare the fingerprint with the git platform first. Nothing ║                            
-      [ ] photo-album       ║ is stored yet; the key is passed on only after the last      ║                            
+      [ ] photo-album       ║ is stored yet; the key is passed on only after the last      ║or                          
       [ ] web-shop          ║ question.                                                    ║                            
-      [ ] wiki              ║ host: example.test                                           ║gs                          
+      [ ] wiki              ║ host: example.test                                           ║nings                       
                             ║ key type: ssh-ed25519                                        ║                            
                             ║ fingerprint: SHA256:ExampleFingerprintForTestsOnly0000000000 ║                            
                             ║ folder: /srv/clone-example                                   ║                            

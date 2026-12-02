@@ -32,7 +32,7 @@ In der Dateiansicht eines Ordners, geöffnet mit {files}:
 - {back} löscht den Filter, geht einen Ordner hoch und führt an der Wurzel zur Liste zurück.
 - {new}, {rename}, {copy} und {delete} ändern Dateien, {edit} bearbeitet die markierte. {changes} öffnet die nicht committeten Änderungen, wo es welche gibt. {reload} liest den Ordner neu.
 
-Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird.
+Die Spalte Modus nennt nach einem Punkt den höchsten Versionsschritt, bis zu dem der Stack von selbst aktualisiert: patch, minor oder major, im Modus automatic major in der Warnfarbe. Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird.
 Solange die HTTP-Prüfung eines Stacks nicht besteht, steht sein Zustand als nicht bereit in der Warnfarbe. Das endet, sobald die Prüfung wieder besteht, oder mit dem Zurückrollen am Ende der Beobachtungszeit.
 Der Ordner .git und die Einstellungen in .qatlas/qhost werden in der Dateiansicht nur gelesen.
 

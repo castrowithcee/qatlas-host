@@ -238,6 +238,7 @@ func (m *Model) stoppedSection(r stackRow, width int) []string {
 
 // summaryLines are the update mode, the state and the findings of the stack as the Stacks area has them.
 func (m *Model) summaryLines(r stackRow, width int) []string {
+	r.ceiling = "" // the ceiling belongs to the table cell only
 	values := cells(r, m.text, m.loc, map[string]kittui.TextStyle{})
 	columns := stackColumns(m.text, nil)
 	var labels []string

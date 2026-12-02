@@ -1,14 +1,14 @@
 ◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        VERSION  ╔═ pin ════════════════════════════════════════════════════════╗               BEFUNDE      
-      ──────────────────────║ ⚠ demo-stack pinnen?                                         ║──────────────────────────  
-> [ ] demo-stack   1.4.2    ║                                                              ║2              1 Warnung    
-  [ ] mail-relay   3.1      ║ Wartungsfenster und update lassen die Image-Versionen des    ║0              keine        
-  [ ] old-tool     -        ║ Stacks unverändert, bis du den Pin aufhebst.                 ║               keine        
-  [ ] photo-album  2.0.1    ║                                                              ║n 10-29 03:10  1 Fehler     
-  [ ] web-shop     5.2.0, 16║ [ ja, ausführen ]  [ enter abbrechen ]                       ║:00            keine        
-  [ ] wiki         1.41.0   ║ y ja, ausführen  n/esc/enter abbrechen                       ║0              2 Warnungen  
+      STACK        VERSION  ╔═ pin ════════════════════════════════════════════════════════╗                BEFUNDE     
+      ──────────────────────║ ⚠ demo-stack pinnen?                                         ║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║                                                              ║02              1 Warnung   
+  [ ] mail-relay   3.1      ║ Wartungsfenster und update lassen die Image-Versionen des    ║10              keine       
+  [ ] old-tool     -        ║ Stacks unverändert, bis du den Pin aufhebst.                 ║                keine       
+  [ ] photo-album  2.0.1    ║                                                              ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║ [ ja, ausführen ]  [ enter abbrechen ]                       ║2:00            keine       
+  [ ] wiki         1.41.0   ║ y ja, ausführen  n/esc/enter abbrechen                       ║10              2 Warnungen 
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                      1/6
