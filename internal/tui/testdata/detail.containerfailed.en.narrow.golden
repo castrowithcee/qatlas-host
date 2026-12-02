@@ -1,6 +1,7 @@
 ◆ qhost            maintenance window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
+               [ b backup ] [ e update rules ] [ o log ]
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -43,5 +44,4 @@
 │ Not checked.                                         │
 ╰──────────────────────────────────────────────────────╯
                                                         
-                                                        
-e update rules  o log  R reload  q quit  ? help  k keys 
+I compose  R reload  q quit  ? help  k keys             

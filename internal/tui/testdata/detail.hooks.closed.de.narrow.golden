@@ -1,6 +1,7 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -60,5 +61,4 @@
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
 │ Rollback mit Daten  geht                             │
-│   a failed run goes back to the previous commit and  │
-o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

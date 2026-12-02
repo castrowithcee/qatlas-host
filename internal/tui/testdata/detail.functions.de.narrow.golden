@@ -1,7 +1,7 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
-│   20261030T140200Z-0000000c                          │
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
 │ fehlgeschlagen  10-29 02:00  poll  850ms             │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
@@ -25,4 +25,4 @@
 │   Zu tun: Add the line 'secrets.env' to the          │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

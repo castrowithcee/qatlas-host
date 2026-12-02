@@ -1,6 +1,7 @@
 ◆ qhost            maintenance window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
+               [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic, webhook                          
@@ -60,5 +61,4 @@
 │ Update  works, automatic                             │
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
-│ Rollback with data  works                            │
-o log  R reload  q quit  ? help  k keys                 
+R reload  q quit  ? help  k keys                        

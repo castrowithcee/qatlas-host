@@ -1,24 +1,24 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
-                                                                                                                        
-  mode      automatic       ╔═ Back to the state before ═══════════════════════════════════╗                            
-  state     deployed        ║ ⚠ Set demo-stack back to the state before the update run     ║                            
-  findings  1 warning       ║   20261030T140200Z-0000000c?                                 ║                            
-                            ║                                                              ║                            
-╭─ Image versions ──────────║ The stack is pinned afterwards, so no update or window moves ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ it on. Choose what happens to its data.                      ║                           │
-│   1.4.2 -> 1.5.0  update a║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           │
-╰───────────────────────────║ DB_VERSION: 16.2 -> 16.1                                     ║───────────────────────────╯
-╭─ Containers ──────────────║ With data: Everything written since this update is lost.     ║───────────────────────────╮
-│ No containers of this stac║ Version only: The data stays, the old version may not        ║                           │
-╰───────────────────────────║ understand migrated data.                                    ║───────────────────────────╯
-╭─ Changelog ───────────────║ This run made no backup, so only the version can go back.    ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   source example/app      ║ [ version only ]  [ enter cancel ]                           ║                           │
-│   1.5.0  Spring release  2║ v version only  n/esc/enter cancel                           ║                           │
-│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
+                            ╔═ Back to the state before ═══════════════════════════════════╗                            
+  mode      automatic       ║ ⚠ Set demo-stack back to the state before the update run     ║                            
+  state     deployed        ║   20261030T140200Z-0000000c?                                 ║                            
+  findings  1 warning       ║                                                              ║                            
+                            ║ The stack is pinned afterwards, so no update or window moves ║                            
+╭─ Image versions ──────────║ it on. Choose what happens to its data.                      ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           │
+│   1.4.2 -> 1.5.0  update a║ DB_VERSION: 16.2 -> 16.1                                     ║                           │
+╰───────────────────────────║ With data: Everything written since this update is lost.     ║───────────────────────────╯
+╭─ Containers ──────────────║ Version only: The data stays, the old version may not        ║───────────────────────────╮
+│ No containers of this stac║ understand migrated data.                                    ║                           │
+╰───────────────────────────║ This run made no backup, so only the version can go back.    ║───────────────────────────╯
+╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ [ version only ]  [ enter cancel ]                           ║                           │
+│   source example/app      ║ v version only  n/esc/enter cancel                           ║                           │
+│   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
+│     Adds a dark theme.                                                                                               │
 │                                                                                                                      │
-│     - faster start                                                                                                   │
-? help  k keys                                                                                                     20/66
+? help  k keys                                                                                                     19/66

@@ -1,8 +1,7 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│ Keine Freigaben für diesen Stack.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │
 │   10-30 14:01  12.0 MiB                                                                                              │
@@ -21,4 +20,5 @@
 │ Wenig Platz für das Backup: Es ist weniger frei, als das nächste Backup voraussichtlich braucht. Das Backup wird     │
 │ nicht blockiert.                                                                                                     │
 │ Gemessen 10-30 14:30                                                                                                 │
-B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      

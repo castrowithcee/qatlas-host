@@ -1,6 +1,7 @@
 ◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -44,5 +45,4 @@
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
 │   10-23 03:10  11.0 MiB                                                      │
-│ 20261016T031000Z-89abcdef                                                    │
-B back to before update  e update rules  o log  R reload  q quit  ? help  k keys
+I compose  n set secret  d delete secret  R reload  q quit  ? help  k keys      

@@ -1,6 +1,7 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -14,15 +15,15 @@
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.╔═ Erledigt ═══════════════════════════════════════════════════╗                           │
-│   Quelle example/app      ║ Update-Regeln des Stacks demo-stack gespeichert.             ║                           │
-│   1.5.0  Spring release  2║                                                              ║                           │
-│     Adds a dark theme.    ║ Commit: 222222222222                                         ║                           │
-│                           ║                                                              ║                           │
-│     - faster start        ║ [ enter schließen ]                                          ║                           │
-│     - fixes the upload lim║ n/esc/enter schließen                                        ║                           │
-│   1.4.3  2026-10-20       ╚══════════════════════════════════════════════════════════════╝                           │
+╭─ Changelog ───────────────╔═ Erledigt ═══════════════════════════════════════════════════╗───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ Update-Regeln des Stacks demo-stack gespeichert.             ║                           │
+│   Quelle example/app      ║                                                              ║                           │
+│   1.5.0  Spring release  2║ Commit: 222222222222                                         ║                           │
+│     Adds a dark theme.    ║                                                              ║                           │
+│                           ║ [ enter schließen ]                                          ║                           │
+│     - faster start        ║ n/esc/enter schließen                                        ║                           │
+│     - fixes the upload lim╚══════════════════════════════════════════════════════════════╝                           │
+│   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   mehr unter https://example.invalid/app/releases                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -36,5 +37,4 @@
 ╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? Hilfe  k Tasten                                                                                                  36/66
+? Hilfe  k Tasten                                                                                                  35/66

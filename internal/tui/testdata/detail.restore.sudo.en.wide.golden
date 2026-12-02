@@ -1,6 +1,7 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -36,5 +37,4 @@
 ╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent working under the account of the user.                                │
 │ No grants for this stack.                                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? help  k keys                                                                                                     36/66
+? help  k keys                                                                                                     35/66

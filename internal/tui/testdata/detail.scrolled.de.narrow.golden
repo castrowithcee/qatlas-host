@@ -1,6 +1,8 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
+╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────╮
@@ -11,6 +13,4 @@
 │                                                      │
 │     - faster start                                   │
 │     - fixes the upload limit                         │
-│   1.4.3  2026-10-20                                  │
-│     Fixes a crash on empty input.                    │
-o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

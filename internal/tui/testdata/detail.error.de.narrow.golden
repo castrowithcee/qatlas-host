@@ -1,6 +1,7 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -43,5 +44,4 @@
 │ Fehler: der Dienst hat die Anfrage abgelehnt: the    │
 │ service is busy                                      │
 ╰──────────────────────────────────────────────────────╯
-╭─ Letzte Läufe ───────────────────────────────────────╮
-o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

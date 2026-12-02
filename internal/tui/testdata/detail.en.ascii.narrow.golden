@@ -1,6 +1,7 @@
 qhost              maintenance window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2>           
 --------------------------------------------------------
+               [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -10,5 +11,4 @@ qhost              maintenance window closed  [esc] back
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
 |   1.4.2 -> 1.5.0  update available                   |
-+------------------------------------------------------+
-o log  R reload  q quit  ? help  k keys                 
+R reload  q quit  ? help  k keys                        

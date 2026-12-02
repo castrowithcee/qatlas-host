@@ -1,24 +1,24 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                                                            
-                            ╔═ Versionen übernehmen ═══════════════════════════════════════╗                            
-  Modus    automatisch      ║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║                            
-  Zustand  deployt          ║   mail-relay betreibt?                                       ║                            
-  Befunde  1 Warnung        ║                                                              ║                            
-                            ║ Der Stack wird gestoppt, gesichert, wenn er Backup-Regeln    ║                            
-╭─ Image-Versionen ─────────║ hat, seine .env bekommt die neuen Versionen in einem Commit, ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ der gepusht wird, und der Stack startet und wird geprüft.    ║                           │
-│   1.4.2 -> 1.5.0  Update v║ Ein fehlschlagender Lauf wird zurückgenommen. Gesetzt werden ║                           │
-╰───────────────────────────║ nur die Images, die beide Stacks betreiben.                  ║───────────────────────────╯
-╭─ Container ───────────────║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║───────────────────────────╮
-│ Keine Container dieses Sta║ erfolgreich, gesund.                                         ║                           │
-╰───────────────────────────║ Die Fingerabdrücke der Images werden nicht verglichen        ║───────────────────────────╯
-╭─ Changelog ───────────────║ (Einstellung promote.compare_images ist aus).                ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║                           │
-│   Quelle example/app      ║                                                              ║                           │
-│   1.5.0  Spring release  2║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
-│     Adds a dark theme.    ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
-│                           ╚══════════════════════════════════════════════════════════════╝                           │
-│     - faster start                                                                                                   │
-? Hilfe  k Tasten                                                                                                  20/66
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
+  demo-stack                ╔═ Versionen übernehmen ═══════════════════════════════════════╗                            
+                            ║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║                            
+  Modus    automatisch      ║   mail-relay betreibt?                                       ║                            
+  Zustand  deployt          ║                                                              ║                            
+  Befunde  1 Warnung        ║ Der Stack wird gestoppt, gesichert, wenn er Backup-Regeln    ║                            
+                            ║ hat, seine .env bekommt die neuen Versionen in einem Commit, ║                            
+╭─ Image-Versionen ─────────║ der gepusht wird, und der Stack startet und wird geprüft.    ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ Ein fehlschlagender Lauf wird zurückgenommen. Gesetzt werden ║                           │
+│   1.4.2 -> 1.5.0  Update v║ nur die Images, die beide Stacks betreiben.                  ║                           │
+╰───────────────────────────║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║───────────────────────────╯
+╭─ Container ───────────────║ erfolgreich, gesund.                                         ║───────────────────────────╮
+│ Keine Container dieses Sta║ Die Fingerabdrücke der Images werden nicht verglichen        ║                           │
+╰───────────────────────────║ (Einstellung promote.compare_images ist aus).                ║───────────────────────────╯
+╭─ Changelog ───────────────║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
+│   Quelle example/app      ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+│   1.5.0  Spring release  2║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
+│                                                                                                                      │
+? Hilfe  k Tasten                                                                                                  19/66

@@ -1,6 +1,7 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   mail-relay                                                                                                            
                                                                                                                         
   Modus    manuell                                                                                                      
@@ -43,5 +44,4 @@
 ╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Nicht geprüft.                                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-e Update-Regeln  b Backup  I Compose  o Log  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Tasten              
+I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      

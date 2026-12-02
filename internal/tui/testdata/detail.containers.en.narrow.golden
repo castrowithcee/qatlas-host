@@ -1,6 +1,7 @@
 ◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -20,5 +21,4 @@
 │   command: pg_isready -h localhost                                           │
 │   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-B back to before update  e update rules  o log  R reload  q quit  ? help  k keys
+I compose  n set secret  d delete secret  R reload  q quit  ? help  k keys      

@@ -1,24 +1,24 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
-  Zustand  Datenordner fehlen                           
   ╔═ Erledigt ═══════════════════════════════════════╗  
   ║ Datenordner für den Stack demo-stack angelegt.   ║  
-╭─║                                                  ║─╮
-│ ║ angelegt: data/db                                ║ │
+  ║                                                  ║  
+╭─║ angelegt: data/db                                ║─╮
 │ ║ Elternordner: data                               ║ │
 │ ║ bereits vorhanden: data/files                    ║ │
 │ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║ │
 │ ║ 222222222222 gestartet                           ║ │
-╰─║                                                  ║─╯
-╭─║ [ enter schließen ]                              ║─╮
-│ ║ n/esc/enter schließen                            ║ │
+│ ║                                                  ║ │
+╰─║ [ enter schließen ]                              ║─╯
+╭─║ n/esc/enter schließen                            ║─╮
 │ ╚══════════════════════════════════════════════════╝ │
+│   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
-╰──────────────────────────────────────────────────────╯
-? Hilfe  k Tasten                                  20/79
+? Hilfe  k Tasten                                  19/79

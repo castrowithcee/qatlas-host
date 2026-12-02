@@ -1,6 +1,7 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
                             ╔═ Take over versions ═════════════════════════════════════════╗                            
   mode      automatic       ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                            
@@ -20,5 +21,4 @@
 │   1.5.0  Spring release  2║ y yes, do it  n/esc/enter cancel                             ║                           │
 │     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
 │                                                                                                                      │
-│     - faster start                                                                                                   │
-? help  k keys                                                                                                     20/66
+? help  k keys                                                                                                     19/66

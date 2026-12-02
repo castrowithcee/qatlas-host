@@ -1,7 +1,7 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│   0 B  unvollständig                                                                                                 │
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Letzte Läufe ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ erfolgreich  10-30 14:02  update  48s                                                                                │
@@ -25,4 +25,4 @@
 │   secrets.env is not listed in .gitignore                                                                            │
 │   Zu tun: Add the line 'secrets.env' to the .gitignore.                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        
+I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      

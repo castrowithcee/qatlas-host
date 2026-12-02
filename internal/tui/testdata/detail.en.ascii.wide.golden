@@ -1,6 +1,7 @@
 qhost                                                                              maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System                                               
 ------------------------------------------------------------------------------------------------------------------------
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -10,5 +11,4 @@ qhost                                                                           
 +- Image versions -----------------------------------------------------------------------------------------------------+
 | APP_VERSION  example/app                                                                                             |
 |   1.4.2 -> 1.5.0  update available                                                                                   |
-+----------------------------------------------------------------------------------------------------------------------+
-B back to before update  e update rules  b backup  I compose  o log  n set secret  R reload  q quit  ? help  k keys     
+I compose  % checks  n set secret  d delete secret  l restore backup  m menu  R reload  1-6 area  q quit  ? help  k keys

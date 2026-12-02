@@ -1,6 +1,7 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -24,19 +25,19 @@
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
 │     Fixes a crash on empty input.                    │
-│   mehr unter https://example.invalid/app/releases    │
-╰─╔═ Webhook anlegen ════════════════════════════════╗─╯
-╭─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╮
-│ ║                                                  ║ │
-│ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
-╰─║ danach einmal gezeigt und ist nicht wieder       ║─╯
-╭─║ lesbar.                                          ║─╮
-│ ║ $ sudo qhost hook add --output json --           ║ │
-╰─║   demo-stack                                     ║─╯
+│ ╔═ Webhook anlegen ════════════════════════════════╗ │
+╰─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╯
 ╭─║                                                  ║─╮
-│ ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║ │
+│ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
+│ ║ danach einmal gezeigt und ist nicht wieder       ║ │
+╰─║ lesbar.                                          ║─╯
+╭─║ $ sudo qhost hook add --output json --           ║─╮
+│ ║   demo-stack                                     ║ │
+╰─║                                                  ║─╯
+╭─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
 │ ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
 │ ╚══════════════════════════════════════════════════╝ │
+│ Keine Freigaben für diesen Stack.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
@@ -60,5 +61,4 @@
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
 │ Rollback mit Daten  geht                             │
-│   a failed run goes back to the previous commit and  │
-? Hilfe  k Tasten                                  60/71
+? Hilfe  k Tasten                                  59/71

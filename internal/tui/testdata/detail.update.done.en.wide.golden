@@ -1,6 +1,7 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -14,15 +15,15 @@
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No containers of this stack.                                                                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.╔═ Done ═══════════════════════════════════════════════════════╗                           │
-│   source example/app      ║ Update rules of the stack demo-stack saved.                  ║                           │
-│   1.5.0  Spring release  2║                                                              ║                           │
-│     Adds a dark theme.    ║ commit: 222222222222                                         ║                           │
-│                           ║                                                              ║                           │
-│     - faster start        ║ [ enter close ]                                              ║                           │
-│     - fixes the upload lim║ n/esc/enter close                                            ║                           │
-│   1.4.3  2026-10-20       ╚══════════════════════════════════════════════════════════════╝                           │
+╭─ Changelog ───────────────╔═ Done ═══════════════════════════════════════════════════════╗───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ Update rules of the stack demo-stack saved.                  ║                           │
+│   source example/app      ║                                                              ║                           │
+│   1.5.0  Spring release  2║ commit: 222222222222                                         ║                           │
+│     Adds a dark theme.    ║                                                              ║                           │
+│                           ║ [ enter close ]                                              ║                           │
+│     - faster start        ║ n/esc/enter close                                            ║                           │
+│     - fixes the upload lim╚══════════════════════════════════════════════════════════════╝                           │
+│   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   more at https://example.invalid/app/releases                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -36,5 +37,4 @@
 ╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent working under the account of the user.                                │
 │ No grants for this stack.                                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? help  k keys                                                                                                     36/66
+? help  k keys                                                                                                     35/66

@@ -1,6 +1,7 @@
 ◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -18,7 +19,6 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   source example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
 warning: The stack demo-stack has no settings. It is already deploy only;       
 nothing was removed.                                                            
-B back to before update  e update rules  o log  R reload  q quit  ? help  k keys
+I compose  n set secret  d delete secret  R reload  q quit  ? help  k keys      

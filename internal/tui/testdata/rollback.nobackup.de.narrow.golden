@@ -1,6 +1,7 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+              [ b Backup ] [ e Update-Regeln ] [ o Log ]
   ╔═ Zurück auf den Stand davor ═════════════════════╗  
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║  
   ║   20261030T140200Z-0000000c zurücksetzen?        ║  
@@ -20,5 +21,4 @@
 │ ║ [ nur Version ]  [ enter abbrechen ]             ║ │
 │ ║ v nur Version  n/esc/enter abbrechen             ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-│     - faster start                                   │
-? Hilfe  k Tasten                                  20/72
+? Hilfe  k Tasten                                  19/72

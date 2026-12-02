@@ -1,24 +1,24 @@
 ◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
-  state     deployed                                                            
-  findin╔═ Withdraw a grant ═══════════════════════════════════════════╗        
-        ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║        
-╭─ Image║   stack)?                                                    ║───────╮
-│ APP_VE║                                                              ║       │
-│   1.4.║ The user and every agent under the account need sudo for     ║       │
-╰───────║ this again.                                                  ║───────╯
-╭─ Conta║ $ sudo qhost grant remove --confirm --output json --         ║───────╮
-│ No con║   g-0a1b2c3d                                                 ║       │
-╰───────║                                                              ║───────╯
-╭─ Chang║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╮
-│ APP_VE║ y yes, with sudo  n/esc/enter cancel                         ║       │
-│   sour╚══════════════════════════════════════════════════════════════╝       │
+  state ╔═ Withdraw a grant ═══════════════════════════════════════════╗        
+  findin║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║        
+        ║   stack)?                                                    ║        
+╭─ Image║                                                              ║───────╮
+│ APP_VE║ The user and every agent under the account need sudo for     ║       │
+│   1.4.║ this again.                                                  ║       │
+╰───────║ $ sudo qhost grant remove --confirm --output json --         ║───────╯
+╭─ Conta║   g-0a1b2c3d                                                 ║───────╮
+│ No con║                                                              ║       │
+╰───────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
+╭─ Chang║ y yes, with sudo  n/esc/enter cancel                         ║───────╮
+│ APP_VE╚══════════════════════════════════════════════════════════════╝       │
+│   source example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
 │     Adds a dark theme.                                                       │
 │                                                                              │
-│     - faster start                                                           │
-? help  k keys                                                             20/69
+? help  k keys                                                             19/69

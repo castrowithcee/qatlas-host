@@ -1,6 +1,7 @@
 ◆ qhost            maintenance window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
+               [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -20,5 +21,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
 │ No containers of this stack.                         │
-╰──────────────────────────────────────────────────────╯
-? help  k keys                                     20/79
+? help  k keys                                     19/79
