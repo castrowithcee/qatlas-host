@@ -28,7 +28,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 			return nil, true
 		}
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
-			return tea.Quit, true
+			return m.quit(), true
 		}
 		return nil, true
 	}

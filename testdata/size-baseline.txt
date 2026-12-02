@@ -282,7 +282,6 @@ cx internal/tui/model.go:Model.render 29
 cx internal/tui/model.go:newModel 17
 cx internal/tui/model_test.go:TestRowsShowTheMostPressingState 17
 cx internal/tui/mouse.go:Model.mouse 26
-cx internal/tui/proposals.go:Model.proposalLines 17
 cx internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 19
 cx internal/tui/settings.go:Model.applySetting 65
 cx internal/tui/settings.go:Model.settingsAction 24
@@ -302,7 +301,6 @@ cx internal/updates/plan.go:Detector.Plan 20
 cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
-file internal/cli/proposal.go 556
 file internal/cli/source_add.go 763
 file internal/cli/source_move_run.go 591
 file internal/cli/tui_backend.go 779
@@ -495,7 +493,6 @@ len internal/tui/model.go:Model.footer 76
 len internal/tui/model.go:Model.key 236
 len internal/tui/model.go:Model.render 80
 len internal/tui/model.go:newModel 63
-len internal/tui/proposals.go:Model.proposalLines 68
 len internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 72
 len internal/tui/settings.go:Model.applySetting 197
 len internal/tui/settingsform.go:Model.submitForm 63

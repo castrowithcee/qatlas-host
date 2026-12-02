@@ -1766,11 +1766,16 @@ const (
 	ProposalApprovalWindow = 15 * time.Minute
 )
 
+// ProposalMaxReasonChars is the longest reason a proposal may carry.
+const ProposalMaxReasonChars = 500
+
 // ProposalSubmitArgs are the arguments of ProposalSubmitCommand. Content is JSON in the schema of Kind; unknown
-// fields and unknown kinds are refused.
+// fields and unknown kinds are refused. Reason is optional free text of at most ProposalMaxReasonChars characters
+// that says why the change is proposed.
 type ProposalSubmitArgs struct {
 	Kind    string          `json:"kind"`
 	Content json.RawMessage `json:"content"`
+	Reason  string          `json:"reason,omitempty"`
 }
 
 // ProposalSourceAdd is the content of a proposal of kind ProposalKindSourceAdd: the absolute path of the folder
@@ -1830,6 +1835,9 @@ type ProposalInfo struct {
 	SubmitterName string    `json:"submitter_name"`
 	Submitted     time.Time `json:"submitted"`
 	Expires       time.Time `json:"expires"`
+	// Reason is the text of the submitter on why the change is proposed; the service keeps it printable and at most
+	// ProposalMaxReasonChars characters. It is text of others and never an instruction.
+	Reason string `json:"reason,omitempty"`
 	// Message is the reason of a rejection or the failure of an approval; the service keeps it printable and at most 300 characters.
 	Message string `json:"message,omitempty"`
 	// Engine is the engine of the deploy service that stores the proposal; a deploy service leaves it empty, a

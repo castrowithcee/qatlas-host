@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"time"
 
@@ -75,7 +76,12 @@ func Run(opts Options) error {
 	program := tea.NewProgram(m, tea.WithContext(ctx), tea.WithInput(opts.In), tea.WithOutput(opts.Out),
 		tea.WithFilter(input.Filter), tea.WithColorProfile(colorProfile(profile)))
 	input.Attach(program.Send)
-	_, err = program.Run()
+	final, err := program.Run()
+	if done, ok := final.(*Model); ok && opts.Out != nil {
+		for _, line := range done.quitNotes {
+			_, _ = fmt.Fprintln(opts.Out, line)
+		}
+	}
 	return err
 }
 

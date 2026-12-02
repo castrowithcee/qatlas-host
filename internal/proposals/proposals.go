@@ -18,6 +18,7 @@ import (
 	"sync"
 	"time"
 	"unicode"
+	"unicode/utf8"
 
 	"github.com/castrowithcee/qatlas-kit/approval"
 
@@ -34,8 +35,8 @@ const (
 	keep      = 2 * control.ProposalLifetime
 	// maxTextChars bounds the text of a reason or a failure that is shown to others.
 	maxTextChars = 300
-	// recordSchema is the format number of a proposal file. Format 2 lets a stack-settings proposal name only
-	// the sections it changes; the content of format 1 is read as before.
+	// recordSchema is the format number of a proposal file. Format 2 adds the reason of a proposal and lets a
+	// stack-settings proposal name only the sections it changes; format 1 is read as before.
 	recordSchema = 2
 )
 
@@ -54,6 +55,7 @@ type record struct {
 	ID            string          `json:"id"`
 	Kind          string          `json:"kind"`
 	Content       json.RawMessage `json:"content"`
+	Reason        string          `json:"reason,omitempty"`
 	Fingerprint   string          `json:"fingerprint"`
 	SubmitterUID  uint32          `json:"submitter_uid"`
 	SubmitterName string          `json:"submitter_name"`
@@ -148,11 +150,14 @@ func DecodeStrict(raw json.RawMessage, into any) error {
 
 // Printable shortens s and replaces what a terminal could interpret, so text of others can be shown and
 // logged safely.
-func Printable(s string) string {
+func Printable(s string) string { return printable(s, maxTextChars) }
+
+// printable is Printable with a limit of limit characters.
+func printable(s string, limit int) string {
 	var b strings.Builder
 	n := 0
 	for _, r := range s {
-		if n == maxTextChars {
+		if n == limit {
 			b.WriteString("...")
 			break
 		}
@@ -195,23 +200,10 @@ func (s *Store) Submit(ctx context.Context, raw json.RawMessage) (any, error) {
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	content, cerr := s.normalize(ctx, a.Kind, a.Content)
-	if cerr != nil {
-		return nil, cerr
-	}
-	data, err := json.Marshal(content)
+	rec, err := s.newRecord(ctx, uid, a)
 	if err != nil {
 		return nil, err
 	}
-	fp, err := approval.Fingerprint(fingerprintLabel, struct {
-		Kind    string          `json:"kind"`
-		Content json.RawMessage `json:"content"`
-	}{a.Kind, data})
-	if err != nil {
-		return nil, err
-	}
-	rec := record{Kind: a.Kind, Content: data, Fingerprint: fp, SubmitterUID: uid,
-		SubmitterName: s.userName(uid), Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}
 
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -240,6 +232,33 @@ func (s *Store) Submit(ctx context.Context, raw json.RawMessage) (any, error) {
 		return nil, s.internal("store the proposal", err)
 	}
 	return s.info(rec), nil
+}
+
+// newRecord checks and normalizes a submission and returns the record to store, without an id. The reason is
+// cut and cleaned like every text of others and is covered by the fingerprint only when it is set.
+func (s *Store) newRecord(ctx context.Context, uid uint32, a control.ProposalSubmitArgs) (record, error) {
+	if utf8.RuneCountInString(a.Reason) > control.ProposalMaxReasonChars {
+		return record{}, Invalid("the reason may hold at most %d characters", control.ProposalMaxReasonChars)
+	}
+	reason := printable(a.Reason, control.ProposalMaxReasonChars)
+	content, cerr := s.normalize(ctx, a.Kind, a.Content)
+	if cerr != nil {
+		return record{}, cerr
+	}
+	data, err := json.Marshal(content)
+	if err != nil {
+		return record{}, err
+	}
+	fp, err := approval.Fingerprint(fingerprintLabel, struct {
+		Kind    string          `json:"kind"`
+		Content json.RawMessage `json:"content"`
+		Reason  string          `json:"reason,omitempty"`
+	}{a.Kind, data, reason})
+	if err != nil {
+		return record{}, err
+	}
+	return record{Kind: a.Kind, Content: data, Reason: reason, Fingerprint: fp, SubmitterUID: uid,
+		SubmitterName: s.userName(uid), Submitted: s.now().UTC().Truncate(time.Second), State: control.ProposalOpen}, nil
 }
 
 // List answers every proposal, the newest first.
@@ -423,7 +442,7 @@ func (s *Store) info(r record) control.ProposalInfo {
 	}
 	return control.ProposalInfo{ID: r.ID, Kind: r.Kind, State: st, Fingerprint: r.Fingerprint,
 		SubmitterUID: r.SubmitterUID, SubmitterName: Printable(r.SubmitterName), Submitted: r.Submitted,
-		Expires: r.Submitted.Add(control.ProposalLifetime), Message: msg}
+		Expires: r.Submitted.Add(control.ProposalLifetime), Reason: printable(r.Reason, control.ProposalMaxReasonChars), Message: msg}
 }
 
 func (s *Store) internal(what string, err error) error {

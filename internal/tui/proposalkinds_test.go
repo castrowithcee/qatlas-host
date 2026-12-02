@@ -50,6 +50,7 @@ func kindsBackend() *fakeBackend {
 		info("p-0011", control.ProposalKindStackSettings, 17),
 		info("p-0010", control.ProposalKindStackSettings, 16),
 	}
+	b.proposals[0].Reason = "Quiet hours for the demo team."
 	settings := func(stack string) string {
 		raw, _ := json.Marshal(control.ProposalStackSettings{Stack: stack, Settings: kindStackSettings()})
 		return string(raw)

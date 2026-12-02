@@ -3,6 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   stack folder                                                                                                    p-0005
                                                                                                                         
+  why proposed: The demo stacks live in this folder and should be deployed from it.                                     
+                                                                                                                        
   from       ana (1001)                                                                                                 
   submitted  10-30 16:00                                                                                                
   expires    11-13 16:00                                                                                                
@@ -12,11 +14,9 @@
     path: /srv/files-example                                                                                            
     address: none proposed                                                                                              
                                                                                                                         
-  Effect if applied now                                                                                                 
-    The effect of this proposal is worked out when you approve it. It asks for your sudo password and changes nothing   
-    until you confirm.      ╔═ Approve a proposal ═════════════════════════════════════════╗                            
-                            ║ The folder /srv/files-example or its remote changed since    ║                            
-                            ║ you reviewed the proposal. Nothing was applied.              ║                            
+  Effect if applied now     ╔═ Approve a proposal ═════════════════════════════════════════╗                            
+    The effect of this propo║ The folder /srv/files-example or its remote changed since    ║sword and changes nothing   
+    until you confirm.      ║ you reviewed the proposal. Nothing was applied.              ║                            
                             ║                                                              ║                            
                             ║ Approve the proposal again to review it as it is now.        ║                            
                             ║                                                              ║                            

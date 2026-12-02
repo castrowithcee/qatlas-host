@@ -3,6 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                                                                    p-0005
                                                                                                                         
+  Begründung: The demo stacks live in this folder and should be deployed from it.                                       
+                                                                                                                        
   von          ana (1001)                                                                                               
   eingereicht  10-30 16:00                                                                                              
   läuft ab     11-13 16:00                                                                                              
@@ -35,6 +37,4 @@
       warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                          
       nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           
       Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der Engine system                    
-                                                                                                                        
-  Änderungen nach Ja                                                                                                    
-esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden                     ↑/↓ Scrollen  36/42
+esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden                     ↑/↓ Scrollen  36/44

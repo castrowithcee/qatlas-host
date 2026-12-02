@@ -108,6 +108,8 @@ type running struct {
 	outcomes []outcome
 	// sudo marks a sequence of public commands run through sudo instead of calls of the service.
 	sudo bool
+	// container marks the action on one container, whose name stands in plan.stacks.
+	container bool
 }
 
 // stepMsg carries the answer of one call of a sequence.
@@ -360,7 +362,7 @@ func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok {
 		if id == actForceQuit {
-			return tea.Quit
+			return m.quit()
 		}
 		if md.sheet() {
 			md.scroll(id)
