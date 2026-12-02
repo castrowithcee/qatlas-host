@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -834,5 +835,49 @@ func TestForRunsWithoutRules(t *testing.T) {
 	}
 	if err := m.ForRuns().Restore(context.Background(), st, "x", nil); !errors.Is(err, ErrNoSuchBackup) {
 		t.Fatalf("restore err = %v", err)
+	}
+}
+
+// sameSecond creates n backups within one second, each created later than the previous one.
+func (e *env) sameSecond(n int) []string {
+	e.t.Helper()
+	e.now = e.now.Truncate(time.Second)
+	var ids []string
+	for range n {
+		e.now = e.now.Add(time.Millisecond)
+		res, err := e.create()
+		if err != nil {
+			e.t.Fatal(err)
+		}
+		ids = append(ids, res.Meta.ID)
+	}
+	return ids
+}
+
+func TestListOrdersBackupsOfTheSameSecondByCreation(t *testing.T) {
+	for range 50 {
+		for _, n := range []int{2, 3} {
+			e := newEnv(t, "version: 1\nbackup:\n  paths: [data/db]\n")
+			ids := e.sameSecond(n)
+			list, err := e.m.List("demo")
+			if err != nil || len(list) != n {
+				t.Fatalf("list = %+v, %v", list, err)
+			}
+			for i, m := range list {
+				if m.ID != ids[n-1-i] {
+					t.Fatalf("list[%d] = %s, want %s", i, m.ID, ids[n-1-i])
+				}
+			}
+		}
+	}
+}
+
+func TestRetentionRemovesTheOldestOfThreeBackupsOfTheSameSecond(t *testing.T) {
+	for range 50 {
+		e := newEnv(t, "version: 1\nbackup:\n  paths: [data/db]\n  retention: {keep: 2}\n")
+		ids := e.sameSecond(3)
+		want := []string{ids[1], ids[2]}
+		slices.Sort(want)
+		equal(t, e.backupDirs(), want)
 	}
 }
