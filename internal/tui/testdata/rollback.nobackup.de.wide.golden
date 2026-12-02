@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                ╔═ Zurück auf den Stand davor ═════════════════════════════════╗                            
                             ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                            
   Modus    automatisch      ║   20261030T140200Z-0000000c zurücksetzen?                    ║                            
@@ -20,5 +21,4 @@
 │   1.5.0  Spring release  2║ [ nur Version ]  [ enter abbrechen ]                         ║                           │
 │     Adds a dark theme.    ║ v nur Version  n/esc/enter abbrechen                         ║                           │
 │                           ╚══════════════════════════════════════════════════════════════╝                           │
-│     - faster start                                                                                                   │
-                                                                                                                   20/66
+                                                                                                                   19/66

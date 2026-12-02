@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                      [?] help
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                    [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
           STACK            CURRENT      AVAILABLE      STATE     FINDINGS       
           ─────────────────────────────────────────────────────────────────     
   ▾ [ ] ■ /srv/stacks (0)  clone                                 -              
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-enter details  / search  space tick  U update  a deploy  n add  m menu  R reload
-1-6 area  q quit                                                 ↑/↓ choose  1/6
+enter details  / search  space tick  n add  m menu  R reload  1-6 area  q quit  
+                                                                 ↑/↓ choose  1/6

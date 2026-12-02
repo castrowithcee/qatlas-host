@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode  ╔═ Restore a backup ═══════════════════════════════════════════╗        
@@ -20,5 +21,4 @@
 │   1.5.╚══════════════════════════════════════════════════════════════╝       │
 │     Adds a dark theme.                                                       │
 │                                                                              │
-│     - faster start                                                           │
-                                                                           20/68
+                                                                           19/68

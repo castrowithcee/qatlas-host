@@ -21,6 +21,12 @@ func (m *Model) barActions() []kittui.BarAction {
 		return nil
 	}
 	switch {
+	case m.stacksBarShown():
+		return m.stacksBarActions()
+	case m.area == areaDetail && m.pick == nil:
+		if _, ok := m.rows[m.chosen]; ok {
+			return m.detailBarActions()
+		}
 	case m.area == areaContainers:
 		return m.containerBarActions()
 	case m.area == areaRuns:

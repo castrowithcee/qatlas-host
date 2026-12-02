@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed              [?] help
   [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
+[ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -15,10 +16,9 @@
                                                         
                                                         
                                                         
-                                                        
 ╭─ /srv/stacks-example ────────────────────────────────╮
 │ address: ssh://git.example.test/ops/stacks.git       │
 │ last poll: Fri 2026-10-30 14:30                      │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  F fetch now  e deploy key      
-@ history  Q files  d release  n add  R reload  q quit  
+enter details  / search  @ history  Q files  m menu     
+R reload  1-6 area  q quit               ↑/↓ choose  1/6
