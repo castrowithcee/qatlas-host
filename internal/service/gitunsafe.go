@@ -34,7 +34,12 @@ func stackStateAnswer(err error) error {
 	case errors.Is(err, engine.ErrNameCollision):
 		return control.NewError(control.CodeNameCollision, "another stack folder already uses the name of this stack; it is not deployed")
 	case errors.Is(err, engine.ErrBusy):
-		return control.NewError(control.CodeBusy, "the working copy is busy with an update or a rollback; try again")
+		cause := "an update, a rollback or a move"
+		var busy *engine.BusyError
+		if errors.As(err, &busy) {
+			cause = busy.Cause()
+		}
+		return control.NewError(control.CodeBusy, "the working copy is busy: "+cause+"; try again")
 	}
 	return nil
 }

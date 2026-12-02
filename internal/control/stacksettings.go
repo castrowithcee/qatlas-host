@@ -73,4 +73,13 @@ type StackSettingsResult struct {
 	Stack    string         `json:"stack"`
 	Settings *StackSettings `json:"settings,omitempty"`
 	Backup   *BackupOrigin  `json:"backup,omitempty"`
+	// Hold is set when a write of the settings would be turned away now; an older service leaves it out.
+	Hold *StackSettingsHold `json:"hold,omitempty"`
+}
+
+// StackSettingsHold says why a write of the settings of a stack would be turned away now: the stacks with an
+// active run, which a write waits for, and the local changes in the stack's own folder, as printable text.
+type StackSettingsHold struct {
+	Runs  []string `json:"runs,omitempty"`
+	Local string   `json:"local,omitempty"`
 }

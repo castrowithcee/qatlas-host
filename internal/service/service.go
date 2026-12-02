@@ -11,7 +11,6 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/castrowithcee/qatlas-kit/docker"
 	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/notify"
 	"github.com/castrowithcee/qatlas-kit/redact"
@@ -275,19 +274,12 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerSecretCommands(registry, eng, secrets, log); err != nil {
 		return err
 	}
-	dock := cfg.Docker
-	if dock == nil {
-		socket := cfg.DockerSocket
-		if socket == "" {
-			socket = DefaultDockerSocket
-		}
-		client, err := docker.New(docker.Options{Socket: socket})
-		if err != nil {
-			return fmt.Errorf("prepare the container engine client: %w", err)
-		}
-		defer client.Close()
-		dock = engineClient{client}
+	dock, closeDock, err := engineOf(cfg)
+	if err != nil {
+		return err
 	}
+	defer closeDock()
+	repo.docker = dock
 	containers, err := registerContainerCommands(registry, repo, eng, secrets, dock, cfg.Engine, cfg.ContainerWait, log)
 	if err != nil {
 		return err

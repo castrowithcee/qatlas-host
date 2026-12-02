@@ -37,6 +37,8 @@ type kindEffect struct {
 	worked  bool
 	had     bool
 	changes []approval.Change
+	// hold is what would turn a write of the settings away now, nil when nothing is in the way.
+	hold *control.StackSettingsHold
 	// noStack is set when the stack of the proposal does not exist.
 	noStack bool
 	// taken is set when a channel of the name of the proposal exists, which refuses the approval.
@@ -145,6 +147,7 @@ func settingsKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
 		eff.noStack = errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack
 		return err
 	}
+	eff.hold = cur.Hold
 	var before []byte
 	if cur.Settings != nil {
 		eff.had = true
@@ -293,7 +296,7 @@ func approveKindAndApply(ctx context.Context, b Backend, p *proposalCtx, eff *ki
 			applied.window, err = b.WindowSet(ctx, eff.window)
 		}
 	}
-	result := control.ProposalResultArgs{ID: p.id, Fingerprint: p.fingerprint, Applied: err == nil}
+	result := control.ProposalResultArgs{ID: p.id, Fingerprint: p.fingerprint, Applied: err == nil, Retry: control.TurnedAwayForNow(err)}
 	var res any = applied
 	if err != nil {
 		result.Message, res = failureMessage(err), nil

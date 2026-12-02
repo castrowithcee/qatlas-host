@@ -131,7 +131,7 @@ func TestUntrackedFilesBelowABindMountDoNotBlock(t *testing.T) {
 		t.Fatalf("result = %+v, web = %+v", res, r.stack("web"))
 	}
 
-	// a changed tracked file below the bind mount still blocks, and so does an untracked file beside it
+	// a changed tracked file below the bind mount still skips the stack, and so does an untracked file beside it
 	for _, c := range []gitrepo.Change{{Code: " M", Path: "web/uploads/index.html"}, {Code: "??", Path: "web/uploads.txt"}} {
 		r.copy.set(func(f *fakeCopy) {
 			f.changes = []gitrepo.Change{{Code: "??", Path: "web/uploads/2026/demo.jpg"}, c}
@@ -140,7 +140,7 @@ func TestUntrackedFilesBelowABindMountDoNotBlock(t *testing.T) {
 			f.calls = nil
 		})
 		res := r.poll()
-		if res.FastForwarded || r.copy.called("ff") != 0 || len(res.Started) != 0 {
+		if len(res.Started) != 0 {
 			t.Fatalf("%s: result = %+v", c.Path, res)
 		}
 		web := r.stack("web")

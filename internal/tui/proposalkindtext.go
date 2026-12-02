@@ -21,6 +21,8 @@ const (
 	textPropBefore               kittui.TextID = "prop.before"
 	textPropAfter                kittui.TextID = "prop.after"
 	textPropNoStack              kittui.TextID = "prop.nostack"
+	textPropHoldRuns             kittui.TextID = "prop.hold.runs"
+	textPropHoldLocal            kittui.TextID = "prop.hold.local"
 	textAskProposalSettings      kittui.TextID = "ask.propsettings"
 	textAskProposalWindow        kittui.TextID = "ask.propwindow"
 	textWhatProposalSettings     kittui.TextID = "what.propsettings"
@@ -58,6 +60,8 @@ func proposalKindEnglish() map[kittui.TextID]string {
 		textPropBefore:            "before: %s",
 		textPropAfter:             "after:  %s",
 		textPropNoStack:           "The stack %s does not exist. The proposal cannot be approved; reject it.",
+		textPropHoldRuns:          "Right now a run of %s is active. Approving waits up to 20 s for the working copy; if it stays busy, the proposal stays open.",
+		textPropHoldLocal:         "The stack has uncommitted changes (%s). Commit them in the working copy of the stacks repository first, or the proposal stays open.",
 		textAskProposalSettings:   "Approve proposal %s and apply these settings to the stack %s?",
 		textAskProposalWindow:     "Approve proposal %s and set this maintenance window?",
 		textWhatProposalSettings: "Yes marks the proposal as approved and then saves the settings shown, the way the settings forms and qhost stack settings save them. " +
@@ -105,6 +109,8 @@ func proposalKindGerman() map[kittui.TextID]string {
 		textPropBefore:            "vorher:  %s",
 		textPropAfter:             "nachher: %s",
 		textPropNoStack:           "Den Stack %s gibt es nicht. Der Vorschlag kann nicht freigegeben werden, lehne ihn ab.",
+		textPropHoldRuns:          "Gerade läuft ein Lauf von %s. Das Freigeben wartet bis zu 20 s auf die Arbeitskopie. Bleibt sie belegt, bleibt der Vorschlag offen.",
+		textPropHoldLocal:         "Der Stack hat nicht committete Änderungen (%s). Committe sie zuerst in der Arbeitskopie des Stacks-Repositorys, sonst bleibt der Vorschlag offen.",
 		textAskProposalSettings:   "Vorschlag %s freigeben und diese Einstellungen auf den Stack %s anwenden?",
 		textAskProposalWindow:     "Vorschlag %s freigeben und dieses Wartungsfenster setzen?",
 		textWhatProposalSettings: "Ja markiert den Vorschlag als freigegeben und speichert dann die gezeigten Einstellungen, so wie die Formulare und qhost stack settings sie speichern. " +

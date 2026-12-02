@@ -154,8 +154,8 @@ func executeMove(c *cobra.Command, program *cobracli.Program, state *notRunning,
 
 // check compares the preview with the folder as it is now. Nothing is changed by then.
 func (m *moveRun) check() error {
-	if m.project == "" || m.project != m.res.Project || len(m.res.PlannedFiles) == 0 || m.target != filepath.Join(m.into, m.folder) {
-		return folderFailure("the preview does not describe a complete move; nothing was changed", nil)
+	if f := m.previewMismatch(); f != "" {
+		return folderFailure("the preview does not describe a complete move ("+f+"); nothing was changed", nil)
 	}
 	for _, p := range []string{m.path, m.into} {
 		// rename and the changes of group and mode never follow a symbolic link, at no level of the paths.
@@ -450,33 +450,6 @@ func (m *moveRun) backDetail(step string) string {
 		return fmt.Sprintf("%d paths", len(m.perms))
 	}
 	return ""
-}
-
-// permsTodo names the group and mode of each path as they were, limited to the first ones.
-func (m *moveRun) permsTodo() string {
-	var parts []string
-	for i, p := range m.perms {
-		if i == listLimit {
-			parts = append(parts, fmt.Sprintf("and %d more", len(m.perms)-listLimit))
-			break
-		}
-		parts = append(parts, fmt.Sprintf("%s gid %d mode %04o", filepath.Join(m.path, p.rel), p.gid, p.mode.Perm()|setBits(p.mode)))
-	}
-	return "set group and mode back: " + strings.Join(parts, ", ")
-}
-
-func setBits(mode fs.FileMode) fs.FileMode {
-	var bits fs.FileMode
-	if mode&fs.ModeSetuid != 0 {
-		bits |= 0o4000
-	}
-	if mode&fs.ModeSetgid != 0 {
-		bits |= 0o2000
-	}
-	if mode&fs.ModeSticky != 0 {
-		bits |= 0o1000
-	}
-	return bits
 }
 
 func readFileState(path string) fileState {

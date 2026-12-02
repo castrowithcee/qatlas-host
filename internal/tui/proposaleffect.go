@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strings"
+
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -13,9 +15,25 @@ func (v *proposalView) diffFirst() bool {
 		(v.kind.kind == control.ProposalKindStackSettings || v.kind.kind == control.ProposalKindWindow)
 }
 
-// kindEffectLines is what applying the proposal now would change: each changed value before and after, in full.
-// The values are marked with - and + as well as drawn in colour, so the difference reads without colour.
+// kindEffectLines is what would keep the proposal from being applied now, first so it shows without scrolling,
+// followed by what applying it would change.
 func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
+	var lines []string
+	t := m.text
+	if h := eff.hold; h != nil {
+		if len(h.Runs) > 0 {
+			lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textPropHoldRuns, strings.Join(h.Runs, ", ")), width)...)
+		}
+		if h.Local != "" {
+			lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textPropHoldLocal, h.Local), width)...)
+		}
+	}
+	return append(lines, m.kindChangeLines(eff, width)...)
+}
+
+// kindChangeLines is each changed value before and after, in full. The values are marked with - and + as well as
+// drawn in colour, so the difference reads without colour.
+func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 	t := m.text
 	none := t.Lookup(textNoValue)
 	value := func(s string) string {

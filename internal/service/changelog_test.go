@@ -421,3 +421,21 @@ func TestChangelogChosenVersionNeedsVariableOfSeveral(t *testing.T) {
 		t.Fatalf("named variable = %+v", res)
 	}
 }
+
+func TestChangelogOnceForAVariableSharedByImages(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{
+		Repos:  map[string][]string{"demo/app": demoTags, "demo/web": demoTags},
+		Labels: map[string]string{sourceLabel: demoSourceURL},
+	})
+	gh := newFakeGitHub(t)
+	h := boundWith(t, nil, map[string]string{
+		"demo-stack/compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_APP_VERSION}\n" +
+			"  web:\n    image: registry.example.test/demo/web:${DEMO_APP_VERSION}\n",
+		"demo-stack/.env": "DEMO_APP_VERSION=1.2.3\n",
+	}, withRegistry(srv.URL), withGitHub(gh))
+	s := refreshWithChangelog(t, h)
+	if len(s.Items) != 2 || len(s.Changelogs) != 1 || s.Changelogs[0].Variable != demoDetectedVar ||
+		releaseVersions(s.Changelogs[0]) != "1.3.0,1.2.4" {
+		t.Fatalf("items = %+v, changelogs = %+v", s.Items, s.Changelogs)
+	}
+}
