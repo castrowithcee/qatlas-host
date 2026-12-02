@@ -104,3 +104,20 @@ func TestSingleImageVariableInSeveralServicesFindsWhatItDid(t *testing.T) {
 		}
 	}
 }
+
+func TestPreviewOfASharedVariableUsesTagsAllImagesHave(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{
+		"demo/web":      {"1.0.0", "1.1.0", "1.2.0", "1.3.0"},
+		"demo/api":      {"1.0.0", "1.1.0", "1.3.0"},
+		"demo/exporter": {"1.0.0", "1.1.0", "1.2.0", "1.3.0", "1.4.0"},
+	}})
+	d := detector(srv.URL, anonymous)
+	got, err := d.Preview(context.Background(), sharedStack(stacks.MajorStepwise, "1.0.0", "web", "api", "exporter"), "", nil)
+	if err != nil || len(got) != 1 || got[0].Error != "" || got[0].Selected != "1.3.0" || !slices.Equal(got[0].Tags, []string{"1.3.0", "1.1.0", "1.0.0"}) {
+		t.Errorf("preview = %+v, %v", got, err)
+	}
+	got, err = d.Preview(context.Background(), sharedStack(stacks.MajorStepwise, "1.0.0", "web", "gone", "api"), "", nil)
+	if err != nil || len(got) != 1 || got[0].Error != textNotFound || got[0].Selected != "" || len(got[0].Tags) != 0 {
+		t.Errorf("failed preview = %+v, %v", got, err)
+	}
+}
