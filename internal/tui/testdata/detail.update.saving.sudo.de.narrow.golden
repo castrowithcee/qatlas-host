@@ -8,14 +8,14 @@
                                                                                 
   Speichert und pusht nach example.test … 3 s                                   
                                                                                 
-                         ╔═════════════════════════════════════════════════════╗
-> Modus                  ║ manuell                                           ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         automatisch aktualisiert im Wartungsfenster, manuell   
-                         nur auf Anforderung                                    
-                         ╭─────────────────────────────────────────────────────╮
-  Obergrenze             │ patch                                             ▾ │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔════════════════════════════════════════════════════╗
+> Modus                   ║ manuell                                          ▾ ║
+                          ╚════════════════════════════════════════════════════╝
+                          automatisch aktualisiert im Wartungsfenster, manuell  
+                          nur auf Anforderung                                   
+                          ╭────────────────────────────────────────────────────╮
+  Obergrenze              │ patch                                            ▾ │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 
