@@ -634,7 +634,7 @@ func TestContainerActionErrors(t *testing.T) {
 	}
 }
 
-func TestContainerTextRedactsOwnStackSecretsInFreeTextOnly(t *testing.T) {
+func TestContainerRedactsOwnStackSecretsInNameAndFreeText(t *testing.T) {
 	const planted = "invented-value-0001"
 	fd := &fakeDocker{}
 	files := map[string]string{
@@ -660,8 +660,11 @@ func TestContainerTextRedactsOwnStackSecretsInFreeTextOnly(t *testing.T) {
 	if d.Kind != control.ContainerKindOwn || d.Project != "leak-stack" || len(g.Containers) != 1 || g.Containers[0].State != control.ContainerRunning {
 		t.Fatalf("grouping changed: %+v %+v", g, d)
 	}
-	if g.Containers[0].Name != c.Name || g.Containers[0].Image != c.Image || d.Name != c.Name || d.Image != c.Image {
-		t.Errorf("an identity field was replaced: %+v %+v", g.Containers[0], d.ContainerSummary)
+	if g.Containers[0].Name != "leak-stack-[redacted]" || d.Name != "leak-stack-[redacted]" {
+		t.Errorf("the name of an own container keeps its stack's secret: %+v %+v", g.Containers[0], d.ContainerSummary)
+	}
+	if g.Containers[0].Image != c.Image || d.Image != c.Image || d.Project != "leak-stack" {
+		t.Errorf("an image or project was replaced: %+v %+v", g.Containers[0], d.ContainerSummary)
 	}
 	if d.Labels["demo.tag"] != "v-[redacted]" {
 		t.Errorf("the free text of an own container keeps its stack's secret: %q", d.Labels["demo.tag"])
@@ -680,7 +683,7 @@ func TestContainerSecretOfOtherStackLeavesIdentityAlone(t *testing.T) {
 	h := boundWith(t, nil, files, withDocker(fd))
 	web := running("w1", "web-1", map[string]string{lblProject: "web", lblDir: filepath.Join(h.dir, "web"), "note": "uses invented-db"})
 	web.Image = "invented-db:16"
-	other := running("o1", "other-1", map[string]string{lblProject: "elsewhere", lblDir: "/srv/elsewhere", "note": "uses invented-db"})
+	other := running("o1", "other-invented-db", map[string]string{lblProject: "elsewhere", lblDir: "/srv/elsewhere", "note": "uses invented-db"})
 	fd.list = []docker.Container{web, other}
 	fd.details = map[string]docker.Details{web.Name: {Container: web}, other.Name: {Container: other}}
 
@@ -701,7 +704,7 @@ func TestContainerSecretOfOtherStackLeavesIdentityAlone(t *testing.T) {
 	if err := h.call(control.ContainerGetCommand, control.ContainerGetArgs{Name: other.Name}, &d); err != nil {
 		t.Fatal(err)
 	}
-	if d.Labels["note"] != "uses [redacted]" || d.Project != "elsewhere" {
+	if d.Labels["note"] != "uses [redacted]" || d.Project != "elsewhere" || d.Name != "other-invented-db" {
 		t.Errorf("a foreign container's free text keeps every secret: %q %q", d.Labels["note"], d.Project)
 	}
 }
