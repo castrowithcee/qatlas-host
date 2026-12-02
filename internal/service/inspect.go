@@ -642,15 +642,12 @@ func collapseLoose(loose []control.SourceExcluded, planned []string, fixed []con
 }
 
 // bindRoots lists the sources of the stacks' bind mounts that exist in the folder and are data, as paths below
-// it. A mount the stack's references name, such as a read-only one, is no data.
+// it; see stacks.Stack.DataMounts.
 func bindRoots(root string, list []stacks.Stack) []control.SourceExcluded {
 	var out []control.SourceExcluded
 	for _, st := range list {
-		for _, bm := range st.BindMounts {
+		for _, bm := range st.DataMounts() {
 			rel := st.RepoPath(bm)
-			if st.Err == nil && (slices.Contains(st.Refs.Files, rel) || slices.Contains(st.Refs.Dirs, rel) || slices.Contains(st.Refs.Writable, rel)) {
-				continue
-			}
 			if existsNoFollow(root, rel) && !slices.ContainsFunc(out, func(o control.SourceExcluded) bool { return o.Path == rel }) {
 				out = append(out, control.SourceExcluded{Path: rel, Reason: control.SourceExcludedBindMount, Stack: printable(st.Name)})
 			}

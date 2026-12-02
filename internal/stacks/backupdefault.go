@@ -5,14 +5,11 @@ import "path/filepath"
 // Where the backup of a stack comes from.
 const (
 	BackupConfigured = "configured" // the backup section of the stack settings
-	BackupDefault    = "default"    // no section: data/ if it exists and the stack's own named volumes
+	BackupDefault    = "default"    // no section: the data folders that exist and the stack's own named volumes
 	BackupOffStack   = "off-stack"  // backup.enabled is false in the stack settings
 	BackupOffHost    = "off-host"   // the host switched backups off for all stacks
-	BackupNone       = "none"       // no section, and neither data/ nor a named volume to save
+	BackupNone       = "none"       // no section, and neither a data folder nor a named volume to save
 )
-
-// dataRoot is the data folder of a stack that the default saves.
-const dataRoot = "data"
 
 // defaultBackupKeep is how many backups the default keeps.
 const defaultBackupKeep = 3
@@ -23,7 +20,7 @@ type BackupPlan struct {
 	Source string
 	// Rules is what a backup saves; nil unless Source is BackupConfigured or BackupDefault.
 	Rules *Backup
-	// DefaultData says the default includes data/; the default's volumes are Rules.Volumes.
+	// DefaultData says the default includes data folders; the default's volumes are Rules.Volumes.
 	DefaultData bool
 }
 
@@ -46,10 +43,30 @@ func ManualBackup(st Stack) BackupPlan {
 	case st.Rules != nil && st.Rules.Backup != nil:
 		return BackupPlan{Source: BackupConfigured, Rules: st.Rules.Backup}
 	}
-	return defaultBackup(st, dataExists(st))
+	return defaultBackup(st, false)
 }
 
-func dataExists(st Stack) bool {
+// defaultBackup is the default: the volumes the stack owns and the data folders (see Stack.DataDirs). A backup
+// takes only folders that exist, since a missing path fails it; a restore (restore true) lists them all, so a
+// backup made with a folder stays restorable after the folder is gone.
+func defaultBackup(st Stack, restore bool) BackupPlan {
+	// Read when needed: an external volume is not the stack's to save, and a declared volume that is not
+	// external is created by the stack's own compose files.
+	_, owned := readVolumes(st.Dir, st.ComposeFiles)
+	var paths []string
+	for _, d := range st.DataDirs() {
+		if restore || dirExists(st, d) {
+			paths = append(paths, d)
+		}
+	}
+	if len(paths) == 0 && len(owned) == 0 {
+		return BackupPlan{Source: BackupNone}
+	}
+	return BackupPlan{Source: BackupDefault, Rules: &Backup{Paths: paths, Volumes: owned, Keep: defaultBackupKeep}, DefaultData: len(paths) > 0}
+}
+
+// dirExists tells whether rel is an existing folder of the stack that no link leads through.
+func dirExists(st Stack, rel string) bool {
 	if st.Dir == "" {
 		return false
 	}
@@ -57,26 +74,12 @@ func dataExists(st Stack) bool {
 	if err != nil {
 		return false
 	}
-	_, exists, err := ResolveDir(abs, "data")
+	_, exists, err := ResolveDir(abs, rel)
 	return err == nil && exists
 }
 
-func defaultBackup(st Stack, data bool) BackupPlan {
-	// Read when needed: an external volume is not the stack's to save, and a declared volume that is not
-	// external is created by the stack's own compose files.
-	_, owned := readVolumes(st.Dir, st.ComposeFiles)
-	if !data && len(owned) == 0 {
-		return BackupPlan{Source: BackupNone}
-	}
-	b := &Backup{Volumes: owned, Keep: defaultBackupKeep}
-	if data {
-		b.Paths = []string{dataRoot}
-	}
-	return BackupPlan{Source: BackupDefault, Rules: b, DefaultData: data}
-}
-
 // RestoreBackup returns the rules a restore checks a backup of st against: the switches that stop new backups
-// do not stop a restore, and the default lists data/ whether or not it exists now, so a backup made with it
+// do not stop a restore, and the default lists the data folders whether or not they exist now, so a backup made with it
 // stays restorable. Nil when there is nothing to save.
 func RestoreBackup(st Stack) *Backup {
 	if st.Rules != nil && st.Rules.Backup != nil {

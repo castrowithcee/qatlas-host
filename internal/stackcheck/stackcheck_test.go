@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -75,6 +76,11 @@ func load(t *testing.T, files map[string]string) []stacks.Stack {
 		if err := os.WriteFile(p, []byte(body), mode); err != nil {
 			t.Fatal(err)
 		}
+	}
+	// A repository, so that git can tell which mounted folders it tracks.
+	t.Setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+	if out, err := exec.Command("git", "-C", root, "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v: %s", err, out)
 	}
 	list, err := stacks.Load(root)
 	if err != nil {
@@ -195,7 +201,7 @@ func TestFunctions(t *testing.T) {
 		{"backup", with(demoFiles(), map[string]string{settingsKey: withBackup}), FuncBackup, true, "", "data/db and the volumes state", ""},
 		{"backup without a section", with(demoFiles(), map[string]string{settingsKey: "version: 1\n"}), FuncBackup, false, "", "no backup section", "qhost stack settings set demo-stack"},
 		{"backup path outside data", with(demoFiles(), map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [config]\n"}),
-			FuncBackup, false, "", "config is not below data/", "backup.paths"},
+			FuncBackup, false, "", "config is not a data folder", "backup.paths"},
 		{"backup of a broken stack", with(demoFiles(), map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [../x]\n"}), FuncBackup, false, "", "cannot be read", "deploy problem"},
 
 		{"redact secrets.env", with(demoFiles(), map[string]string{".env": goodEnv + "API_TOKEN=x\n"}), FuncRedact, true, "", "secrets.env (1 key(s)) and of the .env keys named like a secret (API_TOKEN)", ""},

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"testing"
@@ -218,4 +219,19 @@ func readFile(t *testing.T, path string) string {
 		t.Fatal(err)
 	}
 	return string(b)
+}
+
+func TestMeasureAddsUpAllDataFolders(t *testing.T) {
+	st := newStack(t)
+	write(t, filepath.Join(st.Dir, "local-files", "file"), 50)
+	t.Setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+	if out, err := exec.Command("git", "-C", st.Dir, "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v: %s", err, out)
+	}
+	st.BindMounts = []string{"local-files"}
+	m := &Measurer{BackupDir: t.TempDir(), Free: fixedFree(1 << 30)}
+	got := m.Measure(context.Background(), st)
+	if got.Data == nil || got.Data.Bytes != 1350 {
+		t.Fatalf("data = %+v, want data/ and local-files together", got.Data)
+	}
 }

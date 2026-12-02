@@ -250,13 +250,6 @@ func ignoredFolders(dir string, entries []os.DirEntry) []string {
 
 var defaultComposeNames = []string{"compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"}
 
-// WithSettings reads the stack in folder below root as Load does, with rules in place of the settings it has.
-// It tells whether rules fit the stack: the result's Err is set when they or the stack cannot be used. ok is
-// false when folder holds no stack, even with these rules.
-func WithSettings(root, folder string, rules *Rules) (s Stack, ok bool) {
-	return loadStack(root, folder, func(string) (*Rules, error) { return rules, nil })
-}
-
 // loadStack reads the stack in folder below root; settingsOf returns the settings of a project name.
 //
 // The settings are found by the project name, and their compose.files may choose the compose files that the
