@@ -30,7 +30,7 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"a commit into the source takes, as source inspect lists them for a folder of files, what is left out and\n" +
 	"the lines for the .gitignore of the folder, and for a secrets.env that other users can read or write the\n" +
 	"planned change of its mode (secrets_env). It changes nothing: no file is written, no container is\n" +
-	"touched, nothing is fetched or committed, and no value of an env file is shown.\n" +
+	"touched, nothing is fetched or committed, and no value of secrets.env or of a secret-like .env key is shown.\n" +
 	"A block means the move cannot be done as it is; each block names its code, the reason and what to do.\n" +
 	"Blocks: root-stack (the source is one root stack), source-unreadable, target-exists, target-overlaps,\n" +
 	"target-name (a leading dot, or other characters than letters, digits, ., _ and -), other-filesystem,\n" +

@@ -88,3 +88,41 @@ func TestSettingsAndUpdateOfAnotherStackIgnoreLocalChanges(t *testing.T) {
 		t.Fatalf("update of web: %v", err)
 	}
 }
+
+// Files outside every stack are listed and committed without a stack, and they hold no stack's settings or
+// update back; the commit changes no stack folder and so starts no run.
+func TestFilesOutsideTheStacksAreCommittedAndHoldNothing(t *testing.T) {
+	r := newRig(t, "web")
+	if err := os.WriteFile(filepath.Join(r.wc, "web", ".env"), []byte(demoEnv), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	r.deployAll()
+	r.copy.set(func(f *fakeCopy) {
+		f.changes = []gitrepo.Change{{Code: "??", Path: "README.md"}, {Code: "??", Path: ".qatlas-brain/x.md"}}
+	})
+	ctx := context.Background()
+	got, err := r.eng.Changes(ctx)
+	if err != nil || len(got) != 2 || got[0].Stack != "" || got[1].Stack != "" {
+		t.Fatalf("changes = %+v, %v", got, err)
+	}
+	if _, err := r.eng.SetSettings(ctx, "web", rulesOf(t, automaticSettings)); err != nil {
+		t.Fatalf("set settings: %v", err)
+	}
+	if _, err := r.eng.Update(ctx, "web", []VersionStep{step("1.0.0", "1.1.0")}); err != nil {
+		t.Fatalf("update: %v", err)
+	}
+	r.copy.set(func(f *fakeCopy) {
+		f.changes = []gitrepo.Change{{Code: "??", Path: "README.md"}, {Code: "??", Path: ".qatlas-brain/x.md"}}
+	})
+	before := len(r.dep.got())
+	if err := r.eng.Discard(ctx, []string{"README.md"}); err != nil {
+		t.Fatalf("discard: %v", err)
+	}
+	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Code: "??", Path: ".qatlas-brain/x.md"}} })
+	if _, err := r.eng.CommitChanges(ctx, r.copy.head, []string{".qatlas-brain/x.md"}, "alice"); err != nil {
+		t.Fatalf("commit: %v", err)
+	}
+	if len(r.dep.got()) != before {
+		t.Fatalf("a run started: %v", r.dep.got())
+	}
+}

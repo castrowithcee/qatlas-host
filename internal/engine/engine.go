@@ -205,6 +205,9 @@ type Config struct {
 	Host string
 	// Redact is applied to every text stored in the state and the run logs. Nil means none.
 	Redact func(string) string
+	// RedactStack, when set, replaces Redact for the texts and run logs of one stack, so a stack's output is
+	// redacted with that stack's secrets only. Redact still serves texts of no single stack.
+	RedactStack func(stack, text string) string
 	// Interval between polls, DefaultInterval when zero, at least MinInterval.
 	Interval time.Duration
 	// RunTimeout bounds one run, DefaultRunTimeout when zero.
@@ -415,7 +418,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	}
 	// A list that cannot be read here is read again below, where its error counts.
 	list, _ := stacks.Load(b.Dir)
-	local, _ := classify(changes, list)
+	local := classify(changes, list)
 
 	var note string
 	var ffErr error
@@ -609,9 +612,23 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	return res, nil
 }
 
+// stackRedactor returns the redaction of the texts of one stack.
+func (e *Engine) stackRedactor(stack string) func(string) string {
+	if e.cfg.RedactStack == nil {
+		return e.cfg.Redact
+	}
+	return func(s string) string { return e.cfg.RedactStack(stack, s) }
+}
+
+// stackText is text for a text of one stack's run.
+func (e *Engine) stackText(stack, s string) string {
+	return fit(printableLine(e.stackRedactor(stack)(s)))
+}
+
 // text makes a text from an error or the working copy fit for the state: redacted, printable and short.
-func (e *Engine) text(s string) string {
-	s = printableLine(e.cfg.Redact(s))
+func (e *Engine) text(s string) string { return fit(printableLine(e.cfg.Redact(s))) }
+
+func fit(s string) string {
 	s = strings.Join(strings.Fields(s), " ")
 	if len(s) > 400 {
 		s = s[:400] + "..."
@@ -688,37 +705,35 @@ func normalize(s State) State {
 
 // classify maps the local changes to the stack folders they lie in. Changes to <stack>/secrets.env and below
 // <stack>/data/ are the host's own and count as neither, and so are untracked files below a host mount of the
-// stack in list (Stack.HostMounts); a changed tracked file there still counts. dirty is true when a counted
-// change lies outside every stack in list, also in a folder that is none; a change inside a stack is that
-// stack's alone (byStack). A root stack in list holds every path but those below
+// stack in list (Stack.HostMounts); a changed tracked file there still counts. A change in a stack folder is that
+// stack's alone; one outside every stack (a root file, a path below stacks.SettingsTop next to a root stack)
+// is kept under the folder "" and blocks nothing. A root stack in list holds every path but those below
 // stacks.SettingsTop.
-func classify(changes []gitrepo.Change, list []stacks.Stack) (byStack map[string][]string, dirty bool) {
-	counted, dirty := countedChanges(changes, list)
-	byStack = map[string][]string{}
+func classify(changes []gitrepo.Change, list []stacks.Stack) map[string][]string {
+	counted := countedChanges(changes, list)
+	byStack := map[string][]string{}
 	for folder, cs := range counted {
 		for _, c := range cs {
 			byStack[folder] = append(byStack[folder], c.Path)
 		}
 	}
-	return byStack, dirty
+	return byStack
 }
 
 // countedChanges is classify with the status entries kept, so that a caller can tell the kind of a change.
-func countedChanges(changes []gitrepo.Change, list []stacks.Stack) (byStack map[string][]gitrepo.Change, dirty bool) {
-	byStack = map[string][]gitrepo.Change{}
+func countedChanges(changes []gitrepo.Change, list []stacks.Stack) map[string][]gitrepo.Change {
+	byStack := map[string][]gitrepo.Change{}
 	for _, c := range changes {
 		folder, inStack, own := gitrepo.ChangeOwner(c, list)
 		if own {
 			continue
 		}
-		if inStack {
-			byStack[folder] = append(byStack[folder], c)
+		if !inStack {
+			folder = ""
 		}
-		if !inStack || !slices.ContainsFunc(list, func(st stacks.Stack) bool { return st.Folder == folder }) {
-			dirty = true
-		}
+		byStack[folder] = append(byStack[folder], c)
 	}
-	return byStack, dirty
+	return byStack
 }
 
 // folderOf returns the folder of the stack called name; an unknown name is taken as a folder.
@@ -799,7 +814,7 @@ func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.S
 		return stacks.Stack{}, "", err
 	}
 	list, loadErr := stacks.Load(b.Dir)
-	if local, _ := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
+	if local := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
 		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folderOf(list, name)]))
 	}
 	head, err := b.Copy.Head(ctx)
@@ -876,7 +891,7 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 
 	r := &run{
 		e: e, b: b, st: st, deployed: deployed, held: true, undo: u,
-		log: &Log{w: w, redact: e.cfg.Redact, now: e.cfg.Clock.Now},
+		log: &Log{w: w, redact: e.stackRedactor(st.Name), now: e.cfg.Clock.Now},
 		rec: RunRecord{ID: id, Stack: st.Name, Commit: commit, Trigger: trigger, Started: now},
 	}
 	go r.execute()
@@ -1108,7 +1123,7 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 			return err
 		}
 		list, err := stacks.Load(b.Dir)
-		if local, _ := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
+		if local := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
 			return fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folderOf(list, name)]))
 		}
 		if err != nil {

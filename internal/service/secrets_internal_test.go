@@ -56,7 +56,7 @@ func (l *loadedDeployer) LoadedImage(_ context.Context, ref string, _ *engine.Lo
 func TestRedactingDeployerPassesLoadedImageThrough(t *testing.T) {
 	inner := &loadedDeployer{}
 	var r redact.Redactor
-	var d engine.Deployer = redactingDeployer{next: inner, r: &r}
+	var d engine.Deployer = redactingDeployer{next: inner, r: &secretBook{all: &r}}
 	reader, ok := d.(engine.LoadedImageReader)
 	if !ok {
 		t.Fatal("the wrapper is not an engine.LoadedImageReader")
@@ -65,7 +65,7 @@ func TestRedactingDeployerPassesLoadedImageThrough(t *testing.T) {
 	if err != nil || inner.got != "demo/app:1" || fp.ImageID == "" {
 		t.Errorf("got %+v, %v, ref %q", fp, err, inner.got)
 	}
-	_, err = redactingDeployer{next: nil, r: &r}.LoadedImage(context.Background(), "demo/app:1", nil)
+	_, err = redactingDeployer{next: nil, r: &secretBook{all: &r}}.LoadedImage(context.Background(), "demo/app:1", nil)
 	if !errors.Is(err, engine.ErrNoImageCheck) {
 		t.Errorf("a deployer without the reader: got %v", err)
 	}

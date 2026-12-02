@@ -13,10 +13,11 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-const changesNote = "<id|path> is the id or the absolute path of a bound stack folder, as 'qhost source list' shows them; the files are paths relative to " +
-	"that folder, as 'qhost source changes' lists them. Only the files that hold a stack back count, as the finding " +
-	"local-changes names them: secrets.env, the data folder of a stack and new files below a bind mount that holds data are " +
-	"the host's own and never appear; new files in a read-only mounted configuration folder do."
+const changesNote = "<id|path> is the id or the absolute path of a bound stack folder, as 'qhost source list' shows them; the files " +
+	"are paths relative to that folder, as 'qhost source changes' lists them. Files outside the stacks, such as a README or a " +
+	"dot folder, count too, without a stack; they start no run and hold no stack back. secrets.env, the data folder of a " +
+	"stack and new files below a bind mount that holds data are the host's own and never appear; new files in a " +
+	"read-only mounted configuration folder do."
 
 // folderArg checks the stack folder of a source command: absolute and clean.
 func folderArg(path string) error {
@@ -33,8 +34,8 @@ func newSourceChangesCommand(program *cobracli.Program, state *notRunning) *cobr
 		Short: "List the uncommitted changes of a stack folder with their kind",
 		Long: "changes lists the files of the stack folder that differ from the last commit, for all its stacks in one list, each\n" +
 			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, or deleted) and\n" +
-			"the stack it lies in. They are the changes that keep a stack out of a run and hold back the fast-forward of the\n" +
-			"whole folder until they are committed or discarded with 'qhost source discard'. It changes nothing. Root and\n" +
+			"the stack it lies in, empty for a file outside the stacks. A change in a stack keeps that stack out of a run until\n" +
+			"it is committed or discarded with 'qhost source discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
 			"administrators in the group qhost may read; run it without sudo. --output json gives the list as data.\n\n" +
 			wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {

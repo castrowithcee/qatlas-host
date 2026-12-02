@@ -167,18 +167,6 @@ func TestFolderRevertTakesTheCommitBackOnlyOnceTheFolderIsOut(t *testing.T) {
 	if err := os.Rename(filepath.Join(into, "myapp"), out); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(into, "stray.txt"), []byte("x"), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	_, err = h.revertFolder(into, "myapp", res.Commit)
-	wantCode(t, err, control.CodeLocalChanges)
-	if headOf(t, into) != res.Commit {
-		t.Fatal("a revert with another local change moved the branch")
-	}
-	if err := os.Remove(filepath.Join(into, "stray.txt")); err != nil {
-		t.Fatal(err)
-	}
-
 	rev, err := h.revertFolder(into, "myapp", res.Commit)
 	if err != nil || rev.Revert == "" || rev.Head != rev.Revert || headOf(t, into) != rev.Revert {
 		t.Fatalf("revert = %+v, %v", rev, err)
