@@ -40,7 +40,7 @@ func TestStackSettingsShow(t *testing.T) {
 	s := settingsOfOutput(t, out)
 	update, _ := s["update"].(map[string]any)
 	check, _ := s["check"].(map[string]any)
-	if s["version"] != float64(1) || update["mode"] != "automatic" || update["ceiling"] != "minor" || update["major"] != "stepwise" ||
+	if s["version"] != float64(2) || update["mode"] != "automatic" || update["ceiling"] != "minor" || update["major"] != "stepwise" ||
 		update["observe"] != float64(60) || check["containers"] != true {
 		t.Fatalf("settings = %v", s)
 	}

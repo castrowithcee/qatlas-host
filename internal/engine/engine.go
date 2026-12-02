@@ -4,8 +4,8 @@
 // commit that puts the stack folder back to its deployed state is pushed, and that state is started again.
 //
 // The working copy is shared with the repository commands of the service and belongs to the operator: the
-// engine fetches, fast-forwards only a copy without local changes, and otherwise only reads. The one exception
-// is the repeat of CommitChanges after a rejected push, which catches up with the remote first. Its own commits
+// engine fetches, fast-forwards it, which git refuses where a local change would be overwritten, and otherwise
+// only reads. A repeat of CommitChanges after a rejected push also catches up with the remote first. Its own commits
 // are a rollback's revert commit and an update's version commit, each built outside the working copy, pushed
 // as a plain fast-forward and then followed by a fast-forward, and the commit of the changes the operator
 // confirmed, which gitrepo builds and lands itself. A working copy without a remote (local mode of gitrepo)
@@ -205,10 +205,15 @@ type Config struct {
 	Host string
 	// Redact is applied to every text stored in the state and the run logs. Nil means none.
 	Redact func(string) string
+	// RedactStack, when set, replaces Redact for the texts and run logs of one stack, so a stack's output is
+	// redacted with that stack's secrets only. Redact still serves texts of no single stack.
+	RedactStack func(stack, text string) string
 	// Interval between polls, DefaultInterval when zero, at least MinInterval.
 	Interval time.Duration
 	// RunTimeout bounds one run, DefaultRunTimeout when zero.
 	RunTimeout time.Duration
+	// Queue lets the runs of the engines that share it run one after another; nil lets them run side by side.
+	Queue *Queue
 	// Clock and Jitter are replaced by tests. Jitter returns a delay in [0, max).
 	Clock  Clock
 	Jitter func(max time.Duration) time.Duration
@@ -365,10 +370,10 @@ type PollResult struct {
 // holds only the ref lock and ends before the working-copy lock is taken, so a slow remote keeps no command
 // waiting.
 //
-// When the working copy has local changes other than the host's own (see classify), anywhere in it, also in
-// files outside the stacks, the fast-forward is not attempted at all: git would either refuse or merge around
-// the changes. The stacks with local changes are skipped with a finding; the other stacks are still reported
-// as pending at the fetched commit and run only up to the commit the working copy has.
+// Local changes other than the host's own (see classify) do not stop the fast-forward: git moves past changes
+// the new commit does not touch and refuses, naming the paths, when it would overwrite one, which then stays
+// as the poll error and leaves the working copy where it is. The stacks with local changes are skipped with a
+// finding and the other stacks are deployed.
 func (e *Engine) Poll(ctx context.Context) (PollResult, error) {
 	e.pollMu.Lock()
 	defer e.pollMu.Unlock()
@@ -415,14 +420,12 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	}
 	// A list that cannot be read here is read again below, where its error counts.
 	list, _ := stacks.Load(b.Dir)
-	local, dirty := classify(changes, list)
+	local := classify(changes, list)
 
 	var note string
 	var ffErr error
 	if head != remote {
 		switch {
-		case dirty:
-			note = "fast-forward skipped: the working copy has local changes"
 		case e.activeCount() > 0:
 			note = "fast-forward skipped: a run is active"
 		default:
@@ -611,9 +614,23 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 	return res, nil
 }
 
+// stackRedactor returns the redaction of the texts of one stack.
+func (e *Engine) stackRedactor(stack string) func(string) string {
+	if e.cfg.RedactStack == nil {
+		return e.cfg.Redact
+	}
+	return func(s string) string { return e.cfg.RedactStack(stack, s) }
+}
+
+// stackText is text for a text of one stack's run.
+func (e *Engine) stackText(stack, s string) string {
+	return fit(printableLine(e.stackRedactor(stack)(s)))
+}
+
 // text makes a text from an error or the working copy fit for the state: redacted, printable and short.
-func (e *Engine) text(s string) string {
-	s = printableLine(e.cfg.Redact(s))
+func (e *Engine) text(s string) string { return fit(printableLine(e.cfg.Redact(s))) }
+
+func fit(s string) string {
 	s = strings.Join(strings.Fields(s), " ")
 	if len(s) > 400 {
 		s = s[:400] + "..."
@@ -689,35 +706,36 @@ func normalize(s State) State {
 }
 
 // classify maps the local changes to the stack folders they lie in. Changes to <stack>/secrets.env and below
-// <stack>/data/ are the host's own and count as neither, and so are untracked files below a bind mount of the
-// stack in list (Stack.BindMounts); a changed tracked file there still counts. dirty is true when any other
-// change exists, also outside every stack. A root stack in list holds every path but those below
+// <stack>/data/ are the host's own and count as neither, and so are untracked files below a host mount of the
+// stack in list (Stack.HostMounts); a changed tracked file there still counts. A change in a stack folder is that
+// stack's alone; one outside every stack (a root file, a path below stacks.SettingsTop next to a root stack)
+// is kept under the folder "" and blocks nothing. A root stack in list holds every path but those below
 // stacks.SettingsTop.
-func classify(changes []gitrepo.Change, list []stacks.Stack) (byStack map[string][]string, dirty bool) {
-	counted, dirty := countedChanges(changes, list)
-	byStack = map[string][]string{}
+func classify(changes []gitrepo.Change, list []stacks.Stack) map[string][]string {
+	counted := countedChanges(changes, list)
+	byStack := map[string][]string{}
 	for folder, cs := range counted {
 		for _, c := range cs {
 			byStack[folder] = append(byStack[folder], c.Path)
 		}
 	}
-	return byStack, dirty
+	return byStack
 }
 
 // countedChanges is classify with the status entries kept, so that a caller can tell the kind of a change.
-func countedChanges(changes []gitrepo.Change, list []stacks.Stack) (byStack map[string][]gitrepo.Change, dirty bool) {
-	byStack = map[string][]gitrepo.Change{}
+func countedChanges(changes []gitrepo.Change, list []stacks.Stack) map[string][]gitrepo.Change {
+	byStack := map[string][]gitrepo.Change{}
 	for _, c := range changes {
 		folder, inStack, own := gitrepo.ChangeOwner(c, list)
 		if own {
 			continue
 		}
-		dirty = true
-		if inStack {
-			byStack[folder] = append(byStack[folder], c)
+		if !inStack {
+			folder = ""
 		}
+		byStack[folder] = append(byStack[folder], c)
 	}
-	return byStack, dirty
+	return byStack
 }
 
 // folderOf returns the folder of the stack called name; an unknown name is taken as a folder.
@@ -798,7 +816,7 @@ func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.S
 		return stacks.Stack{}, "", err
 	}
 	list, loadErr := stacks.Load(b.Dir)
-	if local, _ := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
+	if local := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
 		return stacks.Stack{}, "", fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folderOf(list, name)]))
 	}
 	head, err := b.Copy.Head(ctx)
@@ -824,7 +842,8 @@ func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.S
 }
 
 // start takes the stack's slot and a hold on the working copy and launches the run; u, when set, makes it the
-// rollback of that update. The caller holds the working-copy lock.
+// rollback of that update. The run takes its place in the queue here, so the runs of one poll keep their order.
+// The caller holds the working-copy lock.
 func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *undo) (RunInfo, error) {
 	if err := checkGit(b.Copy); err != nil {
 		return RunInfo{}, err
@@ -875,8 +894,11 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 
 	r := &run{
 		e: e, b: b, st: st, deployed: deployed, held: true, undo: u,
-		log: &Log{w: w, redact: e.cfg.Redact, now: e.cfg.Clock.Now},
+		log: &Log{w: w, redact: e.stackRedactor(st.Name), now: e.cfg.Clock.Now},
 		rec: RunRecord{ID: id, Stack: st.Name, Commit: commit, Trigger: trigger, Started: now},
+	}
+	if u == nil {
+		r.ticket = e.cfg.Queue.enqueue(st.Name)
 	}
 	go r.execute()
 	return RunInfo{ID: id, Stack: st.Name, Commit: commit}, nil
@@ -1107,7 +1129,7 @@ func (e *Engine) WithStack(ctx context.Context, name, label string,
 			return err
 		}
 		list, err := stacks.Load(b.Dir)
-		if local, _ := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
+		if local := classify(changes, list); len(local[folderOf(list, name)]) > 0 {
 			return fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folderOf(list, name)]))
 		}
 		if err != nil {

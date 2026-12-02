@@ -111,15 +111,15 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	if len(img.Value) > 128 {
 		return fail(engine.UpdateNotComparable, textNotSemver)
 	}
-	repo, err := registry.ParseRepo(img.Image)
-	if err != nil {
-		return fail(engine.UpdateError, textBadImage)
+	imgs := variableImages(st.Images, img.Var)
+	tags, failed, text := r.common(ctx, imgs)
+	if failed >= 0 {
+		if imgs[failed].Image != img.Image {
+			text = textPeerFailed
+		}
+		return fail(engine.UpdateError, text)
 	}
-	res := r.list(ctx, repo)
-	if res.text != "" {
-		return fail(engine.UpdateError, res.text)
-	}
-	in := version.Input{Current: img.Value, Candidates: res.tags}
+	in := version.Input{Current: img.Value, Candidates: tags}
 	if st.Rules != nil {
 		in.Ceiling = st.Rules.Update.Ceiling
 		in.Filter = st.Rules.Update.Tags[img.Var]

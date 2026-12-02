@@ -26,15 +26,15 @@ const (
 	maxStatus      = 599
 	defaultStatus  = 200
 	minTimeout     = time.Second
-	maxTimeout     = 10 * time.Minute
-	defaultTimeout = "10s"
+	maxTimeout     = 60 * time.Minute
+	defaultTimeout = "5m"
 	maxProbeText   = 1024
 	choiceOn       = "on"
 	choiceOff      = "off"
 )
 
 // checkPathRe finds the field path the service names in a refusal, such as "check.http.url:".
-var checkPathRe = regexp.MustCompile(`check(?:\.(containers|http(?:\.(?:url|status|timeout|contains|excludes))?))?:`)
+var checkPathRe = regexp.MustCompile(`check(?:\.(containers|http(?:\.(?:url|status|ready_within|request_timeout|contains|excludes))?))?:`)
 
 // validProbeURL reports whether s is an absolute http or https URL.
 func validProbeURL(s string) bool {
@@ -55,7 +55,7 @@ func (m *Model) openCheckForm() tea.Cmd { return m.openSettingsRead(opStackSetti
 func checkDoc(r checkValues) any {
 	c := map[string]any{"containers": r.containers}
 	if r.http {
-		h := map[string]any{"url": r.url, "status": r.status, "timeout": r.timeout}
+		h := map[string]any{"url": r.url, "status": r.status, "ready_within": r.timeout}
 		if r.contains != "" {
 			h["contains"] = r.contains
 		}
@@ -125,8 +125,8 @@ func checkValuesOf(s control.StackSettings) checkValues {
 			if h.Status != 0 {
 				r.status = h.Status
 			}
-			if h.Timeout != "" {
-				r.timeout = h.Timeout
+			if h.ReadyWithin != "" {
+				r.timeout = h.ReadyWithin
 			}
 			r.contains, r.excludes = h.Contains, h.Excludes
 		}
@@ -200,10 +200,11 @@ func editCheck(s *control.StackSettings, r checkValues) {
 		if r.status != defaultStatus || oh.Status != 0 {
 			h.Status = r.status
 		}
-		if r.timeout != defaultTimeout || oh.Timeout != "" {
-			h.Timeout = r.timeout
-			if oh.Timeout != "" && mustDuration(oh.Timeout) == mustDuration(r.timeout) {
-				h.Timeout = oh.Timeout
+		h.RequestTimeout = oh.RequestTimeout
+		if r.timeout != defaultTimeout || oh.ReadyWithin != "" {
+			h.ReadyWithin = r.timeout
+			if oh.ReadyWithin != "" && mustDuration(oh.ReadyWithin) == mustDuration(r.timeout) {
+				h.ReadyWithin = oh.ReadyWithin
 			}
 		}
 		h.Contains, h.Excludes = r.contains, r.excludes
@@ -237,7 +238,7 @@ func (m *Model) checkProblems(msg string, err error) (kittui.FormProblem, bool) 
 		return kittui.FormProblem{}, false
 	}
 	field := map[string]kittui.FieldID{"": "containers", "containers": "containers", "http": "url", "http.url": "url",
-		"http.status": "status", "http.timeout": "timeout", "http.contains": "contains", "http.excludes": "excludes"}[sub[1]]
+		"http.status": "status", "http.ready_within": "timeout", "http.request_timeout": "timeout", "http.contains": "contains", "http.excludes": "excludes"}[sub[1]]
 	return kittui.FormProblem{Field: field, Cause: m.serviceText(err), NextStep: m.text.Lookup(textFormFix)}, true
 }
 

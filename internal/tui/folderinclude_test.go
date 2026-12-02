@@ -235,3 +235,17 @@ func TestProposalApproveWithAChoiceWithoutRootBindsItToTheApproval(t *testing.T)
 	wantCommands(t, m, f, inspectArgs(filesDir), inspect, args)
 	untouched(t, b)
 }
+
+func TestUnusedFileThatMayBeChosenIsOfferedWithTheUnclearOnes(t *testing.T) {
+	b := foldersBackend()
+	r := b.inspects[filesDir]
+	r.Excluded = append(slices.Clone(r.Excluded),
+		control.SourceExcluded{Path: "README.md", Reason: control.SourceExcludedNotReferenced, Selectable: true},
+		control.SourceExcluded{Path: "dump.sql", Reason: control.SourceExcludedNotReferenced})
+	b.inspects[filesDir] = r
+	m := newSettingsModel(t, b)
+	send(m, addKeys(filesDir)...)
+	contains(t, m, "Unclear files (1)", "[ ] README.md: not-referenced", "dump.sql: not-referenced", "choose files")
+	send(m, "c", "space", "f2")
+	contains(t, m, "[x] README.md: not-referenced")
+}

@@ -38,10 +38,13 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  update.major: direct or stepwise (stepwise); update.observe: minutes, 0 off, at most 1440 (60); update.tags: image version variable to a regular\n" +
 	"  expression its tags must match; update.changelog: image version variable to a GitHub repository;\n" +
 	"  update.promote_source: the stack whose versions 'qhost stack promote <stack>' takes over\n" +
-	"  backup.paths, backup.volumes, backup.command: data directories below the stack folder, named volumes\n" +
+	"  backup.paths, backup.volumes, backup.command: data folders of the stack (data/ and mounted folders that are no configuration)\n" +
+	"  or paths below them, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
 	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
-	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s),\n" +
+	"  check.containers: true or false (true); check.http.url, check.http.status (200),\n" +
+	"  check.http.ready_within: how long a run waits after the start for the stack to be ready, 1s to 60m (5m);\n" +
+	"  check.http.request_timeout: the time of one request, 1s to ready_within (10s);\n" +
 	"  check.http.contains and check.http.excludes: a text the first 64 KiB of the response must or must not contain\n" +
 	"  promote.compare_images: true or false (false), a promotion refuses unless the images are those the source runs\n\n" +
 	"A stack without settings is deployed but never updated."
@@ -239,7 +242,8 @@ func checkOutput(ch *control.StackCheckSettings, add func(string, any)) {
 	if h := ch.HTTP; h != nil {
 		add("check.http.url", h.URL)
 		add("check.http.status", h.Status)
-		add("check.http.timeout", h.Timeout)
+		add("check.http.ready_within", h.ReadyWithin)
+		add("check.http.request_timeout", h.RequestTimeout)
 		if h.Contains != "" {
 			add("check.http.contains", h.Contains)
 		}

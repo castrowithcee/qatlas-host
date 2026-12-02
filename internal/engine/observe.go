@@ -112,7 +112,7 @@ func (r *run) reverse(ctx context.Context) outcome {
 		what += " " + u.failure.Container
 	}
 	reason := fmt.Sprintf("the stack failed within the observation time of update run %s", u.Run)
-	out := outcome{cause: fmt.Errorf("%s (%s)", reason, r.e.text(what))}
+	out := outcome{cause: fmt.Errorf("%s (%s)", reason, r.e.stackText(r.rec.Stack, what))}
 	if u.failure.Kind == FailureNotReady {
 		reason = fmt.Sprintf("the stack was not ready at the end of the observation time of update run %s", u.Run)
 		out.cause = errors.New(reason)
