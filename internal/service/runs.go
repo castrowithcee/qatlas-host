@@ -24,7 +24,7 @@ func runsAnswer(err error) error {
 	case errors.Is(err, engine.ErrRunActive):
 		return control.NewError(control.CodeRunActive, "a run of this stack is already active")
 	case errors.Is(err, engine.ErrLocalChanges):
-		return control.NewError(control.CodeLocalChanges, "the stack has local changes in the working copy and is skipped")
+		return control.NewError(control.CodeLocalChanges, "the stack has local changes in the working copy and is skipped; qhost source changes lists them, qhost source commit or qhost source discard clears them")
 	case errors.Is(err, engine.ErrUnknownStack):
 		return control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
 	case errors.Is(err, engine.ErrUnreadable):

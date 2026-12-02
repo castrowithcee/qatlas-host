@@ -185,3 +185,10 @@ func (e *Engine) Discard(ctx context.Context, rels []string) error {
 	e.Wake()
 	return nil
 }
+
+// blocksFolder reports whether a local change keeps the folder from following a commit: one outside every
+// stack or one in the folder itself.
+func blocksFolder(folder string, changes []gitrepo.Change, list []stacks.Stack) bool {
+	local, dirty := classify(changes, list)
+	return dirty || len(local[folder]) > 0
+}

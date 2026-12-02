@@ -19,7 +19,7 @@ const envName = ".env"
 var (
 	ErrNotDeployed = errors.New("the stack was never deployed; deploy it first")
 	ErrUndeployed  = errors.New("the stack has changes on the branch that are not deployed; deploy them first")
-	ErrCopyChanges = errors.New("the working copy has local changes outside the stack and cannot follow a new commit")
+	ErrCopyChanges = errors.New("the working copy has local changes outside every stack and cannot follow a new commit")
 	ErrStalePlan   = errors.New("the stack changed since its update was planned")
 )
 
@@ -78,7 +78,7 @@ func (e *Engine) CheckUpdate(ctx context.Context, name string) (stacks.Stack, er
 // Each step's From must be the variable's value in the stack's .env, or the To of the step before it, else
 // ErrStalePlan. The stack is refused as Trigger refuses it, and also when it is pinned (ErrPinned), when it
 // was never deployed (ErrNotDeployed), when its folder differs between the deployed commit and the working
-// copy (ErrUndeployed) or when the working copy has other local changes (ErrCopyChanges). The steps run in
+// copy (ErrUndeployed) or when the working copy has local changes outside every stack (ErrCopyChanges). The steps run in
 // the caller's goroutine, each under the run time limit and independent of ctx.
 func (e *Engine) Update(ctx context.Context, name string, steps []VersionStep) ([]StepResult, error) {
 	return e.UpdateWhile(ctx, name, steps, nil)
@@ -366,7 +366,7 @@ func (r *run) unchangedOnBranch(ctx context.Context) error {
 		return fmt.Errorf("status: %w", err)
 	}
 	if _, dirty := classify(changes, r.stackList()); dirty {
-		return errors.New("the working copy has local changes and cannot follow a new commit; nothing was pushed")
+		return errors.New("the working copy has local changes outside every stack and cannot follow a new commit; nothing was pushed")
 	}
 	remote, err := wc.RemoteHead(ctx)
 	if err != nil {

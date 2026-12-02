@@ -151,7 +151,7 @@ func settingsAnswer(err error, redact func(string) string) error {
 	case errors.Is(err, engine.ErrLocalChanges):
 		return control.NewError(control.CodeLocalChanges, printable(redact(err.Error()))+"; commit or discard them first")
 	case errors.Is(err, engine.ErrCopyChanges):
-		return control.NewError(control.CodeLocalChanges, "the working copy has local changes and cannot follow a new commit")
+		return control.NewError(control.CodeLocalChanges, "the working copy has local changes outside every stack and cannot follow a new commit")
 	case errors.Is(err, context.DeadlineExceeded):
 		return control.NewError(control.CodeBusy, "the stacks repository did not answer in time; try again")
 	}
