@@ -87,7 +87,7 @@ func (r *run) execute() {
 
 // perform runs the secured run under the run's own time limit.
 func (r *run) perform() outcome {
-	ctx, cancel := context.WithTimeout(r.e.base, r.e.cfg.RunTimeout)
+	ctx, cancel := context.WithTimeout(r.e.base, r.timeLimit())
 	defer cancel()
 	head := "run " + r.e.stackText(r.rec.Stack, r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
 	if c := r.change; c != nil {
