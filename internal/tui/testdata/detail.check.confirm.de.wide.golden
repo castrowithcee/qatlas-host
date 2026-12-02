@@ -19,7 +19,7 @@
   Erwarteter Status         ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                           │
                             ║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║───────────────────────────╯
                             ║ beim nächsten Deploy, der Vergleich bei der nächsten         ║───────────────────────────╮
-  Zeitlimit                 ║ Übernahme.                                                   ║                           │
+  Bereit innerhalb          ║ Übernahme.                                                   ║                           │
                             ║ check.containers: true -> false                              ║───────────────────────────╯
                             ║                                                              ║───────────────────────────╮
   Antwort muss enthalten    ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │

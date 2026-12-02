@@ -24,10 +24,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 )
 
-// moveRunWait bounds the wait for the run of the moved stack, a little above the time limit of a run; movePoll is
+// moveRunWait bounds the wait for the run of the moved stack, a little above the longest time limit of a run; movePoll is
 // how often the runs are read meanwhile. Tests shorten both.
 var (
-	moveRunWait = engine.DefaultRunTimeout + 5*time.Minute
+	moveRunWait = engine.LongestRunTimeout + 5*time.Minute
 	movePoll    = time.Second
 )
 

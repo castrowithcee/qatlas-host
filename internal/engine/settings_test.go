@@ -42,7 +42,7 @@ func TestSetSettingsCommitsPushesAndFollows(t *testing.T) {
 		cs[0].Old != nil || string(cs[0].New) != string(want) || cs[0].Base != commit(1) {
 		t.Fatalf("commits = %+v", cs)
 	}
-	if !strings.HasPrefix(string(want), "version: 1\nupdate:\n  mode: automatic\n") {
+	if !strings.HasPrefix(string(want), "version: 2\nupdate:\n  mode: automatic\n") {
 		t.Fatalf("content = %q", want)
 	}
 	if !slices.Equal(r.copy.pushed, []string{c}) || !slices.Equal(r.copy.ffTo, []string{c}) {
