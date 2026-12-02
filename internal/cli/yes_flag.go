@@ -11,8 +11,8 @@ import (
 )
 
 // agentHelp is the help of --agent. It states the --yes contract that addYesFlags keeps.
-const agentHelp = "no questions; --yes answers the questions of a command and every changing command accepts it, " +
-	"but a change is confirmed only by --confirm"
+const agentHelp = "no questions; --yes answers the questions of every changing command, " +
+	"and a command with a further --confirm says so in its help"
 
 // humanOnly are the changing command lines that a person runs at a terminal and that therefore take no --yes.
 var humanOnly = map[string]bool{"proposal approve": true, "proposal reject": true, "proposal run": true}

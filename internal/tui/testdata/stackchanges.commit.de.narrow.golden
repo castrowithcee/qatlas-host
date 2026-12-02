@@ -16,9 +16,9 @@
   ║   --output json -- /srv/stacks-example           ║  
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
   ║                                                  ║  
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║, 
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
-  ╚══════════════════════════════════════════════════╝, 
-  Datenordner und neue Dateien unter einem Bind-Mount   
-  gehören dem Host und sind nie Teil davon.             
+  ╚══════════════════════════════════════════════════╝l 
+  davon. Neue Dateien in einem schreibgeschützt         
+  eingebundenen Konfigurationsordner gehören dazu.      
                                                         

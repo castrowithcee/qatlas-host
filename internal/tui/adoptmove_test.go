@@ -231,3 +231,17 @@ func TestScrubKeepsTheLinesForABlankInput(t *testing.T) {
 		t.Fatalf("scrub kept a secret: %q", got)
 	}
 }
+
+func TestMovePreviewMarksTheLeftOutFilesThatCanBeChosen(t *testing.T) {
+	b := moveBackend()
+	preview := jsonOf(t, movePreview(func(r *control.SourceMoveResult) {
+		r.Excluded = append(r.Excluded, control.SourceExcluded{Path: "README.md", Reason: control.SourceExcludedNotReferenced, Selectable: true})
+	}))
+	m, _ := moveModel(t, i18n.English, b, true, wideWidth, 50, preview, "")
+	toMoveChoice(m)
+	send(m, "right", "f2")
+	contains(t, m, "README.md: not-referenced, can be chosen with qhost source move --include")
+	if shows(m.render(), "data: bind-mount, can be chosen") {
+		t.Fatalf("a data folder is offered:\n%s", m.render())
+	}
+}

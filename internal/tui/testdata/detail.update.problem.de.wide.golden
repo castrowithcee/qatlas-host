@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                 [esc] Zurück
+◆ qhost  Wartungsfenster zu                                                                     [esc] Zurück  [F9] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                                                            
@@ -17,7 +17,9 @@
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Beobachtung (Minuten)  ║ 9999_                                                                                       ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         ein Ausfall nach einem Update setzt es zurück; 0 ist aus, höchstens 1440                       
+                         ein Ausfall in dieser Zeit nach einem Update setzt es zurück; decke Migrationen nach Major-    
+                         Updates ab, denn ein Healthcheck, der während der Migration schon grün ist, erkennt deren      
+                         Fehler nicht (siehe check.http); 0 ist aus, höchstens 1440                                     
                          [!] Die Beobachtungszeit ist eine ganze Zahl von Minuten von 0 bis 1440. - Korrigiere das Feld.
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Auslöser               │ Wartungsfenster                                                                           ▾ │
@@ -31,9 +33,7 @@
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Changelog-Repositories │ APP_VERSION → example/app                                                                   │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Übernahme-Quelle       │ mail-relay                                                                                  │
-                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
    1 Stacks   2 Runs   3 Settings  [4 Containers]  5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                                              [ X stop ] [ Z restart ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS
       ──────────────────────────────────────────────────────────────────────────
   ▾ ■ fo╔═ stop ═══════════════════════════════════════════════════════╗        
@@ -18,7 +19,6 @@
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                              4/6

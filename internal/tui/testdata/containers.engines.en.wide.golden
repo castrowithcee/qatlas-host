@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings  [4 ▦ Containers]  5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                       [ n adopt ] [ S start ] [ o log ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 ║       NAME               STATE       IMAGE                      UPTIME  RESTARTS                                     ║
 ║       ──────────────────────────────────────────────────────────────────────────                                     ║
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter details  / search  o log  S start  X stop  Z restart  n adopt  R reload  1-6 area  q quit          ↑/↓ choose  1/6
+enter details  / search  X stop  Z restart  m menu  R reload  1-6 area  q quit                           ↑/↓ choose  1/6

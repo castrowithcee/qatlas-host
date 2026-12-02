@@ -14,18 +14,21 @@ On a folder row:
 - {fetch} fetches the remote now. Only for a clone.
 - {edit} opens the deploy key of the folder. Only for a clone.
 - {remote} adds a remote to a local folder.
+- {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs sudo qhost source secure.
 - {delete} releases the folder.
 - {files} opens the files of the folder. {changes} opens its changes, where it has any.
 
+The State column shows "observed until HH:MM" while an update is under observation, unless a run is active or a failure is shown. The detail of the stack explains the observation.
+
 On a stack row:
 
-- {enter} opens the stack. {toggle} ticks it for an action.
+- {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action. While the HTTP check of the stack does not pass, after a run that started it or when the monitor finds it failing, the state reads not ready in the warning colour instead of the green deployed. It ends when the check passes again, or with the rollback at the end of the observation time.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 
 On every row:
 
 - {search} filters the list. {reload} reads it again.
-- {setupdeploy} sets up a deploy service, shown where one can be added.
+- {setupdeploy} sets up a deploy service, shown where one can be added, or repairs one that does not answer.
 - {area} switches the area.
 
 In the file view of a folder, opened with {files}:

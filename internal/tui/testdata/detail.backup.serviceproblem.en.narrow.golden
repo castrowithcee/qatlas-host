@@ -7,16 +7,16 @@
   they are.                                                                     
                                                                                 
   …                                                                             
-                     ╔═════════════════════════════════════════════════════════╗
-> Volumes            ║ >[x] app-data  [x] old-volume (!)  [ ] db-data          ║
-                     ╚═════════════════════════════════════════════════════════╝
-                     (!) is saved but not in the compose files; space ticks     
-                     [!] the service refused the request: stack settings:       
-                     backup.volumes[1]: "old volume" is not a volume name -     
-                     Correct the field.                                         
-                     ╭─────────────────────────────────────────────────────────╮
-  Command            │ pg_dump, --clean                                        │
-                     ╰─────────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════╗
+> Volumes                ║ >[x] app-data  [x] old-volume (!)  [ ] db-data      ║
+                         ╚═════════════════════════════════════════════════════╝
+                         (!) is saved but not in the compose files; space ticks 
+                         [!] the service refused the request: stack settings:   
+                         backup.volumes[1]: "old volume" is not a volume name - 
+                         Correct the field.                                     
+                         ╭─────────────────────────────────────────────────────╮
+  Command                │ pg_dump, --clean                                    │
+                         ╰─────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

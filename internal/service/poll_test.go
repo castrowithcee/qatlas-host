@@ -190,8 +190,8 @@ func TestRegularCheckUpdatesAnAutomaticStackAtOnce(t *testing.T) {
 	if err := r.call(control.WindowShowCommand, nil, &win); err != nil || win.Open || !win.LastRun.IsZero() {
 		t.Fatalf("window = %+v, %v", win, err)
 	}
-	// plain-stack waits for the window
-	if s := storedUpdates(t, r.harness, "plain-stack"); !s.Checked.IsZero() {
+	// plain-stack waits for the window: its stored check, from its first run, still shows the old version
+	if s := storedUpdates(t, r.harness, "plain-stack"); len(s.Items) != 1 || s.Items[0].Current != "0.9.1" {
 		t.Fatalf("plain-stack updates = %+v", s)
 	}
 }
@@ -353,6 +353,7 @@ func TestCheckStackActsOnIntervalAndWebhookStacksOnly(t *testing.T) {
 
 	w, _ := pollHarness(t, map[string]string{servicetest.Settings("plain-stack"): manualRules})
 	base = w.reg.listCount()
+	was := checkedTimes(t, w.harness, "demo-stack", "plain-stack")
 	for _, name := range []string{"demo-stack", "plain-stack", "no-such-stack"} {
 		w.checkNow(ctx, name)
 	}
@@ -360,7 +361,7 @@ func TestCheckStackActsOnIntervalAndWebhookStacksOnly(t *testing.T) {
 		t.Fatalf("tag lists %d, notices %+v, pushed %q", w.reg.listCount()-base, w.notices.all(), w.git.Pushed())
 	}
 	for _, name := range []string{"demo-stack", "plain-stack"} {
-		if s := storedUpdates(t, w.harness, name); !s.Checked.IsZero() {
+		if s := storedUpdates(t, w.harness, name); !s.Checked.Equal(was[name]) {
 			t.Fatalf("%s was checked: %+v", name, s)
 		}
 	}
@@ -368,4 +369,14 @@ func TestCheckStackActsOnIntervalAndWebhookStacksOnly(t *testing.T) {
 	if strings.Count(logs, `reason="the update trigger is window"`) != 2 || !strings.Contains(logs, `stack=no-such-stack reason="the stack is unknown"`) {
 		t.Fatalf("logs = %s", logs)
 	}
+}
+
+// checkedTimes returns the time of the stored check of each named stack.
+func checkedTimes(t *testing.T, h *harness, names ...string) map[string]time.Time {
+	t.Helper()
+	at := map[string]time.Time{}
+	for _, name := range names {
+		at[name] = storedUpdates(t, h, name).Checked
+	}
+	return at
 }

@@ -35,18 +35,22 @@ var stores = []store{
 	{"backup", "backup/store.go", "<stack>/<id>/meta.json", "schema", false},
 	{"window", "window/scheduler.go", "window.json", "schema", false},
 	{"window", "window/hostfile.go", "/etc/qhost-deploy/window.json", "schema", true},
+	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true},
 	{"engine", "engine/engine.go", "deploy/state.json", "schema", false},
 	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true},
 	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false},
 	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false},
-	{"proposals", "proposals/proposals.go", "proposals/<id>.json", "schema", true},
+	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false},
+	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true},
 	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true},
 	{"grants", "grants/grants.go", "grants.json", "schema", true},
 	{"hostchange", "host/hostchange/journal.go", "journal/<id>.json", "schema", true},
 	{"service", "service/logstore.go", "service-log/<id>.jsonl (first line)", "schema", true},
 	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true},
 	{"deploylog", "deploylog/deploylog.go", "<state>/audit/<day>.jsonl (every line)", "format", true},
+	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true},
+	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true},
 }
 
 // exceptions are source files that write below a state folder or to the host but hold no document of this
@@ -54,8 +58,12 @@ var stores = []store{
 var exceptions = []struct{ Source, Reason string }{
 	{"backup/backup.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
 	{"cli/folders.go", "a sudoers drop-in, whose format is sudo's"},
+	{"cli/manpage_refresh.go", "the installed manpages, in roff format"},
+	{"cli/selfmigrate_reverted.go", "an empty mark beside the log of the transitions, which holds no content"},
+	{"cli/selfmigrate_stackgit.go", "puts back the git configuration of a stack folder as it was, a file in git's format"},
 	{"cli/hostproposal.go", "opens the terminal device to ask a question; it stores nothing"},
 	{"cli/source_move_run.go", "puts back the .gitignore of a moved folder as it was, a file in git's format"},
+	{"compose/pullversions.go", "a temporary env file with the image versions of a pull for Docker Compose, removed after it"},
 	{"credentials/credentials.go", "deploy keys in OpenSSH format and raw secret values, which are no document"},
 	{"deploysetup/deploysetup.go", "unit files and rules for systemd, sudo and polkit; the hook configuration it writes is numbered"},
 	{"gitrepo/commit.go", "files of a stack's repository, in their own formats"},
@@ -65,6 +73,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"gitrepo/remote.go", "git metadata in the working copy, git's format"},
 	{"hookservice/service.go", "empty marker files, which hold no content"},
 	{"hostkey/hostkey.go", "known_hosts in OpenSSH format"},
+	{"releasegate/main.go", "the step outputs of a GitHub Actions job, in the format of GitHub Actions"},
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
 }
@@ -77,7 +86,10 @@ var fileWriters = map[string]map[string]bool{
 }
 
 // kitWriters maps the import path of a kit package that writes files to the function that opens its store.
-var kitWriters = map[string]string{"github.com/castrowithcee/qatlas-kit/auditlog": "New"}
+var kitWriters = map[string]string{
+	"github.com/castrowithcee/qatlas-kit/auditlog": "New",
+	"github.com/castrowithcee/qatlas-kit/sqlite":   "Open",
+}
 
 var writeFlags = []string{"O_WRONLY", "O_RDWR", "O_CREATE", "O_APPEND", "O_TRUNC"}
 

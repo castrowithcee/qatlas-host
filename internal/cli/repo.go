@@ -44,8 +44,8 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"folder --dir, which is required and can be any absolute path, also under /mnt or /srv. The URL is\n" +
 			"user@host:path or ssh://[user@]host[:port]/path. The folder must be empty or already a clone of this\n" +
 			"URL. A folder that does not exist is created only after you confirmed its exact path: by answering\n" +
-			"the question at a terminal or by passing --create; it gets the mode 0755 and the owner and group of the\n" +
-			"service account (qhost-deploy, or the user of the instance with --engine).\n" +
+			"the question at a terminal or by passing --create; it gets the mode 0755 and is owned by root:root, or by\n" +
+			"the user of the instance with --engine.\n" +
 			"--engine names the Docker engine the folder belongs to: system (the default) or rootless:<user>, for a\n" +
 			"user whose deploy service instance is set up ('qhost deploy-service setup --rootless <user>'). The\n" +
 			"instance of that engine clones, deploys and runs the stacks; the system engine does not start them. Before\n" +
@@ -58,7 +58,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"service restarts once. A host that is pinned with another key is refused and the pinned key is never\n" +
 			"replaced. Each further folder becomes a further source next to those bound earlier; a folder bound\n" +
 			"earlier is never rebound to another URL. The first folder uses the deploy key of 'qhost key\n" +
-			"generate', every further one its own key from 'qhost key generate --dir <path>'.",
+			"generate', every further one its own key from 'qhost key generate --dir <path>'. See 'qhost help sources'.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("repo set takes exactly one argument, the SSH URL of the stacks repository",
@@ -79,7 +79,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 	gate = program.AddGate(set, cobracli.Gates{Question: true})
 	var fetchDir, fetchEngine string
 	fetch := &cobra.Command{
-		Use:   "fetch [--dir <path>]",
+		Use:   "fetch [--dir <id|path>]",
 		Short: "Fetch new commits of the stacks repositories",
 		Long: "fetch updates the remote-tracking branch of every bound repository and reports per stack folder\n" +
 			"whether it differs from the working copy. The working copies themselves are not changed. A host key\n" +
@@ -87,13 +87,12 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"folder could be fetched. --dir fetches only that bound stack folder.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if fetchDir != "" && (!filepath.IsAbs(fetchDir) || filepath.Clean(fetchDir) != fetchDir) {
-				return usageFailure("--dir must be an absolute, clean path", "Pass the absolute path of the stack folder.")
-			}
 			if fetchDir != "" {
-				if err := routeFolder(c, state, fetchEngine, fetchDir); err != nil {
+				dir, err := routeSource(c, state, fetchEngine, fetchDir)
+				if err != nil {
 					return err
 				}
+				fetchDir = dir
 			} else if err := routeInstance(c, fetchEngine); err != nil {
 				return err
 			}
@@ -121,7 +120,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 		},
 	}
-	fetch.Flags().StringVar(&fetchDir, "dir", "", "fetch only this bound stack folder (absolute path)")
+	fetch.Flags().StringVar(&fetchDir, "dir", "", "fetch only this bound source (id or absolute path of the stack folder)")
 	addEngineFlag(fetch, &fetchEngine, optionalFolderEngineUsage, fetchEngineNote)
 	var probeEngine string
 	probe := &cobra.Command{
@@ -131,7 +130,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"port, key_type, public_key, the SHA256 fingerprint and whether that key is pinned already. Compare the\n" +
 			"fingerprint with the git platform before you pass it to --fingerprint of 'repo set', 'source add',\n" +
 			"'source remote' or 'source compare'. Nothing is stored: no key is pinned and no file is changed. The URL\n" +
-			"is user@host:path or ssh://[user@]host[:port]/path. Run it with sudo.",
+			"is user@host:path or ssh://[user@]host[:port]/path. Run it with sudo. See 'qhost help repository'.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("repo probe takes exactly one argument, the SSH URL of the repository",

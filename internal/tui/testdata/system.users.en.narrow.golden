@@ -20,5 +20,5 @@
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter/e change  / search  n new user  d delete  R reload  1-6 area  q quit      
-                                                                 ↑/↓ choose  1/6
+enter/e change  / search  n new user  d delete  m menu  R reload  1-6 area      
+q quit                                                           ↑/↓ choose  1/6

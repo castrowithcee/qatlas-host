@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+   1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   General   Credentials   Maintenance window   Notifications   Webhooks  [Backups]                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+╭─ Backups ─────────────────────────────────────────────────────────────────────────────────────────────────────── on ─╮
+│ Backups on this host are on. Before a run that changes a stack, its data is saved. A stack can switch its own        │
+│ backups off in its Backup form.                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                            ╔═ Backups on this host ═══════════════════════════════════════╗                            
+                            ║ ⚠ Switch the backups of all stacks on this host off?         ║                            
+                            ║                                                              ║                            
+                            ║ Then no run of any stack on this host is saved first, and a  ║                            
+                            ║ rollback takes back only the commit, not the data.           ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
+                            ║ y yes, do it  n/esc/enter cancel                             ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        

@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/castrowithcee/qatlas-kit/docker"
+
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -25,20 +27,35 @@ type Deployer struct {
 	Checker *Checker
 	// Backups is nil when the service cannot back up: every stack then runs as one without backup rules.
 	Backups Backups
+	// Space, when set, looks at the space for a backup before a run; see engine.BackupSpaceChecker.
+	Space func(ctx context.Context, st stacks.Stack, backup bool) string
+	// HostBackupOff tells whether the host switched backups off for all stacks; nil means it did not. It is
+	// read at every run, so a change of the host setting needs no restart.
+	HostBackupOff func() bool
 }
 
 var (
 	_ engine.Deployer           = (*Deployer)(nil)
 	_ engine.BackupChecker      = (*Deployer)(nil)
 	_ engine.BackupPlanner      = (*Deployer)(nil)
+	_ engine.BackupRuler        = (*Deployer)(nil)
 	_ engine.ImageFingerprinter = (*Deployer)(nil)
+	_ engine.BackupSpaceChecker = (*Deployer)(nil)
 )
 
 // New returns the production deployer: docker through os/exec with ProductionEnv for the state directory and
 // the engine at socket (DefaultDockerSocket when empty), real clock.
 func New(backups Backups, stateDir, socket string) *Deployer {
 	x := &Executor{Runner: &ExecRunner{}, Env: ProductionEnv(os.Getenv, stateDir, socket)}
-	return &Deployer{Exec: x, Checker: &Checker{Exec: x}, Backups: backups}
+	k := &Checker{Exec: x}
+	if socket == "" {
+		socket = DefaultDockerSocket
+	}
+	// Without a client the check keeps its plain deadline.
+	if c, err := docker.New(docker.Options{Socket: socket}); err == nil {
+		k.Inspect = c
+	}
+	return &Deployer{Exec: x, Checker: k, Backups: backups}
 }
 
 // Stop implements engine.Deployer.
@@ -55,9 +72,9 @@ func (d *Deployer) ProjectUp(ctx context.Context, st stacks.Stack, log Logger) e
 	return d.Exec.Up(ctx, st, log)
 }
 
-// Backup implements engine.Deployer; a stack without backup rules is engine.ErrNoBackup.
+// Backup implements engine.Deployer; a stack without effective backup rules is engine.ErrNoBackup.
 func (d *Deployer) Backup(ctx context.Context, st stacks.Stack, deployed string, log *engine.Log) (string, error) {
-	if d.Backups == nil || st.Rules == nil || st.Rules.Backup == nil {
+	if !d.WillBackup(st) {
 		return "", engine.ErrNoBackup
 	}
 	return d.Backups.Create(ctx, st, deployed, log)
@@ -65,12 +82,25 @@ func (d *Deployer) Backup(ctx context.Context, st stacks.Stack, deployed string,
 
 // WillBackup implements engine.BackupPlanner.
 func (d *Deployer) WillBackup(st stacks.Stack) bool {
-	return d.Backups != nil && st.Rules != nil && st.Rules.Backup != nil
+	return d.Backups != nil && d.BackupRules(st) != nil
+}
+
+// BackupRules implements engine.BackupRuler.
+func (d *Deployer) BackupRules(st stacks.Stack) *stacks.Backup {
+	return stacks.EffectiveBackup(st, d.HostBackupOff != nil && d.HostBackupOff()).Rules
+}
+
+// BackupSpace implements engine.BackupSpaceChecker.
+func (d *Deployer) BackupSpace(ctx context.Context, st stacks.Stack, backup bool) string {
+	if d.Space == nil {
+		return ""
+	}
+	return d.Space(ctx, st, backup)
 }
 
 // Pull implements engine.Deployer.
-func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
-	return d.Exec.Pull(ctx, st, log)
+func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
+	return d.Exec.PullVersions(ctx, st, set, log)
 }
 
 // Up implements engine.Deployer.

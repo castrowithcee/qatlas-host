@@ -258,7 +258,7 @@ func (h folderHost) locate(ctx context.Context, warn io.Writer, engine string, i
 		case len(found) == 0 && len(unchecked) > 0:
 			return engineTarget{}, &cli.Failure{Code: output.CodeUnreachable,
 				Message: fmt.Sprintf("%s is in none of the engines that answered; %s", item.what, uncheckedList(unchecked)),
-				NextStep: "Start that deploy service and run the command again, or name its engine with --engine " +
+				NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name its engine with --engine " +
 					unchecked[0].engine() + ".", Cause: unchecked[0].err}
 		case len(found) == 0 && item.byDefault:
 			byDefault = true

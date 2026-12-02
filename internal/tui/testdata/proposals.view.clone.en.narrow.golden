@@ -20,5 +20,5 @@
     the folder is missing; the nearest existing folder is /srv                  
     owner: root, group: root, mode: 0755                                        
     the service can write it: no                                                
-    permissions are set: no                                                     
-esc back  A approve  N reject  R reload  1-6 area  q quit      ↑/↓ scroll  20/27
+esc back  A approve  N reject  m menu  R reload  1-6 area  q quit               
+                                                               ↑/↓ scroll  19/27

@@ -73,7 +73,6 @@ const (
 	textRepairNext           kittui.TextID = "repair.next"
 	textRepairAttempts       kittui.TextID = "repair.attempts"
 	textDetailObserve        kittui.TextID = "detail.observe"
-	textObserveUntil         kittui.TextID = "observe.until"
 	textDetailFailedVersions kittui.TextID = "detail.failedversions"
 	textFailedVersionsLine   kittui.TextID = "failedversions.line"
 	textFailureExited        kittui.TextID = "failure.exited"
@@ -136,7 +135,6 @@ func detailEnglish() map[kittui.TextID]string {
 		textDetailImages:         "Images",
 		textImageFacts:           "digest %s  id %s",
 		textImageMissing:         "missing",
-		textObserveUntil:         "update %s until %s; a failure rolls it back",
 		textDetailFailedVersions: "Skipped versions",
 		textFailedVersionsLine:   "%s failed; automatic updates skip them until a higher one appears",
 		textFailureExited:        "exited",
@@ -220,7 +218,6 @@ func detailGerman() map[kittui.TextID]string {
 		textDetailImages:         "Images",
 		textImageFacts:           "Digest %s  ID %s",
 		textImageMissing:         "fehlt",
-		textObserveUntil:         "Update %s bis %s; ein Ausfall setzt es zurück",
 		textDetailFailedVersions: "Übersprungene Versionen",
 		textFailedVersionsLine:   "%s gescheitert; automatische Updates überspringen sie, bis eine höhere erscheint",
 		textFailureExited:        "beendet",

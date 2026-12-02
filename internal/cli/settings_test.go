@@ -40,7 +40,7 @@ func TestStackSettingsShow(t *testing.T) {
 	s := settingsOfOutput(t, out)
 	update, _ := s["update"].(map[string]any)
 	check, _ := s["check"].(map[string]any)
-	if s["version"] != float64(1) || update["mode"] != "automatic" || update["ceiling"] != "minor" || update["major"] != "stepwise" ||
+	if s["version"] != float64(2) || update["mode"] != "automatic" || update["ceiling"] != "minor" || update["major"] != "stepwise" ||
 		update["observe"] != float64(60) || check["containers"] != true {
 		t.Fatalf("settings = %v", s)
 	}
@@ -79,7 +79,7 @@ func TestStackSettingsSetFromFileAndStdin(t *testing.T) {
 	if got["stack"] != "plain-stack" || got["changed"] != true || got["commit"] == nil || update["ceiling"] != "patch" {
 		t.Fatalf("set = %v", got)
 	}
-	if p := e.git.Pushed(); !slices.Equal(p, []string{"qhost: settings of plain-stack"}) {
+	if p := e.git.Pushed(); !slices.Equal(p, []string{"qhost: settings of plain-stack: update added, backup added, check added"}) {
 		t.Fatalf("pushed = %v", p)
 	}
 	written, err := os.ReadFile(filepath.Join(e.dir, filepath.FromSlash(servicetest.Settings("plain-stack"))))
@@ -131,6 +131,18 @@ func TestStackListShowsTheUpdateTrigger(t *testing.T) {
 	}
 }
 
+func TestStackSettingsSetAcceptsAnUnusedVariableWithAWarning(t *testing.T) {
+	e := startSettingsService(t)
+	in := "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n"
+	code, out, stderr := runWithStdin(t, in, "stack", "settings", "set", "plain-stack", "--file", "-", "--output", "json")
+	if code != 0 || objectOf(t, out)["changed"] != true || !strings.Contains(stderr, "OTHER_VERSION") || !strings.Contains(stderr, "rename") {
+		t.Fatalf("set: %d %q %q", code, out, stderr)
+	}
+	if len(e.git.Pushed()) != 1 {
+		t.Fatalf("pushed = %v", e.git.Pushed())
+	}
+}
+
 func TestStackSettingsSetRefusals(t *testing.T) {
 	e := startSettingsService(t)
 	for _, tc := range []struct {
@@ -149,7 +161,6 @@ func TestStackSettingsSetRefusals(t *testing.T) {
 		{"interval without trigger", "version: 1\nupdate: {interval: 60}\n", []string{"plain-stack", "--file", "-"}, 2, "update.interval"},
 		{"interval too short", "version: 1\nupdate: {trigger: interval, interval: 29}\n", []string{"plain-stack", "--file", "-"}, 2, "update.interval"},
 		{"unknown trigger", "version: 1\nupdate: {trigger: cron}\n", []string{"plain-stack", "--file", "-"}, 2, "update.trigger"},
-		{"unknown variable", "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n", []string{"plain-stack", "--file", "-"}, 2, "no service image"},
 		{"no version", "update: {mode: manual}\n", []string{"plain-stack", "--file", "-"}, 2, "version"},
 		{"unknown stack", "version: 1\n", []string{"missing-stack", "--file", "-"}, 1, "no such stack"},
 		{"missing file", "", []string{"plain-stack", "--file", filepath.Join(t.TempDir(), "missing.yaml")}, 1, "settings file"},

@@ -20,5 +20,5 @@
       docker      999    ada                                                    
       nogroup     65534  nobody                                                 
                                                                                 
-enter/e members  / search  n new group  r rename  d delete  R reload  1-6 area  
-q quit                                                          ↑/↓ choose  1/13
+enter/e members  / search  n new group  r rename  d delete  m menu  R reload    
+1-6 area  q quit                                                ↑/↓ choose  1/13

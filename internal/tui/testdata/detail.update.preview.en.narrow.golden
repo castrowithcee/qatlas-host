@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                         [esc] back  [F9] help
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+────────────────────────────────────────────────────────────────────────────────
+  Tag filters                                                                   
+                                                                                
+           ╭───────────────────────────────────────────────────────────────────╮
+  Variable │ APP_VERSION                                                     ▾ │
+           ╰───────────────────────────────────────────────────────────────────╯
+           ╔═══════════════════════════════════════════════════════════════════╗
+> Pattern  ║ ^1_                                                               ║
+           ╚═══════════════════════════════════════════════════════════════════╝
+           a regular expression, e.g. ^[0-9.]+$                                 
+           ╭───────────────────────────────────────────────────────────────────╮
+  Template │ choose to fill the pattern                                      ▾ │
+           ╰───────────────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+[ F2 apply ]  [ esc discard ]                                                   
+                                                                                
+  Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more                  
+  qhost would choose: 1.5.0                                                     
+F2 save  esc discard                    tab next field  shift+tab previous field

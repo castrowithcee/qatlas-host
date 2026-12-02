@@ -4,6 +4,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
 func TestHelpScreenIDsPerKind(t *testing.T) {
@@ -97,4 +99,59 @@ func TestF9OpensTheHelpOverAFormAndKeepsTheInput(t *testing.T) {
 		t.Fatalf("closing the help left the form: help %v, form %v", m.helpOpen, m.set.form)
 	}
 	contains(t, m, "ab?")
+}
+
+func headerLine(m *Model) string { return strings.SplitN(m.render(), "\n", 2)[0] }
+
+func TestHeaderNamesF9InATextFieldAndQuestionMarkElsewhere(t *testing.T) {
+	m := newSettingsModel(t, settingsBackend())
+	send(m, toFolders...)
+	if h := headerLine(m); !strings.Contains(h, "[?] help") {
+		t.Errorf("header outside a form: %q", h)
+	}
+	send(m, "n")
+	if h := headerLine(m); !strings.Contains(h, "[F9] help") || strings.Contains(h, "[?]") {
+		t.Errorf("header in a text field: %q", h)
+	}
+	m = newSettingsModel(t, settingsBackend())
+	send(m, toUpdateForm...)
+	if h := headerLine(m); !strings.Contains(h, "[?] help") {
+		t.Errorf("header on a choice field: %q", h)
+	}
+	m = newActionModel(t, demoBackend())
+	send(m, "a")
+	if h := headerLine(m); !strings.Contains(h, "[?] help") {
+		t.Errorf("header in a dialog: %q", h)
+	}
+}
+
+func TestQuestionMarkOpensTheHelpInAFormAndADialog(t *testing.T) {
+	m := newSettingsModel(t, settingsBackend())
+	send(m, toUpdateForm...)
+	send(m, "?")
+	if !m.helpOpen || m.set.form == nil {
+		t.Fatalf("form: help %v, form %v", m.helpOpen, m.set.form)
+	}
+	m = newActionModel(t, demoBackend())
+	send(m, "a", "?")
+	if !m.helpOpen || m.modal == nil {
+		t.Fatalf("dialog: help %v, dialog %v", m.helpOpen, m.modal)
+	}
+}
+
+func TestQuestionMarkInADialogInputTypesAndHeaderNamesF9(t *testing.T) {
+	m, _ := newMouseModel(t)
+	d, err := newDialog(kittui.DialogSpec{Title: textAnswerYes, Question: "Name?", Input: &kittui.DialogInput{},
+		Answers: []kittui.Answer{{Action: actEnter, Label: textAnswerYes}, {Action: actBack, Label: textAnswerCancel}}}, m.keys, m.text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m.modal = &modal{kind: modalAsk, dialog: d}
+	send(m, "?")
+	if m.helpOpen || d.Value() != "?" {
+		t.Fatalf("help %v, input %q", m.helpOpen, d.Value())
+	}
+	if h := headerLine(m); !strings.Contains(h, "[F9] help") {
+		t.Errorf("header over a dialog input: %q", h)
+	}
 }

@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+  Backup eines Stacks                                                           
+                                                                                
+  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
+  bleiben unverändert.                                                          
+                                                                                
+                           ╔═══════════════════════════════════════════════════╗
+> Backups für diesen Stack ║ aus                                             ▾ ║
+                           ╚═══════════════════════════════════════════════════╝
+                           aus stoppt die automatischen Backups dieses Stacks   
+                           vor einem Lauf; die Listen unten bleiben erhalten    
+                           ╭───────────────────────────────────────────────────╮
+  Datenordner              │ keine                                             │
+                           ╰───────────────────────────────────────────────────╯
+                           ╭───────────────────────────────────────────────────╮
+  Volumes                  │  [ ] app-data                                     │
+                           ╰───────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+enter Auswählen  F2 Speichern  esc verwerfen                                    
+                                       tab Nächstes Feld  shift+tab Voriges Feld

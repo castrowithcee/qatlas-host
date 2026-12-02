@@ -14,8 +14,11 @@
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ demo-stack-app-1  ok                                                                                                 │
 │   example.invalid/app:1.4.2  3h2m                                                                                    │
+│   no health check                                                                                                    │
 │ demo-stack-db-1  unhealthy                                                                                           │
 │   example.invalid/db:16  1m                                                                                          │
+│   command: pg_isready -h localhost                                                                                   │
+│   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
@@ -33,8 +36,5 @@
 │ API_SIGNING_KEY                                                                                                      │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No webhook receiver is set up. Set it up under Settings, Webhooks.                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 B back to before update  e update rules  b backup  I compose  k checks  E clear settings  o log  Q files  n set secret  
-d delete secret  l restore backup  z grant  R reload  1-6 area  q quit                                 ↑/↓ scroll  35/69
+d delete secret  l restore backup  z grant  m menu  R reload  1-6 area  q quit                         ↑/↓ scroll  35/72

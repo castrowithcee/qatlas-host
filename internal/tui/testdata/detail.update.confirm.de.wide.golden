@@ -5,28 +5,28 @@
                                                                                                                         
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.                                
                                                                                                                         
-                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
-> Modus                  ║ automatisch                                                                               ▾ ║
-                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
-                         automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung                       
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Obergrenze             │ patch                                                                                     ▾ │
-                         ╰──╔═ Update-Regeln eines Stacks ═════════════════════════════════╗───────────────────────────╯
-                         ╭──║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────────────────────────╮
-  Major-Sprung           │ d║                                                              ║                         ▾ │
-                         ╰──║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────────────────────────╯
-                         ╭──║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║───────────────────────────╮
-  Beobachtung (Minuten)  │ 1║ Update.                                                      ║                           │
-                         ╰──║ Modus: automatisch, Obergrenze: patch, Major-Sprung: direct  ║───────────────────────────╯
-                         ╭──║ Beobachtung: 15 Min.                                         ║───────────────────────────╮
-  Auslöser               │ W║ Auslöser: Wartungsfenster                                    ║                         ▾ │
-                         ╰──║ Übernahme-Quelle: mail-relay                                 ║───────────────────────────╯
-                         ╭──║ Tag-Filter APP_VERSION: ^1\.[0-9.]+$                         ║───────────────────────────╮
-  Abstand (Sekunden)     │ 6║ Changelog APP_VERSION: example/app                           ║                           │
+  Modus                  │ automatisch                                                                               ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
+> Obergrenze             ║ major                                                                                     ▾ ║
+                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+                         der größte Versionssprung, der von selbst erfolgt                                              
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Major-Sprung           │ d╔═ Update-Regeln eines Stacks ═════════════════════════════════╗                         ▾ │
+                         ╰──║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────────────────────────╯
+                         ╭──║                                                              ║───────────────────────────╮
+  Beobachtung (Minuten)  │ 1║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║                           │
+                         ╰──║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║───────────────────────────╯
+                         ╭──║ Update.                                                      ║───────────────────────────╮
+  Auslöser               │ W║ ! update.ceiling: "patch" -> "major"                         ║                         ▾ │
                          ╰──║                                                              ║───────────────────────────╯
                          ╭──║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
-  Tag-Filter             │ A║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+  Abstand (Sekunden)     │ 6║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
                          ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Tag-Filter             │ APP_VERSION → ^1\.[0-9.]+$                                                                  │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Changelog-Repositories │ APP_VERSION → example/app                                                                   │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯

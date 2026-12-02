@@ -1,6 +1,6 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein  [Zugangsdaten]  Wartungsfenster   Benachrichtigungen   Webhooks                                           
+   Allgemein  [Zugangsdaten]  Wartungsfenster   Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   NAME                GESPEICHERT                                                                                       
   ────────────────────────────────────                                                                                  
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-n hinzufügen  d entfernen  esc Zurück  R Neu laden  1-6 Bereich  q Beenden                            ↑/↓ Auswählen  1/2
+n hinzufügen  d entfernen  esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden                    ↑/↓ Auswählen  1/2

@@ -39,7 +39,7 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 	return func(kittui.Context) (bool, string) {
 		// The tab of an area takes a click while the General form has the keys, and the click is its way there.
 		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) ||
-			id == actArea && m.formShown() && m.set.form.kind == formGeneral {
+			id == actArea && m.formShown() && m.set.form.isPage() {
 			return true, ""
 		}
 		if i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == home }); i >= 0 && home != m.area {

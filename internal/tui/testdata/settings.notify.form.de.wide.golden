@@ -1,6 +1,6 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster  [Benachrichtigungen]  Webhooks                                           
+   Allgemein   Zugangsdaten   Wartungsfenster  [Benachrichtigungen]  Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Benachrichtigungskanal anlegen                                                                                        
                                                                                                                         
@@ -12,7 +12,7 @@
              ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
              ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ereignisse ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered   ║
-             ║  [ ] recovery-failed  [ ] update-available                                                              ║
+             ║  [ ] recovery-failed  [ ] update-available  [ ] not-ready  [ ] ready                                    ║
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt alle                                                              
                                                                                                                         

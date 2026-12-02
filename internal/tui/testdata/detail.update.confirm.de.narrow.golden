@@ -3,22 +3,22 @@
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
-  Regeln╔═ Update-Regeln eines Stacks ═════════════════════════════════╗ben     
-  unverä║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║        
-        ║                                                              ║        
-        ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║═══════╗
-> Modus ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║     ▾ ║
-        ║ Update.                                                      ║═══════╝
-        ║ Modus: automatisch, Obergrenze: patch, Major-Sprung: direct  ║nuell   
-        ║ Beobachtung: 15 Min.                                         ║        
-        ║ Auslöser: Wartungsfenster                                    ║───────╮
-  Obergr║ Übernahme-Quelle: mail-relay                                 ║     ▾ │
-        ║ Tag-Filter APP_VERSION: ^1\.[0-9.]+$                         ║───────╯
-        ║ Changelog APP_VERSION: example/app                           ║───────╮
-  Major-║                                                              ║     ▾ │
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-  …     ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
+  unverändert.                                                                  
+        ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗        
+        ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────╮
+  Modus ║                                                              ║     ▾ │
+        ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────╯
+        ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╗
+> Obergr║ Update.                                                      ║     ▾ ║
+        ║ ! update.ceiling: "patch" -> "major"                         ║═══════╝
+        ║                                                              ║gt      
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╮
+  Major-║ y ja, ausführen  n/esc/enter abbrechen                       ║     ▾ │
+        ╚══════════════════════════════════════════════════════════════╝───────╯
+  …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
                                                                                 

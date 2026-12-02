@@ -54,7 +54,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from\n" +
 			"standard input; the file is read as the calling user, at most a little over 64 KiB. The kind source-add\n" +
 			"takes {\"path\": \"/absolute/folder\", \"url\": \"ssh://...\"}, url optional. The kind stack-settings takes\n" +
-			"{\"stack\": \"name\", \"settings\": {\"version\": 1, ...}}, with the settings of 'qhost stack settings'. The kind window takes\n" +
+			"{\"stack\": \"name\", \"settings\": {\"version\": 1, ...}}, with only the sections to change from 'qhost stack settings'. The kind window takes\n" +
 			"{\"days\": [\"mon\"], \"start\": \"03:00\", \"duration\": \"2h\", \"zone\": \"UTC\"}, at least one part. Nothing\n" +
 			"on the host changes. The kind notify-channel takes the fields of 'qhost notify add' except its secret parts, which a\n" +
 			"proposal may not name: {\"name\": \"ops\", \"type\": \"webhook\", \"events\": [\"failed\"]}. The kind grant asks for a\n" +
@@ -208,7 +208,7 @@ func listProposals(c *cobra.Command, state *notRunning) ([]listedProposal, error
 			who = "any deploy service"
 		}
 		return nil, &cli.Failure{Code: output.CodeUnreachable, Message: "neither the host service nor " + who + " answers",
-			NextStep: "Start the host service with 'sudo systemctl start qhost', then run the command again.", Cause: missing[0]}
+			NextStep: "Run 'qhost doctor' to find the cause, or start the host service with 'sudo systemctl start qhost', then run the command again.", Cause: missing[0]}
 	}
 	for _, err := range missing {
 		var f *cli.Failure
@@ -284,7 +284,7 @@ func (h folderHost) locateProposal(ctx context.Context, warn io.Writer, engine, 
 	case len(found) == 0 && len(unchecked) > 0:
 		return engineTarget{}, &cli.Failure{Code: output.CodeUnreachable,
 			Message: fmt.Sprintf("the proposal %s is in none of the engines that answered; %s", name, uncheckedList(unchecked)),
-			NextStep: "Start that deploy service and run the command again, or name its engine with --engine " +
+			NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and run the command again, or name its engine with --engine " +
 				unchecked[0].engine() + ".", Cause: unchecked[0].err}
 	case len(found) == 0:
 		return engineTarget{}, &cli.Failure{Code: output.CodeNotFound,

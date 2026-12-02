@@ -4,9 +4,9 @@ keywords: [Stack-Details, Versionen, Backups, Geheimnisse, Webhooks, Freigaben, 
 ---
 # Stack-Details
 
-Die Details zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: Modus, Zustand und Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Geheimnisse, Webhooks, Freigaben, Backups, Letzte Läufe und Funktionen. Markierungen für einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen stehen über den Feldern, solange sie zutreffen.
+Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: Modus, Zustand und Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Geheimnisse, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen für einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung (Restzeit, Ende, Versionen von und auf und was ein Ausfall bewirkt) und übersprungene Versionen stehen über den Feldern, solange sie zutreffen.
 
-Blättere mit {up}, {down}, {pageup}, {pagedown}, {first} und {last}. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
+Blättere mit {up}, {down}, {pageup}, {pagedown}, {first} und {last}. Das Feld Größe zeigt die letzte Messung der Datenordner, Volumes und Images, das erwartete Backup, den freien Platz am Ablageort der Backups und die Zeit der Messung und warnt, wenn dieser Platz unter dem erwarteten Backup liegt. Es erscheint, sobald der Dienst den Stack gemessen hat. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
 
 Diese Tasten öffnen ein Formular, eine Liste oder eine Frage. Vor ihrer Antwort ändert sich nichts:
 

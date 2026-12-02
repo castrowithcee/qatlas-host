@@ -1,0 +1,26 @@
+◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      STACK        VERSION      VERFÜGBAR      MODUS        ZUSTAND   LETZTER LAUF                         BEFUNDE      
+      ────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
+> [ ] demo-stack   1.4.2        1.5.0          automatisch  läuft     erfolgreich 10-30 14:02              1 Warnung    
+  [ ] mail-relay   3.1          aktuell        manuell      offen     erfolgreich 10-28 03:10              keine        
+  [ ] old-tool     -            ungeprüft      -            entfernt  erfolgreich                          keine        
+  [ ] photo-album  2.0.1        Fehler         automatisch  Rollback  Rollback fehlgeschlagen 10-29 03:10  1 Fehler     
+  [ ] web-shop     5.2.0, 16╔═ Update beendet ═════════════════════════════════════════════╗:00            keine        
+  [ ] wiki         1.41.0   ║ Update von 2 Stacks beendet: 2 ok, 0 fehlgeschlagen          ║0              2 Warnungen  
+                            ║                                                              ║                            
+                            ║ Log zeigen öffnet das Lauflog in Läufe.                      ║                            
+                            ║ demo-stack: ok                                               ║                            
+                            ║ mail-relay: ok                                               ║                            
+                            ║                                                              ║                            
+                            ║ [ enter schließen ]  [ Log zeigen ]                          ║                            
+                            ║ n/esc/enter schließen  l Log zeigen                          ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                     1/6

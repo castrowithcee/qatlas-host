@@ -87,3 +87,18 @@ func TestSchemasAcceptAndRefuseArguments(t *testing.T) {
 		}
 	}
 }
+
+// The reveal argument of container.get is for the TUI; the schema must refuse it so MCP cannot ask for the
+// unmasked health check.
+func TestContainerGetRefusesRevealArgument(t *testing.T) {
+	e, ok := Lookup("container.get")
+	if !ok {
+		t.Fatal("container.get is not in the table")
+	}
+	if err := jsonschema.ValidateJSON(e.Schema, []byte(`{"name":"demo"}`)); err != nil {
+		t.Errorf("valid arguments refused: %v", err)
+	}
+	if err := jsonschema.ValidateJSON(e.Schema, []byte(`{"name":"demo","reveal":true}`)); err == nil {
+		t.Error("reveal accepted")
+	}
+}

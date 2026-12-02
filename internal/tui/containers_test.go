@@ -3,6 +3,7 @@ package tui
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -40,6 +41,10 @@ func containersBackend() *fakeBackend {
 			Networks: []control.ContainerNetwork{{Name: "demo-stack_default", IPAddress: "172.18.0.2"}},
 			Labels:   map[string]string{"com.docker.compose.project": "demo-stack", "com.docker.compose.service": "app"},
 			EnvNames: []string{"APP_MODE", "DB_PASSWORD"}},
+		"demo-stack-db-1": {ContainerSummary: db, ID: "1123456789ab", Kind: control.ContainerKindOwn, Project: "demo-stack",
+			HealthCheck: &control.ContainerHealthCheck{Test: []string{"CMD", "pg_isready", "-h", "localhost"}, IntervalSecs: 10,
+				FailingStreak: 3, Results: []control.ContainerHealthResult{{Start: healthAt, End: healthAt.Add(time.Second), ExitCode: 1,
+					Output: "localhost:5432 - no response"}}}},
 		"legacy-blog-db-1": {ContainerSummary: blogDB, ID: "ba9876543210", Kind: control.ContainerKindForeign, Project: "legacy-blog",
 			Ports: []control.ContainerPort{}, Mounts: []control.ContainerMount{}, Networks: []control.ContainerNetwork{},
 			Labels: map[string]string{}, EnvNames: []string{}},

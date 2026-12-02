@@ -6,19 +6,19 @@
   Backup of the stack demo-stack. Update rules, check and compose files stay as 
   they are.                                                                     
                                                                                 
-                     ╔═════════════════════════════════════════════════════════╗
-> Data directories   ║ none                                                    ║
-                     ╚═════════════════════════════════════════════════════════╝
-                     folders below the stack folder that are saved              
-                     ╭─────────────────────────────────────────────────────────╮
-  Volumes            │  [ ] app-data  [ ] db-data                              │
-                     ╰─────────────────────────────────────────────────────────╯
-                     ╭─────────────────────────────────────────────────────────╮
-  Command            │ none                                                    │
-                     ╰─────────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════╗
+> Backups for this stack ║ on                                                ▾ ║
+                         ╚═════════════════════════════════════════════════════╝
+                         off stops the automatic backups of this stack before a 
+                         run; the lists below stay as they are                  
+                         ╭─────────────────────────────────────────────────────╮
+  Data directories       │ none                                                │
+                         ╰─────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────╮
+  Volumes                │  [ ] app-data  [ ] db-data                          │
+                         ╰─────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 
-                                                                                
 [ F2 save ]  [ esc discard ]                                                    
-enter edit  F2 save  esc discard        tab next field  shift+tab previous field
+enter choose  F2 save  esc discard      tab next field  shift+tab previous field

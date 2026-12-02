@@ -6,18 +6,18 @@
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-                       ╭───────────────────────────────────────────────────────╮
-  Datenordner          │ data/db                                               │
-                       ╰───────────────────────────────────────────────────────╯
-                       ╔═══════════════════════════════════════════════════════╗
-> Volumes              ║ >[x] app-data  [x] old-volume (!)  [ ] db-data        ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       (!) ist gespeichert, steht aber nicht in den Compose-    
-                       Dateien; Leertaste hakt ab                               
-                       [!] der Dienst hat die Anfrage abgelehnt: stack settings:
-                       backup.volumes[1]: "old volume" is not a volume name -   
-                       Korrigiere das Feld.                                     
   …                                                                             
+                           ╔═══════════════════════════════════════════════════╗
+> Volumes                  ║ >[x] app-data  [x] old-volume (!)  [ ] db-data    ║
+                           ╚═══════════════════════════════════════════════════╝
+                           (!) ist gespeichert, steht aber nicht in den Compose-
+                           Dateien; Leertaste hakt ab                           
+                           [!] der Dienst hat die Anfrage abgelehnt: stack      
+                           settings: backup.volumes[1]: "old volume" is not a   
+                           volume name - Korrigiere das Feld.                   
+  …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 space Umschalten  F2 Speichern  esc verwerfen                                   

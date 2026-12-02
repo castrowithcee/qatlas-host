@@ -1,0 +1,26 @@
+◆ qhost  maintenance window closed              [?] help
+  [1 Stacks] 2 3 4 5 6                                  
+────────────────────────────────────────────────────────
+      STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
+      ──────────────────────────────────────────────────
+> [ ] demo-stack   1.4.2    1.5.0      runn…  1 warning 
+  [ ] mail-relay   3.1      up to da…  pend…  none      
+  [ ] old-tool     -        unchecked  remo…  none      
+  [ ] photo-album  2.0.1    error      roll…  1 error   
+  ╔═ Update finished ════════════════════════════════╗  
+  ║ Update of 2 stacks finished: 2 ok, 0 failed      ║gs
+  ║                                                  ║  
+  ║ Show log opens the run log in Runs.              ║  
+  ║ demo-stack: ok                                   ║  
+  ║ mail-relay: ok                                   ║  
+  ║                                                  ║  
+  ║ [ enter close ]  [ show log ]                    ║  
+  ║ n/esc/enter close  l show log                    ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                     1/6

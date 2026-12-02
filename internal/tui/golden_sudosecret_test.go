@@ -53,7 +53,7 @@ func TestGoldenSudoNotifyAddQuestion(t *testing.T) {
 
 func TestGoldenSudoKeySetQuestion(t *testing.T) {
 	goldenSecretSudo(t, "stacks.key.sudo", oneFolderBackend, func(m *Model, key string) {
-		send(m, seq(toKey, keys("e", "f2"))...)
+		send(m, seq(toKey, keys("e", "down"))...)
 		paste(m, key)
 		send(m, "f2")
 	})
@@ -65,7 +65,7 @@ func TestGoldenSudoKeyReplaceQuestion(t *testing.T) {
 		b.key = &control.KeyResult{PublicKey: "ssh-ed25519 AAAAexamplekey qhost", Fingerprint: fingerprint}
 		return b
 	}, func(m *Model, key string) {
-		send(m, seq(toKey, keys("e", "f2"))...)
+		send(m, seq(toKey, keys("e", "down"))...)
 		paste(m, key)
 		send(m, "f2")
 	})

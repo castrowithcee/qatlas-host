@@ -183,6 +183,8 @@ func (m *Model) promoteDone(res control.PromoteRunResult, done func(string, ...s
 	switch {
 	case len(res.Steps) == 0:
 		m.warn(t.Lookup(textPromoteNothing, res.Stack, res.Source))
+	case res.Result == "not-ready":
+		m.warn(t.Lookup(textPromoteNotReady, res.Stack, res.Run))
 	case res.Result != "succeeded":
 		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPromoteFailed, res.Stack, res.Result, res.Run))
 		m.keep = m.failure

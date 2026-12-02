@@ -286,11 +286,11 @@ func TestUpdateOfSeveralStacksIsOneCallPerStack(t *testing.T) {
 		t.Fatalf("calls = %v", got)
 	}
 	screen := m.render()
-	for _, want := range []string{"update finished: 1 ok, 2 failed", "APP_VERSION: 1.4.2 -> 1.5.0, succeeded",
+	for _, want := range []string{"Update of 3 stacks", "finished: 1 ok, 2 failed", "APP_VERSION: 1.4.2 -> 1.5.0, succeeded",
 		"refused: the stack has local changes", "WIKI_VERSION: 1.41.0 -> 1.42.0, rolled back", "health check failed",
 		"WIKI_VERSION: 1.42.0 -> 1.43.0, not attempted"} {
 		if !strings.Contains(screen, want) {
-			t.Errorf("summary misses %q:\n%s", want, screen)
+			t.Errorf("the progress view misses %q:\n%s", want, screen)
 		}
 	}
 }
@@ -394,7 +394,14 @@ func TestSeveralRunsJumpToTheRunsList(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
 	tick(m, 0, 5)
-	send(m, "U", "y", "l")
+	send(m, "U")
+	// The message at the end of an update comes while its progress view is closed.
+	var held []tea.Msg
+	runHeld(m, press(m, "y"), &held)
+	send(m, "esc")
+	answerHeld(t, m, &held)
+	answerHeld(t, m, &held)
+	send(m, "l")
 	if m.area != areaRuns || m.log.open {
 		t.Fatalf("area %s, log open %v", m.area, m.log.open)
 	}

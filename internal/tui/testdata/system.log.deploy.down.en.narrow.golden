@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-H service  R reload  1-6 area  q quit                                 ↑/↓ choose
+H service  m menu  R reload  1-6 area  q quit                         ↑/↓ choose

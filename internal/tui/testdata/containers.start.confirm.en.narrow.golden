@@ -1,19 +1,19 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
    1 Stacks   2 Runs   3 Settings  [4 Containers]  5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                                               [ n adopt ] [ S start ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS
       ──────────────────────────────────────────────────────────────────────────
   ▾ ■ foreign project legacy-blog (2)                                           
->     legacy-blog-db-1   stopped     example.invalid/db:15      -       0       
-      le╔═ start ══════════════════════════════════════════════════════╗0       
-  ▾ ■ fo║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║        
-      wi║   blog)?                                                     ║14      
-  ▾ ■ ow║                                                              ║        
-      de║ Starts the container and waits up to a minute until it runs  ║0       
-      de║ and, if it has a health check, is healthy. A container that  ║2       
-  ▾ ■ si║ already runs is left as it is.                               ║        
-      ex║ State: stopped (exited)                                      ║0       
-        ║                                                              ║        
+>     le╔═ start ══════════════════════════════════════════════════════╗0       
+      le║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║0       
+  ▾ ■ fo║   blog)?                                                     ║        
+      wi║                                                              ║14      
+  ▾ ■ ow║ Starts the container and waits up to a minute until it runs  ║        
+      de║ and, if it has a health check, is healthy. A container that  ║0       
+      de║ already runs is left as it is.                               ║2       
+  ▾ ■ si║ State: stopped (exited)                                      ║        
+      ex║                                                              ║0       
         ║ [ yes, do it ]  [ enter cancel ]                             ║        
         ║ y yes, do it  n/esc/enter cancel                             ║        
         ╚══════════════════════════════════════════════════════════════╝        

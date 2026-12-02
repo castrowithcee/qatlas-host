@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen  [4 ▦ Container]  5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                  [ n übernehmen ] [ S start ] [ o Log ]
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS                                       
       ───────────────────────────────────────────────────────────────────────────                                       
   ▾ ■ eigener Stack demo-stack (2)                                                                                      
@@ -12,8 +13,7 @@
 >     legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                                               
       legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                                               
   ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                                            
-      wiki-app-1         Neustart  example.invalid/wiki:1     -         14                                              
-                            ╔═ start ══════════════════════════════════════════════════════╗                            
+      wiki-app-1         Neu╔═ start ══════════════════════════════════════════════════════╗                            
                             ║ ⚠ Container legacy-blog-db-1 (fremdes Projekt legacy-blog)   ║                            
                             ║   starten (start)?                                           ║                            
                             ║                                                              ║                            

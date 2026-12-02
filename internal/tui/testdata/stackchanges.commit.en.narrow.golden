@@ -19,6 +19,6 @@
   ║ [ yes, with sudo ]  [ enter cancel ]             ║  
   ║ y yes, with sudo  n/esc/enter cancel             ║  
   ╚══════════════════════════════════════════════════╝  
-  data folders and new files below a bind mount belong  
-  to the host and are never part of it.                 
+  it. New files in a read-only mounted configuration    
+  folder are part of it.                                
                                                         

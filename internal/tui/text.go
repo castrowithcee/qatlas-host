@@ -257,8 +257,8 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.German], moveGerman())
 	maps.Copy(c[i18n.English], folderEngineEnglish())
 	maps.Copy(c[i18n.German], folderEngineGerman())
-	maps.Copy(c[i18n.English], rollbackEnglish())
-	maps.Copy(c[i18n.German], rollbackGerman())
+	maps.Copy(c[i18n.English], joinTexts(rollbackEnglish(), observeEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(rollbackGerman(), observeGerman()))
 	maps.Copy(c[i18n.English], promoteEnglish())
 	maps.Copy(c[i18n.German], promoteGerman())
 	addLateCatalogs(c)
@@ -267,20 +267,34 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 
 // addLateCatalogs adds the texts of the later areas to the catalog.
 func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
+	maps.Copy(c[i18n.English], observeViewEnglish())
+	maps.Copy(c[i18n.German], observeViewGerman())
 	maps.Copy(c[i18n.English], freeEnglish())
 	maps.Copy(c[i18n.German], freeGerman())
+	maps.Copy(c[i18n.English], secureEnglish())
+	maps.Copy(c[i18n.German], secureGerman())
 	maps.Copy(c[i18n.English], hookEnglish())
 	maps.Copy(c[i18n.German], hookGerman())
+	maps.Copy(c[i18n.English], hostBackupsEnglish())
+	maps.Copy(c[i18n.German], hostBackupsGerman())
 	maps.Copy(c[i18n.English], detailHookEnglish())
 	maps.Copy(c[i18n.German], detailHookGerman())
 	maps.Copy(c[i18n.English], detailGrantEnglish())
 	maps.Copy(c[i18n.German], detailGrantGerman())
+	maps.Copy(c[i18n.English], detailSizeEnglish())
+	maps.Copy(c[i18n.German], detailSizeGerman())
 	maps.Copy(c[i18n.English], commandEnglish())
 	maps.Copy(c[i18n.German], commandGerman())
 	maps.Copy(c[i18n.English], stackFilesEnglish())
 	maps.Copy(c[i18n.German], stackFilesGerman())
 	maps.Copy(c[i18n.English], stackChangesEnglish())
 	maps.Copy(c[i18n.German], stackChangesGerman())
+	maps.Copy(c[i18n.English], stackHistoryEnglish())
+	maps.Copy(c[i18n.German], stackHistoryGerman())
+	maps.Copy(c[i18n.English], notReadyEnglish())
+	maps.Copy(c[i18n.German], notReadyGerman())
+	maps.Copy(c[i18n.English], progressEnglish())
+	maps.Copy(c[i18n.German], progressGerman())
 }
 
 func baseCatalog() i18n.Catalogs[kittui.TextID] {
@@ -430,7 +444,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAskStart:    "Start %s?",
 			textAskStop:     "Stop %s and keep it stopped until it is started?",
 			textAskRestart:  "Restart %s?",
-			textWhatDeploy:  "Starts a run at once: a stack with backup rules is stopped and backed up first, then it pulls, starts and checks the stack, and rolls back if a step fails. Without backup rules the stack keeps running and only changed containers are recreated.",
+			textWhatDeploy:  "Starts a run at once: it pulls the images first while the stack keeps running, then a stack with backup rules is stopped and backed up, and the run starts and checks the stack and rolls back if a later step fails. Without backup rules the stack keeps running and only changed containers are recreated.",
 			textWhatUpdate:  "Each stack is backed up, committed and deployed step by step, one stack after another; a failed step is rolled back. The versions shown are from the last check, the service asks the registries again.",
 			textWhatPause:   "The maintenance window starts no run of the stack until you unpause it. Manual runs are not affected.",
 			textWhatUnpause: "The maintenance window may run the stack again.",
@@ -625,7 +639,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAskStart:    "%s starten (start)?",
 			textAskStop:     "%s stoppen (stop) und gestoppt lassen, bis er gestartet wird?",
 			textAskRestart:  "%s neu starten (restart)?",
-			textWhatDeploy:  "Startet sofort einen Lauf: ein Stack mit Backup-Regeln wird zuerst gestoppt und gesichert, dann lädt, startet und prüft der Lauf den Stack und macht bei einem fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln läuft der Stack weiter und nur geänderte Container werden neu erzeugt.",
+			textWhatDeploy:  "Startet sofort einen Lauf: er lädt zuerst die Images, während der Stack weiterläuft, dann wird ein Stack mit Backup-Regeln gestoppt und gesichert, und der Lauf startet und prüft den Stack und macht bei einem später fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln läuft der Stack weiter und nur geänderte Container werden neu erzeugt.",
 			textWhatUpdate:  "Jeder Stack wird gesichert, per Commit geändert und Schritt für Schritt ausgerollt, ein Stack nach dem anderen; ein fehlgeschlagener Schritt wird zurückgerollt. Die gezeigten Versionen stammen aus der letzten Prüfung, der Dienst fragt die Registries erneut ab.",
 			textWhatPause:   "Das Wartungsfenster startet keinen Lauf des Stacks, bis du die Pause aufhebst. Manuelle Läufe bleiben möglich.",
 			textWhatUnpause: "Das Wartungsfenster darf den Stack wieder ausführen.",
