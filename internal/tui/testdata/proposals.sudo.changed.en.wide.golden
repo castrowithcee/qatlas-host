@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
   stack folder                                                                                                    p-0005
                                                                                                                         
   why proposed: The demo stacks live in this folder and should be deployed from it.                                     
@@ -23,7 +24,6 @@
                             ║ [ enter close ]                                              ║                            
                             ║ n/esc/enter close                                            ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
