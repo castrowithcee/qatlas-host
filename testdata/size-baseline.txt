@@ -108,7 +108,6 @@ cx internal/engine/revertfolder.go:Engine.RevertFolder 18
 cx internal/engine/rollback_test.go:TestPausedStackGetsNoRunsUntilResumed 18
 cx internal/engine/rollback_test.go:TestRollbackWaitsForOtherRuns 16
 cx internal/engine/run.go:run.record 29
-cx internal/engine/run.go:run.revert 16
 cx internal/engine/run.go:run.secured 30
 cx internal/engine/settings.go:Engine.settingsBase 21
 cx internal/engine/settings_test.go:TestRemoveSettingsCommitsTheDeletionAndLeavesDeployOnly 16
@@ -404,7 +403,6 @@ len internal/engine/revertfolder.go:Engine.RevertFolder 63
 len internal/engine/run.go:run.record 101
 len internal/engine/run.go:run.revert 67
 len internal/engine/run.go:run.secured 119
-len internal/engine/settings.go:Engine.settingsBase 61
 len internal/engine/update.go:Engine.UpdateWhile 75
 len internal/engine/update_test.go:TestUpdateRefusals 78
 len internal/formatnum/inventory_test.go:writerFiles 68

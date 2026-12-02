@@ -49,7 +49,7 @@ func (e *Engine) countedAll(ctx context.Context, b Binding) ([]counted, []stacks
 	if err != nil {
 		return nil, nil, fmt.Errorf("read stacks: %w", err)
 	}
-	byFolder, _ := countedChanges(status, list)
+	byFolder := countedChanges(status, list)
 	var out []counted
 	for folder, cs := range byFolder {
 		owner := ""
@@ -186,9 +186,7 @@ func (e *Engine) Discard(ctx context.Context, rels []string) error {
 	return nil
 }
 
-// blocksFolder reports whether a local change keeps the folder from following a commit: one outside every
-// stack or one in the folder itself.
+// blocksFolder reports whether a local change in the folder itself keeps it from following a commit.
 func blocksFolder(folder string, changes []gitrepo.Change, list []stacks.Stack) bool {
-	local, dirty := classify(changes, list)
-	return dirty || len(local[folder]) > 0
+	return len(classify(changes, list)[folder]) > 0
 }
