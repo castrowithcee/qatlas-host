@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                                                      [ N reject ] [ A approve ]
   stack folder                                                            p-0004
                                                                                 
   why proposed: Clone the shared demo stacks \x1b[31mso the team can deploy     
@@ -20,5 +21,4 @@
     folder: /srv/new-example                                                    
     case: clone (the folder is missing or empty and gets a clone of a           
     repository)                                                                 
-esc back  A approve  N reject  m menu  R reload  1-6 area  q quit               
-                                                               ↑/↓ scroll  19/30
+esc back  m menu  R reload  1-6 area  q quit                   ↑/↓ scroll  19/30
