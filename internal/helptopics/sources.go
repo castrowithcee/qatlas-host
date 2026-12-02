@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(60, helptopics.Topic{Name: "sources", Short: "Several stack folders on one host: taking over a folder, ids, deploy keys, unique stack names, their history, and showing or discarding uncommitted changes", Text: sourcesTopic})
+	register(60, helptopics.Topic{Name: "sources", Short: "Several stack folders on one host: taking over a folder, ids, deploy keys, unique stack names, their history, and showing or discarding uncommitted changes", Text: sourcesShort, Full: sourcesTopic})
 }
 
 const sourcesTopic = `A host can deploy from several stack folders, each a source with its own clone, engine state, poll and deploy key. Commands on a stack need no source: a stack is named by its Compose project, and the service finds its folder.
