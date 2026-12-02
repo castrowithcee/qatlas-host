@@ -6,7 +6,7 @@ screens: [system/folders]
 ---
 # Folders
 
-The browser shows the whole host from the root: name, size, change time, permissions and owner. A .git folder is only read.
+The browser shows the whole host from the root: name, size, change time, permissions and owner.
 
 - {up} and {down} mark an entry, {enter} opens a folder or shows a file.
 - {back} goes up one folder. At the root it leads to the tab line.
@@ -16,4 +16,6 @@ The browser shows the whole host from the root: name, size, change time, permiss
 - {new}, {rename}, {copy} and {delete} change entries. Each asks first and shows the exact commands.
 - {reload} reads the folder again.
 
-If a folder or file cannot be read without root, the browser asks to read it with sudo. Nothing is changed by reading.
+A .git folder is only read.
+
+Details: `qhost help host-tui`, `man qhost-host-folder`.

@@ -1,6 +1,6 @@
 ---
 title: Gemeinsame Dialoge
-keywords: [Dialoge, Bestätigung, Fragen, sudo, Ergebnisse]
+keywords: [Dialoge, Fragen, sudo, Ergebnisse]
 ---
 # Gemeinsame Dialoge
 
