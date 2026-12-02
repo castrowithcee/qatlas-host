@@ -27,15 +27,18 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"prefix, variant and build marker of the current tag are candidates, never a pre-release or a moving tag\n" +
 	"such as 'latest' or '2'; a filter narrows that further and is not anchored, so write ^ and $ yourself (see\n" +
 	"qhost help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
-	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n\n" +
+	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n" +
+	"A variable that is the tag of several images lists one row per image and only offers versions all those\n" +
+	"images have; if the registry cannot be asked for one of them, every row of the variable shows an error.\n\n" +
+	"Several stacks may be named, if they are all in one engine; the result lists them in the order given.\n\n" +
 	"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
 	"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +
 	"own; that check only stores the result, updates nothing and sends no notice.\n" +
 	"With --refresh the service asks the registries now and stores the result. Nothing in any stack, in the\n" +
 	"repository or in a deployment is changed. A private registry needs a stored login (see qhost help\n" +
 	"credentials); without one it is asked anonymously. Without --refresh it runs without sudo for an\n" +
-	"administrator in the group qhost; --refresh needs sudo. --refresh for one stack, without --changelog, also runs\n" +
-	"without sudo when a grant for update.check covers the stack (see qhost help grants).\n\n" +
+	"administrator in the group qhost; --refresh needs sudo. --refresh for named stacks, without --changelog, also runs\n" +
+	"without sudo when a grant for update.check covers each of them (see qhost help grants).\n\n" +
 	"With --changelog the release notes between the current and the available version are shown instead of\n" +
 	"the version table (see qhost stack changelog).\n\n" +
 	"With --suggest and one stack the command shows, per image version variable, the tag filter derived from the\n" +
@@ -51,22 +54,25 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 	var engine string
 	var sg suggestFlags
 	cmd := &cobra.Command{
-		Use:   "updates [stack] [--refresh] [--changelog] | --suggest <stack> [--var <VAR>] [--filter <regex>]",
+		Use:   "updates [stack]... [--refresh] [--changelog] | --suggest <stack> [--var <VAR>] [--filter <regex>]",
 		Short: "Show the current and the available image versions of the stacks",
 		Long:  updatesLong,
-		Args:  cobra.MaximumNArgs(1),
+		Args:  cobra.ArbitraryArgs,
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := checkSuggestUsage(sg, refresh, withChangelog, args); err != nil {
 				return err
 			}
 			a := control.UpdatesArgs{Refresh: refresh, Changelog: withChangelog}
-			if len(args) == 1 {
-				a.Stack = args[0]
-				if err := routeStacks(c, state, engine, a.Stack); err != nil {
+			stacks := args
+			if len(args) > 0 {
+				if err := routeStacks(c, state, engine, args...); err != nil {
 					return err
 				}
-			} else if err := routeInstance(c, engine); err != nil {
-				return err
+			} else {
+				if err := routeInstance(c, engine); err != nil {
+					return err
+				}
+				stacks = []string{""} // the whole engine in one call
 			}
 			limit := client.CallTimeout
 			if refresh {
@@ -76,14 +82,11 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 				limit += control.ChangelogTimeout
 			}
 			if sg.suggest {
-				return runSuggest(c, program, state, a.Stack, sg)
+				return runSuggest(c, program, state, args[0], sg)
 			}
-			var res control.UpdatesResult
-			if err := callFor(c.Context(), limit, targetOf(c.Context()).endpoint(), control.UpdatesListCommand, a, &res); err != nil {
-				if errors.Is(err, client.ErrNotRunning) {
-					state.seen = true
-				}
-				return targetFailure(c.Context(), err)
+			res, err := listUpdates(c, state, limit, a, stacks)
+			if err != nil {
+				return err
 			}
 			if withChangelog {
 				return encodeChangelogs(c.OutOrStdout(), program.Format(), changelogsOfUpdates(res))
@@ -96,6 +99,24 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 	addSuggestFlags(cmd, &sg)
 	addEngineFlag(cmd, &engine, optionalStackEngineUsage, stackEngineNote+" "+wholeEngineNote)
 	return cmd
+}
+
+// listUpdates asks the service once per named stack, as it lists one stack or all, and joins the lists.
+func listUpdates(c *cobra.Command, state *notRunning, limit time.Duration, a control.UpdatesArgs, stacks []string) (control.UpdatesResult, error) {
+	var res control.UpdatesResult
+	for _, s := range stacks {
+		var one control.UpdatesResult
+		a.Stack = s
+		if err := callFor(c.Context(), limit, targetOf(c.Context()).endpoint(), control.UpdatesListCommand, a, &one); err != nil {
+			if errors.Is(err, client.ErrNotRunning) {
+				state.seen = true
+			}
+			return res, targetFailure(c.Context(), err)
+		}
+		res.Stacks = append(res.Stacks, one.Stacks...)
+		res.NotChecked = append(res.NotChecked, one.NotChecked...)
+	}
+	return res, nil
 }
 
 var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "error"}

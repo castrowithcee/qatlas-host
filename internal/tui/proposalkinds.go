@@ -18,10 +18,10 @@ import (
 // kindEffect is the content of a proposal of the kind stack-settings, window or notify-channel and, for an open one, how it
 // differs from what applies now. The content is data: it is shown and sent to the service, never run.
 type kindEffect struct {
-	kind     string
-	stack    string
-	settings control.StackSettings
-	window   control.WindowSetArgs
+	kind    string
+	stack   string
+	content control.ProposalStackSettings
+	window  control.WindowSetArgs
 	// host is set for a window proposal of the system deploy service, which changes the host window; one from a
 	// rootless instance changes the own window of that instance.
 	host    bool
@@ -37,6 +37,8 @@ type kindEffect struct {
 	worked  bool
 	had     bool
 	changes []approval.Change
+	// hold is what would turn a write of the settings away now, nil when nothing is in the way.
+	hold *control.StackSettingsHold
 	// noStack is set when the stack of the proposal does not exist.
 	noStack bool
 	// taken is set when a channel of the name of the proposal exists, which refuses the approval.
@@ -71,7 +73,7 @@ func loadKind(ctx context.Context, b Backend, msg *proposalMsg) {
 			msg.bad = true
 			return
 		}
-		eff.stack, eff.settings = c.Stack, c.Settings
+		eff.stack, eff.content = c.Stack, c
 		raw, _ = json.Marshal(c.Settings)
 	case control.ProposalKindGrant:
 		var ok bool
@@ -145,12 +147,17 @@ func settingsKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
 		eff.noStack = errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack
 		return err
 	}
+	eff.hold = cur.Hold
 	var before []byte
 	if cur.Settings != nil {
 		eff.had = true
 		before, _ = json.Marshal(cur.Settings)
 	}
-	after, _ := json.Marshal(eff.settings)
+	merged, err := eff.content.Merge(cur.Settings)
+	if err != nil {
+		return err
+	}
+	after, _ := json.Marshal(merged)
 	eff.changes, err = approval.Diff(before, after)
 	return err
 }
@@ -220,8 +227,24 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	return lines
 }
 
-// kindEffectLines is what applying the proposal now would change: each changed value before and after, in full.
+// kindEffectLines is what would keep the proposal from being applied now, first so it shows without scrolling,
+// followed by what applying it would change.
 func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
+	var lines []string
+	t := m.text
+	if h := eff.hold; h != nil {
+		if len(h.Runs) > 0 {
+			lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textPropHoldRuns, strings.Join(h.Runs, ", ")), width)...)
+		}
+		if h.Local != "" {
+			lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textPropHoldLocal, h.Local), width)...)
+		}
+	}
+	return append(lines, m.kindChangeLines(eff, width)...)
+}
+
+// kindChangeLines is each changed value before and after, in full.
+func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 	t := m.text
 	none := t.Lookup(textNoValue)
 	value := func(s string) string {
@@ -337,7 +360,7 @@ func approveKindAndApply(ctx context.Context, b Backend, p *proposalCtx, eff *ki
 	applied := kindApplied{eff: eff}
 	var err error
 	if eff.kind == control.ProposalKindStackSettings {
-		applied.settings, err = b.StackSettingsSet(ctx, eff.stack, eff.settings)
+		applied.settings, err = applySettingsProposal(ctx, b, eff.content)
 	} else {
 		if hostWindowEngine(p.engine) {
 			applied.window, err = b.HostWindowSet(ctx, eff.window)
@@ -345,7 +368,7 @@ func approveKindAndApply(ctx context.Context, b Backend, p *proposalCtx, eff *ki
 			applied.window, err = b.WindowSet(ctx, eff.window)
 		}
 	}
-	result := control.ProposalResultArgs{ID: p.id, Fingerprint: p.fingerprint, Applied: err == nil}
+	result := control.ProposalResultArgs{ID: p.id, Fingerprint: p.fingerprint, Applied: err == nil, Retry: control.TurnedAwayForNow(err)}
 	var res any = applied
 	if err != nil {
 		result.Message, res = failureMessage(err), nil
@@ -399,4 +422,26 @@ func (m *Model) kindProposalLines(lines []string, width int) []string {
 		return lines
 	}
 	return append(lines, m.kindEffectLines(v.kind, width)...)
+}
+
+// applySettingsProposal writes what the approved proposal changes: the settings are read again, a section the
+// proposal names that changed since it was submitted refuses for good, and the current settings with the named
+// sections replaced are written through the call the forms use.
+func applySettingsProposal(ctx context.Context, b Backend, c control.ProposalStackSettings) (control.StackSettingsSetResult, error) {
+	cur, err := b.StackSettings(ctx, c.Stack)
+	if err != nil {
+		return control.StackSettingsSetResult{}, err
+	}
+	stale, err := c.Stale(cur.Settings)
+	if err != nil {
+		return control.StackSettingsSetResult{}, err
+	}
+	if stale != "" {
+		return control.StackSettingsSetResult{}, &control.StaleSectionError{Section: stale}
+	}
+	merged, err := c.Merge(cur.Settings)
+	if err != nil {
+		return control.StackSettingsSetResult{}, err
+	}
+	return b.StackSettingsSet(ctx, c.Stack, merged)
 }

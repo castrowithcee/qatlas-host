@@ -404,8 +404,6 @@ func updateAnswer(ctx context.Context, err error) error {
 		return control.NewError(code, printable(pe.Error()))
 	case errors.Is(err, engine.ErrNotDeployed), errors.Is(err, engine.ErrUndeployed), errors.Is(err, engine.ErrStalePlan):
 		return control.NewError(control.CodeNotUpdatable, err.Error())
-	case errors.Is(err, engine.ErrCopyChanges):
-		return control.NewError(control.CodeLocalChanges, err.Error())
 	case ctx.Err() != nil:
 		return control.NewError(control.CodeBusy, "the update check did not finish in time")
 	}

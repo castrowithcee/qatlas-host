@@ -24,7 +24,7 @@ var (
 	ErrSourceChanged     = errors.New("the source stack deployed another commit since the preview; preview again")
 	ErrAmbiguousImage    = errors.New("the source stack runs one image in different versions")
 	ErrLowerVersion      = errors.New("the source version is lower than the target's; to go back to an earlier version use 'qhost stack rollback'")
-	ErrSharedVariable    = errors.New("the variable is the tag of more than one image")
+	ErrSharedVariable    = errors.New("the source does not run all images of a variable in one version")
 	ErrNotInEnv          = errors.New("the version is not set in the stack's .env")
 )
 
@@ -166,7 +166,9 @@ func sourceVersions(src PromoteSource) (map[string]string, error) {
 // PreviewPromote works out what Promote would do, refusing as Promote does, and changes nothing. The target is
 // refused as an update by hand to a chosen version refuses it. Every variable of the target whose image the
 // source runs in another version moves to the source's version; check judges each such move. A higher
-// version is taken, the same one is left, and a lower one is refused with ErrLowerVersion.
+// version is taken, the same one is left, and a lower one is refused with ErrLowerVersion. A variable of
+// several images moves in one step, when the source runs all of them in the same version, else it is
+// refused with ErrSharedVariable.
 func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteSource, check VersionCheck, digest ManifestDigest) (PromotePreview, error) {
 	if err := checkSource(src.State); err != nil {
 		return PromotePreview{}, err
@@ -183,20 +185,12 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 	if o := src.State.Observe; o != nil && o.Until.After(e.cfg.Clock.Now()) {
 		prev.Observe = o
 	}
-	seen := map[string]string{}
-	for _, img := range st.Images {
-		if img.Var == "" {
-			continue
-		}
-		if repo, dup := seen[img.Var]; dup {
-			if repo != img.Image {
-				return PromotePreview{}, fmt.Errorf("%w: %s", ErrSharedVariable, img.Var)
-			}
-			continue
-		}
-		seen[img.Var] = img.Image
-		to, ok := versions[img.Image]
+	for _, group := range variableGroups(st.Images) {
+		img := group[0]
+		to, ok, err := sharedVersion(group, versions)
 		switch {
+		case err != nil:
+			return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
 		case !ok:
 			prev.Kept = append(prev.Kept, img.Var)
 			continue
@@ -204,8 +198,10 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 			prev.Unchanged = append(prev.Unchanged, img.Var)
 			continue
 		}
-		if err := prev.judge(ctx, img, to, src, check, digest); err != nil {
-			return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
+		for _, one := range group {
+			if err := prev.judge(ctx, one, to, src, check, digest); err != nil {
+				return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
+			}
 		}
 		prev.Steps = append(prev.Steps, VersionStep{Variable: img.Var, From: img.Value, To: to})
 	}
@@ -234,7 +230,7 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	if err != nil {
 		return PromoteResult{}, err
 	}
-	st, deployed, err := e.takeTarget(ctx, b, target, prev.Steps)
+	st, deployed, err := e.takeTarget(ctx, b, target, "promote", prev.Steps)
 	if err != nil {
 		return PromoteResult{}, err
 	}
@@ -247,9 +243,9 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	}()
 
 	res := PromoteResult{PromotePreview: prev}
-	r, err := e.stepRun(b, st, deployed, TriggerPromote)
+	r, err := e.queuedStep(b, st, deployed, TriggerPromote, nil)
 	if err != nil {
-		res.Error = "the run log cannot be created"
+		res.Error = "the run did not begin"
 		e.cfg.Logger.Error("promote not started", "stack", target, "error", err)
 		return res, nil
 	}
@@ -269,9 +265,10 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	return res, nil
 }
 
-// takeTarget takes the target's slot for the promotion and returns the stack and its deployed commit, refusing
-// it as an update is refused and when it no longer has the versions the steps start from.
-func (e *Engine) takeTarget(ctx context.Context, b Binding, target string, steps []VersionStep) (stacks.Stack, string, error) {
+// takeTarget takes the target's slot for an update or a promotion, named by label, and returns the stack and
+// its deployed commit, refusing it as an update is refused and when it no longer has the versions the steps
+// start from.
+func (e *Engine) takeTarget(ctx context.Context, b Binding, target, label string, steps []VersionStep) (stacks.Stack, string, error) {
 	if err := e.lockCommand(ctx); err != nil {
 		return stacks.Stack{}, "", err
 	}
@@ -280,7 +277,7 @@ func (e *Engine) takeTarget(ctx context.Context, b Binding, target string, steps
 	if err != nil {
 		return stacks.Stack{}, "", err
 	}
-	if err := e.take(target, "promote"); err != nil {
+	if err := e.take(target, label); err != nil {
 		return stacks.Stack{}, "", err
 	}
 	deployed, err := e.updateBase(ctx, b, target, st.Folder, head, false)

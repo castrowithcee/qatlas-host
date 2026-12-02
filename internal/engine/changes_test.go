@@ -32,8 +32,8 @@ func TestChangesListAllStacksWithKindAndPathBelowTheFolder(t *testing.T) {
 			{Code: " D", Path: "gone/compose.yaml"},
 			// the host's own files and the files of the host's mounts do not count
 			{Code: "??", Path: "web/secrets.env"}, {Code: "??", Path: "web/data/x.db"}, {Code: "??", Path: "web/uploads/a.jpg"},
-			// a file outside every stack folder is no change that classify counts for a stack
-			{Code: "??", Path: "README.md"},
+			// files outside every stack list without a stack, in the root and in a dot folder
+			{Code: "??", Path: "README.md"}, {Code: "??", Path: ".notes/a.md"},
 		}
 	})
 	got, err := r.eng.Changes(t.Context())
@@ -41,6 +41,7 @@ func TestChangesListAllStacksWithKindAndPathBelowTheFolder(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []Change{
+		{".notes/a.md", ChangeNew, ""}, {"README.md", ChangeNew, ""},
 		{"db/.env", ChangeModified, "db"}, {"gone/compose.yaml", ChangeDeleted, ""}, {"web/.env", ChangeModified, "web"},
 		{"web/added.yaml", ChangeNew, "web"}, {"web/notes.txt", ChangeNew, "web"}, {"web/old/compose.yaml", ChangeDeleted, "web"},
 	}
@@ -94,7 +95,7 @@ func TestDiscardTakesBackOnlyTheNamedFilesAndTheFindingsGo(t *testing.T) {
 		t.Fatal(err)
 	}
 	res := r.poll()
-	if hasFinding(r.stack("web"), FindingLocalChanges) || hasFinding(r.stack("db"), FindingLocalChanges) || !res.FastForwarded {
+	if hasFinding(r.stack("web"), FindingLocalChanges) || hasFinding(r.stack("db"), FindingLocalChanges) || !slices.Equal(res.Started, []string{"web"}) {
 		t.Fatalf("res = %+v, web = %+v, db = %+v", res, r.stack("web"), r.stack("db"))
 	}
 }

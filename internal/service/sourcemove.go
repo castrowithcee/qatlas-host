@@ -70,12 +70,15 @@ func (m *mover) warn(code, reason, fix string, items ...string) {
 
 func (m *mover) run(ctx context.Context) error {
 	a := m.args
-	v, err := m.s.decide(ctx, control.SourceInspectArgs{Path: a.Path})
+	v, err := m.s.decide(ctx, control.SourceInspectArgs{Path: a.Path, Include: a.Include})
 	if err != nil {
 		return err
 	}
 	if v.plan != nil {
 		defer v.plan.close()
+		if err := onlyUnused(v.plan); err != nil {
+			return err
+		}
 	}
 	validPath := v.kase != control.SourceCaseReject || checkDirShape(a.Path) == nil
 	if validPath {
@@ -99,7 +102,7 @@ func (m *mover) run(ctx context.Context) error {
 		return nil
 	}
 	m.res.PlannedFiles = v.plan.planned
-	m.res.Excluded = v.plan.excluded
+	m.res.Excluded, m.res.Included = v.plan.excluded, v.plan.chosen
 	m.res.Ignore = v.plan.ignoreResult()
 	m.checkContainers(ctx)
 	if v.loadErr != nil {
@@ -189,12 +192,9 @@ func (m *mover) checkProject(list []stacks.Stack) {
 		return
 	}
 	st := list[0]
-	m.res.BindMounts = mapAll(st.BindMounts, maskControl)
+	m.res.BindMounts = mapAll(st.DataMounts(), maskControl)
 	red := &redact.Redactor{}
 	registerStackSecrets(red, st)
-	for _, val := range st.Env {
-		red.Add(val)
-	}
 	text := func(t string) string { return printable(red.Apply(t)) }
 	if st.Err != nil {
 		m.block(control.MoveStackUnreadable, "the project cannot be read: "+text(st.Err.Error()),
@@ -213,11 +213,11 @@ func (m *mover) checkProject(list []stacks.Stack) {
 		m.block(control.MoveStackUnreadable, "the project name in the target cannot be resolved: "+text(err.Error()),
 			"Set COMPOSE_PROJECT_NAME in .env or name in the compose file.")
 	} else {
-		m.res.NewProject = text(newName)
+		m.res.NewProject = printable(newName)
 		if newName != m.res.Project {
 			m.block(control.MoveProjectName,
 				fmt.Sprintf("the Compose project name would change from %s to %s: containers and named volumes belong to the old name, so a deploy would create new, empty volumes; qhost renames nothing",
-					maskControl(m.res.Project), text(newName)),
+					maskControl(m.res.Project), printable(newName)),
 				fmt.Sprintf("Pin the old name yourself, with 'name: %s' in the compose file or COMPOSE_PROJECT_NAME in .env, then run the preview again.", maskControl(m.res.Project)))
 		}
 		m.checkNameTaken(newName)
@@ -249,7 +249,7 @@ func (m *mover) checkProject(list []stacks.Stack) {
 	var fixed []string
 	for _, f := range st.Findings {
 		if f.Kind == stacks.FindingFixedTag {
-			fixed = append(fixed, text(f.Service+": "+f.Image))
+			fixed = append(fixed, printable(f.Service+": "+f.Image))
 		}
 	}
 	if len(fixed) > 0 {

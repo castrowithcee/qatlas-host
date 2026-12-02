@@ -38,6 +38,7 @@ type moveFake struct {
 	targetGroupWritable   bool
 	headReadWithFolderOut []bool
 	sizes                 []control.StackSize
+	chosen                string // a README the preview names as chosen (see shaped)
 	sizeErr               *control.Error
 }
 
@@ -76,7 +77,7 @@ func startMove(t *testing.T, change func(*moveFake), inSystemEngine ...bool) *mo
 	}
 	preview := movePreview()
 	preview.Running = []control.SourceMoveRunning{{Container: "myapp-app-1", Project: "myapp"}}
-	preview.BindMounts = []string{"data"}
+	preview = f.shaped(preview)
 	startFakeService(t, fakeHandlers{
 		control.StatusCommand: statusWith([]string{f.into}),
 		control.SourceMoveCommand: func(raw json.RawMessage) any {
@@ -105,12 +106,12 @@ func startMove(t *testing.T, change func(*moveFake), inSystemEngine ...bool) *mo
 		control.SourceFolderCommitCommand: func(raw json.RawMessage) any {
 			var a control.SourceFolderCommitArgs
 			_ = json.Unmarshal(raw, &a)
-			f.record("commit")
+			f.record("commit" + strings.Join(a.Include, ","))
 			info, err := os.Stat(filepath.Join(f.target, "compose.yaml"))
 			f.mu.Lock()
 			defer f.mu.Unlock()
 			f.targetGroupWritable = err == nil && info.Mode().Perm()&0o060 == 0o060 && !exists(f.path)
-			if a.Path != f.into || a.Folder != "myapp" || a.Head != f.head || strings.Join(a.Files, ",") != ".env,compose.yaml" {
+			if a.Path != f.into || a.Folder != "myapp" || a.Head != f.head || strings.Join(a.Files, ",") != strings.Join(preview.PlannedFiles, ",") {
 				return control.NewError(control.CodeInvalid, "unexpected commit arguments")
 			}
 			if f.commitErr != nil && !f.commitLands {

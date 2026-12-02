@@ -42,7 +42,7 @@ func TestSetSettingsCommitsPushesAndFollows(t *testing.T) {
 		cs[0].Old != nil || string(cs[0].New) != string(want) || cs[0].Base != commit(1) {
 		t.Fatalf("commits = %+v", cs)
 	}
-	if !strings.HasPrefix(string(want), "version: 1\nupdate:\n  mode: automatic\n") {
+	if !strings.HasPrefix(string(want), "version: 2\nupdate:\n  mode: automatic\n") {
 		t.Fatalf("content = %q", want)
 	}
 	if !slices.Equal(r.copy.pushed, []string{c}) || !slices.Equal(r.copy.ffTo, []string{c}) {
@@ -77,10 +77,6 @@ func TestSetSettingsRefusesWithoutCommit(t *testing.T) {
 		if _, err := r.eng.SetSettings(ctx, c.stack, rulesOf(t, c.settings)); !errors.Is(err, c.want) {
 			t.Errorf("%s: err = %v, want %v", name, err, c.want)
 		}
-	}
-	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Path: "README.md"}} })
-	if _, err := r.eng.SetSettings(ctx, "web", rulesOf(t, automaticSettings)); !errors.Is(err, ErrCopyChanges) {
-		t.Errorf("local changes: err = %v", err)
 	}
 	if n := r.copy.called("commit"); n != 0 || len(r.copy.pushed) != 0 {
 		t.Fatalf("commits %d, pushes %v", n, r.copy.pushed)
@@ -194,10 +190,6 @@ func TestRemoveSettingsRefusals(t *testing.T) {
 	ctx := context.Background()
 	if _, err := r.eng.RemoveSettings(ctx, "nope"); !errors.Is(err, ErrUnknownStack) {
 		t.Errorf("unknown stack: %v", err)
-	}
-	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Path: "README.md"}} })
-	if _, err := r.eng.RemoveSettings(ctx, "web"); !errors.Is(err, ErrCopyChanges) {
-		t.Errorf("local changes: %v", err)
 	}
 	if len(r.copy.commits) != 0 || len(r.copy.pushed) != 0 {
 		t.Fatalf("commits %d, pushes %v", len(r.copy.commits), r.copy.pushed)

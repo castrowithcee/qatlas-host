@@ -112,9 +112,12 @@ type Check struct {
 
 // HTTPCheck is an HTTP probe.
 type HTTPCheck struct {
-	URL     string
-	Status  int
-	Timeout time.Duration
+	URL    string
+	Status int
+	// ReadyWithin is how long a run waits for the stack to answer after the start; RequestTimeout bounds one
+	// request and is at most ReadyWithin.
+	ReadyWithin    time.Duration
+	RequestTimeout time.Duration
 	// Contains must appear, Excludes must not appear, in the first 64 KiB of the response; empty is unset.
 	Contains string
 	Excludes string
@@ -161,10 +164,7 @@ type BackupSettings struct {
 	Retention *RetentionSettings `yaml:"retention,omitempty" json:"retention,omitempty"`
 }
 
-const (
-	defaultKeep    = 7
-	defaultTimeout = 10 * time.Second
-)
+const defaultKeep = 7
 
 var (
 	stackName    = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,62}$`) // as backup.ValidStack
@@ -175,8 +175,8 @@ var (
 // settingsLabel starts every error about the settings of a stack.
 const settingsLabel = "stack settings"
 
-// settingsVersion is the format number of the settings file.
-const settingsVersion = 1
+// settingsVersion is the format number of the settings file; format 1 is still read, see upgradeSettings.
+const settingsVersion = 2
 
 // readSettings loads the settings of the stack called name from the working copy at root; nil, nil when the
 // stack has none.
@@ -209,7 +209,7 @@ func CheckSettingsFormat(file string, data []byte) error {
 	if head.Version != nil {
 		n = *head.Version
 	}
-	return formatnum.Check(file, "version", n, settingsVersion)
+	return formatnum.Check(file, "version", n, settingsVersion, settingsVersionV1)
 }
 
 func parseSettings(file string, data []byte) (*Rules, error) {
@@ -221,7 +221,7 @@ func parseSettings(file string, data []byte) (*Rules, error) {
 	dec.KnownFields(true)
 	if err := dec.Decode(&raw); err != nil {
 		if errors.Is(err, io.EOF) {
-			return nil, fmt.Errorf("%s: empty; at least 'version: 1' is required", settingsLabel)
+			return nil, fmt.Errorf("%s: empty; at least 'version: 2' is required", settingsLabel)
 		}
 		msg := unknownField.ReplaceAllString(err.Error(), `unknown field $1`)
 		msg = strings.TrimPrefix(msg, "yaml: ")
@@ -229,6 +229,9 @@ func parseSettings(file string, data []byte) (*Rules, error) {
 	}
 	if err := dec.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
 		return nil, fmt.Errorf("%s: only one YAML document is allowed", settingsLabel)
+	}
+	if err := upgradeSettings(&raw); err != nil {
+		return nil, fmt.Errorf("%s: %w", settingsLabel, err)
 	}
 	rules, err := validateRules(raw)
 	if err != nil {
@@ -240,8 +243,8 @@ func parseSettings(file string, data []byte) (*Rules, error) {
 // Settings returns the rules in their file form with every default written out, so that equal rules give
 // equal settings and ParseSettings gives the rules back.
 func (r *Rules) Settings() Settings {
-	one := settingsVersion
-	s := Settings{Version: &one, Update: &UpdateSettings{
+	ver := settingsVersion
+	s := Settings{Version: &ver, Update: &UpdateSettings{
 		Mode: ptr(r.Update.Mode), Trigger: ptr(r.Update.Trigger), Ceiling: ptr(r.Update.Ceiling), Major: ptr(r.Update.Major),
 		Observe: ptr(int(r.Update.Observe / time.Minute)),
 	}}
@@ -281,7 +284,8 @@ func (r *Rules) Settings() Settings {
 	s.Promote = r.promoteSettings()
 	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
 	if h := r.Check.HTTP; h != nil {
-		s.Check.HTTP = &HTTPSettings{URL: h.URL, Status: ptr(h.Status), Timeout: ptr(h.Timeout.String())}
+		s.Check.HTTP = &HTTPSettings{URL: h.URL, Status: ptr(h.Status),
+			ReadyWithin: ptr(durText(h.ReadyWithin)), RequestTimeout: ptr(durText(h.RequestTimeout))}
 		if h.Contains != "" {
 			s.Check.HTTP.Contains = ptr(h.Contains)
 		}
@@ -320,7 +324,7 @@ func oneOf(path, got string, allowed ...string) error {
 
 func validateRules(raw Settings) (*Rules, error) {
 	if raw.Version == nil || *raw.Version != settingsVersion {
-		return nil, errors.New("version: must be 1")
+		return nil, errors.New("version: must be 2")
 	}
 	r := &Rules{Update: Update{Mode: ModeManual, Trigger: TriggerWindow, Interval: DefaultIntervalSeconds * time.Second, Ceiling: CeilingMinor, Major: MajorStepwise, Observe: DefaultObserveMinutes * time.Minute},
 		Check: Check{Containers: true}, PromoteCompare: raw.Promote.compare()}

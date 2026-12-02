@@ -95,7 +95,6 @@ cx internal/diagnose/diagnose_test.go:fakeService.call 16
 cx internal/engine/actions_test.go:TestStopMarksStackAndOnlyStartClearsIt 18
 cx internal/engine/datadirs_test.go:TestMissingDataDirsBlockTheStartAndNotify 21
 cx internal/engine/engine.go:Engine.poll 55
-cx internal/engine/engine_test.go:TestLocalChangesSkipTheStackAndLeaveTheCopyUntouched 17
 cx internal/engine/hold_test.go:TestHoldsAreIdempotentAndUnknownStacksRefused 20
 cx internal/engine/local_test.go:TestLocalFailedUpdateIsRevertedLocally 18
 cx internal/engine/monitor_test.go:TestMonitorRecordRoundTripValidationAndOldState 17
@@ -109,14 +108,12 @@ cx internal/engine/revertfolder.go:Engine.RevertFolder 18
 cx internal/engine/rollback_test.go:TestPausedStackGetsNoRunsUntilResumed 18
 cx internal/engine/rollback_test.go:TestRollbackWaitsForOtherRuns 16
 cx internal/engine/run.go:run.record 29
-cx internal/engine/run.go:run.revert 16
 cx internal/engine/run.go:run.secured 30
 cx internal/engine/settings.go:Engine.settingsBase 21
 cx internal/engine/settings_test.go:TestRemoveSettingsCommitsTheDeletionAndLeavesDeployOnly 16
 cx internal/engine/settings_test.go:TestSetSettingsCommitsPushesAndFollows 22
 cx internal/engine/state.go:validateMonitor 18
 cx internal/engine/state.go:validateState 20
-cx internal/engine/update.go:Engine.UpdateWhile 18
 cx internal/engine/update_test.go:TestUpdateCommitsPushesAndDeploysOneStep 32
 cx internal/engine/update_test.go:TestUpdateFailureInTheMiddleStepRevertsOnlyThatStep 18
 cx internal/engine/update_test.go:TestUpdateWhileBeginsNoStepOnceToldToStop 17
@@ -237,7 +234,6 @@ cx internal/service/runs_test.go:TestFailedRollbackPausesUntilResumed 19
 cx internal/service/secrets.go:registerSecretCommands 22
 cx internal/service/secrets_test.go:TestSecretSetListDeleteRoundTrip 18
 cx internal/service/service.go:Run 47
-cx internal/service/settings.go:registerSettingsCommands 17
 cx internal/service/sourcecmd.go:inspectService.handleAdd 17
 cx internal/service/sourcecmd_test.go:TestSourceAddBindsAndRunsALocalFolder 21
 cx internal/service/sourcecmd_test.go:TestSourceAddStartsARepositoryWithTheConfirmedFiles 24
@@ -245,7 +241,6 @@ cx internal/service/sourcecmd_test.go:TestSourceRemoveKeepsKeysAndAllowsBindingA
 cx internal/service/sourcecmd_test.go:TestSourceRemoveReleasesOnlyTheBinding 20
 cx internal/service/sourcecommit_test.go:TestCommitTakesExactlyTheNamedPathsAndTheStacksRunAgain 18
 cx internal/service/sourcefolder.go:inspectService.handleFolderCommit 27
-cx internal/service/sourcefolder_test.go:TestFolderRevertTakesTheCommitBackOnlyOnceTheFolderIsOut 17
 cx internal/service/sourcemove.go:mover.checkProject 18
 cx internal/service/sourcemove_test.go:TestMovePreviewListsTargetFilesAndExclusionsAndChangesNothing 17
 cx internal/service/sourceremote.go:inspectService.addFilesRemote 21
@@ -325,7 +320,6 @@ file internal/host/hostchange/filemove.go 534
 file internal/host/hostchange/filetree.go 1098
 file internal/host/hostchange/users.go 964
 file internal/host/hostchange/users_delete.go 579
-file internal/proposals/proposals.go 569
 file internal/registry/client.go 706
 file internal/service/inspect.go 844
 file internal/service/monitor.go 648
@@ -370,7 +364,6 @@ len internal/cli/proposal_approve.go:newProposalApprove 70
 len internal/cli/proposal_approve_notify.go:approveNotifyChannel 87
 len internal/cli/proposal_approve_reviewed.go:approveSourceAddReviewed 78
 len internal/cli/proposal_approve_reviewed_test.go:TestReviewedApproveOfEachKindShowsWithoutConfirmAndAppliesWithIt 62
-len internal/cli/proposal_approve_settings.go:approveStackSettings 67
 len internal/cli/proposal_approve_test.go:approveEnv.handlers 69
 len internal/cli/proposal_approve_window.go:approveWindow 71
 len internal/cli/proposal_run.go:runCommandProposal 97
@@ -407,8 +400,6 @@ len internal/engine/revertfolder.go:Engine.RevertFolder 63
 len internal/engine/run.go:run.record 101
 len internal/engine/run.go:run.revert 67
 len internal/engine/run.go:run.secured 119
-len internal/engine/settings.go:Engine.settingsBase 61
-len internal/engine/update.go:Engine.UpdateWhile 75
 len internal/engine/update_test.go:TestUpdateRefusals 78
 len internal/formatnum/inventory_test.go:writerFiles 68
 len internal/gitrepo/commit.go:Repo.CommitFile 90
@@ -475,7 +466,6 @@ len internal/service/runs.go:registerRunCommands 92
 len internal/service/runs.go:stackStatuses 67
 len internal/service/secrets.go:registerSecretCommands 108
 len internal/service/service.go:Run 233
-len internal/service/settings.go:registerSettingsCommands 82
 len internal/service/sourcecmd_test.go:TestSourceRemoveReleasesOnlyTheBinding 62
 len internal/service/sourcefolder.go:inspectService.handleFolderCommit 75
 len internal/service/sourcemove.go:mover.checkProject 75
@@ -522,5 +512,4 @@ len internal/tui/text.go:baseCatalog permanent: text catalog of the terminal int
 len internal/tui/updatetext.go:updateEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/updatetext.go:updateGerman permanent: text catalog of the terminal interface, pure data
 len internal/uninstall/uninstall.go:Host.Plan 195
-len internal/updates/plan.go:Detector.Plan 70
 len internal/version/version_test.go:TestSelect 63
