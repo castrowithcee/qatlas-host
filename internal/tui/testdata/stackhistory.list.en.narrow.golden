@@ -1,13 +1,13 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
   [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
-[ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
   History of /srv/stacks-example                        
                                                         
   DATE              AUTHOR       SUBJECT                
   ───────────────────────────────────────────────────   
 > 2026-11-02 09:30  Ada Example  Update the app image   
   2026-10-30 16:05  Ben Example  Add the demo stack     
+                                                        
                                                         
                                                         
                                                         

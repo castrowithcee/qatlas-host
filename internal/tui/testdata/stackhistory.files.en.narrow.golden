@@ -1,7 +1,6 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
   [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
-[ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
   Files of commit 111111111111: Add the demo stack      
   More files changed than are listed.                   
                                                         
@@ -9,6 +8,7 @@
   ────────────────────────────────                      
 > demo-stack/compose.yaml  new                          
   demo-stack/old.txt       deleted                      
+                                                        
                                                         
                                                         
                                                         

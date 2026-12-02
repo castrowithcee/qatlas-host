@@ -1,7 +1,6 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                 [ d lösen ] [ e Deploy-Schlüssel ] [ F jetzt abrufen ] [ n hinzufügen ]
   Dateien des Commits 111111111111: Add the demo stack                                                                  
   Es wurden mehr Dateien geändert, als aufgelistet sind.                                                                
                                                                                                                         
@@ -9,6 +8,7 @@
   ─────────────────────────────────                                                                                     
 > demo-stack/compose.yaml  neu                                                                                          
   demo-stack/old.txt       gelöscht                                                                                     
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,7 +1,6 @@
 ◆ qhost  ● update 1/2: demo-stack  Wartungsfenster zu                                            [esc] Zurück  [?] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                           [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
   Update von 2 Stacks                                                                                          läuft 1/2
                                                                                                                         
   demo-stack  läuft                                                                                                     
@@ -18,6 +17,7 @@
   info backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                       
   step pull                                                                                                             
   info pulling example/app:1.5.0                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

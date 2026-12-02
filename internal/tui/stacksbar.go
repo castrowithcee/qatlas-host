@@ -14,7 +14,7 @@ func (m *Model) stacksBarShown() bool {
 	case m.set.keyOpen:
 		return true
 	}
-	return m.shownStackFiles() == nil && m.shownChanges() == nil
+	return m.shownProgress() == nil && m.shownHistory() == nil && m.shownStackFiles() == nil && m.shownChanges() == nil
 }
 
 // stacksBarActions are the actions of the marked row of the Stacks area that work now, the most important

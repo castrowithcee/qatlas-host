@@ -1,7 +1,6 @@
 ◆ qhost  ● update 1/2: demo-stack  maintenance window closed                                        [esc] back  [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                            [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
   Update of 2 stacks                                                                                         running 1/2
                                                                                                                         
   demo-stack  running                                                                                                   
@@ -18,6 +17,7 @@
   info backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                       
   step pull                                                                                                             
   info pulling example/app:1.5.0                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

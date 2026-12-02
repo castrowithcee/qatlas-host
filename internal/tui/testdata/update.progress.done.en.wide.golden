@@ -1,7 +1,6 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                            [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
   Update of 2 stacks                                                                            finished: 2 ok, 0 failed
                                                                                                                         
   demo-stack  ok                                                                                                        
@@ -15,6 +14,7 @@
     APP_VERSION: 1.4.2 -> 1.5.0, succeeded                                                                              
                                                                                                                         
   Log of run 20261031T100000Z-demo-stack                                                                                
+  step   data-dirs                                                                                                      
   step   backup                                                                                                         
   info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                     
   step   pull                                                                                                           
@@ -22,5 +22,5 @@
   info   half a line                                                                                                    
   step   up                                                                                                             
   result succeeded                                                                                                      
-[ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 3-9 of 9
+[ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 2-9 of 9
 enter log  / search  L follow  w wrap lines  t timestamps  esc close  m menu  R reload  1-6 area  q quit      ↑/↓ scroll
