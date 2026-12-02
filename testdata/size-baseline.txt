@@ -240,7 +240,6 @@ cx internal/service/sourcecmd_test.go:TestSourceRemoveKeepsKeysAndAllowsBindingA
 cx internal/service/sourcecmd_test.go:TestSourceRemoveReleasesOnlyTheBinding 20
 cx internal/service/sourcecommit_test.go:TestCommitTakesExactlyTheNamedPathsAndTheStacksRunAgain 18
 cx internal/service/sourcefolder.go:inspectService.handleFolderCommit 27
-cx internal/service/sourcemove.go:mover.checkProject 18
 cx internal/service/sourcemove_test.go:TestMovePreviewListsTargetFilesAndExclusionsAndChangesNothing 17
 cx internal/service/sourceremote.go:inspectService.addFilesRemote 21
 cx internal/service/sourceremote_test.go:TestSourceCompareAndAddWithAnAddressKeepWhatTheRemoteVersions 20

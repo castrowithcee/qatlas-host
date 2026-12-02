@@ -110,8 +110,7 @@ func (m *mover) run(ctx context.Context) error {
 			"Repair the folder, or look at it with 'qhost source inspect'.")
 		return nil
 	}
-	m.checkProject(v.list)
-	return nil
+	return m.checkProject(ctx, v)
 }
 
 // checkSource blocks a source that is one root stack or cannot be read.
@@ -185,11 +184,12 @@ func (m *mover) checkContainers(ctx context.Context) {
 }
 
 // checkProject examines the one stack of the project folder.
-func (m *mover) checkProject(list []stacks.Stack) {
+func (m *mover) checkProject(ctx context.Context, v verdict) error {
+	list := v.list
 	if len(list) != 1 || list[0].Folder != stacks.RootFolder {
 		m.block(control.MoveNotAProject, "the folder is not one Compose project: it holds no compose file at its root, or its stacks are in subfolders",
 			"Move a folder whose compose file lies directly in it; a folder of several stacks is taken over as a source of its own.")
-		return
+		return nil
 	}
 	st := list[0]
 	m.res.BindMounts = mapAll(st.DataMounts(), maskControl)
@@ -199,7 +199,7 @@ func (m *mover) checkProject(list []stacks.Stack) {
 	if st.Err != nil {
 		m.block(control.MoveStackUnreadable, "the project cannot be read: "+text(st.Err.Error()),
 			"Repair the project files, or look at them with 'qhost source inspect'.")
-		return
+		return nil
 	}
 
 	base := filepath.Base(m.args.Path)
@@ -246,16 +246,7 @@ func (m *mover) checkProject(list []stacks.Stack) {
 		}
 	}
 
-	var fixed []string
-	for _, f := range st.Findings {
-		if f.Kind == stacks.FindingFixedTag {
-			fixed = append(fixed, printable(f.Service+": "+f.Image))
-		}
-	}
-	if len(fixed) > 0 {
-		m.warn(control.MoveFixedTags, "images with a fixed tag cannot be updated by qhost, so the stack counts as deploy only ('qhost stack check' shows the finding)",
-			"Write the version as a variable in the compose file and set it in .env if updates are wanted.", fixed...)
-	}
+	return m.checkStack(ctx, st, v, text)
 }
 
 // checkNameTaken blocks a stack name that a stack of any source of this service has already.
