@@ -227,7 +227,6 @@ cx internal/service/poll_test.go:TestCheckStackActsOnIntervalAndWebhookStacksOnl
 cx internal/service/proposals_grant.go:proposalHooks.normalizeGrant 16
 cx internal/service/read_access_test.go:TestAnAdministratorWithoutRootReadsButNeverWrites 21
 cx internal/service/read_access_test.go:TestReadAnswersHoldNoSecretValue 20
-cx internal/service/repo.go:repoService.handleCheck 17
 cx internal/service/repo.go:repoService.handleSet 20
 cx internal/service/repo_test.go:TestCheckReportsFindingsPerStack 35
 cx internal/service/repo_test.go:TestStacksListsValidInvalidAndPlainStacks 16
@@ -331,7 +330,6 @@ file internal/proposals/proposals.go 569
 file internal/registry/client.go 706
 file internal/service/inspect.go 844
 file internal/service/monitor.go 648
-file internal/service/repo.go 569
 file internal/service/servicetest/servicetest.go 572
 file internal/service/sourceremote.go 639
 file internal/service/sources.go 842
@@ -474,7 +472,6 @@ len internal/service/monitor_repair_test.go:TestMonitorRepairRestartsContainersT
 len internal/service/monitor_service_test.go:TestMonitorInServiceQhostStopIsNoFailureButAnExitIs 63
 len internal/service/notify_test.go:TestNotifyChannelCommands 103
 len internal/service/read_access_test.go:TestReadAnswersHoldNoSecretValue 121
-len internal/service/repo.go:repoService.handleCheck 68
 len internal/service/repo.go:repoService.handleSet 78
 len internal/service/repo_test.go:TestCheckReportsFindingsPerStack 61
 len internal/service/runs.go:registerRunCommands 92
