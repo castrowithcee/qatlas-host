@@ -21,26 +21,36 @@ var ErrNoSettings = errors.New("the stack has no settings")
 // StackSettings returns the settings of the stack as the working copy has them, nil when it has none. A stack
 // that cannot be read is refused with ErrUnreadable.
 func (e *Engine) StackSettings(ctx context.Context, name string) (*stacks.Rules, error) {
-	b, err := e.cfg.Source()
+	st, err := e.LoadStack(ctx, name)
 	if err != nil {
 		return nil, err
 	}
+	return st.Rules, nil
+}
+
+// LoadStack returns the stack as the working copy has it, with its settings. A stack that cannot be read is
+// refused with ErrUnreadable.
+func (e *Engine) LoadStack(ctx context.Context, name string) (stacks.Stack, error) {
+	b, err := e.cfg.Source()
+	if err != nil {
+		return stacks.Stack{}, err
+	}
 	if err := e.lockCommand(ctx); err != nil {
-		return nil, err
+		return stacks.Stack{}, err
 	}
 	defer e.lock.Unlock()
 	list, err := stacks.Load(b.Dir)
 	if err != nil {
-		return nil, fmt.Errorf("read stacks: %w", err)
+		return stacks.Stack{}, fmt.Errorf("read stacks: %w", err)
 	}
 	i := slices.IndexFunc(list, func(s stacks.Stack) bool { return s.Name == name })
 	switch {
 	case i < 0:
-		return nil, ErrUnknownStack
+		return stacks.Stack{}, ErrUnknownStack
 	case list[i].Err != nil:
-		return nil, fmt.Errorf("%w: %s", ErrUnreadable, e.text(list[i].Err.Error()))
+		return stacks.Stack{}, fmt.Errorf("%w: %s", ErrUnreadable, e.text(list[i].Err.Error()))
 	}
-	return list[i].Rules, nil
+	return list[i], nil
 }
 
 // SetSettings makes rules the settings of the stack: a commit that writes them to the stack's settings file
@@ -53,7 +63,7 @@ func (e *Engine) StackSettings(ctx context.Context, name string) (*stacks.Rules,
 // Like an update's commit it waits until no run relies on the working copy and holds the working-copy lock
 // and the ref lock to its end; a command that waits longer than LockWait gets ErrBusy. Rules that do not fit
 // the stack are refused with ErrInvalidSettings, a stack that cannot be read for another reason with
-// ErrUnreadable, a working copy with local changes with ErrLocalChanges or ErrCopyChanges.
+// ErrUnreadable, the stack with local changes with ErrLocalChanges.
 func (e *Engine) SetSettings(ctx context.Context, name string, rules *stacks.Rules) (string, error) {
 	if rules == nil {
 		return "", errors.New("no settings given")
@@ -76,7 +86,8 @@ func (e *Engine) SetSettings(ctx context.Context, name string, rules *stacks.Rul
 		}
 		return content, nil
 	}
-	return e.commitSettings(ctx, name, rules, edit, "qhost: settings of "+name)
+	message := func(old []byte) string { return settingsMessage(name, old, rules) }
+	return e.commitSettings(ctx, name, rules, edit, message)
 }
 
 // refuseUnknownFormat keeps a settings file with a format number this version does not read from being
@@ -105,7 +116,8 @@ func (e *Engine) RemoveSettings(ctx context.Context, name string) (string, error
 		}
 		return nil, nil
 	}
-	c, err := e.commitSettings(ctx, name, nil, edit, "qhost: remove settings of "+name)
+	message := func([]byte) string { return "qhost: remove settings of " + name }
+	c, err := e.commitSettings(ctx, name, nil, edit, message)
 	if err == nil && c == "" {
 		return "", ErrNoSettings
 	}
@@ -113,8 +125,9 @@ func (e *Engine) RemoveSettings(ctx context.Context, name string) (string, error
 }
 
 // commitSettings commits the settings file of the stack with the content edit makes of it (nil removes it)
-// and pushes the commit. rules are what the stack gets, checked against it; nil when the file is removed.
-func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.Rules, edit func([]byte) ([]byte, error), message string) (string, error) {
+// and pushes the commit. rules are what the stack gets, checked against it; nil when the file is removed. message
+// makes the commit message of the file as the branch has it.
+func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.Rules, edit func([]byte) ([]byte, error), message func([]byte) string) (string, error) {
 	b, err := e.cfg.Source()
 	if err != nil {
 		return "", err
@@ -124,7 +137,7 @@ func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.
 	cancel()
 	if err != nil {
 		if errors.Is(err, context.DeadlineExceeded) && ctx.Err() == nil {
-			return "", ErrBusy
+			return "", e.busy()
 		}
 		return "", err
 	}
@@ -137,7 +150,7 @@ func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.
 		if err := e.settingsBase(ctx, b, name, rules); err != nil {
 			return "", err
 		}
-		c, err := wc.CommitFile(ctx, stacks.SettingsPath(name), edit, message)
+		c, err := commitSettingsFile(ctx, wc, name, edit, message)
 		if errors.Is(err, gitrepo.ErrUnchanged) {
 			return "", nil
 		}
@@ -180,12 +193,9 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	if err != nil {
 		return fmt.Errorf("read stacks: %w", err)
 	}
-	local, dirty := classify(changes, list)
+	local := classify(changes, list)
 	if folder := folderOf(list, name); len(local[folder]) > 0 {
-		return fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folder]))
-	}
-	if dirty {
-		return ErrCopyChanges
+		return fmt.Errorf("%w (%s): %s", ErrLocalChanges, name, e.localDetail(local[folder]))
 	}
 	head, err := wc.Head(ctx)
 	if err != nil {
@@ -214,6 +224,11 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	if st.Err != nil && !stacks.IsSettingsError(st.Err) {
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(st.Err.Error()))
 	}
+	return e.fitRules(b, st, rules)
+}
+
+// fitRules checks rules, if any, against the stack in the binding as it would be with them.
+func (e *Engine) fitRules(b Binding, st stacks.Stack, rules *stacks.Rules) error {
 	if rules == nil {
 		return nil
 	}
@@ -226,7 +241,26 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	case with.Err != nil:
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(with.Err.Error()))
 	}
+	if e.cfg.CheckSettings != nil {
+		if err := e.cfg.CheckSettings(with, rules); err != nil {
+			return fmt.Errorf("%w: %s", ErrInvalidSettings, e.text(err.Error()))
+		}
+	}
 	return nil
+}
+
+// commitSettingsFile builds the commit of the settings file of the stack on the branch, with the message made of
+// the file as the branch has it. The caller holds the ref lock.
+func commitSettingsFile(ctx context.Context, wc WorkingCopy, name string, edit func([]byte) ([]byte, error), message func([]byte) string) (string, error) {
+	base, err := wc.RemoteHead(ctx)
+	if err != nil {
+		return "", err
+	}
+	old, err := wc.FileAt(ctx, base, stacks.SettingsPath(name))
+	if err != nil {
+		return "", fmt.Errorf("read the settings on the branch: %w", err)
+	}
+	return wc.CommitFile(ctx, stacks.SettingsPath(name), edit, message(old))
 }
 
 // landed fetches and reports whether the branch is at commit c. The caller holds the ref lock.

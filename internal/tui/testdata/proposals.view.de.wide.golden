@@ -1,8 +1,10 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System         
+   1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                                                                    p-0005
+                                                                                                                        
+  Begründung: The demo stacks live in this folder and should be deployed from it.                                       
                                                                                                                         
   von          ana (1001)                                                                                               
   eingereicht  10-30 16:00                                                                                              
@@ -35,6 +37,4 @@
       funktioniert nicht: backup                                                                                        
       warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                          
       nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           
-      Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der Engine system                    
-                                                                                                                        
-esc Zurück  R Neu laden  1-7 Bereich  q Beenden                                                      ↑/↓ Scrollen  35/42
+esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden                                              ↑/↓ Scrollen  35/44

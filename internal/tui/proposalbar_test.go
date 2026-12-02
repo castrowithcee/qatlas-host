@@ -11,7 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-func barLabels(m *Model) []tui.TextID {
+func proposalBarLabels(m *Model) []tui.TextID {
 	var ids []tui.TextID
 	for _, a := range m.barActions() {
 		ids = append(ids, a.Label)
@@ -21,19 +21,19 @@ func barLabels(m *Model) []tui.TextID {
 
 func TestProposalBarOffersOnlyThePossibleActionsInOrder(t *testing.T) {
 	grant := grantOpen(t, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true)
-	if got := barLabels(grant); len(got) != 3 || got[0] != textKeyApprove || got[1] != textKeyReject || got[2] != textKeyGrantExpiry {
+	if got := proposalBarLabels(grant); len(got) != 3 || got[0] != textKeyApprove || got[1] != textKeyReject || got[2] != textKeyGrantExpiry {
 		t.Fatalf("grant bar %v", got)
 	}
 	open := proposalOpen(t, approveBackend(), true, 0)
-	if got := barLabels(open); len(got) != 2 || got[0] != textKeyApprove || got[1] != textKeyReject {
+	if got := proposalBarLabels(open); len(got) != 2 || got[0] != textKeyApprove || got[1] != textKeyReject {
 		t.Fatalf("open proposal bar %v", got)
 	}
-	if got := barLabels(proposalOpen(t, approveBackend(), true, 3)); len(got) != 0 {
+	if got := proposalBarLabels(proposalOpen(t, approveBackend(), true, 3)); len(got) != 0 {
 		t.Fatalf("decided proposal bar %v", got)
 	}
 	m := proposalModel(t, i18n.English, approveBackend(), true, 120, 40)
-	send(m, "6")
-	if got := barLabels(m); len(got) != 0 {
+	send(m, "5")
+	if got := proposalBarLabels(m); len(got) != 0 {
 		t.Fatalf("list bar %v", got)
 	}
 }
@@ -62,7 +62,7 @@ func TestProposalBarShowsButtonsWithoutRepeatingThemInTheFooterAndAClickActs(t *
 
 func TestProposalBarCutsFromTheLeftOnANarrowWidth(t *testing.T) {
 	m := proposalModel(t, i18n.German, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true, 40, 30)
-	send(m, "6", "enter")
+	send(m, "5", "enter")
 	screen := m.render()
 	if !strings.Contains(screen, "[ A freigeben ]") || strings.Contains(screen, "[ e Ablauf ]") {
 		t.Fatalf("a narrow bar keeps the most important action only\n%s", screen)

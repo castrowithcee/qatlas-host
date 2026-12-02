@@ -44,7 +44,7 @@ var (
 func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	m.prefs.MouseEnabled = false
-	send(m, "4")
+	send(m, "3")
 	if m.set.page != pageGeneral {
 		t.Fatalf("the first page is %q", m.set.page)
 	}

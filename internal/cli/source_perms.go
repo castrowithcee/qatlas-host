@@ -40,17 +40,26 @@ type permPlan struct {
 	listed bool
 	// envFiles are unversioned env files the service cannot read: they get the group and group read, nothing else.
 	envFiles []string
+	// secrets are the secrets.env files other users can reach: they lose that access, whatever else the plan holds.
+	secrets []secretFix
+	// secure makes .git root-only; it is the whole plan of the system engine and excludes everything above but secrets.
+	secure *gitSecure
 }
 
-func (p *permPlan) changed() int { return len(p.dirs) + len(p.files) + len(p.envFiles) }
+func (p *permPlan) changed() int {
+	return len(p.dirs) + len(p.files) + len(p.envFiles) + p.secure.count() + len(p.secrets)
+}
 
 // summary is the preview the operator confirms.
 func (p *permPlan) summary() []string {
+	if p.secure != nil {
+		return append(p.secure.summary(), p.secretsSummary()...)
+	}
 	var lines []string
 	if len(p.dirs)+len(p.files) > 0 {
 		lines = p.folderSummary()
 	}
-	return append(lines, p.envSummary()...)
+	return append(append(lines, p.envSummary()...), p.secretsSummary()...)
 }
 
 func (p *permPlan) folderSummary() []string {
@@ -265,6 +274,12 @@ func requireRealDir(path string) error {
 // then changes the group and the mode of every planned path. Only the group changes: the owner argument is -1.
 // A path that became a symbolic link, or lies behind one, since the plan is skipped.
 func (h folderHost) applyPermissions(ctx context.Context, p *permPlan) error {
+	if p.secure != nil {
+		if err := h.secureGit(ctx, p.secure); err != nil {
+			return err
+		}
+		return h.applySecrets(p)
+	}
 	if p.repo {
 		if _, err := runGit(ctx, p.dir, "config", "core.sharedRepository", "group"); err != nil {
 			return folderFailure("cannot set core.sharedRepository in "+p.dir, err)
@@ -285,7 +300,7 @@ func (h folderHost) applyPermissions(ctx context.Context, p *permPlan) error {
 			return err
 		}
 	}
-	return nil
+	return h.applySecrets(p)
 }
 
 // regroup gives path the group of the plan and adds the bits of add to its mode; the owner and every other bit stay.

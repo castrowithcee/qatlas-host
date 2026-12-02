@@ -39,7 +39,7 @@ func (b *engineBackend) withVersion(v string) *engineBackend {
 }
 
 func (b *engineBackend) channel(t engineTarget) *tui.ChannelBackend {
-	return tui.NewBackend(t.endpoint()).WithVersion(b.version)
+	return tui.NewBackend(t.endpoint()).WithVersion(b.version).WithDoctor(tuiDoctor)
 }
 
 // routeError is a refusal of the router as the interface shows it: the message, then the next step.
@@ -373,7 +373,7 @@ func (b *engineBackend) Log(ctx context.Context, run string) (control.LogResult,
 		return control.LogResult{}, unchecked[0].err
 	case len(unchecked) > 0:
 		return control.LogResult{}, routeFailure(&cli.Failure{Message: "the run " + run + " is in none of the engines that answered; " +
-			uncheckedList(unchecked), NextStep: "Start that deploy service and read the log again.", Cause: unchecked[0].err})
+			uncheckedList(unchecked), NextStep: "Run 'qhost doctor' to find the cause. Start that deploy service and read the log again.", Cause: unchecked[0].err})
 	}
 	return control.LogResult{}, first
 }
@@ -451,7 +451,7 @@ func (b *engineBackend) DeployLog(ctx context.Context, args control.HostLogListA
 func (b *engineBackend) Diagnose(ctx context.Context) *diagnose.Package {
 	c, err := b.instanceBackend(ctx)
 	if err != nil {
-		return diagnose.Build(ctx, diagnose.Options{Version: b.version,
+		return diagnose.Build(ctx, diagnose.Options{Version: b.version, Doctor: tuiDoctor,
 			Call: func(context.Context, string, any, any) error { return err }})
 	}
 	return c.Diagnose(ctx)

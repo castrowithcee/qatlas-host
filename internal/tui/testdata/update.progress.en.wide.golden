@@ -1,0 +1,26 @@
+◆ qhost  ● update 1/2: demo-stack  maintenance window closed                                        [esc] back  [?] help
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Update of 2 stacks                                                                                         running 1/2
+                                                                                                                        
+  demo-stack  running                                                                                                   
+    APP_VERSION 1.4.2 -> 1.5.0  running                                                                                 
+      data-dirs  1s                                                                                                     
+      backup  9s                                                                                                        
+      pull  running 20s                                                                                                 
+  mail-relay  waiting                                                                                                   
+                                                                                                                        
+  Log of run 20261031T100000Z-demo-stack                                                                                
+  step run demo-stack at 0123456789ab (update APP_VERSION 1.4.2 -> 1.5.0)                                               
+  step data-dirs                                                                                                        
+  step backup                                                                                                           
+  info backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                       
+  step pull                                                                                                             
+  info pulling example/app:1.5.0                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 1-6 of 6
+enter log  / search  L follow  w wrap lines  t timestamps  esc close  m menu  R reload  1-6 area  q quit      ↑/↓ scroll

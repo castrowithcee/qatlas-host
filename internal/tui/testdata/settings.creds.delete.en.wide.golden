@@ -1,6 +1,6 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
-   General  [Credentials]  Maintenance window   Notifications   Webhooks                                                
+   1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   General  [Credentials]  Maintenance window   Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   NAME                STORED                                                                                            
   ────────────────────────────────────                                                                                  

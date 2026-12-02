@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Clone ssh://git.example.test/ops/stacks.git into /srv/new-example?                                                  
                                                                                                                         
@@ -10,7 +10,7 @@
     folder: /srv/new-example                                                                                            
                                                                                                                         
   Changes after yes                                                                                                     
-    The folder is created with owner qhost-deploy:qhost-deploy and mode 0755.                                           
+    The folder is created with owner root:root and mode 0755.                                                           
     The host key is stored and the repository is cloned into the folder.                                                
     No permission changes: the service can write already.                                                               
     The folder is added to the systemd drop-in of the service, which restarts once.                                     

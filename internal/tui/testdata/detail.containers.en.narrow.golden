@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Stacks [2 Stack detail] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                    
                                                                                 
@@ -14,11 +14,11 @@
 ╭─ Containers ─────────────────────────────────────────────────────────────────╮
 │ demo-stack-app-1  ok                                                         │
 │   example.invalid/app:1.4.2  3h2m                                            │
+│   no health check                                                            │
 │ demo-stack-db-1  unhealthy                                                   │
 │   example.invalid/db:16  1m                                                  │
+│   command: pg_isready -h localhost                                           │
+│   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   source example/app                                                         │
-B back to before update  e update rules  b backup  I compose  k checks  o log   
-n set secret  d delete secret  l restore backup  R reload  1-7 area  q quit     
+B back to before update  e update rules  b backup  I compose  o log             
+n set secret  d delete secret  l restore backup  m menu  R reload  q quit       

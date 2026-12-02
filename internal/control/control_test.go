@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"strings"
 	"testing"
@@ -177,5 +178,16 @@ func TestStackDirOfARootStackIsTheStackFolder(t *testing.T) {
 	r := StacksResult{Stacks: []StackInfo{{Name: "demo-root", Folder: ".", SourceDir: "/srv/demo-root"}}}
 	if got, ok := r.StackDir("demo-root"); !ok || got != "/srv/demo-root" {
 		t.Fatalf("StackDir(demo-root) = %q, %v", got, ok)
+	}
+}
+
+func TestTurnedAwayForNowNamesOnlyThePassingRefusals(t *testing.T) {
+	for code, want := range map[string]bool{CodeBusy: true, CodeRunActive: true, CodeLocalChanges: true, CodeInvalid: false, CodeNoSuchStack: false} {
+		if got := TurnedAwayForNow(fmt.Errorf("wrapped: %w", NewError(code, "x"))); got != want {
+			t.Errorf("%s = %v, want %v", code, got, want)
+		}
+	}
+	if TurnedAwayForNow(errors.New("plain")) {
+		t.Error("a plain error is final")
 	}
 }

@@ -33,13 +33,10 @@ type settingsForm struct {
 	pathState
 	// notify is what the first step of a channel collected.
 	notify control.NotifyAddArgs
-	// stack is the stack a secret form belongs to.
-	stack string
+	stackSettings
 	// dirs and stackDir are the missing directories and the stack folder a data directory form is about.
 	dirs     []control.DirInfo
 	stackDir string
-	// keyLabel is the stack folder named in the confirmation of a key; stackDir is the Dir to send.
-	keyLabel string
 	// lists are the editors of the list fields of the form by field; editor is the one that is open.
 	lists  map[kittui.FieldID]*listEditor
 	editor *listEditor
@@ -119,8 +116,8 @@ var notifyEvents = []struct {
 	{control.NotifyEventSucceeded, textEventSucceeded}, {control.NotifyEventFailed, textEventFailed},
 	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
 	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
-	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed},
-	{control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
+	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
+	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
 }
 
 func (m *Model) notifyBasicsForm() *settingsForm {
@@ -231,10 +228,8 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitCompose(f)
 	case formCheck:
 		return m.submitCheck(f, v)
-	case formKeyChoice:
-		return m.submitKeyChoice(f, v)
-	case formKeyStore:
-		return m.submitKeyStore(f, v)
+	case formKey:
+		return m.submitKey(f, v)
 	case formUserCreate:
 		return m.submitUserCreate(f, v)
 	case formUserGroups:
@@ -465,10 +460,10 @@ func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
 	if id, ok := m.keys.Match(msg, f.form.Input()); ok {
 		switch {
 		case id == actForceQuit:
-			return tea.Quit
-		case id == actUp && !handled && f.kind == formGeneral:
-			// Up above the first field leaves the form for the sub-tab line.
-			return m.leaveGeneral(func() tea.Cmd { m.setZone(kittui.ZoneSubtabs); return nil })
+			return m.quit()
+		case id == actUp && !handled && f.isPage():
+			// Up above the first field leaves the form for the line above it.
+			return m.leaveForm(func() tea.Cmd { m.setZone(m.above()); return nil })
 		}
 	}
 	return nil
@@ -499,9 +494,9 @@ func (m *Model) formBlocked() bool {
 // answer, the question names no value.
 func (m *Model) discardForm() tea.Cmd {
 	f := m.set.form
-	if f.kind == formGeneral {
-		// The General page stays its form; discarding starts it again and leaves it for the sub-tab line.
-		return m.leaveGeneral(func() tea.Cmd { m.set.form = m.generalForm(); m.setZone(kittui.ZoneSubtabs); return nil })
+	if f.isPage() {
+		// A page stays its form; discarding starts it again and leaves it for the line above.
+		return m.leaveForm(func() tea.Cmd { m.set.form = m.pageForm(f.kind); m.setZone(m.above()); return nil })
 	}
 	if !f.form.Changed() {
 		m.dropForm()

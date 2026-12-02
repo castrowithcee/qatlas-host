@@ -53,10 +53,20 @@ const (
 	MaxObserveMinutes     = 1440
 )
 
+// The longest a run may take apart from the wait for readiness of the HTTP check (update.run_limit): its
+// default and its bounds.
+const (
+	DefaultRunLimit = 30 * time.Minute
+	MinRunLimit     = 5 * time.Minute
+	MaxRunLimit     = 6 * time.Hour
+)
+
 // Rules are the validated settings of a stack with defaults applied.
 type Rules struct {
-	Update         Update
-	Backup         *Backup // nil: no backup configured
+	Update Update
+	Backup *Backup // nil: no backup configured
+	// BackupOff is backup.enabled: false: the stack is not backed up, even with a backup section.
+	BackupOff      bool
 	Check          Check
 	PromoteCompare bool // a promotion into the stack compares the image fingerprints with the source's
 	// ComposeFiles are the compose files in merge order from compose.files; nil leaves the choice to
@@ -78,6 +88,9 @@ type Update struct {
 	// Observe is how long after an update by qhost a failure of the stack rolls that update back; zero
 	// turns it off.
 	Observe time.Duration
+	// RunLimit is the longest a run takes without the wait for readiness of the HTTP check; zero (rules not
+	// built by the parser) leaves the limit to the engine.
+	RunLimit time.Duration
 	// Tags restricts the candidate tags per image variable.
 	Tags map[string]*regexp.Regexp
 	// Changelog names the GitHub repository ("owner/name") whose releases describe the versions of an image
@@ -110,9 +123,21 @@ type Check struct {
 
 // HTTPCheck is an HTTP probe.
 type HTTPCheck struct {
+	// URL is a fixed address. Service, Port, Path and Scheme name an application of the stack instead, which
+	// each check resolves to the address of its container; Path and Scheme are never empty then.
 	URL     string
+	Service string
+	Port    int
+	Path    string
+	Scheme  string
 	Status  int
-	Timeout time.Duration
+	// ReadyWithin is how long a run waits for the stack to answer after the start; RequestTimeout bounds one
+	// request and is at most ReadyWithin.
+	ReadyWithin    time.Duration
+	RequestTimeout time.Duration
+	// Contains must appear, Excludes must not appear, in the first 64 KiB of the response; empty is unset.
+	Contains string
+	Excludes string
 }
 
 // Settings is the file form of a stack's settings: the schema of .qatlas/qhost/<stack>.yaml and of the
@@ -134,12 +159,14 @@ type ComposeSettings struct {
 
 // UpdateSettings is the update section of Settings.
 type UpdateSettings struct {
-	Mode      *string           `yaml:"mode,omitempty" json:"mode,omitempty"`
-	Trigger   *string           `yaml:"trigger,omitempty" json:"trigger,omitempty"`
-	Interval  *int              `yaml:"interval,omitempty" json:"interval,omitempty"`
-	Ceiling   *string           `yaml:"ceiling,omitempty" json:"ceiling,omitempty"`
-	Major     *string           `yaml:"major,omitempty" json:"major,omitempty"`
-	Observe   *int              `yaml:"observe,omitempty" json:"observe,omitempty"`
+	Mode     *string `yaml:"mode,omitempty" json:"mode,omitempty"`
+	Trigger  *string `yaml:"trigger,omitempty" json:"trigger,omitempty"`
+	Interval *int    `yaml:"interval,omitempty" json:"interval,omitempty"`
+	Ceiling  *string `yaml:"ceiling,omitempty" json:"ceiling,omitempty"`
+	Major    *string `yaml:"major,omitempty" json:"major,omitempty"`
+	Observe  *int    `yaml:"observe,omitempty" json:"observe,omitempty"`
+	// RunLimit is the longest a run takes, a Go duration; the wait for readiness of check.http comes on top.
+	RunLimit  *string           `yaml:"run_limit,omitempty" json:"run_limit,omitempty"`
 	Tags      map[string]string `yaml:"tags,omitempty" json:"tags,omitempty"`
 	Changelog map[string]string `yaml:"changelog,omitempty" json:"changelog,omitempty"`
 	// PromoteSource is the name of the stack whose versions promote takes over by default.
@@ -148,16 +175,15 @@ type UpdateSettings struct {
 
 // BackupSettings is the backup section of Settings.
 type BackupSettings struct {
+	// Enabled false switches the backups of the stack off; nil and true leave them on.
+	Enabled   *bool              `yaml:"enabled,omitempty" json:"enabled,omitempty"`
 	Paths     []string           `yaml:"paths,omitempty" json:"paths,omitempty"`
 	Volumes   []string           `yaml:"volumes,omitempty" json:"volumes,omitempty"`
 	Command   []string           `yaml:"command,omitempty" json:"command,omitempty"`
 	Retention *RetentionSettings `yaml:"retention,omitempty" json:"retention,omitempty"`
 }
 
-const (
-	defaultKeep    = 7
-	defaultTimeout = 10 * time.Second
-)
+const defaultKeep = 7
 
 var (
 	stackName    = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,62}$`) // as backup.ValidStack
@@ -168,8 +194,8 @@ var (
 // settingsLabel starts every error about the settings of a stack.
 const settingsLabel = "stack settings"
 
-// settingsVersion is the format number of the settings file.
-const settingsVersion = 1
+// settingsVersion is the format number of the settings file; format 1 is still read, see upgradeSettings.
+const settingsVersion = 2
 
 // readSettings loads the settings of the stack called name from the working copy at root; nil, nil when the
 // stack has none.
@@ -202,7 +228,7 @@ func CheckSettingsFormat(file string, data []byte) error {
 	if head.Version != nil {
 		n = *head.Version
 	}
-	return formatnum.Check(file, "version", n, settingsVersion)
+	return formatnum.Check(file, "version", n, settingsVersion, settingsVersionV1)
 }
 
 func parseSettings(file string, data []byte) (*Rules, error) {
@@ -214,7 +240,7 @@ func parseSettings(file string, data []byte) (*Rules, error) {
 	dec.KnownFields(true)
 	if err := dec.Decode(&raw); err != nil {
 		if errors.Is(err, io.EOF) {
-			return nil, fmt.Errorf("%s: empty; at least 'version: 1' is required", settingsLabel)
+			return nil, fmt.Errorf("%s: empty; at least 'version: 2' is required", settingsLabel)
 		}
 		msg := unknownField.ReplaceAllString(err.Error(), `unknown field $1`)
 		msg = strings.TrimPrefix(msg, "yaml: ")
@@ -222,6 +248,9 @@ func parseSettings(file string, data []byte) (*Rules, error) {
 	}
 	if err := dec.Decode(&struct{}{}); !errors.Is(err, io.EOF) {
 		return nil, fmt.Errorf("%s: only one YAML document is allowed", settingsLabel)
+	}
+	if err := upgradeSettings(&raw); err != nil {
+		return nil, fmt.Errorf("%s: %w", settingsLabel, err)
 	}
 	rules, err := validateRules(raw)
 	if err != nil {
@@ -233,10 +262,10 @@ func parseSettings(file string, data []byte) (*Rules, error) {
 // Settings returns the rules in their file form with every default written out, so that equal rules give
 // equal settings and ParseSettings gives the rules back.
 func (r *Rules) Settings() Settings {
-	one := settingsVersion
-	s := Settings{Version: &one, Update: &UpdateSettings{
+	ver := settingsVersion
+	s := Settings{Version: &ver, Update: &UpdateSettings{
 		Mode: ptr(r.Update.Mode), Trigger: ptr(r.Update.Trigger), Ceiling: ptr(r.Update.Ceiling), Major: ptr(r.Update.Major),
-		Observe: ptr(int(r.Update.Observe / time.Minute)),
+		Observe: ptr(int(r.Update.Observe / time.Minute)), RunLimit: ptr(durText(r.Update.RunLimit)),
 	}}
 	if r.Update.Trigger == TriggerInterval {
 		s.Update.Interval = ptr(int(r.Update.Interval / time.Second))
@@ -254,6 +283,9 @@ func (r *Rules) Settings() Settings {
 		s.Update.Changelog = maps.Clone(r.Update.Changelog)
 	}
 	s.Update.PromoteSource = r.Update.PromoteSource
+	if r.Backup == nil && r.BackupOff {
+		s.Backup = &BackupSettings{Enabled: ptr(false)}
+	}
 	if b := r.Backup; b != nil {
 		bs := &BackupSettings{Paths: slices.Clone(b.Paths), Volumes: slices.Clone(b.Volumes), Command: slices.Clone(b.Command),
 			Retention: &RetentionSettings{}}
@@ -263,12 +295,15 @@ func (r *Rules) Settings() Settings {
 		if b.MaxAgeDays > 0 {
 			bs.Retention.MaxAgeDays = ptr(b.MaxAgeDays)
 		}
+		if r.BackupOff {
+			bs.Enabled = ptr(false)
+		}
 		s.Backup = bs
 	}
 	s.Promote = r.promoteSettings()
 	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
 	if h := r.Check.HTTP; h != nil {
-		s.Check.HTTP = &HTTPSettings{URL: h.URL, Status: ptr(h.Status), Timeout: ptr(h.Timeout.String())}
+		s.Check.HTTP = h.settings()
 	}
 	return s
 }
@@ -301,9 +336,9 @@ func oneOf(path, got string, allowed ...string) error {
 
 func validateRules(raw Settings) (*Rules, error) {
 	if raw.Version == nil || *raw.Version != settingsVersion {
-		return nil, errors.New("version: must be 1")
+		return nil, errors.New("version: must be 2")
 	}
-	r := &Rules{Update: Update{Mode: ModeManual, Trigger: TriggerWindow, Interval: DefaultIntervalSeconds * time.Second, Ceiling: CeilingMinor, Major: MajorStepwise, Observe: DefaultObserveMinutes * time.Minute},
+	r := &Rules{Update: Update{Mode: ModeManual, Trigger: TriggerWindow, Interval: DefaultIntervalSeconds * time.Second, Ceiling: CeilingMinor, Major: MajorStepwise, Observe: DefaultObserveMinutes * time.Minute, RunLimit: DefaultRunLimit},
 		Check: Check{Containers: true}, PromoteCompare: raw.Promote.compare()}
 
 	if c := raw.Compose; c != nil {
@@ -369,33 +404,23 @@ func validateRules(raw Settings) (*Rules, error) {
 			}
 			r.Update.Observe = time.Duration(*o) * time.Minute
 		}
+		if l := u.RunLimit; l != nil {
+			d, err := time.ParseDuration(*l)
+			if err != nil || d < MinRunLimit || d > MaxRunLimit {
+				return nil, fmt.Errorf("update.run_limit: must be a duration between %s and %s (got %q)", durText(MinRunLimit), durText(MaxRunLimit), *l)
+			}
+			r.Update.RunLimit = d
+		}
 		if err := validateUpdateMaps(u, &r.Update); err != nil {
 			return nil, err
 		}
 	}
 
 	if b := raw.Backup; b != nil {
-		out, err := validateBackup(b.Paths, b.Volumes, b.Command)
+		r.BackupOff = b.Enabled != nil && !*b.Enabled
+		out, err := validateBackupSection(b)
 		if err != nil {
 			return nil, err
-		}
-		out.Keep = 0
-		if rt := b.Retention; rt != nil {
-			if rt.Keep != nil {
-				if *rt.Keep < 1 {
-					return nil, errors.New("backup.retention.keep: must be at least 1")
-				}
-				out.Keep = *rt.Keep
-			}
-			if rt.MaxAgeDays != nil {
-				if *rt.MaxAgeDays < 1 {
-					return nil, errors.New("backup.retention.max_age_days: must be at least 1")
-				}
-				out.MaxAgeDays = *rt.MaxAgeDays
-			}
-		}
-		if out.Keep == 0 && out.MaxAgeDays == 0 {
-			out.Keep = defaultKeep
 		}
 		r.Backup = out
 	}
@@ -405,7 +430,7 @@ func validateRules(raw Settings) (*Rules, error) {
 			r.Check.Containers = *c.Containers
 		}
 		if h := c.HTTP; h != nil {
-			hc, err := validateHTTP(h.URL, h.Status, h.Timeout)
+			hc, err := validateHTTP(*h)
 			if err != nil {
 				return nil, err
 			}

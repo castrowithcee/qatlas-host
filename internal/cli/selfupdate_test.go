@@ -44,6 +44,10 @@ type fakeReleases struct {
 	blobs    map[string][]byte
 }
 
+// newProgram starts every fake new program: the self-update runs it as the transition step, so it logs its
+// arguments next to itself and fails if a file "<program>.fail" exists.
+const newProgram = "#!/bin/sh\necho \"$@\" >> \"$0.steps\"\n[ ! -e \"$0.fail\" ] || exit 1\n"
+
 // defaultRequirements is the update requirements file of every fake release that requirements leaves out.
 const defaultRequirements = `{"updatesFrom": "v0.1.0", "reinstall": ""}`
 
@@ -62,7 +66,7 @@ func newFakeReleasesWith(t *testing.T, signer ssh.Signer, tamper bool, requireme
 	for _, tag := range tags {
 		name := fmt.Sprintf("qhost_%s_linux_%s.tar.gz", tag, runtime.GOARCH)
 		archive := releasetest.Archive(t, name,
-			releasetest.File{Name: "bin/qhost", Body: []byte("new program " + tag)},
+			releasetest.File{Name: "bin/qhost", Body: []byte(newProgram + "# new program " + tag + "\n")},
 			releasetest.File{Name: sysservice.UnitEntry("qhost"), Body: []byte("[Service]\n# unit " + tag + "\n")},
 			releasetest.File{Name: sysservice.UnitEntry("qhost-deploy"), Body: []byte("[Service]\n# deploy unit " + tag + "\n")},
 			releasetest.File{Name: manEntry, Body: []byte(".TH QHOST 1 " + tag + "\n")},
@@ -117,14 +121,19 @@ type fakeHost struct {
 	deployUnit string
 	// calls are the systemctl invocations, one string each.
 	calls []string
-	// migrated holds, for each run of the transitions of the new program, the program and the number of service
-	// restarts before it.
-	migrated []migrateCall
 }
 
-type migrateCall struct {
-	exe      string
-	restarts int
+// steps lists the transition steps the new program ran, by their arguments.
+func (h *fakeHost) steps(t *testing.T) []string {
+	t.Helper()
+	body, err := os.ReadFile(h.exe + ".steps")
+	if errors.Is(err, os.ErrNotExist) {
+		return nil
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	return strings.Split(strings.TrimSpace(string(body)), "\n")
 }
 
 // restarted lists the services restarted, in order.
@@ -143,6 +152,7 @@ func (h *fakeHost) restarted() []string {
 func useFakeHost(t *testing.T, f *fakeReleases, signer ssh.Signer, running string, withDeploy ...bool) *fakeHost {
 	t.Helper()
 	h := &fakeHost{dir: t.TempDir()}
+	useHealthyHost(t, true)
 	h.exe = filepath.Join(h.dir, "qhost")
 	unitDir := filepath.Join(h.dir, "usr/local/lib/systemd/system")
 	h.unit = filepath.Join(unitDir, "qhost.service")
@@ -172,10 +182,6 @@ func useFakeHost(t *testing.T, f *fakeReleases, signer ssh.Signer, running strin
 		root:       h.dir,
 		systemctl: func(_ context.Context, args ...string) error {
 			h.calls = append(h.calls, strings.Join(args, " "))
-			return nil
-		},
-		migrateRun: func(_ context.Context, exe string, _ io.Writer) error {
-			h.migrated = append(h.migrated, migrateCall{exe: exe, restarts: len(h.restarted())})
 			return nil
 		},
 	}
@@ -218,7 +224,7 @@ func TestSelfUpdateInstallsLatestAndRestarts(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if h.program(t) != "new program v0.2.0" {
+	if !strings.HasSuffix(h.program(t), "# new program v0.2.0\n") {
 		t.Fatalf("program = %q", h.program(t))
 	}
 	if got := h.restarted(); !slices.Equal(got, []string{"qhost"}) || !slices.Contains(h.calls, "daemon-reload") {
@@ -275,7 +281,7 @@ func TestSelfUpdateToNamedVersion(t *testing.T) {
 	if code, stdout, stderr := run(t, "update", "v0.2.0", "--yes", "--confirm"); code != 0 {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if h.program(t) != "new program v0.2.0" || len(h.restarted()) != 1 {
+	if !strings.HasSuffix(h.program(t), "# new program v0.2.0\n") || len(h.restarted()) != 1 {
 		t.Fatalf("program %q, restarts %v", h.program(t), h.restarted())
 	}
 }

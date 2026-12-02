@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
   ⚠ Clone a repository into /srv/new-example?           
                                                         
@@ -16,8 +16,8 @@
     permissions are set: no                             
                                                         
   Changes after yes                                     
-    The folder is created with owner qhost-deploy:qhost-
-    deploy and mode 0755.                               
+    The folder is created with owner root:root and mode 
+    0755.                                               
     The host key is stored and the repository is cloned 
     into the folder.                                    
     No permission changes: the service can write        

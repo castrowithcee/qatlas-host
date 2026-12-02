@@ -141,6 +141,7 @@ func (m *Model) proposalHints() []kittui.Hint {
 	if m.canApprove() {
 		hints = append(hints, kittui.Hint{Action: actApprove, Label: textKeyApprove, Priority: 3})
 	}
+	hints = append(hints, m.foldHints()...)
 	hints = append(hints, m.grantHints()...)
 	if m.canReject() {
 		hints = append(hints, kittui.Hint{Action: actReject, Label: textKeyReject, Priority: 3})
@@ -148,10 +149,29 @@ func (m *Model) proposalHints() []kittui.Hint {
 	return hints
 }
 
+// foldHints is the key that unfolds or folds the content of a proposal shown difference first.
+func (m *Model) foldHints() []kittui.Hint {
+	if !m.pv.diffFirst() {
+		return nil
+	}
+	label := textKeyExpand
+	if m.pv.full {
+		label = textKeyCollapse
+	}
+	return []kittui.Hint{{Action: actToggle, Label: label, Priority: 3}}
+}
+
 // proposalAction takes the keys that decide the proposal shown; handled is false for any other.
 func (m *Model) proposalAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if id == actEdit {
 		return m.grantExpiryAction()
+	}
+	if id == actToggle {
+		if !m.pv.diffFirst() {
+			return nil, false
+		}
+		m.pv.full = !m.pv.full
+		return nil, true
 	}
 	if id != actApprove && id != actReject {
 		return nil, false
@@ -282,7 +302,7 @@ func (m *Model) submitProposalReject(f *settingsForm, reason string) tea.Cmd {
 // finalQuestion is the question of the last step of a flow: that of the folder, or for a proposal the approval.
 func (m *Model) finalQuestion(flow *addFlow, question string) string {
 	if p := flow.proposal; p != nil {
-		return m.text.Lookup(textAskProposalApprove, kittui.Escape(proposalShort(p.id)), flow.res.Path)
+		return m.askedWithReason(m.openReason(p.id), m.text.Lookup(textAskProposalApprove, kittui.Escape(proposalShort(p.id)), flow.res.Path))
 	}
 	return question
 }

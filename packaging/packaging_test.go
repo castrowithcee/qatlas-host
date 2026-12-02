@@ -51,24 +51,6 @@ func TestHostUnitPassesKitValidation(t *testing.T) {
 	}
 }
 
-func deployRules() sysservice.UnitRules {
-	return sysservice.UnitRules{Program: program, Service: deployService, Groups: []string{"docker"}}
-}
-
-func TestDeployUnitPassesKitValidation(t *testing.T) {
-	if err := sysservice.ValidateUnit(readFile(t, "packaging/qhost-deploy.service"), deployRules()); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func TestDeployUnitWithRootFailsKitValidation(t *testing.T) {
-	unit := strings.NewReplacer("User=qhost-deploy", "User=root", "Group=qhost-deploy", "Group=root").
-		Replace(string(readFile(t, "packaging/qhost-deploy.service")))
-	if err := sysservice.ValidateUnit([]byte(unit), deployRules()); err == nil {
-		t.Fatal("a deploy unit that runs as root passed the validation")
-	}
-}
-
 func TestEmbeddedDeployUnitIsTheShippedFile(t *testing.T) {
 	if string(DeployUnit) != string(readFile(t, "packaging/qhost-deploy.service")) {
 		t.Fatal("the embedded deploy unit differs from packaging/qhost-deploy.service")
@@ -114,10 +96,9 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 func TestDeployUnitMeetsChannelContract(t *testing.T) {
 	lines := unitLines(readFile(t, "packaging/qhost-deploy.service"))
 	for _, want := range []string{
+		"ExecStartPre=+/usr/local/bin/qhost deploy-service prepare",
 		"ExecStart=/usr/local/bin/qhost deploy-service run",
-		"User=qhost-deploy",
-		"Group=qhost-deploy",
-		"SupplementaryGroups=docker",
+		"ExecStartPost=-+/usr/local/bin/qhost deploy-service started",
 		"ReadWritePaths=/run/qhost-deploy",
 		"ReadWritePaths=-/run/qhost-hook/system",
 		"StateDirectory=qhost-deploy",
@@ -130,6 +111,17 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 		}
 	}
 	for l := range lines {
+		for _, f := range []string{"User=", "Group=", "SupplementaryGroups=", "AmbientCapabilities=", "DynamicUser="} {
+			if strings.HasPrefix(l, f) {
+				t.Errorf("deploy unit has the line %q; it runs as root, locked down", l)
+			}
+		}
+		if strings.HasPrefix(l, "ExecStartPre=") && l != "ExecStartPre=+/usr/local/bin/qhost deploy-service prepare" {
+			t.Errorf("deploy unit has the start step %q; a + step runs outside the sandbox and the lock", l)
+		}
+		if strings.HasPrefix(l, "ExecStartPost=") && l != "ExecStartPost=-+/usr/local/bin/qhost deploy-service started" {
+			t.Errorf("deploy unit has the step after the start %q; a + step runs outside the sandbox", l)
+		}
 		if strings.HasPrefix(l, "RuntimeDirectory") {
 			t.Errorf("deploy unit lets systemd create its runtime directory: %q", l)
 		}
@@ -350,5 +342,15 @@ func TestReleaseCarriesValidUpdateRequirements(t *testing.T) {
 	}
 	if _, err := release.ParseRequirements(readFile(t, source)); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestShippedUpdateRequirementsNameTheOldestInstallableVersion(t *testing.T) {
+	req, err := release.ParseRequirements(readFile(t, "packaging/update.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if req.UpdatesFrom != "v0.1.0" || req.Reinstall != "" {
+		t.Fatalf("requirements %+v, want updatesFrom v0.1.0 and no reinstall", req)
 	}
 }

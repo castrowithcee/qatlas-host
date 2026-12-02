@@ -1,8 +1,10 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                
+   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   stack folder                                                                                                    p-0004
+                                                                                                                        
+  why proposed: Clone the shared demo stacks \x1b[31mso the team can deploy them.                                       
                                                                                                                         
   from       ben (1002)                                                                                                 
   submitted  10-30 09:00                                                                                                
@@ -23,7 +25,7 @@
     permissions are set: no                                                                                             
                                                                                                                         
   Changes after yes                                                                                                     
-    The folder is created with owner qhost-deploy:qhost-deploy and mode 0755.                                           
+    The folder is created with owner root:root and mode 0755.                                                           
     The host key is stored and the repository is cloned into the folder.                                                
     No permission changes: the service can write already.                                                               
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
@@ -35,6 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-esc back  R reload  1-7 area  q quit                                                                          ↑/↓ scroll
+esc back  m menu  R reload  1-6 area  q quit                                                                  ↑/↓ scroll

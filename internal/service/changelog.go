@@ -61,49 +61,72 @@ type changelogBudget struct{ left int }
 // leaves the link or nothing for that item; this never fails a request.
 func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget) []control.ChangelogInfo {
 	var out []control.ChangelogInfo
-	var client *changelog.Client
-	labels := &labelReader{c: c, clients: map[string]*registry.Client{}}
+	f := c.fetcher()
+	done := map[string]bool{}
 	for _, it := range check.Items {
-		if it.Status != engine.UpdateAvailable || it.Selected == "" {
+		// The items of a variable shared by several images agree: fetch once.
+		if it.Status != engine.UpdateAvailable || it.Selected == "" || done[it.Variable] {
 			continue
 		}
-		if client == nil {
-			c.clean()
-			opts := c.opts
-			opts.Token = c.token()
-			client = changelog.New(opts)
-		}
-		var src changelog.Source
-		if ref := ruleSource(st, it.Variable); ref != "" {
-			src = changelog.ParseSource(ref)
-		} else {
-			src = changelog.ParseSource(labels.source(ctx, it.Image, it.Selected))
-		}
-		res := client.Changelogs(ctx, src, it.Current, it.Selected)
-		info := control.ChangelogInfo{
-			Variable: printable(it.Variable), Current: printable(it.Current), Target: printable(it.Selected),
-			Link: printable(res.Link), Reason: string(res.Reason), Releases: []control.ChangelogRelease{}, Omitted: res.Omitted,
-		}
-		if src.GitHub {
-			info.Source = printable(src.Repo.String())
-		}
-		for _, r := range res.Releases {
-			cost := len(r.Body) + len(r.Name) + len(r.URL) + len(r.Version) + releaseOverhead
-			if cost > budget.left {
-				info.Omitted++
-				continue
-			}
-			budget.left -= cost
-			info.Releases = append(info.Releases, control.ChangelogRelease{
-				Version: printable(r.Version), Name: printable(r.Name), Published: r.Published, URL: printable(r.URL), Body: r.Body,
-			})
-		}
-		if len(info.Releases) == 0 && info.Reason == "" {
-			info.Reason = string(changelog.ReasonNoReleases)
-		}
-		out = append(out, info)
+		done[it.Variable] = true
+		out = append(out, f.info(ctx, st, it.Variable, it.Image, it.Current, it.Selected, budget))
 	}
 	return out
+}
+
+// forTarget returns the release notes after the current version of img up to target, which may lie above the
+// ceiling. Like forStack it never fails.
+func (c *changelogSource) forTarget(ctx context.Context, st stacks.Stack, img stacks.ImageVar, target string, budget *changelogBudget) control.ChangelogInfo {
+	return c.fetcher().info(ctx, st, img.Var, img.Image, img.Value, target, budget)
+}
+
+func (c *changelogSource) fetcher() *changelogFetcher {
+	return &changelogFetcher{c: c, labels: &labelReader{c: c, clients: map[string]*registry.Client{}}}
+}
+
+// changelogFetcher serves one answer: it shares label lookups and makes the GitHub client on first use.
+type changelogFetcher struct {
+	c      *changelogSource
+	client *changelog.Client
+	labels *labelReader
+}
+
+func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, image, current, target string, budget *changelogBudget) control.ChangelogInfo {
+	if f.client == nil {
+		f.c.clean()
+		opts := f.c.opts
+		opts.Token = f.c.token()
+		f.client = changelog.New(opts)
+	}
+	var src changelog.Source
+	if ref := ruleSource(st, variable); ref != "" {
+		src = changelog.ParseSource(ref)
+	} else {
+		src = changelog.ParseSource(f.labels.source(ctx, image, target))
+	}
+	res := f.client.Changelogs(ctx, src, current, target)
+	info := control.ChangelogInfo{
+		Variable: printable(variable), Current: printable(current), Target: printable(target),
+		Link: printable(res.Link), Reason: string(res.Reason), Releases: []control.ChangelogRelease{}, Omitted: res.Omitted,
+	}
+	if src.GitHub {
+		info.Source = printable(src.Repo.String())
+	}
+	for _, r := range res.Releases {
+		cost := len(r.Body) + len(r.Name) + len(r.URL) + len(r.Version) + releaseOverhead
+		if cost > budget.left {
+			info.Omitted++
+			continue
+		}
+		budget.left -= cost
+		info.Releases = append(info.Releases, control.ChangelogRelease{
+			Version: printable(r.Version), Name: printable(r.Name), Published: r.Published, URL: printable(r.URL), Body: r.Body,
+		})
+	}
+	if len(info.Releases) == 0 && info.Reason == "" {
+		info.Reason = string(changelog.ReasonNoReleases)
+	}
+	return info
 }
 
 // labelReader reads the source label of images, one registry client per host and one lookup per image tag.

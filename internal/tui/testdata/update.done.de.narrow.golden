@@ -1,0 +1,26 @@
+◆ qhost  Wartungsfenster zu                    [?] Hilfe
+  [1 Stacks] 2 3 4 5 6                                  
+────────────────────────────────────────────────────────
+      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
+      ──────────────────────────────────────────────────
+> [ ] demo-stack   1.4.2    1.5.0      läuft    1 Warnu…
+  [ ] mail-relay   3.1      aktuell    offen    keine   
+  [ ] old-tool     -        ungeprüft  entfer…  keine   
+  ╔═ Update beendet ═════════════════════════════════╗er
+  ║ Update von 2 Stacks beendet: 2 ok, 0             ║  
+  ║ fehlgeschlagen                                   ║u…
+  ║                                                  ║  
+  ║ Log zeigen öffnet das Lauflog in Läufe.          ║  
+  ║ demo-stack: ok                                   ║  
+  ║ mail-relay: ok                                   ║  
+  ║                                                  ║  
+  ║ [ enter schließen ]  [ Log zeigen ]              ║  
+  ║ n/esc/enter schließen  l Log zeigen              ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                     1/6

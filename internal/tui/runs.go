@@ -84,7 +84,7 @@ func runColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []kittui
 
 var resultTones = map[string]kittui.TextStyle{
 	"succeeded": kittui.StyleOK, "failed": kittui.StyleFail, "rolled-back": kittui.StyleFail,
-	"rollback-failed": kittui.StyleFail,
+	"rollback-failed": kittui.StyleFail, "not-ready": kittui.StyleWarn,
 }
 
 // runResult is the result word of a run and its tone; an active run reads as running.
@@ -315,11 +315,16 @@ func (m *Model) appendLog(delta string) {
 	if delta == "" {
 		return
 	}
+	m.log.view.Append(m.logLines(delta)...)
+}
+
+// logLines are the complete lines of a run log as a log view takes them.
+func (m *Model) logLines(delta string) []kittui.LogLine {
 	var lines []kittui.LogLine
 	for _, raw := range strings.Split(strings.TrimSuffix(delta, "\n"), "\n") {
 		lines = append(lines, m.logLine(raw))
 	}
-	m.log.view.Append(lines...)
+	return lines
 }
 
 // logLine splits a line of the service's run log into its time, its kind and its text.

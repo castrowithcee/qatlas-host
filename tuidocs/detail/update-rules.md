@@ -1,21 +1,29 @@
 ---
 title: Update rules of a stack
 order: 2
-keywords: [update rules, mode, ceiling, trigger, tag filters, changelog, observation]
+keywords: [update rules, run time limit, mode, ceiling, trigger, tag filters, changelog, observation]
 screens: ["title:title.updaterules", "title:title.tags", "title:title.changelog"]
 ---
 # Update rules of a stack
 
-This form sets how the stack is updated. Saving changes only the update rules and leaves backup, check and compose files as they are. {save} checks the values and opens a question. Its {yes} creates a commit with the new rules in the stack folder and pushes it where the folder has a remote. The rules act from the next update. {no} or {enter} cancels.
+This form sets how the stack is updated: mode, ceiling, major jump, observation, run time limit, trigger, promote source and, per image version variable, a tag filter and a changelog repository. Saving changes only the update rules. The rules act from the next update.
 
 - {next} and {prev} move between the fields. {enter} chooses a value in a choice field.
-- Mode: automatic updates in the maintenance window, manual only on request.
-- Ceiling: the largest version step taken by itself, patch, minor or major.
-- Major jump: stepwise goes one major version at a time, direct jumps to the newest.
-- Observation (minutes): a failure after an update rolls it back. 0 is off, at most 1440.
-- Trigger: Maintenance window, Polling or Webhook only. The interval of 30 to 86400 seconds counts with Polling only.
-- Promote source: the stack whose versions are taken over by default. Empty for none.
-- Tag filters and Changelog repositories are lists. {enter} on the field opens its editor.
+- Run time limit: 5m to 6h, 30m by default. The wait for readiness of the HTTP check comes on top. A run over the limit before or in the container check is rolled back with the reason timeout.
+- Tag filters and Changelog repositories are lists. {enter} or a click on the field opens its editor.
+- {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
+- {yes} commits the new rules in the stack folder and pushes where the folder has a remote. Meanwhile the form shows what it does with the seconds so far and takes no input except Ctrl+C. {no} or {enter} cancels.
 - {back} discards the form and asks first when something changed.
 
-In the editor, {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor and writes the entries to the field. An entry names a variable of the stack and a regular expression, or a GitHub repository as owner/name. {save} applies the entry and {back} discards it. Nothing is stored before the form itself is saved.
+In the editor:
+
+- {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor and writes the entries to the field.
+- An entry names a variable of the stack and a regular expression, or a GitHub repository as owner/name. {save} applies the entry and {back} discards it.
+- For a variable without an entry the editor lists a suggestion, marked as such. {edit} on it opens it as a new entry.
+- A tag filter shows a preview of the matching tags, newest first, and the version qhost would choose. It asks the registry after a short pause in the typing. The Template choice fills the pattern, which you can edit freely.
+
+The question marks a change to mode automatic, ceiling major, major jump direct or observation off.
+A failure within the observation time rolls the update back with its backup, so data written since is lost. Set it to cover the migration after a major update and set the HTTP check in the check form too, because a healthcheck that is already green does not catch its errors.
+Nothing is stored before the form itself is saved. A suggestion is no setting until you apply it and save the form.
+
+Details: `qhost help stack-settings`, `man qhost-stack-updates`.

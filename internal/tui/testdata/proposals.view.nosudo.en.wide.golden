@@ -1,8 +1,10 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                
+   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   stack folder                                                                                                    p-0005
+                                                                                                                        
+  why proposed: The demo stacks live in this folder and should be deployed from it.                                     
                                                                                                                         
   from       ana (1001)                                                                                                 
   submitted  10-30 16:00                                                                                                
@@ -35,6 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-esc back  R reload  1-7 area  q quit                                                                          ↑/↓ scroll
+esc back  m menu  R reload  1-6 area  q quit                                                                  ↑/↓ scroll

@@ -1,7 +1,8 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System         
+   1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ⚠ Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example anwenden?                                       
+  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“ Vorschlag p-0004 freigeben und diese
+    Änderungen an /srv/new-example anwenden?                                                                            
                                                                                                                         
   Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so wie das Hinzufügen des      
   Ordners von Hand. Direkt davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird angewendet, wenn   
@@ -12,11 +13,10 @@
     Ordner: /srv/new-example                                                                                            
                                                                                                                         
   Änderungen nach Ja                                                                                                    
-    Der Ordner wird mit Eigentümer qhost-deploy:qhost-deploy und Modus 0755 angelegt.                                   
+    Der Ordner wird mit Eigentümer root:root und Modus 0755 angelegt.                                                   
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.                                        
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

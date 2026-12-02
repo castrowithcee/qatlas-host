@@ -28,6 +28,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
+	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -62,9 +63,14 @@ type Config struct {
 	GroupFile, PasswdFile string
 	// Now returns the current time; nil means the system clock.
 	Now func() time.Time
+	// History is the configuration of the usage history; nil means the settings file in the state directory,
+	// which falls back to usagehistory.DefaultConfig() when it is missing.
+	History *usagehistory.Config
 
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
+	// history replaces the clock-driven parts of the usage history. Tests set it.
+	history historyHooks
 	// usage is where the load of the host is read and ticker the clock of a stream; nil means the machine and
 	// time.NewTicker. Tests set them.
 	usage  *usage.Source
@@ -93,7 +99,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	}
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
-		logDir: LogDir(cfg.StateDir), commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), usageSource: usage.NewSource(),
+		logDir: LogDir(cfg.StateDir), commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker,
 		db:     admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns:  map[net.Conn]bool{},
@@ -113,8 +119,13 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)
 	}
+	hist := s.newHistory(log, cfg, now)
+	s.history, s.now = hist, now
+	histDone := make(chan struct{})
+	go func() { defer close(histDone); hist.run(ctx) }()
 	log.Info("host service started")
 	s.serve(ctx, l)
+	<-histDone
 	log.Info("host service stopped")
 	return nil
 }
@@ -133,11 +144,16 @@ type server struct {
 	logDir  string
 	// commandSwitch is nil only in tests that never call a command.
 	commandSwitch *proposals.CommandSwitch
-	usageSource   usage.Source
-	ticker        func(time.Duration) (<-chan time.Time, func())
-	db            admins.Database
-	commands      *control.Registry
-	actions       map[string]string
+	// historyCfg is the settings file of the usage history.
+	historyCfg  *usagehistory.Settings
+	usageSource usage.Source
+	ticker      func(time.Duration) (<-chan time.Time, func())
+	// history and now are set before the first request; history is nil only in tests that never read it.
+	history  *collector
+	now      func() time.Time
+	db       admins.Database
+	commands *control.Registry
+	actions  map[string]string
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream.
@@ -395,4 +411,23 @@ func linger(conn net.Conn) {
 	}
 	_ = conn.SetReadDeadline(time.Now().Add(lingerWait))
 	_, _ = io.Copy(io.Discard, io.LimitReader(conn, control.MaxRequestBytes))
+}
+
+// newHistory returns the collector for the configuration of the caller or the settings file. A file that
+// cannot be read leaves the history off with the reason, and the service goes on.
+func (s *server) newHistory(log *slog.Logger, cfg Config, now func() time.Time) *collector {
+	var histCfg usagehistory.Config
+	var settingsErr error
+	if cfg.History != nil {
+		histCfg = *cfg.History
+	} else if histCfg, settingsErr = s.historyCfg.Read(); settingsErr != nil {
+		log.Error("the settings file of the usage history cannot be used, the service goes on without a history",
+			"file", s.historyCfg.Path(), "error", settingsErr)
+		histCfg = usagehistory.Config{}
+	}
+	hist := newCollector(log, cfg.StateDir, now, histCfg, cfg.history)
+	if settingsErr != nil {
+		hist.offErr = historySettingsError(s.historyCfg.Path(), settingsErr)
+	}
+	return hist
 }
