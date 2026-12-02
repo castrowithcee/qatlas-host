@@ -94,7 +94,7 @@ func TestDiscardTakesBackOnlyTheNamedFilesAndTheFindingsGo(t *testing.T) {
 		t.Fatal(err)
 	}
 	res := r.poll()
-	if hasFinding(r.stack("web"), FindingLocalChanges) || hasFinding(r.stack("db"), FindingLocalChanges) || !res.FastForwarded {
+	if hasFinding(r.stack("web"), FindingLocalChanges) || hasFinding(r.stack("db"), FindingLocalChanges) || !slices.Equal(res.Started, []string{"web"}) {
 		t.Fatalf("res = %+v, web = %+v, db = %+v", res, r.stack("web"), r.stack("db"))
 	}
 }

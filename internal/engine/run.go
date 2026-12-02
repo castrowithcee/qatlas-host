@@ -431,11 +431,8 @@ func (r *run) revert(ctx context.Context, reason string) (string, error) {
 		return "", fmt.Errorf("status: %w", err)
 	}
 	// Checked before anything is pushed: a working copy that cannot follow the revert must not get one.
-	if local, dirty := classify(changes, r.stackList()); dirty {
-		var paths []string
-		for _, p := range local {
-			paths = append(paths, p...)
-		}
+	if local, dirty := classify(changes, r.stackList()); dirty || len(local[r.st.Folder]) > 0 {
+		paths := slices.Clone(local[r.st.Folder])
 		slices.Sort(paths)
 		detail := "changes outside the stacks"
 		if len(paths) > 0 {
