@@ -122,6 +122,6 @@ jobs:
           else
             commits="- no green final check on main yet"
           fi
-          body=$(printf 'The final check of main failed at %s.\n\nRun: %s\n\nCommits since the last green final check:\n\n%s\n\nFix the cause in a pull request and run the final check again until it is green; revert it only if it cannot be fixed.\n' \
+          body=$(printf 'The final check of main failed at %s.\n\nRun: %s\n\nCommits since the last green final check:\n\n%s\n\nRead the log of the failed parts and fix the cause in a pull request, then run the final check again.\n' \
             "$SHA" "$RUN_URL" "$commits")
           gh issue create --title "Final check failed on main at ${SHA:0:12}" --body "$body"
