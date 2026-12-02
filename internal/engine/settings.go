@@ -224,6 +224,11 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	if st.Err != nil && !stacks.IsSettingsError(st.Err) {
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(st.Err.Error()))
 	}
+	return e.fitRules(b, st, rules)
+}
+
+// fitRules checks rules, if any, against the stack in the binding as it would be with them.
+func (e *Engine) fitRules(b Binding, st stacks.Stack, rules *stacks.Rules) error {
 	if rules == nil {
 		return nil
 	}
@@ -235,6 +240,11 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 		return fmt.Errorf("%w: %s", ErrInvalidSettings, e.text(with.Err.Error()))
 	case with.Err != nil:
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(with.Err.Error()))
+	}
+	if e.cfg.CheckSettings != nil {
+		if err := e.cfg.CheckSettings(with, rules); err != nil {
+			return fmt.Errorf("%w: %s", ErrInvalidSettings, e.text(err.Error()))
+		}
 	}
 	return nil
 }

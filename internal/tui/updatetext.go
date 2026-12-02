@@ -20,10 +20,12 @@ const (
 	textFieldMajor           kittui.TextID = "field.major"
 	textHintMajor            kittui.TextID = "hint.major"
 	textFieldObserve         kittui.TextID = "field.observe"
+	textFieldRunLimit        kittui.TextID = "field.run_limit"
 	textFieldPromoteSource   kittui.TextID = "field.promotesource"
 	textHintPromoteSource    kittui.TextID = "hint.promotesource"
 	textProblemPromoteSource kittui.TextID = "problem.promotesource"
 	textHintObserve          kittui.TextID = "hint.observe"
+	textHintRunLimit         kittui.TextID = "hint.run_limit"
 	textFieldTrigger         kittui.TextID = "field.trigger"
 	textHintTrigger          kittui.TextID = "hint.trigger"
 	textFieldInterval        kittui.TextID = "field.interval"
@@ -57,6 +59,7 @@ const (
 	textChangelogEmpty kittui.TextID = "changelogedit.empty"
 
 	textProblemObserve   kittui.TextID = "problem.observe"
+	textProblemRunLimit  kittui.TextID = "problem.run_limit"
 	textProblemVarName   kittui.TextID = "problem.varname"
 	textProblemRegex     kittui.TextID = "problem.regex"
 	textProblemRepo      kittui.TextID = "problem.repo"
@@ -87,9 +90,11 @@ func updateEnglish() map[kittui.TextID]string {
 		textFieldMajor:           "Major jump",
 		textHintMajor:            "stepwise goes one major version at a time, direct jumps to the newest",
 		textFieldObserve:         "Observation (minutes)",
+		textFieldRunLimit:        "Run time limit",
 		textFieldPromoteSource:   "Promote source",
 		textHintPromoteSource:    "stack whose versions 'promote' takes over by default; empty for none, it restricts nothing",
 		textProblemPromoteSource: "The source is the name of another stack, not this one.",
+		textHintRunLimit:         "the longest a run may take, without the wait for readiness of the HTTP check (check.http); on timeout the run is rolled back with the reason timeout; 5m to 6h, 30m by default",
 		textHintObserve:          "after an update a failure within this time rolls it back; cover migrations after major updates, as a healthcheck that is green during the migration misses their errors (see check.http); 0 is off, at most 1440",
 		textFieldTrigger:         "Trigger",
 		textHintTrigger:          "what makes qhost look for updates: the maintenance window, a regular poll or only a webhook",
@@ -124,6 +129,7 @@ func updateEnglish() map[kittui.TextID]string {
 		textChangelogEmpty: "No changelog repositories. {new} adds one.",
 
 		textProblemObserve:   "The observation time is a whole number of minutes from 0 to %d.",
+		textProblemRunLimit:  "The run time limit is a duration such as 30m or 2h, from 5m to 6h.",
 		textProblemVarName:   "A variable name has letters, digits, _, . and -, and starts with a letter or _.",
 		textProblemRegex:     "Not a valid regular expression: %s",
 		textProblemRepo:      "Use a GitHub repository as owner/name.",
@@ -155,9 +161,11 @@ func updateGerman() map[kittui.TextID]string {
 		textFieldMajor:           "Major-Sprung",
 		textHintMajor:            "stepwise geht eine Major-Version nach der anderen, direct springt zur neuesten",
 		textFieldObserve:         "Beobachtung (Minuten)",
+		textFieldRunLimit:        "Höchstdauer eines Laufs",
 		textFieldPromoteSource:   "Übernahme-Quelle",
 		textHintPromoteSource:    "Stack, dessen Versionen 'Übernehmen' standardmäßig nimmt; leer für keine, sie schränkt nichts ein",
 		textProblemPromoteSource: "Die Quelle ist der Name eines anderen Stacks, nicht dieses.",
+		textHintRunLimit:         "die längste Dauer eines Laufs, ohne die Wartezeit auf Bereitschaft der HTTP-Prüfung (check.http); bei Zeitüberschreitung wird der Lauf mit dem Grund timeout zurückgerollt; 5m bis 6h, standardmäßig 30m",
 		textHintObserve:          "ein Ausfall in dieser Zeit nach einem Update setzt es zurück; decke Migrationen nach Major-Updates ab, denn ein Healthcheck, der während der Migration schon grün ist, erkennt deren Fehler nicht (siehe check.http); 0 ist aus, höchstens 1440",
 		textFieldTrigger:         "Auslöser",
 		textHintTrigger:          "was qhost nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder nur ein Webhook",
@@ -192,6 +200,7 @@ func updateGerman() map[kittui.TextID]string {
 		textChangelogEmpty: "Keine Changelog-Repositories. {new} fügt eines hinzu.",
 
 		textProblemObserve:   "Die Beobachtungszeit ist eine ganze Zahl von Minuten von 0 bis %d.",
+		textProblemRunLimit:  "Die Höchstdauer ist eine Dauer wie 30m oder 2h, von 5m bis 6h.",
 		textProblemVarName:   "Ein Variablenname hat Buchstaben, Ziffern, _, . und - und beginnt mit einem Buchstaben oder _.",
 		textProblemRegex:     "Kein gültiger regulärer Ausdruck: %s",
 		textProblemRepo:      "Gib ein GitHub-Repository als owner/name an.",

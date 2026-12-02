@@ -3,6 +3,7 @@ package engine
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -27,17 +28,53 @@ func (r *run) check(ctx context.Context, st stacks.Stack, out *outcome) error {
 	return err
 }
 
-// LongestRunTimeout is the most a run may take with the default limit: DefaultRunTimeout plus the longest
-// wait for readiness an HTTP check may set.
-const LongestRunTimeout = DefaultRunTimeout + stacks.MaxReadyWithin
+// LongestRunTimeout is the most a run may take: the longest limit a stack may set plus the longest wait for
+// readiness an HTTP check may set.
+const LongestRunTimeout = stacks.MaxRunLimit + stacks.MaxReadyWithin
 
-// timeLimit is the time one run may take: the limit of the engine plus the time the stack's HTTP check waits
-// for the answer, which the limit must not eat.
+// CauseTimeout is the Cause of the events of a run that ran out of time; the notifier uses the same word.
+const CauseTimeout = "timeout"
+
+// timeLimit is the time one run may take: the limit of the stack (of the engine for a stack without settings)
+// plus the time the stack's HTTP check waits for the answer, which the limit must not eat.
 func (r *run) timeLimit() time.Duration {
-	if r.st.Rules != nil && r.st.Rules.Check.HTTP != nil {
-		return r.e.cfg.RunTimeout + r.st.Rules.Check.HTTP.ReadyWithin
+	limit := r.e.cfg.RunTimeout
+	if r.st.Rules != nil {
+		if l := r.st.Rules.Update.RunLimit; l > 0 {
+			limit = l
+		}
+		if r.st.Rules.Check.HTTP != nil {
+			limit += r.st.Rules.Check.HTTP.ReadyWithin
+		}
 	}
-	return r.e.cfg.RunTimeout
+	return limit
+}
+
+// limitText is the time limit of the run for a message, without the fractions of a second.
+func (r *run) limitText() string {
+	if l := r.timeLimit(); l >= time.Second {
+		return l.Round(time.Second).String()
+	}
+	return r.timeLimit().String()
+}
+
+// expired tells whether the run ran out of its time limit, not whether the service is stopping.
+func (r *run) expired(ctx context.Context) bool {
+	return errors.Is(ctx.Err(), context.DeadlineExceeded) && r.e.base.Err() == nil
+}
+
+// timedOut marks a failed run that ran out of time: its reason names the limit, so the log, the records and
+// the notification say why the run ended.
+func (r *run) timedOut(ctx context.Context, out outcome) outcome {
+	if out.cause == nil || out.timeout || !r.expired(ctx) {
+		return out
+	}
+	switch out.result {
+	case ResultFailed, ResultRolledBack, ResultRollbackFailed:
+		out.timeout = true
+		out.cause = fmt.Errorf("%s: the run exceeded its time limit of %s: %w", CauseTimeout, r.limitText(), out.cause)
+	}
+	return out
 }
 
 // rolledOut tells whether a run with this result left its commit deployed with the stack started.

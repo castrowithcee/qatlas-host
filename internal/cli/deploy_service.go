@@ -116,7 +116,7 @@ func newDeployRunCommand() *cobra.Command {
 			backups := backup.NewManager(filepath.Join(target.stateDir, "backups"), target.stateDir, target.socket)
 			backups.Image = backupImage
 			deployer := compose.New(backups.ForRuns(), target.stateDir, target.socket)
-			deployer.Exec.HelperImage = backupImage
+			deployer.Exec.HelperImage, deployer.Checker.Rootless = backupImage, target.engine != control.EngineSystem
 			log := slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid())
 			// The one place the host-wide backup switch enters the service; the file is read at every call.
 			deployer.HostBackupOff = hostBackupOff(backup.HostFilePath, log)

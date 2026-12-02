@@ -25,7 +25,8 @@ type StackComposeSettings struct {
 // patch, minor or major, Major direct or stepwise. Trigger is window (default), interval or webhook; Interval
 // is the seconds between two registry queries, from 30 to 86400, 60 when left out, and only allowed with the
 // trigger interval. Observe is the observation time after an update in
-// minutes, from 0 (off) to 1440, 60 when left out. Tags maps an image version variable to a regular
+// minutes, from 0 (off) to 1440, 60 when left out. RunLimit is the longest a run takes, a Go duration from 5m
+// to 6h, 30m when left out; the wait for readiness of the HTTP check comes on top. Tags maps an image version variable to a regular
 // expression its candidate tags must match; Changelog maps it to a GitHub repository (owner/name).
 type StackUpdateSettings struct {
 	Mode      string            `json:"mode,omitempty"`
@@ -34,6 +35,7 @@ type StackUpdateSettings struct {
 	Ceiling   string            `json:"ceiling,omitempty"`
 	Major     string            `json:"major,omitempty"`
 	Observe   *int              `json:"observe,omitempty"`
+	RunLimit  string            `json:"run_limit,omitempty"`
 	Tags      map[string]string `json:"tags,omitempty"`
 	Changelog map[string]string `json:"changelog,omitempty"`
 	// PromoteSource is the stack whose versions 'qhost stack promote <stack>' takes over; not the stack itself.

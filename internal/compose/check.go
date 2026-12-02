@@ -3,6 +3,7 @@ package compose
 import (
 	"bytes"
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -129,6 +130,10 @@ type Checker struct {
 	// Now and Sleep are the clock; tests replace them. Sleep returns the context's error when it ends first.
 	Now   func() time.Time
 	Sleep func(ctx context.Context, d time.Duration) error
+	// Containers resolves the service of an HTTP check to container addresses; nil makes such a check red.
+	Containers ContainerReader
+	// Rootless says the engine is rootless: a check reaches a container only through its published port.
+	Rootless bool
 	// HTTPClient performs the HTTP check. Redirects are never followed and the proxy variables are ignored
 	// unless a client is set here.
 	HTTPClient *http.Client
@@ -169,14 +174,18 @@ func (k *Checker) Check(ctx context.Context, st stacks.Stack, log Logger) error 
 		}
 	}
 	if rules.HTTP != nil {
-		return k.checkHTTP(ctx, *rules.HTTP, log)
+		return k.checkHTTP(ctx, st.Name, *rules.HTTP, log)
 	}
 	return nil
 }
 
 func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logger) error {
 	deadline := k.now().Add(orDefault(k.Deadline, DefaultContainerDeadline))
-	wait := k.newProbeLimit(ctx)
+	var ready time.Duration
+	if st.Rules != nil && st.Rules.Check.HTTP != nil {
+		ready = st.Rules.Check.HTTP.ReadyWithin
+	}
+	wait := k.newProbeLimit(ctx, ready)
 	for {
 		cs, err := k.Exec.Ps(ctx, st, log)
 		if err != nil {
@@ -210,13 +219,18 @@ type notReadyError struct{ error }
 
 func (e notReadyError) Unwrap() []error { return []error{e.error, engine.ErrNotReady} }
 
-func (k *Checker) client() *http.Client {
+// client makes the HTTP client; insecure skips the certificate check, for the https check of a container,
+// which mostly signs for itself.
+func (k *Checker) client(insecure bool) *http.Client {
 	var c http.Client
 	if k.HTTPClient != nil {
 		c = *k.HTTPClient
 	} else {
 		t := http.DefaultTransport.(*http.Transport).Clone()
 		t.Proxy = nil
+		if insecure {
+			t.TLSClientConfig = &tls.Config{InsecureSkipVerify: true} // #nosec G402 -- the target is a container of the own stack
+		}
 		c.Transport = t
 	}
 	// The first status is judged as the server sends it; a redirect is never followed.
@@ -224,19 +238,19 @@ func (k *Checker) client() *http.Client {
 	return &c
 }
 
-// checkHTTP polls the URL of the stack settings until it answers with the wanted status and texts; ready_within is
+// checkHTTP polls the address of the stack settings, resolved anew for each request, until it answers with the wanted status and texts; ready_within is
 // the whole time allowed for the check, request_timeout the time of one request. A run that is canceled or runs
 // out of time while it polls counts as not ready too.
-func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger) error {
-	if !absoluteHTTP(h.URL) {
+func (k *Checker) checkHTTP(ctx context.Context, project string, h stacks.HTTPCheck, log Logger) error {
+	if h.Service == "" && !absoluteHTTP(h.URL) {
 		return errors.New("http check: the URL is not an absolute http or https URL")
 	}
-	client := k.client()
+	client := k.client(h.Service != "" && h.Scheme == stacks.SchemeHTTPS)
 	deadline := k.now().Add(h.ReadyWithin)
 	for {
-		last := probe(ctx, client, h, h.RequestTimeout)
+		last := k.probeAll(ctx, client, project, h)
 		if last == nil {
-			log.Printf("http check: %s answered %d", h.URL, h.Status)
+			log.Printf("http check: %s answered %d", h.Target(), h.Status)
 			return nil
 		}
 		log.Printf("http check: %v", last)
@@ -251,11 +265,25 @@ func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger)
 
 // Ready makes one request of the HTTP check h, bounded by its request_timeout, and tells whether the
 // stack answered with the wanted status and texts. Nothing of the answer is returned or logged.
-func (k *Checker) Ready(ctx context.Context, h stacks.HTTPCheck) bool {
-	c := k.client()
+func (k *Checker) Ready(ctx context.Context, project string, h stacks.HTTPCheck) bool {
+	c := k.client(h.Service != "" && h.Scheme == stacks.SchemeHTTPS)
 	// The client is made per call; a kept connection would only wait for its idle timeout.
 	defer c.CloseIdleConnections()
-	return absoluteHTTP(h.URL) && probe(ctx, c, h, h.RequestTimeout) == nil
+	return (h.Service != "" || absoluteHTTP(h.URL)) && k.probeAll(ctx, c, project, h) == nil
+}
+
+// probeAll resolves the check and requests every container it names; the first red one is the answer.
+func (k *Checker) probeAll(ctx context.Context, client *http.Client, project string, h stacks.HTTPCheck) error {
+	urls, err := k.targets(ctx, project, h)
+	if err != nil {
+		return err
+	}
+	for _, u := range urls {
+		if err := probe(ctx, client, h, u, h.RequestTimeout); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func absoluteHTTP(raw string) bool {
@@ -264,10 +292,10 @@ func absoluteHTTP(raw string) bool {
 }
 
 // probe performs one GET. The error text names the status or the cause, never the URL again.
-func probe(ctx context.Context, client *http.Client, h stacks.HTTPCheck, timeout time.Duration) error {
+func probe(ctx context.Context, client *http.Client, h stacks.HTTPCheck, target string, timeout time.Duration) error {
 	rctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	req, err := http.NewRequestWithContext(rctx, http.MethodGet, h.URL, nil)
+	req, err := http.NewRequestWithContext(rctx, http.MethodGet, target, nil)
 	if err != nil {
 		return errors.New("invalid request")
 	}

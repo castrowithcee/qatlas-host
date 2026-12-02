@@ -118,8 +118,7 @@ func TestParseSettingsTakesJSON(t *testing.T) {
 }
 
 func TestEncodeSettingsIsCanonicalBlockYAML(t *testing.T) {
-	r, err := ParseSettings([]byte(`{"version":1,
-		"compose":{"files":["compose.yaml","compose.prod.yaml"]},
+	r, err := ParseSettings([]byte(`{"version":1,"compose":{"files":["compose.yaml","compose.prod.yaml"]},
 		"update":{"mode":"automatic","tags":{"DEMO_VERSION":"^[0-9]+\\.[0-9]+$","APP_VERSION":"^1"}, "changelog":{"DEMO_VERSION":"https://github.com/example-org/example-app.git"}},
 		"backup":{"paths":["data/db"],"volumes":["demo_db"],"command":["pg_dump","--clean"],"retention":{"max_age_days":30}},
 		"check":{"containers":false,"http":{"url":"http://localhost:8080/health","timeout":"90s"}}}`))
@@ -141,6 +140,7 @@ update:
   ceiling: minor
   major: stepwise
   observe: 60
+  run_limit: 30m
   tags:
     APP_VERSION: ^1
     DEMO_VERSION: ^[0-9]+\.[0-9]+$
@@ -189,7 +189,7 @@ func TestEncodeSettingsWritesTheDefaults(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "version: 2\nupdate:\n  mode: manual\n  trigger: window\n  ceiling: minor\n  major: stepwise\n  observe: 60\nbackup:\n  paths:\n    - data\n" +
+	want := "version: 2\nupdate:\n  mode: manual\n  trigger: window\n  ceiling: minor\n  major: stepwise\n  observe: 60\n  run_limit: 30m\nbackup:\n  paths:\n    - data\n" +
 		"  retention:\n    keep: 7\ncheck:\n  containers: true\n"
 	if string(data) != want {
 		t.Fatalf("encoded:\n%s", data)
@@ -394,6 +394,31 @@ func TestRenamingAVersionVariableNeverNeedsTheSettingsRemoved(t *testing.T) {
 		}
 		if strings.Join(got, ",") != strings.Join(step.unused, ",") {
 			t.Errorf("%s: unused = %v, want %v", step.name, got, step.unused)
+		}
+	}
+}
+
+func TestRunLimitDefaultsBoundsAndRoundTrip(t *testing.T) {
+	r, err := ParseSettings([]byte("version: 2\n"))
+	if err != nil || r.Update.RunLimit != DefaultRunLimit {
+		t.Fatalf("default = %v, %v", r, err)
+	}
+	r, err = ParseSettings([]byte("version: 2\nupdate:\n  run_limit: 1h30m\n"))
+	if err != nil || r.Update.RunLimit != 90*time.Minute {
+		t.Fatalf("set = %v, %v", r, err)
+	}
+	data, err := EncodeSettings(r)
+	if err != nil || !strings.Contains(string(data), "run_limit: 1h30m\n") {
+		t.Fatalf("encoded = %s, %v", data, err)
+	}
+	for _, v := range []string{"4m59s", "6h1m", "30", "soon"} {
+		if _, err := ParseSettings([]byte("version: 2\nupdate:\n  run_limit: " + v + "\n")); err == nil || !strings.Contains(err.Error(), "update.run_limit") {
+			t.Errorf("%s: err = %v", v, err)
+		}
+	}
+	for _, v := range []string{"5m", "6h"} {
+		if _, err := ParseSettings([]byte("version: 2\nupdate:\n  run_limit: " + v + "\n")); err != nil {
+			t.Errorf("%s: %v", v, err)
 		}
 	}
 }
