@@ -109,10 +109,8 @@ func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracl
 	if err := folders.requireRoot(); err != nil {
 		return err
 	}
-	if !structuredFormat(format) {
-		if err := output.Encode(c.ErrOrStderr(), format, moveResult(format, res)); err != nil {
-			return err
-		}
+	if err := showMovePreview(c.ErrOrStderr(), format, yes, res); err != nil {
+		return err
 	}
 	if len(res.Blocks) > 0 {
 		return usageFailure("the move is blocked ("+strings.Join(issueCodesOf(res.Blocks), ", ")+"); nothing was changed",

@@ -51,7 +51,7 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"--url is the SSH address to clone or to expect as origin; for a folder of files the list does not look\n" +
 			"at it, and the files the remote versions join the plan only when 'source add --url' compares. A\n" +
 			"folder on a read-only file system is rejected. A rejection is a complete answer and exits 0; read the\n" +
-			"case. Nothing is created, changed or fetched, and no value of an env file is shown. Run it with sudo.\n" +
+			"case. Nothing is created, changed or fetched, and no value of secrets.env or of a secret-like .env key is shown. Run it with sudo.\n" +
 			"As root, inspect adds what 'source add' would do to the folder: missing (the folder does not exist yet,\n" +
 			"which matters for clone), permissions (changed paths and a summary, only when source add would change\n" +
 			"permissions) and effect, a fingerprint of the case, missing, the listed and the left-out files and the\n" +
