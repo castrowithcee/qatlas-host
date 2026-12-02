@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings  [5 ▦ Containers]  6 ◈ Proposals   7 ◎ System                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                      [ X stop ] [ Z restart ] [ o log ]
   demo-stack-app-1                                                                                                      
                                                                                                                         
   group     own stack demo-stack                                                                                        
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-esc back  o log  S start  X stop  Z restart  m menu  R reload  1-7 area  q quit                               ↑/↓ scroll
+esc back  S start  m menu  R reload  1-7 area  q quit                                                         ↑/↓ scroll

@@ -9,9 +9,13 @@ screens: [title:title.filenew, title:title.filerename, title:title.filecopy]
 These forms change one entry of the folder the file browser shows. Each has one name field. New also asks what to create, an empty file or a folder.
 
 - {next} and {prev} move between the fields.
-- {save} checks the name and asks for the change.
+- {save} checks the name and asks for the change. {yes} then runs the exact sudo command shown.
 - {back} discards the form.
 
-The name must be one name in this folder: not empty, not . or .., without a slash or control character, and not already taken. Nothing that exists is replaced. A path the place only reads is refused. A new entry needs the folder to be read first, so read it again with {reload} if the form says so.
+The name must be one new name in this folder: not empty, not . or .., without a slash or control character.
 
-After {save} the question shows the sentence and the exact sudo command, and {yes} runs it. The copy lies in the same folder and gets the owner and group of that folder. A copy of a folder beyond the size the journal keeps cannot be undone, and the question is red.
+If the form says the folder was not read yet, read it again with {reload}.
+
+The copy lies in the same folder and gets the owner and group of that folder.
+
+Details: `qhost help host-tui`

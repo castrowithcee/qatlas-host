@@ -1,7 +1,7 @@
 ---
 title: Shared dialogs
 order: 9
-keywords: [dialogs, confirm, questions, sudo, results]
+keywords: [dialogs, questions, sudo, results]
 ---
 # Shared dialogs
 

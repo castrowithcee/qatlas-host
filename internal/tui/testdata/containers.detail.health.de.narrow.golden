@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
   1 2 3 4 [5 Container] 6 7                                                     
 ────────────────────────────────────────────────────────────────────────────────
+                                          [ n übernehmen ] [ S start ] [ o Log ]
   legacy-blog-db-1                                                              
                                                                                 
   Gruppe     fremdes Projekt legacy-blog                                        
@@ -19,6 +20,5 @@
 │ keine                                                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Netze ──────────────────────────────────────────────────────────────────────╮
-│ keine                                                                        │
-esc Zurück  o Log  S start  X stop  Z restart  n übernehmen  m Menü  R Neu laden
-1-7 Bereich  q Beenden                                       ↑/↓ Scrollen  19/26
+esc Zurück  X stop  Z restart  m Menü  R Neu laden  1-7 Bereich  q Beenden      
+                                                             ↑/↓ Scrollen  18/26
