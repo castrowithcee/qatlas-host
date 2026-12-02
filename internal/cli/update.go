@@ -36,7 +36,7 @@ var updateRunColumns = []string{"stack", "variable", "from", "to", "run", "commi
 const updateLong = "update moves the image version variables of each named stack to the version its settings allow, asking\n" +
 	"the registries now; --version names the version instead, also above the ceiling, for exactly one stack.\n" +
 	"A stack with several image version variables needs --var NAME for the one --version raises, the others\n" +
-	"stay. The version must be in the registry's tag list, of the same variant and higher than the\n" +
+	"stay. A variable that is the tag of several images moves to a version all of them have, in one step. The version must be in the registry's tag list, of the same variant and higher than the\n" +
 	"current version. Under update.major stepwise a jump across major versions takes the highest version of\n" +
 	"each major version on the way, one step each.\n\n" +
 	"Each step first pulls the new version while the stack keeps running; a failed pull fails the step before\n" +
