@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                              [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                            [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   local                                               polled 2026-10-30 14:25          
@@ -14,5 +15,4 @@
       [ ] wiki                     1.41.0       unchecked      none          pinned    1 error, 2 warnings              
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter details  / search  space tick  U update  a deploy  n add  m menu  R reload  1-6 area  q quit       ↑/↓ choose  1/7
+enter details  / search  space tick  n add  m menu  R reload  1-6 area  q quit                           ↑/↓ choose  1/7
