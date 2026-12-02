@@ -1,6 +1,7 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
 ────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
   Benachrichtigungskanal                                                  p-0014
                                                                                 
   von          ana (1001)                                                       
@@ -20,5 +21,4 @@
     to[1]: "dev@example.test"                                                   
     type: "smtp"                                                                
     user: "qd"                                                                  
-                                                                                
-esc Zurück  A freigeben  N ablehnen  R Neu laden  q Beenden  ? Hilfe  k Tasten  
+esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten      

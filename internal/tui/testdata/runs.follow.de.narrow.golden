@@ -1,6 +1,7 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
   1 Stacks[2 Läufe]3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+                                     [ W Log speichern ]
   web-shop              läuft  20261030T150000Z-0000000b
   step check                                            
   info compose file is valid                            
@@ -8,7 +9,6 @@
   info backup 20261030T150001Z-0123abcd, 48.0 MiB       
   step deploy                                           
   info pull example/shop:5.2.0                          
-                                                        
                                                         
 [ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 1-6 von 6
 / Suchen  L mitlaufen  q Beenden  ? Hilfe  k Tasten     

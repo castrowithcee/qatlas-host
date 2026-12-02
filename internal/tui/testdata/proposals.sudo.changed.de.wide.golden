@@ -1,6 +1,7 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                                                                    p-0005
                                                                                                                         
   Begründung: The demo stacks live in this folder and should be deployed from it.                                       
@@ -24,7 +25,6 @@
                             ║ [ enter schließen ]                                          ║                            
                             ║ n/esc/enter schließen                                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,6 +1,7 @@
 ◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                                                      [ N reject ] [ A approve ]
   maintenance window                                                      p-0012
                                                                                 
   why proposed: Quiet hours for the demo team.                                  
@@ -20,5 +21,4 @@
        + after:  "02:30"                                                        
                                                                                 
   ▸ Proposed, full content (3 values)                                           
-                                                                                
-esc back  A approve  space show content  R reload  q quit  ? help  k keys       
+esc back  space show content  m menu  R reload  1-6 area  q quit  ? help  k keys

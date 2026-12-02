@@ -1,6 +1,7 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
   stack settings                                                                                                  p-0011
                                                                                                                         
   from       ana (1001)                                                                                                 
@@ -36,5 +37,4 @@
     !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
     https://backup.example.test/upload/end-of-the-command"                                                              
     backup.paths[0]: "data"                                                                                             
-    update.ceiling: "minor"                                                                                             
-esc back  A approve  space hide content  N reject  m menu  R reload  1-6 area  q quit  ? help  k keys  ↑/↓ scroll  36/39
+esc back  space hide content  m menu  R reload  1-6 area  q quit  ? help  k keys                       ↑/↓ scroll  35/39

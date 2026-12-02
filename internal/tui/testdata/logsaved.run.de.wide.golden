@@ -1,14 +1,14 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                     [ W Log speichern ]
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
-  step backup                                                                                                           
   info backup 20261030T140100Z-0123abcd, 12.0 MiB                                                                       
   step deploy                                                                                                           
   info pull example/app:1.4.2                                                                                           
   info up -d finished                                                                                                   
   step verify                                                                                                           
   info all services healthy                                                                                             
-[ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 3-9 von 9
+[ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 4-9 von 9
 Log gespeichert unter /home/demo/qhost/qhost-run-20261030T140200Z-0000000c-20261030-180000.log                          
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  q Beenden  ? Hilfe  k Tasten     
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten 

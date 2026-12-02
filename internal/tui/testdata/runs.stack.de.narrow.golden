@@ -1,12 +1,12 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
   1 Stacks[2 Läufe]3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+            [ v Dienstlog ] [ B zurück auf Stand davor ]
   Nur Läufe von demo-stack. f zeigt alle Stacks.        
   STACK       START        ERGEBNIS        AUSLÖSER     
   ─────────────────────────────────────────────────     
 > demo-stack  10-30 14:02  erfolgreich     update       
   demo-stack  10-29 02:00  fehlgeschlagen  poll         
-                                                        
                                                         
                                                         
                                                         
