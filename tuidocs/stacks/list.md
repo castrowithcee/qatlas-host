@@ -25,7 +25,7 @@ On a stack row:
 On every row:
 
 - {search} filters the list. {reload} reads it again.
-- {setupdeploy} sets up a deploy service, or repairs one that does not answer.
+- {setupdeploy} sets up a deploy service, or opens the findings for one that does not answer.
 - {area} switches the area.
 
 In the file view of a folder, opened with {files}:

@@ -10,10 +10,9 @@ import (
 	"testing"
 	"testing/fstest"
 
+	kitview "github.com/castrowithcee/qatlas-kit/doctor/doctorview"
 	"github.com/castrowithcee/qatlas-kit/helppages"
 	"github.com/castrowithcee/qatlas-kit/i18n"
-
-	"github.com/castrowithcee/qatlas-host/tuidocs"
 )
 
 const (
@@ -46,6 +45,7 @@ func helpScreenTable() []string {
 		}
 	}
 	ids = append(ids, helpStateTable...)
+	ids = append(ids, kitview.ScreenID)
 	for id := range catalog()[i18n.English] {
 		if strings.HasPrefix(string(id), "title.") {
 			ids = append(ids, "title:"+string(id))
@@ -174,14 +174,14 @@ func TestHelpCoverage(t *testing.T) {
 	}
 	screens, missing := helpScreenTable(), parseHelpMissing(string(raw))
 	if *update {
-		missing = lowerHelpMissing(tuidocs.FS, screens, missing)
+		missing = lowerHelpMissing(helpPages, screens, missing)
 		sort.Strings(missing)
 		text := helpMissingHead + strings.Join(missing, "\n") + "\n"
 		if err := os.WriteFile(helpMissingFile, []byte(text), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if problems := helpCoverage(tuidocs.FS, screens, missing); len(problems) > 0 {
+	if problems := helpCoverage(helpPages, screens, missing); len(problems) > 0 {
 		t.Fatalf("the help pages do not cover the screens:\n%s", strings.Join(problems, "\n"))
 	}
 	if !slices.IsSorted(missing) {
@@ -246,7 +246,7 @@ func TestHelpUpdateOnlyRemovesEntries(t *testing.T) {
 }
 
 func TestTheStartTopicComesFirst(t *testing.T) {
-	set, err := helppages.Load(tuidocs.FS, helppages.Options{Placeholder: helpPlaceholders()})
+	set, err := helppages.Load(helpPages, helppages.Options{Placeholder: helpPlaceholders()})
 	if err != nil {
 		t.Fatal(err)
 	}
