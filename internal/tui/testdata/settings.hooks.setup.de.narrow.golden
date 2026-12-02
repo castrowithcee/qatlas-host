@@ -2,6 +2,7 @@
   1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
   ‹+3 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
+                              [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ lässt den Aufruf einer geheimen Adresse qhost sofort │
@@ -17,7 +18,6 @@
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
                                                         
                                                         
                                                         

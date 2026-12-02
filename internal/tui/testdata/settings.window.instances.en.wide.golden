@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
    General   Credentials  (Maintenance window)  Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                       [ H instance ] [ n own window ] [ e host window ]
   Instance: system                                                                                                      
 ╭─ system ─────────────────────────────────────────────────────────────────────────────────────────────── host window ─╮
 │ days: sun                                                                                                            │
@@ -26,5 +27,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-H instance  e host window  n own window  d follow host  esc back  m menu  R reload  1-6 area  q quit  ? help  k keys    
+d follow host  esc back  m menu  R reload  1-6 area  q quit  ? help  k keys                                             

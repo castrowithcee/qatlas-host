@@ -2,6 +2,7 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   General(Credentials)Maintenance window +3›            
 ────────────────────────────────────────────────────────
+                                          [ H instance ]
   Several deploy services exist and none is the default.
   H chooses the instance whose settings this page shows.
                                                         
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
-H instance  esc back  R reload  q quit  ? help  k keys  
+n add  esc back  R reload  q quit  ? help  k keys       

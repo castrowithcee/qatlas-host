@@ -2,11 +2,11 @@
   1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
   Allgemein(Zugangsdaten)Wartungsfenster +3›            
 ────────────────────────────────────────────────────────
+                        [ d entfernen ] [ n hinzufügen ]
   NAME                GESPEICHERT                       
   ────────────────────────────────────                  
 > registry.docker.io  2026-10-30 09:00                  
   github.com          2026-10-29 09:00                  
-                                                        
   ╔═ Zugangsdaten ═══════════════════════════════════╗  
   ║ ⚠ Die Zugangsdaten registry.docker.io löschen?   ║  
   ║                                                  ║  

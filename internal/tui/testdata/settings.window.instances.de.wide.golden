@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
    Allgemein   Zugangsdaten  (Wartungsfenster)  Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                  [ H Instanz ] [ n eigenes Fenster ] [ e Host-Fenster ]
   Instanz: system                                                                                                       
 ╭─ system ────────────────────────────────────────────────────────────────────────────────────────────── Host-Fenster ─╮
 │ Tage: so                                                                                                             │
@@ -26,5 +27,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-H Instanz  e Host-Fenster  n eigenes Fenster  d Host folgen  esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten      
+d Host folgen  esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                               

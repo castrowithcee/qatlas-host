@@ -2,6 +2,7 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   General(Credentials)Maintenance window +3›            
 ────────────────────────────────────────────────────────
+                   [ H instance ] [ d remove ] [ n add ]
   Instance: rootless:alice                              
   NAME     STORED                                       
   ─────────────────────────                             
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
-H instance  esc back  R reload  q quit  ? help  k keys  
+esc back  m menu  R reload  q quit  ? help  k keys      
