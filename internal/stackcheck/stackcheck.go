@@ -293,20 +293,8 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	}
 
 	// skipped are images the update leaves alone; blocked stops the update of the whole stack.
-	var skipped []problem
+	skipped, floating := findingProblems(s)
 	var blocked *problem
-	floating := map[string]bool{}
-	for _, fd := range s.Findings {
-		cause := fmt.Sprintf("service %s, image %s: %s", fd.Service, fd.Image, fd.Detail)
-		switch fd.Kind {
-		case stacks.FindingFixedTag:
-			skipped = append(skipped, problem{cause, fixVersionVariable})
-		case stacks.FindingFloatingTag:
-			floating[fd.Service] = true
-			skipped = append(skipped, problem{cause + ", so there is no version to compare",
-				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags."})
-		}
-	}
 	imageOf := map[string]string{}
 	var vars []string
 	for _, img := range s.Images {
@@ -351,7 +339,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		f.Reason, f.Action = "no image takes its version from a variable in .env: deploy only", fixVersionVariable
 		return f
 	case f.Mode == stacks.ModeNone:
-		f.Reason = "the image versions (" + names + ") can be updated, but updates are not switched on"
+		f.Reason = "the image versions (" + names + ") can be updated, but updates are not switched on" + notUpdated(skipped)
 		f.Action = "Switch on updates in the stack's settings in the qhost TUI, or with 'qhost stack settings set " + s.Name + " --file <file>'."
 		return f
 	case f.Mode == stacks.ModeAutomatic:
@@ -360,10 +348,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		f.Works, f.Reason = true, "the maintenance window reports new versions of "+names+"; a person starts the update in the qhost TUI or with 'qhost stack update "+s.Name+"'"
 	}
 	if len(skipped) > 0 {
-		f.Reason += "; not updated: " + skipped[0].cause
-		if len(skipped) > 1 {
-			f.Reason += fmt.Sprintf(" (%d more image(s))", len(skipped)-1)
-		}
+		f.Reason += notUpdated(skipped)
 		f.Action = skipped[0].fix
 	}
 	return f
