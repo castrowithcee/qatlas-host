@@ -26,6 +26,23 @@ func (s Stack) DataMounts() []string {
 	return out
 }
 
+// HostMounts returns the bind-mount sources of the stack, relative to Dir, that the host owns: every one but
+// a read-only file or folder that the compose files refer to, which is configuration and belongs to the
+// repository. A writable mount stays the host's, also when something else refers to it, and so does every
+// mount of a stack that cannot be read. What lies untracked below a host mount is never versioned.
+func (s Stack) HostMounts() []string {
+	var out []string
+	for _, bm := range s.BindMounts {
+		rel := s.RepoPath(bm)
+		config := s.Err == nil && (slices.Contains(s.Refs.Files, rel) || slices.Contains(s.Refs.Dirs, rel)) &&
+			!slices.Contains(s.Refs.Writable, rel) && !slices.Contains(s.Refs.WritableDirs, rel)
+		if !config {
+			out = append(out, bm)
+		}
+	}
+	return out
+}
+
 // refersTo tells whether the references of the stack name the repository path rel, a file or folder inside
 // it, or a folder it lies in.
 func (s Stack) refersTo(rel string) bool {

@@ -186,3 +186,44 @@ func TestFolderRevertTakesTheCommitBackOnlyOnceTheFolderIsOut(t *testing.T) {
 		t.Fatalf("message = %q", msg)
 	}
 }
+
+const roMountCompose = "services:\n  app:\n    image: registry.example.test/demo/web:${WEB_VERSION}\n    volumes:\n" +
+	"      - ./traefik.yaml:/etc/traefik.yaml:ro\n      - ./dynamic:/etc/dynamic:ro\n      - ./data:/var/lib/demo\n"
+
+func TestMoveTakesReadOnlyMountedConfigurationIntoTheCommitAndNotWritableMounts(t *testing.T) {
+	h, into := moveSource(t, &fakeDocker{}, nil)
+	files := map[string]string{
+		"compose.yaml": roMountCompose, ".env": "WEB_VERSION=1.2.3\n", "traefik.yaml": "x\n", "dynamic/routes.yaml": "x\n",
+		"data/db.bin": "x",
+	}
+	preview := h.move(project(t, "proxy", files), into)
+	want := []string{".env", "compose.yaml", "dynamic/routes.yaml", "traefik.yaml"}
+	if len(preview.Blocks) != 0 || !slices.Equal(preview.PlannedFiles, want) || !slices.Equal(preview.BindMounts, []string{"data"}) {
+		t.Fatalf("preview = %+v", preview)
+	}
+	writeTree(t, filepath.Join(into, "proxy"), files)
+	head := headOf(t, into)
+	res, err := h.commitFolder(into, "proxy", head, preview.PlannedFiles...)
+	if err != nil {
+		t.Fatalf("commit: %v", err)
+	}
+	names := gitOutput(t, into, "show", "--name-only", "--format=%B", "HEAD")
+	for _, p := range []string{"proxy/traefik.yaml", "proxy/dynamic/routes.yaml"} {
+		if !strings.Contains(names, p) {
+			t.Errorf("the commit lacks %s: %s", p, names)
+		}
+	}
+	if strings.Contains(names, "proxy/data") || res.Commit != headOf(t, into) {
+		t.Fatalf("commit = %+v, names = %s", res, names)
+	}
+	// A new file in the read-only folder is a change of the stack, one in the writable folder is data.
+	writeTree(t, into, map[string]string{"proxy/dynamic/more.yaml": "x\n", "proxy/data/more.bin": "x"})
+	got, _ := h.changes(into)
+	if len(got.Changes) != 1 || got.Changes[0].Path != "proxy/dynamic/more.yaml" {
+		t.Fatalf("changes = %+v", got.Changes)
+	}
+	_, err = h.commitPaths(into, headOf(t, into), "proxy/dynamic/more.yaml", "proxy/data/more.bin")
+	if err == nil || !strings.Contains(err.Error(), "proxy/data/more.bin") {
+		t.Fatalf("a writable mount must be refused with its path: %v", err)
+	}
+}
