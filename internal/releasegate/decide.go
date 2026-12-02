@@ -19,7 +19,8 @@ const (
 )
 
 var (
-	versionPattern = regexp.MustCompile(`^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$`)
+	// A release is vX.Y.Z, a release candidate vX.Y.Z-rc.N; the release workflow publishes a candidate as a prerelease.
+	versionPattern = regexp.MustCompile(`^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-rc\.[1-9][0-9]*)?$`)
 	commitPattern  = regexp.MustCompile(`^[0-9a-f]{40}$`)
 )
 
@@ -79,7 +80,7 @@ type lookups struct {
 // of main with a green final-check. The lookups run only after the cheap checks pass.
 func verify(version, ref, commit string, l lookups) (string, error) {
 	if !versionPattern.MatchString(version) {
-		return "", refuse(reasonVersion, "version %q is not a valid vX.Y.Z number", version)
+		return "", refuse(reasonVersion, "version %q is not a valid vX.Y.Z or vX.Y.Z-rc.N number", version)
 	}
 	if ref != releaseRef {
 		return "", refuse(reasonRef, "the workflow started on %q, tags are set only on %s", ref, releaseRef)

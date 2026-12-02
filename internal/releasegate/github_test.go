@@ -32,7 +32,7 @@ func fakeGitHub(t *testing.T) *client {
 		case "/repos/o/r/commits/" + sha1 + "/statuses":
 			_, _ = w.Write([]byte(`[]`))
 		case "/repos/o/r/git/matching-refs/tags/v1.0.0":
-			_, _ = w.Write([]byte(`[{"ref":"refs/tags/v1.0.00"}]`))
+			_, _ = w.Write([]byte(`[{"ref":"refs/tags/v1.0.0-rc.1"},{"ref":"refs/tags/v1.0.00"}]`))
 		default:
 			http.NotFound(w, r)
 		}
@@ -52,7 +52,7 @@ func TestClientReads(t *testing.T) {
 		t.Errorf("mainTip = %v, %v", tip, err)
 	}
 	if exists, err := c.tagExists("v1.0.0"); err != nil || exists {
-		t.Errorf("tagExists = %v, %v; a longer tag must not count", exists, err)
+		t.Errorf("tagExists = %v, %v; a longer tag or a candidate must not count", exists, err)
 	}
 }
 
