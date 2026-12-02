@@ -83,9 +83,9 @@ func (e *Engine) Update(ctx context.Context, name string, steps []VersionStep) (
 	return e.UpdateWhile(ctx, name, steps, nil)
 }
 
-// UpdateWhile is Update that asks proceed before each step and attempts no further step once it answers
-// false, as if the step before had failed: the steps done stay deployed. A step that has begun always runs to
-// its end. A nil proceed always goes on.
+// UpdateWhile is Update that asks proceed before each step, and again after a step waited for its turn in the
+// queue, and attempts no further step once it answers false, as if the step before had failed: the steps done
+// stay deployed. A step that has begun always runs to its end. A nil proceed always goes on.
 func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionStep, proceed func() bool) ([]StepResult, error) {
 	if e.cfg.Deployer == nil {
 		return nil, ErrNoDeployer
@@ -94,31 +94,7 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 	if err != nil {
 		return nil, err
 	}
-	var (
-		st       stacks.Stack
-		deployed string
-	)
-	err = func() error {
-		if err := e.lockCommand(ctx); err != nil {
-			return err
-		}
-		defer e.lock.Unlock()
-		var head string
-		var err error
-		if st, head, err = e.updatable(ctx, b, name); err != nil {
-			return err
-		}
-		if err := e.take(name, "update"); err != nil {
-			return err
-		}
-		if deployed, err = e.updateBase(ctx, b, name, st.Folder, head, false); err == nil {
-			err = checkPlan(st, steps)
-		}
-		if err != nil {
-			e.free(name, true)
-		}
-		return err
-	}()
+	st, deployed, err := e.takeTarget(ctx, b, name, "update", steps)
 	if err != nil {
 		return nil, err
 	}
@@ -135,10 +111,10 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 		results[i].VersionStep = s
 	}
 	for i := range steps {
-		if e.base.Err() != nil || (proceed != nil && !proceed()) {
+		r, err := e.queuedStep(b, st, deployed, TriggerUpdate, proceed)
+		if errors.Is(err, errNotBegun) {
 			break
 		}
-		r, err := e.stepRun(b, st, deployed, TriggerUpdate)
 		if err != nil {
 			results[i].Error = "the run log cannot be created"
 			e.cfg.Logger.Error("update step not started", "stack", name, "error", err)

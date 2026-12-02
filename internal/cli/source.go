@@ -58,10 +58,10 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"permission changes. Pass the effect to 'source add --expect-effect' to apply exactly what was shown:\n" +
 			"add stops with the code state-changed when the effect differs by then. The address, the stacks and the\n" +
 			"containers are not part of the effect. A rejected folder has none of these fields.\n" +
-			"--include <path> (repeatable) plans a folder of files as if you had chosen that unclear file for the first\n" +
-			"commit, as 'source add --include' does: a file a stack mounts writable or names as a secrets file. The\n" +
+			"--include <path> (repeatable) plans a folder of files as if you had chosen that file for the first\n" +
+			"commit, as 'source add --include' does: a file a stack mounts writable or names as a secrets file, or a file no stack refers to (selectable) outside data folders and not secrets.env. The\n" +
 			"choice is part of the effect, so pass the same --include to 'source add' together with the effect; an\n" +
-			"effect worked out with another choice makes add stop with state-changed. A path that is not unclear is\n" +
+			"effect worked out with another choice makes add stop with state-changed. A path that cannot be chosen is\n" +
 			"refused.\n" +
 			"--engine inspects the folder as it would be taken over into that Docker engine: system (the default) or\n" +
 			"rootless:<user>. The deploy service and the service account of that engine decide the permissions and the\n" +
@@ -253,11 +253,7 @@ func sourceResult(format output.Format, res control.SourceInspectResult) output.
 		add("planned_file", p)
 	}
 	for _, e := range res.Excluded {
-		value := e.Path + ": " + e.Reason
-		if e.Stack != "" {
-			value += " (stack " + e.Stack + ")"
-		}
-		add("excluded", value)
+		add("excluded", excludedText(e))
 	}
 	for _, e := range res.Included {
 		add("included", e.Path+": "+e.Reason+" (chosen)")

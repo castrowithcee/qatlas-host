@@ -34,8 +34,9 @@ const (
 	keep      = 2 * control.ProposalLifetime
 	// maxTextChars bounds the text of a reason or a failure that is shown to others.
 	maxTextChars = 300
-	// recordSchema is the format number of a proposal file.
-	recordSchema = 1
+	// recordSchema is the format number of a proposal file. Format 2 lets a stack-settings proposal name only
+	// the sections it changes; the content of format 1 is read as before.
+	recordSchema = 2
 )
 
 // prefixRe is the form of an id prefix: lower-case letters and a dash.

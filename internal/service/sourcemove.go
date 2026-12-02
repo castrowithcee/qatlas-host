@@ -70,12 +70,15 @@ func (m *mover) warn(code, reason, fix string, items ...string) {
 
 func (m *mover) run(ctx context.Context) error {
 	a := m.args
-	v, err := m.s.decide(ctx, control.SourceInspectArgs{Path: a.Path})
+	v, err := m.s.decide(ctx, control.SourceInspectArgs{Path: a.Path, Include: a.Include})
 	if err != nil {
 		return err
 	}
 	if v.plan != nil {
 		defer v.plan.close()
+		if err := onlyUnused(v.plan); err != nil {
+			return err
+		}
 	}
 	validPath := v.kase != control.SourceCaseReject || checkDirShape(a.Path) == nil
 	if validPath {
@@ -99,7 +102,7 @@ func (m *mover) run(ctx context.Context) error {
 		return nil
 	}
 	m.res.PlannedFiles = v.plan.planned
-	m.res.Excluded = v.plan.excluded
+	m.res.Excluded, m.res.Included = v.plan.excluded, v.plan.chosen
 	m.res.Ignore = v.plan.ignoreResult()
 	m.checkContainers(ctx)
 	if v.loadErr != nil {
@@ -189,7 +192,7 @@ func (m *mover) checkProject(ctx context.Context, v verdict) error {
 		return nil
 	}
 	st := list[0]
-	m.res.BindMounts = mapAll(st.BindMounts, maskControl)
+	m.res.BindMounts = mapAll(st.DataMounts(), maskControl)
 	red := &redact.Redactor{}
 	registerStackSecrets(red, st)
 	text := func(t string) string { return printable(red.Apply(t)) }

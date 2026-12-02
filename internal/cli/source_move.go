@@ -33,6 +33,11 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"update and backup lines and the findings with cause and fix (stack in --output json); findings inform and never\n" +
 	"block, and nothing is asked of a registry. It changes nothing: no file is written, no container is\n" +
 	"touched, nothing is fetched or committed, and no value of secrets.env or of a secret-like .env key is shown.\n" +
+	"--include <path> (repeatable, a path below the folder) takes a file into the commit although it is left out:\n" +
+	"a file a stack mounts writable or names as a secrets file, or a file no stack refers to, such as a README,\n" +
+	"which the preview marks as can be chosen and lists as included once chosen. A file in a data folder, a\n" +
+	"secrets.env, a link, a folder and a path outside the folder are refused with the reason and nothing\n" +
+	"changes; a chosen file with a secret in it is still checked before a push.\n" +
 	"A block means the move cannot be done as it is; each block names its code, the reason and what to do.\n" +
 	"Blocks: root-stack (the source is one root stack), source-unreadable, target-exists, target-overlaps,\n" +
 	"target-name (a leading dot, or other characters than letters, digits, ., _ and -), other-filesystem,\n" +
@@ -58,7 +63,7 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"on the folder, the folders of the listed files and the listed files, as source add does; both engines: a\n" +
 	"secrets.env that other users can read or write loses the permissions of others, and with a rootless engine\n" +
 	"gets the group of the service account with group read, as the preview says; the owner, bind-mount sources\n" +
-	"and unlisted files stay), commit (the listed files and the .gitignore lines in one commit as the person\n" +
+	"that hold data and unlisted files stay; a read-only mounted configuration file or folder is listed and changes like any listed file), commit (the listed files and the .gitignore lines in one commit as the person\n" +
 	"behind sudo, pushed when the source has a remote) and deploy (the normal run of the new stack with its\n" +
 	"check; the command waits for its result). The folder lies in the source uncommitted only between rename\n" +
 	"and commit; meanwhile the source skips its fast-forwards and catches up right after the commit.\n" +
@@ -72,6 +77,7 @@ const moveLong = "move shows what moving the project in <folder> into the source
 
 func newSourceMoveCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var into string
+	var include []string
 	var gate *cobracli.Gate
 	move := &cobra.Command{
 		Use:   "move <folder> --into <id|path> [--yes]",
@@ -85,16 +91,20 @@ func newSourceMoveCommand(program *cobracli.Program, state *notRunning) *cobra.C
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			return runSourceMove(c, program, gate, state, args[0], into)
+			return runSourceMove(c, program, gate, state, args[0], into, include)
 		},
 	}
 	move.Flags().StringVar(&into, "into", "", "id or absolute path of the source the project moves into")
+	move.Flags().StringArrayVar(&include, "include", nil, moveIncludeUsage)
 	_ = move.MarkFlagRequired("into")
 	gate = program.AddGate(move, cobracli.Gates{Question: true})
 	return move
 }
 
-func runSourceMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, path, into string) error {
+// moveIncludeUsage is the help of --include of source move.
+const moveIncludeUsage = "file of the project folder to take into the commit although it is left out (a writable mount, a secrets file or a file no stack refers to, such as a README); repeatable"
+
+func runSourceMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, path, into string, include []string) error {
 	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
 		return usageFailure("the folder must be an absolute and clean path", "Pass the absolute path of the folder.")
 	}
@@ -103,7 +113,7 @@ func runSourceMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 		return err
 	}
 	var res control.SourceMoveResult
-	if err := credentialCall(c, state, control.SourceMoveCommand, control.SourceMoveArgs{Path: path, Into: into}, &res); err != nil {
+	if err := credentialCall(c, state, control.SourceMoveCommand, control.SourceMoveArgs{Path: path, Into: into, Include: include}, &res); err != nil {
 		return err
 	}
 	res, err = addMoveHost(c.Context(), res, path, into)
@@ -310,12 +320,7 @@ func moveResult(format output.Format, res control.SourceMoveResult) output.Objec
 		add("warnings", structured(format, res.Warnings))
 		add("planned_files", res.PlannedFiles)
 		add("excluded", structured(format, res.Excluded))
-		if res.Ignore != nil {
-			add("ignore", structured(format, res.Ignore))
-		}
-		if res.SecretsEnv != nil {
-			add("secrets_env", structured(format, res.SecretsEnv))
-		}
+		f = append(f, moveStructuredFiles(format, res)...)
 		if res.Stack != nil {
 			add("stack", structured(format, res.Stack))
 		}
@@ -377,11 +382,10 @@ func moveFileFields(res control.SourceMoveResult) []output.Field {
 		add("planned_file", p)
 	}
 	for _, e := range res.Excluded {
-		value := e.Path + ": " + e.Reason
-		if e.Stack != "" {
-			value += " (stack " + e.Stack + ")"
-		}
-		add("excluded", value)
+		add("excluded", excludedText(e))
+	}
+	for _, e := range res.Included {
+		add("included", e.Path+": "+e.Reason+" (chosen)")
 	}
 	if ig := res.Ignore; ig != nil {
 		add("gitignore", ig.Action)
@@ -391,6 +395,31 @@ func moveFileFields(res control.SourceMoveResult) []output.Field {
 	}
 	if res.SecretsEnv != nil {
 		add("secrets_env", secretsEnvText(res.SecretsEnv))
+	}
+	return f
+}
+
+// includedPaths are the paths of the chosen files of a preview, as --include names them.
+func includedPaths(list []control.SourceExcluded) []string {
+	var out []string
+	for _, e := range list {
+		out = append(out, e.Path)
+	}
+	return out
+}
+
+// moveStructuredFiles are the JSON and TOON fields after the left-out files: the chosen ones, the .gitignore
+// lines and the planned change of the secrets.env.
+func moveStructuredFiles(format output.Format, res control.SourceMoveResult) []output.Field {
+	var f []output.Field
+	if len(res.Included) > 0 {
+		f = append(f, output.Field{Name: "included", Value: structured(format, res.Included)})
+	}
+	if res.Ignore != nil {
+		f = append(f, output.Field{Name: "ignore", Value: structured(format, res.Ignore)})
+	}
+	if res.SecretsEnv != nil {
+		f = append(f, output.Field{Name: "secrets_env", Value: structured(format, res.SecretsEnv)})
 	}
 	return f
 }

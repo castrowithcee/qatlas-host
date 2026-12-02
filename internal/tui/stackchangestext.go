@@ -57,8 +57,8 @@ func stackChangesEnglish() map[kittui.TextID]string {
 		textChangesOf:          "Uncommitted changes of %s",
 		textChangesNone:        "No uncommitted changes.",
 		textChangesFolderClean: "%s has no uncommitted changes.",
-		textChangesNote: "A commit takes all files of the list. secrets.env, data folders and new files below a bind mount " +
-			"belong to the host and are never part of it.",
+		textChangesNote: "A commit takes all files of the list. secrets.env, data folders and new files below a bind mount that holds data " +
+			"belong to the host and are never part of it. New files in a read-only mounted configuration folder are part of it.",
 		textChangesCut:     "The list is cut. Commit with qhost source commit on the command line.",
 		textChangeModified: "modified",
 		textChangeNew:      "new",
@@ -110,7 +110,7 @@ func stackChangesGerman() map[kittui.TextID]string {
 		textChangesNone:        "Keine nicht committeten Änderungen.",
 		textChangesFolderClean: "%s hat keine nicht committeten Änderungen.",
 		textChangesNote: "Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter einem " +
-			"Bind-Mount gehören dem Host und sind nie Teil davon.",
+			"Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen Konfigurationsordner gehören dazu.",
 		textChangesCut:     "Die Liste ist gekürzt. Committe mit qhost source commit auf der Kommandozeile.",
 		textChangeModified: "geändert",
 		textChangeNew:      "neu",
