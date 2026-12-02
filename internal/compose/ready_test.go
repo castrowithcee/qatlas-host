@@ -38,7 +38,7 @@ func TestReadyMakesOneRequestAndJudgesOnlyTheStatus(t *testing.T) {
 	} {
 		hits.Store(0)
 		k := &Checker{}
-		if got := k.Ready(context.Background(), stacks.HTTPCheck{URL: tc.url, Status: tc.status, RequestTimeout: time.Minute}); got != tc.want || hits.Load() != tc.hits {
+		if got := k.Ready(context.Background(), "demo", stacks.HTTPCheck{URL: tc.url, Status: tc.status, RequestTimeout: time.Minute}); got != tc.want || hits.Load() != tc.hits {
 			t.Errorf("%s: ready = %v, hits = %d, want %v, %d", tc.url, got, hits.Load(), tc.want, tc.hits)
 		}
 	}

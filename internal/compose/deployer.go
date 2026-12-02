@@ -53,7 +53,7 @@ func New(backups Backups, stateDir, socket string) *Deployer {
 	}
 	// Without a client the check keeps its plain deadline.
 	if c, err := docker.New(docker.Options{Socket: socket}); err == nil {
-		k.Inspect = c
+		k.Inspect, k.Containers = c, c
 	}
 	return &Deployer{Exec: x, Checker: k, Backups: backups}
 }
