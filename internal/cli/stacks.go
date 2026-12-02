@@ -23,7 +23,8 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"interval. A stack with a promote source (update.promote_source) shows it and, beside its own versions, the\n" +
 			"versions the source runs, or that the source is missing or not proven (see 'qhost help promote'). Each\n" +
 			"variable shows once, as VAR=a (web) / b (worker) when services give it different values. A\n" +
-			"stack that cannot be read shows its problem and does not hide the others. Run it\n" +
+			"stack that cannot be read shows its problem and does not hide the others. The column findings counts the\n" +
+			"errors and warnings of 'qhost stack check' for the stack, as the TUI counts them, without the findings of the engine. Run it\n" +
 			"after 'qhost repo set'; it reads the working copy as it is and does not fetch. It runs without sudo for an administrator in the group qhost.\n\n" + wrapHelp(overviewEngineNote),
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {

@@ -31,7 +31,7 @@ func newBackupCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	create := &cobra.Command{
 		Use:   "create <stack>",
 		Short: "Stop a stack, back up its data and start it again",
-		Long: "create stops the stack if it runs, saves each listed data directory (below data/) and volume with a\n" +
+		Long: "create stops the stack if it runs, saves each listed data directory (a data folder of the stack or a path below one) and volume with a\n" +
 			"helper container without network, runs the backup command if the rules define one, starts the stack\n" +
 			"again and then removes the backups beyond the retention limits. It refuses a stack with a run in\n" +
 			"progress or local changes. If anything fails the partial backup is removed and the stack is started\n" +

@@ -75,3 +75,21 @@ func TestValidateFailedVersions(t *testing.T) {
 		}
 	}
 }
+
+func TestLiftsLockWithAnyPrefix(t *testing.T) {
+	for _, tc := range []struct {
+		locked, to string
+		want       bool
+	}{
+		{"apache-2.44.0", "apache-2.45.0", true},
+		{"version-v26.05.1", "version-v26.09.1", true},
+		{"release-2.5.0", "release-2.5.0", true},
+		{"apache-2.44.0", "apache-2.43.0", false},
+		{"1.1.0", "1.2.0-alpine", true},
+		{"latest", "1.0.0", false},
+	} {
+		if got := liftsLock(tc.locked, tc.to); got != tc.want {
+			t.Errorf("liftsLock(%q, %q) = %v", tc.locked, tc.to, got)
+		}
+	}
+}
