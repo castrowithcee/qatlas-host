@@ -4,7 +4,7 @@ keywords: [Änderungen, Unterschied, nicht committet, committen, verwerfen, geä
 ---
 # Nicht committete Änderungen
 
-Die Ansicht listet die Dateien eines Stack-Ordners, die vom letzten Commit abweichen, jede als geändert, neu oder gelöscht markiert, mit ihrem Stack, leer bei einer Datei außerhalb der Stacks, etwa einer README oder einer Datei in einem Punkt-Ordner. Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter einem Bind-Mount gehören dem Host und sind nie Teil davon. Updates lassen einen Stack aus, bis seine Änderungen committet oder verworfen sind. Dateien außerhalb der Stacks halten nichts an.
+Die Ansicht listet die Dateien eines Stack-Ordners, die vom letzten Commit abweichen, jede als geändert, neu oder gelöscht markiert, mit ihrem Stack, leer bei einer Datei außerhalb der Stacks, etwa einer README oder einer Datei in einem Punkt-Ordner. Ein Commit nimmt alle Dateien der Liste. secrets.env, Datenordner und neue Dateien unter einem Bind-Mount, der Daten enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen Konfigurationsordner gehören dazu. Updates lassen einen Stack aus, bis seine Änderungen committet oder verworfen sind. Dateien außerhalb der Stacks halten nichts an.
 
 - {enter} zeigt den Unterschied der markierten Datei. Ohne root wird er nach einer Frage über sudo gelesen, weil er Werte enthalten kann, die nur root lesen darf. Nichts ändert sich.
 - {delete} verwirft die Änderung der markierten Datei. Zuvor kommt eine Frage.
