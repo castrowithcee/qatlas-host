@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
    Benutzer   Gruppen  [Ordner]  Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                            [ e ändern ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Art: Ordner                                                                                                          │
 │ Besitzer cleo darf: lesen und schreiben                                                                              │
@@ -26,7 +27,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
