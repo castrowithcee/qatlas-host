@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
+         [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                    
                                                                                 
   Modus    automatisch                                                          
@@ -19,6 +20,5 @@
 │ demo-stack-db-1  ungesund                                                    │
 │   example.invalid/db:16  1m                                                  │
 │   Kommando: pg_isready -h localhost                                          │
-│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no re… │
-B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  o Log           
-n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden                 
+I Compose  k Prüfung  n Geheimnis setzen  d Geheimnis löschen                   
+l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden                
