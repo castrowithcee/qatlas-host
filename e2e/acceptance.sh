@@ -18,6 +18,10 @@ acc_owner_password='Acceptance-Pass-1'
 acc_jar=/tmp/qhoste2e-n8n.jar
 acc_alpha='Acceptance Alpha'
 acc_beta='Acceptance Beta'
+# acc_turn is the longest a run waits for its turn after the run before (engine.DefaultGapMax) when the host stays
+# busy, as a shared test machine can; the acceptance runs with the product values, so every wait for a run that
+# follows another allows it on top. On a calm host the run begins about 10 s after the run before.
+acc_turn=900
 
 acc() {
 	log "acceptance: $*"
@@ -152,10 +156,10 @@ acc_deploy_via_tui() {
 	tui_send a
 	tui_wait "Deploy $1?" 10
 	tui_send y
-	tui_wait 'deploy finished: 1 ok, 0 failed' 600
+	tui_wait 'deploy finished: 1 ok, 0 failed' $((600 + acc_turn))
 	tui_send Escape
 	run=$(next_run "$1" "$prev") || fail "no run of $1"
-	wait_for "the run $run" 600 run_finished "$1" "$run"
+	wait_for "the run $run" $((600 + acc_turn)) run_finished "$1" "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the deploy of $1 did not succeed: $(qd stack log "$run")"
 	acc "deploy of $1: run $run succeeded"
 }
@@ -275,7 +279,8 @@ acc_first_setup() {
 	tui_send 1
 	tui_wait 'n8n' 60
 	tui_wait 'bookstack' 60
-	wait_for 'the first run of n8n' 180 stack_idle n8n
+	# The commit starts bookstack first; n8n waits for its turn.
+	wait_for 'the first run of n8n' $((180 + acc_turn)) stack_idle n8n
 	wait_for 'the first run of bookstack' 180 stack_idle bookstack
 
 	# n8n runs as the user node (UID 1000) and Docker would create a missing bind mount source as root, so its first
@@ -350,7 +355,7 @@ VALUES_END
 	log "stat of $acc_stacks/n8n/data: $owner_mode"
 	[ "$owner_mode" = '1000:1000 750' ] || fail "the data directory of n8n has owner and mode '$owner_mode'"
 	run=$(next_run n8n "$prev") || fail 'no run of n8n started after the creation'
-	wait_for "the run $run" 600 run_finished n8n "$run"
+	wait_for "the run $run" $((600 + acc_turn)) run_finished n8n "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run of n8n did not succeed: $(qd stack log "$run")"
 	[ -n "$(docker exec "$host" docker ps -q --filter label=com.docker.compose.project=n8n --filter status=running)" ] ||
 		fail 'n8n does not run after the creation'
@@ -380,10 +385,12 @@ acc_update_window() {
 	head_before=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
 	started=$(status_field started_at)
 	start=$(date -u -d '+2 minutes' +%H:%M)
-	out=$(qd --output json window set --days daily --zone UTC --start "$start" --duration 25m) || fail "window set failed: $out"
+	# The window updates n8n and the two variables of bookstack, three runs that may each wait for their turn.
+	out=$(qd --output json window set --days daily --zone UTC --start "$start" --duration "$((25 + 3 * acc_turn / 60))m") ||
+		fail "window set failed: $out"
 	window_last_before=$(window_field last_run)
 	wait_for 'the window to open' 180 window_open
-	wait_for 'the window work to finish' 1500 window_done
+	wait_for 'the window work to finish' $((1500 + 3 * acc_turn)) window_done
 	[ "$(status_field started_at)" = "$started" ] || fail 'the service restarted'
 	stack_images n8n | grep -qx "$N8N_IMAGE:2.47.0" || fail "n8n does not run 2.47.0: $(stack_images n8n)"
 	stack_images bookstack | grep -qx "$BOOKSTACK_IMAGE:26.09.1" || fail "bookstack does not run 26.09.1: $(stack_images bookstack)"
@@ -426,13 +433,14 @@ acc_failed_update() {
 	i=0
 	until qd stack log "$run" | grep -q ' step up$'; do
 		i=$((i + 1))
-		[ "$i" -lt 600 ] || fail "the run $run never started the new version"
+		# The run may wait for its turn after the run before.
+		[ "$i" -lt $((600 + 2 * acc_turn)) ] || fail "the run $run never started the new version"
 		sleep 0.5
 	done
 	docker exec "$host" sh -ec "printf late >$marker && chown 1000:1000 $marker" ||
 		fail 'cannot write the marker into the data'
 	if [ "$how" = update ]; then
-		wait_for "the update of $stack to end" 900 test -s "$work/update-$stack.rc"
+		wait_for "the update of $stack to end" $((900 + acc_turn)) test -s "$work/update-$stack.rc"
 		[ "$(cat "$work/update-$stack.rc")" = 1 ] || fail "the update of $stack into $bad exited with $(cat "$work/update-$stack.rc")"
 	fi
 	wait_for "the run $run" 300 run_finished "$stack" "$run"
