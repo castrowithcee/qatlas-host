@@ -6,9 +6,9 @@ screens: [detail]
 ---
 # Stack detail
 
-The detail shows the stack you chose in Stacks with {enter}: its mode, state and findings, then one panel each for Image versions, Containers, Changelog, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions.
+The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Changelog, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions.
 
-- {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll. {reload} reads everything again. {back} returns to Stacks.
+- {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll. {reload} reads everything again. {back} returns to the area you opened it from.
 
 These keys open a form, a list or a question. Nothing changes before its answer:
 

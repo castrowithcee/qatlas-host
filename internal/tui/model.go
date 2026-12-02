@@ -31,7 +31,6 @@ var (
 // The areas of the tab line, in its order.
 const (
 	areaStacks kittui.AreaID = "stacks"
-	areaDetail kittui.AreaID = "detail"
 	areaRuns   kittui.AreaID = "runs"
 	// areaSettings holds the preferences of the device, the credentials, the maintenance window and the
 	// notifications.
@@ -45,7 +44,6 @@ const (
 func areas() []kittui.Area {
 	return []kittui.Area{
 		{ID: areaStacks, Title: textAreaStacks},
-		{ID: areaDetail, Title: textAreaDetail},
 		{ID: areaRuns, Title: textAreaRuns},
 		{ID: areaSettings, Title: textAreaSettings, Tabs: settingsTabs()},
 		{ID: areaContainers, Title: textAreaContainers},
@@ -146,9 +144,10 @@ type Model struct {
 	keep string
 	// result is the success of a change without details; it stays until the next key.
 	result string
-	// chosen is the stack the detail area shows.
-	chosen kittui.ItemID
-	detail detailState
+	// chosen is the stack the detail shows, detailFrom the area it was opened from and esc returns to.
+	chosen     kittui.ItemID
+	detailFrom kittui.AreaID
+	detail     detailState
 	// pick is the choice of a secret or a backup the detail shows.
 	pick *picker
 	// scrollNote is the position in the detail, empty while it fits.
@@ -766,7 +765,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					}
 					return nil
 				}
-				return m.enter(areaStacks)
+				return m.enter(m.detailOrigin())
 			case areaContainers:
 				if m.ctv.open {
 					m.ctv = containerView{gen: m.ctv.gen}
@@ -1009,16 +1008,10 @@ func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.Inp
 	if focus != kittui.InputNavigation {
 		return nil, false
 	}
-	return m.zoneKey(id)
-}
-
-// open shows the stack id in the detail area.
-func (m *Model) open(id kittui.ItemID) tea.Cmd {
-	if id == "" {
-		return nil
+	if id == actStackDetail {
+		return m.stackDetailKey()
 	}
-	m.chosen = id
-	return m.enter(areaDetail)
+	return m.zoneKey(id)
 }
 
 // footer is the key line of the screen.
@@ -1081,8 +1074,8 @@ func (m *Model) footer() []kittui.Hint {
 		}
 		return append(m.log.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaRuns:
-		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(
-			append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...), common...), nav)
+		own := append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...)
+		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...), nav)
 	case m.area == areaStacks:
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
@@ -1185,7 +1178,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
 		HeaderKeys: m.headerKeys(),
-		Areas:      areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.area, ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
+		Areas:      areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: m.footer(), Bar: m.barActions(),
 	}
 	switch {

@@ -10,6 +10,7 @@ Die Liste zeigt die Läufe des Deploy-Dienstes, die neuesten zuerst, mit Stack, 
 - {filter} beschränkt die Liste auf den unter Stacks markierten Stack und zeigt bei erneutem Drücken wieder alle Stacks. Ohne markierten Stack erscheint nur eine Warnung.
 - {rollback} setzt den Stack auf den Stand vor dem Lauf zurück und öffnet eine Frage zu den Daten des Stacks. Jeder andere Lauf als ein erfolgreicher oder nicht bereiter Update- oder Promote-Lauf zeigt nur eine Warnung.
 - {servicelog} öffnet das Log des Deploy-Dienstes.
+- {stackdetail} öffnet die Details des Stacks des Laufs unter dem Cursor.
 - {search} filtert die Liste nach deiner Eingabe. {enter} behält den Filter, {back} hebt ihn auf.
 - {up}, {down}, {pageup}, {pagedown}, {first} und {last} bewegen den Cursor.
 - {reload} liest die Läufe neu.

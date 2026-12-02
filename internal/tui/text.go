@@ -11,7 +11,6 @@ import (
 // English in every language.
 const (
 	textAreaStacks kittui.TextID = "area.stacks"
-	textAreaDetail kittui.TextID = "area.detail"
 	textAreaRuns   kittui.TextID = "area.runs"
 
 	textKeyArea     kittui.TextID = "key.area"
@@ -306,7 +305,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 	return i18n.Catalogs[kittui.TextID]{
 		i18n.English: {
 			textAreaStacks: "Stacks",
-			textAreaDetail: "Stack detail",
 			textAreaRuns:   "Runs",
 
 			textKeyArea:     "area",
@@ -502,7 +500,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 		},
 		i18n.German: {
 			textAreaStacks: "Stacks",
-			textAreaDetail: "Stack-Details",
 			textAreaRuns:   "Läufe",
 
 			textKeyArea:     "Bereich",

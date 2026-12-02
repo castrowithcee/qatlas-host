@@ -12,6 +12,7 @@ The detail shows one container: its group, state, image, uptime and restarts, th
 - {containerlogs} opens the log of this container.
 - {stackstart}, {stackstop} and {stackrestart} start, stop or restart it, after a question as in the list. The detail shows the new state afterwards.
 - {new} takes over the foreign project of this container, see the page on adopting a project.
+- {stackdetail} opens the detail of the own stack of this container.
 - {reload} reads the detail now.
 - {back} returns to the list.
 

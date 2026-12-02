@@ -106,7 +106,7 @@ func TestKeysMoveBetweenAreasAndQuit(t *testing.T) {
 	if m.area != areaStacks {
 		t.Fatalf("esc: area %s", m.area)
 	}
-	press(m, "3")
+	press(m, "2")
 	if m.area != areaRuns || !strings.Contains(m.render(), "20261030T140200Z-0000000c") {
 		t.Fatalf("3: area %s\n%s", m.area, m.render())
 	}
