@@ -1,14 +1,14 @@
 ◆ qhost  maintenance window ╔═ Commands ═══════════════════════════════════════════════════╗                    [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3║ : search or run a command…                                   ║                            
 ────────────────────────────║                                                              ║────────────────────────────
-      STACK        CURRENT  ║ > stacks      Open the area Stacks                         1 ║        FINDINGS            
-      ──────────────────────║   runs        Open the area Runs                           2 ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   settings    Open the area Settings                       3 ║        1 warning           
-  [ ] mail-relay   3.1      ║   containers  Open the area Containers                     4 ║        none                
-  [ ] old-tool     -        ║   proposals   Open the area Proposals                      5 ║        none                
-  [ ] photo-album  2.0.1    ║   system      Open the area System                         6 ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║   reload      Read everything from the service again       R ║00      none                
-  [ ] wiki         1.41.0   ║ 1-7 of 68                                                    ║        2 warnings          
-                            ║                                                              ║                            
+                            ║ > stacks      Open the area Stacks                         1 ║ ] [ U update ] [ a deploy ]
+      STACK        CURRENT  ║   runs        Open the area Runs                           2 ║        FINDINGS            
+      ──────────────────────║   settings    Open the area Settings                       3 ║──────────────────          
+> [ ] demo-stack   1.4.2    ║   containers  Open the area Containers                     4 ║        1 warning           
+  [ ] mail-relay   3.1      ║   proposals   Open the area Proposals                      5 ║        none                
+  [ ] old-tool     -        ║   system      Open the area System                         6 ║        none                
+  [ ] photo-album  2.0.1    ║   reload      Read everything from the service again       R ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ 1-7 of 68                                                    ║00      none                
+  [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
                             ║ enter open or confirm  esc back                              ║                            
-enter details  / search  spa╚══════════════════════════════════════════════════════════════╝q quit       ↑/↓ choose  1/6
+enter details  / search  spa╚══════════════════════════════════════════════════════════════╝             ↑/↓ choose  1/6
