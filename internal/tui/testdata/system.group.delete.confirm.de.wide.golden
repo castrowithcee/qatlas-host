@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
    Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                       [ d löschen ] [ r umbenennen ] [ e Mitglieder ] [ n neue Gruppe ]
       NAME         GID    MITGLIEDER                                                                                    
       ──────────────────────────────                                                                                    
   ▾ ■ Gruppen (5)                                                                                                       
@@ -24,7 +25,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

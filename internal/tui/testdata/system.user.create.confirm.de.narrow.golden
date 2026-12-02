@@ -2,17 +2,17 @@
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
-      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
-      ──╔═ Host ändern ════════════════════════════════════════════════╗        
-  ▾ ■ Be║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║        
->     ad║   beim ersten Login zu ändern ist.                           ║        
-      be║                                                              ║        
-      cl║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
-  ▾ ■ Sy║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
-      ro║ rückgängig machen.                                           ║        
-      da║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
-      no║   dora                                                       ║        
-        ║ $ chpasswd < <password>                                      ║        
+                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
+      NA╔═ Host ändern ════════════════════════════════════════════════╗        
+      ──║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║        
+  ▾ ■ Be║   beim ersten Login zu ändern ist.                           ║        
+>     ad║                                                              ║        
+      be║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║        
+      cl║ Host. Läuft mit sudo, steht im Journal und lässt sich        ║        
+  ▾ ■ Sy║ rückgängig machen.                                           ║        
+      ro║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
+      da║   dora                                                       ║        
+      no║ $ chpasswd < <password>                                      ║        
 ╭─ ada ─║ $ chage -d 0 dora                                            ║───────╮
 │ Home: ║ $ [builtin] authorized-keys-add dora < <ssh key              ║       │
 │ Primär║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │

@@ -1,5 +1,6 @@
 ◆ qhost   System ▾ ›[Benutzer ▾]                                                        Wartungsfenster zu  [esc] Zurück
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -9,6 +10,5 @@
 │ Home: /home/ada                                                                                                      │
 │ Primäre Gruppe: ada                                                                                                  │
 │ Weitere Gruppen: -                                                                                                   │
-│ Zugang: Administrator mit Zugang zu qhost                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  n neuer Benutzer  d löschen  tab Zone  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten      
+enter ändern  / Suchen  tab Zone  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                     1/6

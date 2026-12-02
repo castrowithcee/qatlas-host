@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -10,9 +11,8 @@
       cleo          1002   nein            nein    unbekannt  media                                                     
   ▾ ■ Systemkonten (3)                                                                                                  
       root          0      nein            nein    unbekannt                                                            
-      daemon        1      nein            nein    unbekannt                                                            
-      nobody        65534  n╔═ Host ändern ════════════════════════════════════════════════╗                            
-                            ║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║                            
+      daemon        1      n╔═ Host ändern ════════════════════════════════════════════════╗                            
+      nobody        65534  n║ ⚠ Den Benutzer dora mit einem Startpasswort anlegen, das     ║                            
                             ║   beim ersten Login zu ändern ist.                           ║                            
                             ║                                                              ║                            
                             ║ Admin- und Docker-Rechte erlauben praktisch alles auf diesem ║                            
