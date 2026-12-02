@@ -67,6 +67,7 @@ func (m *Model) generalForm() *settingsForm {
 	if m.free.known {
 		fields = append(fields, m.freeSwitchField())
 	}
+	fields = append(fields, m.historyFields()...)
 	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
 }
 
@@ -80,6 +81,11 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 		return nil
 	}
 	v := f.form.Values()
+	histArgs, cause := m.historyChange(v)
+	if cause != "" {
+		f.problem(cause, t.Lookup(textFormFix))
+		return nil
+	}
 	next := m.prefs
 	next.Theme, next.Start = string(v["theme"].Choice), string(v["start"].Choice)
 	next.Icons, next.Navigation = string(v["icons"].Choice), string(v["navigation"].Choice)
@@ -91,7 +97,13 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	}
 	cmd := m.applyPrefs(next)
 	if c := string(v[fieldFreeCmds].Choice); c != "" && (c == freeChoiceOn) != m.free.enabled {
-		m.askFreeSwitch(c == freeChoiceOn)
+		var then func()
+		if histArgs != nil {
+			then = func() { m.askHistory(histArgs) }
+		}
+		m.askFreeSwitch(c == freeChoiceOn, then)
+	} else if histArgs != nil {
+		m.askHistory(histArgs)
 	}
 	return cmd
 }

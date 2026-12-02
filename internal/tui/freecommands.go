@@ -32,12 +32,15 @@ const (
 // until a read worked; the switch counts as off then.
 type freeSwitch struct {
 	known, enabled bool
+	// hist are the settings of the usage history, read with the switch (see usagehistory.go).
+	hist histState
 }
 
 // freeSwitchMsg carries the answer of a read of the switch.
 type freeSwitchMsg struct {
-	res control.HostCommandsResult
-	err error
+	res  control.HostCommandsResult
+	err  error
+	hist histState
 }
 
 // readFreeSwitch reads the switch off the event loop.
@@ -45,14 +48,14 @@ func (m *Model) readFreeSwitch() tea.Cmd {
 	h, ctx := m.hostProps, m.ctx
 	return func() tea.Msg {
 		res, err := h.CommandsStatus(ctx)
-		return freeSwitchMsg{res: res, err: err}
+		return freeSwitchMsg{res: res, err: err, hist: readHistory(ctx, h)}
 	}
 }
 
 // applyFreeSwitch takes a read of the switch. The General form shows it, so a form without unsaved changes is
 // built again.
 func (m *Model) applyFreeSwitch(msg freeSwitchMsg) {
-	m.free = freeSwitch{known: msg.err == nil, enabled: msg.err == nil && msg.res.Enabled}
+	m.free = freeSwitch{known: msg.err == nil, enabled: msg.err == nil && msg.res.Enabled, hist: msg.hist}
 	m.refreshGeneral()
 }
 
@@ -73,16 +76,21 @@ func (m *Model) freeSwitchField() kittui.FormField {
 		Value:   kittui.FormValue{Choice: kittui.ChoiceID(value)}}
 }
 
-// askFreeSwitch asks to turn the switch on or off; y runs the command through sudo.
-func (m *Model) askFreeSwitch(on bool) {
+// askFreeSwitch asks to turn the switch on or off; y runs the command through sudo. then, when set, runs after
+// the question ended however it ended, so a second change of the same save is asked next and never lost.
+func (m *Model) askFreeSwitch(on bool, then func()) {
+	if then == nil {
+		then = func() {}
+	}
 	t := m.text
 	verb, question, consequence := "disable", textAskFreeOff, textWhatFreeOff
 	if on {
 		verb, question, consequence = "enable", textAskFreeOn, textWhatFreeOn
 	}
 	m.askSudo(sudoAsk{title: textTitleFreeSwitch, question: t.Lookup(question), consequence: t.Lookup(consequence), danger: on,
-		args: []string{"proposal", "commands", verb, "--output", "json"},
+		args: []string{"proposal", "commands", verb, "--output", "json"}, drop: then,
 		done: func(r sudoRun) tea.Cmd {
+			defer then()
 			var v map[string]any
 			enabled, ok := false, r.decode(&v)
 			if ok {
@@ -92,7 +100,7 @@ func (m *Model) askFreeSwitch(on bool) {
 				m.failure = t.Lookup(kittui.TextError, r.problem)
 				return nil
 			}
-			m.free = freeSwitch{known: true, enabled: enabled}
+			m.free.known, m.free.enabled = true, enabled
 			m.refreshGeneral()
 			if enabled {
 				m.result = t.Lookup(textFreeSwitchedOn)

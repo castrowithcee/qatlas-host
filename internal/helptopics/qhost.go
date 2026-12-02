@@ -11,4 +11,5 @@ const overview = `qhost runs as a service on a Linux host and keeps the Docker s
 More help:
 - qhost --help: all commands and help topics
 - qhost <command> --help: one command
-- qhost help <topic>: one help topic`
+- qhost help <topic>: one help topic
+- qhost agent-guide: the guide for agents of this version, as a SKILL.md; with --write <folder> it writes <folder>/qhost/SKILL.md`
