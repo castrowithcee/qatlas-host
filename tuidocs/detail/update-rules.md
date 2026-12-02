@@ -12,7 +12,7 @@ This form sets how the stack is updated: mode, ceiling, major jump, observation,
 - Run time limit: 5m to 6h, 30m by default. The wait for readiness of the HTTP check comes on top. A run over the limit before or in the container check is rolled back with the reason timeout.
 - Tag filters and Changelog repositories are lists. {enter} or a click on the field opens its editor.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
-- {yes} commits the new rules in the stack folder and pushes where the folder has a remote. {no} or {enter} cancels.
+- {yes} commits the new rules in the stack folder and pushes where the folder has a remote. Meanwhile the form shows what it does with the seconds so far and takes no input except Ctrl+C. {no} or {enter} cancels.
 - {back} discards the form and asks first when something changed.
 
 In the editor:

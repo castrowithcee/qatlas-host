@@ -10,7 +10,7 @@ Dieses Formular legt fest, wie der Stack aktualisiert wird: Modus, Obergrenze, M
 - Höchstdauer eines Laufs: 5m bis 6h, Standard 30m. Die Wartezeit auf Bereitschaft der HTTP-Prüfung kommt dazu. Ein Lauf über der Grenze vor oder in der Container-Prüfung wird mit dem Grund timeout zurückgerollt.
 - Tag-Filter und Changelog-Repositories sind Listen. {enter} oder ein Klick im Feld öffnet ihren Editor.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
-- {yes} committet die neuen Regeln im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
+- {yes} committet die neuen Regeln im Stack-Ordner und pusht, wo der Ordner ein Remote hat. Währenddessen zeigt das Formular, was es tut, mit den bisherigen Sekunden, und nimmt außer Strg+C keine Eingabe an. {no} oder {enter} bricht ab.
 - {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
 
 Im Editor:
