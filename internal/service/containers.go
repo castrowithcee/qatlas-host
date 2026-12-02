@@ -14,7 +14,6 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/docker"
 	"github.com/castrowithcee/qatlas-kit/output"
-	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -57,19 +56,33 @@ type containerService struct {
 	// wait bounds how long a start or restart waits for the container to be ready.
 	wait time.Duration
 	// secrets redacts stack secret values that Compose interpolated into container text.
-	secrets *redact.Redactor
+	secrets *secretBook
 }
 
-// text prepares engine text for an answer: secret values are redacted, then control characters masked.
-func (s *containerService) text(v string) string { return maskControl(s.secrets.Apply(v)) }
+// text prepares free text of a container for an answer: every registered secret is redacted, then control
+// characters masked.
+func (s *containerService) text(v string) string { return maskControl(s.secrets.all.Apply(v)) }
 
-// texts applies text to every element.
-func (s *containerService) texts(v []string) []string {
+// ident prepares an identity field (name, image, project, path, network) for an answer: masked, never
+// redacted, because a secret that equals a name must not falsify it or reveal itself through it.
+func (s *containerService) ident(v string) string { return maskControl(v) }
+
+// idents applies ident to every element.
+func (s *containerService) idents(v []string) []string {
 	out := make([]string, len(v))
 	for i, e := range v {
-		out[i] = s.text(e)
+		out[i] = s.ident(e)
 	}
 	return out
+}
+
+// freeText returns the redaction of free text of one container: the secrets of its own stack for a container
+// of that stack (found by its Compose project), all registered secrets for any other.
+func (s *containerService) freeText(kind, project string) func(string) string {
+	if kind != control.ContainerKindOwn {
+		return s.text
+	}
+	return func(v string) string { return maskControl(s.secrets.apply(project, v)) }
 }
 
 // labelEnvFiles is the Compose label with the env files of a project, as absolute paths separated by commas.
@@ -86,7 +99,7 @@ func labelList(v string) []string {
 	return out
 }
 
-func registerContainerCommands(r *control.Registry, repo *repoService, eng *sourceSet, secrets *redact.Redactor, d Docker, engine string, wait time.Duration, log *slog.Logger) (*containerService, error) {
+func registerContainerCommands(r *control.Registry, repo *repoService, eng *sourceSet, secrets *secretBook, d Docker, engine string, wait time.Duration, log *slog.Logger) (*containerService, error) {
 	if wait <= 0 {
 		wait = containerReadyWait
 	}
@@ -95,7 +108,7 @@ func registerContainerCommands(r *control.Registry, repo *repoService, eng *sour
 	}
 	s := &containerService{docker: d, now: time.Now, log: log, eng: eng, engine: engine, wait: wait, stackDirs: func() map[string]string {
 		// Secrets of every stack are known before an answer is redacted, also those never deployed since start.
-		return repo.stackDirs(log, func(st stacks.Stack) { registerStackSecrets(secrets, st) })
+		return repo.stackDirs(log, secrets.register)
 	}, secrets: secrets}
 	for name, h := range map[string]control.Command{
 		control.ContainerListCommand: reading(s.handleList), control.ContainerGetCommand: reading(s.handleGet),
@@ -199,14 +212,17 @@ func stateOf(c docker.Container) string {
 	return control.ContainerOK
 }
 
-func (s *containerService) summary(c docker.Container) control.ContainerSummary {
+// summary maps a container to its answer. The name of a container of an own stack is redacted with that
+// stack's secrets, like its free text, because a container's name can carry a value that Compose interpolated
+// into it. The image is never redacted.
+func (s *containerService) summary(c docker.Container, kind, project string) control.ContainerSummary {
 	var up int64
 	if c.State == "running" && !c.StartedAt.IsZero() {
 		up = max(0, int64(s.now().Sub(c.StartedAt)/time.Second))
 	}
 	return control.ContainerSummary{
-		Name: s.text(c.Name), Image: s.text(c.Image), State: stateOf(c), EngineState: s.text(c.State),
-		Health: s.text(c.Health), UptimeSeconds: up, Restarts: c.RestartCount,
+		Name: s.containerName(c.Name, kind, project), Image: s.ident(c.Image), State: stateOf(c), EngineState: s.ident(c.State),
+		Health: s.ident(c.Health), UptimeSeconds: up, Restarts: c.RestartCount,
 	}
 }
 
@@ -229,15 +245,15 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 	var entries []entry
 	for _, p := range projects {
 		kind, conflict := classify(p.Name, p.WorkingDir, own)
-		g := control.ContainerGroup{Kind: kind, Engine: s.engine, Name: s.text(p.Name), Conflict: conflict}
+		g := control.ContainerGroup{Kind: kind, Engine: s.engine, Name: s.ident(p.Name), Conflict: conflict}
 		if kind == control.ContainerKindForeign {
-			g.WorkingDir = s.text(p.WorkingDir)
+			g.WorkingDir = s.ident(p.WorkingDir)
 			for _, f := range p.ConfigFiles {
-				g.ConfigFiles = append(g.ConfigFiles, s.text(f))
+				g.ConfigFiles = append(g.ConfigFiles, s.ident(f))
 			}
 			for _, c := range p.Containers {
 				if files := labelList(c.Labels[labelEnvFiles]); files != nil {
-					g.EnvFiles = s.texts(files)
+					g.EnvFiles = s.idents(files)
 					break
 				}
 			}
@@ -245,7 +261,7 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 		entries = append(entries, entry{g, p.Containers})
 	}
 	for _, c := range loose {
-		entries = append(entries, entry{control.ContainerGroup{Kind: control.ContainerKindSingle, Engine: s.engine, Name: s.text(c.Name)},
+		entries = append(entries, entry{control.ContainerGroup{Kind: control.ContainerKindSingle, Engine: s.engine, Name: s.ident(c.Name)},
 			[]docker.Container{c}})
 	}
 	rank := map[string]int{control.ContainerKindOwn: 0, control.ContainerKindForeign: 1, control.ContainerKindSingle: 2}
@@ -269,7 +285,7 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 		var sum control.ContainerMetrics
 		measured := false
 		for _, c := range e.refs {
-			cs := s.summary(c)
+			cs := s.summary(c, g.Kind, c.Labels["com.docker.compose.project"])
 			if st, ok := readings[c.ID]; ok {
 				cs.Metrics = &control.ContainerMetrics{CPUPercent: st.CPUPercent, MemoryUsed: st.MemoryUsed, MemoryLimit: st.MemoryLimit}
 				sum.CPUPercent += st.CPUPercent
@@ -352,32 +368,33 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 	project, dir := d.Labels["com.docker.compose.project"], d.Labels["com.docker.compose.project.working_dir"]
 	kind, conflict := classify(project, dir, s.stackDirs())
 	res := control.ContainerDetail{
-		ContainerSummary: s.summary(d.Container), ID: s.text(d.ID), Engine: s.engine, Kind: kind, Project: s.text(project), Conflict: conflict,
+		ContainerSummary: s.summary(d.Container, kind, project), ID: s.ident(d.ID), Engine: s.engine, Kind: kind, Project: s.ident(project), Conflict: conflict,
 		Ports: []control.ContainerPort{}, Mounts: []control.ContainerMount{}, Networks: []control.ContainerNetwork{},
 		Labels: map[string]string{}, EnvNames: []string{},
 	}
 	if kind == control.ContainerKindForeign {
-		res.WorkingDir = s.text(dir)
-		res.ConfigFiles = s.texts(labelList(d.Labels["com.docker.compose.project.config_files"]))
-		res.EnvFiles = s.texts(labelList(d.Labels[labelEnvFiles]))
+		res.WorkingDir = s.ident(dir)
+		res.ConfigFiles = s.idents(labelList(d.Labels["com.docker.compose.project.config_files"]))
+		res.EnvFiles = s.idents(labelList(d.Labels[labelEnvFiles]))
 	}
-	res.HealthCheck = s.healthDetail(d.HealthCheck, kind, a.Reveal)
+	res.HealthCheck = s.healthDetail(d.HealthCheck, kind, project, a.Reveal)
 	for _, p := range d.Ports {
 		res.Ports = append(res.Ports, control.ContainerPort{PrivatePort: p.PrivatePort, PublicPort: p.PublicPort,
-			Protocol: s.text(p.Protocol), HostIP: s.text(p.HostIP)})
+			Protocol: s.ident(p.Protocol), HostIP: s.ident(p.HostIP)})
 	}
 	for _, m := range d.Mounts {
-		res.Mounts = append(res.Mounts, control.ContainerMount{Type: s.text(m.Type), Name: s.text(m.Name),
-			Source: s.text(m.Source), Destination: s.text(m.Destination), ReadOnly: m.ReadOnly})
+		res.Mounts = append(res.Mounts, control.ContainerMount{Type: s.ident(m.Type), Name: s.ident(m.Name),
+			Source: s.ident(m.Source), Destination: s.ident(m.Destination), ReadOnly: m.ReadOnly})
 	}
 	for _, n := range d.Networks {
-		res.Networks = append(res.Networks, control.ContainerNetwork{Name: s.text(n.Name), IPAddress: s.text(n.IPAddress)})
+		res.Networks = append(res.Networks, control.ContainerNetwork{Name: s.ident(n.Name), IPAddress: s.ident(n.IPAddress)})
 	}
+	value := s.freeText(kind, project)
 	for k, v := range d.Labels {
-		res.Labels[s.text(k)] = s.text(v)
+		res.Labels[s.ident(k)] = value(v)
 	}
 	for _, n := range d.EnvNames {
-		res.EnvNames = append(res.EnvNames, s.text(n))
+		res.EnvNames = append(res.EnvNames, s.ident(n))
 	}
 	return res, fitAnswer(res, "the container details are too large for one answer")
 }

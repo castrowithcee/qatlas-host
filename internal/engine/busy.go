@@ -61,7 +61,7 @@ func (e *Engine) SettingsHold(ctx context.Context, name string) (runs []string, 
 	if err != nil {
 		return nil, "", err
 	}
-	byStack, _ := classify(changes, list)
+	byStack := classify(changes, list)
 	if paths := byStack[folderOf(list, name)]; len(paths) > 0 {
 		local = e.localDetail(paths)
 	}

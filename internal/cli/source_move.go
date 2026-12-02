@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"path/filepath"
 	"slices"
@@ -29,7 +30,7 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"a commit into the source takes, as source inspect lists them for a folder of files, what is left out and\n" +
 	"the lines for the .gitignore of the folder, and for a secrets.env that other users can read or write the\n" +
 	"planned change of its mode (secrets_env). It changes nothing: no file is written, no container is\n" +
-	"touched, nothing is fetched or committed, and no value of an env file is shown.\n" +
+	"touched, nothing is fetched or committed, and no value of secrets.env or of a secret-like .env key is shown.\n" +
 	"A block means the move cannot be done as it is; each block names its code, the reason and what to do.\n" +
 	"Blocks: root-stack (the source is one root stack), source-unreadable, target-exists, target-overlaps,\n" +
 	"target-name (a leading dot, or other characters than letters, digits, ., _ and -), other-filesystem,\n" +
@@ -70,7 +71,7 @@ func newSourceMoveCommand(program *cobracli.Program, state *notRunning) *cobra.C
 	var into string
 	var gate *cobracli.Gate
 	move := &cobra.Command{
-		Use:   "move <folder> --into <source> [--yes]",
+		Use:   "move <folder> --into <id|path> [--yes]",
 		Short: "Move a Compose project into an existing source after a preview, with the way back when a step fails",
 		Long:  moveLong,
 		Args: func(_ *cobra.Command, args []string) error {
@@ -84,26 +85,25 @@ func newSourceMoveCommand(program *cobracli.Program, state *notRunning) *cobra.C
 			return runSourceMove(c, program, gate, state, args[0], into)
 		},
 	}
-	move.Flags().StringVar(&into, "into", "", "path of the source the project moves into")
+	move.Flags().StringVar(&into, "into", "", "id or absolute path of the source the project moves into")
 	_ = move.MarkFlagRequired("into")
 	gate = program.AddGate(move, cobracli.Gates{Question: true})
 	return move
 }
 
 func runSourceMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, path, into string) error {
-	for _, p := range []string{path, into} {
-		if !filepath.IsAbs(p) || filepath.Clean(p) != p {
-			return usageFailure("the paths must be absolute and clean", "Pass the absolute paths of the folder and of the source.")
-		}
+	if !filepath.IsAbs(path) || filepath.Clean(path) != path {
+		return usageFailure("the folder must be an absolute and clean path", "Pass the absolute path of the folder.")
 	}
-	if err := routeFolder(c, state, "", into); err != nil {
+	into, err := routeSource(c, state, "", into)
+	if err != nil {
 		return err
 	}
 	var res control.SourceMoveResult
 	if err := credentialCall(c, state, control.SourceMoveCommand, control.SourceMoveArgs{Path: path, Into: into}, &res); err != nil {
 		return err
 	}
-	res, err := addMoveHost(c.Context(), res, path, into)
+	res, err = addMoveHost(c.Context(), res, path, into)
 	if err != nil {
 		return err
 	}
@@ -256,6 +256,24 @@ func maskedText(s string) string {
 		}
 		return unicode.ReplacementChar
 	}, s)
+}
+
+// showMovePreview writes the preview of a move before it is confirmed. JSON and TOON have none. With --yes the
+// question is answered, so a text format shows only the blocks and warnings, one line each.
+func showMovePreview(w io.Writer, format output.Format, yes bool, res control.SourceMoveResult) error {
+	if structuredFormat(format) {
+		return nil
+	}
+	if !yes {
+		return output.Encode(w, format, moveResult(format, res))
+	}
+	for _, b := range res.Blocks {
+		_, _ = fmt.Fprintf(w, "block %s: %s\n", b.Code, issueText(b))
+	}
+	for _, x := range res.Warnings {
+		_, _ = fmt.Fprintf(w, "warning %s: %s\n", x.Code, issueText(x))
+	}
+	return nil
 }
 
 func issueText(i control.SourceMoveIssue) string {

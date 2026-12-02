@@ -35,7 +35,7 @@ type stackSettings struct {
 // settingsOf are the settings a read gave; a stack without any has the empty ones.
 func settingsOf(res control.StackSettingsResult) control.StackSettings {
 	if res.Settings == nil {
-		return control.StackSettings{Version: 1}
+		return control.StackSettings{Version: control.StackSettingsVersion}
 	}
 	return *res.Settings
 }

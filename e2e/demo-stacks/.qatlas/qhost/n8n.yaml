@@ -1,4 +1,4 @@
-version: 1
+version: 2
 update:
   ceiling: minor
   tags:
@@ -11,4 +11,4 @@ backup:
 check:
   http:
     url: http://127.0.0.1:5678/healthz
-    timeout: 90s
+    ready_within: 90s

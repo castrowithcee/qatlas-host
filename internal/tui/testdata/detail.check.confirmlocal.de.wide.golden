@@ -19,7 +19,7 @@
   Erwarteter Status         ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║                           │
                             ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║───────────────────────────╯
                             ║ Vergleich bei der nächsten Übernahme.                        ║───────────────────────────╮
-  Zeitlimit                 ║ check.containers: true -> false                              ║                           │
+  Bereit innerhalb          ║ check.containers: true -> false                              ║                           │
                             ║                                                              ║───────────────────────────╯
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
   Antwort muss enthalten    ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │

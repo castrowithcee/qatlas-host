@@ -457,7 +457,7 @@ func TestHTTPCheck(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			hits.Store(0)
 			st := newStack(t, true)
-			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: tc.status, Timeout: 15 * time.Second}}}
+			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: tc.status, ReadyWithin: 15 * time.Second, RequestTimeout: 10 * time.Second}}}
 			r := &fakeRunner{}
 			d, clk := newDeployer(r)
 			d.Checker.Interval = 5 * time.Second
@@ -478,11 +478,25 @@ func TestHTTPCheck(t *testing.T) {
 	}
 }
 
+func TestCanceledHTTPCheckIsNotReady(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(503) }))
+	defer srv.Close()
+	st := newStack(t, true)
+	st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, ReadyWithin: time.Hour, RequestTimeout: time.Second}}}
+	d, _ := newDeployer(&fakeRunner{})
+	ctx, cancel := context.WithCancel(context.Background())
+	d.Checker.Sleep = func(context.Context, time.Duration) error { cancel(); return ctx.Err() }
+	err := d.Checker.Check(ctx, st, &fakeLog{})
+	if !errors.Is(err, engine.ErrNotReady) || !errors.Is(err, context.Canceled) {
+		t.Fatalf("err = %v", err)
+	}
+}
+
 func TestHTTPCheckRunsAfterContainers(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(200) }))
 	defer srv.Close()
 	st := newStack(t, true)
-	st.Rules = &stacks.Rules{Check: stacks.Check{Containers: true, HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, Timeout: time.Second}}}
+	st.Rules = &stacks.Rules{Check: stacks.Check{Containers: true, HTTP: &stacks.HTTPCheck{URL: srv.URL, Status: 200, ReadyWithin: time.Second, RequestTimeout: time.Second}}}
 	r := &fakeRunner{ps: []string{`{"Service":"web","State":"exited"}`}}
 	d, _ := newDeployer(r)
 	if err := d.Checker.Check(context.Background(), st, &fakeLog{}); err == nil || errors.Is(err, engine.ErrNotReady) {
@@ -743,7 +757,7 @@ func TestHTTPCheckJudgesBodyText(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			st := newStack(t, true)
 			st.Rules = &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{URL: srv.URL + tc.path, Status: 200,
-				Timeout: time.Second, Contains: tc.contains, Excludes: tc.excludes}}}
+				ReadyWithin: time.Second, RequestTimeout: time.Second, Contains: tc.contains, Excludes: tc.excludes}}}
 			d, _ := newDeployer(&fakeRunner{})
 			log := &fakeLog{}
 			err := d.Checker.Check(context.Background(), st, log)
