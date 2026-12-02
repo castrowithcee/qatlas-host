@@ -2,6 +2,9 @@ package stackcheck
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
@@ -24,9 +27,6 @@ func rollbackFunction(deployOK bool, bk Function) Function {
 	}
 	return f
 }
-
-// dataRoot is the only folder below which a backup saves data directories.
-const dataRoot = "data"
 
 func backupFunction(s stacks.Stack, hostOff bool) Function {
 	f := Function{Name: FuncBackup}
@@ -52,15 +52,15 @@ func backupFunction(s stacks.Stack, hostOff bool) Function {
 		f.Action = "Remove backup.enabled: false from the stack settings " + settings + "."
 		return f
 	case stacks.BackupNone:
-		f.Reason = "the stack has no backup section in its settings, and no data/ folder or named volume to save"
+		f.Reason = "the stack has no backup section in its settings, and no data folder or named volume to save"
 		f.Action = "Add backup.paths, backup.volumes or backup.command to the stack settings " + settings + " (see qhost help backups)."
 		return f
 	}
 	b := plan.Rules
 	for _, p := range b.Paths {
-		if p != dataRoot && !strings.HasPrefix(p, dataRoot+"/") {
-			f.Reason = fmt.Sprintf("backup path %s is not below %s/, and a backup saves only data directories", p, dataRoot)
-			f.Action = "List only data directories below " + dataRoot + "/ in backup.paths of the stack settings " + settings + "."
+		if !s.InDataDir(p) {
+			f.Reason = fmt.Sprintf("backup path %s is not a data folder of the stack or below one, and a backup saves only data folders", p)
+			f.Action = "List only data folders (data/ and mounted folders that are neither configuration nor tracked by git) or paths below them in backup.paths of the stack settings " + settings + "."
 			return f
 		}
 	}
@@ -87,4 +87,27 @@ func savesText(plan stacks.BackupPlan) string {
 	}
 	return "the default backup saves " + strings.Replace(saves, "directories", "directory", 1) +
 		"; set backup in the stack settings to change it, or backup.enabled: false to switch it off"
+}
+
+// backupFindings warns about data a backup of the stack leaves out: writable mounted files, which a backup does
+// not save, and data folders that no configured backup path touches.
+func backupFindings(s stacks.Stack) []Finding {
+	var out []Finding
+	for _, f := range s.WritableFileMounts() {
+		out = append(out, Finding{Stack: s.Name, Rule: RuleWritableFileNotSaved, Severity: SeverityWarning,
+			Cause: "the file " + f + " is mounted writable and may hold data, but a backup saves only folders, so it is not saved",
+			Fix:   "Move " + f + " into a data folder such as data/ and mount that folder instead."})
+	}
+	if s.Rules == nil || s.Rules.Backup == nil || s.Rules.BackupOff || len(s.Rules.Backup.Paths) == 0 {
+		return out
+	}
+	for _, d := range s.DataDirs() {
+		covered := slices.ContainsFunc(s.Rules.Backup.Paths, func(p string) bool { return p == d || strings.HasPrefix(p, d+"/") || strings.HasPrefix(d, p+"/") })
+		if _, err := os.Lstat(filepath.Join(s.Dir, d)); !covered && err == nil {
+			out = append(out, Finding{Stack: s.Name, Rule: RuleDataDirNotSaved, Severity: SeverityWarning,
+				Cause: "the backup paths of the stack settings leave out the data folder " + d,
+				Fix:   "Add " + d + " to backup.paths of the stack settings, or remove backup.paths to save every data folder."})
+		}
+	}
+	return out
 }
