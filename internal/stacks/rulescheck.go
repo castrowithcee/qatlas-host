@@ -3,10 +3,11 @@ package stacks
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"regexp"
+	"slices"
 	"sort"
-	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 )
@@ -122,24 +123,20 @@ func validateProbeText(field string, v *string) (string, error) {
 }
 
 func validateHTTP(h HTTPSettings) (*HTTPCheck, error) {
-	rawURL, status, timeout := h.URL, h.Status, h.Timeout
+	rawURL, status := h.URL, h.Status
 	u, err := url.Parse(rawURL)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		return nil, fmt.Errorf("check.http.url: must be an absolute http or https URL (got %q)", rawURL)
 	}
-	hc := &HTTPCheck{URL: rawURL, Status: 200, Timeout: defaultTimeout}
+	hc := &HTTPCheck{URL: rawURL, Status: 200}
 	if status != nil {
 		if *status < 100 || *status > 599 {
 			return nil, fmt.Errorf("check.http.status: must be between 100 and 599 (got %d)", *status)
 		}
 		hc.Status = *status
 	}
-	if timeout != nil {
-		d, err := time.ParseDuration(*timeout)
-		if err != nil || d < time.Second || d > 10*time.Minute {
-			return nil, fmt.Errorf("check.http.timeout: must be a duration between 1s and 10m (got %q)", *timeout)
-		}
-		hc.Timeout = d
+	if err := validateWaits(h, hc); err != nil {
+		return nil, err
 	}
 	var err2 error
 	if hc.Contains, err2 = validateProbeText("contains", h.Contains); err2 != nil {
@@ -159,4 +156,38 @@ func ownSettings(settingsOf func(string) (*Rules, error), name string) (*Rules, 
 		return rules, errors.New("stack settings: update.promote_source: a stack cannot be its own source")
 	}
 	return rules, err
+}
+
+// UnusedRule is a settings entry that names a variable no image of the stack uses as its tag.
+type UnusedRule struct{ Field, Variable string }
+
+func (u UnusedRule) String() string {
+	return fmt.Sprintf("%s.%s: no service image uses this variable as its tag, so the entry has no effect", u.Field, u.Variable)
+}
+
+// UnusedRuleFix is the way out of a variable that was renamed.
+const UnusedRuleFix = "To rename a version variable: add the settings for the new variable, commit the changed compose files and .env, then remove the settings of the old variable."
+
+// unusedRules returns the entries of rules that name a variable none of images has, sorted by field and variable.
+func unusedRules(rules *Rules, images []ImageVar) []UnusedRule {
+	known := map[string]bool{}
+	for _, img := range images {
+		known[img.Var] = true
+	}
+	var out []UnusedRule
+	for _, f := range []struct {
+		name string
+		vars []string
+	}{
+		{"update.tags", slices.Collect(maps.Keys(rules.Update.Tags))},
+		{"update.changelog", slices.Collect(maps.Keys(rules.Update.Changelog))},
+	} {
+		slices.Sort(f.vars)
+		for _, v := range f.vars {
+			if !known[v] {
+				out = append(out, UnusedRule{f.name, v})
+			}
+		}
+	}
+	return out
 }

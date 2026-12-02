@@ -14,7 +14,7 @@ import (
 var shownSettings = map[string]bool{
 	"update.mode": true, "update.ceiling": true, "update.major": true, "update.trigger": true,
 	"check.containers": true, "promote.compare_images": true,
-	"update.observe": true, "update.interval": true,
+	"update.observe": true, "check.http.ready_within": true, "check.http.request_timeout": true, "update.interval": true,
 	"backup.retention.keep": true, "backup.retention.max_age_days": true,
 }
 
@@ -45,6 +45,12 @@ func settingsMessage(name string, old []byte, rules *stacks.Rules) string {
 			break
 		}
 		detail += ", " + c
+	}
+	for _, c := range changes {
+		if strings.HasPrefix(c, "check.http.ready_within ") {
+			detail += ". ready_within is how long a run waits after the start for the stack to be ready"
+			break
+		}
 	}
 	return base + ": " + detail
 }

@@ -78,9 +78,9 @@ func liftsLock(locked, to string) bool {
 	if locked == to {
 		return true
 	}
-	a, ok1 := version.ParseCore(to)
-	b, ok2 := version.ParseCore(locked)
-	return ok1 && ok2 && a.Compare(b) > 0
+	a, ok1 := version.Split(to)
+	b, ok2 := version.Split(locked)
+	return ok1 && ok2 && a.Compare(b.Core) > 0
 }
 
 // lockVersion records version as failed for variable; an empty variable, from an observation made before

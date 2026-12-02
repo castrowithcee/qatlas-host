@@ -438,9 +438,10 @@ var collapsible = []string{control.SourceExcludedNotReferenced, control.SourceEx
 // left out for another reason, such as a writable mount, a secrets file, data of a bind mount or a stack that
 // cannot be read, stays out, and so does a file the service cannot read.
 //
-// include holds the unclear files the operator chose: a file a stack mounts writable or names as a secrets file
-// is planned instead of left out. A path that is not unclear by this classification, or that the plan cannot
-// take for another reason, is refused, so a choice never goes unnoticed.
+// include holds the files the operator chose: a file a stack mounts writable or names as a secrets file, or one
+// no stack refers to that is neither data nor secrets.env, is planned instead of left out. A path that is not
+// choosable by this classification, or that the plan cannot take for another reason, is refused, so a choice
+// never goes unnoticed.
 //
 // The plan holds the .gitignore that keeps what is left out out of git; a .gitignore of the folder that cannot be
 // extended gives a *gitrepo.IgnoreError.
@@ -453,6 +454,7 @@ func planFiles(ctx context.Context, root string, list []stacks.Stack, stacksUnre
 	ref := referencesOf(list)
 	var excluded []control.SourceExcluded
 	roots := bindRoots(root, list)
+	dataDirs := dataDirsOf(list)
 	for _, st := range list {
 		if st.Err != nil && st.Folder != stacks.RootFolder && existsNoFollow(root, st.Folder) {
 			roots = append(roots, control.SourceExcluded{Path: st.Folder, Reason: control.SourceExcludedUnreadableStack, Stack: printable(st.Name)})
@@ -515,22 +517,20 @@ func planFiles(ctx context.Context, root string, list []stacks.Stack, stacksUnre
 		case remote[f] && !stacksUnread:
 			byRemote = true
 		default:
-			loose = append(loose, control.SourceExcluded{Path: f, Reason: control.SourceExcludedNotReferenced})
-			continue
+			e := unusedFile(f, dataDirs)
+			if !chosenSet[f] || !e.Selectable {
+				loose = append(loose, e)
+				continue
+			}
+			e.Selectable = false
+			unclear[f] = e
 		}
-		full := filepath.Join(root, f)
-		info, err := os.Lstat(full)
+		bad, gone := unplannable(root, f)
 		switch {
-		case errors.Is(err, fs.ErrNotExist):
+		case gone:
 			continue
-		case err != nil:
-			excluded = append(excluded, control.SourceExcluded{Path: f, Reason: control.SourceExcludedUnreadable})
-		case !info.Mode().IsRegular():
-			excluded = append(excluded, control.SourceExcluded{Path: f, Reason: control.SourceExcludedNotRegular})
-		case info.Size() > stacks.MaxFileSize:
-			excluded = append(excluded, control.SourceExcluded{Path: f, Reason: control.SourceExcludedTooLarge})
-		case syscall.Access(full, accessRead) != nil:
-			excluded = append(excluded, control.SourceExcluded{Path: f, Reason: control.SourceExcludedUnreadable})
+		case bad != "":
+			excluded = append(excluded, control.SourceExcluded{Path: f, Reason: bad})
 		default:
 			plan.planned = append(plan.planned, maskControl(f))
 			plan.rawPlanned = append(plan.rawPlanned, f)
@@ -543,7 +543,7 @@ func planFiles(ctx context.Context, root string, list []stacks.Stack, stacksUnre
 			}
 		}
 	}
-	if err := checkChosen(include, unclear, plan.rawPlanned); err != nil {
+	if err := checkChosen(include, unclear, plan.rawPlanned, dataDirs); err != nil {
 		return nil, err
 	}
 	excluded = append(excluded, collapseLoose(loose, plan.rawPlanned, excluded)...)
@@ -579,23 +579,6 @@ func planFiles(ctx context.Context, root string, list []stacks.Stack, stacksUnre
 	return plan, nil
 }
 
-// checkChosen refuses a chosen path that is not an unclear file of the folder, or that is unclear but cannot be
-// planned (unreadable, too large, not a plain file), so the plan never silently differs from the choice.
-func checkChosen(include []string, unclear map[string]control.SourceExcluded, planned []string) error {
-	for _, f := range include {
-		if _, ok := unclear[f]; !ok {
-			return control.NewError(control.CodeInvalid, fmt.Sprintf(
-				"%s is not an unclear file of the folder; only a file left out as %s or %s can be chosen; nothing was changed",
-				printable(f), control.SourceExcludedWritableFile, control.SourceExcludedSecretsFile))
-		}
-		if !slices.Contains(planned, f) {
-			return control.NewError(control.CodeInvalid, fmt.Sprintf(
-				"the chosen file %s cannot be taken: it is not a readable plain file of acceptable size; nothing was changed", printable(f)))
-		}
-	}
-	return nil
-}
-
 // collapseLoose turns files that are left out for a collapsible reason into entries: a folder in which every
 // file has that same reason and none is planned or left out otherwise is one entry, so a log folder does not
 // list thousands of files. planned and fixed are what else lies in the folder.
@@ -628,7 +611,7 @@ func collapseLoose(loose []control.SourceExcluded, planned []string, fixed []con
 			for i := 1; i < len(parts); i++ {
 				dir := strings.Join(parts[:i], "/")
 				if r := reasons[dir]; len(r) == 1 && r[e.Reason+"/"+e.Stack] {
-					entry.Path = dir
+					entry.Path, entry.Selectable = dir, false
 					break
 				}
 			}
@@ -642,15 +625,12 @@ func collapseLoose(loose []control.SourceExcluded, planned []string, fixed []con
 }
 
 // bindRoots lists the sources of the stacks' bind mounts that exist in the folder and are data, as paths below
-// it. A mount the stack's references name, such as a read-only one, is no data.
+// it; see stacks.Stack.DataMounts.
 func bindRoots(root string, list []stacks.Stack) []control.SourceExcluded {
 	var out []control.SourceExcluded
 	for _, st := range list {
-		for _, bm := range st.BindMounts {
+		for _, bm := range st.DataMounts() {
 			rel := st.RepoPath(bm)
-			if st.Err == nil && (slices.Contains(st.Refs.Files, rel) || slices.Contains(st.Refs.Dirs, rel) || slices.Contains(st.Refs.Writable, rel)) {
-				continue
-			}
 			if existsNoFollow(root, rel) && !slices.ContainsFunc(out, func(o control.SourceExcluded) bool { return o.Path == rel }) {
 				out = append(out, control.SourceExcluded{Path: rel, Reason: control.SourceExcludedBindMount, Stack: printable(st.Name)})
 			}
@@ -756,17 +736,15 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		res.StacksError = "the stacks of the folder cannot be read: " + printable(v.loadErr.Error())
 		return nil
 	}
-	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.backupOff())
+	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.checkOptions(ctx)...)
 	if err != nil {
 		return gitFailure(err)
 	}
-	// Values of the env files must not reach the answer, however a rule's text came to quote them.
+	// Secrets must not reach the answer, however a rule's text came to quote them. The other values of .env
+	// are not secret, and the file is committed on a move.
 	red := &redact.Redactor{}
 	for _, st := range list {
 		registerStackSecrets(red, st)
-		for _, val := range st.Env {
-			red.Add(val)
-		}
 	}
 	text := func(t string) string { return printable(red.Apply(t)) }
 	for i, rep := range reports {
@@ -781,8 +759,8 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 			out.Unresolved = mapAll(list[i].Refs.Unresolved, text)
 		}
 		if in, err := compose.InputsOf(list[i]); err == nil {
-			out.Project = text(in.Project)
-			out.ComposeFiles, out.EnvFiles = mapAll(in.ComposeFiles, text), mapAll(in.EnvFiles, text)
+			out.Project = printable(in.Project)
+			out.ComposeFiles, out.EnvFiles = mapAll(in.ComposeFiles, printable), mapAll(in.EnvFiles, printable)
 		}
 		for _, f := range rep.Functions {
 			out.Functions = append(out.Functions, control.StackFunction{

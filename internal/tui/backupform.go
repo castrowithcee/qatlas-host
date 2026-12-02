@@ -421,7 +421,7 @@ func (m *Model) settingsSaved(res control.StackSettingsSetResult, done func(text
 		done(t.Lookup(same, res.Stack))
 		return nil
 	}
-	done(t.Lookup(saved, res.Stack), t.Lookup(textDetailHead, short(res.Commit)))
+	done(t.Lookup(saved, res.Stack), append([]string{t.Lookup(textDetailHead, short(res.Commit))}, res.Warnings...)...)
 	return m.reloadNow()
 }
 

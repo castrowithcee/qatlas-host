@@ -13,3 +13,5 @@ Die Freigabe eines Stack-Ordners kann zuvor mehrere Schritte haben: eine Frage z
 - {up} und {down} scrollen die Details.
 
 Hat sich der Stand während deiner Entscheidung geändert, sagt eine Meldung, dass nichts angewendet wurde.
+
+Ist die Arbeitskopie der Stacks belegt oder hat der Stack nicht committete Änderungen, sagt die Wirkung das vor deiner Antwort. Bleibt die Arbeitskopie 20 Sekunden belegt oder hat der Stack nicht committete Änderungen, bleibt der Vorschlag mit dem Grund als Hinweis offen, und du kannst ihn später erneut freigeben.

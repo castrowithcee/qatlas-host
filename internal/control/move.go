@@ -45,10 +45,11 @@ const (
 )
 
 // SourceMoveArgs are the arguments of SourceMoveCommand. Path is the folder of the project and Into the folder
-// of a source of this service.
+// of a source of this service. Include is the choice of files as for SourceInspectArgs.
 type SourceMoveArgs struct {
-	Path string `json:"path"`
-	Into string `json:"into"`
+	Path    string   `json:"path"`
+	Into    string   `json:"into"`
+	Include []string `json:"include,omitempty"`
 }
 
 // SourceMoveIssue is a block or a warning: the condition, why it matters and what to do. Items are the keys,
@@ -68,7 +69,8 @@ type SourceMoveRunning struct {
 
 // SourceMoveResult answers SourceMoveCommand. Target is the folder the project would get in the source. Project
 // is the Compose project name now, from the running containers, else from the folder; NewProject is the name the
-// target would give it, empty when it cannot be told. PlannedFiles, Excluded and Ignore are what the commit
+// target would give it, empty when it cannot be told. Included holds the files that were chosen with Include,
+// among PlannedFiles, with the reason they would be left out for. PlannedFiles, Excluded and Ignore are what the commit
 // into the source would hold and what it would leave out, as source.inspect lists them for a folder of files,
 // relative to the project folder; BindMounts are the bind-mount sources of the project below its folder, relative to
 // it, whose group and mode the move leaves alone. SourceKind is SourceKindRemote or SourceKindLocal. Running lists the
@@ -90,12 +92,25 @@ type SourceMoveResult struct {
 	PlannedFiles      []string            `json:"planned_files,omitempty"`
 	BindMounts        []string            `json:"bind_mounts,omitempty"`
 	Excluded          []SourceExcluded    `json:"excluded,omitempty"`
+	Included          []SourceExcluded    `json:"included,omitempty"`
 	Ignore            *SourceIgnore       `json:"ignore,omitempty"`
 	Running           []SourceMoveRunning `json:"running,omitempty"`
 	ProjectEngines    []string            `json:"project_engines,omitempty"`
 	ContainersChecked bool                `json:"containers_checked"`
 	ContainersError   string              `json:"containers_error,omitempty"`
 	EnginesNotChecked []EngineNotChecked  `json:"engines_not_checked,omitempty"`
+	SecretsEnv        *SecretsEnvChange   `json:"secrets_env,omitempty"`
+}
+
+// SecretsEnvChange is the change the move plans for a secrets.env that other users can reach: Path is the file in
+// the folder as it is now, From and To its mode before and after, as four octal digits, GroupRead whether the
+// group of the service account also gets read permission (a rootless engine). The owner never changes. The client
+// adds it to the preview; no content is part of it.
+type SecretsEnvChange struct {
+	Path      string `json:"path"`
+	From      string `json:"from"`
+	To        string `json:"to"`
+	GroupRead bool   `json:"group_read"`
 }
 
 // SourceFolderCommitCommand commits a project folder that lies in a source and is not versioned yet, with a
@@ -108,11 +123,12 @@ const SourceFolderCommitCommand = "source.commit-folder"
 
 // SourceFolderCommitArgs are the arguments of SourceFolderCommitCommand. Path is the folder of the source,
 // Folder the name of the project folder in it, Files the planned files relative to Folder, as the preview lists
-// them. SudoUID is the person behind the sudo call, named in the commit message.
+// them, Include the files chosen in it. SudoUID is the person behind the sudo call, named in the commit message.
 type SourceFolderCommitArgs struct {
 	Path    string   `json:"path"`
 	Folder  string   `json:"folder"`
 	Files   []string `json:"files"`
+	Include []string `json:"include,omitempty"`
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 }

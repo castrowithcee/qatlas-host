@@ -231,16 +231,6 @@ type Core struct {
 	Prerelease bool
 }
 
-// ParseCore reads the numbers of a complete MAJOR.MINOR.PATCH tag with an optional leading "v" and any suffix. ok is
-// false for everything else.
-func ParseCore(tag string) (Core, bool) {
-	p, kind := parseTag(tag)
-	if kind == kindInvalid || (p.prefix != "" && p.prefix != "v") {
-		return Core{}, false
-	}
-	return Core{p.major, p.minor, p.patch, kind == kindPrerelease}, true
-}
-
 // Compare orders by the three numbers only and returns -1, 0 or 1.
 func (c Core) Compare(o Core) int {
 	a, b := parsedTag{major: c.Major, minor: c.Minor, patch: c.Patch}, parsedTag{major: o.Major, minor: o.Minor, patch: o.Patch}

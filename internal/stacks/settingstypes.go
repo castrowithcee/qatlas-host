@@ -14,9 +14,13 @@ type CheckSettings struct {
 
 // HTTPSettings is the HTTP probe of CheckSettings.
 type HTTPSettings struct {
-	URL     string  `yaml:"url" json:"url"`
-	Status  *int    `yaml:"status,omitempty" json:"status,omitempty"`
-	Timeout *string `yaml:"timeout,omitempty" json:"timeout,omitempty"`
+	URL    string `yaml:"url" json:"url"`
+	Status *int   `yaml:"status,omitempty" json:"status,omitempty"`
+	// ReadyWithin is how long a run waits for the answer after the start, RequestTimeout the time of one
+	// request; Timeout is the field of format 1 and is refused in format 2.
+	ReadyWithin    *string `yaml:"ready_within,omitempty" json:"ready_within,omitempty"`
+	RequestTimeout *string `yaml:"request_timeout,omitempty" json:"request_timeout,omitempty"`
+	Timeout        *string `yaml:"timeout,omitempty" json:"timeout,omitempty"`
 	// Contains and Excludes are fixed texts the start of the response must (not) contain; nil is unset.
 	Contains *string `yaml:"contains,omitempty" json:"contains,omitempty"`
 	Excludes *string `yaml:"excludes,omitempty" json:"excludes,omitempty"`

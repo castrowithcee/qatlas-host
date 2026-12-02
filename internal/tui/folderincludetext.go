@@ -13,32 +13,36 @@ const (
 	textUnclearChosen kittui.TextID = "unclear.chosen"
 	textUnclearLeft   kittui.TextID = "unclear.left"
 	textUnclearForm   kittui.TextID = "unclear.form"
+	// textExcludedChoosable marks a left-out file of a move preview that source move --include can take.
+	textExcludedChoosable kittui.TextID = "excluded.choosable"
 )
 
 func includeEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAnswerChoose:  "choose files",
-		textTitleInclude:  "Choose unclear files",
-		textFieldInclude:  "Files to take",
-		textHintInclude:   "space ticks a file; ticked files go into the first commit, the others stay out",
-		textHeadUnclear:   "Unclear files (%d), data or a secret may be in them",
-		textUnclearHint:   "They stay out unless you choose them; choosing replans the folder. A chosen file with secret content is still checked before anything is pushed.",
-		textUnclearChosen: "[x] %s: %s",
-		textUnclearLeft:   "[ ] %s: %s",
-		textUnclearForm:   "%s (%s)",
+		textAnswerChoose:      "choose files",
+		textTitleInclude:      "Choose unclear files",
+		textFieldInclude:      "Files to take",
+		textHintInclude:       "space ticks a file; ticked files go into the first commit, the others stay out",
+		textHeadUnclear:       "Unclear files (%d), data or a secret may be in them",
+		textUnclearHint:       "They stay out unless you choose them; choosing replans the folder. A chosen file with secret content is still checked before anything is pushed.",
+		textUnclearChosen:     "[x] %s: %s",
+		textUnclearLeft:       "[ ] %s: %s",
+		textUnclearForm:       "%s (%s)",
+		textExcludedChoosable: "%s: %s, can be chosen with qhost source move --include",
 	}
 }
 
 func includeGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAnswerChoose:  "Dateien wählen",
-		textTitleInclude:  "Unklare Dateien wählen",
-		textFieldInclude:  "Dateien übernehmen",
-		textHintInclude:   "Leertaste wählt eine Datei; gewählte Dateien kommen in den ersten Commit, die anderen bleiben draußen",
-		textHeadUnclear:   "Unklare Dateien (%d), Daten oder ein Secret können darin liegen",
-		textUnclearHint:   "Sie bleiben draußen, solange du sie nicht wählst; die Wahl plant den Ordner neu. Eine gewählte Datei mit Secret-Inhalt wird vor jedem Push weiter geprüft.",
-		textUnclearChosen: "[x] %s: %s",
-		textUnclearLeft:   "[ ] %s: %s",
-		textUnclearForm:   "%s (%s)",
+		textAnswerChoose:      "Dateien wählen",
+		textTitleInclude:      "Unklare Dateien wählen",
+		textFieldInclude:      "Dateien übernehmen",
+		textHintInclude:       "Leertaste wählt eine Datei; gewählte Dateien kommen in den ersten Commit, die anderen bleiben draußen",
+		textHeadUnclear:       "Unklare Dateien (%d), Daten oder ein Secret können darin liegen",
+		textUnclearHint:       "Sie bleiben draußen, solange du sie nicht wählst; die Wahl plant den Ordner neu. Eine gewählte Datei mit Secret-Inhalt wird vor jedem Push weiter geprüft.",
+		textUnclearChosen:     "[x] %s: %s",
+		textUnclearLeft:       "[ ] %s: %s",
+		textUnclearForm:       "%s (%s)",
+		textExcludedChoosable: "%s: %s, mit qhost source move --include wählbar",
 	}
 }

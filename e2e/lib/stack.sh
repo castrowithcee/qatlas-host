@@ -65,19 +65,20 @@ newest_run() {
 	qd stack runs "$1" | grep -m 1 -o '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}' | head -n 1
 }
 
-# next_run waits for a run of the stack other than the run id $2, active or already finished, and prints its
-# id. Recorded runs are listed only once they have ended, so an active run is read from the status.
+# next_run waits up to 120 seconds plus $3 seconds for a run of the stack other than the run id $2, active or
+# already finished, and prints its id. Recorded runs are listed only once they have ended, so an active run is
+# read from the status; a stack held while its step waits for its turn shows no run id there yet.
 next_run() {
 	i=0
 	while :; do
-		id=$(stack_field "$1" active_run)
+		id=$(stack_field "$1" active_run | grep -o '^[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}$' || true)
 		[ -n "$id" ] || id=$(newest_run "$1")
 		if [ -n "$id" ] && [ "$id" != "$2" ]; then
 			printf '%s' "$id"
 			return 0
 		fi
 		i=$((i + 1))
-		[ "$i" -lt 400 ] || return 1
+		[ "$i" -lt $((400 + ${3:-0} * 10 / 3)) ] || return 1
 		sleep 0.3
 	done
 }

@@ -111,7 +111,8 @@ func (d *Detector) PromoteDigest() engine.ManifestDigest {
 // target, one image version variable moves to target, which may lie above the ceiling: the one named by
 // variable, or the stack's only one when variable is empty; no other variable is considered. A move across
 // major versions under update.major stepwise visits the highest version of every major version on the way.
-// The variables keep the order of the stack's images; a stack with nothing to update has no steps. It only
+// A variable that is the tag of several images only moves to a version every one of them has, and a failed
+// listing of any of them fails the variable. The variables keep the order of the stack's images; a stack with nothing to update has no steps. It only
 // reads.
 //
 // Without target, a variable is left out when its path would visit the version failed[variable], a version
@@ -125,12 +126,8 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 	}
 	var vars []stacks.ImageVar
 	for _, img := range st.Images {
-		i := slices.IndexFunc(vars, func(v stacks.ImageVar) bool { return v.Var == img.Var })
-		switch {
-		case i < 0:
+		if !slices.ContainsFunc(vars, func(v stacks.ImageVar) bool { return v.Var == img.Var }) {
 			vars = append(vars, img)
-		case vars[i].Image != img.Image:
-			return nil, refuse(img.Var, "the variable is the tag of more than one image")
 		}
 	}
 	if target != "" {
@@ -144,18 +141,11 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 	stepwise := st.Rules.Update.Major == stacks.MajorStepwise
 	var steps []engine.VersionStep
 	for _, img := range vars {
-		repo, err := registry.ParseRepo(img.Image)
+		tags, err := run.variableTags(ctx, st, img.Var)
 		if err != nil {
-			return nil, refuse(img.Var, textBadImage)
-		}
-		res := run.list(ctx, repo)
-		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
-		if res.text != "" {
-			return nil, &PlanError{Kind: PlanRegistry, Variable: img.Var, Text: res.text}
-		}
-		in := version.Input{Current: img.Value, Candidates: res.tags, Ceiling: st.Rules.Update.Ceiling, Filter: st.Rules.Update.Tags[img.Var]}
+		in := version.Input{Current: img.Value, Candidates: tags, Ceiling: st.Rules.Update.Ceiling, Filter: st.Rules.Update.Tags[img.Var]}
 		to := target
 		if to == "" {
 			sel, err := version.Select(in)

@@ -21,7 +21,7 @@ func (e *Engine) confirmed(all []counted, list []stacks.Stack, rels []string) (k
 	for _, rel := range rels {
 		c, err := find(all, rel)
 		if err != nil {
-			return nil, nil, err
+			return nil, nil, &gitrepo.PathError{Path: rel, Err: err}
 		}
 		kinds[c.Path] = kindOf(c.Code)
 		if c.stack != "" && !slices.Contains(owners, c.stack) {

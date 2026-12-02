@@ -570,7 +570,7 @@ scenario_backup_rootless() {
 	rl_docker load -q -i /tmp/e2e-backup-helper.tar >/dev/null || fail 'the rootless engine cannot load the helper image'
 	docker exec "$host" rm -f /tmp/e2e-backup-helper.tar
 	rl_docker image inspect "$backup_image" >/dev/null || fail 'the rootless engine does not have the helper image'
-	docker exec "$host" sh -ec "printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance $rootless_user --backup-image $backup_image\n' >'$bk_dropin' &&
+	docker exec "$host" sh -ec "printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance $rootless_user --backup-image $backup_image --run-gap 2s,20s\n' >'$bk_dropin' &&
 		systemctl daemon-reload" || fail 'cannot write the drop-in of the instance'
 	docker exec "$host" test -f "/etc/systemd/system/$bk_unit.d/10-stack-folders.conf" || fail 'the drop-in of the stack folders is gone'
 	bkr_restart

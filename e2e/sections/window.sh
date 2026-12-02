@@ -415,7 +415,12 @@ scenario_tui() {
 	first_end=$(printf '%s\n' "$first_log" | tail -n 1 | cut -d ' ' -f 1) second_start=$(printf '%s\n' "$second_log" | head -n 1 | cut -d ' ' -f 1)
 	[ "$(printf '%s\n%s\n' "$first_end" "$second_start" | sort | head -n 1)" = "$first_end" ] ||
 		fail "the second run started before the first ended: $first_end, $second_start"
-	log "scenario: two stacks updated one after another: $first_commit, $second_commit"
+	# The second run waited for the gap after the first, with the reason in its log and in the service log.
+	printf '%s\n' "$second_log" | grep -q ' info waited [0-9.ms]* for the gap after the run before' ||
+		fail "the log of the second run does not name its wait: $second_log"
+	window_log | grep 'run waited for its turn' | grep -q 'stack=demo-pinned' ||
+		fail "the service log does not name the wait of demo-pinned: $(window_log | grep 'waited' | tail -n 3)"
+	log "scenario: two stacks updated one after another: $first_commit, $second_commit; $(printf '%s\n' "$second_log" | grep -m 1 ' info waited ')"
 
 	step 'X asks first and stops demo-cache; status, stack list and the interface show it as stopped'
 	# The progress view of the update above is still open; esc closes it.
