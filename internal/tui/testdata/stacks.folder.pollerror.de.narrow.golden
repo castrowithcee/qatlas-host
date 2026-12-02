@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+  1 [2 Stacks] 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
     [ d lösen ] [ O Remote hinzufügen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
@@ -21,4 +21,4 @@
 │ uncommitted changes in demo/compose.yaml             │
 ╰──────────────────────────────────────────────────────╯
 enter Details  / Suchen  @ Verlauf  Q Dateien  m Menü   
-R Neu laden  1-6 Bereich  q Beenden   ↑/↓ Auswählen  1/6
+R Neu laden  1-7 Bereich  q Beenden   ↑/↓ Auswählen  1/6

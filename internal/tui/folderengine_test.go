@@ -331,5 +331,5 @@ func TestGoldenFolderEngineConfirmation(t *testing.T) {
 }
 
 func TestGoldenProposalApproveEngineWarning(t *testing.T) {
-	goldenEngineFlow(t, "proposals.approve.engine", engineProposals, func(m *Model) { send(m, "5", "enter", "A") })
+	goldenEngineFlow(t, "proposals.approve.engine", engineProposals, func(m *Model) { send(m, "6", "enter", "A") })
 }

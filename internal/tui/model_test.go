@@ -41,7 +41,7 @@ func TestPrefsSchemaAcceptsTheAreas(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if schema.DefaultArea != string(areaStacks) || len(schema.Areas) != len(areas()) || len(schema.Themes) == 0 {
+	if schema.DefaultArea != string(areaOverview) || len(schema.Areas) != len(areas()) || len(schema.Themes) == 0 {
 		t.Fatalf("schema = %+v", schema)
 	}
 }
@@ -106,13 +106,13 @@ func TestKeysMoveBetweenAreasAndQuit(t *testing.T) {
 	if m.area != areaStacks {
 		t.Fatalf("esc: area %s", m.area)
 	}
-	press(m, "2")
+	press(m, "3")
 	if m.area != areaRuns || !strings.Contains(m.render(), "20261030T140200Z-0000000c") {
 		t.Fatalf("3: area %s\n%s", m.area, m.render())
 	}
-	press(m, "1")
+	press(m, "2")
 	if m.area != areaStacks {
-		t.Fatalf("1: area %s", m.area)
+		t.Fatalf("2: area %s", m.area)
 	}
 	if !isQuit(press(m, "q")) || !isQuit(press(m, "ctrl+c")) {
 		t.Fatal("q and ctrl+c do not quit")

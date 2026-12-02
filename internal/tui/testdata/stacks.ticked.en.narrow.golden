@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+  1 [2 Stacks] 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
@@ -11,4 +11,4 @@
 > [ ] web-shop     5.2.0,…  6.0.0 (m…  runn…  none      
   [x] wiki         1.41.0   unchecked  pinn…  2 warnings
 enter details  / search  space tick  n add  m menu      
-R reload  1-6 area  q quit               ↑/↓ choose  5/6
+R reload  1-7 area  q quit               ↑/↓ choose  5/6

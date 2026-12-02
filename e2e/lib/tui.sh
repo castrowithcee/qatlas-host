@@ -6,6 +6,7 @@
 # keeps the pane after qhost ends, so the exit code can be read from the screen.
 # The icons of the tab line in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
 # stands between the digit and the name.
+tui_icon_overview='◉'
 tui_icon_stacks='▤'
 tui_icon_runs='▶'
 tui_icon_settings='⚙'
@@ -191,7 +192,7 @@ prop_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
+	tui_wait "1 $tui_icon_overview Overview" 30
 	tui_wait '1 open proposal waits for you' 30
 }
 
@@ -219,7 +220,7 @@ tui_clear() {
 # draws no mark before its first tab; the third line of the screen is that line (header, tab line, sub-tab line).
 # The name is clicked, as the page stands where only spaces precede it.
 tui_subtab() {
-	tui_send 3
+	tui_send 4
 	sleep 0.4
 	cell=$(tui_screen | awk -v t="$1" 'NR == 3 && (i = index($0, t)) { print i, NR; exit }')
 	[ -n "$cell" ] || fail "cannot click the sub-tab '$1', it is not on the sub-tab line: $(tui_screen)"

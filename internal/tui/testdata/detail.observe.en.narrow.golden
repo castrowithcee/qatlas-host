@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+  1 [2 Stacks] 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
                [ b backup ] [ e update rules ] [ o log ]
   mail-relay                                            
@@ -44,4 +44,4 @@
 ╭─ Last runs ──────────────────────────────────────────╮
 │ succeeded  10-28 03:10  poll  31s                    │
 I compose  k checks  n set secret  d delete secret      
-l restore backup  m menu  R reload  1-6 area  q quit    
+l restore backup  m menu  R reload  1-7 area  q quit    

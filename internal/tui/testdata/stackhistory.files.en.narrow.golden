@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+  1 [2 Stacks] 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
   Files of commit 111111111111: Add the demo stack      
   More files changed than are listed.                   
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-< diff  / search  esc back  m menu  R reload  1-6 area  
+< diff  / search  esc back  m menu  R reload  1-7 area  
 q quit                                                  

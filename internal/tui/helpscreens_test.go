@@ -25,7 +25,7 @@ func TestHelpScreenIDsPerKind(t *testing.T) {
 	send(m, "esc")
 
 	m = newActionModel(t, demoBackend())
-	send(m, "3")
+	send(m, "4")
 	if got := m.helpScreens(); !slices.Equal(got, []string{"settings/general", "settings"}) {
 		t.Errorf("tab: %v", got)
 	}

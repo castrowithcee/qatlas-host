@@ -58,10 +58,10 @@ func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
-		Long: "tui opens the terminal interface. It has six areas, switched with 1 to 6, or with the left and right keys\n" +
-			"on the tab line, where the interface starts. Down or enter lead into the content; up in the first row or\n" +
-			"at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two\n" +
-			"as well:\n" +
+		Long: "tui opens the terminal interface. It has seven areas, switched with 1 to 7, or with the left and right keys\n" +
+			"on the tab line, where the interface starts, by default in Overview (Settings, General changes the start\n" +
+			"area). Down or enter lead into the content; up in the first row or at the top of a text, and esc in a list,\n" +
+			"lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +
 			"Stacks lists every stack with its current and available version, update mode, state, last run and\n" +
 			"findings, under a row for each stack folder with its kind and last poll, and enter opens the detail of a\n" +
 			"stack with its image versions, changelog, backups and last runs, which . also opens on its container in\n" +
@@ -162,7 +162,7 @@ func newTUICommand() *cobra.Command {
 			}
 			hostChannel := tui.NewHostChannel(hostEndpoint())
 			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostProposals: hostChannel, Doctor: tuiDoctorRun}
+				HostLog: hostChannel, HostProposals: hostChannel, HostUsage: hostChannel, Doctor: tuiDoctorRun}
 			schema, err := tui.PrefsSchema()
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),

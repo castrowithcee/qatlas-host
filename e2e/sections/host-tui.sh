@@ -61,8 +61,8 @@ scenario_tui_system() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 6
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
 	tui_wait 'DOCKER' 15
 	tui_system_tab Groups
 	tui_wait 'MEMBERS' 10
@@ -151,8 +151,8 @@ scenario_tui_changes() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 6
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -246,8 +246,8 @@ scenario_tui_files() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 6
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -324,8 +324,8 @@ scenario_tui_file_edit() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 6
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -378,8 +378,8 @@ scenario_tui_file_edit() {
 	step 'in a folder of the administrator a file is created, renamed and removed, each after its question'
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 6
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
 	tui_wait 'DOCKER' 15
 	tui_system_tab Folders
 	tui_wait 'etc/' 10
@@ -495,8 +495,8 @@ scenario_tui_host_proposal() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 6
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
 	tui_wait 'DOCKER' 15
 	tui_system_tab Proposals
 	tui_wait "$hp_id" 15

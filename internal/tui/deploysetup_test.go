@@ -77,7 +77,7 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 		b.statusErr = fmt.Errorf("dial: %w", client.ErrNotRunning)
 	}
 	m, err := newModel(config{ctx: context.Background(), backend: b, deploy: d, lang: lang, theme: kittui.ThemeTerminal,
-		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, loc: time.UTC,
+		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, start: areaStacks, loc: time.UTC,
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaStacks), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true}, accounts: testAccounts(false)})
 	if err != nil {
@@ -93,7 +93,7 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 }
 
 func TestNotSetUpShowsHowToSetUpInEveryDockerArea(t *testing.T) {
-	for _, area := range []string{"1", "2", "4"} {
+	for _, area := range []string{"2", "3", "5"} {
 		m, _ := notSetUpModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows)
 		send(m, area)
 		screen := m.render()

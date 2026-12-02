@@ -182,7 +182,7 @@ func TestGoldenProposalsViewGrantExpiry(t *testing.T) {
 	goldenGrant(t, "proposals.view.grant.expiry", true, "e")
 }
 
-func TestGoldenProposalsGrantList(t *testing.T) { goldenGrant(t, "proposals.list.grant", false, "5") }
+func TestGoldenProposalsGrantList(t *testing.T) { goldenGrant(t, "proposals.list.grant", false, "6") }
 
 func TestGoldenProposalsGrantApprove(t *testing.T) {
 	goldenGrant(t, "proposals.approve.grant", true, "A")
@@ -192,7 +192,7 @@ func TestGoldenProposalsGrantApprove(t *testing.T) {
 // alone. With setDate the expiry 2030-01-15 is set before keys.
 func goldenGrant(t *testing.T, prefix string, setDate bool, keys ...string) {
 	t.Helper()
-	listOnly := len(keys) == 1 && keys[0] == "5"
+	listOnly := len(keys) == 1 && keys[0] == "6"
 	for name, lang := range goldenLangs {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
@@ -200,7 +200,7 @@ func goldenGrant(t *testing.T, prefix string, setDate bool, keys ...string) {
 				m := proposalModel(t, lang, b, false, dim[0], dim[1])
 				m.euid = func() int { return 1000 }
 				m.root = (&fakeRoot{}).hook()
-				send(m, "5")
+				send(m, "6")
 				if !listOnly {
 					send(m, "enter")
 				}

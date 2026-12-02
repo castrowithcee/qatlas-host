@@ -9,7 +9,7 @@ import (
 )
 
 // The page of the webhook receiver; the address of a hook is never part of it.
-var toHooks = keys("3", "up", "right", "right", "right", "right", "down")
+var toHooks = keys("4", "up", "right", "right", "right", "right", "down")
 
 const reportHookSetup = `{"set_up":true,"changed":true,"steps":3,"unit":"qhost-hook.service","listen":"127.0.0.1:8480"}`
 

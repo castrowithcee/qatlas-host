@@ -62,7 +62,7 @@ func TestProposalBarShowsButtonsWithoutRepeatingThemInTheFooterAndAClickActs(t *
 
 func TestProposalBarCutsFromTheLeftOnANarrowWidth(t *testing.T) {
 	m := proposalModel(t, i18n.German, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true, 40, 30)
-	send(m, "5", "enter")
+	send(m, "6", "enter")
 	screen := m.render()
 	if !strings.Contains(screen, "[ A freigeben ]") || strings.Contains(screen, "[ e Ablauf ]") {
 		t.Fatalf("a narrow bar keeps the most important action only\n%s", screen)

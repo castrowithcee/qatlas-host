@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
    Users   Groups  [Folders]  Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                              [ i permissions ] [ d delete ] [ c copy ] [ r rename ] [ n new ] [ e edit ]
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter choose  / search  esc back  m menu  R reload  1-6 area  q quit                                        ↑ up  ↓ down
+enter choose  / search  esc back  m menu  R reload  1-7 area  q quit                                        ↑ up  ↓ down

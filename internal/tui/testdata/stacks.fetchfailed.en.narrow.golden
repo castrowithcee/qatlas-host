@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+  1 [2 Stacks] 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
 [ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
@@ -21,4 +21,4 @@ error: the fetch of /srv/stacks-example failed: the
 service refused the request: cannot reach               
 git.example.test: connection refused                    
 enter details  / search  @ history  Q files  m menu     
-R reload  1-6 area  q quit               ↑/↓ choose  1/6
+R reload  1-7 area  q quit               ↑/↓ choose  1/6

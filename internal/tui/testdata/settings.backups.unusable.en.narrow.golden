@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
+  1 2 3 [4 Settings] 5 6 7                              
   [Backups]                                             
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────── file not usable ─╮
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-esc back  m menu  R reload  1-6 area  q quit            
+esc back  m menu  R reload  1-7 area  q quit            

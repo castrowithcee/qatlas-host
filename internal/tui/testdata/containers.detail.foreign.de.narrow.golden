@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-   1 Stacks   2 Läufe   3 Einstellungen  [4 Container]  5 Vorschläge   6 System 
+  1 2 3 4 [5 Container] 6 7                                                     
 ────────────────────────────────────────────────────────────────────────────────
                                           [ n übernehmen ] [ S start ] [ o Log ]
   legacy-blog-db-1                                                              
@@ -20,5 +20,5 @@
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  X stop  Z restart  m Menü  R Neu laden  1-6 Bereich  q Beenden      
+esc Zurück  X stop  Z restart  m Menü  R Neu laden  1-7 Bereich  q Beenden      
                                                              ↑/↓ Scrollen  18/33

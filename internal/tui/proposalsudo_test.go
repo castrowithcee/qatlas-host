@@ -34,7 +34,7 @@ func sudoProposalAt(t *testing.T, lang i18n.Lang, b *fakeBackend, row int, repli
 		return replies[argv[2]+" "+argv[3]]
 	}
 	m.root = f.hook()
-	send(m, "5")
+	send(m, "6")
 	for range row {
 		send(m, "down")
 	}

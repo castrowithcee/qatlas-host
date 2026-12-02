@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
-   1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers [6 Proposals] 7 System     
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   stack settings                                                          p-0011
@@ -20,5 +20,5 @@
     !! backup.command[2]                                                        
        - before: -                                                              
        + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz
-esc back  space hide content  m menu  R reload  1-6 area  q quit                
+esc back  space hide content  m menu  R reload  1-7 area  q quit                
                                                                ↑/↓ scroll  18/41

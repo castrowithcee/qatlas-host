@@ -22,7 +22,7 @@ func filterModel(t *testing.T, b *fakeBackend, width int) *Model {
 	b.setLog(finishedRun, filterLog)
 	m := newTestModel(t, i18n.English, b, width, 20)
 	m.now = func() time.Time { return filterNow }
-	send(m, "2", "down", "enter")
+	send(m, "3", "down", "enter")
 	if !m.log.open || m.log.row.id != finishedRun || m.log.view.Len() != 4 {
 		t.Fatalf("log = %+v, lines %d", m.log, m.log.view.Len())
 	}
@@ -100,7 +100,7 @@ func TestLogFilterSurvivesRewrittenLog(t *testing.T) {
 	b.setLog(activeRun, filterLog)
 	m := newTestModel(t, i18n.English, b, wideWidth, 20)
 	m.now = func() time.Time { return filterNow }
-	send(m, "2", "enter")
+	send(m, "3", "enter")
 	if !m.log.active {
 		t.Fatal("the run is not active")
 	}
@@ -123,7 +123,7 @@ func TestLogFilterFollowsOnlyLinesInRange(t *testing.T) {
 	b.setLog(activeRun, filterLog)
 	m := newTestModel(t, i18n.English, b, wideWidth, 20)
 	m.now = func() time.Time { return filterNow }
-	send(m, "2", "enter")
+	send(m, "3", "enter")
 	lastFilter(m, 1, "2", 1)
 	b.setLog(activeRun, filterLog+"2026-10-30T15:00:00Z info stale stamp\n2026-10-30T17:59:00Z info new line\n")
 	timersOf[m].fire(t, m)
@@ -141,7 +141,7 @@ func TestGoldenRunsLogFilter(t *testing.T) {
 				b.setLog(finishedRun, filterLog)
 				m := newTestModel(t, lang, b, width, goldenRows)
 				m.now = func() time.Time { return filterNow }
-				send(m, "2", "down", "enter")
+				send(m, "3", "down", "enter")
 				lastFilter(m, 1, "2", 1)
 				screen := m.render()
 				checkScreen(t, screen, width, goldenRows)

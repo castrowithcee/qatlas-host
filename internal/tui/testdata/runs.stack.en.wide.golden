@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks  [2 ▶ Runs]  3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   1 ◉ Overview   2 ▤ Stacks  [3 ▶ Runs]  4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                           [ f all stacks ] [ v service log ] [ B back to before update ]
   Runs of demo-stack only. f shows all stacks.                                                                          
@@ -11,4 +11,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter log  / search  , stack detail  m menu  R reload  1-6 area  q quit                                  ↑/↓ choose  1/2
+enter log  / search  , stack detail  m menu  R reload  1-7 area  q quit                                  ↑/↓ choose  1/2

@@ -1,0 +1,270 @@
+package tui
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+)
+
+// overviewRows is tall enough for every section at both widths.
+const overviewRows = 40
+
+// overviewModel is the demo model on the overview with the content focused.
+func overviewModel(t *testing.T, lang i18n.Lang, width, rows int) *Model {
+	t.Helper()
+	m := newTestModel(t, lang, demoBackend(), width, rows)
+	send(m, "1")
+	return m
+}
+
+func cardValues(m *Model) map[string]string {
+	out := map[string]string{}
+	for _, c := range m.overviewData().cards {
+		out[c.key] = c.value
+	}
+	return out
+}
+
+func TestOverviewCardsCountTheData(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	m.ct.groups = []control.ContainerGroup{{Name: "demo-stack", Kind: control.ContainerKindOwn, Containers: []control.ContainerSummary{
+		{Name: "a", State: control.ContainerUnhealthy}, {Name: "b", State: control.ContainerOK}, {Name: "c", State: control.ContainerRestarting}}}}
+	m.ct.loaded = true
+	m.prop.list = []control.ProposalInfo{{ID: "p1", State: control.ProposalOpen}, {ID: "p2", State: "approved"}}
+	m.sys.prop.read, m.sys.prop.err, m.sys.prop.items = true, nil, []control.ProposalInfo{{ID: "h1", State: control.ProposalOpen}}
+	want := map[string]string{"running": "4", "stopped": "0", "paused": "1", "findings": "1", "updates": "2", "unhealthy": "2", "proposals": "2"}
+	for k, v := range want {
+		if got := cardValues(m)[k]; got != v {
+			t.Errorf("card %s = %q, want %q", k, got, v)
+		}
+	}
+	// Nothing read yet is no zero.
+	m.ct.loaded, m.loaded = false, false
+	if got := cardValues(m); got["unhealthy"] != "-" || got["running"] != "-" {
+		t.Errorf("unread cards: %v", got)
+	}
+}
+
+func TestOverviewHintsNameTheStacksWithTheirReason(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	hints := m.overviewData().hints
+	if len(hints) != 1 || hints[0].stack.name != "photo-album" || hints[0].word != "rollback" {
+		t.Fatalf("hints: %+v", hints)
+	}
+	if screen := m.render(); !strings.Contains(screen, "photo-album  rollback") {
+		t.Errorf("no hint on the screen:\n%s", screen)
+	}
+	m.snap.status.Engine.Stacks[0].Failure = &control.FailureInfo{Kind: "exited"}
+	m.fillStacks()
+	if got := m.overviewData().hints; len(got) != 2 || got[0].word != "container" {
+		t.Errorf("a failed container is no hint: %+v", got)
+	}
+}
+
+func selectKey(t *testing.T, m *Model, key string) {
+	t.Helper()
+	m.render()
+	i := slices.IndexFunc(m.ov.items, func(it ovItem) bool { return it.key == key })
+	if i < 0 {
+		t.Fatalf("no item %s on the screen", key)
+	}
+	m.ov.pick(i)
+}
+
+func TestEnterOnACardOpensItsAreaAndEscComesBack(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	send(m, "right", "right", "right", "right", "right")
+	if m.ov.key != "card:unhealthy" {
+		t.Fatalf("selected %s", m.ov.key)
+	}
+	send(m, "enter")
+	if m.area != areaContainers || m.ov.from != areaContainers {
+		t.Fatalf("area %s from %s", m.area, m.ov.from)
+	}
+	send(m, "esc")
+	if m.area != areaOverview || m.ov.key != "card:unhealthy" || m.focus() != kittui.ZoneRows {
+		t.Fatalf("back in %s on %s", m.area, m.ov.key)
+	}
+	if m.ov.from != "" {
+		t.Errorf("the origin stays: %s", m.ov.from)
+	}
+}
+
+func TestEscKeepsItsOtherMeaningBeforeItLeadsBack(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	selectKey(t, m, "card:running")
+	send(m, "enter", "/", "x")
+	send(m, "esc") // clears the search
+	if m.area != areaStacks {
+		t.Fatalf("the first esc left Stacks for %s", m.area)
+	}
+	send(m, "esc")
+	if m.area != areaOverview {
+		t.Fatalf("area %s", m.area)
+	}
+}
+
+func TestAnotherChangeOfAreaForgetsTheOrigin(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	send(m, "enter", "3")
+	if m.area != areaRuns || m.ov.from != "" {
+		t.Fatalf("area %s from %q", m.area, m.ov.from)
+	}
+	send(m, "esc")
+	if m.area != areaRuns || m.focus() != kittui.ZoneTabs {
+		t.Fatalf("esc went to %s", m.area)
+	}
+}
+
+func TestEnterOnAHintOrARunOpensTheStackDetail(t *testing.T) {
+	for _, key := range []string{"hint:/photo-album", "run:/20261030T140200Z-0000000c"} {
+		m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+		selectKey(t, m, key)
+		send(m, "enter")
+		if m.area != areaDetail || m.tabArea() != areaOverview {
+			t.Fatalf("%s: area %s, tab %s", key, m.area, m.tabArea())
+		}
+		wantStack := map[string]string{"hint:/photo-album": "photo-album", "run:/20261030T140200Z-0000000c": "demo-stack"}[key]
+		if got := m.rows[m.chosen].name; got != wantStack {
+			t.Errorf("%s: detail of %s", key, got)
+		}
+		send(m, "esc")
+		if m.area != areaOverview || m.ov.key != key {
+			t.Errorf("%s: back in %s on %s", key, m.area, m.ov.key)
+		}
+	}
+}
+
+func TestAClickMarksAnItemAndASecondOneOpensIt(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	m.mouseOn = true
+	m.render()
+	x, y := cellOf(t, m, "photo-album  rollback")
+	clickAt(m, x+2, y)
+	if m.ov.key != "hint:/photo-album" || m.area != areaOverview {
+		t.Fatalf("first click: %s in %s", m.ov.key, m.area)
+	}
+	clickAt(m, x+2, y)
+	if m.area != areaDetail {
+		t.Fatalf("second click: area %s", m.area)
+	}
+	send(m, "esc")
+	x, y = cellOf(t, m, "Updates")
+	clickAt(m, x, y+1)
+	clickAt(m, x, y+1)
+	if m.area != areaStacks {
+		t.Fatalf("card click: area %s", m.area)
+	}
+}
+
+func TestServicesNameEachDeployServiceAndRunsPutTheActiveFirst(t *testing.T) {
+	m := newTestModel(t, i18n.English, twoEnginesDown(), wideWidth, overviewRows)
+	send(m, "1")
+	var got []string
+	for _, l := range m.overviewData().services {
+		got = append(got, l.label+"="+l.word)
+	}
+	want := []string{"Host service=-", "Deploy service system=reachable", "Deploy service rootless:alice=reachable",
+		"Deploy service rootless:bob=unreachable"}
+	if !slices.Equal(got, want) {
+		t.Errorf("services %v, want %v", got, want)
+	}
+	m.runData = []runRow{{id: "new", stack: "web"}, {id: "old", stack: "wiki", active: true}}
+	if runs := m.overviewRunLines(); len(runs) != 2 || runs[0].key != "run:/old" {
+		t.Errorf("runs %+v", runs)
+	}
+}
+
+func TestAMissingDeployServiceIsAHintAndTheRestStays(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	m.usageSrc = nil
+	m.notSetUp = true
+	screen := m.render()
+	for _, want := range []string{"Usage", "Services", "Deploy service  missing", "Attention", "Recent runs"} {
+		if !strings.Contains(screen, want) {
+			t.Errorf("the screen lacks %q:\n%s", want, screen)
+		}
+	}
+	if hints := m.overviewData().hints; len(hints) == 0 || hints[0].key != "hint:deploy" {
+		t.Errorf("hints: %+v", hints)
+	}
+	if got := cardValues(m)["running"]; got != "-" {
+		t.Errorf("running = %q", got)
+	}
+}
+
+func TestASmallTerminalDropsSectionsInAFixedOrder(t *testing.T) {
+	for _, width := range []int{narrowWidth, wideWidth} {
+		m := overviewModel(t, i18n.English, width, overviewRows)
+		d := m.overviewData()
+		titles := []string{"Usage", "Attention", "Running", "Services", "Recent runs"} // in the order they are kept
+		prev := len(titles)
+		for height := 60; height >= 1; height-- {
+			block := m.overviewLayout(d, width, height, "")
+			if len(block.lines) > height {
+				t.Fatalf("%d lines in %d", len(block.lines), height)
+			}
+			text := strings.Join(block.lines, "\n")
+			n := 0
+			for n < len(titles) && strings.Contains(text, titles[n]) {
+				n++
+			}
+			for _, later := range titles[n:] {
+				if strings.Contains(text, later) {
+					t.Fatalf("width %d height %d: %q stays after an earlier section went:\n%s", width, height, later, text)
+				}
+			}
+			if n > prev {
+				t.Fatalf("width %d height %d: a section came back", width, height)
+			}
+			prev = n
+			for _, it := range block.items {
+				if it.rect.Y+it.rect.Height > len(block.lines) {
+					t.Fatalf("item %s lies outside the lines", it.key)
+				}
+			}
+		}
+		if prev < 1 {
+			t.Errorf("width %d: even the load went", width)
+		}
+	}
+}
+
+func TestTheLoadHasASourceOrSaysItCannotBeRead(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	screen := m.render()
+	if !strings.Contains(screen, "cannot be read") || strings.Contains(screen, "Reading the load") {
+		t.Fatalf("a model without a source says:\n%s", screen)
+	}
+}
+
+func goldenOverviewScreens(t *testing.T, prefix string, setup func(*Model)) {
+	t.Helper()
+	for name, lang := range goldenLangs {
+		for size, width := range goldenSizes {
+			t.Run(name+"."+size, func(t *testing.T) {
+				m := overviewModel(t, lang, width, overviewRows)
+				m.ov.usage.cur = ptr(sample())
+				if setup != nil {
+					setup(m)
+				}
+				screen := m.render()
+				checkScreen(t, screen, width, overviewRows)
+				checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")
+			})
+		}
+	}
+}
+
+func ptr[T any](v T) *T { return &v }
+
+func TestGoldenOverview(t *testing.T) { goldenOverviewScreens(t, "overview", nil) }
+
+func TestGoldenOverviewWithoutDeployService(t *testing.T) {
+	goldenOverviewScreens(t, "overview.nodeploy", func(m *Model) { m.notSetUp = true })
+}

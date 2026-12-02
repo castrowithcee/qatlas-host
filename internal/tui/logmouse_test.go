@@ -32,7 +32,7 @@ func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
 		"container detail": func(t *testing.T) (*Model, *int, func() (int, int, int)) {
 			m := newTestModel(t, i18n.English, containersBackend(), wideWidth, wheelRows)
 			m.mouseOn = true
-			send(m, "4")
+			send(m, "5")
 			x, y := cellOf(t, m, "demo-stack-app-1")
 			clickAt(m, x, y)
 			clickAt(m, x, y)

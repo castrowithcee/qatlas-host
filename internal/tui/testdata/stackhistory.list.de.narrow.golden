@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+  1 [2 Stacks] 3 4 5 6 7                                
 ────────────────────────────────────────────────────────
   Verlauf von /srv/stacks-example                       
                                                         
@@ -21,4 +21,4 @@
                                                         
                                                         
 enter Dateien  / Suchen  < Unterschied  esc Zurück      
-m Menü  R Neu laden  1-6 Bereich  q Beenden             
+m Menü  R Neu laden  1-7 Bereich  q Beenden             

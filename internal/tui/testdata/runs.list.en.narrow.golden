@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Runs] 3 4 5 6                                    
+  1 2 [3 Runs] 4 5 6 7                                  
 ────────────────────────────────────────────────────────
                       [ f this stack ] [ v service log ]
   STACK        STARTED      RESULT           TRIGGER    
@@ -11,4 +11,4 @@
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
 enter log  / search  , stack detail  m menu  R reload   
-1-6 area  q quit                         ↑/↓ choose  1/7
+1-7 area  q quit                         ↑/↓ choose  1/7

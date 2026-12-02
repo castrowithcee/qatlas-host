@@ -4,7 +4,7 @@ keywords: [Bereiche, Hilfe, Suche]
 ---
 # Willkommen
 
-Die Oberfläche hat für jede Aufgabe einen Bereich: Stacks, Läufe, Einstellungen, Container, Vorschläge und System.
+Die Oberfläche hat für jede Aufgabe einen Bereich: Übersicht, Stacks, Läufe, Einstellungen, Container, Vorschläge und System.
 
 - {area} wechselt zwischen den Bereichen. {command} und der Name eines Bereichs öffnet ihn.
 - Die Details eines Stacks sind eine Ansicht, kein Bereich: {enter} öffnet sie in Stacks, {stackdetail} in Container und Läufe.

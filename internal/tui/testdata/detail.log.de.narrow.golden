@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+  1 [2 Stacks] 3 4 5 6 7                                                        
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                      alle Container
   demo-stack-app-1 app started on port 8080                                     
@@ -21,4 +21,4 @@
                                                                                 
 [ L mitlaufend ]  [ / ]  [ T alle ]  [ w aus ]  [ t aus ]       Zeilen 1-5 von 5
 / Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel            
-W Log speichern  m Menü  R Neu laden  1-6 Bereich  q Beenden        ↑/↓ Scrollen
+W Log speichern  m Menü  R Neu laden  1-7 Bereich  q Beenden        ↑/↓ Scrollen

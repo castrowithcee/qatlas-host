@@ -450,8 +450,8 @@ scenario_tui_move() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 4
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 5
 	tui_wait 'foreign project tuimove' 30
 	tui_ct_cursor_to tuimove-app-1
 	tui_send n
@@ -550,8 +550,8 @@ scenario_tui_remote() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 1
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 2
 	tui_folder_to "$tr_a"
 	tui_wait 'add remote' 10
 	tui_send O

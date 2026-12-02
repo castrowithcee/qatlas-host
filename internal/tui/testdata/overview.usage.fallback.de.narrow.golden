@@ -1,0 +1,14 @@
+◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+  [1 Übersicht] 2 3 4 5 6 7                             
+────────────────────────────────────────────────────────
+  Auslastung                                            
+  CPU              ███▊░░░░░  42 %                      
+  Last             ██▎░░░░░░  1.00 0.50 0.25 (4 Kerne)  
+  Arbeitsspeicher  ██▎░░░░░░  2.0 GiB / 8.0 GiB  25 %   
+  Swap             ████▌░░░░  1.0 GiB / 2.0 GiB  50 %   
+  /srv/example     ████████▌  95.0 GiB / 100.0 GiB  95 %
+  Alle 30 s gelesen: Der Host-Dienst hat keinen Live-Str
+  Hinweise                                              
+> photo-album  Rollback                                 
+enter öffnen  esc Zurück  m Menü  R Neu laden           
+1-7 Bereich  q Beenden                     ↑/↓ Auswählen

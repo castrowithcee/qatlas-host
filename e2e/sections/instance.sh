@@ -84,7 +84,8 @@ scenario_rootless_instance() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send Right
 	tui_send G
 	tui_wait 'Which deploy service do you want to set up?' 10
 	tui_send r
@@ -242,8 +243,8 @@ scenario_service_log() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 2
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 3
 	tui_wait 'No runs recorded.' 10
 	tui_send v
 	tui_wait 'Service log' 10

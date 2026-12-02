@@ -35,7 +35,7 @@ func healthBackend() *fakeBackend {
 }
 
 func TestGoldenContainerDetailHealthCheck(t *testing.T) {
-	goldenContainers(t, "containers.detail.health", healthBackend, "4", "down", "down", "down", "down", "down", "enter")
+	goldenContainers(t, "containers.detail.health", healthBackend, "5", "down", "down", "down", "down", "down", "enter")
 }
 
 func TestGoldenStackDetailContainersHealthCheck(t *testing.T) {
@@ -44,17 +44,17 @@ func TestGoldenStackDetailContainersHealthCheck(t *testing.T) {
 
 func TestContainerDetailSaysWithoutHealthCheck(t *testing.T) {
 	m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
-	send(m, "4", "down", "down", "down", "down", "down", "enter")
+	send(m, "5", "down", "down", "down", "down", "down", "enter")
 	contains(t, m, "Health check", "no health check")
 	m = newTestModel(t, i18n.German, containersBackend(), ctWide, ctWideRows)
-	send(m, "4", "down", "down", "down", "down", "down", "enter")
+	send(m, "5", "down", "down", "down", "down", "down", "enter")
 	contains(t, m, "Healthcheck", "kein Healthcheck")
 }
 
 func TestContainerDetailShowsTheCommandInFullAndCutsTheOutput(t *testing.T) {
 	// One row more than ctNarrowRows: the key of the stack detail in the footer wraps the footer to two lines.
 	m := newTestModel(t, i18n.English, healthBackend(), ctNarrow, ctNarrowRows+1)
-	send(m, "4", "down", "down", "down", "down", "down", "enter")
+	send(m, "5", "down", "down", "down", "down", "down", "enter")
 	// The command is longer than the width, so it wraps; the last words must still be there.
 	screen := flat(m.render())
 	for _, want := range []string{"shell command: curl", "--max-time 4 || exit 1", "every 30s, timeout 5s, retries 3",
@@ -89,7 +89,7 @@ func TestStackDetailReadsTheHealthChecksAgainOnReload(t *testing.T) {
 		t.Errorf("reload read %d details, want %d", got, 2*before)
 	}
 	// The list of the Containers area does not read them.
-	send(m, "esc", "4")
+	send(m, "esc", "5")
 	if got := b.called("container"); got != 2*before {
 		t.Errorf("the Containers area read health checks: %d", got)
 	}
@@ -110,7 +110,7 @@ func TestHealthTextOfTheContainerIsNeutralised(t *testing.T) {
 	d.HealthCheck.Test = []string{"CMD-SHELL", "probe \x1b[2J"}
 	d.HealthCheck.Results[0].Output = "\x1b]0;title\x07first\nsecond"
 	b.containerDetails["demo-stack-app-1"] = d
-	for _, keys := range [][]string{{"enter"}, {"4", "down", "down", "down", "down", "down", "enter"}} {
+	for _, keys := range [][]string{{"enter"}, {"5", "down", "down", "down", "down", "down", "enter"}} {
 		m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 		send(m, keys...)
 		if screen := m.render(); strings.ContainsAny(screen, "\x1b\x07") {
