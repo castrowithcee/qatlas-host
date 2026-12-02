@@ -75,6 +75,27 @@ func TestRevertStackBuildsScopedCommitWithoutTouchingCopy(t *testing.T) {
 	}
 }
 
+func TestRevertStackLeavesOtherStackOfSameCommit(t *testing.T) {
+	ctx := context.Background()
+	f := newRemote(t)
+	r, _ := cloneFixture(t, f)
+	deployed, _ := r.Head(ctx)
+	both := f.commit(map[string]string{"web/compose.yaml": "bad\n", "db/compose.yaml": "new\n"})
+	if err := r.Fetch(ctx); err != nil {
+		t.Fatal(err)
+	}
+	id, err := r.RevertStack(ctx, "web", deployed, both, "failed")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := fixtureGit(t, r.dir, "diff", "--name-status", both, id); got != "M\tweb/compose.yaml" {
+		t.Fatalf("diff = %q, want only web reverted", got)
+	}
+	if got := fixtureGit(t, r.dir, "show", id+":db/compose.yaml"); got != "new" {
+		t.Fatalf("db content = %q, want unchanged new state", got)
+	}
+}
+
 func TestRevertStackRestoresRemovedAndRemovesAddedStack(t *testing.T) {
 	ctx := context.Background()
 	f := newRemote(t)
