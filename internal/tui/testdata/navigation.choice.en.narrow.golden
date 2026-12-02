@@ -1,5 +1,5 @@
-◆ qhost   ◎ System ▾                [esc] back  [?] help
-> [Users]  Groups   Folders   Proposals   Changes   Log 
+◆ qhost   ◎ System ▾           window closed  [esc] back
+> (Users)  Groups   Folders   Proposals   Changes   Log 
 ────────────────────────────────────────────────────────
       NAME       UID    ADMIN            DOCKER  LOGIN  
       ──────────────────────────────────────────────────
@@ -9,6 +9,6 @@
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
 │ Primary group: ada                                   │
+│ Further groups: -                                    │
 ╰──────────────────────────────────────────────────────╯
-enter/e change  / search  ← previous page  → next page  
-n new user  d delete  m menu  R reload  1-6 area  q quit
+enter/e change  / search  q quit  ? help  k keys        

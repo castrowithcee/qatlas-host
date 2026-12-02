@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                            p-0004
@@ -20,5 +20,5 @@
     Fall: clone (der Ordner fehlt oder ist leer und bekommt einen Klon eines    
     Repositorys)                                                                
     der Ordner fehlt; der nächste vorhandene Ordner ist /srv                    
-esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden
-                                                             ↑/↓ Scrollen  19/29
+    Eigentümer: root, Gruppe: root, Modus: 0755                                 
+esc Zurück  A freigeben  N ablehnen  R Neu laden  q Beenden  ? Hilfe  k Tasten  

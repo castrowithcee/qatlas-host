@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
   stack folder                                                            p-0004
@@ -20,5 +20,5 @@
     folder: /srv/new-example                                                    
     case: clone (the folder is missing or empty and gets a clone of a           
     repository)                                                                 
-esc back  A approve  N reject  m menu  R reload  1-6 area  q quit               
-                                                               ↑/↓ scroll  19/30
+    the folder is missing; the nearest existing folder is /srv                  
+esc back  A approve  N reject  m menu  R reload  q quit  ? help  k keys         

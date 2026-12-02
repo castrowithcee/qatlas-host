@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                              [?] help
+◆ qhost                                                                                        maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
@@ -14,11 +14,11 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ address: ssh://git.example.test/ops/stacks.git                                                                       │
 │ last poll: Fri 2026-10-30 14:30                                                                                      │
 │ Git is not run in this folder: .git is owned by qhost, not by root                                                   │
 │ Nothing is fetched or deployed from it until its .git is secured.                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter details  / search  F fetch now  e deploy key  & secure  @ history  Q files  d release  n add  m menu  R reload    
-1-6 area  q quit                                                                                         ↑/↓ choose  1/6
+enter details  / search  F fetch now  e deploy key  & secure  @ history  Q files  R reload  q quit  ? help  k keys      

@@ -1,8 +1,11 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe  [3 Einstellungen]  4 Container   5 Vorschläge   6 System 
-  [Allgemein]                                                                   
+ (Allgemein)Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups    
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
+                         ╭─────────────────────────────────────────────────────╮
+  Editor                 │ leer                                                │
+                         ╰─────────────────────────────────────────────────────╯
                          ╔═════════════════════════════════════════════════════╗
 > Freie Vorschläge       ║ aus                                               ▾ ║
                          ╚═════════════════════════════════════════════════════╝
@@ -17,8 +20,5 @@
                          │ hier keine Änderung)                                │
                          ╰─────────────────────────────────────────────────────╯
                                                                                 
-                                                                                
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen                                    
-                                       tab Nächstes Feld  shift+tab Voriges Feld
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten                 

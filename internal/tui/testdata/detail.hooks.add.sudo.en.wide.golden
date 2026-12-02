@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -61,4 +61,4 @@
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
 │ Backup  works                                                                                                        │
 │   a backup saves the data directories data/db                                                                        │
-                                                                                                                   60/66
+? help  k keys                                                                                                     60/66

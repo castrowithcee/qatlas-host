@@ -1,4 +1,4 @@
-◆ qhost  [Users ▾]  window closed   [esc] back  [?] help
+◆ qhost   System ▾ ›[Users ▾]  window closed  [esc] back
 ────────────────────────────────────────────────────────
       NAME       UID    ADMIN            DOCKER  LOGIN  
       ──────────────────────────────────────────────────
@@ -9,6 +9,6 @@
 │ Home: /home/ada                                      │
 │ Primary group: ada                                   │
 │ Further groups: -                                    │
+│ Access: administrator with access to qhost           │
 ╰──────────────────────────────────────────────────────╯
-enter/e change  / search  n new user  d delete  tab zone
-m menu  R reload  1-6 area  q quit                   1/6
+enter/e change  / search  q quit  ? help  k keys        

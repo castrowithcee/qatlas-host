@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-   Users   Groups   Folders   Proposals   Changes  [Log]                        
+   Users   Groups   Folders   Proposals   Changes  (Log)                        
 ────────────────────────────────────────────────────────────────────────────────
   Service: deploy, engine system                                                
                                                                                 
@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-H service  / search  W save log  m menu  R reload  1-6 area  q quit             
-                                                                 ↑/↓ choose  1/3
+                                                                                
+H service  / search  W save log  m menu  R reload  q quit  ? help  k keys       

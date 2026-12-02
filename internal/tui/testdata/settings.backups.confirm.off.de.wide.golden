@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks  [Backups]                                
+   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks  (Backups)                                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Backups ─────────────────────────────────────────────────────────────────────────────────────────────────────── an ─╮
 │ Backups auf diesem Host sind an. Vor einem Lauf, der einen Stack ändert, werden seine Daten gesichert. Ein Stack     │
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+? Hilfe  k Tasten                                                                                                       

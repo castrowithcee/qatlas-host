@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Allgemein]                                           
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
+ (Allgemein)Zugangsdaten Wartungsfenster +3›            
 ────────────────────────────────────────────────────────
                ╔═══════════════════════════════════════╗
 > Design       ║ terminal                            ▾ ║
@@ -15,10 +15,10 @@
                ╭───────────────────────────────────────╮
   Maus         │ an                                  ▾ │
                ╰───────────────────────────────────────╯
+               ╭───────────────────────────────────────╮
+  Symbole      │ Unicode                             ▾ │
+               ╰───────────────────────────────────────╯
   …                                                     
                                                         
-                                                        
-                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-enter Auswählen  F2 Speichern  esc verwerfen            
-               tab Nächstes Feld  shift+tab Voriges Feld
+enter Auswählen  F2 Speichern  ? Hilfe  k Tasten        

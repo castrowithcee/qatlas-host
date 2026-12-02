@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   web-shop                                                                              läuft  20261030T150000Z-0000000b
@@ -9,6 +9,6 @@
   step deploy                                                                                                           
   info pull example/shop:5.2.0                                                                                          
                                                                                                                         
+                                                                                                                        
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-6 von 6
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  m Menü  R Neu laden  1-6 Bereich 
-q Beenden                                                                                                   ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  q Beenden  ? Hilfe  k Tasten     

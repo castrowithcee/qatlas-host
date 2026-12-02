@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -60,5 +60,5 @@
 │ Rollback mit Daten  geht                                                                                             │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
 │ Backup  geht                                                                                                         │
-B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  k Prüfung  E Einstellungen entfernen  o Log  Q Dateien  
-n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden               
+│   a backup saves the data directories data/db                                                                        │
+B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  o Log  R Neu laden  q Beenden  ? Hilfe  k Tasten        

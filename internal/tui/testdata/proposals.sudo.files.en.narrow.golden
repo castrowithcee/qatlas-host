@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 3 4 [5 Proposals] 6                               
+◆ qhost            maintenance window closed  [esc] back
+  ‹+2 3 Settings 4 Containers[5 Proposals]6 System      
 ────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder  
     and should be deployed from it.” Approve proposal p-
@@ -36,5 +36,5 @@
       warning secrets-env-not-ignored: secrets.env is   
       not listed in .gitignore                          
       not resolvable: env_file "${CONF_DIR}/app.env":   
-y yes, do it  w with a remote  n/esc/enter cancel       
-                                       ↑/↓ scroll  35/55
+      variable CONF_DIR has no value in .env            
+y yes, d…  w with a…  n/esc/enter cancel  ? help  k keys

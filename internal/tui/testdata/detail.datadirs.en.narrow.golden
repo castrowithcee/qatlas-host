@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
   demo-stack                                            
                                                         
@@ -20,5 +20,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
 │ No containers of this stack.                         │
-+ create data directories  B back to before update      
-e update rules  b backup  o log  R reload  q quit       
+╰──────────────────────────────────────────────────────╯
++ create data directories  o log  q quit  ? help  k keys

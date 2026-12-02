@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Dauerfreigabe                                                           p-0020
@@ -20,5 +20,5 @@
     Backup des Stacks: eingerichtet                                             
     Prüfung des Stacks: nicht eingerichtet                                      
     !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die  
-esc Zurück  A freigeben  e Ablauf  N ablehnen  m Menü  R Neu laden  1-6 Bereich 
-q Beenden                                                    ↑/↓ Scrollen  19/20
+    Quelle des Stacks.                                                          
+esc Zurück  A freigeben  e Ablauf  R Neu laden  q Beenden  ? Hilfe  k Tasten    

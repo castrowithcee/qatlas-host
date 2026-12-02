@@ -1,4 +1,4 @@
-◆ qhost  maintenance window ╔═ Commands ═══════════════════════════════════════════════════╗                    [?] help
+◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗   maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3║ : res_                                                       ║                            
 ────────────────────────────║                                                              ║────────────────────────────
       STACK        CURRENT  ║ > resume          Resume the marked or ticked stacks afte… g ║        FINDINGS            
@@ -11,4 +11,4 @@
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  U update  a deploy  n add  m menu  R reload  1-6 area  q quit       ↑/↓ choose  1/6
+enter details  / search  space tick  U update  a deploy  n add  m menu  R reload  1-6 area  q quit  ? help  k keys   1/6

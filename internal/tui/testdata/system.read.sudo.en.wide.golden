@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
-   Users   Groups  [Folders]  Proposals   Changes   Log                                                                 
+   Users   Groups  (Folders)  Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   /etc/secret-demo                                                                                                      
   Reading /etc/secret-demo...                                                                                           
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+? help  k keys                                                                                                          

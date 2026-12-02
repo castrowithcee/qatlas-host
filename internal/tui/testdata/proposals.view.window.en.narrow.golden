@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
   maintenance window                                                      p-0012
@@ -20,5 +20,5 @@
        + after:  "02:30"                                                        
                                                                                 
   ▸ Proposed, full content (3 values)                                           
-esc back  A approve  space show content  N reject  m menu  R reload  1-6 area   
-q quit                                                                ↑/↓ scroll
+                                                                                
+esc back  A approve  space show content  R reload  q quit  ? help  k keys       

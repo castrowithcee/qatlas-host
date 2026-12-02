@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Backups]                                             
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+  ‹+2 Maintenance window Notifications Webhooks(Backups)
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────── off ─╮
 │ Backups on this host are off for all stacks. No run  │
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
+? help  k keys                                          

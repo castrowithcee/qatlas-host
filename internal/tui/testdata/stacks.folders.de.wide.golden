@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
@@ -14,5 +14,5 @@
       [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   1 Fehler, 2 Warnungen            
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden 
-                                                                                                      ↑/↓ Auswählen  1/7
+                                                                                                                        
+enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen  R Neu laden  q Beenden  ? Hilfe  k Tasten   

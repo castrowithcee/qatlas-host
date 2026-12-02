@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   demo-stack                                            
                                                         
@@ -21,4 +21,4 @@
 ╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
 ╰──────────────────────────────────────────────────────╯
-                                                   20/79
+? Hilfe  k Tasten                                  20/79

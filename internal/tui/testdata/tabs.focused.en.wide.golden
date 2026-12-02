@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                              [?] help
+◆ qhost                                                                                        maintenance window closed
 > [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
@@ -10,5 +10,5 @@
   [ ] web-shop     5.2.0, 16.4  6.0.0 (major)  automatic     running   rolled back 10-30 12:00      none                
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
                                                                                                                         
-enter details  / search  space tick  U update  a deploy  n add  ← previous area  → next area  tab zone  m menu  R reload
-1-6 area  q quit                                                                                         ↑/↓ choose  1/6
+                                                                                                                        
+enter details  / search  space tick  U update  a deploy  n add  ← previous area  R reload  q quit  ? help  k keys       

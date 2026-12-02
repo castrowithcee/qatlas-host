@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
   mail-relay                                            
                                                         
@@ -43,5 +43,5 @@
 │ Not checked.                                         │
 ╰──────────────────────────────────────────────────────╯
                                                         
-e update rules  b backup  I compose  o log  n set secret
-d delete secret  l restore backup  R reload  q quit     
+                                                        
+e update rules  o log  R reload  q quit  ? help  k keys 

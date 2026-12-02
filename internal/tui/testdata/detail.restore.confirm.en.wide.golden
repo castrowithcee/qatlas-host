@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                                            
@@ -21,4 +21,4 @@
 │     Adds a dark theme.                                                                                               │
 │                                                                                                                      │
 │     - faster start                                                                                                   │
-                                                                                                                   20/66
+? help  k keys                                                                                                     20/66

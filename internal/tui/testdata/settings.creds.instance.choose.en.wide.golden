@@ -1,6 +1,6 @@
-◆ qhost                                                                                             [esc] back  [?] help
+◆ qhost                                                                                                       [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General  [Credentials]  Maintenance window   Notifications   Webhooks   Backups                                      
+   General  (Credentials)  Maintenance window   Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Several deploy services exist and none is the default. H chooses the instance whose settings this page shows.         
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-H instance  n add  d remove  esc back  m menu  R reload  1-6 area  q quit                                     ↑/↓ choose
+H instance  n add  d remove  esc back  m menu  R reload  1-6 area  q quit  ? help  k keys                     ↑/↓ choose

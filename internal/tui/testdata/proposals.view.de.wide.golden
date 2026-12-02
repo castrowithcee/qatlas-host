@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                                                                    p-0005
@@ -37,4 +37,4 @@
       warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                          
       nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           
       Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der Engine system                    
-esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden                     ↑/↓ Scrollen  36/44
+esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten  ↑/↓ Scrollen  36/44

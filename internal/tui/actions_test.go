@@ -487,18 +487,16 @@ func TestQuitStillWorksUnderAQuestion(t *testing.T) {
 	}
 }
 
-func TestHelpListsTheActions(t *testing.T) {
+// The help lists no keys of its own; its page ends with the way to the key overview.
+func TestHelpListsNoKeysAndNamesTheKeyOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	send(m, "?")
-	var screen string
-	for range 12 {
-		screen = m.render()
-		if strings.Contains(screen, "unpin") {
-			return
-		}
-		send(m, "pgdown")
+	screen := m.render()
+	if strings.Contains(screen, "unpin") || strings.Contains(screen, "pause") {
+		t.Errorf("the help lists the actions:\n%s", screen)
 	}
-	t.Errorf("the help lists no unpin key:\n%s", screen)
+	send(m, "end")
+	contains(t, m, "All keys: k/F4")
 }
 
 // A refresh under way when an action ends may have read before the change, so another one follows it.

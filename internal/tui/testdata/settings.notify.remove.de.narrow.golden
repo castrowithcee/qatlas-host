@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Benachrichtigungen]                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
+  ‹+2 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
 ────────────────────────────────────────────────────────
   NAME      TYP      EREIGNISSE          ZIEL           
   ──────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-                                                     2/2
+? Hilfe  k Tasten                                    2/2

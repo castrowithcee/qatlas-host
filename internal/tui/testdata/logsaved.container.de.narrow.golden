@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 3 [4 Container] 5 6                               
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  ‹+2 3 Einstellungen[4 Container]5 Vorschläge 6 System 
 ────────────────────────────────────────────────────────
   legacy-blog-db-1                                      
 Noch keine Zeilen.                                      
@@ -7,8 +7,8 @@ Noch keine Zeilen.
                                                         
                                                         
                                                         
+                                                        
 [ L an ]  [ / ]  [ T alle ]  [ w aus ]  [ t aus ]       
 Log gespeichert unter /home/demo/qhost/qhost-container- 
 legacy-blog-db-1-20261030-180000.log                    
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen   
-t Zeitstempel  W Log speichern  R Neu laden  q Beenden  
+/ Suchen  L mitlaufen  q Beenden  ? Hilfe  k Tasten     

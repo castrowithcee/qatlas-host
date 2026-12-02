@@ -1,5 +1,5 @@
-◆ qhost   ◎ System ▾             [esc] Zurück  [?] Hilfe
-> [Benutzer]                                            
+◆ qhost   ◎ System ▾    Wartungsfenster zu  [esc] Zurück
+>(Benutzer)Gruppen Ordner Vorschläge Änderungen +1›     
 ────────────────────────────────────────────────────────
       NAME          UID    ADMIN       DOCKER  LOGIN    
       ──────────────────────────────────────────────────
@@ -9,6 +9,6 @@
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
 │ Primäre Gruppe: ada                                  │
+│ Weitere Gruppen: -                                   │
 ╰──────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  ← vorherige Seite             
-→ nächste Seite  R Neu laden  q Beenden                 
+enter/e ändern  / Suchen  q Beenden  ? Hilfe  k Tasten  

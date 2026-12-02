@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Webhooks]                                            
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+  ‹+2 Maintenance window Notifications(Webhooks)Backups 
 ────────────────────────────────────────────────────────
 ╭─ Webhooks ───────────────────────────────── running ─╮
 │ Address: 0.0.0.0:8480                                │
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-e address  esc back  m menu  R reload  1-6 area  q quit 
+e address  esc back  R reload  q quit  ? help  k keys   

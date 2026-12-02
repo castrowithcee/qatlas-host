@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 [2 Läufe] 3 4 5 6                                   
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Stacks[2 Läufe]3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
@@ -10,5 +10,5 @@
   demo-stack   10-29 02:00  fehlgeschlagen              
   mail-relay   10-28 03:10  erfolgreich                 
   wiki         10-27 03:10  erfolgreich                 
-enter Log  / Suchen  f dieser Stack  v Dienstlog        
-, Stack-Details  m Menü  R Neu laden  q Beenden         
+                                                        
+enter Log  / Suchen  f dieser Stack  ? Hilfe  k Tasten  

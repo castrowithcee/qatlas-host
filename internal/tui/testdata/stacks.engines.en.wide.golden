@@ -1,4 +1,4 @@
-◆ qhost                                                                                                         [?] help
+◆ qhost                                                                                                                 
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
@@ -23,4 +23,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  U update  a deploy  n add  m menu  R reload  1-6 area  q quit       ↑/↓ choose  1/2
+enter details  / search  space tick  U update  a deploy  n add  m menu  R reload  1-6 area  q quit  ? help  k keys   1/2

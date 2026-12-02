@@ -100,7 +100,7 @@ func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {
 	if !slices.Equal(m.list.Ticked(), ticked) || mustSelected(t, m.list) != selected {
 		t.Fatalf("ticked %v selected %q, before %v %q", m.list.Ticked(), mustSelected(t, m.list), ticked, selected)
 	}
-	contains(t, m, "Bereich", "LETZTER LAUF")
+	contains(t, m, "Hilfe", "LETZTER LAUF")
 }
 
 func mustSelected(t *testing.T, l *kittui.List) kittui.ItemID {

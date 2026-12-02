@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                        maintenance window closed
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
@@ -15,10 +15,10 @@
                                                         
                                                         
                                                         
+                                                        
 ╭─ /srv/local-example ─────────────────────────────────╮
 │ last poll: Fri 2026-10-30 14:25                      │
 │ poll failed: the working copy has uncommitted        │
 │ changes in demo/compose.yaml                         │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  O add remote  @ history        
-Q files  d release  n add  m menu  R reload  q quit     
+enter details  / search  q quit  ? help  k keys         

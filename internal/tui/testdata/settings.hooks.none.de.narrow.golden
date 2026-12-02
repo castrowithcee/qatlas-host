@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Webhooks]                                            
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
+  ‹+3 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-n Empfänger einrichten  e Adresse  esc Zurück  m Menü   
-R Neu laden  1-6 Bereich  q Beenden                     
+                                                        
+esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten   

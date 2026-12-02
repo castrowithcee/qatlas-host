@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [General]                                             
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+ (General)Credentials Maintenance window +3›            
 ────────────────────────────────────────────────────────
              ╔═════════════════════════════════════════╗
 > Theme      ║ terminal                              ▾ ║
@@ -15,10 +15,10 @@
              ╭─────────────────────────────────────────╮
   Mouse      │ on                                    ▾ │
              ╰─────────────────────────────────────────╯
+             ╭─────────────────────────────────────────╮
+  Icons      │ Unicode                               ▾ │
+             ╰─────────────────────────────────────────╯
   …                                                     
                                                         
-                                                        
-                                                        
 [ F2 save ]  [ esc discard ]                            
-enter choose  F2 save  esc discard                      
-                tab next field  shift+tab previous field
+enter choose  F2 save  esc discard  ? help  k keys      

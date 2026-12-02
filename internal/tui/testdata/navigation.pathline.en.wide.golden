@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
 >  System ▾ ›[Users ▾]                                                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
@@ -9,6 +9,6 @@
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
 │ Primary group: ada                                                                                                   │
+│ Further groups: -                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter/e change  / search  n new user  d delete  tab zone  m menu  R reload  1-6 area  q quit                            
-                                                                                  enter open or confirm  ↑/↓ choose  1/6
+enter/e change  / search  n new user  d delete  tab zone  m menu  R reload  1-6 area  q quit  ? help  k keys         1/6

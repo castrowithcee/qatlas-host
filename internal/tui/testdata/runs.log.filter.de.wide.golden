@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
@@ -9,6 +9,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: letzte 2 Std. ]  [ w Zeilen umbrechen aus ]  [ t aus ]    Zeilen 1-2 von 2
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  m Menü  R Neu laden  1-6 Bereich 
-q Beenden                                                                                                   ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  q Beenden  ? Hilfe  k Tasten     

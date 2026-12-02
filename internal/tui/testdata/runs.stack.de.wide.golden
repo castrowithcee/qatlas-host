@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Nur Läufe von demo-stack. f zeigt alle Stacks.                                                                        
@@ -10,5 +10,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Log  / Suchen  f alle Stacks  v Dienstlog  B zurück auf Stand davor  , Stack-Details  m Menü  R Neu laden         
-1-6 Bereich  q Beenden                                                                                ↑/↓ Auswählen  1/2
+                                                                                                                        
+enter Log  / Suchen  f alle Stacks  v Dienstlog  B zurück auf Stand davor  R Neu laden  q Beenden  ? Hilfe  k Tasten    

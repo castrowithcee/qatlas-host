@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   demo-stack                                            
                                                         
@@ -20,5 +20,5 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
-+ Datenordner anlegen  B zurück auf Stand davor         
-e Update-Regeln  b Backup  o Log  R Neu laden  q Beenden
+╰──────────────────────────────────────────────────────╯
++ Datenordner anlegen  q Beenden  ? Hilfe  k Tasten     

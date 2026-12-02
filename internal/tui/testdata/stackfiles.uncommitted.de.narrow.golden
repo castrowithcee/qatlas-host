@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                               Wartungsfenster zu
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
@@ -13,6 +13,7 @@
       [ ] wiki                     1.41.0   ungeprüft  …
                                                         
                                                         
+                                                        
 ╭─ /srv/stacks-example ────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git       │
 │ letzter Abruf: Fr 2026-10-30 14:30                   │
@@ -20,5 +21,4 @@
 │ Updates lassen ihn aus, bis sie committet oder       │
 │ verworfen sind.                                      │
 ╰──────────────────────────────────────────────────────╯
-enter Details  / Suchen  F jetzt abrufen                
-e Deploy-Schlüssel  = Änderungen  R Neu laden  q Beenden
+enter Details  / Suchen  q Beenden  ? Hilfe  k Tasten   

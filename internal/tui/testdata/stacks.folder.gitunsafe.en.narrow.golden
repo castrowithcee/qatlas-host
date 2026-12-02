@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                        maintenance window closed
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
@@ -12,6 +12,7 @@
       [ ] web-shop                 5.2.0,…  6.0.0 (m…  …
       [ ] wiki                     1.41.0   unchecked  …
                                                         
+                                                        
 ╭─ /srv/stacks-example ────────────────────────────────╮
 │ address: ssh://git.example.test/ops/stacks.git       │
 │ last poll: Fri 2026-10-30 14:30                      │
@@ -20,5 +21,4 @@
 │ Nothing is fetched or deployed from it until its     │
 │ .git is secured.                                     │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  F fetch now  e deploy key      
-& secure  @ history  Q files  R reload  q quit          
+enter details  / search  q quit  ? help  k keys         

@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Runs] 3 4 5 6                                    
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks[2 Runs]3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
   Runs of demo-stack only. f shows all stacks.          
   STACK       STARTED      RESULT     TRIGGER  DURATION 
@@ -10,5 +10,5 @@
                                                         
                                                         
                                                         
-enter log  / search  f all stacks  v service log        
-B back to before update  R reload  q quit               
+                                                        
+enter log  / search  f all stacks  ? help  k keys       

@@ -274,7 +274,7 @@ scenario_tui() {
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
 	tui_wait 'q quit' 10
 	# The interface opens with the focus on the tab line.
-	tui_wait 'next area' 10
+	tui_wait 'previous area' 10
 	log 'scenario: interface open, stacks listed'
 
 	step 'a click on a tab switches the area and a click on a stack row marks it'
@@ -634,19 +634,19 @@ scenario_tui() {
 	tui_wait 'STARTED' 10
 	tui_send 1
 	tui_wait "1 $tui_icon_stacks Stacks" 10
-	# The tab line has the focus while the footer offers "next area"; the area shows in its content: the
+	# The tab line has the focus while the footer offers "previous area"; the area shows in its content: the
 	# Stacks list has the CURRENT column, Runs the STARTED column.
 	tui_send Tab
-	tui_wait 'next area' 10
+	tui_wait 'previous area' 10
 	tui_has 'CURRENT' || fail "the Stacks area is not shown with the focus on the tab line: $(tui_screen)"
 	tui_send Right
 	tui_wait 'STARTED' 10
 	tui_send Left
 	tui_wait 'CURRENT' 10
-	tui_has 'next area' || fail "the tab line lost the focus while switching: $(tui_screen)"
+	tui_has 'previous area' || fail "the tab line lost the focus while switching: $(tui_screen)"
 	tui_send Tab
 	sleep 0.5
-	tui_has 'next area' && fail "Tab does not lead back to the content: $(tui_screen)"
+	tui_has 'previous area' && fail "Tab does not lead back to the content: $(tui_screen)"
 	tui_has 'CURRENT' || fail "the area changed with Tab: $(tui_screen)"
 	log 'scenario: Tab, Right and Left switched the area without digits and Tab led back to the content'
 
@@ -655,21 +655,21 @@ scenario_tui() {
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_send Up
-	tui_wait 'next area' 10
+	tui_wait 'previous area' 10
 	tui_send Right
 	tui_wait 'STARTED' 10
-	tui_has 'next area' || fail "Right did not keep the focus on the tab line: $(tui_screen)"
+	tui_has 'previous area' || fail "Right did not keep the focus on the tab line: $(tui_screen)"
 	tui_send Down
 	sleep 0.5
-	tui_has 'next area' && fail "Down did not lead into the Runs list: $(tui_screen)"
+	tui_has 'previous area' && fail "Down did not lead into the Runs list: $(tui_screen)"
 	tui_send Home
 	tui_send Up
-	tui_wait 'next area' 10
+	tui_wait 'previous area' 10
 	tui_send Down
 	sleep 0.5
-	tui_has 'next area' && fail "Down did not lead into the Runs list again: $(tui_screen)"
+	tui_has 'previous area' && fail "Down did not lead into the Runs list again: $(tui_screen)"
 	tui_send Escape
-	tui_wait 'next area' 10
+	tui_wait 'previous area' 10
 	tui_has 'STARTED' || fail "Escape in Runs left the area: $(tui_screen)"
 	log 'scenario: the arrows and Escape led between the tab line and the content'
 

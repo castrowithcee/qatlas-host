@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-  [Users]  Groups   Folders   Proposals   Changes   Log                         
+  (Users)  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
       ─────────────────────────────────────────────────────────────             
@@ -12,6 +12,7 @@
       root       0      no                  no      unknown                     
       daemon     1      no                  no      unknown                     
       nobody     65534  no                  no      unknown                     
+                                                                                
 ╭─ ada ────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                              │
 │ Primary group: ada                                                           │
@@ -20,5 +21,4 @@
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter/e change  / search  n new user  d delete  m menu  R reload  1-6 area      
-q quit                                                           ↑/↓ choose  1/6
+enter/e change  / search  n new user  d delete  R reload  q quit  ? help  k keys

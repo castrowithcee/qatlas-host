@@ -1,4 +1,4 @@
-◆ qhost  maintenance window ╔═ Commands ═══════════════════════════════════════════════════╗                    [?] help
+◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗   maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3║ : search or run a command…                                   ║                            
 ────────────────────────────║                                                              ║────────────────────────────
       STACK        CURRENT  ║ > stacks      Open the area Stacks                         1 ║        FINDINGS            
@@ -11,4 +11,4 @@
   [ ] wiki         1.41.0   ║ 1-7 of 68                                                    ║        2 warnings          
                             ║                                                              ║                            
                             ║ enter open or confirm  esc back                              ║                            
-enter details  / search  spa╚══════════════════════════════════════════════════════════════╝q quit       ↑/↓ choose  1/6
+enter details  / search  spa╚══════════════════════════════════════════════════════════════╝q quit  ? help  k keys   1/6
