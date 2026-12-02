@@ -10,6 +10,8 @@ const (
 	textCmdOpenArea kittui.TextID = "cmd.openarea"
 	textCmdNotHere  kittui.TextID = "cmd.nothere"
 	textCmdArea     kittui.TextID = "cmd.area"
+	// textCmdOpenDetail is the reason of a command of the stack detail elsewhere.
+	textCmdOpenDetail kittui.TextID = "cmd.opendetail"
 )
 
 // commandRow is one command: the action it runs, the area where that action usually acts, and its names and
@@ -73,6 +75,8 @@ var commandRows = []commandRow{
 	{actGrantAdd, areaDetail, "grant", "Grant an action on the stack to a user", "freigabe erteilen|grant", "Einem Benutzer eine Aktion auf dem Stack freigeben"},
 	{actGrantRemove, areaDetail, "withdraw grant", "Withdraw a grant on the stack", "freigabe entziehen|withdraw grant", "Eine Freigabe auf dem Stack entziehen"},
 	{actPromote, areaDetail, "take versions", "Take over the image versions of another stack", "versionen übernehmen|take versions", "Die Image-Versionen eines anderen Stacks übernehmen"},
+	{actStackDetail, "", "stack detail", "Open the detail of the stack of the marked container or run", "stack-details|stack detail",
+		"Die Details des Stacks des markierten Containers oder Laufs öffnen"},
 	{actFiles, areaStacks, "files", "Open the files of the marked stack folder or of the stack", "dateien|files",
 		"Die Dateien des markierten Stack-Ordners oder des Stacks öffnen"},
 	{actChanges, areaStacks, "changes", "Show the uncommitted changes of the stack folder", "änderungen|changes",
@@ -103,11 +107,13 @@ func commandCatalog(row func(commandRow) (name, desc string)) map[kittui.TextID]
 func commandEnglish() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.en, r.enDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "open the area %s first", "not available in this view", "Open the area %s"
+	c[textCmdOpenDetail] = "open the detail of a stack first"
 	return c
 }
 
 func commandGerman() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.de, r.deDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "öffne zuerst den Bereich %s", "in dieser Ansicht nicht verfügbar", "Den Bereich %s öffnen"
+	c[textCmdOpenDetail] = "öffne zuerst die Details eines Stacks"
 	return c
 }

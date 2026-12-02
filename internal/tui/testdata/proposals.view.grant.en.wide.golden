@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                
+   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   standing grant                                                                                                  p-0020
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc back  A approve  e expiry  N reject  m menu  R reload  1-7 area  q quit                                   ↑/↓ scroll
+esc back  A approve  e expiry  N reject  m menu  R reload  1-6 area  q quit                                   ↑/↓ scroll

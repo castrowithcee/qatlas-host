@@ -7,7 +7,6 @@
 # The icons of the tab line in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
 # stands between the digit and the name.
 tui_icon_stacks='▤'
-tui_icon_detail='▣'
 tui_icon_runs='▶'
 tui_icon_settings='⚙'
 tui_icon_containers='▦'
@@ -220,7 +219,7 @@ tui_clear() {
 # draws no mark before its first tab; the third line of the screen is that line (header, tab line, sub-tab line).
 # The name is clicked, as the page stands where only spaces precede it.
 tui_subtab() {
-	tui_send 4
+	tui_send 3
 	sleep 0.4
 	cell=$(tui_screen | awk -v t="$1" 'NR == 3 && (i = index($0, t)) { print i, NR; exit }')
 	[ -n "$cell" ] || fail "cannot click the sub-tab '$1', it is not on the sub-tab line: $(tui_screen)"

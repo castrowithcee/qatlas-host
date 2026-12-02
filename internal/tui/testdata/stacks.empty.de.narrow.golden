@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
   Noch keine Stack-Ordner. n fügt einen hinzu; auf der  
   Kommandozeile: sudo qhost source add <path>           
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-n hinzufügen  m Menü  R Neu laden  1-7 Bereich          
+n hinzufügen  m Menü  R Neu laden  1-6 Bereich          
 q Beenden                                               

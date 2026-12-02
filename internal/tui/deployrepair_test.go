@@ -41,7 +41,7 @@ func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 	}
 	for name, cause := range downCauses {
 		for lang, texts := range want[name] {
-			for _, area := range []string{"1", "2", "3", "5", "6"} {
+			for _, area := range []string{"1", "2", "4", "5"} {
 				m, _ := downModel(t, lang, newFakeDeploy(), 1000, wideWidth, goldenRows, cause)
 				send(m, area)
 				containsFlat(t, m, texts...)
@@ -55,11 +55,11 @@ func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 
 func TestUnreachableServiceKeepsSettingsAndSystemUsable(t *testing.T) {
 	m, _ := downModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, 40, downCauses["refused"])
-	send(m, "7")
+	send(m, "6")
 	if screen := m.render(); strings.Contains(screen, "G opens the findings") || !strings.Contains(screen, "cleo") {
 		t.Fatalf("the System area is hidden by the cause:\n%s", screen)
 	}
-	send(m, "4")
+	send(m, "3")
 	if strings.Contains(m.render(), "G opens the findings") {
 		t.Fatalf("the Settings area is hidden by the cause:\n%s", m.render())
 	}

@@ -1,5 +1,5 @@
 qhost  maintenance window closed                                                                    [esc] back  [?] help
-   1 Stacks  [2 Stack detail]  3 Runs   4 Settings   5 Containers   6 Proposals   7 System                              
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System                                               
 ------------------------------------------------------------------------------------------------------------------------
   demo-stack                                                                                                            
                                                                                                                         
@@ -11,4 +11,4 @@ qhost  maintenance window closed                                                
 | APP_VERSION  example/app                                                                                             |
 |   1.4.2 -> 1.5.0  update available                                                                                   |
 B back to before update  e update rules  b backup  I compose  k checks  E clear settings  o log  Q files  n set secret  
-d delete secret  l restore backup  z grant  m menu  R reload  1-7 area  q quit                      up/down scroll  9/66
+d delete secret  l restore backup  z grant  m menu  R reload  1-6 area  q quit                      up/down scroll  9/66
