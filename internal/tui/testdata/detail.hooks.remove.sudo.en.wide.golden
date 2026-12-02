@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                   [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic, webhook                                                                                          
@@ -25,17 +26,17 @@
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   more at https://example.invalid/app/releases                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Secrets ─────────────────╔═ Remove a webhook ═══════════════════════════════════════════╗───────────────────────────╮
-│ API_SIGNING_KEY           ║ ⚠ Remove the webhook h-a1b2c3d0 of the stack demo-stack?     ║                           │
-│ DB_PASSWORD               ║                                                              ║                           │
-╰───────────────────────────║ Its address stops working within ten seconds. This cannot be ║───────────────────────────╯
-╭─ Webhooks ────────────────║ undone.                                                      ║───────────────────────────╮
-│ h-a1b2c3d0  2026-01-02 03:║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                           │
-│ h-a1b2c3d1  -             ║                                                              ║                           │
-╰───────────────────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╯
-╭─ Grants ──────────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╮
-│ A grant applies to the use╚══════════════════════════════════════════════════════════════╝                           │
+╰───────────────────────────╔═ Remove a webhook ═══════════════════════════════════════════╗───────────────────────────╯
+╭─ Secrets ─────────────────║ ⚠ Remove the webhook h-a1b2c3d0 of the stack demo-stack?     ║───────────────────────────╮
+│ API_SIGNING_KEY           ║                                                              ║                           │
+│ DB_PASSWORD               ║ Its address stops working within ten seconds. This cannot be ║                           │
+╰───────────────────────────║ undone.                                                      ║───────────────────────────╯
+╭─ Webhooks ────────────────║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║───────────────────────────╮
+│ h-a1b2c3d0  2026-01-02 03:║                                                              ║                           │
+│ h-a1b2c3d1  -             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                           │
+╰───────────────────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╯
+╭─ Grants ──────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ A grant applies to the user and to every agent working under the account of the user.                                │
 │ No grants for this stack.                                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -60,5 +61,4 @@
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-│ Backup  works                                                                                                        │
-                                                                                                                   60/67
+                                                                                                                   59/67

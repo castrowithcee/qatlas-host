@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
   [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
+               [ b backup ] [ e update rules ] [ o log ]
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -42,6 +43,5 @@
 ╭─ Functions ──────────────────────────────────────────╮
 │ Not checked.                                         │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-e update rules  b backup  I compose  o log  n set secret
-d delete secret  l restore backup  R reload  q quit     
+I compose  k checks  n set secret  d delete secret      
+l restore backup  m menu  R reload  1-6 area  q quit    

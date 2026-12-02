@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
+         [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                                                    
                                                                                 
   Modus ╔═ Backup einspielen ══════════════════════════════════════════╗        
@@ -20,5 +21,4 @@
 │   1.5.╚══════════════════════════════════════════════════════════════╝       │
 │     Adds a dark theme.                                                       │
 │                                                                              │
-│     - faster start                                                           │
-                                                                           20/69
+                                                                           19/69
