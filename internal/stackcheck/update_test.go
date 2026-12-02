@@ -31,3 +31,28 @@ func TestUpdateResolvesAnImageWithADefaultAndSaysWhy(t *testing.T) {
 		t.Errorf("update = %+v, findings %+v", f, r.Findings)
 	}
 }
+
+func TestUpdateJudgesAnyPrefixVariantAndBuildLikeThePlan(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n" +
+		"  db:\n    image: registry.example.test/demo/db:11.8.3\n"
+	for _, tag := range []string{"apache-2.44.0", "version-v26.05.1", "release-2.5.0", "2.44.0-alpine", "v26.09.1-ls287", "1.2.3"} {
+		files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DEMO_VERSION=" + tag + "\n", settingsKey: "-"})
+		f := function(report(t, files, fakeGit{}), FuncUpdate)
+		if !strings.Contains(f.Reason, "(DEMO_VERSION) can be updated, but updates are not switched on") ||
+			!strings.Contains(f.Reason, "not updated: service db") {
+			t.Errorf("%s: reason = %q", tag, f.Reason)
+		}
+	}
+}
+
+func TestUpdateTreatsAPrereleaseValueAsNotComparable(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n"
+	for _, tag := range []string{"apache-2.44.0-rc1", "2.44.0-beta2"} {
+		files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DEMO_VERSION=" + tag + "\n"})
+		f := function(report(t, files, fakeGit{}), FuncUpdate)
+		if f.Works || !strings.Contains(f.Reason, "a pre-release that qhost does not compare") || !strings.Contains(f.Reason, "deploy only") ||
+			!strings.Contains(f.Action, "stable release") {
+			t.Errorf("%s: update = %+v", tag, f)
+		}
+	}
+}

@@ -131,6 +131,18 @@ func TestStackListShowsTheUpdateTrigger(t *testing.T) {
 	}
 }
 
+func TestStackSettingsSetAcceptsAnUnusedVariableWithAWarning(t *testing.T) {
+	e := startSettingsService(t)
+	in := "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n"
+	code, out, stderr := runWithStdin(t, in, "stack", "settings", "set", "plain-stack", "--file", "-", "--output", "json")
+	if code != 0 || objectOf(t, out)["changed"] != true || !strings.Contains(stderr, "OTHER_VERSION") || !strings.Contains(stderr, "rename") {
+		t.Fatalf("set: %d %q %q", code, out, stderr)
+	}
+	if len(e.git.Pushed()) != 1 {
+		t.Fatalf("pushed = %v", e.git.Pushed())
+	}
+}
+
 func TestStackSettingsSetRefusals(t *testing.T) {
 	e := startSettingsService(t)
 	for _, tc := range []struct {
@@ -149,7 +161,6 @@ func TestStackSettingsSetRefusals(t *testing.T) {
 		{"interval without trigger", "version: 1\nupdate: {interval: 60}\n", []string{"plain-stack", "--file", "-"}, 2, "update.interval"},
 		{"interval too short", "version: 1\nupdate: {trigger: interval, interval: 29}\n", []string{"plain-stack", "--file", "-"}, 2, "update.interval"},
 		{"unknown trigger", "version: 1\nupdate: {trigger: cron}\n", []string{"plain-stack", "--file", "-"}, 2, "update.trigger"},
-		{"unknown variable", "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n", []string{"plain-stack", "--file", "-"}, 2, "no service image"},
 		{"no version", "update: {mode: manual}\n", []string{"plain-stack", "--file", "-"}, 2, "version"},
 		{"unknown stack", "version: 1\n", []string{"missing-stack", "--file", "-"}, 1, "no such stack"},
 		{"missing file", "", []string{"plain-stack", "--file", filepath.Join(t.TempDir(), "missing.yaml")}, 1, "settings file"},

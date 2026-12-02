@@ -70,9 +70,8 @@ func TestSetSettingsRefusesWithoutCommit(t *testing.T) {
 		stack, settings string
 		want            error
 	}{
-		"unknown variable": {"web", "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n", ErrInvalidSettings},
-		"missing compose":  {"web", "version: 1\ncompose:\n  files: [missing.yaml]\n", ErrInvalidSettings},
-		"unknown stack":    {"nope", automaticSettings, ErrUnknownStack},
+		"missing compose": {"web", "version: 1\ncompose:\n  files: [missing.yaml]\n", ErrInvalidSettings},
+		"unknown stack":   {"nope", automaticSettings, ErrUnknownStack},
 	}
 	for name, c := range cases {
 		if _, err := r.eng.SetSettings(ctx, c.stack, rulesOf(t, c.settings)); !errors.Is(err, c.want) {
@@ -229,5 +228,25 @@ func TestRemoveSettingsInLocalModeCommitsLocally(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(r.wc, ".qatlas", "qhost", "web.yaml")); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("the settings file is still there: %v", err)
+	}
+}
+
+func TestSettingsForAnUnusedVariableAreSavedAndDoNotBlockTheStack(t *testing.T) {
+	ctx := context.Background()
+	unused := "version: 1\nupdate:\n  tags:\n    NEW_VERSION: '^1\\.'\n  changelog:\n    NEW_VERSION: owner/app\n"
+	r := newRig(t, "web")
+	writeSettings(t, r.wc, "web", unused)
+	r.deployAll()
+	if st := r.stack("web"); st.Deployed != commit(1) || hasFinding(st, FindingUnreadable) {
+		t.Fatalf("stack = %+v", st)
+	}
+	if _, err := r.eng.LoadStack(ctx, "web"); err != nil {
+		t.Fatalf("load: %v", err)
+	}
+	if _, err := r.eng.SetSettings(ctx, "web", rulesOf(t, unused+"  mode: automatic\n")); err != nil {
+		t.Fatalf("set: %v", err)
+	}
+	if st, err := r.eng.LoadStack(ctx, "web"); err != nil || len(st.UnusedRules) != 2 {
+		t.Fatalf("stack = %+v, %v", st, err)
 	}
 }

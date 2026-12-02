@@ -52,3 +52,44 @@ func TestConfiguredBackupNamesNoDefault(t *testing.T) {
 		t.Fatalf("backup = %+v", f)
 	}
 }
+
+const mountsCompose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n    volumes:\n" +
+	"      - ./data:/var/data\n      - ./local-files:/srv/files\n      - ./acme.json:/acme.json\n"
+
+func ruleFindings(r Report, rule string) []Finding {
+	var out []Finding
+	for _, f := range r.Findings {
+		if f.Rule == rule {
+			out = append(out, f)
+		}
+	}
+	return out
+}
+
+func TestBackupWarnsAboutWritableFilesAndOmittedDataDirs(t *testing.T) {
+	files := with(demoFiles(), map[string]string{"compose.yaml": mountsCompose, "data/a": "x", "local-files/b": "x", "acme.json": "{}"})
+	rep := report(t, with(files, map[string]string{settingsKey: "version: 1\n"}), fakeGit{})
+	if got := ruleFindings(rep, RuleWritableFileNotSaved); len(got) != 1 || got[0].Severity != SeverityWarning ||
+		!strings.Contains(got[0].Cause, "acme.json") || !strings.Contains(got[0].Fix, "data folder") {
+		t.Fatalf("writable file findings = %+v", got)
+	}
+	if got := ruleFindings(rep, RuleDataDirNotSaved); len(got) != 0 {
+		t.Fatalf("the default saves every data folder: %+v", got)
+	}
+	if f := function(rep, FuncBackup); !f.Works || !strings.Contains(f.Reason, "data, local-files") {
+		t.Fatalf("backup = %+v", f)
+	}
+
+	rep = report(t, with(files, map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [data/db]\n"}), fakeGit{})
+	if got := ruleFindings(rep, RuleDataDirNotSaved); len(got) != 1 || !strings.Contains(got[0].Cause, "local-files") {
+		t.Fatalf("omitted folders = %+v", got)
+	}
+	rep = report(t, with(files, map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [data, local-files/b]\n"}), fakeGit{})
+	if got := ruleFindings(rep, RuleDataDirNotSaved); len(got) != 0 {
+		t.Fatalf("covered folders: %+v", got)
+	}
+	rep = report(t, with(files, map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [data]\n"}), fakeGit{})
+	if got := ruleFindings(rep, RuleDataDirNotSaved); len(got) != 1 || !strings.Contains(got[0].Cause, "local-files") {
+		t.Fatalf("omitted folder = %+v", got)
+	}
+}
