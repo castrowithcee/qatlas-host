@@ -1779,9 +1779,20 @@ type ProposalSourceAdd struct {
 }
 
 // ProposalStackSettings is the content of a proposal of kind ProposalKindStackSettings: the name of a stack and
-// its settings in the schema of StackSettingsSetCommand. The schema has no secret member, so a proposal cannot
-// carry one; a member it does not name refuses the proposal.
+// the sections of its settings the proposal changes, in the schema of StackSettingsSetCommand. A section it
+// names replaces the section of the stack; a section it leaves out stays as it is. The schema has no secret
+// member, so a proposal cannot carry one; a member it does not name refuses the proposal.
+//
+// Base is set by the service when the proposal is submitted, never by the submitter: for each named section the
+// fingerprint of its state then. A proposal without Base is of the older form, which holds the whole settings.
 type ProposalStackSettings struct {
+	Stack    string            `json:"stack"`
+	Settings StackSettings     `json:"settings"`
+	Base     map[string]string `json:"base,omitempty"`
+}
+
+// ProposalStackSettingsInput is what a submitter sends for a proposal of kind ProposalKindStackSettings.
+type ProposalStackSettingsInput struct {
 	Stack    string        `json:"stack"`
 	Settings StackSettings `json:"settings"`
 }
