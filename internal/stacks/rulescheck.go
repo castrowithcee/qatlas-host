@@ -4,7 +4,6 @@ import (
 	"errors"
 	"fmt"
 	"maps"
-	"net/url"
 	"regexp"
 	"slices"
 	"sort"
@@ -123,12 +122,11 @@ func validateProbeText(field string, v *string) (string, error) {
 }
 
 func validateHTTP(h HTTPSettings) (*HTTPCheck, error) {
-	rawURL, status := h.URL, h.Status
-	u, err := url.Parse(rawURL)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-		return nil, fmt.Errorf("check.http.url: must be an absolute http or https URL (got %q)", rawURL)
+	status := h.Status
+	hc := &HTTPCheck{Status: 200}
+	if err := validateTarget(h, hc); err != nil {
+		return nil, err
 	}
-	hc := &HTTPCheck{URL: rawURL, Status: 200}
 	if status != nil {
 		if *status < 100 || *status > 599 {
 			return nil, fmt.Errorf("check.http.status: must be between 100 and 599 (got %d)", *status)

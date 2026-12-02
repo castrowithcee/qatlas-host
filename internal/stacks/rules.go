@@ -112,8 +112,14 @@ type Check struct {
 
 // HTTPCheck is an HTTP probe.
 type HTTPCheck struct {
-	URL    string
-	Status int
+	// URL is a fixed address. Service, Port, Path and Scheme name an application of the stack instead, which
+	// each check resolves to the address of its container; Path and Scheme are never empty then.
+	URL     string
+	Service string
+	Port    int
+	Path    string
+	Scheme  string
+	Status  int
 	// ReadyWithin is how long a run waits for the stack to answer after the start; RequestTimeout bounds one
 	// request and is at most ReadyWithin.
 	ReadyWithin    time.Duration
@@ -284,14 +290,7 @@ func (r *Rules) Settings() Settings {
 	s.Promote = r.promoteSettings()
 	s.Check = &CheckSettings{Containers: ptr(r.Check.Containers)}
 	if h := r.Check.HTTP; h != nil {
-		s.Check.HTTP = &HTTPSettings{URL: h.URL, Status: ptr(h.Status),
-			ReadyWithin: ptr(durText(h.ReadyWithin)), RequestTimeout: ptr(durText(h.RequestTimeout))}
-		if h.Contains != "" {
-			s.Check.HTTP.Contains = ptr(h.Contains)
-		}
-		if h.Excludes != "" {
-			s.Check.HTTP.Excludes = ptr(h.Excludes)
-		}
+		s.Check.HTTP = h.settings()
 	}
 	return s
 }

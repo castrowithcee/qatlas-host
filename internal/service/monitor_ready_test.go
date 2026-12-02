@@ -35,7 +35,7 @@ func newReadyRig(t *testing.T) *readyRig {
 	r.mon.HTTPChecks = func() map[string]stacks.HTTPCheck {
 		return map[string]stacks.HTTPCheck{"web": {URL: "http://web.example.invalid/health", Status: 200, ReadyWithin: time.Minute, RequestTimeout: 10 * time.Second}}
 	}
-	r.mon.Probe = func(context.Context, stacks.HTTPCheck) bool {
+	r.mon.Probe = func(context.Context, string, stacks.HTTPCheck) bool {
 		r.probes.Add(1)
 		if r.onProbe != nil {
 			r.onProbe()
