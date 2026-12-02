@@ -213,11 +213,11 @@ func (m *mover) checkProject(list []stacks.Stack) {
 		m.block(control.MoveStackUnreadable, "the project name in the target cannot be resolved: "+text(err.Error()),
 			"Set COMPOSE_PROJECT_NAME in .env or name in the compose file.")
 	} else {
-		m.res.NewProject = text(newName)
+		m.res.NewProject = printable(newName)
 		if newName != m.res.Project {
 			m.block(control.MoveProjectName,
 				fmt.Sprintf("the Compose project name would change from %s to %s: containers and named volumes belong to the old name, so a deploy would create new, empty volumes; qhost renames nothing",
-					maskControl(m.res.Project), text(newName)),
+					maskControl(m.res.Project), printable(newName)),
 				fmt.Sprintf("Pin the old name yourself, with 'name: %s' in the compose file or COMPOSE_PROJECT_NAME in .env, then run the preview again.", maskControl(m.res.Project)))
 		}
 		m.checkNameTaken(newName)
@@ -249,7 +249,7 @@ func (m *mover) checkProject(list []stacks.Stack) {
 	var fixed []string
 	for _, f := range st.Findings {
 		if f.Kind == stacks.FindingFixedTag {
-			fixed = append(fixed, text(f.Service+": "+f.Image))
+			fixed = append(fixed, printable(f.Service+": "+f.Image))
 		}
 	}
 	if len(fixed) > 0 {

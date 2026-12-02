@@ -778,8 +778,8 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 			out.Unresolved = mapAll(list[i].Refs.Unresolved, text)
 		}
 		if in, err := compose.InputsOf(list[i]); err == nil {
-			out.Project = text(in.Project)
-			out.ComposeFiles, out.EnvFiles = mapAll(in.ComposeFiles, text), mapAll(in.EnvFiles, text)
+			out.Project = printable(in.Project)
+			out.ComposeFiles, out.EnvFiles = mapAll(in.ComposeFiles, printable), mapAll(in.EnvFiles, printable)
 		}
 		for _, f := range rep.Functions {
 			out.Functions = append(out.Functions, control.StackFunction{
