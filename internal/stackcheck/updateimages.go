@@ -2,6 +2,8 @@ package stackcheck
 
 import (
 	"fmt"
+	"slices"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 	"github.com/castrowithcee/qatlas-host/internal/version"
@@ -44,6 +46,24 @@ func notUpdated(skipped []problem) string {
 	out := "; not updated: " + skipped[0].cause
 	if len(skipped) > 1 {
 		out += fmt.Sprintf(" (%d more image(s))", len(skipped)-1)
+	}
+	return out
+}
+
+// sharedHint tells, for each of the updatable variables that is the tag of several images, that the update only
+// chooses versions all of those images have. It is "" when no variable is shared.
+func sharedHint(images []stacks.ImageVar, vars []string) string {
+	var out string
+	for _, v := range vars {
+		var shared []string
+		for _, img := range images {
+			if img.Var == v && !slices.Contains(shared, img.Image) {
+				shared = append(shared, img.Image)
+			}
+		}
+		if len(shared) > 1 {
+			out += "; variable " + v + " is shared by " + strings.Join(shared, ", ") + ", so only versions all images have are chosen"
+		}
 	}
 	return out
 }

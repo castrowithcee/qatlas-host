@@ -296,15 +296,8 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	// skipped are images the update leaves alone; blocked stops the update of the whole stack.
 	skipped, floating := findingProblems(s)
 	var blocked *problem
-	imageOf := map[string]string{}
 	var vars []string
 	for _, img := range s.Images {
-		if first, seen := imageOf[img.Var]; !seen {
-			imageOf[img.Var] = img.Image
-		} else if first != img.Image && blocked == nil {
-			blocked = &problem{fmt.Sprintf("variable %s is the tag of more than one image", img.Var),
-				"Give every image a version variable of its own in the compose file and in .env."}
-		}
 		switch {
 		case img.Source == stacks.SourceUnset:
 			if slices.Contains(secretKeys, img.Var) {
@@ -324,7 +317,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		}
 	}
 
-	names := strings.Join(vars, ", ")
+	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)
 	switch {
 	case blocked != nil:
 		f.Reason, f.Action = blocked.cause, blocked.fix
@@ -339,7 +332,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		f.Reason, f.Action = "no image takes its version from a variable in .env: deploy only", fixVersionVariable
 		return f
 	case f.Mode == stacks.ModeNone:
-		f.Reason = "the image versions (" + names + ") can be updated, but updates are not switched on" + notUpdated(skipped)
+		f.Reason = "the image versions (" + names + ") can be updated, but updates are not switched on" + shared + notUpdated(skipped)
 		f.Action = "Switch on updates in the stack's settings in the qhost TUI, or with 'qhost stack settings set " + s.Name + " --file <file>'."
 		return f
 	case f.Mode == stacks.ModeAutomatic:
@@ -347,6 +340,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	default:
 		f.Works, f.Reason = true, "the maintenance window reports new versions of "+names+"; a person starts the update in the qhost TUI or with 'qhost stack update "+s.Name+"'"
 	}
+	f.Reason += shared
 	if len(skipped) > 0 {
 		f.Reason += notUpdated(skipped)
 		f.Action = skipped[0].fix

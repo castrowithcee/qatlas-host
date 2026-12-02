@@ -180,9 +180,6 @@ func TestFunctions(t *testing.T) {
 		{"no semver core", with(demoFiles(), map[string]string{".env": "DEMO_VERSION=1.2\n"}), FuncUpdate, false, "none", "no MAJOR.MINOR.PATCH core", "DEMO_VERSION"},
 		{"default version", with(demoFiles(), map[string]string{"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${OTHER_VERSION:-2.0.0}\n"}),
 			FuncUpdate, false, "none", "default in the compose file", "OTHER_VERSION"},
-		{"variable of two images", with(demoFiles(), map[string]string{
-			"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n  db:\n    image: registry.example.test/demo/db:${DEMO_VERSION}\n",
-			settingsKey:    "version: 1\n"}), FuncUpdate, false, "manual", "more than one image", "own"},
 		{"one image fixed beside an updatable one", with(demoFiles(), map[string]string{
 			"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n  db:\n    image: registry.example.test/demo/db:16.4.0\n",
 			settingsKey:    "version: 1\nupdate:\n  mode: automatic\n"}), FuncUpdate, true, "automatic", "not updated: service db", "${SERVICE_VERSION}"},
