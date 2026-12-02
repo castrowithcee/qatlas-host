@@ -66,7 +66,7 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff
 			if err != nil {
 				return nil, err
 			}
-			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit}, nil
+			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit, Warnings: unusedRuleWarnings(ctx, eng, a.Stack)}, nil
 		})), stackField),
 		control.StackSettingsRemoveCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsArgs
@@ -94,6 +94,20 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff
 		}
 	}
 	return nil
+}
+
+// unusedRuleWarnings names the settings entries of the stack that have no effect, with the way out of a renamed
+// variable. The settings are saved already, so a stack that cannot be read gives none.
+func unusedRuleWarnings(ctx context.Context, eng *sourceSet, stack string) []string {
+	st, err := eng.LoadStack(ctx, stack)
+	if err != nil || len(st.UnusedRules) == 0 {
+		return nil
+	}
+	var out []string
+	for _, u := range st.UnusedRules {
+		out = append(out, printable(u.String()))
+	}
+	return append(out, stacks.UnusedRuleFix)
 }
 
 // settingsOf turns rules into their wire form, which has the field names of the file.
