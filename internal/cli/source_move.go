@@ -28,7 +28,9 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"data stays untouched, and the way back is renaming it back. The preview shows that target folder, the files\n" +
 	"a commit into the source takes, as source inspect lists them for a folder of files, what is left out and\n" +
 	"the lines for the .gitignore of the folder, and for a secrets.env that other users can read or write the\n" +
-	"planned change of its mode (secrets_env). It changes nothing: no file is written, no container is\n" +
+	"planned change of its mode (secrets_env). It also shows the check of the stack as source inspect does, the\n" +
+	"update and backup lines and the findings with cause and fix (stack in --output json); findings inform and never\n" +
+	"block, and nothing is asked of a registry. It changes nothing: no file is written, no container is\n" +
 	"touched, nothing is fetched or committed, and no value of an env file is shown.\n" +
 	"A block means the move cannot be done as it is; each block names its code, the reason and what to do.\n" +
 	"Blocks: root-stack (the source is one root stack), source-unreadable, target-exists, target-overlaps,\n" +
@@ -39,7 +41,8 @@ const moveLong = "move shows what moving the project in <folder> into the source
 	"secrets-in-env (values of secret-like keys in .env, for a source with a remote; the keys are named, never\n" +
 	"the values), and folder-rejected, not-a-project, project-is-repository and stack-unreadable for a folder\n" +
 	"that cannot be looked at as a project. Warnings do not block: secrets-in-env for a local source,\n" +
-	"fixed-tags (images with a fixed tag, which qhost cannot update; the stack counts as deploy only), downtime\n" +
+	"fixed-tags (images with a fixed tag, which qhost cannot update; they stay deploy only, and the whole stack\n" +
+	"does only when no image has a version variable), downtime\n" +
 	"(the containers are recreated) and not-checked (an engine or a deploy service could not be asked, or the\n" +
 	"containers could not be read). qhost never rewrites compose files or .env: what does not fit is named, and\n" +
 	"you change it yourself.\n" +
@@ -295,6 +298,9 @@ func moveResult(format output.Format, res control.SourceMoveResult) output.Objec
 		if res.SecretsEnv != nil {
 			add("secrets_env", structured(format, res.SecretsEnv))
 		}
+		if res.Stack != nil {
+			add("stack", structured(format, res.Stack))
+		}
 		add("running", structured(format, res.Running))
 		add("project_engines", res.ProjectEngines)
 		add("containers_checked", res.ContainersChecked)
@@ -304,6 +310,19 @@ func moveResult(format output.Format, res control.SourceMoveResult) output.Objec
 		}
 		return output.Object{Fields: f}
 	}
+	return output.Object{Fields: moveTextFields(res)}
+}
+
+// moveTextFields is the flat field list of the text formats.
+func moveTextFields(res control.SourceMoveResult) []output.Field {
+	var f []output.Field
+	add := func(name string, value any) { f = append(f, output.Field{Name: name, Value: value}) }
+	addText := func(name, value string) {
+		if value != "" {
+			add(name, value)
+		}
+	}
+	movable := len(res.Blocks) == 0
 	add("path", res.Path)
 	add("into", res.Into)
 	addText("target", res.Target)
@@ -324,8 +343,11 @@ func moveResult(format output.Format, res control.SourceMoveResult) output.Objec
 	for _, r := range res.Running {
 		add("running", fmt.Sprintf("container %s of project %s", r.Container, r.Project))
 	}
+	if res.Stack != nil {
+		f = append(f, stackFields(*res.Stack)...)
+	}
 	f = append(f, moveFileFields(res)...)
-	return output.Object{Fields: f}
+	return f
 }
 
 // moveFileFields are the text fields of the files of the commit, what is left out, the .gitignore lines and the

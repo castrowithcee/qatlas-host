@@ -146,7 +146,7 @@ func (m *Model) showMovePreview(f *moveFlow) {
 		func() tea.Cmd { return m.runMove(f) })
 }
 
-// moveLines are the preview: where the project goes, the files of the commit, what is left out, the blocks with
+// moveLines are the preview: where the project goes, the files of the commit, what is left out, the stack check, the blocks with
 // what to do, and the warnings.
 func (m *Model) moveLines(f *moveFlow, width int) []string {
 	t, res := m.text, f.res
@@ -179,6 +179,10 @@ func (m *Model) moveLines(f *moveFlow, width int) []string {
 		lines = append(lines, m.entryLines(left, width)...)
 	}
 	lines = append(lines, m.moveSecretsLines(res.SecretsEnv, width)...)
+	if res.Stack != nil {
+		// The verdicts of the check are shown as the adoption shows them for the same project.
+		lines = append(lines, m.stackLines(control.SourceInspectResult{Stacks: []control.SourceStack{*res.Stack}}, width)...)
+	}
 	issues := func(list []control.SourceMoveIssue, style kittui.TextStyle) {
 		for _, i := range list {
 			lines = append(lines, text(style, t.Lookup(textMoveIssue, i.Code, i.Reason))...)
