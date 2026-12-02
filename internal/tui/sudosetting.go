@@ -58,7 +58,7 @@ func (m *Model) askSetting(c settingChange) {
 	var gen int
 	m.askSudo(sudoAsk{title: c.title, question: c.question, consequence: c.consequence, remote: c.remote, lead: lines,
 		danger: c.danger, args: c.args, input: c.input,
-		begin: func() { gen = m.beginSetting() },
+		begin: func() { gen = m.beginSetting(); m.workBegin(c.op, c.name) },
 		done: func(r sudoRun) tea.Cmd {
 			msg := settingMsg{gen: gen, op: c.op, name: c.name}
 			if res, ok := c.decode(r); ok {
@@ -72,7 +72,7 @@ func (m *Model) askSetting(c settingChange) {
 
 // beginSetting marks a write as under way, as writeCall does, and returns its generation.
 func (m *Model) beginSetting() int {
-	m.set.busy, m.set.change = true, true
+	m.workBegin(opNone, "")
 	m.set.gen++
 	return m.set.gen
 }

@@ -9,10 +9,6 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// settingReads are the calls of writeCall that only read; one under way loses nothing when the interface ends.
-var settingReads = []settingOp{opProbe, opInspect, opKeyCheck, opCompare, opMovePreview, opStackSettings,
-	opStackSettingsBackup, opStackSettingsCompose, opStackSettingsCheck, opStackSettingsGrant}
-
 // quit ends the interface on q and ctrl+c. It asks first only where ending would lose something, and the forced
 // quit in that question ends at once. What goes on or broke off is named on the terminal after the end.
 func (m *Model) quit() tea.Cmd {
@@ -90,7 +86,7 @@ func (m *Model) goingOn() []string {
 
 // changing reports a write of the interface under way that changes something, possibly in several steps or in
 // this process itself; a read loses nothing.
-func (m *Model) changing() bool { return m.set.busy && m.set.change }
+func (m *Model) changing() bool { return m.set.busy && m.set.work.on }
 
 // formUnsaved reports an open form with changes that are not saved, an open list editor included.
 func formUnsaved(f *settingsForm) bool {
