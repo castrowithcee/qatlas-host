@@ -89,9 +89,9 @@ func (r *run) execute() {
 func (r *run) perform() outcome {
 	ctx, cancel := context.WithTimeout(r.e.base, r.timeLimit())
 	defer cancel()
-	head := "run " + r.e.text(r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
+	head := "run " + r.e.stackText(r.rec.Stack, r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
 	if c := r.change; c != nil {
-		head += " " + r.e.text(c.Variable+" "+c.From+" -> "+c.To)
+		head += " " + r.e.stackText(r.rec.Stack, c.Variable+" "+c.From+" -> "+c.To)
 	}
 	r.log.Step(head + ")")
 	if r.undo != nil {
@@ -110,9 +110,9 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 	rec.Result, rec.Backup = out.result, out.backup
 	switch out.result {
 	case ResultFailed, ResultRolledBack, ResultNotReady:
-		rec.Error = e.text(out.cause.Error())
+		rec.Error = e.stackText(rec.Stack, out.cause.Error())
 	case ResultRollbackFailed:
-		rec.Error = e.text(out.cause.Error() + "; rollback failed: " + out.rollbackErr.Error())
+		rec.Error = e.stackText(rec.Stack, out.cause.Error()+"; rollback failed: "+out.rollbackErr.Error())
 	}
 	if out.result == ResultRolledBack {
 		rec.RolledBackTo = out.at
@@ -160,7 +160,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			if marks {
 				cur.FailedCommit = rec.Commit
 			}
-			cur.Paused = &Pause{Time: now, Run: rec.ID, Reason: e.text(out.rollbackErr.Error())}
+			cur.Paused = &Pause{Time: now, Run: rec.ID, Reason: e.stackText(rec.Stack, out.rollbackErr.Error())}
 			cur.Findings = append([]Finding{{Kind: FindingPaused, Detail: e.pauseDetail(cur.Paused)}}, cur.Findings...)
 		}
 		if slices.Contains([]string{ResultSucceeded, ResultRolledBack, ResultNotReady}, rec.Result) {
@@ -169,11 +169,11 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingTagRejected })
 			if tagErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,
-					Detail: e.text("the tag of run " + rec.ID + " was not set or pushed: " + tagErr.Error())})
+					Detail: e.stackText(rec.Stack, "the tag of run "+rec.ID+" was not set or pushed: "+tagErr.Error())})
 			}
 			if pruneErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,
-					Detail: e.text("old run tags were not deleted: " + pruneErr.Error())})
+					Detail: e.stackText(rec.Stack, "old run tags were not deleted: "+pruneErr.Error())})
 			}
 		}
 		r.track(&cur, rec, now)
@@ -273,7 +273,7 @@ func (r *run) secured(ctx context.Context) outcome {
 			noData = "the backup failed"
 			return err
 		}
-		backupID, out.backup = id, r.e.text(id)
+		backupID, out.backup = id, r.e.stackText(r.rec.Stack, id)
 		log.Printf("backup %s", id)
 		return nil
 	})
