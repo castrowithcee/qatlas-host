@@ -12,7 +12,7 @@
         ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╗
 > Obergr║ Update.                                                      ║     ▾ ║
         ║ ! update.ceiling: "patch" -> "major"                         ║═══════╝
-        ║                                                              ║gt      
+        ║                                                              ║lgt     
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╮
   Major-║ y ja, ausführen  n/esc/enter abbrechen                       ║     ▾ │
         ╚══════════════════════════════════════════════════════════════╝───────╯

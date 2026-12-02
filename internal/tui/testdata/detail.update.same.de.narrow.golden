@@ -7,14 +7,14 @@
   unverändert.                                                                  
                                                                                 
 [!] Nichts weicht von den gespeicherten Einstellungen ab. - Korrigiere das Feld.
-                         ╔═════════════════════════════════════════════════════╗
-> Modus                  ║ automatisch                                       ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         automatisch aktualisiert im Wartungsfenster, manuell   
-                         nur auf Anforderung                                    
-                         ╭─────────────────────────────────────────────────────╮
-  Obergrenze             │ patch                                             ▾ │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔════════════════════════════════════════════════════╗
+> Modus                   ║ automatisch                                      ▾ ║
+                          ╚════════════════════════════════════════════════════╝
+                          automatisch aktualisiert im Wartungsfenster, manuell  
+                          nur auf Anforderung                                   
+                          ╭────────────────────────────────────────────────────╮
+  Obergrenze              │ patch                                            ▾ │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

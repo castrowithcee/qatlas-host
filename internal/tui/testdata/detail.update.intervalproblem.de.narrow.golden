@@ -7,16 +7,16 @@
   unverändert.                                                                  
                                                                                 
   …                                                                             
-                         ╔═════════════════════════════════════════════════════╗
-> Abstand (Sekunden)     ║ 29_                                                 ║
-                         ╚═════════════════════════════════════════════════════╝
-                         zwischen zwei Abfragen, 30 bis 86400; gilt nur bei     
-                         Abfrage, sonst ignoriert                               
-                         [!] Der Abstand ist eine ganze Zahl von Sekunden von 30
-                         bis 86400. - Korrigiere das Feld.                      
-                         ╭─────────────────────────────────────────────────────╮
-  Tag-Filter             │ APP_VERSION → ^1\.[0-9.]+$                          │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔════════════════════════════════════════════════════╗
+> Abstand (Sekunden)      ║ 29_                                                ║
+                          ╚════════════════════════════════════════════════════╝
+                          zwischen zwei Abfragen, 30 bis 86400; gilt nur bei    
+                          Abfrage, sonst ignoriert                              
+                          [!] Der Abstand ist eine ganze Zahl von Sekunden von  
+                          30 bis 86400. - Korrigiere das Feld.                  
+                          ╭────────────────────────────────────────────────────╮
+  Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                         │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

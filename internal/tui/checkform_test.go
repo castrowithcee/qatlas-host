@@ -2,6 +2,7 @@ package tui
 
 import (
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -11,14 +12,17 @@ import (
 )
 
 // The ways to the check form of the first stack and from there to its fields: container check, HTTP check,
-// address, status and timeout.
+// address, service with port, path and scheme, status and timeout.
 var (
 	toCheckForm = keys("enter", "k")
 	toHTTP      = seq(toCheckForm, keys("down"))
 	toURL       = seq(toCheckForm, keys("down", "down"))
-	toStatus    = seq(toCheckForm, keys("down", "down", "down"))
-	toTimeout   = seq(toCheckForm, keys("down", "down", "down", "down"))
+	toService   = seq(toCheckForm, keys("down", "down", "down"))
+	toStatus    = seq(toCheckForm, downs(7))
+	toTimeout   = seq(toCheckForm, downs(8))
 )
+
+func downs(n int) []string { return slices.Repeat([]string{"down"}, n) }
 
 func backspaces(n int) []string {
 	out := make([]string, n)
@@ -103,7 +107,8 @@ func TestCheckSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
 	send(m, "down", "down")
 	send(m, backspaces(40)...)
 	send(m, typed("https://example.test/up")...)
-	send(m, "down", "backspace", "backspace", "backspace", "2", "0", "4", "down", "backspace", "backspace", "backspace", "3", "0", "s")
+	send(m, downs(5)...)
+	send(m, "backspace", "backspace", "backspace", "2", "0", "4", "down", "backspace", "backspace", "backspace", "3", "0", "s")
 	send(m, "f2", "y")
 	if len(b.settingsSets) != 1 {
 		t.Fatalf("sets %+v", b.settingsSets)
@@ -280,7 +285,7 @@ func TestCheckSavesTheResponseTexts(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
 	send(m, toCheckForm...)
-	send(m, "down", "down", "down", "down", "down") // to contains
+	send(m, downs(9)...) // to contains
 	send(m, typed("ready")...)
 	send(m, "down")
 	send(m, typed("in progress")...)
@@ -292,5 +297,49 @@ func TestCheckSavesTheResponseTexts(t *testing.T) {
 	}
 	if h := b.settingsSets[0].Settings.Check.HTTP; h.Contains != "ready" || h.Excludes != "in progress" {
 		t.Fatalf("http %+v", *h)
+	}
+}
+
+func TestCheckSavesAServiceInPlaceOfTheAddress(t *testing.T) {
+	b := updateBackend()
+	m := newSettingsModel(t, b)
+	send(m, toCheckForm...)
+	send(m, "down", "down")
+	send(m, backspaces(40)...)
+	send(m, "down")
+	send(m, typed("app")...)
+	send(m, "down")
+	send(m, typed("8080")...)
+	send(m, "down", "down", "right") // scheme https, the path stays /
+	send(m, "f2")
+	contains(t, m, "check.http.service", "check.http.port", "check.http.scheme")
+	send(m, "y")
+	if len(b.settingsSets) != 1 {
+		t.Fatalf("sets %+v", b.settingsSets)
+	}
+	got := b.settingsSets[0].Settings.Check.HTTP
+	if got.URL != "" || got.Service != "app" || got.Port != 8080 || got.Path != "" || got.Scheme != "https" {
+		t.Fatalf("http %+v", *got)
+	}
+}
+
+func TestCheckRefusesBothFormsAndNeitherAndAWrongPort(t *testing.T) {
+	for name, c := range map[string]struct {
+		keys []string
+		want string
+	}{
+		"both":         {append(append(slices.Clone(toService), typed("app")...), "f2"), "either an address or a service"},
+		"neither":      {append(append(slices.Clone(toURL), backspaces(40)...), "f2"), "needs an address or a service"},
+		"port missing": {append(append(append(append(slices.Clone(toURL), backspaces(40)...), "down"), typed("app")...), "f2"), "port is a whole number"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			b := updateBackend()
+			m := newSettingsModel(t, b)
+			send(m, c.keys...)
+			contains(t, m, c.want)
+			if len(b.settingsSets) != 0 {
+				t.Fatal("a refused form must send nothing")
+			}
+		})
 	}
 }
