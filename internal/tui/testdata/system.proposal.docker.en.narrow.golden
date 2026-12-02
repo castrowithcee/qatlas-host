@@ -2,10 +2,13 @@
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
    Users   Groups   Folders  [Proposals]  Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
-  ⚠ Proposal h-0001 from ben                                                    
+  ⚠ Why proposed: “Cleo needs to build images for the demo stacks.” Proposal h- 
+    0001 from ben                                                               
                                                                                 
   Yes goes on to the question that shows the commands. Nothing is applied before
   you answer that one.                                                          
+  why proposed: Cleo needs to build images for the demo stacks.                 
+                                                                                
   from       ben (1001)                                                         
   submitted  10-30 16:00                                                        
   expires    11-13 16:00                                                        
@@ -18,7 +21,4 @@
                                                                                 
   Commands, as typed by hand                                                    
     $ usermod -aG docker cleo                                                   
-                                                                                
-                                                                                
-                                                                                
 y approve  n/esc/enter close                                          ↑/↓ scroll

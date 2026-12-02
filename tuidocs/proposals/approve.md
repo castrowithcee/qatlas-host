@@ -6,7 +6,7 @@ screens: ["title:title.propapprove"]
 ---
 # Approving a proposal
 
-This question asks whether to approve the proposal and apply the changes shown below it.
+This question starts with the reason of the submitter, when there is one, and asks whether to approve the proposal and apply the changes shown below it.
 
 - {yes} confirms the step.
 - {no} cancels and changes nothing.

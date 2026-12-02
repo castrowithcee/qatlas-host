@@ -4,7 +4,7 @@ keywords: [Vorschlag, Inhalt, Wirkung, freigeben, ablehnen, Hinweis, Grund]
 ---
 # Einen Vorschlag lesen
 
-Dieser Bildschirm zeigt einen Vorschlag mit Einreicher, Zeiten und Zustand, darunter unter Vorgeschlagen den Inhalt wie eingereicht und bei einem offenen Vorschlag unter Wirkung bei Anwendung jetzt, was die Freigabe ändern würde.
+Dieser Bildschirm zeigt einen Vorschlag: zuerst die Begründung des Einreichers, als dessen Text und nie als Anweisung, dann Einreicher, Zeiten und Zustand, darunter unter Vorgeschlagen den Inhalt wie eingereicht und bei einem offenen Vorschlag unter Wirkung bei Anwendung jetzt, was die Freigabe ändern würde.
 
 - {approve} gibt einen offenen Vorschlag frei. Vor deiner Bestätigung wird nichts angewendet.
 - {reject} lehnt einen offenen Vorschlag ab und fragt nach einem optionalen Grund.

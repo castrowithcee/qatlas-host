@@ -80,7 +80,8 @@ func proposalColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []k
 	}
 	return []kittui.Column{
 		{Title: textColKind},
-		{Title: textColSubmitter, Flex: true},
+		{Title: textColSubmitter},
+		{Title: textColReason, Flex: true},
 		{Title: textColSubmitted},
 		{Title: textColExpires, Optional: true},
 		{Title: textColState, Tone: tone},
@@ -176,7 +177,7 @@ func (m *Model) fillProposals() {
 		word, tone := m.proposalStateWord(p.State)
 		m.propTones[word] = tone
 		items[i] = kittui.ListItem{ID: id, Cells: []string{m.proposalKindWord(p.Kind), proposalShort(p.SubmitterName),
-			m.proposalTime(p.Submitted), m.proposalTime(p.Expires), word}}
+			m.reasonCell(p.Reason), m.proposalTime(p.Submitted), m.proposalTime(p.Expires), word}}
 		m.propByID[id] = p
 	}
 	if err := m.propList.SetItems(items); err != nil {
@@ -354,27 +355,7 @@ func (m *Model) proposalLines(width int) []string {
 		return append(lines, m.line(detailMargin, kittui.StyleHint, t.Lookup(textDetailLoading), width))
 	}
 	p := v.info
-	state, tone := m.proposalStateWord(p.State)
-	fields := []field{
-		{t.Lookup(textPropFieldSubmitter), fmt.Sprintf("%s (%d)", proposalShort(p.SubmitterName), p.SubmitterUID), kittui.StyleText},
-		{t.Lookup(textPropFieldSubmitted), m.proposalTime(p.Submitted), kittui.StyleText},
-		{t.Lookup(textPropFieldExpires), m.proposalTime(p.Expires), kittui.StyleText},
-		{t.Lookup(textPropFieldState), state, tone},
-	}
-	if v.engine != "" {
-		fields = append(fields, field{t.Lookup(textPropFieldEngine), v.engine, kittui.StyleText})
-	}
-	lines = append(lines, m.fieldLines(fields, width)...)
-	if p.Message != "" {
-		style, label := kittui.StyleText, textPropMessage
-		switch p.State {
-		case control.ProposalFailed:
-			style, label = kittui.StyleFail, textPropFailure
-		case control.ProposalRejected:
-			label = textPropReason
-		}
-		lines = append(lines, m.wrapped(detailIndent, style, t.Lookup(label, proposalShort(p.Message)), width)...)
-	}
+	lines = append(lines, m.proposalHeader(p.ProposalInfo, v.engine, width)...)
 	lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textPropHeadContent), width))
 	if isKindProposal(p.Kind) {
 		if v.contentBad {

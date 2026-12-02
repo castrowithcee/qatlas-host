@@ -4,7 +4,7 @@ keywords: [Vorschlag, freigeben, Startpasswort, freie Befehle, ausführen, Ergeb
 ---
 # Vorschlag einer Änderung
 
-Das Blatt zeigt, wer ihn vorgeschlagen hat und in welchem Zustand, die Änderung als Satz, eine rote Warnung, wo sie root, ein Systemkonto, das Docker-Recht oder einen Systempfad berührt, und die genauen Befehle, wie von Hand getippt.
+Das Blatt beginnt mit der Begründung des Einreichers, als dessen Text, und zeigt, wer ihn vorgeschlagen hat und in welchem Zustand, die Änderung als Satz, eine rote Warnung, wo sie root, ein Systemkonto, das Docker-Recht oder einen Systempfad berührt, und die genauen Befehle, wie von Hand getippt.
 
 ## Vorschlag
 

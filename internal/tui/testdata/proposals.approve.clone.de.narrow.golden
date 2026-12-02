@@ -1,7 +1,8 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
    1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
 ────────────────────────────────────────────────────────────────────────────────
-  ⚠ Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example         
+  ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy    
+    them.“ Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example  
     anwenden?                                                                   
                                                                                 
   Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten        
@@ -20,5 +21,4 @@
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                    
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal 
     neu startet.                                                                
-                                                                                
 y ja, ausführen  n/esc/enter abbrechen                              ↑/↓ Scrollen

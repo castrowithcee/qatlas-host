@@ -3,6 +3,8 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner                                                                                                    p-0004
                                                                                                                         
+  Begründung: Clone the shared demo stacks \x1b[31mso the team can deploy them.                                         
+                                                                                                                        
   von          ben (1002)                                                                                               
   eingereicht  10-30 09:00                                                                                              
   läuft ab     11-13 09:00                                                                                              
@@ -26,8 +28,6 @@
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.                                        
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

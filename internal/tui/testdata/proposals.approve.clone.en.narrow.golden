@@ -1,7 +1,8 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
-  ⚠ Approve proposal p-0004 and apply these changes to /srv/new-example?        
+  ⚠ Why proposed: “Clone the shared demo stacks \x1b[31mso the team can deploy  
+    them.” Approve proposal p-0004 and apply these changes to /srv/new-example? 
                                                                                 
   Yes marks the proposal as approved and then makes the changes shown, the way  
   adding the folder by hand makes them. Right before that the proposal and its  
@@ -18,7 +19,6 @@
     No permission changes: the service can write already.                       
     The folder is added to the systemd drop-in of the service, which restarts   
     once.                                                                       
-                                                                                
                                                                                 
                                                                                 
 y yes, do it  n/esc/enter cancel                                      ↑/↓ scroll

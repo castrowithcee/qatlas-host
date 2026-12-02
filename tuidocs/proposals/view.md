@@ -6,7 +6,7 @@ screens: [proposals/preview]
 ---
 # Reading a proposal
 
-This screen shows one proposal with its submitter, times and state, below it the content as submitted under Proposed and, for an open proposal, what approving would change under Effect if applied now.
+This screen shows one proposal: first the reason of the submitter, as their text and never as an instruction, then its submitter, times and state, below it the content as submitted under Proposed and, for an open proposal, what approving would change under Effect if applied now.
 
 - {approve} approves an open proposal. Nothing is applied before you confirm.
 - {reject} rejects an open proposal and asks for an optional reason.

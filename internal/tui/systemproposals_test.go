@@ -79,7 +79,7 @@ func demoHostProposals(t *testing.T) *fakeHostProposals {
 		return control.ProposalInfo{ID: id, Kind: control.ProposalKindHostChange, State: state, Fingerprint: "fp-" + id,
 			SubmitterUID: uid, SubmitterName: who, Submitted: s, Expires: s.Add(control.ProposalLifetime), Message: msg}
 	}
-	return &fakeHostProposals{
+	h := &fakeHostProposals{
 		list: []control.ProposalInfo{
 			info(propDocker, control.ProposalOpen, "ben", 1001, 30, 16, ""),
 			info(propCreate, control.ProposalOpen, "ada", 1000, 30, 9, ""),
@@ -93,6 +93,8 @@ func demoHostProposals(t *testing.T) *fakeHostProposals {
 			propLock:   {Action: hostchange.ActionUserLock, Args: []string{"cleo"}},
 		},
 	}
+	h.list[0].Reason = "Cleo needs to build images for the demo stacks."
+	return h
 }
 
 // toProposalsPage opens the proposals page of the System area with the invented proposals of the host service.

@@ -4,7 +4,7 @@ keywords: [freigeben, bestätigen, sudo, Host-Schlüssel, Engine]
 ---
 # Einen Vorschlag freigeben
 
-Diese Frage will wissen, ob du den Vorschlag freigibst und die darunter gezeigten Änderungen anwendest.
+Diese Frage beginnt mit der Begründung des Einreichers, wenn es eine gibt, und will wissen, ob du den Vorschlag freigibst und die darunter gezeigten Änderungen anwendest.
 
 - {yes} bestätigt den Schritt.
 - {no} bricht ab und ändert nichts.

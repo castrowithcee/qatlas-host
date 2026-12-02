@@ -6,7 +6,7 @@ screens: ["title:title.hostproposal", "title:title.hostproppassword", "title:tit
 ---
 # Proposal of a change
 
-The sheet shows who proposed it and in which state, the change as a sentence, a red warning where it reaches root, a system account, the Docker right or a system path, and the exact commands as typed by hand.
+The sheet starts with the reason of the submitter, as their text, and shows who proposed it and in which state, the change as a sentence, a red warning where it reaches root, a system account, the Docker right or a system path, and the exact commands as typed by hand.
 
 ## Proposal
 

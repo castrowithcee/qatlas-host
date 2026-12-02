@@ -1,13 +1,13 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
-  KIND          FROM  SUBMITTED    EXPIRES      STATE                           
-  ──────────────────────────────────────────────────────                        
-> stack folder  ana   10-30 16:00  11-13 16:00  open                            
-  stack folder  ben   10-30 09:00  11-13 09:00  open                            
-  network-rule  ana   10-29 12:00  11-12 12:00  open                            
-  stack folder  ben   10-28 08:00  11-11 08:00  rejected                        
-  stack folder  ana   10-27 15:00  11-10 15:00  failed                          
+  KIND          FROM  REASON                  SUBMITTED    EXPIRES      STATE   
+  ──────────────────────────────────────────────────────────────────────────────
+> stack folder  ana   The demo stacks live …  10-30 16:00  11-13 16:00  open    
+  stack folder  ben   Clone the shared demo…  10-30 09:00  11-13 09:00  open    
+  network-rule  ana   -                       10-29 12:00  11-12 12:00  open    
+  stack folder  ben   -                       10-28 08:00  11-11 08:00  rejected
+  stack folder  ana   -                       10-27 15:00  11-10 15:00  failed  
                                                                                 
                                                                                 
                                                                                 
