@@ -27,7 +27,9 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"prefix, variant and build marker of the current tag are candidates, never a pre-release or a moving tag\n" +
 	"such as 'latest' or '2'; a filter narrows that further and is not anchored, so write ^ and $ yourself (see\n" +
 	"qhost help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
-	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n\n" +
+	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n" +
+	"A variable that is the tag of several images lists one row per image and only offers versions all those\n" +
+	"images have; if the registry cannot be asked for one of them, every row of the variable shows an error.\n\n" +
 	"Several stacks may be named, if they are all in one engine; the result lists them in the order given.\n\n" +
 	"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
 	"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +

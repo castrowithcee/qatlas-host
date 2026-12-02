@@ -1853,10 +1853,22 @@ type ProposalRejectArgs struct {
 }
 
 // ProposalResultArgs are the arguments of ProposalResultCommand: whether the change of an approved proposal was
-// applied and, if not, why.
+// applied and, if not, why. Retry says the change was turned away for a reason that may pass, so the proposal
+// opens again with Message as its note instead of failing.
 type ProposalResultArgs struct {
 	ID          string `json:"id"`
 	Fingerprint string `json:"fingerprint"`
 	Applied     bool   `json:"applied"`
+	Retry       bool   `json:"retry,omitempty"`
 	Message     string `json:"message,omitempty"`
+}
+
+// TurnedAwayForNow says err is the refusal of a change that may pass later: the working copy is busy, a run is
+// active or the stack has local changes. Any other refusal is final for the proposal.
+func TurnedAwayForNow(err error) bool {
+	var e *Error
+	if !errors.As(err, &e) {
+		return false
+	}
+	return e.Code == CodeBusy || e.Code == CodeRunActive || e.Code == CodeLocalChanges
 }
