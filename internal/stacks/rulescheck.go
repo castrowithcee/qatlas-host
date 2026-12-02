@@ -3,8 +3,10 @@ package stacks
 import (
 	"errors"
 	"fmt"
+	"maps"
 	"net/url"
 	"regexp"
+	"slices"
 	"sort"
 	"time"
 
@@ -159,4 +161,38 @@ func ownSettings(settingsOf func(string) (*Rules, error), name string) (*Rules, 
 		return rules, errors.New("stack settings: update.promote_source: a stack cannot be its own source")
 	}
 	return rules, err
+}
+
+// UnusedRule is a settings entry that names a variable no image of the stack uses as its tag.
+type UnusedRule struct{ Field, Variable string }
+
+func (u UnusedRule) String() string {
+	return fmt.Sprintf("%s.%s: no service image uses this variable as its tag, so the entry has no effect", u.Field, u.Variable)
+}
+
+// UnusedRuleFix is the way out of a variable that was renamed.
+const UnusedRuleFix = "To rename a version variable: add the settings for the new variable, commit the changed compose files and .env, then remove the settings of the old variable."
+
+// unusedRules returns the entries of rules that name a variable none of images has, sorted by field and variable.
+func unusedRules(rules *Rules, images []ImageVar) []UnusedRule {
+	known := map[string]bool{}
+	for _, img := range images {
+		known[img.Var] = true
+	}
+	var out []UnusedRule
+	for _, f := range []struct {
+		name string
+		vars []string
+	}{
+		{"update.tags", slices.Collect(maps.Keys(rules.Update.Tags))},
+		{"update.changelog", slices.Collect(maps.Keys(rules.Update.Changelog))},
+	} {
+		slices.Sort(f.vars)
+		for _, v := range f.vars {
+			if !known[v] {
+				out = append(out, UnusedRule{f.name, v})
+			}
+		}
+	}
+	return out
 }
