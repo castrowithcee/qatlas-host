@@ -1,6 +1,7 @@
 package stacks
 
 import (
+	"errors"
 	"os/exec"
 	"path/filepath"
 	"slices"
@@ -94,5 +95,16 @@ func TestSettingsRefuseBackupPathOutsideDataDirs(t *testing.T) {
 		case !ok && (with.Err == nil || !IsSettingsError(with.Err) || !strings.Contains(with.Err.Error(), "not a data folder")):
 			t.Errorf("%s: err = %v", path, with.Err)
 		}
+	}
+}
+
+func TestHostMountsLeaveReadOnlyReferencedConfigurationToTheRepository(t *testing.T) {
+	s := gitStack(t, mountFiles())
+	if got, want := s.HostMounts(), []string{"acme.json", "data", "local-files", "site"}; !slices.Equal(got, want) {
+		t.Fatalf("host mounts = %v, want %v", got, want)
+	}
+	s.Err = errors.New("unreadable")
+	if got := s.HostMounts(); !slices.Equal(got, s.BindMounts) {
+		t.Fatalf("host mounts of an unreadable stack = %v, want all", got)
 	}
 }

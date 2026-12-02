@@ -189,7 +189,7 @@ func (m *mover) checkProject(list []stacks.Stack) {
 		return
 	}
 	st := list[0]
-	m.res.BindMounts = mapAll(st.BindMounts, maskControl)
+	m.res.BindMounts = mapAll(st.DataMounts(), maskControl)
 	red := &redact.Redactor{}
 	registerStackSecrets(red, st)
 	for _, val := range st.Env {

@@ -687,8 +687,8 @@ func normalize(s State) State {
 }
 
 // classify maps the local changes to the stack folders they lie in. Changes to <stack>/secrets.env and below
-// <stack>/data/ are the host's own and count as neither, and so are untracked files below a bind mount of the
-// stack in list (Stack.BindMounts); a changed tracked file there still counts. dirty is true when a counted
+// <stack>/data/ are the host's own and count as neither, and so are untracked files below a host mount of the
+// stack in list (Stack.HostMounts); a changed tracked file there still counts. dirty is true when a counted
 // change lies outside every stack in list, also in a folder that is none; a change inside a stack is that
 // stack's alone (byStack). A root stack in list holds every path but those below
 // stacks.SettingsTop.

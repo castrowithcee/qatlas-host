@@ -15,8 +15,8 @@ import (
 
 const changesNote = "<id|path> is the id or the absolute path of a bound stack folder, as 'qhost source list' shows them; the files are paths relative to " +
 	"that folder, as 'qhost source changes' lists them. Only the files that hold a stack back count, as the finding " +
-	"local-changes names them: secrets.env, the data folder of a stack and new files below a bind mount of a stack are " +
-	"the host's own and never appear."
+	"local-changes names them: secrets.env, the data folder of a stack and new files below a bind mount that holds data are " +
+	"the host's own and never appear; new files in a read-only mounted configuration folder do."
 
 // folderArg checks the stack folder of a source command: absolute and clean.
 func folderArg(path string) error {
