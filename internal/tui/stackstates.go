@@ -37,6 +37,13 @@ var resultTexts = map[string]kittui.TextID{
 	"rollback-failed": textResultRollbackFailed, "not-ready": textResultNotReady,
 }
 
+var ceilingTexts = map[string]kittui.TextID{
+	"patch": textCeilingPatch, "minor": textCeilingMinor, "major": textCeilingMajor,
+}
+
+// modeShortTexts are the modes in the short form the table cell uses beside a ceiling.
+var modeShortTexts = map[string]kittui.TextID{"automatic": textModeAutomaticShort, "manual": textModeManualShort}
+
 var modeTexts = map[string]kittui.TextID{
 	"automatic": textModeAutomatic, "manual": textModeManual, "none": textModeNone,
 }

@@ -488,9 +488,9 @@ func demoBackend() *fakeBackend {
 				{Name: "wiki", Deployed: commitA, Pinned: since, LastRun: "succeeded", Findings: []control.FindingInfo{}},
 			}}},
 		stacks: control.StacksResult{Stacks: []control.StackInfo{
-			{Name: "demo-stack", Update: "automatic", Images: []control.ImageInfo{{Service: "app", Image: "example/app", Var: "APP_VERSION", Version: "1.4.2"}}},
-			{Name: "mail-relay", Update: "manual", Images: []control.ImageInfo{{Service: "relay", Image: "example/relay", Var: "RELAY_VERSION", Version: "3.1"}}},
-			{Name: "photo-album", Update: "automatic", Images: []control.ImageInfo{{Service: "web", Image: "example/album", Var: "ALBUM_VERSION", Version: "2.0.1"}}},
+			{Name: "demo-stack", Update: "automatic", Ceiling: "minor", Images: []control.ImageInfo{{Service: "app", Image: "example/app", Var: "APP_VERSION", Version: "1.4.2"}}},
+			{Name: "mail-relay", Update: "manual", Ceiling: "major", Images: []control.ImageInfo{{Service: "relay", Image: "example/relay", Var: "RELAY_VERSION", Version: "3.1"}}},
+			{Name: "photo-album", Update: "automatic", Ceiling: "major", Images: []control.ImageInfo{{Service: "web", Image: "example/album", Var: "ALBUM_VERSION", Version: "2.0.1"}}},
 			{Name: "web-shop", Update: "automatic", Images: []control.ImageInfo{
 				{Service: "shop", Image: "example/shop", Var: "SHOP_VERSION", Version: "5.2.0"},
 				{Service: "db", Image: "example/db", Var: "DB_VERSION", Version: "16.4"}}},

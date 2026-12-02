@@ -16,6 +16,8 @@ Auf einer Ordnerzeile:
 - {delete} löst den Ordner.
 - {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat.
 
+Die Spalte Modus zeigt den Update-Modus und, nach einem Punkt, den höchsten Versionsschritt, bis zu dem der Stack von selbst aktualisiert: patch, minor oder major. Ein Stack ohne Einstellungen zeigt none und keinen Schritt. Im Modus automatic steht major in der Warnfarbe.
+
 Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird, außer ein Lauf ist aktiv oder ein Fehler wird gezeigt. Die Details des Stacks erklären die Beobachtung.
 
 Auf einer Stack-Zeile:

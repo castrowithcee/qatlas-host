@@ -123,6 +123,7 @@ type stackRow struct {
 	avail     availability
 	available []string
 	mode      string
+	ceiling   string // the highest release step the settings allow; empty without settings
 	trigger   string
 	interval  int
 	// promoteSource is the stack the settings name as the source of a promotion; empty when none.
@@ -341,18 +342,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 	case availNotComparable:
 		available = t.Lookup(textAvailNotComparable)
 	}
-	mode := r.mode
-	if id, ok := modeTexts[mode]; ok {
-		mode = t.Lookup(id)
-	} else if mode == "" {
-		mode = none
-	}
-	switch r.trigger {
-	case "interval":
-		mode = t.Lookup(textCellInterval, mode, r.interval)
-	case "webhook":
-		mode = t.Lookup(textCellWebhook, mode)
-	}
+	mode := modeCell(r, t, tones, none)
 	state := r.stateCell(t, loc)
 	tones[state] = stateTones[r.state]
 
@@ -374,4 +364,31 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 		}
 	}
 	return []string{r.name, current, available, mode, state, last, findings}
+}
+
+// modeCell is the update mode of a row with its ceiling and trigger. The ceiling major under the mode automatic
+// is toned as a warning; the word stays in the text, so the cell reads without colour.
+func modeCell(r stackRow, t kittui.Translator, tones map[string]kittui.TextStyle, none string) string {
+	mode := r.mode
+	if id, ok := modeTexts[mode]; ok {
+		mode = t.Lookup(id)
+	} else if mode == "" {
+		mode = none
+	}
+	if id, ok := ceilingTexts[r.ceiling]; ok && r.mode != "none" {
+		if short, ok := modeShortTexts[r.mode]; ok {
+			mode = t.Lookup(short)
+		}
+		mode += " · " + t.Lookup(id)
+	}
+	switch r.trigger {
+	case "interval":
+		mode = t.Lookup(textCellInterval, mode, r.interval)
+	case "webhook":
+		mode = t.Lookup(textCellWebhook, mode)
+	}
+	if r.mode == "automatic" && r.ceiling == "major" {
+		tones[mode] = kittui.StyleWarn
+	}
+	return mode
 }

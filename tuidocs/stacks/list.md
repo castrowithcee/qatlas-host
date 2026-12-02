@@ -18,6 +18,8 @@ On a folder row:
 - {delete} releases the folder.
 - {files} opens the files of the folder. {changes} opens its changes, where it has any.
 
+The Mode column shows the update mode and, after a dot, the highest release step the stack updates to by itself: patch, minor or major. A stack without settings shows none and no step. In the mode automatic, major is shown in the warning colour.
+
 The State column shows "observed until HH:MM" while an update is under observation, unless a run is active or a failure is shown. The detail of the stack explains the observation.
 
 On a stack row:
