@@ -1,6 +1,6 @@
 ---
 title: Deploy-Dienst einrichten
-keywords: [Deploy-Dienst, Einrichten, Reparieren, läuft nicht, Kanal abgelehnt, rootless, System-Engine, Docker, root]
+keywords: [Deploy-Dienst, Einrichten, Reparieren, Doctor, Befunde, läuft nicht, Kanal abgelehnt, rootless, System-Engine, Docker, root]
 ---
 # Deploy-Dienst einrichten
 
@@ -25,6 +25,6 @@ Ohne root fragt das Einrichten vor dem Start nach dem sudo-Passwort. Ist der Die
 
 Die Oberfläche startet auch, wenn ein eingerichteter Deploy-Dienst nicht antwortet. Dieselben Bereiche zeigen dann die Ursache statt der Einrichtung: Der Dienst läuft nicht, oder sein Kanal hat die Verbindung abgelehnt, weil Besitzer oder Modus des Kanalordners oder der Benutzer, als der der Dienst läuft, nicht dem entspricht, was der Host erwartet. Einstellungen und System bleiben bedienbar.
 
-{setupdeploy} repariert den Deploy-Dienst der System-Engine. Der Dialog zeigt, was nicht stimmt, als die genauen Schritte, die als root laufen, und vor deiner Antwort Ja läuft nichts. Ohne root fragt er zuerst nach dem sudo-Passwort. Hat die Reparatur gewirkt, verschwindet der Hinweis beim nächsten Lesen.
+{setupdeploy} öffnet die Befunde des Doctors, gefiltert auf den Deploy-Dienst. Sie nennen zu jedem Befund die Ursache und den nächsten Schritt. Eine Reparatur braucht deine Antwort Ja auf eine Frage, die ihren Plan zeigt, und fragt ohne root zuerst nach dem sudo-Passwort. Hat eine Reparatur gewirkt, prüft die Ansicht erneut und zeigt den neuen Stand, und der Hinweis verschwindet beim nächsten Lesen.
 
-Findet die Einrichtung keinen Schritt zum Reparieren, sagt der Hinweis das und bietet keine Reparatur an. Das Dienstlog nennt dann den Grund: System, Log zeigt es, und die Kommandozeile zeigt es mit journalctl -u qhost-deploy. Eine rootless Instanz, die nicht antwortet, wird im Bereich genannt und hier nicht repariert.
+Der Befehl `:doctor` öffnet dieselben Befunde in jedem Bereich, ungefiltert. Auch das Dienstlog nennt den Grund: System, Log zeigt es, und die Kommandozeile zeigt es mit journalctl -u qhost-deploy. Eine rootless Instanz, die nicht antwortet, wird im Bereich genannt und in den Befunden gezeigt.
