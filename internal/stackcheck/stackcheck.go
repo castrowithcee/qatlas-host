@@ -92,9 +92,10 @@ type Git interface {
 	IsIgnored(ctx context.Context, path string) (bool, error)
 }
 
+// isComplete reports whether tag is a stable version with a MAJOR.MINOR.PATCH core, which version.Select compares.
 func isComplete(tag string) bool {
-	_, ok := version.ParseCore(tag)
-	return ok
+	p, ok := version.Split(tag)
+	return ok && !p.Prerelease
 }
 
 // Option changes what Check assumes about the host.
@@ -317,8 +318,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 					"Set " + img.Var + " in .env and drop the default from the image reference."}
 			}
 		case !isComplete(img.Value):
-			skipped = append(skipped, problem{fmt.Sprintf("service %s, image %s: variable %s holds %q, which has no MAJOR.MINOR.PATCH core", img.Service, img.Image, img.Var, img.Value),
-				"Set " + img.Var + " in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3."})
+			skipped = append(skipped, incompleteProblem(img))
 		case !slices.Contains(vars, img.Var):
 			vars = append(vars, img.Var)
 		}

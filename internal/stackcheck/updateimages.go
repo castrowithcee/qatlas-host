@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/version"
 )
 
 // findingProblems turns the image findings of the stack into the images an update leaves alone. floating names
@@ -22,6 +23,17 @@ func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]boo
 		}
 	}
 	return skipped, floating
+}
+
+// incompleteProblem says why the value of an image's version variable is not compared: it is a pre-release, or it
+// has no MAJOR.MINOR.PATCH core at all.
+func incompleteProblem(img stacks.ImageVar) problem {
+	what, fix := "which has no MAJOR.MINOR.PATCH core", "a release with a MAJOR.MINOR.PATCH core such as 1.2.3."
+	if p, ok := version.Split(img.Value); ok && p.Prerelease {
+		what, fix = "which is a pre-release that qhost does not compare", "a stable release such as 1.2.3."
+	}
+	return problem{fmt.Sprintf("service %s, image %s: variable %s holds %q, %s", img.Service, img.Image, img.Var, img.Value, what),
+		"Set " + img.Var + " in .env to " + fix}
 }
 
 // notUpdated names the first image the update leaves alone, in every update mode.
