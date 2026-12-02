@@ -1,0 +1,40 @@
+◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+  [1 ▤ Stacks]  2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                    [ R erneut prüfen ] [ . reparieren ]
+  ✗ Fehler 1 · ⚠ Warnung 0 · ? nicht geprüft 0 · i Info 0 · ✓ ok 1                                                      
+  SCHWERE   GEGENSTAND                  BEREICH         REPARATUR                                                       
+  ──────────────────────────────────────────────────────────────────                                                    
+> ✗ Fehler  unit of the deploy service  deploy service  braucht root                                                    
+  ✓ ok      unit of the host service    host service                                                                    
+                                                                                                                        
+╭─ unit of the deploy service ────────────────────────────────────────────────────────────────────────────── ✗ Fehler ─╮
+│ ID: deploy-unit                                                                                                      │
+│ Bereich: deploy service                                                                                              │
+│ Ursache: the unit differs from the one of this release                                                               │
+│ Nächster Schritt: Run sudo qhost doctor --fix deploy-unit.                                                           │
+│ Reparatur: Write the unit of this release.                                                                           │
+│   - write /etc/systemd/system/qhost-deploy.service                                                                   │
+│ Die Reparatur braucht root-Rechte.                                                                                   │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+/ Suchen  esc Zurück  m Menü  1-7 Bereich  q Beenden                                                    ↑ Hoch  ↓ Runter

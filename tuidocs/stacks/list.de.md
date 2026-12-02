@@ -23,7 +23,7 @@ Auf einer Stack-Zeile:
 Auf jeder Zeile:
 
 - {search} filtert die Liste. {reload} liest sie neu.
-- {setupdeploy} richtet einen Deploy-Dienst ein oder repariert einen, der nicht antwortet.
+- {setupdeploy} richtet einen Deploy-Dienst ein oder öffnet die Befunde für einen, der nicht antwortet.
 - {area} wechselt den Bereich.
 
 In der Dateiansicht eines Ordners, geöffnet mit {files}:
