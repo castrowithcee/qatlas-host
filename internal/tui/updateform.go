@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -24,6 +25,9 @@ const formUpdate formKind = formFolderURL + 1
 // field. The interface cannot import the rules, so they are repeated here.
 const (
 	maxObserveMinutes   = 1440
+	minRunLimit         = 5 * time.Minute
+	maxRunLimit         = 6 * time.Hour
+	defaultRunLimit     = "30m"
 	minIntervalSecs     = 30
 	maxIntervalSecs     = 86400
 	defaultIntervalSecs = 60
@@ -35,7 +39,7 @@ var (
 	repoOwnerRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]{0,38}$`)
 	repoNameRe  = regexp.MustCompile(`^[A-Za-z0-9._-]{1,100}$`)
 	// fieldPathRe finds the field path the service names in a refusal, such as "update.tags.APP_VERSION:".
-	fieldPathRe = regexp.MustCompile(`update\.(mode|ceiling|major|observe|trigger|interval|tags|changelog|promote_source)(?:\.([A-Za-z0-9_.-]+?))?:`)
+	fieldPathRe = regexp.MustCompile(`update\.(mode|ceiling|major|observe|run_limit|trigger|interval|tags|changelog|promote_source)(?:\.([A-Za-z0-9_.-]+?))?:`)
 )
 
 // Defaults of a stack's rules when it has none, as the service applies them.
@@ -189,6 +193,7 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 			choice("major", textCeilingMajor)),
 		pick("major", textFieldMajor, textHintMajor, u.major, choice("stepwise", textMajorStepwise), choice("direct", textMajorDirect)),
 		textField("observe", textFieldObserve, textHintObserve, strconv.Itoa(u.observe)),
+		textField("run_limit", textFieldRunLimit, textHintRunLimit, u.runLimit),
 		pick("trigger", textFieldTrigger, textHintTrigger, u.trigger, choice("window", textTriggerWindow), choice("interval", textTriggerInterval),
 			choice("webhook", textTriggerWebhook)),
 		textField("interval", textFieldInterval, textHintInterval, strconv.Itoa(u.interval)),
@@ -217,6 +222,7 @@ type updateRules struct {
 	mode, ceiling, major string
 	promoteSource        string
 	observe              int
+	runLimit             string
 	trigger              string
 	interval             int
 	tags, changelog      []listEntry
@@ -225,12 +231,13 @@ type updateRules struct {
 // updateRulesOf are the rules the form shows for the settings: the stored ones, the defaults for what they leave out.
 func updateRulesOf(s control.StackSettings) updateRules {
 	r := updateRules{mode: defaultMode, ceiling: defaultCeiling, major: defaultMajor, observe: defaultObserve,
-		trigger: defaultTrigger, interval: defaultIntervalSecs}
+		runLimit: defaultRunLimit, trigger: defaultTrigger, interval: defaultIntervalSecs}
 	if cur := s.Update; cur != nil {
 		r.mode, r.ceiling, r.major = cmpOr(cur.Mode, defaultMode), cmpOr(cur.Ceiling, defaultCeiling), cmpOr(cur.Major, defaultMajor)
 		if cur.Observe != nil {
 			r.observe = *cur.Observe
 		}
+		r.runLimit = cmpOr(cur.RunLimit, defaultRunLimit)
 		r.trigger = cmpOr(cur.Trigger, defaultTrigger)
 		if cur.Interval != nil {
 			r.interval = *cur.Interval
@@ -251,6 +258,8 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		ps = append(ps, m.bad("observe", textProblemObserve, maxObserveMinutes))
 	}
 	r.observe = n
+	r.runLimit = strings.TrimSpace(v["run_limit"].Text)
+	ps = append(ps, m.checkRunLimit(r.runLimit)...)
 	ps = append(ps, m.checkPromoteSource(r.promoteSource, f.stack)...)
 	if r.trigger == "interval" {
 		iv, err := strconv.Atoi(strings.TrimSpace(v["interval"].Text))
@@ -292,7 +301,7 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 func updateEdit(r updateRules) settingsEdit {
 	return func(s *control.StackSettings) {
 		u := &control.StackUpdateSettings{Mode: r.mode, Ceiling: r.ceiling, Major: r.major, Observe: &r.observe,
-			Tags: mapOf(r.tags), Changelog: mapOf(r.changelog), PromoteSource: r.promoteSource}
+			RunLimit: r.runLimit, Tags: mapOf(r.tags), Changelog: mapOf(r.changelog), PromoteSource: r.promoteSource}
 		if r.trigger == "interval" {
 			u.Trigger, u.Interval = r.trigger, &r.interval
 		} else if r.trigger != defaultTrigger {
@@ -304,7 +313,7 @@ func updateEdit(r updateRules) settingsEdit {
 
 // updateDoc is what the form shows of the rules, as the settings file names it.
 func updateDoc(r updateRules) any {
-	u := map[string]any{"mode": r.mode, "ceiling": r.ceiling, "major": r.major, "observe": r.observe, "trigger": r.trigger}
+	u := map[string]any{"mode": r.mode, "ceiling": r.ceiling, "major": r.major, "observe": r.observe, "run_limit": r.runLimit, "trigger": r.trigger}
 	if r.trigger == "interval" {
 		u["interval"] = r.interval
 	}
@@ -344,6 +353,14 @@ func (m *Model) formUpdateLines(f *settingsForm, width int) []string {
 func (m *Model) checkPromoteSource(source, stack string) []kittui.FormProblem {
 	if source != "" && (!stackNameRe.MatchString(source) || source == stack) {
 		return []kittui.FormProblem{m.bad("promote_source", textProblemPromoteSource)}
+	}
+	return nil
+}
+
+// checkRunLimit refuses a run time limit outside the bounds of the rules.
+func (m *Model) checkRunLimit(text string) []kittui.FormProblem {
+	if d, err := time.ParseDuration(text); err != nil || d < minRunLimit || d > maxRunLimit {
+		return []kittui.FormProblem{m.bad("run_limit", textProblemRunLimit)}
 	}
 	return nil
 }

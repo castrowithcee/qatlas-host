@@ -16,24 +16,24 @@
   Adresse (URL)             ╔═ Prüfung eines Stacks ═══════════════════════════════════════╗                           │
                             ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║───────────────────────────╯
                             ║                                                              ║───────────────────────────╮
-  Erwarteter Status         ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                           │
+  Dienst                    ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                           │
                             ║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║───────────────────────────╯
                             ║ beim nächsten Deploy, der Vergleich bei der nächsten         ║───────────────────────────╮
-  Bereit innerhalb          ║ Übernahme.                                                   ║                           │
+  Port des Dienstes         ║ Übernahme.                                                   ║                           │
                             ║ check.containers: true -> false                              ║───────────────────────────╯
                             ║                                                              ║───────────────────────────╮
-  Antwort muss enthalten    ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+  Pfad                      ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╯
                             ╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
-  Antwort darf nicht enthalten     │ leer                                                                              │
+  Schema                           │ http                                                                            ▾ │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
-  Images bei Übernahme vergleichen │ aus                                                                             ▾ │
+  Erwarteter Status                │ 200                                                                               │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
+  Bereit innerhalb                 │ 5m                                                                                │
+                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
