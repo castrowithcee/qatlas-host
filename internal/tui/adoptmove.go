@@ -173,7 +173,11 @@ func (m *Model) moveLines(f *moveFlow, width int) []string {
 	if len(res.Excluded) > 0 {
 		var left []string
 		for _, e := range res.Excluded {
-			left = append(left, t.Lookup(textExcludedEntry, e.Path, e.Reason))
+			entry := t.Lookup(textExcludedEntry, e.Path, e.Reason)
+			if e.Selectable {
+				entry = t.Lookup(textExcludedChoosable, e.Path, e.Reason)
+			}
+			left = append(left, entry)
 		}
 		lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadExcluded, len(left)), width))
 		lines = append(lines, m.entryLines(left, width)...)
