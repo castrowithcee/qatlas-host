@@ -4,9 +4,10 @@ on:
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -41,3 +42,57 @@ jobs:
         run: |
           GOOS=linux GOARCH=amd64 go build -o /dev/null .
           GOOS=linux GOARCH=arm64 go build -o /dev/null .
+
+  # Targeted scenarios: the sections of the update path run when a pull request changes it. The full scenario
+  # runs only in the final check.
+  scenarios:
+    name: scenarios (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "8G"
+      TEST_TIMEOUT: "15m"
+      TEST_TIMEOUT_E2E: "45m"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: selfupdate
+            sections: selfupdate uninstall
+          - part: old-release
+            sections: old-release
+    steps:
+      # Full history: the changed paths are read against the base, and old-release builds old releases from tags.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Changed paths of the update path
+        id: paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+        run: |
+          if git diff --name-only "$BASE" HEAD | grep -qE '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate)/|internal/cli/self(update|migrate)|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'; then
+            echo run=true >>"$GITHUB_OUTPUT"
+          else
+            echo run=false >>"$GITHUB_OUTPUT"
+            echo "No change to the update path, the scenario is skipped."
+          fi
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        if: steps.paths.outputs.run == 'true'
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install just
+        if: steps.paths.outputs.run == 'true'
+        run: sudo apt-get update -q && sudo apt-get install -y -q just
+      - name: Scenario
+        if: steps.paths.outputs.run == 'true'
+        env:
+          SECTIONS: ${{ matrix.sections }}
+        run: |
+          just deps
+          just test-e2e $SECTIONS
