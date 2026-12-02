@@ -2,12 +2,12 @@
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
    Benutzer   Gruppen   Ordner   Vorschläge  [Änderungen]  Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+                                                            [ enter rückgängig ]
   ZEIT              VON   ÄNDERUNG                ERGEBNIS            RÜCKGÄNGIG
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-1╔═ Host ändern ════════════════════════════════════════════════╗glich   
-  2026-1║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║        
+  ──────╔═ Host ändern ════════════════════════════════════════════════╗────────
+> 2026-1║ ⚠ Änderung rückgängig machen: Change /srv/media: owner cleo, ║glich   
   2026-1║   group media; the owner gets read and write, the group      ║        
-        ║   read, everyone else nothing.                               ║        
+  2026-1║   read, everyone else nothing.                               ║        
         ║                                                              ║        
         ║ Läuft mit sudo und steht im Journal. Das Rückgängigmachen    ║        
         ║ selbst lässt sich nicht rückgängig machen.                   ║        
