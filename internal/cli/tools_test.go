@@ -14,6 +14,7 @@ var notFunctions = map[string]string{
 	"tui":                    "opens the terminal interface, which calls the same functions itself",
 	"manpage":                "writes the manual pages of the program",
 	"version":                "prints the version of the program",
+	"agent-guide":            "prints or writes the guide for agents, a text of the program that reads no service",
 	"run":                    "runs the host service process in the foreground",
 	"deploy-service run":     "runs the deploy service process in the foreground",
 	"hook-service run":       "runs the webhook receiver process in the foreground",

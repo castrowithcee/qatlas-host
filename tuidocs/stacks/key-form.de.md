@@ -1,23 +1,19 @@
 ---
 title: Deploy-Schlüssel setzen
-keywords: [Deploy-Schlüssel, hinterlegen, erzeugen, ersetzen, privater Schlüssel, Schlüsseldatei]
+keywords: [Deploy-Schlüssel, hinterlegen, erzeugen, ersetzen, Schlüsseldatei]
 ---
 # Deploy-Schlüssel setzen
 
-Die Seite Deploy-Schlüssel ist das Formular: Seine Felder sind sofort sichtbar, und der Fokus beginnt auf der Tab-Zeile. {down} oder ein Klick geht ins Formular, {edit} ebenso. Das Formular fragt, ob du einen vorhandenen Schlüssel hinterlegst oder den Dienst einen neuen erzeugen lässt. Das Hinterlegen nimmt den OpenSSH-Privatschlüssel ohne Passphrase entweder eingefügt oder aus einer Schlüsseldatei, nicht beides. Der Schlüssel darf 16 KiB nicht überschreiten und wird nie angezeigt. Das Speichern fragt nach einer Bestätigung, mit dem alten Fingerabdruck und dem neuen Schlüssel. Ein Speichern ohne Änderung wird abgewiesen. Danach zeigt die Seite den öffentlichen Teil.
+Das Formular hinterlegt einen vorhandenen Deploy-Schlüssel oder lässt den Dienst einen neuen erzeugen. Seine Felder sind sofort sichtbar, und der Fokus beginnt auf der Tab-Zeile.
 
-Hat der Ordner schon einen Schlüssel, fragt die Frage, ob er ersetzt werden soll. Der alte Schlüssel wirkt sofort nicht mehr, und die Git-Plattform weist diesen Host ab, bis der neue öffentliche Schlüssel dort eingetragen ist. Das lässt sich nicht rückgängig machen.
-
-Derselbe Dialog sagt dir auch, dass ein Ordner, den du hinzufügen wolltest, noch keinen Deploy-Schlüssel hat.
-
-Im Formular:
-
-- {left} und {right} gehen durch die Auswahl, {enter} öffnet die Liste. {up} im ersten Feld führt zurück zur Tab-Zeile, bei ungespeicherten Änderungen nach einer Frage.
-- Im Schlüsselfeld beginnt {enter} eine neue Zeile.
-- {save} nimmt das Formular. {back} verwirft es, nach einer Frage.
+- {down} oder ein Klick führt ins Formular, {edit} ebenfalls. {up} im ersten Feld führt zur Tab-Zeile zurück, nach einer Frage, wenn es ungespeicherte Änderungen gibt.
+- {left} und {right} wechseln die Auswahl, {enter} öffnet die Liste. Im Schlüsselfeld beginnt {enter} eine neue Zeile.
 - {next} und {prev} wechseln zwischen den Feldern.
+- {save} übernimmt das Formular. {back} verwirft es, nach einer Frage.
+- {yes} führt es aus. Ohne root fragt es zuerst nach dem sudo-Passwort. {no} bricht ab, und {enter} nimmt die markierte Antwort, nämlich Abbrechen.
 
-In einer Frage:
+Einen Schlüssel zu ersetzen lässt sich nicht rückgängig machen: Der alte Schlüssel funktioniert sofort nicht mehr, und die Git-Plattform weist diesen Host ab, bis der neue öffentliche Schlüssel dort eingetragen ist.
+Das Hinterlegen nimmt den privaten OpenSSH-Schlüssel ohne Passphrase, entweder eingefügt oder aus einer Schlüsseldatei, nicht beides. Speichern fragt um Bestätigung, mit dem alten Fingerabdruck und dem neuen Schlüssel, und ein Speichern ohne Änderung wird abgewiesen.
+Der Schlüssel wird nie gezeigt. Danach zeigt die Seite den öffentlichen Teil. Derselbe Dialog sagt dir, wenn ein Ordner, den du hinzufügen wolltest, noch keinen Deploy-Schlüssel hat.
 
-- {yes} führt es aus. Ohne root fragt es zuerst nach dem sudo-Passwort.
-- {no} bricht ab. {enter} nimmt die markierte Antwort, das ist Abbrechen.
+Details: `qhost help credentials`, `man qhost-key-set`.

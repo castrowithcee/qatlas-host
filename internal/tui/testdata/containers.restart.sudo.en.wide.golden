@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings  [5 ▦ Containers]  6 ◈ Proposals   7 ◎ System                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                      [ X stop ] [ Z restart ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS                                        
       ──────────────────────────────────────────────────────────────────────────                                        
   ▾ ■ foreign project legacy-blog (2)                                                                                   
@@ -25,7 +26,6 @@
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel                         ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
