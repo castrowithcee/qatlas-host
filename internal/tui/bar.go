@@ -20,15 +20,26 @@ func (m *Model) barActions() []kittui.BarAction {
 	if m.clogShown() || m.formShown() || (m.modal != nil && m.modal.sheet()) {
 		return nil
 	}
+	return m.areaBarActions()
+}
+
+// areaBarActions are the actions of the area's own screen, once no page covers it.
+func (m *Model) areaBarActions() []kittui.BarAction {
 	switch {
 	case m.stacksBarShown():
 		return m.stacksBarActions()
+	case m.area == areaDetail && m.pick == nil:
+		if _, ok := m.rows[m.chosen]; ok {
+			return m.detailBarActions()
+		}
 	case m.area == areaContainers:
 		return m.containerBarActions()
 	case m.area == areaRuns:
 		return m.runsBarActions()
 	case m.area == areaProposals && m.pv.open:
 		return m.proposalBarActions()
+	case m.area == areaSettings:
+		return m.settingsBarActions()
 	}
 	return nil
 }

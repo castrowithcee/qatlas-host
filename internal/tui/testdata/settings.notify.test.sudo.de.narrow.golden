@@ -2,11 +2,11 @@
   1 2 [3 Einstellungen] 4 5 6                           
   [Benachrichtigungen]                                  
 ────────────────────────────────────────────────────────
+      [ d entfernen ] [ s Test senden ] [ n hinzufügen ]
   NAME      TYP      EREIGNISSE          ZIEL           
   ──────────────────────────────────────────────────────
 > ops-hook  webhook  failed,rolled-back  -              
-  ops-mail  smtp     alle                mail.example.t…
-  ╔═ Benachrichtigungen ═════════════════════════════╗  
+  ╔═ Benachrichtigungen ═════════════════════════════╗t…
   ║ ⚠ Eine Testnachricht über ops-hook senden?       ║  
   ║                                                  ║  
   ║ Eine kurze Nachricht geht einmal an den Kanal,   ║  
