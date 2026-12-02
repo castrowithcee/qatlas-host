@@ -243,6 +243,7 @@ func (m *Model) runHostBackground(cmd *exec.Cmd, secrets [][]byte, after func(ou
 		run = (*exec.Cmd).Run
 	}
 	m.sys.busy = true
+	m.set.work.restart(m.now()) // the password prompt is over; the run counts from here
 	return func() tea.Msg {
 		err := run(cmd)
 		if err != nil {

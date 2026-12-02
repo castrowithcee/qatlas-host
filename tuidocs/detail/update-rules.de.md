@@ -4,7 +4,7 @@ keywords: [Update-Regeln, Modus, Obergrenze, Auslöser, Tag-Filter, Changelog, B
 ---
 # Update-Regeln eines Stacks
 
-Dieses Formular legt fest, wie der Stack aktualisiert wird. Das Speichern ändert nur die Update-Regeln und lässt Backup, Prüfung und Compose-Dateien, wie sie sind. {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen. Eine Änderung auf Modus automatic, Obergrenze major, Major-Sprung direct oder Beobachtung aus ist hervorgehoben. Ihr {yes} erzeugt im Stack-Ordner einen Commit mit den neuen Regeln und pusht ihn, wenn der Ordner einen Remote hat. Die Regeln wirken ab dem nächsten Update. {no} oder {enter} bricht ab.
+Dieses Formular legt fest, wie der Stack aktualisiert wird. Das Speichern ändert nur die Update-Regeln und lässt Backup, Prüfung und Compose-Dateien, wie sie sind. {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen. Eine Änderung auf Modus automatic, Obergrenze major, Major-Sprung direct oder Beobachtung aus ist hervorgehoben. Ihr {yes} erzeugt im Stack-Ordner einen Commit mit den neuen Regeln und pusht ihn, wenn der Ordner einen Remote hat. Währenddessen zeigt das Formular, was es tut, mit den bisherigen Sekunden, und nimmt außer Strg+C keine Eingabe an. Das Ergebnis folgt am Ende. Die Regeln wirken ab dem nächsten Update. {no} oder {enter} bricht ab.
 
 - {next} und {prev} wechseln zwischen den Feldern. {enter} wählt in einem Auswahlfeld einen Wert.
 - Modus: automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung.

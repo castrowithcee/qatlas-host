@@ -99,20 +99,26 @@ func (m *Model) stackVars(stack string) []string {
 
 // sourceKind is the kind of the stack folder a stack comes from, empty when it is not known.
 func (m *Model) sourceKind(stack string) string {
+	s, _ := m.sourceOf(stack)
+	return s.Kind
+}
+
+// sourceOf is the stack folder a stack comes from; false when it is not known.
+func (m *Model) sourceOf(stack string) (control.SourceStatus, bool) {
 	info, ok := m.stackInfo(stack)
 	if !ok {
-		return ""
+		return control.SourceStatus{}, false
 	}
 	sources := m.snap.status.Engine.Sources
 	for _, s := range sources {
 		if s.ID == info.Source && inEngine(s.Engine, info.Engine) {
-			return s.Kind
+			return s, true
 		}
 	}
 	if len(sources) == 1 {
-		return sources[0].Kind
+		return sources[0], true
 	}
-	return ""
+	return control.SourceStatus{}, false
 }
 
 func entriesOf(m map[string]string) []listEntry {
