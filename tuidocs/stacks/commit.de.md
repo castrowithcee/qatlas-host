@@ -4,19 +4,16 @@ keywords: [committen, Push, abgelehnt, Secrets, geschützter Branch, Läufe]
 ---
 # Änderungen committen
 
-Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. qhost prüft, dass jeder Stack der Dateien noch lädt und kein Secret mitgeht, und committet die Dateien, wie sie jetzt sind. Bei einem Klon pusht es den Commit auch. Der normale Lauf rollt danach ihre Stacks aus, Dateien außerhalb der Stacks lösen keinen Lauf aus. Ohne root zeigt die Frage den sudo-Befehl, den Ja ausführt.
+Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. Der normale Lauf rollt danach ihre Stacks aus, Dateien außerhalb der Stacks lösen keinen Lauf aus.
 
-- {yes} committet. {no} bricht ab, und {enter} nimmt die markierte Antwort, das ist Abbrechen.
+- {yes} committet und pusht bei einem Klon. Ohne root zeigt die Frage den sudo-Befehl, den Ja ausführt.
+- {no} bricht ab, und {enter} nimmt die markierte Antwort, nämlich Abbrechen.
 - {up} und {down} blättern in der Frage.
+- Nach dem Commit sagt ein Hinweis, dass der Lauf der Stacks jetzt startet. {showlog} öffnet den Bereich Läufe, {no} schließt den Hinweis.
+- Ein abgelehnter Commit zeigt einen Hinweis mit dem Grund und der Aussage, dass nichts committet wurde, und die Liste wird neu gelesen. {no} oder {enter} schließt ihn.
 
-Ist der Commit gemacht, nennt ihn ein Hinweis und sagt, dass der Lauf der Stacks jetzt beginnt. {showlog} öffnet den Bereich Läufe, {no} schließt den Hinweis.
+Ein Commit, der geheimnisartige Dateien pushen würde, wird abgelehnt. Halte geheime Werte in secrets.env, die den Host nie verlässt.
+Lehnt das Remote den Push ab, wie es ein geschützter Branch tut, ändere das auf der Git-Plattform.
+Ist der Ordner weitergerückt, lässt sich ein Stack der Dateien nicht mehr laden oder läuft einer davon, wird nichts committet. Prüfe die Liste, behebe die Datei oder committe erneut, wenn der Lauf beendet ist.
 
-Wird der Commit abgelehnt, sagt ein Hinweis den Grund und dass nichts committet wurde, und die Liste wird neu gelesen. Die Gründe:
-
-- Der Commit würde Secret-artige Dateien pushen. Halte geheime Werte in secrets.env, die den Host nie verlässt.
-- Das Remote hat den Push abgelehnt, wie es ein geschützter Branch tut. Ändere das bei der Git-Plattform.
-- Der Ordner ist weitergegangen, oder die Liste passt nicht mehr. Prüfe die neue Liste und committe erneut.
-- Ein Stack der Dateien lädt nicht mehr. Korrigiere zuerst die Datei.
-- Ein Lauf eines Stacks der Dateien ist im Gang. Committe erneut, wenn er beendet ist.
-
-{no} oder {enter} schließt den Hinweis.
+Details: `qhost help sources`, `man qhost-source-commit`.
