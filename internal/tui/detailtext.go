@@ -12,6 +12,7 @@ const (
 	textKeySecretDelete      kittui.TextID = "key.secretdelete"
 	textKeyRestore           kittui.TextID = "key.restore"
 	textKeyPick              kittui.TextID = "key.pick"
+	textKeyStackDetail       kittui.TextID = "key.stackdetail"
 	textColBackup            kittui.TextID = "col.backup"
 	textColCreated           kittui.TextID = "col.created"
 	textColSize              kittui.TextID = "col.size"
@@ -93,6 +94,7 @@ func detailEnglish() map[kittui.TextID]string {
 		textKeySecretDelete:      "delete secret",
 		textKeyRestore:           "restore backup",
 		textKeyPick:              "choose",
+		textKeyStackDetail:       "stack detail",
 		textColBackup:            "backup",
 		textColCreated:           "created",
 		textColSize:              "size",
@@ -175,6 +177,7 @@ func detailGerman() map[kittui.TextID]string {
 		textKeySecretDelete:      "Geheimnis löschen",
 		textKeyRestore:           "Backup einspielen",
 		textKeyPick:              "wählen",
+		textKeyStackDetail:       "Stack-Details",
 		textColBackup:            "Backup",
 		textColCreated:           "erstellt",
 		textColSize:              "Größe",

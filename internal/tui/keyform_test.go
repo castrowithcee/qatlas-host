@@ -313,7 +313,7 @@ func TestKeyPageLeavingWithChangesAsksAndDiscards(t *testing.T) {
 		t.Fatal("the page did not start again from the saved state")
 	}
 	send(m, "2")
-	if m.area != areaDetail || m.set.form != nil {
+	if m.area != areaRuns || m.set.form != nil {
 		t.Fatalf("area %s, form open %v", m.area, m.set.form != nil)
 	}
 }

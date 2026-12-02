@@ -38,6 +38,8 @@ var helpOtherTitles = []string{string(textSetupTitle), string(textTitleMove), st
 // text catalog and the stack actions.
 func helpScreenTable() []string {
 	var ids []string
+	// The stack detail is no area of the tab line but a screen of its own.
+	ids = append(ids, string(areaDetail))
 	for _, a := range areas() {
 		ids = append(ids, string(a.ID))
 		for _, t := range a.Tabs {

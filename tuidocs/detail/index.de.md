@@ -4,9 +4,9 @@ keywords: [Stack-Details, Versionen, Backups, Webhooks, Freigaben, Update-Regeln
 ---
 # Stack-Details
 
-Die Details zeigen den Stack, den du in Stacks mit {enter} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen.
+Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen.
 
-- {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern. {reload} liest alles neu. {back} führt zu Stacks zurück.
+- {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
 
 Diese Tasten öffnen ein Formular, eine Liste oder eine Frage. Vor der Antwort ändert sich nichts:
 

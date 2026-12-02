@@ -43,7 +43,7 @@ func TestPathFormsMoveTheFocusBetweenTheNavigationAndTheWork(t *testing.T) {
 		}
 		send(m, "up")
 		wantZone(t, m, kittui.ZoneTabs)
-		send(m, "4", "up") // settings: its tab section
+		send(m, "3", "up") // settings: its tab section
 		send(m, "esc")
 		if m.frameSpec().Focus != kittui.ZonePath {
 			t.Fatalf("%s: no path focus in settings", form)
@@ -53,7 +53,7 @@ func TestPathFormsMoveTheFocusBetweenTheNavigationAndTheWork(t *testing.T) {
 
 func TestPathFocusStepsBetweenTheSectionsAndEnterOpensThem(t *testing.T) {
 	m := formModel(t, uiprefs.NavigationPathLine)
-	send(m, "4")
+	send(m, "3")
 	m.setZone(kittui.ZoneTabs)
 	send(m, "right")
 	wantZone(t, m, kittui.ZoneSubtabs)
@@ -88,7 +88,7 @@ func TestChoiceFormEnterOpensTheAreasAndLeftRightStepThem(t *testing.T) {
 	}
 	send(m, "esc")
 	send(m, "right")
-	if m.area != areaDetail {
+	if m.area != areaRuns {
 		t.Fatalf("right: area %s", m.area)
 	}
 	send(m, "m")
@@ -164,7 +164,7 @@ func TestGoldenNavigationForms(t *testing.T) {
 				t.Run(form+"."+name+"."+size, func(t *testing.T) {
 					m := newTestModel(t, lang, demoBackend(), width, goldenRows)
 					m.prefs.Navigation = form
-					send(m, "7")
+					send(m, "6")
 					m.setZone(kittui.ZoneSubtabs)
 					screen := m.render()
 					checkScreen(t, screen, width, goldenRows)
