@@ -55,6 +55,10 @@ type proposalView struct {
 	top       int
 	total     int
 	rows      int
+	// full is set while the content of a proposal shown difference first is unfolded; foldAt is the line of the
+	// fold heading in the lines last built, -1 for none.
+	full   bool
+	foldAt int
 }
 
 // proposalMsg is the answer of reading one proposal and, for an open one, working out its effect.
@@ -331,14 +335,20 @@ func (m *Model) proposalsView(width, height int) string {
 }
 
 func (m *Model) proposalDetailView(width, height int) string {
-	lines := m.proposalLines(width)
 	v := &m.pv
+	v.foldAt = -1
+	lines := m.proposalLines(width)
 	v.total, v.rows = len(lines), height
 	v.top = max(min(v.top, v.total-v.rows), 0)
 	if v.total > v.rows {
 		m.scrollNote = fmt.Sprintf("%d/%d", v.top+v.rows, v.total)
 	}
-	m.textPart(func(steps int) { v.top = wheeled(v.top, v.total, v.rows, steps) }, width, height, 0)
+	scroll := func(steps int) { v.top = wheeled(v.top, v.total, v.rows, steps) }
+	m.textPart(scroll, width, height, 0)
+	if y := v.foldAt - v.top; v.foldAt >= 0 && y >= 0 && y < height {
+		m.parts = append(m.parts, mousePart{rect: kittui.Rect{Y: y, Width: width, Height: 1}, scroll: scroll,
+			targets: []kittui.Target{{Rect: kittui.Rect{Width: width, Height: 1}, Zone: kittui.ZoneDetail, Action: actToggle}}})
+	}
 	return strings.Join(lines[v.top:min(v.top+height, len(lines))], "\n")
 }
 

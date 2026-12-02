@@ -7,6 +7,9 @@ const (
 	textPropKindStackSettings    kittui.TextID = "prop.kind.stacksettings"
 	textPropKindWindow           kittui.TextID = "prop.kind.window"
 	textPropStack                kittui.TextID = "prop.stack"
+	textPropHeadFold             kittui.TextID = "prop.head.fold"
+	textKeyExpand                kittui.TextID = "key.propexpand"
+	textKeyCollapse              kittui.TextID = "key.propcollapse"
 	textPropBackupCommand        kittui.TextID = "prop.backupcommand"
 	textPropSettingsNew          kittui.TextID = "prop.settings.new"
 	textPropSettingsChanges      kittui.TextID = "prop.settings.changes"
@@ -41,6 +44,9 @@ func proposalKindEnglish() map[kittui.TextID]string {
 		textPropKindStackSettings: "stack settings",
 		textPropKindWindow:        "maintenance window",
 		textPropStack:             "stack: %s",
+		textPropHeadFold:          "Proposed, full content (%d values)",
+		textKeyExpand:             "show content",
+		textKeyCollapse:           "hide content",
 		textPropBackupCommand:     "!! The backup command runs on the host later, before each update. Read every word of it.",
 		textPropSettingsNew:       "The stack has no settings yet. These would be set:",
 		textPropSettingsChanges:   "These settings would change:",
@@ -85,6 +91,9 @@ func proposalKindGerman() map[kittui.TextID]string {
 		textPropKindStackSettings: "Stack-Einstellungen",
 		textPropKindWindow:        "Wartungsfenster",
 		textPropStack:             "Stack: %s",
+		textPropHeadFold:          "Vorgeschlagen, vollständiger Inhalt (%d Werte)",
+		textKeyExpand:             "Inhalt zeigen",
+		textKeyCollapse:           "Inhalt ausblenden",
 		textPropBackupCommand:     "!! Der Backup-Befehl läuft später auf dem Host, vor jedem Update. Lies jedes Wort davon.",
 		textPropSettingsNew:       "Der Stack hat noch keine Einstellungen. Diese würden gesetzt:",
 		textPropSettingsChanges:   "Diese Einstellungen würden sich ändern:",

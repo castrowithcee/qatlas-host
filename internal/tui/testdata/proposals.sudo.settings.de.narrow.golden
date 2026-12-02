@@ -12,23 +12,23 @@
   Ergebnis bleibt am Vorschlag.                         
     Diese Einstellungen würden sich ändern:             
     !! backup.command[0]                                
-       vorher:  -                                       
-       nachher: "sh"                                    
+       - vorher:  -                                     
+       + nachher: "sh"                                  
     !! backup.command[1]                                
-       vorher:  -                                       
-       nachher: "-c"                                    
+       - vorher:  -                                     
+       + nachher: "-c"                                  
     !! backup.command[2]                                
-       vorher:  -                                       
-       nachher: "tar czf /backup/demo.tgz /srv/demo &&  
+       - vorher:  -                                     
+       + nachher: "tar czf /backup/demo.tgz /srv/demo &&
        curl -T /backup/demo.tgz                         
        https://backup.example.test/upload/end-of-the-   
        command"                                         
        backup.paths[0]                                  
-       vorher:  -                                       
-       nachher: "data"                                  
+       - vorher:  -                                     
+       + nachher: "data"                                
        update.mode                                      
-       vorher:  "manual"                                
-       nachher: "automatic"                             
+       - vorher:  "manual"                              
+       + nachher: "automatic"                           
                                                         
     !! Der Backup-Befehl läuft später auf dem Host, vor 
     jedem Update. Lies jedes Wort davon.                

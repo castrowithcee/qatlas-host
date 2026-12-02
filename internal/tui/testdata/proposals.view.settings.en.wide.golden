@@ -8,33 +8,33 @@
   expires    11-13 17:00                                                                                                
   state      open                                                                                                       
                                                                                                                         
-  Proposed                                                                                                              
-    stack: demo                                                                                                         
-    !! backup.command[0]: "sh"                                                                                          
-    !! backup.command[1]: "-c"                                                                                          
-    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
-    https://backup.example.test/upload/end-of-the-command"                                                              
-    backup.paths[0]: "data"                                                                                             
-    update.ceiling: "minor"                                                                                             
-    update.mode: "automatic"                                                                                            
-    version: 1                                                                                                          
-    !! The backup command runs on the host later, before each update. Read every word of it.                            
-                                                                                                                        
   Effect if applied now                                                                                                 
     These settings would change:                                                                                        
     !! backup.command[0]                                                                                                
-       before: -                                                                                                        
-       after:  "sh"                                                                                                     
+       - before: -                                                                                                      
+       + after:  "sh"                                                                                                   
     !! backup.command[1]                                                                                                
-       before: -                                                                                                        
-       after:  "-c"                                                                                                     
+       - before: -                                                                                                      
+       + after:  "-c"                                                                                                   
     !! backup.command[2]                                                                                                
-       before: -                                                                                                        
-       after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-  
+       - before: -                                                                                                      
+       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-
        of-the-command"                                                                                                  
        backup.paths[0]                                                                                                  
-       before: -                                                                                                        
-       after:  "data"                                                                                                   
+       - before: -                                                                                                      
+       + after:  "data"                                                                                                 
        update.mode                                                                                                      
-       before: "manual"                                                                                                 
-esc back  A approve  N reject  m menu  R reload  1-7 area  q quit                                      ↑/↓ scroll  36/39
+       - before: "manual"                                                                                               
+       + after:  "automatic"                                                                                            
+                                                                                                                        
+    !! The backup command runs on the host later, before each update. Read every word of it.                            
+                                                                                                                        
+  ▸ Proposed, full content (7 values)                                                                                   
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  A approve  space show content  N reject  m menu  R reload  1-7 area  q quit                         ↑/↓ scroll

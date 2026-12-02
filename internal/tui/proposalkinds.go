@@ -220,58 +220,6 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	return lines
 }
 
-// kindEffectLines is what applying the proposal now would change: each changed value before and after, in full.
-func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
-	t := m.text
-	none := t.Lookup(textNoValue)
-	value := func(s string) string {
-		if s == "" {
-			return none
-		}
-		return s
-	}
-	var lines []string
-	switch {
-	case eff.kind == control.ProposalKindGrant:
-		return m.grantEffectLines(eff, width)
-	case eff.kind == control.ProposalKindNotifyChannel:
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropChannelNew), width)
-	case len(eff.changes) == 0 && eff.kind == control.ProposalKindWindow:
-		same := textPropWindowSame
-		if eff.host {
-			same = textPropWindowSameHost
-		}
-		return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(same), width)
-	case len(eff.changes) == 0:
-		return m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPropSettingsSame), width)
-	case eff.kind == control.ProposalKindWindow:
-		head := textPropWindowChanges
-		if eff.host {
-			head = textPropWindowChangesHost
-		}
-		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(head), width)
-	case !eff.had:
-		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropSettingsNew), width)
-	default:
-		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropSettingsChanges), width)
-	}
-	command := false
-	for _, ch := range eff.changes {
-		style, mark := kittui.StyleText, "   "
-		if isBackupCommand(ch.Path) {
-			style, mark, command = kittui.StyleWarn, "!! ", true
-		}
-		lines = append(lines, m.wrapped(detailIndent, style, mark+ch.Path, width)...)
-		lines = append(lines, m.wrapped(detailIndent+3, style, t.Lookup(textPropBefore, value(ch.Before)), width)...)
-		lines = append(lines, m.wrapped(detailIndent+3, style, t.Lookup(textPropAfter, value(ch.After)), width)...)
-	}
-	if command {
-		lines = append(lines, "")
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textPropBackupCommand), width)...)
-	}
-	return lines
-}
-
 // kindApplied is the answer of a proposal of a settings kind that was applied.
 type kindApplied struct {
 	eff      *kindEffect
@@ -375,28 +323,4 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	}
 	done(t.Lookup(textDonePropSettings, res.settings.Stack), t.Lookup(textDetailHead, short(res.settings.Commit)))
 	return []tea.Cmd{m.reloadNow()}
-}
-
-// kindProposalLines are the lines of the content and, for an open proposal, of the effect below the heading.
-func (m *Model) kindProposalLines(lines []string, width int) []string {
-	t, v := m.text, &m.pv
-	if v.kind == nil {
-		return lines
-	}
-	lines = append(lines, m.kindContentLines(v.kind, width)...)
-	if v.info.State != control.ProposalOpen {
-		return lines
-	}
-	lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textPropHeadEffect), width))
-	switch {
-	case v.kind.noStack:
-		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropNoStack, v.kind.stack), width)...)
-	case v.kind.taken:
-		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
-	case v.effectErr != nil:
-		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropEffectFailed, m.serviceText(v.effectErr)), width)...)
-	case !v.kind.worked:
-		return lines
-	}
-	return append(lines, m.kindEffectLines(v.kind, width)...)
 }

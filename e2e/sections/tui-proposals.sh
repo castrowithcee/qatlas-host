@@ -246,10 +246,11 @@ scenario_tui_proposal_kinds() {
 	tui_wait 'stack settings' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
-	tui_wait "stack: $pk_stack" 10
 	tui_wait 'These settings would change:' 10
 	tui_wait 'update.ceiling' 10
 	tui_wait "after:  \"$pk_ceiling\"" 10
+	tui_send Space
+	tui_wait "stack: $pk_stack" 10
 	if printf '%s' "$pk_settings" | jq -e '.backup.command' >/dev/null; then
 		tui_wait 'The backup command runs on the host later' 10
 	fi

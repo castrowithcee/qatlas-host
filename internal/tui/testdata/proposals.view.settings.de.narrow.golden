@@ -8,17 +8,17 @@
   läuft ab     11-13 17:00                                                      
   Zustand      offen                                                            
                                                                                 
-  Vorgeschlagen                                                                 
-    Stack: demo                                                                 
-    !! backup.command[0]: "sh"                                                  
-    !! backup.command[1]: "-c"                                                  
-    !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T        
-    /backup/demo.tgz https://backup.example.test/upload/end-of-the-command"     
-    backup.paths[0]: "data"                                                     
-    update.ceiling: "minor"                                                     
-    update.mode: "automatic"                                                    
-    version: 1                                                                  
-    !! Der Backup-Befehl läuft später auf dem Host, vor jedem Update. Lies jedes
-    Wort davon.                                                                 
-esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-7 Bereich  q Beenden
-                                                             ↑/↓ Scrollen  19/41
+  Wirkung bei Anwendung jetzt                                                   
+    Diese Einstellungen würden sich ändern:                                     
+    !! backup.command[0]                                                        
+       - vorher:  -                                                             
+       + nachher: "sh"                                                          
+    !! backup.command[1]                                                        
+       - vorher:  -                                                             
+       + nachher: "-c"                                                          
+    !! backup.command[2]                                                        
+       - vorher:  -                                                             
+       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T                
+       /backup/demo.tgz https://backup.example.test/upload/end-of-the-command"  
+esc Zurück  A freigeben  space Inhalt zeigen  N ablehnen  m Menü  R Neu laden   
+1-7 Bereich  q Beenden                                       ↑/↓ Scrollen  19/30
