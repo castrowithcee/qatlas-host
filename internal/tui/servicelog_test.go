@@ -30,7 +30,7 @@ func svcBackend() *fakeBackend {
 func openServiceLog(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
-	send(m, "3", "v")
+	send(m, "2", "v")
 	if !m.clogShown() || !m.clog.service {
 		t.Fatalf("clog = %+v", m.clog)
 	}
@@ -116,9 +116,9 @@ func TestServiceLogShowsAFailedRead(t *testing.T) {
 }
 
 func TestGoldenServiceLog(t *testing.T) {
-	goldenScreens(t, "servicelog", goldenRows, svcBackend, "3", "v")
+	goldenScreens(t, "servicelog", goldenRows, svcBackend, "2", "v")
 }
 
 func TestGoldenServiceLogLevel(t *testing.T) {
-	goldenScreens(t, "servicelog.level", goldenRows, svcBackend, "3", "v", "!", "!")
+	goldenScreens(t, "servicelog.level", goldenRows, svcBackend, "2", "v", "!", "!")
 }
