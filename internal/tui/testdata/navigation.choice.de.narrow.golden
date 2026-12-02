@@ -1,6 +1,7 @@
 ◆ qhost   ◎ System ▾             [esc] Zurück  [?] Hilfe
 > [Benutzer]                                            
 ────────────────────────────────────────────────────────
+         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN       DOCKER  LOGIN    
       ──────────────────────────────────────────────────
   ▾ ■ Benutzer (3)                                      
@@ -8,7 +9,6 @@
       ben           1001   ja, ohne …  nein    unbekannt
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
-│ Primäre Gruppe: ada                                  │
 ╰──────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  ← vorherige Seite             
-→ nächste Seite  R Neu laden  q Beenden                 
+enter ändern  / Suchen  ← vorherige Seite               
+→ nächste Seite  m Menü  R Neu laden  q Beenden         
