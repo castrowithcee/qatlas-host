@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 3 [4 Settings] 5 6 7                              
+  1 2 [3 Settings] 4 5 6                                
   [Notifications]                                       
 ────────────────────────────────────────────────────────
   No notification channels. n adds one.                 
@@ -21,4 +21,4 @@
                                                         
                                                         
 n add  s send test  d remove  esc back  m menu  R reload
-1-7 area  q quit                              ↑/↓ choose
+1-6 area  q quit                              ↑/↓ choose

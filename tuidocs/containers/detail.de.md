@@ -10,6 +10,7 @@ Die Details zeigen einen Container: seine Gruppe, Zustand, Image, Laufzeit und N
 - {containerlogs} öffnet das Log dieses Containers.
 - {stackstart}, {stackstop} und {stackrestart} starten, stoppen oder starten ihn neu, nach einer Frage wie in der Liste. Die Details zeigen danach den neuen Zustand.
 - {new} übernimmt das fremde Projekt dieses Containers, siehe die Seite zum Übernehmen eines Projekts.
+- {stackdetail} öffnet die Details des eigenen Stacks dieses Containers.
 - {reload} liest die Details sofort neu.
 - {back} führt zurück zur Liste.
 

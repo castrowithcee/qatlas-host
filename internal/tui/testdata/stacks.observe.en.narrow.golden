@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
       ──────────────────────────────────────────────────
@@ -44,4 +44,4 @@
                                                         
                                                         
 enter details  / search  space tick  U update  a deploy 
-n add  m menu  R reload  1-7 area  q quit            1/6
+n add  m menu  R reload  1-6 area  q quit            1/6
