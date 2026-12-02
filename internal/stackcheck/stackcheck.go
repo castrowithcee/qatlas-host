@@ -404,7 +404,11 @@ func errFindings(s stacks.Stack) []Finding {
 			Fix: "Correct .env (KEY=VALUE per line); the stack is deployed, but not updated, until it parses."}}
 	}
 	if s.Err == nil {
-		return nil
+		var out []Finding
+		for _, u := range s.UnusedRules {
+			out = append(out, Finding{Stack: s.Name, Rule: RuleUnknownRulesVar, Severity: SeverityWarning, Cause: u.String(), Fix: stacks.UnusedRuleFix})
+		}
+		return out
 	}
 	mk := func(rule, cause, fix string) Finding {
 		return Finding{Stack: s.Name, Rule: rule, Severity: SeverityError, Cause: cause, Fix: fix}
@@ -429,9 +433,6 @@ func errFindings(s stacks.Stack) []Finding {
 				"Name regular files inside the stack folder by relative path, without '..' and without links."))
 		}
 		return out
-	case errors.As(s.Err, &rules) && rules.Variable != "":
-		return []Finding{mk(RuleUnknownRulesVar, cause,
-			"Name an image version variable of this stack in the stack settings ('qhost stack settings set'), or add the variable to the image reference.")}
 	case errors.As(s.Err, &rules):
 		return []Finding{mk(RuleInvalidRules, cause, "Correct the stack settings in the qhost TUI or with 'qhost stack settings set'; 'qhost help stack-settings' lists the fields.")}
 	}
