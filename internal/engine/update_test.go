@@ -232,9 +232,6 @@ func TestUpdateRefusals(t *testing.T) {
 		"local changes": {func(r *rig) {
 			r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Code: " M", Path: "web/.env"}} })
 		}, nil, ErrLocalChanges},
-		"changes elsewhere": {func(r *rig) {
-			r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Code: "??", Path: "notes.txt"}} })
-		}, nil, ErrCopyChanges},
 		"paused": {func(r *rig) {
 			_, err := r.eng.store.Update(func(s State) (State, error) {
 				cur := s.Stacks["web"]

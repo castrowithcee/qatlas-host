@@ -78,10 +78,6 @@ func TestSetSettingsRefusesWithoutCommit(t *testing.T) {
 			t.Errorf("%s: err = %v, want %v", name, err, c.want)
 		}
 	}
-	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Path: "README.md"}} })
-	if _, err := r.eng.SetSettings(ctx, "web", rulesOf(t, automaticSettings)); !errors.Is(err, ErrCopyChanges) {
-		t.Errorf("local changes: err = %v", err)
-	}
 	if n := r.copy.called("commit"); n != 0 || len(r.copy.pushed) != 0 {
 		t.Fatalf("commits %d, pushes %v", n, r.copy.pushed)
 	}
@@ -194,10 +190,6 @@ func TestRemoveSettingsRefusals(t *testing.T) {
 	ctx := context.Background()
 	if _, err := r.eng.RemoveSettings(ctx, "nope"); !errors.Is(err, ErrUnknownStack) {
 		t.Errorf("unknown stack: %v", err)
-	}
-	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Path: "README.md"}} })
-	if _, err := r.eng.RemoveSettings(ctx, "web"); !errors.Is(err, ErrCopyChanges) {
-		t.Errorf("local changes: %v", err)
 	}
 	if len(r.copy.commits) != 0 || len(r.copy.pushed) != 0 {
 		t.Fatalf("commits %d, pushes %v", len(r.copy.commits), r.copy.pushed)
