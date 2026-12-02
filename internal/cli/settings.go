@@ -38,7 +38,8 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  update.major: direct or stepwise (stepwise); update.observe: minutes, 0 off, at most 1440 (60); update.tags: image version variable to a regular\n" +
 	"  expression its tags must match; update.changelog: image version variable to a GitHub repository;\n" +
 	"  update.promote_source: the stack whose versions 'qhost stack promote <stack>' takes over\n" +
-	"  backup.paths, backup.volumes, backup.command: data directories below the stack folder, named volumes\n" +
+	"  backup.paths, backup.volumes, backup.command: data folders of the stack (data/ and mounted folders that are no configuration)\n" +
+	"  or paths below them, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
 	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
 	"  check.containers: true or false (true); check.http.url, check.http.status (200),\n" +
@@ -85,7 +86,8 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"checks the settings against the stack, commits them to the stacks repository, pushes the commit and\n" +
 			"moves the working copy to it; the deploy key needs write access to the branch. It waits until no run\n" +
 			"is active. Settings that do not fit change nothing, and settings equal to the present ones commit\n" +
-			"nothing (changed false)." + settingsObserveHelp + "\n\n" + settingsFields,
+			"nothing (changed false). An entry for a variable no image uses is saved with a warning; to rename a version\n" +
+			"variable, add the entry for the new one, commit the compose files and .env, then remove the old entry." + settingsObserveHelp + "\n\n" + settingsFields,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("settings set takes exactly one stack", "Run 'qhost stack settings set <stack> --file <path>'.")

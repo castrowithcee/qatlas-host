@@ -47,6 +47,9 @@ func writeNotice(c *cobra.Command, notice string) {
 // settingsSetFields is the output of settings set; a notice of the result goes to standard error.
 func settingsSetFields(c *cobra.Command, format output.Format, res control.StackSettingsSetResult) []output.Field {
 	writeNotice(c, res.Notice)
+	for _, w := range res.Warnings {
+		writeNotice(c, w)
+	}
 	fields := []output.Field{{Name: "stack", Value: res.Stack}, {Name: "changed", Value: res.Changed}}
 	if res.Commit != "" {
 		fields = append(fields, output.Field{Name: "commit", Value: res.Commit})

@@ -123,6 +123,9 @@ type Checker struct {
 	Deadline time.Duration
 	// Interval is the pause between two polls; zero means DefaultPollInterval.
 	Interval time.Duration
+	// Inspect reads the healthcheck of a container that still reports starting, so the check waits for its
+	// first probe within the time left for the run. Nil keeps the plain Deadline.
+	Inspect Inspector
 	// Now and Sleep are the clock; tests replace them. Sleep returns the context's error when it ends first.
 	Now   func() time.Time
 	Sleep func(ctx context.Context, d time.Duration) error
@@ -173,6 +176,7 @@ func (k *Checker) Check(ctx context.Context, st stacks.Stack, log Logger) error 
 
 func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logger) error {
 	deadline := k.now().Add(orDefault(k.Deadline, DefaultContainerDeadline))
+	wait := k.newProbeLimit(ctx)
 	for {
 		cs, err := k.Exec.Ps(ctx, st, log)
 		if err != nil {
@@ -185,6 +189,11 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 		}
 		if ready {
 			return nil
+		}
+		if k.Inspect != nil {
+			if deadline, err = k.waitForProbes(ctx, cs, deadline, log, wait); err != nil {
+				return err
+			}
 		}
 		if !k.now().Before(deadline) {
 			return fmt.Errorf("containers not ready in time: %s", summary)

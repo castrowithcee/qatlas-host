@@ -92,9 +92,15 @@ func TestWithSettingsChecksAgainstTheStack(t *testing.T) {
 		t.Fatal(err)
 	}
 	s, _ := WithSettings(root, "demo-stack", bad)
-	var re *RulesError
-	if !errors.As(s.Err, &re) || re.Variable != "OTHER_VERSION" {
-		t.Fatalf("err = %v", s.Err)
+	if s.Err != nil || s.Rules != bad || len(s.UnusedRules) != 1 || s.UnusedRules[0] != (UnusedRule{"update.tags", "OTHER_VERSION"}) {
+		t.Fatalf("stack = %+v", s)
+	}
+	wrong, err := ParseSettings([]byte("version: 1\ncompose:\n  files: [missing.yaml]\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s, _ := WithSettings(root, "demo-stack", wrong); !IsSettingsError(s.Err) {
+		t.Fatalf("other settings problems stay errors: %v", s.Err)
 	}
 	if _, ok := WithSettings(root, "missing", good); ok {
 		t.Error("a missing folder is a stack")
@@ -356,5 +362,38 @@ func TestHTTPWaitDefaultsAndLimits(t *testing.T) {
 	r, err = ParseSettings([]byte("version: 2\ncheck: {http: {url: 'http://x.example.test', ready_within: 1h, request_timeout: 1m}}\n"))
 	if err != nil || r.Check.HTTP.ReadyWithin != time.Hour || r.Check.HTTP.RequestTimeout != time.Minute {
 		t.Fatalf("long ready_within: %v %+v", err, r)
+	}
+}
+
+func TestRenamingAVersionVariableNeverNeedsTheSettingsRemoved(t *testing.T) {
+	const old = "services:\n  app:\n    image: registry.example.test/demo/app:${TAG}\n"
+	const renamed = "services:\n  app:\n    image: registry.example.test/demo/app:${APP_VERSION}\n"
+	rules := func(vars ...string) string {
+		out := "version: 1\nupdate:\n  tags:\n"
+		for _, v := range vars {
+			out += "    " + v + ": '^1\\.'\n"
+		}
+		return out + "  changelog:\n" + "    " + vars[0] + ": owner/app\n"
+	}
+	for _, step := range []struct {
+		name, compose, env, settings string
+		unused                       []string
+	}{
+		{"before", old, "TAG=1.0.0\n", rules("TAG"), nil},
+		{"rules for the new variable first", old, "TAG=1.0.0\n", rules("APP_VERSION", "TAG"), []string{"update.tags.APP_VERSION", "update.changelog.APP_VERSION"}},
+		{"compose and env renamed", renamed, "APP_VERSION=1.0.0\n", rules("APP_VERSION", "TAG"), []string{"update.tags.TAG"}},
+		{"rules of the old variable removed", renamed, "APP_VERSION=1.0.0\n", rules("APP_VERSION"), nil},
+	} {
+		s := one(t, map[string]string{"compose.yaml": step.compose, ".env": step.env, settingsKey: step.settings})
+		if s.Err != nil || s.Rules == nil {
+			t.Fatalf("%s: stack = %+v", step.name, s)
+		}
+		var got []string
+		for _, u := range s.UnusedRules {
+			got = append(got, u.Field+"."+u.Variable)
+		}
+		if strings.Join(got, ",") != strings.Join(step.unused, ",") {
+			t.Errorf("%s: unused = %v, want %v", step.name, got, step.unused)
+		}
 	}
 }

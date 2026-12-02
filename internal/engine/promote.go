@@ -24,7 +24,7 @@ var (
 	ErrSourceChanged     = errors.New("the source stack deployed another commit since the preview; preview again")
 	ErrAmbiguousImage    = errors.New("the source stack runs one image in different versions")
 	ErrLowerVersion      = errors.New("the source version is lower than the target's; to go back to an earlier version use 'qhost stack rollback'")
-	ErrSharedVariable    = errors.New("the variable is the tag of more than one image")
+	ErrSharedVariable    = errors.New("the source does not run all images of a variable in one version")
 	ErrNotInEnv          = errors.New("the version is not set in the stack's .env")
 )
 
@@ -166,7 +166,9 @@ func sourceVersions(src PromoteSource) (map[string]string, error) {
 // PreviewPromote works out what Promote would do, refusing as Promote does, and changes nothing. The target is
 // refused as an update by hand to a chosen version refuses it. Every variable of the target whose image the
 // source runs in another version moves to the source's version; check judges each such move. A higher
-// version is taken, the same one is left, and a lower one is refused with ErrLowerVersion.
+// version is taken, the same one is left, and a lower one is refused with ErrLowerVersion. A variable of
+// several images moves in one step, when the source runs all of them in the same version, else it is
+// refused with ErrSharedVariable.
 func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteSource, check VersionCheck, digest ManifestDigest) (PromotePreview, error) {
 	if err := checkSource(src.State); err != nil {
 		return PromotePreview{}, err
@@ -183,20 +185,12 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 	if o := src.State.Observe; o != nil && o.Until.After(e.cfg.Clock.Now()) {
 		prev.Observe = o
 	}
-	seen := map[string]string{}
-	for _, img := range st.Images {
-		if img.Var == "" {
-			continue
-		}
-		if repo, dup := seen[img.Var]; dup {
-			if repo != img.Image {
-				return PromotePreview{}, fmt.Errorf("%w: %s", ErrSharedVariable, img.Var)
-			}
-			continue
-		}
-		seen[img.Var] = img.Image
-		to, ok := versions[img.Image]
+	for _, group := range variableGroups(st.Images) {
+		img := group[0]
+		to, ok, err := sharedVersion(group, versions)
 		switch {
+		case err != nil:
+			return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
 		case !ok:
 			prev.Kept = append(prev.Kept, img.Var)
 			continue
@@ -204,8 +198,10 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 			prev.Unchanged = append(prev.Unchanged, img.Var)
 			continue
 		}
-		if err := prev.judge(ctx, img, to, src, check, digest); err != nil {
-			return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
+		for _, one := range group {
+			if err := prev.judge(ctx, one, to, src, check, digest); err != nil {
+				return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
+			}
 		}
 		prev.Steps = append(prev.Steps, VersionStep{Variable: img.Var, From: img.Value, To: to})
 	}
