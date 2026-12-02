@@ -20,5 +20,5 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (nur lesend)                                      │
-esc Zurück  S start  . Stack-Details  m Menü  R Neu laden  1-6 Bereich          
+esc Zurück  S start  , Stack-Details  m Menü  R Neu laden  1-6 Bereich          
 q Beenden                                                    ↑/↓ Scrollen  18/30

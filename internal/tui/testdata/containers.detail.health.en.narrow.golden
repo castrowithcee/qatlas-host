@@ -20,5 +20,5 @@
 │   line 3                                                                     │
 │   line 4                                                                     │
 │   line 5                                                                     │
-esc back  S start  . stack detail  m menu  R reload  1-6 area  q quit           
+esc back  S start  , stack detail  m menu  R reload  1-6 area  q quit           
                                                                ↑/↓ scroll  18/39

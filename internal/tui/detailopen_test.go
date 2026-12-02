@@ -64,14 +64,14 @@ func TestTheKeyInContainersOpensTheStackOfTheEngine(t *testing.T) {
 	send(m, "4")
 	selectIn(t, m, ctAlice, "wiki-app-2")
 	marked, _ := m.ctList.Selected()
-	send(m, ".")
+	send(m, ",")
 	wantDetail(t, m, ctAlice, "wiki", areaContainers)
 	send(m, "esc")
 	if got, _ := m.ctList.Selected(); m.area != areaContainers || got != marked {
 		t.Fatalf("esc: area %s, mark %s, want Containers on %s", m.area, got, marked)
 	}
 	// The open detail of a container leads to its stack as well and is open again after esc.
-	send(m, "enter", ".")
+	send(m, "enter", ",")
 	wantDetail(t, m, ctAlice, "wiki", areaContainers)
 	send(m, "esc")
 	if m.area != areaContainers || !m.ctv.open || m.ctv.name != "wiki-app-2" {
@@ -87,7 +87,7 @@ func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 		if hints := m.stackDetailHints(); len(hints) != 0 {
 			t.Fatalf("%s offers %v", name, hints)
 		}
-		send(m, ".")
+		send(m, ",")
 		if m.area != areaContainers {
 			t.Fatalf("%s: area %s", name, m.area)
 		}
@@ -96,7 +96,7 @@ func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 	if !slices.ContainsFunc(m.footer(), func(h kittui.Hint) bool { return h.Action == actStackDetail }) {
 		t.Fatalf("footer %v lacks the key", m.footer())
 	}
-	send(m, ".")
+	send(m, ",")
 	wantDetail(t, m, "", "demo-stack", areaContainers)
 }
 
@@ -113,7 +113,7 @@ func TestTheKeyInRunsOpensTheStackOfTheMarkedRun(t *testing.T) {
 	if !slices.ContainsFunc(m.footer(), func(h kittui.Hint) bool { return h.Action == actStackDetail }) {
 		t.Fatalf("footer %v lacks the key", m.footer())
 	}
-	send(m, ".")
+	send(m, ",")
 	wantDetail(t, m, ctAlice, "wiki", areaRuns)
 	send(m, "esc")
 	if got, _ := m.runsList.Selected(); m.area != areaRuns || got != marked {
@@ -130,7 +130,7 @@ func TestEscClosesAChoiceBeforeItLeavesTheDetail(t *testing.T) {
 		}
 		send(m, "down")
 	}
-	send(m, ".", "l")
+	send(m, ",", "l")
 	if m.pick == nil {
 		t.Fatal("no choice of a backup")
 	}

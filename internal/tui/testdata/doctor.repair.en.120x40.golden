@@ -1,0 +1,40 @@
+◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                                                           
+  SEVERITY  SUBJECT                     AREA            REPAIR                                                          
+  ────────────────────────────────────────────────────────────────                                                      
+> ✗ error   unit of the deploy service  deploy service  needs root                                                      
+  ✓ ok      unit of the host service    host service                                                                    
+                                                                                                                        
+╭─ unit of the deploy service ─────────────────────────────────────────────────────────────────────────────── ✗ error ─╮
+│ ID: deploy-unit                                                                                                      │
+│ Area: deploy service                                                                                                 │
+│ Cause: the unit differs from the one of this release                                                                 │
+│ Next step: Run sudo qhost doctor --fix deploy-unit.                                                                  │
+│ Repair: Write the unit of this release.                                                                              │
+│   - write /etc/systemd/sys╔═ Repair ═════════════════════════════════════════════════════╗                           │
+│ The repair needs root.    ║ ⚠ Repair unit of the deploy service?                         ║                           │
+│                           ║                                                              ║                           │
+│                           ║ These changes are made with root rights, then the check runs ║                           │
+│                           ║ again.                                                       ║                           │
+│                           ║ Write the unit of this release.                              ║                           │
+│                           ║ - write /etc/systemd/system/qhost-deploy.service             ║                           │
+│                           ║                                                              ║                           │
+│                           ║ [ Repair ]  [ Cancel ]                                       ║                           │
+│                           ║ y Repair  n/esc Cancel                                       ║                           │
+│                           ╚══════════════════════════════════════════════════════════════╝                           │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+y Repair  n/esc Cancel                                                                                                  

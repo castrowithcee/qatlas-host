@@ -16,7 +16,7 @@ const areaDetail kittui.AreaID = "detail"
 
 // detailOpenKeys are the actions that open the detail of a stack beyond enter in Stacks.
 func detailOpenKeys() []kittui.Action {
-	return []kittui.Action{act(actStackDetail, kittui.LevelLetter, textKeyStackDetail, ".")}
+	return []kittui.Action{act(actStackDetail, kittui.LevelLetter, textKeyStackDetail, ",")}
 }
 
 // open shows the detail of the stack id, which esc leaves for the area shown now.

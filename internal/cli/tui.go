@@ -138,8 +138,8 @@ func newTUICommand() *cobra.Command {
 			"counts as set up. The interface always starts. A deploy service that does not exist, is set up but not\n" +
 			"running, or refuses the channel is no failure: Stacks, the stack detail, Runs, Containers and Proposals say\n" +
 			"which of the three it is, and Settings and System stay usable. With y after a question the interface can set it up\n" +
-			"(G; without sudo through sudo qhost deploy-service setup) or, for the service of the system engine, repairs\n" +
-			"what the setup finds wrong. The service log of System names why the service does not answer.\n" +
+			"(G; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, G opens the findings of the doctor on the deploy service instead.\n" +
+			"The command :doctor opens the findings of every check of qhost doctor in any area; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log of System names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
 			"the defaults. Change them in Settings under General (theme, start area, language, icons and mouse)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
@@ -162,7 +162,7 @@ func newTUICommand() *cobra.Command {
 			}
 			hostChannel := tui.NewHostChannel(hostEndpoint())
 			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostProposals: hostChannel}
+				HostLog: hostChannel, HostProposals: hostChannel, Doctor: tuiDoctorRun}
 			schema, err := tui.PrefsSchema()
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),
