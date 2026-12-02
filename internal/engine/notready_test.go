@@ -5,6 +5,9 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 // errRed is a check whose HTTP probe stayed red until its timeout.
@@ -119,5 +122,18 @@ func TestANotReadyUpdateCanBeReturnedAndANotReadyReturnIsPinned(t *testing.T) {
 	}
 	if st := r.stack("web"); st.Pin == nil || st.LastRun.Trigger != TriggerReturn || len(r.copy.reverts) != 0 {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)
+	}
+}
+
+func TestRunTimeLimitGrowsByReadyWithin(t *testing.T) {
+	newRun := func(rules *stacks.Rules) *run {
+		return &run{e: &Engine{cfg: Config{RunTimeout: time.Minute}}, st: stacks.Stack{Rules: rules}}
+	}
+	if got := newRun(nil).timeLimit(); got != time.Minute {
+		t.Errorf("no rules: %v", got)
+	}
+	rules := &stacks.Rules{Check: stacks.Check{HTTP: &stacks.HTTPCheck{ReadyWithin: 8 * time.Minute}}}
+	if got := newRun(rules).timeLimit(); got != 9*time.Minute {
+		t.Errorf("http check: %v", got)
 	}
 }

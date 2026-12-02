@@ -41,6 +41,7 @@ var stores = []store{
 	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false},
 	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false},
+	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false},
 	{"proposals", "proposals/proposals.go", "proposals/<id>.json", "schema", true},
 	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true},
 	{"grants", "grants/grants.go", "grants.json", "schema", true},

@@ -238,7 +238,8 @@ func checkOutput(ch *control.StackCheckSettings, add func(string, any)) {
 	if h := ch.HTTP; h != nil {
 		add("check.http.url", h.URL)
 		add("check.http.status", h.Status)
-		add("check.http.timeout", h.Timeout)
+		add("check.http.ready_within", h.ReadyWithin)
+		add("check.http.request_timeout", h.RequestTimeout)
 		if h.Contains != "" {
 			add("check.http.contains", h.Contains)
 		}

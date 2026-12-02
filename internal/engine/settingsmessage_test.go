@@ -101,3 +101,12 @@ func TestSetSettingsCommitsTheChangedFields(t *testing.T) {
 		t.Fatalf("commits = %+v", cs)
 	}
 }
+
+func TestSettingsMessageShowsTheWaitsOfTheHTTPCheck(t *testing.T) {
+	const head = "version: 2\ncheck:\n  http:\n    url: http://probe.example/health\n"
+	got := settingsMessage("web", []byte(head), rulesOf(t, head+"    ready_within: 8m\n    request_timeout: 20s\n"))
+	want := "qhost: settings of web: check.http.ready_within 5m -> 8m, check.http.request_timeout 10s -> 20s"
+	if got != want {
+		t.Fatalf("message = %q, want %q", got, want)
+	}
+}

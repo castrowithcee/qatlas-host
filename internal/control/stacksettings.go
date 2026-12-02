@@ -1,6 +1,6 @@
 package control
 
-// StackSettings are the settings of a stack. Version must be 1. A member left out takes its default: update
+// StackSettings are the settings of a stack. Version must be 2; 1 is still read. A member left out takes its default: update
 // mode manual, ceiling minor, major stepwise; no backup; containers checked, no HTTP probe; the compose files
 // Compose finds itself.
 type StackSettings struct {

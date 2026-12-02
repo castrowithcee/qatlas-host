@@ -24,8 +24,6 @@ const (
 
 	// maxProbeBody bounds what is read of an HTTP check response; the start of it is judged for the contains and excludes texts.
 	maxProbeBody = 64 << 10
-	// maxRequestTimeout bounds one HTTP request inside the overall timeout of the check.
-	maxRequestTimeout = 10 * time.Second
 )
 
 // Container is the state of one container of the project as `docker compose ps` reports it.
@@ -197,7 +195,7 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 	}
 }
 
-// notReadyError is the HTTP check that stayed red until its timeout: the containers run, but the application
+// notReadyError is the HTTP check that stayed red until its time ran out: the containers run, but the application
 // does not answer as wanted. It matches engine.ErrNotReady.
 type notReadyError struct{ error }
 
@@ -217,17 +215,17 @@ func (k *Checker) client() *http.Client {
 	return &c
 }
 
-// checkHTTP polls the URL of the stack settings until it answers with the wanted status and texts; the configured timeout is
-// the whole time allowed for the check.
+// checkHTTP polls the URL of the stack settings until it answers with the wanted status and texts; ready_within is
+// the whole time allowed for the check, request_timeout the time of one request. A run that is canceled or runs
+// out of time while it polls counts as not ready too.
 func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger) error {
 	if !absoluteHTTP(h.URL) {
 		return errors.New("http check: the URL is not an absolute http or https URL")
 	}
 	client := k.client()
-	deadline := k.now().Add(h.Timeout)
+	deadline := k.now().Add(h.ReadyWithin)
 	for {
-		perTry := min(h.Timeout, maxRequestTimeout)
-		last := probe(ctx, client, h, perTry)
+		last := probe(ctx, client, h, h.RequestTimeout)
 		if last == nil {
 			log.Printf("http check: %s answered %d", h.URL, h.Status)
 			return nil
@@ -237,18 +235,18 @@ func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger)
 			return notReadyError{fmt.Errorf("http check failed: %w", last)}
 		}
 		if err := k.sleep(ctx, k.interval()); err != nil {
-			return fmt.Errorf("canceled during the http check (%v): %w", last, err)
+			return notReadyError{fmt.Errorf("canceled during the http check (%v): %w", last, err)}
 		}
 	}
 }
 
-// Ready makes one request of the HTTP check h, bounded as one try of the check is, and tells whether the
+// Ready makes one request of the HTTP check h, bounded by its request_timeout, and tells whether the
 // stack answered with the wanted status and texts. Nothing of the answer is returned or logged.
 func (k *Checker) Ready(ctx context.Context, h stacks.HTTPCheck) bool {
 	c := k.client()
 	// The client is made per call; a kept connection would only wait for its idle timeout.
 	defer c.CloseIdleConnections()
-	return absoluteHTTP(h.URL) && probe(ctx, c, h, min(h.Timeout, maxRequestTimeout)) == nil
+	return absoluteHTTP(h.URL) && probe(ctx, c, h, h.RequestTimeout) == nil
 }
 
 func absoluteHTTP(raw string) bool {
