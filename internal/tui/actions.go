@@ -132,6 +132,9 @@ func (m *Model) busy() bool { return m.run != nil }
 
 // targets are the stacks an action applies to: the ticked ones in list order, or the one under the cursor.
 func (m *Model) targets() (names, engines []string) {
+	if r, ok := m.rows[m.chosen]; ok && m.area == areaDetail {
+		return []string{r.name}, []string{r.engine}
+	}
 	for _, id := range m.tickedStacks() {
 		if r, ok := m.rows[id]; ok {
 			names, engines = append(names, r.name), append(engines, r.engine)

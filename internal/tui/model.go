@@ -734,6 +734,12 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.stackRowsShown() {
 				return m.beginAction(actionKinds[id])
 			}
+			if m.area == areaDetail && id == actUpdate && m.pick == nil {
+				if r, ok := m.rows[m.chosen]; ok && r.avail == availUpdate {
+					return m.beginAction(kindUpdate)
+				}
+				return nil
+			}
 			if cmd, ok := m.containerAction(id); ok {
 				return cmd
 			}

@@ -1,7 +1,7 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
-           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
+                          [ b backup ] [ e update rules ] [ U update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -44,5 +44,5 @@
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
-I compose  k checks  E clear settings  Q files  n set secret  d delete secret   
-l restore backup  z grant  x withdraw grant  m menu  R reload  1-6 area  q quit 
+B back to before update  I compose  k checks  E clear settings  n set secret    
+d delete secret  l restore backup  m menu  R reload  1-6 area  q quit           
