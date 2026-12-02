@@ -29,7 +29,7 @@ func (e *Engine) RevertFolder(ctx context.Context, folder, commit, reason string
 	defer cancel()
 	if err := e.exclusive(wctx); err != nil {
 		if errors.Is(err, context.DeadlineExceeded) && ctx.Err() == nil {
-			return "", ErrBusy
+			return "", e.busy()
 		}
 		return "", err
 	}

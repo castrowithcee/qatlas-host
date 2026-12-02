@@ -137,7 +137,7 @@ func (e *Engine) commitSettings(ctx context.Context, name string, rules *stacks.
 	cancel()
 	if err != nil {
 		if errors.Is(err, context.DeadlineExceeded) && ctx.Err() == nil {
-			return "", ErrBusy
+			return "", e.busy()
 		}
 		return "", err
 	}
@@ -195,7 +195,7 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	}
 	local, dirty := classify(changes, list)
 	if folder := folderOf(list, name); len(local[folder]) > 0 {
-		return fmt.Errorf("%w: %s", ErrLocalChanges, e.localDetail(local[folder]))
+		return fmt.Errorf("%w (%s): %s", ErrLocalChanges, name, e.localDetail(local[folder]))
 	}
 	if dirty {
 		return ErrCopyChanges
