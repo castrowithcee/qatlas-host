@@ -289,14 +289,14 @@ func TestInspectPlansTheFirstCommitOfAFolderWithoutGit(t *testing.T) {
 	}
 	wantPlanned := []string{".gitignore", "exact.bin", "noread.txt", "web/.env", "web/compose.yaml"}
 	notRef := func(p string) control.SourceExcluded {
-		return control.SourceExcluded{Path: p, Reason: control.SourceExcludedNotReferenced}
+		return control.SourceExcluded{Path: p, Reason: control.SourceExcludedNotReferenced, Selectable: true}
 	}
 	wantExcluded := []control.SourceExcluded{
 		{Path: "big.bin", Reason: control.SourceExcludedTooLarge},
 		{Path: "inner", Reason: control.SourceExcludedNestedRepo},
 		{Path: "link", Reason: control.SourceExcludedNotRegular},
 		{Path: "locked", Reason: control.SourceExcludedUnreadable},
-		notRef("logs"),
+		{Path: "logs", Reason: control.SourceExcludedNotReferenced}, // a collapsed folder is not selectable
 		notRef("notes.txt"),
 		{Path: "pipe", Reason: control.SourceExcludedNotRegular},
 		notRef("web/app.log"),

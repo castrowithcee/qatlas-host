@@ -291,7 +291,7 @@ func (m *moveRun) commitFolder() error {
 	}
 	m.head = head
 	var res control.SourceFolderCommitResult
-	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Include: includedPaths(m.res.Included), Head: head, SudoUID: uint32(changeEnv.sudoUID())}
 	if err := m.callWhenFree(control.SourceFolderCommitCommand, args, &res); err != nil {
 		// An answer that was lost, as after a time-out, does not say that nothing landed.
 		if now, herr := m.sourceHead(); herr != nil || now != head {

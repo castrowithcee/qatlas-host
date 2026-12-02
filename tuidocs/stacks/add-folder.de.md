@@ -22,7 +22,7 @@ Tasten einer Frage:
 - {yes} nimmt die unten aufgeführten Änderungen vor. Die letzte Frage zeigt den Befehl, den es ausführt, und ohne root fragt sie zuerst nach dem sudo-Passwort.
 - {no} bricht ab. {enter} nimmt die markierte Antwort, das ist Abbrechen.
 - {withremote} nimmt einen Ordner mit Dateien zusammen mit einem Remote auf und fragt nach dessen Adresse.
-- {choose} wählt unklare Dateien für den ersten Commit.
+- {choose} wählt unklare Dateien und Dateien, auf die kein Stack verweist, für den ersten Commit.
 - {up} und {down} blättern in der Frage.
 
 Bei einer zweiten Engine kommt zuerst das Formular Engine. {left} und {right} gehen durch die Engines, {enter} öffnet die Liste, und {save} übernimmt die Wahl. Für jede andere Engine als system wird der Ordner neu geprüft.
