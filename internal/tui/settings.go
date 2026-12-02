@@ -56,9 +56,9 @@ type settingsState struct {
 	// engine is the instance chosen for the pages of credentials and notification channels; empty before a choice.
 	engine string
 	gen    int
-	// busy is set while a write is under way; the interface takes no key but quit then.
-	busy bool
-	form *settingsForm
+	// busy is set while a write is under way; the interface takes no key but quit then. change says it is no read.
+	busy, change bool
+	form         *settingsForm
 
 	// folderData are the bound stack folders by path; add is the one being added, nil while none is.
 	folderData map[stackRef]control.SourceStatus
@@ -432,7 +432,7 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 // call runs a write off the event loop and answers with a settingMsg. The caller shows the busy mark.
 func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, error)) tea.Cmd {
 	s := m.set
-	s.busy = true
+	s.busy, s.change = true, !slices.Contains(settingReads, op)
 	s.gen++
 	gen, b := s.gen, m.backend
 	return func() tea.Msg {

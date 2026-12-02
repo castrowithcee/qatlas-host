@@ -72,7 +72,7 @@ func (m *Model) askSetting(c settingChange) {
 
 // beginSetting marks a write as under way, as writeCall does, and returns its generation.
 func (m *Model) beginSetting() int {
-	m.set.busy = true
+	m.set.busy, m.set.change = true, true
 	m.set.gen++
 	return m.set.gen
 }

@@ -212,6 +212,8 @@ type Model struct {
 	// parts are the widgets the last workspace drawing registered, in workspace cells; mouseParts are those of
 	// the frame on the screen, in screen cells.
 	parts, mouseParts []mousePart
+	// quitNotes are the lines Run writes to the terminal after the end: what goes on or broke off.
+	quitNotes []string
 }
 
 func newModel(c config) (*Model, error) {
@@ -624,7 +626,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	if m.formFocused() {
 		if m.formBlocked() {
 			if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-				return tea.Quit
+				return m.quit()
 			}
 			return nil
 		}
@@ -633,7 +635,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	if m.area == areaRuns && m.log.open && m.log.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-			return tea.Quit
+			return m.quit()
 		}
 		m.log.view.Update(msg)
 		return nil
@@ -653,7 +655,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		switch id {
 		case actQuit, actForceQuit:
-			return tea.Quit
+			return m.quit()
 		case actHelp:
 			m.openHelp()
 			return nil

@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+  1 2 3 [4 Einstellungen] 5 6 7                         
+  [Allgemein]                                           
+────────────────────────────────────────────────────────
+               ╔═══════════════════════════════════════╗
+> Design       ║ catppuccin mocha                    ▾ ║
+               ╚═══════════════════════════════════════╝
+               die Farben der Oberfläche                
+  ╔═ Beenden ════════════════════════════════════════╗─╮
+  ║ ⚠ Trotzdem beenden?                              ║ │
+  ║                                                  ║─╯
+  ║ Das Beenden verliert oder bricht ab, was hier    ║─╮
+  ║ steht.                                           ║ │
+  ║ Das offene Formular hat Änderungen, die nicht    ║─╯
+  ║ gespeichert sind. Sie gehen verloren.            ║─╮
+  ║                                                  ║ │
+  ║ [ Beenden ]  [ enter Bleiben ]                   ║─╯
+  ║ y Beenden  n/esc/enter Bleiben                   ║─╮
+  ╚══════════════════════════════════════════════════╝ │
+               ╰───────────────────────────────────────╯
+  …                                                     
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+                                                        

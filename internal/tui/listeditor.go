@@ -170,7 +170,7 @@ func (m *Model) entryStep(e *listEditor, msg tea.KeyPressMsg) tea.Cmd {
 		e.entry = nil
 	default:
 		if id, ok := m.keys.Match(msg, e.entry.Input()); ok && id == actForceQuit {
-			return tea.Quit
+			return m.quit()
 		}
 	}
 	return nil
@@ -204,7 +204,7 @@ func (m *Model) listStep(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
 		return nil
 	}
 	if id == actForceQuit {
-		return tea.Quit
+		return m.quit()
 	}
 	m.listAction(f, id)
 	return nil
