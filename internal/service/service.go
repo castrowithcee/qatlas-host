@@ -24,7 +24,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	registryclient "github.com/castrowithcee/qatlas-host/internal/registry"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
 	"github.com/castrowithcee/qatlas-host/internal/stacksize"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
@@ -125,6 +124,10 @@ type Config struct {
 // to end. It fails if the channel cannot be opened.
 func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	secrets := &redact.Redactor{}
+	// credSecrets holds the secrets of no stack, the notification and registry credentials. The texts of a run
+	// event are already redacted with the secrets of their own stack.
+	credSecrets := &redact.Redactor{}
+	book := &secretBook{all: secrets, host: credSecrets}
 	next := log.Handler()
 	var logs *logStore
 	if cfg.StateDir != "" {
@@ -149,7 +152,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return fmt.Errorf("open the service channel: %w", err)
 	}
 	defer func() { _ = l.Close() }()
-	store, err := credentials.Open(cfg.StateDir, secrets.Add)
+	store, err := credentials.Open(cfg.StateDir, func(v ...string) { secrets.Add(v...); credSecrets.Add(v...) })
 	if err != nil {
 		return fmt.Errorf("open the credential store: %w", err)
 	}
@@ -182,7 +185,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, secrets, cfg.Version, log)
+	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}
@@ -193,14 +196,14 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	deployer := cfg.Deployer
 	if deployer != nil {
-		deployer = redactingDeployer{next: deployer, r: secrets}
+		deployer = redactingDeployer{next: deployer, r: book}
 	}
 	first := newFirstCheck(log)
 	if cfg.firstHook != nil {
 		cfg.firstHook(first)
 	}
 	eng, err := openSources(cfg.StateDir, store, cfg.Git, engine.Config{
-		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, Interval: cfg.PollInterval, Clock: cfg.Clock,
+		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, RedactStack: book.apply, Interval: cfg.PollInterval, Clock: cfg.Clock,
 	}, log)
 	if err != nil {
 		return fmt.Errorf("prepare the stack folders: %w", err)
@@ -239,10 +242,10 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
-		func(st stacks.Stack) { registerStackSecrets(secrets, st) }, log); err != nil {
+		book.register, log); err != nil {
 		return err
 	}
-	if err := registerStackActionCommands(registry, eng, secrets.Apply, log); err != nil {
+	if err := registerStackActionCommands(registry, eng, book.apply, log); err != nil {
 		return err
 	}
 	db := groupDB{group: cmp.Or(cfg.GroupFile, defaultGroupFile), passwd: cmp.Or(cfg.PasswdFile, defaultPasswdFile)}
@@ -272,7 +275,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 		return nil
 	}
-	if err := registerSecretCommands(registry, eng, secrets, log); err != nil {
+	if err := registerSecretCommands(registry, eng, secrets, book, log); err != nil {
 		return err
 	}
 	dock, closeDock, err := engineOf(cfg)
@@ -281,7 +284,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	defer closeDock()
 	repo.docker = dock
-	containers, err := registerContainerCommands(registry, repo, eng, secrets, dock, cfg.Engine, cfg.ContainerWait, log)
+	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg.Engine, cfg.ContainerWait, log)
 	if err != nil {
 		return err
 	}

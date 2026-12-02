@@ -495,7 +495,7 @@ func TestInspectReportsContainersOfOtherProjectsInTheStackFolders(t *testing.T) 
 	}
 }
 
-func TestInspectShowsNoValueOfAnEnvFile(t *testing.T) {
+func TestInspectShowsNoSecretButQuotesOtherEnvValues(t *testing.T) {
 	h := realGitService(t)
 	dir := newFolder(t)
 	writeTree(t, dir, map[string]string{
@@ -511,13 +511,11 @@ func TestInspectShowsNoValueOfAnEnvFile(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, v := range []string{"sentinelfloat", "sentinel-env-value-1234", "sentinel-secret-value-5678"} {
-		if strings.Contains(string(raw), v) {
-			t.Errorf("the answer carries %q: %s", v, raw)
-		}
+	if strings.Contains(string(raw), "sentinel-secret-value-5678") {
+		t.Errorf("the answer carries a secret: %s", raw)
 	}
-	if !strings.Contains(string(raw), "[redacted]") {
-		t.Errorf("the quoted .env value was not redacted: %s", raw)
+	if !strings.Contains(string(raw), "sentinelfloat") {
+		t.Errorf("a non-secret .env value was replaced in the text: %s", raw)
 	}
 }
 

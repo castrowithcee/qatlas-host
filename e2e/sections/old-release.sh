@@ -368,7 +368,7 @@ or_notify_extended() {
 }
 
 # or_not_ready adds the stack old-slow to the local source, deploys it without a check and then gives it an HTTP
-# check nothing answers (5 s timeout). The update that follows starts the containers and ends not-ready: exit code 4, the
+# check nothing answers (ready within 5 s). The update that follows starts the containers and ends not-ready: exit code 4, the
 # commit deployed without a revert, the observation running and the webhook told not-ready. About 40 s in all.
 or_not_ready() {
 	step 'the stack old-slow of the local source is deployed with an observation time'
@@ -381,15 +381,15 @@ or_not_ready() {
 	restart_service
 	wait_for 'the first run of old-slow' 120 stack_settled old-slow succeeded
 
-	step 'the HTTP check of old-slow gets an address nothing answers at, with a 5 s timeout'
-	settings_set old-slow 'version: 1
+	step 'the HTTP check of old-slow gets an address nothing answers at, waiting 5 s for readiness'
+	settings_set old-slow 'version: 2
 update:
   major: direct
   observe: 5
 check:
   http:
     url: http://127.0.0.1:9/
-    timeout: 5s
+    ready_within: 5s
 '
 	runs_before=$(stack_run_count old-slow)
 

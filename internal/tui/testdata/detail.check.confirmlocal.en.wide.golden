@@ -19,7 +19,7 @@
   Expected status           ║ A commit with the new settings is created in the local stack ║                           │
                             ║ folder. The check acts on the next deployment, the           ║───────────────────────────╯
                             ║ comparison on the next promotion.                            ║───────────────────────────╮
-  Timeout                   ║ check.containers: true -> false                              ║                           │
+  Ready within              ║ check.containers: true -> false                              ║                           │
                             ║                                                              ║───────────────────────────╯
                             ║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
   Answer must contain       ║ y yes, do it  n/esc/enter cancel                             ║                           │
