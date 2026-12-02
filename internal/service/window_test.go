@@ -278,6 +278,27 @@ func TestWindowDoesNotCountANotReadyRunAsASuccess(t *testing.T) {
 	}
 }
 
+func TestWindowBeginsNoFurtherStackAfterANotReadyRun(t *testing.T) {
+	dep := &sequentialDeployer{}
+	h, clock, _ := windowHarness(t, dep, map[string]string{servicetest.Settings("plain-stack"): automaticRules})
+	plainBefore := stackStatus(t, h, "plain-stack").Deployed
+	dep.reset(nil)
+	dep.mu.Lock()
+	dep.notReady = true
+	dep.mu.Unlock()
+
+	openWindow(t, h, clock)
+	if pulls, _ := dep.pulled(); !slices.Equal(pulls, []string{"demo-stack"}) {
+		t.Fatalf("pulls = %v", pulls)
+	}
+	if got := h.git.Pushed(); !slices.Equal(got, []string{"Update demo-stack DEMO_APP_VERSION from 1.2.3 to 1.3.0"}) {
+		t.Fatalf("pushed = %q", got)
+	}
+	if s := stackStatus(t, h, "plain-stack"); s.Deployed != plainBefore || s.ActiveRun != "" {
+		t.Fatalf("plain-stack = %+v, deployed before %s", s, plainBefore)
+	}
+}
+
 func TestWindowEndBeginsNothingNewAndAbortsNothing(t *testing.T) {
 	dep := &sequentialDeployer{}
 	majorRules := "version: 1\nupdate:\n  mode: automatic\n  ceiling: major\n"
