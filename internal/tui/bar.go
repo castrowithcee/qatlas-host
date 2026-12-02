@@ -17,11 +17,16 @@ func (m *Model) barActions() []kittui.BarAction {
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
-	if m.area == areaContainers && !m.clogShown() && !m.formShown() && (m.modal == nil || !m.modal.sheet()) {
-		return m.containerBarActions()
+	if m.clogShown() || m.formShown() || (m.modal != nil && m.modal.sheet()) {
+		return nil
 	}
-	if m.area == areaRuns && !m.formShown() && !m.clogShown() && (m.modal == nil || !m.modal.sheet()) {
+	switch {
+	case m.area == areaContainers:
+		return m.containerBarActions()
+	case m.area == areaRuns:
 		return m.runsBarActions()
+	case m.area == areaProposals && m.pv.open:
+		return m.proposalBarActions()
 	}
 	return nil
 }

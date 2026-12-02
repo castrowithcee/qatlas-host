@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
    1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
 ────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                     p-0011
                                                                                 
   von          ana (1001)                                                       
@@ -19,6 +20,5 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-esc Zurück  A freigeben  space Inhalt zeigen  N ablehnen  m Menü  R Neu laden   
-1-6 Bereich  q Beenden                                              ↑/↓ Scrollen
+esc Zurück  space Inhalt zeigen  m Menü  R Neu laden  1-6 Bereich  q Beenden    
+                                                                    ↑/↓ Scrollen
