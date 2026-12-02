@@ -74,7 +74,9 @@ type monitorConfig struct {
 	// HTTPChecks returns the HTTP checks of the own stacks by name, nil for no readiness checks; Probe makes one
 	// request of a check, nil means compose.Checker.Ready. See readiness.
 	HTTPChecks func() map[string]stacks.HTTPCheck
-	Probe      func(ctx context.Context, h stacks.HTTPCheck) bool
+	Probe      func(ctx context.Context, stack string, h stacks.HTTPCheck) bool
+	// Rootless says the engine is rootless, where a check with a service reaches only published ports.
+	Rootless bool
 }
 
 type restartSample struct {

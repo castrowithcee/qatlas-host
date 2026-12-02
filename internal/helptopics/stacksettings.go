@@ -29,7 +29,8 @@ Fields (all optional except version):
 - backup.retention.keep: number of newest backups to keep (default 7 when no retention is set; the default backup without a backup section keeps 3)
 - backup.retention.max_age_days: age limit in days; a backup is kept only while it satisfies every limit that is set
 - check.containers: require all containers to be running (default true)
-- check.http.url: http or https URL to probe
+- check.http.url: http or https URL to probe; give either it or service with port
+- check.http.service, check.http.port, check.http.path (default /), check.http.scheme (http by default; https does not check the certificate): instead of a URL, a service of the compose files and the port it listens on in its container; every check resolves it anew to the container, independent of any reverse proxy and DNS. A system engine asks the container's address in one of its networks (127.0.0.1 with network_mode: host), a rootless engine the published host port, so saving refuses a service that publishes no such port. Of several containers of a service each must pass; none running, or no address, is red with the reason. Saving also refuses a service the compose files lack
 - check.http.status: expected status code (default 200)
 - check.http.ready_within: how long a run waits after the start for the stack to be ready, from 1s to 60m (default 5m); a probe that does not get the expected answer in that time, while the containers run, ends the run as not-ready and does not roll it back (see qhost help runs)
 - check.http.request_timeout: time of one request, from 1s to ready_within (default 10s); set in the file or with qhost stack settings set, the form keeps it
@@ -49,6 +50,6 @@ backup:
   paths: [data/db]
   retention: {keep: 5}
 check:
-  http: {url: 'http://localhost:8080/health', status: 200, ready_within: 5m}
+  http: {service: app, port: 8080, path: /health, status: 200, ready_within: 5m}
 
 Image versions stand as variables in the stack's .env, for example image: registry.example.test/demo/app:${DEMO_APP_VERSION}. A fixed or floating tag such as latest leaves the image deploy only; qhost stack check names it (see qhost help stack-capabilities).`

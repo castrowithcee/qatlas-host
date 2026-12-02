@@ -6,17 +6,13 @@ screens: ["title:title.hookadd", "title:title.hookremove", "title:title.hooksecr
 ---
 # Webhooks of a stack
 
-A webhook is a secret address. A POST call of it, without content, makes qhost check the stack. {hookadd} and {hookremove} work once a webhook receiver is set up under Settings, Webhooks. A hook acts only with the update trigger Polling or Webhook only. The panel warns while the trigger is Maintenance window.
+A webhook is a secret address. A POST call of it, without content, makes qhost check the stack.
 
-Add a hook:
+- {hookadd} asks whether to give the stack a webhook. {yes} creates it, {no} or {enter} cancels. A dialog then shows the new address, {no} or {enter} closes it.
+- {hookremove} opens the list of the hooks of the stack, and choosing one opens its question. {yes} removes it, {no} or {enter} cancels.
 
-- {hookadd} asks whether to give the stack a webhook. {yes} creates it, {no} or {enter} cancels.
-- A dialog then shows the new address once. It does not appear again, so copy it first.
-- {no} or {enter} closes the dialog.
+Both keys work once a webhook receiver is set up under Settings, Webhooks. A hook acts only with the update trigger Polling or Webhook only, and the panel warns while the trigger is Maintenance window.
+The new address appears once and not again, so copy it first.
+A removed hook stops working within ten seconds, and this cannot be undone. A stack without hooks gets a message instead of the list.
 
-Remove a hook:
-
-- {hookremove} opens the list of the hooks of the stack, and choosing one opens its question.
-- {yes} removes it. Its address stops working within ten seconds, and this cannot be undone.
-- {no} or {enter} cancels.
-- A stack without hooks gets a message instead.
+Details: `qhost help hook-setup`, `man qhost-hook-add`.

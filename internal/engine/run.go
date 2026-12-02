@@ -53,6 +53,8 @@ type run struct {
 	expect []imageExpect // set for a promotion that compares fingerprints, see verifyLoaded
 	// undo is set for the rollback of an update under observation; the run then only rolls back.
 	undo *undo
+	// ticket is the place in the queue of a run started by start, see begin.
+	ticket *ticket
 	// tracked caches the files git tracks in the stack folder for the data directory check.
 	tracked   []string
 	trackedOK bool
@@ -75,6 +77,10 @@ type outcome struct {
 func (r *run) execute() {
 	e := r.e
 	defer e.wg.Done()
+	if err := r.begin(); err != nil {
+		r.abandon(err)
+		return
+	}
 	out := r.perform()
 	if r.held {
 		e.releaseHold()
@@ -91,8 +97,10 @@ func (r *run) execute() {
 	e.notify(ev)
 }
 
-// perform runs the secured run under the run's own time limit.
+// perform runs the secured run under the run's own time limit. The run holds its turn in the queue, which it
+// gives up at the end.
 func (r *run) perform() outcome {
+	defer r.e.cfg.Queue.leave()
 	ctx, cancel := context.WithTimeout(r.e.base, r.timeLimit())
 	defer cancel()
 	head := "run " + r.e.stackText(r.rec.Stack, r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger

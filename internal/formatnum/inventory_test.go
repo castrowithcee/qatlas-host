@@ -23,40 +23,57 @@ type store struct {
 	// The runlog, the proposals, the journal and the service log existed without a number: a file without one
 	// is format 1 there, and only a higher or unreadable number is refused.
 	New bool
+	// Num is the format number the code holds for the store and the older numbers it reads.
+	Num number
+}
+
+// number is what the inventory states about the numbers of one store; the test reads the same from the code.
+type number struct {
+	// Const names the constant that holds the current number, in the package of the source file.
+	Const   string
+	Current int
+	// Older are the numbers below Current that the code reads or converts, and Tests names for each of them
+	// a test in the package that reads a file with that number.
+	Older []int
+	Tests map[int]string
+	// Via names a function in the package that converts the previous number from an earlier file of the
+	// store, for a store whose previous number was never a file of its own name.
+	Via string
 }
 
 // stores is the inventory. Every store here has its own test that a higher and a missing number are refused
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
-	{"notifier", "notifier/store.go", "notify.json", "schema", false},
-	{"notifier", "notifier/store.go", "notify-updates.json", "schema", false},
-	{"service", "service/sources.go", "sources.json", "version", false},
-	{"service", "service/sources.go", "stacks-repo.json (earlier format, read for the transition)", "version", false},
-	{"backup", "backup/store.go", "<stack>/<id>/meta.json", "schema", false},
-	{"window", "window/scheduler.go", "window.json", "schema", false},
-	{"window", "window/hostfile.go", "/etc/qhost-deploy/window.json", "schema", true},
-	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true},
-	{"engine", "engine/engine.go", "deploy/state.json", "schema", false},
-	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true},
-	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false},
-	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false},
-	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false},
-	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false},
-	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true},
-	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true},
-	{"grants", "grants/grants.go", "grants.json", "schema", true},
-	{"hostchange", "host/hostchange/journal.go", "journal/<id>.json", "schema", true},
-	{"service", "service/logstore.go", "service-log/<id>.jsonl (first line)", "schema", true},
-	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true},
-	{"deploylog", "deploylog/deploylog.go", "<state>/audit/<day>.jsonl (every line)", "format", true},
-	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true},
-	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true},
+	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents"}}},
+	{"notifier", "notifier/store.go", "notify-updates.json", "schema", false, number{Const: "fileSchema", Current: 1}},
+	{"service", "service/sources.go", "sources.json", "version", false, number{Const: "sourcesVersion", Current: 2, Older: []int{1}, Via: "migrateLegacy", Tests: map[int]string{1: "TestEarlierBindingStillBecomesTheFirstSource"}}},
+	{"service", "service/sources.go", "stacks-repo.json (earlier format, read for the transition)", "version", false, number{Const: "legacyVersion", Current: 1}},
+	{"backup", "backup/store.go", "<stack>/<id>/meta.json", "schema", false, number{Const: "metaSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestReadMetaReadsSchema1WithoutIdentityAndSchema2"}}},
+	{"window", "window/scheduler.go", "window.json", "schema", false, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestWindowFileInFormat1IsReadAndKept"}}},
+	{"window", "window/hostfile.go", "/etc/qhost-deploy/window.json", "schema", true, number{Const: "hostSchema", Current: 1}},
+	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true, number{Const: "hostSchema", Current: 1}},
+	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 3, Older: []int{1, 2}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept"}}},
+	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true, number{Const: "runLogSchema", Current: 1}},
+	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false, number{Const: "ConfigVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestUpdateConfigLiftsFormatOneToCurrentAndKeepsHooksWithoutTime"}}},
+	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 2}},
+	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false, number{Const: "settingsVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestFormat1TimeoutBecomesReadyWithin"}}},
+	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false, number{Const: "settingsVersionV1", Current: 1}},
+	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestProposalOfFormat1IsStillRead"}}},
+	{"proposals", "proposals/switch.go", "proposal-commands.json", "schema", true, number{Const: "commandSwitchSchema", Current: 1}},
+	{"grants", "grants/grants.go", "grants.json", "schema", true, number{Const: "fileSchema", Current: 1}},
+	{"hostchange", "host/hostchange/journal.go", "journal/<id>.json", "schema", true, number{Const: "journalSchema", Current: 1}},
+	{"service", "service/logstore.go", "service-log/<id>.jsonl (first line)", "schema", true, number{Const: "logSchema", Current: 1}},
+	{"auditlog", "host/auditlog/log.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},
+	{"deploylog", "deploylog/deploylog.go", "<state>/audit/<day>.jsonl (every line)", "format", true, number{Const: "EntryFormat", Current: 1}},
+	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true, number{Const: "fileSchema", Current: 1}},
+	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
 }
 
 // exceptions are source files that write below a state folder or to the host but hold no document of this
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
 	{"backup/backup.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
+	{"cli/agent_guide.go", "the guide for agents, a SKILL.md in the open skill format that qhost never reads back"},
 	{"cli/folders.go", "a sudoers drop-in, whose format is sudo's"},
 	{"cli/manpage_refresh.go", "the installed manpages, in roff format"},
 	{"cli/selfmigrate_reverted.go", "an empty mark beside the log of the transitions, which holds no content"},

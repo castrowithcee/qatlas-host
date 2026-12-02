@@ -1,14 +1,17 @@
 ---
 title: Protokoll
-keywords: [Protokoll, Aktionsprotokoll, Audit, Kette der Hashes, Dienst]
+keywords: [Protokoll, Aktionsprotokoll, Audit, Dienst]
 ---
 # Protokoll
 
-Die Seite zeigt das Aktionsprotokoll des Host-Dienstes, das neueste zuerst: Zeit, Benutzer, Aktion, Ergebnis und die zugehörige Änderung. Über der Liste sagt die Prüfung der Kette der Hashes, ob das Protokoll intakt ist oder wo es bricht. Administratoren in der Gruppe qhost lesen es ohne sudo. Es wird gelesen, wenn die Seite sich öffnet, nach einer Änderung von hier und bei {reload}, nie nach der Uhr.
+Die Seite zeigt das Aktionsprotokoll des Host-Dienstes, das neueste zuerst: Zeit, Benutzer, Aktion, Ergebnis und die zugehörige Änderung. Über der Liste sagt die Prüfung seiner Hash-Kette, ob das Protokoll intakt ist oder wo es bricht.
 
-- {up} und {down} markieren einen Eintrag, {search} filtert die Liste. {back} leert den Filter.
-- {instance} wechselt zwischen dem Host-Dienst und den Deploy-Diensten. Es wird angeboten, wo es mehr als einen gibt. Ein Deploy-Dienst zeigt stattdessen Funktion, Stack und Herkunft.
+- {up} und {down} markieren einen Eintrag, {search} filtert die Liste. {back} hebt den Filter auf.
+- {instance} wechselt zwischen dem Host-Dienst und den Deploy-Diensten, wo es mehr als einen gibt. Ein Deploy-Dienst zeigt stattdessen Funktion, Stack und Herkunft.
 - {savelog} speichert die gezeigten Zeilen als Datei.
 - {reload} liest das Protokoll neu.
 
-Läuft der Host-Dienst nicht oder erreicht ihn die Oberfläche nicht, sagt die Seite das statt der Liste. Nach einer Änderung weist die Seite darauf hin, dass das Protokoll älter ist als der Host.
+Das Protokoll wird beim Öffnen der Seite gelesen, nach einer hier gemachten Änderung und bei {reload}, nie nach einem Takt.
+Läuft der Host-Dienst nicht oder erreicht die Oberfläche ihn nicht, sagt die Seite das statt der Liste.
+
+Details: `qhost help host-tui`, `man qhost-audit`.
