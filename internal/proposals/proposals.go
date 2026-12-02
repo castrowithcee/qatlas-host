@@ -6,29 +6,22 @@ package proposals
 import (
 	"bytes"
 	"context"
-	"crypto/rand"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"io/fs"
 	"log/slog"
-	"os"
 	"path/filepath"
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
 	"unicode"
 
 	"github.com/castrowithcee/qatlas-kit/approval"
-	"github.com/castrowithcee/qatlas-kit/configfile"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
-	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
 
 const (
@@ -381,10 +374,17 @@ func (s *Store) Result(_ context.Context, raw json.RawMessage) (any, error) {
 	if a.Fingerprint != rec.Fingerprint {
 		return nil, control.NewError(control.CodeProposalChanged, "the proposal is not the one that was approved")
 	}
-	if a.Applied {
+	switch {
+	case a.Applied:
 		rec.State, rec.Message = control.ProposalApplied, ""
-	} else if rec.State, rec.Message = control.ProposalFailed, Printable(a.Message); rec.Message == "" {
-		rec.Message = "the change failed"
+	case a.Retry:
+		// A refusal that may pass later: the proposal is open again, with the reason as its note.
+		rec.State, rec.Decided, rec.Message = control.ProposalOpen, time.Time{}, Printable(a.Message)
+	default:
+		rec.State, rec.Message = control.ProposalFailed, Printable(a.Message)
+		if rec.Message == "" {
+			rec.Message = "the change failed"
+		}
 	}
 	if err := s.save(rec); err != nil {
 		return nil, s.internal("store the proposal", err)
@@ -428,142 +428,4 @@ func (s *Store) info(r record) control.ProposalInfo {
 func (s *Store) internal(what string, err error) error {
 	s.log.Error("proposals: "+what, "error", err)
 	return control.NewError(control.CodeInternal, "internal error")
-}
-
-func (s *Store) path(id string) string { return filepath.Join(s.dir, id+".json") }
-
-func (s *Store) find(id string) (record, error) {
-	notFound := control.NewError(control.CodeNotFound, "no such proposal")
-	if !s.idRe.MatchString(id) {
-		return record{}, notFound
-	}
-	rec, err := readRecord(s.path(id))
-	if errors.Is(err, fs.ErrNotExist) {
-		return record{}, notFound
-	}
-	if err != nil || rec.ID != id {
-		return record{}, s.internal("read the proposal", fmt.Errorf("%s is not readable: %v", id, err))
-	}
-	return rec, nil
-}
-
-func readRecord(path string) (record, error) {
-	data, err := os.ReadFile(path)
-	if err != nil {
-		return record{}, err
-	}
-	if err := formatnum.CheckJSONMissing(path, "schema", data, 1, recordSchema); err != nil {
-		return record{}, err
-	}
-	var r record
-	if err := DecodeStrict(data, &r); err != nil {
-		return record{}, err
-	}
-	switch r.State {
-	case control.ProposalOpen, control.ProposalWithdrawn, control.ProposalRejected, control.ProposalApproving,
-		control.ProposalApplied, control.ProposalFailed:
-		return r, nil
-	}
-	return record{}, errors.New("unknown state")
-}
-
-// load reads every proposal; a file that cannot be read is logged, skipped and named in the second result.
-func (s *Store) load() ([]record, []control.UnreadableInfo, error) {
-	entries, err := os.ReadDir(s.dir)
-	if errors.Is(err, fs.ErrNotExist) {
-		return nil, nil, nil
-	}
-	if err != nil {
-		return nil, nil, err
-	}
-	var all []record
-	var bad []control.UnreadableInfo
-	for _, e := range entries {
-		id, ok := strings.CutSuffix(e.Name(), ".json")
-		if !ok || !s.idRe.MatchString(id) {
-			continue
-		}
-		r, err := readRecord(filepath.Join(s.dir, e.Name()))
-		if err != nil || r.ID != id {
-			s.log.Warn("proposals: skipped an unreadable file", "file", e.Name(), "error", err)
-			path := filepath.Join(s.dir, e.Name())
-			msg := path + ": the file cannot be read"
-			if formatnum.Is(err) {
-				msg = err.Error()
-			}
-			bad = append(bad, control.UnreadableInfo{File: path, Error: msg})
-			continue
-		}
-		all = append(all, r)
-	}
-	return all, bad, nil
-}
-
-// prune removes the proposals that are no longer open and are old, and leftovers of interrupted writes, from the
-// store, and returns the proposals that remain.
-func (s *Store) prune(all []record) []record {
-	if entries, err := os.ReadDir(s.dir); err == nil {
-		for _, e := range entries {
-			if strings.HasPrefix(e.Name(), ".tmp-") {
-				_ = os.Remove(filepath.Join(s.dir, e.Name()))
-			}
-		}
-	}
-	return slices.DeleteFunc(all, func(r record) bool {
-		if s.stateOf(r) == control.ProposalOpen || !s.now().After(r.Submitted.Add(keep)) {
-			return false
-		}
-		return os.Remove(s.path(r.ID)) == nil
-	})
-}
-
-func (s *Store) save(r record) error {
-	if err := os.MkdirAll(s.dir, 0o700); err != nil {
-		return err
-	}
-	if err := os.Chmod(s.dir, 0o700); err != nil {
-		return err
-	}
-	if old, err := os.ReadFile(s.path(r.ID)); err == nil {
-		if err := formatnum.CheckJSONMissing(s.path(r.ID), "schema", old, 1, recordSchema); err != nil {
-			return err
-		}
-	}
-	r.Schema = recordSchema
-	data, err := json.Marshal(r)
-	if err != nil {
-		return err
-	}
-	tmp := filepath.Join(s.dir, ".tmp-"+r.ID)
-	_ = os.Remove(tmp)
-	if err := configfile.WriteNewPrivateFile(tmp, data); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, s.path(r.ID)); err != nil {
-		_ = os.Remove(tmp)
-		return err
-	}
-	return nil
-}
-
-func (s *Store) newID() (string, error) {
-	var b [8]byte
-	if _, err := rand.Read(b[:]); err != nil {
-		return "", err
-	}
-	return s.prefix + hex.EncodeToString(b[:]), nil
-}
-
-// userName resolves uid in the passwd file of the access check, never through NSS; an unknown user is named by
-// its number.
-func (s *Store) userName(uid uint32) string {
-	if data, err := os.ReadFile(s.passwd); err == nil {
-		want := strconv.FormatUint(uint64(uid), 10)
-		for _, line := range strings.Split(string(data), "\n") {
-			if f := strings.Split(line, ":"); len(f) >= 4 && f[2] == want && f[0] != "" {
-				return Printable(f[0])
-			}
-		}
-	}
-	return "uid-" + strconv.FormatUint(uint64(uid), 10)
 }
