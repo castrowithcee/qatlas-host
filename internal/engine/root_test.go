@@ -15,7 +15,7 @@ func TestClassifyRootStackLikeASubfolder(t *testing.T) {
 	cases := []struct {
 		rel     string
 		code    string
-		inStack bool // else the host's own: neither in the stack nor dirty
+		inStack bool // else the host's own: counted for neither; a counted change in a stack is never dirty
 	}{
 		{"compose.yaml", " M", true},
 		{".env", " M", true},
@@ -36,7 +36,7 @@ func TestClassifyRootStackLikeASubfolder(t *testing.T) {
 			if tc.inStack {
 				want[form.folder] = []string{path}
 			}
-			if dirty != tc.inStack || len(byStack) != len(want) || !slices.Equal(byStack[form.folder], want[form.folder]) {
+			if dirty || len(byStack) != len(want) || !slices.Equal(byStack[form.folder], want[form.folder]) {
 				t.Errorf("%s %q: byStack = %v, dirty = %v", form.folder, path, byStack, dirty)
 			}
 		}
@@ -105,7 +105,7 @@ func TestRootStackLocalChangeIsItsOwn(t *testing.T) {
 		f.folders[[2]string{commit(2), commit(3)}] = []string{stacks.RootFolder}
 		f.changes = []gitrepo.Change{{Code: " M", Path: "db/compose.yaml"}}
 	})
-	if res := r.poll(); res.FastForwarded || len(res.Started) != 0 || !hasFinding(r.stack("web"), FindingLocalChanges) {
+	if res := r.poll(); len(res.Started) != 0 || !hasFinding(r.stack("web"), FindingLocalChanges) {
 		t.Fatalf("result = %+v, web = %+v", res, r.stack("web"))
 	}
 }

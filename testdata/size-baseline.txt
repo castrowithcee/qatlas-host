@@ -95,7 +95,6 @@ cx internal/diagnose/diagnose_test.go:fakeService.call 16
 cx internal/engine/actions_test.go:TestStopMarksStackAndOnlyStartClearsIt 18
 cx internal/engine/datadirs_test.go:TestMissingDataDirsBlockTheStartAndNotify 21
 cx internal/engine/engine.go:Engine.poll 55
-cx internal/engine/engine_test.go:TestLocalChangesSkipTheStackAndLeaveTheCopyUntouched 17
 cx internal/engine/hold_test.go:TestHoldsAreIdempotentAndUnknownStacksRefused 20
 cx internal/engine/local_test.go:TestLocalFailedUpdateIsRevertedLocally 18
 cx internal/engine/monitor_test.go:TestMonitorRecordRoundTripValidationAndOldState 17
