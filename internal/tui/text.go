@@ -11,7 +11,6 @@ import (
 // English in every language.
 const (
 	textAreaStacks kittui.TextID = "area.stacks"
-	textAreaDetail kittui.TextID = "area.detail"
 	textAreaRuns   kittui.TextID = "area.runs"
 
 	textKeyArea     kittui.TextID = "key.area"
@@ -272,6 +271,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], observeViewGerman())
 	maps.Copy(c[i18n.English], freeEnglish())
 	maps.Copy(c[i18n.German], freeGerman())
+	maps.Copy(c[i18n.English], historyEnglish())
+	maps.Copy(c[i18n.German], historyGerman())
 	maps.Copy(c[i18n.English], secureEnglish())
 	maps.Copy(c[i18n.German], secureGerman())
 	maps.Copy(c[i18n.English], hookEnglish())
@@ -286,6 +287,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], detailSizeGerman())
 	maps.Copy(c[i18n.English], commandEnglish())
 	maps.Copy(c[i18n.German], commandGerman())
+	maps.Copy(c[i18n.English], doctorEnglish())
+	maps.Copy(c[i18n.German], doctorGerman())
 	maps.Copy(c[i18n.English], stackFilesEnglish())
 	maps.Copy(c[i18n.German], stackFilesGerman())
 	maps.Copy(c[i18n.English], stackChangesEnglish())
@@ -296,13 +299,16 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], notReadyGerman())
 	maps.Copy(c[i18n.English], progressEnglish())
 	maps.Copy(c[i18n.German], progressGerman())
+	maps.Copy(c[i18n.English], workEnglish())
+	maps.Copy(c[i18n.German], workGerman())
+	maps.Copy(c[i18n.English], quitEnglish())
+	maps.Copy(c[i18n.German], quitGerman())
 }
 
 func baseCatalog() i18n.Catalogs[kittui.TextID] {
 	return i18n.Catalogs[kittui.TextID]{
 		i18n.English: {
 			textAreaStacks: "Stacks",
-			textAreaDetail: "Stack detail",
 			textAreaRuns:   "Runs",
 
 			textKeyArea:     "area",
@@ -498,7 +504,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 		},
 		i18n.German: {
 			textAreaStacks: "Stacks",
-			textAreaDetail: "Stack-Details",
 			textAreaRuns:   "Läufe",
 
 			textKeyArea:     "Bereich",

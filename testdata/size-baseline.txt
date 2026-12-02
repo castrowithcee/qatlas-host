@@ -108,14 +108,11 @@ cx internal/engine/revertfolder.go:Engine.RevertFolder 18
 cx internal/engine/rollback_test.go:TestPausedStackGetsNoRunsUntilResumed 18
 cx internal/engine/rollback_test.go:TestRollbackWaitsForOtherRuns 16
 cx internal/engine/run.go:run.record 29
-cx internal/engine/run.go:run.revert 16
 cx internal/engine/run.go:run.secured 30
-cx internal/engine/settings.go:Engine.settingsBase 21
 cx internal/engine/settings_test.go:TestRemoveSettingsCommitsTheDeletionAndLeavesDeployOnly 16
 cx internal/engine/settings_test.go:TestSetSettingsCommitsPushesAndFollows 22
 cx internal/engine/state.go:validateMonitor 18
 cx internal/engine/state.go:validateState 20
-cx internal/engine/update.go:Engine.UpdateWhile 18
 cx internal/engine/update_test.go:TestUpdateCommitsPushesAndDeploysOneStep 32
 cx internal/engine/update_test.go:TestUpdateFailureInTheMiddleStepRevertsOnlyThatStep 18
 cx internal/engine/update_test.go:TestUpdateWhileBeginsNoStepOnceToldToStop 17
@@ -243,8 +240,6 @@ cx internal/service/sourcecmd_test.go:TestSourceRemoveKeepsKeysAndAllowsBindingA
 cx internal/service/sourcecmd_test.go:TestSourceRemoveReleasesOnlyTheBinding 20
 cx internal/service/sourcecommit_test.go:TestCommitTakesExactlyTheNamedPathsAndTheStacksRunAgain 18
 cx internal/service/sourcefolder.go:inspectService.handleFolderCommit 27
-cx internal/service/sourcefolder_test.go:TestFolderRevertTakesTheCommitBackOnlyOnceTheFolderIsOut 17
-cx internal/service/sourcemove.go:mover.checkProject 18
 cx internal/service/sourcemove_test.go:TestMovePreviewListsTargetFilesAndExclusionsAndChangesNothing 17
 cx internal/service/sourceremote.go:inspectService.addFilesRemote 21
 cx internal/service/sourceremote_test.go:TestSourceCompareAndAddWithAnAddressKeepWhatTheRemoteVersions 20
@@ -287,7 +282,6 @@ cx internal/tui/model.go:Model.render 29
 cx internal/tui/model.go:newModel 17
 cx internal/tui/model_test.go:TestRowsShowTheMostPressingState 17
 cx internal/tui/mouse.go:Model.mouse 26
-cx internal/tui/proposals.go:Model.proposalLines 17
 cx internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 19
 cx internal/tui/settings.go:Model.applySetting 65
 cx internal/tui/settings.go:Model.settingsAction 24
@@ -308,7 +302,6 @@ cx internal/updates/plan.go:Detector.Plan 20
 cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
-file internal/cli/proposal.go 556
 file internal/cli/source_add.go 763
 file internal/cli/source_move_run.go 591
 file internal/cli/tui_backend.go 779
@@ -404,8 +397,6 @@ len internal/engine/revertfolder.go:Engine.RevertFolder 63
 len internal/engine/run.go:run.record 101
 len internal/engine/run.go:run.revert 67
 len internal/engine/run.go:run.secured 119
-len internal/engine/settings.go:Engine.settingsBase 61
-len internal/engine/update.go:Engine.UpdateWhile 75
 len internal/engine/update_test.go:TestUpdateRefusals 78
 len internal/formatnum/inventory_test.go:writerFiles 68
 len internal/gitrepo/commit.go:Repo.CommitFile 90
@@ -503,7 +494,6 @@ len internal/tui/model.go:Model.footer 76
 len internal/tui/model.go:Model.key 236
 len internal/tui/model.go:Model.render 80
 len internal/tui/model.go:newModel 63
-len internal/tui/proposals.go:Model.proposalLines 68
 len internal/tui/pty_test.go:TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile 72
 len internal/tui/settings.go:Model.applySetting 197
 len internal/tui/settingsform.go:Model.submitForm 63

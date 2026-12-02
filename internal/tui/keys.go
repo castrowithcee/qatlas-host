@@ -97,6 +97,8 @@ const (
 	actSetupDeploy kittui.ActionID = "setupdeploy"
 	// actRootless is the answer that sets up the service of a rootless engine.
 	actRootless kittui.ActionID = "rootless"
+	// actStackDetail opens the detail of the stack of the container or run marked in Containers or Runs.
+	actStackDetail kittui.ActionID = "stackdetail"
 	// actApprove and actReject decide the proposal shown in the Proposals area.
 	actApprove kittui.ActionID = "approve"
 	actReject  kittui.ActionID = "reject"
@@ -112,7 +114,7 @@ const (
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
-var areaKeys = []string{"1", "2", "3", "4", "5", "6", "7"}
+var areaKeys = []string{"1", "2", "3", "4", "5", "6"}
 
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
 	return kittui.Action{ID: id, Level: level, DefaultKeys: keys, Help: help}
@@ -201,7 +203,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return append(append(append(table, append(promoteKeys(), secureKeys()...)...), append(browserKeys(), append(changesKeys(), historyKeys()...)...)...), append(kittui.LogViewActions(), navActions()...)...)
+	return append(append(append(table, append(promoteKeys(), append(secureKeys(), detailOpenKeys()...)...)...), append(browserKeys(), append(changesKeys(), historyKeys()...)...)...), append(kittui.LogViewActions(), append(navActions(), doctorKeys()...)...)...)
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

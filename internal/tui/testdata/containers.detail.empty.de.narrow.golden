@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 2 3 4 [5 Container] 6 7                                                     
+   1 Stacks   2 Läufe   3 Einstellungen  [4 Container]  5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
+                                              [ X stop ] [ Z restart ] [ o Log ]
   demo-stack-app-1                                                              
                                                                                 
   Gruppe     eigener Stack demo-stack                                           
@@ -19,6 +20,5 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (nur lesend)                                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  o Log  S start  X stop  Z restart  m Menü  R Neu laden  1-7 Bereich 
-q Beenden                                                    ↑/↓ Scrollen  19/30
+esc Zurück  S start  , Stack-Details  m Menü  R Neu laden  1-6 Bereich          
+q Beenden                                                    ↑/↓ Scrollen  18/30

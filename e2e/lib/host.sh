@@ -187,10 +187,12 @@ setup_service() {
 	# waits of the container monitor with the hidden flags (the product values are 30 s reading, unhealthy after
 	# 1 min, repair after 1, 5 and 15 min), so the heal scenarios wait seconds, not minutes. Every wait stays at
 	# least three readings, and a container needs about 120 s to turn unhealthy again after a restart (observe-demo).
+	# --run-gap shortens the wait between two runs (product: at least 10 s, at most 15 min on a busy host), since
+	# the load of the shared test machine says nothing about the simulated host.
 	if [ "${1:-}" != default-backup-image ]; then
 		docker exec "$host" sh -ec '
 			install -d /etc/systemd/system/qhost-deploy.service.d
-			printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"$backup_image"' --monitor-interval 5s --unhealthy-after 15s --repair-delays 15s,45s,150s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
+			printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"$backup_image"' --monitor-interval 5s --unhealthy-after 15s --repair-delays 15s,45s,150s --run-gap 2s,20s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
 			systemctl daemon-reload' || fail 'cannot write the drop-in'
 		docker exec "$host" systemctl restart qhost-deploy || fail 'cannot restart the deploy service'
 	fi

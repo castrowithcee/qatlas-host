@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                             [esc] Zurück  [F9] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -7,16 +7,16 @@
   unverändert.                                                                  
                                                                                 
   …                                                                             
-                         ╔═════════════════════════════════════════════════════╗
-> Abstand (Sekunden)     ║ 29_                                                 ║
-                         ╚═════════════════════════════════════════════════════╝
-                         zwischen zwei Abfragen, 30 bis 86400; gilt nur bei     
-                         Abfrage, sonst ignoriert                               
-                         [!] Der Abstand ist eine ganze Zahl von Sekunden von 30
-                         bis 86400. - Korrigiere das Feld.                      
-                         ╭─────────────────────────────────────────────────────╮
-  Tag-Filter             │ APP_VERSION → ^1\.[0-9.]+$                          │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔════════════════════════════════════════════════════╗
+> Abstand (Sekunden)      ║ 29_                                                ║
+                          ╚════════════════════════════════════════════════════╝
+                          zwischen zwei Abfragen, 30 bis 86400; gilt nur bei    
+                          Abfrage, sonst ignoriert                              
+                          [!] Der Abstand ist eine ganze Zahl von Sekunden von  
+                          30 bis 86400. - Korrigiere das Feld.                  
+                          ╭────────────────────────────────────────────────────╮
+  Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                         │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

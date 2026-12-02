@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks  [2 ▣ Stack detail]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Check of a stack                                                                                                      
                                                                                                                         
@@ -16,24 +16,24 @@
   Address (URL)             ╔═ Check of a stack ═══════════════════════════════════════════╗                           │
                             ║ ⚠ Save the check of the stack demo-stack?                    ║───────────────────────────╯
                             ║                                                              ║───────────────────────────╮
-  Expected status           ║ A commit with the new settings is created in the stack       ║                           │
+  Service                   ║ A commit with the new settings is created in the stack       ║                           │
                             ║ repository and pushed to its remote. The check acts on the   ║───────────────────────────╯
                             ║ next deployment, the comparison on the next promotion.       ║───────────────────────────╮
-  Timeout                   ║ check.containers: true -> false                              ║                           │
+  Port of the service       ║ check.containers: true -> false                              ║                           │
                             ║                                                              ║───────────────────────────╯
                             ║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
-  Answer must contain       ║ y yes, do it  n/esc/enter cancel                             ║                           │
+  Path                      ║ y yes, do it  n/esc/enter cancel                             ║                           │
                             ╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
                               ╭────────────────────────────────────────────────────────────────────────────────────────╮
-  Answer must not contain     │ empty                                                                                  │
+  Scheme                      │ http                                                                                 ▾ │
                               ╰────────────────────────────────────────────────────────────────────────────────────────╯
                               ╭────────────────────────────────────────────────────────────────────────────────────────╮
-  Compare images on promotion │ off                                                                                  ▾ │
+  Expected status             │ 200                                                                                    │
                               ╰────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                              ╭────────────────────────────────────────────────────────────────────────────────────────╮
+  Ready within                │ 5m                                                                                     │
+                              ╰────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            

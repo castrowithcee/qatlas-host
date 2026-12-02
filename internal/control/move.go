@@ -45,10 +45,11 @@ const (
 )
 
 // SourceMoveArgs are the arguments of SourceMoveCommand. Path is the folder of the project and Into the folder
-// of a source of this service.
+// of a source of this service. Include is the choice of files as for SourceInspectArgs.
 type SourceMoveArgs struct {
-	Path string `json:"path"`
-	Into string `json:"into"`
+	Path    string   `json:"path"`
+	Into    string   `json:"into"`
+	Include []string `json:"include,omitempty"`
 }
 
 // SourceMoveIssue is a block or a warning: the condition, why it matters and what to do. Items are the keys,
@@ -68,13 +69,17 @@ type SourceMoveRunning struct {
 
 // SourceMoveResult answers SourceMoveCommand. Target is the folder the project would get in the source. Project
 // is the Compose project name now, from the running containers, else from the folder; NewProject is the name the
-// target would give it, empty when it cannot be told. PlannedFiles, Excluded and Ignore are what the commit
+// target would give it, empty when it cannot be told. Included holds the files that were chosen with Include,
+// among PlannedFiles, with the reason they would be left out for. PlannedFiles, Excluded and Ignore are what the commit
 // into the source would hold and what it would leave out, as source.inspect lists them for a folder of files,
 // relative to the project folder; BindMounts are the bind-mount sources of the project below its folder, relative to
 // it, whose group and mode the move leaves alone. SourceKind is SourceKindRemote or SourceKindLocal. Running lists the
 // containers of the folder in the engine of the service; ContainersChecked and ContainersError say whether the
 // engine could be asked. The client adds Engine, the Docker engine of the source, ProjectEngines, the engines in
 // which containers of the folder run, and EnginesNotChecked.
+//
+// Stack is the check of the stack as source.inspect shows it for a folder: the verdict per function and the
+// findings. It informs and never blocks; it is nil when the project cannot be read.
 //
 // A project can be moved when Blocks is empty. Every block and warning names its reason and the fix.
 type SourceMoveResult struct {
@@ -90,6 +95,7 @@ type SourceMoveResult struct {
 	PlannedFiles      []string            `json:"planned_files,omitempty"`
 	BindMounts        []string            `json:"bind_mounts,omitempty"`
 	Excluded          []SourceExcluded    `json:"excluded,omitempty"`
+	Included          []SourceExcluded    `json:"included,omitempty"`
 	Ignore            *SourceIgnore       `json:"ignore,omitempty"`
 	Running           []SourceMoveRunning `json:"running,omitempty"`
 	ProjectEngines    []string            `json:"project_engines,omitempty"`
@@ -97,6 +103,7 @@ type SourceMoveResult struct {
 	ContainersError   string              `json:"containers_error,omitempty"`
 	EnginesNotChecked []EngineNotChecked  `json:"engines_not_checked,omitempty"`
 	SecretsEnv        *SecretsEnvChange   `json:"secrets_env,omitempty"`
+	Stack             *SourceStack        `json:"stack,omitempty"`
 }
 
 // SecretsEnvChange is the change the move plans for a secrets.env that other users can reach: Path is the file in
@@ -120,11 +127,12 @@ const SourceFolderCommitCommand = "source.commit-folder"
 
 // SourceFolderCommitArgs are the arguments of SourceFolderCommitCommand. Path is the folder of the source,
 // Folder the name of the project folder in it, Files the planned files relative to Folder, as the preview lists
-// them. SudoUID is the person behind the sudo call, named in the commit message.
+// them, Include the files chosen in it. SudoUID is the person behind the sudo call, named in the commit message.
 type SourceFolderCommitArgs struct {
 	Path    string   `json:"path"`
 	Folder  string   `json:"folder"`
 	Files   []string `json:"files"`
+	Include []string `json:"include,omitempty"`
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 }

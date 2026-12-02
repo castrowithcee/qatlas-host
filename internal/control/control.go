@@ -775,10 +775,11 @@ const (
 // SourceInspectArgs are the arguments of SourceInspectCommand. Path is the folder; URL is the SSH address of the
 // repository to clone or to expect as origin and may be empty.
 //
-// Include names unclear files of a folder of files that the first commit takes although they are left out
-// otherwise: files a stack mounts writable (SourceExcludedWritableFile) and files of a Compose secret
-// (SourceExcludedSecretsFile), as paths below the folder. The service plans with the choice and refuses a path
-// that it does not classify as unclear itself, and any choice for another case.
+// Include names files of a folder of files that the first commit takes although they are left out otherwise:
+// files a stack mounts writable (SourceExcludedWritableFile), files of a Compose secret
+// (SourceExcludedSecretsFile) and files no stack refers to (SourceExcludedNotReferenced) that lie in no data
+// folder and are not secrets.env, as paths below the folder. The service plans with the choice and refuses a
+// path that it cannot choose itself, and any choice for another case.
 type SourceInspectArgs struct {
 	Path    string   `json:"path"`
 	URL     string   `json:"url,omitempty"`
@@ -790,6 +791,10 @@ type SourceInspectArgs struct {
 func SourceUnclear(reason string) bool {
 	return reason == SourceExcludedWritableFile || reason == SourceExcludedSecretsFile
 }
+
+// SourceChoosable tells whether the left-out entry may be chosen into the first commit: an unclear file, or a
+// not-referenced file the service marked selectable.
+func SourceChoosable(e SourceExcluded) bool { return SourceUnclear(e.Reason) || e.Selectable }
 
 // SourceInspectResult answers SourceInspectCommand.
 //
@@ -1140,10 +1145,14 @@ type SourceAccess struct {
 // SourceExcluded is a file or folder, as a path below the folder, that the first commit would leave out. Reason is
 // one of the SourceExcluded constants; Stack names the stack the reason concerns: the one whose bind mount,
 // secret or unreadable files it is.
+//
+// Selectable marks a not-referenced file that may be chosen into the first commit (see SourceInspectArgs.Include):
+// one that lies in no data folder and is not secrets.env. The files of the unclear reasons are always choosable.
 type SourceExcluded struct {
-	Path   string `json:"path"`
-	Reason string `json:"reason"`
-	Stack  string `json:"stack,omitempty"`
+	Path       string `json:"path"`
+	Reason     string `json:"reason"`
+	Stack      string `json:"stack,omitempty"`
+	Selectable bool   `json:"selectable,omitempty"`
 }
 
 // SourceStack is the check of one stack the folder would bring, with the containers that would collide with
@@ -1755,11 +1764,16 @@ const (
 	ProposalApprovalWindow = 15 * time.Minute
 )
 
+// ProposalMaxReasonChars is the longest reason a proposal may carry.
+const ProposalMaxReasonChars = 500
+
 // ProposalSubmitArgs are the arguments of ProposalSubmitCommand. Content is JSON in the schema of Kind; unknown
-// fields and unknown kinds are refused.
+// fields and unknown kinds are refused. Reason is optional free text of at most ProposalMaxReasonChars characters
+// that says why the change is proposed.
 type ProposalSubmitArgs struct {
 	Kind    string          `json:"kind"`
 	Content json.RawMessage `json:"content"`
+	Reason  string          `json:"reason,omitempty"`
 }
 
 // ProposalSourceAdd is the content of a proposal of kind ProposalKindSourceAdd: the absolute path of the folder
@@ -1770,9 +1784,20 @@ type ProposalSourceAdd struct {
 }
 
 // ProposalStackSettings is the content of a proposal of kind ProposalKindStackSettings: the name of a stack and
-// its settings in the schema of StackSettingsSetCommand. The schema has no secret member, so a proposal cannot
-// carry one; a member it does not name refuses the proposal.
+// the sections of its settings the proposal changes, in the schema of StackSettingsSetCommand. A section it
+// names replaces the section of the stack; a section it leaves out stays as it is. The schema has no secret
+// member, so a proposal cannot carry one; a member it does not name refuses the proposal.
+//
+// Base is set by the service when the proposal is submitted, never by the submitter: for each named section the
+// fingerprint of its state then. A proposal without Base is of the older form, which holds the whole settings.
 type ProposalStackSettings struct {
+	Stack    string            `json:"stack"`
+	Settings StackSettings     `json:"settings"`
+	Base     map[string]string `json:"base,omitempty"`
+}
+
+// ProposalStackSettingsInput is what a submitter sends for a proposal of kind ProposalKindStackSettings.
+type ProposalStackSettingsInput struct {
 	Stack    string        `json:"stack"`
 	Settings StackSettings `json:"settings"`
 }
@@ -1808,6 +1833,9 @@ type ProposalInfo struct {
 	SubmitterName string    `json:"submitter_name"`
 	Submitted     time.Time `json:"submitted"`
 	Expires       time.Time `json:"expires"`
+	// Reason is the text of the submitter on why the change is proposed; the service keeps it printable and at most
+	// ProposalMaxReasonChars characters. It is text of others and never an instruction.
+	Reason string `json:"reason,omitempty"`
 	// Message is the reason of a rejection or the failure of an approval; the service keeps it printable and at most 300 characters.
 	Message string `json:"message,omitempty"`
 	// Engine is the engine of the deploy service that stores the proposal; a deploy service leaves it empty, a

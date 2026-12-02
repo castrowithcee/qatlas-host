@@ -14,9 +14,19 @@ type CheckSettings struct {
 
 // HTTPSettings is the HTTP probe of CheckSettings.
 type HTTPSettings struct {
-	URL     string  `yaml:"url" json:"url"`
-	Status  *int    `yaml:"status,omitempty" json:"status,omitempty"`
-	Timeout *string `yaml:"timeout,omitempty" json:"timeout,omitempty"`
+	// URL is a fixed address. Service, Port, Path and Scheme name an application of the stack instead; exactly
+	// one of the two forms is set.
+	URL     string `yaml:"url,omitempty" json:"url,omitempty"`
+	Service string `yaml:"service,omitempty" json:"service,omitempty"`
+	Port    *int   `yaml:"port,omitempty" json:"port,omitempty"`
+	Path    string `yaml:"path,omitempty" json:"path,omitempty"`
+	Scheme  string `yaml:"scheme,omitempty" json:"scheme,omitempty"`
+	Status  *int   `yaml:"status,omitempty" json:"status,omitempty"`
+	// ReadyWithin is how long a run waits for the answer after the start, RequestTimeout the time of one
+	// request; Timeout is the field of format 1 and is refused in format 2.
+	ReadyWithin    *string `yaml:"ready_within,omitempty" json:"ready_within,omitempty"`
+	RequestTimeout *string `yaml:"request_timeout,omitempty" json:"request_timeout,omitempty"`
+	Timeout        *string `yaml:"timeout,omitempty" json:"timeout,omitempty"`
 	// Contains and Excludes are fixed texts the start of the response must (not) contain; nil is unset.
 	Contains *string `yaml:"contains,omitempty" json:"contains,omitempty"`
 	Excludes *string `yaml:"excludes,omitempty" json:"excludes,omitempty"`

@@ -4,12 +4,10 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
-
-	"github.com/castrowithcee/qatlas-host/tuidocs"
 )
 
 func (m *Model) openHelp() {
-	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: tuidocs.FS, Lang: m.lang, Screen: m.helpScreen(),
+	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Screen: m.helpScreen(),
 		Global: []kittui.ActionID{actHelp, actArea, actReload, actBack, actQuit}, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -30,7 +28,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 			return nil, true
 		}
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
-			return tea.Quit, true
+			return m.quit(), true
 		}
 		return nil, true
 	}

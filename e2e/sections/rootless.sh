@@ -409,7 +409,7 @@ scenario_tui_engine_choice() {
 	tc_id=$(printf '%s' "$out" | sed -n 's/.*"id": *"\(p-[0-9a-f]*\)".*/\1/p' | head -n 1)
 	[ -n "$tc_id" ] || fail "qhost proposal submit printed no id: $out"
 	prop_tui
-	tui_send 6
+	tui_send 5
 	tui_wait 'stack folder' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -570,7 +570,7 @@ scenario_backup_rootless() {
 	rl_docker load -q -i /tmp/e2e-backup-helper.tar >/dev/null || fail 'the rootless engine cannot load the helper image'
 	docker exec "$host" rm -f /tmp/e2e-backup-helper.tar
 	rl_docker image inspect "$backup_image" >/dev/null || fail 'the rootless engine does not have the helper image'
-	docker exec "$host" sh -ec "printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance $rootless_user --backup-image $backup_image\n' >'$bk_dropin' &&
+	docker exec "$host" sh -ec "printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance $rootless_user --backup-image $backup_image --run-gap 2s,20s\n' >'$bk_dropin' &&
 		systemctl daemon-reload" || fail 'cannot write the drop-in of the instance'
 	docker exec "$host" test -f "/etc/systemd/system/$bk_unit.d/10-stack-folders.conf" || fail 'the drop-in of the stack folders is gone'
 	bkr_restart
@@ -868,8 +868,8 @@ scenario_tui_containers_engine() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 5
-	tui_wait "5 $tui_icon_containers Containers" 10
+	tui_send 4
+	tui_wait "4 $tui_icon_containers Containers" 10
 	tui_wait "Engine $tc_engine" 30
 	tui_wait 'Engine system' 30
 	tui_send Home

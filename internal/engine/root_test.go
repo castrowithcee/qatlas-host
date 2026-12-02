@@ -15,7 +15,7 @@ func TestClassifyRootStackLikeASubfolder(t *testing.T) {
 	cases := []struct {
 		rel     string
 		code    string
-		inStack bool // else the host's own: counted for neither; a counted change in a stack is never dirty
+		inStack bool // else the host's own: counted for neither
 	}{
 		{"compose.yaml", " M", true},
 		{".env", " M", true},
@@ -31,19 +31,20 @@ func TestClassifyRootStackLikeASubfolder(t *testing.T) {
 		list := []stacks.Stack{{Name: "web", Folder: form.folder, BindMounts: []string{"uploads"}}}
 		for _, tc := range cases {
 			path := form.prefix + tc.rel
-			byStack, dirty := classify([]gitrepo.Change{{Code: tc.code, Path: path}}, list)
+			byStack := classify([]gitrepo.Change{{Code: tc.code, Path: path}}, list)
 			want := map[string][]string{}
 			if tc.inStack {
 				want[form.folder] = []string{path}
 			}
-			if dirty || len(byStack) != len(want) || !slices.Equal(byStack[form.folder], want[form.folder]) {
-				t.Errorf("%s %q: byStack = %v, dirty = %v", form.folder, path, byStack, dirty)
+			if len(byStack) != len(want) || !slices.Equal(byStack[form.folder], want[form.folder]) {
+				t.Errorf("%s %q: byStack = %v", form.folder, path, byStack)
 			}
 		}
-		// The settings belong to no stack, and a change there still keeps the working copy from moving.
-		byStack, dirty := classify([]gitrepo.Change{{Code: " M", Path: stacks.SettingsPath("web")}}, list)
-		if !dirty || len(byStack[form.folder]) != 0 {
-			t.Errorf("%s settings: byStack = %v, dirty = %v", form.folder, byStack, dirty)
+		// The settings belong to no stack: the change is listed outside every stack and is no change of web.
+		settings := stacks.SettingsPath("web")
+		byStack := classify([]gitrepo.Change{{Code: " M", Path: settings}}, list)
+		if len(byStack[form.folder]) != 0 || len(byStack[""]) == 0 && form.folder == stacks.RootFolder {
+			t.Errorf("%s settings: byStack = %v", form.folder, byStack)
 		}
 		if got := folderOf(list, "web"); got != form.folder {
 			t.Errorf("folderOf = %q", got)

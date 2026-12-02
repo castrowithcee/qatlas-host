@@ -42,7 +42,10 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  or paths below them, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
 	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
-	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s),\n" +
+	"  check.containers: true or false (true); check.http.url or check.http.service with check.http.port,\n" +
+	"  check.http.path (/) and check.http.scheme (http, or https without checking the certificate), check.http.status (200),\n" +
+	"  check.http.ready_within: how long a run waits after the start for the stack to be ready, 1s to 60m (5m);\n" +
+	"  check.http.request_timeout: the time of one request, 1s to ready_within (10s);\n" +
 	"  check.http.contains and check.http.excludes: a text the first 64 KiB of the response must or must not contain\n" +
 	"  promote.compare_images: true or false (false), a promotion refuses unless the images are those the source runs\n\n" +
 	"A stack without settings is deployed but never updated."
@@ -238,9 +241,17 @@ func checkOutput(ch *control.StackCheckSettings, add func(string, any)) {
 		add("check.containers", *ch.Containers)
 	}
 	if h := ch.HTTP; h != nil {
-		add("check.http.url", h.URL)
+		if h.Service != "" {
+			add("check.http.service", h.Service)
+			add("check.http.port", h.Port)
+			add("check.http.path", h.Path)
+			add("check.http.scheme", h.Scheme)
+		} else {
+			add("check.http.url", h.URL)
+		}
 		add("check.http.status", h.Status)
-		add("check.http.timeout", h.Timeout)
+		add("check.http.ready_within", h.ReadyWithin)
+		add("check.http.request_timeout", h.RequestTimeout)
 		if h.Contains != "" {
 			add("check.http.contains", h.Contains)
 		}
@@ -284,6 +295,9 @@ func updateOutput(u *control.StackUpdateSettings, add func(string, any), byKey f
 	add("update.major", u.Major)
 	if u.Observe != nil {
 		add("update.observe", *u.Observe)
+	}
+	if u.RunLimit != "" {
+		add("update.run_limit", u.RunLimit)
 	}
 	byKey("update.tags", u.Tags)
 	byKey("update.changelog", u.Changelog)

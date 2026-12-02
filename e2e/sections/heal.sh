@@ -344,7 +344,7 @@ services:
       - ./data:/data
 EOF
 	as_admin "cd ~/stacks && cp demo-stack/.gitignore $1/.gitignore && printf 'DEMO_APP_VERSION=1.0.0\n' >$1/.env &&
-		printf 'version: 1\n%b' '$3check:\n  http:\n    url: http://127.0.0.1:$2/ready\n    timeout: 5s\nbackup:\n  paths:\n    - data\n' >.qatlas/qhost/$1.yaml &&
+		printf 'version: 2\n%b' '$3check:\n  http:\n    url: http://127.0.0.1:$2/ready\n    ready_within: 5s\nbackup:\n  paths:\n    - data\n' >.qatlas/qhost/$1.yaml &&
 		git add -A && git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add the $1 stack' && git push -q origin main"
 }
 

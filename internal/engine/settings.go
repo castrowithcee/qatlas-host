@@ -63,7 +63,7 @@ func (e *Engine) LoadStack(ctx context.Context, name string) (stacks.Stack, erro
 // Like an update's commit it waits until no run relies on the working copy and holds the working-copy lock
 // and the ref lock to its end; a command that waits longer than LockWait gets ErrBusy. Rules that do not fit
 // the stack are refused with ErrInvalidSettings, a stack that cannot be read for another reason with
-// ErrUnreadable, the stack with local changes with ErrLocalChanges, local changes outside every stack with ErrCopyChanges.
+// ErrUnreadable, the stack with local changes with ErrLocalChanges.
 func (e *Engine) SetSettings(ctx context.Context, name string, rules *stacks.Rules) (string, error) {
 	if rules == nil {
 		return "", errors.New("no settings given")
@@ -193,12 +193,9 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	if err != nil {
 		return fmt.Errorf("read stacks: %w", err)
 	}
-	local, dirty := classify(changes, list)
+	local := classify(changes, list)
 	if folder := folderOf(list, name); len(local[folder]) > 0 {
 		return fmt.Errorf("%w (%s): %s", ErrLocalChanges, name, e.localDetail(local[folder]))
-	}
-	if dirty {
-		return ErrCopyChanges
 	}
 	head, err := wc.Head(ctx)
 	if err != nil {
@@ -227,6 +224,11 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	if st.Err != nil && !stacks.IsSettingsError(st.Err) {
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(st.Err.Error()))
 	}
+	return e.fitRules(b, st, rules)
+}
+
+// fitRules checks rules, if any, against the stack in the binding as it would be with them.
+func (e *Engine) fitRules(b Binding, st stacks.Stack, rules *stacks.Rules) error {
 	if rules == nil {
 		return nil
 	}
@@ -238,6 +240,11 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 		return fmt.Errorf("%w: %s", ErrInvalidSettings, e.text(with.Err.Error()))
 	case with.Err != nil:
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(with.Err.Error()))
+	}
+	if e.cfg.CheckSettings != nil {
+		if err := e.cfg.CheckSettings(with, rules); err != nil {
+			return fmt.Errorf("%w: %s", ErrInvalidSettings, e.text(err.Error()))
+		}
 	}
 	return nil
 }

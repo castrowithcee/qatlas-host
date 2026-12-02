@@ -1,7 +1,9 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                
+   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   stack folder                                                                                                    p-0005
+                                                                                                                        
+  why proposed: The demo stacks live in this folder and should be deployed from it.                                     
                                                                                                                         
   from       ana (1001)                                                                                                 
   submitted  10-30 16:00                                                                                                
@@ -35,6 +37,4 @@
       warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                          
       not resolvable: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                            
       conflict: the container demo-app-1 of the project old-demo runs in the folder, in the engine system               
-                                                                                                                        
-  Changes after yes                                                                                                     
-esc back  A approve  N reject  m menu  R reload  1-7 area  q quit                                      ↑/↓ scroll  36/42
+esc back  A approve  N reject  m menu  R reload  1-6 area  q quit                                      ↑/↓ scroll  36/44

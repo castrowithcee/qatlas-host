@@ -1,9 +1,9 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Stacks 2 Stack detail 3 Runs 4 Settings 5 Containers [6 Proposals] 7 System 
+   1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
-  KIND            FROM  SUBMITTED    EXPIRES      STATE                         
-  ─────────────────────────────────────────────────────                         
-> standing grant  ana   10-30 18:00  11-13 18:00  open                          
+  KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE                 
+  ─────────────────────────────────────────────────────────────                 
+> standing grant  ana   -       10-30 18:00  11-13 18:00  open                  
                                                                                 
                                                                                 
                                                                                 
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-enter details  / search  m menu  R reload  1-7 area  q quit      ↑/↓ choose  1/1
+enter details  / search  m menu  R reload  1-6 area  q quit      ↑/↓ choose  1/1

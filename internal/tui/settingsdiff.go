@@ -35,7 +35,7 @@ type stackSettings struct {
 // settingsOf are the settings a read gave; a stack without any has the empty ones.
 func settingsOf(res control.StackSettingsResult) control.StackSettings {
 	if res.Settings == nil {
-		return control.StackSettings{Version: 1}
+		return control.StackSettings{Version: control.StackSettingsVersion}
 	}
 	return *res.Settings
 }
@@ -48,8 +48,11 @@ func shownJSON(doc any) []byte {
 	return out
 }
 
-// maskedChange says that a value holds what must not be shown: a probe address with credentials or a query.
+// maskedChange says that a value holds what must not be shown: a probe address with credentials or a query, a probe path with a query.
 func maskedChange(c approval.Change) bool {
+	if c.Path == "check.http.path" {
+		return strings.Contains(c.Before, "?") || strings.Contains(c.After, "?")
+	}
 	if c.Path != "check.http.url" {
 		return false
 	}

@@ -58,19 +58,19 @@ func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
-		Long: "tui opens the terminal interface. It has seven areas, switched with 1 to 7, or with the left and right keys\n" +
+		Long: "tui opens the terminal interface. It has six areas, switched with 1 to 6, or with the left and right keys\n" +
 			"on the tab line, where the interface starts. Down or enter lead into the content; up in the first row or\n" +
 			"at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two\n" +
 			"as well:\n" +
 			"Stacks lists every stack with its current and available version, update mode, state, last run and\n" +
-			"findings, under a row for each stack folder with its kind and last poll; Stack detail shows the chosen\n" +
-			"stack with its image versions, changelog, backups and last runs; Runs lists the runs, and enter opens\n" +
-			"the log of a run, which follows a run in progress; Settings holds what applies to the whole host or\n" +
-			"this device, on five sub-tabs below the tab line: General (the preferences of this device),\n" +
-			"Credentials, Maintenance window, Webhooks and Notifications; Containers lists every container of the\n" +
-			"host; Proposals lists the proposals of agents; System lists the users and groups of the host, its\n" +
-			"latest changes and the action log of the host service and of each deploy service (H chooses the\n" +
-			"service, W saves its entries).\n" +
+			"findings, under a row for each stack folder with its kind and last poll, and enter opens the detail of a\n" +
+			"stack with its image versions, changelog, backups and last runs, which . also opens on its container in\n" +
+			"Containers or its run in Runs, and esc leaves for where it opened; Runs lists the runs, and enter opens\n" +
+			"the log of a run, which follows a run in progress; Settings holds what applies to the whole host or this\n" +
+			"device, on five sub-tabs below the tab line: General (the preferences of this device), Credentials,\n" +
+			"Maintenance window, Webhooks and Notifications; Containers lists every container of the host; Proposals\n" +
+			"lists the proposals of agents; System lists the users and groups of the host, its latest changes and the\n" +
+			"action log of the host service and of each deploy service (H chooses the service, W saves its entries).\n" +
 			"? opens the help, r reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
 			"The sub-tabs of Settings are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
@@ -85,7 +85,7 @@ func newTUICommand() *cobra.Command {
 			"not stop the others; the result lists every stack, the stacks that failed stay ticked, and l opens the\n" +
 			"log of the run an action started, or the Runs list when it started several. One action runs at a time.\n\n" +
 			"B sets a stack back to the versions before a successful update run: in Runs on the run under the cursor, in\n" +
-			"Stack detail on the newest such run of the stack. The dialog lists the versions it sets (as root; otherwise they\n" +
+			"the stack detail on the newest such run of the stack. The dialog lists the versions it sets (as root; otherwise they\n" +
 			"stand in the result) and offers with data, which restores the backup\n" +
 			"that update made and loses everything written since, or version only, which keeps the data and may leave\n" +
 			"it to a version that does not understand it; without a backup of the run only version only is offered. y\n" +
@@ -136,10 +136,10 @@ func newTUICommand() *cobra.Command {
 			"rootless engine, the interface reads all of them and sends an action to the service that has the stack; a service\n" +
 			"that cannot be asked is named, and the others are still shown. A host with only instances of rootless engines\n" +
 			"counts as set up. The interface always starts. A deploy service that does not exist, is set up but not\n" +
-			"running, or refuses the channel is no failure: Stacks, Stack detail, Runs, Containers and Proposals say\n" +
+			"running, or refuses the channel is no failure: Stacks, the stack detail, Runs, Containers and Proposals say\n" +
 			"which of the three it is, and Settings and System stay usable. With y after a question the interface can set it up\n" +
-			"(G; without sudo through sudo qhost deploy-service setup) or, for the service of the system engine, repairs\n" +
-			"what the setup finds wrong. The service log of System names why the service does not answer.\n" +
+			"(G; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, G opens the findings of the doctor on the deploy service instead.\n" +
+			"The command :doctor opens the findings of every check of qhost doctor in any area; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log of System names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
 			"the defaults. Change them in Settings under General (theme, start area, language, icons and mouse)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
@@ -162,7 +162,7 @@ func newTUICommand() *cobra.Command {
 			}
 			hostChannel := tui.NewHostChannel(hostEndpoint())
 			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostProposals: hostChannel}
+				HostLog: hostChannel, HostProposals: hostChannel, Doctor: tuiDoctorRun}
 			schema, err := tui.PrefsSchema()
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),

@@ -74,13 +74,14 @@ func (m *Model) setupOffered() bool {
 	return m.setupShown() || (m.deploy != nil && m.area == areaStacks && !m.notSetUp && m.set.form == nil && !m.set.keyOpen)
 }
 
-// beginSetup asks which deploy service to set up.
+// beginSetup asks which deploy service to set up. Where the service is set up and does not answer, it opens the
+// findings of the doctor on it instead: they name the cause and offer the repair.
 func (m *Model) beginSetup() tea.Cmd {
 	if m.deploy == nil {
 		return nil
 	}
 	if m.down != downNone {
-		return m.askSetup("")
+		return m.openDoctor(doctorFilter)
 	}
 	spec := kittui.DialogSpec{Title: textSetupTitle, Question: m.text.Lookup(textAskSetupWhich), Consequence: m.text.Lookup(textWhatSetupWhich),
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerSetupSystem}, {Action: actRootless, Label: textAnswerSetupRootless},
@@ -142,10 +143,6 @@ func (m *Model) askSetup(user string) tea.Cmd {
 		return nil
 	}
 	if len(plan.Commands) == 0 && (user != "" || m.deploy.Installed()) {
-		if m.down != downNone {
-			m.warn(m.text.Lookup(textRepairNothing))
-			return nil
-		}
 		m.warn(m.text.Lookup(textSetupNothing))
 		return nil
 	}
@@ -160,9 +157,6 @@ func (m *Model) askSetup(user string) tea.Cmd {
 		details = append(details, kittui.DialogLine{Prefix: "$ ", Text: c, Style: kittui.StyleHint})
 	}
 	question, consequence := m.text.Lookup(textAskSetup), m.text.Lookup(textWhatSetup)
-	if m.down != downNone && user == "" {
-		question, consequence = m.text.Lookup(textAskRepair), m.text.Lookup(textWhatRepair)
-	}
 	if user != "" {
 		question, consequence = m.text.Lookup(textAskSetupFor, user), m.text.Lookup(textWhatSetupFor, user)
 	}

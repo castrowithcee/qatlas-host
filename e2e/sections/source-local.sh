@@ -571,7 +571,7 @@ services:
       - ./acme.json:/srv/demo-acme.json
 EOF2
 	printf 'DEMO_APP_VERSION=1.0.0\nDEMO_HEALTH=ok\n' | docker exec -i "$host" sh -ec "cat >'$base/.env'"
-	docker exec "$host" sh -ec "echo '{}' >'$base/acme.json' && echo notes >'$base/notes.txt' &&
+	docker exec "$host" sh -ec "echo '{}' >'$base/acme.json' && echo notes >'$base/notes.txt' && mkdir '$base/data' && echo kept >'$base/data/kept.txt' &&
 		chmod 0644 '$base/compose.yaml' '$base/.env' '$base/acme.json' '$base/notes.txt'" || fail 'cannot create the files of the folder with a writable file'
 
 	step 'source inspect leaves the writable file out, and with --include plans it and names it as included'
@@ -584,8 +584,8 @@ EOF2
 		([.included[] | select(.path == "acme.json" and .reason == "writable-file")] | length) == 1 and
 		([.excluded[] | select(.path == "acme.json")] | length) == 0' >/dev/null || fail "unexpected inspection with a choice: $out"
 
-	step 'a path that is not an unclear file is refused and nothing is created'
-	for bad in notes.txt compose.yaml missing.txt; do
+	step 'a path that cannot be chosen is refused and nothing is created'
+	for bad in data/kept.txt compose.yaml missing.txt; do
 		out=$(qd_fails source add "$base" --include "$bad" --yes) || fail "source add --include $bad succeeded: $out"
 		if docker exec "$host" test -e "$base/.git"; then fail "a refused source add --include $bad made a repository"; fi
 		if list_has_path "$base"; then fail "a refused source add --include $bad bound the folder"; fi

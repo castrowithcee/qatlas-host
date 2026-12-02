@@ -194,7 +194,7 @@ func (m *Model) stepLine(id kittui.ActionID, sub bool) tea.Cmd {
 	if sub {
 		return m.stepTab(step)
 	}
-	cmd := m.enter(kittui.StepArea(areas(), m.area, step))
+	cmd := m.enter(kittui.StepArea(areas(), m.tabArea(), step))
 	m.setZone(kittui.ZoneTabs)
 	return cmd
 }
@@ -218,7 +218,7 @@ func (m *Model) navCommon(common []kittui.Hint) []kittui.Hint {
 // navKeyOpen gives a key to the open overlay; no key reaches the screen behind it.
 func (m *Model) navKeyOpen(msg tea.KeyPressMsg) tea.Cmd {
 	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-		return tea.Quit
+		return m.quit()
 	}
 	choice, _ := m.pnav.Update(msg)
 	return m.choose(choice)

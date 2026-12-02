@@ -190,7 +190,7 @@ func TestUnknownRunLogFormatNumberIsRefusedAndKept(t *testing.T) {
 }
 
 func TestSettingsWithAnUnknownFormatNumberAreNotReplacedOrRemoved(t *testing.T) {
-	for name, doc := range map[string]string{"higher": "version: 2\nfuture: true\n", "missing": "update:\n  mode: manual\n"} {
+	for name, doc := range map[string]string{"higher": "version: 3\nfuture: true\n", "missing": "update:\n  mode: manual\n"} {
 		t.Run(name, func(t *testing.T) {
 			err := refuseUnknownFormat("web", []byte(doc))
 			if !errors.Is(err, ErrUnreadable) || !strings.Contains(err.Error(), stacks.SettingsPath("web")) {

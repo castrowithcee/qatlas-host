@@ -42,11 +42,9 @@ func (m *Model) markUnreachable(err error) bool {
 	return true
 }
 
-// outage is why the areas show a deploy service that is set up and does not answer: down is the cause, repairChecked
-// is set once the setup was asked about it and repairEmpty when it has no step for it.
+// outage is why the areas show a deploy service that is set up and does not answer: down is the cause.
 type outage struct {
-	down                       deployDown
-	repairChecked, repairEmpty bool
+	down deployDown
 }
 
 // clearOutage ends the states of a missing and of an unreachable service; the next failed refresh may set one again.
@@ -54,34 +52,14 @@ func (m *Model) clearOutage() {
 	m.notSetUp, m.outage = false, outage{}
 }
 
-// refreshed takes a refresh and returns what follows it: a read that was asked for meanwhile and the question to
-// the setup about a new outage.
+// refreshed takes a refresh and returns what follows it: a read that was asked for meanwhile.
 func (m *Model) refreshed(msg refreshMsg) tea.Cmd {
 	m.apply(msg)
 	if m.stale {
 		m.stale = false
-		return tea.Batch(m.reload(), m.checkRepair())
+		return m.reload()
 	}
-	return m.checkRepair()
-}
-
-// repairPlanMsg is the result of asking the setup what is left to repair.
-type repairPlanMsg struct{ empty bool }
-
-func (r repairPlanMsg) applyTo(m *Model) { m.repairEmpty = r.empty && m.down != downNone }
-
-// checkRepair asks the setup once per outage whether it has steps, so the area can say that it has none. A plan that
-// fails counts as having steps: G shows the refusal.
-func (m *Model) checkRepair() tea.Cmd {
-	if m.down == downNone || m.repairChecked || m.deploy == nil {
-		return nil
-	}
-	m.repairChecked = true
-	d, ctx := m.deploy, m.ctx
-	return func() tea.Msg {
-		plan, err := d.Plan(ctx, "")
-		return repairPlanMsg{empty: err == nil && len(plan.Commands) == 0}
-	}
+	return nil
 }
 
 // downBody says why the service does not answer and what to do about it.
@@ -90,22 +68,15 @@ func (m *Model) downBody() string {
 	if m.down == downRefused {
 		cause = textDownRefused
 	}
-	next := textDownRepair
-	if m.repairEmpty {
-		next = textDownNothing
-	}
-	return m.text.Lookup(cause) + "\n" + m.text.Lookup(next)
+	return m.text.Lookup(cause) + "\n" + m.text.Lookup(textDownDoctor)
 }
 
-// setupHints is the footer key of G: it sets the service up, or repairs one that is set up and does not answer.
-// An outage the setup has no step for offers nothing.
+// setupHints is the footer key of G: it sets the service up, or opens the findings of the doctor on one that is set
+// up and does not answer.
 func (m *Model) setupHints() []kittui.Hint {
-	if m.repairEmpty {
-		return nil
-	}
 	label := textKeySetupDeploy
 	if m.down != downNone {
-		label = textKeyRepairDeploy
+		label = textKeyDeployFindings
 	}
 	return []kittui.Hint{{Action: actSetupDeploy, Label: label, Priority: 3}}
 }

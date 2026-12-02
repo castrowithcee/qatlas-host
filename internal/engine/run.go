@@ -24,7 +24,8 @@ type Event struct {
 	Commit string
 	// Error is the redacted reason of a run that did not succeed.
 	Error string
-	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, empty otherwise.
+	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, CauseTimeout
+	// for a run that ran out of time, empty otherwise.
 	Cause string
 }
 
@@ -52,6 +53,8 @@ type run struct {
 	expect []imageExpect // set for a promotion that compares fingerprints, see verifyLoaded
 	// undo is set for the rollback of an update under observation; the run then only rolls back.
 	undo *undo
+	// ticket is the place in the queue of a run started by start, see begin.
+	ticket *ticket
 	// tracked caches the files git tracks in the stack folder for the data directory check.
 	tracked   []string
 	trackedOK bool
@@ -67,11 +70,17 @@ type outcome struct {
 	backup      string
 	// dirs are the missing data directories that stopped the run before it touched the stack.
 	dirs []MissingDir
+	// timeout says the run ran out of its time limit; cause names it.
+	timeout bool
 }
 
 func (r *run) execute() {
 	e := r.e
 	defer e.wg.Done()
+	if err := r.begin(); err != nil {
+		r.abandon(err)
+		return
+	}
 	out := r.perform()
 	if r.held {
 		e.releaseHold()
@@ -82,22 +91,27 @@ func (r *run) execute() {
 	if r.undo != nil {
 		ev.Cause = r.undo.cause()
 	}
+	if out.timeout {
+		ev.Cause = CauseTimeout
+	}
 	e.notify(ev)
 }
 
-// perform runs the secured run under the run's own time limit.
+// perform runs the secured run under the run's own time limit. The run holds its turn in the queue, which it
+// gives up at the end.
 func (r *run) perform() outcome {
-	ctx, cancel := context.WithTimeout(r.e.base, r.e.cfg.RunTimeout)
+	defer r.e.cfg.Queue.leave()
+	ctx, cancel := context.WithTimeout(r.e.base, r.timeLimit())
 	defer cancel()
-	head := "run " + r.e.text(r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
+	head := "run " + r.e.stackText(r.rec.Stack, r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
 	if c := r.change; c != nil {
-		head += " " + r.e.text(c.Variable+" "+c.From+" -> "+c.To)
+		head += " " + r.e.stackText(r.rec.Stack, c.Variable+" "+c.From+" -> "+c.To)
 	}
 	r.log.Step(head + ")")
 	if r.undo != nil {
-		return r.reverse(ctx)
+		return r.timedOut(ctx, r.reverse(ctx))
 	}
-	return r.secured(ctx)
+	return r.timedOut(ctx, r.secured(ctx))
 }
 
 // record closes the run log, stores the result of the run in the state and returns the record. With
@@ -110,9 +124,9 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 	rec.Result, rec.Backup = out.result, out.backup
 	switch out.result {
 	case ResultFailed, ResultRolledBack, ResultNotReady:
-		rec.Error = e.text(out.cause.Error())
+		rec.Error = e.stackText(rec.Stack, out.cause.Error())
 	case ResultRollbackFailed:
-		rec.Error = e.text(out.cause.Error() + "; rollback failed: " + out.rollbackErr.Error())
+		rec.Error = e.stackText(rec.Stack, out.cause.Error()+"; rollback failed: "+out.rollbackErr.Error())
 	}
 	if out.result == ResultRolledBack {
 		rec.RolledBackTo = out.at
@@ -160,7 +174,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			if marks {
 				cur.FailedCommit = rec.Commit
 			}
-			cur.Paused = &Pause{Time: now, Run: rec.ID, Reason: e.text(out.rollbackErr.Error())}
+			cur.Paused = &Pause{Time: now, Run: rec.ID, Reason: e.stackText(rec.Stack, out.rollbackErr.Error())}
 			cur.Findings = append([]Finding{{Kind: FindingPaused, Detail: e.pauseDetail(cur.Paused)}}, cur.Findings...)
 		}
 		if slices.Contains([]string{ResultSucceeded, ResultRolledBack, ResultNotReady}, rec.Result) {
@@ -169,11 +183,11 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 			cur.Findings = slices.DeleteFunc(cur.Findings, func(f Finding) bool { return f.Kind == FindingTagRejected })
 			if tagErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,
-					Detail: e.text("the tag of run " + rec.ID + " was not set or pushed: " + tagErr.Error())})
+					Detail: e.stackText(rec.Stack, "the tag of run "+rec.ID+" was not set or pushed: "+tagErr.Error())})
 			}
 			if pruneErr != nil {
 				cur.Findings = append(cur.Findings, Finding{Kind: FindingTagRejected,
-					Detail: e.text("old run tags were not deleted: " + pruneErr.Error())})
+					Detail: e.stackText(rec.Stack, "old run tags were not deleted: "+pruneErr.Error())})
 			}
 		}
 		r.track(&cur, rec, now)
@@ -273,7 +287,7 @@ func (r *run) secured(ctx context.Context) outcome {
 			noData = "the backup failed"
 			return err
 		}
-		backupID, out.backup = id, r.e.text(id)
+		backupID, out.backup = id, r.e.stackText(r.rec.Stack, id)
 		log.Printf("backup %s", id)
 		return nil
 	})
@@ -313,37 +327,7 @@ func (r *run) secured(ctx context.Context) outcome {
 		out.at = r.rec.Commit
 		return out
 	}
-	out.cause = fmt.Errorf("%s: %w", failedAt, err)
-
-	if r.deployed == "" {
-		// Nothing to go back to: the new stack is stopped and the commit is marked failed.
-		log.Step("rollback")
-		log.Printf("not possible: the stack was never deployed")
-		r.stopAfterFailure()
-		out.result = ResultFailed
-		return out
-	}
-	if r.e.base.Err() != nil {
-		out.result, out.rollbackErr = ResultRollbackFailed, errors.New("the service stopped during the run; no rollback was attempted")
-		log.Printf("%v", out.rollbackErr)
-		return out
-	}
-	// The rollback has a time limit of its own: the run's may be what the failed step used up.
-	rctx, cancel := context.WithTimeout(r.e.base, r.e.cfg.RunTimeout)
-	defer cancel()
-	skip := noData
-	if skip == "" && !started {
-		skip = "the new version was never started, so the data is unchanged"
-	}
-	at, rerr := r.rollback(rctx, fmt.Sprintf("run %s failed at the %s step", r.rec.ID, failedAt), backupID, skip)
-	if rerr != nil {
-		out.result, out.rollbackErr = ResultRollbackFailed, rerr
-		log.Printf("rollback failed: %v", rerr)
-		r.stopAfterFailure()
-		return out
-	}
-	out.result, out.at = ResultRolledBack, at
-	return out
+	return r.fail(ctx, out, failedAt, err, backupID, noData, started)
 }
 
 // checkDataDirs stops the run before the stack is touched when bind-mount source directories are missing that
@@ -431,13 +415,10 @@ func (r *run) revert(ctx context.Context, reason string) (string, error) {
 		return "", fmt.Errorf("status: %w", err)
 	}
 	// Checked before anything is pushed: a working copy that cannot follow the revert must not get one.
-	if local, dirty := classify(changes, r.stackList()); dirty || len(local[r.st.Folder]) > 0 {
+	if local := classify(changes, r.stackList()); len(local[r.st.Folder]) > 0 {
 		paths := slices.Clone(local[r.st.Folder])
 		slices.Sort(paths)
-		detail := "changes outside the stacks"
-		if len(paths) > 0 {
-			detail = e.localDetail(paths)
-		}
+		detail := e.localDetail(paths)
 		return "", fmt.Errorf("the working copy has local changes and cannot follow a revert (%s); nothing was pushed", detail)
 	}
 	var at string

@@ -58,6 +58,8 @@ type settingsState struct {
 	gen    int
 	// busy is set while a write is under way; the interface takes no key but quit then.
 	busy bool
+	// work is what the write under way does, for the line of the form.
+	work workState
 	form *settingsForm
 
 	// folderData are the bound stack folders by path; add is the one being added, nil while none is.
@@ -432,7 +434,7 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 // call runs a write off the event loop and answers with a settingMsg. The caller shows the busy mark.
 func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, error)) tea.Cmd {
 	s := m.set
-	s.busy = true
+	m.workBegin(op, name)
 	s.gen++
 	gen, b := s.gen, m.backend
 	return func() tea.Msg {
@@ -448,7 +450,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	if msg.gen != s.gen || !s.busy {
 		return nil
 	}
-	s.busy = false
+	s.finish()
 	var decided *proposalDone
 	if d, ok := msg.res.(proposalDone); ok {
 		// The answer of approving a proposal is that of the change it applied, with what became of the proposal.

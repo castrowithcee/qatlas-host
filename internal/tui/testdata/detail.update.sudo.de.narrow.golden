@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -9,7 +9,7 @@
         ║                                                              ║═══════╗
 > Modus ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║     ▾ ║
         ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╝
-        ║ Update.                                                      ║nuell   
+        ║ Update.                                                      ║anuell  
         ║ update.mode: "automatic" -> "manual"                         ║        
         ║ $ sudo qhost stack settings set --file - --output json --    ║───────╮
   Obergr║   demo-stack                                                 ║     ▾ │

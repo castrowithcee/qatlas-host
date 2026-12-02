@@ -79,7 +79,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 	gate = program.AddGate(set, cobracli.Gates{Question: true})
 	var fetchDir, fetchEngine string
 	fetch := &cobra.Command{
-		Use:   "fetch [--dir <path>]",
+		Use:   "fetch [--dir <id|path>]",
 		Short: "Fetch new commits of the stacks repositories",
 		Long: "fetch updates the remote-tracking branch of every bound repository and reports per stack folder\n" +
 			"whether it differs from the working copy. The working copies themselves are not changed. A host key\n" +
@@ -87,13 +87,12 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"folder could be fetched. --dir fetches only that bound stack folder.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if fetchDir != "" && (!filepath.IsAbs(fetchDir) || filepath.Clean(fetchDir) != fetchDir) {
-				return usageFailure("--dir must be an absolute, clean path", "Pass the absolute path of the stack folder.")
-			}
 			if fetchDir != "" {
-				if err := routeFolder(c, state, fetchEngine, fetchDir); err != nil {
+				dir, err := routeSource(c, state, fetchEngine, fetchDir)
+				if err != nil {
 					return err
 				}
+				fetchDir = dir
 			} else if err := routeInstance(c, fetchEngine); err != nil {
 				return err
 			}
@@ -121,7 +120,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 		},
 	}
-	fetch.Flags().StringVar(&fetchDir, "dir", "", "fetch only this bound stack folder (absolute path)")
+	fetch.Flags().StringVar(&fetchDir, "dir", "", "fetch only this bound source (id or absolute path of the stack folder)")
 	addEngineFlag(fetch, &fetchEngine, optionalFolderEngineUsage, fetchEngineNote)
 	var probeEngine string
 	probe := &cobra.Command{

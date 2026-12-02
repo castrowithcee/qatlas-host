@@ -302,7 +302,7 @@ func (m *Model) submitProposalReject(f *settingsForm, reason string) tea.Cmd {
 // finalQuestion is the question of the last step of a flow: that of the folder, or for a proposal the approval.
 func (m *Model) finalQuestion(flow *addFlow, question string) string {
 	if p := flow.proposal; p != nil {
-		return m.text.Lookup(textAskProposalApprove, kittui.Escape(proposalShort(p.id)), flow.res.Path)
+		return m.askedWithReason(m.openReason(p.id), m.text.Lookup(textAskProposalApprove, kittui.Escape(proposalShort(p.id)), flow.res.Path))
 	}
 	return question
 }

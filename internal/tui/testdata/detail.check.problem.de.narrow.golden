@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                             [esc] Zurück  [F9] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                          
                                                                                 
@@ -15,7 +15,7 @@
                              [!] Der Status ist eine ganze Zahl von 100 bis 599.
                              Korrigiere das Feld.                               
                              ╭─────────────────────────────────────────────────╮
-  Zeitlimit                  │ 10s                                             │
+  Bereit innerhalb           │ 5m                                              │
                              ╰─────────────────────────────────────────────────╯
   …                                                                             
                                                                                 

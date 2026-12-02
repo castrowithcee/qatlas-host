@@ -110,6 +110,14 @@ func causeNote(cause string) string {
 	return ""
 }
 
+// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time.
+func failedRun(ev Event) string {
+	if ev.Cause == CauseTimeout {
+		return "Run " + ev.Run + " exceeded its time limit at commit " + short(ev.Commit)
+	}
+	return "Run " + ev.Run + " failed at commit " + short(ev.Commit)
+}
+
 // Message writes the notification of an event: a subject, a short text and the JSON body of a webhook.
 func Message(ev Event) kitnotify.Message {
 	var subject string
@@ -120,20 +128,20 @@ func Message(ev Event) kitnotify.Message {
 		text = append(text, "Run "+ev.Run+" deployed commit "+short(ev.Commit)+".")
 	case EventFailed:
 		subject = "Stack " + ev.Stack + " failed"
-		text = append(text, "Run "+ev.Run+" failed at commit "+short(ev.Commit)+".")
+		text = append(text, failedRun(ev)+".")
 	case EventRolledBack:
 		subject = "Stack " + ev.Stack + " rolled back"
 		if t, ok := observedText(ev, "rolled the update back"); ok {
 			text = append(text, t)
 			break
 		}
-		text = append(text, "Run "+ev.Run+" failed at commit "+short(ev.Commit)+" and the stack was rolled back.")
+		text = append(text, failedRun(ev)+" and the stack was rolled back.")
 	case EventRollbackFailed:
 		subject = "Stack " + ev.Stack + ": rollback failed"
 		if t, ok := observedText(ev, "could not roll the update back"); ok {
 			text = append(text, t)
 		} else {
-			text = append(text, "Run "+ev.Run+" failed at commit "+short(ev.Commit)+" and the rollback failed too.")
+			text = append(text, failedRun(ev)+" and the rollback failed too.")
 		}
 		text = append(text, "The stack is stopped and gets no further runs until an operator acts.")
 	case EventContainerFailed:

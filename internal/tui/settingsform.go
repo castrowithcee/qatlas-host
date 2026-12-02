@@ -460,7 +460,7 @@ func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
 	if id, ok := m.keys.Match(msg, f.form.Input()); ok {
 		switch {
 		case id == actForceQuit:
-			return tea.Quit
+			return m.quit()
 		case id == actUp && !handled && f.isPage():
 			// Up above the first field leaves the form for the line above it.
 			return m.leaveForm(func() tea.Cmd { m.setZone(m.above()); return nil })
