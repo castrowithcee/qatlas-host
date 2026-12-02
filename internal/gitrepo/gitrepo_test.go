@@ -584,3 +584,36 @@ func TestTrackedFilesAndIsIgnored(t *testing.T) {
 		t.Error("a missing repository must be an error, not 'not ignored'")
 	}
 }
+
+// TestFastForwardKeepsLocalChangesElsewhereAndNamesCollidingPaths: a local change in a folder the new commit
+// does not touch stays and does not stop the fast-forward; one that would be overwritten stops it, and git's
+// message names the path.
+func TestFastForwardKeepsLocalChangesElsewhereAndNamesCollidingPaths(t *testing.T) {
+	ctx := context.Background()
+	f := newRemote(t)
+	r, _ := cloneFixture(t, f)
+
+	next := f.commit(map[string]string{"web/compose.yaml": "remote\n"})
+	if err := r.Fetch(ctx); err != nil {
+		t.Fatal(err)
+	}
+	writeTree(t, r.dir, map[string]string{"db/compose.yaml": "local\n", "db/extra.txt": "u\n"})
+	if err := r.FastForward(ctx, next); err != nil {
+		t.Fatalf("fast-forward beside local changes: %v", err)
+	}
+	if h, _ := r.Head(ctx); h != next {
+		t.Fatalf("HEAD = %s; want %s", h, next)
+	}
+	if body, _ := os.ReadFile(filepath.Join(r.dir, "db", "compose.yaml")); string(body) != "local\n" {
+		t.Fatalf("local file = %q", body)
+	}
+
+	over := f.commit(map[string]string{"db/compose.yaml": "remote\n"})
+	if err := r.Fetch(ctx); err != nil {
+		t.Fatal(err)
+	}
+	err := r.FastForward(ctx, over)
+	if err == nil || !strings.Contains(err.Error(), "db/compose.yaml") {
+		t.Fatalf("colliding fast-forward error = %v", err)
+	}
+}

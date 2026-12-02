@@ -1,24 +1,24 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-                       ╔═══════════════════════════════════════════════════════╗
-> Datenordner          ║ keine                                                 ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       Ordner unterhalb des Stack-Ordners, die gesichert werden 
-                       ╭───────────────────────────────────────────────────────╮
-  Volumes              │  [ ] app-data  [ ] db-data                            │
-                       ╰───────────────────────────────────────────────────────╯
-                       ╭───────────────────────────────────────────────────────╮
-  Befehl               │ keine                                                 │
-                       ╰───────────────────────────────────────────────────────╯
+                           ╔═══════════════════════════════════════════════════╗
+> Backups für diesen Stack ║ an                                              ▾ ║
+                           ╚═══════════════════════════════════════════════════╝
+                           aus stoppt die automatischen Backups dieses Stacks   
+                           vor einem Lauf; die Listen unten bleiben erhalten    
+                           ╭───────────────────────────────────────────────────╮
+  Datenordner              │ keine                                             │
+                           ╰───────────────────────────────────────────────────╯
+                           ╭───────────────────────────────────────────────────╮
+  Volumes                  │  [ ] app-data  [ ] db-data                        │
+                           ╰───────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Bearbeiten  F2 Speichern  esc verwerfen                                   
+enter Auswählen  F2 Speichern  esc verwerfen                                    
                                        tab Nächstes Feld  shift+tab Voriges Feld

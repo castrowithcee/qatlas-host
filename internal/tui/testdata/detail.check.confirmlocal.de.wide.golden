@@ -1,39 +1,39 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks  [2 ▣ Stack-Details]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                                                                  
                                                                                                                         
   Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben unverändert.                         
                                                                                                                         
                                    ╔═══════════════════════════════════════════════════════════════════════════════════╗
-> Container-Prüfung                ║ an                                                                              ▾ ║
+> Container-Prüfung                ║ aus                                                                             ▾ ║
                                    ╚═══════════════════════════════════════════════════════════════════════════════════╝
                                    An: der Stack gilt nur als gesund, solange alle seine Container laufen.              
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
   HTTP-Prüfung                     │ an                                                                              ▾ │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
-                            ╔═ Prüfung eines Stacks ═══════════════════════════════════════╗───────────────────────────╮
-  Adresse (URL)             ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║                           │
+                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
+  Adresse (URL)             ╔═ Prüfung eines Stacks ═══════════════════════════════════════╗                           │
+                            ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║───────────────────────────╯
+                            ║                                                              ║───────────────────────────╮
+  Dienst                    ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║                           │
+                            ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║───────────────────────────╯
+                            ║ Vergleich bei der nächsten Übernahme.                        ║───────────────────────────╮
+  Port des Dienstes         ║ check.containers: true -> false                              ║                           │
                             ║                                                              ║───────────────────────────╯
-                            ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║───────────────────────────╮
-  Erwarteter Status         ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║                           │
-                            ║ Vergleich bei der nächsten Übernahme.                        ║───────────────────────────╯
-                            ║ Container-Prüfung: an                                        ║───────────────────────────╮
-  Zeitlimit                 ║ HTTP-Prüfung: http://localhost:8080/health antwortet mit 200 ║                           │
-                            ║ innerhalb von 10s                                            ║───────────────────────────╯
-                            ║ Images bei Übernahme vergleichen: aus                        ║───────────────────────────╮
-  Images bei Übernahme vergl║                                                              ║                         ▾ │
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
+                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
+  Pfad                      ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+                            ╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
+  Schema                           │ http                                                                            ▾ │
+                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
+                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
+  Erwarteter Status                │ 200                                                                               │
+                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
+                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
+  Bereit innerhalb                 │ 5m                                                                                │
+                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

@@ -1,9 +1,9 @@
-# Test entry points; every test recipe runs through scripts/test-run, which applies the host test budget.
+# Test and final-check entry points; every test recipe runs through scripts/test-run, which applies the host test budget.
 set positional-arguments
 
 run := "scripts/test-run"
 
-# Downloads the Go modules and builds the e2e base images; the only recipe that needs the internet.
+# Downloads the Go modules and builds the e2e base images; the only test recipe besides test-ext that needs the internet.
 deps:
     @go mod download
     @e2e/run.sh deps

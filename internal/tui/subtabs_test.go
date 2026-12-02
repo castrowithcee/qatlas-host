@@ -17,7 +17,7 @@ func newSubtabModel(t *testing.T) *Model {
 func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
 	m := newSubtabModel(t)
 	m.setZone(kittui.ZoneTabs)
-	send(m, "4") // the digit shows the area on its first page, the form
+	send(m, "3") // the digit shows the area on its first page, the form
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneSubtabs)
@@ -28,12 +28,16 @@ func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
 	send(m, "down")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	// The arrows walk the sub-tabs with wrap-around, and each page is shown at once.
-	for _, want := range []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageGeneral} {
+	for _, want := range []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups, pageGeneral} {
 		send(m, "right")
 		if m.set.page != want {
 			t.Fatalf("page %q, want %q", m.set.page, want)
 		}
 		wantZone(t, m, kittui.ZoneSubtabs)
+	}
+	send(m, "left")
+	if m.set.page != pageBackups {
+		t.Fatalf("page %q after left", m.set.page)
 	}
 	send(m, "left")
 	if m.set.page != pageHooks {
@@ -72,7 +76,7 @@ func TestEnterAndTabLeadFromTheSubtabLineIntoThePage(t *testing.T) {
 func TestTheSubtabIsKeptWhileTheAreaIsLeft(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toCreds...)
-	send(m, "1", "4")
+	send(m, "1", "3")
 	if m.set.page != pageCreds {
 		t.Fatalf("page %q", m.set.page)
 	}

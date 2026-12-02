@@ -23,7 +23,7 @@ func footerOf(m *Model) string {
 func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
-	send(m, "3")
+	send(m, "2")
 	if got := strings.Join(runsBarIDs(m), " "); got != "servicelog filter" {
 		t.Fatalf("bar on a run that is no update: %q", got)
 	}
@@ -45,7 +45,7 @@ func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 func TestRunsBarClickRunsTheKeyAction(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
-	send(m, "3", "down")
+	send(m, "2", "down")
 	clickOn(t, m, "[ B back to before update ]")
 	contains(t, m, "Back to the state before", updateRun)
 	send(m, "esc")
@@ -59,7 +59,7 @@ func TestRunsBarClickRunsTheKeyAction(t *testing.T) {
 func TestRunsBarOfTheOpenLogIsSave(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
-	send(m, "3", "enter")
+	send(m, "2", "enter")
 	if !m.log.open {
 		t.Fatal("run log is not open")
 	}
@@ -75,7 +75,7 @@ func TestRunsBarOfTheOpenLogIsSave(t *testing.T) {
 
 func TestRunsBarGivesWayOnANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, returnBackend(), 40, 24)
-	send(m, "3", "down")
+	send(m, "2", "down")
 	screen := m.render()
 	if !strings.Contains(screen, "[ B back to before update ]") || strings.Contains(screen, "[ v ") {
 		t.Fatalf("the narrow bar keeps the first action and cuts the rest\n%s", screen)

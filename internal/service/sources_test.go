@@ -211,7 +211,7 @@ func TestUnreadableEngineStateOfOneSourceLeavesTheOther(t *testing.T) {
 		return len(stacksNamed(st, "demo-stack")) == 1 && len(web) == 1 && web[0].Deployed != ""
 	})
 	path := filepath.Join(h.state, "sources", sourceID(dir), "deploy", "state.json")
-	const doc = `{"schema":3,"stacks":{}}`
+	const doc = `{"schema":4,"stacks":{}}`
 	writeFile(t, path, doc)
 
 	var st control.StatusResult
@@ -220,7 +220,7 @@ func TestUnreadableEngineStateOfOneSourceLeavesTheOther(t *testing.T) {
 	}
 	srcs := st.Engine.Sources
 	if len(srcs) != 2 || srcs[0].Unreadable != "" || srcs[0].Head == "" ||
-		srcs[1].ID != sourceID(dir) || !strings.Contains(srcs[1].Unreadable, path) || !strings.Contains(srcs[1].Unreadable, "format number 3") {
+		srcs[1].ID != sourceID(dir) || !strings.Contains(srcs[1].Unreadable, path) || !strings.Contains(srcs[1].Unreadable, "format number 4") {
 		t.Fatalf("sources = %+v", srcs)
 	}
 	if len(stacksNamed(st, "demo-stack")) != 1 || len(stacksNamed(st, "web-stack")) != 0 {

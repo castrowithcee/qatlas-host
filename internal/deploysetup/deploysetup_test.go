@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/packaging"
@@ -22,14 +23,40 @@ type fakeHost struct {
 	active  bool
 	failOn  string
 	host    Host
+	channel channelState
+}
+
+// channelState is the owner and mode the fake host reports for /run/qhost-deploy, where the test user owns the
+// real folder; the command systemd-tmpfiles sets it right.
+type channelState struct {
+	uid, gid int
+	mode     os.FileMode
+}
+
+var rightChannel = channelState{uid: 0, gid: 997, mode: os.ModeDir | os.ModeSetgid | 0o750}
+
+type fakeInfo struct {
+	os.FileInfo
+	st channelState
+}
+
+func (i fakeInfo) Mode() os.FileMode { return i.st.mode }
+func (i fakeInfo) Sys() any          { return &syscall.Stat_t{Uid: uint32(i.st.uid), Gid: uint32(i.st.gid)} }
+
+func (f *fakeHost) lstat(p string) (os.FileInfo, error) {
+	info, err := os.Lstat(p)
+	if err != nil || p != filepath.Join(f.root, "run/qhost-deploy") || info.Mode()&os.ModeSymlink != 0 {
+		return info, err
+	}
+	return fakeInfo{info, f.channel}, nil
 }
 
 func newFakeHost(t *testing.T, groups, passwd string) *fakeHost {
 	t.Helper()
-	f := &fakeHost{t: t, root: t.TempDir()}
+	f := &fakeHost{t: t, root: t.TempDir(), channel: rightChannel}
 	f.put("/etc/group", groups)
 	f.put("/etc/passwd", passwd)
-	f.host = Host{Root: f.root, Run: f.run}
+	f.host = Host{Root: f.root, Run: f.run, Lstat: f.lstat}
 	return f
 }
 
@@ -77,13 +104,8 @@ func (f *fakeHost) run(_ context.Context, name string, args ...string) error {
 	}
 	f.calls = append(f.calls, line)
 	switch {
-	case strings.HasPrefix(line, "groupadd --system"):
-		f.appendTo("/etc/group", "qhost-deploy:x:996:\n")
-	case strings.HasPrefix(line, "useradd "):
-		f.appendTo("/etc/passwd", "qhost-deploy:x:996:996::/var/lib/qhost-deploy:/usr/sbin/nologin\n")
-	case strings.HasPrefix(line, "usermod "):
-		f.put("/etc/group", strings.Replace(f.read("/etc/group"), "docker:x:998:alice", "docker:x:998:alice,qhost-deploy", 1))
 	case strings.HasPrefix(line, "systemd-tmpfiles "):
+		f.channel = rightChannel
 		if err := os.MkdirAll(filepath.Join(f.root, "run/qhost-deploy"), 0o755); err != nil {
 			f.t.Fatal(err)
 		}
@@ -109,9 +131,6 @@ func TestSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []string{
-		"groupadd --system qhost-deploy",
-		"useradd --system --gid qhost-deploy --no-create-home --home-dir /var/lib/qhost-deploy --shell /usr/sbin/nologin qhost-deploy",
-		"usermod --append --groups docker qhost-deploy",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf",
 		"systemctl daemon-reload",
 		"systemctl enable --now qhost-deploy",
@@ -128,7 +147,7 @@ func TestSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 	if info, err := os.Stat(filepath.Join(f.root, "etc/qhost-deploy")); err != nil || !info.IsDir() || info.Mode().Perm() != 0o755 {
 		t.Fatalf("configuration folder: %v %v", info, err)
 	}
-	if got := f.read("/etc/tmpfiles.d/qhost-deploy.conf"); got != "d /run/qhost-deploy 2750 qhost-deploy qhost -\n" {
+	if got := f.read("/etc/tmpfiles.d/qhost-deploy.conf"); got != "d /run/qhost-deploy 2750 root qhost -\n" {
 		t.Fatalf("tmpfiles rule: %q", got)
 	}
 	if got := f.read(UnitPath()); got != string(packaging.DeployUnit) {
@@ -183,16 +202,20 @@ func TestSetupRepairsTheConfigurationFolder(t *testing.T) {
 	}
 }
 
-func TestSetupSkipsWhatIsDone(t *testing.T) {
-	f := newFakeHost(t, baseGroups+"qhost-deploy:x:996:\n", basePasswd+"qhost-deploy:x:996:996::/var/lib/qhost-deploy:/usr/sbin/nologin\n")
-	f.put("/etc/group", "root:x:0:\ndocker:x:998:alice,qhost-deploy\nqhost:x:997:\nqhost-deploy:x:996:\n")
-	if _, err := f.setUp(); err != nil {
+// The service runs as root, so the setup neither creates nor changes an account or a group for it.
+func TestSetupCreatesNoAccountForTheService(t *testing.T) {
+	f := newFakeHost(t, baseGroups, basePasswd)
+	p, err := f.setUp()
+	if err != nil {
 		t.Fatal(err)
 	}
-	for _, c := range f.calls {
+	for _, c := range append(f.calls, p.Commands()...) {
 		if strings.HasPrefix(c, "groupadd") || strings.HasPrefix(c, "useradd") || strings.HasPrefix(c, "usermod") {
-			t.Errorf("ran %q although it was done", c)
+			t.Errorf("ran %q", c)
 		}
+	}
+	if strings.Contains(f.read("/etc/group"), "qhost-deploy") || strings.Contains(f.read("/etc/passwd"), "qhost-deploy") {
+		t.Error("the setup created an account or a group")
 	}
 }
 
@@ -235,8 +258,8 @@ func TestSetupNeedsTheGroupQhost(t *testing.T) {
 
 func TestSetupStopsAtTheFirstFailure(t *testing.T) {
 	f := newFakeHost(t, baseGroups, basePasswd)
-	f.failOn = "useradd"
-	if _, err := f.setUp(); err == nil || !strings.Contains(err.Error(), "useradd") {
+	f.failOn = "systemd-tmpfiles"
+	if _, err := f.setUp(); err == nil || !strings.Contains(err.Error(), "systemd-tmpfiles") {
 		t.Fatalf("err = %v", err)
 	}
 	if Installed(f.root) {

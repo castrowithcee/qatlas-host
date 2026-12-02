@@ -141,9 +141,10 @@ func windowResult(st window.Status) control.WindowResult {
 // skipped without a notice, with a debug log line. Every such stack is checked at the registries and the result stored, as
 // 'qhost stack updates --refresh' does, also for a paused or pinned stack, so an available update stays visible.
 // A stack in manual mode is only reported. The stacks in automatic mode are updated in name order, each once
-// the one before is done; a stack is skipped, with a log line that says why, when its marks forbid it, when it
-// has nothing to update, or when 'qhost stack update' would refuse it. Once the window has closed nothing new
-// begins: no further stack and no further version step; a step that has begun runs to its end.
+// the one before is done and its turn in the service's queue has come; a stack is skipped, with a log line that
+// says why, when its marks forbid it, when it has nothing to update, or when 'qhost stack update' would refuse
+// it. Once the window has closed, or once a step ended not-ready, nothing new begins: no further stack and no
+// further version step; a step that has begun runs to its end.
 func (w *windowService) run(ctx context.Context, open func() bool) {
 	list, err := w.upd.loadStacks("")
 	if err != nil {
@@ -164,14 +165,9 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 		w.log.Warn("maintenance window: the registry check did not finish; nothing is updated", "error", err)
 		return
 	}
-	for _, st := range list {
-		if check, ok := fresh[st.Name]; ok {
-			if err := w.upd.eng.RecordUpdates(st.Name, check); err != nil {
-				w.log.Warn("maintenance window: the registry check cannot be stored", "stack", st.Name, "error", err)
-			}
-		}
-	}
+	w.store(list, fresh)
 	var updated []string
+	notReady := false
 	for _, st := range list {
 		if ctx.Err() != nil {
 			return
@@ -189,15 +185,40 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 		case st.UpdateMode() != stacks.ModeAutomatic:
 			continue
 		}
-		if !open() {
-			w.log.Info("maintenance window: stack waits for the next window", "stack", st.Name, "reason", "the window has closed")
+		if reason := w.halt(open, notReady); reason != "" {
+			w.log.Info("maintenance window: stack waits for the next window", "stack", st.Name, "reason", reason)
 			continue
 		}
-		if w.update(ctx, st.Name, fresh[st.Name], open) {
+		ok, red := w.update(ctx, st.Name, fresh[st.Name], open)
+		if ok {
 			updated = append(updated, st.Name)
 		}
+		notReady = notReady || red
 	}
 	w.upd.recheck(ctx, updated)
+}
+
+// store keeps the fresh registry check of every stack.
+func (w *windowService) store(list []stacks.Stack, fresh map[string]engine.UpdateCheck) {
+	for _, st := range list {
+		if check, ok := fresh[st.Name]; ok {
+			if err := w.upd.eng.RecordUpdates(st.Name, check); err != nil {
+				w.log.Warn("maintenance window: the registry check cannot be stored", "stack", st.Name, "error", err)
+			}
+		}
+	}
+}
+
+// halt says why no further stack begins in this opening, empty when one may: the window has closed, or a run
+// ended not-ready, so the host is not loaded with the next update while a stack is not ready.
+func (w *windowService) halt(open func() bool, notReady bool) string {
+	switch {
+	case !open():
+		return "the window has closed"
+	case notReady:
+		return "a run before ended not-ready"
+	}
+	return ""
 }
 
 func (u stackUpdater) skip(name, reason string) {
@@ -229,22 +250,22 @@ func (u stackUpdater) report(ctx context.Context, st stacks.Stack, check engine.
 	}
 }
 
-// update updates one stack in automatic mode and tells whether a step succeeded. open tells whether a new step
-// may begin; the regular check passes one that always allows it.
-func (u stackUpdater) update(ctx context.Context, name string, check engine.UpdateCheck, open func() bool) bool {
+// update updates one stack in automatic mode and tells whether a step succeeded and whether a step ended
+// not-ready. open tells whether a new step may begin; the regular check passes one that always allows it.
+func (u stackUpdater) update(ctx context.Context, name string, check engine.UpdateCheck, open func() bool) (bool, bool) {
 	eng := u.upd.eng
 	verdict, err := eng.WindowEligibility(name)
 	switch {
 	case err != nil:
 		u.skip(name, "the engine state cannot be read")
-		return false
+		return false, false
 	case !verdict.Allowed:
 		u.skip(name, "marked "+strings.Join(verdict.Reasons, ", "))
-		return false
+		return false, false
 	}
 	if reason := nothingToUpdate(check); reason != "" {
 		u.skip(name, reason)
-		return false
+		return false, false
 	}
 	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
 	defer cancel()
@@ -259,17 +280,17 @@ func (u stackUpdater) update(ctx context.Context, name string, check engine.Upda
 	switch {
 	case err != nil:
 		u.skip(name, refusal(pctx, err))
-		return false
+		return false, false
 	case len(steps) == 0:
 		u.skip(name, "nothing to update")
-		return false
+		return false, false
 	}
 	results, err := eng.UpdateWhile(ctx, name, steps, open)
 	if err != nil {
 		u.skip(name, refusal(ctx, err))
-		return false
+		return false, false
 	}
-	succeeded, failed := false, false
+	succeeded, failed, notReady := false, false, false
 	for _, r := range results {
 		switch {
 		case r.Run != "":
@@ -277,6 +298,7 @@ func (u stackUpdater) update(ctx context.Context, name string, check engine.Upda
 				"from", r.From, "to", r.To, "run", r.Run, "result", r.Result)
 			succeeded = succeeded || r.Result == engine.ResultSucceeded
 			failed = failed || r.Result != engine.ResultSucceeded
+			notReady = notReady || r.Result == engine.ResultNotReady
 		case failed:
 			u.log.Info(u.label+": update step not attempted after a failed step", "stack", name,
 				"variable", r.Variable, "to", r.To)
@@ -285,7 +307,7 @@ func (u stackUpdater) update(ctx context.Context, name string, check engine.Upda
 				"variable", r.Variable, "to", r.To, "reason", "the window has closed")
 		}
 	}
-	return succeeded
+	return succeeded, notReady
 }
 
 // nothingToUpdate says why a stored check offers no update, empty when it offers one.

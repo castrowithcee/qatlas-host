@@ -4,12 +4,10 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
-
-	"github.com/castrowithcee/qatlas-host/tuidocs"
 )
 
 func (m *Model) openHelp() {
-	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: tuidocs.FS, Lang: m.lang, Screen: m.helpScreen(),
+	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Screen: m.helpScreen(),
 		Global: []kittui.ActionID{actHelp, actArea, actReload, actBack, actQuit}, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -30,15 +28,35 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 			return nil, true
 		}
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
-			return tea.Quit, true
+			return m.quit(), true
 		}
 		return nil, true
 	}
-	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actHelpF9 {
+	id, ok := m.keys.Match(msg, kittui.InputNavigation)
+	// The dialog and the form do not handle the question mark, so it is taken here where it types nothing.
+	byMark := id == actHelp && m.helpFocus() != kittui.InputText && (m.modal != nil || m.formFocused())
+	if ok && (id == actHelpF9 || byMark) {
 		m.openHelp()
 		return nil, true
 	}
 	return nil, false
+}
+
+// helpFocus is what a key press does right now, where a dialog with an input counts as text.
+func (m *Model) helpFocus() kittui.InputFocus {
+	if m.modal != nil && m.modal.dialog != nil {
+		return m.modal.dialog.Input()
+	}
+	return m.input()
+}
+
+// headerKeys names the way to the help: f9 where the question mark types a character, else the question mark.
+func (m *Model) headerKeys() []kittui.Hint {
+	act := actHelp
+	if m.helpFocus() == kittui.InputText {
+		act = actHelpF9
+	}
+	return []kittui.Hint{{Action: act, Label: kittui.TextKeyHelp}}
 }
 
 // helpScreen are the keys the help lists for the screen it was opened from.

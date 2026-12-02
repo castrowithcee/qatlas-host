@@ -117,25 +117,34 @@ func (m *Model) groupOf(name, engine string) (control.ContainerGroup, bool) {
 	return control.ContainerGroup{}, false
 }
 
-// foreignTarget is the foreign project the list or the open detail points at: its group row, one of its
-// containers, or the detail of one.
-func (m *Model) foreignTarget() (foreignSource, bool) {
-	var g control.ContainerGroup
-	found := false
+// markedGroup is the group the Containers area points at: the group of the open detail or of the marked
+// container, or the marked group row.
+func (m *Model) markedGroup() (control.ContainerGroup, bool) {
 	if m.ctv.open {
-		if g, found = m.groupOf(m.ctv.name, m.ctv.engine); !found && m.ctv.loaded && m.ctv.detail.Kind == control.ContainerKindForeign {
-			d := m.ctv.detail
-			return foreignSource{project: d.Project, engine: m.ctv.engine, dir: d.WorkingDir, composeFiles: d.ConfigFiles, envFiles: d.EnvFiles}, true
-		}
-	} else if id, ok := m.ctList.Selected(); ok {
+		return m.groupOf(m.ctv.name, m.ctv.engine)
+	}
+	if id, ok := m.ctList.Selected(); ok {
 		ref := m.ctRows[id]
-		g, found = m.groupOf(ref.name, ref.engine)
-	} else if key, ok := m.ctList.SelectedGroup(); ok {
+		return m.groupOf(ref.name, ref.engine)
+	}
+	g, found := control.ContainerGroup{}, false
+	if key, ok := m.ctList.SelectedGroup(); ok {
 		for _, c := range m.ct.groups {
 			if m.groupTitle(c) == key && m.ctInMarked(c) {
 				g, found = c, true
 			}
 		}
+	}
+	return g, found
+}
+
+// foreignTarget is the foreign project the list or the open detail points at: its group row, one of its
+// containers, or the detail of one.
+func (m *Model) foreignTarget() (foreignSource, bool) {
+	g, found := m.markedGroup()
+	if !found && m.ctv.open && m.ctv.loaded && m.ctv.detail.Kind == control.ContainerKindForeign {
+		d := m.ctv.detail
+		return foreignSource{project: d.Project, engine: m.ctv.engine, dir: d.WorkingDir, composeFiles: d.ConfigFiles, envFiles: d.EnvFiles}, true
 	}
 	// A project of an engine without a deploy service cannot be taken over: no service can reach it.
 	if !found || g.Kind != control.ContainerKindForeign || g.ReadOnly {

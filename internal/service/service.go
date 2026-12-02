@@ -11,7 +11,6 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/castrowithcee/qatlas-kit/docker"
 	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/notify"
 	"github.com/castrowithcee/qatlas-kit/redact"
@@ -25,7 +24,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/grants"
 	registryclient "github.com/castrowithcee/qatlas-host/internal/registry"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/stacksize"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -58,6 +57,9 @@ type Config struct {
 	// Backups saves and restores the data of a stack. Nil means the backup commands answer that backups are
 	// not available.
 	Backups Backups
+	// Sizes measures the stacks and keeps their last measurement. Nil means the size commands answer that sizes
+	// are not available.
+	Sizes *stacksize.Service
 	// Registry configures the registry clients of the update detection; tests point it at a local server. Its
 	// Credential is ignored: logins come from registryCredential.
 	Registry registryclient.Options
@@ -78,6 +80,9 @@ type Config struct {
 	ContainerWait time.Duration
 	// PollInterval is the time between repository polls; zero means engine.DefaultInterval.
 	PollInterval time.Duration
+	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
+	// for nothing. The deploy service sets engine.HostGap.
+	RunGap engine.Gap
 	// Clock drives the poll loop, the maintenance window and the regular registry check; nil means the system
 	// clock. Tests inject their own.
 	Clock engine.Clock
@@ -87,6 +92,9 @@ type Config struct {
 	// HookDir is the folder the webhook receiver leaves its markers for this instance in, one file per stack to
 	// check at once. Empty means no markers are taken. A folder that does not exist is no error.
 	HookDir string
+	// HostBackupOff tells whether the host switched automatic backups off for all stacks; stack check reports it.
+	// Nil means it did not. The deployer is given the same function.
+	HostBackupOff func() bool
 	// WindowHostFile is the file of the host window every instance follows unless it has an own window; empty
 	// means window.HostFilePath. Tests point it into a temporary folder.
 	WindowHostFile string
@@ -111,12 +119,18 @@ type Config struct {
 	registryHook func(*control.Registry)
 	// pollHook, when set, sees the regular registry check before it starts. Tests only.
 	pollHook func(*pollService)
+	// firstHook, when set, sees the check after a stack's first run before any run. Tests only.
+	firstHook func(*firstCheck)
 }
 
 // Run serves the channel until ctx ends and then returns nil: a stop request is the normal way for the service
 // to end. It fails if the channel cannot be opened.
 func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	secrets := &redact.Redactor{}
+	// credSecrets holds the secrets of no stack, the notification and registry credentials. The texts of a run
+	// event are already redacted with the secrets of their own stack.
+	credSecrets := &redact.Redactor{}
+	book := &secretBook{all: secrets, host: credSecrets}
 	next := log.Handler()
 	var logs *logStore
 	if cfg.StateDir != "" {
@@ -141,7 +155,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return fmt.Errorf("open the service channel: %w", err)
 	}
 	defer func() { _ = l.Close() }()
-	store, err := credentials.Open(cfg.StateDir, secrets.Add)
+	store, err := credentials.Open(cfg.StateDir, func(v ...string) { secrets.Add(v...); credSecrets.Add(v...) })
 	if err != nil {
 		return fmt.Errorf("open the credential store: %w", err)
 	}
@@ -174,7 +188,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, secrets, cfg.Version, log)
+	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}
@@ -185,10 +199,15 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	deployer := cfg.Deployer
 	if deployer != nil {
-		deployer = redactingDeployer{next: deployer, r: secrets}
+		deployer = redactingDeployer{next: deployer, r: book}
+	}
+	first := newFirstCheck(log)
+	if cfg.firstHook != nil {
+		cfg.firstHook(first)
 	}
 	eng, err := openSources(cfg.StateDir, store, cfg.Git, engine.Config{
-		Deployer: deployer, Events: notifier.runEvent, Redact: secrets.Apply, Interval: cfg.PollInterval, Clock: cfg.Clock,
+		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, RedactStack: book.apply, Interval: cfg.PollInterval, Clock: cfg.Clock, Queue: engine.NewQueue(cfg.RunGap, cfg.Clock, log),
+		CheckSettings: checkHTTPTarget(rootlessEngine(cfg.Engine)),
 	}, log)
 	if err != nil {
 		return fmt.Errorf("prepare the stack folders: %w", err)
@@ -197,7 +216,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerCredentialCommands(registry, store, eng); err != nil {
 		return err
 	}
-	repo := newRepoService(cfg.StateDir, store, eng)
+	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
@@ -205,6 +224,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
+	defer first.bind(ctx, upd, cfg.Clock)()
 	win, err := newWindowService(cfg.StateDir, cmp.Or(cfg.WindowHostFile, window.HostFilePath), cfg.WindowHostPoll, upd, cfg.Clock, log, func(n UpdateNotice) {
 		if cfg.OnUpdateAvailable != nil {
 			cfg.OnUpdateAvailable(n)
@@ -214,44 +234,40 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return fmt.Errorf("prepare the maintenance window: %w", err)
 	}
+	poll := newPollService(win, cfg.Clock)
+	first.poll = poll
 	if err := registerWindowCommands(registry, win); err != nil {
 		return err
 	}
-	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status); err != nil {
+	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
 	if err := registerChangeCommands(registry, eng); err != nil {
 		return err
 	}
-	if err := registerBackupCommands(registry, eng, cfg.Backups, secrets.Apply,
-		func(st stacks.Stack) { registerStackSecrets(secrets, st) }, log); err != nil {
+	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
+		book.register, log); err != nil {
 		return err
 	}
-	if err := registerStackActionCommands(registry, eng, secrets.Apply, log); err != nil {
+	if err := registerStackActionCommands(registry, eng, book.apply, log); err != nil {
 		return err
 	}
 	db := groupDB{group: cmp.Or(cfg.GroupFile, defaultGroupFile), passwd: cmp.Or(cfg.PasswdFile, defaultPasswdFile)}
-	var proposalNow func() time.Time
-	if cfg.Clock != nil {
-		proposalNow = cfg.Clock.Now
-	}
-	grantNow := proposalNow
-	if grantNow == nil {
-		grantNow = time.Now
-	}
+	proposalNow, grantNow := clockNows(cfg.Clock)
 	grantStore, err := grants.Open(cfg.StateDir)
 	if err != nil {
 		return fmt.Errorf("prepare the grants: %w", err)
 	}
 	grantSvc := &grantService{
 		store: grantStore, users: admins.Database{Group: db.group, Passwd: db.passwd}, now: grantNow,
-		stackKnown: eng.hasStack, stackSetup: eng.stackSetup, log: log,
+		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
-	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc}
+	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
+		currentSettings: eng.currentSettings}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
-	if err := registerSettingsCommands(registry, eng, secrets.Apply, log); err != nil {
+	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, secrets.Apply, log); err != nil {
 		return err
 	}
 	if err := registerGrantCommands(registry, grantSvc); err != nil {
@@ -263,23 +279,16 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 		return nil
 	}
-	if err := registerSecretCommands(registry, eng, secrets, log); err != nil {
+	if err := registerSecretCommands(registry, eng, secrets, book, log); err != nil {
 		return err
 	}
-	dock := cfg.Docker
-	if dock == nil {
-		socket := cfg.DockerSocket
-		if socket == "" {
-			socket = DefaultDockerSocket
-		}
-		client, err := docker.New(docker.Options{Socket: socket})
-		if err != nil {
-			return fmt.Errorf("prepare the container engine client: %w", err)
-		}
-		defer client.Close()
-		dock = engineClient{client}
+	dock, closeDock, err := engineOf(cfg)
+	if err != nil {
+		return err
 	}
-	containers, err := registerContainerCommands(registry, repo, eng, secrets, dock, cfg.Engine, cfg.ContainerWait, log)
+	defer closeDock()
+	repo.docker = dock
+	containers, err := registerContainerCommands(registry, repo, eng, book, dock, cfg.Engine, cfg.ContainerWait, log)
 	if err != nil {
 		return err
 	}
@@ -289,8 +298,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
-		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log,
-		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) },
+		Docker: dock, Engine: eng, Clock: cfg.Clock, Interval: cfg.MonitorInterval, RepairDelays: cfg.RepairDelays, UnhealthyAfter: cfg.UnhealthyAfter, Log: log, Changed: eng.changes.Bump,
+		StackDirs: func() map[string]string { return repo.stackDirs(log, nil) }, HTTPChecks: eng.httpChecks, Rootless: rootlessEngine(cfg.Engine),
 		Hook: func(ev MonitorEvent) {
 			logMonitorEvent(log, ev)
 			notifier.monitorEvent(ev)
@@ -305,19 +314,14 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		eng.run(ctx)
 	}()
 	defer func() { <-engineDone }()
-	monitorDone := make(chan struct{})
-	go func() {
-		defer close(monitorDone)
-		mon.run(ctx)
-	}()
-	defer func() { <-monitorDone }()
+	defer background(ctx, mon.run)()
+	defer background(ctx, cfg.Sizes.Run)()
 	windowDone := make(chan struct{})
 	go func() {
 		defer close(windowDone)
 		win.sched.Run(ctx)
 	}()
 	defer func() { <-windowDone }()
-	poll := newPollService(win, cfg.Clock)
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)
 	}
@@ -347,4 +351,13 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, log, audit)
 	log.Info("service stopped")
 	return nil
+}
+
+// clockNows returns the clock's reading of now, nil for the system clock, and the same with the system clock
+// filled in.
+func clockNows(c window.Clock) (proposal, grant func() time.Time) {
+	if c == nil {
+		return nil, time.Now
+	}
+	return c.Now, c.Now
 }

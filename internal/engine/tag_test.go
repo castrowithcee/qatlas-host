@@ -60,7 +60,7 @@ func TestTagFailureKeepsTheSuccessAndMakesAFinding(t *testing.T) {
 	events := r.withEvents()
 	r.copy.set(func(f *fakeCopy) { f.tagErrs = []error{errTagRefused} })
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	st := r.stack("web")
 	if st.LastRun.Result != ResultSucceeded || st.Deployed != commit(2) || st.LastRun.Tag != "" || st.DeployedTag != "" || st.Paused != nil {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)
@@ -92,7 +92,7 @@ func TestRollbackTagsTheRevertCommit(t *testing.T) {
 	r := tagRig(t)
 	r.dep.fail("check", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check")
 	st := wantRolledBack(t, r, commit(1001))
 	want := gitrepo.RunTag("demo01", "web", st.LastRun.ID)
 	if st.LastRun.Tag != want || st.DeployedTag != want {
@@ -108,7 +108,7 @@ func TestTagFailureLeavesTheRollbackAlone(t *testing.T) {
 	r.copy.set(func(f *fakeCopy) { f.tagErrs = []error{errTagRefused} })
 	r.dep.fail("check", errBoom)
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check", "stop", "restore "+backupID, "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check")
 	st := wantRolledBack(t, r, commit(1001))
 	if st.LastRun.Tag != "" || !hasFinding(st, FindingTagRejected) {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)

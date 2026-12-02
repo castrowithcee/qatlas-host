@@ -198,25 +198,6 @@ func TestGoldenStacks(t *testing.T) {
 	}
 }
 
-func TestGoldenAreas(t *testing.T) {
-	for name, lang := range goldenLangs {
-		for _, tt := range []struct {
-			area string
-			keys []string
-		}{
-			{"detail.none", []string{"2"}},
-		} {
-			t.Run(name+"."+tt.area, func(t *testing.T) {
-				m := newTestModel(t, lang, demoBackend(), narrowWidth, goldenRows)
-				press(m, tt.keys...)
-				screen := m.render()
-				checkScreen(t, screen, narrowWidth, goldenRows)
-				checkGolden(t, tt.area+"."+name+".golden", screen+"\n")
-			})
-		}
-	}
-}
-
 func TestGoldenWithoutRepository(t *testing.T) {
 	b := &fakeBackend{status: demoBackend().status}
 	b.status.Engine.Stacks = nil

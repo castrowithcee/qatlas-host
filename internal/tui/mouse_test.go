@@ -40,7 +40,7 @@ func clickAt(m *Model, x, y int) {
 	m.render()
 }
 
-func TestAClickOnATabSwitchesTheAreaLikeADigit(t *testing.T) {
+func TestAClickOnATabSwitchesTheArea(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "Runs")
 	clickAt(m, x, y)
@@ -71,7 +71,7 @@ func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 func TestATargetOfAnEarlierFrameDoesNotAct(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "a deploy")
-	send(m, "3")
+	send(m, "2")
 	clickAt(m, x, y)
 	if m.modal != nil {
 		t.Fatal("a target of the Stacks frame acted in Runs")
@@ -232,7 +232,7 @@ func TestTheWheelMovesTheSelectionAndStopsAtTheEnds(t *testing.T) {
 
 func TestTheRunsListTakesTheRowUnderThePointer(t *testing.T) {
 	m, _ := newMouseModel(t)
-	send(m, "3")
+	send(m, "2")
 	x, y := cellOf(t, m, "photo-album")
 	clickAt(m, x, y)
 	if got := marked(t, m.runsList); got != "20261029T031000Z-0000000a" {
@@ -247,7 +247,7 @@ func TestTheRunsListTakesTheRowUnderThePointer(t *testing.T) {
 func TestASubtabClickShowsItsPageAndTheListTakesTheRowUnderThePointer(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	m.mouseOn = true
-	send(m, "4")
+	send(m, "3")
 	x, y := cellOf(t, m, "Credentials")
 	clickAt(m, x, y)
 	if m.set.page != pageCreds {
@@ -275,7 +275,7 @@ func TestTheRowsOfEngineSectionsAreClickable(t *testing.T) {
 
 	m = newActionModel(t, twoEnginesContainers())
 	m.mouseOn = true
-	send(m, "5")
+	send(m, "4")
 	x, y = cellOf(t, m, "photo-album-web-1")
 	clickAt(m, x, y)
 	if got := marked(t, m.ctList); !strings.Contains(got, "photo-album-web-1") {
@@ -286,7 +286,7 @@ func TestTheRowsOfEngineSectionsAreClickable(t *testing.T) {
 func TestTheContainersListIsClickable(t *testing.T) {
 	m := newActionModel(t, containersBackend())
 	m.mouseOn = true
-	send(m, "5")
+	send(m, "4")
 	x, y := cellOf(t, m, "example-cache")
 	clickAt(m, x, y)
 	if got := marked(t, m.ctList); !strings.Contains(got, "example-cache") {
@@ -330,10 +330,28 @@ func TestOnlyTheHelpTakesClicksAndTheWheelWhileItIsOpen(t *testing.T) {
 	}
 }
 
+func TestTheWheelAndAClickActOnTheHitsOfTheHelpSearch(t *testing.T) {
+	m, _ := newMouseModel(t)
+	send(m, "?", "/", "s", "t", "a", "c", "k")
+	if m.input() != kittui.InputText {
+		t.Fatal("the help search does not take text")
+	}
+	_, first := cellOf(t, m, "▸")
+	wheelAt(m, 40, first, tea.MouseWheelDown)
+	if _, y := cellOf(t, m, "▸"); y <= first {
+		t.Fatal("the wheel did not move the choice among the hits")
+	}
+	x, y := cellOf(t, m, "Backup of a [stack]")
+	clickAt(m, x, y)
+	if !m.helpOpen || m.input() != kittui.InputNavigation || !strings.Contains(m.render(), "Backup") {
+		t.Fatalf("a click on a hit did not open it: open %v, input %v", m.helpOpen, m.input())
+	}
+}
+
 func TestAStaleRowAndTheWheelOfAnOpenQuestionDoNotAct(t *testing.T) {
 	m, _ := newMouseModel(t)
 	x, y := cellOf(t, m, "photo-album")
-	send(m, "5") // Containers shows nothing at that cell that takes a click
+	send(m, "4") // Containers shows nothing at that cell that takes a click
 	clickAt(m, x, y)
 	if m.area != areaContainers || marked(t, m.list) != "demo-stack" {
 		t.Fatalf("area %s, marked %q", m.area, marked(t, m.list))

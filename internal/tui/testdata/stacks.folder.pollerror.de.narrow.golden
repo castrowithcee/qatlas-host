@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ Abruf fehlgeschlagen: the working copy has           │
 │ uncommitted changes in demo/compose.yaml             │
 ╰──────────────────────────────────────────────────────╯
-enter Details  / Suchen  O Remote hinzufügen  Q Dateien 
-d lösen  n hinzufügen  R Neu laden  q Beenden           
+enter Details  / Suchen  O Remote hinzufügen  @ Verlauf 
+Q Dateien  d lösen  n hinzufügen  R Neu laden  q Beenden

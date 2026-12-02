@@ -1,5 +1,5 @@
 ◆ qhost                                         [?] help
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABL ║
@@ -27,4 +27,4 @@
                                                         
                                                         
 enter details  / search  space tick  U update  a deploy 
-n add  R reload  1-7 area  q quit        ↑/↓ choose  1/2
+n add  m menu  R reload  1-6 area  q quit            1/2

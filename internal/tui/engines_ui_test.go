@@ -90,7 +90,7 @@ func rootlessOnlyBackend() *fakeBackend {
 	return b
 }
 
-var toInstanceCreds = keys("4", "up", "right", "down")
+var toInstanceCreds = keys("3", "up", "right", "down")
 
 func TestGoldenStacksOfTwoEngines(t *testing.T) {
 	goldenScreens(t, "stacks.engines", 26, twoEnginesBackend)
@@ -328,7 +328,7 @@ func TestFolderActionsGoToTheEngineOfTheFolder(t *testing.T) {
 func TestRunsAreToldApartByEngine(t *testing.T) {
 	b := twoEnginesBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 26)
-	send(m, "3")
+	send(m, "2")
 	if got := len(m.runByID); got != 2 {
 		t.Fatalf("%d runs, want the two of the same ID", got)
 	}
@@ -374,7 +374,7 @@ func TestNotificationsFollowTheChosenInstance(t *testing.T) {
 	b := twoEnginesBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, settingsRows)
 	m.euid = func() int { return 0 }
-	send(m, "4", "up", "right", "right", "right", "down", "H")
+	send(m, "3", "up", "right", "right", "right", "down", "H")
 	if screen := m.render(); !strings.Contains(screen, "alice-hook") || strings.Contains(screen, "ops-hook") {
 		t.Fatalf("not the instance of alice:\n%s", screen)
 	}

@@ -98,6 +98,15 @@ func checkOwnerOnlyWritable(f *os.File, ownerUID uint32) error {
 	return nil
 }
 
+// CheckFormat checks the format number of the configuration file at path without changing it; a missing file
+// passes.
+func CheckFormat(path string) error {
+	if err := formatnum.CheckFile(path, "version", ConfigVersion, 1); err != nil {
+		return fmt.Errorf("hook configuration: %w", err)
+	}
+	return nil
+}
+
 // ParseConfig validates the content of the configuration file at path, which the refusal of an unknown format
 // number names; the setup uses it to keep the stored hooks.
 func ParseConfig(path string, data []byte) (Config, error) { return parseConfig(path, data) }

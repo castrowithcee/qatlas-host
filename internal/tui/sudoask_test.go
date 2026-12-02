@@ -27,7 +27,7 @@ func sudoCtModel(t *testing.T, b *fakeBackend, report string) (*Model, *fakeRoot
 	m.euid = func() int { return 1000 }
 	f := &fakeRoot{report: report}
 	m.root = f.hook()
-	send(m, "5")
+	send(m, "4")
 	return m, f
 }
 
@@ -288,7 +288,7 @@ func TestSudoWithInputTellsHeldPasswordFromInterruptedPrompt(t *testing.T) {
 	t.Run("no prompt step", func(t *testing.T) {
 		m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
 		f.stderr, f.runErr = stderr, exitCode(t, "1")
-		send(m, seq(toUpdateForm, keys("f2", "y"))...)
+		send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
 		contains(t, m, "sudo no longer holds your password")
 		if strings.Contains(flat(m.render()), "was interrupted") {
 			t.Fatalf("the held password reads as an interruption:\n%s", m.render())
@@ -303,7 +303,7 @@ func TestSudoWithInputTellsHeldPasswordFromInterruptedPrompt(t *testing.T) {
 			_, _ = cmd.Stderr.Write([]byte(stderr))
 			return func() tea.Msg { return fn(abort) }
 		}
-		send(m, seq(toUpdateForm, keys("f2", "y"))...)
+		send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
 		contains(t, m, "The run was interrupted before qhost answered.")
 		if len(f.bgs) != 0 {
 			t.Fatalf("the command ran after the password check failed: %v", f.bgs)

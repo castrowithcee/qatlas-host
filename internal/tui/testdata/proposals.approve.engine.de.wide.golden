@@ -1,7 +1,8 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▣ Stack-Details   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System         
+   1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ⚠ Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example anwenden?                                     
+  ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“ Vorschlag p-0005 freigeben und    
+    diese Änderungen an /srv/files-example anwenden?                                                                    
                                                                                                                         
   Ja markiert den Vorschlag als freigegeben und nimmt dann die gezeigten Änderungen vor, so wie das Hinzufügen des      
   Ordners von Hand. Direkt davor werden der Vorschlag und seine Wirkung neu gelesen, und nichts wird angewendet, wenn   
@@ -36,5 +37,4 @@
       Konflikt: Der Container demo-web-1 des Projekts demo läuft im Ordner, in der Engine system                        
                                                                                                                         
   Änderungen nach Ja                                                                                                    
-    Ein Git-Repository wird mit Branch main und einem ersten Commit der aufgeführten Dateien als qhost angelegt. Es wird
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen                                                 ↑/↓ Scrollen  36/41
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen                                                 ↑/↓ Scrollen  36/42

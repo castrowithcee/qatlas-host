@@ -56,8 +56,6 @@ type selfUpdateHost struct {
 	// refreshHook runs the internal command of the newly installed program that renews the unit of the webhook
 	// receiver and restarts it; nil starts that program.
 	refreshHook func(ctx context.Context, exe string, stderr io.Writer) error
-	// migrateRun runs the transitions of the newly installed program; nil starts that program.
-	migrateRun func(ctx context.Context, exe string, stderr io.Writer) error
 }
 
 var selfUpdate = selfUpdateHost{
@@ -220,8 +218,52 @@ func (h selfUpdateHost) client() *selfupdate.Client {
 		TrustedKeys:    h.keys(),
 		ProgramName:    programName,
 		Companions:     h.companions(),
+		// The kit runs this step in the new program after every install, with the previous version appended.
+		TransitionArgs: []string{"update", migrateCommand},
 	}
 }
+
+const selfUpdateLong = "update replaces the installed program, its systemd unit and its main manpage with those of a signed\n" +
+	"release, and the unit of the deploy service if it is set up, and restarts the services; drop-ins of the unit stay as they are.\n" +
+	"Before it changes anything it reads from the verified release which installed versions update to it directly: an\n" +
+	"older installed version is refused, and the message names the release to update to first; a release that needs a\n" +
+	"fresh setup instead of an update is refused with that step. After the files are replaced and before the services\n" +
+	"restart, the newly installed program runs the transitions of its release for the setup and the stored state, each\n" +
+	"once, recorded in /var/lib/qhost-host/transitions/log.json and reported on standard error; before a transition\n" +
+	"changes anything, what it changes is backed up. If one fails, every transition of that run is taken back and the\n" +
+	"previous program and its files are put back, the services do not restart, and 'sudo qhost doctor' names the cause\n" +
+	"and the next step. If a part cannot be taken back, the new program stays, the update warns with what is left, and\n" +
+	"'sudo qhost update migrate' repeats the step. An update from a release before that step keeps the new program\n" +
+	"after a run that was taken back; the deploy service then does not start until 'sudo qhost update migrate'\n" +
+	"goes forward. The user and group qhost-deploy of older releases are removed only once the deploy service runs\n" +
+	"as root, by the step after its start or by the step of the update after its restart. That program also renews every\n" +
+	"installed manpage that differs\n" +
+	"from its own, so the pages match the program even after an update from an older release that replaced only the\n" +
+	"main one. The deploy service also runs its own transitions and the manpage renewal in the start step of its unit,\n" +
+	"before it opens its channel, with the same log, so the restart finishes them even where an older program replaced\n" +
+	"the files and did not run this step; if one fails there, the run is taken back and the service does not start.\n" +
+	"There it also hands the user and group number of the account qhost-deploy back to root where /etc/qhost-deploy\n" +
+	"and stack folders of the system engine still carry it, and makes the .git of the stack folders root-only that an\n" +
+	"earlier release shared with its service account, so they deploy again without 'qhost source secure'; a folder it\n" +
+	"cannot secure keeps the finding git-unsafe, and 'qhost status' names the next step.\n" +
+	"If deploy service instances for rootless engines are set up, the newly installed program then replaces the\n" +
+	"template unit qhost-deploy@.service where it differs, reloads systemd and restarts every instance; a failure there is a\n" +
+	"warning and does not undo the update, and 'sudo qhost deploy-service refresh-instances' repeats that step. Where the\n" +
+	"webhook receiver is set up, the newly installed program likewise replaces qhost-hook.service where it differs and\n" +
+	"restarts it, which is not in the release archive; a failure is a warning, and 'sudo qhost hook-service refresh' repeats it.\n" +
+	"Last, the update runs 'qhost doctor' read-only over the whole host, so it sees whether the services run; a finding of the\n" +
+	"severity error is a warning on standard error with the next step, 'sudo qhost doctor' or 'sudo qhost doctor --fix'. The\n" +
+	"doctor repairs nothing there and never fails the update. A unit of\n" +
+	"the same name in /etc/systemd/system overrides the installed one, and the update warns about it. Without an argument it\n" +
+	"installs the newest stable release if that is newer than the running version; with a version such as\n" +
+	"v1.2.3 it installs exactly that release, which must be newer than the running one. Updating never\n" +
+	"installs an older release.\n" +
+	"The signature over the release's checksums.txt is verified against the release key built into\n" +
+	"qhost, then the archive's SHA-256 checksum; any failure leaves the installation unchanged.\n" +
+	"Installing needs root. The service restarts afterwards. It first shows on standard error what it would\n" +
+	"replace and restart, without asking the release server; without --confirm it stops there with exit\n" +
+	"code 2 and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
+	"the question. To update the image versions of stacks use 'qhost stack update'."
 
 // newSelfUpdateCommand is the self-update of the program. Stack updates are 'qhost stack update'.
 func newSelfUpdateCommand(program *cobracli.Program) *cobra.Command {
@@ -229,29 +271,7 @@ func newSelfUpdateCommand(program *cobracli.Program) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "update [version]",
 		Short: "Update qhost to the latest stable release or to a given newer one",
-		Long: "update replaces the installed program, its systemd unit and its main manpage with those of a signed\n" +
-			"release, and the unit of the deploy service if it is set up, and restarts the services; drop-ins of the unit stay as they are.\n" +
-			"Before it changes anything it reads from the verified release which installed versions update to it directly: an\n" +
-			"older installed version is refused, and the message names the release to update to first; a release that needs a\n" +
-			"fresh setup instead of an update is refused with that step. After the files are replaced and before the services\n" +
-			"restart, the newly installed program runs the transitions of its release for the setup and the stored state, each\n" +
-			"once and reported on standard error; a failure there is a warning and does not undo the update, and\n" +
-			"'sudo qhost update migrate' repeats that step.\n" +
-			"If deploy service instances for rootless engines are set up, the newly installed program then replaces the\n" +
-			"template unit qhost-deploy@.service where it differs, reloads systemd and restarts every instance; a failure there is a\n" +
-			"warning and does not undo the update, and 'sudo qhost deploy-service refresh-instances' repeats that step. Where the\n" +
-			"webhook receiver is set up, the newly installed program likewise replaces qhost-hook.service where it differs and\n" +
-			"restarts it, which is not in the release archive; a failure is a warning, and 'sudo qhost hook-service refresh' repeats it. A unit of\n" +
-			"the same name in /etc/systemd/system overrides the installed one, and the update warns about it. Without an argument it\n" +
-			"installs the newest stable release if that is newer than the running version; with a version such as\n" +
-			"v1.2.3 it installs exactly that release, which must be newer than the running one. Updating never\n" +
-			"installs an older release.\n" +
-			"The signature over the release's checksums.txt is verified against the release key built into\n" +
-			"qhost, then the archive's SHA-256 checksum; any failure leaves the installation unchanged.\n" +
-			"Installing needs root. The service restarts afterwards. It first shows on standard error what it would\n" +
-			"replace and restart, without asking the release server; without --confirm it stops there with exit\n" +
-			"code 2 and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
-			"the question. To update the image versions of stacks use 'qhost stack update'.",
+		Long:  selfUpdateLong,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) > 1 {
 				return usageFailure("update takes at most one argument, the release version",
@@ -362,19 +382,26 @@ func installSelfUpdate(c *cobra.Command, program *cobracli.Program, updater *sel
 	if err := checkRequirements(prepared); err != nil {
 		return err
 	}
+	updater.TransitionStderr = stderr
 	result, err := updater.InstallPrepared(ctx, prepared)
-	if err != nil {
+	var transition *selfupdate.TransitionError
+	switch {
+	case errors.As(err, &transition) && !transition.Reverted && result.Updated:
+		// The program is installed by then, like a failed refresh of the instances: warn, and the command repeats the step.
+		_, _ = fmt.Fprintf(stderr, "warning: the transitions of the new release did not all run: %v\n"+
+			"Run 'sudo qhost update %s' to retry.\n", transition.Err, migrateCommand)
+	case err != nil:
 		return selfUpdateFailure(err)
 	}
 	for _, service := range selfUpdate.shadowed(services) {
 		fmt.Fprintf(stderr, "warning: a unit in /etc/systemd/system overrides the installed unit of %s\n", service)
 	}
-	selfUpdate.migrate(ctx, exe, stderr)
 	if err := selfUpdate.restart(ctx, services, result); err != nil {
 		return selfUpdateFailure(err)
 	}
 	selfUpdate.refreshInstances(ctx, exe, stderr)
 	selfUpdate.refreshHookService(ctx, exe, stderr)
+	warnAfterUpdate(ctx, stderr)
 	return emitSelfUpdate(c, program, result.Current, result.Latest, true, true)
 }
 

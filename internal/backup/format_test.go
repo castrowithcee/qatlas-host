@@ -36,7 +36,7 @@ func TestUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			if removed, err := e.m.retain("demo", 1, 0, ""); err != nil {
+			if removed, err := e.m.retain("demo", 1, 0, "", ""); err != nil {
 				t.Fatalf("removed %v, %v", removed, err)
 			}
 			formatnumtest.Unchanged(t, meta, doc)

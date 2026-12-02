@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                    [esc] back
-  1 Stacks [2 Stack detail] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+◆ qhost  maintenance window closed                         [esc] back  [F9] help
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                             
                                                                                 
@@ -7,16 +7,16 @@
   they are.                                                                     
                                                                                 
   …                                                                             
-                     ╔═════════════════════════════════════════════════════════╗
-> Keep (number)      ║ 0_                                                      ║
-                     ╚═════════════════════════════════════════════════════════╝
-                     the newest backups kept, at least 1; empty keeps 7 unless  
-                     an age is set                                              
-                     [!] Keep is a whole number of at least 1, or empty. -      
-                     Correct the field.                                         
-                     ╭─────────────────────────────────────────────────────────╮
-  Maximum age (days) │ 30                                                      │
-                     ╰─────────────────────────────────────────────────────────╯
+                         ╔═════════════════════════════════════════════════════╗
+> Keep (number)          ║ 0_                                                  ║
+                         ╚═════════════════════════════════════════════════════╝
+                         the newest backups kept, at least 1; empty keeps 7     
+                         unless an age is set                                   
+                         [!] Keep is a whole number of at least 1, or empty. -  
+                         Correct the field.                                     
+                         ╭─────────────────────────────────────────────────────╮
+  Maximum age (days)     │ 30                                                  │
+                         ╰─────────────────────────────────────────────────────╯
                                                                                 
                                                                                 
                                                                                 

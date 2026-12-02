@@ -95,8 +95,8 @@ func TestDetailDropsAnswersOfAStackThatWasLeft(t *testing.T) {
 }
 
 func TestDetailScrollsAndKeepsItsPlace(t *testing.T) {
-	// 100 columns: the key line of the detail takes both lines and the counter still has room at the end of the second.
-	m := newTestModel(t, i18n.English, demoBackend(), 100, 14)
+	// 110 columns: the key line of the detail takes both lines and the counter still has room at the end of the second.
+	m := newTestModel(t, i18n.English, demoBackend(), 110, 14)
 	send(m, "enter")
 	first := m.render()
 	if !strings.Contains(first, "demo-stack") || !strings.Contains(first, fmt.Sprintf("/%d", m.detail.total)) {
@@ -199,14 +199,14 @@ func TestRunsListsActiveAndRecordedRunsNewestFirst(t *testing.T) {
 
 func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "3", "f")
+	send(m, "2", "f")
 	if m.runsOnly || !strings.Contains(m.render(), "mail-relay") {
 		t.Fatal("the limit was set without a chosen stack")
 	}
 	if !strings.Contains(m.render(), "Choose a stack in Stacks first.") {
 		t.Fatalf("no notice:\n%s", m.render())
 	}
-	send(m, "1", "enter", "3", "f")
+	send(m, "1", "enter", "2", "f")
 	screen := m.render()
 	if !m.runsOnly || strings.Contains(screen, "mail-relay") || !strings.Contains(screen, "Runs of demo-stack only. f shows all stacks.") {
 		t.Fatalf("limited:\n%s", screen)
@@ -220,7 +220,7 @@ func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
 func TestRunsSurviveTheRefreshWithTheirSelection(t *testing.T) {
 	b := demoBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, goldenRows)
-	send(m, "3", "down", "down")
+	send(m, "2", "down", "down")
 	id, _ := m.runsList.Selected()
 	load(t, m)
 	if now, _ := m.runsList.Selected(); now != id {
@@ -232,7 +232,7 @@ func TestRunsSurviveTheRefreshWithTheirSelection(t *testing.T) {
 func followed(t *testing.T, lang i18n.Lang, b *fakeBackend) *Model {
 	t.Helper()
 	m := newTestModel(t, lang, b, wideWidth, 20)
-	send(m, "3", "enter")
+	send(m, "2", "enter")
 	if !m.log.open || m.log.row.id != activeRun || !m.log.active {
 		t.Fatalf("log = %+v", m.log)
 	}
@@ -318,8 +318,8 @@ func TestFollowingIsBounded(t *testing.T) {
 		t.Fatalf("polled outside the Runs area: logs %d, timers %d", b.called("log")-logs, len(rec.fns))
 	}
 	// Back in the Runs area it follows again, with one timer.
-	press(m, "3")
-	press(m, "3")
+	press(m, "2")
+	press(m, "2")
 	if len(rec.fns) != 1 {
 		t.Fatalf("%d timers", len(rec.fns))
 	}
@@ -338,7 +338,7 @@ func TestFollowingIsBounded(t *testing.T) {
 func TestFinishedRunIsReadOnceAndNotFollowed(t *testing.T) {
 	b := demoBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 20)
-	send(m, "3", "down", "enter")
+	send(m, "2", "down", "enter")
 	rec := timersOf[m]
 	if m.log.row.id != finishedRun || m.log.active || len(rec.fns) != 0 || m.log.view.Len() != 9 {
 		t.Fatalf("log = %+v, lines %d", m.log, m.log.view.Len())
@@ -371,7 +371,7 @@ func TestLogErrorIsShownAndStopsFollowing(t *testing.T) {
 	b2 := demoBackend()
 	delete(b2.logs, finishedRun)
 	m = newTestModel(t, i18n.English, b2, wideWidth, 20)
-	send(m, "3", "down", "enter")
+	send(m, "2", "down", "enter")
 	if !strings.Contains(m.render(), "no such run") {
 		t.Fatalf("screen:\n%s", m.render())
 	}
@@ -408,7 +408,7 @@ func TestLogKeys(t *testing.T) {
 	if m.area != areaRuns || m.focus() != kittui.ZoneTabs {
 		t.Fatalf("area %s, zone %s", m.area, m.focus())
 	}
-	send(m, "3", "enter")
+	send(m, "2", "enter")
 	if !isQuit(press(m, "q")) {
 		t.Fatal("q does not quit in the log")
 	}
@@ -436,7 +436,7 @@ func TestLogTextIsEscaped(t *testing.T) {
 		m := newTestModel(t, i18n.English, b, wideWidth, 20)
 		m.profile = profile
 		m.restyle()
-		send(m, "3")
+		send(m, "2")
 		noBadBytes(t, "runs list", m.render(), profile)
 		send(m, "enter", "t", "w")
 		screen := m.render()
@@ -452,10 +452,10 @@ func TestLogTextIsEscaped(t *testing.T) {
 func TestOverviewOnlyReads(t *testing.T) {
 	b := demoBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 30)
-	send(m, "enter", "R", "esc", "3", "enter", "L", "R", "esc", "esc")
+	send(m, "enter", "R", "esc", "2", "enter", "L", "R", "esc", "esc")
 	for name := range b.calls {
 		switch name {
-		case "status", "stacks", "check", "updates", "runs", "log", "changelog", "backups", "secrets", "containers", "proposals", "grantlist":
+		case "status", "stacks", "check", "updates", "runs", "log", "changelog", "backups", "secrets", "containers", "proposals", "grantlist", "settings":
 		default:
 			t.Errorf("unexpected call %s", name)
 		}
@@ -469,7 +469,7 @@ func TestNarrowAndWideLayoutsKeepTheirWidth(t *testing.T) {
 	for _, width := range []int{minWidth, 44, 56, 80, 120, 200} {
 		for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
 			m := newTestModel(t, lang, demoBackend(), width, 24)
-			for _, keys := range [][]string{{"enter"}, {"3"}, {"3", "enter"}, {"3", "down", "enter", "t"}, {"3", "enter", "w", "/", "a"}} {
+			for _, keys := range [][]string{{"enter"}, {"2"}, {"2", "enter"}, {"2", "down", "enter", "t"}, {"2", "enter", "w", "/", "a"}} {
 				send(m, keys...)
 				checkScreen(t, m.render(), width, 24)
 				m = newTestModel(t, lang, demoBackend(), width, 24)
@@ -479,7 +479,7 @@ func TestNarrowAndWideLayoutsKeepTheirWidth(t *testing.T) {
 }
 
 func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testing.T) {
-	const width, rows = 100, 14 // see TestDetailScrollsAndKeepsItsPlace
+	const width, rows = 110, 14 // see TestDetailScrollsAndKeepsItsPlace
 	tall := newTestModel(t, i18n.English, demoBackend(), width, 120)
 	send(tall, "enter")
 	tall.render()

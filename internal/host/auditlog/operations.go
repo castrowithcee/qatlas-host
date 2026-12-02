@@ -29,6 +29,8 @@ const (
 	OperationUsageRead = "usage.read"
 	// OperationProposalCommands is a change of the switch for proposals of free commands.
 	OperationProposalCommands = "proposal.commands"
+	// OperationUsageHistorySettings is a change of the settings of the usage history.
+	OperationUsageHistorySettings = "usage.history.settings"
 )
 
 // knownOperations is every action Validate accepts, so a new one is added here.
@@ -36,6 +38,7 @@ var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
 	OperationHostChange: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
+	OperationUsageHistorySettings: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

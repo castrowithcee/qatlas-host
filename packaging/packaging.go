@@ -19,3 +19,9 @@ var DeployInstanceUnit []byte
 //
 //go:embed qhost-hook.service
 var HookUnit []byte
+
+// HostUnit is the systemd unit of the host service, as shipped in the release archive. The doctor compares the
+// installed unit with it.
+//
+//go:embed qhost.service
+var HostUnit []byte

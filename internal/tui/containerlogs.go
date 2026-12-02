@@ -261,7 +261,7 @@ func (m *Model) containerLogKey(msg tea.KeyPressMsg) tea.Cmd {
 	if l.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-			return tea.Quit
+			return m.quit()
 		}
 		l.view.Update(msg)
 		return m.afterContainerLogKey()
@@ -276,7 +276,7 @@ func (m *Model) containerLogKey(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		switch id {
 		case actQuit, actForceQuit:
-			return tea.Quit
+			return m.quit()
 		case actHelp:
 			m.openHelp()
 			return nil

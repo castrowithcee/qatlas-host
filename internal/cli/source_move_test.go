@@ -216,6 +216,24 @@ func TestSourceMoveShowsTheIssuesOfTheServiceWithReasonAndFixAndKeysOnly(t *test
 	}
 }
 
+func TestSourceMoveShowsTheCheckOfTheStackInTextAndJSON(t *testing.T) {
+	useFolderHost(t)
+	res := movePreview()
+	res.Stack = &control.SourceStack{Name: "myapp", Folder: ".",
+		Functions: []control.StackFunction{{Function: "update", Works: true, Mode: "all", Reason: "images follow variables"}},
+		Findings:  []control.CheckFinding{{Stack: "myapp", Rule: "open-secrets-env", Severity: "warning", Cause: "other users can read it", Fix: "chmod o-rw secrets.env"}}}
+	startFakeService(t, moveHandlers(res))
+	if got := moveJSON(t); got.Stack == nil || got.Stack.Findings[0].Rule != "open-secrets-env" {
+		t.Fatalf("stack = %+v", got.Stack)
+	}
+	_, stdout, _ := run(t, "source", "move", moveProject, "--into", moveInto)
+	for _, want := range []string{"stack.myapp.update", "stack.myapp.finding.open-secrets-env"} {
+		if !strings.Contains(strings.ToLower(stdout), want) {
+			t.Errorf("stdout lacks %q: %s", want, stdout)
+		}
+	}
+}
+
 func TestSourceMoveMasksUnprintablePathsOfOtherEngines(t *testing.T) {
 	d := useFolderHost(t)
 	eps := engineHost(t, d, "alice")
@@ -229,7 +247,7 @@ func TestSourceMoveMasksUnprintablePathsOfOtherEngines(t *testing.T) {
 
 func TestSourceMoveRefusesBadArguments(t *testing.T) {
 	useFolderHost(t)
-	startFakeService(t, moveHandlers(movePreview()))
+	startFakeService(t, mergeHandlers(moveHandlers(movePreview()), idSourceList("srv-stacks", moveInto)))
 	for _, args := range [][]string{
 		{"source", "move", "relative", "--into", moveInto},
 		{"source", "move", moveProject, "--into", "stacks"},

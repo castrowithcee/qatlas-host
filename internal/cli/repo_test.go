@@ -299,8 +299,8 @@ func TestCheckWarningsExitZero(t *testing.T) {
 
 func TestCheckUsageAndUnknownStack(t *testing.T) {
 	bindWithFiles(t, map[string]string{"demo-stack/compose.yaml": "services: {}\n"})
-	if code, _, _ := run(t, "stack", "check", "a", "b"); code != 2 {
-		t.Fatalf("two arguments: code %d, want 2", code)
+	if code, _, stderr := run(t, "stack", "check", "nope", "demo-stack"); code == 0 || !strings.Contains(stderr, "no such stack") {
+		t.Fatalf("unknown stack among two: code %d, stderr %q", code, stderr)
 	}
 	if code, _, stderr := run(t, "stack", "check", "nope"); code == 0 || !strings.Contains(stderr, "no such stack") {
 		t.Fatalf("unknown stack: code %d, stderr %q", code, stderr)

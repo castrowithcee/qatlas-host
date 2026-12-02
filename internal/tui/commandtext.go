@@ -10,6 +10,8 @@ const (
 	textCmdOpenArea kittui.TextID = "cmd.openarea"
 	textCmdNotHere  kittui.TextID = "cmd.nothere"
 	textCmdArea     kittui.TextID = "cmd.area"
+	// textCmdOpenDetail is the reason of a command of the stack detail elsewhere.
+	textCmdOpenDetail kittui.TextID = "cmd.opendetail"
 )
 
 // commandRow is one command: the action it runs, the area where that action usually acts, and its names and
@@ -23,8 +25,8 @@ type commandRow struct {
 var commandRows = []commandRow{
 	{actReload, "", "reload", "Read everything from the service again", "neu laden|reload", "Alles erneut vom Dienst lesen"},
 	{actSearch, "", "search", "Search the rows of the list", "suchen|search", "Die Zeilen der Liste durchsuchen"},
-	{actMenu, "", "menu|overview", "Show the areas and pages of the path to choose one", "menü|menu|übersicht",
-		"Die Bereiche und Seiten des Pfads zur Wahl zeigen"},
+	{actMenu, "", "menu|overview", "Show all areas and their pages to choose one", "menü|menu|übersicht",
+		"Alle Bereiche und ihre Seiten zur Wahl zeigen"},
 	{actStackOnly, areaRuns, "stack filter", "Limit the runs to the stack marked in Stacks, or lift the limit",
 		"stack-filter|stack filter", "Die Läufe auf den in Stacks markierten Stack begrenzen oder die Grenze aufheben"},
 	{actUpdate, areaStacks, "update", "Update the marked or ticked stacks", "aktualisieren|update", "Die markierten oder angehakten Stacks aktualisieren"},
@@ -40,6 +42,9 @@ var commandRows = []commandRow{
 	{actStackRestart, areaStacks, "restart stack|restart", "Restart the containers of the marked or ticked stacks", "stack neu starten|restart", "Die Container der markierten oder angehakten Stacks neu starten"},
 	{actFetch, areaStacks, "fetch", "Fetch the marked folder from its remote now", "abrufen|fetch", "Den markierten Ordner jetzt von seinem Remote abrufen"},
 	{actRemote, areaStacks, "add remote", "Give the marked local folder a remote", "remote hinzufügen|add remote", "Dem markierten lokalen Ordner ein Remote geben"},
+	{actSecure, areaStacks, "secure", "Make the .git of the marked folder root-only", "absichern|secure", "Das .git des markierten Ordners nur für root beschreibbar machen"},
+	{actDoctor, "", "doctor", "Check the host and show what is wrong, with repairs", "doctor|zustand prüfen",
+		"Den Zustand des Hosts prüfen und Reparaturen anbieten"},
 	{actAdd, "", "add", "Add an entry in this view", "hinzufügen|add", "In dieser Ansicht einen Eintrag hinzufügen"},
 	{actRemove, "", "remove", "Remove the marked entry", "entfernen|remove", "Den markierten Eintrag entfernen"},
 	{actEdit, "", "edit", "Change the marked entry", "ändern|edit", "Den markierten Eintrag ändern"},
@@ -70,12 +75,18 @@ var commandRows = []commandRow{
 	{actGrantAdd, areaDetail, "grant", "Grant an action on the stack to a user", "freigabe erteilen|grant", "Einem Benutzer eine Aktion auf dem Stack freigeben"},
 	{actGrantRemove, areaDetail, "withdraw grant", "Withdraw a grant on the stack", "freigabe entziehen|withdraw grant", "Eine Freigabe auf dem Stack entziehen"},
 	{actPromote, areaDetail, "take versions", "Take over the image versions of another stack", "versionen übernehmen|take versions", "Die Image-Versionen eines anderen Stacks übernehmen"},
+	{actStackDetail, "", "stack detail", "Open the detail of the stack of the marked container or run", "stack-details|stack detail",
+		"Die Details des Stacks des markierten Containers oder Laufs öffnen"},
 	{actFiles, areaStacks, "files", "Open the files of the marked stack folder or of the stack", "dateien|files",
 		"Die Dateien des markierten Stack-Ordners oder des Stacks öffnen"},
 	{actChanges, areaStacks, "changes", "Show the uncommitted changes of the stack folder", "änderungen|changes",
 		"Die nicht committeten Änderungen des Stack-Ordners zeigen"},
 	{actCommit, areaStacks, "commit", "Commit every uncommitted change of the stack folder", "committen|commit",
 		"Alle nicht committeten Änderungen des Stack-Ordners committen"},
+	{actHistory, areaStacks, "history", "Show the latest commits of the stack folder", "verlauf|history",
+		"Die letzten Commits des Stack-Ordners zeigen"},
+	{actShowCommit, areaStacks, "commit diff", "Show the diff of the marked commit", "commit-diff|commit diff",
+		"Den Diff des markierten Commits zeigen"},
 	{actRights, areaSystem, "permissions", "Show the permissions of the marked entry", "rechte|permissions", "Die Rechte des markierten Eintrags zeigen"},
 	{kittui.ActionTextNumbers, "", "line numbers", "Show or hide the line numbers of the text", "zeilennummern|line numbers", "Die Zeilennummern des Textes zeigen oder ausblenden"},
 	{kittui.ActionTextReveal, "", "reveal", "Show or hide the masked values of the text", "aufdecken|reveal", "Die maskierten Werte des Textes zeigen oder verbergen"},
@@ -96,11 +107,13 @@ func commandCatalog(row func(commandRow) (name, desc string)) map[kittui.TextID]
 func commandEnglish() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.en, r.enDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "open the area %s first", "not available in this view", "Open the area %s"
+	c[textCmdOpenDetail] = "open the detail of a stack first"
 	return c
 }
 
 func commandGerman() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.de, r.deDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "öffne zuerst den Bereich %s", "in dieser Ansicht nicht verfügbar", "Den Bereich %s öffnen"
+	c[textCmdOpenDetail] = "öffne zuerst die Details eines Stacks"
 	return c
 }

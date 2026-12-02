@@ -14,6 +14,9 @@ const (
 	textDetailMoveTo    kittui.TextID = "move.detail.target"
 	textDetailMoveName  kittui.TextID = "move.detail.name"
 	textHeadBlocks      kittui.TextID = "move.head.blocks"
+	textHeadMoveSecrets kittui.TextID = "move.head.secrets"
+	textMoveSecrets     kittui.TextID = "move.secrets"
+	textMoveSecretsRead kittui.TextID = "move.secrets.read"
 	textMoveIssue       kittui.TextID = "move.issue"
 	textMoveItems       kittui.TextID = "move.items"
 	textAskMoveBlocked  kittui.TextID = "move.ask.blocked"
@@ -38,6 +41,9 @@ func moveEnglish() map[kittui.TextID]string {
 		textDetailMoveTo:    "target folder: %s",
 		textDetailMoveName:  "project name after the move: %s",
 		textHeadBlocks:      "Blocks (%d), the move cannot be done as it is",
+		textHeadMoveSecrets: "Permissions",
+		textMoveSecrets:     "%s: mode %s -> %s, others lose their permissions; the owner stays",
+		textMoveSecretsRead: "the group of the service account gets read permission",
 		textMoveIssue:       "%s: %s",
 		textMoveItems:       "concerns: %s",
 		textAskMoveBlocked:  "The project %s cannot be moved into %s.",
@@ -65,6 +71,9 @@ func moveGerman() map[kittui.TextID]string {
 		textDetailMoveTo:    "Zielordner: %s",
 		textDetailMoveName:  "Projektname nach dem Umzug: %s",
 		textHeadBlocks:      "Sperren (%d), der Umzug geht so nicht",
+		textHeadMoveSecrets: "Rechte",
+		textMoveSecrets:     "%s: Modus %s -> %s, andere verlieren ihre Rechte; der Eigentümer bleibt",
+		textMoveSecretsRead: "die Gruppe des Dienstkontos erhält Leserecht",
 		textMoveIssue:       "%s: %s",
 		textMoveItems:       "betrifft: %s",
 		textAskMoveBlocked:  "Das Projekt %s kann nicht in %s verschoben werden.",

@@ -85,12 +85,12 @@ func TestSourceAddPreviewShowsUnclearFilesApartAndMarksChosenOnes(t *testing.T) 
 	useStdin(t, strings.NewReader(""))
 
 	_, _, stderr := run(t, "source", "add", tree.dir)
-	if !strings.Contains(stderr, "Unclear (1), may hold data or a secret, left out unless chosen with --include <path>:\n    acme.json: writable-file (stack demo)") {
+	if !strings.Contains(stderr, "Can be chosen (1), may hold data or a secret, left out unless chosen with --include <path>:\n    acme.json: writable-file (stack demo)") {
 		t.Fatalf("unclear files are not shown apart:\n%s", stderr)
 	}
 	useStdin(t, strings.NewReader(""))
 	_, _, stderr = run(t, "source", "add", tree.dir, "--include", "acme.json")
-	if !strings.Contains(stderr, "acme.json (chosen, writable-file)") || strings.Contains(stderr, "Unclear (") {
+	if !strings.Contains(stderr, "acme.json (chosen, writable-file)") || strings.Contains(stderr, "Can be chosen (") {
 		t.Fatalf("a chosen file is not marked:\n%s", stderr)
 	}
 }

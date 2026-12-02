@@ -75,7 +75,7 @@ func moveModel(t *testing.T, lang i18n.Lang, b *fakeBackend, root bool, width, r
 
 // toMoveChoice marks the foreign project and opens the takeover, which asks where it goes.
 func toMoveChoice(m *Model) {
-	send(m, "5")
+	send(m, "4")
 	m.ctList.Select(kittui.ItemID("legacy-blog-db-1"))
 	send(m, "n")
 }
@@ -229,5 +229,19 @@ func TestScrubKeepsTheLinesForABlankInput(t *testing.T) {
 	}
 	if got := scrub("value secret-e2e here", []byte("secret-e2e")); got != "value <hidden> here" {
 		t.Fatalf("scrub kept a secret: %q", got)
+	}
+}
+
+func TestMovePreviewMarksTheLeftOutFilesThatCanBeChosen(t *testing.T) {
+	b := moveBackend()
+	preview := jsonOf(t, movePreview(func(r *control.SourceMoveResult) {
+		r.Excluded = append(r.Excluded, control.SourceExcluded{Path: "README.md", Reason: control.SourceExcludedNotReferenced, Selectable: true})
+	}))
+	m, _ := moveModel(t, i18n.English, b, true, wideWidth, 50, preview, "")
+	toMoveChoice(m)
+	send(m, "right", "f2")
+	contains(t, m, "README.md: not-referenced, can be chosen with qhost source move --include")
+	if shows(m.render(), "data: bind-mount, can be chosen") {
+		t.Fatalf("a data folder is offered:\n%s", m.render())
 	}
 }

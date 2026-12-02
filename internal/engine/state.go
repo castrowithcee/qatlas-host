@@ -5,10 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"maps"
-	"path"
 	"regexp"
 	"slices"
-	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -16,14 +14,15 @@ import (
 )
 
 const (
-	stateSchema = 2
+	stateSchema = 3
 	// keepRuns bounds the run history, and with it the run logs, per stack.
 	keepRuns = 50
 )
 
-// stateOlder are the older numbers of the state that are still read. Format 2 only added optional fields, so
-// a file in format 1 is a valid format 2; it is rewritten with stateSchema on the next change.
-var stateOlder = []int{1}
+// stateOlder are the older numbers of the state that are still read. Formats 2 and 3 only added optional
+// fields and a result word, so an older file is valid as it is; it is rewritten with stateSchema on the next
+// change.
+var stateOlder = []int{1, 2}
 
 // Results of a run.
 const (
@@ -35,6 +34,9 @@ const (
 	ResultRolledBack = "rolled-back"
 	// ResultRollbackFailed is a failed run whose rollback failed too; the stack is stopped and paused.
 	ResultRollbackFailed = "rollback-failed"
+	// ResultNotReady is a run whose containers run but whose HTTP check stayed red until its timeout. The
+	// commit counts as rolled out; the stack is neither rolled back nor locked, and it is not proven.
+	ResultNotReady = "not-ready"
 )
 
 // What started a run.
@@ -103,8 +105,10 @@ type State struct {
 	Head       string `json:"head,omitempty"`
 	RemoteHead string `json:"remote_head,omitempty"`
 	// Note says why the working copy was not brought up to date, empty otherwise.
-	Note   string                `json:"note,omitempty"`
-	Stacks map[string]StackState `json:"stacks,omitempty"`
+	Note string `json:"note,omitempty"`
+	// GitUnsafe is the finding git-unsafe: why git is not run in the folder. The next poll that can run git clears it.
+	GitUnsafe string                `json:"git_unsafe,omitempty"`
+	Stacks    map[string]StackState `json:"stacks,omitempty"`
 	// Runs is the history, oldest first.
 	Runs []RunRecord `json:"runs,omitempty"`
 }
@@ -159,6 +163,9 @@ type StackState struct {
 	FailedVersions map[string]string `json:"failed_versions,omitempty"`
 	// Images are the image fingerprints after the last run that left the stack running, empty when unread.
 	Images []ImageFingerprint `json:"images,omitempty"`
+	// Readiness is set for a stack with an HTTP check by its last run and the monitor's checks; nil for one
+	// without, and in a state written before the field existed.
+	Readiness *Readiness `json:"readiness,omitempty"`
 }
 
 // MaxRepairAttempts is how many restarts the monitor makes before it halts the repair of a stack.
@@ -341,23 +348,12 @@ func validateState(s State) error {
 		if err := validateMonitor(st); err != nil {
 			return err
 		}
-		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions)); err != nil {
+		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions),
+			validateReadiness(st.Readiness)); err != nil {
 			return err
 		}
 	}
 	return validateHistory(s)
-}
-
-func validateDataDirs(w DataDirWait) error {
-	if !commitRe.MatchString(w.Commit) || len(w.Dirs) == 0 || len(w.Dirs) > maxDataDirs {
-		return errors.New("invalid data directory wait")
-	}
-	for _, d := range w.Dirs {
-		if !ValidDirPath(d.Path) || !ownerRe.MatchString(d.Owner) {
-			return errors.New("invalid data directory")
-		}
-	}
-	return nil
 }
 
 func validateMonitor(st StackState) error {
@@ -389,34 +385,6 @@ func validateMonitor(st StackState) error {
 	}
 	if r := st.Repair; r != nil && (r.Attempts < 0 || r.Attempts > MaxRepairAttempts || (r.Halted != nil && r.Halted.Since.IsZero())) {
 		return errors.New("invalid repair")
-	}
-	return nil
-}
-
-// ValidDirPath accepts only a clean, slash-separated path below the stack folder.
-func ValidDirPath(p string) bool {
-	return p != "" && p != "." && len(p) <= 1024 && !strings.ContainsAny(p, "\\\x00\n") && path.Clean(p) == p &&
-		!path.IsAbs(p) && p != ".." && !strings.HasPrefix(p, "../")
-}
-
-func validateUpdates(u UpdateCheck) error {
-	if u.Checked.IsZero() || len(u.Items) > MaxUpdateItems {
-		return errors.New("invalid update check")
-	}
-	for _, it := range u.Items {
-		switch it.Status {
-		case UpdateCurrent, UpdateAvailable, UpdateNotComparable, UpdateError:
-		default:
-			return errors.New("invalid update status")
-		}
-		if it.Variable == "" || it.Image == "" {
-			return errors.New("invalid update item")
-		}
-		for _, t := range []string{it.Variable, it.Image, it.Current, it.Selected, it.MajorAvailable, it.Error} {
-			if len(t) > MaxUpdateText {
-				return errors.New("update text too long")
-			}
-		}
 	}
 	return nil
 }
@@ -467,7 +435,7 @@ func (s State) clone() State {
 			}
 			v.Repair = &r
 		}
-		v.Observe = clonePtr(v.Observe)
+		v.Observe, v.Readiness = clonePtr(v.Observe), clonePtr(v.Readiness)
 		v.FailedVersions = maps.Clone(v.FailedVersions)
 		out.Stacks[k] = v
 	}

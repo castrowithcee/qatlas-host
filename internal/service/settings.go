@@ -13,31 +13,10 @@ import (
 )
 
 // registerSettingsCommands registers stack.settings.get, stack.settings.set and stack.settings.remove.
-func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(string) string, log *slog.Logger) error {
+func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff func() bool, redact func(string) string, log *slog.Logger) error {
 	commands := map[string]control.Command{
-		control.StackSettingsGetCommand: inStack(reading(func(ctx context.Context, raw json.RawMessage) (any, error) {
-			var a control.StackSettingsArgs
-			if err := decodeArgs(raw, &a); err != nil {
-				return nil, err
-			}
-			if !backup.ValidStack(a.Stack) {
-				return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
-			}
-			rules, err := eng.StackSettings(ctx, a.Stack)
-			if err != nil {
-				return nil, settingsAnswer(err, redact)
-			}
-			res := control.StackSettingsResult{Stack: a.Stack}
-			if rules != nil {
-				s, err := settingsOf(rules)
-				if err != nil {
-					return nil, err
-				}
-				res.Settings = &s
-			}
-			return res, nil
-		}), stackField),
-		control.StackSettingsSetCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.StackSettingsGetCommand: inStack(reading(settingsGet(eng, hostBackupOff, redact)), stackField),
+		control.StackSettingsSetCommand: inStack(changing(noticed(eng, control.ObserveActionSettingsSet, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackSettingsSetArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -66,27 +45,9 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 			if err != nil {
 				return nil, err
 			}
-			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit}, nil
-		}), stackField),
-		control.StackSettingsRemoveCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
-			var a control.StackSettingsArgs
-			if err := decodeArgs(raw, &a); err != nil {
-				return nil, err
-			}
-			if !backup.ValidStack(a.Stack) {
-				return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
-			}
-			ctx, cancel := context.WithTimeout(ctx, control.StackSettingsTimeout)
-			defer cancel()
-			commit, err := eng.RemoveSettings(ctx, a.Stack)
-			if err != nil {
-				ans := settingsAnswer(err, redact)
-				log.Info("stack settings remove", "target", a.Stack, "result", "failed", "error", printable(redact(err.Error())))
-				return nil, ans
-			}
-			log.Info("stack settings remove", "target", a.Stack, "result", "ok", "commit", commit)
-			return control.StackSettingsRemoveResult{Stack: a.Stack, Commit: commit}, nil
-		}), stackField),
+			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit, Warnings: unusedRuleWarnings(ctx, eng, a.Stack)}, nil
+		})), stackField),
+		control.StackSettingsRemoveCommand: inStack(changing(settingsRemove(eng, redact, log)), stackField),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {
@@ -94,6 +55,74 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, redact func(s
 		}
 	}
 	return nil
+}
+
+// settingsGet answers stack.settings.get: the settings of the stack with its effective backup and, when a write
+// would be turned away now, why.
+func settingsGet(eng *sourceSet, hostBackupOff func() bool, redact func(string) string) func(context.Context, json.RawMessage) (any, error) {
+	return func(ctx context.Context, raw json.RawMessage) (any, error) {
+		var a control.StackSettingsArgs
+		if err := decodeArgs(raw, &a); err != nil {
+			return nil, err
+		}
+		if !backup.ValidStack(a.Stack) {
+			return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
+		}
+		st, err := eng.LoadStack(ctx, a.Stack)
+		if err != nil {
+			return nil, settingsAnswer(err, redact)
+		}
+		res := control.StackSettingsResult{Stack: a.Stack, Backup: backupOrigin(stacks.EffectiveBackup(st, hostIsOff(hostBackupOff)))}
+		if st.Rules != nil {
+			s, err := settingsOf(st.Rules)
+			if err != nil {
+				return nil, err
+			}
+			res.Settings = &s
+		}
+		// The hint is best effort: a working copy that cannot be read now is no reason to refuse the read.
+		if runs, local, err := eng.SettingsHold(ctx, a.Stack); err == nil && (len(runs) > 0 || local != "") {
+			res.Hold = &control.StackSettingsHold{Runs: runs, Local: printable(redact(local))}
+		}
+		return res, nil
+	}
+}
+
+// settingsRemove answers stack.settings.remove.
+func settingsRemove(eng *sourceSet, redact func(string) string, log *slog.Logger) func(context.Context, json.RawMessage) (any, error) {
+	return func(ctx context.Context, raw json.RawMessage) (any, error) {
+		var a control.StackSettingsArgs
+		if err := decodeArgs(raw, &a); err != nil {
+			return nil, err
+		}
+		if !backup.ValidStack(a.Stack) {
+			return nil, control.NewError(control.CodeInvalid, "the stack name is not valid")
+		}
+		ctx, cancel := context.WithTimeout(ctx, control.StackSettingsTimeout)
+		defer cancel()
+		commit, err := eng.RemoveSettings(ctx, a.Stack)
+		if err != nil {
+			ans := settingsAnswer(err, redact)
+			log.Info("stack settings remove", "target", a.Stack, "result", "failed", "error", printable(redact(err.Error())))
+			return nil, ans
+		}
+		log.Info("stack settings remove", "target", a.Stack, "result", "ok", "commit", commit)
+		return control.StackSettingsRemoveResult{Stack: a.Stack, Commit: commit}, nil
+	}
+}
+
+// unusedRuleWarnings names the settings entries of the stack that have no effect, with the way out of a renamed
+// variable. The settings are saved already, so a stack that cannot be read gives none.
+func unusedRuleWarnings(ctx context.Context, eng *sourceSet, stack string) []string {
+	st, err := eng.LoadStack(ctx, stack)
+	if err != nil || len(st.UnusedRules) == 0 {
+		return nil
+	}
+	var out []string
+	for _, u := range st.UnusedRules {
+		out = append(out, printable(u.String()))
+	}
+	return append(out, stacks.UnusedRuleFix)
 }
 
 // settingsOf turns rules into their wire form, which has the field names of the file.
@@ -119,8 +148,8 @@ func settingsAnswer(err error, redact func(string) string) error {
 		return control.NewError(control.CodeNoSettings, "the stack has no settings; it is already deployed only")
 	case errors.Is(err, engine.ErrUnreadable):
 		return control.NewError(control.CodeUnreadable, "the stack cannot be read; 'qhost stack check' names the problem")
-	case errors.Is(err, engine.ErrCopyChanges):
-		return control.NewError(control.CodeLocalChanges, "the working copy has local changes and cannot follow a new commit")
+	case errors.Is(err, engine.ErrLocalChanges):
+		return control.NewError(control.CodeLocalChanges, printable(redact(err.Error()))+"; commit or discard them first")
 	case errors.Is(err, context.DeadlineExceeded):
 		return control.NewError(control.CodeBusy, "the stacks repository did not answer in time; try again")
 	}
@@ -129,4 +158,16 @@ func settingsAnswer(err error, redact func(string) string) error {
 		return ans
 	}
 	return control.NewError(control.CodeRemote, printable(redact(err.Error())))
+}
+
+// currentSettings returns the settings the stack has now in their wire form, nil when it has none.
+func (s *sourceSet) currentSettings(name string) (*control.StackSettings, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), control.StackSettingsTimeout)
+	defer cancel()
+	st, err := s.LoadStack(ctx, name)
+	if err != nil || st.Rules == nil {
+		return nil, err
+	}
+	out, err := settingsOf(st.Rules)
+	return &out, err
 }

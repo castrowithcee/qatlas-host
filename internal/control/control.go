@@ -26,14 +26,13 @@ const Version = 1
 // administrators among them and run a command that writes for root only.
 const ServiceGroup = "qhost"
 
-// DeployEndpoint returns the channel of the deploy service. It runs as the system user qhost-deploy, which is
-// not a member of the service group: the directory belongs to that user and carries the group through its
-// setgid bit, so the members of the group reach the socket without the deploy service reaching the host
-// service. The directory is closed to others and is created by the setup of the deploy service, not by the
-// service manager.
+// DeployEndpoint returns the channel of the deploy service. It runs as root, locked down by its unit, which
+// keeps it away from the host service: the directory belongs to root and carries the group through its setgid
+// bit, so the members of the group reach the socket. The directory is closed to others and is created by the
+// setup of the deploy service, not by the service manager.
 func DeployEndpoint() localipc.ServiceEndpoint {
 	return localipc.ServiceEndpoint{
-		Dir: "/run/qhost-deploy", SocketBase: "control", ServiceUser: "qhost-deploy", Group: ServiceGroup,
+		Dir: "/run/qhost-deploy", SocketBase: "control", ServiceUser: "root", Group: ServiceGroup,
 		ErrorName: "qhost-deploy service",
 	}
 }
@@ -94,6 +93,8 @@ const (
 	CodeStackAction      = "stack-action-failed"
 	CodeNameCollision    = "name-collision"
 	CodeNoSettings       = "no-settings"
+	// CodeGitUnsafe answers a command on a folder whose .git root does not trust; the message gives the reason.
+	CodeGitUnsafe = "git-unsafe"
 	// CodeNotChanged answers a path that is none of the local changes of the stack.
 	CodeNotChanged = "not-a-change"
 	// CodeSecrets answers a push that would publish secret-like files; the message names the places, never a value.
@@ -240,6 +241,8 @@ type StatusResult struct {
 	Version   string       `json:"version"`
 	StartedAt time.Time    `json:"started_at"`
 	Engine    EngineStatus `json:"engine"`
+	// Backups is "on" or "off" for the host-wide backup switch; empty from a service that does not tell.
+	Backups string `json:"backups,omitempty"`
 	// Window is the maintenance window; nil when its setting cannot be read.
 	Window *WindowResult `json:"window,omitempty"`
 	// NotChecked is set only by a client that merges the answers of several deploy services: the engines whose
@@ -258,30 +261,6 @@ type EngineStatus struct {
 	RemoteHead string         `json:"remote_head,omitempty"`
 	Sources    []SourceStatus `json:"sources"`
 	Stacks     []StackStatus  `json:"stacks"`
-}
-
-// The kinds SourceStatus.Kind takes: a clone of a repository, or a repository without a remote deployed as it is.
-const (
-	SourceKindRemote = "remote"
-	SourceKindLocal  = "local"
-)
-
-// SourceStatus is the state of one stack folder as of its last poll. PollError tells why the poll could not
-// complete, Note why the working copy was not updated, Unreadable which engine state cannot be read (no stacks then).
-type SourceStatus struct {
-	ID   string `json:"id"`
-	Path string `json:"path"`
-	// Engine is the engine of the deploy service that holds the stack folder; empty as in StackStatus.Engine.
-	Engine string `json:"engine,omitempty"`
-	// Kind is SourceKindRemote or SourceKindLocal; URL is the repository address and empty for a local one.
-	Kind       string    `json:"kind"`
-	URL        string    `json:"url,omitempty"`
-	LastPoll   time.Time `json:"last_poll,omitzero"`
-	PollError  string    `json:"poll_error,omitempty"`
-	Note       string    `json:"note,omitempty"`
-	Head       string    `json:"head,omitempty"`
-	RemoteHead string    `json:"remote_head,omitempty"`
-	Unreadable string    `json:"unreadable,omitempty"`
 }
 
 // FindingNameCollision is the finding of a stack whose name a stack of another source already uses; it is
@@ -332,6 +311,8 @@ type StackStatus struct {
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Failure is the container failure the monitoring found; it is cleared when the monitoring finds it recovered.
 	Failure *FailureInfo `json:"failure,omitempty"`
+	// NotReady is set while the stack's HTTP check does not pass; Since is when that began. Nothing of the answer.
+	NotReady *HoldInfo `json:"not_ready,omitempty"`
 	// Repair is the state of the automatic repair of a failure; nil when there is none.
 	Repair *RepairInfo `json:"repair,omitempty"`
 	// Observe is the update by qhost whose observation time is running; nil when none is.
@@ -395,6 +376,7 @@ type StackActionResult struct {
 	Stack   string `json:"stack"`
 	Action  string `json:"action"`
 	Stopped bool   `json:"stopped"`
+	Notice  string `json:"notice,omitempty"`
 }
 
 // StackSettingsGetCommand answers the settings of a stack with every default written out. StackSettingsSetCommand
@@ -433,13 +415,6 @@ type StackSettingsRemoveResult struct {
 	Commit string `json:"commit"`
 }
 
-// StackSettingsResult answers StackSettingsGetCommand. Settings is absent for a stack without settings, which
-// is deployed but never updated.
-type StackSettingsResult struct {
-	Stack    string         `json:"stack"`
-	Settings *StackSettings `json:"settings,omitempty"`
-}
-
 // StackSettingsSetResult answers StackSettingsSetCommand with the settings as stored. Commit is the pushed
 // commit; it is empty when Changed is false.
 type StackSettingsSetResult struct {
@@ -447,6 +422,9 @@ type StackSettingsSetResult struct {
 	Settings StackSettings `json:"settings"`
 	Changed  bool          `json:"changed"`
 	Commit   string        `json:"commit,omitempty"`
+	Notice   string        `json:"notice,omitempty"`
+	// Warnings name settings entries that have no effect; the settings are saved all the same.
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // ResumeArgs are the arguments of ResumeCommand.
@@ -471,6 +449,7 @@ type DeployResult struct {
 	ID     string `json:"id"`
 	Stack  string `json:"stack"`
 	Commit string `json:"commit"`
+	Notice string `json:"notice,omitempty"`
 }
 
 // RunsArgs are the arguments of RunsCommand; an empty Stack means all stacks.
@@ -679,6 +658,8 @@ type StackInfo struct {
 	// differs from Name when the Compose file names the project.
 	Folder string `json:"folder"`
 	Update string `json:"update"`
+	// Ceiling is the highest release step the stack updates to by itself: patch, minor or major. Empty without settings.
+	Ceiling string `json:"ceiling,omitempty"`
 	// Trigger is what makes qhost check the stack's registries: window, interval or webhook. Interval is the
 	// seconds between two checks, set for the trigger interval only.
 	Trigger  string `json:"trigger"`
@@ -745,6 +726,8 @@ type StackFunction struct {
 	Mode     string `json:"mode,omitempty"`
 	Reason   string `json:"reason"`
 	Action   string `json:"action,omitempty"`
+	// Source is where the backup comes from, for the function backup only: one of the BackupSource values.
+	Source string `json:"source,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -794,10 +777,11 @@ const (
 // SourceInspectArgs are the arguments of SourceInspectCommand. Path is the folder; URL is the SSH address of the
 // repository to clone or to expect as origin and may be empty.
 //
-// Include names unclear files of a folder of files that the first commit takes although they are left out
-// otherwise: files a stack mounts writable (SourceExcludedWritableFile) and files of a Compose secret
-// (SourceExcludedSecretsFile), as paths below the folder. The service plans with the choice and refuses a path
-// that it does not classify as unclear itself, and any choice for another case.
+// Include names files of a folder of files that the first commit takes although they are left out otherwise:
+// files a stack mounts writable (SourceExcludedWritableFile), files of a Compose secret
+// (SourceExcludedSecretsFile) and files no stack refers to (SourceExcludedNotReferenced) that lie in no data
+// folder and are not secrets.env, as paths below the folder. The service plans with the choice and refuses a
+// path that it cannot choose itself, and any choice for another case.
 type SourceInspectArgs struct {
 	Path    string   `json:"path"`
 	URL     string   `json:"url,omitempty"`
@@ -809,6 +793,10 @@ type SourceInspectArgs struct {
 func SourceUnclear(reason string) bool {
 	return reason == SourceExcludedWritableFile || reason == SourceExcludedSecretsFile
 }
+
+// SourceChoosable tells whether the left-out entry may be chosen into the first commit: an unclear file, or a
+// not-referenced file the service marked selectable.
+func SourceChoosable(e SourceExcluded) bool { return SourceUnclear(e.Reason) || e.Selectable }
 
 // SourceInspectResult answers SourceInspectCommand.
 //
@@ -1035,9 +1023,9 @@ type SourceChange struct {
 	Stack string `json:"stack,omitempty"`
 }
 
-// SourceChangesResult answers SourceChangesCommand, sorted by path. The list stops at a byte budget well below
-// MaxResponseBytes, and Truncated says changes were left out. A path with characters that cannot be shown is
-// listed with them replaced and is not one SourceDiscardCommand accepts.
+// SourceChangesResult answers SourceChangesCommand, sorted by path. The list stops at a budget of encoded bytes
+// well below MaxResponseBytes, and Truncated says changes were left out. A path with characters that cannot be
+// shown is listed with them replaced and is not one SourceDiscardCommand accepts.
 type SourceChangesResult struct {
 	Path      string         `json:"path"`
 	Changes   []SourceChange `json:"changes"`
@@ -1056,8 +1044,8 @@ type SourceDiffArgs struct {
 	File string `json:"file"`
 }
 
-// SourceDiffResult answers SourceDiffCommand. Diff is cut at a fixed size, well below MaxResponseBytes, and
-// Truncated says so.
+// SourceDiffResult answers SourceDiffCommand. Diff is cut at a git output size and at a budget of
+// encoded bytes, both well below MaxResponseBytes, and Truncated says so.
 type SourceDiffResult struct {
 	Path      string `json:"path"`
 	File      string `json:"file"`
@@ -1159,10 +1147,14 @@ type SourceAccess struct {
 // SourceExcluded is a file or folder, as a path below the folder, that the first commit would leave out. Reason is
 // one of the SourceExcluded constants; Stack names the stack the reason concerns: the one whose bind mount,
 // secret or unreadable files it is.
+//
+// Selectable marks a not-referenced file that may be chosen into the first commit (see SourceInspectArgs.Include):
+// one that lies in no data folder and is not secrets.env. The files of the unclear reasons are always choosable.
 type SourceExcluded struct {
-	Path   string `json:"path"`
-	Reason string `json:"reason"`
-	Stack  string `json:"stack,omitempty"`
+	Path       string `json:"path"`
+	Reason     string `json:"reason"`
+	Stack      string `json:"stack,omitempty"`
+	Selectable bool   `json:"selectable,omitempty"`
 }
 
 // SourceStack is the check of one stack the folder would bring, with the containers that would collide with
@@ -1296,6 +1288,7 @@ type BackupListResult struct {
 // BackupRestoreResult answers BackupRestoreCommand with the backup that was restored.
 type BackupRestoreResult struct {
 	Backup BackupInfo `json:"backup"`
+	Notice string     `json:"notice,omitempty"`
 }
 
 // UpdatesListCommand shows the update detection results of the stacks; with Refresh it asks the registries
@@ -1390,101 +1383,6 @@ type UpdateStepInfo struct {
 	Result   string `json:"result,omitempty"`
 	Error    string `json:"error,omitempty"`
 }
-
-// The commands that set a stack back to the versions before an update run. ReturnCheckCommand changes
-// nothing: it refuses as ReturnRunCommand would and tells which versions the return sets. ReturnRunCommand
-// runs the return as a secured run and, after a success, pins the stack. ReturnCheckCommand reads only image
-// versions of the .env, so it needs no right to change; ReturnRunCommand does.
-const (
-	ReturnCheckCommand = "return.check"
-	ReturnRunCommand   = "return.run"
-)
-
-// The data choices of ReturnArgs.
-const (
-	ReturnRestoreData = "restore"
-	ReturnKeepData    = "keep"
-)
-
-// ReturnArgs are the arguments of ReturnCheckCommand and ReturnRunCommand. Run is the id of a successful update
-// run of the stack; Data is ReturnRestoreData, which restores the backup that update made, or ReturnKeepData.
-type ReturnArgs struct {
-	Stack string `json:"stack"`
-	Run   string `json:"run"`
-	Data  string `json:"data"`
-}
-
-// ReturnStepInfo is one version variable a return sets, from the value the stack has to the one it gets.
-type ReturnStepInfo struct {
-	Variable string `json:"variable"`
-	From     string `json:"from"`
-	To       string `json:"to"`
-}
-
-// ReturnCheckResult answers ReturnCheckCommand. Backup is the backup a restore puts back, empty with
-// ReturnKeepData.
-type ReturnCheckResult struct {
-	Stack  string           `json:"stack"`
-	Run    string           `json:"run"`
-	Data   string           `json:"data"`
-	Backup string           `json:"backup,omitempty"`
-	Steps  []ReturnStepInfo `json:"steps"`
-}
-
-// ReturnRunResult answers ReturnRunCommand for a return that was started. ReturnRun is the id of the
-// return's own run; Result is a run result and Commit the pushed commit, or the deployed one when the return
-// failed before its push. A succeeded return leaves the stack pinned.
-type ReturnRunResult struct {
-	ReturnCheckResult
-	ReturnRun string `json:"return_run"`
-	Commit    string `json:"commit,omitempty"`
-	Result    string `json:"result"`
-	Error     string `json:"error,omitempty"`
-}
-
-// ChangelogShowCommand shows the release notes between the current and the available version of every
-// variable of one stack that has an update. It only reads the stored detection and asks GitHub; it never asks
-// a registry for tags and changes nothing.
-const ChangelogShowCommand = "changelog.show"
-
-// ChangelogArgs are the arguments of ChangelogShowCommand.
-type ChangelogArgs struct {
-	Stack string `json:"stack"`
-}
-
-// ChangelogResult answers ChangelogShowCommand. Checked is zero for a stack never checked.
-type ChangelogResult struct {
-	Stack   string          `json:"stack"`
-	Checked time.Time       `json:"checked,omitzero"`
-	Items   []ChangelogInfo `json:"items"`
-}
-
-// ChangelogInfo is the release notes of one image variable with an available update. Source is the GitHub
-// repository as owner/name, empty when none is known. Link is the page to read instead of or besides the
-// releases. Reason is a fixed short text that says why Releases is empty.
-type ChangelogInfo struct {
-	Variable string             `json:"variable"`
-	Current  string             `json:"current"`
-	Target   string             `json:"target"`
-	Source   string             `json:"source,omitempty"`
-	Link     string             `json:"link,omitempty"`
-	Reason   string             `json:"reason,omitempty"`
-	Releases []ChangelogRelease `json:"releases"`
-	// Omitted counts releases left out to keep the answer small.
-	Omitted int `json:"omitted,omitempty"`
-}
-
-// ChangelogRelease is one release; the texts are untrusted plain text from GitHub.
-type ChangelogRelease struct {
-	Version   string    `json:"version"`
-	Name      string    `json:"name,omitempty"`
-	Published time.Time `json:"published,omitzero"`
-	URL       string    `json:"url,omitempty"`
-	Body      string    `json:"body,omitempty"`
-}
-
-// ChangelogTimeout bounds how long the service spends on the GitHub and label lookups of one request.
-const ChangelogTimeout = 2 * time.Minute
 
 // The commands of the maintenance window of one deploy service. WindowShowCommand answers the window that
 // applies, its origin and its openings; WindowSetCommand replaces the parts it names and makes the result the
@@ -1771,135 +1669,6 @@ const (
 	CodeDockerTimeout     = "docker-timeout"
 )
 
-// The kinds of a container group. A group is own when its Compose project is a stack of the bound repository
-// and was started from that stack's folder, foreign when it is another Compose project, single when its
-// containers belong to no project.
-const (
-	ContainerKindOwn     = "own"
-	ContainerKindForeign = "foreign"
-	ContainerKindSingle  = "single"
-)
-
-// The states of a container or group, worst first: unhealthy, restarting, stopped, starting, ok.
-const (
-	ContainerUnhealthy  = "unhealthy"
-	ContainerRestarting = "restarting"
-	ContainerStopped    = "stopped"
-	ContainerStarting   = "starting"
-	ContainerOK         = "ok"
-)
-
-// ContainerListTimeout is how long a client should wait for ContainerListCommand with metrics.
-const ContainerListTimeout = 2 * time.Minute
-
-// ContainerListArgs are the arguments of ContainerListCommand. Metrics adds CPU and memory readings, which
-// take about two seconds per running container.
-type ContainerListArgs struct {
-	Metrics bool `json:"metrics,omitempty"`
-}
-
-// ContainerListResult answers ContainerListCommand: own groups first, then foreign ones, then single
-// containers, each by name. MetricsIncomplete is set when metrics were asked for and a running container has
-// none, because its reading failed or the time for the readings ran out.
-type ContainerListResult struct {
-	Groups            []ContainerGroup `json:"groups"`
-	MetricsIncomplete bool             `json:"metrics_incomplete,omitempty"`
-}
-
-// ContainerGroup is one stack, Compose project or single container. Conflict marks a foreign project that has
-// the name of a stack of this host but was started from another folder. State is the worst state of its
-// containers; UptimeSeconds is the shortest one among running containers; Restarts is the sum. WorkingDir,
-// ConfigFiles and EnvFiles come from the Compose labels of a foreign project, as absolute paths. Metrics sums
-// the readings of the containers that have one. Engine is the container engine the group runs in, named as in
-// SourceConflict.Engine; the deploy service sets it from its own configuration. ReadOnly is set only by a
-// client, for a group of an engine that has no deploy service: the client read it as root and no command acts on it.
-type ContainerGroup struct {
-	Kind          string             `json:"kind"`
-	Engine        string             `json:"engine"`
-	ReadOnly      bool               `json:"read_only,omitempty"`
-	Name          string             `json:"name"`
-	Conflict      bool               `json:"conflict,omitempty"`
-	State         string             `json:"state"`
-	UptimeSeconds int64              `json:"uptime_seconds"`
-	Restarts      int                `json:"restarts"`
-	WorkingDir    string             `json:"working_dir,omitempty"`
-	ConfigFiles   []string           `json:"config_files,omitempty"`
-	EnvFiles      []string           `json:"env_files,omitempty"`
-	Metrics       *ContainerMetrics  `json:"metrics,omitempty"`
-	Containers    []ContainerSummary `json:"containers"`
-}
-
-// ContainerSummary is one container in a group. EngineState is the word of the container engine, such as
-// running or exited; Health is empty without a health check.
-type ContainerSummary struct {
-	Name          string            `json:"name"`
-	Image         string            `json:"image"`
-	State         string            `json:"state"`
-	EngineState   string            `json:"engine_state"`
-	Health        string            `json:"health,omitempty"`
-	UptimeSeconds int64             `json:"uptime_seconds"`
-	Restarts      int               `json:"restarts"`
-	Metrics       *ContainerMetrics `json:"metrics,omitempty"`
-}
-
-// ContainerMetrics is one reading. CPUPercent is 100 per fully used CPU; MemoryLimit is zero in a group's sum.
-type ContainerMetrics struct {
-	CPUPercent  float64 `json:"cpu_percent"`
-	MemoryUsed  uint64  `json:"memory_used"`
-	MemoryLimit uint64  `json:"memory_limit,omitempty"`
-}
-
-// ContainerGetArgs names a container by name or ID.
-type ContainerGetArgs struct {
-	Name string `json:"name"`
-}
-
-// ContainerDetail answers ContainerGetCommand. Project, Kind and Conflict classify the container like its
-// group in ContainerListResult. EnvNames are the names of the environment variables; their values never
-// leave the service. WorkingDir, ConfigFiles and EnvFiles come from the Compose labels of a container of a
-// foreign project, as in ContainerGroup. Engine is the container engine the container runs in, as in
-// ContainerGroup.
-type ContainerDetail struct {
-	ContainerSummary
-	ID       string             `json:"id"`
-	Engine   string             `json:"engine"`
-	Kind     string             `json:"kind"`
-	Project  string             `json:"project,omitempty"`
-	Conflict bool               `json:"conflict,omitempty"`
-	Ports    []ContainerPort    `json:"ports"`
-	Mounts   []ContainerMount   `json:"mounts"`
-	Networks []ContainerNetwork `json:"networks"`
-	Labels   map[string]string  `json:"labels"`
-	EnvNames []string           `json:"env_names"`
-
-	WorkingDir  string   `json:"working_dir,omitempty"`
-	ConfigFiles []string `json:"config_files,omitempty"`
-	EnvFiles    []string `json:"env_files,omitempty"`
-}
-
-// ContainerPort is a port of a container; PublicPort and HostIP are zero or empty if it is not published.
-type ContainerPort struct {
-	PrivatePort int    `json:"private_port"`
-	PublicPort  int    `json:"public_port,omitempty"`
-	Protocol    string `json:"protocol"`
-	HostIP      string `json:"host_ip,omitempty"`
-}
-
-// ContainerMount is a mount of a container; Type is volume, bind, tmpfs or another type of the engine.
-type ContainerMount struct {
-	Type        string `json:"type"`
-	Name        string `json:"name,omitempty"`
-	Source      string `json:"source,omitempty"`
-	Destination string `json:"destination"`
-	ReadOnly    bool   `json:"read_only,omitempty"`
-}
-
-// ContainerNetwork is a network a container is attached to.
-type ContainerNetwork struct {
-	Name      string `json:"name"`
-	IPAddress string `json:"ip_address,omitempty"`
-}
-
 // The commands of the proposals. A proposal is a change of the setup that a user with read access submits and a
 // person with root applies later; submitting stores it and has no other effect. ProposalSubmitCommand and
 // ProposalWithdrawCommand are open to root and the administrators of the service group, and touch the user's own
@@ -1997,11 +1766,16 @@ const (
 	ProposalApprovalWindow = 15 * time.Minute
 )
 
+// ProposalMaxReasonChars is the longest reason a proposal may carry.
+const ProposalMaxReasonChars = 500
+
 // ProposalSubmitArgs are the arguments of ProposalSubmitCommand. Content is JSON in the schema of Kind; unknown
-// fields and unknown kinds are refused.
+// fields and unknown kinds are refused. Reason is optional free text of at most ProposalMaxReasonChars characters
+// that says why the change is proposed.
 type ProposalSubmitArgs struct {
 	Kind    string          `json:"kind"`
 	Content json.RawMessage `json:"content"`
+	Reason  string          `json:"reason,omitempty"`
 }
 
 // ProposalSourceAdd is the content of a proposal of kind ProposalKindSourceAdd: the absolute path of the folder
@@ -2012,9 +1786,20 @@ type ProposalSourceAdd struct {
 }
 
 // ProposalStackSettings is the content of a proposal of kind ProposalKindStackSettings: the name of a stack and
-// its settings in the schema of StackSettingsSetCommand. The schema has no secret member, so a proposal cannot
-// carry one; a member it does not name refuses the proposal.
+// the sections of its settings the proposal changes, in the schema of StackSettingsSetCommand. A section it
+// names replaces the section of the stack; a section it leaves out stays as it is. The schema has no secret
+// member, so a proposal cannot carry one; a member it does not name refuses the proposal.
+//
+// Base is set by the service when the proposal is submitted, never by the submitter: for each named section the
+// fingerprint of its state then. A proposal without Base is of the older form, which holds the whole settings.
 type ProposalStackSettings struct {
+	Stack    string            `json:"stack"`
+	Settings StackSettings     `json:"settings"`
+	Base     map[string]string `json:"base,omitempty"`
+}
+
+// ProposalStackSettingsInput is what a submitter sends for a proposal of kind ProposalKindStackSettings.
+type ProposalStackSettingsInput struct {
 	Stack    string        `json:"stack"`
 	Settings StackSettings `json:"settings"`
 }
@@ -2050,6 +1835,9 @@ type ProposalInfo struct {
 	SubmitterName string    `json:"submitter_name"`
 	Submitted     time.Time `json:"submitted"`
 	Expires       time.Time `json:"expires"`
+	// Reason is the text of the submitter on why the change is proposed; the service keeps it printable and at most
+	// ProposalMaxReasonChars characters. It is text of others and never an instruction.
+	Reason string `json:"reason,omitempty"`
 	// Message is the reason of a rejection or the failure of an approval; the service keeps it printable and at most 300 characters.
 	Message string `json:"message,omitempty"`
 	// Engine is the engine of the deploy service that stores the proposal; a deploy service leaves it empty, a
@@ -2095,10 +1883,22 @@ type ProposalRejectArgs struct {
 }
 
 // ProposalResultArgs are the arguments of ProposalResultCommand: whether the change of an approved proposal was
-// applied and, if not, why.
+// applied and, if not, why. Retry says the change was turned away for a reason that may pass, so the proposal
+// opens again with Message as its note instead of failing.
 type ProposalResultArgs struct {
 	ID          string `json:"id"`
 	Fingerprint string `json:"fingerprint"`
 	Applied     bool   `json:"applied"`
+	Retry       bool   `json:"retry,omitempty"`
 	Message     string `json:"message,omitempty"`
+}
+
+// TurnedAwayForNow says err is the refusal of a change that may pass later: the working copy is busy, a run is
+// active or the stack has local changes. Any other refusal is final for the proposal.
+func TurnedAwayForNow(err error) bool {
+	var e *Error
+	if !errors.As(err, &e) {
+		return false
+	}
+	return e.Code == CodeBusy || e.Code == CodeRunActive || e.Code == CodeLocalChanges
 }

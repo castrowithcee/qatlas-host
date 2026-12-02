@@ -1,0 +1,26 @@
+◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Update von 2 Stacks                                                                    beendet: 2 ok, 0 fehlgeschlagen
+                                                                                                                        
+  demo-stack  ok                                                                                                        
+    APP_VERSION 1.4.2 -> 1.5.0  erfolgreich                                                                             
+      data-dirs  1s                                                                                                     
+      backup  9s                                                                                                        
+      pull  30s                                                                                                         
+      up  12s                                                                                                           
+    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                                            
+  mail-relay  ok                                                                                                        
+    APP_VERSION: 1.4.2 -> 1.5.0, erfolgreich                                                                            
+                                                                                                                        
+  Log des Laufs 20261031T100000Z-demo-stack                                                                             
+  step   backup                                                                                                         
+  info   backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                     
+  step   pull                                                                                                           
+  info   pulling example/app:1.5.0                                                                                      
+  info   half a line                                                                                                    
+  step   up                                                                                                             
+  result succeeded                                                                                                      
+[ L mitlaufend ]  [ / Suchen ]  [ w Zeilen umbrechen aus ]  [ t Zeitstempel aus ]                       Zeilen 3-9 von 9
+enter Log  / Suchen  L mitlaufen  w Zeilen umbrechen  t Zeitstempel  esc schließen  m Menü  R Neu laden  1-6 Bereich    
+q Beenden                                                                                                   ↑/↓ Scrollen

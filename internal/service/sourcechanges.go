@@ -15,6 +15,9 @@ import (
 // changesBudget bounds the encoded changes of one answer, well below control.MaxResponseBytes.
 const changesBudget = 512 << 10
 
+// diffBudget bounds the encoded diff text of one answer, well below control.MaxResponseBytes.
+const diffBudget = 512 << 10
+
 // folderEngine returns the engine of the source bound at the folder; the folder must have the shape of a bound
 // stack folder.
 func (s *sourceSet) folderEngine(path string) (*engine.Engine, error) {
@@ -31,6 +34,9 @@ func (s *sourceSet) folderEngine(path string) (*engine.Engine, error) {
 // changesAnswer maps an error of the change commands to a fixed answer; the text of git or of a path is never
 // passed on.
 func changesAnswer(err error) error {
+	if ans := gitUnsafeAnswer(err); ans != nil {
+		return ans
+	}
 	switch {
 	case errors.Is(err, engine.ErrNotChanged):
 		return control.NewError(control.CodeNotChanged, "the path is not a local change of the stack")
@@ -54,6 +60,12 @@ func shown(s string, keepLayout bool) string {
 	}, s)
 }
 
+// shownDiff masks a diff and cuts it to diffBudget of encoded length; truncated carries the cut of the git output.
+func shownDiff(text string, truncated bool) (string, bool) {
+	text, cut := cutEncoded(shown(text, true), diffBudget)
+	return text, truncated || cut
+}
+
 // The change commands name the bound stack folder, so they have the scope deploy like the other folder commands.
 // The list is a read. The diff shows file contents, and discard and commit change files, so all three are root's alone.
 func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
@@ -74,12 +86,12 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			res := control.SourceChangesResult{Path: a.Path, Changes: make([]control.SourceChange, 0, len(changes))}
 			used := 0
 			for _, c := range changes {
-				used += len(c.Path) + len(c.Stack) + 64
-				if used > changesBudget {
+				change := control.SourceChange{Path: shown(c.Path, false), Kind: c.Kind, Stack: printable(c.Stack)}
+				if used += encodedLen(change); used > changesBudget {
 					res.Truncated = true
 					break
 				}
-				res.Changes = append(res.Changes, control.SourceChange{Path: shown(c.Path, false), Kind: c.Kind, Stack: printable(c.Stack)})
+				res.Changes = append(res.Changes, change)
 			}
 			return res, nil
 		}),
@@ -96,7 +108,8 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			if err != nil {
 				return nil, changesAnswer(err)
 			}
-			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: shown(text, true), Truncated: truncated}, nil
+			diff, truncated := shownDiff(text, truncated)
+			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: diff, Truncated: truncated}, nil
 		}),
 		control.SourceDiscardCommand: discardHandler(eng),
 		control.SourceLogCommand:     logHandler(eng),

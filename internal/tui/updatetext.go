@@ -20,11 +20,12 @@ const (
 	textFieldMajor           kittui.TextID = "field.major"
 	textHintMajor            kittui.TextID = "hint.major"
 	textFieldObserve         kittui.TextID = "field.observe"
+	textFieldRunLimit        kittui.TextID = "field.run_limit"
 	textFieldPromoteSource   kittui.TextID = "field.promotesource"
 	textHintPromoteSource    kittui.TextID = "hint.promotesource"
 	textProblemPromoteSource kittui.TextID = "problem.promotesource"
-	textDetailRulePromote    kittui.TextID = "detail.rulepromote"
 	textHintObserve          kittui.TextID = "hint.observe"
+	textHintRunLimit         kittui.TextID = "hint.run_limit"
 	textFieldTrigger         kittui.TextID = "field.trigger"
 	textHintTrigger          kittui.TextID = "hint.trigger"
 	textFieldInterval        kittui.TextID = "field.interval"
@@ -32,11 +33,11 @@ const (
 	textTriggerWindow        kittui.TextID = "trigger.window"
 	textTriggerInterval      kittui.TextID = "trigger.interval"
 	textTriggerWebhook       kittui.TextID = "trigger.webhook"
-	textTriggerPolling       kittui.TextID = "trigger.polling"
 	textCellInterval         kittui.TextID = "cell.interval"
 	textCellWebhook          kittui.TextID = "cell.webhook"
+	textModeAutomaticShort   kittui.TextID = "mode.automatic.short"
+	textModeManualShort      kittui.TextID = "mode.manual.short"
 	textProblemInterval      kittui.TextID = "problem.interval"
-	textDetailRuleTrigger    kittui.TextID = "detail.ruletrigger"
 	textFieldTags            kittui.TextID = "field.tags"
 	textHintTags             kittui.TextID = "hint.tags"
 	textFieldChangelog       kittui.TextID = "field.changelog"
@@ -60,27 +61,22 @@ const (
 	textChangelogEmpty kittui.TextID = "changelogedit.empty"
 
 	textProblemObserve   kittui.TextID = "problem.observe"
+	textProblemRunLimit  kittui.TextID = "problem.run_limit"
 	textProblemVarName   kittui.TextID = "problem.varname"
 	textProblemRegex     kittui.TextID = "problem.regex"
 	textProblemRepo      kittui.TextID = "problem.repo"
 	textProblemListTwice kittui.TextID = "problem.listtwice"
 
-	textAskUpdateRules      kittui.TextID = "ask.updaterules"
-	textWhatUpdateLocal     kittui.TextID = "what.updaterules.local"
-	textWhatUpdateRemote    kittui.TextID = "what.updaterules.remote"
-	textWhatUpdateUnknown   kittui.TextID = "what.updaterules.unknown"
-	textDetailRuleModes     kittui.TextID = "detail.rulemodes"
-	textDetailRuleObserve   kittui.TextID = "detail.ruleobserve"
-	textDetailRuleTag       kittui.TextID = "detail.ruletag"
-	textDetailRuleChangelog kittui.TextID = "detail.rulechangelog"
-	textObserveOff          kittui.TextID = "observe.off"
-	textObserveMinutes      kittui.TextID = "observe.minutes"
-	textDoneUpdate          kittui.TextID = "done.updaterules"
-	textDoneUpdateSame      kittui.TextID = "done.updaterulessame"
+	textAskUpdateRules    kittui.TextID = "ask.updaterules"
+	textWhatUpdateLocal   kittui.TextID = "what.updaterules.local"
+	textWhatUpdateRemote  kittui.TextID = "what.updaterules.remote"
+	textWhatUpdateUnknown kittui.TextID = "what.updaterules.unknown"
+	textDoneUpdate        kittui.TextID = "done.updaterules"
+	textDoneUpdateSame    kittui.TextID = "done.updaterulessame"
 )
 
 func updateEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "update rules",
 		textKeyApply:       "apply",
 		textKeyDone:        "done",
@@ -96,11 +92,12 @@ func updateEnglish() map[kittui.TextID]string {
 		textFieldMajor:           "Major jump",
 		textHintMajor:            "stepwise goes one major version at a time, direct jumps to the newest",
 		textFieldObserve:         "Observation (minutes)",
+		textFieldRunLimit:        "Run time limit",
 		textFieldPromoteSource:   "Promote source",
 		textHintPromoteSource:    "stack whose versions 'promote' takes over by default; empty for none, it restricts nothing",
 		textProblemPromoteSource: "The source is the name of another stack, not this one.",
-		textDetailRulePromote:    "promote source: %s",
-		textHintObserve:          "after an update a failure rolls it back; 0 is off, at most 1440",
+		textHintRunLimit:         "the longest a run may take, without the wait for readiness of the HTTP check (check.http); on timeout the run is rolled back with the reason timeout; 5m to 6h, 30m by default",
+		textHintObserve:          "after an update a failure within this time rolls it back; cover migrations after major updates, as a healthcheck that is green during the migration misses their errors (see check.http); 0 is off, at most 1440",
 		textFieldTrigger:         "Trigger",
 		textHintTrigger:          "what makes qhost look for updates: the maintenance window, a regular poll or only a webhook",
 		textFieldInterval:        "Interval (seconds)",
@@ -108,11 +105,11 @@ func updateEnglish() map[kittui.TextID]string {
 		textTriggerWindow:        "Maintenance window",
 		textTriggerInterval:      "Polling",
 		textTriggerWebhook:       "Webhook only",
-		textTriggerPolling:       "Polling every %d s",
 		textCellInterval:         "%s, polling %ds",
 		textCellWebhook:          "%s, webhook",
+		textModeAutomaticShort:   "auto",
+		textModeManualShort:      "man",
 		textProblemInterval:      "The interval is a whole number of seconds from %d to %d.",
-		textDetailRuleTrigger:    "trigger: %s",
 		textFieldTags:            "Tag filters",
 		textHintTags:             "per version variable a regular expression the tags must match",
 		textFieldChangelog:       "Changelog repositories",
@@ -136,28 +133,23 @@ func updateEnglish() map[kittui.TextID]string {
 		textChangelogEmpty: "No changelog repositories. {new} adds one.",
 
 		textProblemObserve:   "The observation time is a whole number of minutes from 0 to %d.",
+		textProblemRunLimit:  "The run time limit is a duration such as 30m or 2h, from 5m to 6h.",
 		textProblemVarName:   "A variable name has letters, digits, _, . and -, and starts with a letter or _.",
 		textProblemRegex:     "Not a valid regular expression: %s",
 		textProblemRepo:      "Use a GitHub repository as owner/name.",
 		textProblemListTwice: "%s is already in the list.",
 
-		textAskUpdateRules:      "Save the update rules of the stack %s?",
-		textWhatUpdateLocal:     "A commit with the new rules is created in the local stack folder. The rules act on the next update.",
-		textWhatUpdateRemote:    "A commit with the new rules is created in the stack repository and pushed to its remote. The rules act on the next update.",
-		textWhatUpdateUnknown:   "A commit with the new rules is created in the stack repository. The rules act on the next update.",
-		textDetailRuleModes:     "mode: %s, ceiling: %s, major jump: %s",
-		textDetailRuleObserve:   "observation: %s",
-		textDetailRuleTag:       "tag filter %s: %s",
-		textDetailRuleChangelog: "changelog %s: %s",
-		textObserveOff:          "off",
-		textObserveMinutes:      "%d min",
-		textDoneUpdate:          "Update rules of the stack %s saved.",
-		textDoneUpdateSame:      "The update rules of the stack %s were already set; nothing was committed.",
-	}
+		textAskUpdateRules:    "Save the update rules of the stack %s?",
+		textWhatUpdateLocal:   "A commit with the new rules is created in the local stack folder. The rules act on the next update.",
+		textWhatUpdateRemote:  "A commit with the new rules is created in the stack repository and pushed to its remote. The rules act on the next update.",
+		textWhatUpdateUnknown: "A commit with the new rules is created in the stack repository. The rules act on the next update.",
+		textDoneUpdate:        "Update rules of the stack %s saved.",
+		textDoneUpdateSame:    "The update rules of the stack %s were already set; nothing was committed.",
+	}, suggestEnglish())
 }
 
 func updateGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textKeyUpdateRules: "Update-Regeln",
 		textKeyApply:       "übernehmen",
 		textKeyDone:        "fertig",
@@ -173,11 +165,12 @@ func updateGerman() map[kittui.TextID]string {
 		textFieldMajor:           "Major-Sprung",
 		textHintMajor:            "stepwise geht eine Major-Version nach der anderen, direct springt zur neuesten",
 		textFieldObserve:         "Beobachtung (Minuten)",
+		textFieldRunLimit:        "Höchstdauer eines Laufs",
 		textFieldPromoteSource:   "Übernahme-Quelle",
 		textHintPromoteSource:    "Stack, dessen Versionen 'Übernehmen' standardmäßig nimmt; leer für keine, sie schränkt nichts ein",
 		textProblemPromoteSource: "Die Quelle ist der Name eines anderen Stacks, nicht dieses.",
-		textDetailRulePromote:    "Übernahme-Quelle: %s",
-		textHintObserve:          "ein Ausfall nach einem Update setzt es zurück; 0 ist aus, höchstens 1440",
+		textHintRunLimit:         "die längste Dauer eines Laufs, ohne die Wartezeit auf Bereitschaft der HTTP-Prüfung (check.http); bei Zeitüberschreitung wird der Lauf mit dem Grund timeout zurückgerollt; 5m bis 6h, standardmäßig 30m",
+		textHintObserve:          "ein Ausfall in dieser Zeit nach einem Update setzt es zurück; decke Migrationen nach Major-Updates ab, denn ein Healthcheck, der während der Migration schon grün ist, erkennt deren Fehler nicht (siehe check.http); 0 ist aus, höchstens 1440",
 		textFieldTrigger:         "Auslöser",
 		textHintTrigger:          "was qhost nach Updates suchen lässt: das Wartungsfenster, eine regelmäßige Abfrage oder nur ein Webhook",
 		textFieldInterval:        "Abstand (Sekunden)",
@@ -185,11 +178,11 @@ func updateGerman() map[kittui.TextID]string {
 		textTriggerWindow:        "Wartungsfenster",
 		textTriggerInterval:      "Abfrage",
 		textTriggerWebhook:       "Nur Webhook",
-		textTriggerPolling:       "Abfrage alle %d s",
 		textCellInterval:         "%s, Abfrage %ds",
 		textCellWebhook:          "%s, Webhook",
+		textModeAutomaticShort:   "auto",
+		textModeManualShort:      "man",
 		textProblemInterval:      "Der Abstand ist eine ganze Zahl von Sekunden von %d bis %d.",
-		textDetailRuleTrigger:    "Auslöser: %s",
 		textFieldTags:            "Tag-Filter",
 		textHintTags:             "je Versionsvariable ein regulärer Ausdruck, den die Tags erfüllen müssen",
 		textFieldChangelog:       "Changelog-Repositories",
@@ -213,22 +206,17 @@ func updateGerman() map[kittui.TextID]string {
 		textChangelogEmpty: "Keine Changelog-Repositories. {new} fügt eines hinzu.",
 
 		textProblemObserve:   "Die Beobachtungszeit ist eine ganze Zahl von Minuten von 0 bis %d.",
+		textProblemRunLimit:  "Die Höchstdauer ist eine Dauer wie 30m oder 2h, von 5m bis 6h.",
 		textProblemVarName:   "Ein Variablenname hat Buchstaben, Ziffern, _, . und - und beginnt mit einem Buchstaben oder _.",
 		textProblemRegex:     "Kein gültiger regulärer Ausdruck: %s",
 		textProblemRepo:      "Gib ein GitHub-Repository als owner/name an.",
 		textProblemListTwice: "%s steht schon in der Liste.",
 
-		textAskUpdateRules:      "Die Update-Regeln des Stacks %s speichern?",
-		textWhatUpdateLocal:     "Im lokalen Stack-Ordner entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
-		textWhatUpdateRemote:    "Im Stack-Repository entsteht ein Commit mit den neuen Regeln und wird zum Remote gepusht. Die Regeln wirken beim nächsten Update.",
-		textWhatUpdateUnknown:   "Im Stack-Repository entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
-		textDetailRuleModes:     "Modus: %s, Obergrenze: %s, Major-Sprung: %s",
-		textDetailRuleObserve:   "Beobachtung: %s",
-		textDetailRuleTag:       "Tag-Filter %s: %s",
-		textDetailRuleChangelog: "Changelog %s: %s",
-		textObserveOff:          "aus",
-		textObserveMinutes:      "%d Min.",
-		textDoneUpdate:          "Update-Regeln des Stacks %s gespeichert.",
-		textDoneUpdateSame:      "Die Update-Regeln des Stacks %s waren schon gesetzt; es wurde nichts committet.",
-	}
+		textAskUpdateRules:    "Die Update-Regeln des Stacks %s speichern?",
+		textWhatUpdateLocal:   "Im lokalen Stack-Ordner entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
+		textWhatUpdateRemote:  "Im Stack-Repository entsteht ein Commit mit den neuen Regeln und wird zum Remote gepusht. Die Regeln wirken beim nächsten Update.",
+		textWhatUpdateUnknown: "Im Stack-Repository entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
+		textDoneUpdate:        "Update-Regeln des Stacks %s gespeichert.",
+		textDoneUpdateSame:    "Die Update-Regeln des Stacks %s waren schon gesetzt; es wurde nichts committet.",
+	}, suggestGerman())
 }

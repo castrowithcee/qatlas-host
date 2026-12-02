@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Stacks [2 Stack detail] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   Compose files of a stack                                                      
                                                                                 
@@ -11,8 +11,8 @@
         ║ A commit with the new settings is created in the stack       ║═══════╝
         ║ repository and pushed to its remote. The files act on the    ║es      
         ║ next deployment.                                             ║        
-        ║ 1. compose.prod.yaml                                         ║        
-        ║ 2. compose.yaml                                              ║        
+        ║ compose.files[0]: "compose.yaml" -> "compose.prod.yaml"      ║        
+        ║ compose.files[1]: "compose.prod.yaml" -> "compose.yaml"      ║        
         ║                                                              ║        
         ║ [ yes, do it ]  [ enter cancel ]                             ║        
         ║ y yes, do it  n/esc/enter cancel                             ║        

@@ -3,10 +3,10 @@ package stacks
 import (
 	"errors"
 	"fmt"
-	"net/url"
+	"maps"
 	"regexp"
+	"slices"
 	"sort"
-	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 )
@@ -78,24 +78,70 @@ func validateBackup(paths, volumes, command []string) (*Backup, error) {
 	return &Backup{Paths: paths, Volumes: volumes, Command: command}, nil
 }
 
-func validateHTTP(rawURL string, status *int, timeout *string) (*HTTPCheck, error) {
-	u, err := url.Parse(rawURL)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
-		return nil, fmt.Errorf("check.http.url: must be an absolute http or https URL (got %q)", rawURL)
+// validateBackupSection returns the configured backup of the section with its retention; nil when the section
+// only sets enabled, which keeps the default (or, with false, switches the stack off).
+func validateBackupSection(b *BackupSettings) (*Backup, error) {
+	if b.Enabled != nil && b.Retention == nil && len(b.Paths)+len(b.Volumes)+len(b.Command) == 0 {
+		return nil, nil
 	}
-	hc := &HTTPCheck{URL: rawURL, Status: 200, Timeout: defaultTimeout}
+	out, err := validateBackup(b.Paths, b.Volumes, b.Command)
+	if err != nil {
+		return nil, err
+	}
+	if rt := b.Retention; rt != nil {
+		if rt.Keep != nil {
+			if *rt.Keep < 1 {
+				return nil, errors.New("backup.retention.keep: must be at least 1")
+			}
+			out.Keep = *rt.Keep
+		}
+		if rt.MaxAgeDays != nil {
+			if *rt.MaxAgeDays < 1 {
+				return nil, errors.New("backup.retention.max_age_days: must be at least 1")
+			}
+			out.MaxAgeDays = *rt.MaxAgeDays
+		}
+	}
+	if out.Keep == 0 && out.MaxAgeDays == 0 {
+		out.Keep = defaultKeep
+	}
+	return out, nil
+}
+
+// maxProbeText bounds contains and excludes; the probe judges only the first 64 KiB of a response.
+const maxProbeText = 1024
+
+func validateProbeText(field string, v *string) (string, error) {
+	if v == nil {
+		return "", nil
+	}
+	if *v == "" || len(*v) > maxProbeText {
+		return "", fmt.Errorf("check.http.%s: must be a text of 1 to %d bytes", field, maxProbeText)
+	}
+	return *v, nil
+}
+
+func validateHTTP(h HTTPSettings) (*HTTPCheck, error) {
+	status := h.Status
+	hc := &HTTPCheck{Status: 200}
+	if err := validateTarget(h, hc); err != nil {
+		return nil, err
+	}
 	if status != nil {
 		if *status < 100 || *status > 599 {
 			return nil, fmt.Errorf("check.http.status: must be between 100 and 599 (got %d)", *status)
 		}
 		hc.Status = *status
 	}
-	if timeout != nil {
-		d, err := time.ParseDuration(*timeout)
-		if err != nil || d < time.Second || d > 10*time.Minute {
-			return nil, fmt.Errorf("check.http.timeout: must be a duration between 1s and 10m (got %q)", *timeout)
-		}
-		hc.Timeout = d
+	if err := validateWaits(h, hc); err != nil {
+		return nil, err
+	}
+	var err2 error
+	if hc.Contains, err2 = validateProbeText("contains", h.Contains); err2 != nil {
+		return nil, err2
+	}
+	if hc.Excludes, err2 = validateProbeText("excludes", h.Excludes); err2 != nil {
+		return nil, err2
 	}
 	return hc, nil
 }
@@ -108,4 +154,38 @@ func ownSettings(settingsOf func(string) (*Rules, error), name string) (*Rules, 
 		return rules, errors.New("stack settings: update.promote_source: a stack cannot be its own source")
 	}
 	return rules, err
+}
+
+// UnusedRule is a settings entry that names a variable no image of the stack uses as its tag.
+type UnusedRule struct{ Field, Variable string }
+
+func (u UnusedRule) String() string {
+	return fmt.Sprintf("%s.%s: no service image uses this variable as its tag, so the entry has no effect", u.Field, u.Variable)
+}
+
+// UnusedRuleFix is the way out of a variable that was renamed.
+const UnusedRuleFix = "To rename a version variable: add the settings for the new variable, commit the changed compose files and .env, then remove the settings of the old variable."
+
+// unusedRules returns the entries of rules that name a variable none of images has, sorted by field and variable.
+func unusedRules(rules *Rules, images []ImageVar) []UnusedRule {
+	known := map[string]bool{}
+	for _, img := range images {
+		known[img.Var] = true
+	}
+	var out []UnusedRule
+	for _, f := range []struct {
+		name string
+		vars []string
+	}{
+		{"update.tags", slices.Collect(maps.Keys(rules.Update.Tags))},
+		{"update.changelog", slices.Collect(maps.Keys(rules.Update.Changelog))},
+	} {
+		slices.Sort(f.vars)
+		for _, v := range f.vars {
+			if !known[v] {
+				out = append(out, UnusedRule{f.name, v})
+			}
+		}
+	}
+	return out
 }

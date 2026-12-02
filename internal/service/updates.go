@@ -6,6 +6,7 @@ import (
 	"errors"
 	"path/filepath"
 	"slices"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -56,9 +57,10 @@ func registerUpdateCommands(r *control.Registry, repo *repoService, eng *sourceS
 	}
 	for name, h := range map[string]control.Command{
 		control.UpdatesListCommand: list, control.UpdateRunCommand: inStack(changing(s.handleRun), stackList),
-		control.ChangelogShowCommand: inStack(changing(s.handleChangelog), stackField),
-		control.ReturnCheckCommand:   inStack(reading(s.handleReturnCheck), stackField),
-		control.ReturnRunCommand:     inStack(changing(s.handleReturn), stackField),
+		control.ChangelogShowCommand:  inStack(changing(s.handleChangelog), stackField),
+		control.UpdatesSuggestCommand: inStack(reading(s.handleSuggest), stackField),
+		control.ReturnCheckCommand:    inStack(reading(s.handleReturnCheck), stackField),
+		control.ReturnRunCommand:      inStack(changing(noticed(s.eng, control.ObserveActionRollback, s.handleReturn)), stackField),
 	} {
 		if err := r.Register(name, h); err != nil {
 			return nil, err
@@ -105,22 +107,65 @@ func (s *updatesService) handleChangelog(ctx context.Context, raw json.RawMessag
 	if a.Stack == "" {
 		return nil, control.NewError(control.CodeBadRequest, "a stack name is required")
 	}
+	if a.Variable != "" && a.Version == "" {
+		return nil, control.NewError(control.CodeInvalid, "a variable needs a version")
+	}
 	list, err := s.loadStacks(a.Stack)
 	if err != nil {
 		return nil, err
+	}
+	var img stacks.ImageVar
+	if a.Version != "" {
+		if img, err = targetVariable(list[0], a.Variable); err != nil {
+			return nil, err
+		}
 	}
 	snap, err := s.eng.Snapshot()
 	if err != nil {
 		return nil, errors.New("the engine state cannot be read")
 	}
 	res := control.ChangelogResult{Stack: printable(list[0].Name), Items: []control.ChangelogInfo{}}
-	if check := snap.State.Stacks[list[0].Name].Updates; check != nil {
+	check := snap.State.Stacks[list[0].Name].Updates
+	if check != nil {
 		res.Checked = check.Checked
-		cctx, cancel := context.WithTimeout(ctx, control.ChangelogTimeout)
-		defer cancel()
-		res.Items = s.changelog.forStack(cctx, list[0], *check, &changelogBudget{left: maxChangelogBytes})
+	}
+	cctx, cancel := context.WithTimeout(ctx, control.ChangelogTimeout)
+	defer cancel()
+	budget := &changelogBudget{left: maxChangelogBytes}
+	switch {
+	case a.Version != "":
+		res.Items = []control.ChangelogInfo{s.changelog.forTarget(cctx, list[0], img, a.Version, budget)}
+	case check != nil:
+		res.Items = s.changelog.forStack(cctx, list[0], *check, budget)
 	}
 	return res, nil
+}
+
+// targetVariable returns the image version variable a chosen version applies to: the one named, or the
+// stack's only one.
+func targetVariable(st stacks.Stack, variable string) (stacks.ImageVar, error) {
+	var vars []stacks.ImageVar
+	var names []string
+	for _, img := range st.Images {
+		if !slices.ContainsFunc(vars, func(v stacks.ImageVar) bool { return v.Var == img.Var }) {
+			vars = append(vars, img)
+			names = append(names, printable(img.Var))
+		}
+	}
+	switch {
+	case variable != "":
+		if i := slices.IndexFunc(vars, func(v stacks.ImageVar) bool { return v.Var == variable }); i >= 0 {
+			return vars[i], nil
+		}
+		return stacks.ImageVar{}, control.NewError(control.CodeInvalid, "the stack has no image version variable "+
+			printable(variable)+"; its variables are "+strings.Join(names, ", "))
+	case len(vars) == 0:
+		return stacks.ImageVar{}, control.NewError(control.CodeInvalid, "the stack has no image version variable")
+	case len(vars) > 1:
+		return stacks.ImageVar{}, control.NewError(control.CodeInvalid, "the stack has several image version variables; name one with --var: "+
+			strings.Join(names, ", "))
+	}
+	return vars[0], nil
 }
 
 func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -359,8 +404,6 @@ func updateAnswer(ctx context.Context, err error) error {
 		return control.NewError(code, printable(pe.Error()))
 	case errors.Is(err, engine.ErrNotDeployed), errors.Is(err, engine.ErrUndeployed), errors.Is(err, engine.ErrStalePlan):
 		return control.NewError(control.CodeNotUpdatable, err.Error())
-	case errors.Is(err, engine.ErrCopyChanges):
-		return control.NewError(control.CodeLocalChanges, err.Error())
 	case ctx.Err() != nil:
 		return control.NewError(control.CodeBusy, "the update check did not finish in time")
 	}

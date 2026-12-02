@@ -23,6 +23,7 @@ instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
 deploy         deploy_baseline
+deploy         scenario_service_sandbox
 deploy         scenario_deploy
 deploy         scenario_containers
 deploy         scenario_container_logs
@@ -45,6 +46,7 @@ tui-sudo       scenario_tui_stack_files
 tui-sudo       scenario_tui_stack_changes
 tui-sudo       scenario_tui_folder_sudo
 update         scenario_backup
+update         scenario_backup_space
 update         scenario_updates
 update         scenario_rollback
 update         scenario_diagnose
@@ -54,6 +56,7 @@ window         scenario_window_instances
 window         scenario_tui
 host-key       scenario_host_key
 heal           scenario_observe_start
+heal           scenario_ready_start
 sources        scenario_sources
 sources        scenario_root_source
 sources        scenario_source_inspect
@@ -67,11 +70,13 @@ rootless       scenario_proposal_engine
 rootless       scenario_tui_engine_choice
 sources        scenario_key_set
 heal           scenario_observe_end
+heal           scenario_ready_end
 heal           scenario_repair_end
 heal           demo_leftovers_clean
 source-local   scenario_source_local
 source-local   scenario_private_registry
 source-local   scenario_source_files
+source-local   scenario_source_git_root_only
 source-git     scenario_source_remote
 source-git     scenario_source_move
 source-git     scenario_tui_move
@@ -85,6 +90,8 @@ first-setup    scenario_tui_backup
 first-setup    scenario_tui_check
 selfupdate     scenario_selfupdate
 uninstall      scenario_uninstall
+old-release    scenario_old_update
+old-release    scenario_old_reboot
 '
 
 # Each section, followed by the sections it needs, in the order of their first unit.
@@ -108,6 +115,7 @@ tui-proposals  deploy
 first-setup    window sources
 selfupdate     deploy
 uninstall      selfupdate rootless
+old-release
 '
 
 # scenario_sections prints the names of all sections.

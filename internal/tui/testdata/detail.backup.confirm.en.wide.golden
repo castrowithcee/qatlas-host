@@ -1,31 +1,31 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks  [2 ▣ Stack detail]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                                                                     
                                                                                                                         
   Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
                                                                                                                         
-                     ╔═════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Data directories   ║ data/db                                                                                         ║
-                     ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝
-                     folders below the stack folder that are saved                                                      
-                     ╭─────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Volumes            │  [x] app-data  [x] old-volume (!)  [ ] db-data                                                  │
-                     ╰──────╔═ Backup of a stack ══════════════════════════════════════════╗───────────────────────────╯
-                     ╭──────║ ⚠ Save the backup of the stack demo-stack?                   ║───────────────────────────╮
-  Command            │ pg_du║                                                              ║                           │
-                     ╰──────║ A commit with the new settings is created in the stack       ║───────────────────────────╯
-                     ╭──────║ repository and pushed to its remote. The backup acts on the  ║───────────────────────────╮
-  Keep (number)      │ 3    ║ next update.                                                 ║                           │
-                     ╰──────║ data directories: data/db                                    ║───────────────────────────╯
-                     ╭──────║ volumes: app-data, old-volume                                ║───────────────────────────╮
-  Maximum age (days) │ 30   ║ command: pg_dump --clean                                     ║                           │
-                     ╰──────║ keep the newest 3                                            ║───────────────────────────╯
-                            ║ remove after 30 days                                         ║                            
-                            ║                                                              ║                            
-                            ║ [ yes, do it ]  [ enter cancel ]                             ║                            
-                            ║ y yes, do it  n/esc/enter cancel                             ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Backups for this stack │ on                                                                                        ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Data directories       │ data/db                                                                                     │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Volumes                │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              │
+                         ╰──╔═ Backup of a stack ══════════════════════════════════════════╗───────────────────────────╯
+                         ╭──║ ⚠ Save the backup of the stack demo-stack?                   ║───────────────────────────╮
+  Command                │ p║                                                              ║                           │
+                         ╰──║ A commit with the new settings is created in the stack       ║───────────────────────────╯
+                         ╔══║ repository and pushed to its remote. The backup acts on the  ║═══════════════════════════╗
+> Keep (number)          ║ 4║ next update.                                                 ║                           ║
+                         ╚══║ backup.retention.keep: 3 -> 4                                ║═══════════════════════════╝
+                         the║                                                              ║ set                        
+                         ╭──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
+  Maximum age (days)     │ 3║ y yes, do it  n/esc/enter cancel                             ║                           │
+                         ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
