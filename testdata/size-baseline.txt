@@ -332,7 +332,7 @@ file internal/proposals/proposals.go 569
 file internal/registry/client.go 706
 file internal/service/inspect.go 844
 file internal/service/monitor.go 648
-file internal/service/repo.go 569
+file internal/service/repo.go 518
 file internal/service/servicetest/servicetest.go 572
 file internal/service/sourceremote.go 639
 file internal/service/sources.go 842
