@@ -23,7 +23,7 @@ const (
 )
 
 func changesKeys() []kittui.Action {
-	return []kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "="), act(actCommit, kittui.LevelLetter, textKeyCommit, ">")}
+	return []kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "="), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}
 }
 
 // opChanges labels the writes of the view; no branch reads it, so it shares the one of the return.
@@ -41,6 +41,10 @@ type stackChanges struct {
 	gen     int
 	diff    *changeDiff
 	diffGen int
+	// want is the stack whose file the list marks once read, commitAsk set while the commit it was opened for waits
+	// for the list.
+	want      string
+	commitAsk bool
 }
 
 // changeDiff is the diff of one file: read, failed with note, or shown in text.
@@ -69,8 +73,12 @@ func (m *Model) folderChanged(f control.SourceStatus) bool {
 // without changes says so.
 func (m *Model) openFolderChanges(v *fileView) (tea.Cmd, bool) {
 	f, ok := m.sf.folder, v != nil
+	stack := ""
 	if !ok {
 		f, ok = m.selectedFolder()
+	}
+	if !ok {
+		f, stack, ok = m.rowFolder()
 	}
 	switch {
 	case !ok:
@@ -79,13 +87,18 @@ func (m *Model) openFolderChanges(v *fileView) (tea.Cmd, bool) {
 		m.warn(m.text.Lookup(textChangesFolderClean, f.Path))
 		return nil, true
 	}
+	return m.openChangesOf(f, stack), true
+}
+
+// openChangesOf opens the view for the folder f; stack, when set, is the stack whose file the list marks.
+func (m *Model) openChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 	c := &m.sf.changes
 	if c.list == nil {
 		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColFile}, {Title: textColKind},
 			{Title: textColStack, Flex: true}}, Keys: listKeys(), Search: kittui.SearchByKey, Empty: textChangesNone}, m.keys, m.text)
 		if err != nil {
 			m.failure = m.text.Lookup(kittui.TextError, err.Error())
-			return nil, true
+			return nil
 		}
 		l.SetFocused(true)
 		c.list = l
@@ -94,8 +107,8 @@ func (m *Model) openFolderChanges(v *fileView) (tea.Cmd, bool) {
 		c.res, c.head = control.SourceChangesResult{}, ""
 		m.fillChanges()
 	}
-	c.open, c.folder, c.diff = true, f, nil
-	return m.readChanges(), true
+	c.open, c.folder, c.diff, c.want, c.commitAsk = true, f, nil, stack, false
+	return m.readChanges()
 }
 
 // changesMsg carries the changes of the folder the view shows, with the head of the folder read before them.
@@ -116,6 +129,7 @@ func (msg changesMsg) applyTo(m *Model) {
 		c.res, c.head = msg.res, msg.head
 		m.fillChanges()
 	}
+	m.afterChangesRead(c)
 }
 
 // readChanges reads the changes of the folder of the view again. The head is read first: a commit that moves it in
@@ -326,7 +340,7 @@ func (m *Model) changesHint(f control.SourceStatus) []kittui.Hint {
 	if !m.folderChanged(f) {
 		return nil
 	}
-	return []kittui.Hint{{Action: actChanges, Label: textKeyChanges, Priority: 2}}
+	return []kittui.Hint{{Action: actChanges, Label: textKeyChanges, Priority: 2}, {Action: actCommit, Label: textKeyCommit, Priority: 3}}
 }
 
 // changesTarget makes rows rows from row y of the workspace a click that opens the view.

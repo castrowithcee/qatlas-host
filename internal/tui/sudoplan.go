@@ -63,7 +63,7 @@ func (m *Model) sudoStepDone(gen, index int, kind actionKind, stack string) func
 		if res, ok := decodeSudoStep(kind, stack, r); ok {
 			msg.result = res
 		} else {
-			msg.err = sudoProblem(r.problem)
+			msg.err = sudoFailed(r.problem, r.code)
 		}
 		return m.applyStep(msg)
 	}

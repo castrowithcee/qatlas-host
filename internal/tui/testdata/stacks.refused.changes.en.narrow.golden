@@ -1,0 +1,24 @@
+◆ qhost  ● uncommitted  window closed           [?] help
+  [1 Stacks] 2 3 4 5 6                                  
+────────────────────────────────────────────────────────
+  deploy finished: 0 ok, 1 failed                       
+                                                        
+  demo-stack  failed                                    
+    the service refused the request: the stack has local
+    changes in the working copy and is skipped          
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+n/esc/enter close  e show changes             ↑/↓ scroll
