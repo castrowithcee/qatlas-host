@@ -10,15 +10,15 @@
   expires    11-13 18:00                                                        
   state      open                                                               
                                                                                 
-  Proposed                                                                      
-    days[0]: "mon"                                                              
-    days[1]: "thu"                                                              
-    start: "02:30"                                                              
-                                                                                
   Effect if applied now                                                         
     The maintenance window of the host would change:                            
        days                                                                     
-       before: "sun"                                                            
-       after:  "mon,thu"                                                        
-esc back  A approve  N reject  m menu  R reload  1-6 area  q quit               
-                                                               ↑/↓ scroll  19/22
+       - before: "sun"                                                          
+       + after:  "mon,thu"                                                      
+       start                                                                    
+       - before: "03:00"                                                        
+       + after:  "02:30"                                                        
+                                                                                
+  ▸ Proposed, full content (3 values)                                           
+esc back  A approve  space show content  N reject  m menu  R reload  1-6 area   
+q quit                                                                ↑/↓ scroll

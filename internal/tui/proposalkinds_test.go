@@ -69,6 +69,7 @@ func kindsBackend() *fakeBackend {
 func TestKindSettingsViewShowsContentAndDifferenceWithTheCommandMarked(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, " ")
 	contains(t, m, "stack settings", "stack: demo", "Proposed", "Effect if applied now", "These settings would change:",
 		"update.mode", "before: \"manual\"", "!! backup.command[0]",
 		"The backup command runs on the host later", "approve", "reject")
@@ -84,6 +85,7 @@ func TestKindSettingsViewNeverCutsTheBackupCommandOrAnAddress(t *testing.T) {
 	raw, _ := json.Marshal(long)
 	b.proposalContents["p-0011"] = string(raw)
 	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, " ")
 	var all strings.Builder
 	for _, l := range m.proposalLines(116) {
 		all.WriteString(strings.TrimSpace(l))
@@ -196,7 +198,7 @@ func TestKindSettingsFailedWriteIsKeptAsFailedResult(t *testing.T) {
 func TestKindWindowViewAndApprove(t *testing.T) {
 	b := kindsBackend()
 	m := proposalOpen(t, b, true, kindWindowRow)
-	contains(t, m, "maintenance window", "The maintenance window of the host would change:", "days[0]", "start", "before: \"03:00\"", "after:  \"02:30\"")
+	contains(t, m, "maintenance window", "The maintenance window of the host would change:", "days", "start", "before: \"03:00\"", "after:  \"02:30\"")
 	send(m, "A")
 	contains(t, m, "Approve proposal p-0012 and set this maintenance window?", "after:  \"02:30\"")
 	if len(b.hostWindows) != 0 {
@@ -274,17 +276,27 @@ func TestGoldenProposalsViewWindow(t *testing.T) {
 	goldenKinds(t, "proposals.view.window", kindWindowRow)
 }
 
-func goldenKinds(t *testing.T, prefix string, row int) {
+func goldenKinds(t *testing.T, prefix string, row int, keys ...string) {
+	goldenKindsWith(t, prefix, row, nil, keys...)
+}
+
+// goldenKindsWith draws the proposal of row after setup changed the backend and keys were sent in the view.
+func goldenKindsWith(t *testing.T, prefix string, row int, setup func(*fakeBackend), keys ...string) {
 	t.Helper()
 	for name, lang := range goldenLangs {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
-				m := proposalModel(t, lang, kindsBackend(), true, dim[0], dim[1])
+				b := kindsBackend()
+				if setup != nil {
+					setup(b)
+				}
+				m := proposalModel(t, lang, b, true, dim[0], dim[1])
 				send(m, "5")
 				for range row {
 					send(m, "down")
 				}
 				send(m, "enter")
+				send(m, keys...)
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")

@@ -10,19 +10,16 @@
   läuft ab     11-13 18:00                                                                                              
   Zustand      offen                                                                                                    
                                                                                                                         
-  Vorgeschlagen                                                                                                         
-    days[0]: "mon"                                                                                                      
-    days[1]: "thu"                                                                                                      
-    start: "02:30"                                                                                                      
-                                                                                                                        
   Wirkung bei Anwendung jetzt                                                                                           
     Das Wartungsfenster des Hosts würde sich ändern:                                                                    
        days                                                                                                             
-       vorher:  "sun"                                                                                                   
-       nachher: "mon,thu"                                                                                               
+       - vorher:  "sun"                                                                                                 
+       + nachher: "mon,thu"                                                                                             
        start                                                                                                            
-       vorher:  "03:00"                                                                                                 
-       nachher: "02:30"                                                                                                 
+       - vorher:  "03:00"                                                                                               
+       + nachher: "02:30"                                                                                               
+                                                                                                                        
+  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                                                                       
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -37,4 +34,7 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  A freigeben  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden                            ↑/↓ Scrollen
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc Zurück  A freigeben  space Inhalt zeigen  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden       ↑/↓ Scrollen
