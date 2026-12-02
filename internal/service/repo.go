@@ -113,12 +113,12 @@ type repoService struct {
 	// stopped tells whether the engine holds the stopped mark of a stack.
 	stopped func(name string) *control.HoldInfo
 	// probe reads the host key of a server; tests replace it.
-	probe         func(ctx context.Context, host, port string) (hostkey.Key, error)
-	hostBackupOff func() bool
+	probe func(ctx context.Context, host, port string) (hostkey.Key, error)
+	hostFacts
 }
 
 func newRepoService(stateDir string, keys *credentials.Store, set *sourceSet, hostBackupOff func() bool) *repoService {
-	return &repoService{stateDir: stateDir, keys: keys, set: set, probe: hostkey.Probe, hostBackupOff: hostBackupOff}
+	return &repoService{stateDir: stateDir, keys: keys, set: set, probe: hostkey.Probe, hostFacts: hostFacts{hostBackupOff: hostBackupOff}}
 }
 
 func (s *repoService) knownHosts() string { return filepath.Join(s.stateDir, knownHostsFile) }
@@ -518,7 +518,7 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 			return nil, gitFailure(err)
 		}
 		// Only the local mode has no remote a versioned secret could reach.
-		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.backupOff())
+		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.checkOptions(ctx)...)
 		if err != nil {
 			return nil, gitFailure(err)
 		}

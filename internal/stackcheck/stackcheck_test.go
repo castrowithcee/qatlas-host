@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -572,5 +573,26 @@ func TestLaterComposeFileOverridesTheHealthcheck(t *testing.T) {
 	})
 	if f := has(checkFiles(t, files, fakeGit{}), RuleWeakHealthcheck); f != nil {
 		t.Fatalf("unexpected %+v", *f)
+	}
+}
+
+func TestSlowFirstProbeWarnsWithTheFix(t *testing.T) {
+	probes := SlowProbes(map[string][]SlowProbe{"demo-stack": {{Container: "app", Delay: 5 * time.Minute}}})
+	rep, err := Check(context.Background(), load(t, demoFiles()), fakeGit{}, false, probes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []Finding
+	for _, f := range rep[0].Findings {
+		if f.Rule == RuleSlowFirstProbe {
+			got = append(got, f)
+		}
+	}
+	if len(got) != 1 || got[0].Severity != SeverityWarning || !strings.Contains(got[0].Cause, "container app") ||
+		!strings.Contains(got[0].Cause, "5m0s") || !strings.Contains(got[0].Fix, "start_interval") {
+		t.Errorf("findings = %+v", got)
+	}
+	if strings.Contains(strings.Join(rules(checkFiles(t, demoFiles(), fakeGit{})), " "), RuleSlowFirstProbe) {
+		t.Error("no probes, no finding")
 	}
 }

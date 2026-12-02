@@ -756,7 +756,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		res.StacksError = "the stacks of the folder cannot be read: " + printable(v.loadErr.Error())
 		return nil
 	}
-	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.backupOff())
+	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.checkOptions(ctx)...)
 	if err != nil {
 		return gitFailure(err)
 	}
