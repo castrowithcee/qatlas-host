@@ -17,3 +17,17 @@ func TestSourcesTopicNamesTheGitCheckAndNoLongerAdvisesGroupAccess(t *testing.T)
 		}
 	}
 }
+
+func TestSourcesShortFormIsShortAndPointsToTheManpage(t *testing.T) {
+	if n := strings.Count(sourcesShort, "\n") + 1; n > 24 {
+		t.Errorf("the short sources topic has %d lines, at most 24", n)
+	}
+	if !strings.Contains(sourcesShort, "man qhost") {
+		t.Error("the short sources topic does not point to the manpage")
+	}
+	for _, topic := range All() {
+		if topic.Name == "sources" && (topic.Full != sourcesTopic || topic.Text != sourcesShort) {
+			t.Error("the sources topic does not carry both forms")
+		}
+	}
+}

@@ -194,6 +194,11 @@ var entries = []Entry{
 	hostCmd("usage.history", ClassRead, "Read the history of the host load for a period: CPU share, load average, memory, swap and file systems, as raw values, minutes or hours.",
 		object(nil, props{"from": timestamp(), "to": timestamp(), "resolution": oneOf("auto", "raw", "minute", "hour"),
 			"metrics": strList()}), "host usage-history"),
+	hostCmd("usage.history.set", ClassChange, "Turn the history of the host load on or off and set how long each resolution is kept: raw values 1 hour to 7 days, minutes 1 to 90 days, hours 7 days to 5 years, each at least as long as the one before. Absent fields keep their value.",
+		object(nil, props{"enabled": boolean(), "raw_seconds": integer(), "minute_seconds": integer(), "hour_seconds": integer()}),
+		"host usage-history-settings set"),
+	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
+		"host usage-history-settings show"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),

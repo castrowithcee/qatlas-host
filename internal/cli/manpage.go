@@ -9,7 +9,7 @@ import (
 
 // writeManpages writes the manpages of the program into dir, as the release build does.
 func writeManpages(program *cobracli.Program, dir string) error {
-	return program.Manpage(dir, `The same text is printed by \fBqhost help\fP.`,
+	return program.Manpage(dir, `\fBqhost help\fP prints the same topics, some in a short form; this page has the complete text.`,
 		func(root *cobra.Command, dir string) error {
 			return doc.GenManTree(root, &doc.GenManHeader{Title: "QHOST", Section: "1"}, dir)
 		})

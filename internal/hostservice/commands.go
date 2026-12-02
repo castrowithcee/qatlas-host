@@ -67,6 +67,8 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, hostRecord},
 		{control.HostCommandsSetCommand, auditlog.OperationProposalCommands, control.ClassChange, s.commandsSet},
 		{control.HostCommandsStatusCommand, auditlog.OperationProposalRead, control.ClassRead, s.commandsStatus},
+		{control.HostUsageHistorySetCommand, auditlog.OperationUsageHistorySettings, control.ClassChange, s.historySet},
+		{control.HostUsageHistorySettingsCommand, auditlog.OperationUsageRead, control.ClassRead, s.historySettings},
 		{control.HostUsageStreamCommand, auditlog.OperationUsageRead, control.ClassRead, s.startUsageStream},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
