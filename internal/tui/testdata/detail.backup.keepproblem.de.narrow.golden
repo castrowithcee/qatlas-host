@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                         [esc] Zurück
+◆ qhost  Wartungsfenster zu                             [esc] Zurück  [F9] Hilfe
   1 [2 Stack-Details] 3 4 5 6 7                                                 
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
@@ -7,16 +7,16 @@
   bleiben unverändert.                                                          
                                                                                 
   …                                                                             
-                       ╔═══════════════════════════════════════════════════════╗
-> Aufbewahren (Anzahl) ║ 0_                                                    ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       so viele neueste Backups bleiben, mindestens 1; leer     
-                       behält 7, wenn kein Alter gesetzt ist                    
-                       [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. -     
-                       Korrigiere das Feld.                                     
-                       ╭───────────────────────────────────────────────────────╮
-  Höchstalter (Tage)   │ 30                                                    │
-                       ╰───────────────────────────────────────────────────────╯
+                           ╔═══════════════════════════════════════════════════╗
+> Aufbewahren (Anzahl)     ║ 0_                                                ║
+                           ╚═══════════════════════════════════════════════════╝
+                           so viele neueste Backups bleiben, mindestens 1; leer 
+                           behält 7, wenn kein Alter gesetzt ist                
+                           [!] Die Anzahl ist eine ganze Zahl ab 1 oder leer. - 
+                           Korrigiere das Feld.                                 
+                           ╭───────────────────────────────────────────────────╮
+  Höchstalter (Tage)       │ 30                                                │
+                           ╰───────────────────────────────────────────────────╯
                                                                                 
                                                                                 
                                                                                 

@@ -4,7 +4,9 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/user"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -202,6 +204,17 @@ func openStackDir(st Stack) (*nofollow.Dir, error) {
 	return nofollow.Open(filepath.Dir(st.Dir), st.Folder)
 }
 
+// lookupGroupID is the group database lookup of groupExists; tests replace it.
+var lookupGroupID = user.LookupGroupId
+
+// groupExists reports whether the group gid has a name in the group database. A number without one is left behind
+// by a removed account and must not be handed on to a file that holds secrets; any other error keeps the group.
+func groupExists(gid uint32) bool {
+	_, err := lookupGroupID(strconv.FormatUint(uint64(gid), 10))
+	var unknown user.UnknownGroupIdError
+	return !errors.As(err, &unknown)
+}
+
 // writeSecretLines replaces secrets.env atomically: a temporary file with mode 0600 in the same folder,
 // synced, renamed over the target, then the folder synced. A failure leaves the old file as it was. No level
 // from the stack folder down is a link.
@@ -238,7 +251,9 @@ func writeSecretLines(st Stack, lines []string) error {
 	mode := os.FileMode(0o600)
 	if oldErr == nil {
 		mode = old.Mode.Perm() & 0o770 // an existing file keeps its mode, never with rights for others
-		_ = f.Chown(-1, int(old.GID))  // only a member of the group may set it; else the default group stays
+		if groupExists(old.GID) {
+			_ = f.Chown(-1, int(old.GID)) // only a member of the group may set it; else the default group stays
+		}
 	}
 	if err := f.Chmod(mode); err != nil {
 		return fmt.Errorf("set the file mode: %w", err)

@@ -140,10 +140,10 @@ tui_folder_to() {
 }
 
 # tui_click presses and releases the left mouse button at the first cell of the text $1 on the screen, as a
-# terminal reports it (SGR, 1-based), and fails when the text is not on the screen. awk counts bytes, so the
-# continuation bytes of the icons before the text are taken off; an icon is one cell wide.
+# terminal reports it (SGR, 1-based), and fails when the text is not on the screen. awk counts bytes in the C
+# locale, so the continuation bytes of the icons before the text are taken off; an icon is one cell wide.
 tui_click() {
-	cell=$(tui_screen | awk -v t="$1" 'i = index($0, t) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR; exit }')
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" 'i = index($0, t) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR; exit }')
 	[ -n "$cell" ] || fail "cannot click '$1', it is not on the screen: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
@@ -231,13 +231,16 @@ tui_subtab() {
 	sleep 0.3
 }
 
-# tui_key_generate runs the form of the deploy key view and chooses to generate; the result dialog is closed.
+# tui_key_generate runs the form of the deploy key view and chooses to generate; the question is answered with y,
+# the result dialog is closed and the focus leaves the form, so that one esc closes the view.
 tui_key_generate() {
 	tui_send e
 	tui_wait 'store an existing key' 10
 	tui_send Right
 	sleep 0.3
 	tui_send F2
+	tui_wait 'Generate the deploy key for' 15
+	tui_send y
 	tui_wait 'The deploy key is generated' 30
-	tui_send Enter
+	tui_send Enter Escape
 }

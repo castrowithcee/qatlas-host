@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 const (
@@ -47,42 +48,6 @@ func completedOneShot(c docker.Container) bool {
 	return err == nil && code == 0
 }
 
-// MonitorEvent is one transition of the container monitor: a stack's containers failed, run again, or its
-// repair was halted. Exactly one failed event is sent per failure and one recovered event when it ends; a
-// halted event is sent once per halt.
-type MonitorEvent struct {
-	Stack string
-	// Kind is the engine.Failure* kind of the failure; for a recovery, the kind it had.
-	Kind string
-	// Container is the name of the container (the Compose service for a missing one); may be empty.
-	Container string
-	Recovered bool
-	// Restarted is set on a recovery that followed a repair attempt.
-	Restarted bool
-	// Halted is set when the repair attempts did not end the failure; Attempts is how many were made.
-	Halted   bool
-	Attempts int
-	// Cause is notifier.CauseBackupMissing on a halt because the update under observation could not be rolled
-	// back; Error then says why.
-	Cause, Error string
-	// Since is when the failure was first observed; Time is when this transition was found.
-	Since, Time time.Time
-}
-
-func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
-	if ev.Recovered {
-		log.Info("container failure recovered", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container,
-			"since", ev.Since.UTC().Format(time.RFC3339), "restarted", ev.Restarted)
-		return
-	}
-	if ev.Halted {
-		log.Warn("container failure not repaired; repair halted until resume", "stack", ev.Stack, "kind", ev.Kind,
-			"container", ev.Container, "attempts", ev.Attempts, "cause", ev.Cause, "error", ev.Error)
-		return
-	}
-	log.Warn("container failure", "stack", ev.Stack, "kind", ev.Kind, "container", ev.Container)
-}
-
 // monitorEngine is the part of the engine the monitor uses.
 type monitorEngine interface {
 	Snapshot() (engine.Snapshot, error)
@@ -91,6 +56,7 @@ type monitorEngine interface {
 	Repair(ctx context.Context, stack string, rec engine.Repair, restart func(ctx context.Context) error) (bool, error)
 	RecordRepair(stack string, rec *engine.Repair) (bool, error)
 	RollbackUpdate(ctx context.Context, stack, commit string, f engine.Failure) (engine.RunInfo, error)
+	RecordReadiness(stack, run string, r *engine.Readiness) (bool, error)
 }
 
 type monitorConfig struct {
@@ -103,7 +69,12 @@ type monitorConfig struct {
 	UnhealthyAfter time.Duration
 	StackDirs      func() map[string]string
 	Hook           func(MonitorEvent)
+	Changed        func() // told when a container differs from the last reading; may be nil
 	Log            *slog.Logger
+	// HTTPChecks returns the HTTP checks of the own stacks by name, nil for no readiness checks; Probe makes one
+	// request of a check, nil means compose.Checker.Ready. See readiness.
+	HTTPChecks func() map[string]stacks.HTTPCheck
+	Probe      func(ctx context.Context, h stacks.HTTPCheck) bool
 }
 
 type restartSample struct {
@@ -116,7 +87,8 @@ type restartSample struct {
 // repair when they do not help. A failure in the observation time of an update gets one restart and then the
 // rollback of the update. It holds no engine lock while it talks to Docker. A stack is evaluated only if
 // it was deployed, is not stopped, not paused (a failed rollback or 'qhost stack pause' alike) and has no run
-// or action active; a failed reading marks nothing.
+// or action active; a failed reading marks nothing. After each reading it checks the readiness of the stacks
+// with an HTTP check, see readiness.
 type containerMonitor struct {
 	monitorConfig
 	// Per container ID, only for containers evaluated in the last reading.
@@ -128,6 +100,8 @@ type containerMonitor struct {
 	failing bool
 	// repairErr is the last refusal of a repair attempt per stack, so a lasting one is logged once.
 	repairErr map[string]string
+	events    monitorEvents
+	digest    containerDigest
 }
 
 // repairAttempt is a repair attempt that is due. containers are the IDs to restart, none for the whole stack;
@@ -161,18 +135,6 @@ func newContainerMonitor(cfg monitorConfig) *containerMonitor {
 		restarts: map[string][]restartSample{}, clean: map[string]int{}, repairErr: map[string]string{}}
 }
 
-// run reads until ctx ends.
-func (m *containerMonitor) run(ctx context.Context) {
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-m.Clock.After(m.Interval):
-		}
-		m.step(ctx)
-	}
-}
-
 func (m *containerMonitor) streak(err error, what string) {
 	if err == nil {
 		m.failing = false
@@ -187,6 +149,7 @@ func (m *containerMonitor) streak(err error, what string) {
 // step makes one reading and evaluates it.
 func (m *containerMonitor) step(ctx context.Context) {
 	dirs := m.StackDirs()
+	m.events.setOwn(dirs)
 	if len(dirs) == 0 {
 		// No binding or an unreadable working copy: nothing is known to be own, so nothing is touched.
 		return
@@ -203,24 +166,20 @@ func (m *containerMonitor) step(ctx context.Context) {
 		m.streak(err, "the containers")
 		return
 	}
-	// A run that ended between the two snapshots may have left the containers mid-change in the reading.
+	// A run or action that began or ended between the two snapshots may have left the containers mid-change in the reading.
 	after, err := m.Engine.Snapshot()
 	if err != nil {
 		m.streak(err, "the engine state")
 		return
 	}
 	m.streak(nil, "")
-	busy := map[string]bool{}
-	for n := range before.Active {
-		busy[n] = true
-	}
-	for n := range after.Active {
-		busy[n] = true
-	}
+	m.noteContainers(all)
+	busy := busyStacks(before, after)
 	// The attempts run after the evaluation, so a slow restart does not age the reading of the other stacks.
 	for _, a := range m.evaluate(m.Clock.Now(), dirs, after.State.Stacks, busy, all) {
 		m.attempt(ctx, a)
 	}
+	m.readiness(ctx, dirs)
 }
 
 func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, states map[string]engine.StackState,
@@ -301,7 +260,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 			if !m.record(name, &f, st.Services) {
 				continue
 			}
-			m.Hook(MonitorEvent{Stack: name, Kind: kind, Container: container, Since: f.Since, Time: now.UTC()})
+			m.Hook(MonitorEvent{Stack: name, Kind: kind, Container: container, Cause: m.events.cause(now, cs, failed, container), Since: f.Since, Time: now.UTC()})
 			open = &f
 		case kind != "":
 			m.clean[name] = 0
@@ -514,7 +473,7 @@ func (m *containerMonitor) rollback(ctx context.Context, a repairAttempt) {
 			delete(m.restarts, id)
 		}
 		m.Log.Info("update rollback started after a failure in its observation time", "stack", a.stack,
-			"commit", a.update, "run", info.ID)
+			"commit", a.update, "run", info.ID, "kind", a.failure.Kind)
 		return
 	case errors.Is(err, engine.ErrBackupMissing):
 		now := m.Clock.Now().UTC()

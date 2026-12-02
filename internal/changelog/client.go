@@ -177,12 +177,14 @@ func (c *Client) Changelogs(ctx context.Context, src Source, current, target str
 		return res
 	}
 	res.Link = src.Repo.ReleasesURL()
-	tc, ok := version.ParseCore(target)
+	tp, ok := version.Split(target)
 	if !ok {
 		res.Reason = ReasonNotComparable
 		return res
 	}
-	cc, haveCur := version.ParseCore(current)
+	tc := tp.Core
+	cp, haveCur := version.Split(current)
+	cc := cp.Core
 	if haveCur && cc.Compare(tc) >= 0 {
 		res.Reason = ReasonNoReleases
 		return res
@@ -209,6 +211,13 @@ func stripPackage(tag, name string) string {
 	return tag
 }
 
+// releaseCore reads the version of a release tag, which has no prefix or "v". The target and the current tag
+// of a stack may carry any prefix.
+func releaseCore(tag string) (version.Core, bool) {
+	p, ok := version.Split(tag)
+	return p.Core, ok && (p.Prefix == "" || p.Prefix == "v")
+}
+
 func normalize(tag, name string) string { return strings.TrimPrefix(stripPackage(tag, name), "v") }
 
 // pick selects the releases in (cur, target], newest first, one per version.
@@ -219,7 +228,7 @@ func pick(all []Release, name string, cur version.Core, haveCur bool, tc version
 	}
 	var items []item
 	for _, r := range all {
-		core, ok := version.ParseCore(stripPackage(r.Tag, name))
+		core, ok := releaseCore(stripPackage(r.Tag, name))
 		if !ok || core.Compare(tc) > 0 {
 			continue
 		}
@@ -322,7 +331,7 @@ func (c *Client) fetch(ctx context.Context, repo Repo) ([]Release, Reason) {
 			if r.Draft {
 				continue
 			}
-			core, ok := version.ParseCore(stripPackage(r.TagName, repo.Name))
+			core, ok := releaseCore(stripPackage(r.TagName, repo.Name))
 			if !ok {
 				continue
 			}

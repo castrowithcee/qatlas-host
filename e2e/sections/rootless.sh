@@ -173,7 +173,7 @@ scenario_source_engine() {
 	out=$(qd --output json stack settings demo-rootless) || fail "stack settings of demo-rootless failed after the change: $out"
 	printf '%s' "$out" | jq -e '.configured == true and .settings.check.containers == false' >/dev/null ||
 		fail "the instance does not hold the new settings: $out"
-	docker exec "$host" git -c "safe.directory=$sr_base" -C "$sr_base" log --format=%s | grep -qx 'qhost: settings of demo-rootless' ||
+	docker exec "$host" git -c "safe.directory=$sr_base" -C "$sr_base" log --format=%s | grep -qx 'qhost: settings of demo-rootless: update added, check added' ||
 		fail 'the stack folder of the instance has no settings commit'
 	out=$(qd_fails stack settings demo-rootless --engine system) || fail "the system service answered for demo-rootless: $out"
 
@@ -570,7 +570,7 @@ scenario_backup_rootless() {
 	rl_docker load -q -i /tmp/e2e-backup-helper.tar >/dev/null || fail 'the rootless engine cannot load the helper image'
 	docker exec "$host" rm -f /tmp/e2e-backup-helper.tar
 	rl_docker image inspect "$backup_image" >/dev/null || fail 'the rootless engine does not have the helper image'
-	docker exec "$host" sh -ec "printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance $rootless_user --backup-image $backup_image\n' >'$bk_dropin' &&
+	docker exec "$host" sh -ec "printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance $rootless_user --backup-image $backup_image --run-gap 2s,20s\n' >'$bk_dropin' &&
 		systemctl daemon-reload" || fail 'cannot write the drop-in of the instance'
 	docker exec "$host" test -f "/etc/systemd/system/$bk_unit.d/10-stack-folders.conf" || fail 'the drop-in of the stack folders is gone'
 	bkr_restart

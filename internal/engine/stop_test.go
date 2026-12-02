@@ -29,7 +29,7 @@ func TestRunWithoutBackupRulesDoesNotStopTheStack(t *testing.T) {
 func TestRunWithBackupRulesStopsBeforeTheBackup(t *testing.T) {
 	r := rollbackRig(t, "web")
 	r.poll()
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	if st := r.stack("web"); st.LastRun.Backup != backupID {
 		t.Fatalf("run = %+v", st.LastRun)
 	}
@@ -51,7 +51,7 @@ func TestNoBackupAfterAPredictedBackupGoesOn(t *testing.T) {
 	r := rollbackRig(t, "web")
 	r.dep.lateNoRules = true
 	r.poll()
-	if got := r.dep.stepsOf("web"); !slices.Equal(got, []string{"stop", "backup", "pull", "up", "check"}) {
+	if got := r.dep.stepsOf("web"); !slices.Equal(got, []string{"pull", "stop", "backup", "up", "check"}) {
 		t.Fatalf("steps = %q", got)
 	}
 	if st := r.stack("web"); st.Deployed != commit(2) || st.LastRun.Backup != "" {

@@ -15,6 +15,9 @@ import (
 func run(t *testing.T, args ...string) (code int, stdout, stderr string) {
 	t.Helper()
 	var out, errOut bytes.Buffer
+	if rootlessDefault != nil && len(args) > 1 && args[0] == "source" && (args[1] == "add" || args[1] == "inspect") {
+		args = append(slices.Clone(args), "--engine", "rootless:alice")
+	}
 	code = Run(args, &out, &errOut)
 	return code, out.String(), errOut.String()
 }
@@ -79,7 +82,7 @@ func TestManpage(t *testing.T) {
 
 func TestCommandTree(t *testing.T) {
 	stackCommands := []string{"backup", "changelog", "check", "datadir", "deploy", "list", "log", "pause", "pin", "promote", "restart", "resume", "rollback", "runs",
-		"secret", "settings", "start", "stop", "unpause", "unpin", "update", "updates"}
+		"secret", "settings", "size", "start", "stop", "unpause", "unpin", "update", "updates"}
 	root, _, _, err := newRoot()
 	if err != nil {
 		t.Fatal(err)
@@ -92,7 +95,7 @@ func TestCommandTree(t *testing.T) {
 		}
 	}
 	slices.Sort(top)
-	want := []string{"audit", "container", "credential", "deploy-service", "diagnose", "grant", "hook", "hook-service", "host", "key", "manpage", "notify", "proposal", "repo", "run", "service", "source", "stack", "status", "tui", "uninstall", "update", "version", "window"}
+	want := []string{"audit", "container", "credential", "deploy-service", "diagnose", "doctor", "grant", "hook", "hook-service", "host", "key", "manpage", "notify", "proposal", "repo", "run", "service", "source", "stack", "status", "tui", "uninstall", "update", "version", "window"}
 	// Cobra adds help and completion itself; they are not part of the qhost surface.
 	var got []string
 	for _, n := range top {

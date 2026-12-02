@@ -29,8 +29,9 @@ func newRunCommand() *cobra.Command {
 		Use:   "run",
 		Short: "Run the qhost host service in the foreground",
 		Long: "run is what the host service unit starts: it serves root and the administrators of the group qhost on its\n" +
-			"channel and keeps the action log ('qhost audit') until it receives SIGTERM or SIGINT, then ends with exit\n" +
-			"code 0. It logs to stderr.",
+			"channel, checks the administrator right in /etc/group on every request and keeps the action log\n" +
+			"('qhost audit') until it receives SIGTERM or SIGINT, then ends with exit code 0. It logs to stderr. The\n" +
+			"deploy service is started by its own unit with 'qhost deploy-service run'.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := protectMemory(); err != nil {

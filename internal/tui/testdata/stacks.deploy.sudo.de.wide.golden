@@ -11,21 +11,21 @@
   [ ] wiki         1.41.0       ungeprüft      keiner       gepinnt   erfolgreich 10-27 03:10              2 Warnungen  
                                                                                                                         
                                                                                                                         
-                                                                                                                        
                             ╔═ deploy ═════════════════════════════════════════════════════╗                            
                             ║ ⚠ Deploy von demo-stack starten?                             ║                            
                             ║                                                              ║                            
-                            ║ Startet sofort einen Lauf: ein Stack mit Backup-Regeln wird  ║                            
-                            ║ zuerst gestoppt und gesichert, dann lädt, startet und prüft  ║                            
-                            ║ der Lauf den Stack und macht bei einem fehlgeschlagenen      ║                            
-                            ║ Schritt einen Rollback. Ohne Backup-Regeln läuft der Stack   ║                            
-                            ║ weiter und nur geänderte Container werden neu erzeugt.       ║                            
+                            ║ Startet sofort einen Lauf: er lädt zuerst die Images,        ║                            
+                            ║ während der Stack weiterläuft, dann wird ein Stack mit       ║                            
+                            ║ Backup-Regeln gestoppt und gesichert, und der Lauf startet   ║                            
+                            ║ und prüft den Stack und macht bei einem später               ║                            
+                            ║ fehlgeschlagenen Schritt einen Rollback. Ohne Backup-Regeln  ║                            
+                            ║ läuft der Stack weiter und nur geänderte Container werden    ║                            
+                            ║ neu erzeugt.                                                 ║                            
                             ║ $ sudo qhost stack deploy --output json -- demo-stack        ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

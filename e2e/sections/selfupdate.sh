@@ -6,8 +6,8 @@
 # program updates itself to a newer signed test release, which replaces and restarts the services, runs the transition
 # of the new program once, renews the stale unit of the receiver and the changed template of the rootless instance,
 # restarts the instance with the new program and warns about an instance unit an administrator overrides, refuses
-# tampered ones, and updates once more with the
-# deploy service put aside, which leaves its unit uninstalled.
+# tampered ones, and updates once more with the deploy service put aside, which leaves its unit uninstalled. The
+# move of a deploy service of earlier releases to root is proved by old-release with the real self-update of one.
 # Needs deploy: the running rootless instance and the bound /opt/stacks with demo-stack for the webhook.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -52,8 +52,8 @@ scenario_hook_setup() {
 		if docker exec "$host" grep '^Gid:' "/proc/$hkpid/status" | tr ' \t' '\n\n' | grep -qx "$gid"; then fail "the receiver process has the group $g as its own"; fi
 	done
 	log "scenario: qhost-hook runs as pid $hkpid: $(docker exec "$host" ps -o user=,group=,supgrp= -p "$hkpid" | tr -s ' ')"
-	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-hook/system)" = qhost-hook:qhost-deploy:770 ] ||
-		fail "/run/qhost-hook/system is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-hook/system), want qhost-hook:qhost-deploy:770"
+	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-hook/system)" = qhost-hook:qhost-hook:770 ] ||
+		fail "/run/qhost-hook/system is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-hook/system), want qhost-hook:qhost-hook:770"
 	[ "$(docker exec "$host" stat -c %U:%G:%a /etc/qhost-hook/config.json)" = root:qhost-hook:644 ] ||
 		fail "config.json is $(docker exec "$host" stat -c %U:%G:%a /etc/qhost-hook/config.json), want root:qhost-hook:644"
 	out=$(as_admin 'sudo qhost --output json hook-service setup --confirm --yes 2>&1') || fail "the repeated receiver setup failed: $out"
@@ -91,7 +91,7 @@ scenario_hook() {
 	step 'demo-stack is at 1.0.1 in automatic mode with the update trigger window'
 	if [ "$(stack_images demo-stack)" != "$image:1.0.1" ]; then
 		# The fresh clone of scenario_tui_setup has no secrets.env for demo-stack, whose compose file reads DEMO_SECRET.
-		docker exec -u qhost-deploy "$host" sh -ec "test -e /opt/stacks/demo-stack/secrets.env ||
+		docker exec "$host" sh -ec "test -e /opt/stacks/demo-stack/secrets.env ||
 			{ umask 077 && printf 'DEMO_SECRET=not-a-real-secret-e2e\n' >/opt/stacks/demo-stack/secrets.env; }" ||
 			fail 'cannot write secrets.env of demo-stack'
 		prev=$(newest_run demo-stack)
@@ -212,7 +212,7 @@ instance_template_is() {
 # scenario_selfupdate updates the installed services to a newer signed test release and refuses tampered ones.
 # The simulated host has the deploy service set up and the instance of scenario_rootless_instance running; every
 # update renews its template from the new program and restarts it. At the end the update runs once more on the same
-# host with the deploy service put aside, which is the host of an administrator who never set it up. Only
+# host with the deploy service put aside, which is the host of an administrator who never set it up.
 # scenario_uninstall follows; it puts the deploy service back.
 scenario_selfupdate() {
 	su_unit=$instance_service@$rootless_user.service
@@ -291,6 +291,9 @@ scenario_selfupdate() {
 	if printf '%s' "$out" | grep -q 'did not all run'; then fail "the transitions of v0.2.0 failed: $out"; fi
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] ||
 		fail "the transition did not run exactly once: $(docker exec "$host" cat "$transition_marker" 2>&1)"
+	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the update does not report the done move of the deploy service: $out"
+	as_admin 'qhost status >/dev/null 2>&1' || fail "qhost status fails after the update: $(as_admin 'qhost status 2>&1')"
+	qd source list >/dev/null || fail "qhost source list fails after the update: $(qd source list)"
 	log "scenario: updated to v0.2.0, host service pid $hpid -> $(service_pid qhost), deploy service pid $pid -> $(service_pid), instance pid $ipid -> $(service_pid "$su_unit"), services answering: $out"
 	# Without the override the instance runs from the renewed template.
 	docker exec "$host" sh -ec "rm $su_override && systemctl daemon-reload && systemctl restart $su_unit" || fail "cannot remove $su_override"
@@ -300,7 +303,8 @@ scenario_selfupdate() {
 
 	step 'sudo qhost update migrate repeats the transitions of the installed release without a second effect'
 	out=$(as_admin 'sudo qhost update migrate 2>&1') || fail "the repeated transitions failed: $out"
-	printf '%s' "$out" | grep -q 'transition e2e-marker: already done' || fail "the repeat does not report the done transition: $out"
+	printf '%s' "$out" | grep -q 'transition e2e-marker: already recorded' || fail "the repeat does not report the done transition: $out"
+	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the repeat does not report the moved deploy service: $out"
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] || fail 'the repeated transitions ran the transition again'
 
 	step 'a release with a tampered checksums.txt is refused and changes nothing'
@@ -354,7 +358,9 @@ scenario_selfupdate() {
 		fail "the instance $su_unit was not restarted by the update"
 	if printf '%s' "$out" | grep -qF "overrides the installed unit of $su_unit"; then fail "the update warns about an instance unit that is not overridden: $out"; fi
 	if printf '%s' "$out" | grep -q 'instances were not all renewed'; then fail "the renewal of the instance failed: $out"; fi
-	if printf '%s' "$out" | grep -q -e 'transition ' -e 'did not all run'; then fail "v0.3.0 has no transitions, but the update reports some: $out"; fi
+	# v0.3.0 has only the transition of the sources, which has nothing to do without a deploy service.
+	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the update to v0.3.0 does not report the done transition: $out"
+	if printf '%s' "$out" | grep -q -e 'transition .*applied' -e 'transition e2e-marker' -e 'did not all run'; then fail "v0.3.0 applies no transition, but the update reports one: $out"; fi
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] || fail 'the update to v0.3.0 touched the marker of the transition'
 	[ "$(service_pid qhost)" != "$hpid" ] && [ "$(service_entered qhost)" != "$hentered" ] || fail 'the host service was not restarted by the update'
 	docker exec "$host" qhost version 2>&1 | grep -q v0.3.0 || fail "the installed version is not v0.3.0: $(docker exec "$host" qhost version 2>&1)"

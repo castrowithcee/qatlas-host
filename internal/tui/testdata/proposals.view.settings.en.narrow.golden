@@ -20,5 +20,5 @@
     version: 1                                                                  
     !! The backup command runs on the host later, before each update. Read every
     word of it.                                                                 
-                                                                                
-esc back  A approve  N reject  R reload  1-7 area  q quit      ↑/↓ scroll  20/41
+esc back  A approve  N reject  m menu  R reload  1-7 area  q quit               
+                                                               ↑/↓ scroll  19/41

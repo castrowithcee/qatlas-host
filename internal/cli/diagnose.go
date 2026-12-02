@@ -10,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/diagnose"
@@ -23,7 +24,7 @@ var diagnoseEnv = func() userfile.Env { return userfile.Env{} }
 const diagnoseNotice = "The package holds the host name and paths. Check it before you pass it on."
 
 // diagnoseResult writes the package and describes it.
-func diagnoseResult(ctx context.Context, format output.Format, out string) (output.Object, error) {
+func diagnoseResult(ctx context.Context, format output.Format, out string, secrets *redact.Redactor) (output.Object, error) {
 	if out != "" {
 		abs, err := filepath.Abs(out)
 		if err != nil {
@@ -35,7 +36,8 @@ func diagnoseResult(ctx context.Context, format output.Format, out string) (outp
 	call := func(ctx context.Context, command string, args, result any) error {
 		return callFor(ctx, client.CallTimeout, serviceEndpoint(), command, args, result)
 	}
-	pkg := diagnose.Build(ctx, diagnose.Options{Call: call, Version: version})
+	pkg := diagnose.Build(ctx, diagnose.Options{Call: call, Version: version,
+		Doctor: func(ctx context.Context) (output.Result, error) { return doctorResult(ctx, secrets) }})
 	path, err := pkg.Save(diagnoseEnv(), out)
 	if err != nil {
 		return output.Object{}, &cli.Failure{Code: output.CodeRuntime, Message: "the package could not be written: " + err.Error(),
@@ -61,7 +63,7 @@ func diagnoseResult(ctx context.Context, format output.Format, out string) (outp
 	return output.Object{Fields: fields}, nil
 }
 
-func newDiagnoseCommand(program *cobracli.Program) *cobra.Command {
+func newDiagnoseCommand(program *cobracli.Program, secrets *redact.Redactor) *cobra.Command {
 	var out string
 	cmd := &cobra.Command{
 		Use:   "diagnose [--out <path>]",
@@ -70,7 +72,8 @@ func newDiagnoseCommand(program *cobracli.Program) *cobra.Command {
 			"text file and a JSON file for every part: the versions of qhost and its kit, the operating system, the state\n" +
 			"of the service, the sources with their last call and error, the stacks with versions and update mode, the\n" +
 			"result of 'qhost stack check', the last 20 runs with the logs of the 5 newest and of every failed one, the\n" +
-			"service log of the last 24 hours and the list of the containers with their engine. It holds no container logs, no env files\n" +
+			"service log of the last 24 hours, the list of the containers with their engine and the report of 'qhost doctor' (the same as\n" +
+			"'qhost doctor --output json' gives, read-only and with its texts masked; without sudo the checks that need root show as unchecked). It holds no container logs, no env files\n" +
 			"and no compose files, and it asks the service only for what 'qhost status' and its siblings show, so secret\n" +
 			"values are masked. A part that cannot be collected, also because the service is not running, is in the\n" +
 			"package with its reason, and the others are still written.\n\n" +
@@ -80,7 +83,7 @@ func newDiagnoseCommand(program *cobracli.Program) *cobra.Command {
 			"without sudo for an administrator in the group qhost, and nothing is sent anywhere.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			result, err := diagnoseResult(c.Context(), program.Format(), out)
+			result, err := diagnoseResult(c.Context(), program.Format(), out, secrets)
 			if err != nil {
 				return err
 			}

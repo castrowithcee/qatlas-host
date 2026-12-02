@@ -81,7 +81,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 			err := eng.WithStack(ctx, a.Stack, "backup", func(ctx context.Context, st stacks.Stack, deployed string) error {
 				register(st)
 				var err error
-				res, err = backups.Create(ctx, st, deployed, backupLog{log, a.Stack})
+				res, err = backups.Create(sparingObserved(ctx, eng, a.Stack), st, deployed, backupLog{log, a.Stack})
 				return err
 			})
 			if err != nil {
@@ -115,7 +115,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 			}
 			return out, nil
 		}), stackField),
-		control.BackupRestoreCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.BackupRestoreCommand: inStack(changing(noticed(eng, control.ObserveActionBackupRestore, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.BackupRestoreArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -147,7 +147,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 				return nil, answer(err)
 			}
 			return control.BackupRestoreResult{Backup: backupInfo(meta)}, nil
-		}), stackField),
+		})), stackField),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {

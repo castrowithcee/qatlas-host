@@ -24,10 +24,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 )
 
-// moveRunWait bounds the wait for the run of the moved stack, a little above the time limit of a run; movePoll is
-// how often the runs are read meanwhile. Tests shorten both.
+// moveRunWait bounds the wait for the run of the moved stack, a little above the longest wait for its turn after the
+// run before plus the longest time limit of a run; movePoll is how often the runs are read meanwhile. Tests shorten both.
 var (
-	moveRunWait = engine.DefaultRunTimeout + 5*time.Minute
+	moveRunWait = engine.DefaultGapMax + engine.LongestRunTimeout + 5*time.Minute
 	movePoll    = time.Second
 )
 
@@ -71,10 +71,10 @@ type moveRun struct {
 	res                                 control.SourceMoveResult
 	path, into, target, folder, project string
 	wasRunning                          bool
-
-	ignore  fileState
-	perms   []pathMode
-	renamed bool
+	state                               *notRunning
+	ignore                              fileState
+	perms                               []pathMode
+	renamed                             bool
 	// head is the head of the source the commit was asked to build on; landed says a commit may hold the
 	// folder, commit is it when it is known.
 	head        string
@@ -84,6 +84,7 @@ type moveRun struct {
 	runOpen     bool
 	run         control.RunInfo
 	revert      string
+	sizes       []control.StackSize
 
 	steps, back []moveStep
 	failedStep  string
@@ -99,7 +100,7 @@ func moveQuestion(res control.SourceMoveResult) string {
 
 // runConfirmedMove decides between the preview and the move. Without --yes and without a terminal it is the
 // preview only; otherwise the preview is shown, a block stops, and the move runs after the confirmation.
-func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, res control.SourceMoveResult) error {
+func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, res control.SourceMoveResult) error {
 	format := program.Format()
 	yes, _ := c.Flags().GetBool("yes")
 	if !yes && !stdinIsTerminal() {
@@ -108,17 +109,15 @@ func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracl
 	if err := folders.requireRoot(); err != nil {
 		return err
 	}
-	if !structuredFormat(format) {
-		if err := output.Encode(c.ErrOrStderr(), format, moveResult(format, res)); err != nil {
-			return err
-		}
+	if err := showMovePreview(c.ErrOrStderr(), format, yes, res); err != nil {
+		return err
 	}
 	if len(res.Blocks) > 0 {
 		return usageFailure("the move is blocked ("+strings.Join(issueCodesOf(res.Blocks), ", ")+"); nothing was changed",
 			"Fix each block as 'qhost source move "+res.Path+" --into "+res.Into+"' names it, then run the command again.")
 	}
 	return gate.Run(cobracli.Request{Question: moveQuestion(res)}, func() error {
-		return executeMove(c, program, res)
+		return executeMove(c, program, state, res)
 	})
 }
 
@@ -131,9 +130,9 @@ func issueCodesOf(list []control.SourceMoveIssue) []string {
 }
 
 // executeMove moves the project, or takes back what it did, and reports either.
-func executeMove(c *cobra.Command, program *cobracli.Program, res control.SourceMoveResult) error {
+func executeMove(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.SourceMoveResult) error {
 	m := &moveRun{c: c, ctx: c.Context(), res: res, path: res.Path, into: res.Into, target: res.Target,
-		folder: filepath.Base(res.Path), project: res.NewProject, wasRunning: len(res.Running) > 0}
+		folder: filepath.Base(res.Path), project: res.NewProject, wasRunning: len(res.Running) > 0, state: state}
 	if err := m.check(); err != nil {
 		return err
 	}
@@ -153,8 +152,8 @@ func executeMove(c *cobra.Command, program *cobracli.Program, res control.Source
 
 // check compares the preview with the folder as it is now. Nothing is changed by then.
 func (m *moveRun) check() error {
-	if m.project == "" || m.project != m.res.Project || len(m.res.PlannedFiles) == 0 || m.target != filepath.Join(m.into, m.folder) {
-		return folderFailure("the preview does not describe a complete move; nothing was changed", nil)
+	if f := m.previewMismatch(); f != "" {
+		return folderFailure("the preview does not describe a complete move ("+f+"); nothing was changed", nil)
 	}
 	for _, p := range []string{m.path, m.into} {
 		// rename and the changes of group and mode never follow a symbolic link, at no level of the paths.
@@ -262,54 +261,6 @@ func (m *moveRun) renameDir(from, to string, moved func()) error {
 	return nil
 }
 
-// setPermissions gives the service group the folder and the planned files, as source add does for a folder of
-// files, and remembers group and mode of every path first.
-func (m *moveRun) setPermissions() error {
-	_, gid, err := folders.owner(targetOf(m.ctx).account())
-	if err != nil {
-		return fmt.Errorf("cannot find the service account %s: %w", targetOf(m.ctx).account(), err)
-	}
-	plan, err := planListedFiles(m.target, gid, m.res.PlannedFiles, m.res.BindMounts)
-	if err != nil {
-		return err
-	}
-	for _, set := range []struct {
-		paths []string
-		dir   bool
-	}{{plan.dirs, true}, {plan.files, false}} {
-		for _, p := range set.paths {
-			info, ok := plainBelow(m.target, p, set.dir)
-			if !ok {
-				continue
-			}
-			rel, _ := filepath.Rel(m.target, p)
-			m.perms = append(m.perms, pathMode{rel: rel, dir: set.dir, gid: int(info.Sys().(*syscall.Stat_t).Gid),
-				mode: info.Mode() & (fs.ModePerm | fs.ModeSetuid | fs.ModeSetgid | fs.ModeSticky)})
-		}
-	}
-	return folders.applyPermissions(m.ctx, plan)
-}
-
-// restorePermissions puts back group and mode in the old folder; a path that is gone or became a link is left.
-func (m *moveRun) restorePermissions() error {
-	for _, p := range m.perms {
-		path := filepath.Join(m.path, p.rel)
-		if _, ok := plainBelow(m.path, path, p.dir); !ok {
-			continue
-		}
-		if err := folders.lchown(path, -1, p.gid); err != nil {
-			return fmt.Errorf("cannot set the group of %s back: %w", path, err)
-		}
-		if _, ok := plainBelow(m.path, path, p.dir); !ok {
-			continue
-		}
-		if err := folders.chmod(path, p.mode); err != nil {
-			return fmt.Errorf("cannot set the mode of %s back: %w", path, err)
-		}
-	}
-	return nil
-}
-
 // sourceHead is the head of the working copy of the source.
 func (m *moveRun) sourceHead() (string, error) {
 	var res control.SourceListResult
@@ -340,7 +291,7 @@ func (m *moveRun) commitFolder() error {
 	}
 	m.head = head
 	var res control.SourceFolderCommitResult
-	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Include: includedPaths(m.res.Included), Head: head, SudoUID: uint32(changeEnv.sudoUID())}
 	if err := m.callWhenFree(control.SourceFolderCommitCommand, args, &res); err != nil {
 		// An answer that was lost, as after a time-out, does not say that nothing landed.
 		if now, herr := m.sourceHead(); herr != nil || now != head {
@@ -384,7 +335,7 @@ func (m *moveRun) deploy(before map[string]bool) error {
 		for _, r := range runs.Runs {
 			if (started.ID != "" && r.ID == started.ID) || (started.ID == "" && !before[r.ID]) {
 				m.run = r
-				if r.Result != engine.ResultSucceeded {
+				if !startedResult(r.Result) {
 					return fmt.Errorf("the run %s ended %s: %s", r.ID, r.Result, r.Error)
 				}
 				return nil
@@ -499,33 +450,6 @@ func (m *moveRun) backDetail(step string) string {
 	return ""
 }
 
-// permsTodo names the group and mode of each path as they were, limited to the first ones.
-func (m *moveRun) permsTodo() string {
-	var parts []string
-	for i, p := range m.perms {
-		if i == listLimit {
-			parts = append(parts, fmt.Sprintf("and %d more", len(m.perms)-listLimit))
-			break
-		}
-		parts = append(parts, fmt.Sprintf("%s gid %d mode %04o", filepath.Join(m.path, p.rel), p.gid, p.mode.Perm()|setBits(p.mode)))
-	}
-	return "set group and mode back: " + strings.Join(parts, ", ")
-}
-
-func setBits(mode fs.FileMode) fs.FileMode {
-	var bits fs.FileMode
-	if mode&fs.ModeSetuid != 0 {
-		bits |= 0o4000
-	}
-	if mode&fs.ModeSetgid != 0 {
-		bits |= 0o2000
-	}
-	if mode&fs.ModeSticky != 0 {
-		bits |= 0o1000
-	}
-	return bits
-}
-
 func readFileState(path string) fileState {
 	info, err := os.Lstat(path)
 	switch {
@@ -581,11 +505,12 @@ func replaceFile(path string, want fileState) error {
 	return os.Rename(tmp.Name(), path)
 }
 
-// report prints the outcome, and fails unless the project moved.
+// report prints the outcome, and fails unless the project moved and its run succeeded.
 func (m *moveRun) report(format output.Format) error {
 	result, location := moveMoved, m.target
 	switch {
 	case m.cause == nil:
+		m.sizes = measureStacks(m.ctx, m.c.ErrOrStderr(), m.project)
 	case len(m.remaining) == 0:
 		result, location = moveRolledBack, m.path
 	default:
@@ -618,7 +543,7 @@ func (m *moveRun) report(format output.Format) error {
 				m.failedStep, m.cause, strings.Join(failed, "; "), location),
 			NextStep: "Finish the way back by hand: " + strings.Join(m.remaining, "; ") + "."}
 	}
-	return nil
+	return m.notReadyEnd()
 }
 
 func (m *moveRun) object(format output.Format, result, location string) output.Object {
@@ -635,6 +560,7 @@ func (m *moveRun) object(format output.Format, result, location string) output.O
 	add("project", m.project)
 	add("result", result)
 	add("location", location)
+	f = append(f, sizeFields(format, m.sizes)...)
 	addText("failed_step", m.failedStep)
 	if m.cause != nil {
 		add("error", m.cause.Error())
@@ -660,11 +586,4 @@ func (m *moveRun) object(format output.Format, result, location string) output.O
 		add("remaining", r)
 	}
 	return output.Object{Fields: f}
-}
-
-func nonNil[T any](list []T) []T {
-	if list == nil {
-		return []T{}
-	}
-	return list
 }

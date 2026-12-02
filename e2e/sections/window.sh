@@ -46,7 +46,7 @@ scenario_window() {
 	done
 	for stack in demo-paused demo-pinned; do
 		wait_for "the first run of $stack" 120 stack_idle "$stack"
-		docker exec -u qhost-deploy "$host" sh -ec "umask 077 && printf 'DEMO_SECRET=%s\n' not-a-real-secret-e2e >/opt/stacks/$stack/secrets.env"
+		docker exec "$host" sh -ec "umask 077 && printf 'DEMO_SECRET=%s\n' not-a-real-secret-e2e >/opt/stacks/$stack/secrets.env"
 		out=$(qd --output json stack deploy "$stack") || fail "deploy of $stack failed: $out"
 		run=$(printf '%s\n' "$out" | sed -n 's/.*"run": *"\([^"]*\)".*/\1/p')
 		wait_for "the run $run" 240 run_finished "$stack" "$run"
@@ -195,7 +195,7 @@ scenario_window_instances() {
 	[ "$(docker exec "$host" stat -c %U:%G:%a "${wi_file%/*}")" = root:root:755 ] ||
 		fail "${wi_file%/*} is $(docker exec "$host" stat -c %U:%G:%a "${wi_file%/*}"), want root:root:755"
 	docker exec "$host" grep -q '"schema": 1' "$wi_file" || fail "$wi_file carries no format number: $(docker exec "$host" cat "$wi_file")"
-	for u in qhost-deploy "$rootless_user"; do
+	for u in root "$rootless_user"; do
 		docker exec -u "$u" "$host" grep -q "\"start\": \"$wi_a\"" "$wi_file" || fail "the user $u of a deploy service cannot read $wi_file"
 	done
 	for e in system "$wi_engine"; do
@@ -312,8 +312,9 @@ scenario_tui() {
 	[ "$(as_admin "git ls-remote $repo refs/heads/main" | cut -f 1)" = "$head_before" ] || fail 'the question already made a commit'
 	[ "$(stack_run_count demo-cache)" = "$runs_before" ] || fail 'the question already started a run'
 
-	step 'a click on the answer runs the update as y does; while it runs the Runs area lists the run and opens its log, which follows it'
+	step 'a click on the answer runs the update as y does and opens its progress; while it runs the Runs area lists the run and opens its log, which follows it'
 	tui_click 'yes, do it'
+	tui_wait 'Update of demo-cache' 15
 	tui_send 3
 	# The list is read again on R. The run lasts a few seconds, long enough for a poll every 0.3 seconds.
 	i=0
@@ -329,7 +330,8 @@ scenario_tui() {
 	tui_wait 'step ' 10
 	log 'scenario: live run log of the update:'
 	tui_excerpt 'demo-cache  ' 8
-	tui_wait 'update finished: 1 ok, 0 failed' 120
+	# The progress view is behind Runs, so the end comes as a message.
+	tui_wait 'Update of demo-cache finished: 1 ok, 0 failed' 120
 
 	step 'l opens the log of the finished run; the update made one commit and the stack runs 1.1.0'
 	tui_send l
@@ -339,7 +341,7 @@ scenario_tui() {
 		fail "the log on the screen is not the newest run of demo-cache ($screen_run): $(tui_screen)"
 	run_log=$(qd stack log "$screen_run")
 	printf '%s' "$run_log" | grep -q ' result succeeded' || fail "the update run did not succeed: $run_log"
-	[ "$(update_steps "$run_log")" = backup,commit,push,fast-forward,pull,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
+	[ "$(update_steps "$run_log")" = pull,backup,commit,push,fast-forward,up,check ] || fail "unexpected steps of the update run: $(update_steps "$run_log")"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 1 ] || fail 'the update did not create exactly one commit'
 	tui_commit_only_version "$(as_admin 'cd ~/stacks && git rev-parse HEAD')" demo-cache 1.0.1 1.1.0
@@ -370,9 +372,12 @@ scenario_tui() {
 	tui_wait "$screen_run" 10
 	log 'scenario: the wheel scrolled the run log up and back down'
 
-	step 'two ticked stacks are updated with one question, one after another'
+	step 'two ticked stacks are updated with one question, one after another, and the open progress view shows the result'
 	head_before=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
+	# The progress view of the update of demo-cache stays open in Stacks until esc closes it.
 	tui_send 1
+	tui_wait 'Update of demo-cache' 10
+	tui_send Escape
 	tui_wait '[ ] demo-paused' 10
 	tui_cursor_to demo-paused
 	tui_send Space
@@ -390,9 +395,10 @@ scenario_tui() {
 	[ "$(stack_images demo-paused)" = "$image:1.0.0" ] && [ "$(stack_images demo-pinned)" = "$image:1.0.0" ] ||
 		fail 'a stack changed before the answer'
 	tui_send y
-	tui_wait 'update finished: 2 ok, 0 failed' 180
+	tui_wait 'Update of 2 stacks' 15
+	tui_wait 'finished: 2 ok, 0 failed' 180
 	log 'scenario: result of the two-stack update:'
-	tui_excerpt 'update finished' 8
+	tui_excerpt 'Update of 2 stacks' 12
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 2 ] || fail 'the multi-update did not create exactly two commits'
 	first_commit=$(as_admin "cd ~/stacks && git log --reverse --format=%H $head_before..HEAD" | sed -n 1p)
@@ -409,10 +415,15 @@ scenario_tui() {
 	first_end=$(printf '%s\n' "$first_log" | tail -n 1 | cut -d ' ' -f 1) second_start=$(printf '%s\n' "$second_log" | head -n 1 | cut -d ' ' -f 1)
 	[ "$(printf '%s\n%s\n' "$first_end" "$second_start" | sort | head -n 1)" = "$first_end" ] ||
 		fail "the second run started before the first ended: $first_end, $second_start"
-	log "scenario: two stacks updated one after another: $first_commit, $second_commit"
+	# The second run waited for the gap after the first, with the reason in its log and in the service log.
+	printf '%s\n' "$second_log" | grep -q ' info waited [0-9.ms]* for the gap after the run before' ||
+		fail "the log of the second run does not name its wait: $second_log"
+	window_log | grep 'run waited for its turn' | grep -q 'stack=demo-pinned' ||
+		fail "the service log does not name the wait of demo-pinned: $(window_log | grep 'waited' | tail -n 3)"
+	log "scenario: two stacks updated one after another: $first_commit, $second_commit; $(printf '%s\n' "$second_log" | grep -m 1 ' info waited ')"
 
 	step 'X asks first and stops demo-cache; status, stack list and the interface show it as stopped'
-	# The summary of the update above is still open and takes every key.
+	# The progress view of the update above is still open; esc closes it.
 	tui_send Escape
 	tui_send 1
 	tui_wait '[ ] demo-cache' 10

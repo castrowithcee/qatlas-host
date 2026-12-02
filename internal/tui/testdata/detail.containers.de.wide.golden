@@ -14,8 +14,11 @@
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ demo-stack-app-1  ok                                                                                                 │
 │   example.invalid/app:1.4.2  3h2m                                                                                    │
+│   kein Healthcheck                                                                                                   │
 │ demo-stack-db-1  ungesund                                                                                            │
 │   example.invalid/db:16  1m                                                                                          │
+│   Kommando: pg_isready -h localhost                                                                                  │
+│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no response                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
@@ -33,8 +36,5 @@
 │ API_SIGNING_KEY                                                                                                      │
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Einstellungen, Webhooks ein.                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 B zurück auf Stand davor  e Update-Regeln  b Backup  I Compose  k Prüfung  E Einstellungen entfernen  o Log  Q Dateien  
-n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  z freigeben  R Neu laden  1-7 Bereich  q Beenden     35/69
+n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  z freigeben  m Menü  R Neu laden  1-7 Bereich  q Beenden  

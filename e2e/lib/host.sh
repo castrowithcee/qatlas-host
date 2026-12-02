@@ -16,25 +16,19 @@ git_ed25519_fingerprint() {
 	docker exec "$prefix-git" ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub | cut -d ' ' -f 2
 }
 
-# release_build builds the fake release $1 (a tag) for the architecture of the host into $work/releases/$1 and
-# signs its checksums with the test key. The binary trusts that key through a source overlay of the key list, so
-# release.json and the sources stay as they are. With changed-template as $2 the binary also carries a template unit
-# of the deploy service instances with one more comment line, $work/releasebuild/$release_template, and the
-# transition e2e-marker of transition_source, the same way.
+# release_build builds the fake release $1 (a tag) of the sources for the architecture of the host into
+# $work/releases/$1 and signs its checksums with the test key. The binary trusts that key through a source overlay
+# of the key list, so release.json and the sources stay as they are. With changed-template as $2 the binary also
+# carries a template unit of the deploy service instances with one more comment line,
+# $work/releasebuild/$release_template, and the transition e2e-marker of transition_source, the same way.
 release_build() {
 	tag=$1
-	arch=$(docker exec "$host" dpkg --print-architecture)
 	dir=$work/releasebuild
 	overlay=$dir/overlay.json
 	if [ ! -f "$overlay" ]; then
 		mkdir -p "$dir"
-		ssh-keygen -q -t ed25519 -N '' -C "$prefix-release-test-key" -f "$work/keys/release"
-		printf 'qhost-release %s\n' "$(cut -d ' ' -f 1,2 "$work/keys/release.pub")" >"$dir/allowed-signers"
-		sed "s|^var extraKeyLines string\$|var extraKeyLines = \"$(cut -d ' ' -f 1,2 "$work/keys/release.pub")\"|" \
-			"$root/internal/release/release.go" >"$dir/release.go"
-		grep -q '^var extraKeyLines = "ssh-ed25519 ' "$dir/release.go" || fail 'cannot add the test key to the release key list'
-		printf '{"Replace":{"%s":"%s"}}' "$root/internal/release/release.go" "$dir/release.go" >"$dir/overlay.json"
-		sed "s|\"targets\": .*|\"targets\": [\"linux/$arch\"],|" "$root/release.json" >"$dir/release.json"
+		release_trust "$root" "$dir"
+		sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" "$root/release.json" >"$dir/release.json"
 	fi
 	if [ "${2:-}" = changed-template ]; then
 		overlay=$dir/overlay-template.json
@@ -44,21 +38,43 @@ release_build() {
 			"$root/packaging/$release_template" "$dir/$release_template" \
 			"$root/internal/cli/selfmigrate_transitions.go" "$dir/transitions.go" >"$overlay"
 	fi
-	rel_signers=$(realpath --relative-to="$root" "$dir/allowed-signers")
-	(cd "$root" && SOURCE_DATE_EPOCH=1700000000 GOFLAGS="${GOFLAGS:+$GOFLAGS }-overlay=$overlay" \
-		go run github.com/castrowithcee/qatlas-kit/cmd/releasebuild -config "$dir/release.json" -program qhost \
+	release_make "$root" "$dir/release.json" "$overlay" "$tag"
+}
+
+# release_trust makes the test release key and its allowed signers file once, and writes into the directory $2 the
+# key list of the source tree $1 with that key added, release.go, and overlay.json, which puts it in place of the
+# key list of the tree.
+release_trust() {
+	if [ ! -f "$work/keys/release" ]; then
+		ssh-keygen -q -t ed25519 -N '' -C "$prefix-release-test-key" -f "$work/keys/release"
+		printf 'qhost-release %s\n' "$(cut -d ' ' -f 1,2 "$work/keys/release.pub")" >"$work/keys/release-allowed-signers"
+	fi
+	sed "s|^var extraKeyLines string\$|var extraKeyLines = \"$(cut -d ' ' -f 1,2 "$work/keys/release.pub")\"|" \
+		"$1/internal/release/release.go" >"$2/release.go"
+	grep -q '^var extraKeyLines = "ssh-ed25519 ' "$2/release.go" || fail "cannot add the test key to the release key list of $1"
+	printf '{"Replace":{"%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" >"$2/overlay.json"
+}
+
+# release_make builds the release $4 from the source tree $1 with the configuration $2 and the overlay $3 into
+# $work/releases/$4 and signs its checksums with the test key. The build stays offline: the modules come from the
+# module cache, which just deps fills, and the local Go toolchain builds.
+release_make() {
+	rel_signers=$(realpath --relative-to="$1" "$work/keys/release-allowed-signers")
+	(cd "$1" && SOURCE_DATE_EPOCH=1700000000 GOPROXY=off GOTOOLCHAIN=local GOFLAGS="${GOFLAGS:+$GOFLAGS }-overlay=$3" \
+		go run github.com/castrowithcee/qatlas-kit/cmd/releasebuild -config "$2" -program qhost \
 		-namespace qhost-release -signature-asset "$signature_asset" -allowed-signers "$rel_signers" \
-		-releases-url https://github.com/castrowithcee/qatlas-host/releases -version "$tag" -out "$work/releases/$tag" >/dev/null) ||
-		fail "cannot build the test release $tag"
-	(cd "$work/releases/$tag" && ssh-keygen -q -Y sign -f "$work/keys/release" -n qhost-release checksums.txt) ||
-		fail "cannot sign the test release $tag"
+		-releases-url https://github.com/castrowithcee/qatlas-host/releases -version "$4" -out "$work/releases/$4" >/dev/null) ||
+		fail "cannot build the test release $4"
+	(cd "$work/releases/$4" && ssh-keygen -q -Y sign -f "$work/keys/release" -n qhost-release checksums.txt) ||
+		fail "cannot sign the test release $4"
 }
 
 # transition_marker is the file the transition of the release built with changed-template appends a line to.
 transition_marker=/var/lib/qhost-e2e-transition
 
-# transition_source prints the register of transitions for the release built with changed-template: one transition
-# that is done once $transition_marker exists and otherwise appends a line to it, so a second run would show.
+# transition_source prints the register of transitions for the release built with changed-template: the transition
+# of the sources that moves the deploy service to root, then one that is done once $transition_marker exists and
+# otherwise appends a line to it, so a second run would show.
 transition_source() {
 	cat <<EOF
 package cli
@@ -70,7 +86,7 @@ import (
 	"path/filepath"
 )
 
-var transitions = []transition{{
+var transitions = []transition{deployRootTransition, {
 	name: "e2e-marker",
 	done: func(_ context.Context, root string) (bool, error) {
 		_, err := os.Lstat(filepath.Join(root, "$transition_marker"))
@@ -158,7 +174,7 @@ setup_service() {
 	out=$(as_admin 'qhost stack list 2>&1 || true')
 	printf '%s' "$out" | grep -q 'not set up' || fail "'qhost stack list' without sudo does not say that the deploy service is not set up: $out"
 
-	step 'the setup of the deploy service needs --confirm and root, then runs as qhost-deploy and changes nothing when repeated'
+	step 'the setup of the deploy service needs --confirm and root, then runs as root and changes nothing when repeated'
 	if out=$(as_admin 'qhost deploy-service setup --confirm --yes 2>&1'); then fail "the setup without root succeeded: $out"; fi
 	printf '%s' "$out" | grep -qi 'needs root' || fail "the setup without root does not say that it needs root: $out"
 	if out=$(as_admin 'sudo qhost deploy-service setup --yes 2>&1'); then fail "the setup without --confirm succeeded: $out"; fi
@@ -171,10 +187,12 @@ setup_service() {
 	# waits of the container monitor with the hidden flags (the product values are 30 s reading, unhealthy after
 	# 1 min, repair after 1, 5 and 15 min), so the heal scenarios wait seconds, not minutes. Every wait stays at
 	# least three readings, and a container needs about 120 s to turn unhealthy again after a restart (observe-demo).
+	# --run-gap shortens the wait between two runs (product: at least 10 s, at most 15 min on a busy host), since
+	# the load of the shared test machine says nothing about the simulated host.
 	if [ "${1:-}" != default-backup-image ]; then
 		docker exec "$host" sh -ec '
 			install -d /etc/systemd/system/qhost-deploy.service.d
-			printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"$backup_image"' --monitor-interval 5s --unhealthy-after 15s --repair-delays 15s,45s,150s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
+			printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"$backup_image"' --monitor-interval 5s --unhealthy-after 15s --repair-delays 15s,45s,150s --run-gap 2s,20s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
 			systemctl daemon-reload' || fail 'cannot write the drop-in'
 		docker exec "$host" systemctl restart qhost-deploy || fail 'cannot restart the deploy service'
 	fi
@@ -184,34 +202,33 @@ setup_service() {
 	printf '%s' "$out" | grep -q '"changed": *false' || fail "the repeated setup reported a change: $out"
 	log "scenario: deploy service set up; repeated setup: $(printf '%s' "$out" | tr -d '\n ')"
 
-	step 'the deploy service runs as qhost-deploy with the group docker and keeps its directories closed'
+	step 'the deploy service runs as root in its sandbox and keeps its directories closed'
 	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service is not active'
 	[ "$(docker exec "$host" systemctl is-enabled qhost-deploy)" = enabled ] || fail 'the deploy service is not enabled'
 	[ "$(docker exec "$host" systemctl is-active qhost)" = active ] || fail 'the host service stopped with the setup'
 	[ "$(docker exec "$host" systemctl show -p MainPID --value qhost)" = "$pid" ] || fail 'the setup restarted the host service'
 	dpid=$(docker exec "$host" systemctl show -p MainPID --value qhost-deploy)
 	[ -n "$dpid" ] && [ "$dpid" != 0 ] || fail 'the deploy service has no process'
-	[ "$(docker exec "$host" stat -c %U "/proc/$dpid")" = qhost-deploy ] || fail "the deploy service does not run as qhost-deploy: $(docker exec "$host" stat -c %U "/proc/$dpid")"
-	if docker exec "$host" grep '^Uid:' "/proc/$dpid/status" | grep -qw 0; then fail 'the deploy service has a root user ID'; fi
-	docker exec "$host" id -nG qhost-deploy | tr ' ' '\n' | grep -qx docker || fail 'the user qhost-deploy is not in the group docker'
-	docker exec "$host" grep '^Groups:' "/proc/$dpid/status" | grep -qw "$(docker exec "$host" getent group docker | cut -d : -f 3)" ||
-		fail 'the deploy service process does not hold the group docker'
-	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-deploy)" = qhost-deploy:qhost:2750 ] ||
-		fail "/run/qhost-deploy is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-deploy), want qhost-deploy:qhost:2750"
+	[ "$(docker exec "$host" stat -c %U "/proc/$dpid")" = root ] || fail "the deploy service does not run as root: $(docker exec "$host" stat -c %U "/proc/$dpid")"
+	if docker exec "$host" id qhost-deploy >/dev/null 2>&1; then fail 'the setup created the user qhost-deploy'; fi
+	if docker exec "$host" getent group qhost-deploy >/dev/null; then fail 'the setup created the group qhost-deploy'; fi
+	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-deploy)" = root:qhost:2750 ] ||
+		fail "/run/qhost-deploy is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-deploy), want root:qhost:2750"
 	[ "$(docker exec "$host" stat -c %G "$(docker exec "$host" sh -c 'ls /run/qhost-deploy/*.sock | head -n 1')")" = qhost ] ||
 		fail 'the socket of the deploy service does not have the group qhost'
-	[ "$(docker exec "$host" stat -c %a /var/lib/qhost-deploy)" = 700 ] || fail "/var/lib/qhost-deploy has the mode $(docker exec "$host" stat -c %a /var/lib/qhost-deploy), want 700"
+	[ "$(docker exec "$host" stat -c %U:%a /var/lib/qhost-deploy)" = root:700 ] || fail "/var/lib/qhost-deploy is $(docker exec "$host" stat -c %U:%a /var/lib/qhost-deploy), want root:700"
 	[ "$(docker exec "$host" stat -c %U:%G:%a /etc/qhost-deploy)" = root:root:755 ] ||
 		fail "/etc/qhost-deploy is $(docker exec "$host" stat -c %U:%G:%a /etc/qhost-deploy), want root:root:755"
 	if as_user e2e-outsider 'ls /run/qhost-deploy' >/dev/null 2>&1; then fail 'a user outside the group qhost can list /run/qhost-deploy'; fi
-	log "scenario: qhost-deploy runs as pid $dpid, user qhost-deploy, group docker; /run/qhost-deploy qhost-deploy:qhost 2750, /var/lib/qhost-deploy 700"
+	log "scenario: the deploy service runs as pid $dpid, user root; /run/qhost-deploy root:qhost 2750, /var/lib/qhost-deploy root 700"
 
-	step 'the two services stay apart: qhost-deploy cannot reach the state or the channel of the host service and qhost cannot read the state of the deploy service'
-	if docker exec "$host" id -nG qhost-deploy | tr ' ' '\n' | grep -qx qhost; then fail 'the user qhost-deploy is in the group qhost'; fi
-	if out=$(docker exec -u qhost-deploy "$host" ls /var/lib/qhost 2>&1); then fail "qhost-deploy lists /var/lib/qhost: $out"; fi
-	printf '%s' "$out" | grep -qi 'permission denied' || fail "qhost-deploy was refused /var/lib/qhost for another reason: $out"
-	if out=$(docker exec -u qhost-deploy "$host" ls /run/qhost 2>&1); then fail "qhost-deploy lists /run/qhost: $out"; fi
-	printf '%s' "$out" | grep -qi 'permission denied' || fail "qhost-deploy was refused /run/qhost for another reason: $out"
+	step 'the two services stay apart: the sandbox of the deploy service hides the state and the channel of the host service and qhost cannot read the state of the deploy service'
+	# InaccessiblePaths leaves an empty folder in place, so the proof is that nothing of the host service shows.
+	for p in /var/lib/qhost /run/qhost; do
+		[ -n "$(docker exec "$host" ls -A "$p")" ] || fail "$p is empty on the host, so hiding it proves nothing"
+		out=$(docker exec "$host" nsenter --target "$dpid" --mount ls -A "$p" 2>&1) || true
+		[ -z "$out" ] || printf '%s' "$out" | grep -qi 'permission denied' || fail "the deploy service sees $p: $out"
+	done
 	if out=$(docker exec -u qhost "$host" ls /var/lib/qhost-deploy 2>&1); then fail "qhost lists /var/lib/qhost-deploy: $out"; fi
 	printf '%s' "$out" | grep -qi 'permission denied' || fail "qhost was refused /var/lib/qhost-deploy for another reason: $out"
 

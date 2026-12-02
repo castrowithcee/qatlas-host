@@ -195,7 +195,7 @@ type sequentialDeployer struct {
 	onPull  func(stack string)
 }
 
-func (d *sequentialDeployer) Pull(ctx context.Context, st stacks.Stack, log *engine.Log) error {
+func (d *sequentialDeployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
 	d.mu.Lock()
 	d.active++
 	d.overlap = d.overlap || d.active > 1
@@ -205,7 +205,7 @@ func (d *sequentialDeployer) Pull(ctx context.Context, st stacks.Stack, log *eng
 	if hook != nil {
 		hook(st.Name)
 	}
-	err := d.fakeDeployer.Pull(ctx, st, log)
+	err := d.fakeDeployer.Pull(ctx, st, set, log)
 	d.mu.Lock()
 	d.active--
 	d.mu.Unlock()
@@ -254,6 +254,48 @@ func TestWindowUpdatesAutomaticStacksOneAfterAnother(t *testing.T) {
 	}
 	if len(notices.all()) != 0 {
 		t.Fatalf("notices = %+v", notices.all())
+	}
+}
+
+func TestWindowDoesNotCountANotReadyRunAsASuccess(t *testing.T) {
+	dep := &sequentialDeployer{}
+	h, clock, _ := windowHarness(t, dep, map[string]string{servicetest.Settings("plain-stack"): automaticRules})
+	dep.mu.Lock()
+	dep.notReady = true
+	dep.mu.Unlock()
+
+	openWindow(t, h, clock)
+	var runs control.RunsResult
+	if err := h.call(control.RunsCommand, control.RunsArgs{}, &runs); err != nil {
+		t.Fatal(err)
+	}
+	if runs.Runs[0].Trigger != engine.TriggerUpdate || runs.Runs[0].Result != engine.ResultNotReady {
+		t.Fatalf("runs = %+v", runs.Runs)
+	}
+	// a stack that did not succeed is not detected again: its stored result still offers the update
+	if s := storedUpdates(t, h, "demo-stack"); s.Items[0].Status != "update" {
+		t.Fatalf("demo-stack updates = %+v", s)
+	}
+}
+
+func TestWindowBeginsNoFurtherStackAfterANotReadyRun(t *testing.T) {
+	dep := &sequentialDeployer{}
+	h, clock, _ := windowHarness(t, dep, map[string]string{servicetest.Settings("plain-stack"): automaticRules})
+	plainBefore := stackStatus(t, h, "plain-stack").Deployed
+	dep.reset(nil)
+	dep.mu.Lock()
+	dep.notReady = true
+	dep.mu.Unlock()
+
+	openWindow(t, h, clock)
+	if pulls, _ := dep.pulled(); !slices.Equal(pulls, []string{"demo-stack"}) {
+		t.Fatalf("pulls = %v", pulls)
+	}
+	if got := h.git.Pushed(); !slices.Equal(got, []string{"Update demo-stack DEMO_APP_VERSION from 1.2.3 to 1.3.0"}) {
+		t.Fatalf("pushed = %q", got)
+	}
+	if s := stackStatus(t, h, "plain-stack"); s.Deployed != plainBefore || s.ActiveRun != "" {
+		t.Fatalf("plain-stack = %+v, deployed before %s", s, plainBefore)
 	}
 }
 

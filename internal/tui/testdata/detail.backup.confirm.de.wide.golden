@@ -5,27 +5,27 @@
                                                                                                                         
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
                                                                                                                         
-                       ╔═══════════════════════════════════════════════════════════════════════════════════════════════╗
-> Datenordner          ║ data/db                                                                                       ║
-                       ╚═══════════════════════════════════════════════════════════════════════════════════════════════╝
-                       Ordner unterhalb des Stack-Ordners, die gesichert werden                                         
-                       ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
-  Volumes              │  [x] app-data  [x] old-volume (!)  [ ] db-data                                                │
-                       ╰────╔═ Backup eines Stacks ════════════════════════════════════════╗───────────────────────────╯
-                       ╭────║ ⚠ Das Backup des Stacks demo-stack speichern?                ║───────────────────────────╮
-  Befehl               │ pg_║                                                              ║                           │
-                       ╰────║ Im Stack-Repository entsteht ein Commit mit den neuen        ║───────────────────────────╯
-                       ╭────║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────────────────────────╮
-  Aufbewahren (Anzahl) │ 3  ║ beim nächsten Update.                                        ║                           │
-                       ╰────║ Datenordner: data/db                                         ║───────────────────────────╯
-                       ╭────║ Volumes: app-data, old-volume                                ║───────────────────────────╮
-  Höchstalter (Tage)   │ 30 ║ Befehl: pg_dump --clean                                      ║                           │
-                       ╰────║ die neuesten 3 behalten                                      ║───────────────────────────╯
-                            ║ nach 30 Tagen entfernen                                      ║                            
-                            ║                                                              ║                            
-                            ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
-                            ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  Backups für diesen Stack │ an                                                                                      ▾ │
+                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  Datenordner              │ data/db                                                                                   │
+                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data                                            │
+                           ╰╔═ Backup eines Stacks ════════════════════════════════════════╗───────────────────────────╯
+                           ╭║ ⚠ Das Backup des Stacks demo-stack speichern?                ║───────────────────────────╮
+  Befehl                   │║                                                              ║                           │
+                           ╰║ Im Stack-Repository entsteht ein Commit mit den neuen        ║───────────────────────────╯
+                           ╔║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║═══════════════════════════╗
+> Aufbewahren (Anzahl)     ║║ beim nächsten Update.                                        ║                           ║
+                           ╚║ backup.retention.keep: 3 -> 4                                ║═══════════════════════════╝
+                           s║                                                              ║nn kein Alter gesetzt ist   
+                           ╭║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
+  Höchstalter (Tage)       │║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+                           ╰╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
