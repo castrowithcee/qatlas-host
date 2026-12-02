@@ -37,7 +37,7 @@ func TestProposalWithoutFormatNumberIsReadAsFormat1AndKept(t *testing.T) {
 func TestUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
 	for name, build := range map[string]func(id string) string{
 		"higher": func(id string) string {
-			return `{"schema":2,"id":"` + id + `","kind":"example","added_later":true}`
+			return `{"schema":3,"id":"` + id + `","kind":"example","added_later":true}`
 		},
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -84,4 +84,20 @@ func TestUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
 			formatnumtest.Unchanged(t, path, doc)
 		})
 	}
+}
+
+func TestProposalOfFormat1IsStillRead(t *testing.T) {
+	h := newHarness(t)
+	id, err := h.p.newID()
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc := `{"schema":1,"id":"` + id + `","kind":"example","content":{"name":"example-one"},"fingerprint":"` +
+		`","submitter_uid":4100,"submitter_name":"example-admin","submitted":"2030-01-01T00:00:00Z","state":"open"}`
+	path := h.p.path(id)
+	formatnumtest.Seed(t, path, doc)
+	if r, err := readRecord(path); err != nil || r.ID != id {
+		t.Fatalf("record = %+v, %v", r, err)
+	}
+	formatnumtest.Unchanged(t, path, doc)
 }

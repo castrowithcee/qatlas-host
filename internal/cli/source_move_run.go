@@ -24,10 +24,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 )
 
-// moveRunWait bounds the wait for the run of the moved stack, a little above the time limit of a run; movePoll is
-// how often the runs are read meanwhile. Tests shorten both.
+// moveRunWait bounds the wait for the run of the moved stack, a little above the longest wait for its turn after the
+// run before plus the longest time limit of a run; movePoll is how often the runs are read meanwhile. Tests shorten both.
 var (
-	moveRunWait = engine.DefaultRunTimeout + 5*time.Minute
+	moveRunWait = engine.DefaultGapMax + engine.LongestRunTimeout + 5*time.Minute
 	movePoll    = time.Second
 )
 
@@ -109,10 +109,8 @@ func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracl
 	if err := folders.requireRoot(); err != nil {
 		return err
 	}
-	if !structuredFormat(format) {
-		if err := output.Encode(c.ErrOrStderr(), format, moveResult(format, res)); err != nil {
-			return err
-		}
+	if err := showMovePreview(c.ErrOrStderr(), format, yes, res); err != nil {
+		return err
 	}
 	if len(res.Blocks) > 0 {
 		return usageFailure("the move is blocked ("+strings.Join(issueCodesOf(res.Blocks), ", ")+"); nothing was changed",
@@ -154,8 +152,8 @@ func executeMove(c *cobra.Command, program *cobracli.Program, state *notRunning,
 
 // check compares the preview with the folder as it is now. Nothing is changed by then.
 func (m *moveRun) check() error {
-	if m.project == "" || m.project != m.res.Project || len(m.res.PlannedFiles) == 0 || m.target != filepath.Join(m.into, m.folder) {
-		return folderFailure("the preview does not describe a complete move; nothing was changed", nil)
+	if f := m.previewMismatch(); f != "" {
+		return folderFailure("the preview does not describe a complete move ("+f+"); nothing was changed", nil)
 	}
 	for _, p := range []string{m.path, m.into} {
 		// rename and the changes of group and mode never follow a symbolic link, at no level of the paths.
@@ -293,7 +291,7 @@ func (m *moveRun) commitFolder() error {
 	}
 	m.head = head
 	var res control.SourceFolderCommitResult
-	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Include: includedPaths(m.res.Included), Head: head, SudoUID: uint32(changeEnv.sudoUID())}
 	if err := m.callWhenFree(control.SourceFolderCommitCommand, args, &res); err != nil {
 		// An answer that was lost, as after a time-out, does not say that nothing landed.
 		if now, herr := m.sourceHead(); herr != nil || now != head {

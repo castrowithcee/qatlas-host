@@ -1,6 +1,9 @@
 package control
 
-// StackSettings are the settings of a stack. Version must be 1. A member left out takes its default: update
+// StackSettingsVersion is the format number of the stack settings that qhost writes.
+const StackSettingsVersion = 2
+
+// StackSettings are the settings of a stack. Version must be StackSettingsVersion; 1 is still read. A member left out takes its default: update
 // mode manual, ceiling minor, major stepwise; no backup; containers checked, no HTTP probe; the compose files
 // Compose finds itself.
 type StackSettings struct {
@@ -73,4 +76,13 @@ type StackSettingsResult struct {
 	Stack    string         `json:"stack"`
 	Settings *StackSettings `json:"settings,omitempty"`
 	Backup   *BackupOrigin  `json:"backup,omitempty"`
+	// Hold is set when a write of the settings would be turned away now; an older service leaves it out.
+	Hold *StackSettingsHold `json:"hold,omitempty"`
+}
+
+// StackSettingsHold says why a write of the settings of a stack would be turned away now: the stacks with an
+// active run, which a write waits for, and the local changes in the stack's own folder, as printable text.
+type StackSettingsHold struct {
+	Runs  []string `json:"runs,omitempty"`
+	Local string   `json:"local,omitempty"`
 }

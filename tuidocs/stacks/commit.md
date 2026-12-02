@@ -6,7 +6,7 @@ screens: [title:title.commit, title:title.commitrefused]
 ---
 # Commit the changes
 
-The question names the number of files and the folder, and lists the files. qhost checks that every stack of the files still loads and that no secret goes along, and commits the files as they are now. For a clone it also pushes the commit. The normal run then deploys their stacks. Without root the question shows the sudo command that Yes runs.
+The question names the number of files and the folder, and lists the files. qhost checks that every stack of the files still loads and that no secret goes along, and commits the files as they are now. For a clone it also pushes the commit. The normal run then deploys their stacks; files outside the stacks start no run. Without root the question shows the sudo command that Yes runs.
 
 - {yes} commits. {no} cancels, and {enter} takes the marked answer, which is cancel.
 - {up} and {down} scroll the question.

@@ -70,7 +70,7 @@ func (e *Engine) lockCommand(ctx context.Context) error {
 	defer cancel()
 	if err := e.lockContext(wctx); err != nil {
 		if errors.Is(err, context.DeadlineExceeded) {
-			return ErrBusy
+			return e.busy()
 		}
 		return err
 	}

@@ -615,7 +615,7 @@ func (m *Model) inspectionLines(flow *addFlow, width int) []string {
 		lines = append(lines, m.unclearLines(res, width)...)
 		var left []string
 		for _, e := range res.Excluded {
-			if control.SourceUnclear(e.Reason) {
+			if control.SourceChoosable(e) {
 				continue
 			}
 			entry := t.Lookup(textExcludedEntry, e.Path, e.Reason)
