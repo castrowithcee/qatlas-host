@@ -148,8 +148,8 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		// A key that changes nothing leaves the model as it was, so the next key tries the same screen.
 		var byKey *Model
 		for _, c := range commands {
-			if c.Area != "" {
-				continue
+			if c.Area != "" || c.Action == actDoctor {
+				continue // the doctor has no key; TestDoctorCommandOpensTheFindingsInEveryArea runs it
 			}
 			ok, reason := c.Available(kittui.Context{})
 			if byKey == nil {
