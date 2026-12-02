@@ -1,8 +1,8 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks  [2 ▶ Runs]  3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                          [ W save log ]
   demo-stack                                                                        succeeded  20261030T140200Z-0000000c
-  info compose file is valid                                                                                            
   step backup                                                                                                           
   info backup 20261030T140100Z-0123abcd, 12.0 MiB                                                                       
   step deploy                                                                                                           
@@ -10,5 +10,5 @@
   info up -d finished                                                                                                   
   step verify                                                                                                           
   info all services healthy                                                                                             
-[ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]              lines 2-9 of 9
-/ search  L follow  T period  w wrap lines  t timestamps  W save log  m menu  R reload  1-6 area  q quit      ↑/↓ scroll
+[ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]              lines 3-9 of 9
+/ search  L follow  T period  w wrap lines  t timestamps  m menu  R reload  1-6 area  q quit                  ↑/↓ scroll
