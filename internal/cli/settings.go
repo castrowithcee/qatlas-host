@@ -41,7 +41,9 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  backup.paths, backup.volumes, backup.command: data directories below the stack folder, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
 	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
-	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s),\n" +
+	"  check.containers: true or false (true); check.http.url, check.http.status (200),\n" +
+	"  check.http.ready_within: how long a run waits after the start for the stack to be ready, 1s to 60m (5m);\n" +
+	"  check.http.request_timeout: the time of one request, 1s to ready_within (10s);\n" +
 	"  check.http.contains and check.http.excludes: a text the first 64 KiB of the response must or must not contain\n" +
 	"  promote.compare_images: true or false (false), a promotion refuses unless the images are those the source runs\n\n" +
 	"A stack without settings is deployed but never updated."

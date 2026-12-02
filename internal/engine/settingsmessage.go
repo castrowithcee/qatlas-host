@@ -46,6 +46,12 @@ func settingsMessage(name string, old []byte, rules *stacks.Rules) string {
 		}
 		detail += ", " + c
 	}
+	for _, c := range changes {
+		if strings.HasPrefix(c, "check.http.ready_within ") {
+			detail += ". ready_within is how long a run waits after the start for the stack to be ready"
+			break
+		}
+	}
 	return base + ": " + detail
 }
 

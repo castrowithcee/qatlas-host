@@ -15,7 +15,7 @@
                              [!] The status is a whole number from 100 to 599. -
                              Correct the field.                                 
                              ╭─────────────────────────────────────────────────╮
-  Timeout                    │ 5m                                              │
+  Ready within               │ 5m                                              │
                              ╰─────────────────────────────────────────────────╯
   …                                                                             
                                                                                 

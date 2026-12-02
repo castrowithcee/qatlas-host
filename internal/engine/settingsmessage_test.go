@@ -105,8 +105,16 @@ func TestSetSettingsCommitsTheChangedFields(t *testing.T) {
 func TestSettingsMessageShowsTheWaitsOfTheHTTPCheck(t *testing.T) {
 	const head = "version: 2\ncheck:\n  http:\n    url: http://probe.example/health\n"
 	got := settingsMessage("web", []byte(head), rulesOf(t, head+"    ready_within: 8m\n    request_timeout: 20s\n"))
-	want := "qhost: settings of web: check.http.ready_within 5m -> 8m, check.http.request_timeout 10s -> 20s"
+	want := "qhost: settings of web: check.http.ready_within 5m -> 8m, check.http.request_timeout 10s -> 20s. ready_within is how long a run waits after the start for the stack to be ready"
 	if got != want {
+		t.Fatalf("message = %q, want %q", got, want)
+	}
+}
+
+func TestSettingsMessageNamesNoPurposeWithoutReadyWithin(t *testing.T) {
+	const head = "version: 2\ncheck:\n  http:\n    url: http://probe.example/health\n"
+	got := settingsMessage("web", []byte(head), rulesOf(t, head+"    request_timeout: 20s\n"))
+	if want := "qhost: settings of web: check.http.request_timeout 10s -> 20s"; got != want {
 		t.Fatalf("message = %q, want %q", got, want)
 	}
 }

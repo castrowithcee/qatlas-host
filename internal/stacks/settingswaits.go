@@ -10,8 +10,9 @@ import (
 const (
 	settingsVersionV1 = 1
 
-	minWait               = time.Second
-	maxReadyWithin        = 60 * time.Minute
+	minWait = time.Second
+	// MaxReadyWithin is the upper limit of check.http.ready_within.
+	MaxReadyWithin        = 60 * time.Minute
 	defaultReadyWithin    = 5 * time.Minute
 	defaultRequestTimeout = 10 * time.Second
 	// maxLegacyTimeout is the upper limit the timeout of format 1 had.
@@ -74,7 +75,7 @@ func upgradeSettings(raw *Settings) error {
 func validateWaits(h HTTPSettings, hc *HTTPCheck) error {
 	hc.ReadyWithin = defaultReadyWithin
 	if h.ReadyWithin != nil {
-		d, err := parseWait("ready_within", *h.ReadyWithin, maxReadyWithin)
+		d, err := parseWait("ready_within", *h.ReadyWithin, MaxReadyWithin)
 		if err != nil {
 			return err
 		}

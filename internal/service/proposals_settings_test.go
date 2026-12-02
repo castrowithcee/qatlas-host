@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 const okSettings = `{"stack":"web","settings":{"version":1,"update":{"mode":"automatic"},"backup":{"paths":["data"],"command":["backup-tool","--quiet"]}}}`
@@ -93,5 +94,32 @@ func TestStackSettingsProposalKeepsBackupEnabledFalse(t *testing.T) {
 	}
 	if c.Settings.Backup == nil || c.Settings.Backup.Enabled == nil || *c.Settings.Backup.Enabled {
 		t.Fatalf("content = %s", got.Content)
+	}
+}
+
+func TestStackSettingsProposalOfFormat1IsReadAsFormat2(t *testing.T) {
+	for timeout, want := range map[string]string{"10s": "5m", "8m": "8m"} {
+		h := settingsHarness(t)
+		info, err := h.submit(admin, control.ProposalKindStackSettings,
+			`{"stack":"web","settings":{"version":1,"check":{"http":{"url":"http://web.example.test/","timeout":"`+timeout+`"}}}}`)
+		if err != nil {
+			t.Fatalf("timeout %s: %v", timeout, err)
+		}
+		got, err := h.show(info.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var c control.ProposalStackSettings
+		if err := json.Unmarshal(got.Content, &c); err != nil {
+			t.Fatal(err)
+		}
+		if h := c.Settings.Check.HTTP; h.ReadyWithin != want || h.Timeout != "" || c.Settings.Version != 2 {
+			t.Fatalf("timeout %s: content = %s", timeout, got.Content)
+		}
+		// Applying sends the stored settings back through the settings parser.
+		data, _ := json.Marshal(c.Settings)
+		if _, err := stacks.ParseSettings(data); err != nil {
+			t.Fatalf("timeout %s: stored settings do not apply: %v", timeout, err)
+		}
 	}
 }

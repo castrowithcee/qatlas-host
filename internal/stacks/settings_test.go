@@ -114,8 +114,7 @@ func TestParseSettingsTakesJSON(t *testing.T) {
 func TestEncodeSettingsIsCanonicalBlockYAML(t *testing.T) {
 	r, err := ParseSettings([]byte(`{"version":1,
 		"compose":{"files":["compose.yaml","compose.prod.yaml"]},
-		"update":{"mode":"automatic","tags":{"DEMO_VERSION":"^[0-9]+\\.[0-9]+$","APP_VERSION":"^1"},
-			"changelog":{"DEMO_VERSION":"https://github.com/example-org/example-app.git"}},
+		"update":{"mode":"automatic","tags":{"DEMO_VERSION":"^[0-9]+\\.[0-9]+$","APP_VERSION":"^1"}, "changelog":{"DEMO_VERSION":"https://github.com/example-org/example-app.git"}},
 		"backup":{"paths":["data/db"],"volumes":["demo_db"],"command":["pg_dump","--clean"],"retention":{"max_age_days":30}},
 		"check":{"containers":false,"http":{"url":"http://localhost:8080/health","timeout":"90s"}}}`))
 	if err != nil {
