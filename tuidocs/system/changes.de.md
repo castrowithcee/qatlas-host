@@ -4,10 +4,13 @@ keywords: [Änderungen, Journal, rückgängig, Verlauf]
 ---
 # Änderungen
 
-Die Liste zeigt die letzten Änderungen am Host aus seinem Journal, die neueste zuerst: Zeit, von wem, die Änderung als Satz, das Ergebnis und ob ein Rückgängig möglich ist. Das Journal kann nur root lesen, deshalb bittet die Seite zuerst um {reload}, das es nach einer Rückfrage über sudo liest. Unter der Liste zeigt der markierte Eintrag sein Rückgängig als Satz und mit den genauen Befehlen.
+Die Liste zeigt die letzten Änderungen des Hosts aus seinem Journal, die neueste zuerst: Zeit, wer sie gemacht hat, die Änderung in einem Satz, das Ergebnis und ob ein Rückgängigmachen möglich ist. Darunter zeigt der markierte Eintrag sein Rückgängigmachen als Satz und die genauen Befehle.
 
 - {up} und {down} markieren einen Eintrag, {search} filtert die Liste.
-- {enter} fragt, ob die markierte Änderung rückgängig gemacht werden soll. Die Rückfrage zeigt die Befehle, {yes} führt sie mit sudo aus und {no} verwirft das Rückgängigmachen.
-- {reload} liest das Journal neu.
+- {enter} fragt, ob die markierte Änderung rückgängig gemacht wird. Die Frage zeigt die Befehle, {yes} führt sie mit sudo aus und {no} verwirft das Rückgängigmachen.
+- {reload} liest das Journal neu, über sudo nach einer Frage.
 
-Ein Rückgängigmachen steht selbst im Journal und lässt sich nicht rückgängig machen. Bei einem Eintrag ohne Rückgängig erklärt {enter} den Grund: Er wurde schon rückgängig gemacht, er hat nicht gewirkt, oder er ist endgültig, etwa ein gelöschtes Home. Nach einer Änderung aus diesem Bereich weist die Seite darauf hin, dass das Journal älter ist als der Host.
+Nur root kann das Journal lesen, deshalb bittet die Seite zuerst darum, {reload} zu drücken.
+Ein Rückgängigmachen steht selbst im Journal und lässt sich nicht rückgängig machen. Bei einem Eintrag ohne Rückgängigmachen erklärt {enter} den Grund.
+
+Details: `qhost help host-tui`, `man qhost-host-undo`.
