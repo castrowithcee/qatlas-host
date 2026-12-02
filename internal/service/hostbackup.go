@@ -6,6 +6,13 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
+// hostFacts is what a stack check reads of the host.
+type hostFacts struct {
+	hostBackupOff func() bool
+	// docker reads the running containers; nil means none are read.
+	docker Docker
+}
+
 // backupOff reads the host-wide backup switch afresh for a stack check.
 func (r *repoService) backupOff() stackcheck.Option {
 	return stackcheck.HostBackupOff(hostIsOff(r.hostBackupOff))

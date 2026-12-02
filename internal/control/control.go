@@ -423,6 +423,8 @@ type StackSettingsSetResult struct {
 	Changed  bool          `json:"changed"`
 	Commit   string        `json:"commit,omitempty"`
 	Notice   string        `json:"notice,omitempty"`
+	// Warnings name settings entries that have no effect; the settings are saved all the same.
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // ResumeArgs are the arguments of ResumeCommand.
