@@ -10,8 +10,7 @@ Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. Der 
 - {no} bricht ab, und {enter} nimmt die markierte Antwort, nämlich Abbrechen.
 - {up} und {down} blättern in der Frage.
 - Nach dem Commit sagt ein Hinweis, dass der Lauf der Stacks jetzt startet. {showlog} öffnet den Bereich Läufe, {no} schließt den Hinweis.
-
-Ein abgelehnter Commit zeigt einen Hinweis mit dem Grund und der Aussage, dass nichts committet wurde, und die Liste wird neu gelesen. {no} oder {enter} schließt ihn.
+- Ein abgelehnter Commit zeigt einen Hinweis mit dem Grund und der Aussage, dass nichts committet wurde, und die Liste wird neu gelesen. {no} oder {enter} schließt ihn.
 
 Ein Commit, der geheimnisartige Dateien pushen würde, wird abgelehnt. Halte geheime Werte in secrets.env, die den Host nie verlässt.
 Lehnt das Remote den Push ab, wie es ein geschützter Branch tut, ändere das auf der Git-Plattform.
