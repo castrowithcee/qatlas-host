@@ -245,12 +245,16 @@ func secretsFileFindings(s stacks.Stack, readErr error) []Finding {
 	case readErr != nil:
 		add(RuleUnreadableSecrets, SeverityError, readErr.Error(), fixSecretsFile)
 	}
-	if info, err := os.Lstat(filepath.Join(s.Dir, stacks.SecretsFile)); err == nil && info.Mode().IsRegular() && info.Mode().Perm()&0o006 != 0 {
+	if info, err := os.Lstat(filepath.Join(s.Dir, stacks.SecretsFile)); err == nil && info.Mode().IsRegular() && OpenSecretsMode(info.Mode().Perm()) {
 		add(RuleOpenSecretsEnv, SeverityWarning, fmt.Sprintf("secrets.env can be read or written by other users: its mode is %04o", info.Mode().Perm()),
 			"Remove the permissions of others, for example 'chmod o-rw secrets.env' in the stack folder.")
 	}
 	return out
 }
+
+// OpenSecretsMode reports whether a secrets.env with this mode can be read or written by other users: the
+// condition of the rule open-secrets-env, also what source add and source move put right.
+func OpenSecretsMode(perm fs.FileMode) bool { return perm&0o006 != 0 }
 
 var fixSecretsUnreadable = "Give the group of the deploy service read permission on secrets.env, for example 'chgrp <group> secrets.env' and " +
 	"'chmod g+r secrets.env' in the stack folder; qhost source add does this when it takes a folder over. qhost does not change the file itself."

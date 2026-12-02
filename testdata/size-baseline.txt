@@ -314,7 +314,7 @@ cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
 file internal/cli/proposal.go 556
 file internal/cli/source_add.go 763
-file internal/cli/source_move_run.go 622
+file internal/cli/source_move_run.go 591
 file internal/cli/tui_backend.go 779
 file internal/compose/datadirs.go 518
 file internal/control/control.go 2081
@@ -388,8 +388,6 @@ len internal/cli/source_add.go:newSourceAddCommand 79
 len internal/cli/source_add.go:prepareSourceAdd 92
 len internal/cli/source_add_test.go:TestPermissionsPlanAndApplyTouchOnlyVersionedPaths 62
 len internal/cli/source_move.go:addMoveHost 119
-len internal/cli/source_move.go:moveResult 72
-len internal/cli/source_move.go:newSourceMoveCommand 64
 len internal/cli/source_move_run_test.go:startMove 109
 len internal/cli/source_remote.go:compareFields 83
 len internal/cli/stack_datadir.go:runDatadir 83

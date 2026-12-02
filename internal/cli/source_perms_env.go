@@ -13,8 +13,17 @@ import (
 // planAccess works out what must change so that the service can write the folder of res and read the
 // unversioned env files of its stacks: nil when nothing needs to. The env files are planned whether or not the
 // service can write the folder. It changes nothing. The system engine needs none of that: its service is root.
-// Its plan makes an existing .git root-only.
+// Its plan makes an existing .git root-only. A secrets.env that other users can reach is planned for both
+// engines, see withSecrets.
 func planAccess(ctx context.Context, res control.SourceInspectResult) (*permPlan, error) {
+	p, err := planAccessFiles(ctx, res)
+	if err != nil {
+		return nil, err
+	}
+	return withSecrets(ctx, p, res)
+}
+
+func planAccessFiles(ctx context.Context, res control.SourceInspectResult) (*permPlan, error) {
 	if targetOf(ctx).inst == nil {
 		return planSystemGit(res)
 	}
