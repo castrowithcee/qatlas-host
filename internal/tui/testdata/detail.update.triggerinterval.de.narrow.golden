@@ -7,15 +7,15 @@
   unverändert.                                                                  
                                                                                 
   …                                                                             
-                         ╔═════════════════════════════════════════════════════╗
-> Auslöser               ║ Abfrage                                           ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         was qhost nach Updates suchen lässt: das               
-                         Wartungsfenster, eine regelmäßige Abfrage oder nur ein 
-                         Webhook                                                
-                         ╭─────────────────────────────────────────────────────╮
-  Abstand (Sekunden)     │ 45                                                  │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╔════════════════════════════════════════════════════╗
+> Auslöser                ║ Abfrage                                          ▾ ║
+                          ╚════════════════════════════════════════════════════╝
+                          was qhost nach Updates suchen lässt: das              
+                          Wartungsfenster, eine regelmäßige Abfrage oder nur ein
+                          Webhook                                               
+                          ╭────────────────────────────────────────────────────╮
+  Abstand (Sekunden)      │ 45                                                 │
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 
