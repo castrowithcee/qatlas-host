@@ -56,6 +56,7 @@ var stores = []store{
 // program's own format.
 var exceptions = []struct{ Source, Reason string }{
 	{"backup/backup.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
+	{"cli/agent_guide.go", "the guide for agents, a SKILL.md in the open skill format that qhost never reads back"},
 	{"cli/folders.go", "a sudoers drop-in, whose format is sudo's"},
 	{"cli/manpage_refresh.go", "the installed manpages, in roff format"},
 	{"cli/selfmigrate_reverted.go", "an empty mark beside the log of the transitions, which holds no content"},
