@@ -21,7 +21,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/hostkey"
 	"github.com/castrowithcee/qatlas-host/internal/stackcheck"
-	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
 const (
@@ -437,45 +436,10 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	_, r, err := s.set.ownedStacks()
+	reports, err := s.checkReports(ctx, a.Stack)
 	if err != nil {
 		return nil, err
 	}
-	bySource := map[*source][]stacks.Stack{}
-	var order []*source
-	for _, ref := range r.all {
-		if a.Stack != "" && ref.st.Name != a.Stack {
-			continue
-		}
-		if _, ok := bySource[ref.src]; !ok {
-			order = append(order, ref.src)
-		}
-		bySource[ref.src] = append(bySource[ref.src], ref.st)
-	}
-	if a.Stack != "" && len(order) == 0 {
-		return nil, control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
-	}
-	type sourced struct {
-		stackcheck.Report
-		source string
-	}
-	var reports []sourced
-	for _, src := range order {
-		cfg := s.set.gitConfig(src.conf)
-		wc, err := s.set.git.Open(cfg, src.conf.Path)
-		if err != nil {
-			return nil, gitFailure(err)
-		}
-		// Only the local mode has no remote a versioned secret could reach.
-		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.backupOff())
-		if err != nil {
-			return nil, gitFailure(err)
-		}
-		for _, r := range reps {
-			reports = append(reports, sourced{r, src.conf.ID})
-		}
-	}
-	slices.SortStableFunc(reports, func(a, b sourced) int { return cmp.Compare(a.Stack, b.Stack) })
 	res := control.StacksCheckResult{Dir: s.firstDir(), Stacks: make([]control.StackReport, 0, len(reports))}
 	// Everything below comes from the working copy and may reach a terminal: it is reduced to printable text.
 	for _, r := range reports {
