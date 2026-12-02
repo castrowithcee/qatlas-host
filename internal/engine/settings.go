@@ -63,7 +63,7 @@ func (e *Engine) LoadStack(ctx context.Context, name string) (stacks.Stack, erro
 // Like an update's commit it waits until no run relies on the working copy and holds the working-copy lock
 // and the ref lock to its end; a command that waits longer than LockWait gets ErrBusy. Rules that do not fit
 // the stack are refused with ErrInvalidSettings, a stack that cannot be read for another reason with
-// ErrUnreadable, a working copy with local changes with ErrLocalChanges or ErrCopyChanges.
+// ErrUnreadable, the stack with local changes with ErrLocalChanges, local changes outside every stack with ErrCopyChanges.
 func (e *Engine) SetSettings(ctx context.Context, name string, rules *stacks.Rules) (string, error) {
 	if rules == nil {
 		return "", errors.New("no settings given")

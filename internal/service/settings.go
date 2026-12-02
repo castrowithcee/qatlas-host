@@ -134,7 +134,7 @@ func settingsAnswer(err error, redact func(string) string) error {
 	case errors.Is(err, engine.ErrUnreadable):
 		return control.NewError(control.CodeUnreadable, "the stack cannot be read; 'qhost stack check' names the problem")
 	case errors.Is(err, engine.ErrCopyChanges):
-		return control.NewError(control.CodeLocalChanges, "the working copy has local changes and cannot follow a new commit")
+		return control.NewError(control.CodeLocalChanges, "the working copy has local changes outside every stack and cannot follow a new commit")
 	case errors.Is(err, context.DeadlineExceeded):
 		return control.NewError(control.CodeBusy, "the stacks repository did not answer in time; try again")
 	}

@@ -49,7 +49,7 @@ func (e *Engine) RevertFolder(ctx context.Context, folder, commit, reason string
 		return c.Code == " D" && strings.HasPrefix(c.Path, folder+"/")
 	})
 	list, _ := stacks.Load(b.Dir)
-	if _, dirty := classify(rest, list); dirty {
+	if blocksFolder(folder, rest, list) {
 		return "", fmt.Errorf("%w: the working copy cannot follow a revert; nothing was pushed", ErrLocalChanges)
 	}
 	parent, err := wc.ParentOf(ctx, commit)
