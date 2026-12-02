@@ -38,7 +38,8 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  update.major: direct or stepwise (stepwise); update.observe: minutes, 0 off, at most 1440 (60); update.tags: image version variable to a regular\n" +
 	"  expression its tags must match; update.changelog: image version variable to a GitHub repository;\n" +
 	"  update.promote_source: the stack whose versions 'qhost stack promote <stack>' takes over\n" +
-	"  backup.paths, backup.volumes, backup.command: data directories below the stack folder, named volumes\n" +
+	"  backup.paths, backup.volumes, backup.command: data folders of the stack (data/ and mounted folders that are no configuration)\n" +
+	"  or paths below them, named volumes\n" +
 	"  and an argument vector; backup.retention.keep and backup.retention.max_age_days (keep 7,\n" +
 	"  3 for the default backup); backup.enabled: false switches the automatic backups of the stack off (true)\n" +
 	"  check.containers: true or false (true); check.http.url, check.http.status (200), check.http.timeout (10s),\n" +

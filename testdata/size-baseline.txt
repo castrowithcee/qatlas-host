@@ -3,7 +3,6 @@
 cx e2e/fakes/mail.go:serveSMTP 22
 cx internal/backup/backup.go:Manager.Create 26
 cx internal/backup/backup.go:Manager.Restore 28
-cx internal/backup/backup.go:Manager.resolve 19
 cx internal/backup/backup_test.go:TestCreateRunsTheExactSequence 29
 cx internal/changelog/client.go:Client.get 20
 cx internal/changelog/client.go:pick 19

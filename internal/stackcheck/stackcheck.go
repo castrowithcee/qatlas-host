@@ -43,6 +43,9 @@ const (
 	RuleUnreadableStack    = "unreadable-stack"
 	RuleIgnoredFolder      = "ignored-stack-folder"
 	RuleWeakHealthcheck    = "weak-healthcheck"
+
+	RuleWritableFileNotSaved = "writable-file-not-saved"
+	RuleDataDirNotSaved      = "data-dir-not-saved"
 )
 
 // Functions, in the order of a report.
@@ -136,6 +139,9 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	out = append(out, errFindings(s)...)
 	out = append(out, folderFindings(s)...)
 	out = append(out, healthFindings(s)...)
+	if s.Err == nil {
+		out = append(out, backupFindings(s)...)
+	}
 	out = append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
