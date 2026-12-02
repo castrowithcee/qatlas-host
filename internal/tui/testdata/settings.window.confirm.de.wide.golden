@@ -2,7 +2,8 @@
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
    Allgemein   Zugangsdaten  [Wartungsfenster]  Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Host-Fenster ändern                                                                                                   
+                                                                                                   [ n eigenes Fenster ]
+    nächste Öffnung: Sa 2026-10-31 03:00                                                                                
                                                                                                                         
            ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Tage     │ sun                                                                                                       │
@@ -11,13 +12,12 @@
 > Beginn   ║ 04:30_         ║                                                              ║                           ║
            ╚════════════════║ Jeder Deploy-Dienst ohne eigenes Fenster folgt innerhalb von ║═══════════════════════════╝
            HH:MM im 24-Stund║ Sekunden.                                                    ║                            
-           ╭────────────────║ Beginn: 04:30                                                ║───────────────────────────╮
+           ╭────────────────║ Beginn: 03:00 -> 04:30                                       ║───────────────────────────╮
   Dauer    │ 2h             ║                                                              ║                           │
            ╰────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
            ╭────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
   Zeitzone │ UTC            ╚══════════════════════════════════════════════════════════════╝                           │
            ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

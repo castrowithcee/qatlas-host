@@ -43,11 +43,10 @@ func (m *Model) credsBar(ready bool) []kittui.BarAction {
 }
 
 func (m *Model) windowBar(ready bool) []kittui.BarAction {
-	bar := []kittui.BarAction{barAction(actEdit, textKeyWindowHost, kittui.ButtonNormal)}
 	if !ready {
-		return bar
+		return nil
 	}
-	bar = append(bar, barAction(actAdd, textKeyWindowOwn, kittui.ButtonNormal))
+	bar := []kittui.BarAction{barAction(actAdd, textKeyWindowOwn, kittui.ButtonNormal)}
 	if w, ok := m.windowOf(m.windowTarget()); ok && w.err == nil && w.res.Origin == control.WindowOriginOwn {
 		bar = append(bar, barAction(actRemove, textKeyWindowReset, kittui.ButtonNormal))
 	}

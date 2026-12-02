@@ -1,12 +1,9 @@
-◆ qhost                             [esc] back  [?] help
+◆ qhost                            [esc] back  [F9] help
   1 2 [3 Settings] 4 5 6                                
   [Maintenance window]                                  
 ────────────────────────────────────────────────────────
-       [ H instance ] [ n own window ] [ e host window ]
   Instance: system                                      
 ╭─ system ─────────────────────────────── host window ─╮
-│ days: sun                                            │
-│ start: 03:00, duration: 2h, time zone: UTC           │
 │ maintenance window closed                            │
 │ next opening: Sat 2026-10-31 03:00                   │
 │ Warning: the host window file is damaged; the        │
@@ -20,11 +17,14 @@
 │ last work began: Tue 2026-10-27 04:30                │
 ╰──────────────────────────────────────────────────────╯
                                                         
+            ╔══════════════════════════════════════════╗
+> Days      ║ sun_                                     ║
+            ╚══════════════════════════════════════════╝
+            daily, or weekdays such as mon,thu          
+  …                                                     
                                                         
                                                         
                                                         
-                                                        
-                                                        
-                                                        
-d follow host  esc back  m menu  R reload  1-6 area     
-q quit                                                  
+[ F2 save ]  [ esc discard ]                            
+F2 save  esc discard                                    
+                tab next field  shift+tab previous field

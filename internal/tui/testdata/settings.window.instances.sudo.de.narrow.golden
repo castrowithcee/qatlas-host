@@ -10,7 +10,7 @@
   ║                                                  ║═╗
 > ║ Nur diese Instanz ändert sich. Sie folgt dem     ║ ║
   ║ Host-Fenster erst nach dem Zurücksetzen wieder.  ║═╝
-  ║ Beginn: 04:45                                    ║  
+  ║ Beginn: 04:30 -> 04:45                           ║  
   ║ $ sudo qhost window set --start 04:45 --output   ║─╮
   ║   json --engine rootless:alice                   ║ │
   ║                                                  ║─╯

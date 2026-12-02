@@ -10,7 +10,7 @@
            ╔════════════════║                                                              ║═══════════════════════════╗
 > Beginn   ║ 04:45_         ║ Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster    ║                           ║
            ╚════════════════║ erst nach dem Zurücksetzen wieder.                           ║═══════════════════════════╝
-           HH:MM im 24-Stund║ Beginn: 04:45                                                ║                            
+           HH:MM im 24-Stund║ Beginn: 04:30 -> 04:45                                       ║                            
            ╭────────────────║ $ sudo qhost window set --start 04:45 --output json --engine ║───────────────────────────╮
   Dauer    │ 1h             ║   rootless:alice                                             ║                           │
            ╰────────────────║                                                              ║───────────────────────────╯

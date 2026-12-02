@@ -33,7 +33,7 @@ func (m *Model) helpScreens() []string {
 		ids = append(ids, m.modal.screen)
 	}
 	// The General form is the page of its tab, not a form of its own.
-	if m.formShown() && m.set.form.kind != formGeneral {
+	if m.formShown() && !m.set.form.tabPage() {
 		ids = append(ids, titleScreen(m.set.form.title))
 	}
 	area, base := string(m.area), string(m.area)

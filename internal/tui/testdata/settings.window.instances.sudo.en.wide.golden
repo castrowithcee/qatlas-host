@@ -10,7 +10,7 @@
             ╔═══════════════║                                                              ║═══════════════════════════╗
 > Start     ║ 04:45_        ║ Only this instance changes. It follows the host window again ║                           ║
             ╚═══════════════║ only after it is reset.                                      ║═══════════════════════════╝
-            HH:MM on the 24-║ start: 04:45                                                 ║                            
+            HH:MM on the 24-║ Start: 04:30 -> 04:45                                        ║                            
             ╭───────────────║ $ sudo qhost window set --start 04:45 --output json --engine ║───────────────────────────╮
   Duration  │ 1h            ║   rootless:alice                                             ║                           │
             ╰───────────────║                                                              ║───────────────────────────╯
