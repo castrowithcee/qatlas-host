@@ -114,7 +114,6 @@ cx internal/engine/settings_test.go:TestRemoveSettingsCommitsTheDeletionAndLeave
 cx internal/engine/settings_test.go:TestSetSettingsCommitsPushesAndFollows 22
 cx internal/engine/state.go:validateMonitor 18
 cx internal/engine/state.go:validateState 20
-cx internal/engine/update.go:Engine.UpdateWhile 18
 cx internal/engine/update_test.go:TestUpdateCommitsPushesAndDeploysOneStep 32
 cx internal/engine/update_test.go:TestUpdateFailureInTheMiddleStepRevertsOnlyThatStep 18
 cx internal/engine/update_test.go:TestUpdateWhileBeginsNoStepOnceToldToStop 17
@@ -400,7 +399,6 @@ len internal/engine/revertfolder.go:Engine.RevertFolder 63
 len internal/engine/run.go:run.record 101
 len internal/engine/run.go:run.revert 67
 len internal/engine/run.go:run.secured 119
-len internal/engine/update.go:Engine.UpdateWhile 75
 len internal/engine/update_test.go:TestUpdateRefusals 78
 len internal/formatnum/inventory_test.go:writerFiles 68
 len internal/gitrepo/commit.go:Repo.CommitFile 90

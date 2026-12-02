@@ -109,7 +109,7 @@ func TestStackSettingsApproveShowsTheDifferenceAndApplies(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if got, want := env.history(), "show,get,show,get,approve,set,result"; got != want {
+	if got, want := env.history(), "show,get,show,get,approve,get,set,result"; got != want {
 		t.Fatalf("order %q, want %q", got, want)
 	}
 	if env.set.Stack != "web" || env.set.Settings.Update.Mode != "automatic" || !env.result.Applied || env.result.Fingerprint != "fp-one" {
@@ -219,7 +219,7 @@ func TestStackSettingsApproveReportsAFailedChange(t *testing.T) {
 	startSettingsEnv(t, env)
 	useTerminalStdin(t, "y\n")
 	code, _, _ := run(t, "proposal", "approve", approveID)
-	if code == 0 || env.history() != "show,get,show,get,approve,set,result" || env.result.Applied || env.result.Message == "" {
+	if code == 0 || env.history() != "show,get,show,get,approve,get,set,result" || env.result.Applied || env.result.Message == "" {
 		t.Fatalf("code %d, order %q, result %+v", code, env.history(), env.result)
 	}
 }

@@ -37,7 +37,7 @@ func newProposalApprove(program *cobracli.Program, state *notRunning, secrets *r
 		Short: "Review an open proposal with its effect and apply it after you confirm",
 		Long: "approve shows the proposal and, below it, what applying it would change. For a source-add proposal it is\n" +
 			"worked out with the same check as 'qhost source add'; for a stack-settings proposal it is the difference to\n" +
-			"the settings that apply now, with every value in full and a backup command marked, and the settings are\n" +
+			"the settings that apply now in the sections it names, which must not have changed since it was submitted, with every value in full and a backup command marked, and the settings are\n" +
 			"written the way 'qhost stack settings set' writes them; for a window proposal it is the difference to the window\n" +
 			"that applies now, and the window is set the way 'qhost window set' sets it; for a notify-channel proposal every field of\n" +
 			"the channel is shown in full, you enter its secret parts as 'qhost notify add' asks for them (hidden at the\n" +

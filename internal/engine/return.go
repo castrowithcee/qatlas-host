@@ -146,7 +146,7 @@ func (e *Engine) Return(ctx context.Context, name, runID string, data ReturnData
 	}()
 
 	res := ReturnResult{ReturnPlan: plan}
-	r, err := e.stepRun(b, st, deployed, TriggerReturn)
+	r, err := e.queuedStep(b, st, deployed, TriggerReturn, nil)
 	if err != nil {
 		res.Error = "the run log cannot be created"
 		e.cfg.Logger.Error("return not started", "stack", name, "error", err)

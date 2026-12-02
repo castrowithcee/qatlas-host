@@ -308,7 +308,8 @@ func (h holdBackend) StackSettings(ctx context.Context, stack string) (control.S
 func TestKindSettingsEffectNamesABusyWorkingCopyAndLocalChangesBeforeApproving(t *testing.T) {
 	b := kindsBackend()
 	hold := &control.StackSettingsHold{Runs: []string{"web"}, Local: "2 local change(s): .env, a.yml"}
-	eff := &kindEffect{kind: control.ProposalKindStackSettings, stack: "demo", settings: kindStackSettings()}
+	eff := &kindEffect{kind: control.ProposalKindStackSettings, stack: "demo",
+		content: control.ProposalStackSettings{Stack: "demo", Settings: kindStackSettings()}}
 	if err := kindEffectOf(context.Background(), holdBackend{b, hold}, eff); err != nil {
 		t.Fatal(err)
 	}
@@ -342,5 +343,41 @@ func TestKindSettingsBusyWorkingCopyLeavesTheProposalOpenToRetry(t *testing.T) {
 	send(m, "A", "y")
 	if len(b.proposalResults) != 1 || b.proposalResults[0].Retry {
 		t.Fatalf("results = %+v", b.proposalResults)
+	}
+}
+
+// partialSettings makes p-0011 propose only the update section, with the stand of that section at submission.
+func partialSettings(t *testing.T, b *fakeBackend, submittedAt control.StackSettings) {
+	t.Helper()
+	c := control.ProposalStackSettings{Stack: "demo", Settings: control.StackSettings{Version: 1,
+		Update: &control.StackUpdateSettings{Mode: "automatic", Ceiling: "minor"}}}
+	var err error
+	if c.Base, err = c.SectionBase(&submittedAt); err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(c)
+	b.proposalContents["p-0011"] = string(raw)
+}
+
+func TestKindSettingsSectionProposalWritesOnlyItsSectionIntoTheCurrentSettings(t *testing.T) {
+	b := kindsBackend()
+	b.stackSettings["demo"] = control.StackSettings{Version: 1, Update: &control.StackUpdateSettings{Mode: "manual", Ceiling: "minor"},
+		Check: &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "http://demo.example.test/"}}}
+	partialSettings(t, b, b.stackSettings["demo"])
+	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, "A", "y")
+	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update.Mode != "automatic" || b.settingsSets[0].Settings.Check == nil {
+		t.Fatalf("writes = %+v", b.settingsSets)
+	}
+}
+
+func TestKindSettingsSectionChangedSinceSubmissionFailsForGood(t *testing.T) {
+	b := kindsBackend()
+	partialSettings(t, b, control.StackSettings{Version: 1, Update: &control.StackUpdateSettings{Mode: "automatic", Ceiling: "major"}})
+	m := proposalOpen(t, b, true, kindSettingsRow)
+	send(m, "A", "y")
+	if len(b.settingsSets) != 0 || len(b.proposalResults) != 1 || b.proposalResults[0].Applied || b.proposalResults[0].Retry ||
+		!strings.Contains(b.proposalResults[0].Message, "section update changed") {
+		t.Fatalf("writes %+v, results %+v", b.settingsSets, b.proposalResults)
 	}
 }

@@ -24,10 +24,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 )
 
-// moveRunWait bounds the wait for the run of the moved stack, a little above the longest time limit of a run; movePoll is
-// how often the runs are read meanwhile. Tests shorten both.
+// moveRunWait bounds the wait for the run of the moved stack, a little above the longest wait for its turn after the
+// run before plus the longest time limit of a run; movePoll is how often the runs are read meanwhile. Tests shorten both.
 var (
-	moveRunWait = engine.LongestRunTimeout + 5*time.Minute
+	moveRunWait = engine.DefaultGapMax + engine.LongestRunTimeout + 5*time.Minute
 	movePoll    = time.Second
 )
 
@@ -291,7 +291,7 @@ func (m *moveRun) commitFolder() error {
 	}
 	m.head = head
 	var res control.SourceFolderCommitResult
-	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+	args := control.SourceFolderCommitArgs{Path: m.into, Folder: m.folder, Files: m.res.PlannedFiles, Include: includedPaths(m.res.Included), Head: head, SudoUID: uint32(changeEnv.sudoUID())}
 	if err := m.callWhenFree(control.SourceFolderCommitCommand, args, &res); err != nil {
 		// An answer that was lost, as after a time-out, does not say that nothing landed.
 		if now, herr := m.sourceHead(); herr != nil || now != head {

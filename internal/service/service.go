@@ -80,6 +80,9 @@ type Config struct {
 	ContainerWait time.Duration
 	// PollInterval is the time between repository polls; zero means engine.DefaultInterval.
 	PollInterval time.Duration
+	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
+	// for nothing. The deploy service sets engine.HostGap.
+	RunGap engine.Gap
 	// Clock drives the poll loop, the maintenance window and the regular registry check; nil means the system
 	// clock. Tests inject their own.
 	Clock engine.Clock
@@ -203,7 +206,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		cfg.firstHook(first)
 	}
 	eng, err := openSources(cfg.StateDir, store, cfg.Git, engine.Config{
-		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, RedactStack: book.apply, Interval: cfg.PollInterval, Clock: cfg.Clock,
+		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, RedactStack: book.apply, Interval: cfg.PollInterval, Clock: cfg.Clock, Queue: engine.NewQueue(cfg.RunGap, cfg.Clock, log),
 	}, log)
 	if err != nil {
 		return fmt.Errorf("prepare the stack folders: %w", err)
@@ -258,7 +261,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		store: grantStore, users: admins.Database{Group: db.group, Passwd: db.passwd}, now: grantNow,
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
-	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc}
+	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
+		currentSettings: eng.currentSettings}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
