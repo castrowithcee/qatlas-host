@@ -295,7 +295,7 @@ func TestRules(t *testing.T) {
 		{"rules invalid", with(demoFiles(), map[string]string{settingsKey: "version: 1\nupdate:\n  mode: sometimes\n"}),
 			fakeGit{}, RuleInvalidRules, SeverityError, "stack settings", "qhost stack settings set"},
 		{"rules unknown variable", with(demoFiles(), map[string]string{settingsKey: "version: 1\nupdate:\n  tags:\n    NOPE_VERSION: '^1$'\n"}),
-			fakeGit{}, RuleUnknownRulesVar, SeverityError, "NOPE_VERSION", "stack settings"},
+			fakeGit{}, RuleUnknownRulesVar, SeverityWarning, "NOPE_VERSION", "remove the settings of the old variable"},
 		{"old rules file", with(demoFiles(), map[string]string{"qhost.yaml": "version: 1\nupdate:\n  mode: automatic\n"}),
 			fakeGit{}, RuleOldRulesFile, SeverityWarning, "no settings and is not updated", "qhost stack settings set demo-stack"},
 		{"unreadable stack", with(demoFiles(), map[string]string{".env": "not a line\n"}),
@@ -595,4 +595,28 @@ func TestSlowFirstProbeWarnsWithTheFix(t *testing.T) {
 	if strings.Contains(strings.Join(rules(checkFiles(t, demoFiles(), fakeGit{})), " "), RuleSlowFirstProbe) {
 		t.Error("no probes, no finding")
 	}
+}
+
+func TestUnusedRulesVariableIsAWarning(t *testing.T) {
+	files := with(demoFiles(), map[string]string{settingsKey: "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n"})
+	r := report(t, files, fakeGit{})
+	var got []Finding
+	for _, f := range r.Findings {
+		if f.Rule == RuleUnknownRulesVar {
+			got = append(got, f)
+		}
+	}
+	if len(got) != 1 || got[0].Severity != SeverityWarning || !strings.Contains(got[0].Cause, "update.tags.OTHER_VERSION") || !strings.Contains(got[0].Fix, "remove the settings of the old variable") {
+		t.Fatalf("findings = %+v", r.Findings)
+	}
+	if f := function(r, FuncDeploy); !f.Works {
+		t.Fatalf("deploy = %+v", f)
+	}
+	bad := with(demoFiles(), map[string]string{settingsKey: "version: 1\ncompose:\n  files: [missing.yaml]\n"})
+	for _, f := range checkFiles(t, bad, fakeGit{}) {
+		if f.Rule == RuleMissingComposeFile && f.Severity == SeverityError {
+			return
+		}
+	}
+	t.Fatal("other settings problems must stay errors")
 }

@@ -84,6 +84,9 @@ type Stack struct {
 	Findings []Finding
 	// Rules is nil when the stack has no settings: it is deployed but never updated.
 	Rules *Rules
+	// UnusedRules lists the settings entries for a variable no image uses as its tag. They have no effect and
+	// do not make the stack unreadable.
+	UnusedRules []UnusedRule
 	// OldRulesFile says the stack folder holds a qhost.yaml, which is no longer read.
 	OldRulesFile bool
 	// Ignored lists, for a root stack, the sorted subfolders that hold a compose file of their own; they are
@@ -98,18 +101,16 @@ type Stack struct {
 	Err error
 }
 
-// RulesError is the Err of a stack whose settings cannot be used. Variable is set when they name an image
-// variable the stack does not have.
+// RulesError is the Err of a stack whose settings cannot be used.
 type RulesError struct {
-	Err      error
-	Variable string
+	Err error
 }
 
 func (e *RulesError) Error() string { return e.Err.Error() }
 func (e *RulesError) Unwrap() error { return e.Err }
 
-// IsSettingsError reports whether err, the Err of a stack, comes from its settings: they are invalid, name an
-// image variable the stack does not have, list compose files that cannot be used or that change its name.
+// IsSettingsError reports whether err, the Err of a stack, comes from its settings: they are invalid, or they list
+// compose files that cannot be used or that change its name.
 func IsSettingsError(err error) bool {
 	var re *RulesError
 	var ce *ComposeFileError
@@ -355,25 +356,7 @@ func loadStack(root, folder string, settingsOf func(name string) (*Rules, error)
 		return fail(&RulesError{Err: rulesErr})
 	}
 	if rules != nil && s.EnvErr == nil {
-		known := map[string]bool{}
-		for _, img := range s.Images {
-			known[img.Var] = true
-		}
-		for _, field := range []struct {
-			name string
-			vars []string
-		}{
-			{"update.tags", keysOf(rules.Update.Tags)},
-			{"update.changelog", keysOf(rules.Update.Changelog)},
-		} {
-			sort.Strings(field.vars)
-			for _, v := range field.vars {
-				if !known[v] {
-					return fail(&RulesError{Variable: v,
-						Err: fmt.Errorf("%s: %s.%s: no service image uses this variable as its tag", settingsLabel, field.name, v)})
-				}
-			}
-		}
+		s.UnusedRules = unusedRules(rules, s.Images)
 	}
 	s.Rules = rules
 	return s, true
@@ -462,14 +445,6 @@ func normalizeProjectName(s string) string {
 		}
 	}
 	return strings.TrimLeft(b.String(), "_-")
-}
-
-func keysOf[V any](m map[string]V) []string {
-	keys := make([]string, 0, len(m))
-	for k := range m {
-		keys = append(keys, k)
-	}
-	return keys
 }
 
 func hasAnyCompose(dir string) bool {

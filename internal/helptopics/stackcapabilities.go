@@ -19,11 +19,11 @@ Findings (rule ID, severity):
 - missing-compose-file (error): a file named in compose.files or COMPOSE_FILE does not exist
 - invalid-compose-file (error): a compose.files or COMPOSE_FILE entry is unsafe or not a regular file
 - invalid-rules-file (error): the stack settings are invalid
-- unknown-rules-variable (error): the stack settings name an image variable the stack does not have
 - unreadable-stack (error, or warning for an .env qhost cannot parse): a file of the stack cannot be read
 - unreadable-secrets-env (error): secrets.env is a link, too large, or not readable by the deploy service; for the last the fix is group read permission for the group of the service account (chgrp, chmod g+r), which qhost source add sets when it takes a folder over
 - unset-image-variable (error): an image version variable has no value, so the image has an empty tag
 - tracked-secrets-env (error with a remote, else warning): git tracks secrets.env, so its secrets reach the remote
+- unknown-rules-variable (warning): update.tags or update.changelog names a variable no image uses as its tag; the entry has no effect and the stack stays deployable and updatable. To rename a version variable, add the settings for the new variable, commit the compose files and .env, then remove the settings of the old one
 - duplicate-key (warning): a key stands in both .env and secrets.env; keep it in one file
 - secrets-env-not-ignored (warning): .gitignore does not cover secrets.env
 - tracked-data (warning): git tracks files below data/
