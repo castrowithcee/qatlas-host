@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                                                             p-0011
                                                                                                                         
   von          ana (1001)                                                                                               
@@ -36,5 +37,4 @@
     !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
     https://backup.example.test/upload/end-of-the-command"                                                              
     backup.paths[0]: "data"                                                                                             
-esc Zurück  A freigeben  space Inhalt ausblenden  N ablehnen  m Menü  R Neu laden  1-6 Bereich  q Beenden               
-                                                                                                     ↑/↓ Scrollen  35/39
+esc Zurück  space Inhalt ausblenden  m Menü  R Neu laden  1-6 Bereich  q Beenden                     ↑/↓ Scrollen  35/39

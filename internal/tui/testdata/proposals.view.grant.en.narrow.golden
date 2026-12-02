@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                                         [ e expiry ] [ N reject ] [ A approve ]
   standing grant                                                          p-0020
                                                                                 
   from       ana (1001)                                                         
@@ -20,5 +21,4 @@
     backup of the stack: set up                                                 
     health check of the stack: not set up                                       
     !! An update started with this grant commits and pushes to the source of the
-esc back  A approve  e expiry  N reject  m menu  R reload  1-6 area  q quit     
-                                                               ↑/↓ scroll  19/20
+esc back  m menu  R reload  1-6 area  q quit                   ↑/↓ scroll  19/20

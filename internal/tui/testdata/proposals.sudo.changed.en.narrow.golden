@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
   1 2 3 4 [5 Proposals] 6                               
 ────────────────────────────────────────────────────────
+                              [ N reject ] [ A approve ]
   stack folder                                    p-0005
                                                         
   why proposed: The demo stacks live in this folder and 
@@ -24,7 +25,6 @@
   ║ [ enter close ]                                  ║  
   ║ n/esc/enter close                                ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
                                                         
                                                         
                                                         
