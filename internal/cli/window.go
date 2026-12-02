@@ -16,25 +16,29 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
+const windowLong = "In the maintenance window the service asks the registries for the versions of every stack and stores\n" +
+	"the result, as 'qhost stack updates --refresh' does. Then it updates the stacks in automatic mode one after\n" +
+	"another in name order, as 'qhost stack update <stack>' would, within the ceiling of each stack; each update\n" +
+	"waits for the run before and for the host to calm down, as every run does (see 'qhost help runs'). A stack in\n" +
+	"manual mode is only reported in the service log. A stack is skipped, with a log line that says why, when it is\n" +
+	"paused or pinned ('qhost stack pause', 'qhost stack pin'), paused after a failed rollback, removed, has local\n" +
+	"changes, a run in progress, was never deployed or has nothing to update.\n\n" +
+	"Nothing new begins once the window has closed, neither a stack nor a further version step of a stepwise\n" +
+	"update; a step that has begun runs to its end. Once a run of the window ends not-ready, no further stack\n" +
+	"begins in this opening either. What did not begin waits for the next window. The work runs\n" +
+	"once per opening, also across a restart of the service. 'qhost stack update', 'qhost stack updates --refresh' and\n" +
+	"'qhost stack deploy' work at any time.\n\n" +
+	"The window is one for the whole host, shared by every deploy service, unless a service has an own one. 'sudo qhost\n" +
+	"window set' without --engine changes the host window; with --engine it sets the own window of that service, and\n" +
+	"'sudo qhost window reset --engine <id>' lets it follow the host again. show lists the window of every deploy\n" +
+	"service with its origin, host or own. show needs no sudo for an administrator in the group qhost; set and\n" +
+	"reset need sudo. See 'qhost help window'."
+
 func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	group := &cobra.Command{
 		Use:   "window",
 		Short: "Show or change the maintenance window of the host or of one deploy service",
-		Long: "In the maintenance window the service asks the registries for the versions of every stack and stores\n" +
-			"the result, as 'qhost stack updates --refresh' does. Then it updates the stacks in automatic mode one after\n" +
-			"another, as 'qhost stack update <stack>' would, within the ceiling of each stack. A stack in manual mode is\n" +
-			"only reported in the service log. A stack is skipped, with a log line that says why, when it is paused or\n" +
-			"pinned ('qhost stack pause', 'qhost stack pin'), paused after a failed rollback, removed, has local changes, a run\n" +
-			"in progress, was never deployed or has nothing to update.\n\n" +
-			"Nothing new begins once the window has closed, neither a stack nor a further version step of a stepwise\n" +
-			"update; a step that has begun runs to its end. What did not begin waits for the next window. The work runs\n" +
-			"once per opening, also across a restart of the service. 'qhost stack update', 'qhost stack updates --refresh' and\n" +
-			"'qhost stack deploy' work at any time.\n\n" +
-			"The window is one for the whole host, shared by every deploy service, unless a service has an own one. 'sudo qhost\n" +
-			"window set' without --engine changes the host window; with --engine it sets the own window of that service, and\n" +
-			"'sudo qhost window reset --engine <id>' lets it follow the host again. show lists the window of every deploy\n" +
-			"service with its origin, host or own. show needs no sudo for an administrator in the group qhost; set and\n" +
-			"reset need sudo. See 'qhost help window'.",
+		Long:  windowLong,
 	}
 	show := &cobra.Command{
 		Use:   "show",

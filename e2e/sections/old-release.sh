@@ -344,6 +344,12 @@ $hook_signing_value
 	# old-demo has no backup section but a data folder, so the default backup of the new release saves it.
 	backup_origin_is old-demo default true || fail "stack check does not report the default backup of old-demo: $(qd --output json stack check old-demo)"
 	log "scenario: updated from $or_fail to $or_new; start step: $(or_journal "$since" | grep -e '^transition ' -e '^deploy-orphan-ids: ' | tr '\n' ';')"
+	# $or_new is built from the sources and knows the test gap between two runs, which $old_release did not.
+	docker exec "$host" sh -ec '
+		printf "[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --backup-image '"$backup_image"' --run-gap 2s,20s\n" >/etc/systemd/system/qhost-deploy.service.d/e2e.conf
+		systemctl daemon-reload
+		systemctl restart qhost-deploy' || fail 'cannot write the drop-in of the new release'
+	wait_service
 
 	step 'the terminal interface starts and shows the stacks of the deploy service'
 	tui_tmux kill-server >/dev/null 2>&1 || true

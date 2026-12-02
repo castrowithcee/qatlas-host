@@ -230,7 +230,7 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	if err != nil {
 		return PromoteResult{}, err
 	}
-	st, deployed, err := e.takeTarget(ctx, b, target, prev.Steps)
+	st, deployed, err := e.takeTarget(ctx, b, target, "promote", prev.Steps)
 	if err != nil {
 		return PromoteResult{}, err
 	}
@@ -243,9 +243,9 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	}()
 
 	res := PromoteResult{PromotePreview: prev}
-	r, err := e.stepRun(b, st, deployed, TriggerPromote)
+	r, err := e.queuedStep(b, st, deployed, TriggerPromote, nil)
 	if err != nil {
-		res.Error = "the run log cannot be created"
+		res.Error = "the run did not begin"
 		e.cfg.Logger.Error("promote not started", "stack", target, "error", err)
 		return res, nil
 	}
@@ -265,9 +265,10 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	return res, nil
 }
 
-// takeTarget takes the target's slot for the promotion and returns the stack and its deployed commit, refusing
-// it as an update is refused and when it no longer has the versions the steps start from.
-func (e *Engine) takeTarget(ctx context.Context, b Binding, target string, steps []VersionStep) (stacks.Stack, string, error) {
+// takeTarget takes the target's slot for an update or a promotion, named by label, and returns the stack and
+// its deployed commit, refusing it as an update is refused and when it no longer has the versions the steps
+// start from.
+func (e *Engine) takeTarget(ctx context.Context, b Binding, target, label string, steps []VersionStep) (stacks.Stack, string, error) {
 	if err := e.lockCommand(ctx); err != nil {
 		return stacks.Stack{}, "", err
 	}
@@ -276,7 +277,7 @@ func (e *Engine) takeTarget(ctx context.Context, b Binding, target string, steps
 	if err != nil {
 		return stacks.Stack{}, "", err
 	}
-	if err := e.take(target, "promote"); err != nil {
+	if err := e.take(target, label); err != nil {
 		return stacks.Stack{}, "", err
 	}
 	deployed, err := e.updateBase(ctx, b, target, st.Folder, head, false)

@@ -280,7 +280,7 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 			if ctx.Err() != nil {
 				return
 			}
-			if p.update(ctx, st.Name, check, func() bool { return true }) {
+			if ok, _ := p.update(ctx, st.Name, check, func() bool { return true }); ok {
 				updated = append(updated, st.Name)
 			}
 		}
