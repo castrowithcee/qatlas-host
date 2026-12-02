@@ -24,7 +24,8 @@ type Event struct {
 	Commit string
 	// Error is the redacted reason of a run that did not succeed.
 	Error string
-	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, empty otherwise.
+	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, CauseTimeout
+	// for a run that ran out of time, empty otherwise.
 	Cause string
 }
 
@@ -67,6 +68,8 @@ type outcome struct {
 	backup      string
 	// dirs are the missing data directories that stopped the run before it touched the stack.
 	dirs []MissingDir
+	// timeout says the run ran out of its time limit; cause names it.
+	timeout bool
 }
 
 func (r *run) execute() {
@@ -82,6 +85,9 @@ func (r *run) execute() {
 	if r.undo != nil {
 		ev.Cause = r.undo.cause()
 	}
+	if out.timeout {
+		ev.Cause = CauseTimeout
+	}
 	e.notify(ev)
 }
 
@@ -95,9 +101,9 @@ func (r *run) perform() outcome {
 	}
 	r.log.Step(head + ")")
 	if r.undo != nil {
-		return r.reverse(ctx)
+		return r.timedOut(ctx, r.reverse(ctx))
 	}
-	return r.secured(ctx)
+	return r.timedOut(ctx, r.secured(ctx))
 }
 
 // record closes the run log, stores the result of the run in the state and returns the record. With
@@ -313,37 +319,7 @@ func (r *run) secured(ctx context.Context) outcome {
 		out.at = r.rec.Commit
 		return out
 	}
-	out.cause = fmt.Errorf("%s: %w", failedAt, err)
-
-	if r.deployed == "" {
-		// Nothing to go back to: the new stack is stopped and the commit is marked failed.
-		log.Step("rollback")
-		log.Printf("not possible: the stack was never deployed")
-		r.stopAfterFailure()
-		out.result = ResultFailed
-		return out
-	}
-	if r.e.base.Err() != nil {
-		out.result, out.rollbackErr = ResultRollbackFailed, errors.New("the service stopped during the run; no rollback was attempted")
-		log.Printf("%v", out.rollbackErr)
-		return out
-	}
-	// The rollback has a time limit of its own: the run's may be what the failed step used up.
-	rctx, cancel := context.WithTimeout(r.e.base, r.e.cfg.RunTimeout)
-	defer cancel()
-	skip := noData
-	if skip == "" && !started {
-		skip = "the new version was never started, so the data is unchanged"
-	}
-	at, rerr := r.rollback(rctx, fmt.Sprintf("run %s failed at the %s step", r.rec.ID, failedAt), backupID, skip)
-	if rerr != nil {
-		out.result, out.rollbackErr = ResultRollbackFailed, rerr
-		log.Printf("rollback failed: %v", rerr)
-		r.stopAfterFailure()
-		return out
-	}
-	out.result, out.at = ResultRolledBack, at
-	return out
+	return r.fail(ctx, out, failedAt, err, backupID, noData, started)
 }
 
 // checkDataDirs stops the run before the stack is touched when bind-mount source directories are missing that

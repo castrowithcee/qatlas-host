@@ -288,6 +288,9 @@ func updateOutput(u *control.StackUpdateSettings, add func(string, any), byKey f
 	if u.Observe != nil {
 		add("update.observe", *u.Observe)
 	}
+	if u.RunLimit != "" {
+		add("update.run_limit", u.RunLimit)
+	}
 	byKey("update.tags", u.Tags)
 	byKey("update.changelog", u.Changelog)
 	if u.PromoteSource != "" {

@@ -9,14 +9,14 @@
         ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗═══════╗
 > Modus ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║     ▾ ║
         ║                                                              ║═══════╝
-        ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║nuell   
+        ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║anuell  
         ║ Regeln. Die Regeln wirken beim nächsten Update.              ║        
         ║ update.mode: "automatic" -> "manual"                         ║───────╮
   Obergr║                                                              ║     ▾ │
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
   Major-╚══════════════════════════════════════════════════════════════╝     ▾ │
-                         ╰─────────────────────────────────────────────────────╯
+                          ╰────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

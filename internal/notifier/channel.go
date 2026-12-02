@@ -55,6 +55,8 @@ const (
 	// CauseNotReady is a rolled-back or rollback-failed run that rolled back an update because the stack was not
 	// ready at the end of its observation time.
 	CauseNotReady = "not-ready"
+	// CauseTimeout is a failed, rolled-back or rollback-failed run that ran out of its time limit.
+	CauseTimeout = "timeout"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
 	CauseOOM = "oom"
 )

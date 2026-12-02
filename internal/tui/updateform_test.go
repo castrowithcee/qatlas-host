@@ -17,8 +17,8 @@ import (
 var (
 	toUpdateForm = keys("enter", "e")
 	toObserve    = seq(toUpdateForm, keys("down", "down", "down"))
-	toTags       = seq(toUpdateForm, keys("down", "down", "down", "down", "down", "down"))
-	toTrigger    = seq(toUpdateForm, keys("down", "down", "down", "down"))
+	toTags       = seq(toUpdateForm, keys("down", "down", "down", "down", "down", "down", "down"))
+	toTrigger    = seq(toUpdateForm, keys("down", "down", "down", "down", "down"))
 	toChangelog  = seq(toTags, keys("down"))
 	toPromote    = seq(toChangelog, keys("down"))
 )
@@ -85,7 +85,7 @@ func TestUpdateRulesAreSavedAfterConfirmationAndKeepTheRest(t *testing.T) {
 	got := b.settingsSets[0]
 	old := updateBackend().stackSettings["demo-stack"]
 	want := old
-	want.Update = &control.StackUpdateSettings{Mode: "manual", Ceiling: "major", Major: "stepwise", Observe: intp(0),
+	want.Update = &control.StackUpdateSettings{Mode: "manual", Ceiling: "major", Major: "stepwise", Observe: intp(0), RunLimit: "30m",
 		Tags: old.Update.Tags, Changelog: old.Update.Changelog, PromoteSource: "mail-relay"}
 	if got.Stack != "demo-stack" || !reflect.DeepEqual(got.Settings, want) {
 		t.Fatalf("set %+v\nwant %+v", got.Settings.Update, want.Update)
@@ -161,6 +161,17 @@ func TestUpdateFormShowsOtherServiceErrorsAtTheForm(t *testing.T) {
 	contains(t, m, "push rejected", "Correct the form")
 	if m.set.form == nil {
 		t.Fatal("the form closed on a failure")
+	}
+}
+
+func TestRunTimeLimitOutsideItsBoundsIsRefusedAtTheField(t *testing.T) {
+	b := updateBackend()
+	m := newSettingsModel(t, b)
+	send(m, toUpdateForm...)
+	send(m, "down", "down", "down", "down", "backspace", "backspace", "backspace", "1", "m", "f2")
+	contains(t, m, "The run time limit is a duration such as 30m or 2h, from 5m to 6h.")
+	if len(b.settingsSets) != 0 {
+		t.Fatalf("sets %+v", b.settingsSets)
 	}
 }
 
@@ -310,7 +321,7 @@ func TestUpdateFormWritesNoIntervalForOtherTriggers(t *testing.T) {
 			m := newSettingsModel(t, b)
 			// The mode changes so that the save has a change; the interval typed below does not count.
 			send(m, toUpdateForm...)
-			send(m, "right", "down", "down", "down", "down")
+			send(m, "right", "down", "down", "down", "down", "down")
 			if tc.trigger != "" {
 				send(m, "enter", "down", "down", "enter")
 			}

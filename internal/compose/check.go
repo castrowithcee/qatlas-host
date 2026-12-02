@@ -176,7 +176,11 @@ func (k *Checker) Check(ctx context.Context, st stacks.Stack, log Logger) error 
 
 func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logger) error {
 	deadline := k.now().Add(orDefault(k.Deadline, DefaultContainerDeadline))
-	wait := k.newProbeLimit(ctx)
+	var ready time.Duration
+	if st.Rules != nil && st.Rules.Check.HTTP != nil {
+		ready = st.Rules.Check.HTTP.ReadyWithin
+	}
+	wait := k.newProbeLimit(ctx, ready)
 	for {
 		cs, err := k.Exec.Ps(ctx, st, log)
 		if err != nil {

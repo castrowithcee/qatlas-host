@@ -41,7 +41,7 @@ import (
 const (
 	DefaultInterval   = 5 * time.Minute
 	MinInterval       = 10 * time.Second
-	DefaultRunTimeout = 30 * time.Minute
+	DefaultRunTimeout = stacks.DefaultRunLimit
 	// DefaultLockWait stays below the call limit of the command line, so a command answers ErrBusy in time.
 	DefaultLockWait = 20 * time.Second
 	idleWait        = time.Minute
@@ -210,7 +210,7 @@ type Config struct {
 	RedactStack func(stack, text string) string
 	// Interval between polls, DefaultInterval when zero, at least MinInterval.
 	Interval time.Duration
-	// RunTimeout bounds one run, DefaultRunTimeout when zero.
+	// RunTimeout bounds the run of a stack without settings and every rollback, DefaultRunTimeout when zero.
 	RunTimeout time.Duration
 	// Clock and Jitter are replaced by tests. Jitter returns a delay in [0, max).
 	Clock  Clock

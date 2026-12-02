@@ -9,7 +9,7 @@
         ║                                                              ║═══════╗
 > Modus ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║     ▾ ║
         ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╝
-        ║ Update.                                                      ║nuell   
+        ║ Update.                                                      ║anuell  
         ║ update.mode: "automatic" -> "manual"                         ║        
         ║ $ sudo qhost stack settings set --file - --output json --    ║───────╮
   Obergr║   demo-stack                                                 ║     ▾ │

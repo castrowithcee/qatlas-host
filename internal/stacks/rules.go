@@ -53,6 +53,14 @@ const (
 	MaxObserveMinutes     = 1440
 )
 
+// The longest a run may take apart from the wait for readiness of the HTTP check (update.run_limit): its
+// default and its bounds.
+const (
+	DefaultRunLimit = 30 * time.Minute
+	MinRunLimit     = 5 * time.Minute
+	MaxRunLimit     = 6 * time.Hour
+)
+
 // Rules are the validated settings of a stack with defaults applied.
 type Rules struct {
 	Update Update
@@ -80,6 +88,9 @@ type Update struct {
 	// Observe is how long after an update by qhost a failure of the stack rolls that update back; zero
 	// turns it off.
 	Observe time.Duration
+	// RunLimit is the longest a run takes without the wait for readiness of the HTTP check; zero (rules not
+	// built by the parser) leaves the limit to the engine.
+	RunLimit time.Duration
 	// Tags restricts the candidate tags per image variable.
 	Tags map[string]*regexp.Regexp
 	// Changelog names the GitHub repository ("owner/name") whose releases describe the versions of an image
@@ -142,12 +153,14 @@ type ComposeSettings struct {
 
 // UpdateSettings is the update section of Settings.
 type UpdateSettings struct {
-	Mode      *string           `yaml:"mode,omitempty" json:"mode,omitempty"`
-	Trigger   *string           `yaml:"trigger,omitempty" json:"trigger,omitempty"`
-	Interval  *int              `yaml:"interval,omitempty" json:"interval,omitempty"`
-	Ceiling   *string           `yaml:"ceiling,omitempty" json:"ceiling,omitempty"`
-	Major     *string           `yaml:"major,omitempty" json:"major,omitempty"`
-	Observe   *int              `yaml:"observe,omitempty" json:"observe,omitempty"`
+	Mode     *string `yaml:"mode,omitempty" json:"mode,omitempty"`
+	Trigger  *string `yaml:"trigger,omitempty" json:"trigger,omitempty"`
+	Interval *int    `yaml:"interval,omitempty" json:"interval,omitempty"`
+	Ceiling  *string `yaml:"ceiling,omitempty" json:"ceiling,omitempty"`
+	Major    *string `yaml:"major,omitempty" json:"major,omitempty"`
+	Observe  *int    `yaml:"observe,omitempty" json:"observe,omitempty"`
+	// RunLimit is the longest a run takes, a Go duration; the wait for readiness of check.http comes on top.
+	RunLimit  *string           `yaml:"run_limit,omitempty" json:"run_limit,omitempty"`
 	Tags      map[string]string `yaml:"tags,omitempty" json:"tags,omitempty"`
 	Changelog map[string]string `yaml:"changelog,omitempty" json:"changelog,omitempty"`
 	// PromoteSource is the name of the stack whose versions promote takes over by default.
@@ -246,7 +259,7 @@ func (r *Rules) Settings() Settings {
 	ver := settingsVersion
 	s := Settings{Version: &ver, Update: &UpdateSettings{
 		Mode: ptr(r.Update.Mode), Trigger: ptr(r.Update.Trigger), Ceiling: ptr(r.Update.Ceiling), Major: ptr(r.Update.Major),
-		Observe: ptr(int(r.Update.Observe / time.Minute)),
+		Observe: ptr(int(r.Update.Observe / time.Minute)), RunLimit: ptr(durText(r.Update.RunLimit)),
 	}}
 	if r.Update.Trigger == TriggerInterval {
 		s.Update.Interval = ptr(int(r.Update.Interval / time.Second))
@@ -326,7 +339,7 @@ func validateRules(raw Settings) (*Rules, error) {
 	if raw.Version == nil || *raw.Version != settingsVersion {
 		return nil, errors.New("version: must be 2")
 	}
-	r := &Rules{Update: Update{Mode: ModeManual, Trigger: TriggerWindow, Interval: DefaultIntervalSeconds * time.Second, Ceiling: CeilingMinor, Major: MajorStepwise, Observe: DefaultObserveMinutes * time.Minute},
+	r := &Rules{Update: Update{Mode: ModeManual, Trigger: TriggerWindow, Interval: DefaultIntervalSeconds * time.Second, Ceiling: CeilingMinor, Major: MajorStepwise, Observe: DefaultObserveMinutes * time.Minute, RunLimit: DefaultRunLimit},
 		Check: Check{Containers: true}, PromoteCompare: raw.Promote.compare()}
 
 	if c := raw.Compose; c != nil {
@@ -391,6 +404,13 @@ func validateRules(raw Settings) (*Rules, error) {
 				return nil, fmt.Errorf("update.observe: must be minutes from 0 to %d, 0 turns it off (got %d)", MaxObserveMinutes, *o)
 			}
 			r.Update.Observe = time.Duration(*o) * time.Minute
+		}
+		if l := u.RunLimit; l != nil {
+			d, err := time.ParseDuration(*l)
+			if err != nil || d < MinRunLimit || d > MaxRunLimit {
+				return nil, fmt.Errorf("update.run_limit: must be a duration between %s and %s (got %q)", durText(MinRunLimit), durText(MaxRunLimit), *l)
+			}
+			r.Update.RunLimit = d
 		}
 		if err := validateUpdateMaps(u, &r.Update); err != nil {
 			return nil, err
