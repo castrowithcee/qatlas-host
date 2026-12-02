@@ -121,6 +121,9 @@ func registerContainerCommands(r *control.Registry, repo *repoService, eng *sour
 			return nil, err
 		}
 	}
+	if err := registerCheckSuggest(r, eng, d, engine); err != nil {
+		return nil, err
+	}
 	return s, nil
 }
 

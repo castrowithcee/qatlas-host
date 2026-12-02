@@ -75,7 +75,8 @@ type Stack struct {
 	// Volumes are the sorted names of the named volumes of the compose files: the top-level volumes and the
 	// volume sources of the services that are no paths. Names are as written; Compose prefixes the project.
 	Volumes      []string
-	Healthchecks []Healthcheck // what the compose files define for their services, sorted by service
+	Healthchecks []Healthcheck  // what the compose files define for their services, sorted by service
+	Ports        []ServicePorts // the ports and image repository of the services of the compose files, sorted by service
 	// Env holds the values of .env; never of secrets.env.
 	Env map[string]string
 	// Images lists every service image whose tag is a variable.

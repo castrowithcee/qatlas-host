@@ -301,5 +301,6 @@ func promoteReads(depID string) map[string][]any {
 		control.PromoteCheckCommand:  {control.PromoteArgs{Stack: "plain-stack", Source: control.PromoteSource{Stack: "demo-stack"}}},
 		// An invalid filter is refused before any registry is asked.
 		control.UpdatesSuggestCommand: {control.UpdatesSuggestArgs{Stack: "demo-stack", Filter: "("}},
+		control.CheckSuggestCommand:   {control.CheckSuggestArgs{Stack: "plain-stack", Probe: true}},
 	}
 }
