@@ -2,6 +2,7 @@
   1 2 [3 Einstellungen] 4 5 6                           
   [Zugangsdaten]                                        
 ────────────────────────────────────────────────────────
+                                        [ n hinzufügen ]
   Keine Zugangsdaten gespeichert; qhost arbeitet anonym.
   n legt eine an.                                       
                                                         
@@ -19,6 +20,5 @@
                                                         
                                                         
                                                         
-                                                        
-n hinzufügen  d entfernen  esc Zurück  m Menü           
-R Neu laden  1-6 Bereich  q Beenden        ↑/↓ Auswählen
+d entfernen  esc Zurück  m Menü  R Neu laden            
+1-6 Bereich  q Beenden                     ↑/↓ Auswählen

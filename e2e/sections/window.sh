@@ -464,10 +464,18 @@ scenario_tui() {
 	[ "$(stack_run_count demo-cache)" = "$count" ] || fail 'a run of the stopped demo-cache was started by the poll'
 	[ "$(running_containers demo-cache)" -eq 0 ] || fail 'demo-cache runs again after a new commit'
 	[ -n "$(stack_field demo-cache stopped)" ] || fail 'the stopped mark did not survive the service restart'
-	tui_send R
+	# The screen still shows the stopped row from before the restart, so reload first and check after.
+	i=0
+	while :; do
+		tui_send R
+		sleep 0.3
+		tui_screen | grep -qE 'demo-cache .* stopped ' && break
+		i=$((i + 1))
+		[ "$i" -lt 30 ] || fail "the Stacks area does not show demo-cache as stopped after the commit: $(tui_screen)"
+	done
 	tui_send Home
 	tui_cursor_to demo-cache
-	tui_screen | grep -qE 'demo-cache .* stopped ' || fail "the Stacks area does not show demo-cache as stopped after the commit: $(tui_screen)"
+	tui_screen | grep -qE 'demo-cache .* stopped ' || fail "the cursor left demo-cache's stopped row after the commit: $(tui_screen)"
 
 	step 'S asks first and starts demo-cache; the mark is gone and the interface no longer shows it as stopped'
 	tui_send S
