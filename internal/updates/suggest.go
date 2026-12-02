@@ -33,7 +33,7 @@ const sourceLabel = "org.opencontainers.image.source"
 
 // Preview asks the registries, with the clients and limits of a check, for the tags of the image variables
 // of st (only variable if it is not empty) and applies filter to them, or the filter derived from the current
-// version if filter is nil. It reads only. It returns the context's error if the context ends first.
+// version if filter is nil. A variable of several images considers the tags all of them have. It reads only. It returns the context's error if the context ends first.
 func (d *Detector) Preview(ctx context.Context, st stacks.Stack, variable string, filter *regexp.Regexp) ([]Preview, error) {
 	run := &run{d: d, clients: map[string]*registry.Client{}, creds: map[string]error{}, tags: map[string]tagResult{}}
 	var out []Preview
@@ -73,16 +73,17 @@ func (r *run) preview(ctx context.Context, st stacks.Stack, img stacks.ImageVar,
 		applied = regexp.MustCompile(sug.Filter)
 	}
 	p.Filter = clip(applied.String())
+	// Only versions every image of the variable has.
+	tags, failed, text := r.common(ctx, variableImages(st.Images, img.Var))
+	if failed >= 0 {
+		return fail(text)
+	}
 	repo, err := registry.ParseRepo(img.Image)
 	if err != nil {
 		return fail(textBadImage)
 	}
-	res := r.list(ctx, repo)
-	if res.text != "" {
-		return fail(res.text)
-	}
-	p.Tags = version.Matching(img.Value, res.tags, applied)
-	in := version.Input{Current: img.Value, Candidates: res.tags, Filter: applied}
+	p.Tags = version.Matching(img.Value, tags, applied)
+	in := version.Input{Current: img.Value, Candidates: tags, Filter: applied}
 	if st.Rules != nil {
 		in.Ceiling = st.Rules.Update.Ceiling
 	}

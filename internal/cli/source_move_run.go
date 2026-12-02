@@ -452,33 +452,6 @@ func (m *moveRun) backDetail(step string) string {
 	return ""
 }
 
-// permsTodo names the group and mode of each path as they were, limited to the first ones.
-func (m *moveRun) permsTodo() string {
-	var parts []string
-	for i, p := range m.perms {
-		if i == listLimit {
-			parts = append(parts, fmt.Sprintf("and %d more", len(m.perms)-listLimit))
-			break
-		}
-		parts = append(parts, fmt.Sprintf("%s gid %d mode %04o", filepath.Join(m.path, p.rel), p.gid, p.mode.Perm()|setBits(p.mode)))
-	}
-	return "set group and mode back: " + strings.Join(parts, ", ")
-}
-
-func setBits(mode fs.FileMode) fs.FileMode {
-	var bits fs.FileMode
-	if mode&fs.ModeSetuid != 0 {
-		bits |= 0o4000
-	}
-	if mode&fs.ModeSetgid != 0 {
-		bits |= 0o2000
-	}
-	if mode&fs.ModeSticky != 0 {
-		bits |= 0o1000
-	}
-	return bits
-}
-
 func readFileState(path string) fileState {
 	info, err := os.Lstat(path)
 	switch {

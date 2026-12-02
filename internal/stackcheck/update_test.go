@@ -56,3 +56,16 @@ func TestUpdateTreatsAPrereleaseValueAsNotComparable(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateOfASharedVariableIsAHintNotABlock(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n" +
+		"  web:\n    image: registry.example.test/demo/web:${DEMO_VERSION}\n" +
+		"  worker:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n"
+	for mode, settings := range map[string]string{"manual": "version: 1\n", "automatic": "version: 1\nupdate:\n  mode: automatic\n", "none": "-"} {
+		f := function(report(t, with(demoFiles(), map[string]string{"compose.yaml": compose, settingsKey: settings}), fakeGit{}), FuncUpdate)
+		const hint = "variable DEMO_VERSION is shared by registry.example.test/demo/app, registry.example.test/demo/web, so only versions all images have are chosen"
+		if f.Works != (mode != "none") || !strings.Contains(f.Reason, hint) || strings.Contains(f.Reason, "more than one image") {
+			t.Errorf("%s: update = %+v", mode, f)
+		}
+	}
+}
