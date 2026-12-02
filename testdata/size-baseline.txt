@@ -523,5 +523,4 @@ len internal/tui/text.go:baseCatalog permanent: text catalog of the terminal int
 len internal/tui/updatetext.go:updateEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/updatetext.go:updateGerman permanent: text catalog of the terminal interface, pure data
 len internal/uninstall/uninstall.go:Host.Plan 195
-len internal/updates/plan.go:Detector.Plan 70
 len internal/version/version_test.go:TestSelect 63
