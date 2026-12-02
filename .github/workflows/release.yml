@@ -4,11 +4,13 @@ name: Release
 # It takes the commit of the input, or else the newest commit of main with a green final-check, and checks that the
 # commit is on main and that its final-check run or status is green. It never runs a check itself. It sets the tag only
 # then, and builds and publishes in the same run. A dry run does everything except the tag and the publication.
+# A release candidate vX.Y.Z-rc.N is published as a prerelease, which neither the self-update nor the installer
+# picks without an explicit version. Its release vX.Y.Z goes on the same commit, given as commit, without new tests.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: Version to release, as vX.Y.Z
+        description: Version to release, as vX.Y.Z or vX.Y.Z-rc.N
         required: true
         type: string
       commit:
@@ -57,7 +59,7 @@ jobs:
         run: go run ./internal/releasegate verify
       # The step names of a job can be read where the text of the annotation cannot, so the failing step
       # names the reason of a refusal.
-      - name: "Refused: the version is not a valid vX.Y.Z"
+      - name: "Refused: the version is not a valid vX.Y.Z or vX.Y.Z-rc.N"
         if: failure() && steps.verify.outputs.reason == 'version'
         run: exit 1
       - name: "Refused: the workflow did not start on main"
