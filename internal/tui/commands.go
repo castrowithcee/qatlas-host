@@ -74,7 +74,7 @@ func (m *Model) commandHints() []kittui.Hint {
 func (m *Model) commandKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	if m.cmdline != nil {
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-			return tea.Quit, true
+			return m.quit(), true
 		}
 		line, done := m.cmdline.Update(msg)
 		return m.commandDone(line, done), true

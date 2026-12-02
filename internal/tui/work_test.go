@@ -50,7 +50,14 @@ func TestFormShowsWhatItWorksOnAndLocksInput(t *testing.T) {
 			if len(b.settingsSets) != 0 {
 				t.Fatal("written before the answer")
 			}
-			if quit := press(m, "ctrl+c"); quit == nil {
+			// A change under way would be lost: the first ctrl+c asks, the second quits at once.
+			if quit := press(m, "ctrl+c"); quit != nil {
+				if _, ok := quit().(tea.QuitMsg); ok {
+					t.Fatal("ctrl+c quits without asking while a change is under way")
+				}
+			}
+			quit := press(m, "ctrl+c")
+			if quit == nil {
 				t.Fatal("ctrl+c has no effect while saving")
 			} else if _, ok := quit().(tea.QuitMsg); !ok {
 				t.Fatal("ctrl+c does not quit while saving")
