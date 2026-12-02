@@ -1,6 +1,7 @@
 ◆ qhost                                                 
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
+                   [ p pause ] [ U update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABL ║
 ║           ────────────────────────────────────────── ║
@@ -19,7 +20,6 @@
 │ engine rootless:bob was not checked: its deploy      │
 │ service is not running                               │
 ╰──────────────────────────────────────────────────────╯
-                                                        
                                                         
                                                         
                                                         

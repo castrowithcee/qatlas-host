@@ -1,14 +1,14 @@
 ◆ ╔═ Commands ═══════════════════════════════════════╗ed
  [║ : search or run a command…                       ║  
 ──║                                                  ║──
-  ║ > stacks      Open the area Stacks             1 ║  
-  ║   runs        Open the area Runs               2 ║──
-> ║   settings    Open the area Settings           3 ║g 
-  ║   containers  Open the area Containers         4 ║  
+  ║ > stacks      Open the area Stacks             1 ║ ]
+  ║   runs        Open the area Runs               2 ║  
+  ║   settings    Open the area Settings           3 ║──
+> ║   containers  Open the area Containers         4 ║g 
   ║   proposals   Open the area Proposals          5 ║  
   ║   system      Open the area System             6 ║  
   ║   reload      Read everything from the servic… R ║  
-  ║ 1-7 of 68                                        ║gs
-  ║                                                  ║  
+  ║ 1-7 of 68                                        ║  
+  ║                                                  ║gs
   ║ enter open or confirm  esc back                  ║  
 en╚══════════════════════════════════════════════════╝  

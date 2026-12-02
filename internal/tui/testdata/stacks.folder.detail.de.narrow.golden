@@ -1,6 +1,7 @@
 ◆ qhost                               Wartungsfenster zu
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+                    [ F jetzt abrufen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal               …
@@ -11,7 +12,6 @@
       [ ] photo-album              2.0.1    Fehler     …
       [ ] web-shop                 5.2.0,…  6.0.0 (M…  …
       [ ] wiki                     1.41.0   ungeprüft  …
-                                                        
                                                         
                                                         
                                                         

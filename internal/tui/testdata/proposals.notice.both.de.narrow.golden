@@ -1,6 +1,7 @@
 ◆ qhost                                                       Wartungsfenster zu
 > [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
+                   [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
           STACK                    VERSION     VERFÜGBAR  ZUSTAND   BEFUNDE     
           ──────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal                            Abruf fehlg…
@@ -18,7 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
 Warnung: 5 offene Vorschläge warten auf dich: 3 unter 5 (Vorschläge), 2 unter 6 
 (System).                                                                       
-enter Details  / Suchen  space markieren  U update  q Beenden  ? Hilfe  k Tasten
+enter Details  / Suchen  space markieren  q Beenden  ? Hilfe  k Tasten          

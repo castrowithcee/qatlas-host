@@ -1,6 +1,7 @@
 ◆ qhost                                                                                                                 
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                           [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBAR  MODUS    ZUSTAND  LETZTER LAUF             BEFUNDE            ║
 ║           ────────────────────────────────────────────────────────────────────────────────────────────────────────── ║
@@ -26,5 +27,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen  R Neu laden  q Beenden  ? Hilfe  k Tasten   
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten  

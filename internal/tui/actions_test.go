@@ -491,9 +491,12 @@ func TestQuitStillWorksUnderAQuestion(t *testing.T) {
 func TestHelpListsNoKeysAndNamesTheKeyOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	send(m, "?")
-	screen := m.render()
-	if strings.Contains(screen, "unpin") || strings.Contains(screen, "pause") {
-		t.Errorf("the help lists the actions:\n%s", screen)
+	// The action bar behind the help shows pause, while no screen offers unpin, so only a key list names it.
+	for range 12 {
+		if screen := m.render(); strings.Contains(screen, "unpin") {
+			t.Fatalf("the help lists the actions:\n%s", screen)
+		}
+		send(m, "pgdown")
 	}
 	send(m, "end")
 	contains(t, m, "All keys: k/F4")

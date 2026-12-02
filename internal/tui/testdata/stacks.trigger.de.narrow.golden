@@ -1,6 +1,7 @@
 ◆ qhost                                                       Wartungsfenster zu
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
+                   [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
           STACK            VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE        
           ──────────────────────────────────────────────────────────────────    
   ▾ [ ] ■ /srv/stacks (0)  Klon                                  -              
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-enter Details  / Suchen  space markieren  U update  q Beenden  ? Hilfe  k Tasten
+enter Details  / Suchen  space markieren  q Beenden  ? Hilfe  k Tasten          

@@ -1,6 +1,7 @@
 ◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 [ d lösen ] [ e Deploy-Schlüssel ] [ F jetzt abrufen ] [ n hinzufügen ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal                                               Abruf fehlgeschlagen: the workin…
@@ -15,10 +16,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git                                                                       │
 │ letzter Abruf: Fr 2026-10-30 14:30                                                                                   │
 │ Dieser Ordner hat nicht committete Änderungen: Updates lassen ihn aus, bis sie committet oder verworfen sind.        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  F jetzt abrufen  e Deploy-Schlüssel  = Änderungen  R Neu laden  q Beenden  ? Hilfe  k Tasten   
+enter Details  / Suchen  = Änderungen  @ Verlauf  Q Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten          

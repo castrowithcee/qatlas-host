@@ -1,6 +1,7 @@
 ◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                           [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   lokal                                               abgerufen 2026-10-30 14:25       
@@ -14,5 +15,4 @@
       [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   1 Fehler, 2 Warnungen            
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen  R Neu laden  q Beenden  ? Hilfe  k Tasten   
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten  

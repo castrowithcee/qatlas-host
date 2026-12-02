@@ -1,6 +1,7 @@
 ◆ qhost                                                maintenance window closed
 > [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
+                    [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
           STACK                    CURRENT     AVAILABLE  STATE     FINDINGS    
           ──────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local                            poll failed…
@@ -18,7 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
 warning: 5 open proposals wait for you: 3 under 5 (Proposals), 2 under 6        
 (System).                                                                       
-enter details  / search  space tick  U update  a deploy  q quit  ? help  k keys 
+enter details  / search  space tick  n add  R reload  q quit  ? help  k keys    

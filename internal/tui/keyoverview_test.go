@@ -8,12 +8,13 @@ import (
 	"github.com/castrowithcee/qatlas-kit/i18n"
 )
 
-// endsWithHint reports whether the footer line ends with hint, apart from the position at its right end.
+// endsWithHint reports whether the hints of the footer line end with hint, apart from the right-aligned part
+// with the position, which a wider gap than the one between hints sets off.
 func endsWithHint(m *Model, hint string) bool {
-	return strings.HasSuffix(strings.TrimSpace(position.ReplaceAllString(strings.TrimSpace(footerLine(m)), "")), hint)
+	return strings.HasSuffix(rightPart.Split(strings.TrimSpace(footerLine(m)), 2)[0], hint)
 }
 
-var position = regexp.MustCompile(`\s+\d+/\d+( \(\d+ total\))?$`)
+var rightPart = regexp.MustCompile(`\s{3,}`)
 
 func TestKAndF4OpenTheKeyOverview(t *testing.T) {
 	for _, key := range []string{"k", "f4"} {

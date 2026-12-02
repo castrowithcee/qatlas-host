@@ -1,14 +1,14 @@
 ◆ ╔═ Befehle ════════════════════════════════════════╗zu
  [║ : Befehl suchen oder ausführen…                  ║  
 ──║                                                  ║──
-  ║ > stacks         Den Bereich Stacks öffnen     1 ║E 
-  ║   läufe          Den Bereich Läufe öffnen      2 ║──
-> ║   einstellungen  Den Bereich Einstellungen öf… 3 ║u…
-  ║   container      Den Bereich Container öffnen  4 ║  
+  ║ > stacks         Den Bereich Stacks öffnen     1 ║ ]
+  ║   läufe          Den Bereich Läufe öffnen      2 ║E 
+  ║   einstellungen  Den Bereich Einstellungen öf… 3 ║──
+> ║   container      Den Bereich Container öffnen  4 ║u…
   ║   vorschläge     Den Bereich Vorschläge öffnen 5 ║  
-  ║   system         Den Bereich System öffnen     6 ║er
-  ║   neu laden      Alles erneut vom Dienst lesen R ║  
-  ║ 1-7 von 68                                       ║u…
-  ║                                                  ║  
+  ║   system         Den Bereich System öffnen     6 ║  
+  ║   neu laden      Alles erneut vom Dienst lesen R ║er
+  ║ 1-7 von 68                                       ║  
+  ║                                                  ║u…
   ║ enter Öffnen oder bestätigen  esc Zurück         ║  
 en╚══════════════════════════════════════════════════╝  

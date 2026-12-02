@@ -1,6 +1,7 @@
 ◆ qhost                                                 
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
+                   [ p pause ] [ U update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBA ║
 ║           ────────────────────────────────────────── ║
@@ -19,7 +20,6 @@
 │ Engine rootless:bob wurde nicht geprüft: its deploy  │
 │ service is not running                               │
 ╰──────────────────────────────────────────────────────╯
-                                                        
                                                         
                                                         
                                                         

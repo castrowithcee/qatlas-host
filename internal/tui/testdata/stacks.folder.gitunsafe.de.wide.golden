@@ -1,6 +1,7 @@
 ◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                 [ d lösen ] [ e Deploy-Schlüssel ] [ F jetzt abrufen ] [ n hinzufügen ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal                                               Abruf fehlgeschlagen: the workin…
@@ -14,11 +15,10 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git                                                                       │
 │ letzter Abruf: Fr 2026-10-30 14:30                                                                                   │
 │ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                                                 │
 │ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  F jetzt abrufen  e Deploy-Schlüssel  & absichern  R Neu laden  q Beenden  ? Hilfe  k Tasten    
+enter Details  / Suchen  & absichern  @ Verlauf  Q Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten           

@@ -1,6 +1,7 @@
 ◆ qhost                        maintenance window closed
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
+                [ d release ] [ O add remote ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
 > ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -11,7 +12,6 @@
       [ ] photo-album              2.0.1    error      …
       [ ] web-shop                 5.2.0,…  6.0.0 (m…  …
       [ ] wiki                     1.41.0   unchecked  …
-                                                        
                                                         
                                                         
                                                         
