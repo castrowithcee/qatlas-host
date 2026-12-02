@@ -43,7 +43,7 @@ func TestReviewedApproveOfEachKindShowsWithoutConfirmAndAppliesWithIt(t *testing
 			env := &settingsEnv{content: settingsContent()}
 			startSettingsEnv(t, env)
 			return env.history
-		}, applied: "show,get,show,get,approve,set,result", fields: map[string]any{"proposal": approveID, "stack": "web", "commit": "abc1234"}},
+		}, applied: "show,get,show,get,approve,get,set,result", fields: map[string]any{"proposal": approveID, "stack": "web", "commit": "abc1234"}},
 		{kind: control.ProposalKindWindow, start: func(t *testing.T) func() string {
 			useHostWindow(t)
 			env := &windowEnv{content: control.WindowSetArgs{Days: []string{"sat"}, Start: "01:30"}}

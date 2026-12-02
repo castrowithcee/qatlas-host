@@ -158,7 +158,7 @@ func systemModel(t *testing.T, lang i18n.Lang, width, rows int) (*Model, *fakeRo
 	m.sys.fold.files.hooks.pick = func(int, *exteditor.Target) (privateDir, error) {
 		return privateDir{}, errors.New("no private folder in tests")
 	}
-	send(m, "7")
+	send(m, "6")
 	if !m.sys.loaded {
 		t.Fatalf("the users were not read: %v", m.sys.err)
 	}
@@ -183,9 +183,9 @@ func pickChangeRow(t *testing.T, m *Model, id string) {
 	send(m, "enter")
 }
 
-func TestSystemIsTheSeventhAreaAndTheOtherKeysStay(t *testing.T) {
+func TestSystemIsTheLastAreaAndTheOtherKeysStay(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	for i, want := range []kittui.AreaID{areaStacks, areaDetail, areaRuns, areaSettings, areaContainers, areaProposals, areaSystem} {
+	for i, want := range []kittui.AreaID{areaStacks, areaRuns, areaSettings, areaContainers, areaProposals, areaSystem} {
 		m.setZone(kittui.ZoneTabs)
 		send(m, areaKeys[i])
 		if m.area != want {
@@ -218,7 +218,7 @@ func TestSystemListsTheUsersAndGroupsOfTheHost(t *testing.T) {
 // A host without the deploy service still shows its users: the area needs no service.
 func TestSystemIsNotHiddenByTheMissingDeployService(t *testing.T) {
 	m, _ := notSetUpModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, 40)
-	send(m, "7")
+	send(m, "6")
 	screen := m.render()
 	if strings.Contains(screen, "The deploy service is not set up yet") || !strings.Contains(screen, "cleo") {
 		t.Fatalf("the System area is hidden by the setup:\n%s", screen)

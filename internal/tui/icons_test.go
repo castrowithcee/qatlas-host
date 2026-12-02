@@ -67,7 +67,7 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 		m.prefs.Icons = name
 		screen := m.render()
 		for _, want := range []string{set.logo + " " + productName, "1 " + set.areas[areaStacks] + " Stacks",
-			"3 " + set.areas[areaRuns] + " Runs", "5 " + set.areas[areaContainers] + " Containers"} {
+			"2 " + set.areas[areaRuns] + " Runs", "4 " + set.areas[areaContainers] + " Containers"} {
 			if !strings.Contains(screen, want) {
 				t.Errorf("%s: the screen lacks %q:\n%s", name, want, screen)
 			}

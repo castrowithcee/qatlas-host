@@ -58,9 +58,8 @@ func grantKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
 		}
 		return nil
 	}
-	eff.backup, eff.check = setUpNo, setUpNo
+	eff.backup, eff.check = boolSetUp(backupSetUp(res)), setUpNo
 	if s := res.Settings; s != nil {
-		eff.backup = boolSetUp(s.Backup != nil)
 		eff.check = boolSetUp(s.Check != nil && (s.Check.Containers != nil && *s.Check.Containers || s.Check.HTTP != nil))
 	}
 	return nil
@@ -191,7 +190,7 @@ func (m *Model) submitGrantExpiry(f *settingsForm, expires string) tea.Cmd {
 func (m *Model) askGrantSudo(eff *kindEffect, shown *proposalCtx) {
 	var gen int
 	m.askSudo(sudoAsk{title: textTitleProposalApprove,
-		question:    m.text.Lookup(textAskProposalGrant, kittui.Escape(proposalShort(shown.id))),
+		question:    m.askedWithReason(m.openReason(shown.id), m.text.Lookup(textAskProposalGrant, kittui.Escape(proposalShort(shown.id)))),
 		consequence: m.text.Lookup(textWhatProposalGrantSudo),
 		body: func(width int) []string {
 			return append(m.grantContentLines(eff, width), m.grantEffectLines(eff, width)...)

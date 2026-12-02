@@ -192,7 +192,7 @@ func TestFolderAddWithoutRootShowsThePlanAndTheMissingFolder(t *testing.T) {
 	send(m, "y")
 	send(m, typed(repoURL)...)
 	send(m, "f2", "y", "y")
-	contains(t, m, "Clone "+repoURL+" into "+cloneDir, "created with owner qhost-deploy:qhost-deploy")
+	contains(t, m, "Clone "+repoURL+" into "+cloneDir, "created with owner root:root")
 }
 
 // A clone asks before the probe, which asks the git server, then the host key, then the last question with the
@@ -311,7 +311,7 @@ func TestAdoptWithoutRootRunsSourceAdd(t *testing.T) {
 	m, f := sudoFolderModel(t, i18n.English, b, ctWide, ctWideRows, map[string]string{
 		"source inspect": inspectJSON(t, res, false, nil),
 		"source add":     `{"id":"srv-demo-foreign","path":"` + foreignDir + `","kind":"local","head":"` + commitB + `","changed_paths":0}`})
-	send(m, "5")
+	send(m, "4")
 	if !m.ctList.Select(kittui.ItemID("legacy-blog-db-1")) {
 		t.Fatal("the container of the foreign project is not in the list")
 	}

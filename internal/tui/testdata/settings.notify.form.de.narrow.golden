@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 3 [4 Einstellungen] 5 6 7                         
+  1 2 [3 Einstellungen] 4 5 6                           
   [Benachrichtigungen]                                  
 ────────────────────────────────────────────────────────
   Benachrichtigungskanal anlegen                        
@@ -13,11 +13,11 @@
              ║  [ ] rolled-back  [ ] rollback-failed   ║
              ║  [ ] container-failed  [ ] recovered    ║
              ║  [ ] recovery-failed                    ║
-             ║  [ ] update-available                   ║
+             ║  [ ] update-available  [ ] not-ready    ║
+             ║  [ ] ready                              ║
              ╚═════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt   
              alle                                       
-                                                        
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
 space Umschalten  F2 Speichern  esc verwerfen           

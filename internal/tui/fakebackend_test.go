@@ -101,10 +101,10 @@ type fakeBackend struct {
 	checks    []control.ReturnArgs
 	returnRes *control.ReturnRunResult
 	promoteFake
-	// stackSettings holds the settings by stack; a stack without an entry is only deployed. settingsSets and
-	// settingsRemoves record the writes in order; errs "settings:<stack>", "settingsset:<stack>" and
-	// "settingsremove:<stack>" fail the calls.
+	// stackSettings: settings by stack (none: only deployed); stackBackup: the effective backup the read reports (none: older
+	// service); settingsSets, settingsRemoves: the writes; errs "settings:<stack>", "settingsset:<stack>", "settingsremove:<stack>".
 	stackSettings   map[string]control.StackSettings
+	stackBackup     map[string]*control.BackupOrigin
 	settingsSets    []control.StackSettingsSetArgs
 	settingsRemoves []string
 
@@ -488,9 +488,9 @@ func demoBackend() *fakeBackend {
 				{Name: "wiki", Deployed: commitA, Pinned: since, LastRun: "succeeded", Findings: []control.FindingInfo{}},
 			}}},
 		stacks: control.StacksResult{Stacks: []control.StackInfo{
-			{Name: "demo-stack", Update: "automatic", Images: []control.ImageInfo{{Service: "app", Image: "example/app", Var: "APP_VERSION", Version: "1.4.2"}}},
-			{Name: "mail-relay", Update: "manual", Images: []control.ImageInfo{{Service: "relay", Image: "example/relay", Var: "RELAY_VERSION", Version: "3.1"}}},
-			{Name: "photo-album", Update: "automatic", Images: []control.ImageInfo{{Service: "web", Image: "example/album", Var: "ALBUM_VERSION", Version: "2.0.1"}}},
+			{Name: "demo-stack", Update: "automatic", Ceiling: "minor", Images: []control.ImageInfo{{Service: "app", Image: "example/app", Var: "APP_VERSION", Version: "1.4.2"}}},
+			{Name: "mail-relay", Update: "manual", Ceiling: "major", Images: []control.ImageInfo{{Service: "relay", Image: "example/relay", Var: "RELAY_VERSION", Version: "3.1"}}},
+			{Name: "photo-album", Update: "automatic", Ceiling: "major", Images: []control.ImageInfo{{Service: "web", Image: "example/album", Var: "ALBUM_VERSION", Version: "2.0.1"}}},
 			{Name: "web-shop", Update: "automatic", Images: []control.ImageInfo{
 				{Service: "shop", Image: "example/shop", Var: "SHOP_VERSION", Version: "5.2.0"},
 				{Service: "db", Image: "example/db", Var: "DB_VERSION", Version: "16.4"}}},
@@ -832,7 +832,7 @@ func (f *fakeBackend) StackSettings(ctx context.Context, stack string) (control.
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	res := control.StackSettingsResult{Stack: stack}
+	res := control.StackSettingsResult{Stack: stack, Backup: f.stackBackup[stack]}
 	if s, ok := f.stackSettings[stack]; ok {
 		res.Settings = &s
 	}
@@ -1096,7 +1096,7 @@ func (f *fakeBackend) Diagnose(ctx context.Context) *diagnose.Package {
 		call = func(context.Context, string, any, any) error { return nil }
 	}
 	return diagnose.Build(ctx, diagnose.Options{Call: call, Version: "1.2.3", Now: func() time.Time { return clogStart },
-		Hostname: func() (string, error) { return "demo", nil }})
+		Hostname: func() (string, error) { return "demo", nil }, Doctor: fakeDoctor})
 }
 
 // noteEngine records the engine a read was addressed to, as "<call>:<arg>@<engine>".
@@ -1115,7 +1115,7 @@ func planWithInclude(res control.SourceInspectResult, include []string) (control
 	res.Excluded, res.PlannedFiles = slices.Clone(res.Excluded), slices.Clone(res.PlannedFiles)
 	for _, p := range include {
 		i := slices.IndexFunc(res.Excluded, func(e control.SourceExcluded) bool {
-			return e.Path == p && control.SourceUnclear(e.Reason)
+			return e.Path == p && control.SourceChoosable(e)
 		})
 		if i < 0 {
 			return res, errors.New("not an unclear file: " + p)

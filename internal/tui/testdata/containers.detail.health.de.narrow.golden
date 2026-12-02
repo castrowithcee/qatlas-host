@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+   1 Stacks   2 Läufe   3 Einstellungen  [4 Container]  5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+                                          [ n übernehmen ] [ S start ] [ o Log ]
+  legacy-blog-db-1                                                              
+                                                                                
+  Gruppe     fremdes Projekt legacy-blog                                        
+  Zustand    gestoppt (exited)                                                  
+  Image      example.invalid/db:15                                              
+  Laufzeit   -                                                                  
+  Neustarts  0                                                                  
+                                                                                
+╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
+│ kein Healthcheck                                                             │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Ports ──────────────────────────────────────────────────────────────────────╮
+│ keine                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
+│ keine                                                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Netze ──────────────────────────────────────────────────────────────────────╮
+esc Zurück  X stop  Z restart  m Menü  R Neu laden  1-6 Bereich  q Beenden      
+                                                             ↑/↓ Scrollen  18/26

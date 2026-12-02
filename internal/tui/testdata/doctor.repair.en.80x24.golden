@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                          [esc] back  [?] help
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+────────────────────────────────────────────────────────────────────────────────
+  ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                   
+  SEVERITY  SUBJECT                     AREA            REPAIR                  
+  ────────────────────────────────────────────────────────────────              
+> ✗ error   unit of the deploy service  deploy service  needs root              
+  ✓ ok  ╔═ Repair ═════════════════════════════════════════════════════╗        
+        ║ ⚠ Repair unit of the deploy service?                         ║        
+╭─ unit ║                                                              ║error ─╮
+│ ID: de║ These changes are made with root rights, then the check runs ║       │
+│ Area: ║ again.                                                       ║       │
+│ Cause:║ Write the unit of this release.                              ║       │
+│ Next s║ - write /etc/systemd/system/qhost-deploy.service             ║       │
+│ Repair║                                                              ║       │
+│   - wr║ [ Repair ]  [ Cancel ]                                       ║       │
+│ The re║ y Repair  n/esc Cancel                                       ║       │
+│       ╚══════════════════════════════════════════════════════════════╝       │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+y Repair  n/esc Cancel                                                          

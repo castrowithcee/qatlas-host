@@ -24,9 +24,9 @@ copy_stacks3() {
 # confirmation. Nothing here pushes with force.
 scenario_source_remote() {
 	base=/srv/qd-files/web
-	url4=git.$domain:stacks4.git
-	url5=git.$domain:stacks5.git
-	url3=git.$domain:stacks3.git
+	url4=git@git.$domain:stacks4.git
+	url5=git@git.$domain:stacks5.git
+	url3=git@git.$domain:stacks3.git
 
 	step 'an empty remote: source remote without the confirmation changes nothing'
 	register_folder_key "$base"
@@ -67,7 +67,7 @@ services:
       DEMO_HEALTH: ok
 EOF2
 	printf 'DEMO_SECRET=not-a-real-secret\n' | docker exec -i "$host" sh -ec "cat >/srv/qd-secret/demo-secret/secrets.env"
-	docker exec "$host" sh -ec "cd /srv/qd-secret && chmod 0644 demo-secret/compose.yaml demo-secret/secrets.env && git init -q -b main && git add -A &&
+	docker exec "$host" sh -ec "umask 022; cd /srv/qd-secret && chmod 0644 demo-secret/compose.yaml demo-secret/secrets.env && git init -q -b main && git add -A &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the demo-secret stack with a secrets file' &&
 		git rm -q demo-secret/secrets.env &&
 		git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Remove the secrets file'" ||
@@ -183,10 +183,10 @@ commit_has_prefix() {
 }
 
 # move_project starts a foreign Compose project in the folder $1 from the image tag $2: a bind mount ./data with an
-# invented record and a named volume. Its Compose project name is the name of the folder.
+# invented record, a read-only configuration file ./app.conf and folder ./conf.d, and a named volume. Its Compose project name is the name of the folder.
 move_project() {
 	mp_dir=$1 mp_tag=$2
-	docker exec "$host" sh -ec "mkdir -p '$mp_dir/data' && chmod 0755 '$mp_dir' '$mp_dir/data'" ||
+	docker exec "$host" sh -ec "mkdir -p '$mp_dir/data' '$mp_dir/conf.d' && chmod 0755 '$mp_dir' '$mp_dir/data' '$mp_dir/conf.d'" ||
 		fail "cannot create the project folder $mp_dir"
 	cat <<EOF2 | docker exec -i "$host" sh -ec "cat >'$mp_dir/compose.yaml'"
 services:
@@ -199,14 +199,18 @@ services:
       DEMO_HEALTH: \${DEMO_HEALTH}
     volumes:
       - ./data:/data
+      - ./app.conf:/etc/demo/app.conf:ro
+      - ./conf.d:/etc/demo/conf.d:ro
       - state:/state
 
 volumes:
   state:
 EOF2
 	printf 'DEMO_APP_VERSION=%s\nDEMO_HEALTH=ok\n' "$mp_tag" | docker exec -i "$host" sh -ec "cat >'$mp_dir/.env'"
+	printf 'invented setting\n' | docker exec -i "$host" sh -ec "cat >'$mp_dir/app.conf'"
+	printf 'invented extra setting\n' | docker exec -i "$host" sh -ec "cat >'$mp_dir/conf.d/extra.conf'"
 	printf 'invented record 1\n' | docker exec -i "$host" sh -ec "cat >'$mp_dir/data/records.txt'"
-	docker exec "$host" sh -ec "chmod 0644 '$mp_dir/compose.yaml' '$mp_dir/.env' '$mp_dir/data/records.txt'" || fail "cannot set the modes of the files in $mp_dir"
+	docker exec "$host" sh -ec "chmod 0644 '$mp_dir/compose.yaml' '$mp_dir/.env' '$mp_dir/data/records.txt' '$mp_dir/app.conf' '$mp_dir/conf.d/extra.conf'" || fail "cannot set the modes of the files in $mp_dir"
 	docker exec "$host" sh -ec "cd '$mp_dir' && docker compose up -d" >/dev/null 2>&1 || fail "cannot start the project in $mp_dir"
 	wait_for "the project ${mp_dir##*/}" 60 stack_healthy "${mp_dir##*/}"
 }
@@ -226,16 +230,21 @@ move_meta() {
 # the named volume is the same, the working copy of the source is clean, and a commit pushed from outside is taken over
 # by fast-forward. A second project whose image tag exists only on the host fails its run at the pull: the move is taken
 # back, the project runs in its old folder with its data, the remote holds a revert of the commit and the source is clean.
+# The data folder holds a file of 64 KiB: the result of the move and then stack size show data of at least that size,
+# the named volume, the image, the expected backup and the free space.
 scenario_source_move() {
 	base=/opt/qd-move/moveapp
 	into=/opt/stacks
 	secret_value=not-a-real-secret-4711
 
-	move_url=git.$domain:stacks.git
+	move_url=git@git.$domain:stacks.git
 
 	step 'a person starts a foreign Compose project with a data folder outside every source'
 	docker exec "$host" rm -rf /opt/qd-move || fail 'cannot clear /opt/qd-move'
 	move_project "$base" 1.0.0
+	# A data file of a known size: the sizes shown after the move must cover at least this much.
+	docker exec "$host" sh -ec "head -c 65536 /dev/zero >'$base/data/ballast.bin' && chmod 0644 '$base/data/ballast.bin'" ||
+		fail 'cannot write the data file of known size'
 	ids_before=$(docker exec "$host" docker ps -q --no-trunc --filter label=com.docker.compose.project=moveapp | sort)
 	[ -n "$ids_before" ] || fail 'the project to move has no running container'
 	sums_project=$(tree_sums "$base")
@@ -253,8 +262,8 @@ scenario_source_move() {
 	printf '%s' "$out" | jq -e --arg b "$base" --arg t "$into/moveapp" \
 		'.path == $b and .target == $t and .engine == "system" and .source_kind == "remote" and .project == "moveapp" and .new_project == "moveapp" and .movable == true and (.blocks | length) == 0' >/dev/null ||
 		fail "unexpected source move result: $out"
-	printf '%s' "$out" | jq -e '(.planned_files | index("compose.yaml")) != null and (.planned_files | index(".env")) != null and ([.planned_files[] | select(startswith("data"))] | length) == 0' >/dev/null ||
-		fail "the planned files are not compose.yaml and .env: $out"
+	printf '%s' "$out" | jq -e '(.planned_files | index("compose.yaml")) != null and (.planned_files | index(".env")) != null and (.planned_files | index("app.conf")) != null and (.planned_files | index("conf.d/extra.conf")) != null and ([.planned_files[] | select(startswith("data"))] | length) == 0' >/dev/null ||
+		fail "the planned files are not compose.yaml, .env and the read-only configuration: $out"
 	printf '%s' "$out" | jq -e '([.excluded[] | select(.path == "data" and .reason == "bind-mount")] | length) == 1 and .ignore.action == "create" and (.ignore.lines | index("/data")) != null' >/dev/null ||
 		fail "the data folder is not left out and put in the .gitignore: $out"
 	printf '%s' "$out" | jq -e '([.warnings[].code] | index("downtime")) != null' >/dev/null || fail "no downtime warning for a running project: $out"
@@ -308,10 +317,15 @@ scenario_source_move() {
 		'.result == "moved" and .moved == true and .location == $t and .project == "moveapp" and .run_result == "succeeded" and (.commit | length) >= 7 and has("revert") == false and
 		([.steps[] | .step + ":" + .result] == ["down:done", "rename:done", "permissions:done", "commit:done", "deploy:done"]) and (.rollback | length) == 0 and (.remaining | length) == 0' >/dev/null ||
 		fail "unexpected source move --yes result: $out"
+	printf '%s' "$out" | jq -e '(.sizes | length) == 1 and .sizes[0].stack == "moveapp" and .sizes[0].data.bytes >= 65536 and
+		(.sizes[0].volumes | length) == 1 and .sizes[0].volumes[0].key == "state" and .sizes[0].volumes[0].volume == "moveapp_state" and
+		(.sizes[0].images | length) == 1 and .sizes[0].images[0].bytes > 0 and
+		(.sizes[0].expected_backup.from | length) > 0 and .sizes[0].free_bytes > 0 and (.sizes[0].measured | length) > 0' >/dev/null ||
+		fail "the result of the move shows no sizes of data, volume and image with the expected backup and the free space: $out"
 	move_commit=$(printf '%s' "$out" | jq -r .commit)
 	move_head=$(remote_head "$move_url")
 	commit_has_prefix "$move_head" "$move_commit" || fail "the remote head $move_head is not the commit $move_commit"
-	[ "$(remote_git ls-tree -r --name-only "$move_head" moveapp)" = "$(printf 'moveapp/.env\nmoveapp/.gitignore\nmoveapp/compose.yaml')" ] ||
+	[ "$(remote_git ls-tree -r --name-only "$move_head" moveapp)" = "$(printf 'moveapp/.env\nmoveapp/.gitignore\nmoveapp/app.conf\nmoveapp/compose.yaml\nmoveapp/conf.d/extra.conf')" ] ||
 		fail "the remote holds the wrong files of moveapp: $(remote_git ls-tree -r --name-only "$move_head" moveapp)"
 	remote_git show "$move_head:moveapp/.gitignore" | grep -qx '/data' || fail 'the .gitignore in the remote does not leave out /data'
 	if docker exec "$host" test -e "$base"; then fail 'the old folder is still there'; fi
@@ -326,6 +340,11 @@ scenario_source_move() {
 	[ "$(docker exec "$host" sh -c "sha256sum <'$into/moveapp/data/records.txt'")" = "$data_sum" ] || fail 'the data file changed'
 	[ "$(docker exec "$host" docker volume inspect -f '{{.CreatedAt}}' moveapp_state)" = "$volume_created" ] || fail 'the named volume is not the same'
 	[ "$(stack_field moveapp deployed)" = "$move_head" ] || fail "moveapp is not recorded as deployed at $move_head: $(stack_field moveapp deployed)"
+	out=$(docker exec -i "$host" qhost --output json stack size moveapp 2>/dev/null </dev/null) || fail "stack size of moveapp failed: $out"
+	printf '%s' "$out" | jq -e '(.sizes | length) == 1 and .sizes[0].stack == "moveapp" and .sizes[0].data.bytes >= 65536 and
+		(.sizes[0].volumes | length) == 1 and (.sizes[0].images | length) == 1 and .sizes[0].free_bytes > 0' >/dev/null ||
+		fail "stack size does not show the sizes of the moved stack: $out"
+	qd stack size moveapp | grep -q 'expected backup' || fail "the text of stack size lacks the expected backup: $(qd stack size moveapp)"
 
 	step 'the working copy of the source is clean and a commit from outside is taken over by fast-forward'
 	[ "$(folder_git "$into" status --porcelain)" = "$source_status" ] || fail "the move left changes in the source: $(folder_git "$into" status --porcelain)"
@@ -411,7 +430,7 @@ scenario_source_move() {
 scenario_tui_move() {
 	tbase=/opt/qd-tmove/tuimove
 	tinto=/opt/stacks
-	tmove_url=git.$domain:stacks.git
+	tmove_url=git@git.$domain:stacks.git
 
 	step 'a person starts a foreign Compose project with a data folder and a named volume outside every source'
 	docker exec "$host" rm -rf /opt/qd-tmove || fail 'cannot clear /opt/qd-tmove'
@@ -432,7 +451,7 @@ scenario_tui_move() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 5
+	tui_send 4
 	tui_wait 'foreign project tuimove' 30
 	tui_ct_cursor_to tuimove-app-1
 	tui_send n
@@ -466,7 +485,7 @@ scenario_tui_move() {
 	wait_for 'the deploy service to answer' 30 qd status
 	tmove_head=$(remote_head "$tmove_url")
 	[ -n "$tmove_head" ] && [ "$tmove_head" != "$tremote_before" ] || fail 'the move pushed no commit'
-	[ "$(remote_git ls-tree -r --name-only "$tmove_head" tuimove)" = "$(printf 'tuimove/.env\ntuimove/.gitignore\ntuimove/compose.yaml')" ] ||
+	[ "$(remote_git ls-tree -r --name-only "$tmove_head" tuimove)" = "$(printf 'tuimove/.env\ntuimove/.gitignore\ntuimove/app.conf\ntuimove/compose.yaml\ntuimove/conf.d/extra.conf')" ] ||
 		fail "the remote holds the wrong files of tuimove: $(remote_git ls-tree -r --name-only "$tmove_head" tuimove)"
 	if docker exec "$host" test -e "$tbase"; then fail 'the old folder is still there'; fi
 	docker exec "$host" test -f "$tinto/tuimove/compose.yaml" || fail 'the folder is not in the source'
@@ -508,12 +527,12 @@ scenario_tui_remote() {
 	: >"$tui_log"
 	tr_a=/srv/qd-tr-a
 	tr_b=/srv/qd-tr-b
-	tr_url6=git.$domain:stacks6.git
-	tr_url3=git.$domain:stacks3.git
+	tr_url6=git@git.$domain:stacks6.git
+	tr_url3=git@git.$domain:stacks3.git
 
 	step 'two local folders without a remote are bound'
 	for tr_dir in "$tr_a" "$tr_b"; do
-		docker exec "$host" sh -ec "rm -rf '$tr_dir' && mkdir -p '$tr_dir/notes' && chmod 0755 '$tr_dir' '$tr_dir/notes' &&
+		docker exec "$host" sh -ec "umask 022; rm -rf '$tr_dir' && mkdir -p '$tr_dir/notes' && chmod 0755 '$tr_dir' '$tr_dir/notes' &&
 			printf 'notes of %s\n' '$tr_dir' >'$tr_dir/notes/readme.txt' && chmod 0644 '$tr_dir/notes/readme.txt' &&
 			cd '$tr_dir' && git init -q -b main && git add -A &&
 			git -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Add the notes'" ||

@@ -26,26 +26,36 @@ const (
 const maxNotesRunes = 100
 
 func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
-	var engine string
+	var engine, target, variable string
 	cmd := &cobra.Command{
-		Use:   "changelog <stack>",
+		Use:   "changelog <stack> [--version <v> [--var <NAME>]]",
 		Short: "Show the release notes between the current and the available version of a stack",
 		Long: "changelog lists, for every image version variable of the stack with an available update, the GitHub\n" +
-			"release notes after the current version up to and including the available one. The repository comes\n" +
-			"from update.changelog in the stack settings or else from the image label\n" +
+			"release notes after the current version up to and including the available one; only the stored update\n" +
+			"check is used (see qhost stack updates --refresh). --version names the last version instead, also above\n" +
+			"the ceiling, for one image version variable: the stack's only one, or the one --var names. The\n" +
+			"repository comes from update.changelog in the stack settings or else from the image label\n" +
 			"org.opencontainers.image.source. If no notes can be read, the row says why and shows a link instead;\n" +
-			"this never affects a deployment. Only the stored update check is used (see qhost stack updates --refresh).\n" +
-			"The table and compact formats show the first line of each release's notes; json and toon carry the\n" +
-			"full text as body. A GitHub token may be stored as the credential github.com (see qhost help\n" +
-			"credentials).",
-		Args: cobra.ExactArgs(1),
+			"this never affects a deployment. The table and compact formats show the first line of each release's\n" +
+			"notes; json and toon carry the full text as body. A GitHub token may be stored as the credential\n" +
+			"github.com (see qhost help credentials). 'qhost stack updates --changelog' shows the notes for all\n" +
+			"stacks. The command asks GitHub, so it needs sudo.",
+		Args: func(c *cobra.Command, args []string) error {
+			if err := cobra.ExactArgs(1)(c, args); err != nil {
+				return err
+			}
+			if variable != "" && target == "" {
+				return usageFailure("--var needs --version", "Run 'qhost stack changelog <stack> --version <v> --var <NAME>'.")
+			}
+			return nil
+		},
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := routeStacks(c, state, engine, args[0]); err != nil {
 				return err
 			}
 			var res control.ChangelogResult
 			err := callFor(c.Context(), control.ChangelogTimeout+client.CallTimeout, targetOf(c.Context()).endpoint(),
-				control.ChangelogShowCommand, control.ChangelogArgs{Stack: args[0]}, &res)
+				control.ChangelogShowCommand, control.ChangelogArgs{Stack: args[0], Version: target, Variable: variable}, &res)
 			if err != nil {
 				if errors.Is(err, client.ErrNotRunning) {
 					state.seen = true
@@ -56,6 +66,8 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 				[]stackChangelog{{name: res.Stack, checked: res.Checked, items: res.Items}})
 		},
 	}
+	cmd.Flags().StringVar(&target, "version", "", "the last version of the release notes instead of the available one")
+	cmd.Flags().StringVar(&variable, "var", "", "the image version variable --version applies to, for a stack with several")
 	addEngineFlag(cmd, &engine, stackEngineUsage, stackEngineNote)
 	return cmd
 }
@@ -94,7 +106,7 @@ func changelogRows(list []stackChangelog) []output.Row {
 		case s.err != "":
 			rows = append(rows, output.Row{"stack": s.name, "status": statusUnreadable, "reason": s.err})
 			continue
-		case s.checked.IsZero():
+		case s.checked.IsZero() && len(s.items) == 0:
 			rows = append(rows, output.Row{"stack": s.name, "status": statusNeverChecked})
 			continue
 		case len(s.items) == 0:

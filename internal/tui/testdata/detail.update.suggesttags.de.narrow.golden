@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+  Tag-Filter                                                                    
+  Nur Tags, die zum Muster passen, werden als Update der Variable angeboten.    
+                                                                                
+  VARIABLE     MUSTER                                                           
+  ──────────────────────────────────────────────────                            
+> APP_VERSION  ^[0-9]+\.[0-9]+\.[0-9]+$  (Vorschlag)                            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+  Allows tags like 1.4.2: three numbers and nothing else. e übernimmt ihn als   
+  Eintrag. Er gilt erst, wenn das Formular gespeichert ist.                     
+n hinzufügen  e ändern  d entfernen  esc fertig                                 

@@ -61,7 +61,8 @@ func newHookAddCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"a lost secret is replaced by adding another hook and removing the old one. A stack may have several hooks.\n" +
 			"A call of the path as POST without content makes qhost check the stack within seconds. The stack must\n" +
 			"have the update trigger webhook or interval to act on it; with window the hook is stored and add warns.\n" +
-			"Needs root and the receiver set up. A configuration that does not parse is never overwritten.",
+			"Needs root and the receiver set up. A configuration that does not parse is never overwritten. See\n" +
+			"'qhost help hook-setup'.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			if err := requireHookRoot("adding a webhook"); err != nil {

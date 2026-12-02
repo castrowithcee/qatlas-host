@@ -462,3 +462,28 @@ func TestIDPrefixNamesTheStore(t *testing.T) {
 	}()
 	IDPrefix("H_")
 }
+
+func TestRetryResultReopensTheProposalWithTheReason(t *testing.T) {
+	h := newHarness(t)
+	a, _ := h.submit(admin, kindExample, okContent)
+	if err := h.approve(a.ID, a.Fingerprint); err != nil {
+		t.Fatal(err)
+	}
+	raw, _ := json.Marshal(control.ProposalResultArgs{ID: a.ID, Fingerprint: a.Fingerprint, Retry: true, Message: "the working copy is busy"})
+	if _, err := h.p.Result(context.Background(), raw); err != nil {
+		t.Fatal(err)
+	}
+	if got := h.state(a.ID); got.State != control.ProposalOpen || got.Message != "the working copy is busy" {
+		t.Fatalf("after a retry result: %+v", got)
+	}
+	// It can be approved again, and a result that is final then fails it.
+	if err := h.approve(a.ID, a.Fingerprint); err != nil {
+		t.Fatalf("approving again: %v", err)
+	}
+	if err := h.result(a.ID, a.Fingerprint, false, "invalid content"); err != nil {
+		t.Fatal(err)
+	}
+	if got := h.state(a.ID); got.State != control.ProposalFailed {
+		t.Fatalf("after a final result: %+v", got)
+	}
+}

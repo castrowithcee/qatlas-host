@@ -1,23 +1,23 @@
 ◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Stacks [2 Stack detail] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System 
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   Check of a stack                                                              
                                                                                 
   Check of the stack demo-stack. Update rules, backup and compose files stay as 
-  they a╔═ Check of a stack ═══════════════════════════════════════════╗        
-        ║ ⚠ Save the check of the stack demo-stack?                    ║        
-        ║                                                              ║═══════╗
-> Contai║ A commit with the new settings is created in the stack       ║     ▾ ║
-        ║ repository and pushed to its remote. The check acts on the   ║═══════╝
-        ║ next deployment, the comparison on the next promotion.       ║all its 
-        ║ container check: on                                          ║        
-        ║ HTTP check: http://localhost:8080/health answers 200 within  ║───────╮
-  HTTP c║ 10s                                                          ║     ▾ │
-        ║ compare images on promotion: off                             ║───────╯
-        ║                                                              ║───────╮
-  Addres║ [ yes, do it ]  [ enter cancel ]                             ║       │
-        ║ y yes, do it  n/esc/enter cancel                             ║───────╯
-  …     ╚══════════════════════════════════════════════════════════════╝        
+  they are.                                                                     
+        ╔═ Check of a stack ═══════════════════════════════════════════╗        
+        ║ ⚠ Save the check of the stack demo-stack?                    ║═══════╗
+> Contai║                                                              ║     ▾ ║
+        ║ A commit with the new settings is created in the stack       ║═══════╝
+        ║ repository and pushed to its remote. The check acts on the   ║all its 
+        ║ next deployment, the comparison on the next promotion.       ║        
+        ║ check.containers: true -> false                              ║───────╮
+  HTTP c║                                                              ║     ▾ │
+        ║ [ yes, do it ]  [ enter cancel ]                             ║───────╯
+        ║ y yes, do it  n/esc/enter cancel                             ║───────╮
+  Addres╚══════════════════════════════════════════════════════════════╝       │
+                             ╰─────────────────────────────────────────────────╯
+  …                                                                             
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

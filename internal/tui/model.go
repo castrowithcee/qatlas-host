@@ -31,7 +31,6 @@ var (
 // The areas of the tab line, in its order.
 const (
 	areaStacks kittui.AreaID = "stacks"
-	areaDetail kittui.AreaID = "detail"
 	areaRuns   kittui.AreaID = "runs"
 	// areaSettings holds the preferences of the device, the credentials, the maintenance window and the
 	// notifications.
@@ -45,7 +44,6 @@ const (
 func areas() []kittui.Area {
 	return []kittui.Area{
 		{ID: areaStacks, Title: textAreaStacks},
-		{ID: areaDetail, Title: textAreaDetail},
 		{ID: areaRuns, Title: textAreaRuns},
 		{ID: areaSettings, Title: textAreaSettings, Tabs: settingsTabs()},
 		{ID: areaContainers, Title: textAreaContainers},
@@ -91,10 +89,9 @@ type config struct {
 	hostLog HostLog
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
+	// doctor runs the checks of the findings view; nil when the interface has none.
+	doctor DoctorRun
 }
-
-// tickMsg starts a periodic refresh.
-type tickMsg struct{}
 
 // Model is the state of the interface. An action reaches the service only after the person confirmed it; the
 // periodic refresh never triggers one, and a click only presses the key it stands for.
@@ -109,6 +106,8 @@ type Model struct {
 	text     kittui.Translator
 	lang     i18n.Lang
 	frame    *kittui.Frame
+	// outage is the state of a deploy service that is set up but does not answer.
+	outage
 	// diagnosing is set while a diagnostic package is being collected.
 	diagnosing bool
 	// prefs are the preferences as saved last; a save changes the chosen values and keeps the rest.
@@ -145,9 +144,10 @@ type Model struct {
 	keep string
 	// result is the success of a change without details; it stays until the next key.
 	result string
-	// chosen is the stack the detail area shows.
-	chosen kittui.ItemID
-	detail detailState
+	// chosen is the stack the detail shows, detailFrom the area it was opened from and esc returns to.
+	chosen     kittui.ItemID
+	detailFrom kittui.AreaID
+	detail     detailState
 	// pick is the choice of a secret or a backup the detail shows.
 	pick *picker
 	// scrollNote is the position in the detail, empty while it fits.
@@ -165,6 +165,7 @@ type Model struct {
 	sf stackFiles
 	// The Containers area: the list read, its rows and the container whose detail is open.
 	ct      containerState
+	cw      changeWaits
 	ctv     containerView
 	ctList  *kittui.List
 	ctTones map[string]kittui.TextStyle
@@ -207,11 +208,15 @@ type Model struct {
 	hostLog HostLog
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
+	// dv is the findings view of the doctor.
+	dv doctorState
 	// free is the switch for proposals of free commands as last read from the host service.
 	free freeSwitch
 	// parts are the widgets the last workspace drawing registered, in workspace cells; mouseParts are those of
 	// the frame on the screen, in screen cells.
 	parts, mouseParts []mousePart
+	// quitNotes are the lines Run writes to the terminal after the end: what goes on or broke off.
+	quitNotes []string
 }
 
 func newModel(c config) (*Model, error) {
@@ -234,7 +239,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick,
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -307,19 +312,8 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 	return l, err
 }
 
-// restyle resolves the styles of the theme under the terminal; false when the theme is unknown.
-func (m *Model) restyle() bool {
-	var terminal *kittui.TerminalColors
-	if m.haveFG && m.haveBG {
-		terminal = &m.terminal
-	}
-	styles, known := m.themes.Resolve(m.theme, m.profile, m.charset, terminal)
-	m.styles = styles
-	return known
-}
-
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -351,9 +345,9 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		m.width, m.height = msg.Width, msg.Height
 	case tickMsg:
-		return m, tea.Batch(m.reload(), m.tick())
-	case containerTickMsg:
-		return m, m.containerTick(msg)
+		return m, m.onTick()
+	case interface{ step(*Model) tea.Cmd }:
+		return m, msg.step(m)
 	case diagnoseMsg:
 		m.applyDiagnose(msg)
 	case containersMsg:
@@ -367,11 +361,7 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case ctDoneMsg:
 		return m, m.applyContainerDone(msg)
 	case refreshMsg:
-		m.apply(msg)
-		if m.stale {
-			m.stale = false
-			return m, m.reload()
-		}
+		return m, m.refreshed(msg)
 	case stepMsg:
 		return m, m.applyStep(msg)
 	case previewMsg:
@@ -423,16 +413,14 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.applyLog(msg)
 	case logTickMsg:
 		return m, m.logTick(msg)
+	case progressMsg:
+		return m, m.applyProgress(msg)
 	case containerLogMsg:
 		return m, m.applyContainerLog(msg)
 	case containerLogTickMsg:
 		return m, m.containerLogTick(msg)
-	case tea.ForegroundColorMsg:
-		m.terminal.Foreground, m.haveFG = kittui.ColorOf(msg.Color), true
-		m.restyle()
-	case tea.BackgroundColorMsg:
-		m.terminal.Background, m.haveBG = kittui.ColorOf(msg.Color), true
-		m.restyle()
+	case tea.ForegroundColorMsg, tea.BackgroundColorMsg:
+		m.terminalColor(msg)
 	case kittui.InputBatch:
 		var cmds []tea.Cmd
 		for _, sub := range msg {
@@ -461,7 +449,7 @@ func (m *Model) apply(msg refreshMsg) {
 		m.failure = m.errorText(msg.err)
 		return
 	}
-	m.notSetUp = false
+	m.clearOutage()
 	m.snap, m.loaded, m.failure = msg.snap, true, ""
 	if msg.problem != nil {
 		m.failure = m.errorText(msg.problem)
@@ -553,8 +541,8 @@ func (m *Model) input() kittui.InputFocus {
 	if m.modal != nil {
 		return kittui.InputNavigation
 	}
-	if m.clogShown() {
-		return m.clog.view.Input()
+	if focus, ok := m.coverInput(); ok {
+		return focus
 	}
 	switch m.area {
 	case areaDetail:
@@ -571,7 +559,7 @@ func (m *Model) input() kittui.InputFocus {
 	case areaStacks:
 		switch {
 		case m.set.form != nil:
-			return m.set.form.input()
+			return m.formInput()
 		case m.set.keyOpen:
 			return kittui.InputNavigation
 		}
@@ -641,7 +629,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	if m.formFocused() {
 		if m.formBlocked() {
 			if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-				return tea.Quit
+				return m.quit()
 			}
 			return nil
 		}
@@ -650,7 +638,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	if m.area == areaRuns && m.log.open && m.log.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
-			return tea.Quit
+			return m.quit()
 		}
 		m.log.view.Update(msg)
 		return nil
@@ -670,7 +658,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		switch id {
 		case actQuit, actForceQuit:
-			return tea.Quit
+			return m.quit()
 		case actHelp:
 			m.openHelp()
 			return nil
@@ -706,7 +694,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actApprove, actReject, actChanges, actCommit, actHistory, actShowCommit:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit:
 			switch m.area {
 			case areaSystem:
 				if cmd, handled := m.systemAction(id); handled {
@@ -779,7 +767,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					}
 					return nil
 				}
-				return m.enter(areaStacks)
+				return m.enter(m.detailOrigin())
 			case areaContainers:
 				if m.ctv.open {
 					m.ctv = containerView{gen: m.ctv.gen}
@@ -919,18 +907,15 @@ func (m *Model) reloadAll() tea.Cmd {
 
 // enter shows an area and starts what that area reads on its own.
 func (m *Model) enter(area kittui.AreaID) tea.Cmd {
-	if m.area == areaSettings && area != areaSettings {
-		if f := m.set.form; f != nil && f.kind == formGeneral && f.form.Changed() {
-			return m.leaveGeneral(func() tea.Cmd { return m.enter(area) })
-		}
-		if f := m.set.form; f != nil && f.kind == formGeneral {
-			m.set.form = nil
-		}
+	if m.set.form != nil && (area != m.area || m.set.form.kind == formKey) {
+		// A form belongs to its area and must not stay open behind another one.
+		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.enter(area) })
 	}
 	m.setZone(kittui.ZoneRows)
 	if m.clog.open && area != m.clog.area {
 		m.closeContainerLog()
 	}
+	m.dv.open = false
 	if area != areaDetail {
 		m.pick = nil
 	}
@@ -954,12 +939,12 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 // zones are the focus zones of the screen in their fixed order: the tab line and the content.
 func (m *Model) zones() []kittui.FocusZone {
 	switch {
-	case m.formShown() && m.set.form.kind == formGeneral:
-		// The General page is its form, and the focus can leave it for the lines above.
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneForm}
+	case m.formShown() && m.set.form.isPage():
+		// A page is its form, and the focus can leave it for the lines above.
+		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
-	case m.clogShown():
+	case m.clogShown(), m.doctorShown():
 	case m.area == areaSettings && m.set.activeList() == nil:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
 	case m.area == areaSettings, m.area == areaSystem:
@@ -1025,16 +1010,10 @@ func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.Inp
 	if focus != kittui.InputNavigation {
 		return nil, false
 	}
-	return m.zoneKey(id)
-}
-
-// open shows the stack id in the detail area.
-func (m *Model) open(id kittui.ItemID) tea.Cmd {
-	if id == "" {
-		return nil
+	if id == actStackDetail {
+		return m.stackDetailKey()
 	}
-	m.chosen = id
-	return m.enter(areaDetail)
+	return m.zoneKey(id)
 }
 
 // footer is the key line of the screen.
@@ -1057,8 +1036,10 @@ func (m *Model) footer() []kittui.Hint {
 	}
 	common = m.navCommon(common)
 	switch {
+	case m.doctorShown():
+		return m.doctorFooter(common)
 	case m.setupShown() && !m.clogShown():
-		return append([]kittui.Hint{{Action: actSetupDeploy, Label: textKeySetupDeploy, Priority: 3}}, common...)
+		return append(m.setupHints(), common...)
 	case m.clogShown():
 		if m.clog.view.Searching() || m.clog.view.FilterOpen() {
 			return m.clog.view.Hints()
@@ -1070,7 +1051,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(m.clog.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaSettings:
 		return m.settingsFooter(common, nav)
-	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.set.form != nil:
+	case (m.area == areaDetail || m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.formFocused():
 		if e := m.set.form.editor; e != nil {
 			return m.editorHints(e)
 		}
@@ -1087,26 +1068,16 @@ func (m *Model) footer() []kittui.Hint {
 			return common
 		}
 		return append(append(m.detailHints(), common...), scroll...)
-	case m.area == areaContainers && m.ctv.open:
-		return append(append(append([]kittui.Hint{{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}, containerLogsHint()},
-			append(containerActionHints(), m.adoptHints()...)...), common...), scrollHints()...)
-	case m.area == areaContainers:
-		if len(m.ctRows) > 0 {
-			common = append(append([]kittui.Hint{containerLogsHint()}, append(containerActionHints(), m.adoptHints()...)...), common...)
-		}
-		return m.listFooter(m.ctList, len(m.ctRows), textKeyDetails, common, nav)
-	case m.area == areaProposals && m.pv.open:
-		return append(append(append([]kittui.Hint{{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}}, m.proposalHints()...), common...), scrollHints()...)
-	case m.area == areaProposals:
-		return m.listFooter(m.propList, len(m.propByID), textKeyDetails, common, nav)
+	case m.area == areaContainers || m.area == areaProposals:
+		return m.listAreaFooter(common, nav)
 	case m.area == areaRuns && m.log.open:
 		if m.log.view.Searching() || m.log.view.FilterOpen() {
 			return m.log.view.Hints()
 		}
 		return append(m.log.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaRuns:
-		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(
-			append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...), common...), nav)
+		own := append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...)
+		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...), nav)
 	case m.area == areaStacks:
 		return m.stacksFooter(common, nav)
 	case m.area == areaSystem:
@@ -1208,12 +1179,12 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
-		HeaderKeys: []kittui.Hint{{Action: actHelp, Label: kittui.TextKeyHelp}},
-		Areas:      areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.area, ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
+		HeaderKeys: m.headerKeys(),
+		Areas:      areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: m.footer(), Bar: m.barActions(),
 	}
 	switch {
-	case m.clogShown():
+	case m.clogShown(), m.doctorShown():
 		spec.Back = &kittui.Hint{Action: actBack, Label: kittui.TextKeyBack}
 	case (m.area == areaStacks || m.area == areaContainers || m.area == areaProposals || m.area == areaSystem) && m.set.form != nil,
 		m.area == areaStacks && m.set.keyOpen:
@@ -1365,8 +1336,8 @@ func (m *Model) workspace(width, height int) string {
 	if m.modal != nil && m.modal.sheet() {
 		return m.modalView(width, height)
 	}
-	if m.clogShown() {
-		return m.containerLogPane(width, height)
+	if pane, ok := m.coverPane(width, height); ok {
+		return pane
 	}
 	if m.area == areaSettings {
 		return m.settingsView(width, height)

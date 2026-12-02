@@ -543,3 +543,15 @@ func TestParseSource(t *testing.T) {
 		}
 	}
 }
+
+func TestPrefixedTargetFindsTheReleases(t *testing.T) {
+	f := newFake(t, []fakeRelease{{tag: "v2.45.0"}, {tag: "v2.44.0"}, {tag: "2.43.0"}, {tag: "apache-2.45.0"}})
+	res := f.client(Options{}).Changelogs(context.Background(), testSource, "apache-2.43.0", "apache-2.45.0")
+	if got := versions(res.Releases); got != "2.45.0,2.44.0" {
+		t.Fatalf("versions = %s, reason %q", got, res.Reason)
+	}
+	res = f.client(Options{}).Changelogs(context.Background(), testSource, "version-v2.43.0-alpine", "version-v2.44.0-alpine")
+	if got := versions(res.Releases); got != "2.44.0" {
+		t.Fatalf("versions = %s, reason %q", got, res.Reason)
+	}
+}

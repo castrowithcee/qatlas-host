@@ -1,0 +1,88 @@
+package engine
+
+import (
+	"context"
+	"fmt"
+	"slices"
+
+	"github.com/castrowithcee/qatlas-host/internal/stacks"
+)
+
+// rollback brings the stack back to its deployed state: stop, restore the run's backup unless skip says why
+// not, revert the stack folder on the branch and follow it, start and check. An update step whose commit was
+// not pushed has nothing to revert: the working copy and the stack folder never left the deployed state. It
+// returns the commit the stack runs at; reason goes into the revert commit.
+func (r *run) rollback(ctx context.Context, reason, backup, skip string) (string, error) {
+	d, log := r.e.cfg.Deployer, r.log
+	log.Step("rollback")
+	if err := r.step("stop", func() error { return d.Stop(ctx, r.st, log) }); err != nil {
+		return "", fmt.Errorf("stop: %w", err)
+	}
+	err := r.step("restore", func() error {
+		if skip != "" {
+			log.Printf("skipped: %s", skip)
+			return nil
+		}
+		log.Printf("backup %s", backup)
+		return d.Restore(ctx, r.st, backup, log)
+	})
+	if err != nil {
+		return "", fmt.Errorf("restore backup %s: %w", backup, err)
+	}
+	at := r.deployed
+	if r.change == nil || r.pushed {
+		if at, err = r.revert(ctx, reason); err != nil {
+			return "", err
+		}
+	} else {
+		log.Step("revert")
+		log.Printf("not needed: nothing was pushed and the working copy stayed at %s", at)
+	}
+	if err := r.step("up", func() error { return d.Up(ctx, r.st, log) }); err != nil {
+		return "", fmt.Errorf("up of the previous state: %w", err)
+	}
+	if err := r.step("check", func() error { return d.Check(ctx, r.st, log) }); err != nil {
+		return "", fmt.Errorf("check of the previous state: %w", err)
+	}
+	return at, nil
+}
+
+// follow fast-forwards the working copy to at, the pushed commit, and gives the run the stack as it is there.
+// The caller has the working copy to itself.
+func (r *run) follow(ctx context.Context, at, what string) error {
+	e, log, wc := r.e, r.log, r.b.Copy
+	if err := r.step("fast-forward", func() error { return wc.FastForward(ctx, at) }); err != nil {
+		return err
+	}
+	head, err := wc.Head(ctx)
+	if err != nil {
+		return err
+	}
+	if head != at {
+		return fmt.Errorf("the working copy is at %s after the fast-forward, not at %s", e.text(head), at)
+	}
+	list, err := stacks.Load(r.b.Dir)
+	if err != nil {
+		return fmt.Errorf("read stacks: %w", err)
+	}
+	i := slices.IndexFunc(list, func(s stacks.Stack) bool { return s.Name == r.st.Name })
+	switch {
+	case i < 0:
+		return fmt.Errorf("the stack is missing at the %s commit", what)
+	case list[i].Err != nil:
+		return fmt.Errorf("the stack cannot be read at the %s commit: %s", what, e.text(list[i].Err.Error()))
+	}
+	r.st = list[i]
+	log.Printf("the working copy is at %s", at)
+	return nil
+}
+
+// stopAfterFailure leaves the stack stopped once it can be neither deployed nor rolled back.
+func (r *run) stopAfterFailure() {
+	ctx, cancel := context.WithTimeout(r.e.base, stopTimeout)
+	defer cancel()
+	d := r.e.cfg.Deployer
+	if err := r.step("stop", func() error { return d.Stop(ctx, r.st, r.log) }); err != nil {
+		r.log.Printf("the stack could not be stopped: %v", err)
+	}
+}

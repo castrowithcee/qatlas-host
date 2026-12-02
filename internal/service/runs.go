@@ -17,11 +17,14 @@ import (
 // runsAnswer maps an engine error to a fixed answer. Text from the engine's error is never passed on: it may
 // carry names or paths from the working copy.
 func runsAnswer(err error) error {
+	if ans := gitUnsafeAnswer(err); ans != nil {
+		return ans
+	}
 	switch {
 	case errors.Is(err, engine.ErrRunActive):
 		return control.NewError(control.CodeRunActive, "a run of this stack is already active")
 	case errors.Is(err, engine.ErrLocalChanges):
-		return control.NewError(control.CodeLocalChanges, "the stack has local changes in the working copy and is skipped")
+		return control.NewError(control.CodeLocalChanges, "the stack has local changes in the working copy and is skipped; qhost source changes lists them, qhost source commit or qhost source discard clears them")
 	case errors.Is(err, engine.ErrUnknownStack):
 		return control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
 	case errors.Is(err, engine.ErrUnreadable):
@@ -34,30 +37,19 @@ func runsAnswer(err error) error {
 		return control.NewError(control.CodeNoRepo, "no stacks repository is bound")
 	case errors.Is(err, engine.ErrStopped):
 		return control.NewError(control.CodeBusy, "the service is stopping")
-	case errors.Is(err, engine.ErrPaused):
-		return control.NewError(control.CodePaused, "the stack is paused after a failed rollback; resume it first")
-	case errors.Is(err, engine.ErrNotPaused):
-		return control.NewError(control.CodeNotPaused, "the stack is not paused")
-	case errors.Is(err, engine.ErrPinned):
-		return control.NewError(control.CodePinned, "the stack is pinned; unpin it first")
-	case errors.Is(err, engine.ErrStackStopped):
-		return control.NewError(control.CodeStackStopped, "the stack was stopped through qhost; start it with start first")
-	case errors.Is(err, engine.ErrNoSuchRun):
-		return control.NewError(control.CodeNoSuchRun, "no such run")
-	case errors.Is(err, engine.ErrNameCollision):
-		return control.NewError(control.CodeNameCollision, "another stack folder already uses the name of this stack; it is not deployed")
-	case errors.Is(err, engine.ErrBusy):
-		return control.NewError(control.CodeBusy, "the working copy is busy with an update or a rollback; try again")
+	}
+	if ans := stackStateAnswer(err); ans != nil {
+		return ans
 	}
 	return err
 }
 
-func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult) error {
+func registerRunCommands(r *control.Registry, eng *sourceSet, version string, started time.Time, window func() *control.WindowResult, hostBackupOff func() bool) error {
 	commands := map[string]control.Command{
 		control.StatusCommand: reading(func(context.Context, json.RawMessage) (any, error) {
-			return control.StatusResult{Version: version, StartedAt: started, Engine: engineStatus(eng.snapshotsEach()), Window: window()}, nil
+			return control.StatusResult{Version: version, StartedAt: started, Engine: engineStatus(eng.snapshotsEach()), Backups: backupSwitch(hostBackupOff), Window: window()}, nil
 		}),
-		control.DeployCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		control.DeployCommand: inStack(changing(noticed(eng, control.ObserveActionDeploy, func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.DeployArgs
 			if err := decodeArgs(raw, &a); err != nil {
 				return nil, err
@@ -67,7 +59,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 				return nil, runsAnswer(err)
 			}
 			return control.DeployResult{ID: printable(info.ID), Stack: printable(info.Stack), Commit: printable(info.Commit)}, nil
-		}), stackField),
+		})), stackField),
 		control.RunsCommand: inStack(reading(func(_ context.Context, raw json.RawMessage) (any, error) {
 			var a control.RunsArgs
 			if err := decodeArgs(raw, &a); err != nil {
@@ -138,7 +130,7 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 			return err
 		}
 	}
-	return nil
+	return registerChangeWait(r, &eng.changes)
 }
 
 // holdHandler serves a command that sets or clears an operator mark.
@@ -173,9 +165,12 @@ func engineStatus(snaps []sourceSnapshot) control.EngineStatus {
 		st := ss.snap.State
 		res.Sources = append(res.Sources, control.SourceStatus{
 			ID: ss.conf.ID, Path: ss.conf.Path, Kind: ss.conf.Kind, URL: ss.conf.URL, LastPoll: st.LastPoll, PollError: printable(st.PollError),
-			Note: printable(st.Note), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead),
+			Note: printable(st.Note), GitUnsafe: printable(st.GitUnsafe), Head: printable(st.Head), RemoteHead: printable(st.RemoteHead),
 		})
 		for _, item := range stackStatuses(ss.snap) {
+			if item.Observe != nil && ss.log != nil {
+				item.Observe.FromVersion = observedFrom(item.Observe, ss.log)
+			}
 			item.Source = ss.conf.ID
 			res.Stacks = append(res.Stacks, item)
 		}
@@ -206,7 +201,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 		s := st.Stacks[n]
 		item := control.StackStatus{
 			Name: printable(n), Deployed: printable(s.Deployed), Pending: printable(s.Pending), Images: fingerprintInfos(s.Images),
-			ActiveRun: printable(snap.Active[n]), Findings: []control.FindingInfo{}, Removed: s.Removed, FailedVersions: printableMap(s.FailedVersions),
+			ActiveRun: printable(snap.Active[n]), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
 		}
 		if s.LastRun != nil {
 			item.LastRun = printable(s.LastRun.Result)
@@ -248,9 +243,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 				item.Repair.Halted = &control.HoldInfo{Since: r.Halted.Since}
 			}
 		}
-		if o := s.Observe; o != nil && time.Now().Before(o.Until) && o.Commit == s.Deployed {
-			item.Observe = &control.ObserveInfo{Commit: printable(o.Commit), Until: o.Until}
-		}
+		item.Observe = runningObserve(s, time.Now())
 		res = append(res, item)
 	}
 	return res

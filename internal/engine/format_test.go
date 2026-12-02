@@ -83,7 +83,7 @@ func TestStateInFormat1IsReadAndKept(t *testing.T) {
 	formatnumtest.Unchanged(t, path, stateFormat1)
 }
 
-func TestStateInFormat1IsWrittenAsFormat2(t *testing.T) {
+func TestStateInFormat1IsWrittenAsTheCurrentFormat(t *testing.T) {
 	r := newRig(t, "web")
 	path := filepath.Join(r.state, engineDir, stateFile)
 	formatnumtest.Seed(t, path, stateFormat1)
@@ -100,8 +100,8 @@ func TestStateInFormat1IsWrittenAsFormat2(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":2`) {
-		t.Fatalf("written state has no schema 2:\n%s", b)
+	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":3`) {
+		t.Fatalf("written state has no schema 3:\n%s", b)
 	}
 	if runs, err := r.eng.Runs(""); err != nil || len(runs) != 1 {
 		t.Fatalf("runs after write = %+v, %v", runs, err)
@@ -190,7 +190,7 @@ func TestUnknownRunLogFormatNumberIsRefusedAndKept(t *testing.T) {
 }
 
 func TestSettingsWithAnUnknownFormatNumberAreNotReplacedOrRemoved(t *testing.T) {
-	for name, doc := range map[string]string{"higher": "version: 2\nfuture: true\n", "missing": "update:\n  mode: manual\n"} {
+	for name, doc := range map[string]string{"higher": "version: 3\nfuture: true\n", "missing": "update:\n  mode: manual\n"} {
 		t.Run(name, func(t *testing.T) {
 			err := refuseUnknownFormat("web", []byte(doc))
 			if !errors.Is(err, ErrUnreadable) || !strings.Contains(err.Error(), stacks.SettingsPath("web")) {
@@ -221,4 +221,44 @@ func TestLogFormatNamesAnUnreadableRunLogOnly(t *testing.T) {
 		t.Fatal(err)
 	}
 	formatnumtest.Unchanged(t, p, "schema 2\nnew\n")
+}
+
+// stateFormat2 is an engine state as the release that wrote format 2 left it.
+const stateFormat2 = `{
+  "schema": 2,
+  "stacks": {"web": {"deployed": "0123456789abcdef0123456789abcdef01234567"}},
+  "runs": [
+    {
+      "id": "20260102T030405Z-0a1b2c3d",
+      "stack": "web",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "trigger": "poll",
+      "started": "2026-01-02T03:04:05Z",
+      "duration": 1000000000,
+      "result": "succeeded"
+    }
+  ]
+}
+`
+
+func TestStateInFormat2IsReadAndKept(t *testing.T) {
+	r := newRig(t, "web")
+	path := filepath.Join(r.state, engineDir, stateFile)
+	formatnumtest.Seed(t, path, stateFormat2)
+
+	runs, err := r.eng.Runs("")
+	if err != nil || len(runs) != 1 || runs[0].Result != ResultSucceeded {
+		t.Fatalf("runs = %+v, %v", runs, err)
+	}
+	if err := CheckFormat(r.state); err != nil {
+		t.Fatal(err)
+	}
+	formatnumtest.Unchanged(t, path, stateFormat2)
+}
+
+func TestNotReadyRunIsStoredAndValid(t *testing.T) {
+	rec := RunRecord{ID: "20260102T030405Z-0a1b2c3d", Stack: "web", Result: ResultNotReady, Error: "check failed"}
+	if err := validateState(State{Schema: stateSchema, Stacks: map[string]StackState{"web": {LastRun: &rec}}, Runs: []RunRecord{rec}}); err != nil {
+		t.Fatal(err)
+	}
 }

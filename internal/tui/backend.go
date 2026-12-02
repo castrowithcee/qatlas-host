@@ -119,7 +119,7 @@ type Backend interface {
 	NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (control.NotifyChannelInfo, error)
 	NotifyRemove(ctx context.Context, name string) error
 	NotifyTest(ctx context.Context, name string) (control.NotifyTestResult, error)
-
+	HostBackupBackend
 	// HookService reads the state of the webhook receiver from systemd and its configuration, which everybody
 	// may read; it reaches no deploy service and needs no root. It never carries a secret or a hash.
 	HookService(ctx context.Context) (HookServiceInfo, error)
@@ -214,16 +214,11 @@ const containerCallLimit = 10 * time.Second
 type ChannelBackend struct {
 	endpoint localipc.ServiceEndpoint
 	version  string
+	doctor   diagnose.DoctorRun
 }
 
 // NewBackend returns the Backend over the channel at ep.
 func NewBackend(ep localipc.ServiceEndpoint) *ChannelBackend { return &ChannelBackend{endpoint: ep} }
-
-// WithVersion sets the version of qhost that a diagnostic package states.
-func (b *ChannelBackend) WithVersion(v string) *ChannelBackend {
-	b.version = v
-	return b
-}
 
 // Engines names the engine of the one channel: the system engine.
 func (b *ChannelBackend) Engines(context.Context) ([]string, error) {
@@ -231,7 +226,7 @@ func (b *ChannelBackend) Engines(context.Context) ([]string, error) {
 }
 
 func (b *ChannelBackend) Diagnose(ctx context.Context) *diagnose.Package {
-	return diagnose.Build(ctx, diagnose.Options{Call: b.call, Version: b.version})
+	return diagnose.Build(ctx, diagnose.Options{Call: b.call, Version: b.version, Doctor: b.doctor})
 }
 
 func (b *ChannelBackend) call(ctx context.Context, command string, args, result any) error {
@@ -454,7 +449,7 @@ type ContainerList struct {
 }
 
 func (b *ChannelBackend) Container(ctx context.Context, name string) (res control.ContainerDetail, err error) {
-	err = client.Do(ctx, b.endpoint, containerCallLimit, control.ContainerGetCommand, control.ContainerGetArgs{Name: name}, &res)
+	err = client.Do(ctx, b.endpoint, containerCallLimit, control.ContainerGetCommand, control.ContainerGetArgs{Name: name, Reveal: true}, &res)
 	return res, err
 }
 

@@ -3,6 +3,7 @@ package tui
 import (
 	"context"
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -241,4 +242,26 @@ func (m *Model) askWindowReset() tea.Cmd {
 		direct: func(b Backend) (any, error) { return b.WindowReset(ctx) },
 		args:   withEngineFlag([]string{"window", "reset", "--output", "json"}, engine), decode: decodeWindow})
 	return nil
+}
+
+var weekdayTexts = [...]kittui.TextID{textWeekdaySun, textWeekdayMon, textWeekdayTue, textWeekdayWed, textWeekdayThu, textWeekdayFri, textWeekdaySat}
+
+var dayWords = map[string]time.Weekday{"mon": time.Monday, "tue": time.Tuesday, "wed": time.Wednesday,
+	"thu": time.Thursday, "fri": time.Friday, "sat": time.Saturday, "sun": time.Sunday}
+
+// stamp formats a time with the weekday in the UI language.
+func (m *Model) stamp(t time.Time) string {
+	return m.text.Lookup(weekdayTexts[t.Weekday()]) + " " + t.Format("2006-01-02 15:04")
+}
+
+// dayList shows command day words in the UI language, lower case; an unknown word stays as given.
+func (m *Model) dayList(days []string) string {
+	out := make([]string, len(days))
+	for i, d := range days {
+		out[i] = d
+		if wd, ok := dayWords[d]; ok {
+			out[i] = strings.ToLower(m.text.Lookup(weekdayTexts[wd]))
+		}
+	}
+	return strings.Join(out, ",")
 }

@@ -1,5 +1,5 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -7,14 +7,14 @@
   unverändert.                                                                  
                                                                                 
   …                                                                             
-                         ╔═════════════════════════════════════════════════════╗
-> Tag-Filter             ║ APP_VERSION → ^1\.[0-9.]+$                          ║
-                         ╚═════════════════════════════════════════════════════╝
-                         je Versionsvariable ein regulärer Ausdruck, den die    
-                         Tags erfüllen müssen                                   
-                         [!] der Dienst hat die Anfrage abgelehnt: stack        
-                         settings: update.tags.APP_VERSION: not an image        
-                         variable of the stack - Korrigiere das Feld.           
+                          ╔════════════════════════════════════════════════════╗
+> Tag-Filter              ║ APP_VERSION → ^1\.[0-9.]+$                         ║
+                          ╚════════════════════════════════════════════════════╝
+                          je Versionsvariable ein regulärer Ausdruck, den die   
+                          Tags erfüllen müssen                                  
+                          [!] der Dienst hat die Anfrage abgelehnt: stack       
+                          settings: update.tags.APP_VERSION: not an image       
+                          variable of the stack - Korrigiere das Feld.          
   …                                                                             
                                                                                 
                                                                                 

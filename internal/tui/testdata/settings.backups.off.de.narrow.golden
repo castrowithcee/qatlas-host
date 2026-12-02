@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+  1 2 [3 Einstellungen] 4 5 6                           
+  [Backups]                                             
+────────────────────────────────────────────────────────
+╭─ Backups ────────────────────────────────────── aus ─╮
+│ Backups auf diesem Host sind für alle Stacks aus.    │
+│ Kein Lauf sichert vorher die Daten eines Stacks, und │
+│ ein Rollback stellt nur den Commit wieder her. Ein   │
+│ selbst erstelltes Backup und eine Wiederherstellung  │
+│ gehen weiter.                                        │
+╰──────────────────────────────────────────────────────╯
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+e einschalten  esc Zurück  m Menü  R Neu laden          
+1-6 Bereich  q Beenden                                  

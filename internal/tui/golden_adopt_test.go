@@ -14,7 +14,7 @@ func goldenForeign(t *testing.T, prefix string, setup func() *fakeBackend, keys 
 		for size, dim := range map[string][2]int{"narrow": {ctNarrow, ctNarrowRows}, "wide": {ctWide, ctWideRows}} {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m := newTestModel(t, lang, setup(), dim[0], dim[1])
-				send(m, "5")
+				send(m, "4")
 				if !m.ctList.Select(kittui.ItemID("legacy-blog-db-1")) {
 					t.Fatal("the container of the foreign project is not in the list")
 				}

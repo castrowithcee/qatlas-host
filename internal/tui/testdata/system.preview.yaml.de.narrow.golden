@@ -1,5 +1,5 @@
 [1m◆ qhost[m  [90mWartungsfenster zu[m                              [90m[esc] Zurück[m  [90m[?] Hilfe[m
-  [90m1[m [90m2[m [90m3[m [90m4[m [90m5[m [90m6[m [1;44m 7 System [m                                                        
+  [90m 1 Stacks [m [90m 2 Läufe [m [90m 3 Einstellungen [m [90m 4 Container [m [90m 5 Vorschläge [m [1;44m 6 System [m
   [90m Benutzer [m [90m Gruppen [m [1;7m Ordner [m [90m Vorschläge [m [90m Änderungen [m [90m Protokoll [m           
 [90m────────────────────────────────────────────────────────────────────────────────[m
   [1;34m/etc/demo-app/app.yaml[m                                                        
@@ -20,5 +20,5 @@
                                                                                 
                                                                                 
 [ / Suchen ]  [ w Zeilen umbrechen aus ]  [1;44m[ # an ][m              [90mZeilen 1-7 von 7[m
-[1;34m/[m [90mSuchen[m  [1;34mw[m [90mZeilen umbrechen[m  [1;34m#[m [90mZeilennummern[m  [1;34me[m [90mbearbeiten[m  [1;34mesc[m [90mZurück[m         
-[1;34mR[m [90mNeu laden[m  [1;34m1-7[m [90mBereich[m  [1;34mq[m [90mBeenden[m                                 [90m↑[m[90m/[m[90m↓[m [90mScrollen[m
+[1;34m/[m [90mSuchen[m  [1;34mw[m [90mZeilen umbrechen[m  [1;34m#[m [90mZeilennummern[m  [1;34me[m [90mbearbeiten[m  [1;34mesc[m [90mZurück[m  [1;34mm[m [90mMenü[m 
+[1;34mR[m [90mNeu laden[m  [1;34m1-6[m [90mBereich[m  [1;34mq[m [90mBeenden[m                                 [90m↑[m[90m/[m[90m↓[m [90mScrollen[m
