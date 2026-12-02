@@ -19,7 +19,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Short: "List the stacks of the working copy with image versions and update mode",
 		Long: "list reads the working copy of the bound stacks repository and lists each stack with the image\n" +
 			"version variables of its compose files, their current values, its update mode (none without stack\n" +
-			"settings) and its update trigger (window, interval or webhook), with the interval in seconds for\n" +
+			"settings), its ceiling (patch, minor or major, empty without settings) and its update trigger (window, interval or webhook), with the interval in seconds for\n" +
 			"interval. A stack with a promote source (update.promote_source) shows it and, beside its own versions, the\n" +
 			"versions the source runs, or that the source is missing or not proven (see 'qhost help promote'). Each\n" +
 			"variable shows once, as VAR=a (web) / b (worker) when services give it different values. A\n" +
@@ -41,7 +41,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 				rows = []output.Row{}
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(),
-				output.Collection{Columns: []string{"stack", "engine", "source", "state", "update", "trigger", "interval", "versions", "promote_source", "promote_versions", "findings", "error"}, Rows: rows})
+				output.Collection{Columns: []string{"stack", "engine", "source", "state", "update", "ceiling", "trigger", "interval", "versions", "promote_source", "promote_versions", "findings", "error"}, Rows: rows})
 		},
 	}
 }
@@ -65,7 +65,7 @@ func stackRows(engine string, stacks []control.StackInfo, promoted map[engineSta
 				func(p string) bool { return p == "" }), "; ")
 		}
 		row := output.Row{
-			"stack": s.Name, "engine": engine, "source": s.Source, "state": state, "update": s.Update, "trigger": s.Trigger,
+			"stack": s.Name, "engine": engine, "source": s.Source, "state": state, "update": s.Update, "ceiling": s.Ceiling, "trigger": s.Trigger,
 			"versions": strings.Join(versions, ", "), "findings": int64(s.Findings), "error": errText,
 		}
 		if s.PromoteSource != "" {
