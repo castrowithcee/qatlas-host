@@ -290,6 +290,7 @@ func (m *Model) formView(width, height int) string {
 	if f.kind == formCheck {
 		head = append(head, m.formCheckLines(f, width)...)
 	}
+	head = append(head, m.workLines(width)...)
 	room := max(height-len(head), 1)
 	view, targets := f.form.View(m.styles, width, room)
 	m.formPart(f.form, targets, width, room, len(head))
