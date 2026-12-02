@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+   1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
+────────────────────────────────────────────────────────────────────────────────
+  Stack-Einstellungen                                                     p-0011
+                                                                                
+  von          ana (1001)                                                       
+  eingereicht  10-30 17:00                                                      
+  läuft ab     11-13 17:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Wirkung bei Anwendung jetzt                                                   
+    Diese Einstellungen würden sich ändern:                                     
+    !! backup.command[0]                                                        
+       - vorher:  -                                                             
+       + nachher: "sh"                                                          
+    !! backup.command[1]                                                        
+       - vorher:  -                                                             
+       + nachher: "-c"                                                          
+    !! backup.command[2]                                                        
+       - vorher:  -                                                             
+       + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T                
+       /backup/demo.tgz https://backup.example.test/upload/end-of-the-command"  
+esc Zurück  A freigeben  space Inhalt ausblenden  N ablehnen  m Menü            
+R Neu laden  1-6 Bereich  q Beenden                          ↑/↓ Scrollen  19/41

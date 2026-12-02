@@ -22,7 +22,7 @@ collision_seen() {
 # the first source is reported with name-collision and never deployed.
 scenario_sources() {
 	state=/var/lib/qhost-deploy
-	url2=git.$domain:stacks2.git
+	url2=git@git.$domain:stacks2.git
 
 	step 'an installation of the earlier single binding is taken over with its state and deploy key'
 	key_before=$(qd --output json key show | sed -n 's/.*"public_key": *"\([^"]*\)".*/\1/p')
@@ -39,7 +39,7 @@ scenario_sources() {
 		rmdir $state/sources/opt-stacks $state/sources
 		rm $state/sources.json
 		printf '{\"version\":1,\"url\":\"$url1\",\"dir\":\"/opt/stacks\"}' >$state/stacks-repo.json
-		chown qhost-deploy:qhost-deploy $state/stacks-repo.json && chmod 600 $state/stacks-repo.json" || fail 'cannot lay out the earlier state'
+		chown root:root $state/stacks-repo.json && chmod 600 $state/stacks-repo.json" || fail 'cannot lay out the earlier state'
 	docker exec "$host" systemctl start qhost-deploy || fail 'cannot start the deploy service on the earlier state'
 	wait_for 'the deploy service channel' 20 docker exec "$host" sh -c 'ls /run/qhost-deploy | grep -q sock'
 	wait_for 'the deploy service to answer' 20 qd status
@@ -108,7 +108,7 @@ root_commit() {
 # stack, a subfolder with a compose file of its own is only reported, a version change by commit is deployed and
 # a failing one is rolled back with a revert commit of the whole folder.
 scenario_root_source() {
-	url3=git.$domain:stacks3.git
+	url3=git@git.$domain:stacks3.git
 	image=registry.$domain/demo/app
 
 	step 'a third repository with its compose file in the root is bound as one more source'
@@ -174,9 +174,9 @@ scenario_source_inspect() {
 	step 'source inspect classifies an empty folder, a clone, a local repository and a folder of files'
 	docker exec "$host" sh -ec "rm -rf '$base' && mkdir -p '$base/empty' '$base/clone' '$base/local' '$base/files'" ||
 		fail 'cannot prepare the folders to inspect'
-	docker exec "$host" sh -ec "git init -q '$base/clone' && git -C '$base/clone' remote add origin '$url'" ||
+	docker exec "$host" sh -ec "umask 022 && git init -q '$base/clone' && git -C '$base/clone' remote add origin '$url'" ||
 		fail 'cannot prepare the clone to inspect'
-	docker exec "$host" sh -ec "git init -q '$base/local' && echo demo >'$base/local/notes.txt' && git -C '$base/local' add -A &&
+	docker exec "$host" sh -ec "umask 022 && git init -q '$base/local' && echo demo >'$base/local/notes.txt' && git -C '$base/local' add -A &&
 		git -C '$base/local' -c user.name='E2E Inspect' -c user.email=inspect.qhoste2e.test commit -q -m 'First commit'" ||
 		fail 'cannot prepare the local repository to inspect'
 	printf 'services:\n  app:\n    image: registry.%s/demo/app:1.0.0\n' "$domain" |
@@ -265,8 +265,8 @@ scenario_key_set() {
 	tui_wait 'stack folder: /opt/stacks3' 10
 	tui_send e
 	tui_wait 'store an existing key' 10
-	tui_send F2
-	tui_wait 'Store the deploy key' 10
+	tui_send Down
+	tui_wait 'paste the OpenSSH private key' 10
 	docker exec "$host" cat "$kdir/b" | docker exec -i -u "$admin" "$host" tmux -L qdtui load-buffer - || fail 'cannot load the test key into tmux'
 	tui_tmux paste-buffer -p -t qdtui || fail 'cannot paste the test key'
 	tui_wait '(hidden; lines: ' 10
@@ -275,7 +275,7 @@ scenario_key_set() {
 	tui_wait 'Replace the existing deploy key?' 10
 	tui_send n
 	sleep 0.5
-	tui_has 'Store the deploy key' || fail "answering n closed the form: $(tui_screen)"
+	tui_has '(hidden; lines: ' || fail "answering n closed the form: $(tui_screen)"
 	[ "$(key_fp_field "$(qd --output json key show --dir /opt/stacks3)")" = "$fp_old3" ] || fail 'the answer n changed the key of /opt/stacks3'
 	tui_send F2
 	tui_wait 'Replace the existing deploy key?' 10

@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+   1 Stacks   2 Läufe  [3 Einstellungen]  4 Container   5 Vorschläge   6 System 
+  [Allgemein]                                                                   
+────────────────────────────────────────────────────────────────────────────────
+                         ╔═════════════════════════════════════════════════════╗
+> Design                 ║ terminal                                          ▾ ║
+        ╔═ Verlauf der Auslastung ═════════════════════════════════════╗═══════╝
+        ║ ⚠ Die Einstellungen des Verlaufs ändern?                     ║        
+        ║                                                              ║───────╮
+  Startb║ Der Host-Dienst folgt sofort. Ausgeschaltet misst und        ║     ▾ │
+        ║ schreibt er nicht mehr, und vorhandene Daten werden          ║───────╯
+        ║ gelöscht, sobald sie die Aufbewahrung überschreiten. Eine    ║───────╮
+  Sprach║ kürzere Aufbewahrung löscht das Überzählige innerhalb der    ║     ▾ │
+        ║ Stunde. Das läuft mit sudo.                                  ║───────╯
+        ║ $ sudo qhost host usage-history-settings set --enabled=false ║───────╮
+  Maus  ║   --hours 730d --output json                                 ║     ▾ │
+        ║                                                              ║───────╯
+  …     ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+Die Einstellungen sind gespeichert.                                             
+                                                                                

@@ -131,6 +131,15 @@ scenario_rootless_instance() {
 	printf '%s' "$out" | grep -q '"steps": *0' || fail "the repeated setup ran steps: $out"
 	printf '%s' "$out" | grep -q "\"unit\": *\"$ri_unit\"" || fail "the repeated setup does not name the unit: $out"
 	log "scenario: repeated setup on the command line: $(printf '%s' "$out" | tr -d '\n ')"
+	# As setup_service does for the system engine, a drop-in shortens the wait between two runs of the instance;
+	# the drop-in of rootless with the backup image, which sorts after it, keeps the flag, and uninstall removes this
+	# one before it checks what the uninstall left.
+	docker exec "$host" sh -ec "
+		install -d /etc/systemd/system/$ri_unit.d
+		printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost deploy-service run --instance %%i --run-gap 2s,20s\n' >/etc/systemd/system/$ri_unit.d/15-e2e-run-gap.conf
+		systemctl daemon-reload
+		systemctl restart $ri_unit" || fail "cannot write the drop-in of $ri_unit"
+	wait_for "$ri_unit after its drop-in" 30 docker exec "$host" sh -c "systemctl is-active -q $ri_unit && ls $ri_channel | grep -q sock"
 
 	step "the instance runs as $rootless_user without the groups docker and qhost and reaches the rootless engine inside its sandbox"
 	[ "$(docker exec "$host" systemctl is-active "$ri_unit")" = active ] || fail "$ri_unit is not active"
@@ -234,7 +243,7 @@ scenario_service_log() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 3
+	tui_send 2
 	tui_wait 'No runs recorded.' 10
 	tui_send v
 	tui_wait 'Service log' 10

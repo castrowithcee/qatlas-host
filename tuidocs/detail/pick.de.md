@@ -1,10 +1,10 @@
 ---
 title: Eintrag wählen
-keywords: [wählen, Liste, Auswahl]
+keywords: [wählen, Liste]
 ---
 # Eintrag wählen
 
-Diese Liste enthält die Einträge, auf die sich eine Änderung des Stacks beziehen kann: Geheimnisse zum Löschen, Backups zum Einspielen, Webhooks zum Entfernen, Freigaben zum Entziehen oder die anderen Stacks, deren Versionen sich übernehmen lassen. Die Überschrift nennt die Änderung. Wer einen Eintrag wählt, öffnet die Frage dazu, und vor ihrer Antwort ändert sich nichts.
+Diese Liste enthält die Einträge, auf die sich eine Änderung des Stacks beziehen kann: zu löschende Secrets, wiederherzustellende Backups, zu entfernende Webhooks, zu entziehende Freigaben oder die anderen Stacks, von denen Versionen übernommen werden. Die Überschrift nennt die Änderung. Vor der Antwort auf die Frage, die die Wahl eines Eintrags öffnet, ändert sich nichts.
 
 - {up} und {down} bewegen den Cursor, {pageup}, {pagedown}, {first} und {last} springen.
 - {enter} wählt den Eintrag unter dem Cursor und öffnet die Frage.

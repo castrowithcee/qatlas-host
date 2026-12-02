@@ -3,9 +3,12 @@ package hostservice
 import (
 	"context"
 	"log/slog"
+	"os"
 	"path/filepath"
+	"sync"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 )
@@ -14,7 +17,7 @@ const (
 	// MetricsFile is the history database inside the state directory.
 	MetricsFile = "metrics.db"
 
-	measureEvery = 10 * time.Second
+	measureEvery = usagehistory.RawInterval
 	writeEvery   = time.Minute
 	pruneEvery   = time.Hour
 	// flushTimeout bounds the last write at stop, which runs after ctx has ended.
@@ -27,6 +30,7 @@ const (
 type historyStore interface {
 	Write(ctx context.Context, batch []usagehistory.Measurement) error
 	Prune(ctx context.Context, now time.Time) error
+	Read(ctx context.Context, now time.Time, q usagehistory.Query) (usagehistory.Result, error)
 	Close() error
 }
 
@@ -51,6 +55,15 @@ type collector struct {
 	now   func() time.Time
 	hooks historyHooks
 	cfgs  chan usagehistory.Config
+	// offErr, set before run, is why the history is off although nobody turned it off: the settings file is
+	// unusable. The store then stays closed, because pruning under a guessed retention could delete data.
+	offErr *control.Error
+
+	// readMu guards reader, the store as readers see it, and readErr, why there is none. A reader holds the
+	// read lock for its query, so the loop closes the store only after the last one is done.
+	readMu  sync.RWMutex
+	reader  historyStore
+	readErr error
 
 	store    historyStore
 	buffer   []usagehistory.Measurement
@@ -71,6 +84,7 @@ func newCollector(log *slog.Logger, stateDir string, now func() time.Time, cfg u
 	c := &collector{log: log, path: filepath.Join(stateDir, MetricsFile), now: now, hooks: hooks,
 		cfgs: make(chan usagehistory.Config, 1), lastWarn: map[string]time.Time{}, missed: map[string]int{}}
 	c.cfgs <- cfg
+	c.readErr = errHistoryStarting
 	return c
 }
 
@@ -122,17 +136,32 @@ func (c *collector) run(ctx context.Context) {
 	}
 }
 
-// reopen opens the store for cfg and reports whether the history is on.
+// reopen opens the store for cfg and reports whether the history is on. A history that is off keeps an
+// existing database open without a reader, so the hourly pruning goes on and the data ages out.
 func (c *collector) reopen(cfg usagehistory.Config) bool {
 	if !cfg.Enabled {
+		if c.offErr != nil {
+			c.setReader(nil, c.offErr)
+			return false
+		}
+		c.setReader(nil, errHistoryOff)
+		if _, err := os.Stat(c.path); err == nil {
+			if store, err := c.hooks.Open(c.path, cfg); err != nil {
+				c.warn("open", "cannot prune the turned-off usage history", err)
+			} else {
+				c.store = store
+			}
+		}
 		return false
 	}
 	store, err := c.hooks.Open(c.path, cfg)
 	if err != nil {
 		c.warn("open", "usage history is off, the service goes on without it", err)
+		c.setReader(nil, historyOpenError(err))
 		return false
 	}
 	c.store = store
+	c.setReader(store, nil)
 	return true
 }
 
@@ -166,6 +195,7 @@ func (c *collector) close() {
 	ctx, cancel := context.WithTimeout(context.Background(), flushTimeout)
 	defer cancel()
 	c.flush(ctx)
+	c.setReader(nil, errHistoryClosed)
 	c.warn("close", "close the usage history", c.store.Close())
 	c.store, c.buffer = nil, nil
 }

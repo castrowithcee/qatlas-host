@@ -28,7 +28,7 @@ func TestTheInterfaceStartsOnTheTabLine(t *testing.T) {
 	}
 	m = startedModel(t, demoBackend(), wideWidth, goldenRows)
 	send(m, "right")
-	if m.area != areaDetail {
+	if m.area != areaRuns {
 		t.Fatalf("right after the start: area %s", m.area)
 	}
 	wantZone(t, m, kittui.ZoneTabs)
@@ -53,8 +53,8 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 			zone kittui.FocusZone
 		}{
 			"list": {nil, kittui.ZoneRows},
-			"text": {[]string{"right"}, kittui.ZoneDetail},
-			"log":  {[]string{"right", "right"}, kittui.ZoneRows},
+			"text": {[]string{"down", "enter", "tab"}, kittui.ZoneDetail}, // the detail of a stack, back to the tab line
+			"log":  {[]string{"right"}, kittui.ZoneRows},
 		} {
 			m := startedModel(t, demoBackend(), wideWidth, detailRows)
 			send(m, v.keys...)
@@ -71,8 +71,8 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 func TestUpInTheFirstRowLeadsToTheTabLine(t *testing.T) {
 	for name, keys := range map[string][]string{
 		"stacks":     {"1"},
-		"runs":       {"3"},
-		"containers": {"5"},
+		"runs":       {"2"},
+		"containers": {"4"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
@@ -111,7 +111,7 @@ func TestUpInAnEmptyListLeadsToTheTabLine(t *testing.T) {
 	b := containersBackend()
 	b.containers = control.ContainerListResult{}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "5", "up")
+	send(m, "4", "up")
 	wantZone(t, m, kittui.ZoneTabs)
 }
 
@@ -129,7 +129,7 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	wantZone(t, m, kittui.ZoneTabs)
 
 	m = newTestModel(t, i18n.English, containersBackend(), ctWide, goldenRows)
-	send(m, "5", "enter")
+	send(m, "4", "enter")
 	if !m.ctv.open {
 		t.Fatal("no container view")
 	}
@@ -161,7 +161,7 @@ func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
 	for name, area := range map[string]struct {
 		key  string
 		area kittui.AreaID
-	}{"stacks": {"1", areaStacks}, "runs": {"3", areaRuns}, "containers": {"5", areaContainers}, "settings": {"4", areaSettings}} {
+	}{"stacks": {"1", areaStacks}, "runs": {"2", areaRuns}, "containers": {"4", areaContainers}, "settings": {"3", areaSettings}} {
 		t.Run(name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
 			send(m, area.key, "esc")
@@ -185,7 +185,7 @@ func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
 
 func TestEscClearsAFilterBeforeItLeadsToTheTabLine(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "3", "/", "x", "enter")
+	send(m, "2", "/", "x", "enter")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
 	wantZone(t, m, kittui.ZoneRows)
@@ -202,7 +202,7 @@ func TestDrillDownLevelsKeepTheirEsc(t *testing.T) {
 	if m.area != areaStacks {
 		t.Fatalf("detail: area %s", m.area)
 	}
-	send(m, "3", "enter")
+	send(m, "2", "enter")
 	if !m.log.open {
 		t.Fatal("no run log")
 	}

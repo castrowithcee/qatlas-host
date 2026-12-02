@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 2 3 4 [5 Container] 6 7                                                     
+   1 Stacks   2 Läufe   3 Einstellungen  [4 Container]  5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
+                                          [ n übernehmen ] [ S start ] [ o Log ]
   legacy-blog-db-1                                                              
                                                                                 
   Gruppe     fremdes Projekt legacy-blog                                        
@@ -16,9 +17,8 @@
 ╭─ Env-Dateien ────────────────────────────────────────────────────────────────╮
 │ /srv/demo-foreign/.env                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Ports ──────────────────────────────────────────────────────────────────────╮
-│ keine                                                                        │
+╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
+│ kein Healthcheck                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
-esc Zurück  o Log  S start  X stop  Z restart  n übernehmen  R Neu laden        
-1-7 Bereich  q Beenden                                       ↑/↓ Scrollen  19/30
+esc Zurück  X stop  Z restart  m Menü  R Neu laden  1-6 Bereich  q Beenden      
+                                                             ↑/↓ Scrollen  18/33

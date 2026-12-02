@@ -1,10 +1,13 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 2 3 4 5 6 [7 System]                                                        
+   1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
    Benutzer   Gruppen   Ordner  [Vorschläge]  Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
-  ⚠ Vorschlag h-0001 von ben                                                    
+  ⚠ Begründung: „Cleo needs to build images for the demo stacks.“ Vorschlag h-  
+    0001 von ben                                                                
                                                                                 
   Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.       
+  Begründung: Cleo needs to build images for the demo stacks.                   
+                                                                                
   von          ben (1001)                                                       
   eingereicht  10-30 16:00                                                      
   läuft ab     11-13 16:00                                                      
@@ -17,8 +20,5 @@
                                                                                 
   Befehle, wie von Hand eingegeben                                              
     $ usermod -aG docker cleo                                                   
-                                                                                
-                                                                                
-                                                                                
                                                                                 
 y freigeben  n/esc/enter schließen                                  ↑/↓ Scrollen

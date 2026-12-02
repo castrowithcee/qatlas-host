@@ -4,9 +4,11 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -75,6 +77,11 @@ func load(t *testing.T, files map[string]string) []stacks.Stack {
 		if err := os.WriteFile(p, []byte(body), mode); err != nil {
 			t.Fatal(err)
 		}
+	}
+	// A repository, so that git can tell which mounted folders it tracks.
+	t.Setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+	if out, err := exec.Command("git", "-C", root, "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v: %s", err, out)
 	}
 	list, err := stacks.Load(root)
 	if err != nil {
@@ -180,9 +187,6 @@ func TestFunctions(t *testing.T) {
 		{"no semver core", with(demoFiles(), map[string]string{".env": "DEMO_VERSION=1.2\n"}), FuncUpdate, false, "none", "no MAJOR.MINOR.PATCH core", "DEMO_VERSION"},
 		{"default version", with(demoFiles(), map[string]string{"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${OTHER_VERSION:-2.0.0}\n"}),
 			FuncUpdate, false, "none", "default in the compose file", "OTHER_VERSION"},
-		{"variable of two images", with(demoFiles(), map[string]string{
-			"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n  db:\n    image: registry.example.test/demo/db:${DEMO_VERSION}\n",
-			settingsKey:    "version: 1\n"}), FuncUpdate, false, "manual", "more than one image", "own"},
 		{"one image fixed beside an updatable one", with(demoFiles(), map[string]string{
 			"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n  db:\n    image: registry.example.test/demo/db:16.4.0\n",
 			settingsKey:    "version: 1\nupdate:\n  mode: automatic\n"}), FuncUpdate, true, "automatic", "not updated: service db", "${SERVICE_VERSION}"},
@@ -195,7 +199,7 @@ func TestFunctions(t *testing.T) {
 		{"backup", with(demoFiles(), map[string]string{settingsKey: withBackup}), FuncBackup, true, "", "data/db and the volumes state", ""},
 		{"backup without a section", with(demoFiles(), map[string]string{settingsKey: "version: 1\n"}), FuncBackup, false, "", "no backup section", "qhost stack settings set demo-stack"},
 		{"backup path outside data", with(demoFiles(), map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [config]\n"}),
-			FuncBackup, false, "", "config is not below data/", "backup.paths"},
+			FuncBackup, false, "", "config is not a data folder", "backup.paths"},
 		{"backup of a broken stack", with(demoFiles(), map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [../x]\n"}), FuncBackup, false, "", "cannot be read", "deploy problem"},
 
 		{"redact secrets.env", with(demoFiles(), map[string]string{".env": goodEnv + "API_TOKEN=x\n"}), FuncRedact, true, "", "secrets.env (1 key(s)) and of the .env keys named like a secret (API_TOKEN)", ""},
@@ -294,7 +298,7 @@ func TestRules(t *testing.T) {
 		{"rules invalid", with(demoFiles(), map[string]string{settingsKey: "version: 1\nupdate:\n  mode: sometimes\n"}),
 			fakeGit{}, RuleInvalidRules, SeverityError, "stack settings", "qhost stack settings set"},
 		{"rules unknown variable", with(demoFiles(), map[string]string{settingsKey: "version: 1\nupdate:\n  tags:\n    NOPE_VERSION: '^1$'\n"}),
-			fakeGit{}, RuleUnknownRulesVar, SeverityError, "NOPE_VERSION", "stack settings"},
+			fakeGit{}, RuleUnknownRulesVar, SeverityWarning, "NOPE_VERSION", "remove the settings of the old variable"},
 		{"old rules file", with(demoFiles(), map[string]string{"qhost.yaml": "version: 1\nupdate:\n  mode: automatic\n"}),
 			fakeGit{}, RuleOldRulesFile, SeverityWarning, "no settings and is not updated", "qhost stack settings set demo-stack"},
 		{"unreadable stack", with(demoFiles(), map[string]string{".env": "not a line\n"}),
@@ -522,4 +526,100 @@ func TestSecretsEnvOpenToOthersIsAWarning(t *testing.T) {
 	if rs, _ := Check(context.Background(), list, fakeGit{}, true); len(rs[0].Findings) != 0 {
 		t.Fatalf("findings %+v", rs[0].Findings)
 	}
+}
+
+func composeWithHealthcheck(test string) string {
+	return goodCompose + "    healthcheck:\n      test: " + test + "\n"
+}
+
+func TestWeakHealthcheck(t *testing.T) {
+	const withHTTP = "version: 1\ncheck:\n  http:\n    url: http://localhost:8080/\n    contains: ok\n"
+	weak := []string{
+		`["CMD", "curl", "-f", "http://localhost:8080"]`,
+		`["CMD-SHELL", "curl -f http://localhost:8080 || exit 1"]`,
+		`curl -fsS http://localhost:8080/ > /dev/null`,
+		`["CMD-SHELL", "wget -q --spider http://localhost:8080"]`,
+		`["CMD", "sh", "-c", "nc -z localhost 8080"]`,
+		`["CMD-SHELL", "bash -c 'echo > /dev/tcp/localhost/8080'"]`,
+	}
+	for _, test := range weak {
+		fs := checkFiles(t, with(demoFiles(), map[string]string{"compose.yaml": composeWithHealthcheck(test)}), fakeGit{})
+		if f := has(fs, RuleWeakHealthcheck); f == nil || f.Severity != SeverityWarning ||
+			!strings.Contains(f.Fix, "check.http") || !strings.Contains(f.Fix, "contains") || !strings.Contains(f.Cause, "image") {
+			t.Errorf("%s: findings %v", test, rules(fs))
+		}
+	}
+	quiet := map[string]map[string]string{
+		"content check":   {"compose.yaml": composeWithHealthcheck(`["CMD-SHELL", "curl -sf http://localhost:8080 | grep -q ready"]`)},
+		"unknown command": {"compose.yaml": composeWithHealthcheck(`["CMD", "/app/healthcheck"]`)},
+		"wrong type":      {"compose.yaml": composeWithHealthcheck(`{a: 1}`)},
+		"disabled":        {"compose.yaml": goodCompose + "    healthcheck:\n      test: curl -f http://localhost\n      disable: true\n"},
+		"NONE":            {"compose.yaml": composeWithHealthcheck(`["NONE"]`)},
+		"none at all":     {},
+		"check.http": {"compose.yaml": composeWithHealthcheck(`["CMD", "curl", "-f", "http://localhost:8080"]`),
+			settingsKey: withHTTP},
+		"one strong of two": {"compose.yaml": goodCompose + "    healthcheck:\n      test: curl -f http://localhost\n  db:\n    image: registry.example.test/demo/db:1.0.0\n    healthcheck:\n      test: [\"CMD\", \"pg_isready\"]\n"},
+	}
+	for name, over := range quiet {
+		fs := checkFiles(t, with(demoFiles(), over), fakeGit{})
+		if f := has(fs, RuleWeakHealthcheck); f != nil {
+			t.Errorf("%s: unexpected %+v", name, *f)
+		}
+	}
+}
+
+func TestLaterComposeFileOverridesTheHealthcheck(t *testing.T) {
+	files := with(demoFiles(), map[string]string{
+		"compose.yaml":          composeWithHealthcheck(`curl -f http://localhost`),
+		"compose.override.yaml": "services:\n  app:\n    healthcheck:\n      test: [\"CMD\", \"/app/ready\"]\n",
+		".env":                  goodEnv + "COMPOSE_FILE=compose.yaml:compose.override.yaml\n",
+	})
+	if f := has(checkFiles(t, files, fakeGit{}), RuleWeakHealthcheck); f != nil {
+		t.Fatalf("unexpected %+v", *f)
+	}
+}
+
+func TestSlowFirstProbeWarnsWithTheFix(t *testing.T) {
+	probes := SlowProbes(map[string][]SlowProbe{"demo-stack": {{Container: "app", Delay: 5 * time.Minute}}})
+	rep, err := Check(context.Background(), load(t, demoFiles()), fakeGit{}, false, probes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []Finding
+	for _, f := range rep[0].Findings {
+		if f.Rule == RuleSlowFirstProbe {
+			got = append(got, f)
+		}
+	}
+	if len(got) != 1 || got[0].Severity != SeverityWarning || !strings.Contains(got[0].Cause, "container app") ||
+		!strings.Contains(got[0].Cause, "5m0s") || !strings.Contains(got[0].Fix, "start_interval") {
+		t.Errorf("findings = %+v", got)
+	}
+	if strings.Contains(strings.Join(rules(checkFiles(t, demoFiles(), fakeGit{})), " "), RuleSlowFirstProbe) {
+		t.Error("no probes, no finding")
+	}
+}
+
+func TestUnusedRulesVariableIsAWarning(t *testing.T) {
+	files := with(demoFiles(), map[string]string{settingsKey: "version: 1\nupdate:\n  tags:\n    OTHER_VERSION: '.*'\n"})
+	r := report(t, files, fakeGit{})
+	var got []Finding
+	for _, f := range r.Findings {
+		if f.Rule == RuleUnknownRulesVar {
+			got = append(got, f)
+		}
+	}
+	if len(got) != 1 || got[0].Severity != SeverityWarning || !strings.Contains(got[0].Cause, "update.tags.OTHER_VERSION") || !strings.Contains(got[0].Fix, "remove the settings of the old variable") {
+		t.Fatalf("findings = %+v", r.Findings)
+	}
+	if f := function(r, FuncDeploy); !f.Works {
+		t.Fatalf("deploy = %+v", f)
+	}
+	bad := with(demoFiles(), map[string]string{settingsKey: "version: 1\ncompose:\n  files: [missing.yaml]\n"})
+	for _, f := range checkFiles(t, bad, fakeGit{}) {
+		if f.Rule == RuleMissingComposeFile && f.Severity == SeverityError {
+			return
+		}
+	}
+	t.Fatal("other settings problems must stay errors")
 }

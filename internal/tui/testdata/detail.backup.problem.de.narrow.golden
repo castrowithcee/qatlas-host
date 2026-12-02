@@ -1,21 +1,21 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stack-Details] 3 4 5 6 7                                                 
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-                       ╔═══════════════════════════════════════════════════════╗
-> Datenordner          ║ keine                                                 ║
-                       ╚═══════════════════════════════════════════════════════╝
-                       Ordner unterhalb des Stack-Ordners, die gesichert werden 
-                       [!] Ein Backup braucht mindestens einen Datenordner, ein 
-                       Volume oder einen Befehl. - Korrigiere das Feld.         
-                       ╭───────────────────────────────────────────────────────╮
-  Volumes              │ keine in den Compose-Dateien (benannte Volumes der    │
-                       │ Compose-Dateien; Leertaste hakt ab)                   │
-                       ╰───────────────────────────────────────────────────────╯
+                           ╭───────────────────────────────────────────────────╮
+  Backups für diesen Stack │ an                                              ▾ │
+                           ╰───────────────────────────────────────────────────╯
+                           ╔═══════════════════════════════════════════════════╗
+> Datenordner              ║ keine                                             ║
+                           ╚═══════════════════════════════════════════════════╝
+                           Ordner unterhalb des Stack-Ordners, die gesichert    
+                           werden                                               
+                           [!] Ein Backup braucht mindestens einen Datenordner, 
+                           ein Volume oder einen Befehl. - Korrigiere das Feld. 
   …                                                                             
                                                                                 
                                                                                 

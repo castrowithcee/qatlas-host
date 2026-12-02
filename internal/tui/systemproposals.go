@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
-	"strconv"
 	"strings"
 
 	tea "charm.land/bubbletea/v2"
@@ -94,7 +93,7 @@ func newHostProposalList(keys *kittui.Keymap, text kittui.Translator, tones map[
 		return kittui.StyleText
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
-		{Title: textColProposal}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter, Flex: true}, {Title: textColSubmitted},
+		{Title: textColProposal}, {Title: textColKindHost, Tone: tone}, {Title: textColSubmitter}, {Title: textColReason, Flex: true}, {Title: textColSubmitted},
 		{Title: textColExpires, Optional: true}, {Title: textColState, Tone: tone}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textHostPropEmpty}, keys, text)
 	if err != nil {
@@ -157,7 +156,7 @@ func (m *Model) fillHostProposals() {
 			p.tones[kind] = kittui.StyleWarn
 		}
 		items[i] = kittui.ListItem{ID: id, Cells: []string{proposalShort(it.ID), kind, proposalShort(it.SubmitterName),
-			m.proposalTime(it.Submitted), m.proposalTime(it.Expires), word}}
+			m.reasonCell(it.Reason), m.proposalTime(it.Submitted), m.proposalTime(it.Expires), word}}
 		p.byID[id] = it
 	}
 	if err := p.list.SetItems(items); err != nil {
@@ -355,7 +354,7 @@ func (d hostProposalDetail) approvable() bool {
 // openHostProposalView shows the proposal in a sheet; its yes goes on to the approval.
 func (m *Model) openHostProposalView(d hostProposalDetail) {
 	t := m.text
-	question := t.Lookup(textHostPropQuestion, proposalShort(d.info.ID), proposalShort(d.info.SubmitterName))
+	question := m.askedWithReason(d.info.Reason, t.Lookup(textHostPropQuestion, proposalShort(d.info.ID), proposalShort(d.info.SubmitterName)))
 	body := func(width int) []string { return m.hostProposalLines(d, width) }
 	var yes func() tea.Cmd
 	answers := []kittui.Answer{{Action: actYes, Label: textKeyApprove}, {Action: actNo, Label: textAnswerClose}}
@@ -384,27 +383,11 @@ func (m *Model) openHostProposalView(d hostProposalDetail) {
 // dimmed as they would be typed by hand, and the proposed keys. Every text a submitter wrote is escaped.
 func (m *Model) hostProposalLines(d hostProposalDetail, width int) []string {
 	t, p := m.text, d.info
-	state, tone := m.proposalStateWord(p.State)
 	var lines []string
 	if d.isFree {
 		lines = m.freeNotice(width)
 	}
-	lines = append(lines, m.fieldLines([]field{
-		{t.Lookup(textPropFieldSubmitter), proposalShort(p.SubmitterName) + " (" + strconv.Itoa(int(p.SubmitterUID)) + ")", kittui.StyleText},
-		{t.Lookup(textPropFieldSubmitted), m.proposalTime(p.Submitted), kittui.StyleText},
-		{t.Lookup(textPropFieldExpires), m.proposalTime(p.Expires), kittui.StyleText},
-		{t.Lookup(textPropFieldState), state, tone},
-	}, width)...)
-	if p.Message != "" {
-		style, label := kittui.StyleText, textPropMessage
-		switch p.State {
-		case control.ProposalFailed:
-			style, label = kittui.StyleFail, textPropFailure
-		case control.ProposalRejected:
-			label = textPropReason
-		}
-		lines = append(lines, m.wrapped(detailIndent, style, t.Lookup(label, proposalShort(p.Message)), width)...)
-	}
+	lines = append(lines, m.proposalHeader(p, "", width)...)
 	if d.isFree {
 		if d.err != nil {
 			return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textHostPropBad, d.err.Error()), width)...)

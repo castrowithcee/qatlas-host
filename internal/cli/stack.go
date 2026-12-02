@@ -21,6 +21,7 @@ func newStackCommand(program *cobracli.Program, state *notRunning, secrets *reda
 		newBackupCommand(program, state), newPauseCommand(program, state), newUnpauseCommand(program, state),
 		newPinCommand(program, state), newUnpinCommand(program, state), newSecretCommand(program, state, secrets),
 		newStackActionCommand(program, state, "start"), newStackActionCommand(program, state, "stop"),
-		newStackActionCommand(program, state, "restart"), newDatadirCommand(program, state), newSettingsCommand(program, state))
+		newStackActionCommand(program, state, "restart"), newDatadirCommand(program, state), newSettingsCommand(program, state),
+		newSizeCommand(program, state))
 	return group
 }

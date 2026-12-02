@@ -9,6 +9,9 @@ const (
 
 	textColKind      kittui.TextID = "col.kind"
 	textColSubmitter kittui.TextID = "col.submitter"
+	textColReason    kittui.TextID = "col.reason"
+	textPropWhy      kittui.TextID = "prop.why"
+	textPropAskWhy   kittui.TextID = "prop.askwhy"
 	textColSubmitted kittui.TextID = "col.submitted"
 	textColExpires   kittui.TextID = "col.expires"
 
@@ -51,6 +54,9 @@ func proposalEnglish() map[kittui.TextID]string {
 
 		textColKind:      "kind",
 		textColSubmitter: "from",
+		textColReason:    "reason",
+		textPropWhy:      "why proposed: %s",
+		textPropAskWhy:   "Why proposed: “%s” %s",
 		textColSubmitted: "submitted",
 		textColExpires:   "expires",
 
@@ -94,6 +100,9 @@ func proposalGerman() map[kittui.TextID]string {
 
 		textColKind:      "Art",
 		textColSubmitter: "von",
+		textColReason:    "Begründung",
+		textPropWhy:      "Begründung: %s",
+		textPropAskWhy:   "Begründung: „%s“ %s",
 		textColSubmitted: "eingereicht",
 		textColExpires:   "läuft ab",
 

@@ -22,7 +22,7 @@ func approveBackend() *fakeBackend {
 func proposalOpen(t *testing.T, b *fakeBackend, root bool, row int) *Model {
 	t.Helper()
 	m := proposalModel(t, i18n.English, b, root, 120, 40)
-	send(m, "6")
+	send(m, "5")
 	for range row {
 		send(m, "down")
 	}
@@ -39,6 +39,7 @@ func noProposalChange(t *testing.T, b *fakeBackend) {
 
 func TestProposalApproveFilesShowsApprovesAppliesAndKeepsTheResult(t *testing.T) {
 	b := approveBackend()
+	b.proposals[0].Reason = "" // the reason has its own test; a long one wraps the question
 	m := proposalOpen(t, b, true, 0)
 	contains(t, m, "approve", "reject")
 	send(m, "A")
@@ -64,6 +65,7 @@ func TestProposalApproveFilesShowsApprovesAppliesAndKeepsTheResult(t *testing.T)
 
 func TestProposalApproveCloneCarriesTheContextThroughTheHandSteps(t *testing.T) {
 	b := approveBackend()
+	b.proposals[1].Reason = "" // a long reason wraps the question
 	m := proposalOpen(t, b, true, 1)
 	send(m, "A")
 	contains(t, m, "Clone a repository into "+cloneDir)
@@ -289,7 +291,7 @@ func TestProposalDecidedProposalOffersNoKeys(t *testing.T) {
 }
 
 func TestGoldenProposalApproveFilesQuestion(t *testing.T) {
-	goldenProposals(t, "proposals.approve.files", true, "6", "enter", "A")
+	goldenProposals(t, "proposals.approve.files", true, "5", "enter", "A")
 }
 
 func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
@@ -298,7 +300,7 @@ func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
 			t.Run(name+"."+size, func(t *testing.T) {
 				b := approveBackend()
 				m := proposalModel(t, lang, b, true, dim[0], dim[1])
-				send(m, "6", "down", "enter", "A", "y", "f2", "y")
+				send(m, "5", "down", "enter", "A", "y", "f2", "y")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "proposals.approve.clone."+name+"."+size+".golden", screen+"\n")

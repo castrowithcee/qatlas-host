@@ -33,14 +33,14 @@ func noBackupBackend() *fakeBackend {
 
 // The ways to the dialog: the Runs list, second row, and the detail of the first stack.
 var (
-	rollbackFromRuns   = keys("3", "down", "B")
+	rollbackFromRuns   = keys("2", "down", "B")
 	rollbackFromDetail = keys("enter", "B")
 )
 
 func TestRollbackIsOfferedOnlyOnSuccessfulUpdateRuns(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	// The first run is a manual one, the third a rolled-back poll.
-	send(m, "3", "B")
+	send(m, "2", "B")
 	if m.modal != nil {
 		t.Fatal("offered on a run that is no update")
 	}

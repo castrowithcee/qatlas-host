@@ -26,6 +26,8 @@ type proposalHooks struct {
 	channelKnown func(name string) (bool, error)
 	// grants checks a proposal of kind grant like grant.add does; kinds of grants are refused without it.
 	grants *grantService
+	// currentSettings returns the settings the stack has now, nil when it has none.
+	currentSettings func(stack string) (*control.StackSettings, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -73,11 +75,13 @@ func (p *proposalHooks) normalizeSourceAdd(content json.RawMessage) (any, *contr
 	return c, nil
 }
 
-// normalizeStackSettings checks the settings with stacks.ParseSettings, the check of stack.settings.set, and
-// stores them with every default written out, as stack.settings.get answers them. The schema has no secret
-// member, so a secret field is an unknown field and refuses the proposal; nothing is dropped.
+// normalizeStackSettings checks the sections the proposal names: the stack's current settings with those
+// sections replaced must pass stacks.ParseSettings, the check of stack.settings.set. Each named section is
+// stored with every default written out, as stack.settings.get answers it, together with the fingerprint of the
+// section as it is now, so applying can refuse a section that changed since. The schema has no secret member,
+// so a secret field is an unknown field and refuses the proposal; nothing is dropped.
 func (p *proposalHooks) normalizeStackSettings(content json.RawMessage) (any, *control.Error) {
-	var c control.ProposalStackSettings
+	var c control.ProposalStackSettingsInput
 	if err := proposals.DecodeStrict(content, &c); err != nil {
 		return nil, invalid("the content of a %s proposal must be a JSON object with the fields stack and settings only, "+
 			"and settings in the schema of 'qhost stack settings'", control.ProposalKindStackSettings)
@@ -85,7 +89,25 @@ func (p *proposalHooks) normalizeStackSettings(content json.RawMessage) (any, *c
 	if !backup.ValidStack(c.Stack) {
 		return nil, invalid("the stack name is not valid")
 	}
-	data, err := json.Marshal(c.Settings)
+	if p.stackKnown == nil || !p.stackKnown(c.Stack) {
+		return nil, control.NewError(control.CodeInvalid, "the stack is not known to the service")
+	}
+	proposed := control.ProposalStackSettings{Stack: c.Stack, Settings: c.Settings, Base: map[string]string{}}
+	if named, err := proposed.Named(); err != nil || len(named) == 0 {
+		return nil, invalid("name at least one section of the settings")
+	}
+	var cur *control.StackSettings
+	if p.currentSettings != nil {
+		var err error
+		if cur, err = p.currentSettings(c.Stack); err != nil {
+			return nil, invalid("the settings of the stack cannot be read")
+		}
+	}
+	merged, err := proposed.Merge(cur)
+	if err != nil {
+		return nil, invalid("the settings cannot be encoded")
+	}
+	data, err := json.Marshal(merged)
 	if err != nil {
 		return nil, invalid("the settings cannot be encoded")
 	}
@@ -93,14 +115,19 @@ func (p *proposalHooks) normalizeStackSettings(content json.RawMessage) (any, *c
 	if err != nil {
 		return nil, invalid("%s", printable(err.Error()))
 	}
-	if p.stackKnown == nil || !p.stackKnown(c.Stack) {
-		return nil, control.NewError(control.CodeInvalid, "the stack is not known to the service")
-	}
 	canonical, err := settingsOf(rules)
 	if err != nil {
 		return nil, invalid("the settings cannot be encoded")
 	}
-	return control.ProposalStackSettings{Stack: c.Stack, Settings: canonical}, nil
+	// Only the named sections are kept, in their canonical form.
+	out := control.ProposalStackSettings{Stack: c.Stack}
+	if out.Settings, err = proposed.Keep(canonical); err != nil {
+		return nil, invalid("the settings cannot be encoded")
+	}
+	if out.Base, err = proposed.SectionBase(cur); err != nil {
+		return nil, invalid("the settings cannot be encoded")
+	}
+	return out, nil
 }
 
 // normalizeWindow checks the parts with the parsers of window.set and stores each in its canonical form. It

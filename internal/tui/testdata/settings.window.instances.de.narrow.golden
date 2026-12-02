@@ -1,5 +1,5 @@
 ◆ qhost                          [esc] Zurück  [?] Hilfe
-  1 2 3 [4 Einstellungen] 5 6 7                         
+  1 2 [3 Einstellungen] 4 5 6                           
   [Wartungsfenster]                                     
 ────────────────────────────────────────────────────────
   [ H Instanz ] [ n eigenes Fenster ] [ e Host-Fenster ]
@@ -26,5 +26,5 @@
                                                         
                                                         
                                                         
-d Host folgen  esc Zurück  R Neu laden  1-7 Bereich     
-q Beenden                                               
+d Host folgen  esc Zurück  m Menü  R Neu laden          
+1-6 Bereich  q Beenden                                  

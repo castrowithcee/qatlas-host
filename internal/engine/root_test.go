@@ -4,7 +4,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
@@ -16,7 +15,7 @@ func TestClassifyRootStackLikeASubfolder(t *testing.T) {
 	cases := []struct {
 		rel     string
 		code    string
-		inStack bool // else the host's own: neither in the stack nor dirty
+		inStack bool // else the host's own: counted for neither
 	}{
 		{"compose.yaml", " M", true},
 		{".env", " M", true},
@@ -32,19 +31,20 @@ func TestClassifyRootStackLikeASubfolder(t *testing.T) {
 		list := []stacks.Stack{{Name: "web", Folder: form.folder, BindMounts: []string{"uploads"}}}
 		for _, tc := range cases {
 			path := form.prefix + tc.rel
-			byStack, dirty := classify([]gitrepo.Change{{Code: tc.code, Path: path}}, list)
+			byStack := classify([]gitrepo.Change{{Code: tc.code, Path: path}}, list)
 			want := map[string][]string{}
 			if tc.inStack {
 				want[form.folder] = []string{path}
 			}
-			if dirty != tc.inStack || len(byStack) != len(want) || !slices.Equal(byStack[form.folder], want[form.folder]) {
-				t.Errorf("%s %q: byStack = %v, dirty = %v", form.folder, path, byStack, dirty)
+			if len(byStack) != len(want) || !slices.Equal(byStack[form.folder], want[form.folder]) {
+				t.Errorf("%s %q: byStack = %v", form.folder, path, byStack)
 			}
 		}
-		// The settings belong to no stack, and a change there still keeps the working copy from moving.
-		byStack, dirty := classify([]gitrepo.Change{{Code: " M", Path: stacks.SettingsPath("web")}}, list)
-		if !dirty || len(byStack[form.folder]) != 0 {
-			t.Errorf("%s settings: byStack = %v, dirty = %v", form.folder, byStack, dirty)
+		// The settings belong to no stack: the change is listed outside every stack and is no change of web.
+		settings := stacks.SettingsPath("web")
+		byStack := classify([]gitrepo.Change{{Code: " M", Path: settings}}, list)
+		if len(byStack[form.folder]) != 0 || len(byStack[""]) == 0 && form.folder == stacks.RootFolder {
+			t.Errorf("%s settings: byStack = %v", form.folder, byStack)
 		}
 		if got := folderOf(list, "web"); got != form.folder {
 			t.Errorf("folderOf = %q", got)
@@ -106,7 +106,7 @@ func TestRootStackLocalChangeIsItsOwn(t *testing.T) {
 		f.folders[[2]string{commit(2), commit(3)}] = []string{stacks.RootFolder}
 		f.changes = []gitrepo.Change{{Code: " M", Path: "db/compose.yaml"}}
 	})
-	if res := r.poll(); res.FastForwarded || len(res.Started) != 0 || !hasFinding(r.stack("web"), FindingLocalChanges) {
+	if res := r.poll(); len(res.Started) != 0 || !hasFinding(r.stack("web"), FindingLocalChanges) {
 		t.Fatalf("result = %+v, web = %+v", res, r.stack("web"))
 	}
 }
@@ -124,7 +124,7 @@ func TestRootStackUpdateCommitsItsEnvAndRevertsTheWholeStack(t *testing.T) {
 	if rv := r.copy.reverts; len(rv) != 1 || rv[0].Stack != stacks.RootFolder || rv[0].Failed != commit(2001) {
 		t.Fatalf("reverts = %+v", rv)
 	}
-	if !slices.Contains(r.dep.stepsOf("web"), "backup") || !strings.HasPrefix(r.dep.stepsOf("web")[0], "stop") {
+	if !slices.Contains(r.dep.stepsOf("web"), "backup") || r.dep.stepsOf("web")[0] != "pull" {
 		t.Fatalf("steps = %v", r.dep.stepsOf("web"))
 	}
 	env, err := os.ReadFile(filepath.Join(r.wc, ".env"))

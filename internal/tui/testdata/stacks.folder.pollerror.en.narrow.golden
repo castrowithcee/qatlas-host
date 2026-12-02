@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6 7                                
+  [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
@@ -20,5 +20,5 @@
 │ poll failed: the working copy has uncommitted        │
 │ changes in demo/compose.yaml                         │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  O add remote  Q files          
-d release  n add  R reload  1-7 area  q quit         1/6
+enter details  / search  O add remote  @ history        
+Q files  d release  n add  m menu  R reload  q quit     

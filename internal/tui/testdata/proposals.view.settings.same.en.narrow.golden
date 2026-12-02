@@ -1,0 +1,24 @@
+◆ qhost  maintenance window closed                          [esc] back  [?] help
+   1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
+────────────────────────────────────────────────────────────────────────────────
+  stack settings                                                          p-0011
+                                                                                
+  from       ana (1001)                                                         
+  submitted  10-30 17:00                                                        
+  expires    11-13 17:00                                                        
+  state      open                                                               
+                                                                                
+  Effect if applied now                                                         
+    The settings equal those in force. Nothing would change.                    
+                                                                                
+  ▸ Proposed, full content (7 values)                                           
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+esc back  A approve  space show content  N reject  m menu  R reload  1-6 area   
+q quit                                                                ↑/↓ scroll

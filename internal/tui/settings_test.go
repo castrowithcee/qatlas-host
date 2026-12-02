@@ -50,11 +50,11 @@ func keys(k ...string) []string { return k }
 // The ways to a page of the Settings area from the Stacks area: the area opens on the General form; up leaves
 // it for the sub-tab line, the arrows choose a sub-tab, and down enters its content.
 var (
-	toSubtabs = keys("4", "up")
-	toGeneral = keys("4")
-	toCreds   = keys("4", "up", "right", "down")
-	toWindow  = keys("4", "up", "right", "right", "down")
-	toNotify  = keys("4", "up", "right", "right", "right", "down")
+	toSubtabs = keys("3", "up")
+	toGeneral = keys("3")
+	toCreds   = keys("3", "up", "right", "down")
+	toWindow  = keys("3", "up", "right", "right", "down")
+	toNotify  = keys("3", "up", "right", "right", "right", "down")
 )
 
 // The ways to the folders in the Stacks area: the area itself, and the key view of the first folder.
@@ -98,12 +98,12 @@ func contains(t *testing.T, m *Model, want ...string) {
 
 func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, "4")
-	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Theme")
+	send(m, "3")
+	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups", "Theme")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
 	}
-	if n := len(settingsPages); n != 5 {
+	if n := len(settingsPages); n != 6 {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its sub-tab is chosen, without enter.
@@ -113,7 +113,8 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		page settingsPage
 		want string
 	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageWindow, "days: sun"}, {"right", pageNotify, "ops-hook"},
-		{"right", pageHooks, "not set up"}, {"right", pageGeneral, "Theme"}, {"left", pageHooks, "not set up"},
+		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageGeneral, "Theme"},
+		{"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
 		{"left", pageNotify, "ops-mail"}} {
 		send(m, c.step)
 		if m.set.page != c.page || m.focus() != kittui.ZoneSubtabs {
@@ -145,10 +146,10 @@ func TestDeployKeyIsGeneratedFromTheFormAndShown(t *testing.T) {
 	send(m, toKey...)
 	contains(t, m, "No deploy key yet")
 	send(m, "e", "right", "esc", "y")
-	if m.set.form != nil || len(b.actions()) != 0 {
+	if m.set.form == nil || m.set.form.form.Changed() || len(b.actions()) != 0 {
 		t.Fatalf("a discarded form acted: %v", b.actions())
 	}
-	send(m, "e", "right", "f2")
+	send(m, "e", "right", "f2", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"keygen:" + stackDir}) {
 		t.Fatalf("calls = %v", got)
 	}
@@ -528,6 +529,11 @@ func (f *fakeFolders) PlanPermissions(ctx context.Context, res control.SourceIns
 func (f *fakeFolders) ApplyPermissions(ctx context.Context, p PermPlan) error {
 	f.calls = append(f.calls, fmt.Sprintf("apply:%d%s", p.Changed, engineSuffix(ctx)))
 	return nil
+}
+
+func (f *fakeFolders) SecureGit(ctx context.Context, dir string) (int, error) {
+	f.calls = append(f.calls, "secure:"+dir+engineSuffix(ctx))
+	return 4, nil
 }
 
 func (f *fakeFolders) ReadOnly(path string) (bool, error) {

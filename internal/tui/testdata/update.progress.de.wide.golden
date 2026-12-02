@@ -1,0 +1,26 @@
+◆ qhost  ● update 1/2: demo-stack  Wartungsfenster zu                                            [esc] Zurück  [?] Hilfe
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Update von 2 Stacks                                                                                          läuft 1/2
+                                                                                                                        
+  demo-stack  läuft                                                                                                     
+    APP_VERSION 1.4.2 -> 1.5.0  läuft                                                                                   
+      data-dirs  1s                                                                                                     
+      backup  9s                                                                                                        
+      pull  läuft 20s                                                                                                   
+  mail-relay  wartet                                                                                                    
+                                                                                                                        
+  Log des Laufs 20261031T100000Z-demo-stack                                                                             
+  step run demo-stack at 0123456789ab (update APP_VERSION 1.4.2 -> 1.5.0)                                               
+  step data-dirs                                                                                                        
+  step backup                                                                                                           
+  info backup 20261031T100001Z-0123abcd, 12.0 MiB                                                                       
+  step pull                                                                                                             
+  info pulling example/app:1.5.0                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ L mitlaufend ]  [ / Suchen ]  [ w Zeilen umbrechen aus ]  [ t Zeitstempel aus ]                       Zeilen 1-6 von 6
+enter Log  / Suchen  L mitlaufen  w Zeilen umbrechen  t Zeitstempel  esc schließen  m Menü  R Neu laden  1-6 Bereich    
+q Beenden                                                                                                   ↑/↓ Scrollen

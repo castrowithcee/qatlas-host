@@ -1,0 +1,24 @@
+◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+  Tag-Filter                                                                    
+                                                                                
+           ╭───────────────────────────────────────────────────────────────────╮
+  Variable │ APP_VERSION                                                     ▾ │
+           ╰───────────────────────────────────────────────────────────────────╯
+           ╭───────────────────────────────────────────────────────────────────╮
+  Muster   │ ^[0-9]+\.[0-9]+\.[0-9]+$                                          │
+           ╰───────────────────────────────────────────────────────────────────╯
+           ╔═══════════════════════════════════════════════════════════════════╗
+> Vorlage  ║ wählen, um das Muster zu füllen                                 ▾ ║
+           ╚═══════════════════════════════════════════════════════════════════╝
+           füllt das Muster, das du danach ändern kannst                        
+                                                                                
+                                                                                
+                                                                                
+[ F2 übernehmen ]  [ esc Verwerfen ]                                            
+                                                                                
+  Passende Tags, neueste zuerst: 1.5.0, 1.4.3, 1.4.2 und 7 weitere              
+  qhost würde wählen: 1.5.0                                                     
+enter Auswählen  F2 Speichern  esc verwerfen                                    
+                                       tab Nächstes Feld  shift+tab Voriges Feld

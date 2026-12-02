@@ -20,7 +20,7 @@ func newSourceRemoteCommand(program *cobracli.Program, state *notRunning) *cobra
 	var fingerprint, expectState, expectCommit, engine string
 	var gate *cobracli.Gate
 	remote := &cobra.Command{
-		Use:   "remote <path> <ssh-url>",
+		Use:   "remote <id|path> <ssh-url>",
 		Short: "Give a local source a remote repository, after comparing the folder with it",
 		Long: "remote compares the history of a local source with the repository at the address and shows how they\n" +
 			"relate: the remote has no commit (the local history is pushed to it), it holds the same files (the\n" +
@@ -38,8 +38,8 @@ func newSourceRemoteCommand(program *cobracli.Program, state *notRunning) *cobra
 			"before it changes anything. They do not replace the question or the confirmation of a host key.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
-				return usageFailure("source remote takes two arguments, the path of the folder and the SSH address",
-					"Run 'qhost source remote <path> <ssh-url>'.")
+				return usageFailure("source remote takes two arguments, the id or path of the folder and the SSH address",
+					"Run 'qhost source remote <id|path> <ssh-url>'.")
 			}
 			return nil
 		},
@@ -216,9 +216,13 @@ func compareFields(format output.Format, cmp control.SourceCompareResult) output
 	return output.Object{Fields: fields}
 }
 
-func runSourceRemote(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, path, url, fingerprint,
+func runSourceRemote(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, ref, url, fingerprint,
 	expectState, expectCommit, engine string) error {
 	if err := folders.requireRoot(); err != nil {
+		return err
+	}
+	path, err := routeSource(c, state, engine, ref)
+	if err != nil {
 		return err
 	}
 	if err := checkRemoteInput(path, url, fingerprint); err != nil {
@@ -226,9 +230,6 @@ func runSourceRemote(c *cobra.Command, program *cobracli.Program, gate *cobracli
 	}
 	expect, err := expectedRemoteOf(expectState, expectCommit)
 	if err != nil {
-		return err
-	}
-	if err := routeFolder(c, state, engine, path); err != nil {
 		return err
 	}
 	probe, err := trustHostKey(c, state, url, fingerprint)

@@ -2,6 +2,8 @@ package formatnum
 
 import (
 	"errors"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -46,5 +48,38 @@ func TestCheckJSON(t *testing.T) {
 		if got := CheckJSON("f", "schema", []byte(tc.doc), 1) != nil; got != tc.refused {
 			t.Errorf("%s: refused %v", tc.doc, got)
 		}
+	}
+}
+
+func TestCheckFileNamesADamagedFileButNotAnEmptyOrMissingOne(t *testing.T) {
+	dir := t.TempDir()
+	for _, tc := range []struct {
+		doc     string
+		damaged bool
+	}{
+		{`{"schema":1}`, false},
+		{"", false},
+		{" \n", false},
+		{`{"schema":1,"a":`, true},
+		{`not json`, true},
+		{`[1]`, true},
+		{`null`, true},
+		{`{"schema":1}x`, true},
+	} {
+		path := filepath.Join(dir, "state.json")
+		if err := os.WriteFile(path, []byte(tc.doc), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		err := CheckFile(path, "schema", 1)
+		var de *DamagedError
+		if got := errors.As(err, &de); got != tc.damaged || (!got && err != nil) || Is(err) {
+			t.Errorf("%q: %v", tc.doc, err)
+		}
+		if tc.damaged && (de.File != path || !strings.Contains(err.Error(), "damaged")) {
+			t.Errorf("%q: %v", tc.doc, err)
+		}
+	}
+	if err := CheckFile(filepath.Join(dir, "missing.json"), "schema", 1); err != nil {
+		t.Errorf("a missing file: %v", err)
 	}
 }

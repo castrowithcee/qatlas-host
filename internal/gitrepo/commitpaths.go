@@ -23,16 +23,26 @@ var (
 	ErrNotRegular = errors.New("the path is not a regular file")
 )
 
+// PathError names the path an error of CommitPaths or Discard is about; Err is the sentinel.
+type PathError struct {
+	Path string
+	Err  error
+}
+
+func (e *PathError) Error() string { return e.Err.Error() + ": " + e.Path }
+func (e *PathError) Unwrap() error { return e.Err }
+
 // ChangeOwner maps a status entry to the stack folder it lies in (stacks.RootFolder for a root stack) and
 // reports whether it is the host's own and so never committed: <stack>/secrets.env, anything below
-// <stack>/data/, and an untracked file below a bind mount of the stack in list (Stack.BindMounts). A changed
-// tracked file below a bind mount is not the host's own. inStack is false for a path outside every stack; a
+// <stack>/data/, and an untracked file below a host mount of the stack in list (Stack.HostMounts). A changed
+// tracked file below a mount is not the host's own, and neither is anything in a read-only mounted
+// configuration file or folder that the stack refers to. inStack is false for a path outside every stack; a
 // root stack holds every path but those below stacks.SettingsTop.
 func ChangeOwner(c Change, list []stacks.Stack) (folder string, inStack, own bool) {
 	mounts := map[string][]string{}
 	root := false
 	for _, st := range list {
-		mounts[st.Folder] = st.BindMounts
+		mounts[st.Folder] = st.HostMounts()
 		root = root || st.Folder == stacks.RootFolder
 	}
 	folder, rel, inStack := strings.Cut(c.Path, "/")
@@ -100,12 +110,12 @@ func (r *Repo) CommitPaths(ctx context.Context, expectHead string, paths []strin
 		i := slices.IndexFunc(changes, func(c Change) bool { return c.Path == p })
 		switch {
 		case i < 0:
-			return "", ErrNotChanged
+			return "", &PathError{p, ErrNotChanged}
 		case isUnmerged(changes[i].Code):
-			return "", ErrUnmerged
+			return "", &PathError{p, ErrUnmerged}
 		}
 		if _, _, own := ChangeOwner(changes[i], list); own {
-			return "", ErrExcluded
+			return "", &PathError{p, ErrExcluded}
 		}
 	}
 

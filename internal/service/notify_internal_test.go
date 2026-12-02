@@ -195,3 +195,21 @@ func TestMonitorRepairEventsReachTheirChannels(t *testing.T) {
 		t.Fatalf("bodies = %q", e.bodies)
 	}
 }
+
+func TestMonitorReadinessEventsReachTheirChannels(t *testing.T) {
+	e := newNoticeEnv(t)
+	n := e.start(t)
+	e.add(t, n, "ops", "not-ready", "ready")
+	since := time.Date(2026, 5, 4, 3, 0, 0, 0, time.UTC)
+	n.monitorEvent(MonitorEvent{Stack: "web", Kind: engine.FailureExited, Container: "web-app-1", Since: since, Time: since})
+	n.monitorEvent(MonitorEvent{Stack: "web", Kind: engine.FailureNotReady, Since: since, Time: since})
+	n.monitorEvent(MonitorEvent{Stack: "web", Kind: engine.FailureNotReady, Recovered: true, Since: since, Time: since.Add(time.Minute)})
+	e.await(t, 2)
+	n.close()
+	if got := e.count(); got != 2 {
+		t.Fatalf("receiver saw %d requests, want 2", got)
+	}
+	if !strings.Contains(e.bodies[0], `"event":"not-ready"`) || !strings.Contains(e.bodies[1], `"event":"ready"`) {
+		t.Fatalf("bodies = %q", e.bodies)
+	}
+}

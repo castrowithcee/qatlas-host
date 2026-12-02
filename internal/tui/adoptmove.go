@@ -146,7 +146,7 @@ func (m *Model) showMovePreview(f *moveFlow) {
 		func() tea.Cmd { return m.runMove(f) })
 }
 
-// moveLines are the preview: where the project goes, the files of the commit, what is left out, the blocks with
+// moveLines are the preview: where the project goes, the files of the commit, what is left out, the stack check, the blocks with
 // what to do, and the warnings.
 func (m *Model) moveLines(f *moveFlow, width int) []string {
 	t, res := m.text, f.res
@@ -170,13 +170,11 @@ func (m *Model) moveLines(f *moveFlow, width int) []string {
 		lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadFiles, len(res.PlannedFiles)), width))
 		lines = append(lines, m.entryLines(res.PlannedFiles, width)...)
 	}
-	if len(res.Excluded) > 0 {
-		var left []string
-		for _, e := range res.Excluded {
-			left = append(left, t.Lookup(textExcludedEntry, e.Path, e.Reason))
-		}
-		lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadExcluded, len(left)), width))
-		lines = append(lines, m.entryLines(left, width)...)
+	lines = append(lines, m.moveExcludedLines(res.Excluded, width)...)
+	lines = append(lines, m.moveSecretsLines(res.SecretsEnv, width)...)
+	if res.Stack != nil {
+		// The verdicts of the check are shown as the adoption shows them for the same project.
+		lines = append(lines, m.stackLines(control.SourceInspectResult{Stacks: []control.SourceStack{*res.Stack}}, width)...)
 	}
 	issues := func(list []control.SourceMoveIssue, style kittui.TextStyle) {
 		for _, i := range list {
@@ -196,6 +194,38 @@ func (m *Model) moveLines(f *moveFlow, width int) []string {
 	if len(res.Warnings) > 0 {
 		lines = append(lines, "", m.heading(textHeadWarning, width))
 		issues(res.Warnings, kittui.StyleWarn)
+	}
+	return lines
+}
+
+// moveExcludedLines list what the commit leaves out and mark what can still be chosen.
+func (m *Model) moveExcludedLines(excluded []control.SourceExcluded, width int) []string {
+	if len(excluded) == 0 {
+		return nil
+	}
+	t := m.text
+	var left []string
+	for _, e := range excluded {
+		entry := t.Lookup(textExcludedEntry, e.Path, e.Reason)
+		if e.Selectable {
+			entry = t.Lookup(textExcludedChoosable, e.Path, e.Reason)
+		}
+		left = append(left, entry)
+	}
+	lines := []string{"", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadExcluded, len(left)), width)}
+	return append(lines, m.entryLines(left, width)...)
+}
+
+// moveSecretsLines names the planned change of a secrets.env that other users can reach.
+func (m *Model) moveSecretsLines(sc *control.SecretsEnvChange, width int) []string {
+	if sc == nil {
+		return nil
+	}
+	t := m.text
+	lines := []string{"", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadMoveSecrets), width)}
+	lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textMoveSecrets, sc.Path, sc.From, sc.To), width)...)
+	if sc.GroupRead {
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textMoveSecretsRead), width)...)
 	}
 	return lines
 }

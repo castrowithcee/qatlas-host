@@ -16,6 +16,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/castrowithcee/qatlas-kit/output"
+
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
@@ -89,9 +91,16 @@ func (f *fakeService) call(_ context.Context, command string, args, result any) 
 	return json.Unmarshal(raw, result)
 }
 
-func build(f *fakeService) *Package {
+// fakeDoctor is a report with one finding, the shape 'qhost doctor' gives.
+func fakeDoctor(context.Context) (output.Result, error) {
+	return output.Collection{Columns: []string{"id", "severity"}, Rows: []output.Row{{"id": "host-unit", "severity": "ok"}}}, nil
+}
+
+func build(f *fakeService) *Package { return buildWith(f, fakeDoctor) }
+
+func buildWith(f *fakeService, doctor DoctorRun) *Package {
 	return Build(context.Background(), Options{Call: f.call, Version: "1.0.0", Now: func() time.Time { return testNow },
-		Hostname: func() (string, error) { return "demo-host", nil }})
+		Hostname: func() (string, error) { return "demo-host", nil }, Doctor: doctor})
 }
 
 // unpack reads the archive into a map from file name to content.
@@ -191,7 +200,7 @@ func TestUnreachableServiceStillGivesAPackageWithTheReason(t *testing.T) {
 		t.Fatal("the package claims to be complete")
 	}
 	for _, part := range Parts {
-		if part == PartVersion || part == PartManifest {
+		if part == PartVersion || part == PartManifest || part == PartDoctor {
 			continue
 		}
 		var doc struct {
@@ -344,5 +353,32 @@ func TestSaveWritesAPrivateNewFileAndNeverReplaces(t *testing.T) {
 	}
 	if _, err := pkg.Save(env, out); err == nil {
 		t.Fatal("an existing file was replaced")
+	}
+}
+
+func TestDoctorPartHoldsTheReportAsJSONAndTable(t *testing.T) {
+	_, files := unpack(t, build(&fakeService{}))
+	var doc struct {
+		OK   bool             `json:"ok"`
+		Data []map[string]any `json:"data"`
+	}
+	if err := json.Unmarshal([]byte(files["doctor.json"]), &doc); err != nil || !doc.OK || len(doc.Data) != 1 || doc.Data[0]["id"] != "host-unit" {
+		t.Fatalf("%v %+v\n%s", err, doc, files["doctor.json"])
+	}
+	if !strings.Contains(files["doctor.txt"], "host-unit") {
+		t.Errorf("doctor.txt:\n%s", files["doctor.txt"])
+	}
+}
+
+func TestDoctorPartCarriesTheReasonWhenTheDoctorFailsOrIsMissing(t *testing.T) {
+	for name, run := range map[string]DoctorRun{
+		"fails":   func(context.Context) (output.Result, error) { return nil, errors.New("no systemd") },
+		"missing": nil,
+	} {
+		pkg := buildWith(&fakeService{}, run)
+		_, files := unpack(t, pkg)
+		if pkg.Complete() || !strings.Contains(files["doctor.txt"], "PROBLEM:") || !strings.Contains(files["services.txt"], "running") {
+			t.Errorf("%s: complete %v\n%s", name, pkg.Complete(), files["doctor.txt"])
+		}
 	}
 }

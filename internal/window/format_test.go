@@ -22,3 +22,19 @@ func TestUnknownFormatNumberIsRefusedAndKept(t *testing.T) {
 		})
 	}
 }
+
+func TestWindowFileInFormat1IsReadAndKept(t *testing.T) {
+	const doc = `{"schema":1,"days":["mon"],"start":"03:00","duration":"2h","zone":"UTC"}`
+	dir := t.TempDir()
+	path := filepath.Join(dir, fileName)
+	formatnumtest.Seed(t, path, doc)
+	s := newScheduler(t, dir, newClock(monday), newJob())
+	st, err := s.Status()
+	if err != nil || st.Window.Zone != "UTC" {
+		t.Fatalf("status = %+v, %v", st, err)
+	}
+	if err := CheckFormat(dir); err != nil {
+		t.Fatal(err)
+	}
+	formatnumtest.Unchanged(t, path, doc)
+}

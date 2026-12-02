@@ -1,14 +1,14 @@
 ◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT  ╔═ pin ════════════════════════════════════════════════════════╗                  FINDINGS  
-      ──────────────────────║ ⚠ Pin demo-stack?                                            ║────────────────────────────
-> [ ] demo-stack   1.4.2    ║                                                              ║0-30 14:02        1 warning 
-  [ ] mail-relay   3.1      ║ The maintenance window and update leave the image versions   ║0-28 03:10        none      
-  [ ] old-tool     -        ║ of the stack as they are until you unpin it.                 ║                  none      
-  [ ] photo-album  2.0.1    ║                                                              ║iled 10-29 03:10  1 error   
-  [ ] web-shop     5.2.0, 16║ [ yes, do it ]  [ enter cancel ]                             ║ 10-30 12:00      none      
-  [ ] wiki         1.41.0   ║ y yes, do it  n/esc/enter cancel                             ║0-27 03:10        2 warnings
+      STACK        CURRENT  ╔═ pin ════════════════════════════════════════════════════════╗        FINDINGS            
+      ──────────────────────║ ⚠ Pin demo-stack?                                            ║──────────────────          
+> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
+  [ ] mail-relay   3.1      ║ The maintenance window and update leave the image versions   ║        none                
+  [ ] old-tool     -        ║ of the stack as they are until you unpin it.                 ║        none                
+  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ [ yes, do it ]  [ enter cancel ]                             ║00      none                
+  [ ] wiki         1.41.0   ║ y yes, do it  n/esc/enter cancel                             ║        2 warnings          
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
                                                                                                                      1/6

@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"time"
 
 	tea "charm.land/bubbletea/v2"
 
@@ -23,6 +22,7 @@ const (
 	pageWindow  settingsPage = "window"
 	pageNotify  settingsPage = "notifications"
 	pageHooks   settingsPage = "webhooks"
+	pageBackups settingsPage = "backups"
 )
 
 type settingsEntry struct {
@@ -37,6 +37,7 @@ var settingsPages = []settingsEntry{
 	{pageWindow, textPageWindow},
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
+	{pageBackups, textPageBackups},
 }
 
 // settingsTabs are the sub-tabs of the Settings area.
@@ -57,6 +58,8 @@ type settingsState struct {
 	gen    int
 	// busy is set while a write is under way; the interface takes no key but quit then.
 	busy bool
+	// work is what the write under way does, for the line of the form.
+	work workState
 	form *settingsForm
 
 	// folderData are the bound stack folders by path; add is the one being added, nil while none is.
@@ -90,6 +93,10 @@ type settingsState struct {
 	// hooks is the read of the webhook receiver, hookInfo what it answered.
 	hooks    part
 	hookInfo HookServiceInfo
+
+	// backups is the read of the backup switch of the host, backupInfo what it answered.
+	backups    part
+	backupInfo HostBackupInfo
 }
 
 // settingsLoadMsg carries the answer of a read of one page.
@@ -144,6 +151,7 @@ const (
 	opReturn
 	opMovePreview
 	opMove
+	opHostBackups
 )
 
 // settingMsg carries the answer of a write. A write answers with the name it concerned, never with a value.
@@ -198,7 +206,7 @@ func (m *Model) showPage(force bool) tea.Cmd {
 	return m.loadPage(force)
 }
 
-// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the General
+// selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	if m.area == areaSystem {
@@ -208,7 +216,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) {
 		return nil
 	}
-	return m.leaveGeneral(func() tea.Cmd {
+	return m.leaveForm(func() tea.Cmd {
 		m.setZone(kittui.ZoneSubtabs)
 		if page == m.set.page {
 			return nil
@@ -228,22 +236,6 @@ func (m *Model) stepTab(step int) tea.Cmd {
 			return m.selectTab(kittui.StepTab(a, kittui.TabID(m.set.page), step))
 		}
 	}
-	return nil
-}
-
-// leaveGeneral runs leave at once, or, while the General form holds unsaved changes, after the question about
-// discarding them; the form then starts again from the saved values.
-func (m *Model) leaveGeneral(leave func() tea.Cmd) tea.Cmd {
-	f := m.set.form
-	if f == nil || f.kind != formGeneral || !f.form.Changed() {
-		return leave()
-	}
-	m.ask(textTitleDiscard, m.text.Lookup(textAskDiscard), m.text.Lookup(textWhatDiscard), nil, true, func() tea.Cmd {
-		if m.set.form == f {
-			m.set.form = m.generalForm()
-		}
-		return leave()
-	})
 	return nil
 }
 
@@ -277,6 +269,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.notify, func() (any, error) { return b.Notifications(ctx) })
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
+	case pageBackups:
+		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
 	}
 	return nil
 }
@@ -292,6 +286,8 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.notify
 	case pageHooks:
 		return &s.hooks
+	case pageBackups:
+		return &s.backups
 	}
 	return nil
 }
@@ -329,6 +325,8 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		if msg.err == nil {
 			s.hookInfo = res
 		}
+	case HostBackupInfo:
+		s.backupInfo = res
 	}
 }
 
@@ -409,8 +407,8 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if chooses(s.page) && (id == actAdd || id == actRemove || id == actTest) && m.needInstance() {
 		return nil, true
 	}
-	if s.page == pageHooks {
-		return m.hookAction(id)
+	if h := m.pageHandler(); h != nil {
+		return h(id)
 	}
 	switch {
 	case id == actAdd && s.page == pageCreds:
@@ -436,7 +434,7 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 // call runs a write off the event loop and answers with a settingMsg. The caller shows the busy mark.
 func (m *Model) writeCall(op settingOp, name string, fn func(b Backend) (any, error)) tea.Cmd {
 	s := m.set
-	s.busy = true
+	m.workBegin(op, name)
 	s.gen++
 	gen, b := s.gen, m.backend
 	return func() tea.Msg {
@@ -452,7 +450,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	if msg.gen != s.gen || !s.busy {
 		return nil
 	}
-	s.busy = false
+	s.finish()
 	var decided *proposalDone
 	if d, ok := msg.res.(proposalDone); ok {
 		// The answer of approving a proposal is that of the change it applied, with what became of the proposal.
@@ -468,9 +466,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 	t := m.text
 	var cmds []tea.Cmd
 	done := func(text string, details ...string) {
-		if s.form == nil || s.form.kind != formGeneral {
-			s.form = nil
-		}
+		m.afterWrite()
 		m.tell(textSettingDoneTitle, text, details)
 	}
 	switch res := msg.res.(type) {
@@ -577,7 +573,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		m.askKeySet(res)
 		return nil
 	case keyExists:
-		m.ask(textTitleKey, t.Lookup(textAskKeyReplace), t.Lookup(textWhatKeyReplace), res.details, true, res.replace)
+		m.ask(textTitleKey, res.question, res.consequence, res.details, res.exists, res.replace)
 		return nil
 	case control.WindowResult:
 		s.window = part{}
@@ -620,7 +616,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.dataDirsDone(res, done))
 	case deploySetUp:
 		if res.user == "" {
-			m.notSetUp = false
+			m.clearOutage()
 			done(t.Lookup(textDoneSetup))
 		} else {
 			done(t.Lookup(textDoneSetupUser, res.user))
@@ -697,22 +693,7 @@ func yesNo(t kittui.Translator, v bool) string {
 // ask opens the confirmation of a change. Cancel is the default answer; a destructive change also marks the
 // yes answer.
 func (m *Model) ask(title kittui.TextID, question, consequence string, details []string, destructive bool, yes func() tea.Cmd) {
-	if m.settingsBusy() {
-		m.warn(m.text.Lookup(textActionBusy))
-		return
-	}
-	spec := kittui.DialogSpec{Title: title, Question: question, Consequence: consequence, Details: dialogLines(details),
-		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
-	if destructive {
-		spec.Danger, spec.Irreversible = actYes, true
-	}
-	dialog, err := newDialog(spec, m.keys, m.text)
-	if err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-		return
-	}
-	m.modal = &modal{kind: modalAsk, screen: titleScreen(title), dialog: dialog, yes: yes}
+	m.askLines(title, question, consequence, dialogLines(details), destructive, yes)
 }
 
 // askSheet opens a question that fills the workspace, for one with more to read than a dialog holds; body
@@ -829,6 +810,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
 	case pageHooks:
 		own = append(own, m.hookHints()...)
+	case pageBackups:
+		own = append(own, m.hostBackupHints()...)
 	}
 	hints := append(own, back)
 	if s.activeList() != nil {
@@ -879,6 +862,8 @@ func (m *Model) pageLines(width, height int) []string {
 		return m.windowLines(width, height)
 	case pageHooks:
 		return m.hookLines(width)
+	case pageBackups:
+		return m.hostBackupLines(width)
 	}
 	return nil
 }
@@ -913,26 +898,4 @@ func (m *Model) settingsPosition() string {
 		return l.Position()
 	}
 	return ""
-}
-
-var weekdayTexts = [...]kittui.TextID{textWeekdaySun, textWeekdayMon, textWeekdayTue, textWeekdayWed, textWeekdayThu, textWeekdayFri, textWeekdaySat}
-
-var dayWords = map[string]time.Weekday{"mon": time.Monday, "tue": time.Tuesday, "wed": time.Wednesday,
-	"thu": time.Thursday, "fri": time.Friday, "sat": time.Saturday, "sun": time.Sunday}
-
-// stamp formats a time with the weekday in the UI language.
-func (m *Model) stamp(t time.Time) string {
-	return m.text.Lookup(weekdayTexts[t.Weekday()]) + " " + t.Format("2006-01-02 15:04")
-}
-
-// dayList shows command day words in the UI language, lower case; an unknown word stays as given.
-func (m *Model) dayList(days []string) string {
-	out := make([]string, len(days))
-	for i, d := range days {
-		out[i] = d
-		if wd, ok := dayWords[d]; ok {
-			out[i] = strings.ToLower(m.text.Lookup(weekdayTexts[wd]))
-		}
-	}
-	return strings.Join(out, ",")
 }

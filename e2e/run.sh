@@ -2,7 +2,8 @@
 # End-to-end environment: a simulated Linux host (systemd + Docker) with a local git platform (SSH, push), an
 # OCI registry with demo image tags, a GitHub releases fake, a webhook receiver and a mail server (STARTTLS on port 587).
 #
-#   e2e/run.sh deps               pull and build the base images; the only command that needs the internet
+#   e2e/run.sh deps               pull and build the base images and load the Go modules of the old releases;
+#                                 the only command that needs the internet
 #   e2e/run.sh up                 build everything and start the environment, without the internet
 #   e2e/run.sh down               remove every container, network, volume, image and temp directory it made
 #   e2e/run.sh status             show the environment and the registry tags
@@ -52,12 +53,19 @@ admin=e2e-admin
 # Fixed in base.Dockerfile.
 rootless_user=e2e-rootless
 rootless_uid=1001
+# The published release whose real self-update the section old-release proves; it is built from its tag.
+old_release=v0.6.0
+# The published release between $old_release and the test release: it brings the transitions that move the deploy
+# service to root itself, and is the one whose self-update the follow-up transitions of the sources are proven on.
+mid_release=v0.8.1
 tags='1.0.0 1.0.1 1.1.0 2.0.0 2.1.0-rc.1 3.0.0 4.0.0 5.0.0'
 unhealthy_tags='4.0.0'
 # The registry with a login: private.$domain, image demo/app, these tags; the user is fixed and the token is made per run.
 private_user=demo-user
 private_tags='1.0.0 1.1.0'
-# Tags of the repository demo/late: 1.0.0 is a healthy demo, 1.1.0 fails 100 seconds after its start.
+# Tags of the repository demo/late: 1.0.0 is a healthy demo, 1.1.0 fails 100 seconds after its start. Tags of
+# demo/ready: 1.0.0 answers /ready at once, 1.2.0 only 75 seconds after its start and 1.3.0 never; all of them stay
+# healthy by their Docker healthcheck.
 # Real images copied into the registry as "<source>|<path in the registry>:<tag>", and test images derived from
 # one of them as "<registry path>:<base tag>|<new tag>".
 real_images='n8nio/n8n:2.46.4|n8nio/n8n:2.46.4
@@ -222,6 +230,20 @@ deps() {
 			fail "building the base image $target failed"
 	done
 	log "base images ready: $(for t in host git skopeo; do base_image "$t"; done | tr '\n' ' ')"
+	old_modules "$old_release"
+	old_modules "$mid_release"
+}
+
+# old_modules loads the Go modules of the release $1 into the module cache, which its offline build needs.
+old_modules() {
+	mods=$(mktemp -d "$tmp_base/$base-modules.XXXXXX")
+	git -C "$root" archive "$1" go.mod go.sum | tar -x -C "$mods" &&
+		(cd "$mods" && GOTOOLCHAIN=local go mod download) || {
+		rm -rf "$mods"
+		fail "loading the Go modules of $1 failed"
+	}
+	rm -rf "$mods"
+	log "Go modules of $1 ready"
 }
 
 require_base() {
@@ -268,7 +290,7 @@ E2E_HOST_ADMIN=$admin
 E2E_HOSTNAME=$hostname_
 E2E_CA_CERT=$work/ctx/certs/ca.crt
 E2E_SSH_KEY=$work/keys/admin
-E2E_GIT_URL=git.$domain:stacks.git
+E2E_GIT_URL=git@git.$domain:stacks.git
 E2E_REGISTRY=registry.$domain
 E2E_IMAGE=registry.$domain/demo/app
 E2E_PRIVATE_REGISTRY=private.$domain
@@ -414,13 +436,13 @@ push_images() {
 			docker push -q registry.$domain/demo/app:$tag >/dev/null
 			docker rmi registry.$domain/demo/app:$tag >/dev/null"
 	done
-	for tag in 1.0.0 1.1.0; do
-		target=healthy
-		[ "$tag" != 1.1.0 ] || target=late
+	for image in late:1.0.0:healthy late:1.1.0:late ready:1.0.0:healthy ready:1.2.0:slow ready:1.3.0:never; do
+		repo=${image%%:*} tag=${image#*:} target=${image##*:}
+		tag=${tag%:*}
 		docker exec -w /tmp/demo-image "$host" sh -ec "
-			docker build -q --target $target --build-arg VERSION=$tag -t registry.$domain/demo/late:$tag . >/dev/null
-			docker push -q registry.$domain/demo/late:$tag >/dev/null
-			docker rmi registry.$domain/demo/late:$tag >/dev/null"
+			docker build -q --target $target --build-arg VERSION=$tag -t registry.$domain/demo/$repo:$tag . >/dev/null
+			docker push -q registry.$domain/demo/$repo:$tag >/dev/null
+			docker rmi registry.$domain/demo/$repo:$tag >/dev/null"
 	done
 	docker exec "$host" rm -rf /tmp/demo-image
 }
@@ -691,7 +713,7 @@ main() {
 		exec docker exec -i -u "$user" "$host" "$@"
 		;;
 	*)
-		sed -n '2,44p' "$0" | sed 's/^# \{0,1\}//'
+		sed -n '2,45p' "$0" | sed 's/^# \{0,1\}//'
 		[ -z "$cmd" ] || exit 2
 		;;
 	esac

@@ -253,6 +253,8 @@ type sourceSet struct {
 	// engine is what every source's engine starts from; StateDir, Source, Lock, Refs and Logger are its own.
 	engine engine.Config
 	log    *slog.Logger
+	// changes counts the changes of the engine state and of the containers, see changeSignal.
+	changes changeSignal
 
 	mu     sync.Mutex // guards list, ctx, closed and wg.Add
 	list   []*source
@@ -312,6 +314,7 @@ func (s *sourceSet) newSource(c sourceConfig) (*source, error) {
 	if err != nil {
 		return nil, err
 	}
+	eng.OnChange(s.changes.Bump)
 	src.eng = eng
 	return src, nil
 }
@@ -737,6 +740,18 @@ func (s *sourceSet) StackSettings(ctx context.Context, name string) (*stacks.Rul
 	return routed(s, name, func(e *engine.Engine) (*stacks.Rules, error) { return e.StackSettings(ctx, name) })
 }
 
+func (s *sourceSet) LoadStack(ctx context.Context, name string) (stacks.Stack, error) {
+	return routed(s, name, func(e *engine.Engine) (stacks.Stack, error) { return e.LoadStack(ctx, name) })
+}
+
+func (s *sourceSet) SettingsHold(ctx context.Context, name string) (runs []string, local string, err error) {
+	e, rerr := s.route(name)
+	if rerr != nil {
+		return nil, "", rerr
+	}
+	return e.SettingsHold(ctx, name)
+}
+
 func (s *sourceSet) RemoveSettings(ctx context.Context, name string) (string, error) {
 	return routed(s, name, func(e *engine.Engine) (string, error) { return e.RemoveSettings(ctx, name) })
 }
@@ -755,6 +770,10 @@ func (s *sourceSet) RecordUpdates(name string, check engine.UpdateCheck) error {
 
 func (s *sourceSet) RecordMonitor(name string, failure *engine.Failure, services []string) error {
 	return routedErr(s, name, func(e *engine.Engine) error { return e.RecordMonitor(name, failure, services) })
+}
+
+func (s *sourceSet) RecordReadiness(name, run string, r *engine.Readiness) (bool, error) {
+	return routed(s, name, func(e *engine.Engine) (bool, error) { return e.RecordReadiness(name, run, r) })
 }
 
 func (s *sourceSet) Repair(ctx context.Context, name string, rec engine.Repair, restart func(ctx context.Context) error) (bool, error) {

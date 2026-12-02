@@ -22,6 +22,9 @@ const (
 	FindingFloatingTag = "floating-tag"
 	// FindingUnsetVariable is a tag variable that has neither a value in .env nor a default.
 	FindingUnsetVariable = "unset-variable"
+	// FindingDefaultImage is an image reference that is a variable as a whole, such as ${DB_IMAGE:-name:1.2.3}:
+	// Image is the resolved reference, and there is no tag variable qhost could change.
+	FindingDefaultImage = "default-image"
 )
 
 // ImageVar is a service image whose tag is a variable.
@@ -131,16 +134,18 @@ func readBindMounts(dir string, files []string, env map[string]string) []string 
 
 // readVolumes returns the sorted names of the named volumes of the compose files: the keys of the top-level
 // volumes and the sources of the services' volumes that are no bind mounts. A source with a variable is left
-// out, as its name is not known here. A file that cannot be read or parsed adds nothing.
-func readVolumes(dir string, files []string) []string {
+// out, as its name is not known here. A file that cannot be read or parsed adds nothing. owned are the
+// top-level volumes that are not external: the ones the stack itself creates.
+func readVolumes(dir string, files []string) (all, owned []string) {
 	set := map[string]bool{}
+	own := map[string]bool{}
 	for _, f := range files {
 		data, err := readBounded(dir, f)
 		if err != nil {
 			continue
 		}
 		var doc struct {
-			Volumes  map[string]any `yaml:"volumes"`
+			Volumes  map[string]map[string]any `yaml:"volumes"`
 			Services map[string]struct {
 				Volumes []any `yaml:"volumes"`
 			} `yaml:"services"`
@@ -148,8 +153,13 @@ func readVolumes(dir string, files []string) []string {
 		if err := yaml.NewDecoder(bytes.NewReader(data)).Decode(&doc); err != nil {
 			continue
 		}
-		for name := range doc.Volumes {
+		for name, def := range doc.Volumes {
 			set[name] = true
+			if ext, ok := def["external"]; !ok || ext == false || ext == nil {
+				own[name] = true
+			} else {
+				delete(own, name)
+			}
 		}
 		for _, svc := range doc.Services {
 			for _, v := range svc.Volumes {
@@ -159,6 +169,10 @@ func readVolumes(dir string, files []string) []string {
 			}
 		}
 	}
+	return sortedNames(set), sortedNames(own)
+}
+
+func sortedNames(set map[string]bool) []string {
 	out := make([]string, 0, len(set))
 	for n := range set {
 		if volumeName.MatchString(n) {
@@ -221,7 +235,7 @@ func resolveImages(images []rawImage, env map[string]string) ([]ImageVar, []Find
 		case digest != "" && !hasTag:
 			add(FindingFixedTag, "image is pinned by digest, not by a version variable")
 		case !hasTag:
-			add(FindingFloatingTag, "image has no tag")
+			findings = append(findings, noTagFinding(img, repo, env))
 		default:
 			m := tagVar.FindStringSubmatch(strings.ReplaceAll(tag, "$$", ""))
 			if m == nil {
@@ -253,6 +267,35 @@ func resolveImages(images []rawImage, env map[string]string) ([]ImageVar, []Find
 		}
 	}
 	return vars, findings
+}
+
+// resolveWholeImage resolves an image reference whose variable stands for more than the tag. It returns the
+// resolved reference, which is empty unless it has a tag, and whether the compose defaults alone give it.
+func resolveWholeImage(ref string, env map[string]string) (resolved string, defaultsOnly bool) {
+	if !strings.Contains(ref, "$") {
+		return "", false
+	}
+	resolved, missing := interpolate(ref, env)
+	if _, _, hasTag, _ := splitImage(resolved); missing != "" || !hasTag {
+		return "", false
+	}
+	bare, _ := interpolate(ref, nil)
+	return resolved, bare == resolved
+}
+
+// noTagFinding explains an image reference without a tag: a variable that stands for the whole image and
+// resolves to one with a tag is not floating, but has no tag variable qhost could change.
+func noTagFinding(img rawImage, repo string, env map[string]string) Finding {
+	resolved, defaultsOnly := resolveWholeImage(img.ref, env)
+	switch {
+	case resolved == "":
+		return Finding{Service: img.service, Kind: FindingFloatingTag, Image: repo, Detail: "image has no tag"}
+	case defaultsOnly:
+		return Finding{Service: img.service, Kind: FindingDefaultImage, Image: resolved,
+			Detail: "its version comes only from a default in the compose file, so it is not updated"}
+	}
+	return Finding{Service: img.service, Kind: FindingDefaultImage, Image: resolved,
+		Detail: "its version is part of a variable that holds the whole image, not a tag variable, so it is not updated"}
 }
 
 // splitImage splits repo[:tag][@digest]; colons and slashes inside ${...} do not count.

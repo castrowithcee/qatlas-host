@@ -1,7 +1,9 @@
 #!/bin/sh
 # Section heal: qhost repairs a failing container and halts after three attempts, the failure monitor reports and
 # restarts a dead or unhealthy container, and an update that fails after its start is rolled back in its observation
-# time. The repair and the observation run in real time: in the full run their start units run early and their end
+# time. A stack whose HTTP check stays red after an update ends not-ready: it becomes ready by itself without a
+# rollback, or is rolled back at the end of a short observation (scenario_ready_start and scenario_ready_end,
+# overlapped with the observation of observe-demo). The repair and the observation run in real time: in the full run their start units run early and their end
 # units late, so the delays overlap with other sections; in a run of this section the end units follow at once and
 # wait the time themselves, scenario_repair_end up to 7 minutes and scenario_observe_end up to 10 minutes.
 # Needs deploy: the bound /opt/stacks, the admin clone and demo-stack running with its data folder.
@@ -43,6 +45,8 @@ demo_leftovers_clean() {
 	stack_leftovers_clean observe-demo /opt/stacks/observe-demo
 	if docker exec "$host" test -e /opt/stacks/.qatlas/qhost/observe-demo.yaml; then fail 'the settings of observe-demo are left on the host'; fi
 	stack_leftovers_clean repair-demo /opt/stacks/repair-demo
+	stack_leftovers_clean ready-demo /opt/stacks/ready-demo
+	stack_leftovers_clean never-demo /opt/stacks/never-demo
 }
 
 # scenario_container_monitor proves that the failure monitor reports a container that dies outside qhost and then
@@ -274,8 +278,10 @@ scenario_observe_end() {
 	*) fail "unexpected steps of the rollback run: $(update_steps "$run_log")" ;;
 	esac
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
-	revert=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
-	[ "$(as_admin "cd ~/stacks && git rev-parse $revert^")" = "$observe_update" ] || fail "the revert commit does not follow the update commit $observe_update"
+	# Other stacks of the section commit meanwhile, so the order is read from the commits of this stack only.
+	revert=$(as_admin 'cd ~/stacks && git log -1 --format=%H -- observe-demo')
+	[ "$(as_admin 'cd ~/stacks && git log -2 --format=%H -- observe-demo' | sed -n 2p)" = "$observe_update" ] ||
+		fail "the revert commit does not follow the update commit $observe_update"
 	[ "$(as_admin "cd ~/stacks && git log -1 --format='%an|%ae' $revert")" = 'qhost|qhost@localhost.invalid' ] || fail 'the revert commit is not by qhost'
 	as_admin "cd ~/stacks && git log -1 --format=%s $revert" | grep -q '^Revert observe-demo to ' ||
 		fail "unexpected subject of the revert commit: $(as_admin "cd ~/stacks && git log -1 --format=%s $revert")"
@@ -317,4 +323,109 @@ backup:
 	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q observe-demo .qatlas/qhost/observe-demo.yaml &&
 		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the observe-demo stack" && git push -q origin main'
 	log 'scenario: the update of observe-demo was rolled back by qhost; observe-demo is removed'
+}
+
+# ready_stack adds the stack $1 (demo/ready 1.0.0, published on port $2) with a backup, an HTTP check of
+# http://127.0.0.1:$2/ready and the extra settings $3 (printf %b) to the stacks repository. The app answers /ready at
+# once in 1.0.0, 75 seconds after its start in 1.2.0 and never in 1.3.0, while its Docker healthcheck stays green,
+# so only the HTTP check tells the difference.
+ready_stack() {
+	as_admin "cd ~/stacks && git pull -q --ff-only && mkdir $1"
+	cat <<EOF | as_admin "cat >\"\$HOME\"/stacks/$1/compose.yaml"
+services:
+  app:
+    image: registry.$domain/demo/ready:\${DEMO_APP_VERSION}
+    restart: unless-stopped
+    environment:
+      DEMO_NAME: $1
+    ports:
+      - 127.0.0.1:$2:8080
+    volumes:
+      - ./data:/data
+EOF
+	as_admin "cd ~/stacks && cp demo-stack/.gitignore $1/.gitignore && printf 'DEMO_APP_VERSION=1.0.0\n' >$1/.env &&
+		printf 'version: 2\n%b' '$3check:\n  http:\n    url: http://127.0.0.1:$2/ready\n    ready_within: 5s\nbackup:\n  paths:\n    - data\n' >.qatlas/qhost/$1.yaml &&
+		git add -A && git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add the $1 stack' && git push -q origin main"
+}
+
+# not_ready_gone succeeds when qhost status no longer shows the stack $1 as not ready.
+not_ready_gone() {
+	[ -z "$(stack_field "$1" not_ready)" ]
+}
+
+# ready_update updates the stack $1 to $2, which must end not-ready: exit code 4, the commit deployed, the new
+# version running and status showing not_ready. It prints the update commit.
+ready_update() {
+	rc=0
+	out=$(qd --output json stack update "$1" --version "$2") || rc=$?
+	[ "$rc" = 4 ] || fail "the update of $1 exited $rc, not 4: $out"
+	commit=$(json_values "$out" commit | head -n 1)
+	[ -n "$commit" ] || fail "the update of $1 reported no commit: $out"
+	printf '%s' "$out" | grep -q '"result": *"not-ready"' || fail "the update of $1 did not end not-ready: $out"
+	[ "$(stack_images "$1")" = "registry.$domain/demo/ready:$2" ] || fail "$1 does not run $2: $(stack_images "$1")"
+	[ -n "$(stack_field "$1" not_ready)" ] || fail "status does not show $1 as not ready: $(qd --output json status)"
+	printf '%s\n' "$commit"
+}
+
+# scenario_ready_start deploys the stacks ready-demo (default observation time) and never-demo (observation time of
+# one minute), adds a channel for ready, not-ready and rolled-back and updates both: ready-demo to 1.2.0, whose
+# /ready turns green 75 seconds after its start, and never-demo to 1.3.0, whose /ready never does. Both updates end
+# not-ready. scenario_ready_end waits for the outcomes, so the waits overlap with the scenarios in between.
+scenario_ready_start() {
+	step 'the stacks ready-demo and never-demo are deployed with an HTTP check and a channel for ready is added'
+	ready_stack ready-demo 18181 ''
+	ready_stack never-demo 18182 'update:\n  observe: 1\n'
+	restart_service
+	wait_for 'the first run of ready-demo' 240 stack_settled ready-demo succeeded
+	wait_for 'the first run of never-demo' 240 stack_settled never-demo succeeded
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add rdy --type webhook --events ready,not-ready,rolled-back) || fail "notify add rdy failed: $out"
+	docker exec "$host" sh -c 'echo before >/opt/stacks/never-demo/data/marker.txt' || fail 'cannot write the marker before the update'
+
+	step 'both stacks are updated and end not-ready, without a rollback'
+	ready_runs=$(stack_run_count ready-demo)
+	ready_update ready-demo 1.2.0 >/dev/null
+	ready_update_at=$(date +%s)
+	never_update=$(ready_update never-demo 1.3.0)
+	[ "$(stack_run_count ready-demo)" = "$((ready_runs + 1))" ] || fail "the update of ready-demo made other runs: $(qd stack runs ready-demo)"
+	log "scenario: ready-demo and never-demo are not ready after their updates; never-demo by commit $never_update"
+}
+
+# scenario_ready_end proves both outcomes of not-ready. ready-demo becomes ready by itself in a cycle of the monitor
+# once its app answers /ready: the webhook hears ready, status shows no not_ready and no rollback ran. never-demo is
+# rolled back at the end of its observation: a run with trigger observe, the revert commit, the old version and its
+# data back, and rolled-back with the cause not-ready at the webhook. Then both leave the repository.
+scenario_ready_end() {
+	step 'ready-demo becomes ready without a rollback'
+	wait_for 'the webhook for the not-ready update of ready-demo' 60 hook_seen /notify not-ready ready-demo
+	wait_for 'the webhook for the ready ready-demo' 180 hook_seen /notify ready ready-demo
+	log "scenario: ready-demo was reported ready $(($(date +%s) - ready_update_at)) seconds after its update"
+	wait_for 'ready-demo to leave not ready in status' 60 not_ready_gone ready-demo
+	if qd stack runs ready-demo | grep -q ' observe '; then fail "a rollback of the observation ran for ready-demo: $(qd stack runs ready-demo)"; fi
+	if as_admin 'cd ~/stacks && git pull -q --ff-only && git log --format=%s' | grep -q '^Revert ready-demo'; then fail 'ready-demo was reverted'; fi
+	[ "$(stack_images ready-demo)" = "registry.$domain/demo/ready:1.2.0" ] || fail "ready-demo does not run 1.2.0: $(stack_images ready-demo)"
+
+	step 'never-demo is rolled back at the end of its observation with the cause not-ready'
+	wait_for 'the webhook for the rolled-back never-demo' 240 hook_has /notify rolled-back '\"stack\":\"never-demo\"' '\"cause\":\"not-ready\"' "\\\"commit\\\":\\\"$never_update\\\""
+	wait_for 'the rollback run of never-demo' 120 stack_settled never-demo rolled-back
+	newest=$(qd stack runs never-demo | sed -n 2p)
+	printf '%s\n' "$newest" | grep -q ' observe ' || fail "the newest run of never-demo is not the rollback of the observation: $(qd stack runs never-demo)"
+	printf '%s\n' "$newest" | grep -q 'rolled-back' || fail "the rollback run of never-demo is not rolled-back: $(qd stack runs never-demo)"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	# Other stacks of the section commit meanwhile, so the order is read from the commits of this stack only.
+	revert=$(as_admin 'cd ~/stacks && git log -1 --format=%H -- never-demo')
+	[ "$(as_admin 'cd ~/stacks && git log -2 --format=%H -- never-demo' | sed -n 2p)" = "$never_update" ] ||
+		fail "the revert commit does not follow the update commit $never_update"
+	as_admin "cd ~/stacks && git log -1 --format=%s $revert" | grep -q '^Revert never-demo to ' ||
+		fail "unexpected subject of the revert commit: $(as_admin "cd ~/stacks && git log -1 --format=%s $revert")"
+	[ "$(stack_images never-demo)" = "registry.$domain/demo/ready:1.0.0" ] || fail "never-demo does not run 1.0.0 again: $(stack_images never-demo)"
+	not_ready_gone never-demo || fail "status shows never-demo as not ready after its rollback: $(stack_field never-demo not_ready)"
+	[ "$(docker exec "$host" cat /opt/stacks/never-demo/data/marker.txt)" = before ] || fail 'the marker from before the update is not back'
+
+	step 'ready-demo and never-demo leave the repository'
+	out=$(qd notify remove rdy --yes) || fail "notify remove rdy failed: $out"
+	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q ready-demo never-demo .qatlas/qhost/ready-demo.yaml .qatlas/qhost/never-demo.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the ready-demo and never-demo stacks" && git push -q origin main'
+	log 'scenario: ready-demo became ready, never-demo was rolled back for not being ready'
 }

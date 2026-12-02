@@ -23,6 +23,7 @@ type settingsEnv struct {
 	set         control.StackSettingsSetArgs
 	result      control.ProposalResultArgs
 	setErr      *control.Error
+	hold        *control.StackSettingsHold
 }
 
 func (e *settingsEnv) note(s string) {
@@ -67,7 +68,7 @@ func startSettingsEnv(t *testing.T, env *settingsEnv) *fakeService {
 			if env.noStack || (env.noStackFrom > 0 && n >= env.noStackFrom) {
 				return control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
 			}
-			return control.StackSettingsResult{Stack: env.content.Stack, Settings: env.current(n)}
+			return control.StackSettingsResult{Stack: env.content.Stack, Settings: env.current(n), Hold: env.hold}
 		},
 		control.ProposalApproveCommand: func(raw json.RawMessage) any {
 			env.note("approve")
@@ -108,7 +109,7 @@ func TestStackSettingsApproveShowsTheDifferenceAndApplies(t *testing.T) {
 	if code != 0 {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if got, want := env.history(), "show,get,show,get,approve,set,result"; got != want {
+	if got, want := env.history(), "show,get,show,get,approve,get,set,result"; got != want {
 		t.Fatalf("order %q, want %q", got, want)
 	}
 	if env.set.Stack != "web" || env.set.Settings.Update.Mode != "automatic" || !env.result.Applied || env.result.Fingerprint != "fp-one" {
@@ -218,7 +219,7 @@ func TestStackSettingsApproveReportsAFailedChange(t *testing.T) {
 	startSettingsEnv(t, env)
 	useTerminalStdin(t, "y\n")
 	code, _, _ := run(t, "proposal", "approve", approveID)
-	if code == 0 || env.history() != "show,get,show,get,approve,set,result" || env.result.Applied || env.result.Message == "" {
+	if code == 0 || env.history() != "show,get,show,get,approve,get,set,result" || env.result.Applied || env.result.Message == "" {
 		t.Fatalf("code %d, order %q, result %+v", code, env.history(), env.result)
 	}
 }
@@ -234,5 +235,29 @@ func TestStackSettingsApproveRefusesAnAgentAndUrl(t *testing.T) {
 	useTerminalStdin(t, "y\n")
 	if code, _, _ := run(t, "proposal", "approve", approveID, "--url", "ssh://git.example.test/a.git"); code == 0 || strings.Contains(env.history(), "approve") {
 		t.Fatalf("url: code %d, order %q", code, env.history())
+	}
+}
+
+func TestStackSettingsApproveNamesWhatIsInTheWayBeforeAsking(t *testing.T) {
+	useFolderHost(t)
+	env := &settingsEnv{content: settingsContent(), hold: &control.StackSettingsHold{Runs: []string{"web"}, Local: "1 local change(s): .env"}}
+	startSettingsEnv(t, env)
+	useTerminalStdin(t, "n\n")
+	_, _, stderr := run(t, "proposal", "approve", approveID)
+	for _, want := range []string{"a run of web is active", "uncommitted changes (1 local change(s): .env)", "Commit them"} {
+		if !strings.Contains(stderr, want) {
+			t.Errorf("stderr lacks %q:\n%s", want, stderr)
+		}
+	}
+}
+
+func TestStackSettingsApproveKeepsTheProposalOpenWhenTheWorkingCopyIsBusy(t *testing.T) {
+	useFolderHost(t)
+	env := &settingsEnv{content: settingsContent(), setErr: control.NewError(control.CodeBusy, "the working copy is busy: a run of web is active; try again")}
+	startSettingsEnv(t, env)
+	useTerminalStdin(t, "y\n")
+	code, _, _ := run(t, "proposal", "approve", approveID)
+	if code == 0 || env.result.Applied || !env.result.Retry || !strings.Contains(env.result.Message, "a run of web") {
+		t.Fatalf("code %d, result %+v", code, env.result)
 	}
 }

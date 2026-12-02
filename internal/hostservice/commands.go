@@ -67,6 +67,8 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, hostRecord},
 		{control.HostCommandsSetCommand, auditlog.OperationProposalCommands, control.ClassChange, s.commandsSet},
 		{control.HostCommandsStatusCommand, auditlog.OperationProposalRead, control.ClassRead, s.commandsStatus},
+		{control.HostUsageHistorySetCommand, auditlog.OperationUsageHistorySettings, control.ClassChange, s.historySet},
+		{control.HostUsageHistorySettingsCommand, auditlog.OperationUsageRead, control.ClassRead, s.historySettings},
 		{control.HostUsageStreamCommand, auditlog.OperationUsageRead, control.ClassRead, s.startUsageStream},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
@@ -75,6 +77,9 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 	}
 	// The CPU measurement waits briefly, so it follows the context of the request.
 	if err := add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage); err != nil {
+		return nil, nil, err
+	}
+	if err := add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory); err != nil {
 		return nil, nil, err
 	}
 	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {

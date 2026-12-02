@@ -17,6 +17,7 @@ import (
 // 500 until it is removed; /data/break-once does the same until the app starts again, so a restart ends it.
 // With DEMO_FAIL_AFTER set to a duration it writes /data/late-failed that long after its start, and /health stays
 // at 500 while that file exists, also after a restart, so only data from before the failure ends it.
+// GET /ready answers 500 until DEMO_READY_AFTER has passed since the start of the app, and never changes /health.
 func runDemoApp() error {
 	name, version := env("DEMO_NAME", "demo"), env("DEMO_VERSION", "unknown")
 	fmt.Printf("demo started name=%s version=%s token=%s\n", name, version, os.Getenv("DEMO_SECRET"))
@@ -34,6 +35,8 @@ func runDemoApp() error {
 		}()
 	}
 	healthy := env("DEMO_HEALTH", "ok") != "fail"
+	started := time.Now()
+	readyAfter, _ := time.ParseDuration(os.Getenv("DEMO_READY_AFTER"))
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, _ *http.Request) {
 		_, broken := os.Stat("/data/break")
@@ -41,6 +44,13 @@ func runDemoApp() error {
 		_, late := os.Stat("/data/late-failed")
 		if !healthy || broken == nil || brokenOnce == nil || late == nil {
 			http.Error(w, "unhealthy", http.StatusInternalServerError)
+			return
+		}
+		fmt.Fprintln(w, "ok")
+	})
+	mux.HandleFunc("/ready", func(w http.ResponseWriter, _ *http.Request) {
+		if time.Since(started) < readyAfter {
+			http.Error(w, "not ready", http.StatusInternalServerError)
 			return
 		}
 		fmt.Fprintln(w, "ok")

@@ -1,5 +1,5 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                
+   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Approve proposal p-0011 and apply these settings to the stack demo?                                                 
                                                                                                                         
@@ -8,21 +8,21 @@
   the proposal.                                                                                                         
     These settings would change:                                                                                        
     !! backup.command[0]                                                                                                
-       before: -                                                                                                        
-       after:  "sh"                                                                                                     
+       - before: -                                                                                                      
+       + after:  "sh"                                                                                                   
     !! backup.command[1]                                                                                                
-       before: -                                                                                                        
-       after:  "-c"                                                                                                     
+       - before: -                                                                                                      
+       + after:  "-c"                                                                                                   
     !! backup.command[2]                                                                                                
-       before: -                                                                                                        
-       after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-  
+       - before: -                                                                                                      
+       + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz https://backup.example.test/upload/end-
        of-the-command"                                                                                                  
        backup.paths[0]                                                                                                  
-       before: -                                                                                                        
-       after:  "data"                                                                                                   
+       - before: -                                                                                                      
+       + after:  "data"                                                                                                 
        update.mode                                                                                                      
-       before: "manual"                                                                                                 
-       after:  "automatic"                                                                                              
+       - before: "manual"                                                                                               
+       + after:  "automatic"                                                                                            
                                                                                                                         
     !! The backup command runs on the host later, before each update. Read every word of it.                            
                                                                                                                         

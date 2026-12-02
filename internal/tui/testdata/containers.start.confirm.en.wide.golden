@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings  [5 ▦ Containers]  6 ◈ Proposals   7 ◎ System                
+   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings  [4 ▦ Containers]  5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                       [ n adopt ] [ S start ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS                                        
       ──────────────────────────────────────────────────────────────────────────                                        
   ▾ ■ foreign project legacy-blog (2)                                                                                   
@@ -12,8 +13,7 @@
       demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0                                               
       demo-stack-db-1    unhealthy   example.invalid/db:16      1m      2                                               
   ▾ ■ single containers (1)                                                                                             
-      example-cache      ok          example.invalid/cache:7    45s     0                                               
-                            ╔═ start ══════════════════════════════════════════════════════╗                            
+      example-cache      ok ╔═ start ══════════════════════════════════════════════════════╗                            
                             ║ ⚠ Start container legacy-blog-db-1 (foreign project legacy-  ║                            
                             ║   blog)?                                                     ║                            
                             ║                                                              ║                            
