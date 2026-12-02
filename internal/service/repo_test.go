@@ -572,3 +572,28 @@ func rsaKeyPEM(t *testing.T) string {
 	}
 	return string(pem.EncodeToMemory(block))
 }
+
+func TestStacksListCountsTheErrorsAndWarningsOfTheCheck(t *testing.T) {
+	h := start(t)
+	h.withKey()
+	h.git.Files = map[string]string{
+		// Fixed tags are no finding.
+		"fixed-stack/compose.yaml": "services:\n  db:\n    image: registry.example.test/demo/db:11.8.3\n  cache:\n    image: registry.example.test/demo/cache:7.2.1\n",
+		// A version variable without a value is an error of the check.
+		"unset-stack/compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_APP_VERSION}\n",
+	}
+	if _, err := h.set(h.srv.Key().Fingerprint); err != nil {
+		t.Fatal(err)
+	}
+	var res control.StacksResult
+	if err := h.call(control.StacksListCommand, nil, &res); err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]int{}
+	for _, s := range res.Stacks {
+		got[s.Name] = s.Findings
+	}
+	if got["fixed-stack"] != 0 || got["unset-stack"] != 1 {
+		t.Fatalf("findings = %v", got)
+	}
+}
