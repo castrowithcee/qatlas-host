@@ -265,30 +265,8 @@ func sourceResult(format output.Format, res control.SourceInspectResult) output.
 		}
 	}
 	for _, st := range res.Stacks {
-		p := "stack." + st.Name + "."
-		add(p+"folder", st.Folder)
-		for _, fn := range st.Functions {
-			value := "no"
-			if fn.Works {
-				value = "yes"
-			}
-			if fn.Mode != "" {
-				value += ", " + fn.Mode
-			}
-			value += ": " + fn.Reason
-			if fn.Action != "" {
-				value += " Action: " + fn.Action
-			}
-			add(p+fn.Function, value)
-		}
-		for _, fd := range st.Findings {
-			add(p+"finding."+fd.Rule, fd.Severity+": "+fd.Cause+" Fix: "+fd.Fix)
-		}
-		for _, u := range st.Unresolved {
-			add(p+"unresolved", u)
-		}
-		for _, cf := range st.Conflicts {
-			add(p+"conflict", conflictText(cf))
+		for _, sf := range stackFields(st) {
+			add(sf.Name, sf.Value)
 		}
 	}
 	for _, nc := range res.EnginesNotChecked {
@@ -304,6 +282,38 @@ func sourceResult(format output.Format, res control.SourceInspectResult) output.
 		add("containers_error", res.ContainersError)
 	}
 	return output.Object{Fields: f}
+}
+
+// stackFields are the text fields of one checked stack: its folder, the verdict per function and the findings.
+func stackFields(st control.SourceStack) []output.Field {
+	var f []output.Field
+	add := func(name string, value any) { f = append(f, output.Field{Name: name, Value: value}) }
+	p := "stack." + st.Name + "."
+	add(p+"folder", st.Folder)
+	for _, fn := range st.Functions {
+		value := "no"
+		if fn.Works {
+			value = "yes"
+		}
+		if fn.Mode != "" {
+			value += ", " + fn.Mode
+		}
+		value += ": " + fn.Reason
+		if fn.Action != "" {
+			value += " Action: " + fn.Action
+		}
+		add(p+fn.Function, value)
+	}
+	for _, fd := range st.Findings {
+		add(p+"finding."+fd.Rule, fd.Severity+": "+fd.Cause+" Fix: "+fd.Fix)
+	}
+	for _, u := range st.Unresolved {
+		add(p+"unresolved", u)
+	}
+	for _, cf := range st.Conflicts {
+		add(p+"conflict", conflictText(cf))
+	}
+	return f
 }
 
 func nameOrID(name string, id uint32) string {

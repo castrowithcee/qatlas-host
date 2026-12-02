@@ -78,6 +78,9 @@ type SourceMoveRunning struct {
 // engine could be asked. The client adds Engine, the Docker engine of the source, ProjectEngines, the engines in
 // which containers of the folder run, and EnginesNotChecked.
 //
+// Stack is the check of the stack as source.inspect shows it for a folder: the verdict per function and the
+// findings. It informs and never blocks; it is nil when the project cannot be read.
+//
 // A project can be moved when Blocks is empty. Every block and warning names its reason and the fix.
 type SourceMoveResult struct {
 	Path              string              `json:"path"`
@@ -100,6 +103,7 @@ type SourceMoveResult struct {
 	ContainersError   string              `json:"containers_error,omitempty"`
 	EnginesNotChecked []EngineNotChecked  `json:"engines_not_checked,omitempty"`
 	SecretsEnv        *SecretsEnvChange   `json:"secrets_env,omitempty"`
+	Stack             *SourceStack        `json:"stack,omitempty"`
 }
 
 // SecretsEnvChange is the change the move plans for a secrets.env that other users can reach: Path is the file in
