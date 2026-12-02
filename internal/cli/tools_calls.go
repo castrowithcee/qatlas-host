@@ -84,7 +84,7 @@ func init() {
 		if err := parseArgs(args, &a); err != nil {
 			return nil, err
 		}
-		r, err := diagnoseResult(ctx, output.FormatJSON, a.Out)
+		r, err := diagnoseResult(ctx, output.FormatJSON, a.Out, nil)
 		return encodeResult(r, err)
 	})
 	tools.Register("host.update.status", func(ctx context.Context, _ json.RawMessage) (json.RawMessage, error) {

@@ -229,7 +229,7 @@ func TestSourceMoveMasksUnprintablePathsOfOtherEngines(t *testing.T) {
 
 func TestSourceMoveRefusesBadArguments(t *testing.T) {
 	useFolderHost(t)
-	startFakeService(t, moveHandlers(movePreview()))
+	startFakeService(t, mergeHandlers(moveHandlers(movePreview()), idSourceList("srv-stacks", moveInto)))
 	for _, args := range [][]string{
 		{"source", "move", "relative", "--into", moveInto},
 		{"source", "move", moveProject, "--into", "stacks"},

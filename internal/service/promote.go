@@ -214,7 +214,7 @@ func (s *updatesService) handlePromoteRun(ctx context.Context, raw json.RawMessa
 // promoteAnswer maps the refusals of a promotion to fixed answers: its own, then those of an update. The
 // texts of the engine's errors are fixed apart from variable and image names, which pass printable.
 func promoteAnswer(ctx context.Context, err error) error {
-	for _, target := range []error{engine.ErrSourceNotDeployed, engine.ErrSourceRun, engine.ErrSourceFailed, engine.ErrSourceUnhealthy,
+	for _, target := range []error{engine.ErrSourceNotDeployed, engine.ErrSourceRun, engine.ErrSourceNotReady, engine.ErrSourceFailed, engine.ErrSourceUnhealthy,
 		engine.ErrSourceChanged, engine.ErrAmbiguousImage, engine.ErrLowerVersion, engine.ErrSharedVariable, engine.ErrNotInEnv,
 		engine.ErrNoFingerprint, engine.ErrImageChanged, engine.ErrImageDiffers, engine.ErrNoImageCheck} {
 		if errors.Is(err, target) {

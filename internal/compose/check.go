@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
@@ -21,10 +22,8 @@ const (
 	DefaultContainerDeadline = 2 * time.Minute
 	DefaultPollInterval      = 2 * time.Second
 
-	// maxProbeBody bounds what is read of an HTTP check response; the body is never judged.
+	// maxProbeBody bounds what is read of an HTTP check response; the start of it is judged for the contains and excludes texts.
 	maxProbeBody = 64 << 10
-	// maxRequestTimeout bounds one HTTP request inside the overall timeout of the check.
-	maxRequestTimeout = 10 * time.Second
 )
 
 // Container is the state of one container of the project as `docker compose ps` reports it.
@@ -58,8 +57,7 @@ func (x *Executor) Ps(ctx context.Context, st stacks.Stack, log Logger) ([]Conta
 	// Only standard output is the listing; a warning of Compose on standard error would break the JSON.
 	buf := &limitBuffer{limit: maxPSOutput}
 	c.Stdout = buf
-	res, err := x.run(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "ps")
-	logOutput(log, res)
+	_, err = x.runLive(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "ps")
 	if err != nil {
 		return nil, err
 	}
@@ -125,6 +123,9 @@ type Checker struct {
 	Deadline time.Duration
 	// Interval is the pause between two polls; zero means DefaultPollInterval.
 	Interval time.Duration
+	// Inspect reads the healthcheck of a container that still reports starting, so the check waits for its
+	// first probe within the time left for the run. Nil keeps the plain Deadline.
+	Inspect Inspector
 	// Now and Sleep are the clock; tests replace them. Sleep returns the context's error when it ends first.
 	Now   func() time.Time
 	Sleep func(ctx context.Context, d time.Duration) error
@@ -175,6 +176,7 @@ func (k *Checker) Check(ctx context.Context, st stacks.Stack, log Logger) error 
 
 func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logger) error {
 	deadline := k.now().Add(orDefault(k.Deadline, DefaultContainerDeadline))
+	wait := k.newProbeLimit(ctx)
 	for {
 		cs, err := k.Exec.Ps(ctx, st, log)
 		if err != nil {
@@ -188,6 +190,11 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 		if ready {
 			return nil
 		}
+		if k.Inspect != nil {
+			if deadline, err = k.waitForProbes(ctx, cs, deadline, log, wait); err != nil {
+				return err
+			}
+		}
 		if !k.now().Before(deadline) {
 			return fmt.Errorf("containers not ready in time: %s", summary)
 		}
@@ -196,6 +203,12 @@ func (k *Checker) checkContainers(ctx context.Context, st stacks.Stack, log Logg
 		}
 	}
 }
+
+// notReadyError is the HTTP check that stayed red until its time ran out: the containers run, but the application
+// does not answer as wanted. It matches engine.ErrNotReady.
+type notReadyError struct{ error }
+
+func (e notReadyError) Unwrap() []error { return []error{e.error, engine.ErrNotReady} }
 
 func (k *Checker) client() *http.Client {
 	var c http.Client
@@ -211,37 +224,50 @@ func (k *Checker) client() *http.Client {
 	return &c
 }
 
-// checkHTTP polls the URL of the stack settings until it answers with the wanted status; the configured timeout is
-// the whole time allowed for the check.
+// checkHTTP polls the URL of the stack settings until it answers with the wanted status and texts; ready_within is
+// the whole time allowed for the check, request_timeout the time of one request. A run that is canceled or runs
+// out of time while it polls counts as not ready too.
 func (k *Checker) checkHTTP(ctx context.Context, h stacks.HTTPCheck, log Logger) error {
-	u, err := url.Parse(h.URL)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+	if !absoluteHTTP(h.URL) {
 		return errors.New("http check: the URL is not an absolute http or https URL")
 	}
 	client := k.client()
-	deadline := k.now().Add(h.Timeout)
+	deadline := k.now().Add(h.ReadyWithin)
 	for {
-		perTry := min(h.Timeout, maxRequestTimeout)
-		last := probe(ctx, client, h.URL, h.Status, perTry)
+		last := probe(ctx, client, h, h.RequestTimeout)
 		if last == nil {
 			log.Printf("http check: %s answered %d", h.URL, h.Status)
 			return nil
 		}
 		log.Printf("http check: %v", last)
 		if !k.now().Before(deadline) {
-			return fmt.Errorf("http check failed: %w", last)
+			return notReadyError{fmt.Errorf("http check failed: %w", last)}
 		}
 		if err := k.sleep(ctx, k.interval()); err != nil {
-			return fmt.Errorf("canceled during the http check (%v): %w", last, err)
+			return notReadyError{fmt.Errorf("canceled during the http check (%v): %w", last, err)}
 		}
 	}
 }
 
+// Ready makes one request of the HTTP check h, bounded by its request_timeout, and tells whether the
+// stack answered with the wanted status and texts. Nothing of the answer is returned or logged.
+func (k *Checker) Ready(ctx context.Context, h stacks.HTTPCheck) bool {
+	c := k.client()
+	// The client is made per call; a kept connection would only wait for its idle timeout.
+	defer c.CloseIdleConnections()
+	return absoluteHTTP(h.URL) && probe(ctx, c, h, h.RequestTimeout) == nil
+}
+
+func absoluteHTTP(raw string) bool {
+	u, err := url.Parse(raw)
+	return err == nil && (u.Scheme == "http" || u.Scheme == "https") && u.Host != ""
+}
+
 // probe performs one GET. The error text names the status or the cause, never the URL again.
-func probe(ctx context.Context, client *http.Client, target string, want int, timeout time.Duration) error {
+func probe(ctx context.Context, client *http.Client, h stacks.HTTPCheck, timeout time.Duration) error {
 	rctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	req, err := http.NewRequestWithContext(rctx, http.MethodGet, target, nil)
+	req, err := http.NewRequestWithContext(rctx, http.MethodGet, h.URL, nil)
 	if err != nil {
 		return errors.New("invalid request")
 	}
@@ -254,9 +280,19 @@ func probe(ctx context.Context, client *http.Client, target string, want int, ti
 		return fmt.Errorf("request failed: %w", err)
 	}
 	defer func() { _ = resp.Body.Close() }()
-	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, maxProbeBody))
-	if resp.StatusCode != want {
-		return fmt.Errorf("status %d, want %d", resp.StatusCode, want)
+	if resp.StatusCode != h.Status {
+		return fmt.Errorf("status %d, want %d", resp.StatusCode, h.Status)
+	}
+	// The body is untrusted: it is only searched, and no error text carries any of it.
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxProbeBody))
+	if err != nil {
+		return errors.New("reading the response failed")
+	}
+	if h.Contains != "" && !bytes.Contains(body, []byte(h.Contains)) {
+		return errors.New("the response does not contain the expected text")
+	}
+	if h.Excludes != "" && bytes.Contains(body, []byte(h.Excludes)) {
+		return errors.New("the response contains the excluded text")
 	}
 	return nil
 }

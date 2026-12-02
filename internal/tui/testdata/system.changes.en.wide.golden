@@ -37,4 +37,4 @@
 │ $ chown -h -- 1000:1000 /srv/media                                                                                   │
 │ $ chmod -- 0755 /srv/media                                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter undo  / search  R reload  1-7 area  q quit                                                         ↑/↓ choose  1/3
+enter undo  / search  m menu  R reload  1-7 area  q quit                                                 ↑/↓ choose  1/3

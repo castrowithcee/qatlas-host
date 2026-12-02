@@ -1,19 +1,19 @@
 ◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
   1 2 3 4 [5 Container] 6 7                                                     
 ────────────────────────────────────────────────────────────────────────────────
+                                          [ n übernehmen ] [ S start ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
       ──────────────────────────────────────────────────────────────────────────
   ▾ ■ eigener Stack demo-stack (2)                                              
-      demo-stack-app-1   ok        example.invalid/app:1.4…  3h2m      0        
       de╔═ start ══════════════════════════════════════════════════════╗        
-  ▾ ■ ei║ ⚠ Container legacy-blog-db-1 (fremdes Projekt legacy-blog)   ║        
-      ex║   starten (start)?                                           ║        
-  ▾ ■ fr║                                                              ║        
->     le║ Startet den Container und wartet bis zu eine Minute, bis er  ║        
-      le║ läuft und, falls er einen Health-Check hat, gesund ist. Ein  ║        
-  ▾ ■ fr║ Container, der schon läuft, bleibt unverändert.              ║ (1)    
-      wi║ Zustand: gestoppt (exited)                                   ║4       
-        ║                                                              ║        
+      de║ ⚠ Container legacy-blog-db-1 (fremdes Projekt legacy-blog)   ║        
+  ▾ ■ ei║   starten (start)?                                           ║        
+      ex║                                                              ║        
+  ▾ ■ fr║ Startet den Container und wartet bis zu eine Minute, bis er  ║        
+>     le║ läuft und, falls er einen Health-Check hat, gesund ist. Ein  ║        
+      le║ Container, der schon läuft, bleibt unverändert.              ║        
+  ▾ ■ fr║ Zustand: gestoppt (exited)                                   ║ (1)    
+      wi║                                                              ║4       
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
         ╚══════════════════════════════════════════════════════════════╝        

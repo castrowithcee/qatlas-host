@@ -63,6 +63,7 @@ type PromoteSource struct {
 const (
 	UnprovenNotDeployed  = "not-deployed"
 	UnprovenRun          = "run"
+	UnprovenNotReady     = "not-ready"
 	UnprovenFailedCommit = "failed-commit"
 	UnprovenNotHealthy   = "unhealthy"
 )
@@ -72,6 +73,8 @@ func (p PromoteSource) Unproven() string {
 	switch {
 	case p.Commit == "" || p.LastResult == "":
 		return UnprovenNotDeployed
+	case p.LastResult == "not-ready":
+		return UnprovenNotReady
 	case p.LastResult != "succeeded":
 		return UnprovenRun
 	case p.FailedCommit != "":

@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/logview"
 )
 
 func newAuditCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -148,7 +149,7 @@ func newAuditVerifyCommand(program *cobracli.Program, state *notRunning, target 
 				if !d.Intact {
 					row["chain"] = "broken"
 					if p, ok := problems[d.Date]; ok {
-						row["detail"] = problemDetail(p)
+						row["detail"] = logview.ProblemDetail(p)
 					}
 				}
 				target.label(c, row)
@@ -166,21 +167,6 @@ func newAuditVerifyCommand(program *cobracli.Program, state *notRunning, target 
 			return nil
 		},
 	}
-}
-
-// problemDetail is the sentence for the first problem of a day.
-func problemDetail(p control.HostLogProblem) string {
-	switch p.Code {
-	case "unparsable-line":
-		return fmt.Sprintf("line %d does not parse as a log entry", p.Line)
-	case "bad-genesis":
-		return fmt.Sprintf("the first entry (line %d) does not chain from the genesis hash", p.Line)
-	case "missing-entries":
-		return fmt.Sprintf("entries before sequence %d (line %d) are missing without a retention cut", p.Seq, p.Line)
-	case "chain-broken":
-		return fmt.Sprintf("entry with sequence %d (line %d) does not chain from the previous entry", p.Seq, p.Line)
-	}
-	return fmt.Sprintf("%s at line %d", p.Code, p.Line)
 }
 
 // hostCall calls the host service and turns a failure into a diagnostic with a next step.
@@ -201,7 +187,7 @@ func hostFailure(err error) error {
 	switch {
 	case errors.Is(err, client.ErrNotRunning):
 		return &cli.Failure{Code: output.CodeUnreachable, Message: "the host service is not running",
-			NextStep: "Start it with 'sudo systemctl start qhost', then run the command again.", Cause: err}
+			NextStep: "Run 'qhost doctor' to find the cause, or start it with 'sudo systemctl start qhost', then run the command again.", Cause: err}
 	case errors.As(err, &remote) && (remote.Code == control.CodeNotAdmin || remote.Code == control.CodeNoAccess):
 		return &cli.Failure{Code: output.CodePermission, Message: "qhost is reserved for administrators (sudo)",
 			NextStep: "Ask an administrator for access, or run the command as root.", Cause: err}

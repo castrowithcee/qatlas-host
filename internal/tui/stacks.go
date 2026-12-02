@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -84,8 +83,10 @@ type stackState int
 const (
 	stateNotDeployed stackState = iota
 	stateDeployed
+	stateObserving
 	statePending
 	stateFailed
+	stateNotReady
 	stateNeedsDirs
 	statePinned
 	stateContainerFailed
@@ -128,6 +129,8 @@ type stackRow struct {
 	promoteSource string
 	promote       promoteView // what the row shows of the promote source
 	state         stackState
+	// observeUntil is the end of the running observation; set with stateObserving only.
+	observeUntil time.Time
 	// lastResult is the result of the last finished run, lastAt its start; zero when only the status knew it.
 	lastResult string
 	lastAt     time.Time
@@ -173,7 +176,7 @@ func buildRows(s snapshot) []stackRow {
 		// Another source's entry of the name, such as one blocked by name-collision, adds only its findings.
 		if primary(s.status.Engine.Stacks, i) {
 			source[k] = st.Source
-			r.state = stateOf(st)
+			r.setState(st)
 			r.lastResult = st.LastRun
 		}
 		for _, f := range st.Findings {
@@ -271,14 +274,8 @@ func stateOf(st control.StackStatus) stackState {
 		return stateContainerFailed
 	case slices.ContainsFunc(st.Findings, func(f control.FindingInfo) bool { return f.Kind == findingDataDirMissing }):
 		return stateNeedsDirs
-	case slices.Contains(failedResults, st.LastRun):
-		return stateFailed
-	case st.Pending != "":
-		return statePending
-	case st.Deployed != "":
-		return stateDeployed
 	}
-	return stateNotDeployed
+	return runState(st)
 }
 
 // applyUpdates takes the versions of the update detection, which are newer than the working copy's when the
@@ -323,69 +320,6 @@ func applyUpdates(r *stackRow, su control.StackUpdates) {
 	}
 }
 
-// stackColumns are the columns of the Stacks area; tones colours a cell by its text.
-func stackColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []kittui.Column {
-	short := func(pairs ...kittui.TextID) map[string]string {
-		m := map[string]string{}
-		for i := 0; i+1 < len(pairs); i += 2 {
-			if long, s := t.Lookup(pairs[i]), t.Lookup(pairs[i+1]); long != s {
-				m[long] = s
-			}
-		}
-		return m
-	}
-	tone := func(cell string) kittui.TextStyle {
-		if t, ok := tones[cell]; ok {
-			return t
-		}
-		return kittui.StyleText
-	}
-	return []kittui.Column{
-		{Title: textColStack},
-		{Title: textColCurrent},
-		{Title: textColAvailable, Short: short(textAvailError, textAvailErrorS, textAvailNotComparable, textAvailNotComparableS)},
-		{Title: textColMode, Optional: true},
-		{Title: textColState, Tone: tone, Short: short(textStateRollbackPause, textStateRollbackPauseS,
-			textStateCtrFailed, textStateCtrFailedS, textStateRepairHalted, textStateRepairHaltedS, textStatePending, textStatePendingS, textStateNotDeployed, textStateNotDeployedS,
-			textStateUnreadable, textStateUnreadableS, textStateNeedsDirs, textStateNeedsDirsS, textStateFailed, textStateFailedS)},
-		{Title: textColLastRun, Optional: true, Tone: tone},
-		{Title: textColFindings, Flex: true, Tone: tone},
-	}
-}
-
-var stateTexts = map[stackState]kittui.TextID{
-	stateRunning: textStateRunning, stateRollbackPause: textStateRollbackPause, stateUnreadable: textStateUnreadable,
-	stateRemoved: textStateRemoved, stateStopped: textStateStopped, statePaused: textStatePaused, statePinned: textStatePinned,
-	stateContainerFailed: textStateCtrFailed, stateRepairHalted: textStateRepairHalted,
-	stateFailed: textStateFailed, statePending: textStatePending, stateDeployed: textStateDeployed,
-	stateNotDeployed: textStateNotDeployed, stateNeedsDirs: textStateNeedsDirs,
-}
-
-var stateTones = map[stackState]kittui.TextStyle{
-	stateRunning: kittui.StyleActive, stateRollbackPause: kittui.StyleFail, stateUnreadable: kittui.StyleFail,
-	stateRemoved: kittui.StyleHint, stateStopped: kittui.StyleWarn, statePaused: kittui.StyleWarn, statePinned: kittui.StyleWarn,
-	stateContainerFailed: kittui.StyleFail, stateRepairHalted: kittui.StyleFail,
-	stateFailed: kittui.StyleFail, statePending: kittui.StyleWarn, stateDeployed: kittui.StyleOK,
-	stateNotDeployed: kittui.StyleHint, stateNeedsDirs: kittui.StyleWarn,
-}
-
-var failureKinds = map[string]kittui.TextID{
-	"exited": textFailureExited, "unhealthy": textFailureUnhealthy, "restart-loop": textFailureRestartLoop,
-	"missing": textFailureMissing,
-}
-
-// lastRunLayout is the time of the last run; the year is left out to keep the column narrow.
-const lastRunLayout = "01-02 15:04"
-
-var resultTexts = map[string]kittui.TextID{
-	"succeeded": textResultSucceeded, "failed": textResultFailed, "rolled-back": textResultRolledBack,
-	"rollback-failed": textResultRollbackFailed,
-}
-
-var modeTexts = map[string]kittui.TextID{
-	"automatic": textModeAutomatic, "manual": textModeManual, "none": textModeNone,
-}
-
 // cells translates a row into the cells of stackColumns and records the tone of the cells that carry one.
 func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string]kittui.TextStyle) []string {
 	none := t.Lookup(textNoValue)
@@ -419,22 +353,10 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 	case "webhook":
 		mode = t.Lookup(textCellWebhook, mode)
 	}
-	state := t.Lookup(stateTexts[r.state])
+	state := r.stateCell(t, loc)
 	tones[state] = stateTones[r.state]
 
-	last := none
-	if r.lastResult != "" {
-		last = r.lastResult
-		if id, ok := resultTexts[last]; ok {
-			last = t.Lookup(id)
-		}
-		if !r.lastAt.IsZero() {
-			last += " " + r.lastAt.In(loc).Format(lastRunLayout)
-		}
-		if slices.Contains(failedResults, r.lastResult) {
-			tones[last] = kittui.StyleFail
-		}
-	}
+	last := lastRunCell(r, t, loc, tones, none)
 
 	var parts []string
 	if r.errors > 0 {
@@ -452,46 +374,4 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 		}
 	}
 	return []string{r.name, current, available, mode, state, last, findings}
-}
-
-// itemIDs gives every row a list ID that holds no control character. Names that escape to the same text get a
-// counter, so no row is lost.
-func itemIDs(rows []stackRow) []kittui.ItemID {
-	names := make([]string, len(rows))
-	for i, r := range rows {
-		names[i] = r.name
-	}
-	ids := uniqueIDs(names)
-	// A name that two engines have gets the engine in its ID, so the ID names one stack of one engine.
-	count := map[string]int{}
-	for _, r := range rows {
-		count[r.name]++
-	}
-	var dup []string
-	var at []int
-	for i, r := range rows {
-		if count[r.name] > 1 {
-			dup, at = append(dup, r.engine+"\x00"+r.name), append(at, i)
-		}
-	}
-	for j, id := range uniqueIDs(dup) {
-		ids[at[j]] = id
-	}
-	return ids
-}
-
-// uniqueIDs is itemIDs for any names.
-func uniqueIDs(names []string) []kittui.ItemID {
-	ids := make([]kittui.ItemID, len(names))
-	used := map[kittui.ItemID]bool{}
-	for i, name := range names {
-		base := kittui.Escape(name)
-		id := kittui.ItemID(base)
-		for n := 2; used[id] || id == ""; n++ {
-			id = kittui.ItemID(base + "#" + strconv.Itoa(n))
-		}
-		used[id] = true
-		ids[i] = id
-	}
-	return ids
 }

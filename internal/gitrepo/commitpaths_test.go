@@ -11,14 +11,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-func wantNoCommitTempLeft(t *testing.T) {
-	t.Helper()
-	if left, _ := filepath.Glob(filepath.Join(os.TempDir(), "qhost-commit-*")); len(left) > 0 {
-		t.Fatalf("temporary directories left: %v", left)
-	}
-}
-
 func TestCommitPathsCommitsExactlyThePathsAndMovesTheBranch(t *testing.T) {
+	isolateTempDir(t, "qhost-commit-*")
 	ctx := context.Background()
 	f := newRemote(t)
 	r, _ := cloneFixture(t, f)
@@ -68,7 +62,6 @@ func TestCommitPathsCommitsExactlyThePathsAndMovesTheBranch(t *testing.T) {
 	if got := readFile(t, filepath.Join(r.dir, "README.md")); got != "foreign edit\n" {
 		t.Fatalf("README = %q", got)
 	}
-	wantNoCommitTempLeft(t)
 }
 
 func TestCommitPathsKeepsTheHostsOwnFilesOut(t *testing.T) {
@@ -104,6 +97,7 @@ func TestCommitPathsKeepsTheHostsOwnFilesOut(t *testing.T) {
 }
 
 func TestCommitPathsRefusals(t *testing.T) {
+	isolateTempDir(t, "qhost-commit-*")
 	ctx := context.Background()
 	f := newRemote(t)
 	r, _ := cloneFixture(t, f)
@@ -138,7 +132,6 @@ func TestCommitPathsRefusals(t *testing.T) {
 	if _, err := r.CommitPaths(ctx, head, []string{"web/link"}, nil, "m"); !errors.Is(err, ErrNotRegular) {
 		t.Fatalf("link: err = %v", err)
 	}
-	wantNoCommitTempLeft(t)
 }
 
 func TestCommitPathsRefusesASecretBeforeAnythingIsPushed(t *testing.T) {
@@ -249,5 +242,29 @@ func TestCommitPathsInLocalMode(t *testing.T) {
 	}
 	if _, err := r.CommitPaths(ctx, head, []string{"README.md"}, nil, "m"); !errors.Is(err, ErrHeadMoved) {
 		t.Fatalf("old head: err = %v", err)
+	}
+}
+
+func TestCommitPathsTakesReadOnlyMountedConfigurationAndNamesRefusedPaths(t *testing.T) {
+	ctx := context.Background()
+	f := newRemote(t)
+	f.commit(map[string]string{"web/compose.yaml": "x\n"})
+	r, _ := cloneFixture(t, f)
+	head, _ := r.Head(ctx)
+	list := []stacks.Stack{{
+		Name: "web", Folder: "web", BindMounts: []string{"conf", "one.yaml", "data", "rw.yaml"},
+		Refs: stacks.Refs{Dirs: []string{"web/conf"}, Files: []string{"web/one.yaml"}, Writable: []string{"web/rw.yaml"}},
+	}}
+	writeTree(t, r.dir, map[string]string{"web/conf/a.yaml": "x\n", "web/one.yaml": "x\n", "web/data/b": "x\n", "web/rw.yaml": "x\n"})
+	_, err := r.CommitPaths(ctx, head, []string{"web/rw.yaml"}, list, "m")
+	var at *PathError
+	if !errors.Is(err, ErrExcluded) || !errors.As(err, &at) || at.Path != "web/rw.yaml" {
+		t.Fatalf("writable file: %v", err)
+	}
+	if _, err := r.CommitPaths(ctx, head, []string{"web/data/b"}, list, "m"); !errors.Is(err, ErrExcluded) {
+		t.Fatalf("writable folder: %v", err)
+	}
+	if _, err := r.CommitPaths(ctx, head, []string{"web/conf/a.yaml", "web/one.yaml"}, list, "m"); err != nil {
+		t.Fatalf("read-only configuration: %v", err)
 	}
 }

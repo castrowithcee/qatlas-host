@@ -95,8 +95,8 @@ func TestDetailDropsAnswersOfAStackThatWasLeft(t *testing.T) {
 }
 
 func TestDetailScrollsAndKeepsItsPlace(t *testing.T) {
-	// 100 columns: the key line of the detail takes both lines and the counter still has room at the end of the second.
-	m := newTestModel(t, i18n.English, demoBackend(), 100, 14)
+	// 110 columns: the key line of the detail takes both lines and the counter still has room at the end of the second.
+	m := newTestModel(t, i18n.English, demoBackend(), 110, 14)
 	send(m, "enter")
 	first := m.render()
 	if !strings.Contains(first, "demo-stack") || !strings.Contains(first, fmt.Sprintf("/%d", m.detail.total)) {
@@ -455,7 +455,7 @@ func TestOverviewOnlyReads(t *testing.T) {
 	send(m, "enter", "R", "esc", "3", "enter", "L", "R", "esc", "esc")
 	for name := range b.calls {
 		switch name {
-		case "status", "stacks", "check", "updates", "runs", "log", "changelog", "backups", "secrets", "containers", "proposals", "grantlist":
+		case "status", "stacks", "check", "updates", "runs", "log", "changelog", "backups", "secrets", "containers", "proposals", "grantlist", "settings":
 		default:
 			t.Errorf("unexpected call %s", name)
 		}
@@ -479,7 +479,7 @@ func TestNarrowAndWideLayoutsKeepTheirWidth(t *testing.T) {
 }
 
 func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testing.T) {
-	const width, rows = 100, 14 // see TestDetailScrollsAndKeepsItsPlace
+	const width, rows = 110, 14 // see TestDetailScrollsAndKeepsItsPlace
 	tall := newTestModel(t, i18n.English, demoBackend(), width, 120)
 	send(tall, "enter")
 	tall.render()

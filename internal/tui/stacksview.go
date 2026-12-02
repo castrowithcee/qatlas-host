@@ -15,6 +15,9 @@ func (m *Model) stacksView(width, height int) string {
 	if m.set.keyOpen {
 		return m.keyView(width, height)
 	}
+	if p := m.shownProgress(); p != nil {
+		return m.progressView(p, width, height)
+	}
 	if h := m.shownHistory(); h != nil {
 		return m.stackHistoryView(h, width, height)
 	}
@@ -68,6 +71,9 @@ func (m *Model) keyView(width, height int) string {
 
 // stacksFooter is the key line of the Stacks area: the keys of the marked row, and adding a folder in every case.
 func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
+	if p := m.shownProgress(); p != nil {
+		return m.progressFooter(p, common)
+	}
 	if h := m.shownHistory(); h != nil {
 		return append(m.stackHistoryFooter(h), common...)
 	}
@@ -90,6 +96,9 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 		if f.Kind != control.SourceKindRemote {
 			own = append(own, kittui.Hint{Action: actRemote, Label: textKeyRemote, Priority: 3})
 		}
+		if f.GitUnsafe != "" {
+			own = append(own, kittui.Hint{Action: actSecure, Label: textKeySecure, Priority: 2})
+		}
 		own = append(own, m.changesHint(f)...)
 		own = append(own, historyHint)
 		own = append(own, kittui.Hint{Action: actFiles, Label: textKeyFiles, Priority: 3},
@@ -101,7 +110,7 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 		common = append([]kittui.Hint{add}, common...)
 	}
 	if m.setupOffered() {
-		common = append(common, kittui.Hint{Action: actSetupDeploy, Label: textKeySetupDeploy, Priority: 3})
+		common = append(common, m.setupHints()...)
 	}
 	return m.listFooter(m.list, len(m.rows)+len(m.set.folderData), textKeyDetails, common, nav)
 }

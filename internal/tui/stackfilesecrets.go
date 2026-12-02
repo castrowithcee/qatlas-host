@@ -94,14 +94,19 @@ func (m *Model) offerSecretsDeploy(p string) {
 	}
 }
 
-// deployNow deploys the stack as the Deploy key of the list does: as root directly, else through a grant that
-// covers it or through sudo, after the question that names the command.
+// deployNow deploys the stack as the Deploy key of the list does: as root directly or, during an observation, after
+// the question of the deploy, else through a grant that covers it or through sudo, after the question that names the
+// command.
 func (m *Model) deployNow(stack, engine string) tea.Cmd {
 	if m.busy() {
 		m.warn(m.text.Lookup(textActionBusy))
 		return nil
 	}
 	p := plan{kind: kindDeploy, stacks: []string{stack}, engines: []string{engine}}
+	if m.euid() == 0 && m.observeOf(engine, stack) != nil {
+		// The question of the deploy names what it does to the running observation.
+		return m.beginPlan(p, stack, engine, false)
+	}
 	if m.euid() == 0 {
 		return m.start(p)
 	}

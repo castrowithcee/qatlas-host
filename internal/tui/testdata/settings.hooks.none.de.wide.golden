@@ -1,6 +1,6 @@
 ◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
    1 ▤ Stacks   2 ▣ Stack-Details   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System         
-   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  [Webhooks]                                          
+   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  [Webhooks]  Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse qhost sofort einen Stack    │
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-n Empfänger einrichten  e Adresse  esc Zurück  R Neu laden  1-7 Bereich  q Beenden                                      
+n Empfänger einrichten  e Adresse  esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden                              

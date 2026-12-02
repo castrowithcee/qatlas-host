@@ -3,21 +3,21 @@
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
-  Backup╔═ Backup eines Stacks ════════════════════════════════════════╗en      
-  bleibe║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
-        ║                                                              ║        
-        ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╗
-> Dateno║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║       ║
-        ║ beim nächsten Update.                                        ║═══════╝
-        ║ Datenordner: data/db                                         ║ werden 
-        ║ Volumes: app-data, old-volume                                ║───────╮
-  Volume║ Befehl: pg_dump --clean                                      ║       │
-        ║ die neuesten 3 behalten                                      ║───────╯
-        ║ nach 30 Tagen entfernen                                      ║───────╮
-  Befehl║                                                              ║       │
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-  …     ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
+  bleiben unverändert.                                                          
+        ╔═ Backup eines Stacks ════════════════════════════════════════╗        
+  …     ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
+        ║                                                              ║───────╮
+  Befehl║ Im Stack-Repository entsteht ein Commit mit den neuen        ║       │
+        ║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────╯
+        ║ beim nächsten Update.                                        ║═══════╗
+> Aufbew║ backup.retention.keep: 3 -> 4                                ║       ║
+        ║                                                              ║═══════╝
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║1; leer 
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
+        ╚══════════════════════════════════════════════════════════════╝───────╮
+  Höchstalter (Tage)       │ 30                                                │
+                           ╰───────────────────────────────────────────────────╯
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             

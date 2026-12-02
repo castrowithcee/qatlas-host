@@ -74,7 +74,7 @@ func TestReturnTakesTheVersionsFromTheParentOfTheRunCommit(t *testing.T) {
 	if c.Path != "web/.env" || c.Message != "Return web APP_VERSION from 1.2.0 to 1.0.0" || c.Base != commit(2003) {
 		t.Fatalf("commit = %+v", c)
 	}
-	wantSteps(t, r, "stop", "backup", "pull", "up", "check")
+	wantSteps(t, r, "pull", "stop", "backup", "up", "check")
 	st := r.stack("web")
 	if st.Deployed != commit(2004) || st.LastRun.Trigger != TriggerReturn || st.LastRun.Result != ResultSucceeded ||
 		st.LastRun.Backup != backupOf(commit(2003)) || st.Observe != nil || st.Pin == nil || st.Paused != nil || st.FailedCommit != "" {
@@ -129,7 +129,7 @@ func TestReturnWithDataRestoresTheBackupOfTheTargetRunAfterTheCurrentBackup(t *t
 	if err != nil || res.Result != ResultSucceeded || res.Backup != backupOf(commit(1)) {
 		t.Fatalf("result = %+v, %v", res, err)
 	}
-	wantSteps(t, r, "has "+backupOf(commit(1)), "stop", "backup", "restore "+backupOf(commit(1)), "pull", "up", "check")
+	wantSteps(t, r, "has "+backupOf(commit(1)), "pull", "stop", "backup", "restore "+backupOf(commit(1)), "up", "check")
 	if !strings.Contains(r.runLog(r.stack("web")), "step restore") {
 		t.Fatal("the log has no restore step")
 	}
@@ -297,9 +297,9 @@ func TestFailedReturnRestoresTheCurrentDataRevertsAndDoesNotPin(t *testing.T) {
 		failStep string
 		steps    []string
 	}{
-		"check": {"check", []string{"stop", "backup", "restore " + backupOf(commit(1)), "pull", "up", "check",
+		"check": {"check", []string{"pull", "stop", "backup", "restore " + backupOf(commit(1)), "up", "check",
 			"stop", "restore " + backupOf(commit(2003)), "up", "check"}},
-		"restore": {"restore " + backupOf(commit(1)), []string{"stop", "backup", "restore " + backupOf(commit(1)),
+		"restore": {"restore " + backupOf(commit(1)), []string{"pull", "stop", "backup", "restore " + backupOf(commit(1)),
 			"stop", "restore " + backupOf(commit(2003)), "up", "check"}},
 	} {
 		t.Run(name, func(t *testing.T) {

@@ -12,18 +12,21 @@ Auf einer Ordnerzeile:
 - {fetch} ruft das Remote jetzt ab. Nur bei einem Klon.
 - {edit} öffnet den Deploy-Schlüssel des Ordners. Nur bei einem Klon.
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
+- {secure} macht das .git eines Ordners nur für root beschreibbar, wenn die Zeile sagt, dass dort kein Git läuft. Ohne root läuft sudo qhost source secure.
 - {delete} löst den Ordner.
 - {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat.
 
+Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird, außer ein Lauf ist aktiv oder ein Fehler wird gezeigt. Die Details des Stacks erklären die Beobachtung.
+
 Auf einer Stack-Zeile:
 
-- {enter} öffnet den Stack. {toggle} markiert ihn für eine Aktion.
+- {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion. Solange die HTTP-Prüfung des Stacks nicht besteht, nach einem Lauf, der ihn gestartet hat, oder wenn der Monitor sie scheitern sieht, steht der Zustand als nicht bereit in der Warnfarbe statt des grünen deployt. Er endet, sobald die Prüfung wieder besteht, oder mit dem Zurückrollen am Ende der Beobachtungszeit.
 - {update}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
 
 Auf jeder Zeile:
 
 - {search} filtert die Liste. {reload} liest sie neu.
-- {setupdeploy} richtet einen Deploy-Dienst ein, angezeigt wo einer hinzukommen kann.
+- {setupdeploy} richtet einen Deploy-Dienst ein, angezeigt wo einer hinzukommen kann, oder repariert einen, der nicht antwortet.
 - {area} wechselt den Bereich.
 
 In der Dateiansicht eines Ordners, geöffnet mit {files}:

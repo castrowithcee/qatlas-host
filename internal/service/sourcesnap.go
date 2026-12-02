@@ -12,6 +12,8 @@ type sourceSnapshot struct {
 	conf sourceConfig
 	snap engine.Snapshot
 	err  error // set when the engine state of the source cannot be read
+	// log reads a run log of the source; nil when the snapshot was not made from an engine.
+	log func(id string) (string, error)
 }
 
 // snapshots returns the state of every source in source order, or the first error.
@@ -31,7 +33,7 @@ func (s *sourceSet) snapshotsEach() []sourceSnapshot {
 	var out []sourceSnapshot
 	for _, src := range s.sources() {
 		snap, err := src.eng.Snapshot()
-		out = append(out, sourceSnapshot{conf: src.conf, snap: snap, err: err})
+		out = append(out, sourceSnapshot{conf: src.conf, snap: snap, err: err, log: src.eng.Log})
 	}
 	return out
 }

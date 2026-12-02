@@ -1,6 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
    1 ▤ Stacks   2 ▣ Stack detail   3 ▶ Runs   4 ⚙ Settings  [5 ▦ Containers]  6 ◈ Proposals   7 ◎ System                
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                       [ n adopt ] [ S start ] [ o log ]
   legacy-blog-db-1                                                                                                      
                                                                                                                         
   group     foreign project legacy-blog                                                                                 
@@ -9,6 +10,9 @@
   uptime    -                                                                                                           
   restarts  0                                                                                                           
                                                                                                                         
+╭─ Health check ───────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ no health check                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Ports ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ none                                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -33,8 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-esc back  o log  S start  X stop  Z restart  n adopt  R reload  1-7 area  q quit                              ↑/↓ scroll
+esc back  X stop  Z restart  m menu  R reload  1-7 area  q quit                                               ↑/↓ scroll

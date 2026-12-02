@@ -13,7 +13,7 @@ import (
 
 // registerStackActionCommands registers stack.start, stack.stop and stack.restart. Only stacks of the working
 // copy are accepted; anything else is answered as no such stack.
-func registerStackActionCommands(r *control.Registry, eng *sourceSet, redact func(string) string, log *slog.Logger) error {
+func registerStackActionCommands(r *control.Registry, eng *sourceSet, redact func(stack, text string) string, log *slog.Logger) error {
 	handler := func(action string) control.Handler {
 		return func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.StackActionArgs
@@ -27,7 +27,7 @@ func registerStackActionCommands(r *control.Registry, eng *sourceSet, redact fun
 			defer cancel()
 			err := eng.StackAction(ctx, a.Stack, action)
 			if err != nil {
-				ans := stackActionAnswer(err, redact)
+				ans := stackActionAnswer(err, func(t string) string { return redact(a.Stack, t) })
 				result := "failed"
 				var ce *control.Error
 				if errors.As(ans, &ce) {
@@ -44,7 +44,7 @@ func registerStackActionCommands(r *control.Registry, eng *sourceSet, redact fun
 		control.StackStartCommand: engine.ActionStart, control.StackStopCommand: engine.ActionStop,
 		control.StackRestartCommand: engine.ActionRestart,
 	} {
-		if err := r.Register(command, inStack(changing(handler(action)), stackField)); err != nil {
+		if err := r.Register(command, inStack(changing(noticed(eng, action, handler(action))), stackField)); err != nil {
 			return err
 		}
 	}

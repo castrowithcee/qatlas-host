@@ -94,11 +94,15 @@ func (n *notifyService) runEvent(ev engine.Event) {
 	n.disp.Submit(notifier.Event{Type: ev.Kind, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Cause: ev.Cause})
 }
 
-// monitorEvent queues the notice of a failed or recovered container or of a halted repair. It only queues, so it
-// never holds the monitor.
+// monitorEvent queues the notice of a failed or recovered container, of a halted repair or of a change of the
+// readiness. It only queues, so it never holds the monitor.
 func (n *notifyService) monitorEvent(ev MonitorEvent) {
 	typ := notifier.EventContainerFailed
 	switch {
+	case ev.Kind == engine.FailureNotReady && ev.Recovered:
+		typ = notifier.EventReady
+	case ev.Kind == engine.FailureNotReady:
+		typ = notifier.EventNotReady
 	case ev.Recovered:
 		typ = notifier.EventRecovered
 	case ev.Halted:
