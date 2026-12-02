@@ -4,7 +4,7 @@ keywords: [committen, Push, abgelehnt, Secrets, geschützter Branch, Läufe]
 ---
 # Änderungen committen
 
-Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. qhost prüft, dass jeder Stack der Dateien noch lädt und kein Secret mitgeht, und committet die Dateien, wie sie jetzt sind. Bei einem Klon pusht es den Commit auch. Der normale Lauf rollt danach ihre Stacks aus. Ohne root zeigt die Frage den sudo-Befehl, den Ja ausführt.
+Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. qhost prüft, dass jeder Stack der Dateien noch lädt und kein Secret mitgeht, und committet die Dateien, wie sie jetzt sind. Bei einem Klon pusht es den Commit auch. Der normale Lauf rollt danach ihre Stacks aus, Dateien außerhalb der Stacks lösen keinen Lauf aus. Ohne root zeigt die Frage den sudo-Befehl, den Ja ausführt.
 
 - {yes} committet. {no} bricht ab, und {enter} nimmt die markierte Antwort, das ist Abbrechen.
 - {up} und {down} blättern in der Frage.

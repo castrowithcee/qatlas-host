@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/castrowithcee/qatlas-kit/docker"
+
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -45,7 +47,15 @@ var (
 // the engine at socket (DefaultDockerSocket when empty), real clock.
 func New(backups Backups, stateDir, socket string) *Deployer {
 	x := &Executor{Runner: &ExecRunner{}, Env: ProductionEnv(os.Getenv, stateDir, socket)}
-	return &Deployer{Exec: x, Checker: &Checker{Exec: x}, Backups: backups}
+	k := &Checker{Exec: x}
+	if socket == "" {
+		socket = DefaultDockerSocket
+	}
+	// Without a client the check keeps its plain deadline.
+	if c, err := docker.New(docker.Options{Socket: socket}); err == nil {
+		k.Inspect = c
+	}
+	return &Deployer{Exec: x, Checker: k, Backups: backups}
 }
 
 // Stop implements engine.Deployer.

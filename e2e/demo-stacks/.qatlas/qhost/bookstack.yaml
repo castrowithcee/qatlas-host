@@ -1,4 +1,4 @@
-version: 1
+version: 2
 update:
   ceiling: minor
   tags:
@@ -25,4 +25,4 @@ backup:
 check:
   http:
     url: http://127.0.0.1:6875/status
-    timeout: 120s
+    ready_within: 120s

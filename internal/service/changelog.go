@@ -62,10 +62,13 @@ type changelogBudget struct{ left int }
 func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget) []control.ChangelogInfo {
 	var out []control.ChangelogInfo
 	f := c.fetcher()
+	done := map[string]bool{}
 	for _, it := range check.Items {
-		if it.Status != engine.UpdateAvailable || it.Selected == "" {
+		// The items of a variable shared by several images agree: fetch once.
+		if it.Status != engine.UpdateAvailable || it.Selected == "" || done[it.Variable] {
 			continue
 		}
+		done[it.Variable] = true
 		out = append(out, f.info(ctx, st, it.Variable, it.Image, it.Current, it.Selected, budget))
 	}
 	return out

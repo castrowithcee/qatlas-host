@@ -33,7 +33,7 @@ func newReadyRig(t *testing.T) *readyRig {
 	r.eng.now = func() time.Time { return r.clock.now }
 	r.dock.list = []docker.Container{ctr("1", "app"), ctr("2", "db")}
 	r.mon.HTTPChecks = func() map[string]stacks.HTTPCheck {
-		return map[string]stacks.HTTPCheck{"web": {URL: "http://web.example.invalid/health", Status: 200, Timeout: time.Minute}}
+		return map[string]stacks.HTTPCheck{"web": {URL: "http://web.example.invalid/health", Status: 200, ReadyWithin: time.Minute, RequestTimeout: 10 * time.Second}}
 	}
 	r.mon.Probe = func(context.Context, stacks.HTTPCheck) bool {
 		r.probes.Add(1)

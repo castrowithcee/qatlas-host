@@ -31,13 +31,18 @@ func committer(uid uint32) string {
 func commitAnswer(err error) error {
 	var secrets *gitrepo.SecretsError
 	var refused *gitrepo.RemoteRejectedError
+	var at *gitrepo.PathError
+	which := "a path"
+	if errors.As(err, &at) {
+		which = "the path " + printable(at.Path)
+	}
 	switch {
 	case errors.Is(err, gitrepo.ErrHeadMoved):
 		return control.NewError(control.CodeHeadMoved, "the branch moved since the changes were read; nothing was committed, read the changes again")
 	case errors.Is(err, engine.ErrNotChanged), errors.Is(err, gitrepo.ErrNotChanged), errors.Is(err, gitrepo.ErrUnchanged):
-		return control.NewError(control.CodeNotChanged, "a path is not a local change of the stack any more; nothing was committed, read the changes again")
+		return control.NewError(control.CodeNotChanged, which+" is not a local change of the stack any more; nothing was committed, read the changes again")
 	case errors.Is(err, gitrepo.ErrUnmerged), errors.Is(err, gitrepo.ErrExcluded), errors.Is(err, gitrepo.ErrNotRegular):
-		return control.NewError(control.CodeInvalid, "a path has an unresolved merge, is the host's own or is not a regular file; nothing was committed")
+		return control.NewError(control.CodeInvalid, which+" has an unresolved merge, is the host's own or is not a regular file; nothing was committed")
 	case errors.Is(err, engine.ErrUnreadable):
 		return control.NewError(control.CodeUnreadable, "a stack of the files does not load, so nothing was committed: "+
 			strings.TrimPrefix(printable(err.Error()), "the stack cannot be read: "))

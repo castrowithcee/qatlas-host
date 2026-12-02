@@ -8,7 +8,6 @@ import (
 	"regexp"
 	"slices"
 	"sort"
-	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 )
@@ -124,24 +123,20 @@ func validateProbeText(field string, v *string) (string, error) {
 }
 
 func validateHTTP(h HTTPSettings) (*HTTPCheck, error) {
-	rawURL, status, timeout := h.URL, h.Status, h.Timeout
+	rawURL, status := h.URL, h.Status
 	u, err := url.Parse(rawURL)
 	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		return nil, fmt.Errorf("check.http.url: must be an absolute http or https URL (got %q)", rawURL)
 	}
-	hc := &HTTPCheck{URL: rawURL, Status: 200, Timeout: defaultTimeout}
+	hc := &HTTPCheck{URL: rawURL, Status: 200}
 	if status != nil {
 		if *status < 100 || *status > 599 {
 			return nil, fmt.Errorf("check.http.status: must be between 100 and 599 (got %d)", *status)
 		}
 		hc.Status = *status
 	}
-	if timeout != nil {
-		d, err := time.ParseDuration(*timeout)
-		if err != nil || d < time.Second || d > 10*time.Minute {
-			return nil, fmt.Errorf("check.http.timeout: must be a duration between 1s and 10m (got %q)", *timeout)
-		}
-		hc.Timeout = d
+	if err := validateWaits(h, hc); err != nil {
+		return nil, err
 	}
 	var err2 error
 	if hc.Contains, err2 = validateProbeText("contains", h.Contains); err2 != nil {

@@ -4,9 +4,11 @@ import (
 	"context"
 	"errors"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -75,6 +77,11 @@ func load(t *testing.T, files map[string]string) []stacks.Stack {
 		if err := os.WriteFile(p, []byte(body), mode); err != nil {
 			t.Fatal(err)
 		}
+	}
+	// A repository, so that git can tell which mounted folders it tracks.
+	t.Setenv("GIT_CONFIG_GLOBAL", "/dev/null")
+	if out, err := exec.Command("git", "-C", root, "init", "-q").CombinedOutput(); err != nil {
+		t.Fatalf("git init: %v: %s", err, out)
 	}
 	list, err := stacks.Load(root)
 	if err != nil {
@@ -180,9 +187,6 @@ func TestFunctions(t *testing.T) {
 		{"no semver core", with(demoFiles(), map[string]string{".env": "DEMO_VERSION=1.2\n"}), FuncUpdate, false, "none", "no MAJOR.MINOR.PATCH core", "DEMO_VERSION"},
 		{"default version", with(demoFiles(), map[string]string{"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${OTHER_VERSION:-2.0.0}\n"}),
 			FuncUpdate, false, "none", "default in the compose file", "OTHER_VERSION"},
-		{"variable of two images", with(demoFiles(), map[string]string{
-			"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n  db:\n    image: registry.example.test/demo/db:${DEMO_VERSION}\n",
-			settingsKey:    "version: 1\n"}), FuncUpdate, false, "manual", "more than one image", "own"},
 		{"one image fixed beside an updatable one", with(demoFiles(), map[string]string{
 			"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n  db:\n    image: registry.example.test/demo/db:16.4.0\n",
 			settingsKey:    "version: 1\nupdate:\n  mode: automatic\n"}), FuncUpdate, true, "automatic", "not updated: service db", "${SERVICE_VERSION}"},
@@ -195,7 +199,7 @@ func TestFunctions(t *testing.T) {
 		{"backup", with(demoFiles(), map[string]string{settingsKey: withBackup}), FuncBackup, true, "", "data/db and the volumes state", ""},
 		{"backup without a section", with(demoFiles(), map[string]string{settingsKey: "version: 1\n"}), FuncBackup, false, "", "no backup section", "qhost stack settings set demo-stack"},
 		{"backup path outside data", with(demoFiles(), map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [config]\n"}),
-			FuncBackup, false, "", "config is not below data/", "backup.paths"},
+			FuncBackup, false, "", "config is not a data folder", "backup.paths"},
 		{"backup of a broken stack", with(demoFiles(), map[string]string{settingsKey: "version: 1\nbackup:\n  paths: [../x]\n"}), FuncBackup, false, "", "cannot be read", "deploy problem"},
 
 		{"redact secrets.env", with(demoFiles(), map[string]string{".env": goodEnv + "API_TOKEN=x\n"}), FuncRedact, true, "", "secrets.env (1 key(s)) and of the .env keys named like a secret (API_TOKEN)", ""},
@@ -572,6 +576,27 @@ func TestLaterComposeFileOverridesTheHealthcheck(t *testing.T) {
 	})
 	if f := has(checkFiles(t, files, fakeGit{}), RuleWeakHealthcheck); f != nil {
 		t.Fatalf("unexpected %+v", *f)
+	}
+}
+
+func TestSlowFirstProbeWarnsWithTheFix(t *testing.T) {
+	probes := SlowProbes(map[string][]SlowProbe{"demo-stack": {{Container: "app", Delay: 5 * time.Minute}}})
+	rep, err := Check(context.Background(), load(t, demoFiles()), fakeGit{}, false, probes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []Finding
+	for _, f := range rep[0].Findings {
+		if f.Rule == RuleSlowFirstProbe {
+			got = append(got, f)
+		}
+	}
+	if len(got) != 1 || got[0].Severity != SeverityWarning || !strings.Contains(got[0].Cause, "container app") ||
+		!strings.Contains(got[0].Cause, "5m0s") || !strings.Contains(got[0].Fix, "start_interval") {
+		t.Errorf("findings = %+v", got)
+	}
+	if strings.Contains(strings.Join(rules(checkFiles(t, demoFiles(), fakeGit{})), " "), RuleSlowFirstProbe) {
+		t.Error("no probes, no finding")
 	}
 }
 

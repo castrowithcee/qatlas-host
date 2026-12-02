@@ -180,8 +180,8 @@ func (r *Repo) baseRef(ctx context.Context) (string, error) {
 // FastForward moves the checked-out branch to commit, a full commit id the caller read before, and only if that
 // is a fast-forward. Naming the commit keeps a fetch that moves the remote-tracking ref in between from moving
 // the branch further. It never resets, stashes or checks out: git itself refuses when the update would
-// overwrite a local change, and a diverged branch stays untouched. Callers still check Status first, because
-// git would merge around local changes that do not collide with the update.
+// overwrite a local change, naming its path, and a diverged branch stays untouched. Local changes the update
+// does not touch stay as they are.
 func (r *Repo) FastForward(ctx context.Context, commit string) error {
 	if !hexRe.MatchString(commit) {
 		return errors.New("commit must be a full lowercase commit id")

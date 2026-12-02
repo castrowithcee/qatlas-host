@@ -97,6 +97,10 @@ scenario_uninstall() {
 	docker exec "$host" test -f "$un_template" || fail "a refused uninstall deleted $un_template"
 
 	step 'sudo qhost uninstall removes both services and the instance and keeps state, users, containers and stack folders'
+	# The test drop-in of the instance (scenario_rootless_instance) is not the program's; it goes first, so the
+	# empty drop-in folder can go with the instance.
+	docker exec "$host" sh -ec "rm -f /etc/systemd/system/$un_unit.d/15-e2e-run-gap.conf && systemctl daemon-reload" ||
+		fail "cannot remove the test drop-in of $un_unit"
 	out=$(as_admin 'sudo qhost uninstall --yes --confirm 2>&1') || fail "uninstall failed: $out"
 	for want in "systemctl disable --now $un_unit" "rm $un_rule" "rm $un_template"; do
 		printf '%s' "$out" | grep -qF -- "$want" || fail "the steps of the uninstall do not show '$want': $out"
