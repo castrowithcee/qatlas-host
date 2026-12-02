@@ -159,3 +159,15 @@ func settingsAnswer(err error, redact func(string) string) error {
 	}
 	return control.NewError(control.CodeRemote, printable(redact(err.Error())))
 }
+
+// currentSettings returns the settings the stack has now in their wire form, nil when it has none.
+func (s *sourceSet) currentSettings(name string) (*control.StackSettings, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), control.StackSettingsTimeout)
+	defer cancel()
+	st, err := s.LoadStack(ctx, name)
+	if err != nil || st.Rules == nil {
+		return nil, err
+	}
+	out, err := settingsOf(st.Rules)
+	return &out, err
+}

@@ -258,7 +258,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		store: grantStore, users: admins.Database{Group: db.group, Passwd: db.passwd}, now: grantNow,
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
-	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc}
+	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
+		currentSettings: eng.currentSettings}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
