@@ -215,6 +215,8 @@ type Config struct {
 	Interval time.Duration
 	// RunTimeout bounds one run, DefaultRunTimeout when zero.
 	RunTimeout time.Duration
+	// Queue lets the runs of the engines that share it run one after another; nil lets them run side by side.
+	Queue *Queue
 	// Clock and Jitter are replaced by tests. Jitter returns a delay in [0, max).
 	Clock  Clock
 	Jitter func(max time.Duration) time.Duration
@@ -843,7 +845,8 @@ func (e *Engine) runnable(ctx context.Context, b Binding, name string) (stacks.S
 }
 
 // start takes the stack's slot and a hold on the working copy and launches the run; u, when set, makes it the
-// rollback of that update. The caller holds the working-copy lock.
+// rollback of that update. The run takes its place in the queue here, so the runs of one poll keep their order.
+// The caller holds the working-copy lock.
 func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *undo) (RunInfo, error) {
 	if err := checkGit(b.Copy); err != nil {
 		return RunInfo{}, err
@@ -896,6 +899,9 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 		e: e, b: b, st: st, deployed: deployed, held: true, undo: u,
 		log: &Log{w: w, redact: e.stackRedactor(st.Name), now: e.cfg.Clock.Now},
 		rec: RunRecord{ID: id, Stack: st.Name, Commit: commit, Trigger: trigger, Started: now},
+	}
+	if u == nil {
+		r.ticket = e.cfg.Queue.enqueue(st.Name)
 	}
 	go r.execute()
 	return RunInfo{ID: id, Stack: st.Name, Commit: commit}, nil

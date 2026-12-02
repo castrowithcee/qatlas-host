@@ -1115,7 +1115,7 @@ func planWithInclude(res control.SourceInspectResult, include []string) (control
 	res.Excluded, res.PlannedFiles = slices.Clone(res.Excluded), slices.Clone(res.PlannedFiles)
 	for _, p := range include {
 		i := slices.IndexFunc(res.Excluded, func(e control.SourceExcluded) bool {
-			return e.Path == p && control.SourceUnclear(e.Reason)
+			return e.Path == p && control.SourceChoosable(e)
 		})
 		if i < 0 {
 			return res, errors.New("not an unclear file: " + p)
