@@ -220,7 +220,7 @@ func TestSourceRemoteRefusesAFolderOfFilesAndNeedsRoot(t *testing.T) {
 	if code != 2 || !strings.Contains(stderr, "source add") || !fake.untouched() {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	for _, args := range [][]string{{"source", "remote"}, {"source", "remote", "/srv/x"}, {"source", "remote", "rel", remoteURL},
+	for _, args := range [][]string{{"source", "remote"}, {"source", "remote", "/srv/x"}, {"source", "remote", "rel/dir", remoteURL},
 		{"source", "remote", "/srv/x", "https://example.test/x.git"}} {
 		if code, _, _ := run(t, args...); code != 2 {
 			t.Errorf("%v: code %d, want 2", args, code)

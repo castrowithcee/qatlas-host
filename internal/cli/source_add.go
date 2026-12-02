@@ -184,15 +184,8 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 			}
 		}
 	}
-	if !structuredFormat(program.Format()) {
-		shown := res
-		if res.Case == control.SourceCaseFiles {
-			// The preview lists the files, what is left out and the lines for .gitignore, limited to the first ones.
-			shown.PlannedFiles, shown.Excluded, shown.Ignore = nil, nil, nil
-		}
-		if err := output.Encode(notice, program.Format(), sourceResult(program.Format(), shown)); err != nil {
-			return nil, err
-		}
+	if err := showAddInspection(program, notice, addQuiet(c, program), res); err != nil {
+		return nil, err
 	}
 	switch res.Case {
 	case control.SourceCaseReject:
@@ -237,7 +230,7 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err != nil {
 		return nil, err
 	}
-	question := previewSourceAdd(notice, targetOf(c.Context()), res, repoURL, perms, remote, unchecked)
+	question := previewSourceAdd(notice, addQuiet(c, program), targetOf(c.Context()), res, repoURL, perms, remote, unchecked)
 	return &sourceAdd{res: res, inspected: inspected, repoURL: repoURL, perms: perms, remote: remote, question: question, include: include}, nil
 }
 
@@ -534,7 +527,7 @@ func bindMounts(res control.SourceInspectResult) []string {
 
 // previewSourceAdd shows what will change and returns the question for the confirmation. Without a terminal
 // the confirmation needs --yes; --yes never confirms a host key. Nothing has been changed by then.
-func previewSourceAdd(w io.Writer, t engineTarget, res control.SourceInspectResult, url string, plan *permPlan, remote *filesRemote, unchecked []string) string {
+func previewSourceAdd(w io.Writer, quiet bool, t engineTarget, res control.SourceInspectResult, url string, plan *permPlan, remote *filesRemote, unchecked []string) string {
 	var lines []string
 	switch res.Case {
 	case control.SourceCaseClone:
@@ -557,9 +550,11 @@ func previewSourceAdd(w io.Writer, t engineTarget, res control.SourceInspectResu
 	lines = append(lines, "The first run deploys every stack: containers whose configuration and image are unchanged keep running, and a stack stopped by hand is started.")
 	lines = append(lines, fmt.Sprintf("The folder belongs to the %s engine, is added to %s and the %s service restarts.",
 		t.id(), folders.dropIn(t), t.unit()))
-	_, _ = fmt.Fprintf(w, "Case %s, folder %s:\n", res.Case, res.Path)
-	for _, l := range lines {
-		_, _ = fmt.Fprintln(w, "  "+l)
+	if !quiet {
+		_, _ = fmt.Fprintf(w, "Case %s, folder %s:\n", res.Case, res.Path)
+		for _, l := range lines {
+			_, _ = fmt.Fprintln(w, "  "+l)
+		}
 	}
 	warn := conflictConsequence(res)
 	if warn != "" {
