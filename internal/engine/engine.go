@@ -41,7 +41,7 @@ import (
 const (
 	DefaultInterval   = 5 * time.Minute
 	MinInterval       = 10 * time.Second
-	DefaultRunTimeout = 30 * time.Minute
+	DefaultRunTimeout = stacks.DefaultRunLimit
 	// DefaultLockWait stays below the call limit of the command line, so a command answers ErrBusy in time.
 	DefaultLockWait = 20 * time.Second
 	idleWait        = time.Minute
@@ -213,7 +213,7 @@ type Config struct {
 	CheckSettings func(st stacks.Stack, rules *stacks.Rules) error
 	// Interval between polls, DefaultInterval when zero, at least MinInterval.
 	Interval time.Duration
-	// RunTimeout bounds one run, DefaultRunTimeout when zero.
+	// RunTimeout bounds the run of a stack without settings and every rollback, DefaultRunTimeout when zero.
 	RunTimeout time.Duration
 	// Queue lets the runs of the engines that share it run one after another; nil lets them run side by side.
 	Queue *Queue

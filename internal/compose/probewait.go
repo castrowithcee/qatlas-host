@@ -65,19 +65,19 @@ func later(a, b time.Time) time.Time {
 }
 
 // probeLimit is what the wait for healthchecks has settled: the latest moment it may wait for, on the clock of
-// the checker (the end of the run minus the reserve; capped is false when the run has no end), and the
-// containers it has already named in the log.
+// the checker (the end of the run minus the reserve and the wait for readiness of the HTTP check, which stays
+// free for it; capped is false when the run has no end), and the containers it has already named in the log.
 type probeLimit struct {
 	limit  time.Time
 	capped bool
 	logged map[string]bool
 }
 
-// newProbeLimit reads the end of the run once, when the check starts.
-func (k *Checker) newProbeLimit(ctx context.Context) *probeLimit {
+// newProbeLimit reads the end of the run once, when the check starts; ready is the time kept for the HTTP check.
+func (k *Checker) newProbeLimit(ctx context.Context, ready time.Duration) *probeLimit {
 	w := &probeLimit{logged: map[string]bool{}}
 	if end, ok := ctx.Deadline(); ok {
-		w.limit, w.capped = k.now().Add(time.Until(end)-runReserve), true
+		w.limit, w.capped = k.now().Add(time.Until(end)-runReserve-ready), true
 	}
 	return w
 }
