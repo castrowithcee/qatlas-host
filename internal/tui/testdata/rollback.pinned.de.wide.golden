@@ -1,6 +1,7 @@
 ◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                           [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 > [ ] demo-stack   1.4.2        1.5.0          auto · minor  gepinnt   erfolgreich 10-30 14:02              1 Warnung   
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  space markieren  U update  a deploy  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden 
-                                                                                                      ↑/↓ Auswählen  1/6
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden   ↑/↓ Auswählen  1/6
