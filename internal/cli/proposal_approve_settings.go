@@ -70,9 +70,7 @@ func approveStackSettings(c *cobra.Command, program *cobracli.Program, state *no
 		control.ProposalApproveArgs{ID: id, Fingerprint: first.Fingerprint}, &control.ProposalInfo{}); err != nil {
 		return err
 	}
-	var res control.StackSettingsSetResult
-	applyErr := remoteCall(c, state, control.StackSettingsTimeout, control.StackSettingsSetCommand,
-		control.StackSettingsSetArgs{Stack: content.Stack, Settings: content.Settings}, &res)
+	res, applyErr := applySettingsProposal(c, state, content)
 	if err := keepSettingsResult(c, state, id, first.Fingerprint, applyErr); err != nil {
 		return err
 	}
@@ -111,7 +109,8 @@ func decodeSettingsProposal(res control.ProposalShowResult) (control.ProposalSta
 	return content, nil
 }
 
-// settingsEffect reads the settings that apply now and renders the difference to the proposed ones. A stack
+// settingsEffect reads the settings that apply now and renders the difference to what the proposed sections
+// would make of them. A stack
 // that does not exist refuses the approval.
 func settingsEffect(c *cobra.Command, state *notRunning, content control.ProposalStackSettings) (string, *control.StackSettingsHold, error) {
 	var cur control.StackSettingsResult
@@ -128,7 +127,11 @@ func settingsEffect(c *cobra.Command, state *notRunning, content control.Proposa
 	if cur.Settings != nil {
 		before, _ = json.Marshal(cur.Settings)
 	}
-	after, err := json.Marshal(content.Settings)
+	merged, err := content.Merge(cur.Settings)
+	if err != nil {
+		return "", nil, err
+	}
+	after, err := json.Marshal(merged)
 	if err != nil {
 		return "", nil, err
 	}

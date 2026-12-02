@@ -95,3 +95,31 @@ func TestStackSettingsProposalKeepsBackupEnabledFalse(t *testing.T) {
 		t.Fatalf("content = %s", got.Content)
 	}
 }
+
+func TestStackSettingsProposalStoresOnlyNamedSectionsWithTheirStandAtSubmission(t *testing.T) {
+	h := settingsHarness(t)
+	cur := &control.StackSettings{Version: 1, Update: &control.StackUpdateSettings{Mode: "manual", Ceiling: "minor", Major: "stepwise"}}
+	h.hooks.currentSettings = func(string) (*control.StackSettings, error) { return cur, nil }
+	info, err := h.submit(admin, control.ProposalKindStackSettings, `{"stack":"web","settings":{"version":1,"check":{"containers":false}}}`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got, err := h.show(info.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var c control.ProposalStackSettings
+	if err := json.Unmarshal(got.Content, &c); err != nil {
+		t.Fatal(err)
+	}
+	if c.Settings.Update != nil || c.Settings.Check == nil || len(c.Base) != 1 || c.Base["check"] == "" {
+		t.Fatalf("content = %s", got.Content)
+	}
+	if stale, err := c.Stale(cur); err != nil || stale != "" {
+		t.Fatalf("stale = %q, %v", stale, err)
+	}
+	// A base cannot be submitted.
+	if _, err := h.submit(admin, control.ProposalKindStackSettings, `{"stack":"web","base":{"check":"x"},"settings":{"version":1,"check":{}}}`); codeOf(t, err) != control.CodeInvalid {
+		t.Fatalf("a submitted base = %v", err)
+	}
+}
