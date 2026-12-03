@@ -233,9 +233,11 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 	return res, nil
 }
 
-// planUpdates checks and plans every stack before the first one changes.
-func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArgs) ([][]engine.VersionStep, error) {
-	plans := make([][]engine.VersionStep, len(a.Stacks))
+// planUpdates checks and plans every stack before the first one changes. A stack that is refused gets its
+// reason in refused; with exactly one stack the refusal is the error of the call instead.
+func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArgs) (plans [][]engine.VersionStep, refused []string, err error) {
+	plans = make([][]engine.VersionStep, len(a.Stacks))
+	refused = make([]string, len(a.Stacks))
 	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
 	defer cancel()
 	for i, name := range a.Stacks {
@@ -243,11 +245,17 @@ func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArg
 		if err == nil {
 			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
 		}
-		if err != nil {
-			return nil, forStack(name, updateAnswer(pctx, err))
+		if err == nil {
+			continue
 		}
+		answer := updateAnswer(pctx, err)
+		var ce *control.Error
+		if len(a.Stacks) == 1 || !errors.As(answer, &ce) {
+			return nil, nil, forStack(name, answer)
+		}
+		plans[i], refused[i] = nil, printable(ce.Message)
 	}
-	return plans, nil
+	return plans, refused, nil
 }
 
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -270,7 +278,7 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 		}
 	}
 
-	plans, err := s.planUpdates(ctx, a)
+	plans, refused, err := s.planUpdates(ctx, a)
 	if err != nil {
 		return nil, err
 	}
@@ -279,6 +287,7 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 	var done []string
 	for i, name := range a.Stacks {
 		item := control.StackUpdateRun{Name: printable(name), Steps: []control.UpdateStepInfo{}}
+		item.Error = refused[i]
 		if len(plans[i]) > 0 {
 			steps, err := s.eng.Update(ctx, name, plans[i])
 			if err != nil {
