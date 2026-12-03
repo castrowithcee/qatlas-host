@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
   [Benutzer]  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -25,7 +26,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

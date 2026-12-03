@@ -1,6 +1,7 @@
 ◆ qhost   ◎ System ▾   Wartungsfenster zu                                                        [esc] Zurück  [?] Hilfe
 > [Benutzer]  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -8,7 +9,6 @@
       ben           1001   ja, ohne qhost  nein    unbekannt                                                            
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
-│ Primäre Gruppe: ada                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  ← vorherige Seite  → nächste Seite  n neuer Benutzer  d löschen  m Menü  R Neu laden          
-1-6 Bereich  q Beenden                                                                                ↑/↓ Auswählen  1/6
+enter ändern  / Suchen  ← vorherige Seite  → nächste Seite  m Menü  R Neu laden  1-6 Bereich  q Beenden                 
+                                                                                                      ↑/↓ Auswählen  1/6
