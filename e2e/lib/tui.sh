@@ -67,6 +67,12 @@ tui_has() {
 	tui_screen | grep -qF -- "$1"
 }
 
+# tui_has_action checks that the action bar offers the hint $1, a key and its label such as 'd release'. The bar
+# pads the gap between key and label, so any run of spaces matches and the key must not end a longer word.
+tui_has_action() {
+	tui_screen | grep -qE -- "(^|[^[:alnum:]])$(printf '%s' "$1" | sed 's/  */ +/g')"
+}
+
 # tui_keep_engine waits up to $1 seconds for the choice of the engine, which follows the inspection of a folder
 # while more than one deploy service is set up, checks that system is preselected and keeps it.
 tui_keep_engine() {
@@ -84,9 +90,10 @@ tui_keep_engine() {
 }
 
 # tui_wait waits up to $2 seconds for the text $1 on the screen and shows the screen when it does not appear.
+# With $3 set to a function name, that function replaces tui_has as the test.
 tui_wait() {
 	i=0
-	until tui_has "$1"; do
+	until "${3:-tui_has}" "$1"; do
 		i=$((i + 1))
 		if [ "$i" -ge $(($2 * 4)) ]; then
 			printf '%s\n' "$(tui_screen)" >&2
@@ -94,6 +101,11 @@ tui_wait() {
 		fi
 		sleep 0.25
 	done
+}
+
+# tui_wait_action waits up to $2 seconds until the action bar offers the hint $1, see tui_has_action.
+tui_wait_action() {
+	tui_wait "$1" "$2" tui_has_action
 }
 
 # tui_walk_down presses Down until the command $2..., which reads the screen on its input, succeeds; $1 names the
