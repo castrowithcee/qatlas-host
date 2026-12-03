@@ -1074,6 +1074,8 @@ const SourceDiscardCommand = "source.discard"
 type SourceDiscardArgs struct {
 	Path  string   `json:"path"`
 	Files []string `json:"files"`
+	// Binding, when set, is checked again right before the files are taken back (see SourceBinding).
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceDiscardResult answers SourceDiscardCommand with the files that were taken back.
@@ -1099,6 +1101,8 @@ type SourceCommitArgs struct {
 	Files   []string `json:"files"`
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
+	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceCommitResult answers SourceCommitCommand with the new commit and the committed files.

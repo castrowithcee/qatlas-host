@@ -76,7 +76,7 @@ func newProposalApprove(program *cobracli.Program, state *notRunning, secrets *r
 			"the user ID of the submitter, with the same checks again. It is refused when the stack or the access of the user\n" +
 			"is gone, when the name belongs to another user ID now, and when an equal grant exists, which it never replaces.\n" +
 			"--expires sets the last day, YYYY-MM-DD: with a requested expiry it may keep or shorten it, never extend or drop it.\n" +
-			"The result has the fields of 'qhost grant add' and proposal.",
+			"The result has the fields of 'qhost grant add' and proposal.\n" + sourceChangesApproveHelp,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			// Without --confirm a run with --fingerprint shows the proposal and this error then ends it.
@@ -159,6 +159,7 @@ var proposalApprovers = map[string]func(c *cobra.Command, program *cobracli.Prog
 	control.ProposalKindWindow:        approveWindow,
 	control.ProposalKindNotifyChannel: approveNotifyChannel,
 	control.ProposalKindGrant:         approveGrant,
+	control.ProposalKindSourceChanges: approveSourceChanges,
 }
 
 func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, id string, o approveOptions) error {

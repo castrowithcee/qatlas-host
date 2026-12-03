@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -28,6 +29,9 @@ type proposalHooks struct {
 	grants *grantService
 	// currentSettings returns the settings the stack has now, nil when it has none.
 	currentSettings func(stack string) (*control.StackSettings, error)
+	// bindChanges checks the files of a source-changes proposal and returns their binding; the kind is refused
+	// without it.
+	bindChanges func(ctx context.Context, source string, commit bool, files []string) (engine.ChangeBinding, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -52,6 +56,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 	if kind == control.ProposalKindGrant {
 		return p.normalizeGrant(ctx, content)
+	}
+	if kind == control.ProposalKindSourceChanges {
+		return p.normalizeSourceChanges(ctx, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)
