@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -28,6 +29,8 @@ type proposalHooks struct {
 	grants *grantService
 	// currentSettings returns the settings the stack has now, nil when it has none.
 	currentSettings func(stack string) (*control.StackSettings, error)
+	// updateBase returns the stored update check of the stack and the head of its repository.
+	updateBase func(stack string) (*engine.UpdateCheck, string, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -47,6 +50,7 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 	control.ProposalKindStackSettings: (*proposalHooks).normalizeStackSettings,
 	control.ProposalKindWindow:        (*proposalHooks).normalizeWindow,
 	control.ProposalKindNotifyChannel: (*proposalHooks).normalizeNotifyChannel,
+	control.ProposalKindUpdateVersion: (*proposalHooks).normalizeUpdateVersion,
 }
 
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
