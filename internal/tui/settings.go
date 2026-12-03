@@ -646,17 +646,9 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 // settingFailed shows why a write failed. The service words contain no stored value.
 func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 	s := m.set
-	text := m.serviceText(msg.err)
-	var host hostError
-	if errors.As(msg.err, &host) {
-		text = m.text.Lookup(textErrHost, host.err.Error())
-	}
-	var kept keptChanges
-	if errors.As(msg.err, &kept) {
-		text = m.text.Lookup(textKeptChanges, text, kept.changed)
-	}
-	if msg.op == opFetch {
-		text = m.text.Lookup(textFetchFailed, msg.name, text)
+	text := m.failedText(msg)
+	if m.refusedForChanges(msg, text) {
+		return nil
 	}
 	if msg.op == opStackSettingsRemove {
 		var remote *control.Error

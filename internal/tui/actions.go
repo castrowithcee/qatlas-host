@@ -97,8 +97,10 @@ type outcome struct {
 	// notRun marks a stack the sequence ended before, notReady one whose run started it without seeing it ready;
 	// both are neither ok nor failed.
 	notRun, notReady bool
-	lines            []string
-	runs             []runRef
+	// local marks a refusal for uncommitted changes of the folder of the stack.
+	local bool
+	lines []string
+	runs  []runRef
 }
 
 // running is the sequence of calls under way; only one exists at a time.
@@ -571,6 +573,7 @@ func (m *Model) finish() tea.Cmd {
 	if len(md.runs()) > 0 {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 	}
+	answers = m.offerChanges(md, answers)
 	dialog, err := newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
@@ -602,6 +605,7 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	}
 	if msg.err != nil {
 		o.failed = true
+		o.local = errorCode(msg.err) == control.CodeLocalChanges
 		o.lines = []string{m.stackActionError(kind, msg.err)}
 		return o
 	}
