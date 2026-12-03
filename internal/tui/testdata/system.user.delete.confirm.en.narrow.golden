@@ -2,17 +2,17 @@
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
   [Users]  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                        [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
       ─────────────────────────────────────────────────────────────             
   ▾ ■ Users (3)                                                                 
-      ada        1000   yes                 yes     unknown                     
-      be╔═ Change the host ════════════════════════════════════════════╗        
->     cl║ ⚠ Delete the user cleo together with the home and the mail   ║        
-  ▾ ■ Sy║   spool.                                                     ║        
-      ro║                                                              ║        
-      da║ This cannot be undone: the home /home/cleo and the mail      ║        
-      no║ spool are deleted with all their files.                      ║        
-        ║ $ userdel -r cleo                                            ║        
+      ad╔═ Change the host ════════════════════════════════════════════╗        
+      be║ ⚠ Delete the user cleo together with the home and the mail   ║        
+>     cl║   spool.                                                     ║        
+  ▾ ■ Sy║                                                              ║        
+      ro║ This cannot be undone: the home /home/cleo and the mail      ║        
+      da║ spool are deleted with all their files.                      ║        
+      no║ $ userdel -r cleo                                            ║        
 ╭─ cleo ║                                                              ║───────╮
 │ Home: ║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
 │ Primar║ y yes, with sudo  n/esc/enter cancel                         ║       │

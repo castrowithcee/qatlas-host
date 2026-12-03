@@ -2,6 +2,7 @@
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
   [Users]  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                        [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
       ─────────────────────────────────────────────────────────────             
   ▾ ■ Users (3)                                                                 
@@ -12,12 +13,11 @@
 >     ro║ root is the account with all rights on this host. Running    ║        
       da║ sessions stay open until they end. Runs with sudo, goes into ║        
       no║ the journal and can be undone.                               ║        
-        ║ $ usermod -L -e 1 root                                       ║        
-╭─ root ║                                                              ║───────╮
-│ Home: ║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
-│ Primar║ y yes, with sudo  n/esc/enter cancel                         ║       │
-│ Furthe╚══════════════════════════════════════════════════════════════╝       │
-│ Access: no administrator                                                     │
+╭─ root ║ $ usermod -L -e 1 root                                       ║───────╮
+│ Home: ║                                                              ║       │
+│ Primar║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
+│ Furthe║ y yes, with sudo  n/esc/enter cancel                         ║       │
+│ Access╚══════════════════════════════════════════════════════════════╝       │
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯

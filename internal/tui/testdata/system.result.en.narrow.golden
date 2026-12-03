@@ -2,6 +2,7 @@
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
   [Users]  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                        [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
       ─────────────────────────────────────────────────────────────             
   ▾ ■ Users (3)                                                                 
@@ -12,12 +13,11 @@
       ro║ Journal entry 20261102T090000-0001. System > Changes takes   ║        
       da║ it back.                                                     ║        
       no║                                                              ║        
-        ║ Check: passed.                                               ║        
-╭─ cleo ║                                                              ║───────╮
-│ Home: ║ [ enter close ]                                              ║       │
-│ Primar║ n/esc/enter close                                            ║       │
-│ Furthe╚══════════════════════════════════════════════════════════════╝       │
-│ Access: no administrator                                                     │
+╭─ cleo ║ Check: passed.                                               ║───────╮
+│ Home: ║                                                              ║       │
+│ Primar║ [ enter close ]                                              ║       │
+│ Furthe║ n/esc/enter close                                            ║       │
+│ Access╚══════════════════════════════════════════════════════════════╝       │
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯

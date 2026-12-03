@@ -2,6 +2,7 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
   [Users]  Groups   Folders   Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
       ─────────────────────────────────────────────────────────────                                                     
   ▾ ■ Users (3)                                                                                                         
@@ -12,7 +13,6 @@
       root       0      no                  no      unknown                                                             
       daemon     1      no                  no      unknown                                                             
       nobody     65534  no                  no      unknown                                                             
-                                                                                                                        
                                                                                                                         
                             ╔═ Change the host ════════════════════════════════════════════╗                            
                             ║ ⚠ Make cleo an administrator with access to qhost.           ║                            

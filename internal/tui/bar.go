@@ -40,6 +40,8 @@ func (m *Model) areaBarActions() []kittui.BarAction {
 		return m.proposalBarActions()
 	case m.area == areaSettings:
 		return m.settingsBarActions()
+	case m.area == areaSystem:
+		return m.systemBarActions()
 	}
 	return nil
 }

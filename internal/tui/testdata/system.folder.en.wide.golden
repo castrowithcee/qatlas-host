@@ -2,6 +2,7 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
    Users   Groups  [Folders]  Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                            [ e change ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                                                         │
 │ Owner cleo may: read and write                                                                                       │
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-e change  esc back  m menu  R reload  1-7 area  q quit                                                                  
+esc back  m menu  R reload  1-7 area  q quit                                                                            

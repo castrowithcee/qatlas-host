@@ -2,6 +2,7 @@
   1 2 3 4 5 6 [7 System]                                                        
    Benutzer  [Gruppen]  Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+               [ d löschen ] [ r umbenennen ] [ e Mitglieder ] [ n neue Gruppe ]
       NAME         GID    MITGLIEDER                                            
       ──────────────────────────────                                            
   ▾ ■ Gruppen (5)                                                               
@@ -19,6 +20,5 @@
       qhost        998    ada                                                   
       docker       999    ada                                                   
       nogroup      65534  nobody                                                
-                                                                                
                                                                                 
                                                                             5/13
