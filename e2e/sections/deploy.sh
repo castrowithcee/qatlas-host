@@ -539,7 +539,7 @@ scenario_containers() {
 	list_rc=0 show_rc=0 table_rc=0 missing_rc=0
 	list_json=$(qd --output json container list) || list_rc=$?
 	show_json=$(qd --output json container show "$single") || show_rc=$?
-	list_table=$(qd container list) || table_rc=$?
+	list_table=$(qd_stdout container list) || table_rc=$?
 	missing_out=$(qd container show "$prefix-no-such-container") || missing_rc=$?
 	docker exec "$host" docker compose -f "$foreign_dir/compose.yaml" -p "$foreign" down >/dev/null 2>&1 || true
 	docker exec "$host" sh -c "docker rm -f '$single' >/dev/null 2>&1; rm -rf '$foreign_dir'"
