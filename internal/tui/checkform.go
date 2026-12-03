@@ -89,6 +89,20 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
 		return nil
 	}
+	if h := settingsOf(res).Check; h == nil || h.HTTP == nil {
+		if cmd := m.askCheckSuggest(stack, res); cmd != nil {
+			return cmd
+		}
+	}
+	return m.openCheckFormWith(res, nil)
+}
+
+// openCheckFormWith opens the check form on settings the service gave; suggestions are those it may offer.
+func (m *Model) openCheckFormWith(res control.StackSettingsResult, suggestions []control.CheckSuggestion) tea.Cmd {
+	stack, ok := m.detailStack()
+	if !ok || stack != res.Stack || m.set.form != nil || m.modal != nil {
+		return nil
+	}
 	before := settingsOf(res)
 	cv := checkValuesOf(before)
 	pick := func(id string, label, hint kittui.TextID, cur bool) kittui.FormField {
@@ -96,7 +110,7 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 			Choices: []kittui.Choice{choice(choiceOn, textCheckOn), choice(choiceOff, textCheckOff)},
 			Value:   kittui.FormValue{Choice: kittui.ChoiceID(onOff(cur))}}
 	}
-	f := m.newSettingsForm(formCheck, textTitleCheckForm, []kittui.FormField{
+	fields := []kittui.FormField{
 		pick("containers", textFieldCheckContainers, textHintCheckContainers, cv.containers),
 		pick("http", textFieldCheckHTTP, textHintCheckHTTP, cv.http),
 		textField("url", textFieldCheckURL, textHintCheckURL, cv.url),
@@ -111,9 +125,17 @@ func (m *Model) checkFormFor(res control.StackSettingsResult) tea.Cmd {
 		textField("contains", textFieldCheckContains, textHintCheckContains, cv.contains),
 		textField("excludes", textFieldCheckExcludes, textHintCheckExcludes, cv.excludes),
 		pick("compare", textFieldCheckCompare, textHintCheckCompare, cv.compare),
-	})
+	}
+	// The choice comes last, so that the fields keep their places for a person who knows the form.
+	if len(suggestions) > 0 {
+		fields = append(fields, m.suggestFormField(suggestions))
+	}
+	f := m.newSettingsForm(formCheck, textTitleCheckForm, fields)
 	if f == nil {
 		return nil
+	}
+	if len(suggestions) > 0 {
+		f.csug = &checkSuggest{items: suggestions, applied: suggestNone}
 	}
 	f.stack, f.before = stack, before
 	return m.openForm(f)
@@ -311,7 +333,11 @@ func (m *Model) checkProblems(msg string, err error) (kittui.FormProblem, bool) 
 // formCheckLines is the line above the form.
 func (m *Model) formCheckLines(f *settingsForm, width int) []string {
 	lines := m.wrapped(detailMargin, kittui.StyleHint, m.text.Lookup(textCheckIntro, f.stack), width)
-	return append(lines, "")
+	lines = append(lines, "")
+	if f.csug != nil {
+		lines = append(lines, m.suggestLines(f, width)...)
+	}
+	return lines
 }
 
 // openRemoveSettings asks for the removal of all settings of the detail's stack. The service refuses a stack

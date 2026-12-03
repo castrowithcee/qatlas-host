@@ -92,6 +92,9 @@ const (
 	// actCheckForm opens the check form and actRemoveSettings the removal of all settings in the stack detail.
 	actCheckForm      kittui.ActionID = "checkform"
 	actRemoveSettings kittui.ActionID = "removesettings"
+	// actCheckProbe asks the container once for the suggested HTTP check in the check form; a function key, so
+	// that it works in the text fields.
+	actCheckProbe kittui.ActionID = "checkprobe"
 	// actMoveUp and actMoveDown move an entry of an ordered list in its editor.
 	actMoveUp   kittui.ActionID = "moveup"
 	actMoveDown kittui.ActionID = "movedown"
@@ -209,7 +212,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

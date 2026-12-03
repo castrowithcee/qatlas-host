@@ -19,3 +19,16 @@ func (b *ChannelBackend) UpdatesSuggest(ctx context.Context, args control.Update
 	err = client.Do(ctx, b.endpoint, control.SuggestTimeout+client.CallTimeout, control.UpdatesSuggestCommand, args, &res)
 	return res, err
 }
+
+// CheckSuggestBackend is what the check form needs to propose an HTTP check and to ask it once. It only reads.
+// A Backend without it leaves the form without a proposal.
+type CheckSuggestBackend interface {
+	CheckSuggest(ctx context.Context, args control.CheckSuggestArgs) (control.CheckSuggestResult, error)
+}
+
+var _ CheckSuggestBackend = (*ChannelBackend)(nil)
+
+func (b *ChannelBackend) CheckSuggest(ctx context.Context, args control.CheckSuggestArgs) (res control.CheckSuggestResult, err error) {
+	err = client.Do(ctx, b.endpoint, control.CheckSuggestTimeout+client.CallTimeout, control.CheckSuggestCommand, args, &res)
+	return res, err
+}

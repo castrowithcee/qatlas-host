@@ -674,8 +674,11 @@ func (m *Model) stackLines(res control.SourceInspectResult, width int) []string 
 		}
 		for _, f := range st.Findings {
 			style := kittui.StyleWarn
-			if f.Severity == "error" {
+			switch f.Severity {
+			case "error":
 				style = kittui.StyleFail
+			case severityHint:
+				style = kittui.StyleHint
 			}
 			lines = append(lines, text(detailIndent+2, style, t.Lookup(textStackFinding, f.Severity, f.Rule, f.Cause))...)
 		}

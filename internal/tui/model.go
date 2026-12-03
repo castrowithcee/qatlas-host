@@ -1065,7 +1065,7 @@ func (m *Model) footer() []kittui.Hint {
 		if e := m.set.form.editor; e != nil {
 			return m.editorHints(e)
 		}
-		return append(m.set.form.form.Hints(), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
+		return append(append(m.set.form.form.Hints(), m.set.form.checkExtraHints()...), kittui.Hint{Action: actBack, Label: textKeyCancelForm})
 	case m.area == areaStacks && m.set.keyOpen:
 		return append([]kittui.Hint{{Action: actEdit, Label: textKeySetKey, Priority: 3},
 			{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}}, common...)

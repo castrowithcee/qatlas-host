@@ -21,7 +21,11 @@ const (
 	textCapRedact          kittui.TextID = "cap.redact"
 	textCapError           kittui.TextID = "cap.error"
 	textCapWarning         kittui.TextID = "cap.warning"
+	textCapHint            kittui.TextID = "cap.hint"
 )
+
+// severityHint is the severity of a finding that names something to consider; it counts as no finding.
+const severityHint = "hint"
 
 var capabilityTexts = map[string]kittui.TextID{
 	"deploy": textCapDeploy, "update": textCapUpdate, "rollback": textCapRollback, "backup": textCapBackup, "redact": textCapRedact,
@@ -41,6 +45,7 @@ func capabilitiesEnglish() map[kittui.TextID]string {
 		textCapRedact:          "Redact secrets",
 		textCapError:           "error",
 		textCapWarning:         "warning",
+		textCapHint:            "hint",
 	}
 }
 
@@ -58,6 +63,7 @@ func capabilitiesGerman() map[kittui.TextID]string {
 		textCapRedact:          "Geheimnisse schwärzen",
 		textCapError:           "Fehler",
 		textCapWarning:         "Warnung",
+		textCapHint:            "Hinweis",
 	}
 }
 
@@ -99,8 +105,11 @@ func (m *Model) capabilityLines(stack string, width int) []string {
 	}
 	for _, f := range rep.Findings {
 		word, tone := t.Lookup(textCapWarning), kittui.StyleWarn
-		if f.Severity == "error" {
+		switch f.Severity {
+		case "error":
 			word, tone = t.Lookup(textCapError), kittui.StyleFail
+		case severityHint:
+			word, tone = t.Lookup(textCapHint), kittui.StyleHint
 		}
 		out = append(out, m.pair(detailIndent, f.Rule, word, tone, width))
 		out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, f.Cause, width)...)
