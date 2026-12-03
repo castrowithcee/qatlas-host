@@ -23,6 +23,10 @@ const windowLong = "In the maintenance window the service asks the registries fo
 	"manual mode is only reported in the service log. A stack is skipped, with a log line that says why, when it is\n" +
 	"paused or pinned ('qhost stack pause', 'qhost stack pin'), paused after a failed rollback, removed, has local\n" +
 	"changes, a run in progress, was never deployed or has nothing to update.\n\n" +
+	"A stack whose registry limits requests or cannot be reached is asked again once the other stacks are done,\n" +
+	"with a wait that starts at one minute, doubles up to 15 minutes and is longer when the registry asks for\n" +
+	"it, as long as the window is open. A wait that would end after the window is not made. When the question\n" +
+	"succeeds, the stack is treated as above; if it never does, the stored error stays.\n\n" +
 	"Nothing new begins once the window has closed, neither a stack nor a further version step of a stepwise\n" +
 	"update; a step that has begun runs to its end. Once a run of the window ends not-ready, no further stack\n" +
 	"begins in this opening either. What did not begin waits for the next window. The work runs\n" +

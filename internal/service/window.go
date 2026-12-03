@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/updates"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -30,6 +31,7 @@ type UpdateNotice struct {
 type windowService struct {
 	stackUpdater
 	sched *window.Scheduler
+	clock window.Clock
 }
 
 // stackUpdater reports and updates the stacks a scheduled registry check found updates for: the maintenance
@@ -44,7 +46,10 @@ type stackUpdater struct {
 }
 
 func newWindowService(stateDir, hostFile string, hostPoll time.Duration, upd *updatesService, clock window.Clock, log *slog.Logger, notify func(UpdateNotice)) (*windowService, error) {
-	w := &windowService{stackUpdater: stackUpdater{upd: upd, log: log, label: "maintenance window", notify: notify, promoted: &promoteSeen{}}}
+	if clock == nil {
+		clock = systemClock{}
+	}
+	w := &windowService{stackUpdater: stackUpdater{upd: upd, log: log, label: "maintenance window", notify: notify, promoted: &promoteSeen{}}, clock: clock}
 	sched, err := window.New(window.Config{StateDir: stateDir, HostFile: hostFile, HostPoll: hostPoll, Job: w.run, Clock: clock, Logger: log})
 	if err != nil {
 		return nil, err
@@ -144,7 +149,8 @@ func windowResult(st window.Status) control.WindowResult {
 // the one before is done and its turn in the service's queue has come; a stack is skipped, with a log line that
 // says why, when its marks forbid it, when it has nothing to update, or when 'qhost stack update' would refuse
 // it. Once the window has closed, or once a step ended not-ready, nothing new begins: no further stack and no
-// further version step; a step that has begun runs to its end.
+// further version step; a step that has begun runs to its end. A stack whose registry limited requests or could
+// not be reached is asked again after the others, see retry.
 func (w *windowService) run(ctx context.Context, open func() bool) {
 	list, err := w.upd.loadStacks("")
 	if err != nil {
@@ -159,7 +165,7 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 		return false
 	})
 	cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	fresh, err := w.upd.detector.Check(cctx, list)
+	fresh, hint, err := w.upd.detector.CheckHinted(cctx, list)
 	cancel()
 	if err != nil {
 		w.log.Warn("maintenance window: the registry check did not finish; nothing is updated", "error", err)
@@ -172,30 +178,111 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 		if ctx.Err() != nil {
 			return
 		}
-		switch {
-		case st.Err != nil:
-			w.skip(st.Name, "the stack cannot be read")
-			continue
-		case st.EnvErr != nil:
-			w.skip(st.Name, "the stack is deploy-only because its .env cannot be read")
-			continue
-		case st.UpdateMode() == stacks.ModeManual:
-			w.report(ctx, st, fresh[st.Name])
-			continue
-		case st.UpdateMode() != stacks.ModeAutomatic:
-			continue
-		}
-		if reason := w.halt(open, notReady); reason != "" {
-			w.log.Info("maintenance window: stack waits for the next window", "stack", st.Name, "reason", reason)
-			continue
-		}
-		ok, red := w.update(ctx, st.Name, fresh[st.Name], open)
-		if ok {
-			updated = append(updated, st.Name)
-		}
-		notReady = notReady || red
+		ok, red := w.handle(ctx, st, fresh[st.Name], open, notReady)
+		updated, notReady = appendIf(updated, st.Name, ok), notReady || red
 	}
+	updated = w.retry(ctx, open, list, fresh, hint, updated, notReady)
 	w.upd.recheck(ctx, updated)
+}
+
+func appendIf(list []string, name string, ok bool) []string {
+	if ok {
+		return append(list, name)
+	}
+	return list
+}
+
+// handle treats one stack with its fresh check: it is skipped, reported in manual mode, or updated in automatic
+// mode unless halt forbids it. It tells whether a step succeeded and whether a step ended not-ready.
+func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, open func() bool, notReady bool) (bool, bool) {
+	switch {
+	case st.Err != nil:
+		w.skip(st.Name, "the stack cannot be read")
+		return false, false
+	case st.EnvErr != nil:
+		w.skip(st.Name, "the stack is deploy-only because its .env cannot be read")
+		return false, false
+	case st.UpdateMode() == stacks.ModeManual:
+		w.report(ctx, st, check)
+		return false, false
+	case st.UpdateMode() != stacks.ModeAutomatic:
+		return false, false
+	}
+	if reason := w.halt(open, notReady); reason != "" {
+		w.log.Info("maintenance window: stack waits for the next window", "stack", st.Name, "reason", reason)
+		return false, false
+	}
+	return w.update(ctx, st.Name, check, open)
+}
+
+const (
+	retryFirstWait = time.Minute
+	retryMaxWait   = 15 * time.Minute
+)
+
+// retry asks the stacks whose registry check was throttled again, with a wait that starts at retryFirstWait,
+// doubles up to retryMaxWait and is at least the wait the registry asked for (hint). It stops when no stack
+// is left, when the next wait reaches past the end of the window, when the window has closed, or when ctx ends.
+// Only the stacks still failing are asked and stored. It returns the updated stacks, with those of the main
+// pass; a step that ended not-ready stops further updates, as in the main pass.
+func (w *windowService) retry(ctx context.Context, open func() bool, list []stacks.Stack, fresh map[string]engine.UpdateCheck, hint time.Duration, updated []string, notReady bool) []string {
+	pending := throttledStacks(list, fresh)
+	for wait := time.Duration(0); len(pending) > 0; {
+		wait = min(max(2*wait, retryFirstWait), retryMaxWait)
+		d := max(wait, hint)
+		end := w.windowEnd()
+		if end.IsZero() || !w.clock.Now().Add(d).Before(end) {
+			w.log.Info("maintenance window: stacks stay unchecked, the next asking would fall after the window", "stacks", len(pending))
+			return updated
+		}
+		timer := w.clock.After(d) // before the log line, so a test that sees the line can move the clock on
+		w.log.Info("maintenance window: the registry limits requests or cannot be reached; asking again", "stacks", len(pending), "wait", d.String())
+		select {
+		case <-ctx.Done():
+			return updated
+		case <-timer:
+		}
+		if !open() {
+			return updated
+		}
+		cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
+		got, h, err := w.upd.detector.CheckHinted(cctx, pending)
+		cancel()
+		hint = h
+		if err != nil {
+			if ctx.Err() != nil {
+				return updated
+			}
+			continue
+		}
+		w.store(pending, got)
+		for _, st := range pending {
+			if ctx.Err() != nil {
+				return updated
+			}
+			ok, red := w.handle(ctx, st, got[st.Name], open, notReady)
+			updated, notReady = appendIf(updated, st.Name, ok), notReady || red
+		}
+		pending = throttledStacks(pending, got)
+	}
+	return updated
+}
+
+// throttledStacks are the stacks of list whose check in fresh failed because a registry limited requests or
+// could not be reached.
+func throttledStacks(list []stacks.Stack, fresh map[string]engine.UpdateCheck) []stacks.Stack {
+	return slices.DeleteFunc(slices.Clone(list), func(st stacks.Stack) bool {
+		return !slices.ContainsFunc(fresh[st.Name].Items, updates.Throttled)
+	})
+}
+
+// windowEnd is the end of the open window, zero when it is closed or cannot be read.
+func (w *windowService) windowEnd() time.Time {
+	st, err := w.sched.Status()
+	if err != nil {
+		return time.Time{}
+	}
+	return st.OpenUntil
 }
 
 // store keeps the fresh registry check of every stack.
