@@ -1,0 +1,76 @@
+package cli
+
+// hostAdminShortHelp is the short form of the commands under 'host'.
+var hostAdminShortHelp = map[string]string{
+	"host": `The host commands read the local users, groups and folder permissions, read files as root, change the host through registered actions and read the load of the host.
+
+- users, user, groups, group and folder change nothing; only root and the administrators of the group qhost may use them. Whether an account is locked or expired and its SSH keys are shown only to root.
+- file reads a folder or file as root. apply, undo and journal change the host or read its journal and need root; apply --proposal applies a proposal after a person reviewed it.
+- usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
+- Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.
+
+Example:
+  qhost host users`,
+
+	"host apply": `apply runs one registered action as root: it records the previous state in the journal, runs the commands, checks the result and restores the previous state if the change or its check fails.
+
+- It first shows the sentence and the commands on standard error; without --confirm it stops there with exit code 2 and changes nothing. A protection rule refuses a change before anything runs.
+- A secret input (a password, an SSH key) is read from standard input only, never from an argument; file.write takes its content, up to 1 MiB, the same way.
+- With --proposal it applies an open host-change proposal: it checks it again, applies nothing if it differs from what was shown, and keeps the result on the proposal. --fingerprint binds the run to the proposal as you reviewed it.
+- Only a person at a terminal may apply a proposal; --agent and a process without a terminal are refused.
+
+Example:
+  sudo qhost host apply --proposal <id> --confirm`,
+
+	"host undo": `undo runs the inverse of a reversible change as root, with the same protection rules, check and restore as 'host apply'.
+
+- It records the undo as a new journal entry and reports it to the action log.
+- It first shows the sentence and the commands on standard error; without --confirm it stops there with exit code 2 and changes nothing.
+
+Example:
+  sudo qhost host undo <journal-id> --confirm`,
+
+	"host journal": `journal lists the latest changes of the host, newest first, with what an undo of each would do.
+
+- The journal is readable by root only.
+
+Example:
+  sudo qhost host journal`,
+
+	"host file": `file reads a folder or file as root and changes nothing.
+
+- A folder is listed with name, kind (file, folder, link or other), size, owner, group, permissions and modification time of each entry.
+- A file shows the same and its content; a file that is too large or binary shows only that, with an empty content.
+- A link is never followed: a link as the path shows only itself and its target.
+
+Example:
+  sudo qhost host file /etc/hostname`,
+
+	"host usage": `usage asks the host service for the current load and changes nothing.
+
+- It shows cpu_percent, load_* (average of 1, 5 and 15 minutes), memory_* and swap_* in bytes, and each real file system once as filesystem.<n>.
+- Pseudo and overlay file systems, one that does not answer within a second and a value the host does not provide are left out.
+- Root and administrators in the group qhost may read; run it without sudo.
+
+Example:
+  qhost host usage`,
+
+	"host usage-history": `usage-history asks the host service for the history of the load it keeps and changes nothing.
+
+- --from and --to take a duration back from now (90m, 6h) or an RFC 3339 time; the default period is the last hour.
+- --resolution is auto (default), raw, minute or hour; --metric selects series and may repeat: cpu_percent, load_one, memory_used_bytes, swap_used_bytes, filesystem_used_bytes.
+- The text shows per series the points and the lowest, mean and highest value; --output json lists every point. Times with no measurement are missing, never filled.
+- It is an error when the history is off or its database cannot be opened. Run it without sudo.
+
+Example:
+  qhost host usage-history --from 6h --metric cpu_percent`,
+
+	"host usage-history-settings": `The host service keeps the history of the host load in three resolutions: raw values every 10 seconds, minutes and hours.
+
+- Defaults are 24h raw, 7d minutes and 365d hours; allowed are 1h to 7d, 1d to 90d and 7d to 1825d. A coarser one is kept at least as long as the finer one.
+- Turned off, the service neither measures nor writes; what exists is deleted when older than its retention. A shorter retention deletes the surplus at the next hourly pruning.
+- set needs sudo; show needs no sudo for an administrator in the group qhost.
+
+Example:
+  qhost host usage-history-settings show`,
+}

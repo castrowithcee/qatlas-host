@@ -20,16 +20,8 @@ const (
 
 // pendingShortHelp lists the commands, by path without the program name, that do not carry a short form yet. It
 // shrinks to empty and is then removed together with its use below.
-var pendingShortHelp = pathSet("hook", "hook add", "hook list", "hook remove", "hook-service", "hook-service setup",
-	"host", "host apply", "host file", "host journal", "host undo", "host usage", "host usage-history",
-	"host usage-history-settings", "key", "key generate", "key set", "key show", "notify", "notify add", "notify list",
-	"notify remove", "notify test", "proposal", "proposal approve", "proposal commands", "proposal list",
-	"proposal reject", "proposal run", "proposal show", "proposal submit", "proposal withdraw", "repo", "repo fetch",
-	"repo probe", "repo set", "run", "service", "service log", "stack", "stack datadir", "stack list", "stack promote",
-	"stack restart", "stack rollback", "stack secret", "stack secret delete", "stack secret list", "stack secret set",
-	"stack settings", "stack settings remove", "stack settings set", "stack size", "stack start", "stack stop",
-	"stack update", "stack updates", "status", "tui", "uninstall", "update", "update status", "window", "window reset",
-	"window set", "window show")
+var pendingShortHelp = pathSet("notify", "notify add", "notify list", "notify remove", "notify test", "window",
+	"window reset", "window set", "window show")
 
 func pathSet(paths ...string) map[string]bool {
 	set := map[string]bool{}
