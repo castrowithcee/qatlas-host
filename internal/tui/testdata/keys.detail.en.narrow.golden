@@ -1,0 +1,47 @@
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
+  (Overview)  Update rules   Backup   Compose   Check   
+────────────────────────────────────────────────────────
+      [ B back to before update ] [ U update ] [ o log ]
+  ╔═ Keys ═══════════════════════════════════════════╗  
+  ║ / search…                                        ║  
+  ║                                                  ║  
+  ║ Moving and choosing                              ║  
+  ║ > ←          left                                ║  
+  ║ >            Moves to the previous tab or value. ║  
+╭─║   →          right                               ║─╮
+│ ║              Moves to the next tab or value.     ║ │
+│ ║   1-6        area                                ║ │
+╰─║              Opens the area with that number.    ║─╯
+╭─║   space      tick                                ║─╮
+│ ║              Ticks or unticks the selected       ║ │
+╰─║              entry.                              ║─╯
+╭─║   tab        next field                          ║─╮
+│ ║              Moves to the next field of the      ║ │
+│ ║              form.                               ║ │
+│ ║   shift+tab  previous field                      ║ │
+│ ║              Moves to the previous field of the  ║ │
+│ ║              form.                               ║ │
+│ ║   ,          stack detail                        ║ │
+│ ║              Opens the detail of the stack this  ║ │
+│ ║              entry belongs to.                   ║ │
+│ ║                                                  ║ │
+│ ║ Stack actions                                    ║ │
+╰─║   a          deploy                              ║─╯
+╭─║              Rolls out the stack from its        ║─╮
+│ ║              repository right away.              ║ │
+│ ║   p          pause                               ║ │
+╰─║              Stops the stack from being updated  ║─╯
+╭─║              until you lift the pause.           ║─╮
+│ ║   P          unpause                             ║ │
+│ ║              Lets the stack be updated again.    ║ │
+╰─║   y          pin                                 ║─╯
+╭─║              Keeps the stack on its current      ║─╮
+│ ║              version.                            ║ │
+│ ║   Y          unpin                               ║ │
+│ ║              Lets the stack move to newer        ║ │
+╰─║ 1-11 of 74                                       ║─╯
+╭─║                                                  ║─╮
+│ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
+│ ╚══════════════════════════════════════════════════╝ │
+e update rules  R reload  q quit  ? help  k keys        

@@ -1,0 +1,47 @@
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
+────────────────────────────────────────────────────────
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+  ╔═ Tasten ═════════════════════════════════════════╗  
+  ║ / suchen…                                        ║  
+  ║                                                  ║  
+  ║ Bewegen und wählen                               ║  
+  ║ > ←          Links                               ║  
+  ║ >            Wechselt zum vorigen Tab oder Wert. ║  
+╭─║   →          Rechts                              ║─╮
+│ ║              Wechselt zum nächsten Tab oder      ║ │
+│ ║              Wert.                               ║ │
+╰─║   1-6        Bereich                             ║─╯
+╭─║              Öffnet den Bereich mit dieser       ║─╮
+│ ║              Nummer.                             ║ │
+╰─║   space      markieren                           ║─╯
+╭─║              Setzt oder entfernt das Häkchen am  ║─╮
+│ ║              gewählten Eintrag.                  ║ │
+│ ║   tab        nächstes Feld                       ║ │
+│ ║              Wechselt zum nächsten Feld des      ║ │
+│ ║              Formulars.                          ║ │
+│ ║   shift+tab  voriges Feld                        ║ │
+│ ║              Wechselt zum vorigen Feld des       ║ │
+│ ║              Formulars.                          ║ │
+│ ║   ,          Stack-Details                       ║ │
+│ ║              Öffnet das Detail des Stacks, zu    ║ │
+│ ║              dem dieser Eintrag gehört.          ║ │
+╰─║                                                  ║─╯
+╭─║ Stack-Aktionen                                   ║─╮
+│ ║   a          deploy                              ║ │
+│ ║              Rollt den Stack sofort aus seinem   ║ │
+╰─║              Repository aus.                     ║─╯
+╭─║   p          pause                               ║─╮
+│ ║              Hält den Stack von Updates ab, bis  ║ │
+│ ║              du die Pause aufhebst.              ║ │
+╰─║   P          unpause                             ║─╯
+╭─║              Lässt den Stack wieder              ║─╮
+│ ║              aktualisieren.                      ║ │
+│ ║   y          pin                                 ║ │
+│ ║              Hält den Stack auf seiner aktuellen ║ │
+╰─║ 1-10 von 74                                      ║─╯
+╭─║                                                  ║─╮
+│ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
+│ ╚══════════════════════════════════════════════════╝ │
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

@@ -9,6 +9,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/colorprofile"
 
+	"github.com/castrowithcee/qatlas-kit/hostmetrics"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
@@ -52,7 +53,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		ids = append(ids, string(a.ID))
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaStacks),
-		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs}, nil
+		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true}, nil
 }
 
 // Run shows the interface on the terminal of opts until the person quits.
@@ -67,6 +68,10 @@ func Run(opts Options) error {
 		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor})
 	if err != nil {
 		return err
+	}
+	// A platform without a source leaves the line without values, which the frame does not draw.
+	if s, err := hostmetrics.New(hostmetrics.Options{}); err == nil {
+		m.usage.sample = s.Sample
 	}
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
