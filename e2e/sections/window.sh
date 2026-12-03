@@ -362,14 +362,16 @@ scenario_tui() {
 	done
 	tui_send End
 	tui_wait 'result succeeded' 10
-	tui_wheel up 3 10 6
+	# The wheel turns over the last line of the log, wherever the header lines put it.
+	wheel_row=$(tui_screen | awk '/result succeeded/ { print NR; exit }')
+	tui_wheel up 3 10 "$wheel_row"
 	i=0
 	while tui_has 'result succeeded'; do
 		i=$((i + 1))
 		[ "$i" -lt 20 ] || fail "the wheel did not scroll the run log up: $(tui_screen)"
 		sleep 0.25
 	done
-	tui_wheel down 10 10 6
+	tui_wheel down 10 10 "$wheel_row"
 	tui_wait 'result succeeded' 10
 	tui_tmux resize-window -t qdtui -y 40
 	tui_wait "$screen_run" 10
