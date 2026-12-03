@@ -316,6 +316,7 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	case windowList:
 		if msg.err == nil {
 			s.windows = res
+			m.refreshWindowForm()
 		}
 	case control.NotifyListResult:
 		if msg.err == nil {
@@ -416,9 +417,9 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case id == actRemove && s.page == pageCreds:
 		return m.askCredentialDelete(), true
 	case id == actEdit && s.page == pageWindow:
-		return m.openWindowForm(""), true
+		return m.focusWindowForm(), true
 	case id == actAdd && s.page == pageWindow:
-		return m.openWindowForm(m.windowTarget()), true
+		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:
 		return m.askWindowReset(), true
 	case id == actAdd && s.page == pageNotify:
@@ -873,7 +874,7 @@ func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 // settingsInput is the input focus of the Settings area.
 func (m *Model) settingsInput() kittui.InputFocus {
 	if f := m.set.form; f != nil {
-		if f.kind == formGeneral && m.focus() != kittui.ZoneForm {
+		if f.tabPage() && m.focus() != kittui.ZoneForm {
 			return kittui.InputNavigation
 		}
 		return f.input()
