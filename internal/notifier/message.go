@@ -29,6 +29,13 @@ type Event struct {
 	Attempts int
 	// Cause is one of the Cause constants or empty.
 	Cause string
+	// Findings are the containers that were not ready before a rollback, for EventRolledBack and
+	// EventRollbackFailed; FindingsMore counts those left out of the list.
+	Findings     []Finding
+	FindingsMore int
+	// SendLogs is set by the Dispatcher for a channel that turned log lines on; without it the lines of the
+	// findings are never part of a message.
+	SendLogs bool
 }
 
 // Item is one image variable with an available version.
@@ -54,6 +61,9 @@ type body struct {
 	Restarted bool   `json:"restarted,omitempty"`
 	Attempts  int    `json:"attempts,omitempty"`
 	Cause     string `json:"cause,omitempty"`
+	// The containers that were not ready before a rollback, and how many more were left out.
+	Findings     []Finding `json:"findings,omitempty"`
+	FindingsMore int       `json:"findings_more,omitempty"`
 }
 
 const shortCommit = 12
@@ -179,18 +189,8 @@ func Message(ev Event) kitnotify.Message {
 	if ev.Error != "" {
 		text = append(text, "Error: "+ev.Error)
 	}
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause}
-	switch ev.Type {
-	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
-		b.Kind, b.Container, b.Since = ev.Kind, ev.Container, utc(ev.Since)
-		switch ev.Type {
-		case EventRecovered:
-			b.At, b.Restarted = utc(ev.Time), ev.Restarted
-		case EventRecoveryFailed:
-			b.At, b.Attempts = utc(ev.Time), ev.Attempts
-		}
-	}
-	raw, _ := json.Marshal(b)
+	text = append(text, findingsText(ev)...)
+	raw, _ := json.Marshal(webhookBody(ev))
 	return kitnotify.Message{Event: ev.Type, Subject: subject, Text: strings.Join(text, "\n"), JSON: raw}
 }
 
@@ -202,4 +202,22 @@ func TestMessage() kitnotify.Message {
 		Text  string `json:"text"`
 	}{"test", text})
 	return kitnotify.Message{Event: "test", Subject: "qhost test message", Text: text, JSON: raw}
+}
+
+// webhookBody is the JSON body of an event.
+func webhookBody(ev Event) body {
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause}
+	switch ev.Type {
+	case EventRolledBack, EventRollbackFailed:
+		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
+	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
+		b.Kind, b.Container, b.Since = ev.Kind, ev.Container, utc(ev.Since)
+		switch ev.Type {
+		case EventRecovered:
+			b.At, b.Restarted = utc(ev.Time), ev.Restarted
+		case EventRecoveryFailed:
+			b.At, b.Attempts = utc(ev.Time), ev.Attempts
+		}
+	}
+	return b
 }

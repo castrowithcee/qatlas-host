@@ -3,6 +3,7 @@ package engine
 import (
 	"context"
 	"errors"
+	"reflect"
 	"slices"
 	"strings"
 	"sync"
@@ -124,7 +125,7 @@ func TestCheckFailureRollsBackWithData(t *testing.T) {
 			t.Fatalf("log lacks %q:\n%s", want, text)
 		}
 	}
-	if ev := events(); len(ev) != 1 || ev[0] != (Event{Kind: ResultRolledBack, Stack: "web", Run: st.LastRun.ID, Commit: commit(2), Error: st.LastRun.Error}) {
+	if ev := events(); len(ev) != 1 || !reflect.DeepEqual(ev[0], Event{Kind: ResultRolledBack, Stack: "web", Run: st.LastRun.ID, Commit: commit(2), Error: st.LastRun.Error}) {
 		t.Fatalf("events = %+v", ev)
 	}
 }

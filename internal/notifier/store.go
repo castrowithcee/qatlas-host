@@ -20,7 +20,7 @@ const (
 	seenFile     = "notify-updates.json"
 	fileSchema   = 1 // notify-updates.json
 	// settingsSchema is the format number of notify.json.
-	settingsSchema = 3
+	settingsSchema = 4
 	maxSeen        = 4096
 )
 
@@ -31,8 +31,8 @@ var (
 )
 
 // fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
-// events, format 2 no check-failed; see upgradeDoc. Only the newest format is written.
-var fileOlder = []int{1, 2}
+// events, format 2 no check-failed, format 3 no send_logs; see upgradeDoc. Only the newest format is written.
+var fileOlder = []int{1, 2, 3}
 
 type settingsDoc struct {
 	Schema   int       `json:"schema"`
@@ -229,8 +229,8 @@ func CheckFormat(stateDir string) error {
 
 // upgradeDoc turns an older document into the newest format, one format after the other. From format 1 a channel
 // that selected failed also selects not-ready and ready; from format 2 a channel that selected update-available
-// also selects check-failed. A channel that selected something else, or nothing, is left as it is. A later
-// format adds its step as one more call below.
+// also selects check-failed; from format 3 every channel has send_logs off. A channel that selected something
+// else, or nothing, is left as it is. A later format adds its step as one more call below.
 func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 1 {
 		d = addEventsFor(d, EventFailed, EventNotReady, EventReady)
@@ -239,6 +239,13 @@ func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 2 {
 		d = addEventsFor(d, EventUpdateAvailable, EventCheckFailed)
 		d.Schema = 3
+	}
+	if d.Schema == 3 {
+		// Before this format no channel could send log lines: every one has the setting off.
+		for i := range d.Channels {
+			d.Channels[i].SendLogs = false
+		}
+		d.Schema = 4
 	}
 	return d
 }

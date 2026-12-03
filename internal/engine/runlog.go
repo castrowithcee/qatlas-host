@@ -51,6 +51,24 @@ func (l *Log) Step(name string) { l.line("step", name) }
 // Printf adds detail to the current step.
 func (l *Log) Printf(format string, args ...any) { l.line("info", fmt.Sprintf(format, args...)) }
 
+// Clean returns s as the log would write it: redacted and reduced to printable characters, line by line.
+func (l *Log) Clean(s string) string {
+	if l == nil {
+		return ""
+	}
+	l.mu.Lock()
+	redact := l.redact
+	l.mu.Unlock()
+	if redact != nil {
+		s = redact(s)
+	}
+	parts := strings.Split(s, "\n")
+	for i, p := range parts {
+		parts[i] = printableLine(p)
+	}
+	return strings.Join(parts, "\n")
+}
+
 // line writes one entry; a nil Log discards it.
 func (l *Log) line(kind, text string) {
 	if l == nil {

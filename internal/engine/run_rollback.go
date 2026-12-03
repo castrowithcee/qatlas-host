@@ -12,9 +12,10 @@ import (
 // first, before it stops the stack, because the rollback's Up creates the containers anew and their logs are
 // gone; a Deployer without it makes the rollback skip the step.
 type FailureDiagnoser interface {
-	// Diagnose writes what it finds out about the containers that are not ready to log. It only reads, and a
-	// failure to read is a line of the log, not an error.
-	Diagnose(ctx context.Context, stack stacks.Stack, log *Log)
+	// Diagnose writes what it finds out about the containers that are not ready to log and returns the values
+	// it read from Docker for the notification. It only reads, and a failure to read is a line of the log, not
+	// an error; a container it could not read is missing from the result.
+	Diagnose(ctx context.Context, stack stacks.Stack, log *Log) Findings
 }
 
 // rollback brings the stack back to its deployed state: diagnose the containers while they still exist, stop,
@@ -26,7 +27,7 @@ func (r *run) rollback(ctx context.Context, reason, backup, skip string) (string
 	d, log := r.e.cfg.Deployer, r.log
 	log.Step("rollback")
 	if g, ok := d.(FailureDiagnoser); ok {
-		g.Diagnose(ctx, r.st, log)
+		r.findings = cleanLines(g.Diagnose(ctx, r.st, log), log)
 	}
 	if err := r.step("stop", func() error { return d.Stop(ctx, r.st, log) }); err != nil {
 		return "", fmt.Errorf("stop: %w", err)
@@ -98,4 +99,24 @@ func (r *run) stopAfterFailure() {
 	if err := r.step("stop", func() error { return d.Stop(ctx, r.st, r.log) }); err != nil {
 		r.log.Printf("the stack could not be stopped: %v", err)
 	}
+}
+
+// cleanLines puts the log lines of the findings through the redaction of the run log, so a notification gets
+// the same text the log holds, and keeps at most MaxFindingLines of the last ones.
+func cleanLines(f Findings, log *Log) Findings {
+	for i := range f.Containers {
+		lines := f.Containers[i].Lines
+		if len(lines) == 0 {
+			continue
+		}
+		if len(lines) > MaxFindingLines {
+			lines = lines[len(lines)-MaxFindingLines:]
+		}
+		clean := make([]string, len(lines))
+		for j, l := range lines {
+			clean[j] = log.Clean(l)
+		}
+		f.Containers[i].Lines = clean
+	}
+	return f
 }

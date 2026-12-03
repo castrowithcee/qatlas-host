@@ -380,6 +380,7 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
 	or_notify_extended
+	or_notify_logs_off
 	or_not_ready
 }
 
@@ -396,6 +397,15 @@ or_notify_extended() {
 	line=$(qd notify list | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd notify list)"
 	printf '%s' "$line" | grep -q 'update-available' || fail "the channel oldupdates lost update-available: $line"
 	printf '%s' "$line" | grep -q 'check-failed' || fail "the channel oldupdates has no check-failed after the update: $line"
+}
+
+# or_notify_logs_off checks that the channels of $old_release have the log-lines setting off after the update: list
+# shows send_logs=on only for a channel that has it on.
+or_notify_logs_off() {
+	step 'the channels added by the old release have the container log lines off after the update'
+	out=$(qd notify list) || fail "notify list failed after the update: $out"
+	printf '%s\n' "$out" | grep -q '^oldhook ' || fail "the channel oldhook is gone after the update: $out"
+	if printf '%s\n' "$out" | grep -q 'send_logs'; then fail "a channel of $old_release has send_logs on after the update: $out"; fi
 }
 
 # or_not_ready adds the stack old-slow to the local source, deploys it without a check and then gives it an HTTP

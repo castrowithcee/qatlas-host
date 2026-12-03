@@ -214,6 +214,24 @@ func TestMonitorReadinessEventsReachTheirChannels(t *testing.T) {
 	}
 }
 
+func TestRollbackEventDeliversTheFindingsAndNoContainerText(t *testing.T) {
+	e := newNoticeEnv(t)
+	n := e.start(t)
+	e.add(t, n, "ops", "rolled-back")
+	n.runEvent(engine.Event{Kind: engine.ResultRolledBack, Stack: "web", Run: "r1", Commit: "0123456789abcdef", Error: "check failed",
+		Findings: engine.Findings{More: 1, Containers: []engine.ContainerFinding{{Service: "api", State: "exited", ExitCode: 137, OOMKilled: true, Restarts: 4}}}})
+	e.await(t, 1)
+	n.close()
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	body := e.bodies[0]
+	for _, want := range []string{`"service":"api"`, `"state":"exited"`, `"exit_code":137`, `"oom_killed":true`, `"restarts":4`, `"findings_more":1`} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body lacks %s: %s", want, body)
+		}
+	}
+}
+
 func TestUpdateNoticeNamesASharedVariableOnce(t *testing.T) {
 	e := newNoticeEnv(t)
 	n := e.start(t)
@@ -229,5 +247,31 @@ func TestUpdateNoticeNamesASharedVariableOnce(t *testing.T) {
 	n.close()
 	if got := strings.Count(e.bodies[0], "APP_VERSION"); got != 1 {
 		t.Fatalf("variable named %d times in %q", got, e.bodies[0])
+	}
+}
+
+func TestRollbackEventSendsLogLinesOnlyToTheChannelThatTurnedThemOn(t *testing.T) {
+	e := newNoticeEnv(t)
+	n := e.start(t)
+	e.add(t, n, "plain", "rolled-back")
+	raw, _ := json.Marshal(control.NotifyAddArgs{Name: "logs", Type: control.NotifyWebhook, Events: []string{"rolled-back"}, SendLogs: true,
+		Secret: e.srv.URL + "/hook/" + noticeToken, Key: "signing-key-not-real"})
+	if _, err := n.handleAdd(context.Background(), raw); err != nil {
+		t.Fatal(err)
+	}
+	n.runEvent(engine.Event{Kind: engine.ResultRolledBack, Stack: "web", Run: "r1", Commit: "0123456789abcdef",
+		Findings: engine.Findings{Containers: []engine.ContainerFinding{{Service: "api", State: "exited", ExitCode: 1, Lines: []string{"fatal: out of beer"}}}}})
+	e.await(t, 2)
+	n.close()
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	with := 0
+	for _, b := range e.bodies {
+		if strings.Contains(b, "fatal: out of beer") {
+			with++
+		}
+	}
+	if with != 1 {
+		t.Fatalf("%d of %d bodies carry the log line: %q", with, len(e.bodies), e.bodies)
 	}
 }

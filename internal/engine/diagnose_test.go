@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -12,10 +13,11 @@ import (
 // diagDeployer adds the failure diagnosis to the fake deployer; it records a step and writes one line.
 type diagDeployer struct{ *fakeDeployer }
 
-func (d diagDeployer) Diagnose(ctx context.Context, st stacks.Stack, log *Log) {
+func (d diagDeployer) Diagnose(ctx context.Context, st stacks.Stack, log *Log) Findings {
 	_ = d.do(ctx, "diagnose", st)
 	log.Printf("diagnosis of %s", st.Name)
 	log.Printf("%s", "  \x1b[31mred\x00 text")
+	return Findings{Containers: []ContainerFinding{{Service: "web", State: "exited", ExitCode: 3, Restarts: 1}}, More: 2}
 }
 
 func TestFailedRunDiagnosesBeforeItStops(t *testing.T) {
@@ -53,4 +55,17 @@ func TestDeployerWithoutDiagnosisRollsBackAsBefore(t *testing.T) {
 	r.dep.fail("check", errBoom)
 	r.poll()
 	wantSteps(t, r, "pull", "stop", "backup", "up", "check", "stop", "restore "+backupID, "up", "check")
+}
+
+func TestRollbackEventCarriesTheFindings(t *testing.T) {
+	r := rollbackRig(t, "web")
+	r.cfg.Deployer = diagDeployer{r.dep}
+	events := r.withEvents()
+	r.dep.fail("check", errBoom)
+	r.poll()
+	ev := events()
+	want := Findings{Containers: []ContainerFinding{{Service: "web", State: "exited", ExitCode: 3, Restarts: 1}}, More: 2}
+	if len(ev) != 1 || ev[0].Kind != ResultRolledBack || !reflect.DeepEqual(ev[0].Findings, want) {
+		t.Fatalf("events = %+v", ev)
+	}
 }
