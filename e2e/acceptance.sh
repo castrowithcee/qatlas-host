@@ -559,9 +559,9 @@ acc_lock_wait() {
 	restart_service
 	wait_for 'the poll to reach the slow packing' 20 docker exec "$prefix-git" test -s /tmp/qhoste2e-slow-pack.log
 	polling=
-	poll_done || polling=yes
+	poll_done_after_start || polling=yes
 	acc_list_wait
-	wait_for 'the poll to end' 120 poll_done
+	wait_for 'the poll to end' 120 poll_done_after_start
 	acc_slow_git off
 	[ -n "$polling" ] || fail 'the poll was over before the stack list started'
 	acc_list_verdict 'a poll'

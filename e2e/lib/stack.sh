@@ -45,6 +45,15 @@ poll_done() {
 	[ -n "$started" ] && [ -n "$polled" ] && [ "$(printf '%s\n%s\n' "$polled" "$started" | sort | head -n 1)" = "$started" ]
 }
 
+# poll_done_after_start succeeds only when the service polled strictly after the second it started. Both times are
+# whole seconds, and a poll that broke off while the old service stopped can record its time in the starting
+# second; only for polls that take longer than a second does a later time mean a poll of this service ended.
+poll_done_after_start() {
+	started=$(status_field started_at) polled=$(status_field last_poll)
+	[ -n "$started" ] && [ -n "$polled" ] && [ "$polled" != "$started" ] &&
+		[ "$(printf '%s\n%s\n' "$polled" "$started" | sort | head -n 1)" = "$started" ]
+}
+
 # stack_healthy succeeds when the stack runs and every container with a healthcheck is healthy.
 stack_healthy() {
 	[ -n "$(docker exec "$host" docker ps -q --filter "label=com.docker.compose.project=$1" --filter health=healthy)" ] &&
