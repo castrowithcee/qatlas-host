@@ -21,4 +21,4 @@
 │   source example/app                                                         │
 │   2.0.0  Big release                                                         │
 │     Drops the old API.                                                       │
-u check registries  e update rules  b backup  R reload  q quit  ? help  k keys  
+u check registries  e update rules  R reload  q quit  ? help  k actions         

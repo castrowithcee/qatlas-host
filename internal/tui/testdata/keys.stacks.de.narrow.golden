@@ -2,7 +2,7 @@
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
-  ╔═ Tasten ═════════════════════════════════════════╗E 
+  ╔═ Aktionen ═══════════════════════════════════════╗E 
   ║ / suchen…                                        ║──
 > ║                                                  ║u…
   ║ Bewegen und wählen                               ║  
@@ -44,4 +44,4 @@
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-enter Details  / Suchen  ? Hilfe  k Tasten              
+enter Details  / Suchen  ? Hilfe  k Aktionen            

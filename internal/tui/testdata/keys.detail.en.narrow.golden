@@ -3,7 +3,7 @@
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ U update ] [ o log ]
-  ╔═ Keys ═══════════════════════════════════════════╗  
+  ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║  
   ║                                                  ║  
   ║ Moving and choosing                              ║  
@@ -44,4 +44,4 @@
 ╭─║                                                  ║─╮
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-u check registries  R reload  q quit  ? help  k keys    
+u check registries  R reload  q quit  ? help  k actions 

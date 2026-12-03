@@ -21,4 +21,4 @@
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                    
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal 
     neu startet.                                                                
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten           ↑/↓ Scrollen
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen         ↑/↓ Scrollen

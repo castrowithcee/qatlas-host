@@ -21,4 +21,4 @@
        - vorher:  -                                                             
        + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T                
        /backup/demo.tgz https://backup.example.test/upload/end-of-the-command"  
-esc Zurück  space Inhalt zeigen  R Neu laden  q Beenden  ? Hilfe  k Tasten      
+esc Zurück  space Inhalt zeigen  R Neu laden  q Beenden  ? Hilfe  k Aktionen    

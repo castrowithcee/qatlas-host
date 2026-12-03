@@ -61,4 +61,4 @@
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback mit Daten  geht                                                                                             │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden  ? Hilfe  k Tasten
+e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

@@ -21,4 +21,4 @@
 │   source example/app                                 │
 Backup 20261023T031000Z-4567cdef restored for the stack 
 demo-stack.                                             
-u check registries  R reload  q quit  ? help  k keys    
+u check registries  R reload  q quit  ? help  k actions 

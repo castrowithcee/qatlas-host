@@ -61,4 +61,4 @@
 │ Update  works, automatic                                                                                             │
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
-? help  k keys                                                                                                     58/67
+? help  k actions                                                                                                  58/67

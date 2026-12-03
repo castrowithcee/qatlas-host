@@ -2,7 +2,7 @@
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ $ Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
-      STACK        V╔═ Tasten ═════════════════════════════════════════════════════════════════════╗        BEFUNDE     
+      STACK        V╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
   [ ] mail-relay   3║ Bewegen und wählen                                                           ║        keine       
@@ -44,4 +44,4 @@
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten  
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen

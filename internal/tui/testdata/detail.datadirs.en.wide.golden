@@ -21,4 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No containers of this stack.                                                                                         │
-u check registries  e update rules  b backup  I compose  n set secret  d delete secret  R reload  q quit  ? help  k keys
+u check registries  e update rules  b backup  I compose  n set secret  R reload  q quit  ? help  k actions              

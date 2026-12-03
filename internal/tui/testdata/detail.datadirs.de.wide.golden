@@ -21,4 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                                                                                       │
-u Registries prüfen  e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Tasten
+u Registries prüfen  e Update-Regeln  b Backup  I Compose  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  

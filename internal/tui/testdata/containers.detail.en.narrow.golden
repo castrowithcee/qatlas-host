@@ -21,4 +21,4 @@
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (read-only)                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc back  S start  , stack detail  m menu  R reload  q quit  ? help  k keys     
+esc back  S start  , stack detail  m menu  R reload  q quit  ? help  k actions  
