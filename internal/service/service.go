@@ -234,6 +234,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return fmt.Errorf("prepare the maintenance window: %w", err)
 	}
+	win.checkFailed = notifier.checkFailed
 	poll := newPollService(win, cfg.Clock)
 	first.poll = poll
 	if err := registerWindowCommands(registry, win); err != nil {

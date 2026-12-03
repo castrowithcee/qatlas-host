@@ -174,7 +174,7 @@ func Message(ev Event) kitnotify.Message {
 			text = append(text, line+it.Available)
 		}
 	default:
-		subject, text = readinessMessage(ev)
+		subject, text = laterMessage(ev)
 	}
 	if ev.Error != "" {
 		text = append(text, "Error: "+ev.Error)

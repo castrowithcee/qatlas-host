@@ -12,7 +12,7 @@ const notificationsTopic = `A notification channel receives the events it select
 - qhost notify remove <name> [--yes]: remove a channel and its stored secrets after a question (--yes answers it; without a terminal it is required)
 - qhost notify test <name>: send one test message once, without retries; a failure carries the error class of the delivery (auth, permission, not-found, rate-limited, unreachable, timeout, tls, config-invalid, invalid-request or runtime) in its message and exit code
 
-Events (--events takes a comma list; without it a new channel receives all; a stored channel keeps the events it selected, except that a channel stored by an earlier release that selected failed also receives not-ready and ready):
+Events (--events takes a comma list; without it a new channel receives all; a stored channel keeps the events it selected, except that a channel stored by an earlier release that selected failed also receives not-ready and ready, and one that selected update-available also receives check-failed):
 - succeeded: a run deployed a commit
 - failed: a run failed and no rollback was made
 - rolled-back: a run failed and the stack was rolled back to the previous state; with cause timeout, the run exceeded its time limit (update.run_limit); with cause observation, the stack failed in the observation time after an update, with cause not-ready it was still not ready at its end, and qhost rolled that update back
@@ -23,6 +23,7 @@ Events (--events takes a comma list; without it a new channel receives all; a st
 - recovered: that failure ended; names the same container and how long it lasted, and whether qhost restarted it
 - recovery-failed: three repair attempts did not end the failure (see qhost help containers); sent once, names stack, kind, container, the time since which it failed and the number of attempts; with cause backup-missing, the stack failed in the observation time but the backup of the update is missing, so the update was not rolled back and nothing was changed
 - update-available: a newer image version was found for a stack in manual mode, once per version
+- check-failed: a stack with the update trigger window whose registry check failed in the maintenance window (qhost help maintenance-window) and still failed when the repeats within the window ended, in manual and in automatic mode; one message per stack with the stored error text of each variable whose check failed. Every window in which the check fails sends it again
 
 Channel types and settings:
 - webhook: posts JSON (event, stack, run, commit, error, items; for container-failed, recovered and recovery-failed also kind, container and since; recovered and recovery-failed also at; recovered also restarted, recovery-failed also attempts; cause is timeout for failed, rolled-back and rollback-failed after a run that exceeded its time limit, observation for rolled-back and rollback-failed after a failure in the observation time, not-ready for them after a stack still not ready at its end, oom for container-failed after a kill for lack of memory, backup-missing with error for recovery-failed and not-ready) to an https URL (plain http only to the local machine), signed with a key. The headers X-Qhost-Event, X-Qhost-Timestamp and X-Qhost-Signature carry the event, the Unix time and the signature over the timestamp and the body.

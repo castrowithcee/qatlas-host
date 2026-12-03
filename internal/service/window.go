@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log/slog"
+	"maps"
 	"slices"
 	"strings"
 	"time"
@@ -32,6 +33,9 @@ type windowService struct {
 	stackUpdater
 	sched *window.Scheduler
 	clock window.Clock
+	// checkFailed, when set, is told each stack whose registry check still failed at the end of the repeats, with
+	// the stored error text of each failed variable.
+	checkFailed func(stack, reason string)
 }
 
 // stackUpdater reports and updates the stacks a scheduled registry check found updates for: the maintenance
@@ -150,7 +154,8 @@ func windowResult(st window.Status) control.WindowResult {
 // says why, when its marks forbid it, when it has nothing to update, or when 'qhost stack update' would refuse
 // it. Once the window has closed, or once a step ended not-ready, nothing new begins: no further stack and no
 // further version step; a step that has begun runs to its end. A stack whose registry limited requests or could
-// not be reached is asked again after the others, see retry.
+// not be reached is asked again after the others, see retry. When the repeats end, every stack whose check still
+// carries an error is reported, see reportCheckFailed; nothing is reported when ctx has ended.
 func (w *windowService) run(ctx context.Context, open func() bool) {
 	list, err := w.upd.loadStacks("")
 	if err != nil {
@@ -182,6 +187,9 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 		updated, notReady = appendIf(updated, st.Name, ok), notReady || red
 	}
 	updated = w.retry(ctx, open, list, fresh, hint, updated, notReady)
+	if ctx.Err() == nil {
+		w.reportCheckFailed(list, fresh)
+	}
 	w.upd.recheck(ctx, updated)
 }
 
@@ -223,8 +231,9 @@ const (
 // retry asks the stacks whose registry check was throttled again, with a wait that starts at retryFirstWait,
 // doubles up to retryMaxWait and is at least the wait the registry asked for (hint). It stops when no stack
 // is left, when the next wait reaches past the end of the window, when the window has closed, or when ctx ends.
-// Only the stacks still failing are asked and stored. It returns the updated stacks, with those of the main
-// pass; a step that ended not-ready stops further updates, as in the main pass.
+// Only the stacks still failing are asked and stored, and their answers replace those in fresh. It returns the
+// updated stacks, with those of the main pass; a step that ended not-ready stops further updates, as in the main
+// pass.
 func (w *windowService) retry(ctx context.Context, open func() bool, list []stacks.Stack, fresh map[string]engine.UpdateCheck, hint time.Duration, updated []string, notReady bool) []string {
 	pending := throttledStacks(list, fresh)
 	for wait := time.Duration(0); len(pending) > 0; {
@@ -256,6 +265,7 @@ func (w *windowService) retry(ctx context.Context, open func() bool, list []stac
 			continue
 		}
 		w.store(pending, got)
+		maps.Copy(fresh, got)
 		for _, st := range pending {
 			if ctx.Err() != nil {
 				return updated
@@ -274,6 +284,27 @@ func throttledStacks(list []stacks.Stack, fresh map[string]engine.UpdateCheck) [
 	return slices.DeleteFunc(slices.Clone(list), func(st stacks.Stack) bool {
 		return !slices.ContainsFunc(fresh[st.Name].Items, updates.Throttled)
 	})
+}
+
+// reportCheckFailed tells the stacks of list whose check in fresh still carries an error, whatever its cause,
+// including those the repeats did not ask again, such as one with refused credentials.
+func (w *windowService) reportCheckFailed(list []stacks.Stack, fresh map[string]engine.UpdateCheck) {
+	for _, st := range list {
+		var reasons []string
+		for _, it := range fresh[st.Name].Items {
+			if it.Status == engine.UpdateError {
+				reasons = append(reasons, it.Variable+": "+it.Error)
+			}
+		}
+		if len(reasons) == 0 {
+			continue
+		}
+		reason := strings.Join(reasons, "; ")
+		w.log.Info("maintenance window: the registry check failed", "event", "check-failed", "stack", st.Name, "reason", reason)
+		if w.checkFailed != nil {
+			w.checkFailed(st.Name, reason)
+		}
+	}
 }
 
 // windowEnd is the end of the open window, zero when it is closed or cannot be read.
