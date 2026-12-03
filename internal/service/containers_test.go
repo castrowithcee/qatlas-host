@@ -647,7 +647,6 @@ func TestContainerRedactsOwnStackSecretsInFreeTextButNeverInTheName(t *testing.T
 	c.Image = "registry.example.test/demo/app:" + planted
 	fd.list = []docker.Container{c}
 	fd.details = map[string]docker.Details{c.Name: {Container: c}}
-	fd.logs = map[string][]docker.LogLine{"c1": {logAt(10, docker.SourceStdout, "tag "+planted)}}
 
 	var list control.ContainerListResult
 	if err := h.call(control.ContainerListCommand, control.ContainerListArgs{}, &list); err != nil {
@@ -670,6 +669,20 @@ func TestContainerRedactsOwnStackSecretsInFreeTextButNeverInTheName(t *testing.T
 	if d.Labels["demo.tag"] != "v-[redacted]" {
 		t.Errorf("the free text of an own container keeps its stack's secret: %q", d.Labels["demo.tag"])
 	}
+}
+
+func TestContainerLogSourceOfAnOwnContainerKeepsItsName(t *testing.T) {
+	const planted = "invented-value-0003"
+	fd := &fakeDocker{}
+	files := map[string]string{
+		"leak-stack/compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:1\n",
+		"leak-stack/secrets.env":  "DEMO_TAG=" + planted + "\n",
+	}
+	h := boundWith(t, nil, files, withDocker(fd))
+	c := running("c1", "leak-stack-"+planted, map[string]string{lblProject: "leak-stack", lblDir: filepath.Join(h.dir, "leak-stack")})
+	fd.list = []docker.Container{c}
+	fd.logs = map[string][]docker.LogLine{"c1": {logAt(10, docker.SourceStdout, "tag "+planted)}}
+
 	var logs control.ContainerLogsResult
 	if err := h.call(control.ContainerLogsCommand, control.ContainerLogsArgs{Stack: "leak-stack"}, &logs); err != nil {
 		t.Fatal(err)
