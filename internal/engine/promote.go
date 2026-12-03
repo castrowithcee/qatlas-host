@@ -260,7 +260,7 @@ func (e *Engine) Promote(ctx context.Context, target string, src PromoteSource, 
 	held = r.held
 	rec := r.record(out, true)
 	slotFree = true
-	e.notify(Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error})
+	e.notify(r.event(rec, out))
 	res.RunID, res.Commit, res.Result, res.Error = rec.ID, rec.Commit, rec.Result, rec.Error
 	return res, nil
 }

@@ -7,8 +7,10 @@ import (
 )
 
 // fail ends a run whose step failed: it names the step, and rolls back to the deployed state when there is one.
-// A run that ran out of time rolls back like any failed run, with its own reason in the revert commit.
+// A run that ran out of time or that Cancel ended rolls back like any failed run, with its own reason in the
+// revert commit. From here on Cancel is refused.
 func (r *run) fail(ctx context.Context, out outcome, failedAt string, err error, backupID, noData string, started bool) outcome {
+	r.rollingBack()
 	log := r.log
 	out.cause = fmt.Errorf("%s: %w", failedAt, err)
 
@@ -33,8 +35,11 @@ func (r *run) fail(ctx context.Context, out outcome, failedAt string, err error,
 		skip = "the new version was never started, so the data is unchanged"
 	}
 	reason := fmt.Sprintf("run %s failed at the %s step", r.rec.ID, failedAt)
-	if r.expired(ctx) {
+	switch {
+	case r.expired(ctx):
 		reason = fmt.Sprintf("run %s exceeded its time limit of %s at the %s step", r.rec.ID, r.limitText(), failedAt)
+	case r.e.wasCancelled(ctx):
+		reason = fmt.Sprintf("run %s was cancelled at the %s step", r.rec.ID, failedAt)
 	}
 	at, rerr := r.rollback(rctx, reason, backupID, skip)
 	if rerr != nil {
