@@ -2,23 +2,23 @@
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
    Users  [Groups]  Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                         [ d delete ] [ r rename ] [ e members ] [ n new group ]
       NAME        GID    MEMBERS                                                
       ──────────────────────────                                                
   ▾ ■ Groups (5)                                                                
       ada         1000   ada                                                    
-      ben         1001   ben                                                    
-      cl╔═ Change the host ════════════════════════════════════════════╗        
-      me║ ⚠ Delete the group backup-ops.                               ║        
->     ba║                                                              ║        
-  ▾ ■ Sy║ Runs with sudo, goes into the journal and can be undone.     ║        
-      ro║ $ groupdel backup-ops                                        ║        
-      da║                                                              ║        
-      ad║ [ yes, with sudo ]  [ enter cancel ]                         ║        
-      su║ y yes, with sudo  n/esc/enter cancel                         ║        
-      us╚══════════════════════════════════════════════════════════════╝        
+      be╔═ Change the host ════════════════════════════════════════════╗        
+      cl║ ⚠ Delete the group backup-ops.                               ║        
+      me║                                                              ║        
+>     ba║ Runs with sudo, goes into the journal and can be undone.     ║        
+  ▾ ■ Sy║ $ groupdel backup-ops                                        ║        
+      ro║                                                              ║        
+      da║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+      ad║ y yes, with sudo  n/esc/enter cancel                         ║        
+      su╚══════════════════════════════════════════════════════════════╝        
+      users       100                                                           
       qhost       998    ada                                                    
       docker      999    ada                                                    
       nogroup     65534  nobody                                                 
-                                                                                
                                                                                 
                                                                             5/13
