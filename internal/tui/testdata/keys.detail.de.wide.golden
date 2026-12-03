@@ -1,0 +1,47 @@
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+            [ B zurück auf Stand davor ] [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+  demo-stack        ╔═ Tasten ═════════════════════════════════════════════════════════════════════╗                    
+                    ║ / suchen…                                                                    ║                    
+  Modus    automatis║                                                                              ║                    
+  Zustand  deployt  ║ Bewegen und wählen                                                           ║                    
+  Befunde  1 Warnung║ > ←          Links               Wechselt zum vorigen Tab oder Wert.         ║                    
+                    ║   →          Rechts              Wechselt zum nächsten Tab oder Wert.        ║                    
+╭─ Image-Versionen ─║   1-6        Bereich             Öffnet den Bereich mit dieser Nummer.       ║───────────────────╮
+│ APP_VERSION  examp║   space      markieren           Setzt oder entfernt das Häkchen am          ║                   │
+│   1.4.2 -> 1.5.0  ║                                  gewählten Eintrag.                          ║                   │
+╰───────────────────║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║───────────────────╯
+╭─ Container ───────║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║───────────────────╮
+│ Keine Container di║   ,          Stack-Details       Öffnet das Detail des Stacks, zu dem dieser ║                   │
+╰───────────────────║                                  Eintrag gehört.                             ║───────────────────╯
+╭─ Changelog ───────║                                                                              ║───────────────────╮
+│ APP_VERSION  1.4.2║ Stack-Aktionen                                                               ║                   │
+│   Quelle example/a║   a          deploy              Rollt den Stack sofort aus seinem           ║                   │
+│   1.5.0  Spring re║                                  Repository aus.                             ║                   │
+│     Adds a dark th║   p          pause               Hält den Stack von Updates ab, bis du die   ║                   │
+│                   ║                                  Pause aufhebst.                             ║                   │
+│     - faster start║   P          unpause             Lässt den Stack wieder aktualisieren.       ║                   │
+│     - fixes the up║   y          pin                 Hält den Stack auf seiner aktuellen         ║                   │
+│   1.4.3  2026-10-2║                                  Version.                                    ║                   │
+│     Fixes a crash ║   Y          unpin               Lässt den Stack wieder auf neuere Versionen ║                   │
+│   mehr unter https║                                  wechseln.                                   ║                   │
+╰───────────────────║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║───────────────────╯
+╭─ Geheimnisse ─────║                                  Update wieder in die regelmäßigen Updates   ║───────────────────╮
+│ API_SIGNING_KEY   ║                                  auf.                                        ║                   │
+│ DB_PASSWORD       ║   u          Registries prüfen   Sucht in den Registries nach neueren Images ║                   │
+╰───────────────────║                                  des Stacks.                                 ║───────────────────╯
+╭─ Webhooks ────────║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║───────────────────╮
+│ Kein Webhook-Empfä║                                  letzten Update zurück.                      ║                   │
+╰───────────────────║   l          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║───────────────────╯
+╭─ Freigaben ───────║                                  wieder her.                                 ║───────────────────╮
+│ Eine Freigabe gilt║   +          Datenordner anleg…  Legt die Datenverzeichnisse an, die dem     ║                   │
+│ Keine Freigaben fü║                                  Stack fehlen.                               ║                   │
+╰───────────────────║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║───────────────────╯
+╭─ Backups ─────────║                                  Stacks in diesen.                           ║───────────────────╮
+│ 20261030T140100Z-0║   $          Alle prüfen         Sucht in den Registries nach neueren Images ║                   │
+│   10-30 14:01  12.║ 1-18 von 75                                                                  ║                   │
+│ 20261023T031000Z-4║                                                                              ║                   │
+│   10-23 03:10  11.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
+│ 20261016T031000Z-8╚══════════════════════════════════════════════════════════════════════════════╝                   │
+I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      
