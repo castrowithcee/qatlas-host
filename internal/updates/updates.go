@@ -5,6 +5,7 @@ package updates
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
 	"time"
 	"unicode"
@@ -28,6 +29,7 @@ const (
 	textNotFound      = "the repository does not exist on the registry"
 	textRateLimited   = "the registry limits requests; try again later"
 	textInvalidAnswer = "the registry answered in an unexpected way"
+	textServerError   = "the registry reported a server error"
 	textNoCredential  = "no credential could be determined for the registry"
 	textBadImage      = "the image reference is not valid"
 	textBadCeiling    = "the update ceiling of the stack is not valid"
@@ -47,6 +49,8 @@ type Detector struct {
 	Options registry.Options
 	// Now is the clock; nil means time.Now.
 	Now func() time.Time
+	// Logger receives one line per failed listing of a checked variable; nil means none.
+	Logger *slog.Logger
 }
 
 // Check asks the registries once per repository and returns the result for each stack, keyed by name. A
@@ -95,8 +99,9 @@ func Throttled(it engine.UpdateItem) bool {
 }
 
 type tagResult struct {
-	tags []string
-	text string // set when the listing failed
+	tags  []string
+	text  string // set when the listing failed
+	cause cause
 }
 
 type run struct {
@@ -125,6 +130,8 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	if failed >= 0 {
 		if imgs[failed].Image != img.Image {
 			text = TextPeerFailed
+		} else {
+			r.logFailure(st, img)
 		}
 		return fail(engine.UpdateError, text)
 	}
@@ -162,9 +169,13 @@ func (r *run) list(ctx context.Context, repo registry.Repo) tagResult {
 	res := tagResult{}
 	if c, text := r.client(repo.Host); c == nil {
 		res.text = text
+		if text == textNoCredential {
+			res.cause.class = classNoCredential
+		}
 	} else if tags, err := c.Tags(ctx, repo); err != nil {
 		r.retryAfter = max(r.retryAfter, registry.RetryAfter(err))
 		res.text = classify(ctx, err, repo.Host)
+		res.cause = causeOf(ctx, err)
 	} else {
 		res.tags = tags
 	}
@@ -220,6 +231,9 @@ func classify(ctx context.Context, err error, host string) string {
 	case httpx.ClassUnreachable:
 		return textUnreachable
 	}
+	if serverError(he, registry.Status(err)) {
+		return textServerError
+	}
 	return textInvalidAnswer
 }
 
@@ -237,4 +251,13 @@ func clip(s string) string {
 		}
 	}
 	return b.String()
+}
+
+// logFailure logs why the listing of the image failed; a bad image reference has no cause and is not logged.
+func (r *run) logFailure(st stacks.Stack, img stacks.ImageVar) {
+	repo, err := registry.ParseRepo(img.Image)
+	if err != nil {
+		return
+	}
+	r.d.logFailure(st.Name, clip(img.Var), clip(img.Image), repo.Host, r.tags[repo.String()].cause)
 }

@@ -190,3 +190,47 @@ func TestNoPruneWhenTheTagWasNotPushed(t *testing.T) {
 		t.Fatalf("prune calls = %v", r.copy.pruneCalls)
 	}
 }
+
+func TestRunPinsTheDeployedRef(t *testing.T) {
+	r := tagRig(t)
+	r.poll()
+	if got := r.copy.refs[len(r.copy.refs)-1]; got != (tagCall{"web", commit(2)}) {
+		t.Fatalf("ref call = %+v", got)
+	}
+}
+
+func TestRollbackPinsTheRevertCommit(t *testing.T) {
+	r := tagRig(t)
+	r.dep.fail("check", errBoom)
+	r.poll()
+	wantRolledBack(t, r, commit(1001))
+	if got := r.copy.refs[len(r.copy.refs)-1]; got != (tagCall{"web", commit(1001)}) {
+		t.Fatalf("ref call = %+v", got)
+	}
+}
+
+func TestFailedRunPinsNothing(t *testing.T) {
+	r := tagRig(t)
+	n := len(r.copy.refs)
+	r.dep.fail("stop", errBoom)
+	r.poll()
+	if len(r.copy.refs) != n {
+		t.Fatalf("refs = %+v", r.copy.refs)
+	}
+}
+
+func TestDiffFailedNamesTheDeploy(t *testing.T) {
+	r := tagRig(t)
+	r.copy.set(func(f *fakeCopy) { f.diffErr = errors.New("diff failed: bad object") })
+	r.poll()
+	st := r.stack("web")
+	var detail string
+	for _, f := range st.Findings {
+		if f.Kind == FindingDiff {
+			detail = f.Detail
+		}
+	}
+	if !strings.Contains(detail, "`sudo qhost deploy web`") || !strings.Contains(detail, "bad object") {
+		t.Fatalf("findings = %+v", st.Findings)
+	}
+}
