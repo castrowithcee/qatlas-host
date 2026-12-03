@@ -20,8 +20,7 @@ const (
 
 // pendingShortHelp lists the commands, by path without the program name, that do not carry a short form yet. It
 // shrinks to empty and is then removed together with its use below.
-var pendingShortHelp = pathSet("notify", "notify add", "notify list", "notify remove", "notify test", "window",
-	"window reset", "window set", "window show")
+var pendingShortHelp = pathSet("notify", "notify add", "notify list", "notify remove", "notify test")
 
 func pathSet(paths ...string) map[string]bool {
 	set := map[string]bool{}

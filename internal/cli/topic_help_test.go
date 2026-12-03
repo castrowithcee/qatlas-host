@@ -33,12 +33,13 @@ func TestEveryTopicWithACompleteTextIsShortForPeopleAndCompleteForAgentsAndManpa
 			continue
 		}
 		probe := tailProbe(topic.Full)
-		if strings.Contains(topic.Text, probe) {
+		fits := strings.Count(topic.Full, "\n")+1 <= 24 // the short form may repeat a complete text that fits
+		if !fits && strings.Contains(topic.Text, probe) {
 			t.Fatalf("topic %q: the probe %q is in the short form", topic.Name, probe)
 		}
 		_, short, _ := run(t, "help", topic.Name)
 		_, agent, _ := run(t, "help", topic.Name, "--agent")
-		if strings.Contains(strings.Join(strings.Fields(short), " "), probe) || !strings.Contains(short, "man qhost") {
+		if (!fits && strings.Contains(strings.Join(strings.Fields(short), " "), probe)) || !strings.Contains(short, "man qhost") {
 			t.Errorf("topic %q is not short for people", topic.Name)
 		}
 		if !strings.Contains(strings.Join(strings.Fields(agent), " "), probe) {

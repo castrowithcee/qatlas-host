@@ -19,8 +19,8 @@ func TestSourcesTopicNamesTheGitCheckAndNoLongerAdvisesGroupAccess(t *testing.T)
 }
 
 // pendingTwoLevels lists the topics that do not carry a short form and a complete text yet. It shrinks to empty
-// and is then removed together with its use below. The topic qhost is its own short form and has no complete text.
-var pendingTwoLevels = map[string]bool{"notifications": true, "maintenance-window": true, "runs": true, "qhost": true}
+// and is then removed together with its use below.
+var pendingTwoLevels = map[string]bool{"notifications": true}
 
 func TestEveryTopicHasAShortFormThatPointsToTheManpage(t *testing.T) {
 	for _, topic := range All() {
@@ -30,7 +30,8 @@ func TestEveryTopicHasAShortFormThatPointsToTheManpage(t *testing.T) {
 			}
 			continue
 		}
-		if topic.Full == "" || len(topic.Text) >= len(topic.Full) {
+		// A complete text that already fits may be repeated by the short form with its example and reference.
+		if topic.Full == "" || (strings.Count(topic.Full, "\n")+1 > 24 && len(topic.Text) >= len(topic.Full)) {
 			t.Errorf("topic %q: the short form (%d bytes) must be shorter than the complete text (%d bytes)", topic.Name, len(topic.Text), len(topic.Full))
 		}
 		if n := strings.Count(topic.Text, "\n") + 1; n > 24 {

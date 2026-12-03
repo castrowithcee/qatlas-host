@@ -5,6 +5,7 @@ var programShortHelp = map[string]string{
 	"status": `status shows the host service and the deploy service.
 
 - The host service: whether it runs, its version and start time. The deploy service is not set up until 'sudo qhost deploy-service setup'; then status shows its version, the last poll of each stack folder and per stack what is deployed, pending or running, the last run result, pause and pin, the observation time, findings, the maintenance window and backups.
+- A stack with a run in progress shows its number in active_run; work that is no run shows in busy (for example update, backup or restore). A stack is free only when both are empty.
 - Instances for rootless engines show as instance.<user>, the webhook receiver as hook_service; stacks as stack.<name>.
 - Root and administrators in the group qhost may read; run it without sudo.
 - A set up deploy service that does not run ends with exit code 3; 'qhost doctor' finds the cause.
