@@ -41,6 +41,7 @@ var (
 	_ engine.BackupRuler        = (*Deployer)(nil)
 	_ engine.ImageFingerprinter = (*Deployer)(nil)
 	_ engine.BackupSpaceChecker = (*Deployer)(nil)
+	_ engine.FailureDiagnoser   = (*Deployer)(nil)
 )
 
 // New returns the production deployer: docker through os/exec with ProductionEnv for the state directory and
@@ -124,6 +125,11 @@ func (d *Deployer) Check(ctx context.Context, st stacks.Stack, log *engine.Log) 
 		return fmt.Errorf("check failed: %w", err)
 	}
 	return nil
+}
+
+// Diagnose implements engine.FailureDiagnoser.
+func (d *Deployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) {
+	d.Exec.diagnose(ctx, st, log)
 }
 
 // Restore implements engine.Deployer.

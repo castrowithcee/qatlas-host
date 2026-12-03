@@ -14,6 +14,8 @@ Order: the runs of one deploy service run one after another, whatever started th
 
 Rollback of a commit that changes several stacks: each stack has its own run. A failed run takes back only the changes to the folder of its stack, with a revert commit; the other stacks of the commit keep running on their new state, without downtime and without a data restore. A stack that is new in the commit is stopped, not removed (its folder and data stay), and the commit is not tried again. Data is restored only from the backup of the failed run itself.
 
+Before a rollback stops the containers, the run log gives the last 30 lines of the log of each container that is not ready (at most 8 containers and 8 KiB each) and, for an unhealthy one, the last output of its healthcheck, with the secrets qhost knows masked as in the rest of the log.
+
 Tag:
 - After a run that succeeded, and after a rollback that succeeded, qhost sets the fixed Git tag qhost/<host>/<stack>/<run> on the commit the stack now runs at (after a rollback, the revert commit) and pushes it with the deploy key. <host> is the short host name made safe for Git references and <run> is the run ID, so the newest tag of a host and stack sorts last. A fresh clone shows the latest state of each host and stack with git tag -l 'qhost/*'.
 - A tag is never moved or forced, and a failed or not-ready run sets none. In a stack folder without a remote the tag is set locally and nothing is pushed.

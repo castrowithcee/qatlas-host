@@ -8,13 +8,26 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-// rollback brings the stack back to its deployed state: stop, restore the run's backup unless skip says why
-// not, revert the stack folder on the branch and follow it, start and check. An update step whose commit was
-// not pushed has nothing to revert: the working copy and the stack folder never left the deployed state. It
-// returns the commit the stack runs at; reason goes into the revert commit.
+// FailureDiagnoser is implemented by a Deployer that can tell why a stack did not come up. A rollback calls it
+// first, before it stops the stack, because the rollback's Up creates the containers anew and their logs are
+// gone; a Deployer without it makes the rollback skip the step.
+type FailureDiagnoser interface {
+	// Diagnose writes what it finds out about the containers that are not ready to log. It only reads, and a
+	// failure to read is a line of the log, not an error.
+	Diagnose(ctx context.Context, stack stacks.Stack, log *Log)
+}
+
+// rollback brings the stack back to its deployed state: diagnose the containers while they still exist, stop,
+// restore the run's backup unless skip says why not, revert the stack folder on the branch and follow it, start
+// and check. An update step whose commit was not pushed has nothing to revert: the working copy and the stack
+// folder never left the deployed state. It returns the commit the stack runs at; reason goes into the revert
+// commit.
 func (r *run) rollback(ctx context.Context, reason, backup, skip string) (string, error) {
 	d, log := r.e.cfg.Deployer, r.log
 	log.Step("rollback")
+	if g, ok := d.(FailureDiagnoser); ok {
+		g.Diagnose(ctx, r.st, log)
+	}
 	if err := r.step("stop", func() error { return d.Stop(ctx, r.st, log) }); err != nil {
 		return "", fmt.Errorf("stop: %w", err)
 	}
