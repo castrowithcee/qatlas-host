@@ -2,10 +2,10 @@
   1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
  (Allgemein)Zugangsdaten Wartungsfenster +3›            
 ────────────────────────────────────────────────────────
-               ╔═══════════════════════════════════════╗
-> Design       ║ catppuccin mocha                    ▾ ║
-               ╚═══════════════════════════════════════╝
-               die Farben der Oberfläche                
+                   ╔═══════════════════════════════════╗
+> Design           ║ catppuccin mocha                ▾ ║
+                   ╚═══════════════════════════════════╝
+                   die Farben der Oberfläche            
   ╔═ Beenden ════════════════════════════════════════╗─╮
   ║ ⚠ Trotzdem beenden?                              ║ │
   ║                                                  ║─╯
@@ -17,7 +17,7 @@
   ║ [ Beenden ]  [ enter Bleiben ]                   ║─╯
   ║ y Beenden  n/esc/enter Bleiben                   ║─╮
   ╚══════════════════════════════════════════════════╝ │
-               ╰───────────────────────────────────────╯
+                   ╰───────────────────────────────────╯
   …                                                     
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     

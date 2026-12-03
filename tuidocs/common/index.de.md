@@ -1,6 +1,6 @@
 ---
 title: Gemeinsame Dialoge
-keywords: [Dialoge, Fragen, sudo, Ergebnisse]
+keywords: [Auslastungszeile, Dialoge, Fragen, sudo, Ergebnisse]
 ---
 # Gemeinsame Dialoge
 
@@ -13,5 +13,7 @@ Mehrere Bereiche öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten
 - Dateien: die Formulare zum Anlegen, Umbenennen und Kopieren, die Fragen zum Editor und die Frage zu secrets.env.
 - Formulare: Änderungen verwerfen und das Ergebnis einer Einstellung.
 - Beenden und kopieren: die Frage vor dem Beenden, die Zeilen nach dem Ende und wie du Text kopierst.
+
+Die Auslastungszeile unter dem Kopf zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Einstellungen > Allgemein.
 
 Nichts läuft, bevor du antwortest. {no} bricht jede Frage ab, und {enter} nimmt die als Vorgabe markierte Antwort, die immer die harmlose ist.
