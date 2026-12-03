@@ -327,12 +327,3 @@ func registerSecretCommands(r *control.Registry, eng *sourceSet,
 	}
 	return nil
 }
-
-// containerName prepares the name of a container: redacted with the stack's secrets for a container of an own
-// stack, and only masked for any other container.
-func (s *containerService) containerName(name, kind, project string) string {
-	if kind != control.ContainerKindOwn {
-		return s.ident(name)
-	}
-	return s.freeText(kind, project)(name)
-}
