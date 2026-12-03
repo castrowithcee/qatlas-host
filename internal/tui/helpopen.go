@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"slices"
+
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -72,7 +74,11 @@ func (m *Model) helpScreen() []kittui.Hint {
 		hints = append(hints, kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
 	if m.stackRowsShown() && len(m.rows) > 0 {
-		hints = append(hints, m.moreActionHints()...)
+		for _, h := range m.moreActionHints() {
+			if !slices.ContainsFunc(hints, func(have kittui.Hint) bool { return have.Action == h.Action }) {
+				hints = append(hints, h)
+			}
+		}
 	}
 	return hints
 }

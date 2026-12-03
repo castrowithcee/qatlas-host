@@ -1,7 +1,7 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                      [ B back to before update ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+               [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
   demo-stack        ╔═ Keys ═══════════════════════════════════════════════════════════════════════╗                    
                     ║ / search…                                                                    ║                    
   mode      automati║                                                                              ║                    
@@ -36,11 +36,11 @@
 ╰───────────────────║                                  missing.                                    ║───────────────────╯
 ╭─ Grants ──────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╮
 │ A grant applies to║                                  into this one.                              ║                   │
-│ No grants for this║   *          Update to major     Updates the stack once to the newest major  ║                   │
-╰───────────────────║                                  version, without changing its rules.        ║───────────────────╯
-╭─ Backups ─────────║                                                                              ║───────────────────╮
-│ 20261030T140100Z-0║ Containers                                                                   ║                   │
-│   10-30 14:01  12.║ 1-19 of 75                                                                   ║                   │
+│ No grants for this║   $          check all           Looks for newer images of all stacks of     ║                   │
+╰───────────────────║                                  every engine at the registries.             ║───────────────────╯
+╭─ Backups ─────────║   *          Update to major     Updates the stack once to the newest major  ║───────────────────╮
+│ 20261030T140100Z-0║                                  version, without changing its rules.        ║                   │
+│   10-30 14:01  12.║ 1-20 of 76                                                                   ║                   │
 │ 20261023T031000Z-4║                                                                              ║                   │
 │   10-23 03:10  11.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261016T031000Z-8╚══════════════════════════════════════════════════════════════════════════════╝                   │

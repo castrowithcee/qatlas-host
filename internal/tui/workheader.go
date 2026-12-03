@@ -129,7 +129,7 @@ func (m *Model) runLabel(r *running, now bool) string {
 	word := []rune(t.Lookup(kindTexts[r.plan.kind].word))
 	word[0] = unicode.ToUpper(word[0])
 	switch {
-	case r.plan.kind == kindCheck:
+	case r.plan.kind == kindCheckAll:
 		return string(word)
 	case len(r.plan.stacks) == 1 || !now:
 		return t.Lookup(textWorkAction, string(word), m.subject(r.plan))

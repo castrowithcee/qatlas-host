@@ -57,7 +57,7 @@ func (m *Model) applyGrantCover(msg grantCoverMsg) tea.Cmd {
 	return msg.then(msg.covered)
 }
 
-// onlyStack is the one stack of a host that has one, which the check of updates may then name.
+// onlyStack is the one stack of a host that has one, which the check of all stacks may then name.
 func (m *Model) onlyStack() (name, engine string, ok bool) {
 	for _, r := range m.rows {
 		if ok {
@@ -69,21 +69,24 @@ func (m *Model) onlyStack() (name, engine string, ok bool) {
 }
 
 // coverPlan goes on with a plan a grant may cover, once the grants are read. It reports false when no grant can
-// apply: as root, or for an action on several stacks.
+// apply: as root, or for an action on several stacks. The check of all stacks on a host with one stack is the check
+// of that stack.
 func (m *Model) coverPlan(p plan) (tea.Cmd, bool) {
 	if m.euid() == 0 {
 		return nil, false
 	}
-	// Only an action on one stack can be covered by a grant.
-	engine, stack, one := p.engineAt(0), "", len(p.stacks) == 1
-	if one {
-		stack = p.stacks[0]
-	} else if p.kind == kindCheck {
-		stack, engine, one = m.onlyStack()
+	if p.kind == kindCheckAll {
+		name, engine, ok := m.onlyStack()
+		if !ok {
+			return nil, false
+		}
+		p = plan{kind: kindCheck, stacks: []string{name}, engines: []string{engine}}
 	}
+	// Only an action on one stack can be covered by a grant.
 	action, known := grantActions[p.kind]
-	if !known || !one {
+	if !known || len(p.stacks) != 1 {
 		return nil, false
 	}
-	return m.coverThen(engine, stack, action, func(covered bool) tea.Cmd { return m.beginPlan(p, stack, engine, covered) }), true
+	engine, stack := p.engineAt(0), p.stacks[0]
+	return m.coverThen(engine, stack, action, func(covered bool) tea.Cmd { return m.beginPlan(p, covered) }), true
 }

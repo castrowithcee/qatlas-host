@@ -1,7 +1,7 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+            [ B zurück auf Stand davor ] [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
   demo-stack                ╔═ Zurück auf den Stand davor ═════════════════════════════════╗                            
                             ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                            
   Modus    automatisch      ║   20261030T140200Z-0000000c zurücksetzen?                    ║                            

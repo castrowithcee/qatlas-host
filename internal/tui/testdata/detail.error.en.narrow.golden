@@ -44,4 +44,4 @@
 │ error: the service refused the request: the service  │
 │ is busy                                              │
 ╰──────────────────────────────────────────────────────╯
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    

@@ -1,7 +1,7 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ * Auf Major aktualisieren ] [ U update ] [ o Log ]
+           [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ * Auf Major aktualisieren ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -37,4 +37,4 @@
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │
 │   10-30 14:01  12.0 MiB                                                                                              │
-I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      
+B zurück auf Stand davor  I Compose  n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden  ? Hilfe  k Tasten 

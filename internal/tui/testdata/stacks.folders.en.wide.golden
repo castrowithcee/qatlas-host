@@ -1,7 +1,7 @@
 ◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                            [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+                                            [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   local                                               polled 2026-10-30 14:25          

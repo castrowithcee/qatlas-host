@@ -9,7 +9,7 @@ import (
 )
 
 // detailBarOrder is the order of the bar of the stack detail, the most important action first.
-var detailBarOrder = []kittui.ActionID{actContainerLogs, actUpdate, actMajor, actEdit, actBackup, actRollback, actDataDirs}
+var detailBarOrder = []kittui.ActionID{actContainerLogs, actUpdate, actMajor, actEdit, actBackup, actCheck, actRollback, actDataDirs}
 
 // detailBarActions are the actions of the footer of the detail that stand in the bar, and only those that
 // can act on the stack now.
@@ -28,7 +28,7 @@ func (m *Model) detailBarActions() []kittui.BarAction {
 // update of the stack the detail shows, or on a container; false where none does.
 func (m *Model) stackAction(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
-	case m.stackRowsShown():
+	case m.stackKeyActs(id):
 		return m.beginAction(actionKinds[id]), true
 	case m.area == areaDetail && id == actUpdate && m.pick == nil:
 		if r, ok := m.rows[m.chosen]; ok && r.avail == availUpdate {

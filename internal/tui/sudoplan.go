@@ -12,13 +12,15 @@ import (
 // Without root the actions of the Stacks area run the public command of the action through sudo, one command per
 // stack and one after another, and read what it printed as JSON.
 
-// sudoPlanArgs are the arguments after qhost of an action on one stack; the check has no stack.
+// sudoPlanArgs are the arguments after qhost of an action on one stack; the check of all stacks has no stack.
 func sudoPlanArgs(p plan, stack string) []string {
 	kind := p.kind
 	switch kind {
 	case kindStart, kindStop, kindRestart:
 		return []string{"stack", ctVerbs[kind], "--yes", "--output", "json", "--", stack}
 	case kindCheck:
+		return []string{"stack", "updates", "--refresh", "--output", "json", "--", stack}
+	case kindCheckAll:
 		return []string{"stack", "updates", "--refresh", "--output", "json"}
 	}
 	verb := map[actionKind]string{kindDeploy: "deploy", kindUpdate: "update", kindPause: "pause", kindUnpause: "unpause",
@@ -36,16 +38,20 @@ func (m *Model) askSudoPlan(p plan) {
 	if p.to != nil {
 		a.question, a.consequence = m.majorQuestion(p)
 	}
-	first := ""
-	if p.kind == kindCheck {
+	if p.kind == kindCheck || p.kind == kindCheckAll {
 		a.remote = t.Lookup(textSudoRemoteRegistry)
-	} else {
-		first = p.stacks[0]
-		for i, name := range p.stacks[1:] {
-			a.also = append(a.also, m.engineArgs(p.engineAt(i+1), sudoPlanArgs(p, name)))
-		}
 	}
-	a.args = m.engineArgs(p.engineAt(0), sudoPlanArgs(p, first))
+	// The check of all stacks asks each engine once and names no stack.
+	stackAt := func(i int) string {
+		if p.kind == kindCheckAll {
+			return ""
+		}
+		return p.stacks[i]
+	}
+	for i := 1; i < p.steps(); i++ {
+		a.also = append(a.also, m.engineArgs(p.engineAt(i), sudoPlanArgs(p, stackAt(i))))
+	}
+	a.args = m.engineArgs(p.engineAt(0), sudoPlanArgs(p, stackAt(0)))
 	a.run = func() tea.Cmd { return m.startPlan(p, true) }
 	m.askSudo(a)
 }
@@ -112,7 +118,7 @@ func decodeSudoStep(kind actionKind, stack string, r sudoRun) (any, bool) {
 			res.Pause.Since, _ = time.Parse(time.RFC3339, w.PausedSince)
 		}
 		return res, true
-	case kindCheck:
+	case kindCheck, kindCheckAll:
 		var rows []updateRow
 		if !r.decode(&rows) {
 			return nil, false

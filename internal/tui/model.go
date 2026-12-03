@@ -732,7 +732,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					return cmd
 				}
 			}
-		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck,
+		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck, actCheckAll,
 			actStackStart, actStackStop, actStackRestart:
 			if cmd, ok := m.stackAction(id); ok {
 				return cmd

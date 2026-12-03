@@ -1,7 +1,7 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:00  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                               [ b backup ] [ e update rules ] [ o log ]
+                                                        [ u check registries ] [ b backup ] [ e update rules ] [ o log ]
   mail-relay                                                                                                            
                                                                                                                         
   mode         manual                                                                                                   

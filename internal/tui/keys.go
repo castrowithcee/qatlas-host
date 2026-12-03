@@ -42,6 +42,8 @@ const (
 	actRollbackData kittui.ActionID = "rollbackdata"
 	actRollbackKeep kittui.ActionID = "rollbackkeep"
 	actCheck        kittui.ActionID = "check"
+	// actCheckAll asks the registries about every stack of every engine.
+	actCheckAll kittui.ActionID = "checkall"
 	// The actions on the containers of a whole stack.
 	actStackStart   kittui.ActionID = "stackstart"
 	actStackStop    kittui.ActionID = "stackstop"
@@ -207,7 +209,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

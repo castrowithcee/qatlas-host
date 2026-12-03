@@ -12,15 +12,15 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
                             ╔═ Registries prüfen ══════════════════════════════════════════╗                            
-                            ║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║                            
+                            ║ ⚠ Die Registries jetzt für demo-stack abfragen?              ║                            
                             ║                                                              ║                            
                             ║ Dafür werden die Registries der Images angefragt, die        ║                            
                             ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║                            
                             ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║                            
                             ║ ändert nichts an den Stacks.                                 ║                            
-                            ║ $ sudo qhost stack updates --refresh --output json           ║                            
+                            ║ $ sudo qhost stack updates --refresh --output json --        ║                            
+                            ║   demo-stack                                                 ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            

@@ -12,15 +12,15 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
                             ╔═ check registries ═══════════════════════════════════════════╗                            
-                            ║ ⚠ Ask the registries now about all stacks?                   ║                            
+                            ║ ⚠ Ask the registries now about demo-stack?                   ║                            
                             ║                                                              ║                            
                             ║ This asks the registries of the images, so the requests      ║                            
                             ║ leave the host. Asks the registries for newer image versions ║                            
                             ║ now. This can take minutes and changes nothing in the        ║                            
                             ║ stacks.                                                      ║                            
-                            ║ $ sudo qhost stack updates --refresh --output json           ║                            
+                            ║ $ sudo qhost stack updates --refresh --output json --        ║                            
+                            ║   demo-stack                                                 ║                            
                             ║                                                              ║                            
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel                         ║                            
