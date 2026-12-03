@@ -190,9 +190,10 @@ scenario_source_engine() {
 		and any(.groups[]; .engine == $e and .kind == "own" and .name == "demo-rootless" and (.read_only // false) == false)
 		and (.notes // [] | any(contains("shown only with sudo")))' >/dev/null ||
 		fail "container list without sudo does not show demo-stack and demo-rootless with their engines, or lacks the note: $out"
-	out=$(as_admin 'qhost container list 2>&1') || fail "qhost container list without sudo failed: $out"
+	out=$(as_admin 'qhost container list 2>/dev/null') || fail "qhost container list without sudo failed: $out"
 	printf '%s' "$out" | grep -q "^own  *$se_engine  *demo-rootless " || fail "the table does not show demo-rootless with the engine $se_engine: $out"
 	printf '%s' "$out" | grep -q '^own  *system  *demo-stack ' || fail "the table does not show demo-stack with the engine system: $out"
+	out=$(as_admin 'qhost container list 2>&1 >/dev/null') || fail "qhost container list without sudo failed: $out"
 	printf '%s' "$out" | grep -qF 'note: Docker engines without a deploy service are shown only with sudo' ||
 		fail "container list without sudo does not print the note: $out"
 	out=$(qd --output json container show "$se_ct") || fail "container show $se_ct failed: $out"

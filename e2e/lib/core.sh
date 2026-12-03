@@ -36,6 +36,12 @@ qd() {
 	docker exec -i "$host" qhost "$@" 2>&1 </dev/null
 }
 
+# qd_stdout runs qhost like qd but prints only its standard output and keeps its exit status. A table read from
+# qd can be torn by a note on standard error, as docker exec copies both streams into one pipe in any order.
+qd_stdout() {
+	docker exec -i "$host" qhost "$@" 2>/dev/null </dev/null
+}
+
 # qd_fails runs qd, requires a non-zero exit and prints the output.
 qd_fails() {
 	if out=$(qd "$@"); then
