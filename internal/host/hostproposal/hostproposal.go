@@ -26,6 +26,7 @@ var notProposable = map[string]string{
 	hostchange.ActionFileCreateFolder: "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRename:       "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileCopy:         "files and folders are changed by a person; agents get no access to files",
+	hostchange.ActionFileReplace:      "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRemove:       "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionStateAside:       "a stored state file is set aside by a person, through qhost doctor --fix",
 }
