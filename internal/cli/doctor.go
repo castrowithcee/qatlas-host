@@ -170,13 +170,16 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; the socket and lock\n" +
 	"                 in /run/qhost-deploy belong to no other user; /etc/qhost-deploy\n" +
 	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
-	"                 group qhost-deploy of earlier setups are gone\n" +
+	"                 group qhost-deploy of earlier setups are gone; the credential store below /var/lib/qhost-deploy\n" +
+	"                 (credentials/, deploy-key* and credentials/*) is private: owner root, mode 0700 for the folder and 0600\n" +
+	"                 for the files, regular files with one name, no link, no other entry\n" +
 	"  deploy instances  for each rootless engine set up with 'deploy-service setup --rootless', else one info\n" +
 	"                 finding says so: the template unit equals the one of this release; qhost-deploy@<user> is\n" +
 	"                 active; linger is on; the user has subordinate ids; /run/qhost-deploy-<user> is <user>:qhost\n" +
 	"                 with mode 2750 and /var/lib/qhost-deploy-<user> belongs to the user with mode 0700; the engine\n" +
 	"                 socket accepts a connection (checked as root, nothing is sent); the user is in neither qhost nor\n" +
-	"                 docker; every stored file of the instance that this version refuses is an error of its own\n" +
+	"                 docker; every stored file of the instance that this version refuses is an error of its own; its\n" +
+	"                 credential store is private as that of the system engine, with the user of the instance as owner\n" +
 	"  webhook receiver only when 'hook-service setup' ran, else one info finding says so: the unit equals the\n" +
 	"                 one of this release and is valid; systemd reports it active; the tmpfiles rule and the marker\n" +
 	"                 folders /run/qhost-hook and /run/qhost-hook/<instance> are as the setup makes them;\n" +
@@ -238,6 +241,11 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
+	"  credential store owner and mode of the folder and files without following a link, then a restart of the\n" +
+	"                   service; a link is moved to aside-<name>.aside-<UTC time stamp> in the state directory, kept and\n" +
+	"                   never followed, and the value is to be set again; a file with a second name is replaced by a\n" +
+	"                   private copy in the same folder (mode 0600, renamed over the name), while the other name, if it\n" +
+	"                   exists outside the store, stays; an entry of another kind or name has no repair. No value is shown\n" +
 	"  stored state     a stored file that this version refuses by its format number or that is damaged is renamed\n" +
 	"                   next to itself (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the\n" +
 	"                   journal of the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old\n" +
