@@ -205,7 +205,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return append(append(append(table, append(promoteKeys(), append(secureKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), doctorKeys()...)...)...)
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), doctorKeys()...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
