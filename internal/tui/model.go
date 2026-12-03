@@ -729,9 +729,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					return cmd
 				}
 			}
-		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck,
+		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck, actCheckAll,
 			actStackStart, actStackStop, actStackRestart:
-			if m.stackRowsShown() {
+			if m.stackKeyActs(id) {
 				return m.beginAction(actionKinds[id])
 			}
 			if m.area == areaDetail && id == actUpdate && m.pick == nil {

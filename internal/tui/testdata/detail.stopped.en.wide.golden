@@ -1,7 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                               [ b backup ] [ e update rules ] [ o log ]
+                                                        [ b backup ] [ e update rules ] [ u check registries ] [ o log ]
   mail-relay                                                                                                            
                                                                                                                         
   mode      manual                                                                                                      

@@ -19,6 +19,7 @@ Auf einer Stack-Zeile:
 
 - {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion.
 - {update}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
+- {check} fragt die Registries für die markierten Stacks ab, sonst für den gewählten, jeden in seiner Engine. {checkall} fragt sie für alle Stacks aller Engines ab, die du lesen darfst. Beide ändern nichts an den Stacks.
 
 Auf jeder Zeile:
 

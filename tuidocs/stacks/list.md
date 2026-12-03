@@ -21,6 +21,7 @@ On a stack row:
 
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
+- {check} asks the registries about the ticked stacks, or the marked one, each in its engine. {checkall} asks them about all stacks of all engines you may read. Both change nothing in the stacks.
 
 On every row:
 

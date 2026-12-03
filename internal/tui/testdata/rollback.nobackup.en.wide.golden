@@ -1,7 +1,7 @@
 ◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                      [ B back to before update ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+               [ B back to before update ] [ b backup ] [ e update rules ] [ u check registries ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                             ╔═ Back to the state before ═══════════════════════════════════╗                            
   mode      automatic       ║ ⚠ Set demo-stack back to the state before the update run     ║                            

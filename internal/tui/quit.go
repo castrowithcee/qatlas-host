@@ -109,8 +109,6 @@ func (m *Model) runTarget(r *running) string {
 	switch {
 	case len(r.outcomes) < len(r.plan.stacks):
 		return r.plan.stacks[len(r.outcomes)]
-	case r.plan.only != "":
-		return r.plan.only
 	}
 	return m.text.Lookup(textAllStacks)
 }

@@ -122,7 +122,7 @@ func TestStackActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 		{"start", "S", "demo-stack", []string{"stack", "start", "--yes", "--output", "json", "--", "demo-stack"}, "started, the stopped mark is removed"},
 		{"stop", "X", "demo-stack", []string{"stack", "stop", "--yes", "--output", "json", "--", "demo-stack"}, "stopped, it stays stopped"},
 		{"restart", "Z", "demo-stack", []string{"stack", "restart", "--yes", "--output", "json", "--", "demo-stack"}, "restarted"},
-		{"check", "u", "", []string{"stack", "updates", "--refresh", "--output", "json"}, "2 stacks: 1 with an update available, 1 could not be checked"},
+		{"check", "u", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := demoBackend()
@@ -504,6 +504,10 @@ func TestGoldenSudoChangelogQuestion(t *testing.T) {
 
 func TestGoldenSudoCheckQuestion(t *testing.T) {
 	goldenSudo(t, "stacks.check.sudo", demoBackend, "u")
+}
+
+func TestGoldenSudoCheckAllQuestion(t *testing.T) {
+	goldenSudo(t, "stacks.checkall.sudo", demoBackend, "*")
 }
 
 func TestGoldenSudoDeploySummary(t *testing.T) {

@@ -105,7 +105,7 @@ func (m *Model) deployNow(stack, engine string) tea.Cmd {
 	p := plan{kind: kindDeploy, stacks: []string{stack}, engines: []string{engine}}
 	if m.euid() == 0 && m.observeOf(engine, stack) != nil {
 		// The question of the deploy names what it does to the running observation.
-		return m.beginPlan(p, stack, engine, false)
+		return m.beginPlan(p, false)
 	}
 	if m.euid() == 0 {
 		return m.start(p)

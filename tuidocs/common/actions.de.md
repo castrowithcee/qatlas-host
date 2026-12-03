@@ -9,6 +9,7 @@ Jede Aktion auf Stacks fragt zuerst und erreicht den Dienst erst nach deiner Ant
 - {yes} führt die Aktion aus.
 - {no} bricht ab. {enter} bricht ebenfalls ab, ein versehentlicher Tastendruck bewirkt also nichts.
 - Update öffnet zuerst eine Vorschau mit den Versionen, die sich ändern, und den Release-Notes. Blättere mit {up}, {down}, {pageup}, {pagedown}, {first} und {last}. {yes} erscheint, sobald jeder Changelog gelesen ist oder gescheitert ist.
+- Prüfen fragt die Registries nach neueren Versionen und ändert nichts an den Stacks. Es sendet Anfragen an Registries außerhalb des Hosts.
 - Das Ergebnis listet jeden Stack als ok, fehlgeschlagen oder nicht ausgeführt. {no} schließt es. {showlog} öffnet den Lauf in Läufe, wo ein Lauf gestartet wurde.
 
 Ohne root zeigt eine zweite Frage den genauen sudo-Befehl jedes Stacks.

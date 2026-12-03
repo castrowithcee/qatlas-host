@@ -1,7 +1,7 @@
 ◆ qhost  maintenance window closed  [esc] back  [?] help
   [1 Stacks] 2 3 4 5 6                                  
 ────────────────────────────────────────────────────────
-               [ b backup ] [ e update rules ] [ o log ]
+     [ e update rules ] [ u check registries ] [ o log ]
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -43,5 +43,5 @@
 ╭─ Last runs ──────────────────────────────────────────╮
 │ succeeded  10-28 03:10  poll  31s                    │
 │   20261028T031000Z-0000000e                          │
-I compose  k checks  n set secret  d delete secret      
+b backup  I compose  n set secret  d delete secret      
 l restore backup  m menu  R reload  1-6 area  q quit    
