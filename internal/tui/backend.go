@@ -45,7 +45,7 @@ type Backend interface {
 	// Runs lists the runs of one stack, or of every stack for an empty name, newest first.
 	Runs(ctx context.Context, stack string) (control.RunsResult, error)
 	Log(ctx context.Context, run string) (control.LogResult, error)
-	Changelog(ctx context.Context, stack string) (control.ChangelogResult, error)
+	Changelog(ctx context.Context, args control.ChangelogArgs) (control.ChangelogResult, error)
 	// Backups lists the backups of one stack, newest first.
 	Backups(ctx context.Context, stack string) (control.BackupListResult, error)
 	Window(ctx context.Context) (control.WindowResult, error)
@@ -73,7 +73,7 @@ type Backend interface {
 	// Deploy starts a manual run of one stack and returns as soon as it is started.
 	Deploy(ctx context.Context, stack string) (control.DeployResult, error)
 	// Update moves the image versions of the stacks and returns when the last step is done.
-	Update(ctx context.Context, stacks []string) (control.UpdateRunResult, error)
+	Update(ctx context.Context, args control.UpdateRunArgs) (control.UpdateRunResult, error)
 	Pause(ctx context.Context, stack string) (control.HoldResult, error)
 	Unpause(ctx context.Context, stack string) (control.HoldResult, error)
 	Pin(ctx context.Context, stack string) (control.HoldResult, error)
@@ -270,9 +270,8 @@ func (b *ChannelBackend) Log(ctx context.Context, run string) (res control.LogRe
 	return res, err
 }
 
-func (b *ChannelBackend) Changelog(ctx context.Context, stack string) (res control.ChangelogResult, err error) {
-	err = client.Do(ctx, b.endpoint, client.CallTimeout+control.ChangelogTimeout, control.ChangelogShowCommand,
-		control.ChangelogArgs{Stack: stack}, &res)
+func (b *ChannelBackend) Changelog(ctx context.Context, args control.ChangelogArgs) (res control.ChangelogResult, err error) {
+	err = client.Do(ctx, b.endpoint, client.CallTimeout+control.ChangelogTimeout, control.ChangelogShowCommand, args, &res)
 	return res, err
 }
 
@@ -291,8 +290,8 @@ func (b *ChannelBackend) Deploy(ctx context.Context, stack string) (res control.
 	return res, err
 }
 
-func (b *ChannelBackend) Update(ctx context.Context, stacks []string) (res control.UpdateRunResult, err error) {
-	err = client.Do(ctx, b.endpoint, updateCallLimit, control.UpdateRunCommand, control.UpdateRunArgs{Stacks: stacks}, &res)
+func (b *ChannelBackend) Update(ctx context.Context, args control.UpdateRunArgs) (res control.UpdateRunResult, err error) {
+	err = client.Do(ctx, b.endpoint, updateCallLimit, control.UpdateRunCommand, args, &res)
 	return res, err
 }
 
