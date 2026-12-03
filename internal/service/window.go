@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 	"github.com/castrowithcee/qatlas-host/internal/updates"
 	"github.com/castrowithcee/qatlas-host/internal/window"
@@ -293,7 +294,7 @@ func (w *windowService) reportCheckFailed(list []stacks.Stack, fresh map[string]
 		var reasons []string
 		for _, it := range fresh[st.Name].Items {
 			if it.Status == engine.UpdateError {
-				reasons = append(reasons, it.Variable+": "+it.Error)
+				reasons = append(reasons, checkFailure(it))
 			}
 		}
 		if len(reasons) == 0 {
@@ -305,6 +306,16 @@ func (w *windowService) reportCheckFailed(list []stacks.Stack, fresh map[string]
 			w.checkFailed(st.Name, reason)
 		}
 	}
+}
+
+// checkFailure is the reason of one variable whose check failed: variable and stored cause, then image and
+// registry host.
+func checkFailure(it engine.UpdateItem) string {
+	where := it.Image
+	if repo, err := registry.ParseRepo(it.Image); err == nil {
+		where += " on " + repo.Host
+	}
+	return it.Variable + ": " + it.Error + " (" + where + ")"
 }
 
 // windowEnd is the end of the open window, zero when it is closed or cannot be read.
@@ -436,7 +447,7 @@ func nothingToUpdate(check engine.UpdateCheck) string {
 		case engine.UpdateAvailable:
 			return ""
 		case engine.UpdateError:
-			reason = "the registry check failed for a variable"
+			reason = "the registry check failed for variable " + it.Variable + ": " + it.Error
 		}
 	}
 	return reason
