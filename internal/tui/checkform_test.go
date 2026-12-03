@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/approval"
+	"github.com/castrowithcee/qatlas-kit/i18n"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -14,7 +15,7 @@ import (
 // The ways to the check form of the first stack and from there to its fields: container check, HTTP check,
 // address, service with port, path and scheme, status and timeout.
 var (
-	toCheckForm = keys("enter", "k")
+	toCheckForm = keys("enter", "%")
 	toHTTP      = seq(toCheckForm, keys("down"))
 	toURL       = seq(toCheckForm, keys("down", "down"))
 	toService   = seq(toCheckForm, keys("down", "down", "down"))
@@ -212,9 +213,9 @@ func TestCheckShowsAnotherServiceRefusalAboveTheForm(t *testing.T) {
 }
 
 func TestDetailOffersTheCheckFormAndTheRemoval(t *testing.T) {
-	m := newSettingsModel(t, updateBackend())
+	m := newTestModel(t, i18n.English, updateBackend(), footerWidth, 40)
 	send(m, "enter")
-	contains(t, m, "k checks", "E clear settings")
+	contains(t, m, "% checks", "E clear settings")
 }
 
 func TestRemovingTheSettingsCallsTheServiceOnlyAfterTheQuestion(t *testing.T) {
@@ -261,10 +262,10 @@ func TestRemovingNoSettingsSaysSoPlainly(t *testing.T) {
 
 func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T) {
 	b := updateBackend()
-	m := newSettingsModel(t, b)
+	m := newTestModel(t, i18n.English, b, footerWidth, 40)
 	m.mouseOn = true
 	send(m, "enter")
-	x, y := cellOf(t, m, "k checks")
+	x, y := cellOf(t, m, "% checks")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the click did not open the check form")

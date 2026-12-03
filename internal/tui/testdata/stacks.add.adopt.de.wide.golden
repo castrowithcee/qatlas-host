@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Den Klon /srv/clone-example mit der Adresse ssh://git.example.test/ops/stacks.git übernehmen?                       
@@ -21,4 +21,4 @@
     Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.                                      
     9 paths get the group of the service account with group write; the owner stays                                      
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-y weiter  n/esc/enter abbrechen                                                                             ↑/↓ Scrollen
+y weiter  n/esc/enter abbrechen  ? Hilfe  k Tasten                                                          ↑/↓ Scrollen

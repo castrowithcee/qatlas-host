@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
-   Users   Groups   Folders  [Proposals]  Changes   Log                                                                 
+   Users   Groups   Folders  (Proposals)  Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                   [ N reject ] [ A run ]
   PROPOSAL  KIND           FROM  REASON                                     SUBMITTED    EXPIRES      STATE             
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  m menu  R reload  1-6 area  q quit                                              ↑/↓ choose  5/5
+enter details  / search  m menu  R reload  1-6 area  q quit  ? help  k keys                              ↑/↓ choose  5/5

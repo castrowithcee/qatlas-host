@@ -84,6 +84,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"compose/pullversions.go", "a temporary env file with the image versions of a pull for Docker Compose, removed after it"},
 	{"credentials/credentials.go", "deploy keys in OpenSSH format and raw secret values, which are no document"},
 	{"deploysetup/deploysetup.go", "unit files and rules for systemd, sudo and polkit; the hook configuration it writes is numbered"},
+	{"deploysetup/channelstale.go", "removes the socket and lock of the service channel that an earlier release left; writes no store"},
 	{"gitrepo/commit.go", "files of a stack's repository, in their own formats"},
 	{"gitrepo/ignore.go", "the .gitignore of a stack's repository, git's format"},
 	{"gitrepo/init.go", "git metadata in the working copy, git's format"},

@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                       [ B back to before update ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
@@ -43,5 +43,5 @@
 │ failed  10-29 02:00  poll  850ms                                                                                     │
 │   20261029T020000Z-00000010                                                                                          │
 │   compose pull failed: registry unreachable                                                                          │
-I compose  k checks  E clear settings  Q files  n set secret  d delete secret  l restore backup  z grant  m menu        
-R reload  1-6 area  q quit                                                                             ↑/↓ scroll  41/57
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+I compose  % checks  n set secret  d delete secret  l restore backup  m menu  R reload  1-6 area  q quit  ? help  k keys

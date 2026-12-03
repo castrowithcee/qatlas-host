@@ -48,6 +48,8 @@ func registerDeployService(reg *kit.Registry, env Env) error {
 	channel.Run = env.checkChannel
 	rule := area("deploy-rule", "tmpfiles rule of the channel directory")
 	rule.Run = env.checkRule
+	files := area("deploy-channel-files", "socket and lock in the channel directory")
+	files.Run = env.checkChannelFiles
 	remains := area("deploy-remains", "user and group of earlier setups")
 	remains.Run = env.checkRemains
 	return register(reg,
@@ -58,7 +60,7 @@ func registerDeployService(reg *kit.Registry, env Env) error {
 		env.deployPlan(syscheck.NewState(area("deploy-active", "state of the deploy service in systemd"), syscheck.StateSpec{
 			Service: deploysetup.Service, Query: env.Query, Runner: env.Run,
 		})),
-		env.deployPlan(rule), env.deployPlan(channel),
+		env.deployPlan(rule), env.deployPlan(channel), env.deployPlan(files),
 		env.deployPlan(syscheck.NewPaths(area("deploy-config-dir", "settings directory of the deploy services"), env.paths(syscheck.PathSpec{
 			ID: "dir", Path: DeployConfigDir, Dir: true, Owner: "root", Group: "root", Mode: fs.ModeDir | 0o755,
 		}))),
@@ -99,4 +101,21 @@ func (e Env) checkRemains(ctx context.Context) ([]kit.Finding, error) {
 	return []kit.Finding{{Severity: kit.SeverityWarning, Subject: "user and group " + deploysetup.Service,
 		Cause:    "the user or group " + deploysetup.Service + " of the setup of earlier releases still exists",
 		NextStep: "Run 'sudo qhost update migrate'; it hands the state to root and removes them."}}, nil
+}
+
+// checkChannelFiles reports the socket or lock of the channel that an earlier release left to another user: the
+// service refuses a lock it does not own and does not start.
+func (e Env) checkChannelFiles(context.Context) ([]kit.Finding, error) {
+	names, err := e.deployHost().StaleChannelFiles()
+	if err != nil || len(names) == 0 {
+		return nil, err
+	}
+	ep := control.DeployEndpoint()
+	var out []kit.Finding
+	for _, n := range names {
+		out = append(out, kit.Finding{Severity: kit.SeverityError, Subject: ep.Dir + "/" + n,
+			Cause:    "the file was left by the service of an earlier release and belongs to another user than the service, which refuses it and does not start; no process holds its lock",
+			NextStep: "Run 'sudo qhost deploy-service setup'; it removes the file."})
+	}
+	return out, nil
 }

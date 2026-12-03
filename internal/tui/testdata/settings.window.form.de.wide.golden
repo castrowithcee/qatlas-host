@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                                                                     [esc] Zurück  [F9] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten  [Wartungsfenster]  Benachrichtigungen   Webhooks   Backups                                 
+   Allgemein   Zugangsdaten  (Wartungsfenster)  Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Host-Fenster ändern                                                                                                   
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-F2 Speichern  esc verwerfen                                                    tab Nächstes Feld  shift+tab Voriges Feld
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten                               tab Nächstes Feld  shift+tab Voriges Feld

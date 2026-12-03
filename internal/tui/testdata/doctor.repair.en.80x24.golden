@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   ✗ error 1 · ⚠ warning 0 · ? unchecked 0 · i info 0 · ✓ ok 1                   
@@ -21,4 +21,4 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-y Repair  n/esc Cancel                                                          
+y Repair  n/esc Cancel  ? help  k keys                                          

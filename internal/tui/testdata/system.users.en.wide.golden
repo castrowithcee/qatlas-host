@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
-  [Users]  Groups   Folders   Proposals   Changes   Log                                                                 
+  (Users)  Groups   Folders   Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                 [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
@@ -37,4 +37,4 @@
 │ Login: unknown                                                                                                       │
 │ Login state and SSH keys are shown to root only.                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter change  / search  m menu  R reload  1-6 area  q quit                                               ↑/↓ choose  1/6
+enter change  / search  m menu  R reload  1-6 area  q quit  ? help  k keys                               ↑/↓ choose  1/6

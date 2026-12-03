@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container  [5 Vorschläge]  6 System 
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
@@ -21,4 +21,4 @@
     sudo nach deinem Passwort, und bis zu deiner Bestätigung ändert sich nichts.
                                                                                 
                                                                                 
-esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden             ↑/↓ Scrollen
+esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten      

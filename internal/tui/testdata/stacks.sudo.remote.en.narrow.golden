@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                        maintenance window closed
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                                                         
   The files differ. Yes adds one commit with the files  
@@ -37,4 +37,4 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-y put and push  n/esc/enter cancel     ↑/↓ scroll  40/40
+y put and push  n/esc/enter cancel  ? help  k keys      

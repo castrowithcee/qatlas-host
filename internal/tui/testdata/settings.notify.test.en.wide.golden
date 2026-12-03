@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials   Maintenance window  [Notifications]  Webhooks   Backups                                      
+   General   Credentials   Maintenance window  (Notifications)  Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                   [ d remove ] [ s send test ] [ n add ]
   NAME      TYPE     EVENTS              TARGET                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                     1/2
+? help  k keys                                                                                                       1/2

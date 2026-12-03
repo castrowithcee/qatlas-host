@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example                                                                    
@@ -21,4 +21,4 @@
   Ein Commit nimmt alle Date╚══════════════════════════════════════════════════════════════╝inem Bind-Mount, der Daten  
   enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen               
   Konfigurationsordner gehören dazu.                                                                                    
-                                                                                                                        
+? Hilfe  k Tasten                                                                                                       

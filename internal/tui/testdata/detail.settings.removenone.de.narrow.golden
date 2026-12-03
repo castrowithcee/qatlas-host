@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
                          [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
@@ -18,7 +18,7 @@
 ╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   Quelle example/app                                                         │
+│   1.5.0  Spring release  2026-10-29                                          │
 Warnung: Der Stack demo-stack hat keine Einstellungen. Er ist schon nur Deploy; 
 es wurde nichts entfernt.                                                       
-B zurück auf Stand davor  I Compose  n Geheimnis setzen  d Geheimnis löschen    
-l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden                
+B zurück auf Stand davor  I Compose  R Neu laden  q Beenden  ? Hilfe  k Tasten  
