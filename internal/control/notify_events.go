@@ -4,4 +4,6 @@ package control
 const (
 	NotifyEventNotReady = "not-ready"
 	NotifyEventReady    = "ready"
+	// NotifyEventCheckFailed is a stack whose registry check failed until the end of the maintenance window.
+	NotifyEventCheckFailed = "check-failed"
 )
