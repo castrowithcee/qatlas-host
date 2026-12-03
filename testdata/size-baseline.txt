@@ -165,10 +165,10 @@ cx internal/host/hostchange/users.go:parseCreateArgs 16
 cx internal/host/hostchange/users.go:userActions.inverseCreate 16
 cx internal/host/hostchange/users.go:userActions.membershipPlan 23
 cx internal/host/hostchange/users.go:userActions.planCreate 29
-cx internal/host/hostchange/users_delete.go:HomeRisks 20
-cx internal/host/hostchange/users_delete.go:deleteState.check 18
-cx internal/host/hostchange/users_delete.go:userActions.deleteSnapshot 17
-cx internal/host/hostchange/users_delete.go:userActions.inverseDelete 29
+cx internal/host/hostchange/users_delete_home.go:HomeRisks 20
+cx internal/host/hostchange/users_delete_state.go:deleteState.check 18
+cx internal/host/hostchange/users_delete_state.go:userActions.deleteSnapshot 17
+cx internal/host/hostchange/users_delete_undo.go:userActions.inverseDelete 29
 cx internal/host/hostchange/users_delete.go:userActions.planDelete 17
 cx internal/host/hostchange/users_delete_test.go:TestDeleteKeepsTheHomeAndUndoCreatesTheAccountAgainExactly 18
 cx internal/host/hostchange/users_delete_test.go:TestHomeRisks 19
@@ -294,8 +294,8 @@ cx internal/tui/sudoconfig_test.go:TestFolderAndSettingsActionsWithoutRootRunThe
 cx internal/tui/system.go:Model.systemAction 23
 cx internal/tui/systemgroups.go:Model.guardMembers 18
 cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
-cx internal/tui/systemusers.go:Model.changesFor 18
-cx internal/tui/systemusers.go:Model.pickChange 16
+cx internal/tui/systemuserchange.go:Model.changesFor 18
+cx internal/tui/systemuserchange.go:Model.pickChange 16
 cx internal/uninstall/uninstall.go:Host.Plan 62
 cx internal/updates/plan.go:Detector.Plan 20
 cx internal/version/version.go:Select 18
@@ -315,7 +315,6 @@ file internal/gitrepo/remote.go 653
 file internal/host/hostchange/filemove.go 534
 file internal/host/hostchange/filetree.go 1098
 file internal/host/hostchange/users.go 964
-file internal/host/hostchange/users_delete.go 579
 file internal/registry/client.go 706
 file internal/service/inspect.go 844
 file internal/service/monitor.go 648
@@ -334,7 +333,6 @@ file internal/tui/settingstext.go permanent: text catalog of the terminal interf
 file internal/tui/system.go 603
 file internal/tui/systemproposals.go 617
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
-file internal/tui/systemusers.go 562
 file internal/tui/text.go permanent: text catalog of the terminal interface, pure data
 len architecture_test.go:TestArchitecture 200
 len e2e/fakes/mail.go:serveSMTP 100
@@ -423,7 +421,7 @@ len internal/host/hostchange/group_members.go:userActions.membersPlan 98
 len internal/host/hostchange/runner.go:Runner.runLocked 87
 len internal/host/hostchange/users.go:userActions.membershipPlan 67
 len internal/host/hostchange/users.go:userActions.planCreate 101
-len internal/host/hostchange/users_delete.go:userActions.inverseDelete 99
+len internal/host/hostchange/users_delete_undo.go:userActions.inverseDelete 99
 len internal/host/hostchange/users_delete.go:userActions.planDelete 71
 len internal/host/hostchange/users_delete_test.go:TestDeleteWithHomeLeavesTheRisksToTheAdmin 65
 len internal/host/hostchange/users_delete_test.go:TestHomeRisks 63
