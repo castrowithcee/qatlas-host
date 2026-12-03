@@ -1,7 +1,8 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                                       [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -11,22 +12,22 @@
 ╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  example/app                                                                                             │
 │   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
+╰───────────────────────────╔═ Backup einspielen ══════════════════════════════════════════╗───────────────────────────╯
+╭─ Container ───────────────║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║───────────────────────────╮
+│ Keine Container dieses Sta║   einspielen?                                                ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Changelog ───────────────║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ dem Backup überschrieben. Danach wird der Stack wieder       ║                           │
+│   Quelle example/app      ║ gestartet. Das lässt sich nicht rückgängig machen.           ║                           │
+│   1.5.0  Spring release  2║ 10-23 03:10                                                  ║                           │
+│     Adds a dark theme.    ║ 11.0 MiB                                                     ║                           │
+│                           ║ $ sudo qhost stack backup restore --yes --output json --     ║                           │
+│     - faster start        ║   demo-stack 20261023T031000Z-4567cdef                       ║                           │
+│     - fixes the upload lim║                                                              ║                           │
+│   1.4.3  2026-10-20       ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
+│     Fixes a crash on empty║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
+│   mehr unter https://examp╚══════════════════════════════════════════════════════════════╝                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Container ───────────────╔═ Backup einspielen ══════════════════════════════════════════╗───────────────────────────╮
-│ Keine Container dieses Sta║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║                           │
-╰───────────────────────────║   einspielen?                                                ║───────────────────────────╯
-╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║                           │
-│   Quelle example/app      ║ dem Backup überschrieben. Danach wird der Stack wieder       ║                           │
-│   1.5.0  Spring release  2║ gestartet. Das lässt sich nicht rückgängig machen.           ║                           │
-│     Adds a dark theme.    ║ 10-23 03:10                                                  ║                           │
-│                           ║ 11.0 MiB                                                     ║                           │
-│     - faster start        ║ $ sudo qhost stack backup restore --yes --output json --     ║                           │
-│     - fixes the upload lim║   demo-stack 20261023T031000Z-4567cdef                       ║                           │
-│   1.4.3  2026-10-20       ║                                                              ║                           │
-│     Fixes a crash on empty║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
-│   mehr unter https://examp║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
-╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
 ╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                                                                                      │
 │ DB_PASSWORD                                                                                                          │
@@ -36,5 +37,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
-│ Keine Freigaben für diesen Stack.                                                                                    │
-? Hilfe  k Tasten                                                                                                  35/66
+? Hilfe  k Tasten                                                                                                  34/66

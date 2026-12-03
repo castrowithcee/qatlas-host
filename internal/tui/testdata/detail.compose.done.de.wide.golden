@@ -1,40 +1,40 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+   Übersicht   Update-Regeln   Backup  (Compose)  Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
-  demo-stack                                                                                                            
+  Compose-Dateien eines Stacks                                                                                          
                                                                                                                         
-  Modus    automatisch                                                                                                  
-  Zustand  deployt                                                                                                      
-  Befunde  1 Warnung                                                                                                    
+  Compose-Dateien des Stacks demo-stack. Update-Regeln, Backup und Prüfung bleiben unverändert.                         
                                                                                                                         
-╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  example/app                                                                                             │
-│   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ───────────────╔═ Erledigt ═══════════════════════════════════════════════════╗───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ Compose-Dateien des Stacks demo-stack gespeichert.           ║                           │
-│   Quelle example/app      ║                                                              ║                           │
-│   1.5.0  Spring release  2║ Commit: 222222222222                                         ║                           │
-│     Adds a dark theme.    ║                                                              ║                           │
-│                           ║ [ enter schließen ]                                          ║                           │
-│     - faster start        ║ n/esc/enter schließen                                        ║                           │
-│     - fixes the upload lim╚══════════════════════════════════════════════════════════════╝                           │
-│   1.4.3  2026-10-20                                                                                                  │
-│     Fixes a crash on empty input.                                                                                    │
-│   mehr unter https://example.invalid/app/releases                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ API_SIGNING_KEY                                                                                                      │
-│ DB_PASSWORD                                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Einstellungen, Webhooks ein.                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
-│ Keine Freigaben für diesen Stack.                                                                                    │
-? Hilfe  k Tasten                                                                                                  35/66
+          ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Dateien ║ compose.prod.yaml, compose.yaml                                                                            ║
+          ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+          in Merge-Reihenfolge, relativ zum Stack-Ordner; leer nutzt die Dateien, die Compose selbst findet             
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Erledigt ═══════════════════════════════════════════════════╗                            
+                            ║ Compose-Dateien des Stacks demo-stack gespeichert.           ║                            
+                            ║                                                              ║                            
+                            ║ Commit: 222222222222                                         ║                            
+                            ║                                                              ║                            
+                            ║ [ enter schließen ]                                          ║                            
+                            ║ n/esc/enter schließen                                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+? Hilfe  k Tasten                                                                                                       

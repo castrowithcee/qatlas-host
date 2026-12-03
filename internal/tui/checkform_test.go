@@ -121,9 +121,7 @@ func TestCheckSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
 		t.Fatalf("set %+v %+v\nwant %+v %+v", *got.Check.Containers, *got.Check.HTTP, *want.Check.Containers, *want.Check.HTTP)
 	}
 	contains(t, m, "Check of the stack demo-stack saved")
-	if m.set.form != nil {
-		t.Fatal("the form stays open after the save")
-	}
+	wantFormReadAgain(t, m, formCheck)
 }
 
 func TestCheckWithTheHTTPCheckOffDropsTheProbe(t *testing.T) {
@@ -270,7 +268,8 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the click did not open the check form")
 	}
-	send(m, "esc")
+	// Esc leaves the form for the sub-tab line, where right wraps to the overview and its bar.
+	send(m, "esc", "right")
 	m.render()
 	x, y = cellOf(t, m, "E clear settings")
 	clickAt(m, x, y)

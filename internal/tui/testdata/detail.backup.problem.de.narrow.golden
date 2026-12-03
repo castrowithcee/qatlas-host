@@ -1,12 +1,15 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
   bleiben unverändert.                                                          
                                                                                 
-  …                                                                             
+                           ╭───────────────────────────────────────────────────╮
+  Backups für diesen Stack │ an                                              ▾ │
+                           ╰───────────────────────────────────────────────────╯
                            ╔═══════════════════════════════════════════════════╗
 > Datenordner              ║ keine                                             ║
                            ╚═══════════════════════════════════════════════════╝
@@ -14,11 +17,8 @@
                            werden                                               
                            [!] Ein Backup braucht mindestens einen Datenordner, 
                            ein Volume oder einen Befehl. - Korrigiere das Feld. 
-                           ╭───────────────────────────────────────────────────╮
-  Volumes                  │ keine in den Compose-Dateien (benannte Volumes    │
-                           │ der Compose-Dateien; Leertaste hakt ab)           │
-                           ╰───────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 enter Bearbeiten  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten                

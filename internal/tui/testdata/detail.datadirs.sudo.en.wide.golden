@@ -1,20 +1,20 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Create data directories                                                                                               
-                            ╔═ Create data directories ════════════════════════════════════╗                            
-  Missing below /srv/stacks/║ ⚠ Create the missing data directories of the stack demo-     ║                            
-    data/db                 ║   stack and deploy it?                                       ║                            
-    data/files              ║                                                              ║                            
-                            ║ Only the directories below are created, with this owner and  ║                            
-        ╔═══════════════════║ mode. Existing directories stay as they are. Then a run of   ║═══════════════════════════╗
-> Owner ║ 1000:1000_        ║ the stack is started.                                        ║                           ║
-        ╚═══════════════════║ stack folder: /srv/stacks/demo-stack                         ║═══════════════════════════╝
-        UID:GID of the user ║ owner: 1000:1000                                             ║                            
-        ╭───────────────────║ mode: 0750                                                   ║───────────────────────────╮
-  Mode  │ 0750              ║   data/db                                                    ║                           │
-        ╰───────────────────║   data/files                                                 ║───────────────────────────╯
-                            ║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║                            
+  Create data directories   ╔═ Create data directories ════════════════════════════════════╗                            
+                            ║ ⚠ Create the missing data directories of the stack demo-     ║                            
+  Missing below /srv/stacks/║   stack and deploy it?                                       ║                            
+    data/db                 ║                                                              ║                            
+    data/files              ║ Only the directories below are created, with this owner and  ║                            
+                            ║ mode. Existing directories stay as they are. Then a run of   ║                            
+        ╔═══════════════════║ the stack is started.                                        ║═══════════════════════════╗
+> Owner ║ 1000:1000_        ║ stack folder: /srv/stacks/demo-stack                         ║                           ║
+        ╚═══════════════════║ owner: 1000:1000                                             ║═══════════════════════════╝
+        UID:GID of the user ║ mode: 0750                                                   ║                            
+        ╭───────────────────║   data/db                                                    ║───────────────────────────╮
+  Mode  │ 0750              ║   data/files                                                 ║                           │
+        ╰───────────────────║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║───────────────────────────╯
                             ║   --yes --output json -- demo-stack                          ║                            
                             ║                                                              ║                            
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            

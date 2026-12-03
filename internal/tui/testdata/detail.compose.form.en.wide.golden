@@ -1,5 +1,6 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   Overview   Update rules   Backup  (Compose)  Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Compose files of a stack                                                                                              
                                                                                                                         
@@ -9,7 +10,6 @@
 > Files ║ compose.yaml, compose.prod.yaml                                                                              ║
         ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
         in merge order, relative to the stack folder; empty uses the files Compose finds itself                         
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

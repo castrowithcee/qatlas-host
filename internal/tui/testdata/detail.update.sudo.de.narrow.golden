@@ -1,5 +1,6 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -18,7 +19,6 @@
   Major-║ y ja, mit sudo  n/esc/enter abbrechen                        ║     ▾ │
         ╚══════════════════════════════════════════════════════════════╝───────╯
   …                                                                             
-                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Tasten                                                               

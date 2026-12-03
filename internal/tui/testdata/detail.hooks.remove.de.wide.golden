@@ -1,7 +1,8 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                                       [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch, Webhook                                                                                         
@@ -26,16 +27,16 @@
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   mehr unter https://example.invalid/app/releases                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Geheimnisse ─────────────╔═ Webhook entfernen ══════════════════════════════════════════╗───────────────────────────╮
-│ API_SIGNING_KEY           ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║                           │
-│ DB_PASSWORD               ║                                                              ║                           │
-╰───────────────────────────║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║───────────────────────────╯
-╭─ Webhooks ────────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╮
-│ h-a1b2c3d0  2026-01-02 03:║                                                              ║                           │
-│ h-a1b2c3d1  -             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
-╰───────────────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╯
-╭─ Freigaben ───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+╰───────────────────────────╔═ Webhook entfernen ══════════════════════════════════════════╗───────────────────────────╯
+╭─ Geheimnisse ─────────────║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║───────────────────────────╮
+│ API_SIGNING_KEY           ║                                                              ║                           │
+│ DB_PASSWORD               ║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║                           │
+╰───────────────────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╯
+╭─ Webhooks ────────────────║                                                              ║───────────────────────────╮
+│ h-a1b2c3d0  2026-01-02 03:║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+│ h-a1b2c3d1  -             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -60,5 +61,4 @@
 │ Update  geht, automatisch                                                                                            │
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback mit Daten  geht                                                                                             │
-│   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-? Hilfe  k Tasten                                                                                                  59/67
+? Hilfe  k Tasten                                                                                                  58/67

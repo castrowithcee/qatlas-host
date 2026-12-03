@@ -1,7 +1,8 @@
 qhost              maintenance window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2>           
+  (Overview)  Update rules   Backup   Compose   Check   
 --------------------------------------------------------
-  [ b backup ] [ e update rules ] [ U update ] [ o log ]
+      [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -10,5 +11,4 @@ qhost              maintenance window closed  [esc] back
                                                         
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
-|   1.4.2 -> 1.5.0  update available                   |
-R reload  q quit  ? help  k keys                        
+e update rules  R reload  q quit  ? help  k keys        

@@ -1,5 +1,6 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -15,10 +16,9 @@
                           [!] der Dienst hat die Anfrage abgelehnt: stack       
                           settings: update.tags.APP_VERSION: not an image       
                           variable of the stack - Korrigiere das Feld.          
-                          ╭────────────────────────────────────────────────────╮
-  Changelog-Repositories  │ APP_VERSION → example/app                          │
-                          ╰────────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 enter Bearbeiten  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten                

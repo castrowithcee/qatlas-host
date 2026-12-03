@@ -1,7 +1,8 @@
 ◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+  (Overview)  Update rules   Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
-    [ b backup ] [ e update rules ] [ * Update to major ] [ U update ] [ o log ]
+        [ B back to before update ] [ * Update to major ] [ U update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -20,5 +21,4 @@
 │   source example/app                                                         │
 │   2.0.0  Big release                                                         │
 │     Drops the old API.                                                       │
-│                                                                              │
-B back to before update  I compose  R reload  q quit  ? help  k keys            
+e update rules  b backup  I compose  R reload  q quit  ? help  k keys           

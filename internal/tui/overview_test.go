@@ -517,7 +517,7 @@ func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testi
 	}
 	// The wheel takes the whole area, a border row included.
 	send(m, "home")
-	wheelAt(m, 10, 4, tea.MouseWheelDown)
+	wheelAt(m, 10, 5, tea.MouseWheelDown)
 	if m.detail.top != kittui.WheelTextLines {
 		t.Fatalf("wheel moved to %d", m.detail.top)
 	}

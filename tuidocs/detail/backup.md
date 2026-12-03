@@ -8,6 +8,7 @@ screens: ["title:title.backup", "title:title.backuppaths", "title:title.backupco
 
 This form sets what is saved in a backup of the stack and how long backups are kept. Saving changes only the backup. The backup acts on the next update.
 
+- The form is a page of the stack detail and reads the settings each time it opens. Its fields show at once, {down} or a click leads into it, and {backupform} opens it with the focus in it.
 - {next} and {prev} move between the fields.
 - Backups for this stack: on or off. Off stops the automatic backups of this stack before a run. A backup you create yourself still works.
 - Data directories: folders below the stack folder that are saved. A list, {enter} on the field opens its editor.
@@ -16,7 +17,7 @@ This form sets what is saved in a backup of the stack and how long backups are k
 - Keep (number): the newest backups kept, at least 1. Maximum age (days): older backups are removed, at least 1.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
 - {yes} commits the new settings in the stack folder and pushes where the folder has a remote. {no} or {enter} cancels.
-- {back} discards the form and asks first when something changed.
+- {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
 - In an editor, {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor. In the command, {moveup} and {movedown} move the entry. {save} applies an entry and {back} discards it.
 
 A stack without a backup setting starts with the default filled in, marked by a note above the fields. Saving stores it as the stack's own setting.

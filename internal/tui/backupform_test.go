@@ -112,9 +112,7 @@ func TestBackupSavesTheChosenValuesAndLeavesTheOtherSections(t *testing.T) {
 		t.Fatalf("set %+v\nwant %+v", got.Backup, want.Backup)
 	}
 	contains(t, m, "Backup of the stack demo-stack saved")
-	if m.set.form != nil {
-		t.Fatal("the form stays open after the save")
-	}
+	wantFormReadAgain(t, m, formBackup)
 }
 
 func TestBackupEditsTheListsOfPathsAndCommand(t *testing.T) {

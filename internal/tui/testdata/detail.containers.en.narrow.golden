@@ -1,7 +1,8 @@
 ◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+  (Overview)  Update rules   Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
-                          [ b backup ] [ e update rules ] [ U update ] [ o log ]
+         [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -20,5 +21,4 @@
 │   example.invalid/db:16  1m                                                  │
 │   command: pg_isready -h localhost                                           │
 │   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response │
-╰──────────────────────────────────────────────────────────────────────────────╯
-B back to before update  I compose  R reload  q quit  ? help  k keys            
+e update rules  b backup  I compose  R reload  q quit  ? help  k keys           

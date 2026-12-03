@@ -1,5 +1,6 @@
 ◆ qhost                         ● working  maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+   Overview  (Update rules)  Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
                                                                                 
@@ -17,7 +18,6 @@
   Ceiling                │ patch                                             ▾ │
                          ╰─────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

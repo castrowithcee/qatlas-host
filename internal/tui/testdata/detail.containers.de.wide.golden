@@ -1,7 +1,8 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                                       [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -36,5 +37,4 @@
 ╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                                                                                      │
 │ DB_PASSWORD                                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      
+e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden  ? Hilfe  k Tasten

@@ -1,7 +1,8 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-              [ b Backup ] [ e Update-Regeln ] [ o Log ]
+                 [ E Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
                                                         
   Modus    manuell                                      
@@ -43,5 +44,4 @@
 ╭─ Funktionen ─────────────────────────────────────────╮
 │ Nicht geprüft.                                       │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-I Compose  R Neu laden  q Beenden  ? Hilfe  k Tasten    
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

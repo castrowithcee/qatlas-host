@@ -6,6 +6,7 @@ keywords: [Backup, Standard, Volumes, Datenordner, Befehl]
 
 Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backups bleiben. Das Speichern ändert nur das Backup. Das Backup wirkt beim nächsten Update.
 
+- Das Formular ist eine Seite der Stack-Details und liest die Einstellungen bei jedem Öffnen neu. Seine Felder stehen sofort da, {down} oder ein Klick führt hinein, und {backupform} öffnet es mit dem Fokus darin.
 - {next} und {prev} wechseln zwischen den Feldern.
 - Backups für diesen Stack: an oder aus. Aus stoppt die automatischen Backups dieses Stacks vor einem Lauf. Ein selbst erstelltes Backup funktioniert weiterhin.
 - Datenordner: Ordner unterhalb des Stack-Ordners, die gesichert werden. Eine Liste, {enter} im Feld öffnet ihren Editor.
@@ -14,7 +15,7 @@ Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backu
 - Aufbewahren (Anzahl): so viele neueste Backups bleiben, mindestens 1. Höchstalter (Tage): ältere Backups werden entfernt, mindestens 1.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
 - {yes} committet die neuen Einstellungen im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
-- {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
+- {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 - In einem Editor fügt {new} einen Eintrag hinzu, {edit} ändert den unter dem Cursor, {delete} entfernt ihn und {back} schließt den Editor. Beim Befehl verschieben {moveup} und {movedown} den Eintrag. {save} übernimmt einen Eintrag und {back} verwirft ihn.
 
 Ein Stack ohne Backup-Einstellung startet mit dem Standard vorbelegt, markiert durch einen Hinweis über den Feldern. Das Speichern legt ihn als eigene Einstellung des Stacks ab.

@@ -1,0 +1,40 @@
+◆ qhost                                                                            maintenance window closed  [esc] back
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+>  Overview   Update rules   Backup  (Compose)  Check                                                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Compose files of a stack                                                                                              
+                                                                                                                        
+  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.                               
+                                                                                                                        
+        ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Files │ compose.yaml, compose.prod.yaml                                                                              │
+        ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+← previous page  → next page  e update rules  b backup  I compose  % checks  esc back  R reload  q quit  ? help  k keys 

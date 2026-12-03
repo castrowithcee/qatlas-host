@@ -1,5 +1,6 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   Overview  (Update rules)  Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
                                                                                                                         
@@ -34,7 +35,6 @@
   Changelog repositories │ none                                                                                        │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 enter choose  F2 save  esc discard  ? help  k keys                              tab next field  shift+tab previous field

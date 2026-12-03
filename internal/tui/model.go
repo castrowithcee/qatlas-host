@@ -549,7 +549,7 @@ func (m *Model) input() kittui.InputFocus {
 	case areaDetail:
 		switch {
 		case m.set.form != nil:
-			return m.set.form.input()
+			return m.formInput()
 		case m.pick != nil:
 			return m.pick.list.Input()
 		}
@@ -794,7 +794,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		if m.area == areaDetail && m.pick == nil {
 			if id == actUp && m.detail.top <= 0 {
-				m.setZone(kittui.ZoneTabs)
+				m.setZone(m.above())
 				return nil
 			}
 			m.scrollDetail(id)
@@ -855,7 +855,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 
 // above is the zone over the content: the sub-tab line where the area has one, else the tab line.
 func (m *Model) above() kittui.FocusZone {
-	if m.area == areaSettings || m.area == areaSystem {
+	if m.area == areaSettings || m.area == areaSystem || m.area == areaDetail {
 		return kittui.ZoneSubtabs
 	}
 	return kittui.ZoneTabs
@@ -885,6 +885,7 @@ func (m *Model) reloadAll() tea.Cmd {
 	}
 	switch {
 	case m.area == areaDetail:
+		m.reloadDetailTab()
 		cmds = append(cmds, m.loadDetail(true), m.readContainers())
 	case m.area == areaContainers:
 		cmds = append(cmds, m.readContainers(), m.readContainer())
@@ -947,8 +948,9 @@ func (m *Model) zones() []kittui.FocusZone {
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
 	case m.area == areaSettings, m.area == areaSystem:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneRows}
-	case m.area == areaDetail && m.pick == nil,
-		m.area == areaStacks && m.set.keyOpen,
+	case m.area == areaDetail && m.pick == nil:
+		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
+	case m.area == areaStacks && m.set.keyOpen,
 		m.area == areaContainers && m.ctv.open,
 		m.area == areaProposals && m.pv.open:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
@@ -1061,11 +1063,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(append([]kittui.Hint{{Action: actEnter, Label: textKeyPick}, {Action: actBack, Label: kittui.TextKeyBack, Priority: 1}},
 			common...), nav...)
 	case m.area == areaDetail:
-		scroll := scrollHints()
-		if _, ok := m.rows[m.chosen]; !ok {
-			return common
-		}
-		return append(append(m.detailHints(), common...), scroll...)
+		return m.detailFooter(common)
 	case m.area == areaContainers || m.area == areaProposals:
 		return m.listAreaFooter(common, nav)
 	case m.area == areaRuns && m.log.open:
@@ -1178,7 +1176,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
-		Areas: areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
+		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footer(), m.helpHint()), Bar: m.barActions(),
 	}
 	switch {
@@ -1373,8 +1371,11 @@ func (m *Model) workspace(width, height int) string {
 
 // activeTab is the sub-tab of the area shown.
 func (m *Model) activeTab() kittui.TabID {
-	if m.area == areaSystem {
+	switch m.area {
+	case areaSystem:
 		return kittui.TabID(m.sys.page)
+	case areaDetail:
+		return kittui.TabID(m.detailTab())
 	}
 	return kittui.TabID(m.set.page)
 }

@@ -27,7 +27,7 @@ func (m *Model) open(id kittui.ItemID) tea.Cmd {
 	if m.area != areaDetail {
 		m.detailFrom = m.area
 	}
-	m.chosen = id
+	m.chosen, m.detail.tab = id, tabOverview
 	return m.enter(areaDetail)
 }
 

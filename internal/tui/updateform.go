@@ -157,16 +157,6 @@ func choicesWith(vars []string, entries []listEntry) []string {
 	return out
 }
 
-// openUpdateForm reads the settings of the detail's stack; the form opens when they arrive.
-func (m *Model) openUpdateForm() tea.Cmd {
-	stack, ok := m.detailStack()
-	if !ok || m.detailBusy() {
-		return nil
-	}
-	ctx := m.engineCtx(m.stackEngineOf(stack))
-	return m.writeCall(opStackSettings, stack, func(b Backend) (any, error) { return b.StackSettings(ctx, stack) })
-}
-
 // updateFormFor builds the form from the stored rules, or from the defaults for a stack without any.
 func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	stack, ok := m.detailStack()

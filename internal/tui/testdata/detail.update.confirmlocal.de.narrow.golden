@@ -1,24 +1,24 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
   unverändert.                                                                  
-                                                                                
-        ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗═══════╗
-> Modus ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║     ▾ ║
-        ║                                                              ║═══════╝
-        ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║anuell  
-        ║ Regeln. Die Regeln wirken beim nächsten Update.              ║        
-        ║ update.mode: "automatic" -> "manual"                         ║───────╮
-  Obergr║                                                              ║     ▾ │
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
-  Major-╚══════════════════════════════════════════════════════════════╝     ▾ │
+        ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗        
+        ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║═══════╗
+> Modus ║                                                              ║     ▾ ║
+        ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║═══════╝
+        ║ Regeln. Die Regeln wirken beim nächsten Update.              ║anuell  
+        ║ update.mode: "automatic" -> "manual"                         ║        
+        ║                                                              ║───────╮
+  Obergr║ [ ja, ausführen ]  [ enter abbrechen ]                       ║     ▾ │
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╯
+        ╚══════════════════════════════════════════════════════════════╝───────╮
+  Major-Sprung            │ direct                                           ▾ │
                           ╰────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Tasten                                                               

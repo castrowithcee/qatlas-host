@@ -1,5 +1,6 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+   Übersicht   Update-Regeln   Backup  (Compose)  Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Compose-Dateien eines Stacks                                                                                          
                                                                                                                         
@@ -10,7 +11,6 @@
           ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
           in Merge-Reihenfolge, relativ zum Stack-Ordner; leer nutzt die Dateien, die Compose selbst findet             
           [!] Ein Stack hat höchstens 16 Compose-Dateien. - Korrigiere das Feld.                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

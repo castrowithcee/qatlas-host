@@ -209,8 +209,11 @@ func (m *Model) showPage(force bool) tea.Cmd {
 // selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
-	if m.area == areaSystem {
+	switch m.area {
+	case areaSystem:
 		return m.selectSystemTab(id)
+	case areaDetail:
+		return m.selectDetailTab(id)
 	}
 	page := settingsPage(id)
 	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) {
@@ -228,8 +231,11 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 
 // stepTab shows the sub-tab step places after the one shown, with wrap-around.
 func (m *Model) stepTab(step int) tea.Cmd {
-	if m.area == areaSystem {
+	switch m.area {
+	case areaSystem:
 		return m.stepSystemTab(step)
+	case areaDetail:
+		return m.stepDetailTab(step)
 	}
 	for _, a := range areas() {
 		if a.ID == areaSettings {

@@ -1,24 +1,24 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
-                         [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
-  demo-stack                                                                    
+  Update-Regeln eines Stacks                                                    
                                                                                 
-  Modus    automatisch                                                          
-  Zustand  deployt                                                              
-  Befunde  1 Warnung                                                            
-        ╔═ Erledigt ═══════════════════════════════════════════════════╗        
-╭─ Image║ Update-Regeln des Stacks demo-stack gespeichert.             ║───────╮
-│ APP_VE║                                                              ║       │
-│   1.4.║ Commit: 222222222222                                         ║       │
-╰───────║                                                              ║───────╯
-╭─ Conta║ [ enter schließen ]                                          ║───────╮
-│ Keine ║ n/esc/enter schließen                                        ║       │
-╰───────╚══════════════════════════════════════════════════════════════╝───────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   Quelle example/app                                                         │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-│                                                                              │
-? Hilfe  k Tasten                                                          19/69
+  Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
+  unverändert.                                                                  
+                                                                                
+  …     ╔═ Erledigt ═══════════════════════════════════════════════════╗        
+        ║ Update-Regeln des Stacks demo-stack gespeichert.             ║═══════╗
+> Beobac║                                                              ║       ║
+        ║ Commit: 222222222222                                         ║═══════╝
+        ║                                                              ║etzt es 
+        ║ [ enter schließen ]                                          ║b, denn 
+        ║ n/esc/enter schließen                                        ║on grün 
+        ╚══════════════════════════════════════════════════════════════╝ttp); 0 
+                          ist aus, höchstens 1440                               
+  …                                                                             
+                                                                                
+                                                                                
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+? Hilfe  k Tasten                                                               

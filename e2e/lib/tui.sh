@@ -214,6 +214,16 @@ tui_clear() {
 	tui_send BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace
 }
 
+# tui_detail_tab clicks the page $1 of the stack detail on its sub-tab line, the third line of the screen (header,
+# tab line, sub-tab line). The focus stays on that line, outside the form of the page.
+tui_detail_tab() {
+	cell=$(tui_screen | awk -v t="$1" 'NR == 3 && (i = index($0, t)) { print i, NR; exit }')
+	[ -n "$cell" ] || fail "cannot click the page '$1', it is not on the sub-tab line: $(tui_screen)"
+	set -- $cell
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+	sleep 0.4
+}
+
 # tui_subtab opens the sub-tab of the Settings area that is named $1, whatever page was open, and leads the focus
 # into its content. The digit shows the area with the focus in the content, so the sub-tab line is not focused and
 # draws no mark before its first tab; the third line of the screen is that line (header, tab line, sub-tab line).

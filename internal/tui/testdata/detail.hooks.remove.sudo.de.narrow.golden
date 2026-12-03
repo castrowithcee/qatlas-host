@@ -1,7 +1,8 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
- [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch, Webhook                         
@@ -24,20 +25,20 @@
 │     - faster start                                   │
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
-│     Fixes a crash on empty input.                    │
 │ ╔═ Webhook entfernen ══════════════════════════════╗ │
-╰─║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack   ║─╯
-╭─║   entfernen?                                     ║─╮
-│ ║                                                  ║ │
+│ ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack   ║ │
+╰─║   entfernen?                                     ║─╯
+╭─║                                                  ║─╮
 │ ║ Seine Adresse wirkt nach spätestens zehn         ║ │
-╰─║ Sekunden nicht mehr. Das lässt sich nicht        ║─╯
-╭─║ rückgängig machen.                               ║─╮
-│ ║ $ sudo qhost hook remove --yes --output json --  ║ │
+│ ║ Sekunden nicht mehr. Das lässt sich nicht        ║ │
+╰─║ rückgängig machen.                               ║─╯
+╭─║ $ sudo qhost hook remove --yes --output json --  ║─╮
 │ ║   h-a1b2c3d0                                     ║ │
-╰─║                                                  ║─╯
-╭─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
-│ ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
+│ ║                                                  ║ │
+╰─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╯
+╭─║ y ja, mit sudo  n/esc/enter abbrechen            ║─╮
 │ ╚══════════════════════════════════════════════════╝ │
+│ Agenten, der unter seinem Konto arbeitet.            │
 │ Keine Freigaben für diesen Stack.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
@@ -60,5 +61,4 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
 │   the maintenance window updates APP_VERSION by      │
-│   itself                                             │
-? Hilfe  k Tasten                                  59/72
+? Hilfe  k Tasten                                  58/72

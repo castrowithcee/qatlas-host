@@ -1,7 +1,8 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                                       [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -13,18 +14,18 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                                                                                       │
-╰───────────────────────────╔═ Einstellungen eines Stacks entfernen ═══════════════════════╗───────────────────────────╯
-╭─ Changelog ───────────────║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   Quelle example/app      ║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║                           │
-│   1.5.0  Spring release  2║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║                           │
-│     Adds a dark theme.    ║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║                           │
-│                           ║ und nie aktualisiert.                                        ║                           │
-│     - faster start        ║                                                              ║                           │
-│     - fixes the upload lim║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
-│   1.4.3  2026-10-20       ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
-│     Fixes a crash on empty╚══════════════════════════════════════════════════════════════╝                           │
+│ Keine Container dieses Sta╔═ Einstellungen eines Stacks entfernen ═══════════════════════╗                           │
+╰───────────────────────────║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║───────────────────────────╯
+╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║                           │
+│   Quelle example/app      ║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║                           │
+│   1.5.0  Spring release  2║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║                           │
+│     Adds a dark theme.    ║ und nie aktualisiert.                                        ║                           │
+│                           ║                                                              ║                           │
+│     - faster start        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+│     - fixes the upload lim║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+│   1.4.3  2026-10-20       ╚══════════════════════════════════════════════════════════════╝                           │
+│     Fixes a crash on empty input.                                                                                    │
 │   mehr unter https://example.invalid/app/releases                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -36,5 +37,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
-│ Keine Freigaben für diesen Stack.                                                                                    │
-? Hilfe  k Tasten                                                                                                  35/66
+? Hilfe  k Tasten                                                                                                  34/66

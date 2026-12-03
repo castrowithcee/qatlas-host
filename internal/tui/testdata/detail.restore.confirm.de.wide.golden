@@ -1,24 +1,24 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                                       [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
-  Modus    automatisch                                                                                                  
-  Zustand  deployt          ╔═ Backup einspielen ══════════════════════════════════════════╗                            
-  Befunde  1 Warnung        ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║                            
-                            ║   einspielen?                                                ║                            
-╭─ Image-Versionen ─────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║                           │
-│   1.4.2 -> 1.5.0  Update v║ dem Backup überschrieben. Danach wird der Stack wieder       ║                           │
-╰───────────────────────────║ gestartet. Das lässt sich nicht rückgängig machen.           ║───────────────────────────╯
-╭─ Container ───────────────║ 10-23 03:10                                                  ║───────────────────────────╮
-│ Keine Container dieses Sta║ 11.0 MiB                                                     ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Changelog ───────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
-│   Quelle example/app      ╚══════════════════════════════════════════════════════════════╝                           │
+  Modus    automatisch      ╔═ Backup einspielen ══════════════════════════════════════════╗                            
+  Zustand  deployt          ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║                            
+  Befunde  1 Warnung        ║   einspielen?                                                ║                            
+                            ║                                                              ║                            
+╭─ Image-Versionen ─────────║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ dem Backup überschrieben. Danach wird der Stack wieder       ║                           │
+│   1.4.2 -> 1.5.0  Update v║ gestartet. Das lässt sich nicht rückgängig machen.           ║                           │
+╰───────────────────────────║ 10-23 03:10                                                  ║───────────────────────────╯
+╭─ Container ───────────────║ 11.0 MiB                                                     ║───────────────────────────╮
+│ Keine Container dieses Sta║                                                              ║                           │
+╰───────────────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
+╭─ Changelog ───────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
+│   Quelle example/app                                                                                                 │
 │   1.5.0  Spring release  2026-10-29                                                                                  │
 │     Adds a dark theme.                                                                                               │
-│                                                                                                                      │
-? Hilfe  k Tasten                                                                                                  19/66
+? Hilfe  k Tasten                                                                                                  18/66

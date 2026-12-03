@@ -14,37 +14,43 @@ func wantZone(t *testing.T, m *Model, want kittui.FocusZone) {
 	}
 }
 
-// Tab walks the zones of a list, a text view and a log with wrap-around, and shift+tab walks back.
+// Tab walks the zones of a list, a text view and a log with wrap-around, and shift+tab walks back. The detail of
+// a stack has its pages on the sub-tab line between the tab line and its text.
 func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 	views := map[string]struct {
 		model   func(t *testing.T) *Model
 		content kittui.FocusZone
+		subtabs bool
 	}{
-		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows},
+		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows, false},
 		"text": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
 			send(m, "enter")
 			return m
-		}, kittui.ZoneDetail},
+		}, kittui.ZoneDetail, true},
 		"run log": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 			send(m, "2", "down", "enter")
 			return m
-		}, kittui.ZoneRows},
-		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows},
+		}, kittui.ZoneRows, false},
+		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, false},
 	}
 	for name, v := range views {
 		t.Run(name, func(t *testing.T) {
 			m := v.model(t)
+			cycle := []kittui.FocusZone{v.content, kittui.ZoneTabs, v.content}
+			if v.subtabs {
+				cycle = []kittui.FocusZone{v.content, kittui.ZoneTabs, kittui.ZoneSubtabs, v.content}
+			}
 			wantZone(t, m, v.content)
-			send(m, "tab")
-			wantZone(t, m, kittui.ZoneTabs)
-			send(m, "tab")
-			wantZone(t, m, v.content)
-			send(m, "shift+tab")
-			wantZone(t, m, kittui.ZoneTabs)
-			send(m, "shift+tab")
-			wantZone(t, m, v.content)
+			for _, z := range cycle[1:] {
+				send(m, "tab")
+				wantZone(t, m, z)
+			}
+			for i := len(cycle) - 2; i >= 0; i-- {
+				send(m, "shift+tab")
+				wantZone(t, m, cycle[i])
+			}
 		})
 	}
 }

@@ -1,5 +1,6 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Tag-Filter                                                                                                            
                                                                                                                         
@@ -19,7 +20,6 @@
            ║   Mit Präfix (v1.2.3)             ║                                                                        
            ║   Mit Endung (1.2.3-alpine)       ║                                                                        
            ╚═══════════════════════════════════╝                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

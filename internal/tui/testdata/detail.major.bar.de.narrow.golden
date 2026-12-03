@@ -1,7 +1,8 @@
 ◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
-        [ e Update-Regeln ] [ * Auf Major aktualisieren ] [ U update ] [ o Log ]
+                            [ * Auf Major aktualisieren ] [ U update ] [ o Log ]
   demo-stack                                                                    
                                                                                 
   Modus    automatisch                                                          
@@ -20,5 +21,4 @@
 │   Quelle example/app                                                         │
 │   2.0.0  Big release                                                         │
 │     Drops the old API.                                                       │
-│                                                                              │
-B zurück auf Stand davor  b Backup  R Neu laden  q Beenden  ? Hilfe  k Tasten   
+B zurück auf Stand davor  R Neu laden  q Beenden  ? Hilfe  k Tasten             
