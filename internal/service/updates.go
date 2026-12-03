@@ -233,6 +233,23 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 	return res, nil
 }
 
+// planUpdates checks and plans every stack before the first one changes.
+func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArgs) ([][]engine.VersionStep, error) {
+	plans := make([][]engine.VersionStep, len(a.Stacks))
+	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
+	defer cancel()
+	for i, name := range a.Stacks {
+		st, err := s.eng.CheckUpdate(pctx, name)
+		if err == nil {
+			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
+		}
+		if err != nil {
+			return nil, forStack(name, updateAnswer(pctx, err))
+		}
+	}
+	return plans, nil
+}
+
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.UpdateRunArgs
 	if err := decodeArgs(raw, &a); err != nil {
@@ -253,18 +270,9 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 		}
 	}
 
-	// Every stack is checked and planned before the first one changes.
-	plans := make([][]engine.VersionStep, len(a.Stacks))
-	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	for i, name := range a.Stacks {
-		st, err := s.eng.CheckUpdate(pctx, name)
-		if err == nil {
-			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
-		}
-		if err != nil {
-			return nil, forStack(name, updateAnswer(pctx, err))
-		}
+	plans, err := s.planUpdates(ctx, a)
+	if err != nil {
+		return nil, err
 	}
 
 	res := control.UpdateRunResult{Stacks: make([]control.StackUpdateRun, 0, len(a.Stacks))}
