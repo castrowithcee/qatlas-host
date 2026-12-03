@@ -1,0 +1,134 @@
+package tui
+
+import kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+const (
+	textAreaOverview kittui.TextID = "area.overview"
+
+	textUsageTitle       kittui.TextID = "usage.title"
+	textUsageLoading     kittui.TextID = "usage.loading"
+	textUsageCPU         kittui.TextID = "usage.cpu"
+	textUsageLoad        kittui.TextID = "usage.load"
+	textUsageCores       kittui.TextID = "usage.cores"
+	textUsageMemory      kittui.TextID = "usage.memory"
+	textUsageSwap        kittui.TextID = "usage.swap"
+	textUsageNoStream    kittui.TextID = "usage.nostream"
+	textUsageStreamsBusy kittui.TextID = "usage.streamsbusy"
+	textUsageUnreachable kittui.TextID = "usage.unreachable"
+	textUsageStale       kittui.TextID = "usage.stale"
+	textUsageNoSource    kittui.TextID = "usage.nosource"
+
+	textOvKeyOpen          kittui.TextID = "overview.key.open"
+	textOvCardRunning      kittui.TextID = "overview.card.running"
+	textOvCardStopped      kittui.TextID = "overview.card.stopped"
+	textOvCardPaused       kittui.TextID = "overview.card.paused"
+	textOvCardFindings     kittui.TextID = "overview.card.findings"
+	textOvCardUpdates      kittui.TextID = "overview.card.updates"
+	textOvCardUnhealthy    kittui.TextID = "overview.card.unhealthy"
+	textOvCardProposals    kittui.TextID = "overview.card.proposals"
+	textOvTitleServices    kittui.TextID = "overview.services"
+	textOvTitleAttention   kittui.TextID = "overview.attention"
+	textOvTitleRuns        kittui.TextID = "overview.runs"
+	textOvNoAttention      kittui.TextID = "overview.noattention"
+	textOvNoRuns           kittui.TextID = "overview.noruns"
+	textOvServiceHost      kittui.TextID = "overview.service.host"
+	textOvServiceDeploy    kittui.TextID = "overview.service.deploy"
+	textOvStateReachable   kittui.TextID = "overview.state.reachable"
+	textOvStateUnreachable kittui.TextID = "overview.state.unreachable"
+	textOvStateMissing     kittui.TextID = "overview.state.missing"
+	textOvReasonFailed     kittui.TextID = "overview.reason.failed"
+	textOvReasonRollback   kittui.TextID = "overview.reason.rollback"
+	textOvReasonData       kittui.TextID = "overview.reason.data"
+	textOvReasonUnreadable kittui.TextID = "overview.reason.unreadable"
+	textOvReasonContainer  kittui.TextID = "overview.reason.container"
+	textOvReasonHalted     kittui.TextID = "overview.reason.halted"
+	textOvReasonFindings   kittui.TextID = "overview.reason.findings"
+)
+
+func overviewEnglish() map[kittui.TextID]string {
+	return map[kittui.TextID]string{
+		textAreaOverview:     "Overview",
+		textUsageTitle:       "Usage",
+		textUsageLoading:     "Reading the load of the host ...",
+		textUsageCPU:         "CPU",
+		textUsageLoad:        "Load",
+		textUsageCores:       "%s (%d cores)",
+		textUsageMemory:      "Memory",
+		textUsageSwap:        "Swap",
+		textUsageNoStream:    "Read every %d s: the host service has no live stream.",
+		textUsageStreamsBusy: "Read every %d s: all live streams of the host service are in use.",
+		textUsageUnreachable: "The host service cannot be reached. %s",
+		textUsageStale:       "The values are not current. %s",
+		textUsageNoSource:    "The load of the host cannot be read.",
+
+		textOvKeyOpen:          "open",
+		textOvCardRunning:      "Running",
+		textOvCardStopped:      "Stopped",
+		textOvCardPaused:       "Paused",
+		textOvCardFindings:     "Findings",
+		textOvCardUpdates:      "Updates",
+		textOvCardUnhealthy:    "Unhealthy",
+		textOvCardProposals:    "Proposals",
+		textOvTitleServices:    "Services",
+		textOvTitleAttention:   "Attention",
+		textOvTitleRuns:        "Recent runs",
+		textOvNoAttention:      "Nothing needs attention.",
+		textOvNoRuns:           "No runs yet.",
+		textOvServiceHost:      "Host service",
+		textOvServiceDeploy:    "Deploy service",
+		textOvStateReachable:   "reachable",
+		textOvStateUnreachable: "unreachable",
+		textOvStateMissing:     "missing",
+		textOvReasonFailed:     "failed",
+		textOvReasonRollback:   "rollback",
+		textOvReasonData:       "data",
+		textOvReasonUnreadable: "unreadable",
+		textOvReasonContainer:  "container",
+		textOvReasonHalted:     "halted",
+		textOvReasonFindings:   "findings",
+	}
+}
+
+func overviewGerman() map[kittui.TextID]string {
+	return map[kittui.TextID]string{
+		textAreaOverview:     "Übersicht",
+		textUsageTitle:       "Auslastung",
+		textUsageLoading:     "Die Auslastung des Hosts wird gelesen ...",
+		textUsageCPU:         "CPU",
+		textUsageLoad:        "Last",
+		textUsageCores:       "%s (%d Kerne)",
+		textUsageMemory:      "Arbeitsspeicher",
+		textUsageSwap:        "Swap",
+		textUsageNoStream:    "Alle %d s gelesen: Der Host-Dienst hat keinen Live-Stream.",
+		textUsageStreamsBusy: "Alle %d s gelesen: Der Host-Dienst hat keinen freien Live-Stream mehr.",
+		textUsageUnreachable: "Der Host-Dienst ist nicht erreichbar. %s",
+		textUsageStale:       "Die Werte sind nicht aktuell. %s",
+		textUsageNoSource:    "Die Auslastung des Hosts kann nicht gelesen werden.",
+
+		textOvKeyOpen:          "öffnen",
+		textOvCardRunning:      "Laufend",
+		textOvCardStopped:      "Gestoppt",
+		textOvCardPaused:       "Pausiert",
+		textOvCardFindings:     "Befunde",
+		textOvCardUpdates:      "Updates",
+		textOvCardUnhealthy:    "Nicht gesund",
+		textOvCardProposals:    "Vorschläge",
+		textOvTitleServices:    "Dienste",
+		textOvTitleAttention:   "Hinweise",
+		textOvTitleRuns:        "Letzte Läufe",
+		textOvNoAttention:      "Nichts braucht Aufmerksamkeit.",
+		textOvNoRuns:           "Noch keine Läufe.",
+		textOvServiceHost:      "Host-Dienst",
+		textOvServiceDeploy:    "Deploy-Dienst",
+		textOvStateReachable:   "erreichbar",
+		textOvStateUnreachable: "unerreichbar",
+		textOvStateMissing:     "fehlt",
+		textOvReasonFailed:     "fehlgeschlagen",
+		textOvReasonRollback:   "Rollback",
+		textOvReasonData:       "Datenordner",
+		textOvReasonUnreadable: "unlesbar",
+		textOvReasonContainer:  "Container",
+		textOvReasonHalted:     "angehalten",
+		textOvReasonFindings:   "Befunde",
+	}
+}

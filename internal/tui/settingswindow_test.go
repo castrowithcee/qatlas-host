@@ -23,7 +23,7 @@ func twoWindowsBackend() *fakeBackend {
 	return b
 }
 
-var toWindowPage = keys("3", "up", "right", "right", "down")
+var toWindowPage = keys("4", "up", "right", "right", "down")
 
 func TestGoldenSettingsWindowOfTwoInstances(t *testing.T) {
 	goldenScreens(t, "settings.window.instances", 30, func() *fakeBackend {

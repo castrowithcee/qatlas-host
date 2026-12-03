@@ -1,6 +1,6 @@
 ---
 title: Stack detail
-order: 3
+order: 4
 keywords: [stack detail, versions, backups, secrets, webhooks, grants, update rules]
 screens: [detail]
 ---

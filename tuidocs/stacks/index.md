@@ -1,6 +1,6 @@
 ---
 title: Stacks
-order: 2
+order: 3
 keywords: [stacks, stack folders, git, clone, deploy key, deploy service]
 ---
 # Stacks

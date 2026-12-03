@@ -89,7 +89,7 @@ func TestGoldenSudoAdopt(t *testing.T) {
 				b := sameFiles()
 				m, _ := sudoFolderModel(t, lang, b, dim[0], dim[1], map[string]string{
 					"source inspect": inspectJSON(t, b.inspects[foreignDir], false, nil)})
-				send(m, "4")
+				send(m, "5")
 				if !m.ctList.Select(kittui.ItemID("legacy-blog-db-1")) {
 					t.Fatal("the container of the foreign project is not in the list")
 				}

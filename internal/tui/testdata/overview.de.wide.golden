@@ -1,0 +1,40 @@
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  [1 ◉ Übersicht]  2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Auslastung                                                                                                            
+  CPU              ██████████▏░░░░░░░░░░░░░  42 %                                                                       
+  Last             ██████░░░░░░░░░░░░░░░░░░  1.00 0.50 0.25 (4 Kerne)                                                   
+  Arbeitsspeicher  ██████░░░░░░░░░░░░░░░░░░  2.0 GiB / 8.0 GiB  25 %                                                    
+  Swap             -                                                                                                    
+  /srv/example     ██████████████████████▊░  95.0 GiB / 100.0 GiB  95 %                                                 
+╔═ > Laufend ════════════════╗ ╭─ Gestoppt ────────────────╮ ╭─ Pausiert ────────────────╮ ╭─ Befunde ─────────────────╮
+║             4              ║ │             0             │ │             1             │ │             1             │
+╚════════════════════════════╝ ╰───────────────────────────╯ ╰───────────────────────────╯ ╰───────────────────────────╯
+╭─ Updates ────────────────────────────╮ ╭─ Nicht gesund ──────────────────────╮ ╭─ Vorschläge ────────────────────────╮
+│                  2                   │ │                  0                  │ │                  0                  │
+╰──────────────────────────────────────╯ ╰─────────────────────────────────────╯ ╰─────────────────────────────────────╯
+  Dienste                                                                                                               
+  Host-Dienst    erreichbar                                                                                             
+  Deploy-Dienst  erreichbar                                                                                             
+  Hinweise                                                                                                              
+  photo-album  Rollback                                                                                                 
+  Letzte Läufe                                                                                                          
+  web-shop     10-30 15:00  läuft                                                                                       
+  demo-stack   10-30 14:02  erfolgreich                                                                                 
+  web-shop     10-30 12:00  zurückgerollt                                                                               
+  photo-album  10-29 03:10  Rollback fehlgeschlagen                                                                     
+  demo-stack   10-29 02:00  fehlgeschlagen                                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+enter öffnen  esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten                   ↑/↓ Auswählen

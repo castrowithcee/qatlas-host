@@ -30,7 +30,7 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 		}, kittui.ZoneDetail, true},
 		"run log": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-			send(m, "2", "down", "enter")
+			send(m, "3", "down", "enter")
 			return m
 		}, kittui.ZoneRows, false},
 		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, false},
@@ -58,7 +58,7 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 func TestLeftAndRightStepThroughAllAreasWithWrapAround(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "tab")
-	for _, want := range []kittui.AreaID{areaRuns, areaSettings, areaContainers, areaProposals, areaSystem, areaStacks} {
+	for _, want := range []kittui.AreaID{areaRuns, areaSettings, areaContainers, areaProposals, areaSystem, areaOverview} {
 		send(m, "right")
 		if m.area != want {
 			t.Fatalf("right: area %s, want %s", m.area, want)
@@ -110,12 +110,12 @@ func TestEnterAndDownInTheTabLineDoNotOpenARow(t *testing.T) {
 
 func TestDigitsLeadToTheContentZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
-	send(m, "tab", "2")
+	send(m, "tab", "3")
 	if m.area != areaRuns {
 		t.Fatalf("area %s", m.area)
 	}
 	wantZone(t, m, kittui.ZoneRows)
-	send(m, "tab", "1")
+	send(m, "tab", "2")
 	wantZone(t, m, kittui.ZoneRows)
 }
 
@@ -143,7 +143,7 @@ func TestTabIsTextInASearch(t *testing.T) {
 
 func TestSettingsWindowPageIsAFormZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "3")
+	send(m, "4")
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, toWindow[1:]...)
 	if m.set.page != pageWindow || m.set.activeList() != nil {

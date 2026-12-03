@@ -81,7 +81,7 @@ func TestFolderFieldKeepsWhatIsTypedWhenTheContainersArrive(t *testing.T) {
 	b.containers = control.ContainerListResult{Groups: []control.ContainerGroup{
 		{Kind: control.ContainerKindForeign, Name: "legacy-blog", WorkingDir: "/srv/example/blog"}}}
 	m := newSettingsModel(t, b)
-	_, cmd := m.Update(keyMsg("1"))
+	_, cmd := m.Update(keyMsg("2"))
 	drain(m, cmd)
 	_, cmd = m.Update(keyMsg("n"))
 	for _, k := range typed("/srv/ex") {

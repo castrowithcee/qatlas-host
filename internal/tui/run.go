@@ -40,6 +40,8 @@ type Options struct {
 	HostProposals HostProposals
 	// Doctor runs the checks of the findings view; nil leaves the view out.
 	Doctor DoctorRun
+	// HostUsage reads the load of the host for the Overview; nil shows that it cannot be read.
+	HostUsage HostUsage
 }
 
 // PrefsSchema is what the preferences file of the interface may hold.
@@ -52,7 +54,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 	for _, a := range areas() {
 		ids = append(ids, string(a.ID))
 	}
-	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaStacks),
+	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
 		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true}, nil
 }
 
@@ -65,7 +67,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor, hostUsage: opts.HostUsage})
 	if err != nil {
 		return err
 	}
@@ -81,6 +83,7 @@ func Run(opts Options) error {
 	program := tea.NewProgram(m, tea.WithContext(ctx), tea.WithInput(opts.In), tea.WithOutput(opts.Out),
 		tea.WithFilter(input.Filter), tea.WithColorProfile(colorProfile(profile)))
 	input.Attach(program.Send)
+	m.send = program.Send
 	final, err := program.Run()
 	if done, ok := final.(*Model); ok && opts.Out != nil {
 		for _, line := range done.quitNotes {

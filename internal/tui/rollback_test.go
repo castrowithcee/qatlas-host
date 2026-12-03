@@ -33,14 +33,14 @@ func noBackupBackend() *fakeBackend {
 
 // The ways to the dialog: the Runs list, second row, and the detail of the first stack.
 var (
-	rollbackFromRuns   = keys("2", "down", "B")
+	rollbackFromRuns   = keys("3", "down", "B")
 	rollbackFromDetail = keys("enter", "B")
 )
 
 func TestRollbackIsOfferedOnlyOnSuccessfulUpdateRuns(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	// The first run is a manual one, the third a rolled-back poll.
-	send(m, "2", "B")
+	send(m, "3", "B")
 	if m.modal != nil {
 		t.Fatal("offered on a run that is no update")
 	}
@@ -131,7 +131,7 @@ func TestRollbackRunsTheChoiceAndShowsThePinnedStack(t *testing.T) {
 			t.Fatalf("returns %v, want %v", b.returns, want)
 		}
 		contains(t, m, "is back on the versions", "is pinned on these versions", "APP_VERSION 2.0.0 -> 1.9.0", "Release it with unpin")
-		send(m, "enter", "1")
+		send(m, "enter", "2")
 		contains(t, m, "pinned")
 	}
 }
@@ -191,7 +191,7 @@ func TestGoldenRollbackDone(t *testing.T) {
 }
 
 func TestGoldenRollbackPinnedStack(t *testing.T) {
-	goldenScreens(t, "rollback.pinned", detailEditRows, returnBackend, seq(rollbackFromRuns, keys("v", "y", "enter", "1"))...)
+	goldenScreens(t, "rollback.pinned", detailEditRows, returnBackend, seq(rollbackFromRuns, keys("v", "y", "enter", "2"))...)
 }
 
 func TestRollbackAsRootShowsTheVersionsOfTheCheck(t *testing.T) {

@@ -51,17 +51,17 @@ func TestGoldenDetailFunctions(t *testing.T) {
 }
 
 func TestGoldenRunsList(t *testing.T) {
-	goldenScreens(t, "runs.list", goldenRows, demoBackend, "2")
+	goldenScreens(t, "runs.list", goldenRows, demoBackend, "3")
 }
 
 func TestGoldenRunsFinishedLog(t *testing.T) {
-	goldenScreens(t, "runs.log", goldenRows, demoBackend, "2", "down", "enter")
+	goldenScreens(t, "runs.log", goldenRows, demoBackend, "3", "down", "enter")
 }
 
 func TestGoldenRunsFollowing(t *testing.T) {
-	goldenScreens(t, "runs.follow", goldenRows, demoBackend, "2", "enter")
+	goldenScreens(t, "runs.follow", goldenRows, demoBackend, "3", "enter")
 }
 
 func TestGoldenRunsOfOneStack(t *testing.T) {
-	goldenScreens(t, "runs.stack", goldenRows, demoBackend, "1", "enter", "2", "f")
+	goldenScreens(t, "runs.stack", goldenRows, demoBackend, "2", "enter", "3", "f")
 }

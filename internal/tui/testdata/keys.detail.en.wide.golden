@@ -1,5 +1,5 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
@@ -9,7 +9,7 @@
   state     deployed║ Moving and choosing                                                          ║                    
   findings  1 warnin║ > ←          left                Moves to the previous tab or value.         ║                    
                     ║   →          right               Moves to the next tab or value.             ║                    
-╭─ Image versions ──║   1-6        area                Opens the area with that number.            ║───────────────────╮
+╭─ Image versions ──║   1-7        area                Opens the area with that number.            ║───────────────────╮
 │ APP_VERSION  examp║   space      tick                Ticks or unticks the selected entry.        ║                   │
 │   1.4.2 -> 1.5.0  ║   tab        next field          Moves to the next field of the form.        ║                   │
 ╰───────────────────║   shift+tab  previous field      Moves to the previous field of the form.    ║───────────────────╯

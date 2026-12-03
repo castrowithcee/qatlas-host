@@ -1,6 +1,6 @@
 ---
 title: Shared dialogs
-order: 9
+order: 10
 keywords: [usage line, dialogs, questions, sudo, results]
 ---
 # Shared dialogs

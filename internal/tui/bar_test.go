@@ -98,7 +98,7 @@ func TestAClickOnAContainerBarButtonActsLikeItsKeyAndTheFooterDoesNotRepeatIt(t 
 func TestTheContainerBarCutsFromTheLeftOnANarrowScreen(t *testing.T) {
 	m := newTestModel(t, i18n.English, containersBackend(), 40, 24)
 	m.euid = func() int { return 0 }
-	send(m, "4")
+	send(m, "5")
 	selectContainer(t, m, "legacy-blog-web-1")
 	m.mouseOn = true
 	screen := m.render()

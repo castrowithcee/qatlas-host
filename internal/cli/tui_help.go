@@ -1,5 +1,11 @@
 package cli
 
+// tuiLongOverview is the part of the long help that describes the Overview area.
+const tuiLongOverview = "Overview shows the load of the host, CPU, load, memory, swap and each file system, live while it is\n" +
+	"open, then cards that count the stacks by state, updates, unhealthy containers and open proposals, the\n" +
+	"services, the stacks that need attention and the latest runs; enter on a card or line opens its area or\n" +
+	"stack, and esc leads back.\n"
+
 // tuiLongMore completes the long help of qhost tui; it sits outside newTUICommand so the function does not grow.
 const tuiLongMore = "\n\n" +
 	"In Settings, Maintenance window shows the window of every deploy service with its origin (host or own), changes the host\n" +

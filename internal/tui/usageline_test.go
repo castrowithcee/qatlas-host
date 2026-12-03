@@ -49,15 +49,15 @@ func TestGoldenUsageLine(t *testing.T) {
 func TestUsageLineShowsInEveryArea(t *testing.T) {
 	m := usageModel(t, i18n.English, wideWidth, goldenRows)
 	seen := map[kittui.AreaID]bool{}
-	for _, key := range []string{"1", "2", "3", "4", "5", "6"} {
+	for _, key := range []string{"1", "2", "3", "4", "5", "6", "7"} {
 		send(m, "esc", "esc", key)
 		seen[m.area] = true
 		if lines := strings.SplitN(m.render(), "\n", 3); !strings.Contains(lines[1], "CPU") {
 			t.Errorf("area %s has no usage line under the header:\n%s", key, strings.Join(lines[:2], "\n"))
 		}
 	}
-	if len(seen) != 6 {
-		t.Fatalf("the digits reached %d areas, want 6", len(seen))
+	if len(seen) != 7 {
+		t.Fatalf("the digits reached %d areas, want 7", len(seen))
 	}
 }
 

@@ -94,7 +94,7 @@ func TestDoctorViewLeavesWithBackAndWithAnotherArea(t *testing.T) {
 	}
 	openDoctorByCommand(m)
 	send(m, "esc", "up")
-	send(m, "2")
+	send(m, "3")
 	if m.doctorShown() || m.area != areaRuns {
 		t.Fatal("another area did not replace the findings")
 	}

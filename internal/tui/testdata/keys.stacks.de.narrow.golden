@@ -1,5 +1,5 @@
 ◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
- [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
   ╔═ Tasten ═════════════════════════════════════════╗E 
@@ -11,7 +11,7 @@
   ║   →          Rechts                              ║  
   ║              Wechselt zum nächsten Tab oder      ║u…
   ║              Wert.                               ║  
-  ║   1-6        Bereich                             ║  
+  ║   1-7        Bereich                             ║  
   ║              Öffnet den Bereich mit dieser       ║  
   ║              Nummer.                             ║  
   ║   space      markieren                           ║  

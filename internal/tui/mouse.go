@@ -277,7 +277,7 @@ func (m *Model) press(msg tea.KeyPressMsg) tea.Cmd {
 	if cmd, taken := m.doctorKey(msg); taken {
 		return cmd
 	}
-	cmd := m.key(msg)
+	cmd := m.keyFromOverview(msg)
 	m.refeedFilteredLog()
 	return cmd
 }

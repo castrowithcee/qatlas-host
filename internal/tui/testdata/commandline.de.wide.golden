@@ -1,14 +1,14 @@
 ◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗hop 0:42  Wartungsfenster zu
-  [1 ▤ Stacks]  2 ▶ Läufe   ║ : Befehl suchen oder ausführen…                              ║                            
+   1 ◉ Übersicht  [2 ▤ Stack║ : Befehl suchen oder ausführen…                              ║ge   7 ◎ System             
 ────────────────────────────║                                                              ║────────────────────────────
-                            ║ > stacks         Den Bereich Stacks öffnen                 1 ║ ] [ U update ] [ a deploy ]
-      STACK        VERSION  ║   läufe          Den Bereich Läufe öffnen                  2 ║                BEFUNDE     
-      ──────────────────────║   einstellungen  Den Bereich Einstellungen öffnen          3 ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║   container      Den Bereich Container öffnen              4 ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║   vorschläge     Den Bereich Vorschläge öffnen             5 ║10              keine       
-  [ ] old-tool     -        ║   system         Den Bereich System öffnen                 6 ║                keine       
-  [ ] photo-album  2.0.1    ║   neu laden      Alles erneut vom Dienst lesen             R ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ 1-7 von 71                                                   ║2:00            keine       
+                            ║ > übersicht      Den Bereich Übersicht öffnen              1 ║ ] [ U update ] [ a deploy ]
+      STACK        VERSION  ║   stacks         Den Bereich Stacks öffnen                 2 ║                BEFUNDE     
+      ──────────────────────║   läufe          Den Bereich Läufe öffnen                  3 ║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║   einstellungen  Den Bereich Einstellungen öffnen          4 ║02              1 Warnung   
+  [ ] mail-relay   3.1      ║   container      Den Bereich Container öffnen              5 ║10              keine       
+  [ ] old-tool     -        ║   vorschläge     Den Bereich Vorschläge öffnen             6 ║                keine       
+  [ ] photo-album  2.0.1    ║   system         Den Bereich System öffnen                 7 ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║ 1-7 von 72                                                   ║2:00            keine       
   [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
                             ║ enter Öffnen oder bestätigen  esc Zurück                     ║                            
 enter Details  / Suchen  spa╚══════════════════════════════════════════════════════════════╝Beenden  ? Hilfe  k Tasten  

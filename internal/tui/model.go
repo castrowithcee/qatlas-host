@@ -28,7 +28,7 @@ var (
 	defaultMakeDirs = datadir.Create
 )
 
-// The areas of the tab line, in its order.
+// The areas of the tab line, in its order; areaOverview is declared in overview.go and comes first.
 const (
 	areaStacks kittui.AreaID = "stacks"
 	areaRuns   kittui.AreaID = "runs"
@@ -43,6 +43,7 @@ const (
 
 func areas() []kittui.Area {
 	return []kittui.Area{
+		{ID: areaOverview, Title: textAreaOverview},
 		{ID: areaStacks, Title: textAreaStacks},
 		{ID: areaRuns, Title: textAreaRuns},
 		{ID: areaSettings, Title: textAreaSettings, Tabs: settingsTabs()},
@@ -91,6 +92,8 @@ type config struct {
 	hostProps HostProposals
 	// doctor runs the checks of the findings view; nil when the interface has none.
 	doctor DoctorRun
+	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
+	hostUsage HostUsage
 }
 
 // Model is the state of the interface. An action reaches the service only after the person confirmed it; the
@@ -210,6 +213,11 @@ type Model struct {
 	hostLog HostLog
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
+	// usageSrc reads the load of the host, nil when the interface cannot reach it; send puts a message into the
+	// event loop from a goroutine and stays nil in tests.
+	usageSrc HostUsage
+	send     func(tea.Msg)
+	ov       overviewState
 	// dv is the findings view of the doctor.
 	dv doctorState
 	// free is the switch for proposals of free commands as last read from the host service.
@@ -237,12 +245,12 @@ func newModel(c config) (*Model, error) {
 	}
 	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang, frame: kittui.NewFrame(keys, text),
 		prefs: c.prefs, savePrefs: c.savePrefs,
-		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaStacks,
+		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick,
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -316,7 +324,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.usageCmd()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -920,7 +928,7 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 	if area != areaDetail {
 		m.pick = nil
 	}
-	m.area = area
+	m.area, m.ov.from = area, ""
 	m.set.keyOpen, m.set.keyFor = false, ""
 	switch area {
 	case areaDetail:
@@ -1081,7 +1089,7 @@ func (m *Model) footer() []kittui.Hint {
 	case m.area == areaSystem:
 		return m.systemFooter(common, nav)
 	}
-	return common
+	return m.overviewFooter(common, nav)
 }
 
 func saveLogHint() kittui.Hint {
@@ -1340,8 +1348,8 @@ func (m *Model) workspace(width, height int) string {
 	if m.formShown() && m.area != areaSettings {
 		return m.formView(width, height)
 	}
-	if m.area == areaSystem {
-		return m.systemView(width, height)
+	if view, ok := m.independentView(width, height); ok {
+		return view
 	}
 	if m.setupShown() {
 		m.scrollNote = ""

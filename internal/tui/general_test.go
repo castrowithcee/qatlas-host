@@ -44,7 +44,7 @@ var (
 func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	m := generalModel(t, &savedPrefs{})
 	m.prefs.MouseEnabled = false
-	send(m, "3")
+	send(m, "4")
 	if m.set.page != pageGeneral {
 		t.Fatalf("the first page is %q", m.set.page)
 	}
@@ -96,7 +96,7 @@ func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {
 	send(m, toLanguage...)
 	send(m, "right")
 	send(m, save...)
-	send(m, "esc", "1")
+	send(m, "esc", "2")
 	if !slices.Equal(m.list.Ticked(), ticked) || mustSelected(t, m.list) != selected {
 		t.Fatalf("ticked %v selected %q, before %v %q", m.list.Ticked(), mustSelected(t, m.list), ticked, selected)
 	}

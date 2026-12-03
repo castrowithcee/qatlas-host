@@ -26,7 +26,7 @@ func (m *Model) generalForm() *settingsForm {
 		p.Theme = m.theme
 	}
 	if p.Start == "" {
-		p.Start = string(areaStacks)
+		p.Start = string(areaOverview)
 	}
 	if p.Language == "" {
 		p.Language = uiprefs.LanguageEnglish
