@@ -2,21 +2,21 @@
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
    General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Address of the webhook receiver                                                                                       
+╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────── running ─╮
+│ Hooks: 2                                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
-          ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Address ║ 0.0.0.0:8480_                                                                                              ║
-          ╚═════════════════╔═ Webhook receiver ═══════════════════════════════════════════╗═══════════════════════════╝
-          host:port with a p║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║                            
-                            ║                                                              ║                            
-                            ║ The receiver restarts on the new address. The hooks stay as  ║                            
+          ╔═════════════════╔═ Webhook receiver ═══════════════════════════════════════════╗═══════════════════════════╗
+> Address ║ 0.0.0.0:8480_   ║ ⚠ Let the webhook receiver listen on 0.0.0.0:8480?           ║                           ║
+          ╚═════════════════║                                                              ║═══════════════════════════╝
+          host:port with a p║ The receiver restarts on the new address. The hooks stay as  ║                            
                             ║ they are. The address is not local and the receiver speaks   ║                            
                             ║ plain HTTP: a reverse proxy should provide HTTPS.            ║                            
+                            ║ Address: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

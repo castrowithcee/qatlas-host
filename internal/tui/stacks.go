@@ -124,8 +124,11 @@ type stackRow struct {
 	available []string
 	mode      string
 	ceiling   string // the highest release step the settings allow; empty without settings
-	trigger   string
-	interval  int
+	major     string // how a jump across majors goes, stepwise or direct; empty without settings
+	// majors are the newer major versions the detection found, also beside an update inside the ceiling.
+	majors   []string
+	trigger  string
+	interval int
 	// promoteSource is the stack the settings name as the source of a promotion; empty when none.
 	promoteSource string
 	promote       promoteView // what the row shows of the promote source
@@ -137,6 +140,8 @@ type stackRow struct {
 	lastAt     time.Time
 	errors     int
 	warnings   int
+	// uncommitted is set when the status names the finding of uncommitted changes in the folder of the stack.
+	uncommitted bool
 }
 
 // stateFindings are the engine findings the state column already shows; they are not counted again.
@@ -180,11 +185,7 @@ func buildRows(s snapshot) []stackRow {
 			r.setState(st)
 			r.lastResult = st.LastRun
 		}
-		for _, f := range st.Findings {
-			if !slices.Contains(stateFindings, f.Kind) {
-				r.errors++
-			}
-		}
+		r.addStatusFindings(st.Findings)
 	}
 	for _, si := range s.stacks.Stacks {
 		if si.Collision != "" {
@@ -307,6 +308,7 @@ func applyUpdates(r *stackRow, su control.StackUpdates) {
 		}
 		majors = appendDistinct(majors, it.MajorAvailable)
 	}
+	r.majors = majors
 	switch {
 	case len(updates) > 0:
 		r.avail, r.available = availUpdate, updates
@@ -335,6 +337,9 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 		available = t.Lookup(textAvailUpToDate)
 	case availUpdate:
 		available = strings.Join(r.available, ", ")
+		if len(r.majors) > 0 {
+			available = t.Lookup(textAvailUpdateMajor, available, strings.Join(r.majors, ", "))
+		}
 	case availMajor:
 		available = t.Lookup(textAvailMajor, strings.Join(r.available, ", "))
 	case availError:
@@ -348,21 +353,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 
 	last := lastRunCell(r, t, loc, tones, none)
 
-	var parts []string
-	if r.errors > 0 {
-		parts = append(parts, plural(t, r.errors, textFindingsErrorsOne, textFindingsErrorsMany))
-	}
-	if r.warnings > 0 {
-		parts = append(parts, plural(t, r.warnings, textFindingsWarningsOne, textFindingsWarningsMany))
-	}
-	findings := t.Lookup(textFindingsNone)
-	if len(parts) > 0 {
-		findings = strings.Join(parts, ", ")
-		tones[findings] = kittui.StyleWarn
-		if r.errors > 0 {
-			tones[findings] = kittui.StyleFail
-		}
-	}
+	findings := findingsCell(r, t, tones)
 	return []string{r.name, current, available, mode, state, last, findings}
 }
 

@@ -1,0 +1,24 @@
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+────────────────────────────────────────────────────────────────────────────────
+        [ e Update-Regeln ] [ * Auf Major aktualisieren ] [ U update ] [ o Log ]
+  demo-stack                                                                    
+                                                                                
+  Modus    automatisch                                                          
+  Zustand  deployt                                                              
+  Befunde  1 Warnung                                                            
+                                                                                
+╭─ Image-Versionen ────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                     │
+│   1.4.2 -> 1.5.0  neuere Major-Version 2.0.0  Update verfügbar               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Container ──────────────────────────────────────────────────────────────────╮
+│ Keine Container dieses Stacks.                                               │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 2.0.0                                                  │
+│   Quelle example/app                                                         │
+│   2.0.0  Big release                                                         │
+│     Drops the old API.                                                       │
+│                                                                              │
+B zurück auf Stand davor  b Backup  R Neu laden  q Beenden  ? Hilfe  k Tasten   

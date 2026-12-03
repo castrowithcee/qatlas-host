@@ -2,15 +2,15 @@
   1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
   ‹+3 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
-  Adresse des Webhook-Empfängers                        
+╭─ Webhooks ─────────────────────────────────── läuft ─╮
+│ Hooks: 2                                             │
+╰──────────────────────────────────────────────────────╯
                                                         
           ╔════════════════════════════════════════════╗
 > Adresse ║ 127.0.0.1:8480_                            ║
           ╚════════════════════════════════════════════╝
           host:port mit einem Port über 1024. 127.0.0.1 
           erreicht nur diesen Host.                     
-                                                        
-                                                        
                                                         
                                                         
                                                         

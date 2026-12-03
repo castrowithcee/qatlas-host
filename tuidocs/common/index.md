@@ -1,7 +1,7 @@
 ---
 title: Shared dialogs
 order: 9
-keywords: [dialogs, questions, sudo, results]
+keywords: [usage line, dialogs, questions, sudo, results]
 ---
 # Shared dialogs
 
@@ -15,5 +15,7 @@ Several areas open the same questions, forms and results. Their pages are collec
 - Forms: discarding changes and the result of a setting.
 - Quit and copy: the question before quitting, the lines after the end and how to copy text.
 - Running work: the list of what runs on the host and how it ended.
+
+The usage line under the header shows the load of this host. Switch it with the command `usage` or in Settings > General.
 
 Nothing runs before you answer. {no} cancels every question, and {enter} takes the answer marked as the default, which is always the harmless one.

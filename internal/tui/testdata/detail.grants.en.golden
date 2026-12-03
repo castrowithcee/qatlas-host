@@ -1,7 +1,7 @@
 ◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
-           [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
+                          [ b backup ] [ e update rules ] [ U update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -45,4 +45,4 @@
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
 │   10-23 03:10  11.0 MiB                                                      │
-I compose  n set secret  d delete secret  R reload  q quit  ? help  k keys      
+B back to before update  I compose  R reload  q quit  ? help  k keys            

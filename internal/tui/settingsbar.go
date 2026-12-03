@@ -43,11 +43,10 @@ func (m *Model) credsBar(ready bool) []kittui.BarAction {
 }
 
 func (m *Model) windowBar(ready bool) []kittui.BarAction {
-	bar := []kittui.BarAction{barAction(actEdit, textKeyWindowHost, kittui.ButtonNormal)}
 	if !ready {
-		return bar
+		return nil
 	}
-	bar = append(bar, barAction(actAdd, textKeyWindowOwn, kittui.ButtonNormal))
+	bar := []kittui.BarAction{barAction(actAdd, textKeyWindowOwn, kittui.ButtonNormal)}
 	if w, ok := m.windowOf(m.windowTarget()); ok && w.err == nil && w.res.Origin == control.WindowOriginOwn {
 		bar = append(bar, barAction(actRemove, textKeyWindowReset, kittui.ButtonNormal))
 	}
@@ -66,12 +65,10 @@ func (m *Model) notifyBar(ready bool) []kittui.BarAction {
 	return bar
 }
 
+// hooksBar is the setup while there is none; the form of the address needs no button once the receiver is set up.
 func (m *Model) hooksBar() []kittui.BarAction {
-	switch {
-	case !m.set.hooks.loaded || m.set.hooks.err != nil:
+	if !m.set.hooks.loaded || m.set.hooks.err != nil || m.set.hookInfo.SetUp {
 		return nil
-	case m.set.hookInfo.SetUp:
-		return []kittui.BarAction{barAction(actEdit, textKeyHookListen, kittui.ButtonNormal)}
 	}
 	return []kittui.BarAction{barAction(actAdd, textKeyHookSetup, kittui.ButtonNormal)}
 }

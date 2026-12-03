@@ -206,8 +206,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], settingsEnglish())
-	maps.Copy(c[i18n.German], settingsGerman())
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -292,6 +292,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], stackFilesGerman())
 	maps.Copy(c[i18n.English], stackChangesEnglish())
 	maps.Copy(c[i18n.German], stackChangesGerman())
+	maps.Copy(c[i18n.English], uncommittedEnglish())
+	maps.Copy(c[i18n.German], uncommittedGerman())
 	maps.Copy(c[i18n.English], stackHistoryEnglish())
 	maps.Copy(c[i18n.German], stackHistoryGerman())
 	maps.Copy(c[i18n.English], notReadyEnglish())
@@ -303,6 +305,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.English], hostWorkEnglish())
 	maps.Copy(c[i18n.German], hostWorkGerman())
 	maps.Copy(c[i18n.English], quitEnglish())
+	maps.Copy(c[i18n.English], keyNoteTexts(i18n.English))
+	maps.Copy(c[i18n.German], keyNoteTexts(i18n.German))
 	maps.Copy(c[i18n.German], quitGerman())
 }
 

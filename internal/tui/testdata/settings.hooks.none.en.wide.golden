@@ -1,13 +1,16 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
+>  General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                    [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. A first     │
-│ setup listens only on this host, on 127.0.0.1:8480; the address can be chosen before.                                │
+│ setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
+          ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Address │ empty                                                                                                      │
+          ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -17,8 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-e address  esc back  m menu  R reload  1-6 area  q quit  ? help  k keys                                                 
+[ F2 save ]  [ esc discard ]                                                                                            
+← previous page  → next page  e address  esc back  m menu  R reload  1-6 area  q quit  ? help  k keys                   

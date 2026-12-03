@@ -47,6 +47,8 @@ func stackReports(argv []string) string {
 		return fmt.Sprintf(reportAction, stack, verb)
 	case "update":
 		return reportUpdate
+	case "changelog":
+		return reportChangelog
 	case "updates":
 		if slices.Contains(argv, "--changelog") {
 			return reportChangelog

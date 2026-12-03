@@ -11,19 +11,20 @@
                           ╔════════════════════════════════════════════════════════════════════════════════════════════╗
 > Obergrenze              ║ major                                                                                    ▾ ║
                           ╚════════════════════════════════════════════════════════════════════════════════════════════╝
-                          der größte Versionssprung, der von selbst erfolgt                                             
-                          ╭────────────────────────────────────────────────────────────────────────────────────────────╮
-  Major-Sprung            │ ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗                         ▾ │
-                          ╰─║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────────────────────────╯
-                          ╭─║                                                              ║───────────────────────────╮
-  Beobachtung (Minuten)   │ ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║                           │
-                          ╰─║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║───────────────────────────╯
-                          ╭─║ Update.                                                      ║───────────────────────────╮
-  Höchstdauer eines Laufs │ ║ ! update.ceiling: "patch" -> "major"                         ║                           │
+                          der größte Versionssprung, der von selbst erfolgt; major folgt immer der neuesten Version,    
+                          auch über Major-Grenzen (ein einzelner Sprung: Auf Major aktualisieren in der Stack-Ansicht)  
+                          ╭─╔═ Update-Regeln eines Stacks ═════════════════════════════════╗───────────────────────────╮
+  Major-Sprung            │ ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║                         ▾ │
                           ╰─║                                                              ║───────────────────────────╯
-                          ╭─║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
-  Auslöser                │ ║ y ja, ausführen  n/esc/enter abbrechen                       ║                         ▾ │
-                          ╰─╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+                          ╭─║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────────────────────────╮
+  Beobachtung (Minuten)   │ ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║                           │
+                          ╰─║ Update.                                                      ║───────────────────────────╯
+                          ╭─║ ! update.ceiling: "patch" -> "major"                         ║───────────────────────────╮
+  Höchstdauer eines Laufs │ ║                                                              ║                           │
+                          ╰─║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
+                          ╭─║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
+  Auslöser                │ ╚══════════════════════════════════════════════════════════════╝                         ▾ │
+                          ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Abstand (Sekunden)      │ 60                                                                                         │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -34,7 +35,6 @@
   Changelog-Repositories  │ APP_VERSION → example/app                                                                  │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 ? Hilfe  k Tasten                                                                                                       
