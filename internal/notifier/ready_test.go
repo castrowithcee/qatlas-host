@@ -34,7 +34,7 @@ func TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents(t *testing.T) {
 	if err != nil || len(list) != 2 {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
-	wantAlerts := []string{"succeeded", "failed", "update-available", "not-ready", "ready"}
+	wantAlerts := []string{"succeeded", "failed", "update-available", "not-ready", "ready", "check-failed"}
 	if list[0].Name != "alerts" || !slices.Equal(list[0].Events, wantAlerts) {
 		t.Fatalf("alerts = %+v, want %v", list[0], wantAlerts)
 	}
@@ -47,16 +47,16 @@ func TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents(t *testing.T) {
 	if errs := notifier.CheckFormats(dir); len(errs) != 0 {
 		t.Fatalf("format 1 refused: %v", errs)
 	}
-	// only format 2 is written
+	// only the newest format is written
 	if err := s.Remove("quiet"); err != nil {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(path)
-	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":2`) || !strings.Contains(string(b), "not-ready") {
+	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) || !strings.Contains(string(b), "not-ready") {
 		t.Fatalf("written file:\n%s", b)
 	}
 	if errs := notifier.CheckFormats(dir); len(errs) != 0 {
-		t.Fatalf("format 2 refused: %v", errs)
+		t.Fatalf("format 3 refused: %v", errs)
 	}
 }
 

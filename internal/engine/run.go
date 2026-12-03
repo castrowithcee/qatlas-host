@@ -27,6 +27,8 @@ type Event struct {
 	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, CauseTimeout
 	// for a run that ran out of time, empty otherwise.
 	Cause string
+	// Findings are the containers that were not ready before the run rolled back, empty without a rollback.
+	Findings Findings
 }
 
 // CauseObservation is the Cause of the events of a run that rolled back an update because the stack failed in
@@ -58,6 +60,8 @@ type run struct {
 	// tracked caches the files git tracks in the stack folder for the data directory check.
 	tracked   []string
 	trackedOK bool
+	// findings is what the diagnosis of the rollback found out, for the event.
+	findings Findings
 }
 
 // outcome is what a run ended with. cause is why the run failed, rollbackErr why its rollback failed and
@@ -88,6 +92,7 @@ func (r *run) execute() {
 	}
 	rec := r.record(out, true)
 	ev := Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error}
+	ev.Findings = r.findings
 	if r.undo != nil {
 		ev.Cause = r.undo.cause()
 	}
@@ -204,10 +209,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 	if e.afterResult != nil {
 		e.afterResult(rec.Stack)
 	}
-	if freeSlot {
-		delete(e.active, rec.Stack)
-		e.mu.Unlock()
-	}
+	e.endRun(rec.Stack, freeSlot)
 	if uerr != nil {
 		e.cfg.Logger.Error("run result not recorded", "run", rec.ID, "error", uerr)
 	}

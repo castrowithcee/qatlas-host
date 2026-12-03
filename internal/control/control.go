@@ -289,8 +289,11 @@ func Primary(stacks []StackStatus, i int) bool {
 }
 
 // StackStatus is the engine's view of one stack. Source is the id of the stack folder it comes from.
-// ActiveRun is the id of the run in progress, LastRun the result of the last finished one. Paused is set
-// while the stack gets no runs after a failed rollback.
+// ActiveRun is the id of the run in progress: a run that has a log and has not ended, never a label of other
+// work. Busy is what holds the stack without a run of its own, a short English word such as update (also while
+// an update step waits for its turn and between two steps), backup or restore; it is never a run id. A stack is
+// free when both are empty. LastRun is the result of the last finished run. Paused is set while the stack gets
+// no runs after a failed rollback.
 type StackStatus struct {
 	Name   string `json:"name"`
 	Source string `json:"source"`
@@ -300,6 +303,7 @@ type StackStatus struct {
 	Deployed  string        `json:"deployed,omitempty"`
 	Pending   string        `json:"pending,omitempty"`
 	ActiveRun string        `json:"active_run,omitempty"`
+	Busy      string        `json:"busy,omitempty"`
 	LastRun   string        `json:"last_run,omitempty"`
 	Findings  []FindingInfo `json:"findings"`
 	Removed   bool          `json:"removed,omitempty"`
@@ -1487,6 +1491,9 @@ type NotifyAddArgs struct {
 	To       []string `json:"to,omitempty"`
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
+	// SendLogs turns on the last log lines of the containers that were not ready in rolled-back and
+	// rollback-failed. Only notify.add sets it; a proposal cannot.
+	SendLogs bool `json:"send_logs,omitempty"`
 }
 
 // NotifyNameArgs are the arguments of NotifyRemoveCommand and NotifyTestCommand.
@@ -1507,6 +1514,7 @@ type NotifyChannelInfo struct {
 	To       []string `json:"to,omitempty"`
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
+	SendLogs bool     `json:"send_logs,omitempty"`
 }
 
 // NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand answers with the

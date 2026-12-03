@@ -67,10 +67,14 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		Short: "Add a notification channel; its secret parts are read from the terminal or stdin",
 		Long: "add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a\n" +
 			"letter. --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready,\n" +
-			"container-failed, recovered, recovery-failed and update-available; without it the channel receives all of them.\n\n" +
+			"container-failed, recovered, recovery-failed, update-available and check-failed; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
 			"--port, --security starttls (default) or tls, and --user.\n\n" +
+			"--send-logs adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed\n" +
+			"for this channel. WARNING: log lines are text of the containers. qhost replaces only the secrets of the stack\n" +
+			"in them, not a password or token the application prints itself, and the message leaves the host. Turn it on\n" +
+			"only for a channel you trust with that. Without it, which is the default, no log line is sent.\n\n" +
 			"The secret parts are never an argument or a flag value. At a terminal each is asked for without echo.\n" +
 			"Piped on standard input, they are lines in this order, the last without a line end being fine:\n" +
 			"  webhook   line 1: the https URL, line 2: the signing key\n" +
@@ -104,6 +108,9 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 			case 1:
 				a.Secret = values[0]
 			}
+			if a.SendLogs {
+				fmt.Fprintln(c.ErrOrStderr(), "Warning: container log lines can contain secrets of the applications, and they leave this host in the notifications of this channel.")
+			}
 			var res control.NotifyChannelInfo
 			if err := notifyCall(c, state, control.NotifyAddCommand, a, &res); err != nil {
 				return err
@@ -111,6 +118,13 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: channelFields(res)})
 		},
 	}
+	addNotifyAddFlags(add, &a)
+	addEngineFlag(add, &engine, instanceEngineUsage, notifyEngineNote)
+	return add
+}
+
+// addNotifyAddFlags registers the flags of notify add.
+func addNotifyAddFlags(add *cobra.Command, a *control.NotifyAddArgs) {
 	f := add.Flags()
 	f.StringVar(&a.Type, "type", "", "channel type: webhook, slack, telegram or smtp")
 	f.StringSliceVar(&a.Events, "events", nil, "events the channel receives, comma separated; default all")
@@ -122,8 +136,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 	f.StringSliceVar(&a.To, "to", nil, "smtp: recipient addresses, comma separated or repeated")
 	f.StringVar(&a.ChatID, "chat-id", "", "telegram: chat to write to")
 	f.StringVar(&a.BaseURL, "base-url", "", "telegram: address of a Bot API server instead of the public one")
-	addEngineFlag(add, &engine, instanceEngineUsage, notifyEngineNote)
-	return add
+	f.BoolVar(&a.SendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed (off by default, see the warning in the help)")
 }
 
 func newNotifyRemove(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -288,6 +301,9 @@ func channelSettings(ch control.NotifyChannelInfo) string {
 	add("to", strings.Join(ch.To, ","))
 	add("chat_id", ch.ChatID)
 	add("base_url", ch.BaseURL)
+	if ch.SendLogs {
+		add("send_logs", "on")
+	}
 	return strings.Join(parts, " ")
 }
 

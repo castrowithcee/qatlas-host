@@ -197,7 +197,8 @@ const (
 	textDoneUnpin     kittui.TextID = "done.unpin"
 	textDoneResume    kittui.TextID = "done.resume"
 	textDoneUnchanged kittui.TextID = "done.unchanged"
-	textDoneCheck     kittui.TextID = "done.check"
+	textDoneCheckOne  kittui.TextID = "done.check.one"
+	textDoneCheckMany kittui.TextID = "done.check.many"
 	textDoneStart     kittui.TextID = "done.stackstart"
 	textDoneStop      kittui.TextID = "done.stackstop"
 	textDoneRestart   kittui.TextID = "done.stackrestart"
@@ -207,8 +208,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -505,7 +506,8 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDoneUnpin:     "no longer pinned",
 			textDoneResume:    "pause or repair halt cleared, nothing started",
 			textDoneUnchanged: "%s (it already was, nothing changed)",
-			textDoneCheck:     "%d stacks: %d with an update available, %d could not be checked",
+			textDoneCheckOne:  "%d stack: %d with an update available, %d could not be checked",
+			textDoneCheckMany: "%d stacks: %d with an update available, %d could not be checked",
 			textDoneStart:     "started, the stopped mark is removed",
 			textDoneStop:      "stopped, it stays stopped until it is started",
 			textDoneRestart:   "restarted",
@@ -700,7 +702,8 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDoneUnpin:     "nicht mehr gepinnt",
 			textDoneResume:    "Pause aufgehoben oder Reparatur freigegeben, nichts gestartet",
 			textDoneUnchanged: "%s (war bereits so, nichts geändert)",
-			textDoneCheck:     "%d Stacks: %d mit verfügbarem Update, %d nicht prüfbar",
+			textDoneCheckOne:  "%d Stack: %d mit verfügbarem Update, %d nicht prüfbar",
+			textDoneCheckMany: "%d Stacks: %d mit verfügbarem Update, %d nicht prüfbar",
 			textDoneStart:     "gestartet, die Markierung „gestoppt“ ist aufgehoben",
 			textDoneStop:      "gestoppt, bleibt gestoppt, bis er gestartet wird",
 			textDoneRestart:   "neu gestartet",

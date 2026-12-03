@@ -260,7 +260,7 @@ func buildRows(s snapshot) []stackRow {
 
 func stateOf(st control.StackStatus) stackState {
 	switch {
-	case st.ActiveRun != "":
+	case st.ActiveRun != "" || st.Busy != "":
 		return stateRunning
 	case st.Paused != nil:
 		return stateRollbackPause

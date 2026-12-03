@@ -365,9 +365,7 @@ func (c *collector) stacks(st *control.StatusResult, statusErr error) Part {
 	for _, s := range data.State {
 		fmt.Fprintf(&b, "state %s (source %s): deployed %s, pending %s, last run %s", s.Name, orDash(s.Source),
 			orDash(s.Deployed), orDash(s.Pending), orDash(s.LastRun))
-		if s.ActiveRun != "" {
-			b.WriteString(", active run " + s.ActiveRun)
-		}
+		b.WriteString(occupation(s))
 		b.WriteString("\n")
 		for _, f := range s.Findings {
 			fmt.Fprintf(&b, "  finding %s %s\n", f.Kind, f.Detail)

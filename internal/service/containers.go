@@ -215,16 +215,15 @@ func stateOf(c docker.Container) string {
 	return control.ContainerOK
 }
 
-// summary maps a container to its answer. The name of a container of an own stack is redacted with that
-// stack's secrets, like its free text, because a container's name can carry a value that Compose interpolated
-// into it. The image is never redacted.
-func (s *containerService) summary(c docker.Container, kind, project string) control.ContainerSummary {
+// summary maps a container to its answer. The name is identity like the image: never redacted, also for a
+// container of an own stack whose name Compose interpolated from a secret.
+func (s *containerService) summary(c docker.Container) control.ContainerSummary {
 	var up int64
 	if c.State == "running" && !c.StartedAt.IsZero() {
 		up = max(0, int64(s.now().Sub(c.StartedAt)/time.Second))
 	}
 	return control.ContainerSummary{
-		Name: s.containerName(c.Name, kind, project), Image: s.ident(c.Image), State: stateOf(c), EngineState: s.ident(c.State),
+		Name: s.ident(c.Name), Image: s.ident(c.Image), State: stateOf(c), EngineState: s.ident(c.State),
 		Health: s.ident(c.Health), UptimeSeconds: up, Restarts: c.RestartCount,
 	}
 }
@@ -288,7 +287,7 @@ func (s *containerService) handleList(ctx context.Context, raw json.RawMessage) 
 		var sum control.ContainerMetrics
 		measured := false
 		for _, c := range e.refs {
-			cs := s.summary(c, g.Kind, c.Labels["com.docker.compose.project"])
+			cs := s.summary(c)
 			if st, ok := readings[c.ID]; ok {
 				cs.Metrics = &control.ContainerMetrics{CPUPercent: st.CPUPercent, MemoryUsed: st.MemoryUsed, MemoryLimit: st.MemoryLimit}
 				sum.CPUPercent += st.CPUPercent
@@ -371,7 +370,7 @@ func (s *containerService) handleGet(ctx context.Context, raw json.RawMessage) (
 	project, dir := d.Labels["com.docker.compose.project"], d.Labels["com.docker.compose.project.working_dir"]
 	kind, conflict := classify(project, dir, s.stackDirs())
 	res := control.ContainerDetail{
-		ContainerSummary: s.summary(d.Container, kind, project), ID: s.ident(d.ID), Engine: s.engine, Kind: kind, Project: s.ident(project), Conflict: conflict,
+		ContainerSummary: s.summary(d.Container), ID: s.ident(d.ID), Engine: s.engine, Kind: kind, Project: s.ident(project), Conflict: conflict,
 		Ports: []control.ContainerPort{}, Mounts: []control.ContainerMount{}, Networks: []control.ContainerNetwork{},
 		Labels: map[string]string{}, EnvNames: []string{},
 	}

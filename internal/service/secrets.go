@@ -178,6 +178,15 @@ func (d redactingDeployer) Check(ctx context.Context, st stacks.Stack, log *engi
 	return d.next.Check(ctx, st, log)
 }
 
+// Diagnose implements engine.FailureDiagnoser; a deployer without it has nothing to say.
+func (d redactingDeployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) engine.Findings {
+	d.r.register(st)
+	if g, ok := d.next.(engine.FailureDiagnoser); ok {
+		return g.Diagnose(ctx, st, log)
+	}
+	return engine.Findings{}
+}
+
 func (d redactingDeployer) Restore(ctx context.Context, st stacks.Stack, id string, log *engine.Log) error {
 	d.r.register(st)
 	return d.next.Restore(ctx, st, id, log)
@@ -318,13 +327,4 @@ func registerSecretCommands(r *control.Registry, eng *sourceSet,
 		}
 	}
 	return nil
-}
-
-// containerName prepares the name of a container: redacted with the stack's secrets for a container of an own
-// stack, and only masked for any other container.
-func (s *containerService) containerName(name, kind, project string) string {
-	if kind != control.ContainerKindOwn {
-		return s.ident(name)
-	}
-	return s.freeText(kind, project)(name)
 }

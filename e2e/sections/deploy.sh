@@ -236,7 +236,7 @@ scenario_read_access() {
 	if out=$(as_admin 'qhost stack deploy demo-stack 2>&1'); then fail "qhost stack deploy without sudo succeeded: $out"; fi
 	printf '%s' "$out" | grep -q 'only root may use the service' || fail "the refusal of a change without sudo is unclear: $out"
 	sleep 2
-	[ -z "$(stack_field demo-stack active_run)" ] || fail "qhost stack deploy without sudo started a run: $(stack_field demo-stack active_run)"
+	stack_free demo-stack || fail "qhost stack deploy without sudo started a run: $(stack_field demo-stack active_run) $(stack_field demo-stack busy)"
 	[ "$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}')" = "$runs_before" ] || fail 'qhost stack deploy without sudo recorded a run'
 
 	step 'the deploy channel admits root and an administrator of the group qhost; a user of the group without sudo and a user outside the group get no data'
@@ -371,6 +371,7 @@ scenario_deploy() {
 	log "scenario: failing healthcheck: run $failed_run rolled back, bad commit $bad reverted by $revert"
 	[ "$(remote_run_tag demo-cache "$failed_run" | cut -d ' ' -f 2)" = "$revert" ] || fail "the tag of the rolled-back run $failed_run is not on the revert commit $revert: $(remote_run_tag demo-cache "$failed_run")"
 	wait_for 'the webhook for the rolled-back run' 60 hook_seen /notify rolled-back demo-cache
+	hook_has /notify rolled-back '\"service\":\"cache\"' '\"health\":\"unhealthy\"' || fail 'the webhook of the rolled-back run does not name the unhealthy service cache'
 	log "scenario: the webhook receiver was told of the rolled-back run"
 
 	step 'a rolled-back commit is not run again by the next poll'
@@ -538,7 +539,7 @@ scenario_containers() {
 	list_rc=0 show_rc=0 table_rc=0 missing_rc=0
 	list_json=$(qd --output json container list) || list_rc=$?
 	show_json=$(qd --output json container show "$single") || show_rc=$?
-	list_table=$(qd container list) || table_rc=$?
+	list_table=$(qd_stdout container list) || table_rc=$?
 	missing_out=$(qd container show "$prefix-no-such-container") || missing_rc=$?
 	docker exec "$host" docker compose -f "$foreign_dir/compose.yaml" -p "$foreign" down >/dev/null 2>&1 || true
 	docker exec "$host" sh -c "docker rm -f '$single' >/dev/null 2>&1; rm -rf '$foreign_dir'"

@@ -25,7 +25,8 @@
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
-# (notification format 2 reads format 1), and a stack of a local source whose HTTP check stays red after the start
+# (notification format 3 reads format 1), a channel for update-available has check-failed and one for failed alone
+# has not, and a stack of a local source whose HTTP check stays red after the start
 # ends its update not-ready: exit code 4, no rollback, the commit deployed, the observation running and the webhook
 # told not-ready. After a restart of the host, which makes /run afresh, the services start again and the start step
 # reports all three transitions as already recorded in its log.
@@ -228,6 +229,12 @@ $hook_signing_value
 " notify add oldhook --type webhook --events failed) || fail "notify add of $old_release failed: $out"
 	qd notify list | grep -q '^oldhook ' || fail "notify list of $old_release does not show the channel: $(qd notify list)"
 
+	step "$old_release gets a webhook channel for the event update-available, which the update must extend"
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add oldupdates --type webhook --events update-available) || fail "notify add oldupdates of $old_release failed: $out"
+	qd notify list | grep -q '^oldupdates ' || fail "notify list of $old_release does not show oldupdates: $(qd notify list)"
+
 	step 'the numbers of qhost-deploy are put onto /etc/qhost-deploy, secrets.env and a file in the data folder'
 	or_uid=$(docker exec "$host" id -u qhost-deploy) or_gid=$(docker exec "$host" id -g qhost-deploy)
 	[ -n "$or_uid" ] && [ -n "$or_gid" ] || fail 'cannot read the numbers of qhost-deploy'
@@ -373,16 +380,32 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
 	or_notify_extended
+	or_notify_logs_off
 	or_not_ready
 }
 
-# or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready.
+# or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready,
+# and that the one that chose update-available has check-failed while the first has not.
 or_notify_extended() {
 	step 'the channel added by the old release for failed has not-ready and ready after the update'
 	line=$(qd notify list | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list)"
 	printf '%s' "$line" | grep -q 'failed' || fail "the channel oldhook lost failed: $line"
 	printf '%s' "$line" | grep -q 'not-ready' || fail "the channel oldhook has no not-ready after the update: $line"
 	printf '%s' "$line" | grep -Eq '(^|[ ,])ready($|[ ,])' || fail "the channel oldhook has no ready after the update: $line"
+	if printf '%s' "$line" | grep -q 'check-failed'; then fail "the channel oldhook, which has no update-available, got check-failed: $line"; fi
+	step 'the channel added by the old release for update-available has check-failed after the update'
+	line=$(qd notify list | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd notify list)"
+	printf '%s' "$line" | grep -q 'update-available' || fail "the channel oldupdates lost update-available: $line"
+	printf '%s' "$line" | grep -q 'check-failed' || fail "the channel oldupdates has no check-failed after the update: $line"
+}
+
+# or_notify_logs_off checks that the channels of $old_release have the log-lines setting off after the update: list
+# shows send_logs=on only for a channel that has it on.
+or_notify_logs_off() {
+	step 'the channels added by the old release have the container log lines off after the update'
+	out=$(qd notify list) || fail "notify list failed after the update: $out"
+	printf '%s\n' "$out" | grep -q '^oldhook ' || fail "the channel oldhook is gone after the update: $out"
+	if printf '%s\n' "$out" | grep -q 'send_logs'; then fail "a channel of $old_release has send_logs on after the update: $out"; fi
 }
 
 # or_not_ready adds the stack old-slow to the local source, deploys it without a check and then gives it an HTTP

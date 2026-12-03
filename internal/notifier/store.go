@@ -20,7 +20,7 @@ const (
 	seenFile     = "notify-updates.json"
 	fileSchema   = 1 // notify-updates.json
 	// settingsSchema is the format number of notify.json.
-	settingsSchema = 2
+	settingsSchema = 4
 	maxSeen        = 4096
 )
 
@@ -31,8 +31,8 @@ var (
 )
 
 // fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
-// events; reading it gives them to every channel that selected failed, and only format 2 is written.
-var fileOlder = []int{1}
+// events, format 2 no check-failed, format 3 no send_logs; see upgradeDoc. Only the newest format is written.
+var fileOlder = []int{1, 2, 3}
 
 type settingsDoc struct {
 	Schema   int       `json:"schema"`
@@ -227,18 +227,36 @@ func CheckFormat(stateDir string) error {
 	return nil
 }
 
-// upgradeDoc turns a document in format 1 into format 2: a channel that selected failed also selects not-ready
-// and ready, in canonical order. A channel that selected something else, or nothing, is left as it is.
+// upgradeDoc turns an older document into the newest format, one format after the other. From format 1 a channel
+// that selected failed also selects not-ready and ready; from format 2 a channel that selected update-available
+// also selects check-failed; from format 3 every channel has send_logs off. A channel that selected something
+// else, or nothing, is left as it is. A later format adds its step as one more call below.
 func upgradeDoc(d settingsDoc) settingsDoc {
-	if d.Schema != 1 {
-		return d
+	if d.Schema == 1 {
+		d = addEventsFor(d, EventFailed, EventNotReady, EventReady)
+		d.Schema = 2
 	}
-	d.Schema = settingsSchema
+	if d.Schema == 2 {
+		d = addEventsFor(d, EventUpdateAvailable, EventCheckFailed)
+		d.Schema = 3
+	}
+	if d.Schema == 3 {
+		// Before this format no channel could send log lines: every one has the setting off.
+		for i := range d.Channels {
+			d.Channels[i].SendLogs = false
+		}
+		d.Schema = 4
+	}
+	return d
+}
+
+// addEventsFor gives the events add, in canonical order, to every channel that selected has.
+func addEventsFor(d settingsDoc, has string, add ...string) settingsDoc {
 	for i, c := range d.Channels {
-		if !c.Subscribes(EventFailed) {
+		if !c.Subscribes(has) {
 			continue
 		}
-		if ev, err := NormalizeEvents(append(slices.Clone(c.Events), EventNotReady, EventReady)); err == nil {
+		if ev, err := NormalizeEvents(append(slices.Clone(c.Events), add...)); err == nil {
 			d.Channels[i].Events = ev
 		}
 	}

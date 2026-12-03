@@ -120,6 +120,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
 	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
+	{control.NotifyEventCheckFailed, textEventCheckFailed},
 }
 
 func (m *Model) notifyBasicsForm() *settingsForm {
@@ -171,7 +172,7 @@ func (m *Model) notifyDetailForm(basics control.NotifyAddArgs) *settingsForm {
 			textField("user", textFieldUser, textHintUser, ""), notifySecretFields(basics.Type)[0],
 			textField("from", textFieldFrom, textHintFrom, ""), textField("to", textFieldTo, textHintTo, "")}
 	}
-	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, fields)
+	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(fields, notifyLogsField()))
 	if f != nil {
 		f.notify = basics
 	}
@@ -358,6 +359,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 		}
 		return s
 	}
+	args.SendLogs = v["send_logs"].Choice == choiceOn
 	switch args.Type {
 	case control.NotifyWebhook:
 		args.Secret, args.Key = needSecret("secret"), needSecret("key")
@@ -391,59 +393,12 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 	}
 	ctx := m.settingsCtx()
 	m.askSetting(settingChange{title: textTitleNotify, question: m.text.Lookup(textAskNotifyAdd, args.Name, args.Type),
-		consequence: m.text.Lookup(textWhatNotifyAdd), op: opNotifyAdd, name: args.Name,
+		consequence: m.notifyAddConsequence(args), op: opNotifyAdd, name: args.Name,
 		direct: func(b Backend) (any, error) { return b.NotifyAdd(ctx, args) },
 		args:   m.settingsArgs(notifyAddCommand(args)),
 		input:  secretInput(notifyAddInput(args)),
 		decode: decodeNotifyAdd})
 	return nil
-}
-
-// notifyAddCommand is `notify add` for a channel without its secret parts; they go on standard input.
-func notifyAddCommand(a control.NotifyAddArgs) []string {
-	argv := []string{"notify", "add", "--type", a.Type}
-	if len(a.Events) > 0 {
-		argv = append(argv, "--events", strings.Join(a.Events, ","))
-	}
-	for _, flag := range []struct{ name, value string }{{"--host", a.Host}, {"--security", a.Security}, {"--user", a.User},
-		{"--from", a.From}, {"--to", strings.Join(a.To, ",")}, {"--chat-id", a.ChatID}, {"--base-url", a.BaseURL}} {
-		if flag.value != "" {
-			argv = append(argv, flag.name, flag.value)
-		}
-	}
-	if a.Port != 0 {
-		argv = append(argv, "--port", strconv.Itoa(a.Port))
-	}
-	return append(argv, "--output", "json", "--", a.Name)
-}
-
-// notifyAddInput is what `notify add` reads on standard input: the secret parts of the type, one line each, in the
-// order it asks for them. An SMTP password counts only with a user.
-func notifyAddInput(a control.NotifyAddArgs) string {
-	switch a.Type {
-	case control.NotifyWebhook:
-		return a.Secret + "\n" + a.Key
-	case control.NotifySlack, control.NotifyTelegram:
-		return a.Secret
-	case control.NotifySMTP:
-		if a.User != "" {
-			return a.Secret
-		}
-	}
-	return ""
-}
-
-// decodeNotifyAdd reads what `notify add` prints: the channel with its events as one comma list.
-func decodeNotifyAdd(r sudoRun) (any, bool) {
-	var v struct {
-		Name   string `json:"name"`
-		Type   string `json:"type"`
-		Events string `json:"events"`
-	}
-	if !r.decode(&v) || v.Name == "" {
-		return nil, false
-	}
-	return control.NotifyChannelInfo{Name: v.Name, Type: v.Type, Events: splitList(v.Events)}, true
 }
 
 // formKeyStep hands a key to the open form.

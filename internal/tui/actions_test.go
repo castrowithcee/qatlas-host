@@ -369,6 +369,24 @@ func TestRegistryQueryAsksAllStacksAndReportsCounts(t *testing.T) {
 	}
 }
 
+func TestRegistryCheckOfOneStackCountsItInTheSingular(t *testing.T) {
+	one := stepMsg{result: control.UpdatesResult{Stacks: []control.StackUpdates{{Name: "demo-stack"}}}}
+	for lang, want := range map[i18n.Lang]string{
+		i18n.English: "1 stack: 0 with an update available, 0 could not be checked",
+		i18n.German:  "1 Stack: 0 mit verfügbarem Update, 0 nicht prüfbar",
+	} {
+		m := newTestModel(t, lang, demoBackend(), wideWidth, 60)
+		if got := m.outcomeOf(kindCheck, "demo-stack", one).lines; !slices.Equal(got, []string{want}) {
+			t.Errorf("%v: lines = %q, want %q", lang, got, want)
+		}
+	}
+	m := newActionModel(t, demoBackend())
+	none := stepMsg{result: control.UpdatesResult{}}
+	if got := m.outcomeOf(kindCheckAll, "", none).lines; !slices.Equal(got, []string{"0 stacks: 0 with an update available, 0 could not be checked"}) {
+		t.Errorf("no stack: lines = %q", got)
+	}
+}
+
 func TestDeployJumpsToTheLogOfTheRun(t *testing.T) {
 	b := demoBackend()
 	run := "20261031T100000Z-demo-stack"
