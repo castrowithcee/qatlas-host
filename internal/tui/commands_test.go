@@ -142,13 +142,13 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		send(probe, ":")
 		commands := probe.cmdline.Matches()
 		release(probe)
-		if len(commands) != len(areas())+len(commandRows) {
+		if len(commands) != len(areas())+len(commandRows)+1 { // the usage command has no key
 			t.Fatalf("%s: %d commands listed", st.name, len(commands))
 		}
 		// A key that changes nothing leaves the model as it was, so the next key tries the same screen.
 		var byKey *Model
 		for _, c := range commands {
-			if c.Area != "" || c.Action == actDoctor {
+			if c.Area != "" || slices.Contains([]kittui.ActionID{actDoctor, kittui.ActionUsage}, c.Action) {
 				continue // the doctor has no key; TestDoctorCommandOpensTheFindingsInEveryArea runs it
 			}
 			ok, reason := c.Available(kittui.Context{})
