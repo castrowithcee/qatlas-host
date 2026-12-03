@@ -111,8 +111,10 @@ func (m *Model) sourceLines(r stackRow, width int) []string {
 		return append(out, m.line(detailIndent+2, tone, t.Lookup(v.note), width))
 	}
 	items, _ := m.versionItems(r.engine, r.name)
+	shown := map[string]bool{}
 	for _, it := range items {
-		if ver, ok := v.versions[it.variable]; ok {
+		if ver, ok := v.versions[it.variable]; ok && !shown[it.variable] {
+			shown[it.variable] = true
 			out = append(out, m.pair(detailIndent+2, it.variable, ver, kittui.StyleOK, width))
 		}
 	}

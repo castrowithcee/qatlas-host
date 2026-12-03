@@ -8,9 +8,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
-// textPeerFailed is stored for an image whose variable is shared with an image that could not be judged: the
+// TextPeerFailed is stored for an image whose variable is shared with an image that could not be judged: the
 // variable gets no version then, whatever this image's own registry answered.
-const textPeerFailed = "another image of the version variable could not be checked"
+const TextPeerFailed = "another image of the version variable could not be checked"
 
 // variableImages returns the distinct images that use the variable as their tag, in the stack's order.
 func variableImages(images []stacks.ImageVar, name string) []stacks.ImageVar {
