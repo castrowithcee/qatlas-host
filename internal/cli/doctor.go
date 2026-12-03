@@ -180,7 +180,9 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  webhook receiver only when 'hook-service setup' ran, else one info finding says so: the unit equals the\n" +
 	"                 one of this release and is valid; systemd reports it active; the tmpfiles rule and the marker\n" +
 	"                 folders /run/qhost-hook and /run/qhost-hook/<instance> are as the setup makes them;\n" +
-	"                 /etc/qhost-hook is root:qhost-hook with mode 0755\n" +
+	"                 /etc/qhost-hook is root:qhost-hook with mode 0755; its config.json is a regular file, not a link,\n" +
+	"                 root:qhost-hook with mode 0644, within the size the receiver reads, valid and without a hash twice\n" +
+	"                 (a link is only reported, never followed, and no content of the file is shown)\n" +
 	"  docker engines the group docker exists, else one info finding says there is no system engine; docker is\n" +
 	"                 active; /var/run/docker.sock accepts a connection (checked as root, nothing is sent); a\n" +
 	"                 rootless engine without a deploy service that is set up but cannot be asked is a warning\n" +
@@ -200,7 +202,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  stored state   every stored file of the deploy service that this version refuses by its format number, that\n" +
 	"                 is damaged (not empty and no JSON object) or that it cannot read is an error of its own, with the\n" +
 	"                 file and the number found and the number read, over sources, grants, notifications, window, hook\n" +
-	"                 configuration and the engine state of each source; a missing or empty file is none\n" +
+	"                 configuration (until the receiver is set up, which then checks it) and the engine state of each source; a\n" +
+	"                 missing or empty file is none\n" +
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
 	"                 runs a program file that was replaced after its start\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
@@ -225,7 +228,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   mode. The engine, the subordinate ids and the groups of the user have no repair: nothing is\n" +
 	"                   repaired at Docker, and qhost does not change the groups of a user\n" +
 	"  webhook receiver the steps 'hook-service setup' plans with the stored address: unit, tmpfiles rule, marker\n" +
-	"                   folders, settings directory, start\n" +
+	"                   folders, settings directory, start; its config.json gets owner and mode, a file that is too large\n" +
+	"                   or does not validate is set aside as under 'stored state' and 'hook-service setup' writes a new\n" +
+	"                   one with the default address, the plan naming the hooks to issue again, and the hooks that share\n" +
+	"                   a hash are all removed from the file and named to issue again; the receiver then restarts\n" +
 	"  stack folders    the write grant of the bound folders of the system engine, as every command as root gives it;\n" +
 	"                   'qhost source secure' for .git; 'qhost stack datadir <stack>' for missing data directories,\n" +
 	"                   with the owner the finding proposes, which also deploys the stack; an owner or group\n" +
