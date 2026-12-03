@@ -1,4 +1,4 @@
-◆ qhost            maintenance window closed  [esc] back
+◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
@@ -25,4 +25,4 @@
 │   To do: Add the line 'secrets.env' to the           │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-e update rules  R reload  q quit  ? help  k keys        
+u check registries  R reload  q quit  ? help  k keys    

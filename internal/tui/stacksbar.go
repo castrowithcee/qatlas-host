@@ -48,5 +48,5 @@ func (m *Model) stacksBarActions() []kittui.BarAction {
 	} else {
 		out = append(out, bar(actPause, textKeyPause))
 	}
-	return append(out, bar(actCheck, textKeyCheck))
+	return append(out, bar(actCheck, textKeyCheck), bar(actCheckAll, textKeyCheckAll))
 }

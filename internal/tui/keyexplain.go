@@ -54,6 +54,7 @@ var keyNotes = []keyNote{
 	{actPrev, groupMove, "Moves to the previous field of the form.", "Wechselt zum vorigen Feld des Formulars."},
 	{actToggle, groupMove, "Ticks or unticks the selected entry.", "Setzt oder entfernt das Häkchen am gewählten Eintrag."},
 	{actStackDetail, groupMove, "Opens the detail of the stack this entry belongs to.", "Öffnet das Detail des Stacks, zu dem dieser Eintrag gehört."},
+	{actWork, groupHelp, "Lists the work under way and how the last work ended.", "Listet die laufende Arbeit und wie die letzte Arbeit endete."},
 	{actOutline, groupHelp, "Shows or hides the outline of the help topics.", "Zeigt oder verbirgt die Gliederung der Hilfethemen."},
 
 	{actDeploy, groupStacks, "Rolls out the stack from its repository right away.", "Rollt den Stack sofort aus seinem Repository aus."},
@@ -63,6 +64,7 @@ var keyNotes = []keyNote{
 	{actUnpin, groupStacks, "Lets the stack move to newer versions again.", "Lässt den Stack wieder auf neuere Versionen wechseln."},
 	{actResume, groupStacks, "Takes the stack back into regular updates after a failed one.", "Nimmt den Stack nach einem fehlgeschlagenen Update wieder in die regelmäßigen Updates auf."},
 	{actCheck, groupStacks, "Looks for newer images of the stack at the registries.", "Sucht in den Registries nach neueren Images des Stacks."},
+	{actCheckAll, groupStacks, "Looks for newer images of all stacks of every engine at the registries.", "Sucht in den Registries nach neueren Images aller Stacks jeder Engine."},
 	{actRollback, groupStacks, "Returns the stack to the state before its last update.", "Setzt den Stack auf den Stand vor seinem letzten Update zurück."},
 	{actRestore, groupStacks, "Brings back the data of a backup of the stack.", "Stellt die Daten einer Sicherung des Stacks wieder her."},
 	{actMajor, groupStacks, "Updates the stack once to the newest major version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Major-Version, ohne seine Regeln zu ändern."},

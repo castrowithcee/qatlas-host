@@ -106,7 +106,6 @@ const (
 	textDetailKeyType         kittui.TextID = "detail.keytype"
 	textDetailFingerprint     kittui.TextID = "detail.fingerprint"
 	textDetailDir             kittui.TextID = "detail.dir"
-	textHeaderWorking         kittui.TextID = "header.working"
 	textDetailPollError       kittui.TextID = "detail.pollerror"
 	textKeyNone               kittui.TextID = "key.none"
 	textKeyCopy               kittui.TextID = "key.copy"
@@ -410,7 +409,6 @@ func settingsEnglish() map[kittui.TextID]string {
 		textDetailKeyType:         "key type: %s",
 		textDetailFingerprint:     "fingerprint: %s",
 		textDetailDir:             "folder: %s",
-		textHeaderWorking:         "working",
 		textDetailPollError:       "poll failed: %s",
 		textKeyNone:               "No deploy key yet. Press {edit} to store or generate one.",
 		textKeyCopy:               "Add this public key as a deploy key on the git platform:",
@@ -715,7 +713,6 @@ func settingsGerman() map[kittui.TextID]string {
 		textDetailKeyType:         "Schlüsseltyp: %s",
 		textDetailFingerprint:     "Fingerabdruck: %s",
 		textDetailDir:             "Ordner: %s",
-		textHeaderWorking:         "arbeitet",
 		textDetailPollError:       "Abruf fehlgeschlagen: %s",
 		textKeyNone:               "Noch kein Deploy-Schlüssel. {edit} hinterlegt oder erzeugt einen.",
 		textKeyCopy:               "Trage diesen öffentlichen Schlüssel als Deploy-Key bei der Git-Plattform ein:",

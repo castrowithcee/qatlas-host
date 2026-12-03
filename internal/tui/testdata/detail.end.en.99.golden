@@ -1,8 +1,8 @@
-◆ qhost                                                       maintenance window closed  [esc] back
+◆ qhost                                  ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System              
   (Overview)  Update rules   Backup   Compose   Check                                              
 ───────────────────────────────────────────────────────────────────────────────────────────────────
-                            [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
+     [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
 │   a failed run goes back to the previous commit and restores the backup it made before the      │
 │   change                                                                                        │
 │ Backup  works                                                                                   │

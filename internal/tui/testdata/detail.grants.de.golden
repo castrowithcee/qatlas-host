@@ -1,4 +1,4 @@
-◆ qhost                                         Wartungsfenster zu  [esc] Zurück
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
@@ -45,4 +45,4 @@
 ╭─ Backups ────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
-e Update-Regeln  b Backup  I Compose  R Neu laden  q Beenden  ? Hilfe  k Tasten 
+u Registries prüfen  e Update-Regeln  R Neu laden  q Beenden  ? Hilfe  k Tasten 

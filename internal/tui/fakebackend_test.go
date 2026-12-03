@@ -181,7 +181,7 @@ func (f *fakeBackend) Check(context.Context, string) (control.StacksCheckResult,
 func (f *fakeBackend) Updates(ctx context.Context, args control.UpdatesArgs) (control.UpdatesResult, error) {
 	f.count("updates")
 	if args.Refresh {
-		if err := f.actCtx(ctx, "refresh", "*"); err != nil {
+		if err := f.actCtx(ctx, "refresh", stackOrAll(args.Stack)); err != nil {
 			return control.UpdatesResult{}, err
 		}
 	}

@@ -183,8 +183,9 @@ type Model struct {
 	run                                       *running
 	modalGen, runGen, rollbackGen, promoteGen int
 	stale, helpOpen                           bool // helpOpen is also set while the key overview is open
-	// after starts a timer; tests replace it.
-	after func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
+	// after starts a timer and pulse the timer of the running work in the header; tests replace both.
+	after, pulse func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
+	hw           hostWork
 	// euid and makeDirs are the user the interface runs as and the creation of data directories; tests replace them.
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
@@ -238,7 +239,7 @@ func newModel(c config) (*Model, error) {
 		prefs: c.prefs, savePrefs: c.savePrefs,
 		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaStacks,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
-		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick,
+		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick,
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}}
@@ -731,7 +732,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					return cmd
 				}
 			}
-		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck,
+		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck, actCheckAll,
 			actStackStart, actStackStop, actStackRestart:
 			if cmd, ok := m.stackAction(id); ok {
 				return cmd
@@ -1131,15 +1132,11 @@ func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, com
 func (m *Model) marks() []kittui.StatusMark {
 	t := m.text
 	var marks []kittui.StatusMark
-	if m.run != nil {
-		marks = append(marks, m.busyMark())
-	}
-	if m.set.busy || m.sys.busy {
-		marks = append(marks, m.settingsMark())
-	}
+	// The refresh comes and goes before the running work, so that mark keeps its place.
 	if m.loading {
 		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusBusy, Text: t.Lookup(textHeaderRefreshing)})
 	}
+	marks = append(marks, m.workMarks()...)
 	if !m.loaded {
 		return marks
 	}

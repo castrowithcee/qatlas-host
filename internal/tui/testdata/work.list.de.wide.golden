@@ -1,0 +1,14 @@
+◆ qhost                                                               ⠋ Lauf mail-relay 1:42 +2  ● Wartungsfenster offen
+  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      STACK        VERSION  ╔═ Laufende Arbeit ════════════════════════════════════════════╗                BEFUNDE     
+      ──────────────────────║ 3 laufend                                                    ║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║                                                              ║02              1 Warnung   
+  [ ] mail-relay   3.1      ║ Lauf mail-relay 1:42                                         ║10              keine       
+  [ ] old-tool     -        ║ Lauf web-shop 0:42                                           ║                keine       
+  [ ] photo-album  2.0.1    ║ Wartungsfenster 5:00                                         ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
+  [ ] wiki         1.41.0   ║ [ enter schließen ]                                          ║10              2 Warnungen 
+                            ║ n/esc/enter schließen                                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+? Hilfe  k Tasten                                                                                                    1/6

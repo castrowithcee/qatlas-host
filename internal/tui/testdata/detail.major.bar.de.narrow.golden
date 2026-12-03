@@ -1,4 +1,4 @@
-◆ qhost                                         Wartungsfenster zu  [esc] Zurück
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
 │   Quelle example/app                                                         │
 │   2.0.0  Big release                                                         │
 │     Drops the old API.                                                       │
-B zurück auf Stand davor  R Neu laden  q Beenden  ? Hilfe  k Tasten             
+u Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Tasten                  

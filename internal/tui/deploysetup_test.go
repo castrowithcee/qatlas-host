@@ -85,8 +85,7 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 	}
 	m.euid = func() int { return euid }
 	m.Update(tea.WindowSizeMsg{Width: width, Height: rows})
-	timersOf[m] = &timers{}
-	m.after = timersOf[m].start
+	fixTimers(t, m)
 	load(t, m)
 	m.setZone(kittui.ZoneRows)
 	return m, b

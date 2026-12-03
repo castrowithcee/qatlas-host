@@ -28,7 +28,7 @@ type pathState struct {
 // waits for the file system, and the read of a form page of the detail that waits for one.
 func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	_, cmd := m.dispatch(msg)
-	return m, tea.Batch(cmd, m.pathCmd(), m.workCmd(), m.detailTabRead())
+	return m, tea.Batch(cmd, m.pathCmd(), m.workCmd(), m.pulseCmd(), m.detailTabRead())
 }
 
 func (m *Model) folderForm() *settingsForm {

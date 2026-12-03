@@ -24,7 +24,7 @@ func newActionModel(t *testing.T, b *fakeBackend) *Model {
 func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
 		{"a", "deploy:demo-stack"}, {"U", "update:demo-stack"}, {"p", "pause:demo-stack"},
-		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:*"},
+		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:demo-stack"}, {"$", "refresh:*"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := demoBackend()
@@ -231,7 +231,7 @@ func TestMultiSelectionRunsInListOrderAndContinuesAfterAFailure(t *testing.T) {
 	if got := b.actions(); !slices.Equal(got, []string{"pin:demo-stack"}) {
 		t.Fatalf("calls before the first answer = %v", got)
 	}
-	if !strings.Contains(m.render(), "pin 1/3: demo-stack") {
+	if !strings.Contains(m.render(), "Pin 1/3: demo-stack 0:00") {
 		t.Errorf("the header does not show the progress:\n%s", m.render())
 	}
 	_, next := m.Update(msg)
@@ -355,7 +355,7 @@ func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 func TestRegistryQueryAsksAllStacksAndReportsCounts(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	send(m, "u")
+	send(m, "$")
 	if !strings.Contains(m.render(), "Ask the registries now about all stacks?") {
 		t.Fatalf("question:\n%s", m.render())
 	}

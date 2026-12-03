@@ -28,6 +28,7 @@ const (
 	kindUnpin
 	kindResume
 	kindCheck
+	kindCheckAll
 	kindStart
 	kindStop
 	kindRestart
@@ -36,37 +37,38 @@ const (
 // actionKinds maps the key of each action to what it does.
 var actionKinds = map[kittui.ActionID]actionKind{
 	actDeploy: kindDeploy, actUpdate: kindUpdate, actPause: kindPause, actUnpause: kindUnpause,
-	actPin: kindPin, actUnpin: kindUnpin, actResume: kindResume, actCheck: kindCheck,
+	actPin: kindPin, actUnpin: kindUnpin, actResume: kindResume, actCheck: kindCheck, actCheckAll: kindCheckAll,
 	actStackStart: kindStart, actStackStop: kindStop, actStackRestart: kindRestart,
 }
 
 // kindTexts are the texts of each kind: the word of its command (English in every language), the question, the
 // sentence on what follows, and the key label.
 var kindTexts = map[actionKind]struct{ word, ask, consequence kittui.TextID }{
-	kindDeploy:  {textKeyDeploy, textAskDeploy, textWhatDeploy},
-	kindUpdate:  {textKeyUpdate, textAskUpdate, textWhatUpdate},
-	kindPause:   {textKeyPause, textAskPause, textWhatPause},
-	kindUnpause: {textKeyUnpause, textAskUnpause, textWhatUnpause},
-	kindPin:     {textKeyPin, textAskPin, textWhatPin},
-	kindUnpin:   {textKeyUnpin, textAskUnpin, textWhatUnpin},
-	kindResume:  {textKeyResume, textAskResume, textWhatResume},
-	kindCheck:   {textKeyCheck, textAskCheck, textWhatCheck},
-	kindStart:   {textKeyStart, textAskStart, textWhatStart},
-	kindStop:    {textKeyStop, textAskStop, textWhatStop},
-	kindRestart: {textKeyRestart, textAskRestart, textWhatRestart},
+	kindDeploy:   {textKeyDeploy, textAskDeploy, textWhatDeploy},
+	kindUpdate:   {textKeyUpdate, textAskUpdate, textWhatUpdate},
+	kindPause:    {textKeyPause, textAskPause, textWhatPause},
+	kindUnpause:  {textKeyUnpause, textAskUnpause, textWhatUnpause},
+	kindPin:      {textKeyPin, textAskPin, textWhatPin},
+	kindUnpin:    {textKeyUnpin, textAskUnpin, textWhatUnpin},
+	kindResume:   {textKeyResume, textAskResume, textWhatResume},
+	kindCheck:    {textKeyCheck, textAskCheck, textWhatCheck},
+	kindCheckAll: {textKeyCheckAll, textAskCheck, textWhatCheck},
+	kindStart:    {textKeyStart, textAskStart, textWhatStart},
+	kindStop:     {textKeyStop, textAskStop, textWhatStop},
+	kindRestart:  {textKeyRestart, textAskRestart, textWhatRestart},
 }
 
 // maxListedTargets is how many stack names a confirmation lists before it says how many more there are.
 const maxListedTargets = 6
 
-// plan is a confirmed-to-be action on stacks, which run one after another. A registry query has no stacks.
+// plan is a confirmed-to-be action on stacks, which run one after another. The check of all stacks has none: it
+// asks each engine once.
 type plan struct {
 	kind   actionKind
 	stacks []string
-	// engines is the engine of each stack, one per entry of stacks; empty where the backend names none.
+	// engines is the engine of each stack, one per entry of stacks; empty where the backend names none. For the
+	// check of all stacks it is the engines to ask.
 	engines []string
-	// only limits a check to that stack; it is set only for a check a grant covers.
-	only string
 	// to is the one-time target of an update of a single stack; nil for the version the rules allow.
 	to *updateTarget
 }
@@ -82,7 +84,12 @@ func (p plan) engineAt(i int) string {
 // engineOf is the engine of the stack of that name in the plan.
 func (p plan) engineOf(name string) string { return p.engineAt(slices.Index(p.stacks, name)) }
 
-func (p plan) steps() int { return max(len(p.stacks), 1) }
+func (p plan) steps() int {
+	if p.kind == kindCheckAll {
+		return max(len(p.engines), 1)
+	}
+	return max(len(p.stacks), 1)
+}
 
 // stopsAtFailure reports whether the action is a start, stop or restart. These end the sequence at the first
 // failed stack, since the next one would likely fail for the same reason.
@@ -114,6 +121,7 @@ type running struct {
 	sudo bool
 	// container marks the action on one container, whose name stands in plan.stacks.
 	container bool
+	started   time.Time
 }
 
 // stepMsg carries the answer of one call of a sequence.
@@ -169,7 +177,9 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 		return nil
 	}
 	p := plan{kind: kind}
-	if kind != kindCheck {
+	if kind == kindCheckAll {
+		p.engines = m.engines()
+	} else {
 		if p.stacks, p.engines = m.targets(); len(p.stacks) == 0 {
 			m.warn(m.text.Lookup(textActionNoStack))
 			return nil
@@ -197,7 +207,7 @@ func (m *Model) beginAction(kind actionKind) tea.Cmd {
 	if cmd, ok := m.coverPlan(p); ok {
 		return cmd
 	}
-	return m.beginPlan(p, "", "", false)
+	return m.beginPlan(p, false)
 }
 
 // resumable reports whether the status shows a pause after a rollback or a halted repair for the stack.
@@ -222,7 +232,7 @@ func (m *Model) rowOf(engine, name string) stackRow {
 // subject is what a question names: the stack, or the number of stacks.
 func (m *Model) subject(p plan) string {
 	switch {
-	case p.kind == kindCheck:
+	case p.kind == kindCheckAll:
 		return m.text.Lookup(textAllStacks)
 	case len(p.stacks) == 1:
 		return p.stacks[0]
@@ -456,7 +466,7 @@ func (m *Model) start(p plan) tea.Cmd { return m.startPlan(p, false) }
 // startPlan runs the plan, through sudo where sudo is set; an update opens its progress view.
 func (m *Model) startPlan(p plan, sudo bool) tea.Cmd {
 	m.runGen++
-	m.run = &running{gen: m.runGen, plan: p, sudo: sudo}
+	m.run = &running{gen: m.runGen, plan: p, sudo: sudo, started: m.now()}
 	return tea.Batch(m.step(), m.startProgress())
 }
 
@@ -465,13 +475,10 @@ func (m *Model) step() tea.Cmd {
 	r := m.run
 	index := len(r.outcomes)
 	stack := ""
-	if r.plan.kind != kindCheck {
+	if r.plan.kind != kindCheckAll {
 		stack = r.plan.stacks[index]
 	}
 	engine := r.plan.engineAt(index)
-	if r.plan.kind == kindCheck {
-		stack = r.plan.only
-	}
 	ctx, b, kind, gen, p := m.engineCtx(engine), m.backend, r.plan.kind, r.gen, r.plan
 	if r.sudo {
 		return m.runPlanSudo(kind, m.engineArgs(engine, sudoPlanArgs(p, stack)), m.sudoStepDone(gen, index, kind, stack))
@@ -517,12 +524,15 @@ func (m *Model) applyStep(msg stepMsg) tea.Cmd {
 		return nil
 	}
 	stack := ""
-	if r.plan.kind != kindCheck {
+	if r.plan.kind != kindCheckAll {
 		stack = r.plan.stacks[msg.index]
 	}
 	r.outcomes = append(r.outcomes, m.outcomeOf(r.plan.kind, stack, msg))
 	last := &r.outcomes[len(r.outcomes)-1]
 	last.engine = r.plan.engineAt(msg.index)
+	if r.plan.kind == kindCheckAll && last.engine != "" {
+		last.stack += " (" + last.engine + ")"
+	}
 	for i := range last.runs {
 		last.runs[i].engine = last.engine
 	}
@@ -546,6 +556,7 @@ func (m *Model) applyStep(msg stepMsg) tea.Cmd {
 func (m *Model) finish() tea.Cmd {
 	r := m.run
 	m.run = nil
+	m.ownEnded(r)
 	failed, notRun := 0, 0
 	var again []kittui.ItemID
 	for _, o := range r.outcomes {
@@ -563,7 +574,7 @@ func (m *Model) finish() tea.Cmd {
 			}
 		}
 	}
-	if r.plan.kind != kindCheck {
+	if r.plan.kind != kindCheckAll {
 		m.setTickedStacks(again)
 	}
 	m.detail = detailState{gen: m.detail.gen + 1}
@@ -605,7 +616,7 @@ func (m *Model) reloadNow() tea.Cmd {
 func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	t := m.text
 	o := outcome{stack: stack}
-	if kind == kindCheck {
+	if kind == kindCheckAll {
 		o.stack = t.Lookup(textAllStacks)
 	}
 	if msg.err != nil {
@@ -690,6 +701,8 @@ func (m *Model) actionHints() []kittui.Hint {
 		{Action: actToggle, Label: textKeyTick, Priority: 1},
 		{Action: actUpdate, Label: textKeyUpdate, Priority: 2},
 		{Action: actDeploy, Label: textKeyDeploy, Priority: 2},
+		{Action: actCheck, Label: textKeyCheck, Priority: 3},
+		{Action: actCheckAll, Label: textKeyCheckAll, Priority: 3},
 	}
 	if id, ok := m.list.Selected(); ok && m.resumable(m.rows[id].engine, m.rows[id].name) {
 		hints = append(hints, kittui.Hint{Action: actResume, Label: textKeyResume, Priority: 2})
@@ -702,7 +715,7 @@ func (m *Model) moreActionHints() []kittui.Hint {
 	hints := []kittui.Hint{
 		{Action: actPause, Label: textKeyPause}, {Action: actUnpause, Label: textKeyUnpause},
 		{Action: actPin, Label: textKeyPin}, {Action: actUnpin, Label: textKeyUnpin},
-		{Action: actCheck, Label: textKeyCheck},
+		{Action: actCheck, Label: textKeyCheck}, {Action: actCheckAll, Label: textKeyCheckAll},
 		{Action: actStackStart, Label: textKeyStart}, {Action: actStackStop, Label: textKeyStop},
 		{Action: actStackRestart, Label: textKeyRestart},
 	}
@@ -710,18 +723,6 @@ func (m *Model) moreActionHints() []kittui.Hint {
 		hints = append(hints, kittui.Hint{Action: actResume, Label: textKeyResume})
 	}
 	return hints
-}
-
-// busyMark is the status mark of the header while a sequence runs.
-func (m *Model) busyMark() kittui.StatusMark {
-	r, t := m.run, m.text
-	word := t.Lookup(kindTexts[r.plan.kind].word)
-	n := min(len(r.outcomes)+1, r.plan.steps())
-	text := t.Lookup(textBusyShort, word, n, r.plan.steps())
-	if r.plan.kind != kindCheck {
-		text = t.Lookup(textBusyRun, word, n, r.plan.steps(), r.plan.stacks[n-1])
-	}
-	return kittui.StatusMark{Kind: kittui.StatusBusy, Text: text, Short: []string{t.Lookup(textBusyShort, word, n, r.plan.steps())}}
 }
 
 // modalFooter is the key line of a result or a question that fills the workspace.
