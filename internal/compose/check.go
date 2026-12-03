@@ -49,6 +49,11 @@ func (c Container) String() string {
 	return name + "=" + c.State
 }
 
+// isReady reports whether the container runs and, when it has a healthcheck, is healthy.
+func (c Container) isReady() bool {
+	return c.State == "running" && (c.Health == "" || c.Health == "healthy")
+}
+
 // Ps lists every container of the project, stopped ones included.
 func (x *Executor) Ps(ctx context.Context, st stacks.Stack, log Logger) ([]Container, error) {
 	c, err := x.command(st, st.Name, maxPSOutput, "ps", "--all", "--format", "json")
@@ -110,7 +115,7 @@ func judge(cs []Container) (ready bool, fatal error, summary string) {
 		case c.Health == "unhealthy":
 			fatal = errors.Join(fatal, fmt.Errorf("container %s is unhealthy", c.String()))
 		}
-		if c.State != "running" || (c.Health != "" && c.Health != "healthy") {
+		if !c.isReady() {
 			ready = false
 		}
 	}

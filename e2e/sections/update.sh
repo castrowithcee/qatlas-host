@@ -342,6 +342,8 @@ scenario_rollback() {
 	run_log=$(qd stack log "$run")
 	printf '%s' "$run_log" | grep -q ' result rolled-back' || fail "the run did not end rolled-back: $run_log"
 	[ "$(log_steps "$run_log")" = "$rolled_back_steps" ] || fail "unexpected steps of the rolled-back run: $(log_steps "$run_log")"
+	printf '%s\n' "$run_log" | grep -q ' info  *demo started .*version=2\.0\.0' ||
+		fail "the run log lacks the container log of the rolled-back version: $run_log"
 	run_backups=$(printf '%s\n' "$run_log" | sed -n 's/^[^ ]* info backup \([0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}\)$/\1/p')
 	[ "$(printf '%s\n' "$run_backups" | wc -l)" = 2 ] && [ "$(printf '%s\n' "$run_backups" | sort -u | wc -l)" = 1 ] ||
 		fail "the backup and the restore do not name one backup: $run_backups"

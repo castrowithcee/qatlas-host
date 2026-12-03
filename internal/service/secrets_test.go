@@ -160,6 +160,41 @@ func TestRunLogRedactsTheSecretsOfTheStack(t *testing.T) {
 	}
 }
 
+// diagnosingDeployer prints the secrets of the stack where a deployer would write container logs.
+type diagnosingDeployer struct{ fakeDeployer }
+
+func (d *diagnosingDeployer) Diagnose(_ context.Context, st stacks.Stack, log *engine.Log) {
+	values, _ := stacks.SecretValues(st.Dir)
+	for k, v := range values {
+		log.Printf("container printed %s=%s", k, v)
+	}
+}
+
+func TestRollbackDiagnosisIsRedactedWithTheSecretsOfTheStack(t *testing.T) {
+	dep := &diagnosingDeployer{}
+	h := bound(t, dep)
+	if err := h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "plain-stack", Key: "OK_KEY", Value: fakeSecretValue}, nil); err != nil {
+		t.Fatal(err)
+	}
+	var first, second control.DeployResult
+	if err := h.call(control.DeployCommand, control.DeployArgs{Stack: "plain-stack"}, &first); err != nil {
+		t.Fatal(err)
+	}
+	waitRun(t, h, first.ID)
+	dep.failNextChecks(1)
+	if err := h.call(control.DeployCommand, control.DeployArgs{Stack: "plain-stack"}, &second); err != nil {
+		t.Fatal(err)
+	}
+	waitRun(t, h, second.ID)
+	var log control.LogResult
+	if err := h.call(control.LogCommand, control.LogArgs{ID: second.ID}, &log); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(log.Text, fakeSecretValue) || !strings.Contains(log.Text, "container printed OK_KEY=[redacted]") {
+		t.Fatalf("run log:\n%s", log.Text)
+	}
+}
+
 func TestSecretListFindsTheStackByItsProjectName(t *testing.T) {
 	h := boundWith(t, nil, map[string]string{
 		"demo-plain/docker-compose.yml": "name: demo-shop\nservices:\n  app:\n    image: nginx:1.27.0\n",
