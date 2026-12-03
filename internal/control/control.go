@@ -1490,6 +1490,9 @@ type NotifyAddArgs struct {
 	To       []string `json:"to,omitempty"`
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
+	// SendLogs turns on the last log lines of the containers that were not ready in rolled-back and
+	// rollback-failed. Only notify.add sets it; a proposal cannot.
+	SendLogs bool `json:"send_logs,omitempty"`
 }
 
 // NotifyNameArgs are the arguments of NotifyRemoveCommand and NotifyTestCommand.
@@ -1510,6 +1513,7 @@ type NotifyChannelInfo struct {
 	To       []string `json:"to,omitempty"`
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
+	SendLogs bool     `json:"send_logs,omitempty"`
 }
 
 // NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand answers with the

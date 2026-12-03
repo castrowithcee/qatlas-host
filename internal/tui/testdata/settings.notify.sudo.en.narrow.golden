@@ -11,9 +11,9 @@
 > Signin║                                                              ║       ║
         ║ The service stores the secret parts and never shows them     ║═══════╝
         ║ again.                                                       ║        
-        ║ $ sudo qhost notify add --type webhook --events succeeded    ║        
-        ║   --output json -- deploy-hook                               ║        
-        ║                                                              ║        
+        ║ $ sudo qhost notify add --type webhook --events succeeded    ║───────╮
+  Send l║   --output json -- deploy-hook                               ║     ▾ │
+        ║                                                              ║───────╯
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        

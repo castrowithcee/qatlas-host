@@ -33,6 +33,9 @@ type Event struct {
 	// EventRollbackFailed; FindingsMore counts those left out of the list.
 	Findings     []Finding
 	FindingsMore int
+	// SendLogs is set by the Dispatcher for a channel that turned log lines on; without it the lines of the
+	// findings are never part of a message.
+	SendLogs bool
 }
 
 // Item is one image variable with an available version.
@@ -206,7 +209,7 @@ func webhookBody(ev Event) body {
 	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:
-		b.Findings, b.FindingsMore = safeFindings(ev.Findings), ev.FindingsMore
+		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:
 		b.Kind, b.Container, b.Since = ev.Kind, ev.Container, utc(ev.Since)
 		switch ev.Type {

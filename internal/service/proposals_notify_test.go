@@ -51,6 +51,7 @@ func TestNotifyChannelProposalRefusals(t *testing.T) {
 		"password on smtp":       `{"name":"mail","type":"smtp","host":"mail.example.test","from":"qhost@example.test","to":["ops@example.test"],"user":"qhost","secret":"` + secretValue + `"}`,
 		"unknown password field": `{"name":"mail","type":"smtp","password":"` + secretValue + `"}`,
 		"unknown url field":      `{"name":"hook","type":"webhook","url":"https://hooks.example.test/` + secretValue + `"}`,
+		"send logs":              `{"name":"hook","type":"webhook","send_logs":true}`,
 		"bad name":               `{"name":"Hook","type":"webhook"}`,
 		"bad type":               `{"name":"hook","type":"pager"}`,
 		"bad event":              `{"name":"hook","type":"webhook","events":["exploded"]}`,
