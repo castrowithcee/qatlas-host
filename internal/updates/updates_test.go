@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"log/slog"
+	"net/http"
 	"net/http/httptest"
 	"regexp"
 	"slices"
@@ -227,5 +229,86 @@ func TestLongValuesAreBounded(t *testing.T) {
 	it := got["s"].Items[0]
 	if len(it.Variable) > engine.MaxUpdateText || len(it.Current) > engine.MaxUpdateText || it.Status != engine.UpdateNotComparable {
 		t.Errorf("unbounded: %d %d %s", len(it.Variable), len(it.Current), it.Status)
+	}
+}
+
+type logLines struct {
+	mu    sync.Mutex
+	lines []string
+}
+
+func (l *logLines) Write(p []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.lines = append(l.lines, string(p))
+	return len(p), nil
+}
+
+func TestFailedListingIsLoggedWithClassAndStatus(t *testing.T) {
+	answer := func(status int, header map[string]string) *httptest.Server {
+		return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			for k, v := range header {
+				w.Header().Set(k, v)
+			}
+			w.WriteHeader(status)
+		}))
+	}
+	for _, tc := range []struct {
+		name   string
+		status int
+		header map[string]string
+		class  string
+		text   string
+		attrs  []string
+	}{
+		{"server", 500, nil, "server-error", textServerError, []string{"status=500"}},
+		{"limited", 429, map[string]string{"Retry-After": "7"}, "rate-limited", textRateLimited, []string{"status=429", "retry_after=7s"}},
+		{"timeout", 504, nil, "timeout", textTimeout, []string{"status=504"}},
+		{"unavailable", 503, nil, "unreachable", textUnreachable, []string{"status=503"}},
+		{"auth", 401, nil, "unauthorized", textAuth + "; store a login as credential registry.registry.example.test (see qhost help credentials)", []string{"status=401"}},
+		{"missing", 404, nil, "not-found", textNotFound, []string{"status=404"}},
+		{"redirect", 302, nil, "invalid-answer", textInvalidAnswer, []string{"status=302"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			srv := answer(tc.status, tc.header)
+			defer srv.Close()
+			var buf logLines
+			d := detector(srv.URL, anonymous)
+			d.Logger = slog.New(slog.NewTextHandler(&buf, nil))
+			got := check(t, d, stackOf("s", "", nil, imgVar("APP", host+"/demo/app", "1.0.0")))
+			if it := got["s"].Items[0]; it.Error != tc.text {
+				t.Errorf("text = %q, want %q", it.Error, tc.text)
+			}
+			if len(buf.lines) != 1 {
+				t.Fatalf("lines: %q", buf.lines)
+			}
+			line := buf.lines[0]
+			for _, want := range append(tc.attrs, "stack=s", "variable=APP", "image="+host+"/demo/app", "registry="+host, "class="+tc.class) {
+				if !strings.Contains(line, want) {
+					t.Errorf("%q misses %q", line, want)
+				}
+			}
+			if strings.Contains(line, "authorization") || strings.Contains(strings.ToLower(line), "bearer") || strings.Contains(line, "?") {
+				t.Errorf("line carries more than the cause: %q", line)
+			}
+		})
+	}
+}
+
+func TestPeerFailureAndUnreachableAreLoggedOnceForTheFailingImage(t *testing.T) {
+	var buf logLines
+	d := detector("http://127.0.0.1:1", anonymous)
+	d.Logger = slog.New(slog.NewTextHandler(&buf, nil))
+	check(t, d, stackOf("s", "", nil,
+		imgVar("V", host+"/demo/a", "1.0.0"), imgVar("V", host+"/demo/b", "1.0.0")))
+	if len(buf.lines) != 1 || !strings.Contains(buf.lines[0], "class=unreachable") || strings.Contains(buf.lines[0], "status=") {
+		t.Fatalf("lines: %q", buf.lines)
+	}
+}
+
+func TestStoredOldErrorTextStaysComparable(t *testing.T) {
+	if !Throttled(engine.UpdateItem{Status: engine.UpdateError, Error: "the registry could not be reached"}) ||
+		Throttled(engine.UpdateItem{Status: engine.UpdateError, Error: textServerError}) {
+		t.Error("Throttled must keep matching the stored texts and not the new one")
 	}
 }

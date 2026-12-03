@@ -96,6 +96,8 @@ type WorkingCopy interface {
 	Push(ctx context.Context, commit string) error
 	// TagCommit sets the fixed tag name on commit and pushes it; see gitrepo.Repo.TagCommit.
 	TagCommit(ctx context.Context, name, commit string) error
+	// SetDeployedRef pins the deployed commit of a stack locally; see gitrepo.Repo.SetDeployedRef.
+	SetDeployedRef(ctx context.Context, stack, commit string) error
 	// PruneTags deletes the old run tags of one host and stack that pick chooses; see gitrepo.Repo.PruneTags.
 	PruneTags(ctx context.Context, hostname, stack string, pick func(ids []string) []string) ([]string, error)
 	LocalChanges
@@ -507,7 +509,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		case st.Err != nil:
 			v.findings = append(v.findings, Finding{Kind: FindingUnreadable, Detail: e.text(st.Err.Error())})
 		case diffErr != nil:
-			v.findings = append(v.findings, Finding{Kind: FindingDiff, Detail: e.text(diffErr.Error())})
+			v.findings = append(v.findings, Finding{Kind: FindingDiff, Detail: e.text(diffDetail(st.Name, diffErr))})
 		case changedAtHead && old.FailedCommit == head:
 			v.findings = append(v.findings, Finding{Kind: FindingFailedCommit, Detail: "the last run of this commit failed; a new commit or a manual run retries"})
 		case changedAtHead:
