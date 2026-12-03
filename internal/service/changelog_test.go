@@ -38,6 +38,8 @@ type fakeGitHub struct {
 	auths    []string
 	status   int
 	repoName string
+	// bodies overrides the release body per tag; set it before the first request.
+	bodies map[string]string
 }
 
 func newFakeGitHub(t *testing.T) *fakeGitHub {
@@ -60,8 +62,12 @@ func newFakeGitHub(t *testing.T) *fakeGitHub {
 		}
 		var out []map[string]any
 		for _, tag := range []string{"v2.0.0", "v1.4.0", "v1.3.0", "v1.2.4", "v1.2.3"} {
+			body := "Notes of " + tag + "\n\n- change"
+			if b, ok := f.bodies[tag]; ok {
+				body = b
+			}
 			out = append(out, map[string]any{
-				"tag_name": tag, "name": "Release " + tag, "body": "Notes of " + tag + "\n\n- change",
+				"tag_name": tag, "name": "Release " + tag, "body": body,
 				"html_url": "https://github.com/" + demoRepo + "/releases/tag/" + tag, "published_at": "2026-01-02T03:04:05Z",
 			})
 		}
@@ -437,5 +443,21 @@ func TestChangelogOnceForAVariableSharedByImages(t *testing.T) {
 	if len(s.Items) != 2 || len(s.Changelogs) != 1 || s.Changelogs[0].Variable != demoDetectedVar ||
 		releaseVersions(s.Changelogs[0]) != "1.3.0,1.2.4" {
 		t.Fatalf("items = %+v, changelogs = %+v", s.Items, s.Changelogs)
+	}
+}
+
+func TestChangelogReleaseCarriesExcerpt(t *testing.T) {
+	h, gh := changelogHarness(t, map[string]string{sourceLabel: demoSourceURL}, nil)
+	gh.bodies = map[string]string{"v1.3.0": "## Features\n- new thing\n\n## Breaking Changes\n- The sample cache service is required"}
+	c := refreshWithChangelog(t, h).Changelogs[0]
+	if releaseVersions(c) != "1.3.0,1.2.4" {
+		t.Fatalf("changelog = %+v", c)
+	}
+	want := changelog.ExcerptNotice + "\n## Breaking Changes\n- The sample cache service is required"
+	if c.Releases[0].Excerpt != want {
+		t.Fatalf("excerpt = %q, want %q", c.Releases[0].Excerpt, want)
+	}
+	if c.Releases[1].Excerpt != "" {
+		t.Fatalf("release without keywords has excerpt %q", c.Releases[1].Excerpt)
 	}
 }
