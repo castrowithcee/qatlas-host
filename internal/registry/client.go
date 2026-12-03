@@ -553,7 +553,7 @@ func (c *Client) exchange(ctx context.Context, op string, repo Repo, method, raw
 		if c.limits != nil {
 			c.limits.For(req.URL.Host).HoldFor(min(httpx.RetryAfter(res.Header), maxRetryHold))
 		}
-		return response{}, 0, httpx.ClassifyStatus(op, res.StatusCode, c.statusTexts(repo))
+		return response{}, 0, retryAfterError{httpx.ClassifyStatus(op, res.StatusCode, c.statusTexts(repo)), httpx.RetryAfter(res.Header)}
 	}
 	out := response{header: res.Header}
 	if method != http.MethodHead && res.StatusCode >= 200 && res.StatusCode < 300 {

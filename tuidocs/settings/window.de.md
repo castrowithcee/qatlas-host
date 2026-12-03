@@ -13,6 +13,8 @@ Dieser Reiter ist das Formular des Host-Fensters, dem jeder Dienst ohne eigenes 
 - {instance} wählt die Instanz für das eigene Fenster, wo mehrere Dienste existieren.
 - {reload} liest die Fenster neu.
 
+Ein Stack, dessen Registry Anfragen begrenzt oder nicht erreichbar ist, wird im offenen Fenster nach den übrigen erneut gefragt, mit wachsendem Abstand bis 15 Minuten.
+
 Nur geänderte Werte werden gesendet. Ein Formular ohne Änderung wird abgewiesen.
 Eine Instanz ohne eigenes Fenster bekommt bei {delete} nur den Hinweis darauf.
 
