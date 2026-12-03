@@ -54,7 +54,10 @@ func oldStackFolder(t *testing.T, path string) {
 	put(t, filepath.Join(path, "demo", "compose.yaml"), 0o644)
 	gitIn(t, path, "init", "-q")
 	gitIn(t, path, "add", "demo/compose.yaml")
-	gitIn(t, path, "-c", "user.name=Invented", "-c", "user.email=invented@example.invalid", "commit", "-q", "-m", "add demo")
+	// Newer Git starts background maintenance after a commit; its objects/maintenance.lock would vanish during the
+	// walk below.
+	gitIn(t, path, "-c", "user.name=Invented", "-c", "user.email=invented@example.invalid",
+		"-c", "maintenance.auto=false", "-c", "gc.auto=0", "commit", "-q", "-m", "add demo")
 	gitIn(t, path, "config", "core.sharedRepository", "group")
 	err := filepath.WalkDir(filepath.Join(path, ".git"), func(p string, e fs.DirEntry, err error) error {
 		if err != nil || e.Type()&fs.ModeSymlink != 0 {
