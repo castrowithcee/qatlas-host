@@ -43,6 +43,7 @@ type ovUsageState struct {
 	cur    *control.HostUsageResult
 	err    error
 	reason kittui.TextID // why single reads replace the stream; empty while the stream is used
+	lines  lineState     // the lines beside the bars
 }
 
 // usageMsg is a measurement or the end of the stream of generation gen; single marks a read of one measurement.
@@ -61,7 +62,8 @@ func (m *Model) syncUsage() tea.Cmd {
 	switch {
 	case visible && !u.shown:
 		u.shown, u.err, u.reason = true, nil, ""
-		return m.openUsage()
+		u.lines = lineState{visit: u.lines.visit + 1}
+		return tea.Batch(m.openUsage(), m.readLines())
 	case !visible && u.shown:
 		u.shown = false
 		m.closeUsage()
@@ -131,6 +133,7 @@ func (msg usageMsg) step(m *Model) tea.Cmd {
 	}
 	if msg.err == nil && !msg.done {
 		u.cur, u.err = &msg.res, nil
+		u.lines.record(msg.res, m.now())
 		return nil
 	}
 	if msg.single {
@@ -139,6 +142,7 @@ func (msg usageMsg) step(m *Model) tea.Cmd {
 			return nil
 		}
 		u.cur, u.err = &msg.res, nil
+		u.lines.record(msg.res, m.now())
 		return nil
 	}
 	// The stream ended. Only a service that cannot offer it again changes to single reads for good.
@@ -180,25 +184,25 @@ func (m *Model) usageSection(width int) []string {
 	cur := u.cur
 	rows := []usageRow{m.emptyRow(m.text.Lookup(textUsageCPU)), m.emptyRow(m.text.Lookup(textUsageLoad))}
 	if cur.CPUPercent != nil {
-		rows[0] = m.percentRow(textUsageCPU, *cur.CPUPercent, fmt.Sprintf("%.0f %%", *cur.CPUPercent))
+		rows[0] = m.percentRow(textUsageCPU, *cur.CPUPercent, fmt.Sprintf("%.0f %%", *cur.CPUPercent), lineKey("cpu_percent", ""), 100)
 	}
 	if l := cur.Load; l != nil {
 		// The bar shows the load of one minute against the cores, which says nothing about the longer ones.
 		text := fmt.Sprintf("%.2f %.2f %.2f", l.One, l.Five, l.Fifteen)
 		if cur.Cores > 0 {
-			rows[1] = m.percentRow(textUsageLoad, l.One/float64(cur.Cores)*100, t.Lookup(textUsageCores, text, cur.Cores))
+			rows[1] = m.percentRow(textUsageLoad, l.One/float64(cur.Cores)*100, t.Lookup(textUsageCores, text, cur.Cores), lineKey("load_one", ""), float64(cur.Cores))
 		} else {
 			rows[1] = usageRow{label: t.Lookup(textUsageLoad), text: text}
 		}
 	}
-	rows = append(rows, m.memoryRow(textUsageMemory, cur.Memory), m.memoryRow(textUsageSwap, cur.Swap))
+	rows = append(rows, m.memoryRow(textUsageMemory, "memory_used_bytes", cur.Memory), m.memoryRow(textUsageSwap, "swap_used_bytes", cur.Swap))
 	for _, fs := range cur.Filesystems {
 		label := kittui.Escape(fs.Mount)
 		if fs.TotalBytes == 0 {
 			rows = append(rows, m.emptyRow(label))
 			continue
 		}
-		rows = append(rows, m.sizedRow(label, fs.UsedBytes, fs.TotalBytes))
+		rows = append(rows, m.sizedRow(label, lineKey(metricFilesystem, fs.Mount), fs.UsedBytes, fs.TotalBytes))
 	}
 	lines = append(lines, m.usageRows(rows, width)...)
 	switch {
@@ -216,43 +220,45 @@ type usageRow struct {
 	frac  float64
 	bar   bool
 	text  string
+	key   string  // the series of its line
+	hi    float64 // the value at the top of its line; the bottom is 0
 }
 
 func (m *Model) emptyRow(label string) usageRow {
 	return usageRow{label: label, text: m.text.Lookup(textNoValue)}
 }
 
-func (m *Model) percentRow(label kittui.TextID, percent float64, text string) usageRow {
-	return usageRow{label: m.text.Lookup(label), frac: percent / 100, bar: true, text: text}
+func (m *Model) percentRow(label kittui.TextID, percent float64, text, key string, hi float64) usageRow {
+	return usageRow{label: m.text.Lookup(label), frac: percent / 100, bar: true, text: text, key: key, hi: hi}
 }
 
 // memoryRow is empty for a value the host does not provide, as without swap.
-func (m *Model) memoryRow(label kittui.TextID, mem *usage.Memory) usageRow {
+func (m *Model) memoryRow(label kittui.TextID, key string, mem *usage.Memory) usageRow {
 	if mem == nil || mem.TotalBytes == 0 {
 		return m.emptyRow(m.text.Lookup(label))
 	}
-	return m.sizedRow(m.text.Lookup(label), mem.UsedBytes, mem.TotalBytes)
+	return m.sizedRow(m.text.Lookup(label), lineKey(key, ""), mem.UsedBytes, mem.TotalBytes)
 }
 
-func (m *Model) sizedRow(label string, used, total uint64) usageRow {
+func (m *Model) sizedRow(label, key string, used, total uint64) usageRow {
 	frac := float64(used) / float64(total)
-	return usageRow{label: label, frac: frac, bar: true,
+	return usageRow{label: label, frac: frac, bar: true, key: key, hi: float64(total),
 		text: fmt.Sprintf("%s / %s  %.0f %%", humanSize(int64(used)), humanSize(int64(total)), frac*100)}
 }
 
 func (m *Model) usageRows(rows []usageRow, width int) []string {
-	label := 0
+	label, textW := 0, 0
 	for _, r := range rows {
 		label = max(label, lipgloss.Width(r.label))
+		if r.bar {
+			textW = max(textW, lipgloss.Width(r.text))
+		}
 	}
 	label = min(label, max(width/3, 8))
 	// The bars share one width, the room of the row with the longest text, so their ends stand in one column.
-	bar := 24
-	for _, r := range rows {
-		if r.bar {
-			bar = min(bar, width-label-6-lipgloss.Width(r.text))
-		}
-	}
+	bar := min(24, width-label-6-textW)
+	// The line takes what the bar leaves, and is left out where that is too little.
+	lineW := min(sparkMinutes, width-(2+label+2+bar+2+textW+2))
 	out := make([]string, 0, len(rows))
 	for _, r := range rows {
 		line := "  " + kittui.Pad(kittui.Clip(r.label, label), label) + "  "
@@ -265,8 +271,26 @@ func (m *Model) usageRows(rows []usageRow, width int) []string {
 				level = kittui.BarWarn
 			}
 			line += m.styles.Bar(r.frac, level, bar) + "  "
+			if lineW >= sparkMinWidth {
+				line += kittui.Pad(r.text, textW) + "  " + m.usageLine(r, lineW)
+				out = append(out, kittui.Clip(line, width))
+				continue
+			}
 		}
 		out = append(out, kittui.Clip(line+r.text, width))
 	}
 	return out
+}
+
+// usageLine draws the line of a row: the last minutes of its series, or a dimmed word where there is no history.
+func (m *Model) usageLine(r usageRow, width int) string {
+	l := &m.ov.usage.lines
+	if l.off {
+		return m.styles.Render(kittui.StyleHint, kittui.Clip(m.text.Lookup(textUsageNoHistory), width))
+	}
+	var vals []float64
+	if s := l.series[r.key]; s != nil {
+		vals = s.vals
+	}
+	return m.styles.Sparkline(vals, 0, r.hi, width)
 }
