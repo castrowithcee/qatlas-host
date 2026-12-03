@@ -737,7 +737,8 @@ type StackFunction struct {
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
-// secret would reach a remote, else "warning"; Rule is a stable word.
+// secret would reach a remote, "hint" when it only names an improvement and is no finding (it is counted in neither
+// errors nor warnings), else "warning"; Rule is a stable word.
 type CheckFinding struct {
 	Stack    string `json:"stack"`
 	Rule     string `json:"rule"`

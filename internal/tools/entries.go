@@ -119,6 +119,8 @@ var entries = []Entry{
 		object(nil, props{"stack": str(), "refresh": boolean(), "changelog": boolean()}), "stack updates"),
 	deployCmd("updates.suggest", ClassRead, ScopeStack, "Suggest the tag filter of an image version variable and preview the registry tags that pass a given or the suggested filter.",
 		object([]string{"stack"}, props{"stack": str(), "variable": str(), "filter": str()}), "stack updates"),
+	deployCmd("check.suggest", ClassRead, ScopeStack, "Suggest an HTTP check for a stack without one: service, port, path and texts. With probe, request each suggestion once at the stack's own container and answer the status and whether the texts were found, never the content.",
+		object([]string{"stack"}, props{"stack": str(), "service": str(), "probe": boolean()}), "stack check"),
 	deployCmd("update.run", ClassChange, ScopeStack, "Update the image versions of stacks.",
 		object([]string{"stacks"}, props{"stacks": strList(), "version": str(), "variable": str()}), "stack update"),
 	deployCmd("promote.source", ClassRead, ScopeStack, "Read the image versions a stack runs, as the source of a promotion.", stackArg, "stack promote"),

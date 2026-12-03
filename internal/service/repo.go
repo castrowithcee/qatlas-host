@@ -451,9 +451,11 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 			})
 		}
 		for _, f := range r.Findings {
-			if f.Severity == stackcheck.SeverityError {
+			switch f.Severity {
+			case stackcheck.SeverityError:
 				res.Errors++
-			} else {
+			case stackcheck.SeverityHint:
+			default:
 				res.Warnings++
 			}
 			rep.Findings = append(rep.Findings, control.CheckFinding{

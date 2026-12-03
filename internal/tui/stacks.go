@@ -213,9 +213,11 @@ func buildRows(s snapshot) []stackRow {
 		}
 		r := row(rep.Engine, rep.Stack)
 		for _, f := range rep.Findings {
-			if f.Severity == "error" {
+			switch f.Severity {
+			case "error":
 				r.errors++
-			} else {
+			case severityHint:
+			default:
 				r.warnings++
 			}
 		}

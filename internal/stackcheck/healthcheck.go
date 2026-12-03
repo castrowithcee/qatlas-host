@@ -18,3 +18,25 @@ func healthFindings(s stacks.Stack) []Finding {
 		Cause: "every healthcheck in the compose files only tests that something answers, so a deploy counts as healthy while the stack serves an error page or a migration is still running; a healthcheck from an image is not checked, as qhost reads no image",
 		Fix:   "Set check.http with a url and contains in the stack settings (qhost help stack-settings) so that the deploy waits for text of a working page, or let the healthcheck test the content."}}
 }
+
+// contentHints suggests an HTTP check for a stack that has a port, no HTTP check and no healthcheck of its
+// compose files that tests what the application answers. It is a hint, not a finding: the stack works as it is.
+// Like healthFindings it cannot see a healthcheck that only the image defines.
+func contentHints(s stacks.Stack) []Finding {
+	if s.Err != nil || (s.Rules != nil && s.Rules.Check.HTTP != nil) {
+		return nil
+	}
+	for _, h := range s.Healthchecks {
+		if !h.ReachabilityOnly {
+			return nil
+		}
+	}
+	for _, p := range s.Ports {
+		if len(p.All()) > 0 {
+			return []Finding{{Stack: s.Name, Rule: RuleNoContentCheck, Severity: SeverityHint,
+				Cause: "the stack has a port, but nothing tests what the application answers, so a deploy counts as healthy as soon as the containers run, also while the application is still starting or migrating",
+				Fix:   "Run 'qhost stack check " + s.Name + " --suggest' for a proposal, then set check.http in the stack settings (qhost help stack-settings), or let a healthcheck test the content."}}
+		}
+	}
+	return nil
+}

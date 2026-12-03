@@ -19,11 +19,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/version"
 )
 
-// Severities. An error is a stack that cannot be deployed or a secret that would reach a remote; everything
-// else is a warning.
+// Severities. An error is a stack that cannot be deployed or a secret that would reach a remote; a hint
+// names something that may be improved and is no finding; everything else is a warning.
 const (
 	SeverityError   = "error"
 	SeverityWarning = "warning"
+	SeverityHint    = "hint"
 )
 
 // Rule IDs. They are stable and may be matched by other tools.
@@ -43,6 +44,7 @@ const (
 	RuleUnreadableStack    = "unreadable-stack"
 	RuleIgnoredFolder      = "ignored-stack-folder"
 	RuleWeakHealthcheck    = "weak-healthcheck"
+	RuleNoContentCheck     = "no-content-check"
 
 	RuleWritableFileNotSaved = "writable-file-not-saved"
 	RuleDataDirNotSaved      = "data-dir-not-saved"
@@ -139,6 +141,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	out = append(out, errFindings(s)...)
 	out = append(out, folderFindings(s)...)
 	out = append(out, healthFindings(s)...)
+	out = append(out, contentHints(s)...)
 	if s.Err == nil {
 		out = append(out, backupFindings(s)...)
 	}
@@ -198,7 +201,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 		a, b := out[i], out[j]
 		switch {
 		case a.Severity != b.Severity:
-			return a.Severity == SeverityError
+			return severityRank(a.Severity) < severityRank(b.Severity)
 		case a.Rule != b.Rule:
 			return a.Rule < b.Rule
 		}
@@ -214,6 +217,28 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 		bk,
 		redactFunction(s, len(keys), secretsExist, secretsErr),
 	}}, nil
+}
+
+// severityRank orders a report: errors, then warnings, then hints.
+func severityRank(s string) int {
+	switch s {
+	case SeverityError:
+		return 0
+	case SeverityWarning:
+		return 1
+	}
+	return 2
+}
+
+// Problems counts the errors and warnings of the report; hints are not counted.
+func (r Report) Problems() int {
+	n := 0
+	for _, f := range r.Findings {
+		if f.Severity != SeverityHint {
+			n++
+		}
+	}
+	return n
 }
 
 // folderFindings reports an old settings file and subfolders that are not stacks of their own.

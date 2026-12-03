@@ -237,6 +237,9 @@ func (e Env) checkStacks(ctx context.Context, sc folderScope) ([]kit.Finding, er
 	slugs := slugger{}
 	for _, st := range res.Stacks {
 		for _, f := range st.Findings {
+			if f.Severity == "hint" {
+				continue
+			}
 			sev := kit.SeverityWarning
 			if f.Severity == "error" {
 				sev = kit.SeverityError

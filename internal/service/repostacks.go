@@ -28,7 +28,7 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 	}
 	found := map[[2]string]int{}
 	for _, rep := range reports {
-		found[[2]string{rep.source, rep.Stack}] = len(rep.Findings)
+		found[[2]string{rep.source, rep.Stack}] = rep.Problems()
 	}
 	res := control.StacksResult{Dir: s.firstDir(), Stacks: make([]control.StackInfo, 0, len(r.all))}
 	// Everything below comes from the working copy and may reach a terminal: it is reduced to printable text.

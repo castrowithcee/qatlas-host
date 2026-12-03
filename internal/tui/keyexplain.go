@@ -104,6 +104,7 @@ var keyNotes = []keyNote{
 	{actBackup, groupSettings, "Opens the backup settings of the stack.", "Öffnet die Sicherungseinstellungen des Stacks."},
 	{actCompose, groupSettings, "Opens the compose file settings of the stack.", "Öffnet die Compose-Einstellungen des Stacks."},
 	{actCheckForm, groupSettings, "Opens the checks that decide whether the stack runs well.", "Öffnet die Prüfungen, die entscheiden, ob der Stack gut läuft."},
+	{actCheckProbe, groupSettings, "Asks the container of the stack once for the chosen suggested check and shows only the status and whether the texts were found.", "Fragt den Container des Stacks einmal mit der gewählten vorgeschlagenen Prüfung ab und zeigt nur den Status und ob die Texte gefunden wurden."},
 	{actRemoveSettings, groupSettings, "Removes all settings of the stack after asking.", "Entfernt alle Einstellungen des Stacks, nach Rückfrage."},
 	{actHookAdd, groupSettings, "Adds a command that runs at a step of the stack's update.", "Fügt einen Befehl hinzu, der bei einem Schritt des Stack-Updates läuft."},
 	{actHookRemove, groupSettings, "Removes the chosen command.", "Entfernt den gewählten Befehl."},

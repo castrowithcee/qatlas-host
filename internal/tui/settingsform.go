@@ -56,6 +56,8 @@ type settingsForm struct {
 	titleArg string
 	// setup is what the stack of a grant form has set up.
 	setup *grantSetup
+	// csug is the suggested HTTP check of a check form.
+	csug *checkSuggest
 }
 
 // input is the input focus of the form, or of the editor that is open in it.
@@ -399,8 +401,8 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 	return nil
 }
 
-// formKey hands a key to the open form.
-func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
+// formKeyStep hands a key to the open form.
+func (m *Model) formKeyStep(msg tea.KeyPressMsg) tea.Cmd {
 	f := m.set.form
 	if f.editor != nil {
 		return m.editorKey(f, msg)

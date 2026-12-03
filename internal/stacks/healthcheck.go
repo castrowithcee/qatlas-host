@@ -32,6 +32,7 @@ func (s *Stack) readComposeFacts(root, folder string, files []string, env map[st
 	s.Refs = readRefs(root, folder, files, env)
 	s.Volumes, _ = readVolumes(dir, files)
 	s.Healthchecks = readHealthchecks(dir, files)
+	s.Ports = readServicePorts(dir, files)
 }
 
 // readHealthchecks returns the active healthchecks of the services, sorted by service. A file that cannot be

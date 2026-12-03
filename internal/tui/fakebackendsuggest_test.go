@@ -12,6 +12,32 @@ type suggestFake struct {
 	suggests   []control.UpdatesSuggestArgs
 	suggestAll []control.VariableSuggestion
 	suggestOne map[string]control.VariableSuggestion
+	// checkSuggest answers CheckSuggest; checkSuggests records the calls.
+	checkSuggest  control.CheckSuggestResult
+	checkSuggests []control.CheckSuggestArgs
+}
+
+func (f *fakeBackend) CheckSuggest(_ context.Context, a control.CheckSuggestArgs) (control.CheckSuggestResult, error) {
+	f.count("checksuggest")
+	if err := f.fail("checksuggest", a.Stack); err != nil {
+		return control.CheckSuggestResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.checkSuggests = append(f.checkSuggests, a)
+	res := f.checkSuggest
+	res.Stack = a.Stack
+	res.Suggestions = nil
+	for _, s := range f.checkSuggest.Suggestions {
+		if a.Service != "" && s.Service != a.Service {
+			continue
+		}
+		if !a.Probe {
+			s.Probe = nil
+		}
+		res.Suggestions = append(res.Suggestions, s)
+	}
+	return res, nil
 }
 
 func (f *fakeBackend) UpdatesSuggest(_ context.Context, a control.UpdatesSuggestArgs) (control.UpdatesSuggestResult, error) {
