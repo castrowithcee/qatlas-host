@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings  [4 Containers]  5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Take over the repository /srv/demo-foreign as a local stack folder?         
@@ -21,4 +21,4 @@
     legacy-blog (folder .)                                                      
       works: deploy                                                             
       does not work: backup                                                     
-y yes, do it  n/esc/enter cancel                               ↑/↓ scroll  20/26
+y yes, do it  n/esc/enter cancel  ? help  k keys               ↑/↓ scroll  20/26

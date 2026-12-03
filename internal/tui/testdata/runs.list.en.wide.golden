@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks  [2 ▶ Runs]  3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       [ f this stack ] [ v service log ]
@@ -11,4 +11,4 @@
   demo-stack   10-29 02:00  failed           poll     850ms     20261029T020000Z-00000010                               
   mail-relay   10-28 03:10  succeeded        poll     31s       20261028T031000Z-0000000e                               
   wiki         10-27 03:10  succeeded        manual   12s       20261027T031000Z-0000000f                               
-enter log  / search  , stack detail  m menu  R reload  1-6 area  q quit                                  ↑/↓ choose  1/7
+enter log  / search  , stack detail  m menu  R reload  1-6 area  q quit  ? help  k keys                  ↑/↓ choose  1/7

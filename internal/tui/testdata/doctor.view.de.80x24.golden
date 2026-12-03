@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
                                             [ R erneut prüfen ] [ . reparieren ]
@@ -21,4 +21,4 @@
 │                                                                              │
 │                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-/ Suchen  esc Zurück  m Menü  1-6 Bereich  q Beenden            ↑ Hoch  ↓ Runter
+/ Suchen  esc Zurück  m Menü  1-6 Bereich  q Beenden  ? Hilfe  k Tasten   ↑ Hoch

@@ -80,7 +80,10 @@ func TestRunsBarGivesWayOnANarrowWidth(t *testing.T) {
 	if !strings.Contains(screen, "[ B back to before update ]") || strings.Contains(screen, "[ v ") {
 		t.Fatalf("the narrow bar keeps the first action and cuts the rest\n%s", screen)
 	}
-	if f := footerOf(m); !strings.Contains(f, "v service log") {
-		t.Fatalf("a cut action stays in the footer\n%s", f)
+	// The one-line footer has no room for the cut action; the key overview lists it.
+	if f := footerOf(m); !strings.Contains(f, "k keys") {
+		t.Fatalf("the footer lost the keys hint\n%s", f)
 	}
+	send(m, "k", "/", "s", "e", "r", "v", "i", "c", "e")
+	contains(t, m, "service log")
 }

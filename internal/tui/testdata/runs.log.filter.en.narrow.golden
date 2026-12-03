@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Runs] 3 4 5 6                                    
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks[2 Runs]3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                                           [ W save log ]
   demo-stack        succeeded  20261030T140200Z-0000000c
@@ -9,6 +9,6 @@
                                                         
                                                         
                                                         
+                                                        
 [ L on ]  [ / ]  [ T last 2 h ]           lines 1-2 of 2
-/ search  L follow  T period  w wrap lines  t timestamps
-m menu  R reload  1-6 area  q quit            ↑/↓ scroll
+/ search  L follow  T period  q quit  ? help  k keys    

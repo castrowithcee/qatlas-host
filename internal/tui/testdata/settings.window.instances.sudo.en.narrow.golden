@@ -1,6 +1,6 @@
-◆ qhost                             [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Maintenance window]                                  
+◆ qhost                                       [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+  ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
   Own window of rootless:alice                          
                                                         
@@ -21,4 +21,4 @@
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            
-                                                        
+? help  k keys                                          

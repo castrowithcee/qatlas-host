@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu     [esc] Zurück  [F9] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Webhooks]                                            
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
+  ‹+3 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
   Adresse des Webhook-Empfängers                        
                                                         
@@ -19,6 +19,6 @@
                                                         
                                                         
                                                         
+                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-F2 Speichern  esc verwerfen                             
-               tab Nächstes Feld  shift+tab Voriges Feld
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten        

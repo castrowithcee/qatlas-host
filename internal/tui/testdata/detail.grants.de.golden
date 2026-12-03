@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
          [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
@@ -44,5 +44,5 @@
 ╭─ Backups ────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
-I Compose  k Prüfung  n Geheimnis setzen  d Geheimnis löschen                   
-l Backup einspielen  m Menü  R Neu laden  1-6 Bereich  q Beenden                
+│ 20261023T031000Z-4567cdef                                                    │
+I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Tasten        

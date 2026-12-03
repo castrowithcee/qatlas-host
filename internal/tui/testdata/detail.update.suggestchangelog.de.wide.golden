@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Changelog-Repositories                                                                                                
@@ -37,4 +37,4 @@
                                                                                                                         
   Das Repository nennt das Image-Label der laufenden Version. e übernimmt ihn als Eintrag. Er gilt erst, wenn das       
   Formular gespeichert ist.                                                                                             
-n hinzufügen  e ändern  d entfernen  esc fertig                                                                         
+n hinzufügen  e ändern  d entfernen  esc fertig  ? Hilfe  k Tasten                                                      

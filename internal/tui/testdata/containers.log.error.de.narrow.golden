@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen  [4 Container]  5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   legacy-blog-db-1                                                              
@@ -19,6 +19,6 @@ Noch keine Zeilen.
                                                                                 
                                                                                 
                                                                                 
+                                                                                
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w aus ]  [ t aus ]      
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel            
-W Log speichern  m Menü  R Neu laden  1-6 Bereich  q Beenden        ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  q Beenden  ? Hilfe  k Tasten                 

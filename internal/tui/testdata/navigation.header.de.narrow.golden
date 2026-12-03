@@ -1,4 +1,4 @@
-◆ qhost  [Benutzer ▾]            [esc] Zurück  [?] Hilfe
+◆ qhost   System ›[Benutzer ▾]  Fenster zu  [esc] Zurück
 ────────────────────────────────────────────────────────
          [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN       DOCKER  LOGIN    
@@ -9,6 +9,6 @@
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
 │ Primäre Gruppe: ada                                  │
+│ Weitere Gruppen: -                                   │
 ╰──────────────────────────────────────────────────────╯
-enter ändern  / Suchen  tab Zone  m Menü  R Neu laden   
-1-6 Bereich  q Beenden                               1/6
+enter ändern  / Suchen  q Beenden  ? Hilfe  k Tasten    

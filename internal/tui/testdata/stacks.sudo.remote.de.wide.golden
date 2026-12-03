@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Den Stand des Hosts in /srv/local-example als einen Commit auf Branch main von ssh://git.example.test/ops/local-    
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-y setzen und pushen  n/esc/enter abbrechen                                                                  ↑/↓ Scrollen
+y setzen und pushen  n/esc/enter abbrechen  ? Hilfe  k Tasten                                               ↑/↓ Scrollen

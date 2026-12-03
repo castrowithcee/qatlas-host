@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers  [5 ◈ Proposals]  6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and     
@@ -37,4 +37,4 @@
                                                                                                                         
   Changes after yes                                                                                                     
     A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a 
-y yes, do it  w with a remote  n/esc/enter cancel                                                      ↑/↓ scroll  36/41
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys                                      ↑/↓ scroll  36/41

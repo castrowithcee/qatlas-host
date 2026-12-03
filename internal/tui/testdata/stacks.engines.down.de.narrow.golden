@@ -1,5 +1,5 @@
-◆ qhost                                        [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                                                 
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
@@ -26,5 +26,5 @@
                                                         
                                                         
                                                         
-enter Details  / Suchen  space markieren  n hinzufügen  
-m Menü  R Neu laden  1-6 Bereich  q Beenden          1/2
+                                                        
+enter Details  / Suchen  ? Hilfe  k Tasten              
