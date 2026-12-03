@@ -82,7 +82,7 @@ func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
 func TestTheWheelOnASettingsTextPageMovesNothingAndKeepsTheZone(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	m.mouseOn = true
-	send(m, toWindow...)
+	send(m, toHooks...)
 	m.render()
 	zone, before := m.focus(), m.render()
 	wheelAt(m, 10, 6, tea.MouseWheelDown)

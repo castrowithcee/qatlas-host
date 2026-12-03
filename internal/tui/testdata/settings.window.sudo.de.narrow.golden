@@ -2,7 +2,8 @@
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
   Allgemein Zugangsdaten(Wartungsfenster)+3›            
 ────────────────────────────────────────────────────────
-  Host-Fenster ändern                                   
+                                   [ n eigenes Fenster ]
+    nächste Öffnung: Sa 2026-10-31 03:00                
                                                         
            ╭───────────────────────────────────────────╮
   ╔═ Host-Fenster ändern ════════════════════════════╗ │
@@ -10,14 +11,13 @@
   ║                                                  ║═╗
 > ║ Jeder Deploy-Dienst ohne eigenes Fenster folgt   ║ ║
   ║ innerhalb von Sekunden.                          ║═╝
-  ║ Beginn: 04:30                                    ║  
+  ║ Beginn: 03:00 -> 04:30                           ║  
   ║ $ sudo qhost window set --start 04:30 --output   ║─╮
   ║   json                                           ║ │
   ║                                                  ║─╯
   ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
   ╚══════════════════════════════════════════════════╝─╯
-                                                        
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     

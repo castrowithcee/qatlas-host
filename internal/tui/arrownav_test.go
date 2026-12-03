@@ -149,7 +149,7 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 func TestUpInASettingsTextPageLeadsToTheSubtabLine(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, toWindow...)
-	wantZone(t, m, kittui.ZoneDetail)
+	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	if m.set.page != pageWindow {

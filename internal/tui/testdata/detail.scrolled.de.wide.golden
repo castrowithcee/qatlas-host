@@ -1,7 +1,7 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
+                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯

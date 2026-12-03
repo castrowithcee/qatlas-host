@@ -112,7 +112,7 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		step string
 		page settingsPage
 		want string
-	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageWindow, "days: sun"}, {"right", pageNotify, "ops-hook"},
+	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Duration"}, {"right", pageNotify, "ops-hook"},
 		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageGeneral, "Theme"},
 		{"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
 		{"left", pageNotify, "ops-mail"}} {
@@ -273,9 +273,9 @@ func TestWindowIsChangedAfterConfirmation(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toWindow...)
-	contains(t, m, "days: sun", "start: 03:00", "duration: 2h", "time zone: UTC")
+	contains(t, m, "Days", "sun", "03:00", "2h", "UTC")
 	// Nothing differs: no question.
-	send(m, "e", "f2")
+	send(m, "f2")
 	contains(t, m, "Nothing differs")
 	if m.modal != nil {
 		t.Fatal("an unchanged window was asked")
@@ -283,7 +283,7 @@ func TestWindowIsChangedAfterConfirmation(t *testing.T) {
 	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("04:30")...)
 	send(m, "f2")
-	contains(t, m, "start: 04:30")
+	contains(t, m, "Start: 03:00 -> 04:30")
 	send(m, "n")
 	if len(b.hostWindows) != 0 {
 		t.Fatal("changed before the confirmation")
@@ -293,7 +293,7 @@ func TestWindowIsChangedAfterConfirmation(t *testing.T) {
 		t.Fatalf("own %+v, host %+v", b.windows, b.hostWindows)
 	}
 	send(m, "enter")
-	contains(t, m, "start: 04:30")
+	contains(t, m, "04:30")
 }
 
 func windowArgsEqual(a, b control.WindowSetArgs) bool {
@@ -304,7 +304,6 @@ func TestWindowDaysAreSplit(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toWindow...)
-	send(m, "e")
 	for range 3 {
 		send(m, "backspace")
 	}
@@ -462,7 +461,7 @@ func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 	send(m, toSubtabs...)
 	send(m, "right", "right")
 	send(m, "b", "F", "G", "s")
-	if m.modal != nil || m.set.form != nil || len(b.actions()) != 0 || m.set.page != pageWindow {
+	if m.modal != nil || m.set.form != nil && m.set.form.kind != formWindowHost || len(b.actions()) != 0 || m.set.page != pageWindow {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)
 	}
 }
@@ -567,12 +566,17 @@ func TestWindowDaysInUILanguage(t *testing.T) {
 	for _, c := range []struct {
 		days []string
 		want string
-	}{{week, "Tage: mo,di,mi,do,fr,sa,so"}, {[]string{"mon", "thu", "x"}, "Tage: mo,do,x"}} {
+	}{{week, "Tage: mo,di,mi,do,fr,sa,so -> mo"}, {[]string{"mon", "thu", "x"}, "Tage: mo,do,x -> mo"}} {
 		b := settingsBackend()
 		b.window.Days = c.days
 		m := newTestModel(t, i18n.German, b, wideWidth, settingsRows)
 		send(m, toWindow...)
-		contains(t, m, c.want)
 		contains(t, m, "Sa 2026-10-31 03:00")
+		for range 30 {
+			send(m, "backspace")
+		}
+		send(m, typed("mon")...)
+		send(m, "f2")
+		contains(t, m, c.want)
 	}
 }

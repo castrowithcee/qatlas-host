@@ -17,7 +17,9 @@ func (m *Model) barActions() []kittui.BarAction {
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
-	if m.clogShown() || m.formShown() || (m.modal != nil && m.modal.sheet()) {
+	// The form of the host's window is the page itself and keeps the bar of its tab.
+	windowPage := m.area == areaSettings && m.formShown() && m.set.form.kind == formWindowHost
+	if m.clogShown() || (m.formShown() && !windowPage) || (m.modal != nil && m.modal.sheet()) {
 		return nil
 	}
 	return m.areaBarActions()

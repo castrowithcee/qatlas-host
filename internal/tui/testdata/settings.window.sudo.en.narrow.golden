@@ -2,7 +2,8 @@
   1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
   ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
-  Change the host window                                
+                                        [ n own window ]
+    next opening: Sat 2026-10-31 03:00                  
                                                         
             ╭──────────────────────────────────────────╮
   ╔═ Change the host window ═════════════════════════╗ │
@@ -10,14 +11,13 @@
   ║                                                  ║═╗
 > ║ Every deploy service without an own window       ║ ║
   ║ follows within seconds.                          ║═╝
-  ║ start: 04:30                                     ║  
+  ║ Start: 03:00 -> 04:30                            ║  
   ║ $ sudo qhost window set --start 04:30 --output   ║─╮
   ║   json                                           ║ │
   ║                                                  ║─╯
   ║ [ yes, with sudo ]  [ enter cancel ]             ║─╮
   ║ y yes, with sudo  n/esc/enter cancel             ║ │
   ╚══════════════════════════════════════════════════╝─╯
-                                                        
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            

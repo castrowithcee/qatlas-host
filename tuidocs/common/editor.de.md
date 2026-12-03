@@ -10,3 +10,5 @@ Eine Datei im Dateibrowser zu bearbeiten übergibt das Terminal an einen externe
 - Prüfung fehlgeschlagen: Der Text passt nicht zu seinem Format. Die Frage nennt die Datei, das Format und, wo bekannt, die Zeile. Es wurde nichts geschrieben. {yes} öffnet den Editor erneut, {no} verwirft die Änderung.
 
 Besteht die Prüfung, geht die Änderung als Frage mit dem genauen sudo-Befehl weiter.
+
+Ein Speichern im Dateibrowser eines Stack-Ordners committet nichts: Die Meldungszeile sagt, dass es noch nicht committet ist, und nennt {commit}, das den Ordner nach einer Frage committet.

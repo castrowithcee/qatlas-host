@@ -108,9 +108,10 @@ scenario_tui_sudo() {
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
 	tui_subtab 'Maintenance window'
-	tui_wait 'e host window' 10
-	tui_send e
-	tui_wait 'Change the host window' 10
+	# The page is the form of the host window; typing starts after down.
+	tui_wait 'Time zone' 10
+	tui_send Down
+	sleep 0.3
 	tui_clear
 	tui_type daily
 	tui_send Tab
@@ -723,8 +724,8 @@ scenario_tui_secrets() {
 # demo-stack, whose container reads DEMO_SECRET, secrets.env is only root's: the preview asks to read it with sudo and
 # shows the value masked; the edit writes a new value through sudo, the question after it offers to deploy now, and
 # the deploy through sudo gives the container the new value. Then .env is edited: owner, group and mode stay, the
-# browser shows the line about uncommitted changes and the row of the folder in Stacks shows the note. The change is
-# discarded again, secrets.env and the container get their old value back, the rule and the locked password are put
+# message line says it is not committed yet, the browser shows the line about uncommitted changes and the row of
+# the folder in Stacks shows the note. The change is discarded again, secrets.env and the container get their old value back, the rule and the locked password are put
 # back, and neither password nor a secret shows on a captured screen.
 scenario_tui_stack_files() {
 	tui_log=$work/tui-stack-files-screens.log
@@ -829,6 +830,7 @@ scenario_tui_stack_files() {
 	tui_sudo_password "$sf_login"
 	tui_wait 'Done: Write the edited file' 60
 	tui_send Enter
+	tui_wait 'Saved, not committed yet' 15
 	docker exec "$host" grep -qxF "$sf_mark" "$sf_env" || fail "$sf_env does not hold the new text: $(docker exec "$host" cat "$sf_env")"
 	[ "$(docker exec "$host" stat -c %U:%G:%a "$sf_env")" = "$sf_stat" ] ||
 		fail "$sf_env is $(docker exec "$host" stat -c %U:%G:%a "$sf_env") after the write, want $sf_stat"
