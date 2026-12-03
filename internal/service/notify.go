@@ -118,12 +118,26 @@ func (n *notifyService) monitorEvent(ev MonitorEvent) {
 		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error})
 }
 
+// onePerVariable keeps the first item of each variable. Images that share a variable carry the same selected
+// version, so the first one speaks for the variable.
+func onePerVariable(items []engine.UpdateItem) []engine.UpdateItem {
+	seen := map[string]bool{}
+	var out []engine.UpdateItem
+	for _, it := range items {
+		if !seen[it.Variable] {
+			seen[it.Variable] = true
+			out = append(out, it)
+		}
+	}
+	return out
+}
+
 // updateAvailable queues an update notice for the versions no notice was made for yet. The window reports
 // only stacks in manual mode. A version is recorded once it is queued; while no channel selects the event it
 // stays unrecorded, so a channel added later hears of the update at the next opening.
 func (n *notifyService) updateAvailable(notice UpdateNotice) {
 	var items []notifier.Item
-	for _, it := range notice.Items {
+	for _, it := range onePerVariable(notice.Items) {
 		if it.Status == engine.UpdateAvailable && it.Selected != "" {
 			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected})
 		}

@@ -25,7 +25,11 @@ type fakeRegistry struct {
 	mu     sync.Mutex
 	tags   []string
 	status int
-	lists  int
+	// only limits status to the repository of that name; empty means every repository.
+	only string
+	// retryAfter is sent as the Retry-After header with status when set.
+	retryAfter string
+	lists      int
 }
 
 func newFakeRegistry(t *testing.T, tags ...string) *fakeRegistry {
@@ -40,16 +44,20 @@ func newFakeRegistry(t *testing.T, tags ...string) *fakeRegistry {
 func (r *fakeRegistry) serve(w http.ResponseWriter, req *http.Request) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if req.URL.Path != "/v2/demo/app/tags/list" {
+	name, ok := strings.CutPrefix(req.URL.Path, "/v2/")
+	if name, ok = strings.CutSuffix(name, "/tags/list"); !ok || !strings.HasPrefix(name, "demo/") {
 		http.NotFound(w, req)
 		return
 	}
 	r.lists++
-	if r.status != 0 {
+	if r.status != 0 && (r.only == "" || r.only == name) {
+		if r.retryAfter != "" {
+			w.Header().Set("Retry-After", r.retryAfter)
+		}
 		w.WriteHeader(r.status)
 		return
 	}
-	_ = json.NewEncoder(w).Encode(map[string]any{"name": "demo/app", "tags": r.tags})
+	_ = json.NewEncoder(w).Encode(map[string]any{"name": name, "tags": r.tags})
 }
 
 func (r *fakeRegistry) setStatus(status int) {

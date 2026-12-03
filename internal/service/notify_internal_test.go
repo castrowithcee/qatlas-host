@@ -231,3 +231,21 @@ func TestRollbackEventDeliversTheFindingsAndNoContainerText(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateNoticeNamesASharedVariableOnce(t *testing.T) {
+	e := newNoticeEnv(t)
+	n := e.start(t)
+	defer n.close()
+	e.add(t, n, "ops", "update-available")
+	item := engine.UpdateItem{Variable: "APP_VERSION", Current: "1.0.0", Selected: "1.1.0", Status: engine.UpdateAvailable}
+	shared := []engine.UpdateItem{item, item, item}
+	if got := onePerVariable(shared); len(got) != 1 {
+		t.Fatalf("onePerVariable = %+v, want one item", got)
+	}
+	n.updateAvailable(UpdateNotice{Stack: "web", Items: shared})
+	e.await(t, 1)
+	n.close()
+	if got := strings.Count(e.bodies[0], "APP_VERSION"); got != 1 {
+		t.Fatalf("variable named %d times in %q", got, e.bodies[0])
+	}
+}
