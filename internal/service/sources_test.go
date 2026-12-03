@@ -199,17 +199,32 @@ func TestFetchErrorOfOneSourceLeavesTheOther(t *testing.T) {
 	wantCode(t, h.call(control.RepoFetchCommand, nil, nil), control.CodeRemote)
 }
 
+// bothSourcesSettled tells whether demo-stack and web-stack are listed and every readable stack is deployed with
+// no run in progress.
+func bothSourcesSettled(st control.StatusResult) bool {
+	if len(stacksNamed(st, "demo-stack")) != 1 || len(stacksNamed(st, "web-stack")) != 1 {
+		return false
+	}
+	for _, s := range st.Engine.Stacks {
+		if s.ActiveRun != "" || s.Deployed == "" && len(s.Findings) == 0 {
+			return false
+		}
+	}
+	return true
+}
+
 func TestUnreadableEngineStateOfOneSourceLeavesTheOther(t *testing.T) {
-	h := startWith(t, &fakeDeployer{})
+	seeChecks, idle := service.FirstChecksIdle()
+	h := startWith(t, &fakeDeployer{}, seeChecks)
 	h.withKey()
 	if _, err := h.set(h.srv.Key().Fingerprint); err != nil {
 		t.Fatal(err)
 	}
 	dir := h.addSource(moreStacks(false))
-	h.waitStatus("both sources deploy", func(st control.StatusResult) bool {
-		web := stacksNamed(st, "web-stack")
-		return len(stacksNamed(st, "demo-stack")) == 1 && len(web) == 1 && web[0].Deployed != ""
-	})
+	// The first check after a run stores its answer in the state of the source; the state is replaced only once
+	// no run and no first check can write it again.
+	h.waitStatus("both sources deploy", bothSourcesSettled)
+	awaitFirstChecks(t, h, idle)
 	path := filepath.Join(h.state, "sources", sourceID(dir), "deploy", "state.json")
 	const doc = `{"schema":4,"stacks":{}}`
 	writeFile(t, path, doc)
