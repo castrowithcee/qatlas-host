@@ -6,11 +6,12 @@ keywords: [Stack-Details, Versionen, Backups, Webhooks, Freigaben, Update-Regeln
 
 Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen.
 
-- {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
+- {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern, und {up} ganz oben führt zur Unterreiter-Zeile. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
 
-Diese Tasten öffnen ein Formular, eine Liste oder eine Frage. Vor der Antwort ändert sich nichts:
+Die Unterreiter-Zeile hält die Seiten Übersicht, Update-Regeln, Backup, Compose und Prüfung. Die Übersicht ist die hier beschriebene Ansicht. Jede andere Seite ist das Formular dieses Teils der Einstellungen: Seine Felder stehen sofort da, und {down} oder ein Klick führt hinein. {left} und {right} in der Unterreiter-Zeile wechseln die Seite. {edit}, {backupform}, {composeform} und {checkform} öffnen ihre Seite mit dem Fokus im Formular. Ein Seitenwechsel mit ungespeicherten Änderungen fragt zuerst.
 
-- {edit} legt die Update-Regeln fest. {backupform} legt das Backup fest. {composeform} legt die Compose-Dateien fest. {checkform} legt die Prüfung fest.
+In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage. Vor der Antwort ändert sich nichts:
+
 - {updatemajor} aktualisiert einmalig auf die neueste Major-Version. Es geht nur, solange eine neuere Major-Version bekannt ist. Die Obergrenze bleibt.
 - {removesettings} entfernt alle Einstellungen des Stacks.
 - {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.

@@ -1,14 +1,12 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Übersicht   Update-Regeln   Backup   Compose  (Prüfung)                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                                                                  
                                                                                                                         
   Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien bleiben unverändert.                         
                                                                                                                         
   …                                                                                                                     
-                                   ╭───────────────────────────────────────────────────────────────────────────────────╮
-  Dienst                           │ leer                                                                              │
-                                   ╰───────────────────────────────────────────────────────────────────────────────────╯
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
   Port des Dienstes                │ leer                                                                              │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
@@ -35,6 +33,8 @@
                                    ╭───────────────────────────────────────────────────────────────────────────────────╮
   Images bei Übernahme vergleichen │ aus                                                                             ▾ │
                                    ╰───────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten                               tab Nächstes Feld  shift+tab Voriges Feld

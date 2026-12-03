@@ -1,5 +1,6 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
+   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
@@ -15,10 +16,9 @@
                            [!] der Dienst hat die Anfrage abgelehnt: stack      
                            settings: backup.volumes[1]: "old volume" is not a   
                            volume name - Korrigiere das Feld.                   
-                           ╭───────────────────────────────────────────────────╮
-  Befehl                   │ pg_dump, --clean                                  │
-                           ╰───────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 space Umschalten  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten                

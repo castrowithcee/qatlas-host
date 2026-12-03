@@ -1,7 +1,8 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                             ╔═ Back to the state before ═══════════════════════════════════╗                            
   mode      automatic       ║ ⚠ Set demo-stack back to the state before the update run     ║                            
@@ -20,5 +21,4 @@
 │   source example/app      ║ v version only  n/esc/enter cancel                           ║                           │
 │   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
 │     Adds a dark theme.                                                                                               │
-│                                                                                                                      │
-? help  k keys                                                                                                     19/66
+? help  k keys                                                                                                     18/66

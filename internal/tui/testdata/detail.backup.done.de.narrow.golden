@@ -1,24 +1,24 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
+   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
- [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
-  demo-stack                                                                    
+  Backup eines Stacks                                                           
                                                                                 
-  Modus    automatisch                                                          
-  Zustand  deployt                                                              
-  Befunde  1 Warnung                                                            
-        ╔═ Erledigt ═══════════════════════════════════════════════════╗        
-╭─ Image║ Backup des Stacks demo-stack gespeichert.                    ║───────╮
-│ APP_VE║                                                              ║       │
-│   1.4.║ Commit: 222222222222                                         ║       │
-╰───────║                                                              ║───────╯
-╭─ Conta║ [ enter schließen ]                                          ║───────╮
-│ Keine ║ n/esc/enter schließen                                        ║       │
-╰───────╚══════════════════════════════════════════════════════════════╝───────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   Quelle example/app                                                         │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-│                                                                              │
-? Hilfe  k Tasten                                                          19/69
+  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
+  bleiben unverändert.                                                          
+                                                                                
+  …     ╔═ Erledigt ═══════════════════════════════════════════════════╗        
+        ║ Backup des Stacks demo-stack gespeichert.                    ║───────╮
+  Befehl║                                                              ║       │
+        ║ Commit: 222222222222                                         ║───────╯
+        ║                                                              ║═══════╗
+> Aufbew║ [ enter schließen ]                                          ║       ║
+        ║ n/esc/enter schließen                                        ║═══════╝
+        ╚══════════════════════════════════════════════════════════════╝1; leer 
+                           behält 7, wenn kein Alter gesetzt ist                
+                           ╭───────────────────────────────────────────────────╮
+  Höchstalter (Tage)       │ 30                                                │
+                           ╰───────────────────────────────────────────────────╯
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+? Hilfe  k Tasten                                                               

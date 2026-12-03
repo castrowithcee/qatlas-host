@@ -8,11 +8,12 @@ screens: [detail]
 
 The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Changelog, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions.
 
-- {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll. {reload} reads everything again. {back} returns to the area you opened it from.
+- {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to the area you opened it from.
 
-These keys open a form, a list or a question. Nothing changes before its answer:
+The sub-tab line holds the pages Overview, Update rules, Backup, Compose and Check. Overview is the view described here. Each other page is the form of that part of the settings: its fields show at once, and {down} or a click leads into it. {left} and {right} on the sub-tab line change the page. {edit}, {backupform}, {composeform} and {checkform} open their page with the focus in the form. A change of page with unsaved changes asks first.
 
-- {edit} sets the update rules. {backupform} sets the backup. {composeform} sets the compose files. {checkform} sets the check.
+On the overview these keys open a form, a list or a question. Nothing changes before its answer:
+
 - {updatemajor} updates once to the newest major version. It works only while a newer major version is known. The ceiling stays.
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.

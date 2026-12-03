@@ -1,7 +1,8 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -60,5 +61,4 @@
 │ Update  works, automatic                                                                                             │
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
-│   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-I compose  % checks  n set secret  d delete secret  l restore backup  m menu  R reload  1-7 area  q quit  ? help  k keys
+e update rules  b backup  I compose  n set secret  d delete secret  l restore backup  R reload  q quit  ? help  k keys  

@@ -496,7 +496,7 @@ func (m *Model) discardForm() tea.Cmd {
 	f := m.set.form
 	if f.isPage() {
 		// A page stays its form; discarding starts it again and leaves it for the line above.
-		return m.leaveForm(func() tea.Cmd { m.set.form = m.pageForm(f.kind); m.setZone(m.above()); return nil })
+		return m.leaveForm(func() tea.Cmd { m.discardPage(f); m.setZone(m.above()); return nil })
 	}
 	if !f.form.Changed() {
 		m.dropForm()

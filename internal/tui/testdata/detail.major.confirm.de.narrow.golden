@@ -1,5 +1,6 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ demo-stack auf die Major-Version 2.0.0 aktualisieren?                       
                                                                                 
@@ -20,5 +21,4 @@
       2.0.0  Big release                                                        
         Drops the old API.                                                      
                                                                                 
-        - migrate first                                                         
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten           ↑/↓ Scrollen
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten    ↑/↓ Scrollen  19/20

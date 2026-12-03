@@ -8,6 +8,7 @@ screens: ["title:title.checkform"]
 
 This form sets when the stack counts as healthy after a deployment. Saving changes only the check. The check acts from the next deployment, the comparison from the next promotion.
 
+- The form is a page of the stack detail and reads the settings each time it opens. Its fields show at once, {down} or a click leads into it, and {checkform} opens it with the focus in it.
 - {next} and {prev} move between the fields. {enter} chooses on or off in a choice field.
 - Container check: on means the stack counts as healthy only while all its containers run.
 - HTTP check: on means the address or service below must answer as expected. Off ignores the fields below it.
@@ -17,7 +18,7 @@ This form sets when the stack counts as healthy after a deployment. Saving chang
 - Compare images on promotion: on means taking over versions into this stack is refused unless its images are the ones the source runs, by fingerprint. Off by default.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
 - {yes} commits the new settings in the stack folder and pushes where the folder has a remote. {no} or {enter} cancels.
-- {back} discards the form and asks first when something changed.
+- {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
 
 What the HTTP check means for the observation after a major update is explained at Observation in the update rules form.
 

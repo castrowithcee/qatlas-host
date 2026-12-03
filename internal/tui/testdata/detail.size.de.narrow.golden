@@ -1,9 +1,8 @@
 ◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
- [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
-│ 20261023T031000Z-4567cdef                            │
-│   10-23 03:10  11.0 MiB                              │
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
 │ 20261016T031000Z-89abcdef                            │
 │   0 B  unvollständig                                 │
 ╰──────────────────────────────────────────────────────╯
@@ -21,4 +20,5 @@
 │ erfolgreich  10-30 14:02  update  48s                │
 │   20261030T140200Z-0000000c                          │
 │ fehlgeschlagen  10-29 02:00  poll  850ms             │
+│   20261029T020000Z-00000010                          │
 R Neu laden  q Beenden  ? Hilfe  k Tasten               

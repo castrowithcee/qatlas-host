@@ -1,24 +1,24 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Tag-Filter                                                                    
                                                                                 
            ╭───────────────────────────────────────────────────────────────────╮
-  Variable │ APP_VERSION                                                     ▾ │
-           ╰───────────────────────────────────────────────────────────────────╯
-           ╭───────────────────────────────────────────────────────────────────╮
-  Muster   │ leer                                                              │
-           ╰───────────────────────────────────────────────────────────────────╯
-           ╔═══════════════════════════════════════════════════════════════════╗
-> Vorlage  ║ wählen, um das Muster zu füllen                                 ▾ ║
+  Variable ╔═══════════════════════════════════╗                             ▾ │
+           ║ > wählen, um das Muster zu füllen ║───────────────────────────────╯
+           ║   SemVer (1.2.3)                  ║───────────────────────────────╮
+  Muster   ║   CalVer (2025.11.2)              ║                               │
+           ║   Mit Präfix (v1.2.3)             ║───────────────────────────────╯
+           ║   Mit Endung (1.2.3-alpine)       ║═══════════════════════════════╗
+> Vorlage  ╚═══════════════════════════════════╝                             ▾ ║
            ╚═══════════════════════════════════════════════════════════════════╝
-           ╔═══════════════════════════════════╗n kannst                        
-           ║ > wählen, um das Muster zu füllen ║                                
-           ║   SemVer (1.2.3)                  ║                                
-           ║   CalVer (2025.11.2)              ║                                
-           ║   Mit Präfix (v1.2.3)             ║                                
-           ║   Mit Endung (1.2.3-alpine)       ║                                
-           ╚═══════════════════════════════════╝                                
+           füllt das Muster, das du danach ändern kannst                        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
                                                                                 
 [ F2 übernehmen ]  [ esc Verwerfen ]                                            
 enter Auswählen  esc Zurück  esc verwerfen  ? Hilfe  k Tasten   ↑ Hoch  ↓ Runter

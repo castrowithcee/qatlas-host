@@ -1,7 +1,8 @@
 ◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
- [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   ╔═ Backup einspielen ══════════════════════════════╗  
@@ -20,5 +21,4 @@
 │ ╚══════════════════════════════════════════════════╝ │
 │   1.5.0  Spring release  2026-10-29                  │
 │     Adds a dark theme.                               │
-│                                                      │
-? Hilfe  k Tasten                                  19/72
+? Hilfe  k Tasten                                  18/72

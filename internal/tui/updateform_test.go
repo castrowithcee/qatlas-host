@@ -91,9 +91,7 @@ func TestUpdateRulesAreSavedAfterConfirmationAndKeepTheRest(t *testing.T) {
 		t.Fatalf("set %+v\nwant %+v", got.Settings.Update, want.Update)
 	}
 	contains(t, m, "Update rules of the stack demo-stack saved")
-	if m.set.form != nil {
-		t.Fatal("the form stays open after the save")
-	}
+	wantFormReadAgain(t, m, formUpdate)
 }
 
 func TestUpdateSavedWithoutChangeIsRefused(t *testing.T) {

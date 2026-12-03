@@ -1,5 +1,6 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                                                                   
                                                                                                                         
@@ -24,7 +25,6 @@
                            ╭║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
   Höchstalter (Tage)       │║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
                            ╰╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

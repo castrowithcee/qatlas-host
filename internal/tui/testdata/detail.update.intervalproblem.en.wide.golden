@@ -1,14 +1,12 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   Overview  (Update rules)  Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
                                                                                                                         
   Rules of the stack demo-stack. Backup, check and compose files stay as they are.                                      
                                                                                                                         
   …                                                                                                                     
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Ceiling                │ patch                                                                                     ▾ │
-                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Major jump             │ direct                                                                                    ▾ │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -35,6 +33,8 @@
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Promote source         │ mail-relay                                                                                  │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 F2 save  esc discard  F9 help  F4 keys                                          tab next field  shift+tab previous field
