@@ -28,8 +28,11 @@ func registerDeployState(reg *kit.Registry, env Env) error {
 
 func (e Env) checkStoredState(context.Context) ([]kit.Finding, error) {
 	errs := service.StateRefusals(filepath.Join(e.Root, DeployStateDir))
-	if err := hookservice.CheckFormat(filepath.Join(e.Root, hookservice.DefaultConfigPath)); err != nil {
-		errs = append(errs, err)
+	// With the receiver set up, the check hook-config owns its file and its repair.
+	if !deploysetup.HookInstalled(e.Root) {
+		if err := hookservice.CheckFormat(filepath.Join(e.Root, hookservice.DefaultConfigPath)); err != nil {
+			errs = append(errs, err)
+		}
 	}
 	return e.refusalFindings(errs, stateScope{id: "deploy-stored", dir: DeployStateDir, service: deploysetup.Service}), nil
 }

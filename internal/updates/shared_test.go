@@ -80,8 +80,8 @@ func TestSharedVariableRegistryErrorFailsTheVariable(t *testing.T) {
 		if it.Status != engine.UpdateError || it.Selected != "" || it.Error != want {
 			t.Errorf("item = %+v; want error %q", it, want)
 		}
-		if Throttled(it) {
-			t.Errorf("item %+v is throttled", it)
+		if Transient(it) {
+			t.Errorf("item %+v is transient", it)
 		}
 	}
 }
