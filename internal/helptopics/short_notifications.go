@@ -1,0 +1,19 @@
+package helptopics
+
+// The short form of the topic on notifications. The complete text is the topic's own constant, shown in the
+// manpage and with --agent.
+
+const notificationsShort = `A notification channel receives the events it selected. Channels belong to a deploy service, not to a stack, and the commands take --engine as qhost credential does.
+
+- Types: webhook (signed JSON), slack, telegram and smtp. Secrets are never an argument: they are asked for without echo or piped on standard input, stored as credentials and shown nowhere.
+- Events: succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available and check-failed.
+- Without --events a new channel receives all events.
+- Container log lines go only with --send-logs, off by default: then rolled-back and rollback-failed carry the last 10 lines of each container that was not ready. Without it no text of an application leaves the host, only values read from Docker. A password an application prints itself is not replaced, so turn it on only for a channel you trust.
+- qhost notify list needs no sudo for an administrator in the group qhost; add, remove and test need sudo.
+- Delivery runs in the background and is retried; a failing channel never delays or fails a run.
+
+Examples:
+- sudo qhost notify add ops --type webhook --events rolled-back,check-failed
+- sudo qhost notify test ops
+
+The complete text is in the manual: man qhost.`

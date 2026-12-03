@@ -18,18 +18,6 @@ const (
 	shortHelpWidth = 80
 )
 
-// pendingShortHelp lists the commands, by path without the program name, that do not carry a short form yet. It
-// shrinks to empty and is then removed together with its use below.
-var pendingShortHelp = pathSet("notify", "notify add", "notify list", "notify remove", "notify test")
-
-func pathSet(paths ...string) map[string]bool {
-	set := map[string]bool{}
-	for _, p := range paths {
-		set[p] = true
-	}
-	return set
-}
-
 // documentedCommands returns the commands that have a manpage and a Long, with their path without the program name.
 func documentedCommands(t *testing.T) map[string]*cobra.Command {
 	t.Helper()
@@ -54,12 +42,6 @@ func documentedCommands(t *testing.T) map[string]*cobra.Command {
 func TestEveryCommandWithALongTextHasAShortFormAndTheCompleteTextInTheAnnotation(t *testing.T) {
 	for key, c := range documentedCommands(t) {
 		full := c.Annotations[cobracli.FullHelpAnnotation]
-		if pendingShortHelp[key] {
-			if full != "" {
-				t.Errorf("%q has a short form and is no longer pending", key)
-			}
-			continue
-		}
 		if full == "" {
 			t.Errorf("%q has no complete text in the annotation", key)
 			continue
@@ -93,9 +75,6 @@ func TestHelpIsShortAndAgentAndManpageHoldTheCompleteTextOfEveryCommand(t *testi
 	}
 	for key, c := range documentedCommands(t) {
 		full := c.Annotations[cobracli.FullHelpAnnotation]
-		if pendingShortHelp[key] {
-			continue
-		}
 		args := strings.Fields(key)
 		_, short, _ := run(t, append(args, "--help")...)
 		_, agent, _ := run(t, append(args, "--help", "--agent")...)
