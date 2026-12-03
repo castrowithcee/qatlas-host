@@ -45,7 +45,7 @@ func (s *sourceSet) Snapshot() (engine.Snapshot, error) {
 		return engine.Snapshot{}, err
 	}
 	owner := s.resolve().owner
-	out := engine.Snapshot{State: engine.State{Stacks: map[string]engine.StackState{}}, Active: map[string]string{}}
+	out := engine.Snapshot{State: engine.State{Stacks: map[string]engine.StackState{}}, Active: map[string]string{}, Runs: map[string]string{}}
 	if len(snaps) > 0 {
 		first := snaps[0].snap.State
 		out.State.LastPoll, out.State.PollError, out.State.Head, out.State.RemoteHead, out.State.Note =
@@ -61,6 +61,9 @@ func (s *sourceSet) Snapshot() (engine.Snapshot, error) {
 		for name, id := range ss.snap.Active {
 			if _, seen := out.Active[name]; !seen && ownedBy(name, ss.conf) {
 				out.Active[name] = id
+				if run, ok := ss.snap.Runs[name]; ok {
+					out.Runs[name] = run
+				}
 			}
 		}
 	}

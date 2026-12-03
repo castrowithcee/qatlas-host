@@ -22,7 +22,6 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
-	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -246,6 +245,7 @@ type Engine struct {
 
 	mu     sync.Mutex // guards active, closed, holds, idle and wg.Add
 	active map[string]string
+	runs   map[string]string // stack to the id of its run in progress, a subset of active
 	claims map[string]uint64 // takes and frees of claim per stack, see Snapshot.Claims
 	closed bool
 	wg     sync.WaitGroup
@@ -292,7 +292,7 @@ func New(cfg Config) (*Engine, error) {
 	}
 	e := &Engine{
 		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
+		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {
 		e.lock = &sync.Mutex{}
@@ -890,7 +890,7 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 		e.mu.Unlock()
 		return RunInfo{}, fmt.Errorf("create the run log: %w", err)
 	}
-	e.active[st.Name] = id
+	e.active[st.Name], e.runs[st.Name] = id, id
 	e.holds++
 	e.wg.Add(1)
 	e.mu.Unlock()
@@ -1014,28 +1014,6 @@ func (e *Engine) UpdateStoppedContainers(stack string, add, remove []string) err
 		return s, nil
 	})
 	return err
-}
-
-// Snapshot is the state plus the runs active right now (stack to run id).
-type Snapshot struct {
-	State  State
-	Active map[string]string
-	// Claims counts, per stack, the starts and ends of work under the run slot that is no run (an action, a
-	// backup). A change between two snapshots tells that such work overlapped the time between them.
-	Claims map[string]uint64
-}
-
-// Snapshot returns a copy of the engine's state.
-func (e *Engine) Snapshot() (Snapshot, error) {
-	e.mu.Lock()
-	active := make(map[string]string, len(e.active))
-	for k, v := range e.active {
-		active[k] = v
-	}
-	claims := maps.Clone(e.claims)
-	e.mu.Unlock()
-	s, err := e.snapshot()
-	return Snapshot{State: s, Active: active, Claims: claims}, err
 }
 
 // update changes the state, one write of this engine at a time.

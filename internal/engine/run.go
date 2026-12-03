@@ -204,10 +204,7 @@ func (r *run) record(out outcome, freeSlot bool) RunRecord {
 	if e.afterResult != nil {
 		e.afterResult(rec.Stack)
 	}
-	if freeSlot {
-		delete(e.active, rec.Stack)
-		e.mu.Unlock()
-	}
+	e.endRun(rec.Stack, freeSlot)
 	if uerr != nil {
 		e.cfg.Logger.Error("run result not recorded", "run", rec.ID, "error", uerr)
 	}

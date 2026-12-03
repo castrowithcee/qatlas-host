@@ -130,7 +130,7 @@ sr_run_done() {
 # sr_idle succeeds when the instance of $rootless_user has no run of demo-rootless in progress and has finished one.
 sr_idle() {
 	qd --output json status | jq -e --arg p "instance.$rootless_user.stack.demo-rootless." '
-		(.[$p + "active_run"] // "") == "" and (.[$p + "last_run"] // "") != ""' >/dev/null
+		(.[$p + "active_run"] // "") == "" and (.[$p + "busy"] // "") == "" and (.[$p + "last_run"] // "") != ""' >/dev/null
 }
 
 # scenario_source_engine proves that commands reach the deploy service of the engine that has the stack, on the
@@ -228,7 +228,7 @@ pe_stack_runs() {
 # pe_idle succeeds when the instance of $rootless_user has no run of demo-proposed in progress and has finished one.
 pe_idle() {
 	qd --output json status | jq -e --arg p "instance.$rootless_user.stack.demo-proposed." '
-		(.[$p + "active_run"] // "") == "" and (.[$p + "last_run"] // "") != ""' >/dev/null
+		(.[$p + "active_run"] // "") == "" and (.[$p + "busy"] // "") == "" and (.[$p + "last_run"] // "") != ""' >/dev/null
 }
 
 # scenario_proposal_engine proves a proposal for the instance of a rootless engine: an administrator without sudo
@@ -308,7 +308,7 @@ tc_runs() {
 # tc_idle succeeds when the instance of $rootless_user has no run of the stack $1 in progress and has finished one.
 tc_idle() {
 	qd --output json status | jq -e --arg p "instance.$rootless_user.stack.$1." '
-		(.[$p + "active_run"] // "") == "" and (.[$p + "last_run"] // "") != ""' >/dev/null
+		(.[$p + "active_run"] // "") == "" and (.[$p + "busy"] // "") == "" and (.[$p + "last_run"] // "") != ""' >/dev/null
 }
 
 # tc_has_flat succeeds when the text $1 stands on the screen of the interface once its line breaks and the runs of
@@ -471,7 +471,7 @@ bkr_head() {
 # bkr_settled succeeds when the instance has no run of demo-rootless in progress, has deployed the head and ended
 # its last run as succeeded.
 bkr_settled() {
-	[ -z "$(bkr_field active_run)" ] && [ "$(bkr_field deployed)" = "$(bkr_head)" ] && [ "$(bkr_field last_run)" = succeeded ]
+	[ -z "$(bkr_field active_run)" ] && [ -z "$(bkr_field busy)" ] && [ "$(bkr_field deployed)" = "$(bkr_head)" ] && [ "$(bkr_field last_run)" = succeeded ]
 }
 
 # bkr_restart restarts the instance, which makes it poll at once, and waits until it answers.
@@ -503,7 +503,7 @@ bkr_next_run() {
 
 # bkr_finished succeeds when demo-rootless has no run in progress and the log of the run $1 has its result line.
 bkr_finished() {
-	[ -z "$(bkr_field active_run)" ] && qd stack log "$1" --engine "$bk_engine" | grep -q ' result '
+	[ -z "$(bkr_field active_run)" ] && [ -z "$(bkr_field busy)" ] && qd stack log "$1" --engine "$bk_engine" | grep -q ' result '
 }
 
 # bkr_settings replaces the settings of demo-rootless with the YAML $1. A run of the stack that is active at that

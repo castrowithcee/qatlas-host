@@ -19,19 +19,24 @@ stack_field() {
 	qd --output json status | sed -n "s/.*\"stack\\.$1\\.$2\": *\"\\([^\"]*\\)\".*/\\1/p"
 }
 
-# stack_settled succeeds when the stack has no run in progress and its last run ended with the given result.
+# stack_free succeeds when nothing holds the stack: no run in progress (active_run) and no other work (busy).
+stack_free() {
+	[ -z "$(stack_field "$1" active_run)" ] && [ -z "$(stack_field "$1" busy)" ]
+}
+
+# stack_settled succeeds when the stack is free and its last run ended with the given result.
 stack_settled() {
-	[ -z "$(stack_field "$1" active_run)" ] && [ "$(stack_field "$1" last_run)" = "$2" ]
+	stack_free "$1" && [ "$(stack_field "$1" last_run)" = "$2" ]
 }
 
-# stack_idle succeeds when the stack has no run in progress and has finished at least one.
+# stack_idle succeeds when the stack is free and has finished at least one.
 stack_idle() {
-	[ -z "$(stack_field "$1" active_run)" ] && [ -n "$(stack_field "$1" last_run)" ]
+	stack_free "$1" && [ -n "$(stack_field "$1" last_run)" ]
 }
 
-# run_finished succeeds when the log of the run has its result line and the stack has no run in progress.
+# run_finished succeeds when the log of the run has its result line and the stack is free.
 run_finished() {
-	[ -z "$(stack_field "$1" active_run)" ] && qd stack log "$2" | grep -q ' result '
+	stack_free "$1" && qd stack log "$2" | grep -q ' result '
 }
 
 # status_field prints one top-level field of qhost status.
@@ -67,11 +72,11 @@ newest_run() {
 
 # next_run waits up to 120 seconds plus $3 seconds for a run of the stack other than the run id $2, active or
 # already finished, and prints its id. Recorded runs are listed only once they have ended, so an active run is
-# read from the status; a stack held while its step waits for its turn shows no run id there yet.
+# read from the status; a stack held while its step waits for its turn shows no run id there yet, only busy.
 next_run() {
 	i=0
 	while :; do
-		id=$(stack_field "$1" active_run | grep -o '^[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}$' || true)
+		id=$(stack_field "$1" active_run)
 		[ -n "$id" ] || id=$(newest_run "$1")
 		if [ -n "$id" ] && [ "$id" != "$2" ]; then
 			printf '%s' "$id"
@@ -262,5 +267,5 @@ window_done() {
 
 # interval_updated succeeds once demo-stack runs the version $1 and has no run in progress.
 interval_updated() {
-	[ "$(stack_images demo-stack)" = "registry.$domain/demo/app:$1" ] && [ -z "$(stack_field demo-stack active_run)" ]
+	[ "$(stack_images demo-stack)" = "registry.$domain/demo/app:$1" ] && stack_free demo-stack
 }
