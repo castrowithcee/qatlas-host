@@ -351,7 +351,7 @@ func (u stackUpdater) report(ctx context.Context, st stacks.Stack, check engine.
 	if cur, _, err := u.upd.eng.Stack(name); err == nil {
 		failed = cur.FailedVersions
 	}
-	for _, it := range check.Items {
+	for _, it := range onePerVariable(check.Items) {
 		if it.Status == engine.UpdateAvailable && it.Selected != failed[it.Variable] {
 			items = append(items, it)
 			u.log.Info("update available", "event", "update-available", "stack", name, "mode", stacks.ModeManual,

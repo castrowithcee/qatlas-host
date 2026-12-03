@@ -420,7 +420,7 @@ scenario_tui_setup() {
 	tui_send Escape
 	tui_send 2
 	tui_folder_to "$local_dir"
-	tui_wait 'd release' 10
+	tui_wait_action 'd release' 10
 	tui_send d
 	tui_wait "Release the stack folder $local_dir" 10
 	list_has_path "$local_dir" || fail "the question already released $local_dir"
