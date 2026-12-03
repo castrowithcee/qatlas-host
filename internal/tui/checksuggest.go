@@ -153,7 +153,7 @@ func (m *Model) probeSuggestion(f *settingsForm) tea.Cmd {
 	}
 	i := s.chosen(f)
 	s.busy, s.note = true, ""
-	args := control.CheckSuggestArgs{Stack: f.stack, Service: s.items[i].Service, Probe: true}
+	args := control.CheckSuggestArgs{Stack: f.stack, Service: s.items[i].Service, Port: s.items[i].Port, Probe: true}
 	ctx := m.engineCtx(m.stackEngineOf(f.stack))
 	return func() tea.Msg {
 		r, err := cb.CheckSuggest(ctx, args)

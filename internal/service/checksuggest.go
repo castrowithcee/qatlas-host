@@ -51,17 +51,8 @@ func (s *checkSuggestService) handle(ctx context.Context, raw json.RawMessage) (
 	// not running or an engine that cannot answer just gives fewer suggestions.
 	runtime, _ := compose.RuntimePorts(sctx, s.docker, st.Name, stacks.RuntimeServices(st, s.rootless))
 	found := stacks.SuggestHTTPChecks(st, s.rootless, runtime)
-	if a.Service != "" {
-		var kept []stacks.HTTPSuggestion
-		for _, f := range found {
-			if f.Service == a.Service {
-				kept = append(kept, f)
-			}
-		}
-		if len(kept) == 0 {
-			return nil, control.NewError(control.CodeInvalid, "the stack has no such service with a port to suggest")
-		}
-		found = kept
+	if found, err = narrowSuggestions(found, a); err != nil {
+		return nil, err
 	}
 	for _, f := range found {
 		res.Suggestions = append(res.Suggestions, control.CheckSuggestion{
@@ -79,6 +70,23 @@ func (s *checkSuggestService) handle(ctx context.Context, raw json.RawMessage) (
 		s.probe(sctx, st.Name, found, res.Suggestions)
 	}
 	return res, nil
+}
+
+// narrowSuggestions keeps the suggestions for the service and, when given, the port the arguments name.
+func narrowSuggestions(found []stacks.HTTPSuggestion, a control.CheckSuggestArgs) ([]stacks.HTTPSuggestion, error) {
+	if a.Service == "" {
+		return found, nil
+	}
+	var kept []stacks.HTTPSuggestion
+	for _, f := range found {
+		if f.Service == a.Service && (a.Port == 0 || f.Port == a.Port) {
+			kept = append(kept, f)
+		}
+	}
+	if len(kept) == 0 {
+		return nil, control.NewError(control.CodeInvalid, "the stack has no such service with a port to suggest")
+	}
+	return kept, nil
 }
 
 // ownStack finds the stack among those this service owns, readable.

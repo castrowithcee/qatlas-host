@@ -78,7 +78,7 @@ func TestCheckLiveRequestShowsStatusAndTextsNeverContent(t *testing.T) {
 	send(m, "ctrl+x")
 	contains(t, m, "Asked: status 200, text found, excluded text absent, as expected")
 	last := b.checkSuggests[len(b.checkSuggests)-1]
-	if !last.Probe || last.Service != "app" || last.Stack != "demo-stack" {
+	if !last.Probe || last.Service != "app" || last.Port != 80 || last.Stack != "demo-stack" {
 		t.Fatalf("the live request was %+v", last)
 	}
 	if strings.Contains(m.render(), "\x1b[31m") {

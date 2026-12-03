@@ -67,6 +67,23 @@ func TestCheckSuggestUnknownImageIsWeak(t *testing.T) {
 	}
 }
 
+func TestCheckSuggestProbeOfOnePortAsksOnlyThatPort(t *testing.T) {
+	var hits []string
+	h, _ := checkSuggestHarness(t, "services:\n  app:\n    image: example/app:${NC_VERSION}\n    ports: ['8080:80', '8081:81']\n", &hits)
+	var res control.CheckSuggestResult
+	if err := h.call(control.CheckSuggestCommand, control.CheckSuggestArgs{Stack: "demo-stack", Service: "app", Port: 80, Probe: true}, &res); err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Suggestions) != 1 || res.Suggestions[0].Port != 80 || len(hits) != 1 {
+		t.Fatalf("suggestions = %+v, requests = %v", res.Suggestions, hits)
+	}
+	err := h.call(control.CheckSuggestCommand, control.CheckSuggestArgs{Stack: "demo-stack", Service: "app", Port: 9, Probe: true}, nil)
+	wantCode(t, err, control.CodeInvalid)
+	if len(hits) != 1 {
+		t.Fatalf("a refused call made requests: %v", hits)
+	}
+}
+
 func TestCheckSuggestRootlessWithoutPublishedPortHasNone(t *testing.T) {
 	h := boundWith(t, nil, map[string]string{"demo-stack/compose.yaml": "services:\n  app:\n    image: nextcloud:${NC_VERSION}\n    expose: ['80']\n",
 		"demo-stack/.env": "NC_VERSION=29.0.1\n"}, withDocker(&fakeDocker{}), func(c *service.Config) { c.Engine = "rootless:test" })

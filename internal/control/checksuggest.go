@@ -13,10 +13,12 @@ const CheckSuggestCommand = "check.suggest"
 const CheckSuggestTimeout = 30 * time.Second
 
 // CheckSuggestArgs are the arguments of CheckSuggestCommand. A Service narrows the answer to the suggestions
-// for that service of the stack; it never names an address.
+// for that service of the stack, a Port with it to the one for that port, so a probe asks only once; neither
+// names an address.
 type CheckSuggestArgs struct {
 	Stack   string `json:"stack"`
 	Service string `json:"service,omitempty"`
+	Port    int    `json:"port,omitempty"`
 	Probe   bool   `json:"probe,omitempty"`
 }
 
