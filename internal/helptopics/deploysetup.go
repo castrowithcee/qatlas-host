@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(20, helptopics.Topic{Name: "deploy-setup", Short: "The deploy service as its own service, and an instance per rootless engine: what the setup creates and why", Text: deployServiceTopic})
+	register(20, helptopics.Topic{Name: "deploy-setup", Short: "The deploy service as its own service, and an instance per rootless engine: what the setup creates and why", Text: deploySetupShort, Full: deployServiceTopic})
 }
 
 const deployServiceTopic = `qhost runs as two services. The host service runs as the system user qhost without access to the container engine. The deploy service rolls out the stacks and runs as root, which it is practically through the container engine anyway, confined by a systemd sandbox to the stack folders and its own channel in /run/qhost-deploy and state in /var/lib/qhost-deploy. The deploy service cannot read the state of the host service or reach its channel.

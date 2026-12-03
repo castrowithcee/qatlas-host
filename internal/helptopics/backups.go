@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(100, helptopics.Topic{Name: "backups", Short: "Backing up and restoring the data of a stack", Text: backupsTopic})
+	register(100, helptopics.Topic{Name: "backups", Short: "Backing up and restoring the data of a stack", Text: backupsShort, Full: backupsTopic})
 }
 
 const backupsTopic = `A backup saves the data of one stack while the stack is stopped, so the copy is consistent. What is saved is listed in the backup section of the stack settings (see qhost help stack-settings); a stack without that section has the default backup, see Default below. Backups are kept in the service's state directory under backups/<stack>/<backup>, readable by the service user only.

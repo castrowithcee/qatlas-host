@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(170, helptopics.Topic{Name: "host-admin", Short: "Read and change the users, groups and folder permissions of the host", Text: hostAdminTopic})
+	register(170, helptopics.Topic{Name: "host-admin", Short: "Read and change the users, groups and folder permissions of the host", Text: hostAdminShort, Full: hostAdminTopic})
 }
 
 const hostAdminTopic = `The host commands read the local users, groups and folder permissions and change them through registered actions. Reading changes nothing and runs without sudo for root and for the administrators of the group qhost, everyone else gets one line and exit code 1. Changing needs root.

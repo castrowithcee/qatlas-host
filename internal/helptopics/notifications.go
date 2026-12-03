@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(130, helptopics.Topic{Name: "notifications", Short: "Notification channels: events, types and secrets", Text: notificationsTopic})
+	register(130, helptopics.Topic{Name: "notifications", Short: "Notification channels: events, types and secrets", Text: notificationsShort, Full: notificationsTopic})
 }
 
 const notificationsTopic = `A notification channel receives the events it selected. Channels belong to a deploy service, not to a stack: the one of the system engine and the instance of each rootless engine keep their own, and the commands take --engine as qhost credential does (see qhost help credentials). Commands (list runs without sudo for an administrator in the group qhost, the rest needs sudo; the service must run):

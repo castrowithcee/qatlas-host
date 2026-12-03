@@ -18,13 +18,25 @@ func TestSourcesTopicNamesTheGitCheckAndNoLongerAdvisesGroupAccess(t *testing.T)
 	}
 }
 
-func TestSourcesShortFormIsShortAndPointsToTheManpage(t *testing.T) {
-	if n := strings.Count(sourcesShort, "\n") + 1; n > 24 {
-		t.Errorf("the short sources topic has %d lines, at most 24", n)
+func TestEveryTopicHasAShortFormThatPointsToTheManpage(t *testing.T) {
+	for _, topic := range All() {
+		// A complete text that already fits may be repeated by the short form with its example and reference.
+		if topic.Full == "" || (strings.Count(topic.Full, "\n")+1 > 24 && len(topic.Text) >= len(topic.Full)) {
+			t.Errorf("topic %q: the short form (%d bytes) must be shorter than the complete text (%d bytes)", topic.Name, len(topic.Text), len(topic.Full))
+		}
+		if n := strings.Count(topic.Text, "\n") + 1; n > 24 {
+			t.Errorf("topic %q: the short form has %d lines, at most 24", topic.Name, n)
+		}
+		if !strings.Contains(topic.Text, "The complete text is in the manual: man qhost.") {
+			t.Errorf("topic %q: the short form does not point to the manpage", topic.Name)
+		}
+		if !strings.Contains(topic.Text, "Example") {
+			t.Errorf("topic %q: the short form has no example", topic.Name)
+		}
 	}
-	if !strings.Contains(sourcesShort, "man qhost") {
-		t.Error("the short sources topic does not point to the manpage")
-	}
+}
+
+func TestSourcesTopicCarriesBothForms(t *testing.T) {
 	for _, topic := range All() {
 		if topic.Name == "sources" && (topic.Full != sourcesTopic || topic.Text != sourcesShort) {
 			t.Error("the sources topic does not carry both forms")

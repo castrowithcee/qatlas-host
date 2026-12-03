@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(80, helptopics.Topic{Name: "stack-settings", Short: "Stack settings", Text: stackSettingsTopic})
+	register(80, helptopics.Topic{Name: "stack-settings", Short: "Stack settings", Text: stackSettingsShort, Full: stackSettingsTopic})
 }
 
 const stackSettingsTopic = `The settings of a stack say how qhost updates, backs up and checks it. They live in the stacks repository as .qatlas/qhost/<stack>.yaml in its root, one file per stack, named by the stack's Compose project name. A stack without settings is deployed but never updated.

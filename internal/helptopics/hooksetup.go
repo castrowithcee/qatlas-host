@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(30, helptopics.Topic{Name: "hook-setup", Short: "The webhook receiver as its own service: setup, address, port, HTTPS through a reverse proxy, and what it may and may not do", Text: hookServiceTopic})
+	register(30, helptopics.Topic{Name: "hook-setup", Short: "The webhook receiver as its own service: setup, address, port, HTTPS through a reverse proxy, and what it may and may not do", Text: hookSetupShort, Full: hookServiceTopic})
 }
 
 const hookServiceTopic = `The webhook receiver is a third service, qhost-hook. It listens on one address, accepts only calls to a secret address of a stack, discards what a call sends and drops an empty marker file for that stack, which the deploy service of the stack reads. It exists after a person sets it up; the installer does not.

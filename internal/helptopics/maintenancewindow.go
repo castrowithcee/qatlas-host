@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(120, helptopics.Topic{Name: "maintenance-window", Short: "The maintenance window: one window for the host, an own one per deploy service, where it is kept and how a change reaches the services", Text: maintenanceWindowTopic})
+	register(120, helptopics.Topic{Name: "maintenance-window", Short: "The maintenance window: one window for the host, an own one per deploy service, where it is kept and how a change reaches the services", Text: maintenanceWindowShort, Full: maintenanceWindowTopic})
 }
 
 const maintenanceWindowTopic = `In the maintenance window every deploy service asks the registries for the versions of its stacks and updates the stacks in automatic mode (see qhost window --help). It updates them in name order, one after another: each update waits for the run before and for the host to calm down, as every run does (see qhost help runs). A stack whose registry limits requests or cannot be reached is asked again after the others, with a wait that starts at one minute, doubles up to 15 minutes and is longer when the registry asks for it, as long as the window is open. A stack whose check still failed when the repeats end sends the notification check-failed (qhost help notifications). Once a run of the window ends not-ready, the window begins no further stack until it opens again, and once it has closed nothing new begins. One window is set for the whole host and applies to every deploy service, the one of the system engine and the instance of each rootless engine. A service can have an own window instead and can follow the host again.

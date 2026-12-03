@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(40, helptopics.Topic{Name: "credentials", Short: "The deploy keys and stored credentials", Text: credentialsTopic})
+	register(40, helptopics.Topic{Name: "credentials", Short: "The deploy keys and stored credentials", Text: credentialsShort, Full: credentialsTopic})
 }
 
 const credentialsTopic = `The service keeps its own secrets in a private store that only the service user can read. Listing the credentials runs without sudo for an administrator in the group qhost; setting and deleting need sudo, because they change the service.

@@ -59,7 +59,7 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 	}
 	state := &notRunning{}
 	root.AddCommand(newVersionCommand(program), newRunCommand(), newStatusCommand(program, state),
-		newKeyCommand(program, state, secrets), newRepoCommand(program, state), withSourceHelp(newSourceCommand(program, state)), newStackCommand(program, state, secrets),
+		newKeyCommand(program, state, secrets), newRepoCommand(program, state), newSourceCommand(program, state), newStackCommand(program, state, secrets),
 		newWindowCommand(program, state), newCredentialCommand(program, state, secrets), newNotifyCommand(program, state, secrets), newProposalCommand(program, state, secrets),
 		newTUICommand(), newSelfUpdateCommand(program), newDeployServiceCommand(program), newHookServiceCommand(program), newHookCommand(program, state),
 		newContainerCommand(program, state), newGrantCommand(program, state), newServiceCommand(program, state), newAuditCommand(program, state), newHostCommand(program, state, secrets), newDiagnoseCommand(program, secrets),
@@ -69,6 +69,7 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 		return nil, nil, nil, err
 	}
 	root.AddCommand(doctorCmd)
+	applyShortHelp(root)
 	addYesFlags(program, root)
 	return root, program, state, nil
 }

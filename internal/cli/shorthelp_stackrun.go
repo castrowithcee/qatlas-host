@@ -1,0 +1,172 @@
+package cli
+
+// stackRunShortHelp is the short form of the commands under 'stack' that update, return, start or stop stacks.
+var stackRunShortHelp = map[string]string{
+	"stack": `The stack commands act on the stacks of the bound stacks repository through the running service.
+
+- Run 'qhost stack <command> --help' for one command.
+
+Example:
+  qhost stack list`,
+
+	"stack list": `list reads the working copy of the bound stacks repository and lists each stack with its image version variables, their current values, its update mode, ceiling and trigger.
+
+- A stack with a promote source shows it and the versions it runs. A stack that cannot be read shows its problem and does not hide the others.
+- The column findings counts the errors and warnings of 'qhost stack check'.
+- Run it after 'qhost repo set'; it reads the working copy as it is and does not fetch. It needs no sudo for an administrator in the group qhost.
+- On a host with several deploy services it asks all of them; each entry shows its engine.
+
+Example:
+  qhost stack list`,
+
+	"stack update": `update moves the image version variables of each named stack to the version its settings allow, asking the registries now.
+
+- --version names the version instead, also above the ceiling, for exactly one stack; --var names the variable it raises if the stack has several.
+- Each step pulls the new version first, stops the stack, backs up its data if it has backup rules, commits the version to .env, pushes it, starts and checks the stack. A failing step is rolled back; one that ends not-ready is not.
+- A version whose update failed is locked for its variable until a higher one appears; --version with exactly that version tries it again.
+- A stack that has no settings, was never deployed, has local changes, is paused or runs refuses the whole call. Exit code 1: not updated, 4: not-ready.
+- Run it with sudo; one stack without --version also runs without sudo when a grant for update.run covers it.
+
+Example:
+  sudo qhost stack update shop`,
+
+	"stack updates": `updates lists, per stack and image version variable, the current version, the version the settings allow (available) and major_available, which is never taken automatically.
+
+- Without --refresh it shows the last check with its time; --refresh asks the registries now and needs sudo, or a grant for update.check for named stacks.
+- --changelog shows the release notes instead.
+- --suggest <stack> shows the tag filter derived from the running version, the tags that pass it and the changelog repository; --var and --filter narrow it. Nothing is stored and it needs no sudo.
+- Statuses: current, update, not-comparable, error. Without update.tags only complete MAJOR.MINOR.PATCH tags are candidates.
+
+Example:
+  qhost stack updates --refresh`,
+
+	"stack promote": `promote sets every image version variable of <target> whose image <source> also runs to the version the source runs.
+
+- The versions come from the commit the source deployed last. The run is an update of the target with the same steps and rollback on failure; 'qhost stack rollback' goes back afterwards.
+- With one argument the source is the update.promote_source setting of the target. A lower version is refused, the same version succeeds with nothing to do.
+- The source is refused when its last run did not succeed or it is not healthy.
+- Without --confirm it shows the versions and changes nothing. --confirm is bound to the source commit shown; --source-commit runs exactly that one. Exit code 1: not succeeded, 4: not-ready.
+- Needs sudo. See 'qhost help promote'.
+
+Example:
+  sudo qhost stack promote staging shop --confirm`,
+
+	"stack rollback": `rollback sets the image version variables that the update run <run> changed back to the values they had before it.
+
+- Run ids come from 'qhost stack runs <stack>'. The run must be an update step that succeeded or ended not-ready.
+- --restore-data or --keep-data is required: restore puts back the backup the update made and loses everything written since; keep leaves the data, which an older version may not understand. See 'qhost help backups'.
+- It is a secured run of its own, rolled back like any run when it fails. After a success the stack is pinned until 'qhost stack unpin'.
+- It asks first (default no); without a terminal it needs --yes, with --agent always. Exit code 1: failed, 4: not-ready. Run it with sudo.
+
+Example:
+  sudo qhost stack rollback shop <run> --keep-data`,
+
+	"stack start": `start starts the existing, stopped containers of the stack, clears the stopped mark and runs the stack's check.
+
+- It never creates containers: a stack that was never deployed or whose containers are removed fails; deploy it with 'qhost stack deploy'.
+- It is refused while a run is active. It asks first (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
+- See 'qhost help containers' and 'qhost help grants'.
+
+Example:
+  sudo qhost stack start shop`,
+
+	"stack stop": `stop stops the containers of the stack without removing them and sets the stopped mark.
+
+- New commits, the maintenance window and updates leave the stack stopped, and 'qhost status' and 'qhost stack list' show it. Only 'qhost stack start' clears the mark.
+- It is refused while a run is active. It asks first (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
+- During the observation after an update it turns off the monitoring and with it the automatic return.
+
+Example:
+  sudo qhost stack stop shop`,
+
+	"stack restart": `restart restarts the containers of the stack and runs the stack's check.
+
+- A stack stopped through qhost is refused: use start.
+- It is refused while a run is active. It asks first (default no); without a terminal it needs --yes, with --agent always.
+- Run it with sudo, or without when a grant for stack.restart covers the stack. During the observation after an update it interrupts a data migration that still runs.
+
+Example:
+  sudo qhost stack restart shop`,
+
+	"stack datadir": `datadir creates the data directories that the finding 'data-dir-missing' of the stack lists, below the stack folder, then starts a run like 'qhost stack deploy'.
+
+- Without a finding it changes nothing. --owner UID:GID defaults to the one the finding proposes; --mode defaults to 0750.
+- Existing directories are never changed, nothing outside the stack folder is touched, and a symlink on the way refuses the command.
+- It prints what it would create and asks first (default no); without a terminal it needs --yes, with --agent always. Needs sudo.
+- See 'qhost help data-directories'.
+
+Example:
+  sudo qhost stack datadir shop --owner 1000:1000`,
+
+	"stack size": `size shows the last measurement of one stack or, without an argument, of every stack.
+
+- It shows the size of data/, each named volume and image, the last backup, the expected next backup, the free space where backups are kept and the time measured; 'at least' marks a part measured only partly.
+- A line warns when the free space is below the expected backup; nothing is blocked.
+- --measure measures now, which can take a while, and needs the stack. The service also measures at the first deploy, before a backup and every six hours.
+- It needs no sudo for an administrator in the group qhost. See 'qhost help backups'.
+
+Example:
+  qhost stack size shop --measure`,
+}
+
+// stackConfigShortHelp is the short form of the commands under 'stack secret' and 'stack settings'.
+var stackConfigShortHelp = map[string]string{
+	"stack secret": `The secrets of a stack live in its secrets.env, which exists on this host only and is never versioned.
+
+- A key stands in secrets.env or in .env, never in both. Values are never shown or logged.
+- A change does not redeploy the stack: it applies at the next deployment, so run 'qhost stack deploy <stack>' afterwards.
+- list needs no sudo for an administrator in the group qhost; set and delete need sudo.
+
+Example:
+  qhost stack secret list shop`,
+
+	"stack secret set": `set stores the value of a secret key in the secrets.env of the stack and replaces an existing key.
+
+- The value is read without echo at a terminal, otherwise from standard input; it is never an argument.
+- A key has 1 to 128 characters (letters, digits, '_', '.', '-'), starting with a letter or '_'. A value has 4 to 8192 bytes of text without control characters.
+- A key that already stands in .env is refused. The file is created with mode 0600. The command waits for a run of the stack to end.
+
+Example:
+  sudo qhost stack secret set shop DB_PASSWORD`,
+
+	"stack secret list": `list shows the keys in the secrets.env of the stack, never their values.
+
+Example:
+  qhost stack secret list shop`,
+
+	"stack secret delete": `delete removes the key from the secrets.env of the stack and keeps the rest of the file.
+
+- The stack is not redeployed; a deployment without a key the Compose files need fails.
+- The value is lost: at a terminal it asks first (default no); without a terminal it needs --yes, with --agent always.
+
+Example:
+  sudo qhost stack secret delete shop DB_PASSWORD --yes`,
+
+	"stack settings": `settings shows the settings of the stack with every default written out. The service keeps them in the stacks repository and changes them only on request.
+
+- --output json gives the object 'stack settings set' takes as its settings member. Human formats also show backup_source and backup_saves.
+- The object has the members version, compose, update, backup, check and promote, each optional except version; 'qhost help stack-settings' describes them.
+- A stack without settings is deployed but never updated.
+- set replaces the settings, remove deletes them; both commit and push to the stacks repository.
+
+Example:
+  qhost stack settings shop --output json`,
+
+	"stack settings set": `set replaces all settings of the stack with the object read from --file, as YAML or JSON; '-' reads standard input.
+
+- A member left out takes its default, so give the whole object, for example the settings member of 'qhost stack settings <stack> --output json' with the changes made.
+- The service checks the settings, commits them, pushes the commit and moves the working copy to it; the deploy key needs write access to the branch. It waits until no run is active.
+- Settings that do not fit change nothing; equal settings commit nothing (changed false).
+
+Example:
+  sudo qhost stack settings set shop --file settings.yaml`,
+
+	"stack settings remove": `remove deletes the settings of the stack: the service commits the removal of its settings file and pushes the commit.
+
+- The deploy key needs write access to the branch. It waits until no run is active.
+- Afterwards the stack is deployed but never updated, and its backup, check and compose settings are gone.
+- A stack without settings is reported and nothing is committed.
+
+Example:
+  sudo qhost stack settings remove shop`,
+}

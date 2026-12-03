@@ -156,7 +156,7 @@ func TestContainerEngineFailureIsNamed(t *testing.T) {
 }
 
 func TestContainersHelpTopic(t *testing.T) {
-	code, out, _ := run(t, "help", "containers")
+	code, out, _ := run(t, "help", "containers", "--agent")
 	if code != 0 || !strings.Contains(out, "--docker-socket") || !strings.Contains(out, "never their values") {
 		t.Fatalf("help: %d %q", code, out)
 	}
