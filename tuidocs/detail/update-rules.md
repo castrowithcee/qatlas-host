@@ -22,6 +22,7 @@ In the editor:
 - For a variable without an entry the editor lists a suggestion, marked as such. {edit} on it opens it as a new entry.
 - A tag filter shows a preview of the matching tags, newest first, and the version qhost would choose. It asks the registry after a short pause in the typing. The Template choice fills the pattern, which you can edit freely.
 
+Ceiling major always follows the newest version, also across major versions, and the major jump sets the way. For a single jump leave the ceiling and use {updatemajor} in the stack detail.
 The question marks a change to mode automatic, ceiling major, major jump direct or observation off.
 A failure within the observation time rolls the update back with its backup, so data written since is lost. Set it to cover the migration after a major update and set the HTTP check in the check form too, because a healthcheck that is already green does not catch its errors.
 Nothing is stored before the form itself is saved. A suggestion is no setting until you apply it and save the form.

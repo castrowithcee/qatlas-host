@@ -1,14 +1,17 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups                                 
+>  Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse qhost sofort einen Stack    │
-│ prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf 127.0.0.1:8480. Die Adresse kann vorher gewählt      │
-│ werden.                                                                                                              │
+│ prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf 127.0.0.1:8480, wenn unten keine andere Adresse      │
+│ steht.                                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
+          ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Adresse │ leer                                                                                                       │
+          ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -17,8 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-e Adresse  esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                                   
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+← vorherige Seite  → nächste Seite  e Adresse  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten            

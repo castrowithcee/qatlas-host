@@ -77,7 +77,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 	if !d.cl.loading {
 		d.cl.loading = true
 		cmds = append(cmds, func() tea.Msg {
-			res, err := b.Changelog(ctx, stack)
+			res, err := b.Changelog(ctx, control.ChangelogArgs{Stack: stack})
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}

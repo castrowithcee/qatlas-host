@@ -1,14 +1,15 @@
 ◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups                                 
+>  Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                           [ e Adresse ]
 ╭─ Webhooks ─────────────────────────────────────────────────────────────────────────────────────────────────── läuft ─╮
-│ Adresse: 0.0.0.0:8480                                                                                                │
 │ Hooks: 1                                                                                                             │
 │ Die Adresse ist nicht lokal und der Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy sollte HTTPS bieten. │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
+          ╭────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Adresse │ 0.0.0.0:8480                                                                                               │
+          ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         
@@ -19,6 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                                              
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+← vorherige Seite  → nächste Seite  e Adresse  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten            

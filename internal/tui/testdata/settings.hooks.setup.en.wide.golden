@@ -1,16 +1,16 @@
 ◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
+>  General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                    [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. A first     │
-│ setup listens only on this host, on 127.0.0.1:8480; the address can be chosen before.                                │
+│ setup listens only on this host, on 127.0.0.1:8480, unless the address below says otherwise.                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                             ╔═ Webhook receiver ═══════════════════════════════════════════╗                            
-                            ║ ⚠ Set up the webhook receiver on 127.0.0.1:8480?             ║                            
-                            ║                                                              ║                            
-                            ║ This creates the system user qhost-hook, its configuration   ║                            
+          ╭─────────────────║ ⚠ Set up the webhook receiver on 127.0.0.1:8480?             ║───────────────────────────╮
+  Address │ empty           ║                                                              ║                           │
+          ╰─────────────────║ This creates the system user qhost-hook, its configuration   ║───────────────────────────╯
                             ║ and the unit qhost-hook.service and starts it. It changes    ║                            
                             ║ nothing for the stacks.                                      ║                            
                             ║                                                              ║                            
@@ -20,5 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
 ? help  k keys                                                                                                          

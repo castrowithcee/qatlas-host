@@ -6,10 +6,11 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
 // The page of the webhook receiver; the address of a hook is never part of it.
-var toHooks = keys("3", "up", "right", "right", "right", "right", "down")
+var toHooks = keys("3", "up", "right", "right", "right", "right")
 
 const reportHookSetup = `{"set_up":true,"changed":true,"steps":3,"unit":"qhost-hook.service","listen":"127.0.0.1:8480"}`
 
@@ -27,7 +28,7 @@ var (
 	hookStopped = HookServiceInfo{SetUp: true, Listen: "127.0.0.1:8480"}
 	hookBadFile = HookServiceInfo{SetUp: true, Running: true, Problem: "read /etc/qhost-hook/config.json: invalid character"}
 	typeAddress = func(old, addr string) []string {
-		return seq(toHooks, keys("e"), slices.Repeat(keys("backspace"), len(old)), typed(addr))
+		return seq(toHooks, keys("down"), slices.Repeat(keys("backspace"), len(old)), typed(addr))
 	}
 	hookSudoArgs = []string{"hook-service", "setup", "--confirm", "--yes", "--output", "json"}
 )
@@ -38,7 +39,7 @@ func TestWebhooksIsASubtabNextToTheOthers(t *testing.T) {
 	if m.set.page != pageHooks {
 		t.Fatalf("page %q", m.set.page)
 	}
-	contains(t, m, "Webhooks", "running", "Address: 127.0.0.1:8480", "Hooks: 2")
+	contains(t, m, "Webhooks", "running", "Address", "127.0.0.1:8480", "Hooks: 2")
 }
 
 func TestWebhooksPageStatesWithoutAndWithTheReceiver(t *testing.T) {
@@ -50,7 +51,7 @@ func TestWebhooksPageStatesWithoutAndWithTheReceiver(t *testing.T) {
 	}{
 		{"none", HookServiceInfo{}, []string{"not set up", "127.0.0.1:8480", "set up receiver"}, []string{"Hooks:"}},
 		{"stopped", hookStopped, []string{"not running", "Hooks: 0"}, []string{"set up receiver"}},
-		{"not local", hookOpen, []string{"Address: 0.0.0.0:8480", "reverse proxy"}, nil},
+		{"not local", hookOpen, []string{"0.0.0.0:8480", "reverse proxy"}, nil},
 		{"unreadable", hookBadFile, []string{"cannot be read", "invalid character"}, []string{"Hooks:"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -110,10 +111,8 @@ func TestWebhooksSetupWithoutRootFailureIsShown(t *testing.T) {
 	f.report = `{"set_up":false}`
 	send(m, toHooks...)
 	send(m, "n", "y")
-	contains(t, m, "not set up")
-	if m.failure == "" {
-		t.Fatal("no failure shown")
-	}
+	// The failure stands under the field of the page form.
+	contains(t, m, "not set up", "Correct the form and save again")
 }
 
 func TestWebhooksAddressChangeAsksWithTheProxyNoteForANonLocalAddress(t *testing.T) {
@@ -206,4 +205,63 @@ func TestGoldenSudoWebhooksSetupQuestion(t *testing.T) {
 func TestGoldenSudoWebhooksAddressQuestion(t *testing.T) {
 	goldenSudoSettings(t, "settings.hooks.confirm.sudo", hookBackend(hookRunning),
 		seq(typeAddress("127.0.0.1:8480", "0.0.0.0:8480"), keys("f2"))...)
+}
+
+func TestWebhooksPageIsTheFormWithTheFocusOutside(t *testing.T) {
+	m := newTestModel(t, i18n.English, hookBackend(hookRunning)(), wideWidth, 30)
+	send(m, toHooks...)
+	contains(t, m, "Address", "127.0.0.1:8480")
+	wantZone(t, m, kittui.ZoneSubtabs)
+	if m.formFocused() {
+		t.Fatal("the form takes keys before down or a click")
+	}
+	send(m, "x")
+	if m.set.form.form.Changed() {
+		t.Fatal("a key outside the form changed it")
+	}
+	send(m, "e")
+	wantZone(t, m, kittui.ZoneForm)
+	send(m, "x")
+	if !m.set.form.form.Changed() {
+		t.Fatal("typing did not reach the focused form")
+	}
+}
+
+func TestWebhooksPageWithoutReceiverShowsTheEmptyFormAndSetsUpFromTheBar(t *testing.T) {
+	b := hookBackend(HookServiceInfo{})()
+	m := newTestModel(t, i18n.English, b, wideWidth, 30)
+	m.mouseOn = true
+	send(m, toHooks...)
+	m.render()
+	if got := m.set.form.form.Values()["listen"].Text; got != "" {
+		t.Fatalf("the form is not empty: %q", got)
+	}
+	clickOn(t, m, "[ n set up receiver ]")
+	contains(t, m, "Set up the webhook receiver on 127.0.0.1:8480?")
+	send(m, "y")
+	if got := b.actions(); !slices.Equal(got, []string{"hooksetup:"}) {
+		t.Fatalf("calls %v", got)
+	}
+}
+
+func TestWebhooksSetupTakesTheAddressOfTheForm(t *testing.T) {
+	b := hookBackend(HookServiceInfo{})()
+	m := newTestModel(t, i18n.English, b, wideWidth, 30)
+	send(m, seq(toHooks, keys("down"), typed("127.0.0.1:9001"), keys("f2"))...)
+	contains(t, m, "Set up the webhook receiver on 127.0.0.1:9001?")
+	send(m, "y")
+	if got := b.actions(); !slices.Equal(got, []string{"hooksetup:127.0.0.1:9001"}) {
+		t.Fatalf("calls %v", got)
+	}
+}
+
+func TestLeavingTheWebhooksFormWithChangesAsks(t *testing.T) {
+	m := newTestModel(t, i18n.English, hookBackend(hookRunning)(), wideWidth, 30)
+	send(m, seq(toHooks, keys("e"), typed("x"), keys("esc"))...)
+	contains(t, m, "Discard")
+	send(m, "y")
+	wantZone(t, m, kittui.ZoneSubtabs)
+	if m.set.form.form.Changed() {
+		t.Fatal("the discarded changes stayed")
+	}
 }

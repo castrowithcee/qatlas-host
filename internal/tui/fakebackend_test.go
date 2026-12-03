@@ -21,6 +21,9 @@ type fakeBackend struct {
 	// every changing call was addressed to, and credsBy and notifyBy answer the reads by that engine.
 	engines   []string
 	engineLog []string
+	// updateArgs and changelogArgs record the arguments of every Update and Changelog call.
+	updateArgs    []control.UpdateRunArgs
+	changelogArgs []control.ChangelogArgs
 	// inspectEngines is the engine each inspection of a folder was addressed to, empty for none.
 	inspectEngines []string
 	// proposalEngines records each call about a proposal with the engine it was addressed to, as "<call>:<id>@<engine>".
@@ -222,20 +225,6 @@ func (f *fakeBackend) Log(ctx context.Context, run string) (control.LogResult, e
 	return control.LogResult{Text: text}, nil
 }
 
-func (f *fakeBackend) Changelog(ctx context.Context, stack string) (control.ChangelogResult, error) {
-	f.count("changelog")
-	f.noteEngine(ctx, "changelog", stack)
-	if err := f.fail("changelog", stack); err != nil {
-		return control.ChangelogResult{}, err
-	}
-	f.mu.Lock()
-	defer f.mu.Unlock()
-	if res, ok := f.changelogs[stack]; ok {
-		return res, nil
-	}
-	return control.ChangelogResult{Stack: stack}, nil
-}
-
 func (f *fakeBackend) Backups(ctx context.Context, stack string) (control.BackupListResult, error) {
 	f.count("backups")
 	f.noteEngine(ctx, "backups", stack)
@@ -267,25 +256,6 @@ func (f *fakeBackend) Deploy(ctx context.Context, stack string) (control.DeployR
 		return control.DeployResult{}, err
 	}
 	return control.DeployResult{ID: "20261031T100000Z-" + stack, Stack: stack, Commit: commitB}, nil
-}
-
-func (f *fakeBackend) Update(ctx context.Context, stacks []string) (control.UpdateRunResult, error) {
-	var res control.UpdateRunResult
-	f.count("update.call")
-	for _, stack := range stacks {
-		if err := f.actCtx(ctx, "update", stack); err != nil {
-			return control.UpdateRunResult{}, err
-		}
-		f.mu.Lock()
-		run, ok := f.updateRuns[stack]
-		f.mu.Unlock()
-		if !ok {
-			run = control.StackUpdateRun{Name: stack, Steps: []control.UpdateStepInfo{{Variable: "APP_VERSION", From: "1.4.2",
-				To: "1.5.0", Run: "20261031T100000Z-" + stack, Result: "succeeded"}}}
-		}
-		res.Stacks = append(res.Stacks, run)
-	}
-	return res, nil
 }
 
 func (f *fakeBackend) hold(call, stack string, active bool) (control.HoldResult, error) {

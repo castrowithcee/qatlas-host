@@ -29,7 +29,7 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 
 // isPage says the form is the whole page of its tab or view, with the focus first outside it.
 func (f *settingsForm) isPage() bool {
-	return f.kind == formGeneral || f.kind == formKey || f.kind == formWindowHost
+	return f.kind == formGeneral || f.kind == formKey || f.kind == formWindowHost || f.kind == formHookListen
 }
 
 // pageForm is the form of a page, built from the saved state.
@@ -39,6 +39,8 @@ func (m *Model) pageForm(kind formKind) *settingsForm {
 		return m.keyPageForm()
 	case formWindowHost:
 		return m.windowHostForm()
+	case formHookListen:
+		return m.hookListenForm()
 	}
 	return m.generalForm()
 }
@@ -64,4 +66,32 @@ func (m *Model) afterWrite() {
 }
 
 // tabPage says the form is the whole page of its Settings tab, so it shows no title of its own.
-func (f *settingsForm) tabPage() bool { return f.kind == formGeneral || f.kind == formWindowHost }
+func (f *settingsForm) tabPage() bool {
+	return f.kind == formGeneral || f.kind == formWindowHost || f.kind == formHookListen
+}
+
+// refreshPageForm takes a read of what a tab page shows: the page gets its form, outside of it, and a form
+// without unsaved changes starts again from what was read.
+func (m *Model) refreshPageForm(kind formKind) {
+	s := m.set
+	if m.area != areaSettings {
+		return
+	}
+	switch f := s.form; {
+	case f == nil:
+		s.form = m.pageForm(kind)
+		if m.zone != kittui.ZoneTabs {
+			m.setZone(kittui.ZoneSubtabs)
+		}
+	case f.kind == kind && !f.form.Changed():
+		s.form = m.pageForm(kind)
+	}
+}
+
+// focusPageForm is the key that edits a tab page: it moves the focus into the form, as down does.
+func (m *Model) focusPageForm(kind formKind) (cmd tea.Cmd) {
+	if f := m.set.form; f != nil && f.kind == kind {
+		m.setZone(kittui.ZoneForm)
+	}
+	return nil
+}
