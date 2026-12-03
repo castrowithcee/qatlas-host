@@ -62,8 +62,9 @@ scenario_rootless_instance() {
 		any(.groups[]; .engine == $e and .name == $c and .kind == "single" and .read_only == true)
 		and (.notes // [] | any(contains("has no deploy service")))' >/dev/null ||
 		fail "container list as root does not show $ri_ct read-only in $ri_engine, with the note: $out"
-	out=$(qd container list) || fail "container list as root failed: $out"
+	out=$(qd_stdout container list) || fail "container list as root failed: $out"
 	printf '%s' "$out" | grep -q "^single  *$ri_engine  *$ri_ct " || fail "the table does not show $ri_ct with the engine $ri_engine: $out"
+	out=$(docker exec -i "$host" qhost container list 2>&1 >/dev/null </dev/null) || fail "container list as root failed: $out"
 	printf '%s' "$out" | grep -qF "note: the Docker engine $ri_engine has no deploy service" || fail "container list does not say that $ri_engine has no deploy service: $out"
 	out=$(as_admin 'qhost --output json container list 2>/dev/null') || fail "qhost container list without sudo failed: $out"
 	printf '%s' "$out" | jq -e --arg e "$ri_engine" '
