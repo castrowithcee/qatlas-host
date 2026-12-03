@@ -2,7 +2,7 @@
                                                                       CPU  12%   RAM  83%⚠  Disk  96%✗  Net ↓2.0K ↑100B 
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                           [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
+                                         [ $ Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 > [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   erfolgreich 10-30 14:02              1 Warnung   

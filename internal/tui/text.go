@@ -134,6 +134,7 @@ const (
 	textKeyUnpin         kittui.TextID = "key.unpin"
 	textKeyResume        kittui.TextID = "key.resume"
 	textKeyCheck         kittui.TextID = "key.check"
+	textKeyCheckAll      kittui.TextID = "key.checkall"
 	textKeyStart         kittui.TextID = "key.stackstart"
 	textKeyStop          kittui.TextID = "key.stackstop"
 	textKeyRestart       kittui.TextID = "key.stackrestart"
@@ -430,18 +431,19 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textBackupsNone:      "No backups.",
 			textBackupIncomplete: "incomplete",
 
-			textKeyTick:    "tick",
-			textKeyUpdate:  "update",
-			textKeyDeploy:  "deploy",
-			textKeyPause:   "pause",
-			textKeyUnpause: "unpause",
-			textKeyPin:     "pin",
-			textKeyUnpin:   "unpin",
-			textKeyResume:  "resume",
-			textKeyCheck:   "check registries",
-			textKeyStart:   "start",
-			textKeyStop:    "stop",
-			textKeyRestart: "restart",
+			textKeyTick:     "tick",
+			textKeyUpdate:   "update",
+			textKeyDeploy:   "deploy",
+			textKeyPause:    "pause",
+			textKeyUnpause:  "unpause",
+			textKeyPin:      "pin",
+			textKeyUnpin:    "unpin",
+			textKeyResume:   "resume",
+			textKeyCheck:    "check registries",
+			textKeyCheckAll: "check all",
+			textKeyStart:    "start",
+			textKeyStop:     "stop",
+			textKeyRestart:  "restart",
 
 			textAnswerYes:    "yes, do it",
 			textAnswerCancel: "cancel",
@@ -624,18 +626,19 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textBackupsNone:      "Keine Backups.",
 			textBackupIncomplete: "unvollständig",
 
-			textKeyTick:    "markieren",
-			textKeyUpdate:  "update",
-			textKeyDeploy:  "deploy",
-			textKeyPause:   "pause",
-			textKeyUnpause: "unpause",
-			textKeyPin:     "pin",
-			textKeyUnpin:   "unpin",
-			textKeyResume:  "resume",
-			textKeyCheck:   "Registries prüfen",
-			textKeyStart:   "start",
-			textKeyStop:    "stop",
-			textKeyRestart: "restart",
+			textKeyTick:     "markieren",
+			textKeyUpdate:   "update",
+			textKeyDeploy:   "deploy",
+			textKeyPause:    "pause",
+			textKeyUnpause:  "unpause",
+			textKeyPin:      "pin",
+			textKeyUnpin:    "unpin",
+			textKeyResume:   "resume",
+			textKeyCheck:    "Registries prüfen",
+			textKeyCheckAll: "Alle prüfen",
+			textKeyStart:    "start",
+			textKeyStop:     "stop",
+			textKeyRestart:  "restart",
 
 			textAnswerYes:    "ja, ausführen",
 			textAnswerCancel: "abbrechen",

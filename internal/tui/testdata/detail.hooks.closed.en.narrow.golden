@@ -61,4 +61,4 @@
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
 │ Rollback with data  works                            │
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    

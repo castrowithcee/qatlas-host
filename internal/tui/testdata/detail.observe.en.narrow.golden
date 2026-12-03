@@ -44,4 +44,4 @@
 ╭─ Last runs ──────────────────────────────────────────╮
 │ succeeded  10-28 03:10  poll  31s                    │
 │   20261028T031000Z-0000000e                          │
-I compose  R reload  q quit  ? help  k keys             
+u check registries  R reload  q quit  ? help  k keys    

@@ -64,6 +64,7 @@ var keyNotes = []keyNote{
 	{actUnpin, groupStacks, "Lets the stack move to newer versions again.", "Lässt den Stack wieder auf neuere Versionen wechseln."},
 	{actResume, groupStacks, "Takes the stack back into regular updates after a failed one.", "Nimmt den Stack nach einem fehlgeschlagenen Update wieder in die regelmäßigen Updates auf."},
 	{actCheck, groupStacks, "Looks for newer images of the stack at the registries.", "Sucht in den Registries nach neueren Images des Stacks."},
+	{actCheckAll, groupStacks, "Looks for newer images of all stacks of every engine at the registries.", "Sucht in den Registries nach neueren Images aller Stacks jeder Engine."},
 	{actRollback, groupStacks, "Returns the stack to the state before its last update.", "Setzt den Stack auf den Stand vor seinem letzten Update zurück."},
 	{actRestore, groupStacks, "Brings back the data of a backup of the stack.", "Stellt die Daten einer Sicherung des Stacks wieder her."},
 	{actMajor, groupStacks, "Updates the stack once to the newest major version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Major-Version, ohne seine Regeln zu ändern."},

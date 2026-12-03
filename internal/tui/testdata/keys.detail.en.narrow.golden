@@ -40,8 +40,8 @@
 │ ║   Y          unpin                               ║ │
 │ ║              Lets the stack move to newer        ║ │
 ╰─║              versions again.                     ║─╯
-╭─║ 1-12 of 75                                       ║─╮
+╭─║ 1-12 of 76                                       ║─╮
 │ ║                                                  ║ │
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    

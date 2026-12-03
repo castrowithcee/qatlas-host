@@ -1,7 +1,7 @@
 ◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                            [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+                                            [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
       STACK        C╔═ Keys ═══════════════════════════════════════════════════════════════════════╗FINDINGS            
       ──────────────║ / search…                                                                    ║──────────          
 > [ ] demo-stack   1║                                                                              ║1 warning           
@@ -36,11 +36,11 @@
                     ║                                  missing.                                    ║                    
                     ║   M          take versions of …  Takes the versions of another stack over    ║                    
                     ║                                  into this one.                              ║                    
+                    ║   $          check all           Looks for newer images of all stacks of     ║                    
+                    ║                                  every engine at the registries.             ║                    
                     ║   *          Update to major     Updates the stack once to the newest major  ║                    
                     ║                                  version, without changing its rules.        ║                    
-                    ║                                                                              ║                    
-                    ║ Containers                                                                   ║                    
-                    ║ 1-19 of 75                                                                   ║                    
+                    ║ 1-20 of 76                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

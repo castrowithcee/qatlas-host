@@ -1,7 +1,7 @@
 ◆ qhost                                                                         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                           [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
+                                         [ $ Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
       STACK        V╔═ Tasten ═════════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
@@ -39,8 +39,8 @@
                     ║                                  Stack fehlen.                               ║                    
                     ║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                    
                     ║                                  Stacks in diesen.                           ║                    
-                    ║   *          Auf Major aktuali…  Aktualisiert den Stack einmal auf die       ║                    
-                    ║ 1-18 von 75                                                                  ║                    
+                    ║   $          Alle prüfen         Sucht in den Registries nach neueren Images ║                    
+                    ║ 1-18 von 76                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

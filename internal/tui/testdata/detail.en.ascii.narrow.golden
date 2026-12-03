@@ -11,4 +11,4 @@ qhost     | Run web-shop 0:42  window closed  [esc] back
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
 |   1.4.2 -> 1.5.0  update available                   |
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    

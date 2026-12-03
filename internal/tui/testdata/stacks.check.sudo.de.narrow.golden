@@ -4,15 +4,15 @@
       STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                
       ──────────────────────────────────────────────────────────────            
 > [ ] demo-stack   1.4.2        1.5.0          deployt   1 Warnung              
-  [ ] mail-relay   3.1          aktuell        offen     keine                  
-  [ ] ol╔═ Registries prüfen ══════════════════════════════════════════╗        
-  [ ] ph║ ⚠ Die Registries jetzt für alle Stacks abfragen?             ║        
-  [ ] we║                                                              ║        
-  [ ] wi║ Dafür werden die Registries der Images angefragt, die        ║        
-        ║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║        
+  [ ] ma╔═ Registries prüfen ══════════════════════════════════════════╗        
+  [ ] ol║ ⚠ Die Registries jetzt für demo-stack abfragen?              ║        
+  [ ] ph║                                                              ║        
+  [ ] we║ Dafür werden die Registries der Images angefragt, die        ║        
+  [ ] wi║ Anfragen verlassen also den Host. Fragt die Registries jetzt ║        
         ║ nach neueren Image-Versionen. Das kann Minuten dauern und    ║        
         ║ ändert nichts an den Stacks.                                 ║        
-        ║ $ sudo qhost stack updates --refresh --output json           ║        
+        ║ $ sudo qhost stack updates --refresh --output json --        ║        
+        ║   demo-stack                                                 ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        

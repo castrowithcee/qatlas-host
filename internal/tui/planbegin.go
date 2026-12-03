@@ -7,12 +7,8 @@ import (
 )
 
 // beginPlan asks for the confirmation of the plan: a covered action calls the service, an update shows its preview
-// first, and without root and a covering grant the question runs the commands through sudo. stack and engine name
-// the stack of a covered check.
-func (m *Model) beginPlan(p plan, stack, engine string, covered bool) tea.Cmd {
-	if covered && p.kind == kindCheck {
-		p.only, p.engines = stack, []string{engine}
-	}
+// first, and without root and a covering grant the question runs the commands through sudo.
+func (m *Model) beginPlan(p plan, covered bool) tea.Cmd {
 	if p.kind == kindUpdate {
 		return m.openPreview(p, covered)
 	}

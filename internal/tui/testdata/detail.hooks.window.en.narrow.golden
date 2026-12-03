@@ -61,4 +61,4 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  works, automatic                             │
 │   the maintenance window updates APP_VERSION by      │
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    

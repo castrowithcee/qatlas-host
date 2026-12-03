@@ -21,4 +21,4 @@
 │ succeeded  10-30 14:02  update  48s                  │
 │   20261030T140200Z-0000000c                          │
 │ failed  10-29 02:00  poll  850ms                     │
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    

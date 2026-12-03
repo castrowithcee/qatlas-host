@@ -25,4 +25,4 @@
 │   To do: Add the line 'secrets.env' to the           │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-R reload  q quit  ? help  k keys                        
+u check registries  R reload  q quit  ? help  k keys    
