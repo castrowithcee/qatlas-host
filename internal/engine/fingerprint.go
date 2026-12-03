@@ -43,6 +43,7 @@ func (r *run) tagAndRead(rec *RunRecord, at string) (tagErr, pruneErr error) {
 		return nil, nil
 	}
 	r.log.Step("tag")
+	r.pinDeployed(at)
 	rec.Tag, tagErr = r.tagRun(at)
 	if tagErr != nil {
 		r.log.Printf("not set: %s", tagErr)
