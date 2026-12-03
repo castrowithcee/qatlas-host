@@ -1,5 +1,5 @@
-◆ qhost  ● nicht committet       [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost      ● nicht committet  Fenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example    
   [ Unterschied ]  [ verwerfen ]  [ committen ]         
@@ -15,10 +15,10 @@
                                                         
                                                         
                                                         
+                                                        
   Ein Commit nimmt alle Dateien der Liste. secrets.env, 
   Datenordner und neue Dateien unter einem Bind-Mount,  
   der Daten enthält, gehören dem Host und sind nie Teil 
   davon. Neue Dateien in einem schreibgeschützt         
   eingebundenen Konfigurationsordner gehören dazu.      
-enter Unterschied  / Suchen  d verwerfen  > committen   
-esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden 
+enter Unterschied  / Suchen  ? Hilfe  k Tasten          

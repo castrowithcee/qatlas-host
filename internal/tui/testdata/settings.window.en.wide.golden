@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials  [Maintenance window]  Notifications   Webhooks   Backups                                      
+   General   Credentials  (Maintenance window)  Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       [ n own window ] [ e host window ]
 ╭─ Maintenance window ─────────────────────────────────────────────────────────────────────────────────── host window ─╮
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-d follow host  esc back  m menu  R reload  1-6 area  q quit                                                             
+d follow host  esc back  m menu  R reload  1-6 area  q quit  ? help  k keys                                             

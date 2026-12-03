@@ -1,4 +1,4 @@
-◆ qhost  ● nicht committet  Wartungsfenster zu                                                                 [?] Hilfe
+◆ qhost                                                                            ● nicht committet  Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                  [ d lösen ] [ e Deploy-Schlüssel ] [ F jetzt abrufen ] [ n hinzufügen ]
@@ -15,10 +15,10 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git                                                                       │
 │ letzter Abruf: Fr 2026-10-30 14:30                                                                                   │
 │ Dieser Ordner hat nicht committete Änderungen: Updates lassen ihn aus, bis sie committet oder verworfen sind.        │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  = Änderungen  > committen  @ Verlauf  Q Dateien  m Menü  R Neu laden  1-6 Bereich  q Beenden   
-                                                                                                      ↑/↓ Auswählen  1/6
+enter Details  / Suchen  = Änderungen  > committen  @ Verlauf  Q Dateien  R Neu laden  q Beenden  ? Hilfe  k Tasten     

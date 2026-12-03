@@ -1,6 +1,6 @@
-◆ qhost  window closed             [esc] back  [F9] help
-  1 2 [3 Settings] 4 5 6                                
-  [Credentials]                                         
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+  General(Credentials)Maintenance window +3›            
 ────────────────────────────────────────────────────────
   Set a credential                                      
                                                         
@@ -19,12 +19,12 @@
                 ╰──────────────────────────────────────╯
                 [!] The user is required and holds no   
                 colon. - Correct the field.             
-  …                                                     
-                                                        
-                                                        
-                                                        
-                                                        
+                ╭──────────────────────────────────────╮
+  Token         │ empty                                │
+                ╰──────────────────────────────────────╯
+                [!] A value of 4 to 8192 characters     
+                without control characters is required. 
+                Correct the field.                      
                                                         
 [ F2 save ]  [ esc discard ]                            
-F2 save  esc discard                                    
-                tab next field  shift+tab previous field
+F2 save  esc discard  F9 help  F4 keys    tab next field

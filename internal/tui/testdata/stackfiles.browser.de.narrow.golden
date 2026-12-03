@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
              [ r Umbenennen ] [ n Neu ] [ e bearbeiten ]
   /srv/stacks-example                                   
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-c Kopieren  d Löschen  enter Auswählen  / Suchen        
-esc Zurück  @ Verlauf  m Menü  R Neu laden  q Beenden   
+                                                        
+c Kopieren  d Löschen  ? Hilfe  k Tasten                

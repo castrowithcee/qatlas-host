@@ -30,6 +30,8 @@ func TestMain(m *testing.M) {
 const (
 	narrowWidth = 56
 	wideWidth   = 120
+	// footerWidth holds every hint of the busiest footers in the one line the footer has.
+	footerWidth = 240
 	goldenRows  = 14
 )
 

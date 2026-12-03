@@ -1,5 +1,5 @@
-◆ qhost  ● nicht committet       [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost      ● nicht committet  Fenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example    
   ╔═ Committen ══════════════════════════════════════╗  
@@ -21,4 +21,4 @@
   ╚══════════════════════════════════════════════════╝l 
   davon. Neue Dateien in einem schreibgeschützt         
   eingebundenen Konfigurationsordner gehören dazu.      
-                                                        
+? Hilfe  k Tasten                                       

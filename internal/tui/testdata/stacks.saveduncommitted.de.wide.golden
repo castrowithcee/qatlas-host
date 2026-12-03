@@ -1,4 +1,4 @@
-◆ qhost  ● wird aktualisiert  ● nicht committet  Wartungsfenster zu                                            [?] Hilfe
+◆ qhost                                                       ● wird aktualisiert  ● nicht committet  Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                           [ u Registries prüfen ] [ p pause ] [ = Änderungen ] [ U update ] [ a deploy ]
@@ -19,6 +19,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 Gespeichert, noch nicht committet. > committet den Ordner.                                                              
-enter Details  / Suchen  space markieren  > committen  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden        
-                                                                                                      ↑/↓ Auswählen  1/6
+enter Details  / Suchen  space markieren  > committen  n hinzufügen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten  

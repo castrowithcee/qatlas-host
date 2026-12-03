@@ -62,7 +62,7 @@ func TestHealthyDeployService(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 25 {
+	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 26 {
 		t.Fatalf("findings %v", severities(r))
 	}
 }
@@ -118,6 +118,20 @@ func TestDeployChannelRuleAndDirectories(t *testing.T) {
 	f.setUpDeploy()
 	f.dir(DeployConfigDir, 0o775)
 	f.want("deploy-config-dir.dir", kit.SeverityError)
+}
+
+func TestChannelFilesOfAnotherUserAreAnErrorWithARepair(t *testing.T) {
+	f := newFixture(t)
+	f.setUpDeploy()
+	f.write("/etc/group", []byte("root:x:0:\ndocker:x:998:\nqhost:x:990:\n"), 0o644)
+	f.channel.uid = uint32(os.Geteuid())
+	f.env.Deploy.Foreign = func(uint32) bool { return true }
+	f.dir("/run/qhost-deploy", 0o750)
+	f.write("/run/qhost-deploy/control.sock.lock", nil, 0o600)
+	got := f.want("deploy-channel-files", kit.SeverityError)
+	if got.Repair == nil || !strings.Contains(got.Cause, "no process holds its lock") {
+		t.Fatalf("finding %+v", got)
+	}
 }
 
 func TestWrongGroupOfTheSettingsDirectoryIsAnError(t *testing.T) {

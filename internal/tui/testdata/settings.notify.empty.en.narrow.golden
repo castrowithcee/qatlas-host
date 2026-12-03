@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Notifications]                                       
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+  ‹+2 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
                                                [ n add ]
   No notification channels. n adds one.                 
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-s send test  d remove  esc back  m menu  R reload       
-1-6 area  q quit                              ↑/↓ choose
+                                                        
+s send test  esc back  R reload  q quit  ? help  k keys 

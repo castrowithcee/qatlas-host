@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Dienstlog                                                                                                  alle Stufen
@@ -8,7 +8,7 @@
   ERROR registry unreachable                                                                                            
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-4 von 4
 Log gespeichert unter /home/demo/qhost/qhost-service-qhost-20261030-180000.log                                          
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  ! Stufe  D Diagnose  m Menü      
-R Neu laden  1-6 Bereich  q Beenden                                                                         ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  q Beenden  ? Hilfe  k Tasten     

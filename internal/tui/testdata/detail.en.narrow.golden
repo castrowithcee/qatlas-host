@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
@@ -43,5 +43,5 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
 │   10-30 14:01  12.0 MiB                              │
-B back to before update  I compose  n set secret        
-d delete secret  l restore backup  R reload  q quit     
+│ 20261023T031000Z-4567cdef                            │
+R reload  q quit  ? help  k keys                        

@@ -1,4 +1,4 @@
-◆ qhost  ● uncommitted  maintenance window closed                                                   [esc] back  [?] help
+◆ qhost                                                             ● uncommitted  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Uncommitted changes of /srv/stacks-example                                                                            
@@ -21,4 +21,4 @@
                             ╚══════════════════════════════════════════════════════════════╝                            
   A commit takes all files of the list. secrets.env, data folders and new files below a bind mount that holds data      
   belong to the host and are never part of it. New files in a read-only mounted configuration folder are part of it.    
-                                                                                                                        
+? help  k keys                                                                                                          

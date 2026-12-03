@@ -120,7 +120,7 @@ func TestKeysMoveBetweenAreasAndQuit(t *testing.T) {
 }
 
 func TestFilterTakesLettersAsText(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	m := newTestModel(t, i18n.English, demoBackend(), footerWidth, goldenRows)
 	if cmd := press(m, "/", "w", "i", "q"); isQuit(cmd) {
 		t.Fatal("q quit while a filter was typed")
 	}

@@ -1,5 +1,5 @@
-◆ qhost  ● wird aktualisiert                   [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost           ● wird aktualisiert  ● nicht committet
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   [ p pause ] [ = Änderungen ] [ U update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
@@ -18,7 +18,7 @@
                                                         
                                                         
                                                         
+                                                        
 Gespeichert, noch nicht committet. > committet den      
 Ordner.                                                 
-enter Details  / Suchen  space markieren  > committen   
-n hinzufügen  m Menü  R Neu laden  q Beenden            
+enter Details  / Suchen  ? Hilfe  k Tasten              

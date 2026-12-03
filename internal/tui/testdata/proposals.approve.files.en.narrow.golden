@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed   
@@ -21,4 +21,4 @@
                                                                                 
   Files of the first commit (2)                                                 
     demo/.env                                                                   
-y yes, do it  w with a remote  n/esc/enter cancel              ↑/↓ scroll  20/46
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys          20/46

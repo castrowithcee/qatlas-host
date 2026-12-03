@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Notifications]                                       
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+  ‹+2 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
   Add a notification channel                            
                                                         
@@ -19,6 +19,6 @@
          ╚═════════════════════════════════════════════╝
          space ticks; none ticked means all             
                                                         
+                                                        
 [ F2 save ]  [ esc discard ]                            
-space toggle  F2 save  esc discard                      
-                tab next field  shift+tab previous field
+space toggle  F2 save  esc discard  ? help  k keys      
