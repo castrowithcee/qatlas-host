@@ -44,6 +44,9 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"whether the maintenance window is open and when it opens next (see 'qhost window'), and backups: on or off, the host's switch for all stacks\n" +
 			"(see 'qhost stack backup host'); where a stack's backup comes from is in 'qhost stack settings'. A stack is listed as\n" +
 			"stack.<name>; when another stack folder holds its name, as source.<id>.stack.<name> (see 'qhost help sources').\n" +
+			"A stack with a run in progress shows its number in active_run. A stack held by work that is no run shows what holds it in busy,\n" +
+			"for example update (also while an update step waits for its turn and between two steps), backup, restore or secret; the value is a short word\n" +
+			"and the list of words is not closed. A stack is free only when both active_run and busy are empty.\n" +
 			"A stack folder of the system engine with the finding git-unsafe shows the reason in git_unsafe and the next step in\n" +
 			"git_unsafe_fix: 'sudo qhost source secure <path>' (see 'Git in a stack folder' in 'qhost help sources').\n" +
 			"Every stack folder and stack has the field engine, system here. Every instance for the rootless engine of a user that is\n" +

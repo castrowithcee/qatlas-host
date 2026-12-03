@@ -52,7 +52,7 @@ scenario_tui_sudo() {
 		fail "the interface does not say that sudo was interrupted: $(tui_screen)"
 	tui_has 'qhost-exit' && fail "the interface ended with the Ctrl-C at the password prompt: $(tui_screen)"
 	sleep 2
-	[ "$(newest_run demo-cache)" = "$prev_run" ] && [ "$(stack_run_count demo-cache)" = "$runs_before" ] && [ -z "$(stack_field demo-cache active_run)" ] ||
+	[ "$(newest_run demo-cache)" = "$prev_run" ] && [ "$(stack_run_count demo-cache)" = "$runs_before" ] && stack_free demo-cache ||
 		fail "the aborted deploy started a run of demo-cache: $(qd stack runs demo-cache)"
 	tui_send Escape
 	tui_wait 'CURRENT' 10

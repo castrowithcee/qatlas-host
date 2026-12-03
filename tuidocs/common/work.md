@@ -6,7 +6,7 @@ screens: [title:title.work]
 ---
 # Running work
 
-While something runs, the header shows it at the right with a turning wait mark: an action of this interface with its stack, a change of a setting, a run of the deploy service whoever started it, and the work of the maintenance window. Each shows its running time. With more than one, the first is shown and the others are counted as +n. At rest the header shows nothing of it.
+While something runs, the header shows it at the right with a turning wait mark: an action of this interface with its stack, a change of a setting, a run or other work on a stack (such as a backup) of the deploy service whoever started it, and the work of the maintenance window. Each shows its running time. With more than one, the first is shown and the others are counted as +n. At rest the header shows nothing of it.
 
 - {work} or a click on the mark opens this list of every work under way with its running time, and the ends still shown.
 - {showlog} leads to the progress view of an update this interface started, where one runs.

@@ -2,6 +2,7 @@ package cli
 
 import (
 	"errors"
+	"strings"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -11,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/updategroup"
 )
 
 // The status shown for a stack that has no per-variable result to list.
@@ -28,8 +30,9 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"such as 'latest' or '2'; a filter narrows that further and is not anchored, so write ^ and $ yourself (see\n" +
 	"qhost help stack-settings). Statuses: current, update, not-comparable (the current tag cannot be\n" +
 	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n" +
-	"A variable that is the tag of several images lists one row per image and only offers versions all those\n" +
-	"images have; if the registry cannot be asked for one of them, every row of the variable shows an error.\n\n" +
+	"A variable that is the tag of several images lists one row, with those images in the images column, and\n" +
+	"only offers versions all those images have; if the registry cannot be asked for one of them, the row shows\n" +
+	"that image and its error. Images with another current value are listed in separate rows.\n\n" +
 	"Several stacks may be named, if they are all in one engine; the result lists them in the order given.\n\n" +
 	"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
 	"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +
@@ -119,7 +122,7 @@ func listUpdates(c *cobra.Command, state *notRunning, limit time.Duration, a con
 	return res, nil
 }
 
-var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "error"}
+var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "error", "images"}
 
 func updateRows(res control.UpdatesResult) []output.Row {
 	var rows []output.Row
@@ -141,13 +144,14 @@ func updateRows(res control.UpdatesResult) []output.Row {
 			base["status"] = statusNoVariables
 			rows = append(rows, base)
 		}
-		for _, it := range s.Items {
+		for _, it := range updategroup.Merge(s.Items) {
 			row := output.Row{}
 			for k, v := range base {
 				row[k] = v
 			}
 			row["variable"], row["current"], row["available"] = it.Variable, it.Current, it.Selected
 			row["major_available"], row["status"], row["error"] = it.MajorAvailable, it.Status, it.Error
+			row["images"] = strings.Join(it.Images, ",")
 			rows = append(rows, row)
 		}
 	}

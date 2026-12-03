@@ -201,7 +201,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 		s := st.Stacks[n]
 		item := control.StackStatus{
 			Name: printable(n), Deployed: printable(s.Deployed), Pending: printable(s.Pending), Images: fingerprintInfos(s.Images),
-			ActiveRun: printable(snap.Active[n]), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
+			ActiveRun: printable(snap.Runs[n]), Busy: busyWord(snap, n), Findings: []control.FindingInfo{}, Removed: s.Removed, NotReady: notReadyInfo(s.Readiness), FailedVersions: printableMap(s.FailedVersions),
 		}
 		if s.LastRun != nil {
 			item.LastRun = printable(s.LastRun.Result)
@@ -274,4 +274,12 @@ func fingerprintInfos(in []engine.ImageFingerprint) []control.FingerprintInfo {
 			RepoDigest: printable(f.RepoDigest), ImageID: printable(f.ImageID)})
 	}
 	return out
+}
+
+// busyWord is the work holding the stack's slot when it has no run in progress.
+func busyWord(snap engine.Snapshot, name string) string {
+	if snap.Runs[name] != "" {
+		return ""
+	}
+	return printable(snap.Active[name])
 }

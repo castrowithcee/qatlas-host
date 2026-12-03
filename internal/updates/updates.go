@@ -124,7 +124,7 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	tags, failed, text := r.common(ctx, imgs)
 	if failed >= 0 {
 		if imgs[failed].Image != img.Image {
-			text = textPeerFailed
+			text = TextPeerFailed
 		}
 		return fail(engine.UpdateError, text)
 	}

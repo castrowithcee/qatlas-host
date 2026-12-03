@@ -118,6 +118,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
 	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
+	{control.NotifyEventCheckFailed, textEventCheckFailed},
 }
 
 func (m *Model) notifyBasicsForm() *settingsForm {

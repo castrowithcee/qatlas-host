@@ -73,7 +73,7 @@ func TestSharedVariableRegistryErrorFailsTheVariable(t *testing.T) {
 		t.Errorf("plan = %+v, %v; want the registry error of the missing repository", got, err)
 	}
 	for _, it := range check(t, d, st)["web"].Items {
-		want := textPeerFailed
+		want := TextPeerFailed
 		if it.Image == host+"/demo/gone" {
 			want = textNotFound
 		}

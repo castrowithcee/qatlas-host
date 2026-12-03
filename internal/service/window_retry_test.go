@@ -17,7 +17,7 @@ var windowStart = noon.Add(30 * time.Minute)
 
 // retryHarness has two stacks in automatic mode with different repositories: demo-stack on demo/app, which the
 // registry limits in these tests, and plain-stack on demo/other, which it never limits.
-func retryHarness(t *testing.T, reg *fakeRegistry, dep *sequentialDeployer) (*harness, *svcClock) {
+func retryHarness(t *testing.T, reg *fakeRegistry, dep *sequentialDeployer, opts ...func(*service.Config)) (*harness, *svcClock) {
 	t.Helper()
 	clock := &svcClock{now: noon}
 	quiet := func(c *service.Config) { c.MonitorInterval, c.PollInterval = 24*time.Hour, 24*time.Hour }
@@ -26,7 +26,7 @@ func retryHarness(t *testing.T, reg *fakeRegistry, dep *sequentialDeployer) (*ha
 		servicetest.Settings("plain-stack"): automaticRules,
 		"plain-stack/compose.yaml":          "services:\n  app:\n    image: registry.example.test/demo/other:${DEMO_APP_VERSION}\n",
 	}
-	h := boundWith(t, dep, files, withRegistry(reg.URL), withClock(clock, nil), quiet)
+	h := boundWith(t, dep, files, append([]func(*service.Config){withRegistry(reg.URL), withClock(clock, nil), quiet}, opts...)...)
 	return h, clock
 }
 
