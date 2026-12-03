@@ -40,6 +40,9 @@ func entryFields(prefix, engine string, e control.EngineStatus) []output.Field {
 		if s.ActiveRun != "" {
 			out = append(out, output.Field{Name: p + "active_run", Value: s.ActiveRun})
 		}
+		if s.Busy != "" {
+			out = append(out, output.Field{Name: p + "busy", Value: s.Busy})
+		}
 		if s.LastRun != "" {
 			out = append(out, output.Field{Name: p + "last_run", Value: s.LastRun})
 		}

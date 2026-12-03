@@ -232,14 +232,14 @@ func TestDeployRefusesWhileTheBackupRuns(t *testing.T) {
 	if err := h.call(control.StatusCommand, nil, &st); err != nil {
 		t.Fatal(err)
 	}
-	var active string
+	var active, busy string
 	for _, s := range st.Engine.Stacks {
 		if s.Name == "plain-stack" {
-			active = s.ActiveRun
+			active, busy = s.ActiveRun, s.Busy
 		}
 	}
-	if active != "restore" {
-		t.Fatalf("active run = %q", active)
+	if active != "" || busy != "restore" {
+		t.Fatalf("active run = %q, busy = %q", active, busy)
 	}
 	close(f.block)
 	if err := <-done; err != nil {

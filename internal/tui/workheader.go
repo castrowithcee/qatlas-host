@@ -39,9 +39,11 @@ type hostWork struct {
 
 // workItem is one work under way: what it does on which target, since when (zero where unknown).
 type workItem struct {
-	label  string
-	start  time.Time
+	label string
+	start time.Time
+	// ref is the stack of a host work, one entry per stack whatever it does; run is the run it names, if any.
 	ref    stackRef
+	run    string
 	update bool
 }
 
@@ -91,21 +93,34 @@ func (m *Model) workItems() []workItem {
 	return append(items, m.hostItems()...)
 }
 
-// hostItems are the runs the status names as active, but those of the interface's own sequence, and the window.
+// hostItems are the work the status names per stack, but that of the interface's own sequence, and the window. A
+// run shows as a run; work without a run shows by its word. The kind comes from the field alone.
 func (m *Model) hostItems() []workItem {
 	var items []workItem
 	for _, st := range m.snap.status.Engine.Stacks {
-		ref := stackRef{st.Engine, st.ActiveRun}
-		if st.ActiveRun == "" || m.hw.own[ref] || m.ownStack(st.Engine, st.Name) {
+		ref := stackRef{st.Engine, st.Name}
+		if st.ActiveRun == "" && st.Busy == "" || m.hw.own[ref] || m.ownStack(st.Engine, st.Name) {
+			continue
+		}
+		if st.ActiveRun == "" {
+			items = append(items, workItem{label: m.text.Lookup(textWorkAction, upperFirst(st.Busy), st.Name), ref: ref})
 			continue
 		}
 		started, _ := time.Parse(runIDLayout, st.ActiveRun[:min(len(st.ActiveRun), len(runIDLayout))])
-		items = append(items, workItem{label: m.text.Lookup(textWorkRun, st.Name), start: started, ref: ref})
+		items = append(items, workItem{label: m.text.Lookup(textWorkRun, st.Name), start: started, ref: ref, run: st.ActiveRun})
 	}
 	if w := m.snap.status.Window; w != nil && w.Running {
 		items = append(items, workItem{label: m.text.Lookup(textWorkWindow), start: w.LastRun, ref: windowRef})
 	}
 	return items
+}
+
+func upperFirst(s string) string {
+	r := []rune(s)
+	if len(r) > 0 {
+		r[0] = unicode.ToUpper(r[0])
+	}
+	return string(r)
 }
 
 // ownStack reports whether the stack belongs to the sequence of the interface under way. A read that answers after
@@ -145,10 +160,10 @@ func (m *Model) noteHostEnds(before []workItem) {
 	w.read = m.now()
 	active := map[stackRef]bool{}
 	for _, st := range m.snap.status.Engine.Stacks {
-		if st.ActiveRun == "" {
+		if st.ActiveRun == "" && st.Busy == "" {
 			continue
 		}
-		ref := stackRef{st.Engine, st.ActiveRun}
+		ref := stackRef{st.Engine, st.Name}
 		active[ref] = true
 		if m.ownStack(st.Engine, st.Name) {
 			if w.own == nil {
@@ -160,7 +175,7 @@ func (m *Model) noteHostEnds(before []workItem) {
 	still := m.hostItems()
 	for _, it := range before {
 		if !w.own[it.ref] && !slices.ContainsFunc(still, func(n workItem) bool { return n.ref == it.ref }) {
-			m.addEnd(it.label, m.runVerdict(it.ref))
+			m.addEnd(it.label, m.runVerdict(it))
 		}
 	}
 	for ref := range w.own {
@@ -171,9 +186,9 @@ func (m *Model) noteHostEnds(before []workItem) {
 }
 
 // runVerdict is the result the run record read with the status names; without one the work just ended.
-func (m *Model) runVerdict(ref stackRef) kittui.StatusKind {
+func (m *Model) runVerdict(it workItem) kittui.StatusKind {
 	for _, r := range m.snap.runs.Runs {
-		if r.ID != ref.name || r.Engine != ref.engine {
+		if it.run == "" || r.ID != it.run || r.Engine != it.ref.engine {
 			continue
 		}
 		switch r.Result {

@@ -4,7 +4,7 @@ keywords: [läuft, beschäftigt, Arbeit, Lauf, Update, Wartungsfenster, Fortschr
 ---
 # Laufende Arbeit
 
-Solange etwas läuft, zeigt die Kopfzeile es rechts mit einer drehenden Wartemarke: eine Aktion dieser Oberfläche mit ihrem Stack, eine Änderung einer Einstellung, einen Lauf des Deploy-Dienstes, gleich wer ihn gestartet hat, und die Arbeit des Wartungsfensters. Jede zeigt ihre Laufzeit. Bei mehreren steht die erste da und die übrigen werden als +n gezählt. In Ruhe zeigt die Kopfzeile davon nichts.
+Solange etwas läuft, zeigt die Kopfzeile es rechts mit einer drehenden Wartemarke: eine Aktion dieser Oberfläche mit ihrem Stack, eine Änderung einer Einstellung, einen Lauf oder eine andere Arbeit an einem Stack (etwa ein Backup) des Deploy-Dienstes, gleich wer sie gestartet hat, und die Arbeit des Wartungsfensters. Jede zeigt ihre Laufzeit. Bei mehreren steht die erste da und die übrigen werden als +n gezählt. In Ruhe zeigt die Kopfzeile davon nichts.
 
 - {work} oder ein Klick auf die Marke öffnet diese Liste aller laufenden Arbeiten mit ihrer Laufzeit und den Enden, die noch angezeigt werden.
 - {showlog} führt zur Fortschrittsansicht eines Updates, das diese Oberfläche gestartet hat, wo eines läuft.
