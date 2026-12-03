@@ -2,6 +2,7 @@ package tui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -11,6 +12,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/updategroup"
 )
 
 // Limits of the detail area. The service already bounds its answers; these keep one section from pushing the
@@ -362,8 +364,8 @@ func (m *Model) versionItems(engine, stack string) (items []versionItem, checkEr
 			checkErr = su.Error
 		}
 		if !su.Checked.IsZero() {
-			for _, it := range su.Items {
-				items = append(items, versionItem{variable: it.Variable, image: it.Image, current: it.Current,
+			for _, it := range updategroup.Merge(su.Items) {
+				items = append(items, versionItem{variable: it.Variable, image: joinImages(it.Images), current: it.Current,
 					selected: it.Selected, major: it.MajorAvailable, status: it.Status, err: it.Error})
 			}
 			return items, checkErr
@@ -376,6 +378,11 @@ func (m *Model) versionItems(engine, stack string) (items []versionItem, checkEr
 		items = append(items, distinctVersionItems(si.Images)...)
 	}
 	return items, checkErr
+}
+
+// joinImages lists the images of one variable for a block head.
+func joinImages(images []string) string {
+	return strings.Join(slices.DeleteFunc(slices.Clone(images), func(s string) bool { return s == "" }), ", ")
 }
 
 func (m *Model) versionLines(engine, stack string, width int) []string {
@@ -393,7 +400,11 @@ func (m *Model) versionLines(engine, stack string, width int) []string {
 		if it.image != "" {
 			head += "  " + it.image
 		}
-		out = append(out, m.line(detailIndent, kittui.StyleText, head, width))
+		if strings.Contains(it.image, ", ") {
+			out = append(out, m.wrapped(detailIndent, kittui.StyleText, head, width)...)
+		} else {
+			out = append(out, m.line(detailIndent, kittui.StyleText, head, width))
+		}
 		move := it.current
 		if move == "" {
 			move = t.Lookup(textNoValue)

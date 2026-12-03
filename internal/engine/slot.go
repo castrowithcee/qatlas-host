@@ -43,6 +43,7 @@ func (e *Engine) free(name string, held bool) {
 func (e *Engine) unslot(name string) {
 	e.mu.Lock()
 	delete(e.active, name)
+	delete(e.runs, name) // runs is a subset of active
 	e.mu.Unlock()
 }
 
@@ -52,4 +53,17 @@ func (e *Engine) finish(held bool) {
 		e.releaseHold()
 	}
 	e.wg.Done()
+}
+
+// endRun ends the run of the stack; between two update steps (no freeSlot) the slot stays with the work that
+// holds it. With freeSlot the caller holds mu, otherwise endRun takes it; either way mu is released.
+func (e *Engine) endRun(name string, freeSlot bool) {
+	if !freeSlot {
+		e.mu.Lock()
+	}
+	delete(e.runs, name)
+	if freeSlot {
+		delete(e.active, name)
+	}
+	e.mu.Unlock()
 }

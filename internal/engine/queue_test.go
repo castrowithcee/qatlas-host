@@ -262,7 +262,60 @@ func TestEngineClosingDropsAWaitingRunWithoutARecord(t *testing.T) {
 	if web.LastRun == nil || web.LastRun.Commit != commit(1) || web.FailedCommit != "" {
 		t.Fatalf("web = %+v, run %+v", web, web.LastRun)
 	}
-	if snap, _ := r.eng.Snapshot(); len(snap.Active) != 0 {
-		t.Fatalf("active = %v", snap.Active)
+	if snap, _ := r.eng.Snapshot(); len(snap.Active) != 0 || len(snap.Runs) != 0 {
+		t.Fatalf("active = %v, runs = %v", snap.Active, snap.Runs)
+	}
+}
+
+func TestEngineClosingDropsAWaitingUpdateStepWithoutARun(t *testing.T) {
+	r := queueRig(t, Gap{Min: time.Minute}, "db", "web")
+	if _, err := r.eng.Trigger(context.Background(), "db"); err != nil {
+		t.Fatal(err)
+	}
+	r.eng.Wait()
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		_, _ = r.eng.Update(context.Background(), "web", []VersionStep{step("1.0.0", "1.1.0")})
+	}()
+	eventually(t, "the step waiting for the gap", func() bool { return r.clock.pending() == 1 })
+	r.eng.Close()
+	<-done
+	if snap, _ := r.eng.Snapshot(); len(snap.Active) != 0 || len(snap.Runs) != 0 {
+		t.Fatalf("active = %v, runs = %v", snap.Active, snap.Runs)
+	}
+}
+
+func TestSnapshotNamesNoRunWhileAnUpdateStepWaitsOrBetweenSteps(t *testing.T) {
+	r := queueRig(t, Gap{Min: 30 * time.Second}, "db", "web")
+	if _, err := r.eng.Trigger(context.Background(), "db"); err != nil {
+		t.Fatal(err)
+	}
+	r.eng.Wait()
+	done := make(chan []StepResult)
+	go func() {
+		res, err := r.eng.Update(context.Background(), "web", []VersionStep{step("1.0.0", "1.1.0"), step("1.1.0", "1.2.0")})
+		if err != nil {
+			t.Error(err)
+		}
+		done <- res
+	}()
+	// waiting for the first step's turn, then for the second's after the first has ended
+	for i := range 2 {
+		eventually(t, "the step waiting for the gap", func() bool { return r.clock.pending() == 1 })
+		snap, _ := r.eng.Snapshot()
+		if snap.Runs["web"] != "" || snap.Active["web"] != "update" {
+			t.Fatalf("wait %d: runs %v, active %v", i, snap.Runs, snap.Active)
+		}
+		r.clock.Advance(30 * time.Second)
+		if i == 0 {
+			eventually(t, "the second step queued", func() bool {
+				s, _ := r.eng.Snapshot()
+				return s.Runs["web"] == "" && r.stack("web").Deployed == commit(2001) && r.clock.pending() == 1
+			})
+		}
+	}
+	if res := <-done; res[0].Result != ResultSucceeded || res[1].Result != ResultSucceeded {
+		t.Fatalf("results = %+v", res)
 	}
 }

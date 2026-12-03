@@ -67,7 +67,7 @@ func settled(stdout string) bool {
 		}
 	}
 	for k := range f {
-		if strings.HasSuffix(k, ".active_run") {
+		if strings.HasSuffix(k, ".active_run") || strings.HasSuffix(k, ".busy") {
 			return false
 		}
 	}

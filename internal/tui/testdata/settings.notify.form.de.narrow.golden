@@ -14,7 +14,7 @@
              ║  [ ] container-failed  [ ] recovered    ║
              ║  [ ] recovery-failed                    ║
              ║  [ ] update-available  [ ] not-ready    ║
-             ║  [ ] ready                              ║
+             ║  [ ] ready  [ ] check-failed            ║
              ╚═════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt   
              alle                                       

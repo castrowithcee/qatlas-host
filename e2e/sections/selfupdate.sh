@@ -160,7 +160,7 @@ scenario_hook() {
 	docker exec "$host" touch /run/qhost-hook/system/Probe || fail 'cannot lay a probe in the marker folder'
 	wait_for 'the service to pass over the marker folder' 30 docker exec "$host" test ! -e /run/qhost-hook/system/Probe
 	[ "$(stack_run_count demo-stack)" = "$runs_before" ] || fail 'a wrong secret started a run'
-	[ -z "$(stack_field demo-stack active_run)" ] || fail 'a wrong secret started a run in progress'
+	stack_free demo-stack || fail 'a wrong secret started a run or left the stack held'
 
 	step 'hook remove needs root, refuses an unknown id and then the old secret gets 404'
 	if out=$(as_admin "qhost hook remove $hook_id --yes 2>&1"); then fail "hook remove without root succeeded: $out"; fi

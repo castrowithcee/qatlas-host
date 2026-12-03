@@ -72,7 +72,7 @@ func (s *containerService) logLine(e logEntry) control.ContainerLogLine {
 	if e.owner != "" {
 		kind = control.ContainerKindOwn
 	}
-	return control.ContainerLogLine{Time: e.line.Time.UTC(), Source: s.containerName(e.name, kind, e.owner), Stream: string(e.line.Source),
+	return control.ContainerLogLine{Time: e.line.Time.UTC(), Source: s.ident(e.name), Stream: string(e.line.Source),
 		Text: s.freeText(kind, e.owner)(e.line.Text), Truncated: e.line.Truncated}
 }
 

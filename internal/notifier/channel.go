@@ -42,6 +42,8 @@ const (
 	// answering as wanted afterwards.
 	EventNotReady = "not-ready"
 	EventReady    = "ready"
+	// EventCheckFailed is a stack whose registry check still failed when the repeats of the maintenance window ended.
+	EventCheckFailed = "check-failed"
 )
 
 // The causes an event carries in addition to its type.
@@ -63,7 +65,7 @@ const (
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventNotReady, EventReady}
+	EventRecoveryFailed, EventUpdateAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // The security of an SMTP channel.
 const (
@@ -145,7 +147,7 @@ func NormalizeEvents(events []string) ([]string, error) {
 	}
 	for _, e := range events {
 		if !slices.Contains(AllEvents, e) {
-			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available, not-ready, ready")
+			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available, not-ready, ready, check-failed")
 		}
 	}
 	return out, nil

@@ -2,6 +2,7 @@ package tui
 
 import (
 	"slices"
+	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -183,6 +184,7 @@ type updateRow struct {
 	Status         string `json:"status"`
 	Checked        string `json:"checked"`
 	Error          string `json:"error"`
+	Images         string `json:"images"`
 }
 
 // updatesOf turns the rows of `stack updates` back into what the service answered.
@@ -205,7 +207,7 @@ func updatesOf(rows []updateRow) control.UpdatesResult {
 			su.Error = row.Error
 		case "never-checked", "no-variables":
 		default:
-			su.Items = append(su.Items, control.UpdateInfo{Variable: row.Variable, Current: row.Current, Selected: row.Available,
+			su.Items = append(su.Items, control.UpdateInfo{Variable: row.Variable, Image: strings.ReplaceAll(row.Images, ",", ", "), Current: row.Current, Selected: row.Available,
 				MajorAvailable: row.MajorAvailable, Status: row.Status, Error: row.Error})
 		}
 	}

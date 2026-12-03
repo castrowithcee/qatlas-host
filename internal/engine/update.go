@@ -217,7 +217,7 @@ func checkPlan(st stacks.Stack, steps []VersionStep) error {
 	return nil
 }
 
-// stepRun prepares the run of one update step or of a return and shows it as the stack's active run. The caller holds the
+// stepRun prepares the run of one update step or of a return and shows it as the stack's run in progress; the slot keeps its label. The caller holds the
 // stack's slot.
 func (e *Engine) stepRun(b Binding, st stacks.Stack, deployed, trigger string) (*run, error) {
 	now := e.cfg.Clock.Now().UTC()
@@ -226,7 +226,7 @@ func (e *Engine) stepRun(b Binding, st stacks.Stack, deployed, trigger string) (
 		return nil, fmt.Errorf("create the run log: %w", err)
 	}
 	e.mu.Lock()
-	e.active[st.Name] = id
+	e.runs[st.Name] = id
 	e.mu.Unlock()
 	return &run{
 		e: e, b: b, st: st, deployed: deployed,

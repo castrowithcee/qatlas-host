@@ -653,7 +653,11 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 				updates++
 			}
 		}
-		o.lines = []string{t.Lookup(textDoneCheck, len(res.Stacks), updates, broken)}
+		id := textDoneCheckMany
+		if len(res.Stacks) == 1 {
+			id = textDoneCheckOne
+		}
+		o.lines = []string{t.Lookup(id, len(res.Stacks), updates, broken)}
 	}
 	return o
 }
