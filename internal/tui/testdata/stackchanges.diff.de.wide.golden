@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack/.env                                                                                                       
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
 [ / Suchen ]  [ w Zeilen umbrechen aus ]  [ # Zeilennummern aus ]                                       Zeilen 1-7 von 7
-/ Suchen  w Zeilen umbrechen  # Zeilennummern  esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden      ↑/↓ Scrollen
+/ Suchen  w Zeilen umbrechen  # Zeilennummern  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten            

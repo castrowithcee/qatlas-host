@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update of 2 stacks                                                                            finished: 2 ok, 0 failed
@@ -23,4 +23,4 @@
   step   up                                                                                                             
   result succeeded                                                                                                      
 [ L following ]  [ / search ]  [ w wrap lines off ]  [ t timestamps off ]                                 lines 2-9 of 9
-enter log  / search  L follow  w wrap lines  t timestamps  esc close  m menu  R reload  1-6 area  q quit      ↑/↓ scroll
+enter log  / search  L follow  w wrap lines  t timestamps  esc close  m menu  R reload  1-6 area  q quit  ? help  k keys

@@ -1,5 +1,5 @@
-◆ qhost  ● deploy 1/2  Fenster zu              [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost     ● deploy 1/2: demo-stack  Wartungsfenster zu
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-                                                     2/6
+? Hilfe  k Tasten                                    2/6

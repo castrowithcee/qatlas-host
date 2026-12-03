@@ -754,7 +754,7 @@ scenario_tui_check() {
 	tui_click_row "$check_stack"
 	tui_send Enter
 	tui_wait 'Image versions' 15
-	tui_send k
+	tui_send -l %
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
 	# check; Right steps through its choices; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.

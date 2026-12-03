@@ -1,6 +1,6 @@
-◆ qhost                                                                                             [esc] back  [?] help
+◆ qhost                                                                                                       [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials  [Maintenance window]  Notifications   Webhooks   Backups                                      
+   General   Credentials  (Maintenance window)  Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Own window of rootless:alice                                                                                          
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-                                                                                                                        
+? help  k keys                                                                                                          

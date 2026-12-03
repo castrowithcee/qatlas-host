@@ -182,13 +182,14 @@ type Model struct {
 	modal                                     *modal
 	run                                       *running
 	modalGen, runGen, rollbackGen, promoteGen int
-	stale, helpOpen                           bool
+	stale, helpOpen                           bool // helpOpen is also set while the key overview is open
 	// after starts a timer; tests replace it.
 	after func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
 	// euid and makeDirs are the user the interface runs as and the creation of data directories; tests replace them.
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
 	help     *kittui.Help
+	keyOv    *kittui.KeyOverview
 	// pnav is the overview or choice the path navigation opened; nil, or closed, when none shows.
 	pnav *kittui.PathNav
 	// cmdline is the open command line, nil while it is closed.
@@ -536,7 +537,7 @@ func (m *Model) serviceText(err error) string {
 // input is the input focus of the screen.
 func (m *Model) input() kittui.InputFocus {
 	if m.helpOpen {
-		return m.help.Input()
+		return m.helpPart().Input()
 	}
 	if m.modal != nil {
 		return kittui.InputNavigation
@@ -1179,9 +1180,8 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
-		HeaderKeys: m.headerKeys(),
-		Areas:      areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
-		Message: m.message(), Footer: m.footer(), Bar: m.barActions(),
+		Areas: areasWith(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
+		Message: m.message(), Footer: append(m.footer(), m.helpHint()), Bar: m.barActions(),
 	}
 	switch {
 	case m.clogShown(), m.doctorShown():
@@ -1284,13 +1284,13 @@ func (m *Model) render() string {
 		view, targets = m.logFilterOverlay(lv, spec, view, room)
 	}
 	if m.helpOpen {
-		if over, ot, ok := m.help.Overlay(m.styles, view, m.width, m.height, room); ok {
+		if over, ot, ok := m.helpPart().Overlay(m.styles, view, m.width, m.height, room); ok {
 			view, targets = over, ot
 		} else {
-			spec.Footer, spec.Input, spec.Position, spec.Back = m.help.Hints(), m.help.Input(), "", nil
+			spec.Footer, spec.Input, spec.Position, spec.Back = m.helpPart().Hints(), m.helpPart().Input(), "", nil
 			room = m.frame.Workspace(spec)
 			var wt []kittui.Target
-			spec.Workspace, wt = m.help.View(m.styles, room.Width, room.Height)
+			spec.Workspace, wt = m.helpPart().View(m.styles, room.Width, room.Height)
 			view, _ = m.frame.Render(m.styles, spec)
 			targets = kittui.OffsetTargets(wt, room.X, room.Y)
 		}

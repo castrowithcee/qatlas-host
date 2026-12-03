@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings  [4 Containers]  5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
                                               [ X stop ] [ Z restart ] [ o log ]
@@ -20,5 +20,5 @@
 ╭─ Mounts ─────────────────────────────────────────────────────────────────────╮
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (read-only)                                       │
-esc back  S start  , stack detail  m menu  R reload  1-6 area  q quit           
-                                                               ↑/↓ scroll  18/30
+╰──────────────────────────────────────────────────────────────────────────────╯
+esc back  S start  , stack detail  m menu  R reload  q quit  ? help  k keys     

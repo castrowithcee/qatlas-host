@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                 [esc] back  [F9] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials   Maintenance window   Notifications  [Webhooks]  Backups                                      
+   General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Address of the webhook receiver                                                                                       
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard                                                            tab next field  shift+tab previous field
+F2 save  esc discard  F9 help  F4 keys                                          tab next field  shift+tab previous field

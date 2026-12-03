@@ -1,5 +1,5 @@
-◆ qhost   ◎ System ▾                [esc] back  [?] help
-> [Users]  Groups   Folders   Proposals   Changes   Log 
+◆ qhost   ◎ System ▾           window closed  [esc] back
+> (Users)  Groups   Folders   Proposals   Changes   Log 
 ────────────────────────────────────────────────────────
                 [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN            DOCKER  LOGIN  
@@ -9,6 +9,6 @@
       ben        1001   yes, without q…  no      unknown
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
+│ Primary group: ada                                   │
 ╰──────────────────────────────────────────────────────╯
-enter change  / search  ← previous page  → next page    
-m menu  R reload  1-6 area  q quit       ↑/↓ choose  1/6
+enter change  / search  R reload  q quit  ? help  k keys

@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Backups]                                             
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
+  ‹+3 Benachrichtigungen Webhooks(Backups)              
 ────────────────────────────────────────────────────────
 ╭─ Backups ─────────────────────────────────────── an ─╮
 │ Backups auf diesem Host sind an. Vor einem Lauf, der │
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
+? Hilfe  k Tasten                                       

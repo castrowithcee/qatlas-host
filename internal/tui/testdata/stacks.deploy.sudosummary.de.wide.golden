@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   deploy beendet: 1 ok, 0 fehlgeschlagen                                                                                
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-n/esc/enter schließen  l Log zeigen                                                                         ↑/↓ Scrollen
+n/esc/enter schließen  l Log zeigen  ? Hilfe  k Tasten                                                      ↑/↓ Scrollen

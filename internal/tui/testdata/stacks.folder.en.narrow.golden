@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                        maintenance window closed
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
           STACK                    CURRENT  AVAILABLE  S
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-enter details  / search  space tick  n add  m menu      
-R reload  1-6 area  q quit               ↑/↓ choose  1/6
+                                                        
+enter details  / search  space tick  ? help  k keys     

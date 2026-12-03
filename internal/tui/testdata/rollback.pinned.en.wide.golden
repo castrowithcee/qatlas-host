@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                              [?] help
+◆ qhost                                                                                        maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                             [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  n add  m menu  R reload  1-6 area  q quit                           ↑/↓ choose  1/6
+enter details  / search  space tick  n add  m menu  R reload  1-6 area  q quit  ? help  k keys           ↑/↓ choose  1/6

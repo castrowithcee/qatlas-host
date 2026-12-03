@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                        maintenance window closed
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
   ╔═ pin ════════════════════════════════════════════╗  
   ║ ⚠ Pin demo-stack?                                ║──
@@ -11,4 +11,4 @@
   ║ [ yes, do it ]  [ enter cancel ]                 ║gs
   ║ y yes, do it  n/esc/enter cancel                 ║  
   ╚══════════════════════════════════════════════════╝  
-                                                     1/6
+? help  k keys                                       1/6

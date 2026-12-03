@@ -103,25 +103,38 @@ func TestF9OpensTheHelpOverAFormAndKeepsTheInput(t *testing.T) {
 
 func headerLine(m *Model) string { return strings.SplitN(m.render(), "\n", 2)[0] }
 
-func TestHeaderNamesF9InATextFieldAndQuestionMarkElsewhere(t *testing.T) {
+// footerLine is the last line of the screen, the one line of the footer.
+func footerLine(m *Model) string {
+	lines := strings.Split(strings.TrimRight(m.render(), "\n"), "\n")
+	return lines[len(lines)-1]
+}
+
+func TestFooterNamesF9InATextFieldAndQuestionMarkElsewhere(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toFolders...)
-	if h := headerLine(m); !strings.Contains(h, "[?] help") {
-		t.Errorf("header outside a form: %q", h)
+	if f := footerLine(m); !strings.Contains(f, "? help") {
+		t.Errorf("footer outside a form: %q", f)
 	}
 	send(m, "n")
-	if h := headerLine(m); !strings.Contains(h, "[F9] help") || strings.Contains(h, "[?]") {
-		t.Errorf("header in a text field: %q", h)
+	if f := footerLine(m); !strings.Contains(f, "F9 help") || strings.Contains(f, "? help") {
+		t.Errorf("footer in a text field: %q", f)
 	}
 	m = newSettingsModel(t, settingsBackend())
 	send(m, toUpdateForm...)
-	if h := headerLine(m); !strings.Contains(h, "[?] help") {
-		t.Errorf("header on a choice field: %q", h)
+	if f := footerLine(m); !strings.Contains(f, "? help") {
+		t.Errorf("footer on a choice field: %q", f)
 	}
 	m = newActionModel(t, demoBackend())
 	send(m, "a")
-	if h := headerLine(m); !strings.Contains(h, "[?] help") {
-		t.Errorf("header in a dialog: %q", h)
+	if f := footerLine(m); !strings.Contains(f, "? help") {
+		t.Errorf("footer in a dialog: %q", f)
+	}
+}
+
+func TestTheHeaderCarriesNoKeyHint(t *testing.T) {
+	m := newActionModel(t, demoBackend())
+	if h := headerLine(m); strings.Contains(h, "help") || strings.Contains(h, "[?]") || strings.Contains(h, "keys") {
+		t.Errorf("the header names a key: %q", h)
 	}
 }
 
@@ -139,7 +152,7 @@ func TestQuestionMarkOpensTheHelpInAFormAndADialog(t *testing.T) {
 	}
 }
 
-func TestQuestionMarkInADialogInputTypesAndHeaderNamesF9(t *testing.T) {
+func TestQuestionMarkInADialogInputTypesAndFooterNamesF9(t *testing.T) {
 	m, _ := newMouseModel(t)
 	d, err := newDialog(kittui.DialogSpec{Title: textAnswerYes, Question: "Name?", Input: &kittui.DialogInput{},
 		Answers: []kittui.Answer{{Action: actEnter, Label: textAnswerYes}, {Action: actBack, Label: textAnswerCancel}}}, m.keys, m.text)
@@ -151,7 +164,7 @@ func TestQuestionMarkInADialogInputTypesAndHeaderNamesF9(t *testing.T) {
 	if m.helpOpen || d.Value() != "?" {
 		t.Fatalf("help %v, input %q", m.helpOpen, d.Value())
 	}
-	if h := headerLine(m); !strings.Contains(h, "[F9] help") {
-		t.Errorf("header over a dialog input: %q", h)
+	if f := footerLine(m); !strings.Contains(f, "F9 help") {
+		t.Errorf("footer over a dialog input: %q", f)
 	}
 }

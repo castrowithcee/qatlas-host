@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                               Wartungsfenster zu
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   ⚠ Den Klon /srv/clone-example mit der Adresse         
     ssh://git.example.test/ops/stacks.git übernehmen?   
@@ -21,4 +21,4 @@
       funktioniert: deploy                              
                                                         
   Änderungen nach Ja                                    
-y weiter  n/esc/enter abbrechen      ↑/↓ Scrollen  20/26
+y weiter  n/esc/enter abbrechen  ? Hilfe  k Tasten      

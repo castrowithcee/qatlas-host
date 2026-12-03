@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-> [Maintenance window]                                  
+◆ qhost            maintenance window closed  [esc] back
+  1 Stacks 2 Runs[3 Settings]4 Containers +2›           
+> ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
                                         [ n own window ]
     next opening: Sat 2026-10-31 03:00                  
@@ -19,6 +19,6 @@
             ╰──────────────────────────────────────────╯
                                                         
                                                         
+                                                        
 [ F2 save ]  [ esc discard ]                            
-← previous page  → next page  e host window             
-d follow host  esc back  m menu  R reload  q quit       
+esc back  R reload  q quit  ? help  k keys              

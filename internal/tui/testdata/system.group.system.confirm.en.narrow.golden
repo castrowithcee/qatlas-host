@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-   Users  [Groups]  Folders   Proposals   Changes   Log                         
+   Users  (Groups)  Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
                          [ d delete ] [ r rename ] [ e members ] [ n new group ]
       NAME        GID    MEMBERS                                                
@@ -21,4 +21,4 @@
 >     docker      999    ada                                                    
       nogroup     65534  nobody                                                 
                                                                                 
-                                                                           12/13
+? help  k keys                                                             12/13

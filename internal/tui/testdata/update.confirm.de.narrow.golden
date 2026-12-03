@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                               Wartungsfenster zu
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
   ⚠ Update von demo-stack ausführen?                    
                                                         
@@ -44,4 +44,4 @@
                                                         
                                                         
                                                         
-y ja, ausführen  n/esc/enter abbrechen      ↑/↓ Scrollen
+y ja, ausführ…  n/esc/enter abbrechen  ? Hilfe  k Tasten

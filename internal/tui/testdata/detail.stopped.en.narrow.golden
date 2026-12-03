@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                [ b backup ] [ e update rules ] [ o log ]
   mail-relay                                            
@@ -43,5 +43,5 @@
 ╭─ Last runs ──────────────────────────────────────────╮
 │ succeeded  10-28 03:10  poll  31s                    │
 │   20261028T031000Z-0000000e                          │
-I compose  k checks  n set secret  d delete secret      
-l restore backup  m menu  R reload  1-6 area  q quit    
+│   qhost/example-host/mail-relay/20261028T031000Z-00… │
+I compose  R reload  q quit  ? help  k keys             

@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
@@ -61,4 +61,4 @@
 │ Update  works, automatic                             │
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
-                                                   59/72
+? help  k keys                                     59/72
