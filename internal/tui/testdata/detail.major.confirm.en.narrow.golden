@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Update demo-stack to major version 2.0.0?                                   
@@ -21,4 +21,4 @@
                                                                                 
         - migrate first                                                         
                                                                                 
-y yes, do it  n/esc/enter cancel                                      ↑/↓ scroll
+y yes, do it  n/esc/enter cancel  ? help  k keys                      ↑/↓ scroll
