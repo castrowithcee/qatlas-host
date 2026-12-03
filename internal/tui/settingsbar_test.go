@@ -41,7 +41,7 @@ func TestSettingsBarOffersOnlyTheActionsOfTheRowAndPage(t *testing.T) {
 
 	m = newSettingsModel(t, settingsBackend())
 	send(m, toWindow...)
-	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actEdit, actAdd}) {
+	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd}) {
 		t.Fatalf("window that follows the host: %v", got)
 	}
 }
@@ -62,12 +62,12 @@ func TestSettingsBarOfTheHooksPageFollowsTheSetup(t *testing.T) {
 func TestSettingsBarWithSeveralInstancesEndsWithTheChoiceAndWaitsForOne(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoWindowsBackend(), wideWidth, 30)
 	m.euid = func() int { return 0 }
-	send(m, toWindowPage...)
-	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actEdit, actAdd, actInstance}) {
+	send(m, toWindowPage[:4]...)
+	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actInstance}) {
 		t.Fatalf("window of the system instance: %v", got)
 	}
 	send(m, "H")
-	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actEdit, actAdd, actRemove, actInstance}) {
+	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actRemove, actInstance}) {
 		t.Fatalf("window with an own one: %v", got)
 	}
 
@@ -102,10 +102,10 @@ func TestSettingsBarShowsAndRunsItsActionsWithoutRepeatingThemInTheFooter(t *tes
 func TestSettingsBarCutsTheLastActionsAtANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoWindowsBackend(), 40, 30)
 	m.euid = func() int { return 0 }
-	send(m, toWindowPage...)
+	send(m, toWindowPage[:4]...)
 	send(m, "H")
 	screen := m.render()
-	if !strings.Contains(screen, "[ e host window ]") || !strings.Contains(screen, "[ n own window ]") || strings.Contains(screen, "[ d ") {
+	if !strings.Contains(screen, "[ n own window ]") || !strings.Contains(screen, "[ d follow host ]") || strings.Contains(screen, "[ H ") {
 		t.Fatalf("the bar does not give way from the left, the last actions first\n%s", screen)
 	}
 }

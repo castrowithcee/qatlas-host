@@ -121,6 +121,7 @@ var keyNotes = []keyNote{
 	{actRollbackKeep, groupAnswers, "Returns the version only and keeps the data as it is.", "Setzt nur die Version zurück und lässt die Daten, wie sie sind."},
 	{actRootless, groupAnswers, "Sets the service up for a rootless engine.", "Richtet den Dienst für eine rootless Engine ein."},
 	{actShowLog, groupAnswers, "Shows the log of the runs just started.", "Zeigt das Log der eben gestarteten Läufe."},
+	{actShowChanges, groupAnswers, "Opens the uncommitted changes of the stack folder.", "Öffnet die nicht committeten Änderungen des Stack-Ordners."},
 }
 
 // explainID is the catalog text of the sentence of an action.

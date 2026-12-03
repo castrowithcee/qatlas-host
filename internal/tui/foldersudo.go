@@ -221,7 +221,7 @@ func (m *Model) applySudo(flow *addFlow) tea.Cmd {
 			msg.res = stateChanged{flow}
 		case flow.proposal != nil:
 			// The proposal may be locked or failed by now, so the view reads it again.
-			msg.res = proposalDone{err: sudoProblem(r.problem)}
+			msg.res = proposalDone{err: sudoFailed(r.problem, r.code)}
 		default:
 			msg.err = sudoProblem(r.problem)
 		}

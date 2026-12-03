@@ -1,7 +1,7 @@
 ◆ qhost            maintenance window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
-               [ b backup ] [ e update rules ] [ o log ]
+  [ b backup ] [ e update rules ] [ U update ] [ o log ]
 │ 20261023T031000Z-4567cdef                            │
 │   10-23 03:10  11.0 MiB                              │
 │ 20261016T031000Z-89abcdef                            │

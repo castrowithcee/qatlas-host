@@ -267,7 +267,7 @@ func (m *Model) formView(width, height int) string {
 		return m.editorView(f.editor, width, height)
 	}
 	var head []string
-	if f.kind != formGeneral {
+	if !f.tabPage() {
 		title := m.text.Lookup(f.title)
 		if f.titleArg != "" {
 			title = m.text.Lookup(f.title, f.titleArg)
@@ -277,6 +277,10 @@ func (m *Model) formView(width, height int) string {
 	if f.kind == formKey {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
 		head = append(head, append(m.keyLines(width), "")...)
+	}
+	if f.kind == formWindowHost {
+		f.form.SetFocused(m.focus() == kittui.ZoneForm)
+		head = append(head, m.windowHead(width)...)
 	}
 	if f.kind == formDataDirs {
 		head = append(head, m.formDataDirLines(f, width)...)
@@ -307,6 +311,9 @@ func (m *Model) detailHints() []kittui.Hint {
 		if _, found := m.dataDirFinding(stack); found {
 			hints = append(hints, kittui.Hint{Action: actDataDirs, Label: textKeyDataDirs, Priority: 2})
 		}
+	}
+	if r, ok := m.rows[m.chosen]; ok && r.avail == availUpdate {
+		hints = append(hints, kittui.Hint{Action: actUpdate, Label: textKeyUpdate, Priority: 2})
 	}
 	if stack, ok := m.detailStack(); ok {
 		if _, found := m.lastUpdateRun(stack, m.stackEngineOf(stack)); found {

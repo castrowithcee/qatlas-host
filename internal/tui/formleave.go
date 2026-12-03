@@ -19,6 +19,7 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 				m.set.form = m.pageForm(f.kind)
 			} else {
 				m.dropForm()
+				m.showWindowPage()
 			}
 		}
 		return leave()
@@ -27,12 +28,17 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 }
 
 // isPage says the form is the whole page of its tab or view, with the focus first outside it.
-func (f *settingsForm) isPage() bool { return f.kind == formGeneral || f.kind == formKey }
+func (f *settingsForm) isPage() bool {
+	return f.kind == formGeneral || f.kind == formKey || f.kind == formWindowHost
+}
 
 // pageForm is the form of a page, built from the saved state.
 func (m *Model) pageForm(kind formKind) *settingsForm {
-	if kind == formKey {
+	switch kind {
+	case formKey:
 		return m.keyPageForm()
+	case formWindowHost:
+		return m.windowHostForm()
 	}
 	return m.generalForm()
 }
@@ -53,5 +59,9 @@ func (m *Model) afterWrite() {
 		m.set.form = m.pageForm(f.kind)
 	default:
 		m.set.form = nil
+		m.showWindowPage()
 	}
 }
+
+// tabPage says the form is the whole page of its Settings tab, so it shows no title of its own.
+func (f *settingsForm) tabPage() bool { return f.kind == formGeneral || f.kind == formWindowHost }
