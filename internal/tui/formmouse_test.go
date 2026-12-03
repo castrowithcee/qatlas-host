@@ -211,13 +211,13 @@ func TestASubTabClickAsksBeforeClosingAChangedForm(t *testing.T) {
 	m := newFormMouseModel(t, seq(toNotify, keys("n"), typed("deploy-hook"))...)
 	form := m.set.form
 	values := form.form.Values()
-	clickOn(t, m, "Webhooks")
+	clickOn(t, m, "Backups")
 	m.render()
 	if m.modal == nil || m.set.form != form || !equalValues(values, form.form.Values()) {
 		t.Fatal("a changed form was dropped without asking, or the click reached a field")
 	}
 	send(m, "y")
-	if formOpen(m) || m.set.page != pageHooks {
+	if formOpen(m) || m.set.page != pageBackups {
 		t.Fatalf("form open %v, page %v", formOpen(m), m.set.page)
 	}
 }

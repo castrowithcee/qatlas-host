@@ -316,7 +316,7 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	case windowList:
 		if msg.err == nil {
 			s.windows = res
-			m.refreshWindowForm()
+			m.refreshPageForm(formWindowHost)
 		}
 	case control.NotifyListResult:
 		if msg.err == nil {
@@ -325,6 +325,7 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	case HookServiceInfo:
 		if msg.err == nil {
 			s.hookInfo = res
+			m.refreshPageForm(formHookListen)
 		}
 	case HostBackupInfo:
 		s.backupInfo = res
@@ -417,7 +418,7 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case id == actRemove && s.page == pageCreds:
 		return m.askCredentialDelete(), true
 	case id == actEdit && s.page == pageWindow:
-		return m.focusWindowForm(), true
+		return m.focusPageForm(formWindowHost), true
 	case id == actAdd && s.page == pageWindow:
 		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:

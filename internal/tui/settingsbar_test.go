@@ -50,7 +50,7 @@ func TestSettingsBarOfTheHooksPageFollowsTheSetup(t *testing.T) {
 	for _, tt := range []struct {
 		info HookServiceInfo
 		want []kittui.ActionID
-	}{{HookServiceInfo{}, []kittui.ActionID{actAdd}}, {hookRunning, []kittui.ActionID{actEdit}}} {
+	}{{HookServiceInfo{}, []kittui.ActionID{actAdd}}, {hookRunning, nil}} {
 		m := newTestModel(t, i18n.English, hookBackend(tt.info)(), wideWidth, 30)
 		send(m, toHooks...)
 		if got := barKeys(m); !slices.Equal(got, tt.want) {

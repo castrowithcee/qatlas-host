@@ -2,15 +2,15 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   ‹+2 Maintenance window Notifications(Webhooks)Backups 
 ────────────────────────────────────────────────────────
-  Address of the webhook receiver                       
+╭─ Webhooks ───────────────────────────────── running ─╮
+│ Hooks: 2                                             │
+╰──────────────────────────────────────────────────────╯
                                                         
           ╔════════════════════════════════════════════╗
 > Address ║ 127.0.0.1:8480_                            ║
           ╚════════════════════════════════════════════╝
           host:port with a port above 1024. 127.0.0.1   
           reaches only this host.                       
-                                                        
-                                                        
                                                         
                                                         
                                                         
