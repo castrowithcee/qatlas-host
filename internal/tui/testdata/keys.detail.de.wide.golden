@@ -1,4 +1,4 @@
-◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                     [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
@@ -40,7 +40,7 @@
 ╰───────────────────║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║───────────────────╯
 ╭─ Backups ─────────║                                  Stacks in diesen.                           ║───────────────────╮
 │ 20261030T140100Z-0║   *          Auf Major aktuali…  Aktualisiert den Stack einmal auf die       ║                   │
-│   10-30 14:01  12.║ 1-18 von 74                                                                  ║                   │
+│   10-30 14:01  12.║ 1-18 von 75                                                                  ║                   │
 │ 20261023T031000Z-4║                                                                              ║                   │
 │   10-23 03:10  11.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
 │ 20261016T031000Z-8╚══════════════════════════════════════════════════════════════════════════════╝                   │

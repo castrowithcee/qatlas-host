@@ -199,7 +199,7 @@ func containerRef(d control.ContainerDetail) string {
 // returns the generation of the run.
 func (m *Model) beginContainerRun(kind actionKind, d control.ContainerDetail) int {
 	m.runGen++
-	m.run = &running{gen: m.runGen, plan: plan{kind: kind, stacks: []string{d.Name}}, container: true}
+	m.run = &running{gen: m.runGen, plan: plan{kind: kind, stacks: []string{d.Name}}, container: true, started: m.now()}
 	return m.runGen
 }
 
@@ -227,8 +227,11 @@ func (m *Model) applyContainerDone(msg ctDoneMsg) tea.Cmd {
 	if m.run == nil || msg.gen != m.run.gen {
 		return nil
 	}
+	r := m.run
 	m.run = nil
 	o := m.containerOutcome(msg)
+	r.outcomes = []outcome{o}
+	m.ownEnded(r)
 	t := m.text
 	failed := 0
 	if o.failed {
