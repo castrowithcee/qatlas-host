@@ -5,6 +5,7 @@ package updates
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
 	"time"
 	"unicode"
@@ -28,6 +29,7 @@ const (
 	textNotFound      = "the repository does not exist on the registry"
 	textRateLimited   = "the registry limits requests; try again later"
 	textInvalidAnswer = "the registry answered in an unexpected way"
+	textServerError   = "the registry reported a server error"
 	textNoCredential  = "no credential could be determined for the registry"
 	textBadImage      = "the image reference is not valid"
 	textBadCeiling    = "the update ceiling of the stack is not valid"
@@ -47,6 +49,8 @@ type Detector struct {
 	Options registry.Options
 	// Now is the clock; nil means time.Now.
 	Now func() time.Time
+	// Logger receives one line per failed listing of a checked variable; nil means none.
+	Logger *slog.Logger
 }
 
 // Check asks the registries once per repository and returns the result for each stack, keyed by name. A
@@ -59,7 +63,8 @@ func (d *Detector) Check(ctx context.Context, list []stacks.Stack) (map[string]e
 }
 
 // CheckHinted is Check that also returns the longest wait a registry asked for with its rate-limit answers,
-// zero when none did.
+// zero when none did. When the run is cancelled it returns, with the context's error, the stacks finished so
+// far; Unchecked names the rest.
 func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[string]engine.UpdateCheck, time.Duration, error) {
 	now := time.Now
 	if d.Now != nil {
@@ -81,7 +86,7 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 			seen[key] = true
 			check.Items = append(check.Items, run.item(ctx, st, img))
 			if err := ctx.Err(); err != nil {
-				return nil, 0, err
+				return out, run.retryAfter, err
 			}
 		}
 		out[st.Name] = check
@@ -89,14 +94,24 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 	return out, run.retryAfter, nil
 }
 
-// Throttled tells whether the item failed because its registry limited the requests or could not be reached.
-func Throttled(it engine.UpdateItem) bool {
-	return it.Status == engine.UpdateError && (it.Error == textRateLimited || it.Error == textUnreachable)
+// Transient tells whether the item failed for a reason that may pass: the registry limited the requests, could
+// not be reached, did not answer in time or reported a server error. The stored result holds no class, so the
+// fixed text decides; an unknown text, such as one an older version stored, is not transient.
+func Transient(it engine.UpdateItem) bool {
+	if it.Status != engine.UpdateError {
+		return false
+	}
+	switch it.Error {
+	case textRateLimited, textUnreachable, textTimeout, textServerError:
+		return true
+	}
+	return false
 }
 
 type tagResult struct {
-	tags []string
-	text string // set when the listing failed
+	tags  []string
+	text  string // set when the listing failed
+	cause cause
 }
 
 type run struct {
@@ -125,6 +140,8 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	if failed >= 0 {
 		if imgs[failed].Image != img.Image {
 			text = TextPeerFailed
+		} else {
+			r.logFailure(st, img)
 		}
 		return fail(engine.UpdateError, text)
 	}
@@ -162,9 +179,13 @@ func (r *run) list(ctx context.Context, repo registry.Repo) tagResult {
 	res := tagResult{}
 	if c, text := r.client(repo.Host); c == nil {
 		res.text = text
+		if text == textNoCredential {
+			res.cause.class = classNoCredential
+		}
 	} else if tags, err := c.Tags(ctx, repo); err != nil {
 		r.retryAfter = max(r.retryAfter, registry.RetryAfter(err))
 		res.text = classify(ctx, err, repo.Host)
+		res.cause = causeOf(ctx, err)
 	} else {
 		res.tags = tags
 	}
@@ -220,6 +241,9 @@ func classify(ctx context.Context, err error, host string) string {
 	case httpx.ClassUnreachable:
 		return textUnreachable
 	}
+	if serverError(he, registry.Status(err)) {
+		return textServerError
+	}
 	return textInvalidAnswer
 }
 
@@ -237,4 +261,13 @@ func clip(s string) string {
 		}
 	}
 	return b.String()
+}
+
+// logFailure logs why the listing of the image failed; a bad image reference has no cause and is not logged.
+func (r *run) logFailure(st stacks.Stack, img stacks.ImageVar) {
+	repo, err := registry.ParseRepo(img.Image)
+	if err != nil {
+		return
+	}
+	r.d.logFailure(st.Name, clip(img.Var), clip(img.Image), repo.Host, r.tags[repo.String()].cause)
 }

@@ -6,7 +6,7 @@ var windowShortHelp = map[string]string{
 
 - One window is set for the whole host and shared by every deploy service, unless a service has an own one.
 - show lists the window of every deploy service; set changes the host window, or with --engine the own window of one service; reset lets a service follow the host again.
-- A stack whose registry limits requests or cannot be reached is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it never succeeds, the event check-failed is sent.
+- A stack whose check failed for a transient reason (the registry limits requests, cannot be reached, does not answer in time or reports a server error) is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it never succeeds, the event check-failed is sent.
 - Nothing new begins once the window has closed, and after a run ends not-ready no further stack begins in this opening; what did not begin waits for the next window.
 - show needs no sudo for an administrator in the group qhost; set and reset need sudo. See 'qhost help window'.
 
