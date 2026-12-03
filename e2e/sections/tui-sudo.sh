@@ -108,9 +108,10 @@ scenario_tui_sudo() {
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
 	tui_subtab 'Maintenance window'
-	# The page is the form of the host window; typing starts after down.
+	# The page is the form of the host window; a click takes the focus of its first field, wherever the focus
+	# stood before.
 	tui_wait 'Time zone' 10
-	tui_send Down
+	tui_click Days
 	sleep 0.3
 	tui_clear
 	tui_type daily
