@@ -2,17 +2,17 @@
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
    Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Adresse des Webhook-Empfängers                                                                                        
-                                                                                                                        
-          ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Adresse ║ 0.0.0.0:8480_                                                                                              ║
-          ╚═════════════════╔═ Webhook-Empfänger ══════════════════════════════════════════╗═══════════════════════════╝
-          host:port mit eine║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║                            
-                            ║                                                              ║                            
-                            ║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║                            
-                            ║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║                            
+╭─ Webhooks ─────────────────────────────────────────────────────────────────────────────────────────────────── läuft ─╮
+│ Hooks: 2                                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                            ╔═ Webhook-Empfänger ══════════════════════════════════════════╗                            
+          ╔═════════════════║ ⚠ Den Webhook-Empfänger auf 0.0.0.0:8480 lauschen lassen?    ║═══════════════════════════╗
+> Adresse ║ 0.0.0.0:8480_   ║                                                              ║                           ║
+          ╚═════════════════║ Der Empfänger startet auf der neuen Adresse neu. Die Hooks   ║═══════════════════════════╝
+          host:port mit eine║ bleiben, wie sie sind. Die Adresse ist nicht lokal und der   ║                            
                             ║ Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy  ║                            
                             ║ sollte HTTPS bieten.                                         ║                            
+                            ║ Adresse: 127.0.0.1:8480 -> 0.0.0.0:8480                      ║                            
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            

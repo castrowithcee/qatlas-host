@@ -282,6 +282,10 @@ func (m *Model) formView(width, height int) string {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
 		head = append(head, m.windowHead(width)...)
 	}
+	if f.kind == formHookListen {
+		f.form.SetFocused(m.focus() == kittui.ZoneForm)
+		head = append(head, append(m.hookLines(width), "")...)
+	}
 	if f.kind == formDataDirs {
 		head = append(head, m.formDataDirLines(f, width)...)
 	}
