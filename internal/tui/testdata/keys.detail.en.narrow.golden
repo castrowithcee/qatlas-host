@@ -1,7 +1,8 @@
 ◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
+  (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
-  [ b backup ] [ e update rules ] [ U update ] [ o log ]
+      [ B back to before update ] [ U update ] [ o log ]
   ╔═ Keys ═══════════════════════════════════════════╗  
   ║ / search…                                        ║  
   ║                                                  ║  
@@ -39,9 +40,8 @@
 │ ║              version.                            ║ │
 │ ║   Y          unpin                               ║ │
 │ ║              Lets the stack move to newer        ║ │
-╰─║              versions again.                     ║─╯
-╭─║ 1-12 of 76                                       ║─╮
-│ ║                                                  ║ │
+╰─║ 1-11 of 76                                       ║─╯
+╭─║                                                  ║─╮
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
 │ ╚══════════════════════════════════════════════════╝ │
 u check registries  R reload  q quit  ? help  k keys    

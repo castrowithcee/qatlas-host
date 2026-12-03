@@ -1,24 +1,24 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
- [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                             [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                    
                                                                                 
   Modus    automatisch                                                          
-  Zustand  deployt                                                              
-  Befund╔═ Einstellungen eines Stacks entfernen ═══════════════════════╗        
-        ║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║        
-╭─ Image║                                                              ║───────╮
-│ APP_VE║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║       │
-│   1.4.║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║       │
-╰───────║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║───────╯
-╭─ Conta║ und nie aktualisiert.                                        ║───────╮
-│ Keine ║                                                              ║       │
-╰───────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-╭─ Chang║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
-│ APP_VE╚══════════════════════════════════════════════════════════════╝       │
+  Zustan╔═ Einstellungen eines Stacks entfernen ═══════════════════════╗        
+  Befund║ ⚠ Alle Einstellungen des Stacks demo-stack entfernen?        ║        
+        ║                                                              ║        
+╭─ Image║ Ein Commit löscht die Einstellungsdatei des Stacks mit       ║───────╮
+│ APP_VE║ Update-Regeln, Backup, Compose-Dateien und Prüfung und wird  ║       │
+│   1.4.║ zum Remote gepusht. Danach wird der Stack nur noch deployt   ║       │
+╰───────║ und nie aktualisiert.                                        ║───────╯
+╭─ Conta║                                                              ║───────╮
+│ Keine ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║       │
+╰───────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╯
+╭─ Chang╚══════════════════════════════════════════════════════════════╝───────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   Quelle example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
 │     Adds a dark theme.                                                       │
-│                                                                              │
-? Hilfe  k Tasten                                                          19/69
+? Hilfe  k Tasten                                                          18/69

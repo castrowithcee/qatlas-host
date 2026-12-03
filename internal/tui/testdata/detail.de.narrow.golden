@@ -1,7 +1,8 @@
 ◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
- [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -43,5 +44,4 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
 │   10-30 14:01  12.0 MiB                              │
-│ 20261023T031000Z-4567cdef                            │
 R Neu laden  q Beenden  ? Hilfe  k Tasten               

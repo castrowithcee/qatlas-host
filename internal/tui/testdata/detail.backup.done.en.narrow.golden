@@ -1,24 +1,24 @@
 ◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+   Overview   Update rules  (Backup)  Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
-   [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
-  demo-stack                                                                    
+  Backup of a stack                                                             
                                                                                 
-  mode      automatic                                                           
-  state     deployed                                                            
-  findings  1 warning                                                           
-        ╔═ Done ═══════════════════════════════════════════════════════╗        
-╭─ Image║ Backup of the stack demo-stack saved.                        ║───────╮
-│ APP_VE║                                                              ║       │
-│   1.4.║ commit: 222222222222                                         ║       │
-╰───────║                                                              ║───────╯
-╭─ Conta║ [ enter close ]                                              ║───────╮
-│ No con║ n/esc/enter close                                            ║       │
-╰───────╚══════════════════════════════════════════════════════════════╝───────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   source example/app                                                         │
-│   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-│                                                                              │
-? help  k keys                                                             19/68
+  Backup of the stack demo-stack. Update rules, check and compose files stay as 
+  they are.                                                                     
+                                                                                
+  …     ╔═ Done ═══════════════════════════════════════════════════════╗        
+        ║ Backup of the stack demo-stack saved.                        ║───────╮
+  Comman║                                                              ║       │
+        ║ commit: 222222222222                                         ║───────╯
+        ║                                                              ║═══════╗
+> Keep (║ [ enter close ]                                              ║       ║
+        ║ n/esc/enter close                                            ║═══════╝
+        ╚══════════════════════════════════════════════════════════════╝s 7     
+                         unless an age is set                                   
+                         ╭─────────────────────────────────────────────────────╮
+  Maximum age (days)     │ 30                                                  │
+                         ╰─────────────────────────────────────────────────────╯
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+? help  k keys                                                                  

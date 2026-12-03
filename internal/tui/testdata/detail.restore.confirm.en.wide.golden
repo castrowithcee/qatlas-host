@@ -1,24 +1,24 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
-  mode      automatic                                                                                                   
-  state     deployed        ╔═ Restore a backup ═══════════════════════════════════════════╗                            
-  findings  1 warning       ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║                            
-                            ║   demo-stack?                                                ║                            
-╭─ Image versions ──────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ The stack is stopped and its current data is overwritten     ║                           │
-│   1.4.2 -> 1.5.0  update a║ with the backup. The stack is started again afterwards. This ║                           │
-╰───────────────────────────║ cannot be undone.                                            ║───────────────────────────╯
-╭─ Containers ──────────────║ 10-23 03:10                                                  ║───────────────────────────╮
-│ No containers of this stac║ 11.0 MiB                                                     ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Changelog ───────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ y yes, do it  n/esc/enter cancel                             ║                           │
-│   source example/app      ╚══════════════════════════════════════════════════════════════╝                           │
+  mode      automatic       ╔═ Restore a backup ═══════════════════════════════════════════╗                            
+  state     deployed        ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║                            
+  findings  1 warning       ║   demo-stack?                                                ║                            
+                            ║                                                              ║                            
+╭─ Image versions ──────────║ The stack is stopped and its current data is overwritten     ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ with the backup. The stack is started again afterwards. This ║                           │
+│   1.4.2 -> 1.5.0  update a║ cannot be undone.                                            ║                           │
+╰───────────────────────────║ 10-23 03:10                                                  ║───────────────────────────╯
+╭─ Containers ──────────────║ 11.0 MiB                                                     ║───────────────────────────╮
+│ No containers of this stac║                                                              ║                           │
+╰───────────────────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
+╭─ Changelog ───────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
+│   source example/app                                                                                                 │
 │   1.5.0  Spring release  2026-10-29                                                                                  │
 │     Adds a dark theme.                                                                                               │
-│                                                                                                                      │
-? help  k keys                                                                                                     19/66
+? help  k keys                                                                                                     18/66

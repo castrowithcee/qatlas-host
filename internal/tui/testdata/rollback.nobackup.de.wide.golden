@@ -1,7 +1,8 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-            [ B zurück auf Stand davor ] [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+               [ u Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                ╔═ Zurück auf den Stand davor ═════════════════════════════════╗                            
                             ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║                            
   Modus    automatisch      ║   20261030T140200Z-0000000c zurücksetzen?                    ║                            
@@ -15,10 +16,9 @@
 ╭─ Container ───────────────║ verloren.                                                    ║───────────────────────────╮
 │ Keine Container dieses Sta║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                           │
 ╰───────────────────────────║ migrierte Daten womöglich nicht.                             ║───────────────────────────╯
-╭─ Changelog ───────────────║ Dieser Lauf hat kein Backup gemacht, daher kann nur die      ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ Version zurück.                                              ║                           │
-│   Quelle example/app      ║                                                              ║                           │
-│   1.5.0  Spring release  2║ [ nur Version ]  [ enter abbrechen ]                         ║                           │
-│     Adds a dark theme.    ║ v nur Version  n/esc/enter abbrechen                         ║                           │
-│                           ╚══════════════════════════════════════════════════════════════╝                           │
-? Hilfe  k Tasten                                                                                                  19/66
+╭─ Changelog ───────────────║ Zeilen 1-6 von 8                                             ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
+│   Quelle example/app      ║ [ nur Version ]  [ enter abbrechen ]                         ║                           │
+│   1.5.0  Spring release  2║ v nur Version  n/esc/enter abbrechen                         ║                           │
+│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
+? Hilfe  k Tasten                                                                                                  18/66

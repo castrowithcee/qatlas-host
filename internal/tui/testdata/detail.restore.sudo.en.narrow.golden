@@ -1,24 +1,24 @@
 ◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+  (Overview)  Update rules   Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
-   [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+         [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                    
-                                                                                
-  mode  ╔═ Restore a backup ═══════════════════════════════════════════╗        
-  state ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║        
-  findin║   demo-stack?                                                ║        
-        ║                                                              ║        
-╭─ Image║ The stack is stopped and its current data is overwritten     ║───────╮
-│ APP_VE║ with the backup. The stack is started again afterwards. This ║       │
-│   1.4.║ cannot be undone.                                            ║       │
-╰───────║ 10-23 03:10                                                  ║───────╯
-╭─ Conta║ 11.0 MiB                                                     ║───────╮
-│ No con║ $ sudo qhost stack backup restore --yes --output json --     ║       │
-╰───────║   demo-stack 20261023T031000Z-4567cdef                       ║───────╯
-╭─ Chang║                                                              ║───────╮
-│ APP_VE║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
-│   sour║ y yes, with sudo  n/esc/enter cancel                         ║       │
-│   1.5.╚══════════════════════════════════════════════════════════════╝       │
+        ╔═ Restore a backup ═══════════════════════════════════════════╗        
+  mode  ║ ⚠ Restore the backup 20261023T031000Z-4567cdef of the stack  ║        
+  state ║   demo-stack?                                                ║        
+  findin║                                                              ║        
+        ║ The stack is stopped and its current data is overwritten     ║        
+╭─ Image║ with the backup. The stack is started again afterwards. This ║───────╮
+│ APP_VE║ cannot be undone.                                            ║       │
+│   1.4.║ 10-23 03:10                                                  ║       │
+╰───────║ 11.0 MiB                                                     ║───────╯
+╭─ Conta║ $ sudo qhost stack backup restore --yes --output json --     ║───────╮
+│ No con║   demo-stack 20261023T031000Z-4567cdef                       ║       │
+╰───────║                                                              ║───────╯
+╭─ Chang║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╮
+│ APP_VE║ y yes, with sudo  n/esc/enter cancel                         ║       │
+│   sour╚══════════════════════════════════════════════════════════════╝       │
+│   1.5.0  Spring release  2026-10-29                                          │
 │     Adds a dark theme.                                                       │
-│                                                                              │
-? help  k keys                                                             19/68
+? help  k keys                                                             18/68

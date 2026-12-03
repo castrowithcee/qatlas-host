@@ -1,5 +1,6 @@
 ◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+   Overview   Update rules   Backup   Compose  (Check)                          
 ────────────────────────────────────────────────────────────────────────────────
   Check of a stack                                                              
                                                                                 
@@ -17,7 +18,6 @@
                              settings: check.http.url: must be an absolute http 
                              or https URL (got "x") - Correct the field.        
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    

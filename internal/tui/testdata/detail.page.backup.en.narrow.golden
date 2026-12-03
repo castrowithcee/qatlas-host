@@ -1,0 +1,24 @@
+◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+>  Overview   Update rules  (Backup)  Compose   Check                           
+────────────────────────────────────────────────────────────────────────────────
+  Backup of a stack                                                             
+                                                                                
+  Backup of the stack demo-stack. Update rules, check and compose files stay as 
+  they are.                                                                     
+                                                                                
+                         ╭─────────────────────────────────────────────────────╮
+  Backups for this stack │ on                                                ▾ │
+                         ╰─────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────╮
+  Data directories       │ data/db                                             │
+                         ╰─────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────╮
+  Volumes                │  [x] app-data  [x] old-volume (!)  [ ] db-data      │
+                         ╰─────────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+                                                                                
+                                                                                
+[ F2 save ]  [ esc discard ]                                                    
+← previous page  → next page  esc back  R reload  q quit  ? help  k keys        

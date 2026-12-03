@@ -63,6 +63,9 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	if m.pick != nil {
 		return nil, false
 	}
+	if cmd, handled := m.detailTabKey(id); handled {
+		return cmd, true
+	}
 	switch id {
 	case actAdd:
 		return m.openSecretForm(), true
@@ -92,14 +95,6 @@ func (m *Model) detailOpener(id kittui.ActionID) func() tea.Cmd {
 	switch id {
 	case actDataDirs:
 		return m.openDataDirForm
-	case actEdit:
-		return m.openUpdateForm
-	case actBackup:
-		return m.openBackupForm
-	case actCompose:
-		return m.openComposeForm
-	case actCheckForm:
-		return m.openCheckForm
 	case actRemoveSettings:
 		return m.openRemoveSettings
 	case actFiles:
@@ -276,8 +271,10 @@ func (m *Model) formView(width, height int) string {
 		}
 		head = []string{m.line(detailMargin, kittui.StyleActive, title, width), ""}
 	}
-	if f.kind == formKey {
+	if f.kind == formKey || f.onDetailTab() {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
+	}
+	if f.kind == formKey {
 		head = append(head, append(m.keyLines(width), "")...)
 	}
 	if f.kind == formWindowHost {

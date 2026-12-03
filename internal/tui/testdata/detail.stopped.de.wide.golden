@@ -1,7 +1,8 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                      [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
+                                                         [ u Registries prüfen ] [ E Einstellungen entfernen ] [ o Log ]
   mail-relay                                                                                                            
                                                                                                                         
   Modus    manuell                                                                                                      
@@ -43,5 +44,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Nicht geprüft.                                                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      
+e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden  ? Hilfe  k Tasten

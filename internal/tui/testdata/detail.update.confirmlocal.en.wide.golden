@@ -1,5 +1,6 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+   Overview  (Update rules)  Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
                                                                                                                         
@@ -13,17 +14,17 @@
   Ceiling                │ patch                                                                                     ▾ │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Major jump             │ direct                                                                                    ▾ │
-                         ╰──╔═ Update rules of a stack ════════════════════════════════════╗───────────────────────────╯
-                         ╭──║ ⚠ Save the update rules of the stack demo-stack?             ║───────────────────────────╮
-  Observation (minutes)  │ 1║                                                              ║                           │
-                         ╰──║ A commit with the new rules is created in the local stack    ║───────────────────────────╯
-                         ╭──║ folder. The rules act on the next update.                    ║───────────────────────────╮
-  Run time limit         │ 3║ update.mode: "automatic" -> "manual"                         ║                           │
-                         ╰──║                                                              ║───────────────────────────╯
-                         ╭──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
-  Trigger                │ M║ y yes, do it  n/esc/enter cancel                             ║                         ▾ │
-                         ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  Major jump             │ d╔═ Update rules of a stack ════════════════════════════════════╗                         ▾ │
+                         ╰──║ ⚠ Save the update rules of the stack demo-stack?             ║───────────────────────────╯
+                         ╭──║                                                              ║───────────────────────────╮
+  Observation (minutes)  │ 1║ A commit with the new rules is created in the local stack    ║                           │
+                         ╰──║ folder. The rules act on the next update.                    ║───────────────────────────╯
+                         ╭──║ update.mode: "automatic" -> "manual"                         ║───────────────────────────╮
+  Run time limit         │ 3║                                                              ║                           │
+                         ╰──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
+                         ╭──║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
+  Trigger                │ M╚══════════════════════════════════════════════════════════════╝                         ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Interval (seconds)     │ 60                                                                                          │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -34,7 +35,6 @@
   Changelog repositories │ APP_VERSION → example/app                                                                   │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 ? help  k keys                                                                                                          

@@ -1,20 +1,20 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Datenordner anlegen                                                                                                   
-                                                                                                                        
-  Fehlend unter /srv/stacks/╔═ Datenordner anlegen ════════════════════════════════════════╗                            
-    data/db                 ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
-    data/files              ║   und ihn ausrollen?                                         ║                            
-                            ║                                                              ║                            
-           ╔════════════════║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║═══════════════════════════╗
-> Besitzer ║ 1000:1000_     ║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                           ║
-           ╚════════════════║ Danach wird ein Lauf des Stacks gestartet.                   ║═══════════════════════════╝
-           UID:GID des Benut║ Stack-Ordner: /srv/stacks/demo-stack                         ║                            
-           ╭────────────────║ Besitzer: 1000:1000                                          ║───────────────────────────╮
-  Modus    │ 0750           ║ Modus: 0750                                                  ║                           │
-           ╰────────────────║   data/db                                                    ║───────────────────────────╯
-                            ║   data/files                                                 ║                            
+                            ╔═ Datenordner anlegen ════════════════════════════════════════╗                            
+  Fehlend unter /srv/stacks/║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
+    data/db                 ║   und ihn ausrollen?                                         ║                            
+    data/files              ║                                                              ║                            
+                            ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
+           ╔════════════════║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║═══════════════════════════╗
+> Besitzer ║ 1000:1000_     ║ Danach wird ein Lauf des Stacks gestartet.                   ║                           ║
+           ╚════════════════║ Stack-Ordner: /srv/stacks/demo-stack                         ║═══════════════════════════╝
+           UID:GID des Benut║ Besitzer: 1000:1000                                          ║                            
+           ╭────────────────║ Modus: 0750                                                  ║───────────────────────────╮
+  Modus    │ 0750           ║   data/db                                                    ║                           │
+           ╰────────────────║   data/files                                                 ║───────────────────────────╯
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            

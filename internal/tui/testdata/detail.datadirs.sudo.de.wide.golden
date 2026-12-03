@@ -1,20 +1,20 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Datenordner anlegen                                                                                                   
-                            ╔═ Datenordner anlegen ════════════════════════════════════════╗                            
-  Fehlend unter /srv/stacks/║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
-    data/db                 ║   und ihn ausrollen?                                         ║                            
-    data/files              ║                                                              ║                            
-                            ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
-           ╔════════════════║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║═══════════════════════════╗
-> Besitzer ║ 1000:1000_     ║ Danach wird ein Lauf des Stacks gestartet.                   ║                           ║
-           ╚════════════════║ Stack-Ordner: /srv/stacks/demo-stack                         ║═══════════════════════════╝
-           UID:GID des Benut║ Besitzer: 1000:1000                                          ║                            
-           ╭────────────────║ Modus: 0750                                                  ║───────────────────────────╮
-  Modus    │ 0750           ║   data/db                                                    ║                           │
-           ╰────────────────║   data/files                                                 ║───────────────────────────╯
-                            ║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║                            
+  Datenordner anlegen       ╔═ Datenordner anlegen ════════════════════════════════════════╗                            
+                            ║ ⚠ Die fehlenden Datenordner des Stacks demo-stack anlegen    ║                            
+  Fehlend unter /srv/stacks/║   und ihn ausrollen?                                         ║                            
+    data/db                 ║                                                              ║                            
+    data/files              ║ Es werden nur die unten genannten Ordner mit diesem Besitzer ║                            
+                            ║ und Modus angelegt. Vorhandene Ordner bleiben unverändert.   ║                            
+           ╔════════════════║ Danach wird ein Lauf des Stacks gestartet.                   ║═══════════════════════════╗
+> Besitzer ║ 1000:1000_     ║ Stack-Ordner: /srv/stacks/demo-stack                         ║                           ║
+           ╚════════════════║ Besitzer: 1000:1000                                          ║═══════════════════════════╝
+           UID:GID des Benut║ Modus: 0750                                                  ║                            
+           ╭────────────────║   data/db                                                    ║───────────────────────────╮
+  Modus    │ 0750           ║   data/files                                                 ║                           │
+           ╰────────────────║ $ sudo qhost stack datadir --owner 1000:1000 --mode 0750     ║───────────────────────────╯
                             ║   --yes --output json -- demo-stack                          ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            

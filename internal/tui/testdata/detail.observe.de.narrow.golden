@@ -1,7 +1,8 @@
 ◆ qhost   ⠋ Lauf web-shop 0:00  Fenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-              [ b Backup ] [ e Update-Regeln ] [ o Log ]
+                 [ E Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
                                                         
   Modus        manuell                                  
@@ -43,5 +44,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Letzte Läufe ───────────────────────────────────────╮
 │ erfolgreich  10-28 03:10  poll  31s                  │
-│   20261028T031000Z-0000000e                          │
 R Neu laden  q Beenden  ? Hilfe  k Tasten               

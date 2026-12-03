@@ -1,5 +1,6 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -18,7 +19,6 @@
   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                         │
                           ╰────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten               tab Nächstes Feld

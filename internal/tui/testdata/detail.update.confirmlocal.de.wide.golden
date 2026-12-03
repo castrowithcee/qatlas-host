@@ -1,5 +1,6 @@
 ◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                                                            
                                                                                                                         
@@ -13,17 +14,17 @@
   Obergrenze              │ patch                                                                                    ▾ │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
-  Major-Sprung            │ direct                                                                                   ▾ │
-                          ╰─╔═ Update-Regeln eines Stacks ═════════════════════════════════╗───────────────────────────╯
-                          ╭─║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────────────────────────╮
-  Beobachtung (Minuten)   │ ║                                                              ║                           │
-                          ╰─║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║───────────────────────────╯
-                          ╭─║ Regeln. Die Regeln wirken beim nächsten Update.              ║───────────────────────────╮
-  Höchstdauer eines Laufs │ ║ update.mode: "automatic" -> "manual"                         ║                           │
-                          ╰─║                                                              ║───────────────────────────╯
-                          ╭─║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
-  Auslöser                │ ║ y ja, ausführen  n/esc/enter abbrechen                       ║                         ▾ │
-                          ╰─╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  Major-Sprung            │ ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗                         ▾ │
+                          ╰─║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────────────────────────╯
+                          ╭─║                                                              ║───────────────────────────╮
+  Beobachtung (Minuten)   │ ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║                           │
+                          ╰─║ Regeln. Die Regeln wirken beim nächsten Update.              ║───────────────────────────╯
+                          ╭─║ update.mode: "automatic" -> "manual"                         ║───────────────────────────╮
+  Höchstdauer eines Laufs │ ║                                                              ║                           │
+                          ╰─║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
+                          ╭─║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
+  Auslöser                │ ╚══════════════════════════════════════════════════════════════╝                         ▾ │
+                          ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Abstand (Sekunden)      │ 60                                                                                         │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -34,7 +35,6 @@
   Changelog-Repositories  │ APP_VERSION → example/app                                                                  │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 ? Hilfe  k Tasten                                                                                                       

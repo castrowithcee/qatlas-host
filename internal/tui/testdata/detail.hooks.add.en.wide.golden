@@ -1,7 +1,8 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic, webhook                                                                                          
@@ -26,16 +27,16 @@
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   more at https://example.invalid/app/releases                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Secrets ─────────────────╔═ Add a webhook ══════════════════════════════════════════════╗───────────────────────────╮
-│ API_SIGNING_KEY           ║ ⚠ Give the stack demo-stack a webhook?                       ║                           │
-│ DB_PASSWORD               ║                                                              ║                           │
-╰───────────────────────────║ A secret address is created. It is shown once after this and ║───────────────────────────╯
-╭─ Webhooks ────────────────║ cannot be read again.                                        ║───────────────────────────╮
-│ No webhook for this stack.║                                                              ║                           │
-╰───────────────────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
-╭─ Grants ──────────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
-│ A grant applies to the use╚══════════════════════════════════════════════════════════════╝                           │
+╰───────────────────────────╔═ Add a webhook ══════════════════════════════════════════════╗───────────────────────────╯
+╭─ Secrets ─────────────────║ ⚠ Give the stack demo-stack a webhook?                       ║───────────────────────────╮
+│ API_SIGNING_KEY           ║                                                              ║                           │
+│ DB_PASSWORD               ║ A secret address is created. It is shown once after this and ║                           │
+╰───────────────────────────║ cannot be read again.                                        ║───────────────────────────╯
+╭─ Webhooks ────────────────║                                                              ║───────────────────────────╮
+│ No webhook for this stack.║ [ yes, do it ]  [ enter cancel ]                             ║                           │
+╰───────────────────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╯
+╭─ Grants ──────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ A grant applies to the user and to every agent working under the account of the user.                                │
 │ No grants for this stack.                                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -60,5 +61,4 @@
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-│ Backup  works                                                                                                        │
-? help  k keys                                                                                                     59/66
+? help  k keys                                                                                                     58/66

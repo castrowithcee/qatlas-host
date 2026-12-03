@@ -1,24 +1,24 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
- [ u Registries prüfen ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
+                             [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                    
-                                                                                
-  Modus ╔═ Backup einspielen ══════════════════════════════════════════╗        
-  Zustan║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║        
-  Befund║   einspielen?                                                ║        
-        ║                                                              ║        
-╭─ Image║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║───────╮
-│ APP_VE║ dem Backup überschrieben. Danach wird der Stack wieder       ║       │
-│   1.4.║ gestartet. Das lässt sich nicht rückgängig machen.           ║       │
-╰───────║ 10-23 03:10                                                  ║───────╯
-╭─ Conta║ 11.0 MiB                                                     ║───────╮
-│ Keine ║ $ sudo qhost stack backup restore --yes --output json --     ║       │
-╰───────║   demo-stack 20261023T031000Z-4567cdef                       ║───────╯
-╭─ Chang║                                                              ║───────╮
-│ APP_VE║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
-│   Quel║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
-│   1.5.╚══════════════════════════════════════════════════════════════╝       │
+        ╔═ Backup einspielen ══════════════════════════════════════════╗        
+  Modus ║ ⚠ Das Backup 20261023T031000Z-4567cdef des Stacks demo-stack ║        
+  Zustan║   einspielen?                                                ║        
+  Befund║                                                              ║        
+        ║ Der Stack wird gestoppt und seine aktuellen Daten werden mit ║        
+╭─ Image║ dem Backup überschrieben. Danach wird der Stack wieder       ║───────╮
+│ APP_VE║ gestartet. Das lässt sich nicht rückgängig machen.           ║       │
+│   1.4.║ 10-23 03:10                                                  ║       │
+╰───────║ 11.0 MiB                                                     ║───────╯
+╭─ Conta║ $ sudo qhost stack backup restore --yes --output json --     ║───────╮
+│ Keine ║   demo-stack 20261023T031000Z-4567cdef                       ║       │
+╰───────║                                                              ║───────╯
+╭─ Chang║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╮
+│ APP_VE║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
+│   Quel╚══════════════════════════════════════════════════════════════╝       │
+│   1.5.0  Spring release  2026-10-29                                          │
 │     Adds a dark theme.                                                       │
-│                                                                              │
-? Hilfe  k Tasten                                                          19/69
+? Hilfe  k Tasten                                                          18/69

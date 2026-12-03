@@ -14,10 +14,10 @@ func (m *Model) stackKeyActs(id kittui.ActionID) bool {
 	return m.stackRowsShown() || m.detailCheckKey(id)
 }
 
-// detailCheckKey reports whether the key is the check of the registries in the open stack detail, which asks about
-// the stack shown there.
+// detailCheckKey reports whether the key is the check of the registries on the overview of the stack detail,
+// which asks about the stack shown there.
 func (m *Model) detailCheckKey(id kittui.ActionID) bool {
-	if m.area != areaDetail || id != actCheck || m.pick != nil {
+	if m.area != areaDetail || id != actCheck || m.pick != nil || m.formTab() {
 		return false
 	}
 	_, ok := m.rows[m.chosen]

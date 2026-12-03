@@ -1,24 +1,24 @@
 ◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+   Übersicht   Update-Regeln   Backup   Compose  (Prüfung)                      
 ────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                          
                                                                                 
   Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien      
-  bleiben unverändert.                                                          
-        ╔═ Prüfung eines Stacks ═══════════════════════════════════════╗        
-        ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║═══════╗
-> Contai║                                                              ║     ▾ ║
-        ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╝
-        ║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║alle    
-        ║ beim nächsten Deploy, der Vergleich bei der nächsten         ║        
-        ║ Übernahme.                                                   ║───────╮
-  HTTP-P║ check.containers: true -> false                              ║     ▾ │
-        ║                                                              ║───────╯
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╮
-  Adress║ y ja, ausführen  n/esc/enter abbrechen                       ║       │
-        ╚══════════════════════════════════════════════════════════════╝───────╯
+  bleibe╔═ Prüfung eines Stacks ═══════════════════════════════════════╗        
+        ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║        
+        ║                                                              ║═══════╗
+> Contai║ Im Stack-Repository entsteht ein Commit mit den neuen        ║     ▾ ║
+        ║ Einstellungen und wird zum Remote gepusht. Die Prüfung wirkt ║═══════╝
+        ║ beim nächsten Deploy, der Vergleich bei der nächsten         ║alle    
+        ║ Übernahme.                                                   ║        
+        ║ check.containers: true -> false                              ║───────╮
+  HTTP-P║                                                              ║     ▾ │
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
+  Adress╚══════════════════════════════════════════════════════════════╝       │
+                             ╰─────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Tasten                                                               

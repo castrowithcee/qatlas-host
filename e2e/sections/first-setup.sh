@@ -666,12 +666,15 @@ EOF2
 	tui_click_row "$vol_stack"
 	tui_send Enter
 	tui_wait 'Image versions' 15
-	tui_send b
+	# The Backup page shows its form at once with the focus on the sub-tab line; Down leads into the form.
+	tui_detail_tab Backup
 	tui_wait 'Backup of a stack' 10
 	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
 	# of the compose file, and saving stores that default as the stack's own setting.
 	tui_wait 'Default backup: data directories: none; volumes: state' 5
 	tui_wait '[x] state' 5
+	tui_send Down
+	sleep 0.3
 	tui_send F2
 	tui_wait "Save the backup of the stack $vol_stack?" 10
 	tui_has 'backup.volumes[0]: none -> "state"' || fail "the question does not show the volume: $(tui_screen)"
@@ -799,7 +802,9 @@ scenario_tui_check() {
 	log "scenario: the interface committed $check_file: $(printf '%s' "$check_yaml" | tr '\n' ' ')"
 
 	step 'Stack detail: the settings of demo-rules are removed after a question'
+	# The saved Check page reads its form again; the removal is a key of the overview.
 	tui_send Enter
+	tui_detail_tab Overview
 	tui_wait 'Image versions' 15
 	tui_send E
 	tui_wait "Remove all settings of the stack $check_stack?" 10

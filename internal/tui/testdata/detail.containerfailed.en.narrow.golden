@@ -1,7 +1,8 @@
 ◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
+  (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
-               [ b backup ] [ e update rules ] [ o log ]
+   [ u check registries ] [ E clear settings ] [ o log ]
   mail-relay                                            
                                                         
   mode      manual                                      
@@ -43,5 +44,4 @@
 ╭─ Functions ──────────────────────────────────────────╮
 │ Not checked.                                         │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-u check registries  R reload  q quit  ? help  k keys    
+e update rules  R reload  q quit  ? help  k keys        

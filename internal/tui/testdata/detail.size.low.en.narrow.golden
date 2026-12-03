@@ -1,9 +1,8 @@
 ◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
  [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
+  (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
-  [ b backup ] [ e update rules ] [ U update ] [ o log ]
-│   0 B  incomplete                                    │
-╰──────────────────────────────────────────────────────╯
+      [ B back to before update ] [ U update ] [ o log ]
 ╭─ Size ───────────────────────────────────────────────╮
 │ Data (data/): 12.0 MiB                               │
 │ Volume db: at least 2.0 GiB                          │
@@ -21,4 +20,5 @@
 │ succeeded  10-30 14:02  update  48s                  │
 │   20261030T140200Z-0000000c                          │
 │ failed  10-29 02:00  poll  850ms                     │
+│   20261029T020000Z-00000010                          │
 u check registries  R reload  q quit  ? help  k keys    

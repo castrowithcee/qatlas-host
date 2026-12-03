@@ -1,24 +1,24 @@
 ◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
-  demo-stack                                                                                                            
-                            ╔═ Take over versions ═════════════════════════════════════════╗                            
-  mode      automatic       ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                            
-  state     deployed        ║   runs?                                                      ║                            
-  findings  1 warning       ║                                                              ║                            
-                            ║ The stack is stopped, backed up if it has backup rules, its  ║                            
-╭─ Image versions ──────────║ .env gets the new versions in one commit, which is pushed,   ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ and the stack starts and is checked. A failing run is rolled ║                           │
-│   1.4.2 -> 1.5.0  update a║ back. Only the images both stacks run are set.               ║                           │
-╰───────────────────────────║ Source mail-relay at commit 89abcdef0123: last run           ║───────────────────────────╯
-╭─ Containers ──────────────║ succeeded, healthy.                                          ║───────────────────────────╮
-│ No containers of this stac║ The image fingerprints are not compared (setting             ║                           │
-╰───────────────────────────║ promote.compare_images is off).                              ║───────────────────────────╯
-╭─ Changelog ───────────────║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   source example/app      ║ [ yes, do it ]  [ enter cancel ]                             ║                           │
-│   1.5.0  Spring release  2║ y yes, do it  n/esc/enter cancel                             ║                           │
-│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
-│                                                                                                                      │
-? help  k keys                                                                                                     19/66
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
+  demo-stack                ╔═ Take over versions ═════════════════════════════════════════╗                            
+                            ║ ⚠ Set the image versions of demo-stack to those mail-relay   ║                            
+  mode      automatic       ║   runs?                                                      ║                            
+  state     deployed        ║                                                              ║                            
+  findings  1 warning       ║ The stack is stopped, backed up if it has backup rules, its  ║                            
+                            ║ .env gets the new versions in one commit, which is pushed,   ║                            
+╭─ Image versions ──────────║ and the stack starts and is checked. A failing run is rolled ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ back. Only the images both stacks run are set.               ║                           │
+│   1.4.2 -> 1.5.0  update a║ Source mail-relay at commit 89abcdef0123: last run           ║                           │
+╰───────────────────────────║ succeeded, healthy.                                          ║───────────────────────────╯
+╭─ Containers ──────────────║ The image fingerprints are not compared (setting             ║───────────────────────────╮
+│ No containers of this stac║ promote.compare_images is off).                              ║                           │
+╰───────────────────────────║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║───────────────────────────╯
+╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ [ yes, do it ]  [ enter cancel ]                             ║                           │
+│   source example/app      ║ y yes, do it  n/esc/enter cancel                             ║                           │
+│   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
+│     Adds a dark theme.                                                                                               │
+? help  k keys                                                                                                     18/66

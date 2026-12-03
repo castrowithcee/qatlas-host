@@ -8,12 +8,13 @@ screens: ["title:title.updaterules", "title:title.tags", "title:title.changelog"
 
 This form sets how the stack is updated: mode, ceiling, major jump, observation, run time limit, trigger, promote source and, per image version variable, a tag filter and a changelog repository. Saving changes only the update rules. The rules act from the next update.
 
+- The form is a page of the stack detail and reads the settings each time it opens. Its fields show at once, {down} or a click leads into it, and {edit} opens it with the focus in it.
 - {next} and {prev} move between the fields. {enter} chooses a value in a choice field.
 - Run time limit: 5m to 6h, 30m by default. The wait for readiness of the HTTP check comes on top. A run over the limit before or in the container check is rolled back with the reason timeout.
 - Tag filters and Changelog repositories are lists. {enter} or a click on the field opens its editor.
 - {save} checks the values and opens a question that lists only the changed fields with old and new value. A save without a change is refused.
 - {yes} commits the new rules in the stack folder and pushes where the folder has a remote. Meanwhile the form shows what it does with the seconds so far and takes no input except Ctrl+C. {no} or {enter} cancels.
-- {back} discards the form and asks first when something changed.
+- {back} discards the changes and leads to the sub-tab line. With changes it asks first, as does a change of page or area.
 
 In the editor:
 

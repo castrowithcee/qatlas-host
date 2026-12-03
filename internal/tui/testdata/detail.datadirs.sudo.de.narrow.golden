@@ -1,5 +1,6 @@
 ◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
  [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
   ╔═ Datenordner anlegen ════════════════════════════╗  
   ║ ⚠ Die fehlenden Datenordner des Stacks demo-     ║  
@@ -19,6 +20,5 @@
   ║                                                  ║  
   ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
-  ╚══════════════════════════════════════════════════╝  
-[ F2 speichern ]  [ esc Verwerfen ]                     
+[ ╚══════════════════════════════════════════════════╝  
 ? Hilfe  k Tasten                                       

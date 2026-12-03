@@ -1,0 +1,24 @@
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
+>  Übersicht   Update-Regeln   Backup   Compose  (Prüfung)                      
+────────────────────────────────────────────────────────────────────────────────
+  Prüfung eines Stacks                                                          
+                                                                                
+  Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien      
+  bleiben unverändert.                                                          
+                                                                                
+                             ╭─────────────────────────────────────────────────╮
+  Container-Prüfung          │ an                                            ▾ │
+                             ╰─────────────────────────────────────────────────╯
+                             ╭─────────────────────────────────────────────────╮
+  HTTP-Prüfung               │ an                                            ▾ │
+                             ╰─────────────────────────────────────────────────╯
+                             ╭─────────────────────────────────────────────────╮
+  Adresse (URL)              │ http://localhost:8080/health                    │
+                             ╰─────────────────────────────────────────────────╯
+  …                                                                             
+                                                                                
+                                                                                
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+← vorherige Seite  esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten        
