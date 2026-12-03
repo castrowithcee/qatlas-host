@@ -65,12 +65,10 @@ func (m *Model) notifyBar(ready bool) []kittui.BarAction {
 	return bar
 }
 
+// hooksBar is the setup while there is none; the form of the address needs no button once the receiver is set up.
 func (m *Model) hooksBar() []kittui.BarAction {
-	switch {
-	case !m.set.hooks.loaded || m.set.hooks.err != nil:
+	if !m.set.hooks.loaded || m.set.hooks.err != nil || m.set.hookInfo.SetUp {
 		return nil
-	case m.set.hookInfo.SetUp:
-		return []kittui.BarAction{barAction(actEdit, textKeyHookListen, kittui.ButtonNormal)}
 	}
 	return []kittui.BarAction{barAction(actAdd, textKeyHookSetup, kittui.ButtonNormal)}
 }

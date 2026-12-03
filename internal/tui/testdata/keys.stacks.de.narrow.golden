@@ -1,0 +1,47 @@
+◆ qhost                               Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+────────────────────────────────────────────────────────
+                   [ p pause ] [ U update ] [ a deploy ]
+  ╔═ Tasten ═════════════════════════════════════════╗E 
+  ║ / suchen…                                        ║──
+> ║                                                  ║u…
+  ║ Bewegen und wählen                               ║  
+  ║ > ←          Links                               ║  
+  ║ >            Wechselt zum vorigen Tab oder Wert. ║er
+  ║   →          Rechts                              ║  
+  ║              Wechselt zum nächsten Tab oder      ║u…
+  ║              Wert.                               ║  
+  ║   1-7        Bereich                             ║  
+  ║              Öffnet den Bereich mit dieser       ║  
+  ║              Nummer.                             ║  
+  ║   space      markieren                           ║  
+  ║              Setzt oder entfernt das Häkchen am  ║  
+  ║              gewählten Eintrag.                  ║  
+  ║   tab        nächstes Feld                       ║  
+  ║              Wechselt zum nächsten Feld des      ║  
+  ║              Formulars.                          ║  
+  ║   shift+tab  voriges Feld                        ║  
+  ║              Wechselt zum vorigen Feld des       ║  
+  ║              Formulars.                          ║  
+  ║   ,          Stack-Details                       ║  
+  ║              Öffnet das Detail des Stacks, zu    ║  
+  ║              dem dieser Eintrag gehört.          ║  
+  ║                                                  ║  
+  ║ Stack-Aktionen                                   ║  
+  ║   a          deploy                              ║  
+  ║              Rollt den Stack sofort aus seinem   ║  
+  ║              Repository aus.                     ║  
+  ║   p          pause                               ║  
+  ║              Hält den Stack von Updates ab, bis  ║  
+  ║              du die Pause aufhebst.              ║  
+  ║   P          unpause                             ║  
+  ║              Lässt den Stack wieder              ║  
+  ║              aktualisieren.                      ║  
+  ║   y          pin                                 ║  
+  ║              Hält den Stack auf seiner aktuellen ║  
+  ║              Version.                            ║  
+  ║ 1-11 von 74                                      ║  
+  ║                                                  ║  
+  ║ enter ausführen  / Suchen  esc/k Schließen       ║  
+  ╚══════════════════════════════════════════════════╝  
+enter Details  / Suchen  ? Hilfe  k Tasten              

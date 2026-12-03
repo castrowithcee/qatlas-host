@@ -60,6 +60,7 @@ var commandRows = []commandRow{
 	{actLogLevel, areaRuns, "log level", "Choose the lowest level the service log shows", "log-stufe|log level", "Die niedrigste Stufe wählen, die das Dienstlog zeigt"},
 	{actSaveLog, "", "save log", "Save the lines of the open log as a file", "log speichern|save log", "Die Zeilen des offenen Logs als Datei speichern"},
 	{actDiagnose, areaRuns, "diagnose", "Write the diagnostic package from the service log", "diagnose", "Das Diagnosepaket aus dem Dienstlog schreiben"},
+	{actMajor, areaDetail, "update to major", "Update the stack once to the newest major version", "auf major aktualisieren|update to major", "Den Stack einmalig auf die neueste Major-Version aktualisieren"},
 	{actBackup, areaDetail, "backup settings", "Edit the backup rules of the stack", "backup-einstellungen|backup settings", "Die Backup-Regeln des Stacks bearbeiten"},
 	{actCompose, areaDetail, "compose file", "Edit the compose file of the stack", "compose-datei|compose file", "Die Compose-Datei des Stacks bearbeiten"},
 	{actCheckForm, areaDetail, "check settings", "Edit the checks of the stack", "prüfung einstellen|check settings", "Die Prüfung des Stacks bearbeiten"},

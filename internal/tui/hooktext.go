@@ -12,7 +12,6 @@ const (
 	textHookStopped       kittui.TextID = "hook.stopped"
 	textHookBody          kittui.TextID = "hook.body"
 	textHookProblem       kittui.TextID = "hook.problem"
-	textHookAddress       kittui.TextID = "hook.address"
 	textHookCount         kittui.TextID = "hook.count"
 	textHookProxy         kittui.TextID = "hook.proxy"
 	textTitleHook         kittui.TextID = "title.hook"
@@ -37,9 +36,8 @@ func hookEnglish() map[kittui.TextID]string {
 		textHookRunning:   "running",
 		textHookStopped:   "not running",
 		textHookBody: "The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. " +
-			"A first setup listens only on this host, on %s; the address can be chosen before.",
+			"A first setup listens only on this host, on %s, unless the address below says otherwise.",
 		textHookProblem:       "The configuration of the receiver cannot be read: %s",
-		textHookAddress:       "Address: %s",
 		textHookCount:         "Hooks: %d",
 		textHookProxy:         "The address is not local and the receiver speaks plain HTTP: a reverse proxy should provide HTTPS.",
 		textTitleHook:         "Webhook receiver",
@@ -66,9 +64,8 @@ func hookGerman() map[kittui.TextID]string {
 		textHookRunning:   "läuft",
 		textHookStopped:   "läuft nicht",
 		textHookBody: "Der Webhook-Empfänger ist nicht eingerichtet. Er lässt den Aufruf einer geheimen Adresse qhost sofort einen Stack " +
-			"prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf %s. Die Adresse kann vorher gewählt werden.",
+			"prüfen. Eine erste Einrichtung lauscht nur auf diesem Host, auf %s, wenn unten keine andere Adresse steht.",
 		textHookProblem:       "Die Konfiguration des Empfängers ist nicht lesbar: %s",
-		textHookAddress:       "Adresse: %s",
 		textHookCount:         "Hooks: %d",
 		textHookProxy:         "Die Adresse ist nicht lokal und der Empfänger spricht unverschlüsseltes HTTP: Ein Reverse Proxy sollte HTTPS bieten.",
 		textTitleHook:         "Webhook-Empfänger",

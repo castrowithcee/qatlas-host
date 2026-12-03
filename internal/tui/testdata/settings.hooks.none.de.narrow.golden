@@ -1,24 +1,24 @@
 ◆ qhost                 Wartungsfenster zu  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
-  ‹+3 Benachrichtigungen(Webhooks)Backups               
+> ‹+3 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
                               [ n Empfänger einrichten ]
 ╭─ Webhooks ────────────────────── nicht eingerichtet ─╮
 │ Der Webhook-Empfänger ist nicht eingerichtet. Er     │
 │ lässt den Aufruf einer geheimen Adresse qhost sofort │
 │ einen Stack prüfen. Eine erste Einrichtung lauscht   │
-│ nur auf diesem Host, auf 127.0.0.1:8480. Die Adresse │
-│ kann vorher gewählt werden.                          │
+│ nur auf diesem Host, auf 127.0.0.1:8480, wenn unten  │
+│ keine andere Adresse steht.                          │
 ╰──────────────────────────────────────────────────────╯
                                                         
+          ╭────────────────────────────────────────────╮
+  Adresse │ leer                                       │
+          ╰────────────────────────────────────────────╯
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-                                                        
-                                                        
-                                                        
-                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
 esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten   

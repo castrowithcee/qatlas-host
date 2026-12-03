@@ -8,8 +8,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
-// The Webhooks page shows whether the webhook receiver is set up, its state, its address and the number of hooks,
-// and sets the receiver up or moves it to another address. Both are the command `hook-service setup`, which needs
+// The Webhooks page is the form of the one receiver: its address, below the state and the number of hooks. Saving
+// sets the receiver up or moves it to another address. Both are the command `hook-service setup`, which needs
 // root, so they run like the other settings: directly as root, else through sudo. The page never holds the
 // address of a hook.
 
@@ -53,8 +53,7 @@ func (m *Model) hookBody(info HookServiceInfo, width int) []string {
 	if info.Problem != "" {
 		return m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textHookProblem, kittui.Escape(info.Problem)), width)
 	}
-	lines := []string{m.line(detailIndent, kittui.StyleText, t.Lookup(textHookAddress, kittui.Escape(info.Listen)), width),
-		m.line(detailIndent, kittui.StyleText, t.Lookup(textHookCount, info.Hooks), width)}
+	lines := []string{m.line(detailIndent, kittui.StyleText, t.Lookup(textHookCount, info.Hooks), width)}
 	if !hookListenLocal(info.Listen) {
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textHookProxy), width)...)
 	}
@@ -74,7 +73,8 @@ func (m *Model) hookHints() []kittui.Hint {
 	return append(hints, kittui.Hint{Action: actEdit, Label: textKeyHookListen, Priority: 3})
 }
 
-// hookAction acts on the keys of the page: a sets the receiver up on its default address, e asks for the address.
+// hookAction acts on the keys of the page: n sets the receiver up on the address of the form, e moves the focus
+// into the form.
 func (m *Model) hookAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	s := m.set
 	if !s.hooks.loaded || s.hooks.err != nil {
@@ -82,20 +82,29 @@ func (m *Model) hookAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	}
 	switch {
 	case id == actAdd && !s.hookInfo.SetUp:
-		m.askHookSetup("")
-		return nil, true
+		return m.submitForm(), true
 	case id == actEdit:
-		return m.openHookListen(), true
+		return m.focusPageForm(formHookListen), true
 	}
 	return nil, false
 }
 
-func (m *Model) openHookListen() tea.Cmd {
-	return m.openForm(m.newSettingsForm(formHookListen, textTitleHookListen, []kittui.FormField{
-		textField("listen", textFieldHookListen, textHintHookListen, m.hookListenOf())}))
+// hookListenForm is the form of the receiver's address, filled from what the page read. Before a setup it is
+// empty, and an empty address stands for the default.
+func (m *Model) hookListenForm() *settingsForm {
+	var listen string
+	if m.set.hookInfo.SetUp {
+		listen = m.hookListenOf()
+	}
+	return m.newSettingsForm(formHookListen, textTitleHookListen, []kittui.FormField{
+		textField("listen", textFieldHookListen, textHintHookListen, listen)})
 }
 
 func (m *Model) submitHookListen(f *settingsForm, listen string) tea.Cmd {
+	if listen == "" && !m.set.hookInfo.SetUp {
+		m.askHookSetup("")
+		return nil
+	}
 	if _, err := deploysetup.ValidateHookListen(listen); err != nil {
 		f.problems(m.bad("listen", textProblemHookListen))
 		return nil
@@ -120,6 +129,10 @@ func (m *Model) askHookSetup(listen string) {
 		ask, what = textAskHookListen, textWhatHookListen
 	}
 	consequence := t.Lookup(what)
+	var details []string
+	if m.set.hookInfo.SetUp && listen != "" {
+		details = []string{t.Lookup(textChangeLine, t.Lookup(textFieldHookListen), m.set.hookInfo.Listen, listen)}
+	}
 	if !hookListenLocal(shown) {
 		consequence += " " + t.Lookup(textHookProxy)
 	}
@@ -128,7 +141,7 @@ func (m *Model) askHookSetup(listen string) {
 		args = append(args, "--listen", listen)
 	}
 	args = append(args, "--confirm", "--yes", "--output", "json")
-	m.askSetting(settingChange{title: title, question: t.Lookup(ask, kittui.Escape(shown)), consequence: consequence,
+	m.askSetting(settingChange{title: title, question: t.Lookup(ask, kittui.Escape(shown)), consequence: consequence, details: details,
 		op: opHookSetup, name: listen,
 		direct: func(b Backend) (any, error) { return b.HookServiceSetup(m.ctx, listen) },
 		args:   args, decode: decodeHookSetup})
