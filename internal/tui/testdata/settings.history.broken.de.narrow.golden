@@ -4,13 +4,13 @@
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
                          ╭─────────────────────────────────────────────────────╮
-  Editor                 │ leer                                                │
+  Auslastungszeile       │ aus                                               ▾ │
                          ╰─────────────────────────────────────────────────────╯
                          ╔═════════════════════════════════════════════════════╗
-> Freie Vorschläge       ║ aus                                               ▾ ║
+> Fußzeile               ║ eine Zeile                                        ▾ ║
                          ╚═════════════════════════════════════════════════════╝
-                         Agenten dürfen Befehle vorschlagen, die qhost nicht    
-                         prüft und nicht rückgängig machen kann                 
+                         mit zwei Zeilen weichen Hinweise erst später, wenn der 
+                         Platz knapp wird                                       
                          ╭─────────────────────────────────────────────────────╮
   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-history.json │
                          │ of the usage history cannot be used (invalid). Fix  │
