@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Tag filters                                                                                                           
@@ -37,4 +37,4 @@
 [ F2 apply ]  [ esc discard ]                                                                                           
                                                                                                                         
   Looking up the tags…                                                                                                  
-enter choose  F2 save  esc discard                                              tab next field  shift+tab previous field
+enter choose  F2 save  esc discard  ? help  k keys                              tab next field  shift+tab previous field

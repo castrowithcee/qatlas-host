@@ -22,7 +22,11 @@ var deployRootTransition = transition{
 		h := deployHost(root)
 		// Before the move, so that a move that fails half way applies the restored rules again too.
 		onUndo(ctx, func(ctx context.Context) error { return h.UndoMoveToRoot(ctx, reportOf(ctx)) })
-		return h.MoveToRoot(ctx, reportOf(ctx))
+		if err := h.MoveToRoot(ctx, reportOf(ctx)); err != nil {
+			return err
+		}
+		// The channel directory is root's now; what the old service left in it would stop the new one.
+		return h.RemoveStaleChannel()
 	},
 	paths: func(context.Context, string) ([]string, []string) { return deploysetup.MoveToRootPaths() },
 }

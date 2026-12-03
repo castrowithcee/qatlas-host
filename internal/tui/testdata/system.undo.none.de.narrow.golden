@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-   Benutzer   Gruppen   Ordner   Vorschläge  [Änderungen]  Protokoll            
+   Benutzer   Gruppen   Ordner   Vorschläge  (Änderungen)  Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
   ZEIT              VON   ÄNDERUNG                ERGEBNIS            RÜCKGÄNGIG
   ──────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
 │ Diese Änderung lässt sich nicht rückgängig machen, etwa ein gelöschtes Home  │
 │ oder ein Rückgängigmachen selbst.                                            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             2/3
+? Hilfe  k Tasten                                                            2/3

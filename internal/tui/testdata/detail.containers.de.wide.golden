@@ -1,7 +1,7 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                 [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ o Log ]
+                                    [ B zurück auf Stand davor ] [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -36,5 +36,5 @@
 ╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                                                                                      │
 │ DB_PASSWORD                                                                                                          │
-I Compose  k Prüfung  E Einstellungen entfernen  Q Dateien  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen
-z freigeben  m Menü  R Neu laden  1-6 Bereich  q Beenden                                             ↑/↓ Scrollen  34/72
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+I Compose  n Geheimnis setzen  d Geheimnis löschen  l Backup einspielen  R Neu laden  q Beenden  ? Hilfe  k Tasten      

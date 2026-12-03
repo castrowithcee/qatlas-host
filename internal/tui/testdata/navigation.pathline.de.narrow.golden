@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
 >  System ▾ ›[Benutzer ▾]                               
 ────────────────────────────────────────────────────────
          [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
@@ -9,6 +9,6 @@
       ben           1001   ja, ohne …  nein    unbekannt
 ╭─ ada ────────────────────────────────────────────────╮
 │ Home: /home/ada                                      │
+│ Primäre Gruppe: ada                                  │
 ╰──────────────────────────────────────────────────────╯
-enter ändern  / Suchen  tab Zone  m Menü  R Neu laden   
-1-6 Bereich  q Beenden                               1/6
+enter ändern  / Suchen  q Beenden  ? Hilfe  k Tasten    

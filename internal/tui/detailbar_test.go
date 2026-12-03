@@ -21,17 +21,17 @@ func TestTheDetailBarOffersOnlyPossibleActionsInOrder(t *testing.T) {
 	send(m, "enter")
 	stack, _ := m.detailStack()
 	m.runData = nil
-	if got := barIDs(m); len(got) != 4 || got[0] != actContainerLogs || got[1] != actEdit || got[2] != actBackup || got[3] != actDataDirs {
+	if got := barIDs(m); len(got) != 5 || got[0] != actContainerLogs || got[1] != actUpdate || got[2] != actEdit || got[3] != actBackup || got[4] != actDataDirs {
 		t.Fatalf("bar without a rollback: %v", got)
 	}
 	m.runData = []runRow{{stack: stack, engine: m.stackEngineOf(stack), trigger: "update", result: "succeeded"}}
-	if got := barIDs(m); len(got) != 5 || got[3] != actRollback || got[4] != actDataDirs {
+	if got := barIDs(m); len(got) != 6 || got[4] != actRollback || got[5] != actDataDirs {
 		t.Fatalf("bar with a rollback: %v", got)
 	}
 	m = newTestModel(t, i18n.English, settingsBackend(), wideWidth, 40)
 	send(m, "enter")
 	m.runData = nil
-	if got := barIDs(m); len(got) != 3 {
+	if got := barIDs(m); len(got) != 4 {
 		t.Fatalf("bar without a finding: %v", got)
 	}
 	send(m, "e")
@@ -68,5 +68,43 @@ func TestTheDetailBarShortensOnANarrowWidth(t *testing.T) {
 	}
 	if !strings.Contains(screen, "update rules") && !strings.Contains(screen, "backup") {
 		t.Fatalf("the narrow bar lost the important ones\n%s", screen)
+	}
+}
+
+func TestUpdateInTheDetailStartsThePlanOfTheShownStack(t *testing.T) {
+	m := newTestModel(t, i18n.English, dataDirBackend(), wideWidth, 40)
+	send(m, "enter")
+	stack, _ := m.detailStack()
+	if got := barIDs(m); len(got) < 2 || got[1] != actUpdate {
+		t.Fatalf("update is not right after logs: %v", got)
+	}
+	m.mouseOn = true
+	for _, click := range []bool{false, true} {
+		m.modal = nil
+		if click {
+			clickOn(t, m, "[ U update ]")
+		} else {
+			send(m, "U")
+		}
+		if m.modal == nil || m.modal.kind != modalPreview || len(m.modal.plan.stacks) != 1 || m.modal.plan.stacks[0] != stack {
+			t.Fatalf("click %v: no preview for %s: %+v", click, stack, m.modal)
+		}
+	}
+}
+
+func TestUpdateIsMissingFromTheDetailWithoutAnUpdate(t *testing.T) {
+	m := newTestModel(t, i18n.English, dataDirBackend(), wideWidth, 40)
+	send(m, "enter")
+	r := m.rows[m.chosen]
+	r.avail = availUpToDate
+	m.rows[m.chosen] = r
+	for _, id := range barIDs(m) {
+		if id == actUpdate {
+			t.Fatal("update stands in the bar without an update")
+		}
+	}
+	send(m, "U")
+	if m.modal != nil {
+		t.Fatal("U opened a plan without an update")
 	}
 }

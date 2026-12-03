@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu ╔═ Befehle ════════════════════════════════════════════════════╗                   [?] Hilfe
+◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗          Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   ║ : Befehl suchen oder ausführen…                              ║                            
 ────────────────────────────║                                                              ║────────────────────────────
                             ║ > stacks         Den Bereich Stacks öffnen                 1 ║ ] [ U update ] [ a deploy ]
@@ -11,4 +11,4 @@
   [ ] web-shop     5.2.0, 16║ 1-7 von 69                                                   ║2:00            keine       
   [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
                             ║ enter Öffnen oder bestätigen  esc Zurück                     ║                            
-enter Details  / Suchen  spa╚══════════════════════════════════════════════════════════════╝Beenden   ↑/↓ Auswählen  1/6
+enter Details  / Suchen  spa╚══════════════════════════════════════════════════════════════╝Beenden  ? Hilfe  k Tasten  

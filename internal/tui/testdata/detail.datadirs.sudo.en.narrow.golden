@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
   Create data directories                               
   ╔═ Create data directories ════════════════════════╗  
@@ -21,4 +21,4 @@
   ║ y yes, with sudo  n/esc/enter cancel             ║  
   ╚══════════════════════════════════════════════════╝  
 [ F2 save ]  [ esc discard ]                            
-                                                        
+? help  k keys                                          

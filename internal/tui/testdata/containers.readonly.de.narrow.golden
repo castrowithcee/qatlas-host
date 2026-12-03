@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen  [4 Container]  5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
                                               [ X stop ] [ Z restart ] [ o Log ]
@@ -7,6 +7,7 @@
 ║       ────────────────────────────────────────────────────────────────────── ║
 ║   ▾ ■ eigener Stack demo-stack (2)                                           ║
 ║ >     demo-stack-app-1   ok        example.invalid/app…  3h2m      0         ║
+║       demo-stack-db-1    ungesund  example.invalid/db:…  1m        2         ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────╮
 │       NAME               ZUSTAND  IMAGE                  LAUFZEIT  NEUSTARTS │
@@ -20,5 +21,4 @@
 │       ────────────────────────────────────────────────────────────────────── │
 │       ghost           ok        example.invalid/ghost:1  20s       0         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  S start  , Stack-Details  m Menü  R Neu laden          
-1-6 Bereich  q Beenden                                        ↑/↓ Auswählen  1/6
+enter Details  / Suchen  S start  R Neu laden  q Beenden  ? Hilfe  k Tasten     

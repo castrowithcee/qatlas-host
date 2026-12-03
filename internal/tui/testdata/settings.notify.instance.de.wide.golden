@@ -1,6 +1,6 @@
-◆ qhost                                                                                          [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                                     [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein  [Zugangsdaten]  Wartungsfenster   Benachrichtigungen   Webhooks   Backups                                 
+   Allgemein  (Zugangsdaten)  Wartungsfenster   Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                           [ H Instanz ] [ d entfernen ] [ n hinzufügen ]
   Instanz: rootless:alice                                                                                               
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden                                               ↑/↓ Auswählen  1/1
+esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                            ↑/↓ Auswählen  1/1

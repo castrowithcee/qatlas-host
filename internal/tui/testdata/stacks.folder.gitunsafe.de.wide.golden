@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                  [ d lösen ] [ e Deploy-Schlüssel ] [ F jetzt abrufen ] [ n hinzufügen ]
@@ -14,11 +14,11 @@
       [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen                      
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 ╭─ /srv/stacks-example ────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Adresse: ssh://git.example.test/ops/stacks.git                                                                       │
 │ letzter Abruf: Fr 2026-10-30 14:30                                                                                   │
 │ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                                                 │
 │ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  & absichern  @ Verlauf  Q Dateien  m Menü  R Neu laden  1-6 Bereich  q Beenden                 
-                                                                                                      ↑/↓ Auswählen  1/6
+enter Details  / Suchen  & absichern  @ Verlauf  Q Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten           

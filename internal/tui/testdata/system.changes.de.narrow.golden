@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-   Benutzer   Gruppen   Ordner   Vorschläge  [Änderungen]  Protokoll            
+   Benutzer   Gruppen   Ordner   Vorschläge  (Änderungen)  Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
                                                             [ enter rückgängig ]
   ZEIT              VON   ÄNDERUNG                ERGEBNIS            RÜCKGÄNGIG
@@ -21,4 +21,4 @@
 │ $ chown -h -- 1000:1000 /srv/media                                           │
 │ $ chmod -- 0755 /srv/media                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-/ Suchen  m Menü  R Neu laden  1-6 Bereich  q Beenden         ↑/↓ Auswählen  1/3
+/ Suchen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten     1/3

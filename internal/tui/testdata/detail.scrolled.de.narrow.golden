@@ -1,8 +1,7 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
-              [ b Backup ] [ e Update-Regeln ] [ o Log ]
-╰──────────────────────────────────────────────────────╯
+ [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
 ╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
 ╰──────────────────────────────────────────────────────╯
@@ -12,5 +11,6 @@
 │   1.5.0  Spring release  2026-10-29                  │
 │     Adds a dark theme.                               │
 │                                                      │
-B zurück auf Stand davor  I Compose  n Geheimnis setzen 
-d Geheimnis löschen  R Neu laden  q Beenden             
+│     - faster start                                   │
+│     - fixes the upload limit                         │
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

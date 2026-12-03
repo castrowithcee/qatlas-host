@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Changelog repositories                                                                                                
@@ -37,4 +37,4 @@
                                                                                                                         
   The repository is named by the image label of the running version. e takes it over as an entry. It counts only once   
   the form is saved.                                                                                                    
-n add  e edit  d remove  esc done                                                                                       
+n add  e edit  d remove  esc done  ? help  k keys                                                                       

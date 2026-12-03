@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   stop beendet: 1 ok, 1 fehlgeschlagen                                                                                  
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-n/esc/enter schließen                                                                                       ↑/↓ Scrollen
+n/esc/enter schließen  ? Hilfe  k Tasten                                                                    ↑/↓ Scrollen
