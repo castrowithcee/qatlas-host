@@ -301,7 +301,7 @@ func TestContainerHelpNamesTheEngineAndTheSudoHint(t *testing.T) {
 	if !strings.Contains(out, "only with sudo") {
 		t.Fatalf("list help lacks the sudo hint:\n%s", out)
 	}
-	_, out, _ = run(t, "help", "containers")
+	_, out, _ = run(t, "help", "containers", "--agent")
 	if !strings.Contains(out, "--engine") || !strings.Contains(out, "no deploy service") {
 		t.Fatalf("topic lacks the engines:\n%s", out)
 	}

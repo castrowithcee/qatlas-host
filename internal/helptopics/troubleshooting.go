@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(180, helptopics.Topic{Name: "troubleshooting", Short: "A state file that qhost cannot read: what the message means and what to do", Text: troubleshootingTopic})
+	register(180, helptopics.Topic{Name: "troubleshooting", Short: "A state file that qhost cannot read: what the message means and what to do", Text: troubleshootingShort, Full: troubleshootingTopic})
 }
 
 const troubleshootingTopic = `Every file qhost stores and reads back carries a format number. A file whose number is missing (except in the four stores named below), newer than this version reads or older than it can convert is not read. qhost does not guess at it, does not fill in defaults and never overwrites, moves or deletes it; pruning and retention leave it alone too. The message names the file and the numbers, for example "<file>: format number 3 is newer than the 2 this version reads; the file is left unchanged". A file that is not empty and holds no JSON object, for example one cut short, is damaged and is not read either; qhost doctor names it as damaged instead of naming numbers.

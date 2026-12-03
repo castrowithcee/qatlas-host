@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(200, helptopics.Topic{Name: "promote", Short: "Taking over the image versions of another stack: qhost stack promote, its rules, the preview and the terminal interface", Text: promoteTopic})
+	register(200, helptopics.Topic{Name: "promote", Short: "Taking over the image versions of another stack: qhost stack promote, its rules, the preview and the terminal interface", Text: promoteShort, Full: promoteTopic})
 }
 
 const promoteTopic = `qhost stack promote <target> or qhost stack promote <source> <target> sets the image versions of the target stack to the versions the source stack runs, as one secured run of the target. It saves the manual way, reading the version in the source and running qhost stack update <target> --version <v> for each image, for a team that runs staging and production as separate stacks. It needs sudo and the service must run.

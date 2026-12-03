@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(140, helptopics.Topic{Name: "proposals", Short: "Proposals: asking for a change of the setup or the host without sudo, the kinds source-add, stack-settings, window, notify-channel, grant, host-change and the switched command, limits and states", Text: proposalsTopic})
+	register(140, helptopics.Topic{Name: "proposals", Short: "Proposals: asking for a change of the setup or the host without sudo, the kinds source-add, stack-settings, window, notify-channel, grant, host-change and the switched command, limits and states", Text: proposalsShort, Full: proposalsTopic})
 }
 
 const proposalsTopic = `A proposal asks for a change of the setup or of the host. An administrator in the group qhost, who needs no sudo to read, submits it; the service of its kind checks and stores it. The host service keeps the kinds host-change and command, a deploy service every other kind, and neither sees the proposals of the other; the id of a proposal of the host starts with h-, every other with p-. A host has one deploy service for the system engine and one for each rootless engine. A proposal belongs to the engine of the deploy service that stored it, carries no engine itself, and is applied only in that engine. Submitting changes nothing on the host: the service does not touch the proposed folder or account, uses no network and runs no git. Only a person decides: root at a terminal approves or rejects it.

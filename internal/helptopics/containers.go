@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(160, helptopics.Topic{Name: "containers", Short: "The containers of the host: kinds, states, metrics, start, stop, restart", Text: containersTopic})
+	register(160, helptopics.Topic{Name: "containers", Short: "The containers of the host: kinds, states, metrics, start, stop, restart", Text: containersShort, Full: containersTopic})
 }
 
 const containersTopic = `qhost container list and qhost container show read the containers of the whole host from the container engine and change nothing. qhost container start, stop and restart act on one container. Listing, showing and logs run without sudo for an administrator in the group qhost; start, stop and restart need sudo, except a restart that a grant for container.restart covers (see qhost help grants). The service must run.

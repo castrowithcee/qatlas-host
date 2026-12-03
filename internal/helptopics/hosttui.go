@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(190, helptopics.Topic{Name: "host-tui", Short: "The area System of the terminal interface: the users and groups of the host, its files and folder permissions, its latest changes with undo and the action log", Text: hostTUITopic})
+	register(190, helptopics.Topic{Name: "host-tui", Short: "The area System of the terminal interface: the users and groups of the host, its files and folder permissions, its latest changes with undo and the action log", Text: hostTUIShort, Full: hostTUITopic})
 }
 
 const hostTUITopic = `System shows the local users and groups of this host on the sub-tabs Users and Groups, its files and the permissions of a folder on Folders, the proposals of administrators on Proposals, the latest changes of the host on Changes and the action log of the host service on Log. It reads the account files and the file system of the host, so it works without the deploy service and without sudo. What only root can read, the login state and the SSH keys of a user, shows as unknown unless the interface runs with sudo. Admin means the groups sudo and qhost together; an administrator without the group qhost shows as "yes, without qhost" and has no access to qhost yet. Docker means the group docker, which is practically root. System accounts and system groups, whose ID lies outside 1000 to 60000, are listed in a group of their own below the regular ones. r reads the users and groups again.

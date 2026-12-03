@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(70, helptopics.Topic{Name: "stack-capabilities", Short: "What qhost can do with a stack's files, and what qhost stack check reports", Text: stackCapabilitiesTopic})
+	register(70, helptopics.Topic{Name: "stack-capabilities", Short: "What qhost can do with a stack's files, and what qhost stack check reports", Text: stackCapabilitiesShort, Full: stackCapabilitiesTopic})
 }
 
 const stackCapabilitiesTopic = `qhost stack check reads the working copy of the stacks repository and reports for each stack which functions of qhost work with its files, which do not, why, and what a person would change. qhost never changes these files itself. The TUI shows the same report at the end of the stack detail.

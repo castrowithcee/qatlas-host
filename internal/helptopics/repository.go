@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(50, helptopics.Topic{Name: "repository", Short: "Binding the stacks repository and trusting its host key", Text: repositoryTopic})
+	register(50, helptopics.Topic{Name: "repository", Short: "Binding the stacks repository and trusting its host key", Text: repositoryShort, Full: repositoryTopic})
 }
 
 const repositoryTopic = `The service clones the stacks repository of the host over SSH with its own deploy key and checks the server with its own known_hosts file; the system's SSH configuration and known hosts are not used. Host key checking is always strict.

@@ -3,7 +3,7 @@ package helptopics
 import "github.com/castrowithcee/qatlas-kit/helptopics"
 
 func init() {
-	register(150, helptopics.Topic{Name: "grants", Short: "Standing grants: allowing a user one action for a stack without sudo, listing and removing them", Text: grantsTopic})
+	register(150, helptopics.Topic{Name: "grants", Short: "Standing grants: allowing a user one action for a stack without sudo, listing and removing them", Text: grantsShort, Full: grantsTopic})
 }
 
 const grantsTopic = `A standing grant lets a person with root allow a user one action for one stack of a deploy service. The user can then take that action without sudo. The service must run.
