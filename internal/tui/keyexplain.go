@@ -54,6 +54,7 @@ var keyNotes = []keyNote{
 	{actPrev, groupMove, "Moves to the previous field of the form.", "Wechselt zum vorigen Feld des Formulars."},
 	{actToggle, groupMove, "Ticks or unticks the selected entry.", "Setzt oder entfernt das Häkchen am gewählten Eintrag."},
 	{actStackDetail, groupMove, "Opens the detail of the stack this entry belongs to.", "Öffnet das Detail des Stacks, zu dem dieser Eintrag gehört."},
+	{actWork, groupHelp, "Lists the work under way and how the last work ended.", "Listet die laufende Arbeit und wie die letzte Arbeit endete."},
 	{actOutline, groupHelp, "Shows or hides the outline of the help topics.", "Zeigt oder verbirgt die Gliederung der Hilfethemen."},
 
 	{actDeploy, groupStacks, "Rolls out the stack from its repository right away.", "Rollt den Stack sofort aus seinem Repository aus."},

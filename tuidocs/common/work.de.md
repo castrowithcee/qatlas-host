@@ -1,0 +1,15 @@
+---
+title: Laufende Arbeit
+keywords: [läuft, beschäftigt, Arbeit, Lauf, Update, Wartungsfenster, Fortschritt, Ergebnis, Kopfzeile]
+---
+# Laufende Arbeit
+
+Solange etwas läuft, zeigt die Kopfzeile es rechts mit einer drehenden Wartemarke: eine Aktion dieser Oberfläche mit ihrem Stack, eine Änderung einer Einstellung, einen Lauf des Deploy-Dienstes, gleich wer ihn gestartet hat, und die Arbeit des Wartungsfensters. Jede zeigt ihre Laufzeit. Bei mehreren steht die erste da und die übrigen werden als +n gezählt. In Ruhe zeigt die Kopfzeile davon nichts.
+
+- {work} oder ein Klick auf die Marke öffnet diese Liste aller laufenden Arbeiten mit ihrer Laufzeit und den Enden, die noch angezeigt werden.
+- {showlog} führt zur Fortschrittsansicht eines Updates, das diese Oberfläche gestartet hat, wo eines läuft.
+- {no} und {enter} schließen die Liste.
+
+Endet eine Arbeit, zeigt die Kopfzeile einige Sekunden, wie sie endete: erfolgreich, nicht bereit, gescheitert oder beendet, wo das Ergebnis nicht bekannt ist. Danach ist wieder Ruhe.
+
+Solange Arbeit läuft, liest die Oberfläche den Zustand des Dienstes alle fünf Sekunden, sonst in ihrem üblichen Takt.

@@ -115,6 +115,8 @@ const (
 	// actGrantAdd and actGrantRemove grant an action of the stack detail to a user and withdraw a grant.
 	actGrantAdd    kittui.ActionID = "grantadd"
 	actGrantRemove kittui.ActionID = "grantremove"
+	// actWork opens the list of the running work and the ends shown in the header.
+	actWork kittui.ActionID = "work"
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
@@ -207,7 +209,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), doctorKeys()...)...)...))
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

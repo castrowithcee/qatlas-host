@@ -1,4 +1,4 @@
-◆ qhost                                                                            maintenance window closed  [esc] back
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ B back to before update ] [ u check registries ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
@@ -40,7 +40,7 @@
 ╰───────────────────║                                  every engine at the registries.             ║───────────────────╯
 ╭─ Backups ─────────║   *          Update to major     Updates the stack once to the newest major  ║───────────────────╮
 │ 20261030T140100Z-0║                                  version, without changing its rules.        ║                   │
-│   10-30 14:01  12.║ 1-20 of 75                                                                   ║                   │
+│   10-30 14:01  12.║ 1-20 of 76                                                                   ║                   │
 │ 20261023T031000Z-4║                                                                              ║                   │
 │   10-23 03:10  11.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261016T031000Z-8╚══════════════════════════════════════════════════════════════════════════════╝                   │

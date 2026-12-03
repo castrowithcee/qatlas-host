@@ -1,0 +1,14 @@
+◆ qhost                                                              ⠋ Run mail-relay 1:42 +2  ● maintenance window open
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+      STACK        CURRENT  ╔═ Running work ═══════════════════════════════════════════════╗        FINDINGS            
+      ──────────────────────║ 3 running                                                    ║──────────────────          
+> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
+  [ ] mail-relay   3.1      ║ Run mail-relay 1:42                                          ║        none                
+  [ ] old-tool     -        ║ Run web-shop 0:42                                            ║        none                
+  [ ] photo-album  2.0.1    ║ Maintenance window 5:00                                      ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║ [ enter close ]                                              ║        2 warnings          
+                            ║ n/esc/enter close                                            ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+? help  k keys                                                                                                       1/6

@@ -1,4 +1,4 @@
-◆ qhost                                                                                        maintenance window closed
+◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                             [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
@@ -40,7 +40,7 @@
                     ║                                  every engine at the registries.             ║                    
                     ║   *          Update to major     Updates the stack once to the newest major  ║                    
                     ║                                  version, without changing its rules.        ║                    
-                    ║ 1-20 of 75                                                                   ║                    
+                    ║ 1-20 of 76                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

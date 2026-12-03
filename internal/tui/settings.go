@@ -773,11 +773,6 @@ func (m *Model) askNotifyTest() tea.Cmd {
 	return nil
 }
 
-// settingsMark is the status mark while a write is under way.
-func (m *Model) settingsMark() kittui.StatusMark {
-	return kittui.StatusMark{Kind: kittui.StatusBusy, Text: m.text.Lookup(textHeaderWorking)}
-}
-
 // settingsFooter is the key line of the Settings area.
 func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	s := m.set

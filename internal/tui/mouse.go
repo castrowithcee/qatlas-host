@@ -271,6 +271,9 @@ func (m *Model) press(msg tea.KeyPressMsg) tea.Cmd {
 	if cmd, taken := m.commandKey(msg); taken {
 		return cmd
 	}
+	if cmd, taken := m.workKey(msg); taken {
+		return cmd
+	}
 	if cmd, taken := m.doctorKey(msg); taken {
 		return cmd
 	}
