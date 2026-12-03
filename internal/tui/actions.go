@@ -97,8 +97,10 @@ type outcome struct {
 	// notRun marks a stack the sequence ended before, notReady one whose run started it without seeing it ready;
 	// both are neither ok nor failed.
 	notRun, notReady bool
-	lines            []string
-	runs             []runRef
+	// local marks a refusal for uncommitted changes of the folder of the stack.
+	local bool
+	lines []string
+	runs  []runRef
 }
 
 // running is the sequence of calls under way; only one exists at a time.
@@ -132,6 +134,9 @@ func (m *Model) busy() bool { return m.run != nil }
 
 // targets are the stacks an action applies to: the ticked ones in list order, or the one under the cursor.
 func (m *Model) targets() (names, engines []string) {
+	if r, ok := m.rows[m.chosen]; ok && m.area == areaDetail {
+		return []string{r.name}, []string{r.engine}
+	}
 	for _, id := range m.tickedStacks() {
 		if r, ok := m.rows[id]; ok {
 			names, engines = append(names, r.name), append(engines, r.engine)
@@ -571,6 +576,7 @@ func (m *Model) finish() tea.Cmd {
 	if len(md.runs()) > 0 {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 	}
+	answers = m.offerChanges(md, answers)
 	dialog, err := newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
@@ -602,6 +608,7 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	}
 	if msg.err != nil {
 		o.failed = true
+		o.local = errorCode(msg.err) == control.CodeLocalChanges
 		o.lines = []string{m.stackActionError(kind, msg.err)}
 		return o
 	}

@@ -2,6 +2,7 @@
   1 Stacks 2 Läufe[3 Einstellungen]4 Container +2›      
   ‹+3 Benachrichtigungen(Webhooks)Backups               
 ────────────────────────────────────────────────────────
+                                           [ e Adresse ]
 ╭─ Webhooks ─────────────────────────────────── läuft ─╮
 │ Adresse: 0.0.0.0:8480                                │
 │ Hooks: 1                                             │
@@ -9,7 +10,6 @@
 │ spricht unverschlüsseltes HTTP: Ein Reverse Proxy    │
 │ sollte HTTPS bieten.                                 │
 ╰──────────────────────────────────────────────────────╯
-                                                        
                                                         
                                                         
                                                         

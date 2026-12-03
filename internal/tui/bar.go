@@ -17,9 +17,16 @@ func (m *Model) barActions() []kittui.BarAction {
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
-	if m.clogShown() || m.formShown() || (m.modal != nil && m.modal.sheet()) {
+	// The form of the host's window is the page itself and keeps the bar of its tab.
+	windowPage := m.area == areaSettings && m.formShown() && m.set.form.kind == formWindowHost
+	if m.clogShown() || (m.formShown() && !windowPage) || (m.modal != nil && m.modal.sheet()) {
 		return nil
 	}
+	return m.areaBarActions()
+}
+
+// areaBarActions are the actions of the area's own screen, once no page covers it.
+func (m *Model) areaBarActions() []kittui.BarAction {
 	switch {
 	case m.stacksBarShown():
 		return m.stacksBarActions()
@@ -33,6 +40,10 @@ func (m *Model) barActions() []kittui.BarAction {
 		return m.runsBarActions()
 	case m.area == areaProposals && m.pv.open:
 		return m.proposalBarActions()
+	case m.area == areaSettings:
+		return m.settingsBarActions()
+	case m.area == areaSystem:
+		return m.systemBarActions()
 	}
 	return nil
 }

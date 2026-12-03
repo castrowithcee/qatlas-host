@@ -4,8 +4,6 @@
 ────────────────────────────────────────────────────────
   Instance: system                                      
 ╭─ system ─────────────────────────────── host window ─╮
-│ days: sun                                            │
-│ start: 03:00, duration: 2h, time zone: UTC           │
 │ maintenance window closed                            │
 │ next opening: Sat 2026-10-31 03:00                   │
 │ Warning: the host window file is damaged; the        │
@@ -19,12 +17,14 @@
 │ last work began: Tue 2026-10-27 04:30                │
 ╰──────────────────────────────────────────────────────╯
                                                         
+            ╔══════════════════════════════════════════╗
+> Days      ║ sun_                                     ║
+            ╚══════════════════════════════════════════╝
+            daily, or weekdays such as mon,thu          
+            ╭──────────────────────────────────────────╮
+  Start     │ 03:00                                    │
+            ╰──────────────────────────────────────────╯
+  …                                                     
                                                         
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-H instance  esc back  R reload  q quit  ? help  k keys  
+[ F2 save ]  [ esc discard ]                            
+F2 save  esc discard  F9 help  F4 keys    tab next field

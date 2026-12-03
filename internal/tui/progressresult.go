@@ -50,6 +50,7 @@ func (m *Model) endProgress(r *running) {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 		note = t.Lookup(textProgressNoticeLog)
 	}
+	answers = m.offerChanges(md, answers)
 	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleUpdateDone, Question: title, Consequence: note, Notice: true,
 		Details: details, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, t)
 	if err != nil {
@@ -86,7 +87,8 @@ func (m *Model) updateOutcome(o *outcome, res control.UpdateRunResult) {
 	run := res.Stacks[i]
 	switch {
 	case run.Error != "":
-		o.failed = true
+		// The refusal of the update carries no code; it is taken for uncommitted changes where the folder has them.
+		o.failed, o.local = true, true
 		o.lines = []string{t.Lookup(textDoneRefused, run.Error)}
 	case len(run.Steps) == 0:
 		o.lines = []string{t.Lookup(textDoneCurrent)}

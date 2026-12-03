@@ -733,10 +733,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			}
 		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck,
 			actStackStart, actStackStop, actStackRestart:
-			if m.stackRowsShown() {
-				return m.beginAction(actionKinds[id])
-			}
-			if cmd, ok := m.containerAction(id); ok {
+			if cmd, ok := m.stackAction(id); ok {
 				return cmd
 			}
 		case actBack:
@@ -1152,6 +1149,7 @@ func (m *Model) marks() []kittui.StatusMark {
 		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderPollFailed),
 			Short: []string{t.Lookup(textHeaderPollFailedS)}})
 	}
+	marks = append(marks, m.uncommittedMarks()...)
 	if w := m.snap.status.Window; w != nil {
 		if w.Open {
 			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: t.Lookup(textHeaderWindowOpen),

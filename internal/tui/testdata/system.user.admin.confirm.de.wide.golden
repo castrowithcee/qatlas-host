@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN                                                   
       ───────────────────────────────────────────────────────────────                                                   
   ▾ ■ Benutzer (3)                                                                                                      
@@ -12,7 +13,6 @@
       root          0      nein            nein    unbekannt                                                            
       daemon        1      nein            nein    unbekannt                                                            
       nobody        65534  nein            nein    unbekannt                                                            
-                                                                                                                        
                                                                                                                         
                             ╔═ Host ändern ════════════════════════════════════════════════╗                            
                             ║ ⚠ cleo zum Administrator mit Zugang zu qhost machen.         ║                            

@@ -1,6 +1,7 @@
 ◆ qhost   ◎ System ▾                                                               maintenance window closed  [esc] back
 > (Users)  Groups   Folders   Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
       ─────────────────────────────────────────────────────────────                                                     
   ▾ ■ Users (3)                                                                                                         
@@ -9,6 +10,5 @@
 ╭─ ada ────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Home: /home/ada                                                                                                      │
 │ Primary group: ada                                                                                                   │
-│ Further groups: -                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter/e change  / search  ← previous page  → next page  n new user  d delete  m menu  R reload  q quit  ? help  k keys  
+enter change  / search  ← previous page  → next page  m menu  R reload  1-6 area  q quit  ? help  k keys             1/6

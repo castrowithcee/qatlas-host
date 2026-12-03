@@ -2,15 +2,15 @@
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
    Users   Groups  (Folders)  Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                                                    [ e change ]
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                 │
-│ Owner cleo may: read and write                                               │
-│ Group ╔═ Change the host ════════════════════════════════════════════╗       │
-│ Everyo║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║       │
-│ Mode: ║   read and write, the group read, everyone else nothing.     ║       │
-│ This i║                                                              ║host.  │
-╰───────║ This is a system path: wrong owners or permissions here can  ║───────╯
-        ║ stop services and block logins on this host. Runs with sudo, ║        
+│ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
+│ Group ║ ⚠ Change /etc/demo: owner cleo, group media; the owner may   ║       │
+│ Everyo║   read and write, the group read, everyone else nothing.     ║       │
+│ Mode: ║                                                              ║       │
+│ This i║ This is a system path: wrong owners or permissions here can  ║host.  │
+╰───────║ stop services and block logins on this host. Runs with sudo, ║───────╯
         ║ goes into the journal and can be undone.                     ║        
         ║ $ chown -- cleo:media /etc/demo                              ║        
         ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        

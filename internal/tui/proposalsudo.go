@@ -67,7 +67,7 @@ func (m *Model) askKindSudo(eff *kindEffect, shown *proposalCtx, question string
 				msg.res = proposalDone{res: res}
 			} else {
 				// The proposal may be locked or failed by now, so the view reads it again.
-				msg.res = proposalDone{err: sudoProblem(scrubSecrets(r.problem, secrets...))}
+				msg.res = proposalDone{err: sudoFailed(scrubSecrets(r.problem, secrets...), r.code)}
 			}
 			return m.applySetting(msg)
 		}}

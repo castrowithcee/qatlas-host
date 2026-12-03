@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
    General   Credentials   Maintenance window   Notifications  (Webhooks)  Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────────────────────────────────────────────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call of a secret address make qhost check a stack at once. A first     │
 │ setup listens only on this host, on 127.0.0.1:8480; the address can be chosen before.                                │
@@ -17,7 +18,6 @@
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel                         ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

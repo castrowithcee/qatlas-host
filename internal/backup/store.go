@@ -2,6 +2,7 @@ package backup
 
 import (
 	"bytes"
+	"cmp"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
@@ -11,7 +12,8 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
-	"sort"
+	"slices"
+	"strings"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -316,7 +318,14 @@ func (m *Manager) List(stack string) ([]Meta, error) {
 		}
 		out = append(out, meta)
 	}
-	sort.Slice(out, func(i, j int) bool { return out[i].ID > out[j].ID })
+	// The random ID suffix orders backups of the same second arbitrarily, so Created breaks that tie.
+	slices.SortFunc(out, func(a, b Meta) int {
+		return cmp.Or(
+			strings.Compare(b.ID[:16], a.ID[:16]),
+			b.Created.Compare(a.Created),
+			strings.Compare(b.ID, a.ID),
+		)
+	})
 	return out, nil
 }
 

@@ -2,6 +2,7 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   ‹+2 Maintenance window Notifications(Webhooks)Backups 
 ────────────────────────────────────────────────────────
+                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call   │
 │ of a secret address make qhost check a stack at      │
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
-esc back  R reload  q quit  ? help  k keys              
+e address  esc back  R reload  q quit  ? help  k keys   

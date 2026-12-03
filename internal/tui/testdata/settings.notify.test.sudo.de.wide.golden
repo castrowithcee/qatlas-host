@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
    Allgemein   Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                      [ d entfernen ] [ s Test senden ] [ n hinzufügen ]
   NAME      TYP      EREIGNISSE          ZIEL                                                                           
   ────────────────────────────────────────────────────────────────────────────────                                      
 > ops-hook  webhook  failed,rolled-back  -                                                                              
@@ -16,7 +17,6 @@
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

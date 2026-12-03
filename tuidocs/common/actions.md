@@ -11,7 +11,7 @@ Every action on stacks asks first and reaches the service only after your answer
 - {yes} runs the action.
 - {no} cancels. {enter} also cancels, so a stray key does nothing.
 - Update opens a preview of the versions that change and the release notes first. Scroll it with {up}, {down}, {pageup}, {pagedown}, {first} and {last}. {yes} appears once every changelog is read or has failed.
-- The result lists each stack as ok, failed or not run. {no} closes it. {showlog} opens the run in Runs, where a run was started.
+- The result lists each stack as ok, failed or not run. {no} closes it. {showlog} opens the run in Runs, where a run was started. A stack refused for uncommitted changes adds the answer {showchanges}, which opens them.
 
 Without root, a second question shows the exact sudo command of each stack.
 

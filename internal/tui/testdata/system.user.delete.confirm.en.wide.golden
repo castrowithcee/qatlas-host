@@ -2,6 +2,7 @@
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
   (Users)  Groups   Folders   Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
       ─────────────────────────────────────────────────────────────                                                     
   ▾ ■ Users (3)                                                                                                         
@@ -12,7 +13,6 @@
       root       0      no                  no      unknown                                                             
       daemon     1      no                  no      unknown                                                             
       nobody     65534  no                  no      unknown                                                             
-                                                                                                                        
                                                                                                                         
                             ╔═ Change the host ════════════════════════════════════════════╗                            
                             ║ ⚠ Delete the user cleo together with the home and the mail   ║                            
