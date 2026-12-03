@@ -20,6 +20,7 @@ Im Editor:
 - Für eine Variable ohne Eintrag zeigt der Editor einen Vorschlag, als solcher gekennzeichnet. {edit} darauf öffnet ihn als neuen Eintrag.
 - Ein Tag-Filter zeigt eine Vorschau der passenden Tags, neueste zuerst, und die Version, die qhost wählen würde. Sie fragt die Registry nach einer kurzen Pause beim Tippen ab. Die Auswahl Vorlage füllt das Muster, das du frei bearbeiten kannst.
 
+Obergrenze major heißt immer aktuell, auch über Major-Grenzen, und der Major-Sprung legt den Weg fest. Für einen einzelnen Sprung lass die Obergrenze und nimm {updatemajor} in der Stack-Ansicht.
 Die Frage hebt eine Änderung auf Modus automatic, Obergrenze major, Major-Sprung direct oder Beobachtung aus hervor.
 Ein Ausfall in der Beobachtungszeit setzt das Update mit seinem Backup zurück, Daten seit dem Update gehen dabei verloren. Wähle sie so, dass sie die Migration nach einem Major-Update abdeckt, und setze auch die HTTP-Prüfung im Formular Prüfung, denn ein Healthcheck, der schon grün ist, erkennt deren Fehler nicht.
 Gespeichert wird erst mit dem Formular selbst. Ein Vorschlag ist keine Einstellung, bis du ihn übernimmst und das Formular speicherst.

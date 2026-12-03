@@ -1,0 +1,40 @@
+◆ qhost                                                                            maintenance window closed  [esc] back
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Update demo-stack to major version 2.0.0?                                                                           
+                                                                                                                        
+  One time only: the stack goes through every major version on the way, one run per step (update.major stepwise). Watch 
+  the stack afterwards: a failure within the observation time rolls the update back, and a migration after a major      
+  version may fail late. The ceiling in the update rules stays as it is.                                                
+                                                                                                                        
+  demo-stack                                                                                                            
+    APP_VERSION  example/app                                                                                            
+      1.4.2 -> 1.5.0  newer major 2.0.0  update available                                                               
+    APP_VERSION -> 2.0.0                                                                                                
+                                                                                                                        
+  Changelog                                                                                                             
+    APP_VERSION  1.4.2 -> 2.0.0                                                                                         
+      source example/app                                                                                                
+      2.0.0  Big release                                                                                                
+        Drops the old API.                                                                                              
+                                                                                                                        
+        - migrate first                                                                                                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+y yes, do it  n/esc/enter cancel  ? help  k keys                                                              ↑/↓ scroll

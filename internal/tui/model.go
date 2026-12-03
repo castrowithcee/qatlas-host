@@ -695,7 +695,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit:
 			switch m.area {
 			case areaSystem:
 				if cmd, handled := m.systemAction(id); handled {
@@ -1148,6 +1148,7 @@ func (m *Model) marks() []kittui.StatusMark {
 		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderPollFailed),
 			Short: []string{t.Lookup(textHeaderPollFailedS)}})
 	}
+	marks = append(marks, m.uncommittedMarks()...)
 	if w := m.snap.status.Window; w != nil {
 		if w.Open {
 			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: t.Lookup(textHeaderWindowOpen),

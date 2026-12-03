@@ -24,7 +24,7 @@ func newActionModel(t *testing.T, b *fakeBackend) *Model {
 func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
 		{"a", "deploy:demo-stack"}, {"U", "update:demo-stack"}, {"p", "pause:demo-stack"},
-		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:demo-stack"}, {"*", "refresh:*"},
+		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:demo-stack"}, {"$", "refresh:*"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := demoBackend()
@@ -355,7 +355,7 @@ func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 func TestRegistryQueryAsksAllStacksAndReportsCounts(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	send(m, "*")
+	send(m, "$")
 	if !strings.Contains(m.render(), "Ask the registries now about all stacks?") {
 		t.Fatalf("question:\n%s", m.render())
 	}

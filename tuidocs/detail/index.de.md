@@ -11,6 +11,7 @@ Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, d
 Diese Tasten öffnen ein Formular, eine Liste oder eine Frage. Vor der Antwort ändert sich nichts:
 
 - {edit} legt die Update-Regeln fest. {backupform} legt das Backup fest. {composeform} legt die Compose-Dateien fest. {checkform} legt die Prüfung fest.
+- {updatemajor} aktualisiert einmalig auf die neueste Major-Version. Es geht nur, solange eine neuere Major-Version bekannt ist. Die Obergrenze bleibt.
 - {removesettings} entfernt alle Einstellungen des Stacks.
 - {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.
 - {new} setzt ein Secret und {delete} löscht eines.

@@ -1,0 +1,24 @@
+◆ qhost                                    maintenance window closed  [esc] back
+  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+────────────────────────────────────────────────────────────────────────────────
+    [ b backup ] [ e update rules ] [ * Update to major ] [ U update ] [ o log ]
+  demo-stack                                                                    
+                                                                                
+  mode      automatic                                                           
+  state     deployed                                                            
+  findings  1 warning                                                           
+                                                                                
+╭─ Image versions ─────────────────────────────────────────────────────────────╮
+│ APP_VERSION  example/app                                                     │
+│   1.4.2 -> 1.5.0  newer major 2.0.0  update available                        │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Containers ─────────────────────────────────────────────────────────────────╮
+│ No containers of this stack.                                                 │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 2.0.0                                                  │
+│   source example/app                                                         │
+│   2.0.0  Big release                                                         │
+│     Drops the old API.                                                       │
+│                                                                              │
+u check registries  B back to before update  R reload  q quit  ? help  k keys   

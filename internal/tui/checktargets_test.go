@@ -44,7 +44,7 @@ func TestRegistryCheckTargetsAsRoot(t *testing.T) {
 			markStack(t, m, aliceEngine, "wiki")
 			send(m, "space", "u", "y")
 		}, []string{"wiki@system", "wiki@" + aliceEngine}},
-		{"all", func(t *testing.T, m *Model) { send(m, "*", "y") }, []string{"*@system", "*@" + aliceEngine}},
+		{"all", func(t *testing.T, m *Model) { send(m, "$", "y") }, []string{"*@system", "*@" + aliceEngine}},
 		{"detail", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "enter", "u", "y") },
 			[]string{"wiki@" + aliceEngine}},
 	} {
@@ -77,7 +77,7 @@ func TestRegistryCheckTargetsThroughSudo(t *testing.T) {
 			send(m, "space", "u", "y")
 		}, [][]string{append(slices.Clone(updates), "--engine", control.EngineSystem, "--", "wiki"),
 			append(slices.Clone(updates), "--engine", aliceEngine, "--", "wiki")}},
-		{"all", func(t *testing.T, m *Model) { send(m, "*", "y") },
+		{"all", func(t *testing.T, m *Model) { send(m, "$", "y") },
 			[][]string{append(slices.Clone(updates), "--engine", control.EngineSystem),
 				append(slices.Clone(updates), "--engine", aliceEngine)}},
 		{"detail", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "enter", "u", "y") },
@@ -118,7 +118,7 @@ func TestRegistryCheckWithGrant(t *testing.T) {
 			}
 		})
 	}
-	for name, keys := range map[string][]string{"ticked": {"space", "down", "space", "u"}, "all": {"*"}} {
+	for name, keys := range map[string][]string{"ticked": {"space", "down", "space", "u"}, "all": {"$"}} {
 		t.Run(name, func(t *testing.T) {
 			m, _ := grantStackModel(t, grants())
 			send(m, keys...)
@@ -134,7 +134,7 @@ func TestRegistryCheckIsInBarAndFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{"[ u check registries ]", "[ * check all ]"} {
+	for _, want := range []string{"[ u check registries ]", "[ $ check all ]"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the bar lacks %q:\n%s", want, screen)
 		}

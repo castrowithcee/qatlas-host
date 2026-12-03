@@ -13,7 +13,8 @@ import (
 // stack and one after another, and read what it printed as JSON.
 
 // sudoPlanArgs are the arguments after qhost of an action on one stack; the check of all stacks has no stack.
-func sudoPlanArgs(kind actionKind, stack string) []string {
+func sudoPlanArgs(p plan, stack string) []string {
+	kind := p.kind
 	switch kind {
 	case kindStart, kindStop, kindRestart:
 		return []string{"stack", ctVerbs[kind], "--yes", "--output", "json", "--", stack}
@@ -24,7 +25,8 @@ func sudoPlanArgs(kind actionKind, stack string) []string {
 	}
 	verb := map[actionKind]string{kindDeploy: "deploy", kindUpdate: "update", kindPause: "pause", kindUnpause: "unpause",
 		kindPin: "pin", kindUnpin: "unpin", kindResume: "resume"}[kind]
-	return []string{"stack", verb, "--output", "json", "--", stack}
+	args := append([]string{"stack", verb}, p.sudoFlags()...)
+	return append(args, "--output", "json", "--", stack)
 }
 
 // askSudoPlan asks for the action with the exact commands. The check asks the registries, which it says first.
@@ -33,6 +35,9 @@ func (m *Model) askSudoPlan(p plan) {
 	t := m.text
 	a := sudoAsk{title: info.word, question: t.Lookup(info.ask, m.subject(p)), consequence: m.planConsequence(p),
 		lead: dialogLines(m.targetDetails(p.stacks))}
+	if p.to != nil {
+		a.question, a.consequence = m.majorQuestion(p)
+	}
 	if p.kind == kindCheck || p.kind == kindCheckAll {
 		a.remote = t.Lookup(textSudoRemoteRegistry)
 	}
@@ -44,9 +49,9 @@ func (m *Model) askSudoPlan(p plan) {
 		return p.stacks[i]
 	}
 	for i := 1; i < p.steps(); i++ {
-		a.also = append(a.also, m.engineArgs(p.engineAt(i), sudoPlanArgs(p.kind, stackAt(i))))
+		a.also = append(a.also, m.engineArgs(p.engineAt(i), sudoPlanArgs(p, stackAt(i))))
 	}
-	a.args = m.engineArgs(p.engineAt(0), sudoPlanArgs(p.kind, stackAt(0)))
+	a.args = m.engineArgs(p.engineAt(0), sudoPlanArgs(p, stackAt(0)))
 	a.run = func() tea.Cmd { return m.startPlan(p, true) }
 	m.askSudo(a)
 }
@@ -69,7 +74,7 @@ func (m *Model) sudoStepDone(gen, index int, kind actionKind, stack string) func
 		if res, ok := decodeSudoStep(kind, stack, r); ok {
 			msg.result = res
 		} else {
-			msg.err = sudoProblem(r.problem)
+			msg.err = sudoFailed(r.problem, r.code)
 		}
 		return m.applyStep(msg)
 	}
@@ -212,6 +217,10 @@ func updatesOf(rows []updateRow) control.UpdatesResult {
 func (m *Model) askSudoChangelog(md *modal, wanted []string) {
 	t := m.text
 	args := []string{"stack", "updates", "--changelog", "--output", "json"}
+	if md.plan.to != nil {
+		// A jump reads the notes up to its target with the command of that name.
+		args = append(append([]string{"stack", "changelog"}, md.plan.sudoFlags()...), "--output", "json")
+	}
 	if len(wanted) == 1 {
 		args = m.engineArgs(md.plan.engineOf(wanted[0]), append(args, "--", wanted[0]))
 	}

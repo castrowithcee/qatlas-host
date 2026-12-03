@@ -2,7 +2,7 @@
 title: Uncommitted changes
 order: 10
 keywords: [changes, diff, uncommitted, commit, discard, modified, new, deleted]
-screens: [stacks/changes, title:title.diff]
+screens: [stacks/changes, title:title.diff, title:title.localchanges]
 ---
 # Uncommitted changes
 
@@ -22,5 +22,7 @@ In the diff:
 - {back} returns to the list. In the question about the diff, {yes} reads it and {no} cancels.
 
 A list that is cut cannot be committed here.
+
+The view opens from a folder row, from a stack row of the folder and from the file browser of the folder with {changes}, and on a stack row with the files of that stack marked. {commit} there opens the view and asks the commit of all files. A deploy, an update, a change of settings or a proposal that the service refuses for uncommitted changes ends with the answer "show changes", which opens the view; {changes} does the same in the result of an update.
 
 Details: `qhost help sources`, `man qhost-source-changes`.

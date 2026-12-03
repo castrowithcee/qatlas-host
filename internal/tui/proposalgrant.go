@@ -204,7 +204,7 @@ func (m *Model) askGrantSudo(eff *kindEffect, shown *proposalCtx) {
 				msg.res = proposalDone{res: kindApplied{eff: eff, grant: res}}
 			} else {
 				// The proposal may be locked or failed by now, so the view reads it again.
-				msg.res = proposalDone{err: sudoProblem(r.problem)}
+				msg.res = proposalDone{err: sudoFailed(r.problem, r.code)}
 			}
 			return m.applySetting(msg)
 		}})

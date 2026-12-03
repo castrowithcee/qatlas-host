@@ -78,6 +78,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.grantAction(id), true
 	case actRollback, actPromote:
 		return m.versionAction(id), true
+	case actMajor:
+		return m.beginMajor(), true
 	}
 	if open := m.detailOpener(id); open != nil {
 		return open(), true
@@ -267,7 +269,7 @@ func (m *Model) formView(width, height int) string {
 		return m.editorView(f.editor, width, height)
 	}
 	var head []string
-	if f.kind != formGeneral {
+	if !f.tabPage() {
 		title := m.text.Lookup(f.title)
 		if f.titleArg != "" {
 			title = m.text.Lookup(f.title, f.titleArg)
@@ -277,6 +279,14 @@ func (m *Model) formView(width, height int) string {
 	if f.kind == formKey {
 		f.form.SetFocused(m.focus() == kittui.ZoneForm)
 		head = append(head, append(m.keyLines(width), "")...)
+	}
+	if f.kind == formWindowHost {
+		f.form.SetFocused(m.focus() == kittui.ZoneForm)
+		head = append(head, m.windowHead(width)...)
+	}
+	if f.kind == formHookListen {
+		f.form.SetFocused(m.focus() == kittui.ZoneForm)
+		head = append(head, append(m.hookLines(width), "")...)
 	}
 	if f.kind == formDataDirs {
 		head = append(head, m.formDataDirLines(f, width)...)
@@ -317,6 +327,11 @@ func (m *Model) detailHints() []kittui.Hint {
 	if stack, ok := m.detailStack(); ok {
 		if _, found := m.lastUpdateRun(stack, m.stackEngineOf(stack)); found {
 			hints = append(hints, kittui.Hint{Action: actRollback, Label: textKeyRollback, Priority: 3})
+		}
+	}
+	if stack, ok := m.detailStack(); ok {
+		if _, found := m.majorTarget(m.stackEngineOf(stack), stack); found {
+			hints = append(hints, kittui.Hint{Action: actMajor, Label: textKeyMajor, Priority: 2})
 		}
 	}
 	hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyUpdateRules, Priority: 3},

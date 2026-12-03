@@ -187,6 +187,8 @@ func (m *Model) stacksAction(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
 	case id == actChanges:
 		return m.openFolderChanges(v)
+	case id == actCommit:
+		return m.commitFolder(v)
 	case id == actHistory:
 		return m.openFolderHistory(v)
 	case v == nil && id == actFiles:
@@ -369,5 +371,6 @@ func (m *Model) afterStackWrite(paths ...string) tea.Cmd {
 			break
 		}
 	}
+	m.hintCommit()
 	return m.reloadNow()
 }

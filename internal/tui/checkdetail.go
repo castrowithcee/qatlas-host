@@ -3,9 +3,9 @@ package tui
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 // checkAllKeys is the key of the check of all stacks. Every letter is taken by the kit or by another action, so it
-// is the asterisk.
+// is the dollar sign, a plain shifted key on common layouts.
 func checkAllKeys() []kittui.Action {
-	return []kittui.Action{act(actCheckAll, kittui.LevelLetter, textKeyCheckAll, "*")}
+	return []kittui.Action{act(actCheckAll, kittui.LevelLetter, textKeyCheckAll, "$")}
 }
 
 // stackKeyActs reports whether the key of a stack action acts: in the list of the Stacks area, or the check in the

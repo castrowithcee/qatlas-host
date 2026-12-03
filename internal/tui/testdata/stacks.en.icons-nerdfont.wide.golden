@@ -1,7 +1,7 @@
  qhost                                                                                        maintenance window closed
   [1  Stacks]  2  Runs   3  Settings   4  Containers   5  Proposals   6  System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ * check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+                                            [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
 > [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           

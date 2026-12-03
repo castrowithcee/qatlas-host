@@ -89,80 +89,39 @@ func (m *Model) originText(origin string) string {
 	return m.text.Lookup(textWindowOriginHost)
 }
 
+// windowLines are the lines of the window page while it has no form: why it shows nothing yet.
 func (m *Model) windowLines(width, height int) []string {
-	s, t := m.set, m.text
-	if !s.window.loaded || s.window.err != nil {
-		return m.partLines(s.window, width)
-	}
-	lines := m.instanceLines(width)
-	multi := len(s.windows) > 1
-	for _, w := range s.windows {
-		title := t.Lookup(textPageWindow)
-		if multi {
-			title = w.engine
-		}
-		if w.err != nil {
-			lines = append(lines, m.framed(title, "", width, 0, func(width int) []string {
-				return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(w.err), width)
-			})...)
-			continue
-		}
-		lines = append(lines, m.framed(title, m.originText(w.res.Origin), width, 0, func(width int) []string { return m.windowBody(w.res, width) })...)
-	}
-	return lines
+	return m.partLines(m.set.window, width)
 }
 
-func (m *Model) windowBody(w control.WindowResult, width int) []string {
-	t := m.text
-	state := t.Lookup(textHeaderWindowShut)
-	if w.Open {
-		state = t.Lookup(textHeaderWindowOpen)
-	}
-	lines := []string{
-		m.line(detailIndent, kittui.StyleText, t.Lookup(textDetailDays, m.dayList(w.Days)), width),
-		m.line(detailIndent, kittui.StyleText, strings.Join([]string{t.Lookup(textDetailStart, w.Start),
-			t.Lookup(textDetailDuration, w.Duration), t.Lookup(textDetailZone, w.Zone)}, ", "), width),
-		m.line(detailIndent, kittui.StyleText, state, width),
-	}
-	if !w.NextOpening.IsZero() {
-		lines = append(lines, m.line(detailIndent, kittui.StyleText, t.Lookup(textDetailNext, m.stamp(w.NextOpening)), width))
-	}
-	if !w.LastRun.IsZero() {
-		lines = append(lines, m.line(detailIndent, kittui.StyleText, t.Lookup(textDetailLastRun, m.stamp(w.LastRun)), width))
-	}
-	if w.Warning != "" {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textWindowWarning, kittui.Escape(w.Warning)), width)...)
-	}
-	return lines
-}
-
-// openWindowForm opens the form of the host window, or for an engine the form of its own window.
-func (m *Model) openWindowForm(engine string) tea.Cmd {
-	if engine != "" && m.needInstance() {
+// openOwnWindowForm opens the form of the own window of an engine, after the question about the changes of the
+// host window form that is open behind it.
+func (m *Model) openOwnWindowForm(engine string) tea.Cmd {
+	if m.needInstance() {
 		return nil
 	}
-	base, title := m.hostWindowBase(), textTitleWindowHost
-	if engine != "" {
-		w, ok := m.windowOf(engine)
-		if !ok || w.err != nil {
-			m.warn(m.text.Lookup(textWindowNotRead))
-			return nil
-		}
-		base, title = w.res, textTitleWindowOwn
+	w, ok := m.windowOf(engine)
+	if !ok || w.err != nil {
+		m.warn(m.text.Lookup(textWindowNotRead))
+		return nil
 	}
-	f := m.newSettingsForm(formWindow, title, []kittui.FormField{
+	return m.leaveForm(func() tea.Cmd {
+		f := m.windowFields(formWindow, textTitleWindowOwn, w.res)
+		if f != nil {
+			f.engine, f.titleArg = engine, engine
+		}
+		return m.openForm(f)
+	})
+}
+
+// windowFields is a window form holding the values of base.
+func (m *Model) windowFields(kind formKind, title kittui.TextID, base control.WindowResult) *settingsForm {
+	return m.newSettingsForm(kind, title, []kittui.FormField{
 		textField("days", textFieldDays, textHintDays, strings.Join(base.Days, ",")),
 		textField("start", textFieldStart, textHintStart, base.Start),
 		textField("duration", textFieldDuration, textHintDuration, base.Duration),
 		textField("zone", textFieldZone, textHintZone, base.Zone),
 	})
-	if f != nil {
-		f.engine = engine
-		if engine != "" {
-			f.title, f.titleArg = title, engine
-		}
-	}
-	return m.openForm(f)
 }
 
 func (m *Model) submitWindow(f *settingsForm, days, start, duration, zone string) tea.Cmd {
@@ -172,23 +131,7 @@ func (m *Model) submitWindow(f *settingsForm, days, start, duration, zone string
 			cur = w.res
 		}
 	}
-	var args control.WindowSetArgs
-	var details []string
-	if want := splitList(days); len(want) > 0 && strings.Join(want, ",") != strings.Join(cur.Days, ",") {
-		args.Days = want
-		details = append(details, m.text.Lookup(textDetailDays, m.dayList(want)))
-	}
-	for _, part := range []struct {
-		value, current string
-		set            *string
-		detail         kittui.TextID
-	}{{start, cur.Start, &args.Start, textDetailStart}, {duration, cur.Duration, &args.Duration, textDetailDuration},
-		{zone, cur.Zone, &args.Zone, textDetailZone}} {
-		if part.value != "" && part.value != part.current {
-			*part.set = part.value
-			details = append(details, m.text.Lookup(part.detail, part.value))
-		}
-	}
+	args, details := m.windowChanges(cur, days, start, duration, zone)
 	if len(details) == 0 {
 		// An own window is also a change when it only repeats the window that applies: it then stops following the host.
 		if f.engine == "" || cur.Origin == control.WindowOriginOwn {
@@ -196,19 +139,10 @@ func (m *Model) submitWindow(f *settingsForm, days, start, duration, zone string
 			return nil
 		}
 		args.Days, args.Start, args.Duration, args.Zone = splitList(days), start, duration, zone
-		details = append(details, m.text.Lookup(textDetailDays, m.dayList(args.Days)), m.text.Lookup(textDetailStart, start),
-			m.text.Lookup(textDetailDuration, duration), m.text.Lookup(textDetailZone, zone))
+		details = append(details, m.changeLine(textFieldDays, m.dayList(cur.Days), m.dayList(args.Days)), m.changeLine(textFieldStart, cur.Start, start),
+			m.changeLine(textFieldDuration, cur.Duration, duration), m.changeLine(textFieldZone, cur.Zone, zone))
 	}
-	argv := []string{"window", "set"}
-	if len(args.Days) > 0 {
-		argv = append(argv, "--days", strings.Join(args.Days, ","))
-	}
-	for _, flag := range []struct{ name, value string }{{"--start", args.Start}, {"--duration", args.Duration}, {"--zone", args.Zone}} {
-		if flag.value != "" {
-			argv = append(argv, flag.name, flag.value)
-		}
-	}
-	argv = append(argv, "--output", "json")
+	argv := windowSetArgv(args)
 	if f.engine == "" {
 		m.askSetting(settingChange{title: textTitleWindowHost, question: m.text.Lookup(textAskWindowHost),
 			consequence: m.text.Lookup(textWhatWindowHost), details: details, op: opWindowSet,
@@ -264,4 +198,48 @@ func (m *Model) dayList(days []string) string {
 		}
 	}
 	return strings.Join(out, ",")
+}
+
+// changeLine is a line of the confirmation with the value that applies now and the new one.
+func (m *Model) changeLine(label kittui.TextID, old, now string) string {
+	if old == "" {
+		old = m.text.Lookup(textModeNone)
+	}
+	return m.text.Lookup(textChangeLine, m.text.Lookup(label), old, now)
+}
+
+// windowChanges are the values of the form that differ from the window cur, and a confirmation line for each.
+func (m *Model) windowChanges(cur control.WindowResult, days, start, duration, zone string) (control.WindowSetArgs, []string) {
+	var args control.WindowSetArgs
+	var details []string
+	if want := splitList(days); len(want) > 0 && strings.Join(want, ",") != strings.Join(cur.Days, ",") {
+		args.Days = want
+		details = append(details, m.changeLine(textFieldDays, m.dayList(cur.Days), m.dayList(want)))
+	}
+	for _, part := range []struct {
+		value, current string
+		set            *string
+		label          kittui.TextID
+	}{{start, cur.Start, &args.Start, textFieldStart}, {duration, cur.Duration, &args.Duration, textFieldDuration},
+		{zone, cur.Zone, &args.Zone, textFieldZone}} {
+		if part.value != "" && part.value != part.current {
+			*part.set = part.value
+			details = append(details, m.changeLine(part.label, part.current, part.value))
+		}
+	}
+	return args, details
+}
+
+// windowSetArgv is the command line of window set for the values in args.
+func windowSetArgv(args control.WindowSetArgs) []string {
+	argv := []string{"window", "set"}
+	if len(args.Days) > 0 {
+		argv = append(argv, "--days", strings.Join(args.Days, ","))
+	}
+	for _, flag := range []struct{ name, value string }{{"--start", args.Start}, {"--duration", args.Duration}, {"--zone", args.Zone}} {
+		if flag.value != "" {
+			argv = append(argv, flag.name, flag.value)
+		}
+	}
+	return append(argv, "--output", "json")
 }

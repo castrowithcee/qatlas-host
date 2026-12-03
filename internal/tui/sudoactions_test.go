@@ -47,6 +47,8 @@ func stackReports(argv []string) string {
 		return fmt.Sprintf(reportAction, stack, verb)
 	case "update":
 		return reportUpdate
+	case "changelog":
+		return reportChangelog
 	case "updates":
 		if slices.Contains(argv, "--changelog") {
 			return reportChangelog
@@ -507,7 +509,7 @@ func TestGoldenSudoCheckQuestion(t *testing.T) {
 }
 
 func TestGoldenSudoCheckAllQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.checkall.sudo", demoBackend, "*")
+	goldenSudo(t, "stacks.checkall.sudo", demoBackend, "$")
 }
 
 func TestGoldenSudoDeploySummary(t *testing.T) {

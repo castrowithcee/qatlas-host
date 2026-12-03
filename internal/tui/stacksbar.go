@@ -40,6 +40,9 @@ func (m *Model) stacksBarActions() []kittui.BarAction {
 		return nil
 	}
 	out := []kittui.BarAction{bar(actDeploy, textKeyDeploy), bar(actUpdate, textKeyUpdate)}
+	if f, _, ok := m.rowFolder(); ok && m.folderChanged(f) {
+		out = append(out, bar(actChanges, textKeyChanges))
+	}
 	if m.resumable(m.rows[id].engine, m.rows[id].name) {
 		out = append(out, bar(actResume, textKeyResume))
 	} else {

@@ -69,6 +69,8 @@ type plan struct {
 	// engines is the engine of each stack, one per entry of stacks; empty where the backend names none. For the
 	// check of all stacks it is the engines to ask.
 	engines []string
+	// to is the one-time target of an update of a single stack; nil for the version the rules allow.
+	to *updateTarget
 }
 
 // engineAt is the engine of the stack at index i.
@@ -104,8 +106,10 @@ type outcome struct {
 	// notRun marks a stack the sequence ended before, notReady one whose run started it without seeing it ready;
 	// both are neither ok nor failed.
 	notRun, notReady bool
-	lines            []string
-	runs             []runRef
+	// local marks a refusal for uncommitted changes of the folder of the stack.
+	local bool
+	lines []string
+	runs  []runRef
 }
 
 // running is the sequence of calls under way; only one exists at a time.
@@ -275,7 +279,7 @@ func (m *Model) openPreview(p plan, covered bool) tea.Cmd {
 	md.gen = m.modalGen
 	var wanted []string
 	for i, name := range p.stacks {
-		if !covered && m.hasUpdate(p.engineAt(i), name) {
+		if !covered && (p.to != nil || m.hasUpdate(p.engineAt(i), name)) {
 			md.changelogs[name] = &changelogEntry{}
 			wanted = append(wanted, name)
 		}
@@ -331,7 +335,7 @@ func (m *Model) readChangelog(md *modal, stacks []string) tea.Cmd {
 	b, stack, gen := m.backend, stacks[0], md.gen
 	ctx := m.engineCtx(md.plan.engineOf(stack))
 	return func() tea.Msg {
-		res, err := b.Changelog(ctx, stack)
+		res, err := b.Changelog(ctx, md.plan.changelogArgs(stack))
 		return previewMsg{gen: gen, stack: stack, res: res, err: err}
 	}
 }
@@ -474,22 +478,22 @@ func (m *Model) step() tea.Cmd {
 		stack = r.plan.stacks[index]
 	}
 	engine := r.plan.engineAt(index)
-	ctx, b, kind, gen := m.engineCtx(engine), m.backend, r.plan.kind, r.gen
+	ctx, b, kind, gen, p := m.engineCtx(engine), m.backend, r.plan.kind, r.gen, r.plan
 	if r.sudo {
-		return m.runPlanSudo(kind, m.engineArgs(engine, sudoPlanArgs(kind, stack)), m.sudoStepDone(gen, index, kind, stack))
+		return m.runPlanSudo(kind, m.engineArgs(engine, sudoPlanArgs(p, stack)), m.sudoStepDone(gen, index, kind, stack))
 	}
 	return func() tea.Msg {
-		res, err := callService(ctx, b, kind, stack)
+		res, err := callService(ctx, b, kind, stack, p)
 		return stepMsg{gen: gen, index: index, result: res, err: err}
 	}
 }
 
-func callService(ctx context.Context, b Backend, kind actionKind, stack string) (any, error) {
+func callService(ctx context.Context, b Backend, kind actionKind, stack string, p plan) (any, error) {
 	switch kind {
 	case kindDeploy:
 		return b.Deploy(ctx, stack)
 	case kindUpdate:
-		return b.Update(ctx, []string{stack})
+		return b.Update(ctx, p.updateArgs(stack))
 	case kindPause:
 		return b.Pause(ctx, stack)
 	case kindUnpause:
@@ -583,6 +587,7 @@ func (m *Model) finish() tea.Cmd {
 	if len(md.runs()) > 0 {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerLog})
 	}
+	answers = m.offerChanges(md, answers)
 	dialog, err := newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
 		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
@@ -614,6 +619,7 @@ func (m *Model) outcomeOf(kind actionKind, stack string, msg stepMsg) outcome {
 	}
 	if msg.err != nil {
 		o.failed = true
+		o.local = errorCode(msg.err) == control.CodeLocalChanges
 		o.lines = []string{m.stackActionError(kind, msg.err)}
 		return o
 	}
@@ -782,16 +788,22 @@ func (m *Model) questionLines(question, consequence string, width int, warning b
 func (m *Model) previewLines(width int) []string {
 	md, t := m.modal, m.text
 	info := kindTexts[kindUpdate]
-	lines := m.questionLines(t.Lookup(info.ask, m.subject(md.plan)), t.Lookup(info.consequence), width, true)
+	ask, what := t.Lookup(info.ask, m.subject(md.plan)), t.Lookup(info.consequence)
+	if md.plan.to != nil {
+		ask, what = m.majorQuestion(md.plan)
+	}
+	lines := m.questionLines(ask, what, width, true)
 	for i, name := range md.plan.stacks {
 		engine := md.plan.engineAt(i)
 		lines = append(lines, "", m.line(detailMargin, kittui.StyleActive, name, width))
 		lines = append(lines, m.versionLines(engine, name, width)...)
 		items, _ := m.versionItems(engine, name)
-		if !m.hasUpdate(engine, name) {
+		if md.plan.to != nil {
+			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, t.Lookup(textMajorTarget, md.plan.to.variable, md.plan.to.version), width))
+		} else if !m.hasUpdate(engine, name) {
 			lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPreviewNoUpdate), width)...)
 		}
-		if slices.ContainsFunc(items, func(it versionItem) bool { return it.major != "" }) {
+		if md.plan.to == nil && slices.ContainsFunc(items, func(it versionItem) bool { return it.major != "" }) {
 			lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textPreviewMajor), width)...)
 		}
 		e, ok := md.changelogs[name]

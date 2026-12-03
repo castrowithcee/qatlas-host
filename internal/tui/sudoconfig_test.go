@@ -52,7 +52,7 @@ func TestFolderAndSettingsActionsWithoutRootRunTheirCommand(t *testing.T) {
 			[]string{"source", "remove", "--yes", "--output", "json", "--", stackDir}, "The stack folder " + stackDir + " is released"},
 		{"key generate", keyHost, nil, toFolderKeyForm, reportKey,
 			[]string{"key", "generate", "--dir", stackDir, "--output", "json"}, "The deploy key is generated."},
-		{"window set", settingsBackend, nil, seq(toWindow, keys("e", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
+		{"window set", settingsBackend, nil, seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("04:30"), keys("f2")), reportWindow,
 			[]string{"window", "set", "--start", "04:30", "--output", "json"}, "The maintenance window is changed."},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d")), `{"name":"registry.docker.io","deleted":true}`,
@@ -138,7 +138,7 @@ func TestFolderAndSettingsActionsWithoutRootShowTheMessageOfTheCommand(t *testin
 		{"repo fetch", foldersBackend, onStackFolder, keys("F", "y")},
 		{"source remove", foldersBackend, onStackFolder, keys("d", "y")},
 		{"key generate", keyHost, nil, seq(toFolderKeyForm, keys("y"))},
-		{"window set", settingsBackend, nil, seq(toWindow, keys("e", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
+		{"window set", settingsBackend, nil, seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("04:30"), keys("f2", "y"))},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d", "y"))},
 		{"notify remove", settingsBackend, nil, seq(toNotify, keys("down", "d", "y"))},
@@ -216,7 +216,7 @@ func TestGoldenSudoKeyGenerateQuestion(t *testing.T) {
 
 func TestGoldenSudoWindowQuestion(t *testing.T) {
 	goldenSudoSettings(t, "settings.window.sudo", settingsBackend,
-		seq(toWindow, keys("e", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:30"), keys("f2"))...)
+		seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:30"), keys("f2"))...)
 }
 
 func TestGoldenSudoNotifyTestQuestion(t *testing.T) {

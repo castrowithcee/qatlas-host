@@ -1,7 +1,7 @@
 ◆ qhost                                                                                                                 
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ * check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+                                            [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABLE  MODE    STATE     LAST RUN               FINDINGS             ║
 ║           ────────────────────────────────────────────────────────────────────────────────────────────────────────── ║
