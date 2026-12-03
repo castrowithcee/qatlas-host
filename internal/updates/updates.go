@@ -54,6 +54,13 @@ type Detector struct {
 // tokens are reused within it and dropped with it. It returns the context's error if the run is cancelled;
 // the results are then incomplete and must not be stored.
 func (d *Detector) Check(ctx context.Context, list []stacks.Stack) (map[string]engine.UpdateCheck, error) {
+	out, _, err := d.CheckHinted(ctx, list)
+	return out, err
+}
+
+// CheckHinted is Check that also returns the longest wait a registry asked for with its rate-limit answers,
+// zero when none did.
+func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[string]engine.UpdateCheck, time.Duration, error) {
 	now := time.Now
 	if d.Now != nil {
 		now = d.Now
@@ -74,12 +81,12 @@ func (d *Detector) Check(ctx context.Context, list []stacks.Stack) (map[string]e
 			seen[key] = true
 			check.Items = append(check.Items, run.item(ctx, st, img))
 			if err := ctx.Err(); err != nil {
-				return nil, err
+				return nil, 0, err
 			}
 		}
 		out[st.Name] = check
 	}
-	return out, nil
+	return out, run.retryAfter, nil
 }
 
 // Throttled tells whether the item failed because its registry limited the requests or could not be reached.
@@ -97,6 +104,8 @@ type run struct {
 	clients map[string]*registry.Client
 	creds   map[string]error // hosts whose credential lookup failed
 	tags    map[string]tagResult
+	// retryAfter is the longest wait a registry asked for in this run.
+	retryAfter time.Duration
 }
 
 func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) engine.UpdateItem {
@@ -154,6 +163,7 @@ func (r *run) list(ctx context.Context, repo registry.Repo) tagResult {
 	if c, text := r.client(repo.Host); c == nil {
 		res.text = text
 	} else if tags, err := c.Tags(ctx, repo); err != nil {
+		r.retryAfter = max(r.retryAfter, registry.RetryAfter(err))
 		res.text = classify(ctx, err, repo.Host)
 	} else {
 		res.tags = tags
