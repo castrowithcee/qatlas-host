@@ -14,6 +14,7 @@ Diese Tasten öffnen ein Formular, eine Liste oder eine Frage. Vor der Antwort �
 - {removesettings} entfernt alle Einstellungen des Stacks.
 - {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.
 - {new} setzt ein Secret und {delete} löscht eines.
+- {update} aktualisiert den Stack innerhalb seiner Obergrenze. Es wirkt nur, solange ein Update verfügbar ist.
 - {restore} stellt ein älteres Backup wieder her.
 - {rollback} geht auf den Stand vor dem letzten Update zurück. Es braucht einen erfolgreichen Update-Lauf.
 - {promote} übernimmt die Versionen eines anderen Stacks.
