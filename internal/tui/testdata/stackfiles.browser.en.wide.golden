@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                [ d delete ] [ c copy ] [ r rename ] [ n new ] [ e edit ]
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter choose  / search  esc back  @ history  m menu  R reload  1-7 area  q quit                             ↑ up  ↓ down
+enter choose  / search  esc back  @ history  m menu  R reload  1-7 area  q quit  ? help  k keys             ↑ up  ↓ down

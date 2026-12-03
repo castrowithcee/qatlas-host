@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                        maintenance window closed
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
   ⚠ Put the state of the host in /srv/local-example as  
     one commit on branch main of                        
@@ -21,4 +21,4 @@
     demo/.env                                           
     wiki/compose.yaml                                   
     wiki/data                                           
-y put and push  n/esc/enter cancel     ↑/↓ scroll  20/33
+y put and push  n/esc/enter cancel  ? help  k keys      

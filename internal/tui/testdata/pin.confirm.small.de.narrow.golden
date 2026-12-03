@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                               Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   ╔═ pin ════════════════════════════════════════════╗E 
   ║ ⚠ demo-stack pinnen?                             ║──
@@ -11,4 +11,4 @@
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║u…
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  
   ╚══════════════════════════════════════════════════╝  
-                                                     1/6
+? Hilfe  k Tasten                                    1/6

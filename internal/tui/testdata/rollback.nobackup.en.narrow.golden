@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost            maintenance window closed  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
                [ b backup ] [ e update rules ] [ o log ]
   ╔═ Back to the state before ═══════════════════════╗  
@@ -21,4 +21,4 @@
 │ ║ [ version only ]  [ enter cancel ]               ║ │
 │ ║ v version only  n/esc/enter cancel               ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-                                                   19/72
+? help  k keys                                     19/72

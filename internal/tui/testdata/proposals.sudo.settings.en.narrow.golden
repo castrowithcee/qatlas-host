@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 3 4 5 [6 Proposals] 7                             
+◆ qhost            maintenance window closed  [esc] back
+  ‹+3 4 Settings 5 Containers[6 Proposals]7 System      
 ────────────────────────────────────────────────────────
   ⚠ Approve proposal p-0011 and apply these settings to 
     the stack demo?                                     
@@ -37,4 +37,4 @@
                                                         
                                                         
                                                         
-y yes, do it  n/esc/enter cancel              ↑/↓ scroll
+y yes, do it  n/esc/enter cancel  ? help  k keys        

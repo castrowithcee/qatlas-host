@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
-   Users   Groups   Folders   Proposals  [Changes]  Log                         
+◆ qhost                                    maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+   Users   Groups   Folders   Proposals  (Changes)  Log                         
 ────────────────────────────────────────────────────────────────────────────────
   TIME              BY    CHANGE                                RESULT  UNDO    
   ──────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
 ╭─ 20261101T170000.000000Z-d4e5f6 ─────────────────────────────────────────────╮
 │ This change cannot be undone, as a deleted home or an undo itself.           │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             2/3
+? help  k keys                                                               2/3

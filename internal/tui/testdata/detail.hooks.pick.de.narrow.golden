@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   Webhook entfernen                                     
                                                         
@@ -60,5 +60,5 @@
                                                         
                                                         
                                                         
-enter wählen  esc Zurück  m Menü  R Neu laden           
-1-7 Bereich  q Beenden                     ↑/↓ Auswählen
+                                                        
+enter wählen  esc Zurück  q Beenden  ? Hilfe  k Tasten  

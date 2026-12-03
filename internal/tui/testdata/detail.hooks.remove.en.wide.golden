@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                    [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
@@ -61,4 +61,4 @@
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-                                                                                                                   59/67
+? help  k keys                                                                                                     59/67

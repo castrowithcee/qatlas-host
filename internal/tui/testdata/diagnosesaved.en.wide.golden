@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ◉ Overview   2 ▤ Stacks  [3 ▶ Runs]  4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Service log                                                                                                 all levels
@@ -7,8 +7,8 @@
   WARN maintenance window without a bound source window="night shift"                                                   
   ERROR registry unreachable                                                                                            
                                                                                                                         
+                                                                                                                        
 [ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]              lines 1-4 of 4
 Diagnostic package saved to /home/demo/qhost/qhost-diagnose-demo-20261030-170000.tar.gz. It holds the host name and     
 paths: check it before you pass it on.                                                                                  
-/ search  L follow  T period  w wrap lines  t timestamps  W save log  ! level  D diagnose  m menu  R reload  1-7 area   
-q quit                                                                                                        ↑/↓ scroll
+/ search  L follow  T period  w wrap lines  t timestamps  W save log  ! level  D diagnose  q quit  ? help  k keys       

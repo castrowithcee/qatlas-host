@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
-   Users   Groups   Folders  [Proposals]  Changes   Log                         
+◆ qhost                                    maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+   Users   Groups   Folders  (Proposals)  Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
   Proposal h-0005 from ben                                                      
                                                                                 
@@ -21,4 +21,4 @@
      3. rm -f /var/tmp/demo-cache.tmp                                           
                                                                                 
   Running is off: turn on Free proposals under Settings, General.               
-n/esc/enter close                                                     ↑/↓ scroll
+n/esc/enter close  ? help  k keys                                     ↑/↓ scroll

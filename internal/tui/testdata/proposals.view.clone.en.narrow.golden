@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers [6 Proposals] 7 System     
+◆ qhost                                    maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   stack folder                                                            p-0004
@@ -21,4 +21,4 @@
     folder: /srv/new-example                                                    
     case: clone (the folder is missing or empty and gets a clone of a           
     repository)                                                                 
-esc back  m menu  R reload  1-7 area  q quit                   ↑/↓ scroll  19/30
+esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   ↑/↓ scroll  19/30

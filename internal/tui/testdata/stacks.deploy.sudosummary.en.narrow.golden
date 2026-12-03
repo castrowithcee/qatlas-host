@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                      [?] help
-  1 Overview [2 Stacks] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System     
+◆ qhost                                                maintenance window closed
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
 ────────────────────────────────────────────────────────────────────────────────
   deploy finished: 1 ok, 0 failed                                               
                                                                                 
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-n/esc/enter close  l show log                                         ↑/↓ scroll
+n/esc/enter close  l show log  ? help  k keys                         ↑/↓ scroll

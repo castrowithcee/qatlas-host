@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
               [ b Backup ] [ e Update-Regeln ] [ o Log ]
   demo-stack                                            
@@ -60,5 +60,5 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
 │   the maintenance window updates APP_VERSION by      │
-B zurück auf Stand davor  I Compose  n Geheimnis setzen 
-d Geheimnis löschen  R Neu laden  q Beenden             
+│   itself                                             │
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

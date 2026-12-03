@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
-   Users   Groups   Folders  [Proposals]  Changes   Log                         
+◆ qhost                                    maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+   Users   Groups   Folders  (Proposals)  Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “Cleo needs to build images for the demo stacks.” Proposal h- 
     0001 from ben                                                               
@@ -21,4 +21,4 @@
                                                                                 
   Commands, as typed by hand                                                    
     $ usermod -aG docker cleo                                                   
-y approve  n/esc/enter close                                          ↑/↓ scroll
+y approve  n/esc/enter close  ? help  k keys                          ↑/↓ scroll

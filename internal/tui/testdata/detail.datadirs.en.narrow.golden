@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost            maintenance window closed  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
                [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                            
@@ -20,5 +20,5 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-+ create data directories  B back to before update      
-I compose  n set secret  R reload  q quit               
+│ No containers of this stack.                         │
++ create data directories  q quit  ? help  k keys       

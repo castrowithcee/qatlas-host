@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
-   General  [Credentials]  Maintenance window   Notifications   Webhooks   Backups                                      
+   General  (Credentials)  Maintenance window   Notifications   Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                                [ n add ]
   No credentials stored; qhost works anonymously. n adds one.                                                           
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-d remove  esc back  m menu  R reload  1-7 area  q quit                                                        ↑/↓ choose
+d remove  esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                                        ↑/↓ choose

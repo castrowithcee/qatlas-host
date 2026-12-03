@@ -228,7 +228,7 @@ func instanceModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, row
 }
 
 func TestInstanceSetupIsOfferedInStacksOfARunningHost(t *testing.T) {
-	m, _ := instanceModel(t, i18n.English, instanceDeploy(), 0, wideWidth, goldenRows)
+	m, _ := instanceModel(t, i18n.English, instanceDeploy(), 0, footerWidth, goldenRows)
 	if screen := m.render(); !strings.Contains(screen, "set up deploy service") {
 		t.Fatalf("no hint for the setup:\n%s", screen)
 	}

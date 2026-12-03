@@ -51,10 +51,10 @@ func TestAClickOnATabSwitchesTheArea(t *testing.T) {
 
 func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 	m, b := newMouseModel(t)
-	x, y := cellOf(t, m, "[?]")
+	x, y := cellOf(t, m, "? help")
 	clickAt(m, x, y)
 	if !m.helpOpen {
-		t.Fatal("the header key did not open the help")
+		t.Fatal("the footer hint did not open the help")
 	}
 	press(m, "esc")
 	m.render()

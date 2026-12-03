@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ◉ Übersicht   2 ▤ Stacks  [3 ▶ Läufe]  4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Dienstlog                                                                                                Stufe ab warn
@@ -9,6 +9,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-2 von 2
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  ! Stufe  D Diagnose  m Menü      
-R Neu laden  1-7 Bereich  q Beenden                                                                         ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  W Log speichern  q Beenden  ? Hilfe  k Tasten     

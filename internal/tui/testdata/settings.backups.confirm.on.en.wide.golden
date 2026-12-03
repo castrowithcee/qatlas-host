@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
-   General   Credentials   Maintenance window   Notifications   Webhooks  [Backups]                                     
+   General   Credentials   Maintenance window   Notifications   Webhooks  (Backups)                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────── off ─╮
 │ Backups on this host are off for all stacks. No run saves a stack's data first, and a rollback restores only the     │
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+? help  k keys                                                                                                          

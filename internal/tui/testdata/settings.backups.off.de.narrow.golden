@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 3 [4 Einstellungen] 5 6 7                         
-  [Backups]                                             
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+3 Benachrichtigungen Webhooks(Backups)              
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────────────────────── aus ─╮
 │ Backups auf diesem Host sind für alle Stacks aus.    │
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-e einschalten  esc Zurück  m Menü  R Neu laden          
-1-7 Bereich  q Beenden                                  
+                                                        
+esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten   

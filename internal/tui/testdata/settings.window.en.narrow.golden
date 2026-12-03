@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 3 [4 Settings] 5 6 7                              
-  [Maintenance window]                                  
+◆ qhost            maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
+  ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
                       [ n own window ] [ e host window ]
 ╭─ Maintenance window ─────────────────── host window ─╮
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-d follow host  esc back  m menu  R reload  1-7 area     
-q quit                                                  
+                                                        
+esc back  R reload  q quit  ? help  k keys              

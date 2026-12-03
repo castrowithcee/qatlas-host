@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                                        
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
   Tag-Filter                                                                    
                                                                                 
@@ -21,4 +21,4 @@
            ╚═══════════════════════════════════╝                                
                                                                                 
 [ F2 übernehmen ]  [ esc Verwerfen ]                                            
-enter Auswählen  esc Zurück  esc verwerfen                      ↑ Hoch  ↓ Runter
+enter Auswählen  esc Zurück  esc verwerfen  ? Hilfe  k Tasten   ↑ Hoch  ↓ Runter

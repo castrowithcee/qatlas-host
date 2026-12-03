@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Overview [2 Stacks] 3 Runs 4 Settings 5 Containers 6 Proposals 7 System     
+◆ qhost                                    maintenance window closed  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
 ────────────────────────────────────────────────────────────────────────────────
            [ B back to before update ] [ b backup ] [ e update rules ] [ o log ]
   demo-stack                                                                    
@@ -21,4 +21,4 @@
 │   1.5.0  Spring release  2026-10-29                                          │
 │     Adds a dark theme.                                                       │
 │                                                                              │
-                                                                           19/69
+? help  k keys                                                             19/69

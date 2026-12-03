@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals [7 System]     
-   Users   Groups   Folders   Proposals   Changes  [Log]                        
+◆ qhost                                    maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+   Users   Groups   Folders   Proposals   Changes  (Log)                        
 ────────────────────────────────────────────────────────────────────────────────
   Service: deploy, engine rootless:alice                                        
   The deploy service of engine rootless:alice is not set up or not running.     
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-H service  m menu  R reload  1-7 area  q quit                         ↑/↓ choose
+H service  m menu  R reload  1-7 area  q quit  ? help  k keys         ↑/↓ choose

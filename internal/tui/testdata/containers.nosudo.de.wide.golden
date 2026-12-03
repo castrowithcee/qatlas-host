@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen  [5 ▦ Container]  6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                       [ X stop ] [ Z restart ] [ o Log ]
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  S start  , Stack-Details  m Menü  R Neu laden  1-7 Bereich  q Beenden        ↑/↓ Auswählen  1/6
+enter Details  / Suchen  S start  , Stack-Details  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten    1/6

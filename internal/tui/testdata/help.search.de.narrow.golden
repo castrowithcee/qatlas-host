@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                   [F9] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                               Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
   ╔═ Hilfe ══════════════════════════════════════════╗──
@@ -11,4 +11,4 @@
   ╚══════════════════════════════════════════════════╝u…
                                                         
                                                         
-enter Details                         ↑/↓ Auswählen  1/6
+enter Details  F9 Hilfe  F4 Tasten    ↑/↓ Auswählen  1/6

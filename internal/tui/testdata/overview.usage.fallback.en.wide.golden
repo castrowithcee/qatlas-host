@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
   [1 ◉ Overview]  2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Usage                                                                                                                 
@@ -11,4 +11,4 @@
   Attention                                                                                                             
 > photo-album  rollback                                                                                                 
                                                                                                                         
-enter open  esc back  m menu  R reload  1-7 area  q quit                                                      ↑/↓ choose
+enter open  esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                                      ↑/↓ choose

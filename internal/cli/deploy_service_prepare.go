@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"io"
 
 	"github.com/spf13/cobra"
 
@@ -38,9 +39,11 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 			"does not try it again. The step neither reloads systemd nor restarts the unit. If a transition fails, every\n" +
 			"transition of the run is taken back, the command fails and the service does not start; 'sudo qhost doctor'\n" +
 			"names the cause and the next step, and a new start runs the transitions again. If a part cannot be taken back,\n" +
-			"the message names what is left. Afterwards it renews the installed manpages that differ from those of this\n" +
-			"program, because the self-update of an older release replaces only the main page and the host service runs\n" +
-			"without root; a failure there is a warning on standard error and does not stop the start. Needs root.",
+			"the message names what is left. Afterwards it removes the socket and the lock of the service channel that an\n" +
+			"earlier release left to another user, where no process holds the lock, because the service refuses a lock it\n" +
+			"does not own. Then it renews the installed manpages that differ from those of this program, because the\n" +
+			"self-update of an older release replaces only the main page and the host service runs without root; a\n" +
+			"failure there is a warning on standard error and does not stop the start. Needs root.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if deploySetup.euid() != 0 {
@@ -64,8 +67,17 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 				f.NextStep = "Run 'sudo qhost doctor' for the cause and the next step; a new start of the service runs the transitions again."
 				return f
 			}
+			removeStaleChannel(c.ErrOrStderr())
 			reportManpages(program, deploySetup.host.Root, c.ErrOrStderr())
 			return nil
 		},
+	}
+}
+
+// removeStaleChannel runs at every start, not as a transition: the old service leaves its socket and lock whenever
+// it ends without cleaning up. A failure is a warning, since the service then names the file it refuses.
+func removeStaleChannel(w io.Writer) {
+	if err := deployHost(deploySetup.host.Root).RemoveStaleChannel(); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: remove the channel files of an earlier release: %v\n", err)
 	}
 }

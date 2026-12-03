@@ -102,7 +102,8 @@ func TestTheContainerBarCutsFromTheLeftOnANarrowScreen(t *testing.T) {
 	selectContainer(t, m, "legacy-blog-web-1")
 	m.mouseOn = true
 	screen := m.render()
-	if !strings.Contains(screen, "[ o log ]") || strings.Contains(screen, "[ n adopt ]") || !strings.Contains(screen, "n adopt") {
-		t.Fatalf("a narrow bar does not drop the last action to the footer\n%s", screen)
+	// The one-line footer has no room for the cut action; the key overview lists it.
+	if !strings.Contains(screen, "[ o log ]") || strings.Contains(screen, "[ n adopt ]") || !strings.HasSuffix(strings.TrimSpace(footerLine(m)), "k keys") {
+		t.Fatalf("a narrow bar does not cut from the left and keep the keys hint\n%s", screen)
 	}
 }

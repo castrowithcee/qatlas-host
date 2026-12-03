@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                               Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   ⚠ Ein Repository nach /srv/new-example klonen?        
                                                         
@@ -21,4 +21,4 @@
     0755 angelegt.                                      
     Der Hostschlüssel wird gespeichert und das          
     Repository in den Ordner geklont.                   
-y weiter  n/esc/enter abbrechen      ↑/↓ Scrollen  20/24
+y weiter  n/esc/enter abbrechen  ? Hilfe  k Tasten      

@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 3 [4 Einstellungen] 5 6 7                         
-  [Benachrichtigungen]                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+2 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
 ────────────────────────────────────────────────────────
                                         [ n hinzufügen ]
   Keine Benachrichtigungskanäle. n legt einen an.       
@@ -20,5 +20,5 @@
                                                         
                                                         
                                                         
-s Test senden  d entfernen  esc Zurück  m Menü          
-R Neu laden  1-7 Bereich  q Beenden        ↑/↓ Auswählen
+                                                        
+esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten   

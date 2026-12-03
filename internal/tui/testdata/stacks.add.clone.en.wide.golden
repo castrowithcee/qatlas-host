@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                              [?] help
+◆ qhost                                                                                        maintenance window closed
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Clone a repository into /srv/new-example?                                                                           
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-y continue  n/esc/enter cancel                                                                                ↑/↓ scroll
+y continue  n/esc/enter cancel  ? help  k keys                                                                ↑/↓ scroll

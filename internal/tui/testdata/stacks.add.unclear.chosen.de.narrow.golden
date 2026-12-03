@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  1 [2 Stacks] 3 4 5 6 7                                
+◆ qhost                               Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   ⚠ In /srv/files-example ein Git-Repository anlegen und
     übernehmen?                                         
@@ -20,5 +20,5 @@
                                                         
   Dateien des ersten Commits (3)                        
     demo/.env                                           
-y ja, ausführen  w mit Remote  c Dateien wählen         
-n/esc/enter abbrechen                ↑/↓ Scrollen  19/58
+    demo/acme.json                                      
+y ja…  w mi…  c Da…  n/esc/enter abb…  ? Hilfe  k Tasten
