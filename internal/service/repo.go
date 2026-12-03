@@ -45,6 +45,7 @@ type WorkingCopy interface {
 	FileAt(ctx context.Context, commit, path string) ([]byte, error)
 	Push(ctx context.Context, commit string) error
 	TagCommit(ctx context.Context, name, commit string) error
+	SetDeployedRef(ctx context.Context, stack, commit string) error
 	PruneTags(ctx context.Context, hostname, stack string, pick func(ids []string) []string) ([]string, error)
 	engine.LocalChanges
 	TrackedFiles(ctx context.Context, dir string) ([]string, error)
