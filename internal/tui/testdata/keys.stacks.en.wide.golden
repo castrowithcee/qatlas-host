@@ -1,0 +1,47 @@
+◆ qhost                                                                                        maintenance window closed
+  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                            [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+      STACK        C╔═ Keys ═══════════════════════════════════════════════════════════════════════╗FINDINGS            
+      ──────────────║ / search…                                                                    ║──────────          
+> [ ] demo-stack   1║                                                                              ║1 warning           
+  [ ] mail-relay   3║ Moving and choosing                                                          ║none                
+  [ ] old-tool     -║ > ←          left                Moves to the previous tab or value.         ║none                
+  [ ] photo-album  2║   →          right               Moves to the next tab or value.             ║1 error             
+  [ ] web-shop     5║   1-6        area                Opens the area with that number.            ║none                
+  [ ] wiki         1║   space      tick                Ticks or unticks the selected entry.        ║2 warnings          
+                    ║   tab        next field          Moves to the next field of the form.        ║                    
+                    ║   shift+tab  previous field      Moves to the previous field of the form.    ║                    
+                    ║   ,          stack detail        Opens the detail of the stack this entry    ║                    
+                    ║                                  belongs to.                                 ║                    
+                    ║                                                                              ║                    
+                    ║ Stack actions                                                                ║                    
+                    ║   a          deploy              Rolls out the stack from its repository     ║                    
+                    ║                                  right away.                                 ║                    
+                    ║   p          pause               Stops the stack from being updated until    ║                    
+                    ║                                  you lift the pause.                         ║                    
+                    ║   P          unpause             Lets the stack be updated again.            ║                    
+                    ║   y          pin                 Keeps the stack on its current version.     ║                    
+                    ║   Y          unpin               Lets the stack move to newer versions       ║                    
+                    ║                                  again.                                      ║                    
+                    ║   g          resume              Takes the stack back into regular updates   ║                    
+                    ║                                  after a failed one.                         ║                    
+                    ║   u          check registries    Looks for newer images of the stack at the  ║                    
+                    ║                                  registries.                                 ║                    
+                    ║   B          back to before up…  Returns the stack to the state before its   ║                    
+                    ║                                  last update.                                ║                    
+                    ║   l          restore backup      Brings back the data of a backup of the     ║                    
+                    ║                                  stack.                                      ║                    
+                    ║   +          create data direc…  Creates the data directories the stack is   ║                    
+                    ║                                  missing.                                    ║                    
+                    ║   M          take versions of …  Takes the versions of another stack over    ║                    
+                    ║                                  into this one.                              ║                    
+                    ║                                                                              ║                    
+                    ║ Containers                                                                   ║                    
+                    ║   S          start               Starts all containers of the stack.         ║                    
+                    ║   X          stop                Stops all containers of the stack.          ║                    
+                    ║ 1-20 of 73                                                                   ║                    
+                    ║                                                                              ║                    
+                    ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
+                    ╚══════════════════════════════════════════════════════════════════════════════╝                    
+enter details  / search  space tick  n add  m menu  R reload  1-6 area  q quit  ? help  k keys           ↑/↓ choose  1/6
