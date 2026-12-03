@@ -16,7 +16,7 @@ import (
 var repairable = map[string]bool{
 	"host-run-dir": true, "host-state-dir": true,
 	"deploy-unit": true, "deploy-active": true, "deploy-rule": true, "deploy-channel": true, "deploy-channel-files": true,
-	"deploy-config-dir": true, "deploy-state-dir": true, "deploy-remains": true, "deploy-stored": true,
+	"deploy-config-dir": true, "deploy-state-dir": true, "deploy-remains": true, "deploy-stored": true, "deploy-credentials": true,
 	"transitions":     true,
 	"binary-replaced": true, "binary-replaced-deploy": true,
 	"hook-unit": true, "hook-active": true, "hook-rule": true, "hook-config-dir": true, "hook-folders": true,
@@ -26,7 +26,7 @@ var repairable = map[string]bool{
 
 // instanceRepairable are the kinds of the checks of a rootless instance that offer a repair; the engine and the
 // groups of the user have none, since nothing is repaired at Docker or at the groups of a user.
-var instanceRepairable = map[string]bool{"unit": true, "active": true, "linger": true, "channel": true, "state": true, "stored": true}
+var instanceRepairable = map[string]bool{"unit": true, "active": true, "linger": true, "channel": true, "state": true, "stored": true, "credentials": true}
 
 // folderRepairable are the kinds of the checks of the stack folders of an engine that offer a repair; the report
 // of 'stack check' has none.
