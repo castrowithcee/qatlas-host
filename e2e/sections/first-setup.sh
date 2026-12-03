@@ -448,7 +448,8 @@ $(qd stack log "$id")"
 	done
 	listing=$(qd notify list; qd --output json notify list; qd credential list; qd --output json credential list; qd --output json status)
 	journal_text=$(journal)
-	screens_text=$(cat "$tui_log")
+	# A container name is identity and never redacted; the one of demo-echo carries the value by its compose file.
+	screens_text=$(sed "s/demo-echo-$tui_stack_value//g" "$tui_log")
 	for value in "$tui_login_value" "$tui_hook_url_value" tui-hook-e2e-path "$tui_hook_signing_value" "$tui_stack_value"; do
 		for place in screens_text runs_text journal_text listing; do
 			eval "text=\$$place"

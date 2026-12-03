@@ -634,7 +634,7 @@ func TestContainerActionErrors(t *testing.T) {
 	}
 }
 
-func TestContainerRedactsOwnStackSecretsInNameAndFreeText(t *testing.T) {
+func TestContainerRedactsOwnStackSecretsInFreeTextButNeverInTheName(t *testing.T) {
 	const planted = "invented-value-0001"
 	fd := &fakeDocker{}
 	files := map[string]string{
@@ -647,6 +647,7 @@ func TestContainerRedactsOwnStackSecretsInNameAndFreeText(t *testing.T) {
 	c.Image = "registry.example.test/demo/app:" + planted
 	fd.list = []docker.Container{c}
 	fd.details = map[string]docker.Details{c.Name: {Container: c}}
+	fd.logs = map[string][]docker.LogLine{"c1": {logAt(10, docker.SourceStdout, "tag "+planted)}}
 
 	var list control.ContainerListResult
 	if err := h.call(control.ContainerListCommand, control.ContainerListArgs{}, &list); err != nil {
@@ -660,14 +661,21 @@ func TestContainerRedactsOwnStackSecretsInNameAndFreeText(t *testing.T) {
 	if d.Kind != control.ContainerKindOwn || d.Project != "leak-stack" || len(g.Containers) != 1 || g.Containers[0].State != control.ContainerRunning {
 		t.Fatalf("grouping changed: %+v %+v", g, d)
 	}
-	if g.Containers[0].Name != "leak-stack-[redacted]" || d.Name != "leak-stack-[redacted]" {
-		t.Errorf("the name of an own container keeps its stack's secret: %+v %+v", g.Containers[0], d.ContainerSummary)
+	if g.Containers[0].Name != c.Name || d.Name != c.Name {
+		t.Errorf("the name of an own container was replaced: %+v %+v", g.Containers[0], d.ContainerSummary)
 	}
 	if g.Containers[0].Image != c.Image || d.Image != c.Image || d.Project != "leak-stack" {
 		t.Errorf("an image or project was replaced: %+v %+v", g.Containers[0], d.ContainerSummary)
 	}
 	if d.Labels["demo.tag"] != "v-[redacted]" {
 		t.Errorf("the free text of an own container keeps its stack's secret: %q", d.Labels["demo.tag"])
+	}
+	var logs control.ContainerLogsResult
+	if err := h.call(control.ContainerLogsCommand, control.ContainerLogsArgs{Stack: "leak-stack"}, &logs); err != nil {
+		t.Fatal(err)
+	}
+	if len(logs.Lines) != 1 || logs.Lines[0].Source != c.Name || logs.Lines[0].Text != "tag [redacted]" {
+		t.Errorf("log lines = %+v", logs.Lines)
 	}
 }
 
