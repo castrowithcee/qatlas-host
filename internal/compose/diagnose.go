@@ -46,12 +46,13 @@ func (x *Executor) diagnose(ctx context.Context, st stacks.Stack, log Logger) (f
 			log.Printf("diagnosis: the container has no usable id")
 			continue
 		}
-		x.diagnoseOutput(ctx, log, "log", diagnoseLogLines, diagnoseLogBytes, "logs", "--tail", fmt.Sprint(diagnoseLogLines+1), c.ID)
+		lines := x.diagnoseOutput(ctx, log, "log", diagnoseLogLines, diagnoseLogBytes, "logs", "--tail", fmt.Sprint(diagnoseLogLines+1), c.ID)
 		if c.Health == "unhealthy" {
 			x.diagnoseOutput(ctx, log, "last healthcheck output", diagnoseHealthLine, diagnoseHealthByte,
 				"container", "inspect", "--format", "{{json .State.Health.Log}}", c.ID)
 		}
 		if f, ok := x.finding(ctx, log, c); ok {
+			f.Lines = lines
 			found.Containers = append(found.Containers, f)
 		}
 	}
@@ -70,34 +71,37 @@ func notReady(cs []Container) []Container {
 }
 
 // diagnoseOutput runs one docker call and writes the end of what it printed. The healthcheck call prints the
-// JSON of the probe history; the output text of its last entry is what counts.
-func (x *Executor) diagnoseOutput(ctx context.Context, log Logger, what string, lines, size int, args ...string) {
+// JSON of the probe history; the output text of its last entry is what counts. It returns the lines it wrote,
+// unredacted: the engine redacts them like the run log.
+func (x *Executor) diagnoseOutput(ctx context.Context, log Logger, what string, lines, size int, args ...string) []string {
 	c := Command{Name: dockerProgram, Args: args, Env: x.Env, MaxOutput: 4 * size}
 	res, err := x.Do(ctx, log, c, diagnoseCall, "docker "+args[0])
 	if err != nil {
 		log.Printf("diagnosis: the %s cannot be read: %v", what, err)
-		return
+		return nil
 	}
 	out := res.Output
 	if args[0] == "container" {
 		if out, err = lastProbeOutput(out); err != nil {
 			log.Printf("diagnosis: the %s cannot be read: %v", what, err)
-			return
+			return nil
 		}
 	}
 	text, cut := tailText(string(out), lines, size)
 	// Indented, so no container line can pass for a line of the run itself.
+	raw := text
 	text = "  " + strings.ReplaceAll(text, "\n", "\n  ")
 	switch {
 	case strings.TrimSpace(text) == "":
 		log.Printf("diagnosis: the %s is empty", what)
+		return nil
 	case cut != "":
 		log.Printf("diagnosis: the %s, %s:", what, cut)
-		log.Printf("%s", text)
 	default:
 		log.Printf("diagnosis: the %s:", what)
-		log.Printf("%s", text)
 	}
+	log.Printf("%s", text)
+	return strings.Split(raw, "\n")
 }
 
 // lastProbeOutput returns the output of the last healthcheck run in the JSON of .State.Health.Log.

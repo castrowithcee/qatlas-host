@@ -131,8 +131,16 @@ func TestNotifyAddTypesAndSettings(t *testing.T) {
 			t.Fatalf("test %s: code %d, stdout %q, stderr %q", name, code, stdout, stderr)
 		}
 	}
+	// Container log lines are off unless asked for; asking prints the warning and list shows the setting.
+	code, stdout, stderr := runWithStdin(t, hook.URL+"/slack/y\n", "notify", "add", "logchat", "--type", "slack", "--send-logs")
+	if code != 0 || !strings.Contains(stdout, "send_logs=on") || !strings.Contains(stderr, "Warning: container log lines") {
+		t.Fatalf("send-logs: code %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	if _, listed, _ := run(t, "notify", "list"); strings.Count(listed, "send_logs=on") != 1 {
+		t.Fatalf("list = %q", listed)
+	}
 	// A SMTP channel without a user reads no secret from standard input.
-	code, _, stderr := runWithStdin(t, "", "notify", "add", "relay", "--type", "smtp", "--host", "relay.example.test",
+	code, _, stderr = runWithStdin(t, "", "notify", "add", "relay", "--type", "smtp", "--host", "relay.example.test",
 		"--from", "qhost@example.test", "--to", "ops@example.test")
 	if code != 0 {
 		t.Fatalf("smtp without user: code %d, stderr %q", code, stderr)

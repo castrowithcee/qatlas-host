@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -174,7 +175,7 @@ func TestDiagnoseReturnsTheFindingsOfTheNotReadyContainersOnly(t *testing.T) {
 		{Service: "web", State: "running", Health: "unhealthy", Restarts: 7},
 		{Service: "db", State: "exited", ExitCode: 137, OOMKilled: true, Restarts: 2},
 	}
-	if found.More != 0 || len(found.Containers) != 2 || found.Containers[0] != want[0] || found.Containers[1] != want[1] {
+	if found.More != 0 || !reflect.DeepEqual(found.Containers, want) {
 		t.Fatalf("findings = %+v", found)
 	}
 }
@@ -184,8 +185,27 @@ func TestFindingsHoldNoTextOfTheContainer(t *testing.T) {
 		inspect: map[string]string{idWeb: `[{"Output":"secret=xyz-not-real"}]`},
 		state:   map[string]string{idWeb: stateWeb, idDB: stateDB}}
 	_, found := diagnoseFindings(t, r)
+	// Only the log lines hold container text; the engine redacts them before they leave the run.
+	for i := range found.Containers {
+		found.Containers[i].Lines = nil
+	}
 	if got := fmt.Sprintf("%+v", found); len(found.Containers) != 2 || strings.Contains(got, "not-real") {
 		t.Fatalf("findings = %s", got)
+	}
+}
+
+func TestFindingsHoldTheLastLogLinesOfTheContainerAndNoHealthcheckOutput(t *testing.T) {
+	var lines []string
+	for i := 0; i < 40; i++ {
+		lines = append(lines, fmt.Sprintf("line %d", i))
+	}
+	r := &diagRunner{ps: diagPS, logs: map[string]string{idDB: strings.Join(lines, "\n"), idWeb: "boom"},
+		inspect: map[string]string{idWeb: `[{"Output":"probe-text-not-real"}]`},
+		state:   map[string]string{idWeb: stateWeb, idDB: stateDB}}
+	_, found := diagnoseFindings(t, r)
+	if len(found.Containers) != 2 || strings.Join(found.Containers[0].Lines, "|") != "boom" ||
+		len(found.Containers[1].Lines) != 30 || found.Containers[1].Lines[29] != "line 39" || strings.Contains(fmt.Sprintf("%v", found), "probe-text") {
+		t.Fatalf("findings = %+v", found)
 	}
 }
 

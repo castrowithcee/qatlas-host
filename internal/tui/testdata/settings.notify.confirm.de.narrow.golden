@@ -11,9 +11,9 @@
 > ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║ ║
   ║                                                  ║═╝
   ║ Der Dienst speichert die geheimen Teile und      ║  
-  ║ zeigt sie nie wieder.                            ║  
-  ║                                                  ║  
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
+  ║ zeigt sie nie wieder.                            ║─╮
+  ║                                                  ║ │
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  
   ╚══════════════════════════════════════════════════╝  
                                                         

@@ -101,6 +101,10 @@ type Channel struct {
 	To       []string `json:"to,omitempty"`
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
+	// SendLogs adds the last log lines of the containers that were not ready to rolled-back and
+	// rollback-failed. Off unless the operator turns it on: container logs are foreign text and the message
+	// leaves the host.
+	SendLogs bool `json:"send_logs,omitempty"`
 }
 
 // Secrets are the secret parts a channel is added with. Secret is the URL of a webhook or Slack channel, the

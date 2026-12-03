@@ -45,7 +45,7 @@ func TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed(t *testing.T) {
 	if err := s.Remove("quiet"); err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := os.ReadFile(path); !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":3`) || !strings.Contains(string(b), "check-failed") {
+	if b, _ := os.ReadFile(path); !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) || !strings.Contains(string(b), "check-failed") {
 		t.Fatalf("written file:\n%s", b)
 	}
 }
@@ -61,5 +61,41 @@ func TestCheckFailedIsSelectableAndHasAText(t *testing.T) {
 	m := notifier.Message(notifier.Event{Type: notifier.EventCheckFailed, Stack: "web", Error: "APP_TAG: rate limited"})
 	if m.Event != "check-failed" || !strings.Contains(m.Subject, "web") || !strings.Contains(m.Text, "Error: APP_TAG: rate limited") || !strings.Contains(string(m.JSON), `"error":"APP_TAG: rate limited"`) {
 		t.Fatalf("message = %+v", m)
+	}
+}
+
+const settingsFormat3 = `{
+  "schema": 3,
+  "channels": [
+    {"name": "alerts", "type": "webhook", "events": ["rolled-back"], "send_logs": true}
+  ]
+}
+`
+
+func TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "notify.json")
+	if err := os.WriteFile(path, []byte(settingsFormat3), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s, err := notifier.OpenSettings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	list, err := s.List()
+	if err != nil || len(list) != 1 || list[0].SendLogs {
+		t.Fatalf("list = %+v, %v", list, err)
+	}
+	if err := s.Add(notifier.Channel{Name: "logs", Type: notifier.TypeWebhook, Events: []string{"rolled-back"}, SendLogs: true}); err != nil {
+		t.Fatal(err)
+	}
+	b, _ := os.ReadFile(path)
+	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) {
+		t.Fatalf("written file:\n%s", b)
+	}
+	s2, _ := notifier.OpenSettings(dir)
+	list, _ = s2.List()
+	if len(list) != 2 || list[0].SendLogs || !list[1].SendLogs {
+		t.Fatalf("after a round trip: %+v", list)
 	}
 }

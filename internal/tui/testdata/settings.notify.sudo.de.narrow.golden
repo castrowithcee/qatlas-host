@@ -11,9 +11,9 @@
 > Signat║                                                              ║       ║
         ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║═══════╝
         ║ wieder.                                                      ║        
-        ║ $ sudo qhost notify add --type webhook --events succeeded    ║        
-        ║   --output json -- deploy-hook                               ║        
-        ║                                                              ║        
+        ║ $ sudo qhost notify add --type webhook --events succeeded    ║───────╮
+  Logs m║   --output json -- deploy-hook                               ║     ▾ │
+        ║                                                              ║───────╯
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        

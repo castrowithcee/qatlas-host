@@ -11,9 +11,9 @@
 > ║ ⚠ Add the channel deploy-hook (webhook)?         ║ ║
   ║                                                  ║═╝
   ║ The service stores the secret parts and never    ║  
-  ║ shows them again.                                ║  
-  ║                                                  ║  
-  ║ [ yes, do it ]  [ enter cancel ]                 ║  
+  ║ shows them again.                                ║─╮
+  ║                                                  ║ │
+  ║ [ yes, do it ]  [ enter cancel ]                 ║─╯
   ║ y yes, do it  n/esc/enter cancel                 ║  
   ╚══════════════════════════════════════════════════╝  
                                                         

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
@@ -141,13 +142,20 @@ func (d *Dispatcher) work() {
 func (d *Dispatcher) deliver(j job) {
 	ctx, cancel := context.WithTimeout(d.ctx, d.cfg.Timeout)
 	defer cancel()
-	msg := Message(j.ev)
+	msg, logMsg := Message(j.ev), kitnotify.Message{}
+	if slices.ContainsFunc(j.channels, func(c Channel) bool { return c.SendLogs }) {
+		logMsg = MessageWithLogs(j.ev)
+	}
 	var wg sync.WaitGroup
 	for _, c := range j.channels {
+		m := msg
+		if c.SendLogs {
+			m = logMsg
+		}
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			d.send(ctx, c, j.ev, msg)
+			d.send(ctx, c, j.ev, m)
 		}()
 	}
 	wg.Wait()
