@@ -1,6 +1,8 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -42,6 +44,4 @@
 ╭─ Letzte Läufe ───────────────────────────────────────╮
 │ erfolgreich  10-30 14:02  update  48s                │
 │   20261030T140200Z-0000000c                          │
-│ fehlgeschlagen  10-29 02:00  poll  850ms             │
-B zurück auf Stand davor  e Update-Regeln  b Backup     
-I Compose  o Log  R Neu laden  q Beenden                
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

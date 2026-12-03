@@ -24,7 +24,7 @@ func newActionModel(t *testing.T, b *fakeBackend) *Model {
 func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
 		{"a", "deploy:demo-stack"}, {"U", "update:demo-stack"}, {"p", "pause:demo-stack"},
-		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:*"},
+		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:demo-stack"}, {"$", "refresh:*"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := demoBackend()
@@ -231,7 +231,7 @@ func TestMultiSelectionRunsInListOrderAndContinuesAfterAFailure(t *testing.T) {
 	if got := b.actions(); !slices.Equal(got, []string{"pin:demo-stack"}) {
 		t.Fatalf("calls before the first answer = %v", got)
 	}
-	if !strings.Contains(m.render(), "pin 1/3: demo-stack") {
+	if !strings.Contains(m.render(), "Pin 1/3: demo-stack 0:00") {
 		t.Errorf("the header does not show the progress:\n%s", m.render())
 	}
 	_, next := m.Update(msg)
@@ -321,7 +321,7 @@ func TestASecondActionIsRefusedWhileOneRuns(t *testing.T) {
 	// The interface stays usable while the call runs: keys move, areas change.
 	m = newActionModel(t, demoBackend())
 	press(m, "a", "y")
-	send(m, "2")
+	send(m, "3")
 	if m.area != areaRuns {
 		t.Error("the interface does not react while an action runs")
 	}
@@ -344,7 +344,7 @@ func TestOnlyAConfirmedKeyTriggersAnAction(t *testing.T) {
 func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	for _, area := range []string{"2"} {
+	for _, area := range []string{"3"} {
 		send(m, area, "a", "U", "p", "y", "u")
 		if m.modal != nil {
 			t.Fatalf("area %s opened a question", area)
@@ -355,7 +355,7 @@ func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 func TestRegistryQueryAsksAllStacksAndReportsCounts(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	send(m, "u")
+	send(m, "$")
 	if !strings.Contains(m.render(), "Ask the registries now about all stacks?") {
 		t.Fatalf("question:\n%s", m.render())
 	}
@@ -487,18 +487,19 @@ func TestQuitStillWorksUnderAQuestion(t *testing.T) {
 	}
 }
 
-func TestHelpListsTheActions(t *testing.T) {
+// The help lists no keys of its own; its page ends with the way to the key overview.
+func TestHelpListsNoKeysAndNamesTheKeyOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	send(m, "?")
-	var screen string
+	// The action bar behind the help shows pause, while no screen offers unpin, so only a key list names it.
 	for range 12 {
-		screen = m.render()
-		if strings.Contains(screen, "unpin") {
-			return
+		if screen := m.render(); strings.Contains(screen, "unpin") {
+			t.Fatalf("the help lists the actions:\n%s", screen)
 		}
 		send(m, "pgdown")
 	}
-	t.Errorf("the help lists no unpin key:\n%s", screen)
+	send(m, "end")
+	contains(t, m, "All keys: k/F4")
 }
 
 // A refresh under way when an action ends may have read before the change, so another one follows it.

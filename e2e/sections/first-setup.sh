@@ -130,8 +130,8 @@ scenario_tui_setup() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 1
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 2
 	tui_wait 'No stack folders yet' 30
 
 	step 'Stacks: adding the clone stops at the missing deploy key; the key is generated and its public part shown'
@@ -194,9 +194,11 @@ scenario_tui_setup() {
 	step 'Settings: the maintenance window is moved away from now'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
 	tui_subtab 'Maintenance window'
-	tui_wait 'e host window' 10
-	tui_send e
-	tui_wait 'Change the host window' 10
+	# The page is the form of the host window; a click takes the focus of its first field, wherever the focus
+	# stood before.
+	tui_wait 'Time zone' 10
+	tui_click Days
+	sleep 0.3
 	tui_clear
 	tui_type daily
 	tui_send Tab
@@ -217,9 +219,9 @@ scenario_tui_setup() {
 		fail "the window was not set through the interface: $(qd --output json window show)"
 
 	step 'Settings: a webhook channel is added and its test message is sent'
-	# The arrows alone lead there from the text of the window page: up to the sub-tab line, right to the next
-	# sub-tab, whose content stands at once, and down into it.
-	tui_send Up
+	# Escape leaves the saved form of the window page for the sub-tab line; the arrows alone lead on from there:
+	# right to the next sub-tab, whose content stands at once, and down into it.
+	tui_send Escape
 	sleep 0.3
 	tui_send Right
 	tui_wait 's send test' 10
@@ -251,7 +253,7 @@ scenario_tui_setup() {
 	prepare_tui_local
 	dir_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_dir")
 	secret_before=$(docker exec "$host" stat -c '%U:%G %a' "$local_dir/demo-tui-local/secrets.env")
-	tui_send 1
+	tui_send 2
 	tui_wait 'No stack folders yet' 10
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -296,12 +298,12 @@ scenario_tui_setup() {
 	log "scenario: stack folder cloned through the interface, host key $expected confirmed"
 
 	step 'the Stacks area lists the stacks of the new repository'
-	tui_send 1
+	tui_send 2
 	tui_wait 'demo-echo' 60
 	wait_for 'the first run of demo-echo' 180 stack_idle demo-echo
 
 	step 'Stacks: the local repository is added as the second stack folder; the Stacks area lists both folders'
-	tui_send 1
+	tui_send 2
 	tui_wait '/opt/stacks' 10
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -315,7 +317,7 @@ scenario_tui_setup() {
 	list_has_path "$local_dir" || fail "source list does not show the local folder: $(qd --output json source list)"
 	docker exec "$host" grep -qx "ReadWritePaths=-$local_dir" /etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf ||
 		fail 'the drop-in does not grant the local folder'
-	tui_send 1
+	tui_send 2
 	tui_wait_stack_folder demo-echo /opt/stacks
 	tui_wait_stack_folder demo-tui-local "$local_dir"
 	log 'scenario: the Stacks area lists demo-echo under /opt/stacks and demo-tui-local under the local folder:'
@@ -384,13 +386,13 @@ scenario_tui_setup() {
 	out=$(qd --output json stack backup create demo-echo) || fail "backup create failed: $out"
 	newest=$(printf '%s\n' "$out" | sed -n 's/.*"backup": *"\([^"]*\)".*/\1/p')
 	[ -n "$older" ] && [ "$older" != "$newest" ] || fail "no two backups: $older, $newest"
-	tui_send 1
+	tui_send 2
 	tui_wait 'CURRENT' 10
 	tui_cursor_to demo-echo
 	tui_send Enter
-	tui_wait 'Backups' 15
+	tui_wait 'Image versions' 15
 	tui_send R
-	# The Backups panel ends below the first screen of the detail; Down scrolls it into view.
+	# The Backups panel stands below the first screen of the detail; Down scrolls it into view.
 	i=0
 	until tui_has "$newest"; do
 		i=$((i + 1))
@@ -416,7 +418,7 @@ scenario_tui_setup() {
 
 	step 'Stacks: x releases the local stack folder only after its question is answered with yes'
 	tui_send Escape
-	tui_send 1
+	tui_send 2
 	tui_folder_to "$local_dir"
 	tui_wait 'd release' 10
 	tui_send d
@@ -430,7 +432,7 @@ scenario_tui_setup() {
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape
-	tui_send 1
+	tui_send 2
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -504,8 +506,8 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 1
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 2
 	tui_wait "$rules_stack" 60
 	tui_click_row "$rules_stack"
 	tui_send Enter
@@ -534,7 +536,7 @@ EOF2
 	tui_wait "Update rules of the stack $rules_stack saved." 60
 	tui_send Enter
 	tui_send Escape
-	tui_send 1
+	tui_send 2
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -659,18 +661,21 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 1
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 2
 	tui_wait "$vol_stack" 60
 	tui_click_row "$vol_stack"
 	tui_send Enter
 	tui_wait 'Image versions' 15
-	tui_send b
+	# The Backup page shows its form at once with the focus on the sub-tab line; Down leads into the form.
+	tui_detail_tab Backup
 	tui_wait 'Backup of a stack' 10
 	# The stack has no backup section yet: the form starts from the default backup, which ticks the named volume
 	# of the compose file, and saving stores that default as the stack's own setting.
 	tui_wait 'Default backup: data directories: none; volumes: state' 5
 	tui_wait '[x] state' 5
+	tui_send Down
+	sleep 0.3
 	tui_send F2
 	tui_wait "Save the backup of the stack $vol_stack?" 10
 	tui_has 'backup.volumes[0]: none -> "state"' || fail "the question does not show the volume: $(tui_screen)"
@@ -679,7 +684,7 @@ EOF2
 	tui_wait "Backup of the stack $vol_stack saved." 60
 	tui_send Enter
 	tui_send Escape
-	tui_send 1
+	tui_send 2
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -747,13 +752,13 @@ scenario_tui_check() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 1
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 2
 	tui_wait "$check_stack" 60
 	tui_click_row "$check_stack"
 	tui_send Enter
 	tui_wait 'Image versions' 15
-	tui_send k
+	tui_send -l %
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
 	# check; Right steps through its choices; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
@@ -798,7 +803,9 @@ scenario_tui_check() {
 	log "scenario: the interface committed $check_file: $(printf '%s' "$check_yaml" | tr '\n' ' ')"
 
 	step 'Stack detail: the settings of demo-rules are removed after a question'
+	# The saved Check page reads its form again; the removal is a key of the overview.
 	tui_send Enter
+	tui_detail_tab Overview
 	tui_wait 'Image versions' 15
 	tui_send E
 	tui_wait "Remove all settings of the stack $check_stack?" 10
@@ -808,7 +815,7 @@ scenario_tui_check() {
 	tui_wait "Settings of the stack $check_stack removed." 60
 	tui_send Enter
 	tui_send Escape
-	tui_send 1
+	tui_send 2
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10

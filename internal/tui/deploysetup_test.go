@@ -77,7 +77,7 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 		b.statusErr = fmt.Errorf("dial: %w", client.ErrNotRunning)
 	}
 	m, err := newModel(config{ctx: context.Background(), backend: b, deploy: d, lang: lang, theme: kittui.ThemeTerminal,
-		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, loc: time.UTC,
+		profile: kittui.ProfileNone, charset: kittui.CharsetUnicode, start: areaStacks, loc: time.UTC,
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaStacks), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true}, accounts: testAccounts(false)})
 	if err != nil {
@@ -85,15 +85,14 @@ func deployModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows 
 	}
 	m.euid = func() int { return euid }
 	m.Update(tea.WindowSizeMsg{Width: width, Height: rows})
-	timersOf[m] = &timers{}
-	m.after = timersOf[m].start
+	fixTimers(t, m)
 	load(t, m)
 	m.setZone(kittui.ZoneRows)
 	return m, b
 }
 
 func TestNotSetUpShowsHowToSetUpInEveryDockerArea(t *testing.T) {
-	for _, area := range []string{"1", "2", "4"} {
+	for _, area := range []string{"2", "3", "5"} {
 		m, _ := notSetUpModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows)
 		send(m, area)
 		screen := m.render()
@@ -228,7 +227,7 @@ func instanceModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, row
 }
 
 func TestInstanceSetupIsOfferedInStacksOfARunningHost(t *testing.T) {
-	m, _ := instanceModel(t, i18n.English, instanceDeploy(), 0, wideWidth, goldenRows)
+	m, _ := instanceModel(t, i18n.English, instanceDeploy(), 0, footerWidth, goldenRows)
 	if screen := m.render(); !strings.Contains(screen, "set up deploy service") {
 		t.Fatalf("no hint for the setup:\n%s", screen)
 	}

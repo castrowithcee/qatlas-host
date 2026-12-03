@@ -1,6 +1,6 @@
 ---
 title: Settings
-order: 5
+order: 6
 keywords: [settings, tabs, instance]
 screens: ["settings"]
 ---

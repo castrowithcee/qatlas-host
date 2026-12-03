@@ -1,8 +1,10 @@
-◆ qhost  Wartungsfenster zu                                                                     [esc] Zurück  [F9] Hilfe
-   1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  [Webhooks]  Backups                                 
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen  (Webhooks)  Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Adresse des Webhook-Empfängers                                                                                        
+╭─ Webhooks ─────────────────────────────────────────────────────────────────────────────────────────────────── läuft ─╮
+│ Hooks: 2                                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
           ╔════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Adresse ║ 127.0.0.1:8480_                                                                                            ║
@@ -18,7 +20,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-F2 Speichern  esc verwerfen                                                    tab Nächstes Feld  shift+tab Voriges Feld
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten                               tab Nächstes Feld  shift+tab Voriges Feld

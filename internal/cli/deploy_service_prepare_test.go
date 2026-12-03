@@ -196,3 +196,18 @@ func TestDeployServicePrepareRefusesAfterATakenBackUpdateUntilMigrateGoesForward
 		t.Fatalf("after migrate: code %d, stderr %q", code, stderr)
 	}
 }
+
+func TestDeployServicePrepareRemovesTheChannelFilesOfAnEarlierRelease(t *testing.T) {
+	root, _, _ := useOldDeployHost(t, 0)
+	deploySetup.host.Foreign = func(uint32) bool { return true }
+	dir := filepath.Join(root, "run/qhost-deploy")
+	lock := filepath.Join(dir, "control.sock.lock")
+	writeTestFile(t, lock, "")
+	if err := os.Chmod(dir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	code, _, stderr := run(t, "deploy-service", "prepare")
+	if _, err := os.Lstat(lock); code != 0 || !os.IsNotExist(err) {
+		t.Fatalf("code %d, lock error %v, stderr %q", code, err, stderr)
+	}
+}

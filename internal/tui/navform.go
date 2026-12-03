@@ -118,6 +118,11 @@ func (m *Model) pathZones() []kittui.FocusZone {
 // zoneKey handles the keys that move the focus between the lines of the navigation and the work area.
 func (m *Model) zoneKey(id kittui.ActionID) (tea.Cmd, bool) {
 	switch {
+	case m.area == areaOverview && m.focus() == kittui.ZoneRows:
+		if cmd, handled := m.overviewKey(id); handled {
+			return cmd, true
+		}
+		return m.tabKey(id)
 	case id == actMenu:
 		m.openNav((*kittui.PathNav).OpenOverview)
 		return nil, true
@@ -229,11 +234,16 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	if c.Area == "" {
 		return nil
 	}
+	// A page of the detail is a tab of the area the detail marks; choosing it stays in the detail.
+	area := c.Area
+	if m.area == areaDetail && c.Area == m.tabArea() && c.Tab != "" {
+		area = areaDetail
+	}
 	var cmds []tea.Cmd
-	if c.Area != m.area {
+	if area != m.area {
 		cmds = append(cmds, m.areaClick(c.Area))
 	}
-	if c.Tab != "" && c.Area == m.area && m.modal == nil {
+	if c.Tab != "" && area == m.area && m.modal == nil {
 		cmds = append(cmds, m.selectTab(c.Tab))
 	}
 	if m.modal == nil {

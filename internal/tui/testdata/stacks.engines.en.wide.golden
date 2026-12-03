@@ -1,6 +1,7 @@
-◆ qhost                                                                                                         [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                                                                                 
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                            [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABLE  MODE    STATE     LAST RUN               FINDINGS             ║
 ║           ────────────────────────────────────────────────────────────────────────────────────────────────────────── ║
@@ -22,5 +23,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter details  / search  space tick  U update  a deploy  n add  m menu  R reload  1-6 area  q quit       ↑/↓ choose  1/2
+enter details  / search  space tick  n add  m menu  R reload  1-7 area  q quit  ? help  k keys           ↑/↓ choose  1/2

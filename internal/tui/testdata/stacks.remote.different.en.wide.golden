@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Put the state of the host in /srv/local-example as one commit on branch main of ssh://git.example.test/ops/local-   
     example.git and push it?                                                                                            
@@ -21,4 +21,4 @@
     b                                                                                                                   
     c                                                                                                                   
     d                                                                                                                   
-y put and push  n/esc/enter cancel                                                                     ↑/↓ scroll  20/27
+y put and push  n/esc/enter cancel  ? help  k keys                                                     ↑/↓ scroll  20/27

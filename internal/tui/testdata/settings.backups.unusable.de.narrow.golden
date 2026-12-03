@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Backups]                                             
+◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+3 Benachrichtigungen Webhooks(Backups)              
 ────────────────────────────────────────────────────────
 ╭─ Backups ────────────────────── Datei nicht nutzbar ─╮
 │ Der Backup-Schalter dieses Hosts ist nicht nutzbar:  │
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden 
+esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Tasten   

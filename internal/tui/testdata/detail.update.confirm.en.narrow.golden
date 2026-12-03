@@ -1,17 +1,18 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-  [1 Stacks]  2 Runs   3 Settings   4 Containers   5 Proposals   6 System       
+◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
+   Overview  (Update rules)  Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
                                                                                 
   Rules of the stack demo-stack. Backup, check and compose files stay as they   
   are.                                                                          
         ╔═ Update rules of a stack ════════════════════════════════════╗        
-        ║ ⚠ Save the update rules of the stack demo-stack?             ║───────╮
-  Mode  ║                                                              ║     ▾ │
-        ║ A commit with the new rules is created in the stack          ║───────╯
-        ║ repository and pushed to its remote. The rules act on the    ║═══════╗
-> Ceilin║ next update.                                                 ║     ▾ ║
-        ║ ! update.ceiling: "patch" -> "major"                         ║═══════╝
+  …     ║ ⚠ Save the update rules of the stack demo-stack?             ║        
+        ║                                                              ║═══════╗
+> Ceilin║ A commit with the new rules is created in the stack          ║     ▾ ║
+        ║ repository and pushed to its remote. The rules act on the    ║═══════╝
+        ║ next update.                                                 ║ always 
+        ║ ! update.ceiling: "patch" -> "major"                         ║(a      
         ║                                                              ║        
         ║ [ yes, do it ]  [ enter cancel ]                             ║───────╮
   Major ║ y yes, do it  n/esc/enter cancel                             ║     ▾ │
@@ -19,6 +20,5 @@
   …                                                                             
                                                                                 
                                                                                 
-                                                                                
 [ F2 save ]  [ esc discard ]                                                    
-                                                                                
+? help  k keys                                                                  

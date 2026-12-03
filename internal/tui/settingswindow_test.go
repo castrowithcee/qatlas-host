@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -22,7 +23,7 @@ func twoWindowsBackend() *fakeBackend {
 	return b
 }
 
-var toWindowPage = keys("3", "up", "right", "right", "down")
+var toWindowPage = keys("4", "up", "right", "right", "down")
 
 func TestGoldenSettingsWindowOfTwoInstances(t *testing.T) {
 	goldenScreens(t, "settings.window.instances", 30, func() *fakeBackend {
@@ -56,7 +57,7 @@ func TestWindowPageWithOneInstanceStaysPlainWithItsOrigin(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toWindow...)
 	screen := m.render()
-	if !strings.Contains(screen, "host window") || strings.Contains(screen, "Instance:") || strings.Count(screen, "days:") != 1 {
+	if !strings.Contains(screen, "Days") || strings.Contains(screen, "Instance:") || strings.Contains(screen, "own window ─") {
 		t.Fatalf("not a plain page:\n%s", screen)
 	}
 }
@@ -78,7 +79,7 @@ func TestWindowChangesAsRootGoToTheHostFileOrTheChosenInstance(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 30)
 	m.euid = func() int { return 0 }
 	send(m, toWindowPage...)
-	send(m, "e", "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
+	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("05:00")...)
 	send(m, "f2", "y")
 	if len(b.hostWindows) != 1 || b.hostWindows[0].Start != "05:00" || len(b.windows) != 0 {
@@ -89,7 +90,7 @@ func TestWindowChangesAsRootGoToTheHostFileOrTheChosenInstance(t *testing.T) {
 	if b.windowBy[control.EngineSystem].Start != "05:00" || b.windowBy["rootless:alice"].Start != "04:30" {
 		t.Fatalf("windows %+v", b.windowBy)
 	}
-	send(m, "enter", "H", "n")
+	send(m, "enter", "esc", "H", "n")
 	contains(t, m, "Own window of rootless:alice")
 	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("06:15")...)
@@ -117,7 +118,7 @@ func TestWindowResetOnlyForAnInstanceWithAnOwnWindow(t *testing.T) {
 	b := twoWindowsBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 30)
 	m.euid = func() int { return 0 }
-	send(m, toWindowPage...)
+	send(m, toWindowPage[:4]...)
 	send(m, "d")
 	contains(t, m, "system has no own window and follows the host window.")
 	if m.modal != nil {
@@ -142,15 +143,13 @@ func TestWindowOwnActionsNeedAChosenInstanceWhenNothingIsTheDefault(t *testing.T
 	b := rootlessOnlyBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 30)
 	m.euid = func() int { return 0 }
-	send(m, toWindowPage...)
+	send(m, toWindowPage[:4]...)
 	send(m, "n")
-	if m.set.form != nil {
+	if f := m.set.form; f != nil && f.kind == formWindow {
 		t.Fatal("a form opened without an instance")
 	}
 	send(m, "e")
-	if m.set.form == nil {
-		t.Fatal("the host window form needs no instance")
-	}
+	wantZone(t, m, kittui.ZoneForm)
 }
 
 // Without root every change is the command through sudo: no --engine for the host window, the instance named for an
@@ -162,13 +161,13 @@ func TestWindowChangesWithoutRootRunTheCommands(t *testing.T) {
 		keys    []string
 		args    []string
 	}{
-		{"host", twoWindowsBackend, seq(toWindowPage, keys("e", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
+		{"host", twoWindowsBackend, seq(toWindowPage, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json"}},
-		{"own", twoWindowsBackend, seq(toWindowPage, keys("H", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
+		{"own", twoWindowsBackend, seq(toWindowPage[:4], keys("H", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "rootless:alice"}},
-		{"reset", twoWindowsBackend, seq(toWindowPage, keys("H", "d")),
+		{"reset", twoWindowsBackend, seq(toWindowPage[:4], keys("H", "d")),
 			[]string{"window", "reset", "--output", "json", "--engine", "rootless:alice"}},
-		{"own of the only instance", settingsBackend, seq(toWindow, keys("n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
+		{"own of the only instance", settingsBackend, seq(toWindow[:4], keys("n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "system"}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -192,5 +191,5 @@ func TestWindowChangesWithoutRootRunTheCommands(t *testing.T) {
 
 func TestGoldenSudoWindowOfTwoInstancesQuestion(t *testing.T) {
 	goldenSudoSettings(t, "settings.window.instances.sudo", twoWindowsBackend,
-		seq(toWindowPage, keys("H", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:45"), keys("f2"))...)
+		seq(toWindowPage[:4], keys("H", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:45"), keys("f2"))...)
 }

@@ -660,6 +660,8 @@ type StackInfo struct {
 	Update string `json:"update"`
 	// Ceiling is the highest release step the stack updates to by itself: patch, minor or major. Empty without settings.
 	Ceiling string `json:"ceiling,omitempty"`
+	// Major is how a jump across major versions goes: stepwise or direct. Empty without settings.
+	Major string `json:"major,omitempty"`
 	// Trigger is what makes qhost check the stack's registries: window, interval or webhook. Interval is the
 	// seconds between two checks, set for the trigger interval only.
 	Trigger  string `json:"trigger"`

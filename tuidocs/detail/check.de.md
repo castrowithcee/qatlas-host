@@ -6,6 +6,7 @@ keywords: [Prüfung, HTTP, Container, Bereit innerhalb]
 
 Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das Speichern ändert nur die Prüfung. Die Prüfung wirkt ab dem nächsten Deploy, der Vergleich ab der nächsten Übernahme.
 
+- Das Formular ist eine Seite der Stack-Details und liest die Einstellungen bei jedem Öffnen neu. Seine Felder stehen sofort da, {down} oder ein Klick führt hinein, und {checkform} öffnet es mit dem Fokus darin.
 - {next} und {prev} wechseln zwischen den Feldern. {enter} wählt in einem Auswahlfeld an oder aus.
 - Container-Prüfung: An heißt, der Stack gilt nur als gesund, solange alle seine Container laufen.
 - HTTP-Prüfung: An heißt, die Adresse oder der Dienst darunter muss wie erwartet antworten. Aus lässt die Felder darunter unbeachtet.
@@ -15,7 +16,7 @@ Dieses Formular legt fest, wann der Stack nach einem Deploy als gesund gilt. Das
 - Images bei Übernahme vergleichen: An heißt, eine Übernahme von Versionen in diesen Stack wird verweigert, wenn seine Images nicht die der Quelle sind, nach Fingerabdruck. Standardmäßig aus.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
 - {yes} committet die neuen Einstellungen im Stack-Ordner und pusht, wo der Ordner ein Remote hat. {no} oder {enter} bricht ab.
-- {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
+- {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 
 Was die HTTP-Prüfung für die Beobachtung nach einem Major-Update bedeutet, steht beim Feld Beobachtung im Formular Update-Regeln.
 

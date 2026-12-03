@@ -110,21 +110,6 @@ func volumeChoices(saved, known []string) []kittui.Choice {
 	return out
 }
 
-// openBackupForm reads the settings of the detail's stack; the form opens when they arrive.
-func (m *Model) openBackupForm() tea.Cmd { return m.openSettingsRead(opStackSettingsBackup) }
-
-// openComposeForm is openBackupForm for the compose files.
-func (m *Model) openComposeForm() tea.Cmd { return m.openSettingsRead(opStackSettingsCompose) }
-
-func (m *Model) openSettingsRead(op settingOp) tea.Cmd {
-	stack, ok := m.detailStack()
-	if !ok || m.detailBusy() {
-		return nil
-	}
-	ctx := m.engineCtx(m.stackEngineOf(stack))
-	return m.writeCall(op, stack, func(b Backend) (any, error) { return b.StackSettings(ctx, stack) })
-}
-
 // listField is the field of a list editor.
 func listField(ed *listEditor, label, hint kittui.TextID) kittui.FormField {
 	return kittui.FormField{ID: ed.spec.field, Kind: kittui.FieldList, Label: label, Hint: hint, Value: kittui.FormValue{Text: ed.summary()}}

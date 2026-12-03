@@ -1,6 +1,7 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
+                   [ p pause ] [ U update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   lokal               …
@@ -14,5 +15,4 @@
       [ ] wiki                     1.41.0   ungeprüft  …
                                                         
                                                         
-enter Details  / Suchen  space markieren  U update      
-a deploy  n hinzufügen  m Menü  R Neu laden  q Beenden  
+enter Details  / Suchen  ? Hilfe  k Tasten              

@@ -1,7 +1,8 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Credentials]                                         
+◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
+  General(Credentials)Maintenance window +3›            
 ────────────────────────────────────────────────────────
+                                               [ n add ]
   No credentials stored; qhost works anonymously. n adds
   one.                                                  
                                                         
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-n add  d remove  esc back  m menu  R reload  1-6 area   
-q quit                                        ↑/↓ choose
+d remove  esc back  R reload  q quit  ? help  k keys    

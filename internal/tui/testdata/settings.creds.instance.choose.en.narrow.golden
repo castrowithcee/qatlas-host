@@ -1,7 +1,8 @@
-◆ qhost                             [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Credentials]                                         
+◆ qhost                                       [esc] back
+  1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
+  General(Credentials)Maintenance window +3›            
 ────────────────────────────────────────────────────────
+                                          [ H instance ]
   Several deploy services exist and none is the default.
   H chooses the instance whose settings this page shows.
                                                         
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-H instance  n add  d remove  esc back  m menu  R reload 
-1-6 area  q quit                              ↑/↓ choose
+n add  esc back  R reload  q quit  ? help  k keys       

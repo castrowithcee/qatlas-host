@@ -1,6 +1,8 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic, webhook                                                                                          
@@ -25,17 +27,17 @@
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   more at https://example.invalid/app/releases                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Secrets ─────────────────╔═ Add a webhook ══════════════════════════════════════════════╗───────────────────────────╮
-│ API_SIGNING_KEY           ║ ⚠ Give the stack demo-stack a webhook?                       ║                           │
-│ DB_PASSWORD               ║                                                              ║                           │
-╰───────────────────────────║ A secret address is created. It is shown once after this and ║───────────────────────────╯
-╭─ Webhooks ────────────────║ cannot be read again.                                        ║───────────────────────────╮
-│ No webhook for this stack.║ $ sudo qhost hook add --output json -- demo-stack            ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Grants ──────────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╮
-│ A grant applies to the use║ y yes, with sudo  n/esc/enter cancel                         ║                           │
-│ No grants for this stack. ╚══════════════════════════════════════════════════════════════╝                           │
+╰───────────────────────────╔═ Add a webhook ══════════════════════════════════════════════╗───────────────────────────╯
+╭─ Secrets ─────────────────║ ⚠ Give the stack demo-stack a webhook?                       ║───────────────────────────╮
+│ API_SIGNING_KEY           ║                                                              ║                           │
+│ DB_PASSWORD               ║ A secret address is created. It is shown once after this and ║                           │
+╰───────────────────────────║ cannot be read again.                                        ║───────────────────────────╯
+╭─ Webhooks ────────────────║ $ sudo qhost hook add --output json -- demo-stack            ║───────────────────────────╮
+│ No webhook for this stack.║                                                              ║                           │
+╰───────────────────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╯
+╭─ Grants ──────────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╮
+│ A grant applies to the use╚══════════════════════════════════════════════════════════════╝                           │
+│ No grants for this stack.                                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │
@@ -59,6 +61,4 @@
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-│ Backup  works                                                                                                        │
-│   a backup saves the data directories data/db                                                                        │
-                                                                                                                   60/66
+? help  k keys                                                                                                     58/66

@@ -9,6 +9,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/colorprofile"
 
+	"github.com/castrowithcee/qatlas-kit/hostmetrics"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
@@ -39,6 +40,8 @@ type Options struct {
 	HostProposals HostProposals
 	// Doctor runs the checks of the findings view; nil leaves the view out.
 	Doctor DoctorRun
+	// HostUsage reads the load of the host for the Overview; nil shows that it cannot be read.
+	HostUsage HostUsage
 }
 
 // PrefsSchema is what the preferences file of the interface may hold.
@@ -51,8 +54,8 @@ func PrefsSchema() (uiprefs.Schema, error) {
 	for _, a := range areas() {
 		ids = append(ids, string(a.ID))
 	}
-	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaStacks),
-		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs}, nil
+	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
+		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true}, nil
 }
 
 // Run shows the interface on the terminal of opts until the person quits.
@@ -64,9 +67,13 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor, hostUsage: opts.HostUsage})
 	if err != nil {
 		return err
+	}
+	// A platform without a source leaves the line without values, which the frame does not draw.
+	if s, err := hostmetrics.New(hostmetrics.Options{}); err == nil {
+		m.usage.sample = s.Sample
 	}
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
@@ -76,6 +83,7 @@ func Run(opts Options) error {
 	program := tea.NewProgram(m, tea.WithContext(ctx), tea.WithInput(opts.In), tea.WithOutput(opts.Out),
 		tea.WithFilter(input.Filter), tea.WithColorProfile(colorProfile(profile)))
 	input.Attach(program.Send)
+	m.send = program.Send
 	final, err := program.Run()
 	if done, ok := final.(*Model); ok && opts.Out != nil {
 		for _, line := range done.quitNotes {

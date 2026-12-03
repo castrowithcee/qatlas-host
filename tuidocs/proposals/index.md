@@ -1,6 +1,6 @@
 ---
 title: Proposals
-order: 7
+order: 8
 keywords: [proposals, submitter, approve, reject, review]
 screens: [proposals]
 ---

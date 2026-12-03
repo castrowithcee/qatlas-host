@@ -26,7 +26,7 @@ func (m *Model) generalForm() *settingsForm {
 		p.Theme = m.theme
 	}
 	if p.Start == "" {
-		p.Start = string(areaStacks)
+		p.Start = string(areaOverview)
 	}
 	if p.Language == "" {
 		p.Language = uiprefs.LanguageEnglish
@@ -67,6 +67,7 @@ func (m *Model) generalForm() *settingsForm {
 	if m.free.known {
 		fields = append(fields, m.freeSwitchField())
 	}
+	fields = append(fields, m.usageFields()...)
 	fields = append(fields, m.historyFields()...)
 	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
 }
@@ -91,6 +92,7 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	next.Icons, next.Navigation = string(v["icons"].Choice), string(v["navigation"].Choice)
 	next.Editor = strings.TrimSpace(v[fieldEditor].Text)
 	next.Language, next.MouseEnabled = string(v["language"].Choice), v["mouse"].Choice == mouseChoiceOn
+	takeUsageFields(&next, v)
 	if err := m.savePrefs(next); err != nil {
 		f.problem(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
 		return nil
@@ -124,6 +126,7 @@ func (m *Model) applyPrefs(next uiprefs.Prefs) tea.Cmd {
 	}
 	m.mouseOn = next.MouseEnabled
 	m.prefs = next
+	cmds = append(cmds, m.usageCmd())
 	m.set.form = m.generalForm()
 	m.notice = ""
 	m.result = m.text.Lookup(textGeneralSaved)

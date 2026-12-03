@@ -209,8 +209,11 @@ func (m *Model) showPage(force bool) tea.Cmd {
 // selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
-	if m.area == areaSystem {
+	switch m.area {
+	case areaSystem:
 		return m.selectSystemTab(id)
+	case areaDetail:
+		return m.selectDetailTab(id)
 	}
 	page := settingsPage(id)
 	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) {
@@ -228,8 +231,11 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 
 // stepTab shows the sub-tab step places after the one shown, with wrap-around.
 func (m *Model) stepTab(step int) tea.Cmd {
-	if m.area == areaSystem {
+	switch m.area {
+	case areaSystem:
 		return m.stepSystemTab(step)
+	case areaDetail:
+		return m.stepDetailTab(step)
 	}
 	for _, a := range areas() {
 		if a.ID == areaSettings {
@@ -316,6 +322,7 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	case windowList:
 		if msg.err == nil {
 			s.windows = res
+			m.refreshPageForm(formWindowHost)
 		}
 	case control.NotifyListResult:
 		if msg.err == nil {
@@ -324,6 +331,7 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	case HookServiceInfo:
 		if msg.err == nil {
 			s.hookInfo = res
+			m.refreshPageForm(formHookListen)
 		}
 	case HostBackupInfo:
 		s.backupInfo = res
@@ -416,9 +424,9 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 	case id == actRemove && s.page == pageCreds:
 		return m.askCredentialDelete(), true
 	case id == actEdit && s.page == pageWindow:
-		return m.openWindowForm(""), true
+		return m.focusPageForm(formWindowHost), true
 	case id == actAdd && s.page == pageWindow:
-		return m.openWindowForm(m.windowTarget()), true
+		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:
 		return m.askWindowReset(), true
 	case id == actAdd && s.page == pageNotify:
@@ -644,17 +652,9 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 // settingFailed shows why a write failed. The service words contain no stored value.
 func (m *Model) settingFailed(msg settingMsg) tea.Cmd {
 	s := m.set
-	text := m.serviceText(msg.err)
-	var host hostError
-	if errors.As(msg.err, &host) {
-		text = m.text.Lookup(textErrHost, host.err.Error())
-	}
-	var kept keptChanges
-	if errors.As(msg.err, &kept) {
-		text = m.text.Lookup(textKeptChanges, text, kept.changed)
-	}
-	if msg.op == opFetch {
-		text = m.text.Lookup(textFetchFailed, msg.name, text)
+	text := m.failedText(msg)
+	if m.refusedForChanges(msg, text) {
+		return nil
 	}
 	if msg.op == opStackSettingsRemove {
 		var remote *control.Error
@@ -779,11 +779,6 @@ func (m *Model) askNotifyTest() tea.Cmd {
 	return nil
 }
 
-// settingsMark is the status mark while a write is under way.
-func (m *Model) settingsMark() kittui.StatusMark {
-	return kittui.StatusMark{Kind: kittui.StatusBusy, Text: m.text.Lookup(textHeaderWorking)}
-}
-
 // settingsFooter is the key line of the Settings area.
 func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	s := m.set
@@ -881,7 +876,7 @@ func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
 // settingsInput is the input focus of the Settings area.
 func (m *Model) settingsInput() kittui.InputFocus {
 	if f := m.set.form; f != nil {
-		if f.kind == formGeneral && m.focus() != kittui.ZoneForm {
+		if f.tabPage() && m.focus() != kittui.ZoneForm {
 			return kittui.InputNavigation
 		}
 		return f.input()

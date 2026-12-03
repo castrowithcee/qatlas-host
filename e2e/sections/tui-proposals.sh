@@ -43,8 +43,8 @@ EOF2
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
-	tui_send 4
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 5
 	tui_wait 'foreign project app' 30
 	tui_ct_cursor_to app-app-1
 	tui_send Enter
@@ -142,7 +142,7 @@ scenario_tui_proposals() {
 	id1=$(prop_submit "$pa" "$url7")
 	[ -n "$id1" ] || fail 'the first proposal has no id'
 	prop_tui
-	tui_send 5
+	tui_send 6
 	tui_wait 'stack folder' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -181,7 +181,7 @@ scenario_tui_proposals() {
 	id2=$(prop_submit "$pb" "$url7")
 	[ -n "$id2" ] || fail 'the second proposal has no id'
 	prop_tui
-	tui_send 5
+	tui_send 6
 	tui_wait 'stack folder' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -242,7 +242,7 @@ scenario_tui_proposal_kinds() {
 	id=$(prop_submit_kind stack-settings "{\"stack\":\"$pk_stack\",\"settings\":$pk_proposed}")
 	[ -n "$id" ] || fail 'the settings proposal has no id'
 	prop_tui
-	tui_send 5
+	tui_send 6
 	tui_wait 'stack settings' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -281,7 +281,7 @@ scenario_tui_proposal_kinds() {
 	id=$(prop_submit_kind window "{\"days\":[\"daily\"],\"start\":\"$pk_new_start\",\"duration\":\"2m\",\"zone\":\"UTC\"}")
 	[ -n "$id" ] || fail 'the window proposal has no id'
 	prop_tui
-	tui_send 5
+	tui_send 6
 	tui_wait 'maintenance window' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -309,7 +309,7 @@ scenario_tui_proposal_kinds() {
 	id=$(prop_submit_kind notify-channel '{"name":"prop-hook","type":"webhook","events":["succeeded","rolled-back"]}')
 	[ -n "$id" ] || fail 'the channel proposal has no id'
 	prop_tui
-	tui_send 5
+	tui_send 6
 	tui_wait 'notification channel' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30

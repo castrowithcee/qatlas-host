@@ -311,7 +311,7 @@ func TestAdoptWithoutRootRunsSourceAdd(t *testing.T) {
 	m, f := sudoFolderModel(t, i18n.English, b, ctWide, ctWideRows, map[string]string{
 		"source inspect": inspectJSON(t, res, false, nil),
 		"source add":     `{"id":"srv-demo-foreign","path":"` + foreignDir + `","kind":"local","head":"` + commitB + `","changed_paths":0}`})
-	send(m, "4")
+	send(m, "5")
 	if !m.ctList.Select(kittui.ItemID("legacy-blog-db-1")) {
 		t.Fatal("the container of the foreign project is not in the list")
 	}

@@ -1,7 +1,8 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
-   Users   Groups   Folders  [Proposals]  Changes   Log                                                                 
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+   Users   Groups   Folders  (Proposals)  Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                  [ N reject ] [ A run ]
   PROPOSAL  KIND           FROM  REASON                                     SUBMITTED    EXPIRES      STATE             
   ────────────────────────────────────────────────────────────────────────────────────────────────────────────          
   h-0001    host change    ben   Cleo needs to build images for the demo …  10-30 16:00  11-13 16:00  open              
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter details  / search  A run  N reject  m menu  R reload  1-6 area  q quit                             ↑/↓ choose  5/5
+enter details  / search  m menu  R reload  1-7 area  q quit  ? help  k keys                              ↑/↓ choose  5/5

@@ -28,7 +28,7 @@ func ctModel(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 	m.euid = func() int { return 0 }
-	send(m, "4")
+	send(m, "5")
 	return m
 }
 
@@ -198,7 +198,7 @@ func goldenContainerActionAs(t *testing.T, euid int, prefix string, setup func()
 				m := newTestModel(t, lang, setup(), dim[0], dim[1])
 				m.euid = func() int { return euid }
 				m.root = (&fakeRoot{report: ctReport("example-cache")}).hook()
-				send(m, "4")
+				send(m, "5")
 				selectContainer(t, m, name)
 				send(m, keys...)
 				screen := m.render()

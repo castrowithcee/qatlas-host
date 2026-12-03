@@ -6,12 +6,13 @@ keywords: [Update-Regeln, Höchstdauer, Modus, Obergrenze, Auslöser, Tag-Filter
 
 Dieses Formular legt fest, wie der Stack aktualisiert wird: Modus, Obergrenze, Major-Sprung, Beobachtung, Höchstdauer eines Laufs, Auslöser, Übernahme-Quelle und je Image-Versionsvariable ein Tag-Filter und ein Changelog-Repository. Das Speichern ändert nur die Update-Regeln. Die Regeln wirken ab dem nächsten Update.
 
+- Das Formular ist eine Seite der Stack-Details und liest die Einstellungen bei jedem Öffnen neu. Seine Felder stehen sofort da, {down} oder ein Klick führt hinein, und {edit} öffnet es mit dem Fokus darin.
 - {next} und {prev} wechseln zwischen den Feldern. {enter} wählt in einem Auswahlfeld einen Wert.
 - Höchstdauer eines Laufs: 5m bis 6h, Standard 30m. Die Wartezeit auf Bereitschaft der HTTP-Prüfung kommt dazu. Ein Lauf über der Grenze vor oder in der Container-Prüfung wird mit dem Grund timeout zurückgerollt.
 - Tag-Filter und Changelog-Repositories sind Listen. {enter} oder ein Klick im Feld öffnet ihren Editor.
 - {save} prüft die Werte und öffnet eine Frage, die nur die geänderten Felder mit altem und neuem Wert nennt. Ein Speichern ohne Änderung wird abgewiesen.
 - {yes} committet die neuen Regeln im Stack-Ordner und pusht, wo der Ordner ein Remote hat. Währenddessen zeigt das Formular, was es tut, mit den bisherigen Sekunden, und nimmt außer Strg+C keine Eingabe an. {no} oder {enter} bricht ab.
-- {back} verwirft das Formular und fragt zuerst, wenn sich etwas geändert hat.
+- {back} verwirft die Änderungen und führt zur Unterreiter-Zeile. Bei Änderungen fragt es zuerst, ebenso ein Wechsel der Seite oder des Bereichs.
 
 Im Editor:
 
@@ -20,6 +21,7 @@ Im Editor:
 - Für eine Variable ohne Eintrag zeigt der Editor einen Vorschlag, als solcher gekennzeichnet. {edit} darauf öffnet ihn als neuen Eintrag.
 - Ein Tag-Filter zeigt eine Vorschau der passenden Tags, neueste zuerst, und die Version, die qhost wählen würde. Sie fragt die Registry nach einer kurzen Pause beim Tippen ab. Die Auswahl Vorlage füllt das Muster, das du frei bearbeiten kannst.
 
+Obergrenze major heißt immer aktuell, auch über Major-Grenzen, und der Major-Sprung legt den Weg fest. Für einen einzelnen Sprung lass die Obergrenze und nimm {updatemajor} in der Stack-Ansicht.
 Die Frage hebt eine Änderung auf Modus automatic, Obergrenze major, Major-Sprung direct oder Beobachtung aus hervor.
 Ein Ausfall in der Beobachtungszeit setzt das Update mit seinem Backup zurück, Daten seit dem Update gehen dabei verloren. Wähle sie so, dass sie die Migration nach einem Major-Update abdeckt, und setze auch die HTTP-Prüfung im Formular Prüfung, denn ein Healthcheck, der schon grün ist, erkennt deren Fehler nicht.
 Gespeichert wird erst mit dem Formular selbst. Ein Vorschlag ist keine Einstellung, bis du ihn übernimmst und das Formular speicherst.

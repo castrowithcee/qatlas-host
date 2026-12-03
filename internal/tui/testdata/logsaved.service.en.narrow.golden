@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Runs] 3 4 5 6                                    
+◆ qhost               ⠋ Run web-shop 3:00:00  [esc] back
+  1 Overview 2 Stacks[3 Runs]4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
   Service log                                 all levels
   INFO service started version=1.2.3                    
@@ -7,8 +7,8 @@
   WARN maintenance window without a bound source window…
   ERROR registry unreachable                            
                                                         
+                                                        
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-4 of 4
 Log saved to /home/demo/qhost/qhost-service-qhost-      
 20261030-180000.log                                     
-/ search  L follow  T period  w wrap lines  t timestamps
-W save log  ! level  D diagnose  R reload  q quit       
+/ search  L follow  T period  q quit  ? help  k keys    

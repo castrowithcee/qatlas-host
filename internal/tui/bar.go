@@ -17,11 +17,33 @@ func (m *Model) barActions() []kittui.BarAction {
 	if b := m.shownBrowser(); b != nil {
 		return b.BarActions()
 	}
-	if m.area == areaContainers && !m.clogShown() && !m.formShown() && (m.modal == nil || !m.modal.sheet()) {
-		return m.containerBarActions()
+	// The form of a tab page is the page itself and keeps the bar of its tab.
+	tabPage := m.area == areaSettings && m.formShown() && m.set.form.tabPage()
+	if m.clogShown() || (m.formShown() && !tabPage) || (m.modal != nil && m.modal.sheet()) {
+		return nil
 	}
-	if m.area == areaRuns && !m.formShown() && !m.clogShown() && (m.modal == nil || !m.modal.sheet()) {
+	return m.areaBarActions()
+}
+
+// areaBarActions are the actions of the area's own screen, once no page covers it.
+func (m *Model) areaBarActions() []kittui.BarAction {
+	switch {
+	case m.stacksBarShown():
+		return m.stacksBarActions()
+	case m.area == areaDetail && m.pick == nil:
+		if _, ok := m.rows[m.chosen]; ok {
+			return m.detailBarActions()
+		}
+	case m.area == areaContainers:
+		return m.containerBarActions()
+	case m.area == areaRuns:
 		return m.runsBarActions()
+	case m.area == areaProposals && m.pv.open:
+		return m.proposalBarActions()
+	case m.area == areaSettings:
+		return m.settingsBarActions()
+	case m.area == areaSystem:
+		return m.systemBarActions()
 	}
 	return nil
 }

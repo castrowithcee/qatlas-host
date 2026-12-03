@@ -66,8 +66,8 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 		m.prefs.Icons = name
 		screen := m.render()
-		for _, want := range []string{set.logo + " " + productName, "1 " + set.areas[areaStacks] + " Stacks",
-			"2 " + set.areas[areaRuns] + " Runs", "4 " + set.areas[areaContainers] + " Containers"} {
+		for _, want := range []string{set.logo + " " + productName, "1 " + set.areas[areaOverview] + " Overview", "2 " + set.areas[areaStacks] + " Stacks",
+			"3 " + set.areas[areaRuns] + " Runs", "5 " + set.areas[areaContainers] + " Containers"} {
 			if !strings.Contains(screen, want) {
 				t.Errorf("%s: the screen lacks %q:\n%s", name, want, screen)
 			}
@@ -79,13 +79,13 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 func TestNoIconsWithNoneOrWithoutUnicode(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	m.prefs.Icons = uiprefs.IconsNone
-	if screen := m.render(); iconsOn(screen) || !strings.Contains(screen, "1 Stacks") {
+	if screen := m.render(); iconsOn(screen) || !strings.Contains(screen, "2 Stacks") {
 		t.Fatalf("none shows icons or loses the names:\n%s", screen)
 	}
 	for _, name := range []string{uiprefs.IconsUnicode, uiprefs.IconsNerdFont} {
 		m := newTestModelIn(t, i18n.English, demoBackend(), wideWidth, goldenRows, kittui.CharsetASCII)
 		m.prefs.Icons = name
-		if screen := m.render(); iconsOn(screen) || !strings.Contains(screen, "1 Stacks") {
+		if screen := m.render(); iconsOn(screen) || !strings.Contains(screen, "2 Stacks") {
 			t.Fatalf("ASCII with %s shows icons or loses the names:\n%s", name, screen)
 		}
 	}

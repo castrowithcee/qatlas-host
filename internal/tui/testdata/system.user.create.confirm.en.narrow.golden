@@ -1,18 +1,18 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-   1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-  [Users]  Groups   Folders   Proposals   Changes   Log                         
+◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+  (Users)  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
-      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
-      ──╔═ Change the host ════════════════════════════════════════════╗        
-  ▾ ■ Us║ ⚠ Create the user dora with an initial password that must be ║        
->     ad║   changed at the first login.                                ║        
-      be║                                                              ║        
-      cl║ Admin and Docker rights allow practically everything on this ║        
-  ▾ ■ Sy║ host. Runs with sudo, goes into the journal and can be       ║        
-      ro║ undone.                                                      ║        
-      da║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
-      no║   dora                                                       ║        
-        ║ $ chpasswd < <password>                                      ║        
+                                        [ d delete ] [ e change ] [ n new user ]
+      NA╔═ Change the host ════════════════════════════════════════════╗        
+      ──║ ⚠ Create the user dora with an initial password that must be ║        
+  ▾ ■ Us║   changed at the first login.                                ║        
+>     ad║                                                              ║        
+      be║ Admin and Docker rights allow practically everything on this ║        
+      cl║ host. Runs with sudo, goes into the journal and can be       ║        
+  ▾ ■ Sy║ undone.                                                      ║        
+      ro║ $ useradd -m -d /home/dora -U -s /bin/bash -G sudo,qhost     ║        
+      da║   dora                                                       ║        
+      no║ $ chpasswd < <password>                                      ║        
 ╭─ ada ─║ $ chage -d 0 dora                                            ║───────╮
 │ Home: ║ $ [builtin] authorized-keys-add dora < <ssh key              ║       │
 │ Primar║   SHA256:z/fSv0Z0RZS+Lccbc6ZoOWwt/fbj1VFJGSBKQbo4icE>        ║       │
@@ -21,4 +21,4 @@
 │ Login:║ y yes, with sudo  n/esc/enter cancel                         ║       │
 │ Login ╚══════════════════════════════════════════════════════════════╝       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             1/6
+? help  k keys                                                               1/6

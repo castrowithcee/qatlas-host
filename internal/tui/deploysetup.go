@@ -47,10 +47,10 @@ func (m *Model) markNotSetUp(err error) bool {
 	return m.markUnreachable(err) || m.notSetUp
 }
 
-// setupShown reports whether the area shows the setup, or the cause of a service that does not answer, instead of the deploy service's content. Settings and System
+// setupShown reports whether the area shows the setup, or the cause of a service that does not answer, instead of the deploy service's content. Settings, System and Overview
 // need no deploy service.
 func (m *Model) setupShown() bool {
-	return (m.notSetUp || m.down != downNone) && m.area != areaSettings && m.area != areaSystem
+	return (m.notSetUp || m.down != downNone) && m.area != areaSettings && m.area != areaSystem && m.area != areaOverview
 }
 
 // setupView says that the deploy service is not set up and how to set it up, or why a set up one does not answer

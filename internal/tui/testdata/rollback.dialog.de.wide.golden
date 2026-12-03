@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks  [3 ▶ Läufe]  4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                          [ f dieser Stack ] [ v Dienstlog ] [ B zurück auf Stand davor ]
   STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                                              
@@ -21,4 +21,4 @@
                             ║ d mit Daten  v nur Version  n/esc/enter abbrechen            ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
-                                                                                                                     2/7
+? Hilfe  k Tasten                                                                                                    2/7

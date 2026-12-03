@@ -6,19 +6,27 @@
 # keeps the pane after qhost ends, so the exit code can be read from the screen.
 # The icons of the tab line in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
 # stands between the digit and the name.
+tui_icon_overview='◉'
 tui_icon_stacks='▤'
 tui_icon_runs='▶'
 tui_icon_settings='⚙'
 tui_icon_containers='▦'
 
-# tui_system_tab clicks the sub-tab $1 of the System area on the third line of the screen (header, tab line,
-# sub-tab line) and leads the focus into its content.
-tui_system_tab() {
-	cell=$(tui_screen | awk -v t="$1" 'NR == 3 && (i = index($0, t)) { print i, NR; exit }')
-	[ -n "$cell" ] || fail "cannot click the sub-tab '$1', it is not on the sub-tab line: $(tui_screen)"
+# tui_subtab_click clicks the text $1 on the sub-tab line, the line under the area tab line; the usage line may
+# stand between the header and the tab line. $2 names the line in the failure. Columns count as in tui_click.
+tui_subtab_click() {
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" -v tab="1 $tui_icon_overview " '
+		under { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }
+		index($0, tab) { under = 1 }')
+	[ -n "$cell" ] || fail "cannot click the $2 '$1', it is not on the sub-tab line: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 	sleep 0.4
+}
+
+# tui_system_tab clicks the sub-tab $1 of the System area and leads the focus into its content.
+tui_system_tab() {
+	tui_subtab_click "$1" sub-tab
 	tui_send Down
 	sleep 0.3
 }
@@ -191,7 +199,7 @@ prop_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
+	tui_wait "1 $tui_icon_overview Overview" 30
 	tui_wait '1 open proposal waits for you' 30
 }
 
@@ -214,18 +222,19 @@ tui_clear() {
 	tui_send BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace
 }
 
+# tui_detail_tab clicks the page $1 of the stack detail on its sub-tab line. The focus stays on that line, outside
+# the form of the page.
+tui_detail_tab() {
+	tui_subtab_click "$1" page
+}
+
 # tui_subtab opens the sub-tab of the Settings area that is named $1, whatever page was open, and leads the focus
 # into its content. The digit shows the area with the focus in the content, so the sub-tab line is not focused and
-# draws no mark before its first tab; the third line of the screen is that line (header, tab line, sub-tab line).
-# The name is clicked, as the page stands where only spaces precede it.
+# draws no mark before its first tab. The name is clicked, as the page stands where only spaces precede it.
 tui_subtab() {
-	tui_send 3
+	tui_send 4
 	sleep 0.4
-	cell=$(tui_screen | awk -v t="$1" 'NR == 3 && (i = index($0, t)) { print i, NR; exit }')
-	[ -n "$cell" ] || fail "cannot click the sub-tab '$1', it is not on the sub-tab line: $(tui_screen)"
-	set -- $cell
-	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
-	sleep 0.4
+	tui_subtab_click "$1" sub-tab
 	tui_send Down
 	sleep 0.3
 }

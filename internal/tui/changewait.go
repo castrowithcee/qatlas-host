@@ -103,10 +103,11 @@ func (m *Model) startWaits() tea.Cmd {
 
 // onTick is the periodic refresh: a read as before, or only a look for new services while all are waited on.
 func (m *Model) onTick() tea.Cmd {
+	own := tea.Batch(m.usageTick(), m.overviewTick())
 	if m.pushing() {
-		return tea.Batch(m.listEngines(), m.tick())
+		return tea.Batch(m.listEngines(), own, m.tick())
 	}
-	return tea.Batch(m.reload(), m.listEngines(), m.startWaits(), m.tick())
+	return tea.Batch(m.reload(), m.listEngines(), m.startWaits(), own, m.tick())
 }
 
 func (c changeEnginesMsg) step(m *Model) tea.Cmd {
@@ -157,6 +158,9 @@ func (m *Model) refreshAll() tea.Cmd {
 	cmds := []tea.Cmd{m.reloadNow()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.readContainers(), m.readContainer())
+	}
+	if m.area == areaOverview {
+		cmds = append(cmds, m.readContainers())
 	}
 	return tea.Batch(cmds...)
 }

@@ -1,6 +1,7 @@
-◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                [ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local                                               poll failed: the working copy ha…
@@ -20,5 +21,4 @@
 │ Git is not run in this folder: .git is owned by qhost, not by root                                                   │
 │ Nothing is fetched or deployed from it until its .git is secured.                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter details  / search  F fetch now  e deploy key  & secure  @ history  Q files  d release  n add  m menu  R reload    
-1-6 area  q quit                                                                                         ↑/↓ choose  1/6
+enter details  / search  & secure  @ history  Q files  m menu  R reload  1-7 area  q quit  ? help  k keys            1/6

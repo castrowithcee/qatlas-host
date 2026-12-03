@@ -61,7 +61,7 @@ func TestEnterInStacksOpensTheDetailAndEscReturnsWithTheMark(t *testing.T) {
 
 func TestTheKeyInContainersOpensTheStackOfTheEngine(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesStackContainers(), ctWide, ctWideRows)
-	send(m, "4")
+	send(m, "5")
 	selectIn(t, m, ctAlice, "wiki-app-2")
 	marked, _ := m.ctList.Selected()
 	send(m, ",")
@@ -81,7 +81,7 @@ func TestTheKeyInContainersOpensTheStackOfTheEngine(t *testing.T) {
 
 func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 	m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
-	send(m, "4")
+	send(m, "5")
 	for _, name := range []string{"legacy-blog-web-1", "example-cache"} {
 		selectIn(t, m, "", name)
 		if hints := m.stackDetailHints(); len(hints) != 0 {
@@ -102,7 +102,7 @@ func TestTheKeyInContainersNeedsAContainerOfAStack(t *testing.T) {
 
 func TestTheKeyInRunsOpensTheStackOfTheMarkedRun(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesBackend(), wideWidth, detailRows)
-	send(m, "2", "home")
+	send(m, "3", "home")
 	for range 5 {
 		if r, ok := m.selectedRun(); ok && r.engine == ctAlice {
 			break
@@ -123,7 +123,7 @@ func TestTheKeyInRunsOpensTheStackOfTheMarkedRun(t *testing.T) {
 
 func TestEscClosesAChoiceBeforeItLeavesTheDetail(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
-	send(m, "2", "home")
+	send(m, "3", "home")
 	for range 10 {
 		if r, ok := m.selectedRun(); ok && r.stack == "demo-stack" {
 			break

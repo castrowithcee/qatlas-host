@@ -1,24 +1,24 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
+     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
-  Zustand  Datenordner fehlen                           
   ╔═ Erledigt ═══════════════════════════════════════╗  
   ║ Datenordner für den Stack demo-stack angelegt.   ║  
-╭─║                                                  ║─╮
-│ ║ angelegt: data/db                                ║ │
+  ║                                                  ║  
+╭─║ angelegt: data/db                                ║─╮
 │ ║ Elternordner: data                               ║ │
 │ ║ bereits vorhanden: data/files                    ║ │
 │ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║ │
 │ ║ 222222222222 gestartet                           ║ │
-╰─║                                                  ║─╯
-╭─║ [ enter schließen ]                              ║─╮
-│ ║ n/esc/enter schließen                            ║ │
+│ ║                                                  ║ │
+╰─║ [ enter schließen ]                              ║─╯
+╭─║ n/esc/enter schließen                            ║─╮
 │ ╚══════════════════════════════════════════════════╝ │
+│   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                       │
-╰──────────────────────────────────────────────────────╯
-                                                   20/79
+? Hilfe  k Tasten                                  18/79

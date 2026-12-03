@@ -95,18 +95,21 @@ func (m *Model) workLines(width int) []string {
 		return nil
 	}
 	secs := max(int(m.now().Sub(w.start)/time.Second), 0)
-	var text string
+	text := m.text.Lookup(textWorkLine, m.workLabel(w), secs)
+	return append(m.wrapped(detailMargin, kittui.StyleActive, text, width), "")
+}
+
+// workLabel says what the write under way does.
+func (m *Model) workLabel(w workState) string {
 	switch {
 	case w.kind == workSaveRemote && w.target != "":
-		text = m.text.Lookup(textWorkSavePush, w.target, secs)
+		return m.text.Lookup(textWorkSavePush, w.target)
 	case w.kind == workSaveRemote:
-		text = m.text.Lookup(textWorkSavePushNamed, secs)
+		return m.text.Lookup(textWorkSavePushNamed)
 	case w.kind == workSaveLocal:
-		text = m.text.Lookup(textWorkSaveCommit, secs)
-	default:
-		text = m.text.Lookup(textWorkGeneric, secs)
+		return m.text.Lookup(textWorkSaveCommit)
 	}
-	return append(m.wrapped(detailMargin, kittui.StyleActive, text, width), "")
+	return m.text.Lookup(textWorkGeneric)
 }
 
 // remoteLabel is the host of a repository address, without any credentials; empty when none can be read.
@@ -127,22 +130,25 @@ const (
 	textWorkSavePushNamed kittui.TextID = "work.save.pushnamed"
 	textWorkSaveCommit    kittui.TextID = "work.save.commit"
 	textWorkGeneric       kittui.TextID = "work.generic"
+	textWorkLine          kittui.TextID = "work.line"
 )
 
 func workEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textWorkSavePush:      "Saving and pushing to %s … %d s",
-		textWorkSavePushNamed: "Saving and pushing to the remote … %d s",
-		textWorkSaveCommit:    "Saving and committing … %d s",
-		textWorkGeneric:       "Working … %d s",
+		textWorkSavePush:      "Saving and pushing to %s",
+		textWorkSavePushNamed: "Saving and pushing to the remote",
+		textWorkSaveCommit:    "Saving and committing",
+		textWorkGeneric:       "Working",
+		textWorkLine:          "%s … %d s",
 	}
 }
 
 func workGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textWorkSavePush:      "Speichert und pusht nach %s … %d s",
-		textWorkSavePushNamed: "Speichert und pusht zur Gegenstelle … %d s",
-		textWorkSaveCommit:    "Speichert und committet … %d s",
-		textWorkGeneric:       "Arbeitet … %d s",
+		textWorkSavePush:      "Speichert und pusht nach %s",
+		textWorkSavePushNamed: "Speichert und pusht zur Gegenstelle",
+		textWorkSaveCommit:    "Speichert und committet",
+		textWorkGeneric:       "Arbeitet",
+		textWorkLine:          "%s … %d s",
 	}
 }

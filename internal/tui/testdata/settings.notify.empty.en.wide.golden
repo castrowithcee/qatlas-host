@@ -1,7 +1,8 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-   1 ▤ Stacks   2 ▶ Runs  [3 ⚙ Settings]  4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
-   General   Credentials   Maintenance window  [Notifications]  Webhooks   Backups                                      
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   General   Credentials   Maintenance window  (Notifications)  Webhooks   Backups                                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                               [ n add ]
   No notification channels. n adds one.                                                                                 
                                                                                                                         
                                                                                                                         
@@ -20,5 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-n add  s send test  d remove  esc back  m menu  R reload  1-6 area  q quit                                    ↑/↓ choose
+s send test  d remove  esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                           ↑/↓ choose

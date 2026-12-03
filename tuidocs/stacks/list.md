@@ -15,12 +15,14 @@ On a folder row:
 - {remote} adds a remote to a local folder.
 - {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs sudo qhost source secure.
 - {delete} releases the folder.
-- {files} opens the files of the folder. {changes} opens its changes, where it has any.
+- {files} opens the files of the folder. {changes} opens its changes, where it has any, and {commit} commits them.
 
 On a stack row:
 
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
 - {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
+- {check} asks the registries about the ticked stacks, or the marked one, each in its engine. {checkall} asks them about all stacks of all engines you may read. Both change nothing in the stacks.
+- A stack whose folder has uncommitted changes shows "uncommitted" in the Findings column in the warning colour, and the header carries the same mark. {changes} opens the changes of the folder with the files of the stack marked, {commit} commits the whole folder after a question that names every file, and the command `:diff` is another name of `:changes`. {changes} is also in the action bar.
 
 On every row:
 
@@ -32,7 +34,7 @@ In the file view of a folder, opened with {files}:
 
 - {enter} opens a folder or a file. {search} filters the entries. A filter that starts with an asterisk searches below the shown folder.
 - {back} clears the filter, goes up one folder, and at the root returns to the list.
-- {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. {changes} opens the uncommitted changes, where there are any. {reload} reads the folder again.
+- {new}, {rename}, {copy} and {delete} change files, {edit} edits the marked one. {changes} opens the uncommitted changes, where there are any, and {commit} commits them. After a save the message line says that nothing is committed yet. {reload} reads the folder again.
 
 The Mode column adds, after a dot, the highest release step the stack updates to by itself: patch, minor or major, with major in the warning colour in the mode automatic. The State column shows "observed until HH:MM" while an update is under observation.
 While the HTTP check of a stack does not pass, its state reads not ready in the warning colour. It ends when the check passes again, or with the rollback at the end of the observation time.

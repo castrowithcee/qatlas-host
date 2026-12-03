@@ -1,5 +1,5 @@
-◆ qhost  ● update 1/2: demo-stack  Wartungsfenster zu                                            [esc] Zurück  [?] Hilfe
-  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+◆ qhost                                               ⠋ Update 1/2: demo-stack 0:00 +1  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update von 2 Stacks                                                                                          läuft 1/2
                                                                                                                         
@@ -21,6 +21,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
+                                                                                                                        
 [ L mitlaufend ]  [ / Suchen ]  [ w Zeilen umbrechen aus ]  [ t Zeitstempel aus ]                       Zeilen 1-6 von 6
-enter Log  / Suchen  L mitlaufen  w Zeilen umbrechen  t Zeitstempel  esc schließen  m Menü  R Neu laden  1-6 Bereich    
-q Beenden                                                                                                   ↑/↓ Scrollen
+enter Log  / Suchen  L mitlaufen  w Zeilen umbrechen  t Zeitstempel  esc schließen  q Beenden  ? Hilfe  k Tasten        

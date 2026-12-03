@@ -64,7 +64,7 @@ func (m *Model) askSetting(c settingChange) {
 			if res, ok := c.decode(r); ok {
 				msg.res = res
 			} else {
-				msg.err = sudoProblem(r.problem)
+				msg.err = sudoFailed(r.problem, r.code)
 			}
 			return m.applySetting(msg)
 		}})

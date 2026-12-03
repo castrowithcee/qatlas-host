@@ -47,6 +47,8 @@ func stackReports(argv []string) string {
 		return fmt.Sprintf(reportAction, stack, verb)
 	case "update":
 		return reportUpdate
+	case "changelog":
+		return reportChangelog
 	case "updates":
 		if slices.Contains(argv, "--changelog") {
 			return reportChangelog
@@ -122,7 +124,7 @@ func TestStackActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 		{"start", "S", "demo-stack", []string{"stack", "start", "--yes", "--output", "json", "--", "demo-stack"}, "started, the stopped mark is removed"},
 		{"stop", "X", "demo-stack", []string{"stack", "stop", "--yes", "--output", "json", "--", "demo-stack"}, "stopped, it stays stopped"},
 		{"restart", "Z", "demo-stack", []string{"stack", "restart", "--yes", "--output", "json", "--", "demo-stack"}, "restarted"},
-		{"check", "u", "", []string{"stack", "updates", "--refresh", "--output", "json"}, "2 stacks: 1 with an update available, 1 could not be checked"},
+		{"check", "u", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := demoBackend()
@@ -394,7 +396,7 @@ func TestOtherSettingsFormsWithoutRootUseTheSameCommand(t *testing.T) {
 	}{
 		{"backup", toKeep, keys("backspace", "4"), "Backup of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Backup != nil && s.Update != nil }},
 		{"compose", toComposeForm, keys("enter", "J", "esc"), "Compose files of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Compose != nil && s.Backup != nil }},
-		{"check", keys("enter", "k"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
+		{"check", keys("enter", "%"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
@@ -504,6 +506,10 @@ func TestGoldenSudoChangelogQuestion(t *testing.T) {
 
 func TestGoldenSudoCheckQuestion(t *testing.T) {
 	goldenSudo(t, "stacks.check.sudo", demoBackend, "u")
+}
+
+func TestGoldenSudoCheckAllQuestion(t *testing.T) {
+	goldenSudo(t, "stacks.checkall.sudo", demoBackend, "$")
 }
 
 func TestGoldenSudoDeploySummary(t *testing.T) {

@@ -30,6 +30,8 @@ func TestMain(m *testing.M) {
 const (
 	narrowWidth = 56
 	wideWidth   = 120
+	// footerWidth holds every hint of the busiest footers in the one line the footer has.
+	footerWidth = 240
 	goldenRows  = 14
 )
 
@@ -47,7 +49,7 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 		host = fb.host
 	}
 	m, err := newModel(config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
-		profile: kittui.ProfileNone, charset: charset, loc: time.UTC,
+		profile: kittui.ProfileNone, charset: charset, start: areaStacks, loc: time.UTC,
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaStacks), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
 		// The System area reads the invented account files and has no way to run anything as root.
@@ -56,20 +58,37 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 		t.Fatal(err)
 	}
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})
-	timersOf[m] = &timers{}
-	// The map would keep every model of the run alive.
-	t.Cleanup(func() { delete(timersOf, m) })
-	m.after = timersOf[m].start
+	fixTimers(t, m)
 	load(t, m)
 	// The model starts on the tab line; most tests act on the content.
 	m.setZone(kittui.ZoneRows)
 	return m
 }
 
-// timers records the timers a model asks for instead of starting them, so a test fires them itself.
+// testNow is the clock of a test model: 42 seconds into the active run of the demo backend.
+var testNow = time.Date(2026, 10, 30, 15, 0, 42, 0, time.UTC)
+
+// fixTimers makes the model record its timers and read the fixed clock testNow.
+func fixTimers(t *testing.T, m *Model) {
+	t.Helper()
+	timersOf[m] = &timers{}
+	// The map would keep every model of the run alive.
+	t.Cleanup(func() { delete(timersOf, m) })
+	m.after, m.pulse = timersOf[m].start, timersOf[m].startPulse
+	m.now = func() time.Time { return testNow }
+}
+
+// timers records the timers a model asks for instead of starting them, so a test fires them itself. The pulse
+// of the running work is kept apart, so it never stands before the timer a test fires.
 type timers struct {
-	waits []time.Duration
-	fns   []func(time.Time) tea.Msg
+	waits  []time.Duration
+	fns    []func(time.Time) tea.Msg
+	pulses int
+}
+
+func (r *timers) startPulse(time.Duration, func(time.Time) tea.Msg) tea.Cmd {
+	r.pulses++
+	return nil
 }
 
 func (r *timers) start(d time.Duration, fn func(time.Time) tea.Msg) tea.Cmd {
@@ -140,7 +159,7 @@ var testKeyNames = map[string]tea.KeyPressMsg{
 	"pgup": {Code: tea.KeyPgUp}, "pgdown": {Code: tea.KeyPgDown}, "home": {Code: tea.KeyHome}, "end": {Code: tea.KeyEnd},
 	"ctrl+c": {Code: 'c', Mod: tea.ModCtrl}, "left": {Code: tea.KeyLeft}, "right": {Code: tea.KeyRight},
 	"tab": {Code: tea.KeyTab}, "shift+tab": {Code: tea.KeyTab, Mod: tea.ModShift}, "backspace": {Code: tea.KeyBackspace},
-	"f2": {Code: tea.KeyF2}, "f9": {Code: tea.KeyF9},
+	"f2": {Code: tea.KeyF2}, "f3": {Code: tea.KeyF3}, "f9": {Code: tea.KeyF9},
 }
 
 func keyMsg(k string) tea.KeyPressMsg {

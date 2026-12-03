@@ -1,6 +1,8 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-  [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+               [ u Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch, Webhook                                                                                         
@@ -25,17 +27,17 @@
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   mehr unter https://example.invalid/app/releases                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Geheimnisse ─────────────╔═ Webhook entfernen ══════════════════════════════════════════╗───────────────────────────╮
-│ API_SIGNING_KEY           ║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║                           │
-│ DB_PASSWORD               ║                                                              ║                           │
-╰───────────────────────────║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║───────────────────────────╯
-╭─ Webhooks ────────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╮
-│ h-a1b2c3d0  2026-01-02 03:║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║                           │
-│ h-a1b2c3d1  -             ║                                                              ║                           │
-╰───────────────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╯
-╭─ Freigaben ───────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╮
-│ Eine Freigabe gilt für den╚══════════════════════════════════════════════════════════════╝.                          │
+╰───────────────────────────╔═ Webhook entfernen ══════════════════════════════════════════╗───────────────────────────╯
+╭─ Geheimnisse ─────────────║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║───────────────────────────╮
+│ API_SIGNING_KEY           ║                                                              ║                           │
+│ DB_PASSWORD               ║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║                           │
+╰───────────────────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╯
+╭─ Webhooks ────────────────║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║───────────────────────────╮
+│ h-a1b2c3d0  2026-01-02 03:║                                                              ║                           │
+│ h-a1b2c3d1  -             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
+╰───────────────────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╯
+╭─ Freigaben ───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -59,6 +61,4 @@
 │ Update  geht, automatisch                                                                                            │
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback mit Daten  geht                                                                                             │
-│   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-│ Backup  geht                                                                                                         │
-                                                                                                                   60/67
+? Hilfe  k Tasten                                                                                                  58/67

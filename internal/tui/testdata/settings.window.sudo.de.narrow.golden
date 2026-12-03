@@ -1,8 +1,9 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Wartungsfenster]                                     
+◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  Allgemein Zugangsdaten(Wartungsfenster)+3›            
 ────────────────────────────────────────────────────────
-  Host-Fenster ändern                                   
+                                   [ n eigenes Fenster ]
+    nächste Öffnung: Sa 2026-10-31 03:00                
                                                         
            ╭───────────────────────────────────────────╮
   ╔═ Host-Fenster ändern ════════════════════════════╗ │
@@ -10,7 +11,7 @@
   ║                                                  ║═╗
 > ║ Jeder Deploy-Dienst ohne eigenes Fenster folgt   ║ ║
   ║ innerhalb von Sekunden.                          ║═╝
-  ║ Beginn: 04:30                                    ║  
+  ║ Beginn: 03:00 -> 04:30                           ║  
   ║ $ sudo qhost window set --start 04:30 --output   ║─╮
   ║   json                                           ║ │
   ║                                                  ║─╯
@@ -19,6 +20,5 @@
   ╚══════════════════════════════════════════════════╝─╯
                                                         
                                                         
-                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-                                                        
+? Hilfe  k Tasten                                       

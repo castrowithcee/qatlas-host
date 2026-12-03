@@ -1,6 +1,7 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 3 4 [5 Proposals] 6                               
+◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+  ‹+3 4 Settings 5 Containers[6 Proposals]7 System      
 ────────────────────────────────────────────────────────
+                              [ N reject ] [ A approve ]
   stack folder                                    p-0005
                                                         
   why proposed: The demo stacks live in this folder and 
@@ -36,5 +37,4 @@
                                                         
                                                         
                                                         
-                                                        
-                                                        
+? help  k keys                                          

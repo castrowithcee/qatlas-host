@@ -1,5 +1,6 @@
-◆ qhost  [Benutzer ▾]            [esc] Zurück  [?] Hilfe
+◆ qhost  [Benutzer ▾]   ⠋ Lauf web-shop 0:42  Fenster zu
 ────────────────────────────────────────────────────────
+         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN       DOCKER  LOGIN    
       ──────────────────────────────────────────────────
   ▾ ■ Benutzer (3)                                      
@@ -10,5 +11,4 @@
 │ Primäre Gruppe: ada                                  │
 │ Weitere Gruppen: -                                   │
 ╰──────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  n neuer Benutzer  d löschen   
-tab Zone  m Menü  R Neu laden  1-6 Bereich  q Beenden   
+enter ändern  / Suchen  q Beenden  ? Hilfe  k Tasten    

@@ -1,14 +1,8 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-   1 Stacks   2 Runs  [3 Settings]  4 Containers   5 Proposals   6 System       
-  [General]                                                                     
+◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers 6 Proposals 7 System       
+ (General)Credentials Maintenance window Notifications Webhooks Backups         
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
-                 ╭─────────────────────────────────────────────────────────────╮
-  Icons          │ Unicode                                                   ▾ │
-                 ╰─────────────────────────────────────────────────────────────╯
-                 ╭─────────────────────────────────────────────────────────────╮
-  Navigation     │ tabs                                                      ▾ │
-                 ╰─────────────────────────────────────────────────────────────╯
                  ╭─────────────────────────────────────────────────────────────╮
   Editor         │ empty                                                       │
                  ╰─────────────────────────────────────────────────────────────╯
@@ -17,8 +11,14 @@
                  ╚═════════════════════════════════════════════════════════════╝
                  agents may propose commands that qhost does not check and      
                  cannot undo                                                    
+                 ╭─────────────────────────────────────────────────────────────╮
+  Usage line     │ off                                                       ▾ │
+                 ╰─────────────────────────────────────────────────────────────╯
+                 ╭─────────────────────────────────────────────────────────────╮
+  Footer         │ one line                                                  ▾ │
+                 ╰─────────────────────────────────────────────────────────────╯
                                                                                 
                                                                                 
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
-enter choose  F2 save  esc discard      tab next field  shift+tab previous field
+enter choose  F2 save  esc discard  ? help  k keys                tab next field

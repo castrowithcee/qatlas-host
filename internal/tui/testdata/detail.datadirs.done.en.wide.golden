@@ -1,24 +1,24 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                   [ E clear settings ] [ + create data directories ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
-  state     needs data dirs                                                                                             
-  findings  1 warning       ╔═ Done ═══════════════════════════════════════════════════════╗                            
-                            ║ Data directories created for the stack demo-stack.           ║                            
-╭─ Missing data directories ║                                                              ║───────────────────────────╮
-│ data/db  owner 1000:1000  ║ created: data/db                                             ║                           │
-│ data/files  owner 1000:100║ parent directories: data                                     ║                           │
-│ The stack waits until thes║ already existing: data/files                                 ║onfirm, then deploys the   │
-│ stack.                    ║ run 20261031T100000Z-demo-stack started at commit            ║                           │
-╰───────────────────────────║ 222222222222                                                 ║───────────────────────────╯
-╭─ Image versions ──────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ [ enter close ]                                              ║                           │
-│   1.4.2 -> 1.5.0  update a║ n/esc/enter close                                            ║                           │
-╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  state     needs data dirs ╔═ Done ═══════════════════════════════════════════════════════╗                            
+  findings  1 warning       ║ Data directories created for the stack demo-stack.           ║                            
+                            ║                                                              ║                            
+╭─ Missing data directories ║ created: data/db                                             ║───────────────────────────╮
+│ data/db  owner 1000:1000  ║ parent directories: data                                     ║                           │
+│ data/files  owner 1000:100║ already existing: data/files                                 ║                           │
+│ The stack waits until thes║ run 20261031T100000Z-demo-stack started at commit            ║onfirm, then deploys the   │
+│ stack.                    ║ 222222222222                                                 ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Image versions ──────────║ [ enter close ]                                              ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ n/esc/enter close                                            ║                           │
+│   1.4.2 -> 1.5.0  update a╚══════════════════════════════════════════════════════════════╝                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No containers of this stack.                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-                                                                                                                   20/72
+? help  k keys                                                                                                     18/72

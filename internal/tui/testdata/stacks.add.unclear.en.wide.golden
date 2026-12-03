@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Start a git repository in /srv/files-example and take it over?                                                      
                                                                                                                         
@@ -21,4 +21,4 @@
     checked before anything is pushed.                                                                                  
     [ ] demo/acme.json: writable-file                                                                                   
     [ ] demo/secrets/db.txt: secrets-file                                                                               
-y yes, do it  w with a remote  c choose files  n/esc/enter cancel                                      ↑/↓ scroll  20/40
+y yes, do it  w with a remote  c choose files  n/esc/enter cancel  ? help  k keys                      ↑/↓ scroll  20/40

@@ -206,7 +206,7 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitGrantExpiry(f, text("expires"))
 	case formCred:
 		return m.submitCredential(f, string(v["kind"].Choice), text("host"), text("user"), v["token"].Text)
-	case formWindow:
+	case formWindow, formWindowHost:
 		return m.submitWindow(f, text("days"), text("start"), text("duration"), text("zone"))
 	case formNotifyBasics:
 		return m.submitNotifyBasics(f, text("name"), string(v["type"].Choice), v["events"].Selected)
@@ -496,15 +496,17 @@ func (m *Model) discardForm() tea.Cmd {
 	f := m.set.form
 	if f.isPage() {
 		// A page stays its form; discarding starts it again and leaves it for the line above.
-		return m.leaveForm(func() tea.Cmd { m.set.form = m.pageForm(f.kind); m.setZone(m.above()); return nil })
+		return m.leaveForm(func() tea.Cmd { m.discardPage(f); m.setZone(m.above()); return nil })
 	}
 	if !f.form.Changed() {
 		m.dropForm()
+		m.showWindowPage()
 		return nil
 	}
 	m.ask(textTitleDiscard, m.text.Lookup(textAskDiscard), m.text.Lookup(textWhatDiscard), nil, true, func() tea.Cmd {
 		if m.set.form == f {
 			m.dropForm()
+			m.showWindowPage()
 		}
 		return nil
 	})

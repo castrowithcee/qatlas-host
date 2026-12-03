@@ -65,7 +65,7 @@ func selectIn(t *testing.T, m *Model, engine, name string) {
 
 func TestContainersSectionPerEngine(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesContainers(), ctWide, ctWideRows)
-	send(m, "4")
+	send(m, "5")
 	contains(t, m, "Engine system", "Engine rootless:alice", "demo-stack-app-1", "photo-album-web-1")
 	if len(m.ct.secs) != 2 || m.ct.secs[0].engine != control.EngineSystem || m.ct.secs[1].engine != ctAlice {
 		t.Fatalf("sections = %+v", m.ct.secs)
@@ -94,7 +94,7 @@ func TestContainersOneEngineStaysAsToday(t *testing.T) {
 	b.engines = []string{control.EngineSystem}
 	ctMark(control.EngineSystem, false, b.containers.Groups...)
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "4")
+	send(m, "5")
 	contains(t, m, "demo-stack-app-1")
 	noLeak(t, m.render(), "Engine system", "read-only", "sudo")
 	if len(m.ct.secs) != 0 {
@@ -106,7 +106,7 @@ func TestContainersReadOnlySectionHasNoActions(t *testing.T) {
 	b := withUnattended(twoEnginesContainers())
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 	m.euid = func() int { return 0 }
-	send(m, "4")
+	send(m, "5")
 	contains(t, m, "Engine rootless:carol, read-only", "no deploy service", "old-shop-web-1", "ghost")
 	selectIn(t, m, ctCarol, "ghost")
 	send(m, "S", "X", "Z", "o", "enter", "A")
@@ -126,7 +126,7 @@ func TestContainersReadOnlySectionHasNoActions(t *testing.T) {
 func TestContainersSameNameInTwoEnginesStaysApart(t *testing.T) {
 	b := twoEnginesContainers()
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "4")
+	send(m, "5")
 	selectIn(t, m, ctAlice, "example-cache")
 	send(m, "enter")
 	if m.ctv.engine != ctAlice {
@@ -146,7 +146,7 @@ func TestContainersUnreachableInstanceKeepsTheOtherSections(t *testing.T) {
 	b.containers.Groups = b.containers.Groups[:len(b.containers.Groups)-2]
 	b.containersDown = []control.EngineNotChecked{{Engine: ctAlice, Reason: "not running"}}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "4")
+	send(m, "5")
 	contains(t, m, "Engine system", "demo-stack-app-1", "Engine rootless:alice", "not running")
 }
 
@@ -154,16 +154,16 @@ func TestContainersWithoutSudoSayWhatIsNotShown(t *testing.T) {
 	b := containersBackend()
 	b.containersUnread = true
 	m := newTestModel(t, i18n.English, b, ctNarrow, ctNarrowRows)
-	send(m, "4")
+	send(m, "5")
 	contains(t, m, "demo-stack-app-1", "Engines without a deploy service are shown only with sudo.")
 }
 
 func TestGoldenContainersTwoEngines(t *testing.T) {
-	goldenContainers(t, "containers.engines", twoEnginesContainers, "4")
+	goldenContainers(t, "containers.engines", twoEnginesContainers, "5")
 }
 
 func TestGoldenContainersEngineWithoutInstance(t *testing.T) {
-	goldenContainers(t, "containers.readonly", func() *fakeBackend { return withUnattended(twoEnginesContainers()) }, "4")
+	goldenContainers(t, "containers.readonly", func() *fakeBackend { return withUnattended(twoEnginesContainers()) }, "5")
 }
 
 func TestGoldenContainersNoSudo(t *testing.T) {
@@ -171,7 +171,7 @@ func TestGoldenContainersNoSudo(t *testing.T) {
 		b := twoEnginesContainers()
 		b.containersUnread = true
 		return b
-	}, "4")
+	}, "5")
 }
 
 func TestGoldenContainersNoSudoOneEngine(t *testing.T) {
@@ -179,5 +179,5 @@ func TestGoldenContainersNoSudoOneEngine(t *testing.T) {
 		b := containersBackend()
 		b.containersUnread = true
 		return b
-	}, "4")
+	}, "5")
 }

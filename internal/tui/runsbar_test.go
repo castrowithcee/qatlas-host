@@ -23,7 +23,7 @@ func footerOf(m *Model) string {
 func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
-	send(m, "2")
+	send(m, "3")
 	if got := strings.Join(runsBarIDs(m), " "); got != "servicelog filter" {
 		t.Fatalf("bar on a run that is no update: %q", got)
 	}
@@ -45,7 +45,7 @@ func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 func TestRunsBarClickRunsTheKeyAction(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
-	send(m, "2", "down")
+	send(m, "3", "down")
 	clickOn(t, m, "[ B back to before update ]")
 	contains(t, m, "Back to the state before", updateRun)
 	send(m, "esc")
@@ -59,7 +59,7 @@ func TestRunsBarClickRunsTheKeyAction(t *testing.T) {
 func TestRunsBarOfTheOpenLogIsSave(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
-	send(m, "2", "enter")
+	send(m, "3", "enter")
 	if !m.log.open {
 		t.Fatal("run log is not open")
 	}
@@ -75,12 +75,15 @@ func TestRunsBarOfTheOpenLogIsSave(t *testing.T) {
 
 func TestRunsBarGivesWayOnANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, returnBackend(), 40, 24)
-	send(m, "2", "down")
+	send(m, "3", "down")
 	screen := m.render()
 	if !strings.Contains(screen, "[ B back to before update ]") || strings.Contains(screen, "[ v ") {
 		t.Fatalf("the narrow bar keeps the first action and cuts the rest\n%s", screen)
 	}
-	if f := footerOf(m); !strings.Contains(f, "v service log") {
-		t.Fatalf("a cut action stays in the footer\n%s", f)
+	// The one-line footer has no room for the cut action; the key overview lists it.
+	if f := footerOf(m); !strings.Contains(f, "k keys") {
+		t.Fatalf("the footer lost the keys hint\n%s", f)
 	}
+	send(m, "k", "/", "s", "e", "r", "v", "i", "c", "e")
+	contains(t, m, "service log")
 }

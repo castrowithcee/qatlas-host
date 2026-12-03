@@ -20,7 +20,7 @@ func TestReasonCellIsCutAndNeverEmpty(t *testing.T) {
 
 func TestReasonOpensTheViewAndTheQuestion(t *testing.T) {
 	m := proposalModel(t, i18n.English, proposalBackend(), true, 120, 40)
-	send(m, "5", "enter")
+	send(m, "6", "enter")
 	if view := m.render(); !strings.Contains(view, "why proposed: The demo stacks live in this folder") {
 		t.Fatalf("the view lacks the reason:\n%s", view)
 	}

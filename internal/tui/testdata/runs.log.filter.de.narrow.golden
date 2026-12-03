@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 [2 Läufe] 3 4 5 6                                   
+◆ qhost            ⠋ Lauf web-shop 3:00:00  [esc] Zurück
+  1 Übersicht 2 Stacks[3 Läufe]4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
                                      [ W Log speichern ]
   demo-stack      erfolgreich  20261030T140200Z-0000000c
@@ -9,6 +9,6 @@
                                                         
                                                         
                                                         
+                                                        
 [ L an ]  [ / ]  [ T letzte 2 Std. ]    Zeilen 1-2 von 2
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen   
-t Zeitstempel  m Menü  R Neu laden  q Beenden           
+/ Suchen  L mitlaufen  q Beenden  ? Hilfe  k Tasten     

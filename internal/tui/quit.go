@@ -17,7 +17,7 @@ func (m *Model) quit() tea.Cmd {
 		return m.quitNow()
 	}
 	// The question takes the keys, so nothing may stay open in front of it.
-	m.helpOpen, m.cmdline, m.pnav = false, nil, nil
+	m.helpOpen, m.keyOv, m.cmdline, m.pnav = false, nil, nil, nil
 	prev := m.modal
 	t := m.text
 	m.askQuestion(kittui.DialogSpec{Title: textTitleQuit, Question: t.Lookup(textAskQuit), Consequence: t.Lookup(textWhatQuit),
@@ -33,6 +33,7 @@ func (m *Model) quitAsked() bool {
 
 // quitNow ends the interface and keeps the lines Run writes after the end.
 func (m *Model) quitNow() tea.Cmd {
+	m.closeUsage()
 	m.quitNotes = m.goingOn()
 	return tea.Quit
 }
@@ -109,8 +110,6 @@ func (m *Model) runTarget(r *running) string {
 	switch {
 	case len(r.outcomes) < len(r.plan.stacks):
 		return r.plan.stacks[len(r.outcomes)]
-	case r.plan.only != "":
-		return r.plan.only
 	}
 	return m.text.Lookup(textAllStacks)
 }

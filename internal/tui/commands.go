@@ -30,7 +30,7 @@ func (m *Model) commands() []kittui.Command {
 		cmds = append(cmds, kittui.Command{Name: names[0], Aliases: names[1:], Description: commandText(r.id, "desc"),
 			Action: r.id, Available: m.commandAvailable(r.id, r.home)})
 	}
-	return cmds
+	return append(cmds, m.usageCommand())
 }
 
 // commandAvailable is where the key of action id acts: the key line of the view offers it, as the help lists
@@ -105,6 +105,9 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	if c.Action == actDoctor {
 		return m.openDoctor("")
 	}
+	if c.Action == kittui.ActionUsage {
+		return m.toggleUsage()
+	}
 	if key, ok := m.keyOf(c.Action); ok {
 		return m.press(key)
 	}
@@ -142,7 +145,7 @@ func (m *Model) commandScreen(screen string) (string, []kittui.Target) {
 		return over, ts
 	}
 	spec := m.frameSpec()
-	spec.Footer, spec.Input, spec.Position, spec.Back, spec.HeaderKeys = m.cmdline.Hints(), kittui.InputText, "", nil, nil
+	spec.Footer, spec.Input, spec.Position, spec.Back = m.cmdline.Hints(), kittui.InputText, "", nil
 	room := m.frame.Workspace(spec)
 	body, targets := m.cmdline.View(m.styles, room.Width, room.Height)
 	spec.Workspace = body

@@ -1,6 +1,8 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -13,17 +15,17 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No containers of this stack.                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ───────────────╔═ Remove the settings of a stack ═════════════════════════════╗───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ ⚠ Remove all settings of the stack demo-stack?               ║                           │
-│   source example/app      ║                                                              ║                           │
-│   1.5.0  Spring release  2║ A commit deletes the settings file of the stack, with update ║                           │
-│     Adds a dark theme.    ║ rules, backup, compose files and check, and is pushed to its ║                           │
-│                           ║ remote. Afterwards the stack is deployed but never updated.  ║                           │
-│     - faster start        ║                                                              ║                           │
-│     - fixes the upload lim║ [ yes, do it ]  [ enter cancel ]                             ║                           │
-│   1.4.3  2026-10-20       ║ y yes, do it  n/esc/enter cancel                             ║                           │
-│     Fixes a crash on empty╚══════════════════════════════════════════════════════════════╝                           │
+╰───────────────────────────╔═ Remove the settings of a stack ═════════════════════════════╗───────────────────────────╯
+╭─ Changelog ───────────────║ ⚠ Remove all settings of the stack demo-stack?               ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
+│   source example/app      ║ A commit deletes the settings file of the stack, with update ║                           │
+│   1.5.0  Spring release  2║ rules, backup, compose files and check, and is pushed to its ║                           │
+│     Adds a dark theme.    ║ remote. Afterwards the stack is deployed but never updated.  ║                           │
+│                           ║                                                              ║                           │
+│     - faster start        ║ [ yes, do it ]  [ enter cancel ]                             ║                           │
+│     - fixes the upload lim║ y yes, do it  n/esc/enter cancel                             ║                           │
+│   1.4.3  2026-10-20       ╚══════════════════════════════════════════════════════════════╝                           │
+│     Fixes a crash on empty input.                                                                                    │
 │   more at https://example.invalid/app/releases                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -35,6 +37,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent working under the account of the user.                                │
-│ No grants for this stack.                                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                   36/66
+? help  k keys                                                                                                     34/66

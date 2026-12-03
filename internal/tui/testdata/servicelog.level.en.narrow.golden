@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 [2 Runs] 3 4 5 6                                    
+◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+  1 Overview 2 Stacks[3 Runs]4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
   Service log                            level from warn
   WARN maintenance window without a bound source window…
@@ -9,6 +9,6 @@
                                                         
                                                         
                                                         
+                                                        
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-2 of 2
-/ search  L follow  T period  w wrap lines  t timestamps
-W save log  ! level  D diagnose  R reload  q quit       
+/ search  L follow  T period  q quit  ? help  k keys    

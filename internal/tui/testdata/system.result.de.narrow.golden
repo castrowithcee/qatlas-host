@@ -1,7 +1,8 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-   1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-  [Benutzer]  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
       ───────────────────────────────────────────────────────────────           
   ▾ ■ Benutzer (3)                                                              
@@ -12,13 +13,12 @@
       ro║ Journaleintrag 20261102T090000-0001. System > Änderungen     ║        
       da║ nimmt ihn zurück.                                            ║        
       no║                                                              ║        
-        ║ Prüfung: bestanden.                                          ║        
-╭─ cleo ║                                                              ║───────╮
-│ Home: ║ [ enter schließen ]                                          ║       │
-│ Primär║ n/esc/enter schließen                                        ║       │
-│ Weiter╚══════════════════════════════════════════════════════════════╝       │
-│ Zugang: kein Administrator                                                   │
+╭─ cleo ║ Prüfung: bestanden.                                          ║───────╮
+│ Home: ║                                                              ║       │
+│ Primär║ [ enter schließen ]                                          ║       │
+│ Weiter║ n/esc/enter schließen                                        ║       │
+│ Zugang╚══════════════════════════════════════════════════════════════╝       │
 │ Login: unbekannt                                                             │
 │ Login-Zustand und SSH-Schlüssel sieht nur root.                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             3/6
+? Hilfe  k Tasten                                                            3/6

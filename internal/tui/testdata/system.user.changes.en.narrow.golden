@@ -1,6 +1,6 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-   1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-  [Users]  Groups   Folders   Proposals   Changes   Log                         
+◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+  (Users)  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
   Change cleo                                                                   
                                                                                 
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-enter choose  esc back  m menu  R reload  1-6 area  q quit       ↑/↓ choose  1/9
+enter choose  esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   1/9

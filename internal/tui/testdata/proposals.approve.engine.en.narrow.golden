@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
-   1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
+◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed   
     from it.” Approve proposal p-0005 and apply these changes to /srv/files-    
@@ -21,4 +21,4 @@
     running; nothing moves them.                                                
     owner: root, group: root, mode: 0755                                        
     the service can write it: no                                                
-y yes, do it  w with a remote  n/esc/enter cancel              ↑/↓ scroll  20/52
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys          20/52

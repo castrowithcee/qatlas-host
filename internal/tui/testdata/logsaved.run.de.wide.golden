@@ -1,14 +1,14 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks  [2 ▶ Läufe]  3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
+◆ qhost                                                        ⠋ Lauf web-shop 3:00:00  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks  [3 ▶ Läufe]  4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      [ W Log speichern ]
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
+  info backup 20261030T140100Z-0123abcd, 12.0 MiB                                                                       
   step deploy                                                                                                           
   info pull example/app:1.4.2                                                                                           
   info up -d finished                                                                                                   
   step verify                                                                                                           
   info all services healthy                                                                                             
-[ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 5-9 von 9
+[ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 4-9 von 9
 Log gespeichert unter /home/demo/qhost/qhost-run-20261030T140200Z-0000000c-20261030-180000.log                          
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  m Menü  R Neu laden  1-6 Bereich  q Beenden       
-                                                                                                            ↑/↓ Scrollen
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten 

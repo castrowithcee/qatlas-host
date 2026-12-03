@@ -11,6 +11,8 @@
 # the one of the program. The .git that $old_release made group-writable for its service user is root-only without
 # core.sharedRepository, the journal shows the transition stack-git-root-only with the folder, no finding git-unsafe
 # shows and a new run succeeds, all without source secure.
+# Before that update the deploy service of $mid_release is killed with SIGKILL, so its socket and lock stay, and
+# both are given to the numbers of the removed account, as a service of an earlier release leaves them.
 # The real self-update of $mid_release then installs $or_fail, a test release of the sources whose register of
 # 'update migrate' ends with a transition that always fails: the run takes back what deploy-orphan-ids did and ends
 # with exit code 79, the self-update of $mid_release only warns, keeps $or_fail and restarts, and the deploy service
@@ -18,10 +20,10 @@
 # /etc/qhost-deploy, the stack folder and the tmpfiles rules are as before that update, and the transitions have no
 # log. The self-update of $or_fail, which runs the transition step of the kit, then installs $or_new, a test release of
 # the sources: the numbers of the removed account are still on /etc/qhost-deploy and the stack folder, and the
-# transition deploy-orphan-ids, which the output of the update shows, gives them to root: /etc/qhost-deploy is
-# root:root 755, nothing outside the data folder carries the numbers any more, the file in the data folder keeps
-# them, the deploy service runs, status shows no pending transition, the terminal interface answers, window set
-# succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
+# transition deploy-orphan-ids, which the output of the update shows, gives them to root, the start step removes the
+# socket and lock left to them: /etc/qhost-deploy is root:root 755, nothing outside the data folder carries the
+# numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
+# transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
 # (notification format 2 reads format 1), and a stack of a local source whose HTTP check stays red after the start
 # ends its update not-ready: exit code 4, no rollback, the commit deployed, the observation running and the webhook
@@ -291,6 +293,13 @@ $hook_signing_value
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the update did not succeed: $(qd stack log "$run")"
 	or_runs=$(stack_run_count old-demo)
 
+	step "$mid_release is killed hard, and its socket and lock stay with the numbers of the removed account"
+	# SIGKILL gives the service no chance to remove them; the stop only keeps systemd from restarting it meanwhile.
+	docker exec "$host" sh -ec 'systemctl kill --signal=SIGKILL qhost-deploy; systemctl stop qhost-deploy' ||
+		fail "cannot kill the deploy service of $mid_release"
+	docker exec "$host" chown "$or_uid:$or_gid" /run/qhost-deploy/control.sock /run/qhost-deploy/control.sock.lock ||
+		fail "the killed service did not leave its socket and lock: $(docker exec "$host" ls -l /run/qhost-deploy 2>&1)"
+
 	step "sudo qhost update of $mid_release installs $or_fail, whose failing transition takes the run back, and the deploy service does not start"
 	before=$(or_snapshot) || fail "cannot read the state before the update to $or_fail"
 	[ -n "$(or_orphans)" ] || fail 'nothing carries the numbers of qhost-deploy before the update'
@@ -324,6 +333,8 @@ $hook_signing_value
 	out=$(as_admin 'sudo qhost update --yes --confirm 2>&1') || fail "the update of $or_fail failed: $out; journal: $(or_journal "$since")"
 	wait_for 'the updated services' 60 service_serving
 	docker exec "$host" qhost version 2>&1 | grep -q "$or_new" || fail "the installed version is not $or_new: $(docker exec "$host" qhost version 2>&1)"
+	[ "$(docker exec "$host" stat -c %u /run/qhost-deploy/control.sock.lock)" = 0 ] ||
+		fail "the lock of the channel is not the one of the service: $(docker exec "$host" ls -ln /run/qhost-deploy 2>&1)"
 	wait_for 'the webhook receiver after the update' 30 hook_listening
 	if printf '%s' "$out" | grep -q -e 'was not renewed' -e 'were not all renewed'; then fail "the renewal by the new program failed: $out"; fi
 	# or_moved sets out, so the check of the update output comes first.
@@ -355,7 +366,8 @@ $hook_signing_value
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_stacks Stacks" 30
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send Right
 	tui_wait old-demo 30
 	if tui_has 'qhost-exit='; then fail "the interface ended: $(tui_screen)"; fi
 	tui_tmux kill-server >/dev/null 2>&1 || true

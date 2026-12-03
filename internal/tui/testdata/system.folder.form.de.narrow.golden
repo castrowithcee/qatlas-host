@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-   1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-   Benutzer   Gruppen  [Ordner]  Vorschläge   Änderungen   Protokoll            
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+   Benutzer   Gruppen  (Ordner)  Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
   /srv/media ändern                                                             
                                                                                 
@@ -8,6 +8,9 @@ Besitzer, Gruppe und was jeder darf. Lesen erlaubt Öffnen und Auflisten, lesen
 und schreiben auch das Ändern des Inhalts.                                      
                                                                                 
   …                                                                             
+                      ╭────────────────────────────────────────────────────────╮
+  Gruppe              │ media                                                ▾ │
+                      ╰────────────────────────────────────────────────────────╯
                       ╔════════════════════════════════════════════════════════╗
 > Besitzer darf       ║ lesen                                                ▾ ║
                       ╚════════════════════════════════════════════════════════╝
@@ -17,8 +20,5 @@ und schreiben auch das Ändern des Inhalts.
                       ╰────────────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
-                                                                                
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen                                    
-                                       tab Nächstes Feld  shift+tab Voriges Feld
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten                 

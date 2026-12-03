@@ -1,40 +1,40 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   Overview   Update rules   Backup  (Compose)  Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  demo-stack                                                                                                            
+  Compose files of a stack                                                                                              
                                                                                                                         
-  mode      automatic                                                                                                   
-  state     deployed                                                                                                    
-  findings  1 warning                                                                                                   
+  Compose files of the stack demo-stack. Update rules, backup and check stay as they are.                               
                                                                                                                         
-╭─ Image versions ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  example/app                                                                                             │
-│   1.4.2 -> 1.5.0  update available                                                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No containers of this stack.                                                                                         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.╔═ Done ═══════════════════════════════════════════════════════╗                           │
-│   source example/app      ║ Compose files of the stack demo-stack saved.                 ║                           │
-│   1.5.0  Spring release  2║                                                              ║                           │
-│     Adds a dark theme.    ║ commit: 222222222222                                         ║                           │
-│                           ║                                                              ║                           │
-│     - faster start        ║ [ enter close ]                                              ║                           │
-│     - fixes the upload lim║ n/esc/enter close                                            ║                           │
-│   1.4.3  2026-10-20       ╚══════════════════════════════════════════════════════════════╝                           │
-│     Fixes a crash on empty input.                                                                                    │
-│   more at https://example.invalid/app/releases                                                                       │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Secrets ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ API_SIGNING_KEY                                                                                                      │
-│ DB_PASSWORD                                                                                                          │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No webhook receiver is set up. Set it up under Settings, Webhooks.                                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ A grant applies to the user and to every agent working under the account of the user.                                │
-│ No grants for this stack.                                                                                            │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                   36/66
+        ╔══════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
+> Files ║ compose.prod.yaml, compose.yaml                                                                              ║
+        ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
+        in merge order, relative to the stack folder; empty uses the files Compose finds itself                         
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Done ═══════════════════════════════════════════════════════╗                            
+                            ║ Compose files of the stack demo-stack saved.                 ║                            
+                            ║                                                              ║                            
+                            ║ commit: 222222222222                                         ║                            
+                            ║                                                              ║                            
+                            ║ [ enter close ]                                              ║                            
+                            ║ n/esc/enter close                                            ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+? help  k keys                                                                                                          

@@ -1,6 +1,8 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
+  (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
+      [ B back to before update ] [ U update ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic, webhook                          
@@ -59,6 +61,4 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  works, automatic                             │
 │   the maintenance window updates APP_VERSION by      │
-│   itself                                             │
-B back to before update  e update rules  b backup       
-I compose  o log  n set secret  R reload  q quit        
+u check registries  R reload  q quit  ? help  k keys    

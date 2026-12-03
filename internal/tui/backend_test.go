@@ -62,7 +62,7 @@ func TestChannelBackendSpeaksTheServiceCommands(t *testing.T) {
 		"updates":    func() error { _, err := b.Updates(ctx, control.UpdatesArgs{}); return err },
 		"runs":       func() error { _, err := b.Runs(ctx, ""); return err },
 		"log":        func() error { _, err := b.Log(ctx, "20261030T140200Z-0000000c"); return err },
-		"changelog":  func() error { _, err := b.Changelog(ctx, "demo-stack"); return err },
+		"changelog":  func() error { _, err := b.Changelog(ctx, control.ChangelogArgs{Stack: "demo-stack"}); return err },
 		"backups":    func() error { _, err := b.Backups(ctx, "demo-stack"); return err },
 		"window":     func() error { _, err := b.Window(ctx); return err },
 		"containers": func() error { _, err := b.Containers(ctx); return err },
@@ -80,7 +80,7 @@ func TestChannelBackendSpeaksTheServiceCommands(t *testing.T) {
 		},
 		// The service in this test has no stacks repository, so it refuses each of these before it changes anything.
 		"deploy":  func() error { _, err := b.Deploy(ctx, "demo-stack"); return err },
-		"update":  func() error { _, err := b.Update(ctx, []string{"demo-stack"}); return err },
+		"update":  func() error { _, err := b.Update(ctx, updateOf("demo-stack")); return err },
 		"pause":   func() error { _, err := b.Pause(ctx, "demo-stack"); return err },
 		"unpause": func() error { _, err := b.Unpause(ctx, "demo-stack"); return err },
 		"pin":     func() error { _, err := b.Pin(ctx, "demo-stack"); return err },

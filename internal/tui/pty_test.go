@@ -11,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/castrowithcee/qatlas-kit/ptytest"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -21,7 +22,7 @@ const ptyChild = "QHOST_TUI_PTY_CHILD"
 // The interface starts on a real terminal, draws the stacks and ends cleanly on q.
 func TestInterfaceRunsAtATerminal(t *testing.T) {
 	if os.Getenv(ptyChild) == "1" {
-		if err := Run(Options{Backend: demoBackend(), In: os.Stdin, Out: os.Stdout}); err != nil {
+		if err := Run(Options{Backend: demoBackend(), In: os.Stdin, Out: os.Stdout, Prefs: uiprefs.Prefs{Start: string(areaStacks)}}); err != nil {
 			t.Fatal(err)
 		}
 		return
@@ -79,7 +80,7 @@ func (f fileSecretBackend) SecretSet(ctx context.Context, stack, key, value stri
 func TestSecretSetAtATerminalLeavesTheValueOnlyInTheSecretsFile(t *testing.T) {
 	if dir := os.Getenv(ptySecretChild); dir != "" {
 		b := fileSecretBackend{fakeBackend: demoBackend(), dir: dir}
-		if err := Run(Options{Backend: b, In: os.Stdin, Out: os.Stdout}); err != nil {
+		if err := Run(Options{Backend: b, In: os.Stdin, Out: os.Stdout, Prefs: uiprefs.Prefs{Start: string(areaStacks)}}); err != nil {
 			t.Fatal(err)
 		}
 		return

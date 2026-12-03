@@ -13,12 +13,14 @@ Auf einer Ordnerzeile:
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
 - {secure} macht das .git eines Ordners nur für root beschreibbar, wenn die Zeile sagt, dass dort kein Git läuft. Ohne root läuft sudo qhost source secure.
 - {delete} löst den Ordner.
-- {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat.
+- {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat, und {commit} committet sie.
 
 Auf einer Stack-Zeile:
 
 - {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion.
 - {update}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
+- {check} fragt die Registries für die markierten Stacks ab, sonst für den gewählten, jeden in seiner Engine. {checkall} fragt sie für alle Stacks aller Engines ab, die du lesen darfst. Beide ändern nichts an den Stacks.
+- Ein Stack, dessen Ordner nicht committete Änderungen hat, zeigt in der Spalte Befunde „nicht committet“ in der Warnfarbe, und der Kopf trägt dieselbe Marke. {changes} öffnet die Änderungen des Ordners mit den Dateien des Stacks markiert, {commit} committet den ganzen Ordner nach einer Frage, die jede Datei nennt, und der Befehl `:diff` ist ein weiterer Name von `:changes`. {changes} steht auch in der Aktionsleiste.
 
 Auf jeder Zeile:
 
@@ -30,7 +32,7 @@ In der Dateiansicht eines Ordners, geöffnet mit {files}:
 
 - {enter} öffnet einen Ordner oder eine Datei. {search} filtert die Einträge. Ein Filter, der mit einem Stern beginnt, sucht unterhalb des gezeigten Ordners.
 - {back} löscht den Filter, geht einen Ordner hoch und führt an der Wurzel zur Liste zurück.
-- {new}, {rename}, {copy} und {delete} ändern Dateien, {edit} bearbeitet die markierte. {changes} öffnet die nicht committeten Änderungen, wo es welche gibt. {reload} liest den Ordner neu.
+- {new}, {rename}, {copy} und {delete} ändern Dateien, {edit} bearbeitet die markierte. {changes} öffnet die nicht committeten Änderungen, wo es welche gibt, und {commit} committet sie. Nach dem Speichern sagt die Meldungszeile, dass noch nichts committet ist. {reload} liest den Ordner neu.
 
 Die Spalte Modus nennt nach einem Punkt den höchsten Versionsschritt, bis zu dem der Stack von selbst aktualisiert: patch, minor oder major, im Modus automatic major in der Warnfarbe. Die Spalte Zustand zeigt „beobachtet bis HH:MM“, solange ein Update beobachtet wird.
 Solange die HTTP-Prüfung eines Stacks nicht besteht, steht sein Zustand als nicht bereit in der Warnfarbe. Das endet, sobald die Prüfung wieder besteht, oder mit dem Zurückrollen am Ende der Beobachtungszeit.

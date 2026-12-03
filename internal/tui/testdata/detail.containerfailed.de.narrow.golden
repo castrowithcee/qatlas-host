@@ -1,6 +1,8 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+ (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
+                 [ E Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
                                                         
   Modus    manuell                                      
@@ -42,6 +44,4 @@
 ╭─ Funktionen ─────────────────────────────────────────╮
 │ Nicht geprüft.                                       │
 ╰──────────────────────────────────────────────────────╯
-                                                        
-e Update-Regeln  b Backup  I Compose  o Log             
-n Geheimnis setzen  R Neu laden  q Beenden              
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

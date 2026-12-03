@@ -50,6 +50,9 @@ type detailState struct {
 	gr        part
 	// top is the first shown line; total and rows are what the last drawing found.
 	top, total, rows int
+	// tab is the page shown, read whether its form page has read its settings.
+	tab  detailTab
+	read bool
 }
 
 type changelogMsg struct {
@@ -77,7 +80,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 	if !d.cl.loading {
 		d.cl.loading = true
 		cmds = append(cmds, func() tea.Msg {
-			res, err := b.Changelog(ctx, stack)
+			res, err := b.Changelog(ctx, control.ChangelogArgs{Stack: stack})
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
@@ -137,7 +140,12 @@ func (m *Model) detailView(width, height int) string {
 	if !ok {
 		return m.note(m.text.Lookup(textDetailNone), width)
 	}
-	lines := m.detailLines(r, width)
+	var lines []string
+	if m.formTab() {
+		lines = m.detailTabLines(width)
+	} else {
+		lines = m.detailLines(r, width)
+	}
 	d := &m.detail
 	d.total, d.rows = len(lines), height
 	d.top = max(min(d.top, d.total-d.rows), 0)

@@ -134,6 +134,7 @@ const (
 	textKeyUnpin         kittui.TextID = "key.unpin"
 	textKeyResume        kittui.TextID = "key.resume"
 	textKeyCheck         kittui.TextID = "key.check"
+	textKeyCheckAll      kittui.TextID = "key.checkall"
 	textKeyStart         kittui.TextID = "key.stackstart"
 	textKeyStop          kittui.TextID = "key.stackstop"
 	textKeyRestart       kittui.TextID = "key.stackrestart"
@@ -177,7 +178,6 @@ const (
 	textStackCount         kittui.TextID = "action.stackcount"
 	textTargetsMore        kittui.TextID = "action.more"
 	textBusyRun            kittui.TextID = "action.busyrun"
-	textBusyShort          kittui.TextID = "action.busyshort"
 	textPreviewNoUpdate    kittui.TextID = "preview.noupdate"
 	textPreviewMajor       kittui.TextID = "preview.major"
 
@@ -207,8 +207,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], settingsEnglish())
-	maps.Copy(c[i18n.German], settingsGerman())
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -293,6 +293,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], stackFilesGerman())
 	maps.Copy(c[i18n.English], stackChangesEnglish())
 	maps.Copy(c[i18n.German], stackChangesGerman())
+	maps.Copy(c[i18n.English], uncommittedEnglish())
+	maps.Copy(c[i18n.German], uncommittedGerman())
 	maps.Copy(c[i18n.English], stackHistoryEnglish())
 	maps.Copy(c[i18n.German], stackHistoryGerman())
 	maps.Copy(c[i18n.English], notReadyEnglish())
@@ -301,7 +303,13 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], progressGerman())
 	maps.Copy(c[i18n.English], workEnglish())
 	maps.Copy(c[i18n.German], workGerman())
+	maps.Copy(c[i18n.English], overviewEnglish())
+	maps.Copy(c[i18n.German], overviewGerman())
+	maps.Copy(c[i18n.English], hostWorkEnglish())
+	maps.Copy(c[i18n.German], hostWorkGerman())
 	maps.Copy(c[i18n.English], quitEnglish())
+	maps.Copy(c[i18n.English], keyNoteTexts(i18n.English))
+	maps.Copy(c[i18n.German], keyNoteTexts(i18n.German))
 	maps.Copy(c[i18n.German], quitGerman())
 }
 
@@ -423,18 +431,19 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textBackupsNone:      "No backups.",
 			textBackupIncomplete: "incomplete",
 
-			textKeyTick:    "tick",
-			textKeyUpdate:  "update",
-			textKeyDeploy:  "deploy",
-			textKeyPause:   "pause",
-			textKeyUnpause: "unpause",
-			textKeyPin:     "pin",
-			textKeyUnpin:   "unpin",
-			textKeyResume:  "resume",
-			textKeyCheck:   "check registries",
-			textKeyStart:   "start",
-			textKeyStop:    "stop",
-			textKeyRestart: "restart",
+			textKeyTick:     "tick",
+			textKeyUpdate:   "update",
+			textKeyDeploy:   "deploy",
+			textKeyPause:    "pause",
+			textKeyUnpause:  "unpause",
+			textKeyPin:      "pin",
+			textKeyUnpin:    "unpin",
+			textKeyResume:   "resume",
+			textKeyCheck:    "check registries",
+			textKeyCheckAll: "check all",
+			textKeyStart:    "start",
+			textKeyStop:     "stop",
+			textKeyRestart:  "restart",
 
 			textAnswerYes:    "yes, do it",
 			textAnswerCancel: "cancel",
@@ -475,7 +484,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textStackCount:         "%d stacks",
 			textTargetsMore:        "… and %d more",
 			textBusyRun:            "%s %d/%d: %s",
-			textBusyShort:          "%s %d/%d",
 			textPreviewNoUpdate:    "The stored detection shows no update. The service asks the registries again once you confirm.",
 			textPreviewMajor:       "A newer major version is not installed automatically.",
 
@@ -618,18 +626,19 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textBackupsNone:      "Keine Backups.",
 			textBackupIncomplete: "unvollständig",
 
-			textKeyTick:    "markieren",
-			textKeyUpdate:  "update",
-			textKeyDeploy:  "deploy",
-			textKeyPause:   "pause",
-			textKeyUnpause: "unpause",
-			textKeyPin:     "pin",
-			textKeyUnpin:   "unpin",
-			textKeyResume:  "resume",
-			textKeyCheck:   "Registries prüfen",
-			textKeyStart:   "start",
-			textKeyStop:    "stop",
-			textKeyRestart: "restart",
+			textKeyTick:     "markieren",
+			textKeyUpdate:   "update",
+			textKeyDeploy:   "deploy",
+			textKeyPause:    "pause",
+			textKeyUnpause:  "unpause",
+			textKeyPin:      "pin",
+			textKeyUnpin:    "unpin",
+			textKeyResume:   "resume",
+			textKeyCheck:    "Registries prüfen",
+			textKeyCheckAll: "Alle prüfen",
+			textKeyStart:    "start",
+			textKeyStop:     "stop",
+			textKeyRestart:  "restart",
 
 			textAnswerYes:    "ja, ausführen",
 			textAnswerCancel: "abbrechen",
@@ -670,7 +679,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textStackCount:         "%d Stacks",
 			textTargetsMore:        "… und %d weitere",
 			textBusyRun:            "%s %d/%d: %s",
-			textBusyShort:          "%s %d/%d",
 			textPreviewNoUpdate:    "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
 			textPreviewMajor:       "Eine neuere Major-Version wird nicht automatisch installiert.",
 

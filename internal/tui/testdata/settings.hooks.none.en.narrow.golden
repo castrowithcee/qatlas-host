@@ -1,24 +1,24 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  1 2 [3 Settings] 4 5 6                                
-  [Webhooks]                                            
+◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+  1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
+> ‹+2 Maintenance window Notifications(Webhooks)Backups 
 ────────────────────────────────────────────────────────
+                                   [ n set up receiver ]
 ╭─ Webhooks ────────────────────────────── not set up ─╮
 │ The webhook receiver is not set up. It lets a call   │
 │ of a secret address make qhost check a stack at      │
 │ once. A first setup listens only on this host, on    │
-│ 127.0.0.1:8480; the address can be chosen before.    │
+│ 127.0.0.1:8480, unless the address below says        │
+│ otherwise.                                           │
 ╰──────────────────────────────────────────────────────╯
                                                         
+          ╭────────────────────────────────────────────╮
+  Address │ empty                                      │
+          ╰────────────────────────────────────────────╯
                                                         
                                                         
                                                         
                                                         
                                                         
                                                         
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-n set up receiver  e address  esc back  m menu  R reload
-1-6 area  q quit                                        
+[ F2 save ]  [ esc discard ]                            
+esc back  R reload  q quit  ? help  k keys              

@@ -1,11 +1,11 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Allgemein]                                           
+◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+ (Allgemein)Zugangsdaten Wartungsfenster +3›            
 ────────────────────────────────────────────────────────
-               ╔═══════════════════════════════════════╗
-> Design       ║ catppuccin mocha                    ▾ ║
-               ╚═══════════════════════════════════════╝
-               die Farben der Oberfläche                
+                   ╔═══════════════════════════════════╗
+> Design           ║ catppuccin mocha                ▾ ║
+                   ╚═══════════════════════════════════╝
+                   die Farben der Oberfläche            
   ╔═ Beenden ════════════════════════════════════════╗─╮
   ║ ⚠ Trotzdem beenden?                              ║ │
   ║                                                  ║─╯
@@ -17,8 +17,8 @@
   ║ [ Beenden ]  [ enter Bleiben ]                   ║─╯
   ║ y Beenden  n/esc/enter Bleiben                   ║─╮
   ╚══════════════════════════════════════════════════╝ │
-               ╰───────────────────────────────────────╯
+                   ╰───────────────────────────────────╯
   …                                                     
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
-                                                        
+? Hilfe  k Tasten                                       

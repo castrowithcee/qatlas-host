@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Take over the clone /srv/clone-example with the address ssh://git.example.test/ops/stacks.git?                      
                                                                                                                         
@@ -21,4 +21,4 @@
     9 paths get the group of the service account with group write; the owner stays                                      
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
                                                                                                                         
-y continue  n/esc/enter cancel                                                                                ↑/↓ scroll
+y continue  n/esc/enter cancel  ? help  k keys                                                                ↑/↓ scroll

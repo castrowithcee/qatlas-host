@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster  [Benachrichtigungen]  Webhooks   Backups                                 
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Allgemein   Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Benachrichtigungskanal anlegen                                                                                        
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-space Umschalten  F2 Speichern  esc verwerfen                                  tab Nächstes Feld  shift+tab Voriges Feld
+space Umschalten  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten               tab Nächstes Feld  shift+tab Voriges Feld

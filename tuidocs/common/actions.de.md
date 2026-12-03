@@ -8,8 +8,9 @@ Jede Aktion auf Stacks fragt zuerst und erreicht den Dienst erst nach deiner Ant
 
 - {yes} führt die Aktion aus.
 - {no} bricht ab. {enter} bricht ebenfalls ab, ein versehentlicher Tastendruck bewirkt also nichts.
-- Update öffnet zuerst eine Vorschau mit den Versionen, die sich ändern, und den Release-Notes. Blättere mit {up}, {down}, {pageup}, {pagedown}, {first} und {last}. {yes} erscheint, sobald jeder Changelog gelesen ist oder gescheitert ist.
-- Das Ergebnis listet jeden Stack als ok, fehlgeschlagen oder nicht ausgeführt. {no} schließt es. {showlog} öffnet den Lauf in Läufe, wo ein Lauf gestartet wurde.
+- Update öffnet zuerst eine Vorschau mit den Versionen, die sich ändern, und den Release-Notes. Blättere mit {up}, {down}, {pageup}, {pagedown}, {first} und {last}. {yes} erscheint, sobald jeder Changelog gelesen ist oder gescheitert ist. Die Tabelle zeigt eine neuere Major-Version neben einem Update innerhalb der Obergrenze, etwa „1.4.2 · Major 3.0.1“. Die Stack-Ansicht aktualisiert einmalig darauf mit {updatemajor}: Die Vorschau nennt Ziel und Weg (update.major), zeigt die Release-Notes bis zum Ziel und erinnert an die Beobachtung. Sie läuft immer mit root oder sudo, nie über eine Freigabe, und lässt die Obergrenze unverändert.
+- Prüfen fragt die Registries nach neueren Versionen und ändert nichts an den Stacks. Es sendet Anfragen an Registries außerhalb des Hosts.
+- Das Ergebnis listet jeden Stack als ok, fehlgeschlagen oder nicht ausgeführt. {no} schließt es. {showlog} öffnet den Lauf in Läufe, wo ein Lauf gestartet wurde. Ein Stack, der wegen nicht committeter Änderungen abgelehnt wurde, bietet zusätzlich die Antwort {showchanges}, die sie öffnet.
 
 Ohne root zeigt eine zweite Frage den genauen sudo-Befehl jedes Stacks.
 

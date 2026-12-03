@@ -5,7 +5,7 @@ keywords: [areas, help, search]
 ---
 # Welcome
 
-The interface has one area for each job: Stacks, Runs, Settings, Containers, Proposals and System.
+The interface has one area for each job: Overview, Stacks, Runs, Settings, Containers, Proposals and System.
 
 - {area} switches between the areas. {command} and the name of an area opens it.
 - The detail of a stack is a view, not an area: {enter} opens it in Stacks, {stackdetail} in Containers and Runs.
@@ -13,4 +13,4 @@ The interface has one area for each job: Stacks, Runs, Settings, Containers, Pro
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all areas and their pages in every navigation form.
 
-{help.f9} also works inside a text field, where the question mark is typed as a character.
+{keys} or {keys.f4} opens the key overview of the screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.

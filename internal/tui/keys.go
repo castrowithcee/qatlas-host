@@ -42,6 +42,8 @@ const (
 	actRollbackData kittui.ActionID = "rollbackdata"
 	actRollbackKeep kittui.ActionID = "rollbackkeep"
 	actCheck        kittui.ActionID = "check"
+	// actCheckAll asks the registries about every stack of every engine.
+	actCheckAll kittui.ActionID = "checkall"
 	// The actions on the containers of a whole stack.
 	actStackStart   kittui.ActionID = "stackstart"
 	actStackStop    kittui.ActionID = "stackstop"
@@ -97,6 +99,8 @@ const (
 	actSetupDeploy kittui.ActionID = "setupdeploy"
 	// actRootless is the answer that sets up the service of a rootless engine.
 	actRootless kittui.ActionID = "rootless"
+	// actMajor starts the one-time update to the newest major version from the stack detail.
+	actMajor kittui.ActionID = "updatemajor"
 	// actStackDetail opens the detail of the stack of the container or run marked in Containers or Runs.
 	actStackDetail kittui.ActionID = "stackdetail"
 	// actApprove and actReject decide the proposal shown in the Proposals area.
@@ -111,10 +115,12 @@ const (
 	// actGrantAdd and actGrantRemove grant an action of the stack detail to a user and withdraw a grant.
 	actGrantAdd    kittui.ActionID = "grantadd"
 	actGrantRemove kittui.ActionID = "grantremove"
+	// actWork opens the list of the running work and the ends shown in the header.
+	actWork kittui.ActionID = "work"
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
-var areaKeys = []string{"1", "2", "3", "4", "5", "6"}
+var areaKeys = []string{"1", "2", "3", "4", "5", "6", "7"}
 
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
 	return kittui.Action{ID: id, Level: level, DefaultKeys: keys, Help: help}
@@ -133,7 +139,7 @@ func std(id kittui.ActionID, help kittui.TextID) kittui.Action {
 
 func keyTable() []kittui.Action {
 	table := []kittui.Action{
-		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(actCommand, kittui.TextKeyCommands),
+		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionKeys, kittui.TextKeyKeys), std(kittui.ActionKeysF4, kittui.TextKeyKeys), std(actCommand, kittui.TextKeyCommands),
 		std(actBack, kittui.TextKeyBack),
 		std(actForceQuit, kittui.TextKeyQuit),
 		std(actQuit, kittui.TextKeyQuit),
@@ -186,7 +192,7 @@ func keyTable() []kittui.Action {
 		act(actDiagnose, kittui.LevelLetter, textKeyDiagnose, "D"),
 		act(actBackup, kittui.LevelLetter, textKeyBackupForm, "b"),
 		act(actCompose, kittui.LevelLetter, textKeyComposeForm, "I"),
-		act(actCheckForm, kittui.LevelLetter, textKeyCheckForm, "k"),
+		act(actCheckForm, kittui.LevelLetter, textKeyCheckForm, "%"),
 		act(actRemoveSettings, kittui.LevelLetter, textKeyRemoveSettings, "E"),
 		act(actMoveUp, kittui.LevelLetter, textKeyMoveUp, "K"),
 		act(actMoveDown, kittui.LevelLetter, textKeyMoveDown, "J"),
@@ -203,7 +209,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return append(append(append(table, append(promoteKeys(), append(secureKeys(), detailOpenKeys()...)...)...), append(browserKeys(), append(changesKeys(), historyKeys()...)...)...), append(kittui.LogViewActions(), append(navActions(), doctorKeys()...)...)...)
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

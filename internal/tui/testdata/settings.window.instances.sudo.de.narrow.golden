@@ -1,6 +1,6 @@
-◆ qhost                          [esc] Zurück  [?] Hilfe
-  1 2 [3 Einstellungen] 4 5 6                           
-  [Wartungsfenster]                                     
+◆ qhost                                     [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  Allgemein Zugangsdaten(Wartungsfenster)+3›            
 ────────────────────────────────────────────────────────
   Eigenes Fenster von rootless:alice                    
                                                         
@@ -10,7 +10,7 @@
   ║                                                  ║═╗
 > ║ Nur diese Instanz ändert sich. Sie folgt dem     ║ ║
   ║ Host-Fenster erst nach dem Zurücksetzen wieder.  ║═╝
-  ║ Beginn: 04:45                                    ║  
+  ║ Beginn: 04:30 -> 04:45                           ║  
   ║ $ sudo qhost window set --start 04:45 --output   ║─╮
   ║   json --engine rootless:alice                   ║ │
   ║                                                  ║─╯
@@ -21,4 +21,4 @@
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
-                                                        
+? Hilfe  k Tasten                                       

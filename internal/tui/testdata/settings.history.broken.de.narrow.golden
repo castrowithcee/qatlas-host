@@ -1,13 +1,16 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
-   1 Stacks   2 Läufe  [3 Einstellungen]  4 Container   5 Vorschläge   6 System 
-  [Allgemein]                                                                   
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe[4 Einstellungen]5 Container 6 Vorschläge 7 System
+ (Allgemein)Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups    
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
+                         ╭─────────────────────────────────────────────────────╮
+  Auslastungszeile       │ aus                                               ▾ │
+                         ╰─────────────────────────────────────────────────────╯
                          ╔═════════════════════════════════════════════════════╗
-> Freie Vorschläge       ║ aus                                               ▾ ║
+> Fußzeile               ║ eine Zeile                                        ▾ ║
                          ╚═════════════════════════════════════════════════════╝
-                         Agenten dürfen Befehle vorschlagen, die qhost nicht    
-                         prüft und nicht rückgängig machen kann                 
+                         mit zwei Zeilen weichen Hinweise erst später, wenn der 
+                         Platz knapp wird                                       
                          ╭─────────────────────────────────────────────────────╮
   Verlauf der Auslastung │ the settings file /var/lib/qhost/usage-history.json │
                          │ of the usage history cannot be used (invalid). Fix  │
@@ -17,8 +20,5 @@
                          │ hier keine Änderung)                                │
                          ╰─────────────────────────────────────────────────────╯
                                                                                 
-                                                                                
-                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Auswählen  F2 Speichern  esc verwerfen                                    
-                                       tab Nächstes Feld  shift+tab Voriges Feld
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten                 

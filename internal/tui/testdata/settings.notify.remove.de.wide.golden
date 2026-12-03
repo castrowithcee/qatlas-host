@@ -1,12 +1,12 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
-   1 ▤ Stacks   2 ▶ Läufe  [3 ⚙ Einstellungen]  4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
-   Allgemein   Zugangsdaten   Wartungsfenster  [Benachrichtigungen]  Webhooks   Backups                                 
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Allgemein   Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                      [ d entfernen ] [ s Test senden ] [ n hinzufügen ]
   NAME      TYP      EREIGNISSE          ZIEL                                                                           
   ────────────────────────────────────────────────────────────────────────────────                                      
   ops-hook  webhook  failed,rolled-back  -                                                                              
 > ops-mail  smtp     alle                mail.example.test:587 -> ops@example.test                                      
-                                                                                                                        
                             ╔═ Benachrichtigungen ═════════════════════════════════════════╗                            
                             ║ ⚠ Den Kanal ops-mail entfernen?                              ║                            
                             ║                                                              ║                            
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                     2/2
+? Hilfe  k Tasten                                                                                                    2/2

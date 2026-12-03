@@ -1,0 +1,14 @@
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+  [1 ◉ Overview]  2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Usage                                                                                                                 
+  CPU           ██████████▏░░░░░░░░░░░░░  42 %                                                                          
+  Load          ██████░░░░░░░░░░░░░░░░░░  1.00 0.50 0.25 (4 cores)                                                      
+  Memory        ██████░░░░░░░░░░░░░░░░░░  2.0 GiB / 8.0 GiB  25 %                                                       
+  Swap          -                                                                                                       
+  /srv/example  ██████████████████████▊░  95.0 GiB / 100.0 GiB  95 %                                                    
+  Attention                                                                                                             
+> photo-album  rollback                                                                                                 
+                                                                                                                        
+                                                                                                                        
+enter open  esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                                      ↑/↓ choose

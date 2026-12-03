@@ -54,8 +54,6 @@ func parseTimeout(s string) (time.Duration, bool) {
 	return d, err == nil && d >= minTimeout && d <= maxTimeout
 }
 
-func (m *Model) openCheckForm() tea.Cmd { return m.openSettingsRead(opStackSettingsCheck) }
-
 // checkDoc is what the form shows of the check, as the settings file names it; the probe fields count only while
 // the probe is on.
 func checkDoc(r checkValues) any {

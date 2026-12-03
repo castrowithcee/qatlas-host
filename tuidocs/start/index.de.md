@@ -4,7 +4,7 @@ keywords: [Bereiche, Hilfe, Suche]
 ---
 # Willkommen
 
-Die Oberfläche hat für jede Aufgabe einen Bereich: Stacks, Läufe, Einstellungen, Container, Vorschläge und System.
+Die Oberfläche hat für jede Aufgabe einen Bereich: Übersicht, Stacks, Läufe, Einstellungen, Container, Vorschläge und System.
 
 - {area} wechselt zwischen den Bereichen. {command} und der Name eines Bereichs öffnet ihn.
 - Die Details eines Stacks sind eine Ansicht, kein Bereich: {enter} öffnet sie in Stacks, {stackdetail} in Container und Läufe.
@@ -12,4 +12,4 @@ Die Oberfläche hat für jede Aufgabe einen Bereich: Stacks, Läufe, Einstellung
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet in jeder Navigationsform das Menü mit allen Bereichen und ihren Seiten.
 
-{help.f9} wirkt auch in einem Textfeld, wo das Fragezeichen als Zeichen getippt wird.
+{keys} oder {keys.f4} öffnet die Tastenübersicht des Bildschirms. {help.f9} und {keys.f4} wirken auch in einem Textfeld, wo das Fragezeichen und der Buchstabe als Zeichen getippt werden.

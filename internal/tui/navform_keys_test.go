@@ -12,7 +12,12 @@ import (
 // formModel is a started model on the form, with the mouse on.
 func formModel(t *testing.T, form string) *Model {
 	t.Helper()
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	return formModelRows(t, form, goldenRows)
+}
+
+func formModelRows(t *testing.T, form string, rows int) *Model {
+	t.Helper()
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, rows)
 	m.prefs.Navigation, m.mouseOn = form, true
 	m.setZone(kittui.ZoneTabs)
 	m.render()
@@ -43,7 +48,7 @@ func TestPathFormsMoveTheFocusBetweenTheNavigationAndTheWork(t *testing.T) {
 		}
 		send(m, "up")
 		wantZone(t, m, kittui.ZoneTabs)
-		send(m, "3", "up") // settings: its tab section
+		send(m, "4", "up") // settings: its tab section
 		send(m, "esc")
 		if m.frameSpec().Focus != kittui.ZonePath {
 			t.Fatalf("%s: no path focus in settings", form)
@@ -53,7 +58,7 @@ func TestPathFormsMoveTheFocusBetweenTheNavigationAndTheWork(t *testing.T) {
 
 func TestPathFocusStepsBetweenTheSectionsAndEnterOpensThem(t *testing.T) {
 	m := formModel(t, uiprefs.NavigationPathLine)
-	send(m, "3")
+	send(m, "4")
 	m.setZone(kittui.ZoneTabs)
 	send(m, "right")
 	wantZone(t, m, kittui.ZoneSubtabs)
@@ -109,7 +114,8 @@ func TestTabsOpenTheMenuAndEnterGoesDown(t *testing.T) {
 }
 
 func TestMenuChoiceSwitchesTheAreaOnTabs(t *testing.T) {
-	m := formModel(t, uiprefs.NavigationTabs)
+	// Two rows more than the golden size: the action bar of Stacks and the Overview take two of the menu's rows.
+	m := formModelRows(t, uiprefs.NavigationTabs, goldenRows+2)
 	send(m, "m")
 	// The tab line behind the overlay also says Runs: click the last occurrence, which is the overlay's.
 	var x, y int
@@ -132,7 +138,8 @@ func TestMenuChoiceSwitchesTheAreaOnTabs(t *testing.T) {
 }
 
 func TestAClickOnThePathOpensTheOverviewAndAChoiceSwitchesTheArea(t *testing.T) {
-	m := formModel(t, uiprefs.NavigationPathLine)
+	// Two rows more than the golden size: the action bar of the Stacks area takes one of the overview's rows.
+	m := formModelRows(t, uiprefs.NavigationPathLine, goldenRows+2)
 	x, y := cellOf(t, m, "Stacks")
 	clickAt(m, x, y)
 	if !m.navOpen() {
@@ -164,7 +171,7 @@ func TestGoldenNavigationForms(t *testing.T) {
 				t.Run(form+"."+name+"."+size, func(t *testing.T) {
 					m := newTestModel(t, lang, demoBackend(), width, goldenRows)
 					m.prefs.Navigation = form
-					send(m, "6")
+					send(m, "7")
 					m.setZone(kittui.ZoneSubtabs)
 					screen := m.render()
 					checkScreen(t, screen, width, goldenRows)

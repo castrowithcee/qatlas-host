@@ -1,6 +1,7 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost               ⠋ Run web-shop 0:42  ● uncommitted
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
+[ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   local               …
@@ -20,5 +21,4 @@
 │ This folder has uncommitted changes: updates leave   │
 │ it out until they are committed or discarded.        │
 ╰──────────────────────────────────────────────────────╯
-enter details  / search  F fetch now  e deploy key      
-= changes  @ history  Q files  R reload  q quit         
+enter details  / search  q quit  ? help  k keys         

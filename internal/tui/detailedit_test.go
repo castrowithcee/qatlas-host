@@ -117,7 +117,7 @@ func TestSecretChoiceIsLeftWithEscape(t *testing.T) {
 	if m.pick != nil || m.area != areaDetail {
 		t.Fatalf("pick %v area %s", m.pick, m.area)
 	}
-	send(m, "d", "1")
+	send(m, "d", "2")
 	if m.pick != nil || m.area != areaStacks {
 		t.Fatal("the choice stays open after leaving the area")
 	}

@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed                                                                              [?] help
-  [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
+◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT  ╔═ pin ════════════════════════════════════════════════════════╗        FINDINGS            
       ──────────────────────║ ⚠ Pin demo-stack?                                            ║──────────────────          
@@ -11,4 +11,4 @@
   [ ] wiki         1.41.0   ║ y yes, do it  n/esc/enter cancel                             ║        2 warnings          
                             ╚══════════════════════════════════════════════════════════════╝                            
                                                                                                                         
-                                                                                                                     1/6
+? help  k keys                                                                                                       1/6

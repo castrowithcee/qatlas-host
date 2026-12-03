@@ -85,7 +85,7 @@ const (
 )
 
 func detailEnglish() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textDetailSecrets:        "Secrets",
 		textSecretsNone:          "No secrets.",
 		textSecretsNoneToDelete:  "This stack has no secrets to delete.",
@@ -164,11 +164,11 @@ func detailEnglish() map[kittui.TextID]string {
 		textDataDirsExisting:     "already existing: %s",
 		textDataDirsDeployFailed: "The run could not be started: %s",
 		textErrDataDirs:          "Cannot create the data directories: %s",
-	}
+	}, detailTabEnglish())
 }
 
 func detailGerman() map[kittui.TextID]string {
-	return map[kittui.TextID]string{
+	return mergeTexts(map[kittui.TextID]string{
 		textDetailSecrets:        "Geheimnisse",
 		textSecretsNone:          "Keine Geheimnisse.",
 		textSecretsNoneToDelete:  "Dieser Stack hat keine Geheimnisse zum Löschen.",
@@ -247,5 +247,5 @@ func detailGerman() map[kittui.TextID]string {
 		textDataDirsExisting:     "bereits vorhanden: %s",
 		textDataDirsDeployFailed: "Der Lauf konnte nicht gestartet werden: %s",
 		textErrDataDirs:          "Die Datenordner konnten nicht angelegt werden: %s",
-	}
+	}, detailTabGerman())
 }

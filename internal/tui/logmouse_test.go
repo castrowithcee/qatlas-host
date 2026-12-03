@@ -32,7 +32,7 @@ func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
 		"container detail": func(t *testing.T) (*Model, *int, func() (int, int, int)) {
 			m := newTestModel(t, i18n.English, containersBackend(), wideWidth, wheelRows)
 			m.mouseOn = true
-			send(m, "4")
+			send(m, "5")
 			x, y := cellOf(t, m, "demo-stack-app-1")
 			clickAt(m, x, y)
 			clickAt(m, x, y)
@@ -82,7 +82,7 @@ func TestTheWheelScrollsTheDetailTextsByNotchesAndStopsAtTheEnds(t *testing.T) {
 func TestTheWheelOnASettingsTextPageMovesNothingAndKeepsTheZone(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	m.mouseOn = true
-	send(m, toWindow...)
+	send(m, toHooks...)
 	m.render()
 	zone, before := m.focus(), m.render()
 	wheelAt(m, 10, 6, tea.MouseWheelDown)

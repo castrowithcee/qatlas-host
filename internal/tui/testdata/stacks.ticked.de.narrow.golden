@@ -1,6 +1,7 @@
-◆ qhost  Wartungsfenster zu                    [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
+                   [ p pause ] [ U update ] [ a deploy ]
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
   [x] demo-stack   1.4.2    1.5.0      deployt  1 Warnu…
@@ -10,5 +11,4 @@
 > [ ] web-shop     5.2.0,…  6.0.0 (M…  läuft    keine   
   [x] wiki         1.41.0   ungeprüft  gepinnt  2 Warnu…
                                                         
-enter Details  / Suchen  space markieren  U update      
-a deploy  n hinzufügen  m Menü  R Neu laden  q Beenden  
+enter Details  / Suchen  ? Hilfe  k Tasten              
