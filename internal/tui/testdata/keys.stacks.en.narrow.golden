@@ -1,4 +1,4 @@
-◆ qhost                        maintenance window closed
+◆ qhost   ⠋ Run web-shop 0:42  maintenance window closed
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
@@ -40,7 +40,7 @@
   ║   Y          unpin                               ║  
   ║              Lets the stack move to newer        ║  
   ║              versions again.                     ║  
-  ║ 1-12 of 74                                       ║  
+  ║ 1-12 of 75                                       ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  

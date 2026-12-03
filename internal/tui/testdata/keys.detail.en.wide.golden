@@ -1,4 +1,4 @@
-◆ qhost                                                                            maintenance window closed  [esc] back
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                       [ B back to before update ] [ b backup ] [ e update rules ] [ U update ] [ o log ]
@@ -40,7 +40,7 @@
 ╰───────────────────║                                  version, without changing its rules.        ║───────────────────╯
 ╭─ Backups ─────────║                                                                              ║───────────────────╮
 │ 20261030T140100Z-0║ Containers                                                                   ║                   │
-│   10-30 14:01  12.║ 1-19 of 74                                                                   ║                   │
+│   10-30 14:01  12.║ 1-19 of 75                                                                   ║                   │
 │ 20261023T031000Z-4║                                                                              ║                   │
 │   10-23 03:10  11.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261016T031000Z-8╚══════════════════════════════════════════════════════════════════════════════╝                   │

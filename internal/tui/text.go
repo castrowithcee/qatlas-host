@@ -177,7 +177,6 @@ const (
 	textStackCount         kittui.TextID = "action.stackcount"
 	textTargetsMore        kittui.TextID = "action.more"
 	textBusyRun            kittui.TextID = "action.busyrun"
-	textBusyShort          kittui.TextID = "action.busyshort"
 	textPreviewNoUpdate    kittui.TextID = "preview.noupdate"
 	textPreviewMajor       kittui.TextID = "preview.major"
 
@@ -305,6 +304,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], workGerman())
 	maps.Copy(c[i18n.English], overviewEnglish())
 	maps.Copy(c[i18n.German], overviewGerman())
+	maps.Copy(c[i18n.English], hostWorkEnglish())
+	maps.Copy(c[i18n.German], hostWorkGerman())
 	maps.Copy(c[i18n.English], quitEnglish())
 	maps.Copy(c[i18n.English], keyNoteTexts(i18n.English))
 	maps.Copy(c[i18n.German], keyNoteTexts(i18n.German))
@@ -481,7 +482,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textStackCount:         "%d stacks",
 			textTargetsMore:        "… and %d more",
 			textBusyRun:            "%s %d/%d: %s",
-			textBusyShort:          "%s %d/%d",
 			textPreviewNoUpdate:    "The stored detection shows no update. The service asks the registries again once you confirm.",
 			textPreviewMajor:       "A newer major version is not installed automatically.",
 
@@ -676,7 +676,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textStackCount:         "%d Stacks",
 			textTargetsMore:        "… und %d weitere",
 			textBusyRun:            "%s %d/%d: %s",
-			textBusyShort:          "%s %d/%d",
 			textPreviewNoUpdate:    "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
 			textPreviewMajor:       "Eine neuere Major-Version wird nicht automatisch installiert.",
 

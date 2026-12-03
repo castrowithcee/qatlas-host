@@ -399,8 +399,7 @@ func noticeModel(t *testing.T, deploy *fakeBackend, host HostProposals, hostFirs
 		t.Fatal(err)
 	}
 	m.Update(tea.WindowSizeMsg{Width: 100, Height: 30})
-	timersOf[m] = &timers{}
-	m.after = timersOf[m].start
+	fixTimers(t, m)
 	if hostFirst {
 		drain(m, m.readHostProposals())
 		if m.notice != "" {

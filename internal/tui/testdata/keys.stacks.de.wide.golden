@@ -1,4 +1,4 @@
-◆ qhost                                                                                               Wartungsfenster zu
+◆ qhost                                                                         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                            [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
@@ -40,7 +40,7 @@
                     ║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                    
                     ║                                  Stacks in diesen.                           ║                    
                     ║   *          Auf Major aktuali…  Aktualisiert den Stack einmal auf die       ║                    
-                    ║ 1-18 von 74                                                                  ║                    
+                    ║ 1-18 von 75                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
