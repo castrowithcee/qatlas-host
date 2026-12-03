@@ -125,14 +125,11 @@ func TestErrorsAreRecordedPerVariable(t *testing.T) {
 			t.Errorf("%s: %+v", v, it)
 		}
 	}
-	// only an unreachable or rate-limiting registry makes the regular check wait longer
+	// only an unreachable registry here is transient
 	for v, it := range by {
-		if Throttled(it) != (v == "DOWN") {
-			t.Errorf("%s throttled = %v", v, Throttled(it))
+		if Transient(it) != (v == "DOWN") {
+			t.Errorf("%s transient = %v", v, Transient(it))
 		}
-	}
-	if !Throttled(engine.UpdateItem{Status: engine.UpdateError, Error: textRateLimited}) {
-		t.Error("rate-limited is not throttled")
 	}
 }
 
@@ -306,9 +303,59 @@ func TestPeerFailureAndUnreachableAreLoggedOnceForTheFailingImage(t *testing.T) 
 	}
 }
 
-func TestStoredOldErrorTextStaysComparable(t *testing.T) {
-	if !Throttled(engine.UpdateItem{Status: engine.UpdateError, Error: "the registry could not be reached"}) ||
-		Throttled(engine.UpdateItem{Status: engine.UpdateError, Error: textServerError}) {
-		t.Error("Throttled must keep matching the stored texts and not the new one")
+func TestTransientDecidesByTheStoredText(t *testing.T) {
+	for text, want := range map[string]bool{
+		"the registry could not be reached":             true, // as an older version stored it
+		"the registry limits requests; try again later": true,
+		textTimeout:       true,
+		textServerError:   true,
+		textAuth:          false,
+		textNotFound:      false,
+		textInvalidAnswer: false,
+		textNoCredential:  false,
+		textBadImage:      false,
+		textBadCeiling:    false,
+		TextPeerFailed:    false,
+		"an error text of an older version, never a class": false,
+	} {
+		if got := Transient(engine.UpdateItem{Status: engine.UpdateError, Error: text}); got != want {
+			t.Errorf("Transient(%q) = %v, want %v", text, got, want)
+		}
+	}
+	if Transient(engine.UpdateItem{Status: engine.UpdateCurrent, Error: textTimeout}) {
+		t.Error("an item that is not an error is transient")
+	}
+}
+
+func TestUncheckedFailsEveryVariableOfTheStacksNotDone(t *testing.T) {
+	at := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	done := map[string]engine.UpdateCheck{"done": {Checked: at}}
+	broken := stackOf("broken", "", nil, imgVar("V", host+"/demo/a", "1.0.0"))
+	broken.Err = errors.New("unreadable")
+	list := []stacks.Stack{
+		stackOf("done", "", nil, imgVar("V", host+"/demo/a", "1.0.0")),
+		broken,
+		stackOf("open", "", nil, imgVar("V", host+"/demo/a", "1.0.0"), imgVar("V", host+"/demo/a", "1.0.0"), imgVar("W", host+"/demo/b", "2.0.0")),
+	}
+	got := Unchecked(list, done, at)
+	if len(got) != 1 || len(got["open"].Items) != 2 || !got["open"].Checked.Equal(at) {
+		t.Fatalf("unchecked = %+v", got)
+	}
+	for _, it := range got["open"].Items {
+		if it.Status != engine.UpdateError || it.Error != textTimeout || !Transient(it) {
+			t.Errorf("item = %+v", it)
+		}
+	}
+}
+
+func TestCheckHintedKeepsTheStacksFinishedWhenTheContextEnds(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": demoTags}})
+	ctx, cancel := context.WithCancel(context.Background())
+	d := detector(srv.URL, anonymous)
+	list := []stacks.Stack{stackOf("a", "", nil, imgVar("V", host+"/demo/app", "1.0.0"))}
+	cancel()
+	got, _, err := d.CheckHinted(ctx, list)
+	if !errors.Is(err, context.Canceled) || got == nil {
+		t.Fatalf("got %+v, %v", got, err)
 	}
 }
