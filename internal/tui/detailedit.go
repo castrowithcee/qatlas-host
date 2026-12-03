@@ -312,6 +312,9 @@ func (m *Model) detailHints() []kittui.Hint {
 			hints = append(hints, kittui.Hint{Action: actDataDirs, Label: textKeyDataDirs, Priority: 2})
 		}
 	}
+	if r, ok := m.rows[m.chosen]; ok && r.avail == availUpdate {
+		hints = append(hints, kittui.Hint{Action: actUpdate, Label: textKeyUpdate, Priority: 2})
+	}
 	if stack, ok := m.detailStack(); ok {
 		if _, found := m.lastUpdateRun(stack, m.stackEngineOf(stack)); found {
 			hints = append(hints, kittui.Hint{Action: actRollback, Label: textKeyRollback, Priority: 3})

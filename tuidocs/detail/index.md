@@ -16,6 +16,7 @@ These keys open a form, a list or a question. Nothing changes before its answer:
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.
 - {new} sets a secret and {delete} deletes one.
+- {update} updates the stack within its limit. It works only while an update is available.
 - {restore} restores an older backup.
 - {rollback} goes back to the state before the last update. It needs a successful update run.
 - {promote} takes over the versions of another stack.

@@ -732,10 +732,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			}
 		case actUpdate, actDeploy, actPause, actUnpause, actPin, actUnpin, actResume, actCheck,
 			actStackStart, actStackStop, actStackRestart:
-			if m.stackRowsShown() {
-				return m.beginAction(actionKinds[id])
-			}
-			if cmd, ok := m.containerAction(id); ok {
+			if cmd, ok := m.stackAction(id); ok {
 				return cmd
 			}
 		case actBack:
