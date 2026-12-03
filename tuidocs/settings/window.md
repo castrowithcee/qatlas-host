@@ -15,6 +15,8 @@ This tab is the form of the host window, which every service without an own wind
 - {instance} chooses the instance for the own window where several services exist.
 - {reload} reads the windows again.
 
+A stack whose registry limits requests or cannot be reached is asked again in the open window, after the others, with a wait that grows up to 15 minutes.
+
 Only changed values are sent. A form without a change is refused.
 An instance without an own window is only told so on {delete}.
 
