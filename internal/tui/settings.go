@@ -484,6 +484,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 			s.form = nil
 		}
 		m.failure = t.Lookup(kittui.TextError, t.Lookup(textPropChanged))
+		m.keep = m.failure
 		m.applyProposal(res.msg)
 		return nil
 	case kindApplied:
