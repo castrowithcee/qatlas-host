@@ -390,9 +390,9 @@ scenario_tui_setup() {
 	tui_wait 'CURRENT' 10
 	tui_cursor_to demo-echo
 	tui_send Enter
-	tui_wait 'Backups' 15
+	tui_wait 'Image versions' 15
 	tui_send R
-	# The Backups panel ends below the first screen of the detail; Down scrolls it into view.
+	# The Backups panel stands below the first screen of the detail; Down scrolls it into view.
 	i=0
 	until tui_has "$newest"; do
 		i=$((i + 1))
