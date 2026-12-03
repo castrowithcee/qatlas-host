@@ -14,5 +14,6 @@ Several areas open the same questions, forms and results. Their pages are collec
 - Files: the forms to create, rename and copy an entry, the editor questions and the secrets question.
 - Forms: discarding changes and the result of a setting.
 - Quit and copy: the question before quitting, the lines after the end and how to copy text.
+- Running work: the list of what runs on the host and how it ended.
 
 Nothing runs before you answer. {no} cancels every question, and {enter} takes the answer marked as the default, which is always the harmless one.

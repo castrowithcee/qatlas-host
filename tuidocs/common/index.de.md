@@ -13,5 +13,6 @@ Mehrere Bereiche öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten
 - Dateien: die Formulare zum Anlegen, Umbenennen und Kopieren, die Fragen zum Editor und die Frage zu secrets.env.
 - Formulare: Änderungen verwerfen und das Ergebnis einer Einstellung.
 - Beenden und kopieren: die Frage vor dem Beenden, die Zeilen nach dem Ende und wie du Text kopierst.
+- Laufende Arbeit: die Liste dessen, was auf dem Host läuft, und wie es endete.
 
 Nichts läuft, bevor du antwortest. {no} bricht jede Frage ab, und {enter} nimmt die als Vorgabe markierte Antwort, die immer die harmlose ist.

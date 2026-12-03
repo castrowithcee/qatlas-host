@@ -110,6 +110,7 @@ type running struct {
 	sudo bool
 	// container marks the action on one container, whose name stands in plan.stacks.
 	container bool
+	started   time.Time
 }
 
 // stepMsg carries the answer of one call of a sequence.
@@ -449,7 +450,7 @@ func (m *Model) start(p plan) tea.Cmd { return m.startPlan(p, false) }
 // startPlan runs the plan, through sudo where sudo is set; an update opens its progress view.
 func (m *Model) startPlan(p plan, sudo bool) tea.Cmd {
 	m.runGen++
-	m.run = &running{gen: m.runGen, plan: p, sudo: sudo}
+	m.run = &running{gen: m.runGen, plan: p, sudo: sudo, started: m.now()}
 	return tea.Batch(m.step(), m.startProgress())
 }
 
@@ -539,6 +540,7 @@ func (m *Model) applyStep(msg stepMsg) tea.Cmd {
 func (m *Model) finish() tea.Cmd {
 	r := m.run
 	m.run = nil
+	m.ownEnded(r)
 	failed, notRun := 0, 0
 	var again []kittui.ItemID
 	for _, o := range r.outcomes {
@@ -701,18 +703,6 @@ func (m *Model) moreActionHints() []kittui.Hint {
 		hints = append(hints, kittui.Hint{Action: actResume, Label: textKeyResume})
 	}
 	return hints
-}
-
-// busyMark is the status mark of the header while a sequence runs.
-func (m *Model) busyMark() kittui.StatusMark {
-	r, t := m.run, m.text
-	word := t.Lookup(kindTexts[r.plan.kind].word)
-	n := min(len(r.outcomes)+1, r.plan.steps())
-	text := t.Lookup(textBusyShort, word, n, r.plan.steps())
-	if r.plan.kind != kindCheck {
-		text = t.Lookup(textBusyRun, word, n, r.plan.steps(), r.plan.stacks[n-1])
-	}
-	return kittui.StatusMark{Kind: kittui.StatusBusy, Text: text, Short: []string{t.Lookup(textBusyShort, word, n, r.plan.steps())}}
 }
 
 // modalFooter is the key line of a result or a question that fills the workspace.
