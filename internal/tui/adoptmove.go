@@ -71,7 +71,8 @@ func (m *Model) moveTargets(src foreignSource) []control.SourceStatus {
 	return out
 }
 
-// adoptTargetForm asks where the project goes, preselecting a source of its own, which the flow was before.
+// adoptTargetForm asks where the project goes, preselecting a source of its own. Without a target the hint says why
+// no source can take it and where to create one.
 func (m *Model) adoptTargetForm(src foreignSource, targets []control.SourceStatus) *settingsForm {
 	t := m.text
 	field := kittui.FormField{ID: "target", Kind: kittui.FieldChoice, Label: textFieldMoveTarget, Hint: textHintMoveTarget,
@@ -79,6 +80,9 @@ func (m *Model) adoptTargetForm(src foreignSource, targets []control.SourceStatu
 		Choices: []kittui.Choice{choice(moveOwn, textMoveOwn)}}
 	for _, s := range targets {
 		field.Choices = append(field.Choices, choice(s.Path, kittui.TextID(kittui.Escape(t.Lookup(textMoveInto, s.Path)))))
+	}
+	if len(targets) == 0 {
+		field.Hint = textHintMoveNone
 	}
 	return m.newSettingsForm(formAdoptTarget, textTitleAdopt, []kittui.FormField{field})
 }
