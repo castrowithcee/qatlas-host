@@ -20,6 +20,8 @@ var repairable = map[string]bool{
 	"transitions":     true,
 	"binary-replaced": true, "binary-replaced-deploy": true,
 	"hook-unit": true, "hook-active": true, "hook-rule": true, "hook-config-dir": true, "hook-folders": true,
+
+	"hook-config": true,
 }
 
 // instanceRepairable are the kinds of the checks of a rootless instance that offer a repair; the engine and the
