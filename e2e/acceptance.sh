@@ -224,6 +224,9 @@ acc_first_setup() {
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
 	tui_send Enter
+	# The saved form keeps the focus; Escape leaves it, so the digit of the next step switches the area.
+	tui_send Escape
+	sleep 0.3
 
 	step 'Settings: a webhook channel is added and its test message is sent'
 	tui_subtab Notifications
