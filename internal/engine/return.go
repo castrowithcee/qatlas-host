@@ -35,6 +35,8 @@ type ReturnPlan struct {
 	Steps  []VersionStep
 	Data   ReturnData
 	Backup string
+	// Head is the commit the working copy is at when CheckReturn made the plan; Return leaves it empty.
+	Head string
 }
 
 // ReturnResult is the outcome of a return that was started. Commit is the return's pushed commit, or the
@@ -84,7 +86,12 @@ func (e *Engine) CheckReturn(ctx context.Context, name, runID string, data Retur
 	if _, err := e.updateBase(ctx, b, name, st.Folder, head, true); err != nil {
 		return ReturnPlan{}, err
 	}
-	return e.returnPlan(ctx, b, st, runID, data)
+	plan, err := e.returnPlan(ctx, b, st, runID, data)
+	if err != nil {
+		return ReturnPlan{}, err
+	}
+	plan.Head = head
+	return plan, nil
 }
 
 // Return sets the stack back to the image versions it had before the update run runID, as a run of its own with

@@ -28,6 +28,9 @@ type proposalHooks struct {
 	grants *grantService
 	// currentSettings returns the settings the stack has now, nil when it has none.
 	currentSettings func(stack string) (*control.StackSettings, error)
+	// rollbackCheck checks the way back of a stack to the state before an update run like return.check does; kinds
+	// of rollbacks are refused without it.
+	rollbackCheck func(ctx context.Context, stack, run string) (control.ReturnCheckResult, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -52,6 +55,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 	if kind == control.ProposalKindGrant {
 		return p.normalizeGrant(ctx, content)
+	}
+	if kind == control.ProposalKindRollback {
+		return p.normalizeRollback(ctx, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)

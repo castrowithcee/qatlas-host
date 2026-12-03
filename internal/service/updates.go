@@ -314,7 +314,7 @@ func returnArgs(raw json.RawMessage) (control.ReturnArgs, engine.ReturnData, err
 
 func returnCheckResult(a control.ReturnArgs, plan engine.ReturnPlan) control.ReturnCheckResult {
 	res := control.ReturnCheckResult{Stack: printable(a.Stack), Run: printable(plan.Run), Data: string(plan.Data),
-		Backup: printable(plan.Backup), Steps: make([]control.ReturnStepInfo, 0, len(plan.Steps))}
+		Backup: printable(plan.Backup), Head: printable(plan.Head), Steps: make([]control.ReturnStepInfo, 0, len(plan.Steps))}
 	for _, st := range plan.Steps {
 		res.Steps = append(res.Steps, control.ReturnStepInfo{Variable: printable(st.Variable), From: printable(st.From), To: printable(st.To)})
 	}
