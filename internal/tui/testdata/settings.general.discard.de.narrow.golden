@@ -2,11 +2,11 @@
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
  (Allgemein)Zugangsdaten Wartungsfenster +3›            
 ────────────────────────────────────────────────────────
-               ╔═══════════════════════════════════════╗
-> Design       ║ catppuccin mocha                    ▾ ║
-               ╚═══════════════════════════════════════╝
-               die Farben der Oberfläche                
-               ╭───────────────────────────────────────╮
+                   ╔═══════════════════════════════════╗
+> Design           ║ catppuccin mocha                ▾ ║
+                   ╚═══════════════════════════════════╝
+                   die Farben der Oberfläche            
+                   ╭───────────────────────────────────╮
   ╔═ Änderungen verwerfen ═══════════════════════════╗ │
   ║ ⚠ Die Änderungen an diesem Formular verwerfen?   ║─╯
   ║                                                  ║─╮
@@ -16,8 +16,8 @@
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
   ║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
   ╚══════════════════════════════════════════════════╝─╮
-  Symbole      │ Unicode                             ▾ │
-               ╰───────────────────────────────────────╯
+  Symbole          │ Unicode                         ▾ │
+                   ╰───────────────────────────────────╯
   …                                                     
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     

@@ -79,9 +79,9 @@ func waitFor(t *testing.T, ch <-chan struct{}, what string) {
 	}
 }
 
-// usageModel is the demo model at Stacks with the fake host service; what the stream sends arrives on the
+// ovUsageModel is the demo model at Stacks with the fake host service; what the stream sends arrives on the
 // returned channel and is applied with take.
-func usageModel(t *testing.T, f *fakeUsage) (*Model, chan tea.Msg) {
+func ovUsageModel(t *testing.T, f *fakeUsage) (*Model, chan tea.Msg) {
 	t.Helper()
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	sent := make(chan tea.Msg, 8)
@@ -133,7 +133,7 @@ func toArea(s string) kittui.AreaID { return kittui.AreaID(s) }
 
 func TestTheStreamRunsOnlyWhileTheOverviewIsShown(t *testing.T) {
 	f := newFakeUsage()
-	m, sent := usageModel(t, f)
+	m, sent := ovUsageModel(t, f)
 	if n, _ := f.counts(); n != 0 {
 		t.Fatalf("%d streams opened outside the overview", n)
 	}
@@ -164,7 +164,7 @@ func TestAServiceWithoutTheStreamOrWithItsLimitIsReadEveryRefresh(t *testing.T) 
 		t.Run(name, func(t *testing.T) {
 			f := newFakeUsage()
 			f.streamErr, f.read = control.NewError(code, "refused"), sample()
-			m, sent := usageModel(t, f)
+			m, sent := ovUsageModel(t, f)
 			send(m, "1")
 			take(t, m, sent) // the end of the stream: the single read follows at once
 			if _, r := f.counts(); r != 1 {
@@ -184,7 +184,7 @@ func TestAServiceWithoutTheStreamOrWithItsLimitIsReadEveryRefresh(t *testing.T) 
 
 func TestMissingValuesAreEmptyAndAnUnreachableServiceIsShown(t *testing.T) {
 	f := newFakeUsage()
-	m, sent := usageModel(t, f)
+	m, sent := ovUsageModel(t, f)
 	send(m, "1")
 	waitFor(t, f.started, "the stream to open")
 	f.emit <- control.HostUsageResult{Memory: sample().Memory}
@@ -196,7 +196,7 @@ func TestMissingValuesAreEmptyAndAnUnreachableServiceIsShown(t *testing.T) {
 
 	down := newFakeUsage()
 	down.streamErr = errors.New("connection refused")
-	m, sent = usageModel(t, down)
+	m, sent = ovUsageModel(t, down)
 	send(m, "1")
 	take(t, m, sent)
 	if screen := m.render(); !strings.Contains(screen, "cannot be reached") {
@@ -208,7 +208,7 @@ func TestMissingValuesAreEmptyAndAnUnreachableServiceIsShown(t *testing.T) {
 }
 
 // goldenOverview draws the overview with the given state of the load section.
-func goldenOverview(t *testing.T, prefix string, set func(*usageState)) {
+func goldenOverview(t *testing.T, prefix string, set func(*ovUsageState)) {
 	t.Helper()
 	for name, lang := range goldenLangs {
 		for size, width := range goldenSizes {
@@ -226,11 +226,11 @@ func goldenOverview(t *testing.T, prefix string, set func(*usageState)) {
 }
 
 func TestGoldenOverviewUsage(t *testing.T) {
-	goldenOverview(t, "overview.usage", func(u *usageState) { s := sample(); u.cur = &s })
+	goldenOverview(t, "overview.usage", func(u *ovUsageState) { s := sample(); u.cur = &s })
 }
 
 func TestGoldenOverviewUsageFallback(t *testing.T) {
-	goldenOverview(t, "overview.usage.fallback", func(u *usageState) {
+	goldenOverview(t, "overview.usage.fallback", func(u *ovUsageState) {
 		s := sample()
 		s.Swap = &usage.Memory{TotalBytes: 2 << 30, UsedBytes: 1 << 30, AvailableBytes: 1 << 30}
 		u.cur, u.reason = &s, textUsageNoStream
@@ -238,5 +238,5 @@ func TestGoldenOverviewUsageFallback(t *testing.T) {
 }
 
 func TestGoldenOverviewUsageUnreachable(t *testing.T) {
-	goldenOverview(t, "overview.usage.down", func(u *usageState) { u.err = errors.New("connection refused") })
+	goldenOverview(t, "overview.usage.down", func(u *ovUsageState) { u.err = errors.New("connection refused") })
 }

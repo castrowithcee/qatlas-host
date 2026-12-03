@@ -14,7 +14,7 @@ const areaOverview kittui.AreaID = "overview"
 
 // overviewState holds what the sections of the overview keep between drawings.
 type overviewState struct {
-	usage usageState
+	usage ovUsageState
 	// visible is set while the overview is the area shown, so the readings it needs start once per visit.
 	visible bool
 	// key and idx name the selected item; items are those of the last drawing, which the keys move over.

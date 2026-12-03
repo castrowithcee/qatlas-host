@@ -34,9 +34,9 @@ func (h *HostChannel) Usage(ctx context.Context) (res control.HostUsageResult, e
 	return res, err
 }
 
-// usageState is the live reading of the load. The stream runs only while the overview is shown; without it the
+// ovUsageState is the live reading of the load. The stream runs only while the overview is shown; without it the
 // section reads one measurement per refresh and says why.
-type usageState struct {
+type ovUsageState struct {
 	shown  bool
 	cancel context.CancelFunc // set while a stream is open
 	gen    int                // separates the messages of a stream that was closed

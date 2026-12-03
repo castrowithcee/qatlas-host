@@ -1,7 +1,7 @@
 ---
 title: Shared dialogs
 order: 10
-keywords: [dialogs, questions, sudo, results]
+keywords: [usage line, dialogs, questions, sudo, results]
 ---
 # Shared dialogs
 
@@ -14,5 +14,7 @@ Several areas open the same questions, forms and results. Their pages are collec
 - Files: the forms to create, rename and copy an entry, the editor questions and the secrets question.
 - Forms: discarding changes and the result of a setting.
 - Quit and copy: the question before quitting, the lines after the end and how to copy text.
+
+The usage line under the header shows the load of this host. Switch it with the command `usage` or in Settings > General.
 
 Nothing runs before you answer. {no} cancels every question, and {enter} takes the answer marked as the default, which is always the harmless one.
