@@ -167,7 +167,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 of the action log is intact, as 'qhost audit verify' checks it\n" +
 	"  deploy service only when 'deploy-service setup' ran, else one info finding says so: the\n" +
 	"                 unit equals the one of this release and is valid; systemd reports it active; the tmpfiles rule\n" +
-	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; /etc/qhost-deploy\n" +
+	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; the socket and lock\n" +
+	"                 in /run/qhost-deploy belong to no other user; /etc/qhost-deploy\n" +
 	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
 	"                 group qhost-deploy of earlier setups are gone\n" +
 	"  deploy instances  for each rootless engine set up with 'deploy-service setup --rootless', else one info\n" +

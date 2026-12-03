@@ -2,6 +2,7 @@
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
    Users   Groups   Folders  (Proposals)  Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                                          [ N reject ] [ A run ]
   PROPOSAL  KIND           FROM  REASON                    SUBMITTED    STATE   
   ──────────────────────────────────────────────────────────────────────────────
   h-0001    host change    ben   Cleo needs to build ima…  10-30 16:00  open    
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-enter details  / search  A run  N reject  R reload  q quit  ? help  k keys      
+enter details  / search  m menu  R reload  1-6 area  q quit  ? help  k keys  5/5

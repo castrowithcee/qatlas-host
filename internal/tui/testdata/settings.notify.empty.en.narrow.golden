@@ -2,6 +2,7 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   ‹+2 Maintenance window(Notifications)Webhooks Backups 
 ────────────────────────────────────────────────────────
+                                               [ n add ]
   No notification channels. n adds one.                 
                                                         
                                                         
@@ -20,5 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
-n add  esc back  R reload  q quit  ? help  k keys       
+s send test  esc back  R reload  q quit  ? help  k keys 

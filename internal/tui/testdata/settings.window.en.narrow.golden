@@ -2,13 +2,13 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
+                      [ n own window ] [ e host window ]
 ╭─ Maintenance window ─────────────────── host window ─╮
 │ days: sun                                            │
 │ start: 03:00, duration: 2h, time zone: UTC           │
 │ maintenance window closed                            │
 │ next opening: Sat 2026-10-31 03:00                   │
 ╰──────────────────────────────────────────────────────╯
-                                                        
                                                         
                                                         
                                                         

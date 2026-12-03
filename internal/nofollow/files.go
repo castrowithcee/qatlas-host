@@ -14,6 +14,7 @@ import (
 // Info is what Lstat reports about a child.
 type Info struct {
 	Mode fs.FileMode // permission bits plus fs.ModeDir, fs.ModeSymlink or fs.ModeIrregular
+	UID  uint32
 	GID  uint32
 }
 
@@ -36,7 +37,7 @@ func (d *Dir) Lstat(name string) (Info, error) {
 	default:
 		mode |= fs.ModeIrregular
 	}
-	return Info{Mode: mode, GID: st.Gid}, nil
+	return Info{Mode: mode, UID: st.Uid, GID: st.Gid}, nil
 }
 
 // OpenFile opens the child file name with os flags. O_NOFOLLOW is always set, so a link as the file is refused

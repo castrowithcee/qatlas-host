@@ -2,6 +2,7 @@
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
    Users   Groups   Folders   Proposals   Changes  (Log)                        
 ────────────────────────────────────────────────────────────────────────────────
+                                                                  [ W save log ]
   Service: host                                                                 
   Chain of hashes intact: 2 days with 42 entries checked.                       
                                                                                 
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-H service  / search  W save log  m menu  R reload  q quit  ? help  k keys       
+H service  / search  m menu  R reload  1-6 area  q quit  ? help  k keys      1/3

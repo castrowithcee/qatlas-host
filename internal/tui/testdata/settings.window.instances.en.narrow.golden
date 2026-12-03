@@ -2,6 +2,7 @@
   1 Stacks 2 Runs[3 Settings]4 Containers +2›           
   ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
+       [ H instance ] [ n own window ] [ e host window ]
   Instance: system                                      
 ╭─ system ─────────────────────────────── host window ─╮
 │ days: sun                                            │
@@ -26,5 +27,4 @@
                                                         
                                                         
                                                         
-                                                        
-H instance  esc back  R reload  q quit  ? help  k keys  
+esc back  R reload  q quit  ? help  k keys              
