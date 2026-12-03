@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
 
@@ -23,18 +24,20 @@ const (
 )
 
 // diagnose writes the last log lines of every container that is not ready, and for an unhealthy one the last
-// output of its healthcheck. It reads only; every failure is a log line.
-func (x *Executor) diagnose(ctx context.Context, st stacks.Stack, log Logger) {
+// output of its healthcheck. It returns the findings of the containers, see finding. It reads only; every
+// failure is a log line.
+func (x *Executor) diagnose(ctx context.Context, st stacks.Stack, log Logger) (found engine.Findings) {
 	ctx, cancel := context.WithTimeout(ctx, diagnoseTimeout)
 	defer cancel()
 	all, err := x.Ps(ctx, st, log)
 	if err != nil {
 		log.Printf("diagnosis: the containers cannot be listed: %v", err)
-		return
+		return found
 	}
 	bad := notReady(all)
 	if len(bad) > diagnoseContainers {
 		log.Printf("diagnosis: %d containers are not ready, showing the first %d", len(bad), diagnoseContainers)
+		found.More = len(bad) - diagnoseContainers
 		bad = bad[:diagnoseContainers]
 	}
 	for _, c := range bad {
@@ -48,7 +51,11 @@ func (x *Executor) diagnose(ctx context.Context, st stacks.Stack, log Logger) {
 			x.diagnoseOutput(ctx, log, "last healthcheck output", diagnoseHealthLine, diagnoseHealthByte,
 				"container", "inspect", "--format", "{{json .State.Health.Log}}", c.ID)
 		}
+		if f, ok := x.finding(ctx, log, c); ok {
+			found.Containers = append(found.Containers, f)
+		}
 	}
+	return found
 }
 
 // notReady returns the containers that do not run or whose healthcheck is not healthy.

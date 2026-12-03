@@ -179,11 +179,12 @@ func (d redactingDeployer) Check(ctx context.Context, st stacks.Stack, log *engi
 }
 
 // Diagnose implements engine.FailureDiagnoser; a deployer without it has nothing to say.
-func (d redactingDeployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) {
+func (d redactingDeployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) engine.Findings {
 	d.r.register(st)
 	if g, ok := d.next.(engine.FailureDiagnoser); ok {
-		g.Diagnose(ctx, st, log)
+		return g.Diagnose(ctx, st, log)
 	}
+	return engine.Findings{}
 }
 
 func (d redactingDeployer) Restore(ctx context.Context, st stacks.Stack, id string, log *engine.Log) error {

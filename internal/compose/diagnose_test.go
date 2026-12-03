@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 )
 
 const (
@@ -19,7 +21,8 @@ type diagRunner struct {
 	ps      string
 	logs    map[string]string
 	inspect map[string]string
-	fail    map[string]error // by container id
+	state   map[string]string // answers of the state inspect, by container id
+	fail    map[string]error  // by container id
 	calls   []Command
 }
 
@@ -32,6 +35,9 @@ func (r *diagRunner) Run(_ context.Context, c Command) (Result, error) {
 		}
 		if c.Args[0] == "logs" {
 			return Result{Output: []byte(r.logs[id])}, nil
+		}
+		if strings.Contains(strings.Join(c.Args, " "), "OOMKilled") {
+			return Result{Output: []byte(r.state[id])}, nil
 		}
 		return Result{Output: []byte(r.inspect[id])}, nil
 	}
@@ -50,11 +56,17 @@ const diagPS = `{"ID":"` + idWeb + `","Service":"web","State":"running","Health"
 
 func diagnoseWith(t *testing.T, r *diagRunner) string {
 	t.Helper()
+	text, _ := diagnoseFindings(t, r)
+	return text
+}
+
+func diagnoseFindings(t *testing.T, r *diagRunner) (string, engine.Findings) {
+	t.Helper()
 	d, _ := newDeployer(&fakeRunner{})
 	d.Exec.Runner = r
 	log := &fakeLog{}
-	d.Exec.diagnose(context.Background(), newStack(t, false), log)
-	return log.text()
+	found := d.Exec.diagnose(context.Background(), newStack(t, false), log)
+	return log.text(), found
 }
 
 func (r *diagRunner) docker(verb string) (n int) {
@@ -80,7 +92,7 @@ func TestDiagnoseWritesOnlyNotReadyContainersWithLogAndHealthcheck(t *testing.T)
 	if strings.Contains(text, "must not appear") || strings.Contains(text, "cache=") || strings.Contains(text, "old") {
 		t.Fatalf("log has too much:\n%s", text)
 	}
-	if r.docker("logs") != 2 || r.docker("container") != 1 {
+	if r.docker("logs") != 2 || r.docker("container") != 3 {
 		t.Fatalf("calls: %d logs, %d inspect", r.docker("logs"), r.docker("container"))
 	}
 }
@@ -147,5 +159,54 @@ func TestDiagnoseKeepsContainerTextOutOfFormatsAndInOneIndentedBlock(t *testing.
 	text := diagnoseWith(t, r)
 	if !strings.Contains(text, "  100%s %d") || !strings.Contains(text, "\n  backup 2026") {
 		t.Fatalf("log:\n%s", text)
+	}
+}
+
+const (
+	stateWeb = `{"state":"running","exit":0,"oom":false,"restarts":7,"health":"unhealthy"}`
+	stateDB  = `{"state":"exited","exit":137,"oom":true,"restarts":2,"health":""}`
+)
+
+func TestDiagnoseReturnsTheFindingsOfTheNotReadyContainersOnly(t *testing.T) {
+	r := &diagRunner{ps: diagPS, state: map[string]string{idWeb: stateWeb, idDB: stateDB, idOK: stateWeb}}
+	_, found := diagnoseFindings(t, r)
+	want := []engine.ContainerFinding{
+		{Service: "web", State: "running", Health: "unhealthy", Restarts: 7},
+		{Service: "db", State: "exited", ExitCode: 137, OOMKilled: true, Restarts: 2},
+	}
+	if found.More != 0 || len(found.Containers) != 2 || found.Containers[0] != want[0] || found.Containers[1] != want[1] {
+		t.Fatalf("findings = %+v", found)
+	}
+}
+
+func TestFindingsHoldNoTextOfTheContainer(t *testing.T) {
+	r := &diagRunner{ps: diagPS, logs: map[string]string{idDB: "password=hunter2-not-real", idWeb: "token=abc-not-real"},
+		inspect: map[string]string{idWeb: `[{"Output":"secret=xyz-not-real"}]`},
+		state:   map[string]string{idWeb: stateWeb, idDB: stateDB}}
+	_, found := diagnoseFindings(t, r)
+	if got := fmt.Sprintf("%+v", found); len(found.Containers) != 2 || strings.Contains(got, "not-real") {
+		t.Fatalf("findings = %s", got)
+	}
+}
+
+func TestFindingOfAnUnreadableContainerIsLeftOut(t *testing.T) {
+	r := &diagRunner{ps: diagPS, state: map[string]string{idWeb: `not json`, idDB: stateDB}}
+	text, found := diagnoseFindings(t, r)
+	if len(found.Containers) != 1 || found.Containers[0].Service != "db" || !strings.Contains(text, "the state cannot be read") {
+		t.Fatalf("findings = %+v\n%s", found, text)
+	}
+}
+
+func TestFindingsCountTheContainersLeftOut(t *testing.T) {
+	var ps []string
+	state := map[string]string{}
+	for i := 0; i < 12; i++ {
+		id := fmt.Sprintf("%012x", i+1)
+		ps = append(ps, fmt.Sprintf(`{"ID":"%s","Service":"s%02d","State":"exited"}`, id, i))
+		state[id] = stateDB
+	}
+	_, found := diagnoseFindings(t, &diagRunner{ps: strings.Join(ps, "\n"), state: state})
+	if len(found.Containers) != 8 || found.More != 4 {
+		t.Fatalf("findings = %d containers, %d more", len(found.Containers), found.More)
 	}
 }

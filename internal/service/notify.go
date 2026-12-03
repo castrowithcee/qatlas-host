@@ -91,7 +91,13 @@ func (n *notifyService) close() { n.disp.Close() }
 
 // runEvent is the engine's event hook. It only queues, so it returns at once whatever the channels do.
 func (n *notifyService) runEvent(ev engine.Event) {
-	n.disp.Submit(notifier.Event{Type: ev.Kind, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Cause: ev.Cause})
+	out := notifier.Event{Type: ev.Kind, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Cause: ev.Cause,
+		FindingsMore: ev.Findings.More}
+	for _, f := range ev.Findings.Containers {
+		out.Findings = append(out.Findings, notifier.Finding{Service: f.Service, State: f.State, Health: f.Health,
+			ExitCode: f.ExitCode, OOMKilled: f.OOMKilled, Restarts: f.Restarts})
+	}
+	n.disp.Submit(out)
 }
 
 // monitorEvent queues the notice of a failed or recovered container, of a halted repair or of a change of the

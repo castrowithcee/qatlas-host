@@ -371,6 +371,7 @@ scenario_deploy() {
 	log "scenario: failing healthcheck: run $failed_run rolled back, bad commit $bad reverted by $revert"
 	[ "$(remote_run_tag demo-cache "$failed_run" | cut -d ' ' -f 2)" = "$revert" ] || fail "the tag of the rolled-back run $failed_run is not on the revert commit $revert: $(remote_run_tag demo-cache "$failed_run")"
 	wait_for 'the webhook for the rolled-back run' 60 hook_seen /notify rolled-back demo-cache
+	hook_has /notify rolled-back '\"service\":\"cache\"' '\"health\":\"unhealthy\"' || fail 'the webhook of the rolled-back run does not name the unhealthy service cache'
 	log "scenario: the webhook receiver was told of the rolled-back run"
 
 	step 'a rolled-back commit is not run again by the next poll'

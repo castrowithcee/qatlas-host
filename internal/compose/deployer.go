@@ -128,8 +128,8 @@ func (d *Deployer) Check(ctx context.Context, st stacks.Stack, log *engine.Log) 
 }
 
 // Diagnose implements engine.FailureDiagnoser.
-func (d *Deployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) {
-	d.Exec.diagnose(ctx, st, log)
+func (d *Deployer) Diagnose(ctx context.Context, st stacks.Stack, log *engine.Log) engine.Findings {
+	return d.Exec.diagnose(ctx, st, log)
 }
 
 // Restore implements engine.Deployer.
