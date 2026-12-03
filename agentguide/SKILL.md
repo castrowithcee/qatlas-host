@@ -17,6 +17,7 @@ qhost runs as a service on a Linux host. It rolls out the Docker stacks of that 
 - The one exception is a standing grant. A person with sudo allows one user, for one stack, one of: `stack.restart`, `container.restart`, `update.check`, `update.run` (an update within the update rule of the stack). List the grants with `qhost grant list`.
 - A grant can never cover changes to the host, secrets, credentials, settings, sources, access or admin rights.
 - With read access you may propose a change of the setup or the host. A proposal holds configuration only: never put secrets, confirmed fingerprints or shell commands in it. A person reviews it and approves it with sudo. You cannot approve or reject a proposal.
+- With `--agent` as root, qhost refuses every `change` and `root` command with the code `agent-as-root` and changes nothing: an agent proposes a change, it does not make one. Reading and proposing still work.
 - Every function has a class: `read`, `propose`, `change` or `root`. If a command is refused, report it; do not look for a way around it.
 
 ## Safety rules
