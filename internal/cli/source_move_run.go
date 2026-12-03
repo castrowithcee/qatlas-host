@@ -113,8 +113,7 @@ func runConfirmedMove(c *cobra.Command, program *cobracli.Program, gate *cobracl
 		return err
 	}
 	if len(res.Blocks) > 0 {
-		return usageFailure("the move is blocked ("+strings.Join(issueCodesOf(res.Blocks), ", ")+"); nothing was changed",
-			"Fix each block as 'qhost source move "+res.Path+" --into "+res.Into+"' names it, then run the command again.")
+		return moveBlocked(res)
 	}
 	return gate.Run(cobracli.Request{Question: moveQuestion(res)}, func() error {
 		return executeMove(c, program, state, res)

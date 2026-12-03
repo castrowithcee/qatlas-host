@@ -295,7 +295,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	grantSvc.containerStack = containers.ownStack
 	projects, _ := cfg.Deployer.(projectRunner)
-	if err := registerInspectCommands(registry, repo, dock, projects, log); err != nil {
+	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
