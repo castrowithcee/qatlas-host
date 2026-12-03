@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
-   Benutzer  [Gruppen]  Ordner   Vorschläge   Änderungen   Protokoll                                                    
+   Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Mitglieder von media                                                                                                  
                                                                                                                         
@@ -37,4 +37,4 @@ Eine Rückfrage deckt alle Änderungen ab. Wessen primäre Gruppe dies ist, kann
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-space Umschalten  F2 Speichern  esc verwerfen                                  tab Nächstes Feld  shift+tab Voriges Feld
+space Umschalten  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten               tab Nächstes Feld  shift+tab Voriges Feld

@@ -1,7 +1,8 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
-   Users  [Groups]  Folders   Proposals   Changes   Log                                                                 
+   Users  (Groups)  Folders   Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                 [ d delete ] [ r rename ] [ e members ] [ n new group ]
       NAME        GID    MEMBERS                                                                                        
       ──────────────────────────                                                                                        
   ▾ ■ Groups (5)                                                                                                        
@@ -14,12 +15,11 @@
       root        0      root                                                                                           
       daemon      1      daemon                                                                                         
       adm         4                                                                                                     
-      sudo        27     ada,ben                                                                                        
-      users       100       ╔═ Change the host ════════════════════════════════════════════╗                            
-      qhost       998    ada║ ⚠ Delete the group backup-ops.                               ║                            
-      docker      999    ada║                                                              ║                            
-      nogroup     65534  nob║ Runs with sudo, goes into the journal and can be undone.     ║                            
-                            ║ $ groupdel backup-ops                                        ║                            
+      sudo        27     ada╔═ Change the host ════════════════════════════════════════════╗                            
+      users       100       ║ ⚠ Delete the group backup-ops.                               ║                            
+      qhost       998    ada║                                                              ║                            
+      docker      999    ada║ Runs with sudo, goes into the journal and can be undone.     ║                            
+      nogroup     65534  nob║ $ groupdel backup-ops                                        ║                            
                             ║                                                              ║                            
                             ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
                             ║ y yes, with sudo  n/esc/enter cancel                         ║                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                    5/13
+? help  k keys                                                                                                      5/13

@@ -1,7 +1,8 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
-   Benutzer   Gruppen   Ordner   Vorschläge  [Änderungen]  Protokoll                                                    
+   Benutzer   Gruppen   Ordner   Vorschläge  (Änderungen)  Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    [ enter rückgängig ]
   ZEIT              VON   ÄNDERUNG                                                        ERGEBNIS            RÜCKGÄNGIG
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > 2026-11-02 09:00  ada   Change /srv/media: owner cleo, group media; the owner gets re…  erledigt            möglich   
@@ -31,10 +32,9 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 ╭─ 20261102T090000.000000Z-a1b2c3 ─────────────────────────────────────────────────────────────────────────────────────╮
 │ Rückgängig: Restore the previous owner, group and permissions of the folder /srv/media.                              │
 │ $ chown -h -- 1000:1000 /srv/media                                                                                   │
 │ $ chmod -- 0755 /srv/media                                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter rückgängig  / Suchen  m Menü  R Neu laden  1-6 Bereich  q Beenden                               ↑/↓ Auswählen  1/3
+/ Suchen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                              ↑/↓ Auswählen  1/3

@@ -1,7 +1,8 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
-           [ u check registries ] [ U update ] [ o log ]
+  [ b backup ] [ e update rules ] [ U update ] [ o log ]
+│ failed  10-29 02:00  poll  850ms                     │
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
@@ -24,5 +25,4 @@
 │   To do: Add the line 'secrets.env' to the           │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-B back to before update  e update rules  b backup       
-I compose  n set secret  R reload  q quit               
+u check registries  R reload  q quit  ? help  k keys    

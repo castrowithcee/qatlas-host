@@ -1,6 +1,6 @@
-◆ qhost  Wartungsfenster zu                             [esc] Zurück  [F9] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-  [Benutzer]  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
+  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
   Neuer Benutzer                                                                
                                                                                 
@@ -19,6 +19,6 @@ Der Benutzer muss das Startpasswort beim ersten Login ändern.
                   Optional. Öffentliche Schlüssel einfügen, einer je Zeile. Sie 
                   werden nicht angezeigt.                                       
                                                                                 
+                                                                                
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-enter Neue Zeile  F2 Speichern  esc verwerfen                                   
-                                       tab Nächstes Feld  shift+tab Voriges Feld
+enter Neue Zeile  F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten              

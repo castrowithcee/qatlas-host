@@ -21,7 +21,7 @@ func TestTheDetailBarOffersOnlyPossibleActionsInOrder(t *testing.T) {
 	send(m, "enter")
 	stack, _ := m.detailStack()
 	m.runData = nil
-	if got := barIDs(m); len(got) != 6 || got[0] != actContainerLogs || got[1] != actUpdate || got[2] != actCheck || got[3] != actEdit || got[4] != actBackup || got[5] != actDataDirs {
+	if got := barIDs(m); len(got) != 6 || got[0] != actContainerLogs || got[1] != actUpdate || got[2] != actEdit || got[3] != actBackup || got[4] != actCheck || got[5] != actDataDirs {
 		t.Fatalf("bar without a rollback: %v", got)
 	}
 	m.runData = []runRow{{stack: stack, engine: m.stackEngineOf(stack), trigger: "update", result: "succeeded"}}

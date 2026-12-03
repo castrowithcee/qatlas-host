@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers  [5 Proposals]  6 System       
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
@@ -20,5 +20,5 @@
     !! backup.command[2]                                                        
        - before: -                                                              
        + after:  "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz
-esc back  space show content  m menu  R reload  1-6 area  q quit                
-                                                               ↑/↓ scroll  18/30
+       https://backup.example.test/upload/end-of-the-command"                   
+esc back  space show content  m menu  R reload  1-6 area  q quit  ? help  k keys

@@ -1,18 +1,18 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-  [Users]  Groups   Folders   Proposals   Changes   Log                         
+  (Users)  Groups   Folders   Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                        [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS             
       ─────────────────────────────────────────────────────────────             
   ▾ ■ Users (3)                                                                 
-      ada        1000   yes                 yes     unknown                     
-      be╔═ Change the host ════════════════════════════════════════════╗        
->     cl║ ⚠ Make cleo an administrator with access to qhost.           ║        
-  ▾ ■ Sy║                                                              ║        
-      ro║ Admin and Docker rights allow practically everything on this ║        
-      da║ host. Runs with sudo, goes into the journal and can be       ║        
-      no║ undone.                                                      ║        
-        ║ $ usermod -aG sudo,qhost cleo                                ║        
+      ad╔═ Change the host ════════════════════════════════════════════╗        
+      be║ ⚠ Make cleo an administrator with access to qhost.           ║        
+>     cl║                                                              ║        
+  ▾ ■ Sy║ Admin and Docker rights allow practically everything on this ║        
+      ro║ host. Runs with sudo, goes into the journal and can be       ║        
+      da║ undone.                                                      ║        
+      no║ $ usermod -aG sudo,qhost cleo                                ║        
 ╭─ cleo ║                                                              ║───────╮
 │ Home: ║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
 │ Primar║ y yes, with sudo  n/esc/enter cancel                         ║       │
@@ -21,4 +21,4 @@
 │ Login: unknown                                                               │
 │ Login state and SSH keys are shown to root only.                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             3/6
+? help  k keys                                                               3/6

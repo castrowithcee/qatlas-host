@@ -1,7 +1,9 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
-           [ u check registries ] [ U update ] [ o log ]
+  [ b backup ] [ e update rules ] [ U update ] [ o log ]
+│ 20261023T031000Z-4567cdef                            │
+│   10-23 03:10  11.0 MiB                              │
 │ 20261016T031000Z-89abcdef                            │
 │   0 B  incomplete                                    │
 ╰──────────────────────────────────────────────────────╯
@@ -19,6 +21,4 @@
 │ succeeded  10-30 14:02  update  48s                  │
 │   20261030T140200Z-0000000c                          │
 │ failed  10-29 02:00  poll  850ms                     │
-│   20261029T020000Z-00000010                          │
-B back to before update  e update rules  b backup       
-I compose  n set secret  R reload  q quit               
+u check registries  R reload  q quit  ? help  k keys    

@@ -17,7 +17,7 @@ func (m *Model) quit() tea.Cmd {
 		return m.quitNow()
 	}
 	// The question takes the keys, so nothing may stay open in front of it.
-	m.helpOpen, m.cmdline, m.pnav = false, nil, nil
+	m.helpOpen, m.keyOv, m.cmdline, m.pnav = false, nil, nil, nil
 	prev := m.modal
 	t := m.text
 	m.askQuestion(kittui.DialogSpec{Title: textTitleQuit, Question: t.Lookup(textAskQuit), Consequence: t.Lookup(textWhatQuit),

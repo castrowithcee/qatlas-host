@@ -1,6 +1,7 @@
-◆ qhost   ◎ System ▾             [esc] Zurück  [?] Hilfe
-> [Benutzer]                                            
+◆ qhost   ◎ System ▾    Wartungsfenster zu  [esc] Zurück
+>(Benutzer)Gruppen Ordner Vorschläge Änderungen +1›     
 ────────────────────────────────────────────────────────
+         [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN       DOCKER  LOGIN    
       ──────────────────────────────────────────────────
   ▾ ■ Benutzer (3)                                      
@@ -10,5 +11,4 @@
 │ Home: /home/ada                                      │
 │ Primäre Gruppe: ada                                  │
 ╰──────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  ← vorherige Seite             
-→ nächste Seite  R Neu laden  q Beenden                 
+enter ändern  / Suchen  q Beenden  ? Hilfe  k Tasten    

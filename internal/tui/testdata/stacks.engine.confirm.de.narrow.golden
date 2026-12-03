@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                            [?] Hilfe
+◆ qhost                                                       Wartungsfenster zu
   [1 Stacks]  2 Läufe   3 Einstellungen   4 Container   5 Vorschläge   6 System 
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?            
@@ -21,4 +21,4 @@
     demo/compose.yaml                                                           
                                                                                 
   Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausge…
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen         ↑/↓ Scrollen  20/44
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Tasten    20/44

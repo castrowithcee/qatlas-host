@@ -1,7 +1,8 @@
-◆ qhost  maintenance window closed                                                                  [esc] back  [?] help
+◆ qhost                                                                            maintenance window closed  [esc] back
    1 ▤ Stacks   2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals  [6 ◎ System]                                  
-   Users   Groups  [Folders]  Proposals   Changes   Log                                                                 
+   Users   Groups  (Folders)  Proposals   Changes   Log                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                            [ e change ]
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                                                         │
 │ Owner cleo may: read and write                                                                                       │
@@ -10,7 +11,6 @@
 │ Mode: 0750                                                                                                           │
 │ This is a system path: a wrong owner or permission here can break the host.                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                             ╔═ Change the host ════════════════════════════════════════════╗                            
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
+? help  k keys                                                                                                          

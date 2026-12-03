@@ -1,7 +1,7 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
-          [ u Registries prüfen ] [ U update ] [ o Log ]
+ [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -43,5 +43,5 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                            │
 │   10-30 14:01  12.0 MiB                              │
-B zurück auf Stand davor  e Update-Regeln  b Backup     
-I Compose  n Geheimnis setzen  R Neu laden  q Beenden   
+│ 20261023T031000Z-4567cdef                            │
+R Neu laden  q Beenden  ? Hilfe  k Tasten               

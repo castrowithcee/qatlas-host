@@ -9,8 +9,7 @@ import (
 )
 
 func (m *Model) openHelp() {
-	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Screen: m.helpScreen(),
-		Global: []kittui.ActionID{actHelp, actArea, actReload, actBack, actQuit}, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
+	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -23,25 +22,32 @@ func (m *Model) openHelp() {
 // which do not handle it, so the help opens over them and closing it returns to them with their input.
 func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	if m.helpOpen {
-		if act, handled := m.help.Update(msg); handled {
-			if act != "" {
-				m.helpOpen = false
-			}
-			return nil, true
+		if act, handled := m.helpPart().Update(msg); handled {
+			return m.helpAnswer(act, &msg), true
 		}
 		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
 			return m.quit(), true
 		}
 		return nil, true
 	}
+	return nil, m.openByKey(msg)
+}
+
+// openByKey opens the help or the key overview for the key of its way in, and reports whether it did.
+func (m *Model) openByKey(msg tea.KeyPressMsg) bool {
 	id, ok := m.keys.Match(msg, kittui.InputNavigation)
 	// The dialog and the form do not handle the question mark, so it is taken here where it types nothing.
 	byMark := id == actHelp && m.helpFocus() != kittui.InputText && (m.modal != nil || m.formFocused())
-	if ok && (id == actHelpF9 || byMark) {
+	switch {
+	case ok && (id == actHelpF9 || byMark):
 		m.openHelp()
-		return nil, true
+	// k is reserved for the key overview, so no other binding of it exists; f4 reaches it from a text field too.
+	case ok && (id == kittui.ActionKeysF4 || id == kittui.ActionKeys && m.helpFocus() != kittui.InputText):
+		m.openKeyOverview()
+	default:
+		return false
 	}
-	return nil, false
+	return true
 }
 
 // helpFocus is what a key press does right now, where a dialog with an input counts as text.
@@ -52,13 +58,13 @@ func (m *Model) helpFocus() kittui.InputFocus {
 	return m.input()
 }
 
-// headerKeys names the way to the help: f9 where the question mark types a character, else the question mark.
-func (m *Model) headerKeys() []kittui.Hint {
+// helpHint names the way to the help: f9 where the question mark types a character, else the question mark.
+func (m *Model) helpHint() kittui.Hint {
 	act := actHelp
 	if m.helpFocus() == kittui.InputText {
 		act = actHelpF9
 	}
-	return []kittui.Hint{{Action: act, Label: kittui.TextKeyHelp}}
+	return kittui.Hint{Action: act, Label: kittui.TextKeyHelp, Kind: kittui.HintAlways}
 }
 
 // helpScreen are the keys the help lists for the screen it was opened from.

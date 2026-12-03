@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container  [5 ◈ Vorschläge]  6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Vorschlag p-0011 freigeben und diese Einstellungen auf den Stack demo anwenden?                                     
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-y ja, ausführen  n/esc/enter abbrechen                                                                      ↑/↓ Scrollen
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten                                                   ↑/↓ Scrollen

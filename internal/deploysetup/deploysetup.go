@@ -55,6 +55,8 @@ type Host struct {
 	Chown func(path string, uid, gid int) error
 	// Lstat reads the owner and mode of the channel directory; nil reads the real one.
 	Lstat func(path string) (os.FileInfo, error)
+	// Foreign reports whether a file owner is not the service; nil means any user but the one running the setup.
+	Foreign func(uid uint32) bool
 }
 
 // UnitPath is the path of the installed unit on the host.
@@ -158,6 +160,7 @@ func (h Host) Plan(ctx context.Context) (Plan, error) {
 	}
 
 	h.planChannelDir(&plan, ep)
+	h.planStaleChannel(&plan, ep)
 
 	if !h.ownDir(configDir, configDirMode) {
 		add("mkdir "+configDir+" (root, mode 0755)", func(context.Context) error {

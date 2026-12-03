@@ -1,5 +1,5 @@
-◆ qhost  maintenance window closed              [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                        maintenance window closed
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
                    [ p pause ] [ U update ] [ a deploy ]
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
@@ -10,5 +10,5 @@
   [ ] photo-album  2.0.1    error      roll…  1 error   
 > [ ] web-shop     5.2.0,…  6.0.0 (m…  runn…  none      
   [x] wiki         1.41.0   unchecked  pinn…  2 warnings
-enter details  / search  space tick  u check registries 
-* check all  n add  m menu  R reload  1-6 area  q quit  
+                                                        
+enter details  / search  space tick  ? help  k keys     

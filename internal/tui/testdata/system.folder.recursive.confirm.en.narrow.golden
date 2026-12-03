@@ -1,15 +1,15 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-   Users   Groups  [Folders]  Proposals   Changes   Log                         
+   Users   Groups  (Folders)  Proposals   Changes   Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                                                    [ e change ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                 │
-│ Owner cleo may: read and write                                               │
-│ Group ╔═ Change the host ════════════════════════════════════════════╗       │
-│ Everyo║ ⚠ Change /srv/media and everything below it: owner cleo,     ║       │
-│ Mode: ║   group media; the owner may read and write, the group read, ║       │
-╰───────║   everyone else nothing.                                     ║───────╯
-        ║                                                              ║        
+│ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
+│ Group ║ ⚠ Change /srv/media and everything below it: owner cleo,     ║       │
+│ Everyo║   group media; the owner may read and write, the group read, ║       │
+│ Mode: ║   everyone else nothing.                                     ║       │
+╰───────║                                                              ║───────╯
         ║ 42 entries change: the folder and everything below it. Runs  ║        
         ║ with sudo, goes into the journal and can be undone.          ║        
         ║ $ chown -R -h -- cleo:media /srv/media                       ║        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
+? help  k keys                                                                  

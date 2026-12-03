@@ -1,7 +1,8 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
-   Benutzer  [Gruppen]  Ordner   Vorschläge   Änderungen   Protokoll                                                    
+   Benutzer  (Gruppen)  Ordner   Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                       [ d löschen ] [ r umbenennen ] [ e Mitglieder ] [ n neue Gruppe ]
       NAME         GID    MITGLIEDER                                                                                    
       ──────────────────────────────                                                                                    
   ▾ ■ Gruppen (5)                                                                                                       
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter/e Mitglieder  / Suchen  n neue Gruppe  r umbenennen  d löschen  m Menü  R Neu laden  1-6 Bereich  q Beenden       
-                                                                                                     ↑/↓ Auswählen  1/13
+enter Mitglieder  / Suchen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten           ↑/↓ Auswählen  1/13

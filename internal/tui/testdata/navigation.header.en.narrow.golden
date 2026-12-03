@@ -1,5 +1,6 @@
-◆ qhost  [Users ▾]  window closed   [esc] back  [?] help
+◆ qhost   System ▾ ›[Users ▾]  window closed  [esc] back
 ────────────────────────────────────────────────────────
+                [ d delete ] [ e change ] [ n new user ]
       NAME       UID    ADMIN            DOCKER  LOGIN  
       ──────────────────────────────────────────────────
   ▾ ■ Users (3)                                         
@@ -10,5 +11,4 @@
 │ Primary group: ada                                   │
 │ Further groups: -                                    │
 ╰──────────────────────────────────────────────────────╯
-enter/e change  / search  n new user  d delete  tab zone
-m menu  R reload  1-6 area  q quit                   1/6
+enter change  / search  R reload  q quit  ? help  k keys

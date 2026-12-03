@@ -1,7 +1,8 @@
-◆ qhost  Wartungsfenster zu                                                                      [esc] Zurück  [?] Hilfe
+◆ qhost                                                                                 Wartungsfenster zu  [esc] Zurück
    1 ▤ Stacks   2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge  [6 ◎ System]                            
-   Benutzer   Gruppen  [Ordner]  Vorschläge   Änderungen   Protokoll                                                    
+   Benutzer   Gruppen  (Ordner)  Vorschläge   Änderungen   Protokoll                                                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                            [ e ändern ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Art: Ordner                                                                                                          │
 │ Besitzer cleo darf: lesen und schreiben                                                                              │
@@ -36,5 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-e ändern  esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden                                                       
+esc Zurück  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten                                              

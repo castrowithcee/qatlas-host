@@ -1,5 +1,5 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  1 2 3 4 [5 Vorschläge] 6                              
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+  ‹+2 3 Einstellungen 4 Container[5 Vorschläge]6 System 
 ────────────────────────────────────────────────────────
   ⚠ Vorschlag p-0011 freigeben und diese Einstellungen  
     auf den Stack demo anwenden?                        
@@ -37,4 +37,4 @@
       fp-p-0011 --confirm --output json                 
                                                         
                                                         
-y ja, ausführen  n/esc/enter abbrechen      ↑/↓ Scrollen
+y ja, ausführ…  n/esc/enter abbrechen  ? Hilfe  k Tasten

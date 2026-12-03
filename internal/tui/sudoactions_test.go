@@ -394,7 +394,7 @@ func TestOtherSettingsFormsWithoutRootUseTheSameCommand(t *testing.T) {
 	}{
 		{"backup", toKeep, keys("backspace", "4"), "Backup of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Backup != nil && s.Update != nil }},
 		{"compose", toComposeForm, keys("enter", "J", "esc"), "Compose files of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Compose != nil && s.Backup != nil }},
-		{"check", keys("enter", "k"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
+		{"check", keys("enter", "%"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)

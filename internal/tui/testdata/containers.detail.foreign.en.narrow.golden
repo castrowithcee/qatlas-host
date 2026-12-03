@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings  [4 Containers]  5 Proposals   6 System       
 ────────────────────────────────────────────────────────────────────────────────
                                                [ n adopt ] [ S start ] [ o log ]
@@ -20,5 +20,5 @@
 ╭─ Health check ───────────────────────────────────────────────────────────────╮
 │ no health check                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc back  X stop  Z restart  m menu  R reload  1-6 area  q quit                 
-                                                               ↑/↓ scroll  18/33
+╭─ Ports ──────────────────────────────────────────────────────────────────────╮
+esc back  X stop  Z restart  m menu  R reload  1-6 area  q quit  ? help  k keys 

@@ -1,4 +1,4 @@
-◆ qhost  maintenance window closed                                                                             [F9] help
+◆ qhost                                                                                        maintenance window closed
   [1 ▤ Stacks]  2 ▶ Runs   3 ⚙ Settings   4 ▦ Containers   5 ◈ Proposals   6 ◎ System                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
@@ -11,4 +11,4 @@
   [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝  2 warnings          
                                                                                                                         
                                                                                                                         
-enter details                                                                                            ↑/↓ choose  1/6
+enter details  F9 help  F4 keys                                                                          ↑/↓ choose  1/6

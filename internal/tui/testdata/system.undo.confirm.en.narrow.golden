@@ -1,13 +1,13 @@
-◆ qhost  maintenance window closed                          [esc] back  [?] help
+◆ qhost                                    maintenance window closed  [esc] back
    1 Stacks   2 Runs   3 Settings   4 Containers   5 Proposals  [6 System]      
-   Users   Groups   Folders   Proposals  [Changes]  Log                         
+   Users   Groups   Folders   Proposals  (Changes)  Log                         
 ────────────────────────────────────────────────────────────────────────────────
+                                                                  [ enter undo ]
   TIME              BY    CHANGE                                RESULT  UNDO    
-  ──────────────────────────────────────────────────────────────────────────────
-> 2026-1╔═ Change the host ════════════════════════════════════════════╗possible
-  2026-1║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║-       
+  ──────╔═ Change the host ════════════════════════════════════════════╗────────
+> 2026-1║ ⚠ Undo the change: Change /srv/media: owner cleo, group      ║possible
   2026-1║   media; the owner gets read and write, the group read,      ║-       
-        ║   everyone else nothing.                                     ║        
+  2026-1║   everyone else nothing.                                     ║-       
         ║                                                              ║        
         ║ Runs with sudo and goes into the journal. The undo itself    ║        
         ║ cannot be undone.                                            ║        
@@ -21,4 +21,4 @@
 │ $ chow╚══════════════════════════════════════════════════════════════╝       │
 │ $ chmod -- 0755 /srv/media                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             1/3
+? help  k keys                                                               1/3

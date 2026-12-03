@@ -1,7 +1,8 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-  [Benutzer]  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
+  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
       ───────────────────────────────────────────────────────────────           
   ▾ ■ Benutzer (3)                                                              
@@ -20,5 +21,4 @@
 │ Login: unbekannt                                                             │
 │ Login-Zustand und SSH-Schlüssel sieht nur root.                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter/e ändern  / Suchen  n neuer Benutzer  d löschen  m Menü  R Neu laden      
-1-6 Bereich  q Beenden                                        ↑/↓ Auswählen  1/6
+enter ändern  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten       

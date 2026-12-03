@@ -1,7 +1,7 @@
-◆ qhost  maintenance window closed  [esc] back  [?] help
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost            maintenance window closed  [esc] back
+ [1 Stacks]2 Runs 3 Settings 4 Containers +2›           
 ────────────────────────────────────────────────────────
-           [ u check registries ] [ U update ] [ o log ]
+  [ b backup ] [ e update rules ] [ U update ] [ o log ]
   ╔═ Take over versions ═════════════════════════════╗  
   ║ ⚠ Set the image versions of demo-stack to those  ║  
   ║   mail-relay runs?                               ║  
@@ -21,4 +21,4 @@
 │ ║ y yes, do it  n/esc/enter cancel                 ║ │
 │ ╚══════════════════════════════════════════════════╝ │
 │                                                      │
-                                                   19/72
+? help  k keys                                     19/72

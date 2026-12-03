@@ -1,7 +1,8 @@
-◆ qhost  Wartungsfenster zu                              [esc] Zurück  [?] Hilfe
+◆ qhost                                         Wartungsfenster zu  [esc] Zurück
    1 Stacks   2 Läufe   3 Einstellungen   4 Container   5 Vorschläge  [6 System]
-  [Benutzer]  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
+  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
+                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
       ───────────────────────────────────────────────────────────────           
   ▾ ■ Benutzer (3)                                                              
@@ -12,13 +13,12 @@
 >     ro║ root ist das Konto mit allen Rechten auf diesem Host.        ║        
       da║ Laufende Sitzungen bleiben offen, bis sie enden. Läuft mit   ║        
       no║ sudo, steht im Journal und lässt sich rückgängig machen.     ║        
-        ║ $ usermod -L -e 1 root                                       ║        
-╭─ root ║                                                              ║───────╮
-│ Home: ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
-│ Primär║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
-│ Weiter╚══════════════════════════════════════════════════════════════╝       │
-│ Zugang: kein Administrator                                                   │
+╭─ root ║ $ usermod -L -e 1 root                                       ║───────╮
+│ Home: ║                                                              ║       │
+│ Primär║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+│ Weiter║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
+│ Zugang╚══════════════════════════════════════════════════════════════╝       │
 │ Login: unbekannt                                                             │
 │ Login-Zustand und SSH-Schlüssel sieht nur root.                              │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-                                                                             4/6
+? Hilfe  k Tasten                                                            4/6

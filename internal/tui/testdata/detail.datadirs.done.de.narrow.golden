@@ -1,7 +1,7 @@
-◆ qhost  Wartungsfenster zu      [esc] Zurück  [?] Hilfe
-  [1 Stacks] 2 3 4 5 6                                  
+◆ qhost                 Wartungsfenster zu  [esc] Zurück
+ [1 Stacks]2 Läufe 3 Einstellungen 4 Container +2›      
 ────────────────────────────────────────────────────────
-          [ u Registries prüfen ] [ U update ] [ o Log ]
+ [ b Backup ] [ e Update-Regeln ] [ U update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -21,4 +21,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
-                                                   19/79
+? Hilfe  k Tasten                                  19/79

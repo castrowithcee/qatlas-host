@@ -1,4 +1,4 @@
-◆ qhost  Wartungsfenster zu                                                                                    [?] Hilfe
+◆ qhost                                                                                               Wartungsfenster zu
   [1 ▤ Stacks]  2 ▶ Läufe   3 ⚙ Einstellungen   4 ▦ Container   5 ◈ Vorschläge   6 ◎ System                             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ * Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden   ↑/↓ Auswählen  1/6
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-6 Bereich  q Beenden  ? Hilfe  k Tasten  
