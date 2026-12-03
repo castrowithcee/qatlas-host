@@ -63,7 +63,8 @@ func (d *Detector) Check(ctx context.Context, list []stacks.Stack) (map[string]e
 }
 
 // CheckHinted is Check that also returns the longest wait a registry asked for with its rate-limit answers,
-// zero when none did.
+// zero when none did. When the run is cancelled it returns, with the context's error, the stacks finished so
+// far; Unchecked names the rest.
 func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[string]engine.UpdateCheck, time.Duration, error) {
 	now := time.Now
 	if d.Now != nil {
@@ -85,7 +86,7 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 			seen[key] = true
 			check.Items = append(check.Items, run.item(ctx, st, img))
 			if err := ctx.Err(); err != nil {
-				return nil, 0, err
+				return out, run.retryAfter, err
 			}
 		}
 		out[st.Name] = check
@@ -93,9 +94,18 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 	return out, run.retryAfter, nil
 }
 
-// Throttled tells whether the item failed because its registry limited the requests or could not be reached.
-func Throttled(it engine.UpdateItem) bool {
-	return it.Status == engine.UpdateError && (it.Error == textRateLimited || it.Error == textUnreachable)
+// Transient tells whether the item failed for a reason that may pass: the registry limited the requests, could
+// not be reached, did not answer in time or reported a server error. The stored result holds no class, so the
+// fixed text decides; an unknown text, such as one an older version stored, is not transient.
+func Transient(it engine.UpdateItem) bool {
+	if it.Status != engine.UpdateError {
+		return false
+	}
+	switch it.Error {
+	case textRateLimited, textUnreachable, textTimeout, textServerError:
+		return true
+	}
+	return false
 }
 
 type tagResult struct {

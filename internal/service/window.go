@@ -8,6 +8,7 @@ import (
 	"maps"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -170,11 +171,9 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 		}
 		return false
 	})
-	cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	fresh, hint, err := w.upd.detector.CheckHinted(cctx, list)
-	cancel()
-	if err != nil {
-		w.log.Warn("maintenance window: the registry check did not finish; nothing is updated", "error", err)
+	fresh, hint, ok := w.check(ctx, list)
+	if !ok {
+		w.log.Warn("maintenance window: the registry check did not finish; nothing is updated")
 		return
 	}
 	w.store(list, fresh)
@@ -229,14 +228,14 @@ const (
 	retryMaxWait   = 15 * time.Minute
 )
 
-// retry asks the stacks whose registry check was throttled again, with a wait that starts at retryFirstWait,
+// retry asks the stacks whose registry check failed transiently again, with a wait that starts at retryFirstWait,
 // doubles up to retryMaxWait and is at least the wait the registry asked for (hint). It stops when no stack
 // is left, when the next wait reaches past the end of the window, when the window has closed, or when ctx ends.
 // Only the stacks still failing are asked and stored, and their answers replace those in fresh. It returns the
 // updated stacks, with those of the main pass; a step that ended not-ready stops further updates, as in the main
 // pass.
 func (w *windowService) retry(ctx context.Context, open func() bool, list []stacks.Stack, fresh map[string]engine.UpdateCheck, hint time.Duration, updated []string, notReady bool) []string {
-	pending := throttledStacks(list, fresh)
+	pending := transientStacks(list, fresh)
 	for wait := time.Duration(0); len(pending) > 0; {
 		wait = min(max(2*wait, retryFirstWait), retryMaxWait)
 		d := max(wait, hint)
@@ -246,7 +245,7 @@ func (w *windowService) retry(ctx context.Context, open func() bool, list []stac
 			return updated
 		}
 		timer := w.clock.After(d) // before the log line, so a test that sees the line can move the clock on
-		w.log.Info("maintenance window: the registry limits requests or cannot be reached; asking again", "stacks", len(pending), "wait", d.String())
+		w.log.Info("maintenance window: the registry check failed for a transient reason; asking again", "stacks", len(pending), "wait", d.String())
 		select {
 		case <-ctx.Done():
 			return updated
@@ -255,16 +254,11 @@ func (w *windowService) retry(ctx context.Context, open func() bool, list []stac
 		if !open() {
 			return updated
 		}
-		cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-		got, h, err := w.upd.detector.CheckHinted(cctx, pending)
-		cancel()
-		hint = h
-		if err != nil {
-			if ctx.Err() != nil {
-				return updated
-			}
-			continue
+		got, h, ok := w.check(ctx, pending)
+		if !ok {
+			return updated
 		}
+		hint = h
 		w.store(pending, got)
 		maps.Copy(fresh, got)
 		for _, st := range pending {
@@ -274,16 +268,37 @@ func (w *windowService) retry(ctx context.Context, open func() bool, list []stac
 			ok, red := w.handle(ctx, st, got[st.Name], open, notReady)
 			updated, notReady = appendIf(updated, st.Name, ok), notReady || red
 		}
-		pending = throttledStacks(pending, got)
+		pending = transientStacks(pending, got)
 	}
 	return updated
 }
 
-// throttledStacks are the stacks of list whose check in fresh failed because a registry limited requests or
-// could not be reached.
-func throttledStacks(list []stacks.Stack, fresh map[string]engine.UpdateCheck) []stacks.Stack {
+// windowCheckTimeout bounds one registry check of the window; a test shortens it.
+var windowCheckTimeout atomic.Int64
+
+func init() { windowCheckTimeout.Store(int64(control.UpdatesRefreshTimeout)) }
+
+// check asks the registries for list within the refresh timeout. A stack the timeout cut off is returned as
+// failed with the timeout text, a transient failure, next to those that finished. ok is false when ctx itself
+// ended, so the service is stopping.
+func (w *windowService) check(ctx context.Context, list []stacks.Stack) (fresh map[string]engine.UpdateCheck, hint time.Duration, ok bool) {
+	cctx, cancel := context.WithTimeout(ctx, time.Duration(windowCheckTimeout.Load()))
+	defer cancel()
+	fresh, hint, err := w.upd.detector.CheckHinted(cctx, list)
+	if err != nil {
+		if ctx.Err() != nil {
+			return nil, 0, false
+		}
+		w.log.Warn("maintenance window: the registry check ran into its timeout; the stacks not reached are asked again", "error", err)
+		maps.Copy(fresh, updates.Unchecked(list, fresh, w.clock.Now()))
+	}
+	return fresh, hint, true
+}
+
+// transientStacks are the stacks of list whose check in fresh failed for a reason that may pass.
+func transientStacks(list []stacks.Stack, fresh map[string]engine.UpdateCheck) []stacks.Stack {
 	return slices.DeleteFunc(slices.Clone(list), func(st stacks.Stack) bool {
-		return !slices.ContainsFunc(fresh[st.Name].Items, updates.Throttled)
+		return !slices.ContainsFunc(fresh[st.Name].Items, updates.Transient)
 	})
 }
 

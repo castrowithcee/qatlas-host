@@ -341,6 +341,17 @@ func TestRegularCheckWaitsLongerForABusyRegistry(t *testing.T) {
 	}
 }
 
+func TestRegularCheckWaitsLongerAfterAServerError(t *testing.T) {
+	r, _ := pollHarness(t, map[string]string{servicetest.Settings("demo-stack"): intervalRules("manual", 30)})
+	r.reg.setStatus(http.StatusInternalServerError)
+	for range 3 {
+		r.step(t)
+	}
+	if n := strings.Count(r.logs.String(), "its stacks wait longer"); n == 0 {
+		t.Fatalf("no wait longer after a server error: %s", r.logs.String())
+	}
+}
+
 func TestCheckStackActsOnIntervalAndWebhookStacksOnly(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
