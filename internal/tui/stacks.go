@@ -124,8 +124,11 @@ type stackRow struct {
 	available []string
 	mode      string
 	ceiling   string // the highest release step the settings allow; empty without settings
-	trigger   string
-	interval  int
+	major     string // how a jump across majors goes, stepwise or direct; empty without settings
+	// majors are the newer major versions the detection found, also beside an update inside the ceiling.
+	majors   []string
+	trigger  string
+	interval int
 	// promoteSource is the stack the settings name as the source of a promotion; empty when none.
 	promoteSource string
 	promote       promoteView // what the row shows of the promote source
@@ -305,6 +308,7 @@ func applyUpdates(r *stackRow, su control.StackUpdates) {
 		}
 		majors = appendDistinct(majors, it.MajorAvailable)
 	}
+	r.majors = majors
 	switch {
 	case len(updates) > 0:
 		r.avail, r.available = availUpdate, updates
@@ -333,6 +337,9 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 		available = t.Lookup(textAvailUpToDate)
 	case availUpdate:
 		available = strings.Join(r.available, ", ")
+		if len(r.majors) > 0 {
+			available = t.Lookup(textAvailUpdateMajor, available, strings.Join(r.majors, ", "))
+		}
 	case availMajor:
 		available = t.Lookup(textAvailMajor, strings.Join(r.available, ", "))
 	case availError:

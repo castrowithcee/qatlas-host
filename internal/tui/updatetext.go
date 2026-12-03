@@ -88,7 +88,7 @@ func updateEnglish() map[kittui.TextID]string {
 		textFieldUpdateMode:      "Mode",
 		textHintUpdateMode:       "automatic updates in the maintenance window, manual only on request",
 		textFieldCeiling:         "Ceiling",
-		textHintCeiling:          "the largest version step taken by itself",
+		textHintCeiling:          "the largest version step taken by itself; major always follows the newest version, also across majors (a single jump: Update to major in the stack view)",
 		textFieldMajor:           "Major jump",
 		textHintMajor:            "stepwise goes one major version at a time, direct jumps to the newest",
 		textFieldObserve:         "Observation (minutes)",
@@ -145,7 +145,7 @@ func updateEnglish() map[kittui.TextID]string {
 		textWhatUpdateUnknown: "A commit with the new rules is created in the stack repository. The rules act on the next update.",
 		textDoneUpdate:        "Update rules of the stack %s saved.",
 		textDoneUpdateSame:    "The update rules of the stack %s were already set; nothing was committed.",
-	}, suggestEnglish())
+	}, mergeTexts(suggestEnglish(), majorEnglish()))
 }
 
 func updateGerman() map[kittui.TextID]string {
@@ -161,7 +161,7 @@ func updateGerman() map[kittui.TextID]string {
 		textFieldUpdateMode:      "Modus",
 		textHintUpdateMode:       "automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung",
 		textFieldCeiling:         "Obergrenze",
-		textHintCeiling:          "der größte Versionssprung, der von selbst erfolgt",
+		textHintCeiling:          "der größte Versionssprung, der von selbst erfolgt; major folgt immer der neuesten Version, auch über Major-Grenzen (ein einzelner Sprung: Auf Major aktualisieren in der Stack-Ansicht)",
 		textFieldMajor:           "Major-Sprung",
 		textHintMajor:            "stepwise geht eine Major-Version nach der anderen, direct springt zur neuesten",
 		textFieldObserve:         "Beobachtung (Minuten)",
@@ -218,5 +218,5 @@ func updateGerman() map[kittui.TextID]string {
 		textWhatUpdateUnknown: "Im Stack-Repository entsteht ein Commit mit den neuen Regeln. Die Regeln wirken beim nächsten Update.",
 		textDoneUpdate:        "Update-Regeln des Stacks %s gespeichert.",
 		textDoneUpdateSame:    "Die Update-Regeln des Stacks %s waren schon gesetzt; es wurde nichts committet.",
-	}, suggestGerman())
+	}, mergeTexts(suggestGerman(), majorGerman()))
 }

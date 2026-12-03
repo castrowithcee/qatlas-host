@@ -378,8 +378,8 @@ func (b *engineBackend) Log(ctx context.Context, run string) (control.LogResult,
 	return control.LogResult{}, first
 }
 
-func (b *engineBackend) Changelog(ctx context.Context, stack string) (control.ChangelogResult, error) {
-	return onStack(b, ctx, stack, func(c *tui.ChannelBackend) (control.ChangelogResult, error) { return c.Changelog(ctx, stack) })
+func (b *engineBackend) Changelog(ctx context.Context, args control.ChangelogArgs) (control.ChangelogResult, error) {
+	return onStack(b, ctx, args.Stack, func(c *tui.ChannelBackend) (control.ChangelogResult, error) { return c.Changelog(ctx, args) })
 }
 
 func (b *engineBackend) Backups(ctx context.Context, stack string) (control.BackupListResult, error) {
@@ -462,8 +462,8 @@ func (b *engineBackend) Deploy(ctx context.Context, stack string) (control.Deplo
 }
 
 // Update moves the stacks at the service that has all of them; stacks of different engines are refused.
-func (b *engineBackend) Update(ctx context.Context, stacks []string) (control.UpdateRunResult, error) {
-	return onItems(b, ctx, stackItems(stacks), func(c *tui.ChannelBackend) (control.UpdateRunResult, error) { return c.Update(ctx, stacks) })
+func (b *engineBackend) Update(ctx context.Context, args control.UpdateRunArgs) (control.UpdateRunResult, error) {
+	return onItems(b, ctx, stackItems(args.Stacks), func(c *tui.ChannelBackend) (control.UpdateRunResult, error) { return c.Update(ctx, args) })
 }
 
 func (b *engineBackend) Pause(ctx context.Context, stack string) (control.HoldResult, error) {

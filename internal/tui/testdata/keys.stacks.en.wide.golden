@@ -36,11 +36,11 @@
                     ║                                  missing.                                    ║                    
                     ║   M          take versions of …  Takes the versions of another stack over    ║                    
                     ║                                  into this one.                              ║                    
+                    ║   *          Update to major     Updates the stack once to the newest major  ║                    
+                    ║                                  version, without changing its rules.        ║                    
                     ║                                                                              ║                    
                     ║ Containers                                                                   ║                    
-                    ║   S          start               Starts all containers of the stack.         ║                    
-                    ║   X          stop                Stops all containers of the stack.          ║                    
-                    ║ 1-20 of 73                                                                   ║                    
+                    ║ 1-19 of 74                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

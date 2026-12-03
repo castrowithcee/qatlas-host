@@ -36,11 +36,11 @@
 ╰───────────────────║                                  missing.                                    ║───────────────────╯
 ╭─ Grants ──────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╮
 │ A grant applies to║                                  into this one.                              ║                   │
-│ No grants for this║                                                                              ║                   │
-╰───────────────────║ Containers                                                                   ║───────────────────╯
-╭─ Backups ─────────║   S          start               Starts all containers of the stack.         ║───────────────────╮
-│ 20261030T140100Z-0║   X          stop                Stops all containers of the stack.          ║                   │
-│   10-30 14:01  12.║ 1-20 of 73                                                                   ║                   │
+│ No grants for this║   *          Update to major     Updates the stack once to the newest major  ║                   │
+╰───────────────────║                                  version, without changing its rules.        ║───────────────────╯
+╭─ Backups ─────────║                                                                              ║───────────────────╮
+│ 20261030T140100Z-0║ Containers                                                                   ║                   │
+│   10-30 14:01  12.║ 1-19 of 74                                                                   ║                   │
 │ 20261023T031000Z-4║                                                                              ║                   │
 │   10-23 03:10  11.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │ 20261016T031000Z-8╚══════════════════════════════════════════════════════════════════════════════╝                   │

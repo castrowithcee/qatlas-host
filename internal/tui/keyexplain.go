@@ -65,6 +65,7 @@ var keyNotes = []keyNote{
 	{actCheck, groupStacks, "Looks for newer images of the stack at the registries.", "Sucht in den Registries nach neueren Images des Stacks."},
 	{actRollback, groupStacks, "Returns the stack to the state before its last update.", "Setzt den Stack auf den Stand vor seinem letzten Update zurück."},
 	{actRestore, groupStacks, "Brings back the data of a backup of the stack.", "Stellt die Daten einer Sicherung des Stacks wieder her."},
+	{actMajor, groupStacks, "Updates the stack once to the newest major version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Major-Version, ohne seine Regeln zu ändern."},
 	{actPromote, groupStacks, "Takes the versions of another stack over into this one.", "Übernimmt die Versionen eines anderen Stacks in diesen."},
 	{actDataDirs, groupStacks, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 

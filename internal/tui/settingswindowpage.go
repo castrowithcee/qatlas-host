@@ -1,8 +1,6 @@
 package tui
 
 import (
-	tea "charm.land/bubbletea/v2"
-
 	"strings"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -26,32 +24,6 @@ func (m *Model) showWindowPage() {
 	if m.area == areaSettings && s.page == pageWindow && s.form == nil && s.window.loaded && s.window.err == nil {
 		s.form = m.windowHostForm()
 	}
-}
-
-// refreshWindowForm takes a read of the windows: the page gets its form, outside of it, and a form without
-// unsaved changes starts again from what was read.
-func (m *Model) refreshWindowForm() {
-	s := m.set
-	if m.area != areaSettings {
-		return
-	}
-	switch f := s.form; {
-	case f == nil:
-		s.form = m.windowHostForm()
-		if m.zone != kittui.ZoneTabs {
-			m.setZone(kittui.ZoneSubtabs)
-		}
-	case f.kind == formWindowHost && !f.form.Changed():
-		s.form = m.windowHostForm()
-	}
-}
-
-// focusWindowForm is the key of the host window: it moves the focus into the form, as down does.
-func (m *Model) focusWindowForm() (cmd tea.Cmd) {
-	if f := m.set.form; f != nil && f.kind == formWindowHost {
-		m.setZone(kittui.ZoneForm)
-	}
-	return nil
 }
 
 // windowHead are the lines above the host window form: the instance, what the host window says besides its
