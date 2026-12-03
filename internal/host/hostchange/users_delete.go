@@ -55,55 +55,73 @@ func (u userActions) hasProcesses(uid int) (bool, error) {
 
 // planDelete reads "<name>" or "<name> with-home".
 func (u userActions) planDelete(args []string, _ []byte) (Plan, error) {
-	if len(args) < 1 || len(args) > 2 || len(args) == 2 && args[1] != optionWithHome {
-		return Plan{}, Argf("user.delete needs a user name and optionally %s", optionWithHome)
-	}
-	name := args[0]
-	if err := checkName("user", name); err != nil {
+	name, withHome, permanent, err := parseDeleteArgs(args)
+	if err != nil {
 		return Plan{}, err
 	}
-	gone := func(context.Context) error {
+	var plan Plan
+	switch {
+	case withHome:
+		plan = u.planDeleteHome(name, permanent)
+	case permanent:
+		plan = u.planDeletePermanent(name)
+	default:
+		plan = u.planDeleteKeep(name)
+	}
+	if permanent {
+		plan.Sentence += permanentSuffix
+	}
+	return plan, nil
+}
+
+// goneCheck is the check that the user no longer exists.
+func (u userActions) goneCheck(name string) func(context.Context) error {
+	return func(context.Context) error {
 		if _, err := u.account(name); !errors.Is(err, hostadmin.ErrNotFound) {
 			return fmt.Errorf("%s still exists", name)
 		}
 		return nil
 	}
-	if len(args) == 2 {
-		var home string
-		return Plan{
-			Sentence:      "Delete the user " + name + " together with its home and mail spool.",
-			Commands:      []Command{{Argv: []string{"userdel", "-r", name}}},
-			NotReversible: "the home and mail spool are deleted",
-			Capture: func(ctx context.Context) (json.RawMessage, error) {
-				usr, err := u.deletable(ctx, name)
-				if err != nil {
-					return nil, err
-				}
-				// What else the home holds is the admin's choice, named in the confirmation; only a path that
-				// cannot be named safely is refused.
-				if !cleanPath(usr.Home) {
-					return nil, Refusef("the home %q of %s is unusual and is not deleted; delete the user and keep the home", usr.Home, name)
-				}
-				home = usr.Home
-				return json.Marshal(map[string]any{"name": name, "uid": usr.UID, "home": home})
-			},
-			Check: func(ctx context.Context) error {
-				if err := gone(ctx); err != nil {
-					return err
-				}
-				if _, err := os.Lstat(home); !errors.Is(err, fs.ErrNotExist) {
-					return fmt.Errorf("the home %s still exists", home)
-				}
-				return nil
-			},
-		}, nil
+}
+
+func (u userActions) planDeleteHome(name string, permanent bool) Plan {
+	var home string
+	return Plan{
+		Sentence:      "Delete the user " + name + " together with its home and mail spool.",
+		Commands:      []Command{{Argv: []string{"userdel", "-r", name}}},
+		NotReversible: "the home and mail spool are deleted",
+		Capture: func(ctx context.Context) (json.RawMessage, error) {
+			usr, err := u.deletable(ctx, name, permanent)
+			if err != nil {
+				return nil, err
+			}
+			// What else the home holds is the admin's choice, named in the confirmation; only a path that
+			// cannot be named safely is refused.
+			if !cleanPath(usr.Home) {
+				return nil, Refusef("the home %q of %s is unusual and is not deleted; delete the user and keep the home", usr.Home, name)
+			}
+			home = usr.Home
+			return json.Marshal(map[string]any{"name": name, "uid": usr.UID, "home": home})
+		},
+		Check: func(ctx context.Context) error {
+			if err := u.goneCheck(name)(ctx); err != nil {
+				return err
+			}
+			if _, err := os.Lstat(home); !errors.Is(err, fs.ErrNotExist) {
+				return fmt.Errorf("the home %s still exists", home)
+			}
+			return nil
+		},
 	}
+}
+
+func (u userActions) planDeleteKeep(name string) Plan {
 	var st deleteState
 	return Plan{
 		Sentence: "Delete the user " + name + "; its home and files stay.",
 		Commands: []Command{{Argv: []string{"userdel", name}}},
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			usr, err := u.deletable(ctx, name)
+			usr, err := u.deletable(ctx, name, false)
 			if err != nil {
 				return nil, err
 			}
@@ -122,12 +140,13 @@ func (u userActions) planDelete(args []string, _ []byte) (Plan, error) {
 			st.OwnGroup = st.Group == st.Name && !(ok && g.gid == st.GID)
 			return json.Marshal(st)
 		},
-		Check: gone,
-	}, nil
+		Check: u.goneCheck(name),
+	}
 }
 
 // deletable reads the user a delete takes and enforces the rules every delete shares.
-func (u userActions) deletable(ctx context.Context, name string) (hostadmin.User, error) {
+// With permanent the checks of an exact undo are skipped; the protections and the running processes stay.
+func (u userActions) deletable(ctx context.Context, name string, permanent bool) (hostadmin.User, error) {
 	usr, err := u.target(name, anyUID)
 	if err != nil {
 		return hostadmin.User{}, err
@@ -138,24 +157,9 @@ func (u userActions) deletable(ctx context.Context, name string) (hostadmin.User
 	if err := u.guardRevoke(ctx, usr); err != nil {
 		return hostadmin.User{}, err
 	}
-	users, err := accountRows(u.h.Accounts.PasswdPath)
-	if err != nil {
-		return hostadmin.User{}, err
-	}
-	groups, err := u.groupRows()
-	if err != nil {
-		return hostadmin.User{}, err
-	}
-	own, hasOwn := findGroup(groups, name)
-	for _, f := range users {
-		if len(f) < 7 || f[0] == name {
-			continue
-		}
-		if f[2] == strconv.Itoa(usr.UID) {
-			return hostadmin.User{}, Refusef("%s shares UID %d with %s; the delete is refused because it could not be undone exactly", name, usr.UID, f[0])
-		}
-		if hasOwn && f[3] == strconv.Itoa(own.gid) {
-			return hostadmin.User{}, Refusef("the group %s is the primary group of %s; the delete is refused because it could not be undone exactly", name, f[0])
+	if !permanent {
+		if err := u.checkSharedIDs(usr); err != nil {
+			return hostadmin.User{}, err
 		}
 	}
 	running, err := u.hasProcesses(usr.UID)

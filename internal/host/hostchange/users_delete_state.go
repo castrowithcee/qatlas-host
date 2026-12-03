@@ -182,7 +182,7 @@ func findGroup(groups []groupRow, name string) (groupRow, bool) {
 func (u userActions) deleteSnapshot(usr hostadmin.User) (deleteState, error) {
 	name := usr.Name
 	unusual := func(what string) error {
-		return Refusef("%s of %s is unusual and could not be restored; the delete is refused", what, name)
+		return RefusePermanentf("%s of %s is unusual and could not be restored; the delete is refused", what, name)
 	}
 	users, err := accountRows(u.h.Accounts.PasswdPath)
 	if err != nil {
@@ -237,4 +237,31 @@ func (u userActions) deleteSnapshot(usr hostadmin.User) (deleteState, error) {
 		return deleteState{}, unusual(err.Error())
 	}
 	return st, nil
+}
+
+// checkSharedIDs refuses a delete that could not be undone exactly because another user shares the UID or has
+// the own group of the user as its primary group.
+func (u userActions) checkSharedIDs(usr hostadmin.User) error {
+	name := usr.Name
+	users, err := accountRows(u.h.Accounts.PasswdPath)
+	if err != nil {
+		return err
+	}
+	groups, err := u.groupRows()
+	if err != nil {
+		return err
+	}
+	own, hasOwn := findGroup(groups, name)
+	for _, f := range users {
+		if len(f) < 7 || f[0] == name {
+			continue
+		}
+		if f[2] == strconv.Itoa(usr.UID) {
+			return RefusePermanentf("%s shares UID %d with %s; the delete is refused because it could not be undone exactly", name, usr.UID, f[0])
+		}
+		if hasOwn && f[3] == strconv.Itoa(own.gid) {
+			return RefusePermanentf("the group %s is the primary group of %s; the delete is refused because it could not be undone exactly", name, f[0])
+		}
+	}
+	return nil
 }

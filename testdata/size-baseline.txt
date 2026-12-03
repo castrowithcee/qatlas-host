@@ -169,7 +169,6 @@ cx internal/host/hostchange/users_delete_home.go:HomeRisks 20
 cx internal/host/hostchange/users_delete_state.go:deleteState.check 18
 cx internal/host/hostchange/users_delete_state.go:userActions.deleteSnapshot 17
 cx internal/host/hostchange/users_delete_undo.go:userActions.inverseDelete 29
-cx internal/host/hostchange/users_delete.go:userActions.planDelete 17
 cx internal/host/hostchange/users_delete_test.go:TestDeleteKeepsTheHomeAndUndoCreatesTheAccountAgainExactly 18
 cx internal/host/hostchange/users_delete_test.go:TestHomeRisks 19
 cx internal/host/hostchange/users_lock.go:userActions.inverseLock 23
@@ -422,7 +421,6 @@ len internal/host/hostchange/runner.go:Runner.runLocked 87
 len internal/host/hostchange/users.go:userActions.membershipPlan 67
 len internal/host/hostchange/users.go:userActions.planCreate 101
 len internal/host/hostchange/users_delete_undo.go:userActions.inverseDelete 99
-len internal/host/hostchange/users_delete.go:userActions.planDelete 71
 len internal/host/hostchange/users_delete_test.go:TestDeleteWithHomeLeavesTheRisksToTheAdmin 65
 len internal/host/hostchange/users_delete_test.go:TestHomeRisks 63
 len internal/host/hostchange/users_lock.go:userActions.inverseLock 64
