@@ -80,7 +80,7 @@ var commandRows = []commandRow{
 		"Die Details des Stacks des markierten Containers oder Laufs öffnen"},
 	{actFiles, areaStacks, "files", "Open the files of the marked stack folder or of the stack", "dateien|files",
 		"Die Dateien des markierten Stack-Ordners oder des Stacks öffnen"},
-	{actChanges, areaStacks, "changes", "Show the uncommitted changes of the stack folder", "änderungen|changes",
+	{actChanges, areaStacks, "changes|diff", "Show the uncommitted changes of the stack folder", "änderungen|changes|diff",
 		"Die nicht committeten Änderungen des Stack-Ordners zeigen"},
 	{actCommit, areaStacks, "commit", "Commit every uncommitted change of the stack folder", "committen|commit",
 		"Alle nicht committeten Änderungen des Stack-Ordners committen"},

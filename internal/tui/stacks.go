@@ -140,6 +140,8 @@ type stackRow struct {
 	lastAt     time.Time
 	errors     int
 	warnings   int
+	// uncommitted is set when the status names the finding of uncommitted changes in the folder of the stack.
+	uncommitted bool
 }
 
 // stateFindings are the engine findings the state column already shows; they are not counted again.
@@ -183,11 +185,7 @@ func buildRows(s snapshot) []stackRow {
 			r.setState(st)
 			r.lastResult = st.LastRun
 		}
-		for _, f := range st.Findings {
-			if !slices.Contains(stateFindings, f.Kind) {
-				r.errors++
-			}
-		}
+		r.addStatusFindings(st.Findings)
 	}
 	for _, si := range s.stacks.Stacks {
 		if si.Collision != "" {
@@ -355,21 +353,7 @@ func cells(r stackRow, t kittui.Translator, loc *time.Location, tones map[string
 
 	last := lastRunCell(r, t, loc, tones, none)
 
-	var parts []string
-	if r.errors > 0 {
-		parts = append(parts, plural(t, r.errors, textFindingsErrorsOne, textFindingsErrorsMany))
-	}
-	if r.warnings > 0 {
-		parts = append(parts, plural(t, r.warnings, textFindingsWarningsOne, textFindingsWarningsMany))
-	}
-	findings := t.Lookup(textFindingsNone)
-	if len(parts) > 0 {
-		findings = strings.Join(parts, ", ")
-		tones[findings] = kittui.StyleWarn
-		if r.errors > 0 {
-			tones[findings] = kittui.StyleFail
-		}
-	}
+	findings := findingsCell(r, t, tones)
 	return []string{r.name, current, available, mode, state, last, findings}
 }
 

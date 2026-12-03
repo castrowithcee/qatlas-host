@@ -21,4 +21,6 @@ Im Diff:
 
 Eine gekürzte Liste lässt sich hier nicht committen.
 
+Die Ansicht öffnet sich mit {changes} von einer Ordnerzeile, von einer Stack-Zeile des Ordners und aus dem Dateibrowser des Ordners, auf einer Stack-Zeile mit den Dateien dieses Stacks markiert. {commit} öffnet dort die Ansicht und fragt den Commit aller Dateien. Ein Deploy, ein Update, eine Änderung der Einstellungen oder ein Vorschlag, den der Dienst wegen nicht committeter Änderungen ablehnt, endet mit der Antwort „Änderungen zeigen“, die die Ansicht öffnet. Im Ergebnis eines Updates tut {changes} dasselbe.
+
 Details: `qhost help sources`, `man qhost-source-changes`.

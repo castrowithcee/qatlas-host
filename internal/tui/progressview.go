@@ -150,6 +150,9 @@ func (m *Model) progressFooter(p *updateProgress, common []kittui.Hint) []kittui
 	if p.shown.id != "" {
 		hints = append([]kittui.Hint{{Action: actEnter, Label: textKeyLog, Priority: 1}}, hints...)
 	}
+	if _, _, ok := m.refusedFolder(p.outcomes); ok {
+		hints = append(hints, kittui.Hint{Action: actChanges, Label: textKeyChanges, Priority: 1})
+	}
 	if !slices.ContainsFunc(hints, func(h kittui.Hint) bool { return h.Action == actBack }) {
 		hints = append(hints, kittui.Hint{Action: actBack, Label: textAnswerClose, Priority: 1})
 	}
@@ -161,6 +164,9 @@ func (m *Model) progressFooter(p *updateProgress, common []kittui.Hint) []kittui
 func (m *Model) progressAction(p *updateProgress, id kittui.ActionID) (tea.Cmd, bool) {
 	if id == actEnter && p.shown.id != "" {
 		return m.showRuns([]runRef{p.shown}), true
+	}
+	if f, stack, ok := m.refusedFolder(p.outcomes); ok && id == actChanges {
+		return m.showChangesOf(f, stack), true
 	}
 	return nil, true
 }

@@ -1148,6 +1148,7 @@ func (m *Model) marks() []kittui.StatusMark {
 		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderPollFailed),
 			Short: []string{t.Lookup(textHeaderPollFailedS)}})
 	}
+	marks = append(marks, m.uncommittedMarks()...)
 	if w := m.snap.status.Window; w != nil {
 		if w.Open {
 			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: t.Lookup(textHeaderWindowOpen),
