@@ -163,11 +163,12 @@ func TestRunLogRedactsTheSecretsOfTheStack(t *testing.T) {
 // diagnosingDeployer prints the secrets of the stack where a deployer would write container logs.
 type diagnosingDeployer struct{ fakeDeployer }
 
-func (d *diagnosingDeployer) Diagnose(_ context.Context, st stacks.Stack, log *engine.Log) {
+func (d *diagnosingDeployer) Diagnose(_ context.Context, st stacks.Stack, log *engine.Log) engine.Findings {
 	values, _ := stacks.SecretValues(st.Dir)
 	for k, v := range values {
 		log.Printf("container printed %s=%s", k, v)
 	}
+	return engine.Findings{}
 }
 
 func TestRollbackDiagnosisIsRedactedWithTheSecretsOfTheStack(t *testing.T) {

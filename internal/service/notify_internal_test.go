@@ -214,6 +214,24 @@ func TestMonitorReadinessEventsReachTheirChannels(t *testing.T) {
 	}
 }
 
+func TestRollbackEventDeliversTheFindingsAndNoContainerText(t *testing.T) {
+	e := newNoticeEnv(t)
+	n := e.start(t)
+	e.add(t, n, "ops", "rolled-back")
+	n.runEvent(engine.Event{Kind: engine.ResultRolledBack, Stack: "web", Run: "r1", Commit: "0123456789abcdef", Error: "check failed",
+		Findings: engine.Findings{More: 1, Containers: []engine.ContainerFinding{{Service: "api", State: "exited", ExitCode: 137, OOMKilled: true, Restarts: 4}}}})
+	e.await(t, 1)
+	n.close()
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	body := e.bodies[0]
+	for _, want := range []string{`"service":"api"`, `"state":"exited"`, `"exit_code":137`, `"oom_killed":true`, `"restarts":4`, `"findings_more":1`} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("body lacks %s: %s", want, body)
+		}
+	}
+}
+
 func TestUpdateNoticeNamesASharedVariableOnce(t *testing.T) {
 	e := newNoticeEnv(t)
 	n := e.start(t)
