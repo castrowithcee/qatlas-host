@@ -130,6 +130,9 @@ func (m *Model) fileResult(v *fileView, r kittui.FileResult) tea.Cmd {
 		return nil
 	}
 	a := *r.Action
+	if v.replace != nil {
+		return m.replaceKey(v, a)
+	}
 	if cmd, ok := m.fileChange(v, a); ok {
 		return cmd
 	}
@@ -361,6 +364,7 @@ func (m *Model) filesBack(v *fileView, msg tea.KeyPressMsg) (tea.Cmd, bool) {
 			return m.fileResult(v, r), true
 		}
 	}
+	v.replace = nil
 	return nil, false
 }
 
@@ -387,6 +391,8 @@ func (m *Model) filesFooter(v *fileView) []kittui.Hint {
 		return []kittui.Hint{back}
 	case v.browser == nil:
 		return nil
+	case v.replace != nil:
+		return []kittui.Hint{{Action: actEnter, Label: textKeyReplaceSource, Priority: 3}, back}
 	}
 	// The reload key stands among the common keys already.
 	return slices.DeleteFunc(v.browser.Hints(), func(h kittui.Hint) bool { return h.Action == actReload })
