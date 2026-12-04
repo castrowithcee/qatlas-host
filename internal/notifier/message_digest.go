@@ -10,9 +10,11 @@ import (
 )
 
 // digestMessage writes the notification of several collected events: their number and stacks in the subject,
-// then per stack each event with the times it was reported. A text over the limit of the chat services ends
+// then per stack each event with the times it was reported. A not-ready of the monitor and the ready after it
+// count as one event. A text over the limit of the chat services ends
 // after the events that fit with "… and N more". A digest never goes to a webhook, so it has no JSON.
 func digestMessage(ps []pending) kitnotify.Message {
+	ps = pairOutages(ps)
 	order := groupOrder(ps)
 	stacks := 1
 	for i := 1; i < len(order); i++ {
@@ -21,6 +23,9 @@ func digestMessage(ps []pending) kitnotify.Message {
 		}
 	}
 	subject := strconv.Itoa(len(ps)) + " events for stack " + ps[0].ev.Stack
+	if len(ps) == 1 {
+		subject = "1 event for stack " + ps[0].ev.Stack
+	}
 	if stacks > 1 {
 		subject = strconv.Itoa(len(ps)) + " events for " + strconv.Itoa(stacks) + " stacks"
 	}
@@ -68,11 +73,18 @@ func digestText(order []pending, n int) string {
 			if i > 0 {
 				b.WriteString("\n\n")
 			}
-			b.WriteString("Stack " + p.ev.Stack + ":\n- " + p.ev.Type + ": ")
+			b.WriteString("Stack " + p.ev.Stack + ":\n- ")
 		case p.ev.Type != order[i-1].ev.Type:
-			b.WriteString("\n- " + p.ev.Type + ": ")
+			b.WriteString("\n- ")
 		default:
 			b.WriteString(", ")
+		}
+		if p.note != "" {
+			b.WriteString(p.note)
+			continue
+		}
+		if i == 0 || p.ev.Stack != order[i-1].ev.Stack || p.ev.Type != order[i-1].ev.Type {
+			b.WriteString(p.ev.Type + ": ")
 		}
 		b.WriteString(utc(p.at))
 	}
