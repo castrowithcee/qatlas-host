@@ -8,21 +8,21 @@
   Swap          -                                                                                                       
   /srv/example  ▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▖  95.0 GiB / 100.0 GiB  95 %                                                    
 ╔═ > Running ═══╗ ╭─ Stopped ─────╮ ╭─ Paused ─────╮ ╭─ Findings ───╮ ╭─ Updates ────╮ ╭─ Unhealthy ──╮ ╭─ Proposals ──╮
-║       4       ║ │       0       │ │      1       │ │      1       │ │      2       │ │      0       │ │      0       │
+║       4       ║ │       0       │ │      1       │ │      3       │ │      2       │ │      0       │ │      0       │
 ╚═══════════════╝ ╰───────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯
   Services                                                                                                              
   Host service    reachable                                                                                             
   Deploy service  reachable                                                                                             
   Attention                                                                                                             
   photo-album  rollback                                                                                                 
+  demo-stack   ⚠ warnings                                                                                               
+  wiki         ⚠ warnings                                                                                               
   Recent runs                                                                                                           
   web-shop     10-30 15:00  running                                                                                     
   demo-stack   10-30 14:02  succeeded                                                                                   
   web-shop     10-30 12:00  rolled back                                                                                 
   photo-album  10-29 03:10  rollback failed                                                                             
   demo-stack   10-29 02:00  failed                                                                                      
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         
