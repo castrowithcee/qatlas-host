@@ -25,6 +25,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
 type harness struct {
@@ -70,16 +71,19 @@ func (h *harness) run(dep engine.Deployer, opts ...func(*service.Config)) {
 	ep := channeltest.Endpoint(t)
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
+	cfg := service.Config{
+		Endpoint: ep, StateDir: h.state, PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }, Git: h.git, Deployer: dep,
+		WindowHostFile: h.hostWindow, WindowHostPoll: 20 * time.Millisecond,
+		// the check after a first run must not reach the network; tests that want answers set their own
+		Registry: registry.Options{BaseURL: func(string) string { return "http://127.0.0.1:1" }, MinInterval: -1},
+	}
+	for _, o := range opts {
+		o(&cfg)
+	}
+	if cfg.Clock == nil {
+		h.closeWindow(time.Now())
+	}
 	go func() {
-		cfg := service.Config{
-			Endpoint: ep, StateDir: h.state, PeerCheck: func(net.Conn) (uint32, error) { return 0, nil }, Git: h.git, Deployer: dep,
-			WindowHostFile: h.hostWindow, WindowHostPoll: 20 * time.Millisecond,
-			// the check after a first run must not reach the network; tests that want answers set their own
-			Registry: registry.Options{BaseURL: func(string) string { return "http://127.0.0.1:1" }, MinInterval: -1},
-		}
-		for _, o := range opts {
-			o(&cfg)
-		}
 		done <- service.Run(ctx, slog.New(slog.NewTextHandler(h.logs, nil)), cfg)
 	}()
 	t.Cleanup(func() { cancel(); <-done })
@@ -94,6 +98,20 @@ func (h *harness) run(dep engine.Deployer, opts ...func(*service.Config)) {
 	}
 	if err := h.call(control.StatusCommand, nil, nil); err != nil {
 		t.Fatalf("service does not answer: %v", err)
+	}
+}
+
+// closeWindow gives the service a host window that cannot open within two days of now, unless the test wrote
+// one. On the system clock the default window opens daily at 03:00, and its registry check would store
+// results and start updates no test asked for.
+func (h *harness) closeWindow(now time.Time) {
+	h.t.Helper()
+	if _, err := os.Lstat(h.hostWindow); err == nil {
+		return
+	}
+	w := window.Window{Days: window.Days(1) << now.AddDate(0, 0, 3).Weekday(), Start: 12 * 60, Duration: time.Minute, Zone: window.ZoneLocal}
+	if err := window.WriteHost(h.hostWindow, w); err != nil {
+		h.t.Fatal(err)
 	}
 }
 
