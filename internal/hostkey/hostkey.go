@@ -169,6 +169,12 @@ func Pin(path, host, port string, k Key) error {
 	}
 	text += pattern + " " + k.Authorized + "\n"
 
+	return writeAtomic(path, text)
+}
+
+// writeAtomic replaces the file with text through a private temporary file next to it; a link at path is
+// replaced, never followed.
+func writeAtomic(path, text string) error {
 	tmp := filepath.Join(filepath.Dir(path), fmt.Sprintf(".tmp-known-hosts-%d", time.Now().UnixNano()))
 	if err := configfile.WriteNewPrivateFile(tmp, []byte(text)); err != nil {
 		return fmt.Errorf("write known_hosts: %w", err)

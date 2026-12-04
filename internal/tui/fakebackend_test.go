@@ -71,6 +71,7 @@ type fakeBackend struct {
 	grants       map[string][]control.GrantInfo
 	grantProblem string
 	repoSet      []control.RepoSetArgs
+	rekeys       []control.RepoRekeyArgs
 	// The stack folders: inspects answers by path (unknown paths are rejected), folderList is the bound list,
 	// compare the answer of source.compare. fetchDirs, sourceAdds and removes record the calls in order; the
 	// reads (inspect, compare, list) are only counted, so a test can tell that nothing changing was called.
