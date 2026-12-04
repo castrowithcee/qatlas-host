@@ -1363,6 +1363,8 @@ type UpdatesArgs struct {
 	Refresh bool   `json:"refresh,omitempty"`
 	// Changelog adds the release notes of every available update to the result.
 	Changelog bool `json:"changelog,omitempty"`
+	// Major limits the release notes to those above the ceiling, up to the newest major version.
+	Major bool `json:"major,omitempty"`
 }
 
 // UpdatesResult answers UpdatesListCommand.
@@ -1402,6 +1404,8 @@ type UpdateInfo struct {
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
+	Group string `json:"group,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.
@@ -1805,6 +1809,11 @@ const ProposalKindWindow = "window"
 // ProposalKindNotifyChannel proposes a notification channel; its content is a ProposalNotifyChannel, the
 // arguments of NotifyAddCommand without their secret parts.
 const ProposalKindNotifyChannel = "notify-channel"
+
+// ProposalKindUpdateVersion proposes moving one image version variable of a stack to a version its update check
+// offers, also above the stack's ceiling; its content is a ProposalUpdateVersion. Approving it runs what
+// UpdateRunCommand runs with Version and Variable.
+const ProposalKindUpdateVersion = "update-version"
 
 // ProposalKindHostChange proposes a change of the host with one action of the host administration; its content
 // is a ProposalHostChange. The host service keeps these proposals, the deploy service never sees them.

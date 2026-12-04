@@ -22,7 +22,7 @@ func wholeImageVar(img rawImage, env map[string]string) (vars []ImageVar, found 
 	if !hasTag || digest != "" || tag == "" {
 		return nil, nil, false
 	}
-	iv := ImageVar{Service: img.service, Image: repo, Var: name, Value: tag, Source: SourceDefault, Whole: true}
+	iv := ImageVar{Service: img.service, Image: repo, Var: name, Value: tag, Source: SourceDefault, Whole: true, Default: tag}
 	v, set := env[name]
 	if !set || v == "" && op == ":" {
 		return []ImageVar{iv}, floatingFinding(iv), true

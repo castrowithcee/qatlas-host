@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   ‹+3 4 Einstellungen 5 Container[6 Vorschläge]7 System 
 ────────────────────────────────────────────────────────
   ⚠ Begründung: „The demo stacks live in this folder and
@@ -37,4 +37,4 @@
       funktioniert nicht: backup                        
       warning secrets-env-not-ignored: secrets.env is   
       not listed in .gitignore                          
-y ja, …  w mit R…  n/esc/enter abbre…  ? Hilfe  k Tasten
+y ja, …  w mit …  n/esc/enter abbr…  ? Hilfe  k Aktionen

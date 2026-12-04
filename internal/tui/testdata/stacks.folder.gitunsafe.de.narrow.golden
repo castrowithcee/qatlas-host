@@ -1,4 +1,4 @@
-◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+◆ qhost                             ⠋ Lauf web-shop 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
                     [ F jetzt abrufen ] [ n hinzufügen ]
@@ -10,7 +10,7 @@
       [ ] mail-relay               3.1      aktuell    …
       [ ] old-tool                 -        ungeprüft  …
       [ ] photo-album              2.0.1    Fehler     …
-      [ ] web-shop                 5.2.0,…  6.0.0 (M…  …
+      [ ] web-shop                 5.2.0,…  6.0.0 (n…  …
       [ ] wiki                     1.41.0   ungeprüft  …
                                                         
 ╭─ /srv/stacks-example ────────────────────────────────╮
@@ -21,4 +21,4 @@
 │ Bis sein .git abgesichert ist, wird daraus nichts    │
 │ abgerufen oder ausgerollt.                           │
 ╰──────────────────────────────────────────────────────╯
-enter Details  / Suchen  q Beenden  ? Hilfe  k Tasten   
+enter Details  / Suchen  q Beenden  ? Hilfe  k Aktionen 

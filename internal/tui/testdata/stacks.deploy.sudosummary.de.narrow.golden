@@ -1,4 +1,4 @@
-◆ qhost       ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich  Fenster zu
+◆ qhost                   ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
   deploy beendet: 1 ok, 0 fehlgeschlagen                                        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-n/esc/enter schließen  l Log zeigen  ? Hilfe  k Tasten              ↑/↓ Scrollen
+n/esc/enter schließen  l Log zeigen  ? Hilfe  k Aktionen            ↑/↓ Scrollen

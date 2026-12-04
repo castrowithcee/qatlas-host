@@ -78,7 +78,7 @@ func lockedReason(path string) string {
 		case p == ".git":
 			return "nothing in a .git folder is written; it belongs to Git"
 		case p == ".qatlas" && i+1 < len(parts) && parts[i+1] == "qhost":
-			return "the settings of a stack in .qatlas/qhost are changed through the stack settings only"
+			return "the settings of a stack in .qatlas/qhost are not written directly" + wayStackConfig
 		}
 	}
 	return ""
@@ -144,7 +144,7 @@ func fileTarget(action string, args []string, consequence string) (string, bool,
 		return "", false, err
 	}
 	if isPseudoFS(path) {
-		return "", false, Refusef("%s lies in a virtual file system; it is not written", path)
+		return "", false, Refusef("%s lies in a virtual file system; it is not written"+reasonVirtualFS, path)
 	}
 	system := IsSystemPath(path)
 	if system && len(args) < 2 {

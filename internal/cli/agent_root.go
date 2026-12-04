@@ -36,6 +36,7 @@ var proposalKindOf = map[string]string{
 	"stack pin":             control.ProposalKindStackHold,
 	"stack unpin":           control.ProposalKindStackHold,
 	"stack resume":          control.ProposalKindStackHold,
+	"stack update":          control.ProposalKindUpdateVersion,
 }
 
 // rootGuarded returns the command lines that have a tool entry of the class change or root.

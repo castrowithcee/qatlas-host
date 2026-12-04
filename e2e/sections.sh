@@ -72,6 +72,7 @@ sources        scenario_key_set
 heal           scenario_observe_end
 heal           scenario_ready_end
 heal           scenario_repair_end
+heal           scenario_cancel
 heal           demo_leftovers_clean
 source-local   scenario_source_local
 source-local   scenario_private_registry
@@ -79,6 +80,7 @@ source-local   scenario_source_files
 source-local   scenario_source_git_root_only
 source-git     scenario_source_remote
 source-git     scenario_source_move
+source-git     scenario_source_follow
 source-git     scenario_tui_move
 source-git     scenario_tui_remote
 source-git     scenario_source_merge

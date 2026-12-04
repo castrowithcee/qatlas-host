@@ -123,6 +123,8 @@ func (m *Model) effectSection(lines []string, width int) []string {
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
 	case v.kind.taken:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
+	case v.kind.changed != "":
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(v.kind.changed), width)...)
 	case v.effectErr != nil:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropEffectFailed, m.serviceText(v.effectErr)), width)...)
 	case !v.kind.worked:
@@ -140,6 +142,8 @@ func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
 		return m.holdEffectLines(eff, width), true
 	case control.ProposalKindSourceMove:
 		return m.moveEffectLines(eff, width), true
+	case control.ProposalKindUpdateVersion:
+		return m.updateEffectLines(eff, width), true
 	case control.ProposalKindNotifyChannel:
 		return m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textPropChannelNew), width), true
 	}

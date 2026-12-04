@@ -420,6 +420,54 @@ scenario_source_move() {
 	log 'scenario: source move previewed, moved a running project into a source with a remote and took a failed move back, and the source followed the remote'
 }
 
+# source_poll_names_follow succeeds when the poll error of the source $1 names source follow-remote.
+source_poll_names_follow() {
+	qd --output json source list | jq -e --arg p "$1" '.sources[] | select(.path == $p) | .poll_error // "" | contains("source follow-remote")' >/dev/null
+}
+
+# scenario_source_follow proves source follow-remote. After scenario_source_move the clone /opt/stacks follows its
+# remote. A commit in the working copy that the remote lacks and a commit pushed from outside make it diverge: the poll
+# fails with a message that names the command. The preview lists the local commit and changes nothing. With the commits
+# it passes back the branch stands on the remote commit, the kept ref holds the local commit, and source log lists the
+# ref under kept.
+scenario_source_follow() {
+	into=/opt/stacks
+
+	step 'a local commit and a commit from outside make the clone diverge'
+	# Earlier scenarios may leave untracked paths in the source; following must not add to them.
+	follow_status=$(folder_git "$into" status --porcelain)
+	docker exec "$host" sh -ec "umask 022; printf 'local note\n' >'$into/local-note.txt'" || fail 'cannot write in the clone'
+	folder_git "$into" add local-note.txt >/dev/null && folder_git "$into" -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Local note' >/dev/null ||
+		fail 'cannot commit in the clone'
+	local_head=$(folder_git "$into" rev-parse HEAD)
+	as_admin "cd ~/stacks && git pull -q --ff-only && printf 'invented remote note\n' >remote-note.txt && git add remote-note.txt &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add a remote note' && git push -q origin main" ||
+		fail 'cannot push a commit from outside'
+	remote_tip=$(remote_head "$move_url")
+	[ -n "$remote_tip" ] && [ "$remote_tip" != "$local_head" ] || fail 'the commit from outside is not the head of the remote'
+	restart_service
+	wait_for 'the poll to name source follow-remote' 180 source_poll_names_follow "$into"
+
+	step 'the preview lists the local commit and changes nothing'
+	out=$(qd --output json source follow-remote "$into") || fail "the preview failed: $out"
+	printf '%s\n' "$out" | jq -e --arg h "$local_head" --arg r "$remote_tip" \
+		'.followed == false and .head == $h and .remote == $r and (.commits | length) == 1 and .commits[0].subject == "Local note"' >/dev/null ||
+		fail "unexpected preview: $out"
+	[ "$(folder_git "$into" rev-parse HEAD)" = "$local_head" ] || fail 'the preview moved the branch'
+	[ -z "$(folder_git "$into" for-each-ref refs/qhost/kept)" ] || fail 'the preview kept a ref'
+
+	step 'following keeps the local commit under a ref and moves the branch to the remote'
+	out=$(qd --output json source follow-remote "$into" --head "$local_head" --remote "$remote_tip") || fail "follow-remote failed: $out"
+	printf '%s\n' "$out" | jq -e '.followed == true and (.ref | startswith("refs/qhost/kept/"))' >/dev/null || fail "unexpected result: $out"
+	kept_ref=$(printf '%s\n' "$out" | jq -r .ref)
+	[ "$(folder_git "$into" rev-parse HEAD)" = "$remote_tip" ] || fail 'the branch does not stand on the remote commit'
+	[ "$(folder_git "$into" rev-parse "$kept_ref")" = "$local_head" ] || fail 'the ref does not hold the local commit'
+	[ "$(qd --output json source log "$into" | jq -r --arg r "$kept_ref" '.kept[] | select(.ref == $r) | .commit')" = "$local_head" ] ||
+		fail "source log does not list the ref under kept: $(qd --output json source log "$into")"
+	[ "$(folder_git "$into" status --porcelain)" = "$follow_status" ] || fail "following left changes: $(folder_git "$into" status --porcelain)"
+	log 'scenario: source follow-remote previewed, followed the remote and kept the local commit under a ref'
+}
+
 # scenario_tui_move proves the move of a foreign Compose project into a source that exists, in the Containers area of
 # the interface started under sudo, so the command runs directly as root. A person runs the project tuimove from
 # /opt/qd-tmove/tuimove, outside every source, with a data folder and a file in a named volume. The takeover offers the

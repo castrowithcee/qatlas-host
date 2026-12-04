@@ -248,7 +248,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
-	if err := registerChangeCommands(registry, eng); err != nil {
+	if err := errors.Join(registerCancelCommand(registry, eng), registerChangeCommands(registry, eng)); err != nil {
 		return err
 	}
 	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
@@ -269,7 +269,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
-		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus}
+		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus, updateBase: eng.updateBase}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
@@ -354,7 +354,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		check = kernelPeer
 	}
 	log.Info("service started")
-	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, log, audit)
+	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, eng.runHolds, log, audit)
 	log.Info("service stopped")
 	return nil
 }

@@ -1,4 +1,4 @@
-◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                                                               ⠋ Lauf web-shop 0:42  [esc] Zurück
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
    Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -7,9 +7,6 @@
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben unverändert.                                
                                                                                                                         
   …                                                                                                                     
-                          ╭────────────────────────────────────────────────────────────────────────────────────────────╮
-  Major-Sprung            │ direct                                                                                   ▾ │
-                          ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Beobachtung (Minuten)   │ 15                                                                                         │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -31,10 +28,13 @@
   Changelog-Repositories  │ APP_VERSION → example/app                                                                  │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
+  Release-Linien          │ APP_VERSION → minor                                                                        │
+                          ╰────────────────────────────────────────────────────────────────────────────────────────────╯
+                          ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Übernahme-Quelle        │ mail-relay                                                                                 │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-F2 Speichern  esc verwerfen  F9 Hilfe  F4 Tasten                               tab Nächstes Feld  shift+tab Voriges Feld
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen                             tab Nächstes Feld  shift+tab Voriges Feld

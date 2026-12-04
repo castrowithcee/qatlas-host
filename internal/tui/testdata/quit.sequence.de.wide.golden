@@ -1,4 +1,4 @@
-◆ qhost                                                             ⠋ Deploy 1/2: demo-stack 0:00 +1  Wartungsfenster zu
+◆ qhost                                                                                 ⠋ Deploy 1/2: demo-stack 0:00 +1
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-? Hilfe  k Tasten                                                                                                    2/6
+? Hilfe  k Aktionen                                                                                                  2/6
