@@ -38,6 +38,9 @@ type ImageVar struct {
 	Value string
 	// Source is SourceEnv, SourceDefault or SourceUnset.
 	Source string
+	// Whole is set when the variable holds the whole image reference, such as ${DB_IMAGE:-name:1.2.3}, not
+	// only its tag. Image is then the repository part of the default, and Value is the tag of the reference.
+	Whole bool
 }
 
 // Sources of an ImageVar value.
@@ -235,7 +238,8 @@ func resolveImages(images []rawImage, env map[string]string) ([]ImageVar, []Find
 		case digest != "" && !hasTag:
 			add(FindingFixedTag, "image is pinned by digest, not by a version variable")
 		case !hasTag:
-			findings = append(findings, noTagFinding(img, repo, env))
+			v, f := noTagImages(img, repo, env)
+			vars, findings = append(vars, v...), append(findings, f...)
 		default:
 			m := tagVar.FindStringSubmatch(strings.ReplaceAll(tag, "$$", ""))
 			if m == nil {

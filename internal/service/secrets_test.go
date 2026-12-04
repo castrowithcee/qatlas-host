@@ -63,10 +63,42 @@ func TestSecretSetListDeleteRoundTrip(t *testing.T) {
 	}
 }
 
+func TestSecretKeyInEnvWarnsAndVersionVariableIsRefused(t *testing.T) {
+	h := boundWith(t, &fakeDeployer{}, map[string]string{"plain-stack/.env": "DEMO_APP_VERSION=0.9.1\nDEMO_OTHER=x\n"})
+	// A key of .env that is no version variable is set, with a warning that names the key only.
+	var set control.SecretResult
+	args := control.SecretSetArgs{Stack: "plain-stack", Key: "DEMO_OTHER", Value: fakeSecretValue}
+	if err := h.call(control.SecretSetCommand, args, &set); err != nil || len(set.Warnings) != 1 ||
+		!strings.Contains(set.Warnings[0], "DEMO_OTHER") {
+		t.Fatalf("set = %+v, %v", set, err)
+	}
+	var raw map[string]any
+	if err := h.call(control.SecretSetCommand, args, &raw); err != nil {
+		t.Fatal(err)
+	}
+	if text := fmt.Sprint(raw); strings.Contains(text, fakeSecretValue) || raw["warnings"] == nil {
+		t.Fatalf("answer = %s", text)
+	}
+	// A key that stands in no .env has no warning.
+	args.Key = "DEMO_FREE"
+	var free control.SecretResult
+	if err := h.call(control.SecretSetCommand, args, &free); err != nil || len(free.Warnings) != 0 {
+		t.Fatalf("set = %+v, %v", free, err)
+	}
+	// The version variable of an image stays refused, and the refusal carries no value.
+	args.Key = "DEMO_APP_VERSION"
+	err := h.call(control.SecretSetCommand, args, nil)
+	wantCode(t, err, control.CodeKeyExists)
+	if strings.Contains(err.Error(), fakeSecretValue) {
+		t.Fatalf("refusal shows the value: %v", err)
+	}
+	if b, _ := os.ReadFile(secretsPath(h, "plain-stack")); strings.Contains(string(b), "DEMO_APP_VERSION") {
+		t.Fatalf("refused key was written: %s", b)
+	}
+}
+
 func TestSecretRefusals(t *testing.T) {
 	h := bound(t, &fakeDeployer{})
-	// DEMO_APP_VERSION stands in the stack's .env.
-	wantCode(t, h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "plain-stack", Key: "DEMO_APP_VERSION", Value: fakeSecretValue}, nil), control.CodeKeyExists)
 	wantCode(t, h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "plain-stack", Key: "bad key", Value: fakeSecretValue}, nil), control.CodeInvalid)
 	wantCode(t, h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "plain-stack", Key: "OK_KEY", Value: "abc"}, nil), control.CodeInvalid)
 	wantCode(t, h.call(control.SecretSetCommand, control.SecretSetArgs{Stack: "../x", Key: "OK_KEY", Value: fakeSecretValue}, nil), control.CodeInvalid)

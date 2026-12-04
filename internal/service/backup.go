@@ -45,7 +45,7 @@ func registerBackupCommands(r *control.Registry, eng *sourceSet, backups Backups
 		case errors.Is(err, backup.ErrNoSuchBackup):
 			return control.NewError(control.CodeNoSuchBackup, "no such backup")
 		case errors.Is(err, backup.ErrOtherNamespace):
-			return control.NewError(control.CodeOtherEngine, printable(redact(err.Error())))
+			return control.NewError(control.CodeOtherEngine, printable(redact(err.Error()))+wayOtherEngine)
 		}
 		var ce *control.Error
 		if ans := runsAnswer(err); errors.As(ans, &ce) {

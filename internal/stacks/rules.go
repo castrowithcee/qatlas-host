@@ -29,6 +29,10 @@ const (
 
 	MajorDirect   = "direct"
 	MajorStepwise = "stepwise"
+
+	// The release line of an image version variable (update.line): the major version, or major and minor.
+	LineMajor = "major"
+	LineMinor = "minor"
 )
 
 // Update triggers: what makes qhost check a stack's registries. TriggerWindow is the maintenance window,
@@ -96,6 +100,9 @@ type Update struct {
 	// Changelog names the GitHub repository ("owner/name") whose releases describe the versions of an image
 	// variable. It takes precedence over the image label.
 	Changelog map[string]string
+	// Line holds the variables with a release line of their own, LineMinor; a variable without an entry has
+	// LineMajor. With LineMinor the variable always moves line by line, whatever Major says.
+	Line map[string]string
 	// PromoteSource names the stack this one takes its versions over from; "" when none. Nothing follows it
 	// by itself, and the stack need not exist.
 	PromoteSource string
@@ -169,6 +176,9 @@ type UpdateSettings struct {
 	RunLimit  *string           `yaml:"run_limit,omitempty" json:"run_limit,omitempty"`
 	Tags      map[string]string `yaml:"tags,omitempty" json:"tags,omitempty"`
 	Changelog map[string]string `yaml:"changelog,omitempty" json:"changelog,omitempty"`
+	// Line maps an image version variable to its release line, major (default) or minor. Older qhost versions
+	// reject this field as unknown, so Settings writes it only when a variable has an entry.
+	Line map[string]string `yaml:"line,omitempty" json:"line,omitempty"`
 	// PromoteSource is the name of the stack whose versions promote takes over by default.
 	PromoteSource string `yaml:"promote_source,omitempty" json:"promote_source,omitempty"`
 }
@@ -281,6 +291,9 @@ func (r *Rules) Settings() Settings {
 	}
 	if len(r.Update.Changelog) > 0 {
 		s.Update.Changelog = maps.Clone(r.Update.Changelog)
+	}
+	if len(r.Update.Line) > 0 {
+		s.Update.Line = maps.Clone(r.Update.Line)
 	}
 	s.Update.PromoteSource = r.Update.PromoteSource
 	if r.Backup == nil && r.BackupOff {

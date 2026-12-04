@@ -612,7 +612,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		case res.Replaced:
 			text = t.Lookup(textDoneSecretReplaced, res.Key, res.Stack)
 		}
-		done(text, t.Lookup(textSecretAppliesLater))
+		done(text, secretDetails(t, res)...)
 		cmds = append(cmds, m.readSecrets())
 	case control.StackSettingsResult:
 		cmds = append(cmds, m.settingsFormFor(msg.op, res))
@@ -894,4 +894,13 @@ func (m *Model) settingsPosition() string {
 		return l.Position()
 	}
 	return ""
+}
+
+// secretDetails are the lines under a secret change: when it applies and, for a key that also stands in .env, the warning.
+func secretDetails(t kittui.Translator, res control.SecretResult) []string {
+	details := []string{t.Lookup(textSecretAppliesLater)}
+	if len(res.Warnings) > 0 {
+		details = append(details, t.Lookup(textSecretShadowsEnv, kittui.Escape(res.Key)))
+	}
+	return details
 }
