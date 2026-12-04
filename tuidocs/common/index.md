@@ -14,6 +14,7 @@ Several areas open the same questions, forms and results. Their pages are collec
 - Files: the forms to create, rename and copy an entry, the editor questions and the secrets question.
 - Forms: discarding changes and the result of a setting.
 - Quit and copy: the question before quitting, the lines after the end and how to copy text.
+- Update qhost: the check, the question and the restart after installing a newer release.
 - Running work: the list of what runs on the host and how it ended.
 
 The usage line under the header shows the load of this host. Switch it with the command `usage` or in Settings > General.
