@@ -21,4 +21,4 @@
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (nur lesend)                                      │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  S start  , Stack-Details  R Neu laden  q Beenden  ? Hilfe  k Tasten 
+esc Zurück  S start  R Neu laden  q Beenden  ? Hilfe  k Aktionen                

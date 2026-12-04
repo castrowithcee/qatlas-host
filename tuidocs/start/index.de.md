@@ -12,4 +12,4 @@ Die Oberfläche hat für jede Aufgabe einen Bereich: Übersicht, Stacks, Läufe,
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet in jeder Navigationsform das Menü mit allen Bereichen und ihren Seiten.
 
-{keys} oder {keys.f4} öffnet die Tastenübersicht des Bildschirms. {help.f9} und {keys.f4} wirken auch in einem Textfeld, wo das Fragezeichen und der Buchstabe als Zeichen getippt werden.
+{keys} oder {keys.f4} öffnet die Aktionsübersicht des Bildschirms. {help.f9} und {keys.f4} wirken auch in einem Textfeld, wo das Fragezeichen und der Buchstabe als Zeichen getippt werden.
