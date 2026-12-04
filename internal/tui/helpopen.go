@@ -6,6 +6,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
 func (m *Model) openHelp() {
@@ -79,6 +81,10 @@ func (m *Model) helpScreen() []kittui.Hint {
 				hints = append(hints, h)
 			}
 		}
+	}
+	// The host key of a remote folder is named by the help only, so the key line keeps its room for navigation.
+	if f, ok := m.selectedFolder(); ok && m.stackRowsShown() && m.modal == nil && f.Kind == control.SourceKindRemote {
+		hints = append(hints, kittui.Hint{Action: actRekey, Label: textKeyRekey})
 	}
 	return hints
 }

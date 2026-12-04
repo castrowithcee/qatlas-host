@@ -15,7 +15,7 @@ import (
 // run it as separate changes, so each has its own journal entry.
 
 // formUserLock asks, for a user with running processes, whether the lock ends the sessions too.
-const formUserLock formKind = formNotifyEdit + 1
+const formUserLock formKind = formRekey + 1
 
 const (
 	fieldUserSessions = "sessions"
