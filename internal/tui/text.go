@@ -64,6 +64,7 @@ const (
 	textFindingsWarningsOne  kittui.TextID = "findings.warnings.one"
 	textFindingsWarningsMany kittui.TextID = "findings.warnings.many"
 	textFindingsNotUpdated   kittui.TextID = "findings.notupdated"
+	textFindingsPatches      kittui.TextID = "findings.patches"
 
 	textStateRollbackPauseS kittui.TextID = "state.rollbackpause.short"
 	textStatePendingS       kittui.TextID = "state.pending.short"
@@ -399,6 +400,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsOne:  "%d warning",
 			textFindingsWarningsMany: "%d warnings",
 			textFindingsNotUpdated:   "%d not updated",
+			textFindingsPatches:      "%d patch available",
 
 			textHeaderRefreshing:   "refreshing",
 			textHeaderWindowOpen:   "maintenance window open",
@@ -598,6 +600,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsOne:  "%d Warnung",
 			textFindingsWarningsMany: "%d Warnungen",
 			textFindingsNotUpdated:   "%d nicht aktualisiert",
+			textFindingsPatches:      "%d Patch verfügbar",
 
 			textHeaderRefreshing:   "wird aktualisiert",
 			textHeaderWindowOpen:   "Wartungsfenster offen",

@@ -21,7 +21,7 @@ func defaultVersionHints(s stacks.Stack) []Finding {
 	if s.Err != nil || s.EnvErr != nil || s.UpdateMode() == stacks.ModeNone {
 		return nil
 	}
-	_, floating := findingProblems(s)
+	_, floating := findingProblems(s, nil)
 	var out []Finding
 	var seen []string
 	for _, img := range s.Images {

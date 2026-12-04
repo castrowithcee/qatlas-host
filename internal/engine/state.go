@@ -232,6 +232,18 @@ const (
 type UpdateCheck struct {
 	Checked time.Time    `json:"checked"`
 	Items   []UpdateItem `json:"items,omitempty"`
+	// Patches are the patches available for images with a fixed tag, found by a run that asked for them. Nil
+	// means the run did not ask: RecordUpdates then keeps the earlier ones. They are only a hint and never taken.
+	Patches []PatchNote `json:"patches,omitempty"`
+}
+
+// PatchNote says that the image of a service, which has the fixed tag Current in the compose file, has a
+// higher patch of the same release line and variant on the registry.
+type PatchNote struct {
+	Service   string `json:"service"`
+	Image     string `json:"image"`
+	Current   string `json:"current"`
+	Available string `json:"available"`
 }
 
 // UpdateItem is the outcome for one image variable. Selected is the version within the stack's ceiling and
@@ -424,6 +436,7 @@ func (s State) clone() State {
 		if v.Updates != nil {
 			u := *v.Updates
 			u.Items = append([]UpdateItem(nil), u.Items...)
+			u.Patches = slices.Clone(u.Patches)
 			v.Updates = &u
 		}
 		v.Failure = clonePtr(v.Failure)
