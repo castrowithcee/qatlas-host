@@ -13,7 +13,7 @@
 > Ceiling                ║ major                                                                                     ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
                          the largest version step taken by itself; major always follows the newest version, also across 
-                         majors (a single jump: Update to major in the stack view)                                      
+                         majors (a single jump: Update to newest in the stack view)                                     
                          ╭──╔═ Update rules of a stack ════════════════════════════════════╗───────────────────────────╮
   Major jump             │ d║ ⚠ Save the update rules of the stack demo-stack?             ║                         ▾ │
                          ╰──║                                                              ║───────────────────────────╯
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-? help  k keys                                                                                                          
+? help  k actions                                                                                                       

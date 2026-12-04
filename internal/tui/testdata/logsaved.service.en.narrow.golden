@@ -11,4 +11,4 @@
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-4 of 4
 Log saved to /home/demo/qhost/qhost-service-qhost-      
 20261030-180000.log                                     
-/ search  L follow  T period  q quit  ? help  k keys    
+/ search  L follow  T period  q quit  ? help  k actions 

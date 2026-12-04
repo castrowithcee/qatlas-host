@@ -10,7 +10,7 @@
       [ ] mail-relay               3.1          aktuell        man · major   offen     keine                            
       [ ] old-tool                 -            ungeprüft      -             entfernt  keine                            
       [ ] photo-album              2.0.1        Fehler         auto · major  Rollback  1 Fehler                         
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (Major)  automatisch   läuft     keine                            
+      [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                            
       [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen                      
                                                                                                                         
                                                                                                                         
@@ -21,4 +21,4 @@
 │ In diesem Ordner läuft kein Git: .git is owned by qhost, not by root                                                 │
 │ Bis sein .git abgesichert ist, wird daraus nichts abgerufen oder ausgerollt.                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-enter Details  / Suchen  & absichern  @ Verlauf  Q Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten           
+enter Details  / Suchen  & absichern  @ Verlauf  Q Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen         

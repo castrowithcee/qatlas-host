@@ -355,7 +355,7 @@ func (r *run) unchangedOnBranch(ctx context.Context) error {
 		return err
 	}
 	if ok, err := wc.IsAncestor(ctx, head, remote); err != nil || !ok {
-		return errors.Join(errors.New("the working copy has commits the branch lacks and cannot follow a new commit; nothing was pushed"), err)
+		return errors.Join(errDiverged, err)
 	}
 	if remote == r.deployed {
 		return nil

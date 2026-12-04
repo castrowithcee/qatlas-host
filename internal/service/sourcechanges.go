@@ -115,6 +115,9 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 		control.SourceLogCommand:     logHandler(eng),
 		control.SourceShowCommand:    showHandler(eng),
 		control.SourceCommitCommand:  commitHandler(eng),
+
+		control.SourceFollowRemoteCommand: followHandler(eng),
+		control.SourceFollowUndoCommand:   followUndoHandler(eng),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {

@@ -21,4 +21,4 @@
     folder: /srv/files-example                                                  
     case: files (files without a repository; a first commit takes the listed    
     files)                                                                      
-esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   ↑/↓ scroll  19/51
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/51

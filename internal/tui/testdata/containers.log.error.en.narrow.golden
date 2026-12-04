@@ -21,4 +21,4 @@ No lines yet.
                                                                                 
                                                                                 
 [ L following ]  [ / search ]  [ T period: all ]  [ w off ]  [ t off ]          
-/ search  L follow  T period  w wrap lines  t timestamps  q quit  ? help  k keys
+/ search  L follow  T period  w wrap lines  q quit  ? help  k actions           

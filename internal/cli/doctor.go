@@ -221,6 +221,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 without an account (an error), outside the data folders and the sources of bind mounts\n" +
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
+	"  access         a warning for each administrator account (in qhost and sudo) that may run every command as root\n" +
+	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
+	"                 commands is an info finding with the rule; without root only the own account's sudo rules are\n" +
+	"                 asked, the others are unchecked. No repair: qhost changes neither sudoers nor groups\n" +
 	"  transitions    every step of this release that the host does not have yet is an error; the next step is\n" +
 	"                 'sudo qhost update migrate', for a step that only the deploy service runs at its start\n" +
 	"                 'sudo systemctl restart qhost-deploy'\n" +
