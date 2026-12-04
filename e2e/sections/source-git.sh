@@ -425,13 +425,23 @@ source_poll_names_follow() {
 	qd --output json source list | jq -e --arg p "$1" '.sources[] | select(.path == $p) | .poll_error // "" | contains("source follow-remote")' >/dev/null
 }
 
-# source_diverged succeeds when the poll error of the source $1 names source follow-remote and no stack has a run or
-# other work. The poll that finds the divergence still starts the runs the local commit asks for, such as the retry of
-# a failed stack, and follow-remote and merge-remote refuse while one is active.
+# no_stack_held succeeds when no stack has a run or other work.
+no_stack_held() {
+	held_status=$(qd --output json status) || return 1
+	! printf '%s' "$held_status" | grep -q '\.\(active_run\|busy\)":'
+}
+
+# source_diverged succeeds when the poll error of the source $1 names source follow-remote and no stack is held. The
+# poll that finds the divergence still starts the runs the local commit asks for, such as the retry of a failed stack,
+# and follow-remote and merge-remote refuse while one is active.
 source_diverged() {
-	source_poll_names_follow "$1" || return 1
-	diverged_status=$(qd --output json status) || return 1
-	! printf '%s' "$diverged_status" | grep -q '\.\(active_run\|busy\)":'
+	source_poll_names_follow "$1" && no_stack_held
+}
+
+# source_settled succeeds when the poll recorded the source $1 at the commit $2 and no stack is held.
+source_settled() {
+	qd --output json source list | jq -e --arg p "$1" --arg c "$2" '.sources[] | select(.path == $p) | .head == $c' >/dev/null &&
+		no_stack_held
 }
 
 # scenario_source_follow proves source follow-remote. After scenario_source_move the clone /opt/stacks follows its
@@ -762,18 +772,24 @@ scenario_tui_remote() {
 # into the branch of /opt/stacks by hand and both changed one file outside the stacks. source changes names the
 # operation merge and the two commits it is bound to, source resolve refuses --take working while the file has
 # conflict markers, --take mine settles it, and source commit-merge makes the merge commit with two parents and
-# pushes it as a fast-forward of the remote. Nothing is forced.
+# pushes it as a fast-forward of the remote. Nothing is forced. commit-merge needs every stack of the folder to load,
+# so demo-badpath, which never loads, leaves the remote for the scenario and comes back at its end.
 scenario_source_resolve() {
 	into=/opt/stacks
 	merge_url=git@git.$domain:stacks.git
 	merge_git="git -c safe.directory=$into -c user.name=E2E-Root -c user.email=root.qhoste2e.test"
 
 	step 'a merge with a conflict in one file is left open in the source'
-	# The commits stay local, so the source must be at its remote first for the push to be a fast-forward.
+	as_admin "cd ~/stacks && git pull -q --ff-only && git rm -rq demo-badpath .qatlas/qhost/demo-badpath.yaml &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove demo-badpath' && git push -q origin main" ||
+		fail 'cannot remove demo-badpath from the remote'
+	# The commits stay local, so the source must be at its remote first for the push to be a fast-forward, and
+	# commit-merge refuses while a run the poll started is active.
 	restart_service
 	merge_tip=$(remote_head "$merge_url")
 	[ -n "$merge_tip" ] || fail 'the remote of the source has no head'
-	wait_for 'the source at the head of its remote' 120 source_head_is "$into" "$merge_tip"
+	wait_for 'the source at the head of its remote and its runs to end' 300 source_settled "$into" "$merge_tip"
+	source_head_is "$into" "$merge_tip" || fail 'the working copy is not at the head of its remote'
 	merge_branch=$(folder_git "$into" rev-parse --abbrev-ref HEAD)
 	merge_before=$(qd --output json source changes "$into" | jq -c .changes)
 	docker exec "$host" sh -ec "umask 022; cd '$into' &&
@@ -807,11 +823,12 @@ scenario_source_resolve() {
 	[ "$(printf '%s' "$out" | jq -c .changes)" = "$merge_before" ] && [ "$(printf '%s' "$out" | jq -r '.operation // ""')" = "" ] ||
 		fail "the merge left a change or an operation: $out"
 
-	step 'the note is removed again'
+	step 'the note is removed and demo-badpath comes back'
 	folder_git "$into" branch -q -D qd-side >/dev/null || fail 'cannot remove the side branch'
 	as_admin "cd ~/stacks && git pull -q --ff-only && git rm -q merge-note.txt &&
-		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove the note' && git push -q origin main" ||
-		fail 'cannot remove the note from the remote'
+		git checkout '$merge_tip^' -- demo-badpath .qatlas/qhost/demo-badpath.yaml &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove the note and restore demo-badpath' && git push -q origin main" ||
+		fail 'cannot remove the note and restore demo-badpath in the remote'
 	restart_service
 	source_follows 'the source to drop the note' "$into" "$(remote_head "$merge_url")" 180
 	log 'scenario: a merge left open was resolved with source resolve and pushed as a merge commit with source commit-merge'
