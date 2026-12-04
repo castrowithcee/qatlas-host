@@ -18,7 +18,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.
 - {new} sets a secret and {delete} deletes one.
-- {update} updates the stack within its limit. It works only while an update is available.
+- {stackupdate} updates the stack within its limit. It works only while an update is available.
 - {check} asks the registries about this stack. It changes nothing in the stack.
 - {restore} restores an older backup.
 - {rollback} goes back to the state before the last update. It needs a successful update run.

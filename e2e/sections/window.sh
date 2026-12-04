@@ -301,22 +301,22 @@ scenario_tui() {
 	tui_click_row bookstack
 	log 'scenario: mouse clicks switched the area and marked a row'
 
-	step 'the command line runs update by name and asks as U does; n cancels'
+	step 'the command line runs update stacks by name and asks as u does; n cancels'
 	tui_cursor_to demo-cache
 	tui_send -l :
 	tui_wait 'search or run a command' 10
-	tui_send -l update
+	tui_send -l 'update stacks'
 	tui_send Enter
 	tui_wait 'Update demo-cache?' 15
 	tui_send n
 	tui_wait 'q quit' 10
 	log 'scenario: the command line asked before the update and n cancelled it'
 
-	step 'U asks first: the question shows the versions and the changelog, nothing changes yet'
+	step 'u asks first: the question shows the versions and the changelog, nothing changes yet'
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	runs_before=$(stack_run_count demo-cache)
 	tui_cursor_to demo-cache
-	tui_send U
+	tui_send u
 	tui_wait 'Update demo-cache?' 15
 	tui_wait '1.0.1 -> 1.1.0' 15
 	tui_wait 'Fixes an invented crash on empty input.' 30
@@ -401,7 +401,7 @@ scenario_tui() {
 	tui_send Space
 	tui_wait '[x] demo-paused' 10
 	tui_wait '[x] demo-pinned' 10
-	tui_send U
+	tui_send u
 	tui_wait 'Update 2 stacks?' 15
 	tui_wait '  demo-pinned' 15
 	# The question offers yes only once the changelogs of both stacks are read; an earlier y is ignored.
