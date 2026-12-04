@@ -19,6 +19,8 @@ const (
 	stepFileWrite = "file-write"
 	// stepFileRestore returns the file Argv[1] to the fileState on standard input.
 	stepFileRestore = "file-restore"
+	// stepFileReplace writes the content of the regular file Argv[2] over the regular file Argv[1] in place.
+	stepFileReplace = "file-replace"
 	// stepFolderCreate creates the folder Argv[1] with the owner and group of its folder.
 	stepFolderCreate = "folder-create"
 	// stepFolderRemove removes the folder Argv[1] if it is empty.
@@ -26,7 +28,7 @@ const (
 )
 
 var fileSteps = map[string]bool{
-	stepFileWrite: true, stepFileRestore: true, stepFolderCreate: true, stepFolderRemove: true,
+	stepFileWrite: true, stepFileRestore: true, stepFileReplace: true, stepFolderCreate: true, stepFolderRemove: true,
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 }
 
@@ -50,6 +52,9 @@ var (
 )
 
 func runFileStep(c Command, ops fileOps) error {
+	if len(c.Argv) == 3 && c.Argv[0] == stepFileReplace {
+		return runReplaceStep(c.Argv[1], c.Argv[2])
+	}
 	if len(c.Argv) > 0 && treeSteps[c.Argv[0]] {
 		return runTreeStep(c, ops)
 	}
@@ -185,7 +190,10 @@ func openFileAt(dir int, name, path string, flags int) (int, fileMeta, error) {
 }
 
 // readFD reads the whole file from the start, at most MaxFileContent bytes.
-func readFD(fd int) ([]byte, error) {
+func readFD(fd int) ([]byte, error) { return readFDMax(fd, MaxFileContent) }
+
+// readFDMax reads the whole file from the start, at most limit bytes; more is errTooLarge.
+func readFDMax(fd int, limit int) ([]byte, error) {
 	var out []byte
 	buf := make([]byte, 64<<10)
 	for off := int64(0); ; {
@@ -201,7 +209,7 @@ func readFD(fd int) ([]byte, error) {
 		}
 		out = append(out, buf[:n]...)
 		off += int64(n)
-		if len(out) > MaxFileContent {
+		if len(out) > limit {
 			return nil, errTooLarge
 		}
 	}
@@ -316,8 +324,8 @@ func sameAsAfter(fd int, after *fileResult, path string) error {
 	if uint64(st.Dev) != after.Meta.Dev || st.Ino != after.Meta.Ino {
 		return changed
 	}
-	data, err := readFD(fd)
-	if errors.Is(err, errTooLarge) || (err == nil && sha256Hex(data) != after.SHA256) {
+	sum, err := hashFD(fd)
+	if err == nil && sum != after.SHA256 {
 		return changed
 	}
 	return err

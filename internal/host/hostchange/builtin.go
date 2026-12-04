@@ -33,7 +33,7 @@ const (
 
 var builtinSteps = map[string]bool{
 	stepKeysAdd: true, stepKeysRemove: true,
-	stepFileWrite: true, stepFileRestore: true, stepFolderCreate: true, stepFolderRemove: true,
+	stepFileWrite: true, stepFileRestore: true, stepFileReplace: true, stepFolderCreate: true, stepFolderRemove: true,
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
 }
 
