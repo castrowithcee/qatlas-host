@@ -2,7 +2,7 @@
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                   [ u check registries ] [ E clear settings ] [ o log ]
+                                                                   [ ^ check registries ] [ E clear settings ] [ o log ]
   mail-relay                                                                                                            
                                                                                                                         
   mode         manual                                                                                                   

@@ -92,7 +92,7 @@ func proposalFailure(err error) error {
 				NextStep: "Withdraw a proposal with 'qhost proposal withdraw <id>', then submit again.", Cause: remote}
 		case control.CodeNotSubmitter:
 			return &cli.Failure{Code: output.CodePermission, Message: remote.Message,
-				NextStep: "Only the submitter or root may withdraw it.", Cause: remote}
+				NextStep: "Run 'sudo qhost proposal withdraw <id>', or close it with 'sudo qhost proposal reject <id>'.", Cause: remote}
 		case control.CodeProposalChanged:
 			return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message + "; nothing was applied", Usage: true,
 				NextStep: "Show the proposal with 'qhost proposal show <id>' and review it again.", Cause: remote}

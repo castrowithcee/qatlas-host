@@ -20,13 +20,14 @@ On a folder row:
 On a stack row:
 
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
-- {update}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
+- {stackupdate}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 - {check} asks the registries about the ticked stacks, or the marked one, each in its engine. {checkall} asks them about all stacks of all engines you may read. Both change nothing in the stacks.
 - A stack whose folder has uncommitted changes shows "uncommitted" in the Findings column in the warning colour, and the header carries the same mark. {changes} opens the changes of the folder with the files of the stack marked, {commit} commits the whole folder after a question that names every file, and the command `:diff` is another name of `:changes`. {changes} is also in the action bar.
 
 On every row:
 
 - {search} filters the list. {reload} reads it again.
+- {update} checks for a newer qhost and, after a question, installs it through sudo. The interface then offers to quit and has to be started again.
 - {setupdeploy} sets up a deploy service, or opens the findings for one that does not answer.
 - {area} switches the area.
 
