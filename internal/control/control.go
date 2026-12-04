@@ -1370,6 +1370,9 @@ type StackUpdates struct {
 	Checked time.Time    `json:"checked,omitzero"`
 	Items   []UpdateInfo `json:"items"`
 	Error   string       `json:"error,omitempty"`
+	// Cached is set when a refresh was asked for but the wait between two fresh checks of the stack had not
+	// passed for this caller; the stored result is shown and Checked is its age.
+	Cached bool `json:"cached,omitempty"`
 	// Changelogs holds one entry per item with an available update; it is set only when asked for.
 	Changelogs []ChangelogInfo `json:"changelogs,omitempty"`
 	// Window is as in StackStatus.Window.

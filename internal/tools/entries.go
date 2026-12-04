@@ -128,7 +128,7 @@ var entries = []Entry{
 	deployCmd("promote.run", ClassChange, ScopeStack, "Set the image versions of a stack to those another stack runs.", promoteArg, "stack promote"),
 	deployCmd("return.check", ClassRead, ScopeStack, "Show the versions a return to before an update would set.", returnArg, "stack rollback"),
 	deployCmd("return.run", ClassChange, ScopeStack, "Set a stack back to the image versions before an update run, then pin it.", returnArg, "stack rollback"),
-	deployCmd("changelog.show", ClassChange, ScopeStack, "Show the release notes of an available update, or up to a chosen version.",
+	deployCmd("changelog.show", ClassRead, ScopeStack, "Show the release notes of an available update, or up to a chosen version.",
 		object([]string{"stack"}, props{"stack": str(), "version": str(), "variable": str()}), "stack changelog"),
 	deployCmd("window.show", ClassRead, ScopeDeploy, "Show the maintenance window that applies and where it comes from.", none, "window show"),
 	deployCmd("window.set", ClassChange, ScopeDeploy, "Set the own maintenance window of this service.",
