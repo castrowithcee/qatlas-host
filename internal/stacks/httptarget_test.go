@@ -93,3 +93,21 @@ func TestCheckHTTPTarget(t *testing.T) {
 		t.Errorf("a URL always fits: %v", err)
 	}
 }
+
+func TestUnmetHTTPTarget(t *testing.T) {
+	compose := "services:\n  app:\n    image: x:1\n"
+	s := one(t, map[string]string{"compose.yaml": compose})
+	rules := func(h HTTPCheck) *Rules { r := &Rules{}; r.Check.HTTP = &h; return r }
+	s.Rules = rules(HTTPCheck{Service: "web", Port: 80})
+	if te := UnmetHTTPTarget(s, false); te == nil || !strings.Contains(te.Error(), `no service "web"`) {
+		t.Errorf("missing service: %v", te)
+	}
+	s.Rules = rules(HTTPCheck{Service: "app", Port: 80})
+	if te := UnmetHTTPTarget(s, true); te == nil || UnmetHTTPTarget(s, false) != nil {
+		t.Errorf("rootless without a published port: %v", te)
+	}
+	s.Rules = rules(HTTPCheck{URL: "http://x"})
+	if te := UnmetHTTPTarget(s, true); te != nil {
+		t.Errorf("a URL always fits: %v", te)
+	}
+}

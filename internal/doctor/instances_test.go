@@ -67,7 +67,7 @@ func TestHealthyInstance(t *testing.T) {
 			}
 		}
 	}
-	if _, ok := r.Find("instances-setup"); ok || n != 9 {
+	if _, ok := r.Find("instances-setup"); ok || n != 10 {
 		t.Fatalf("%d findings of the instance, %v", n, severities(r))
 	}
 }
