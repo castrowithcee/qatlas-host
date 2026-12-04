@@ -8,7 +8,9 @@ import (
 )
 
 // hints are the findings that only suggest something: the content check and the default versions.
-func hints(s stacks.Stack) []Finding { return append(contentHints(s), defaultVersionHints(s)...) }
+func hints(s stacks.Stack) []Finding {
+	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s))
+}
 
 // defaultVersionHints names each version variable that .env does not set and the update now takes up: the
 // version comes from a default in the compose file, and the first update adds the variable to .env. A hint, not
