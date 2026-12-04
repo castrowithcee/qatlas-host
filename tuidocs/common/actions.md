@@ -10,7 +10,7 @@ Every action on stacks asks first and reaches the service only after your answer
 
 - {yes} runs the action.
 - {no} cancels. {enter} also cancels, so a stray key does nothing.
-- Update opens a preview of the versions that change and the release notes first. Scroll it with {up}, {down}, {pageup}, {pagedown}, {first} and {last}. {yes} appears once every changelog is read or has failed. The table shows a newer major version beside an update inside the ceiling, as "1.4.2 · Major 3.0.1". The stack detail updates to it once with {updatemajor}: the preview names the target and the way (update.major), shows the release notes up to the target and reminds you of the observation. It always runs with root or sudo, never by a grant, and leaves the ceiling as it is.
+- Update opens a preview of the versions that change and the release notes first. Scroll it with {up}, {down}, {pageup}, {pagedown}, {first} and {last}. {yes} appears once every changelog is read or has failed. The table shows a newer major version beside an update inside the ceiling, as "1.4.2 · newer 3.0.1". The stack detail updates to it once with {updatemajor}: the preview names the target and the way (update.major), shows the release notes up to the target and reminds you of the observation. It always runs with root or sudo, never by a grant, and leaves the ceiling as it is.
 - Check asks the registries for newer versions and changes nothing in the stacks. It sends requests to registries outside the host.
 - The result lists each stack as ok, failed or not run. {no} closes it. {showlog} opens the run in Runs, where a run was started. A stack refused for uncommitted changes adds the answer {showchanges}, which opens them.
 

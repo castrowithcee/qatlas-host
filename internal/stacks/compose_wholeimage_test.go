@@ -21,7 +21,10 @@ func TestResolveImagesTakesAWholeImageVariableForAVersionVariable(t *testing.T) 
 	}
 	for _, c := range cases {
 		vars, found := resolveImages([]rawImage{{"db", c.ref}}, c.env)
-		want := ImageVar{Service: "db", Image: "registry.example.test/demo/db", Var: "DB_IMAGE", Value: c.value, Source: c.source, Whole: true}
+		want := ImageVar{Service: "db", Image: "registry.example.test/demo/db", Var: "DB_IMAGE", Value: c.value, Source: c.source, Whole: true, Default: c.value}
+		if c.source == SourceEnv {
+			want.Default = "11.8.3-noble"
+		}
 		if len(found) != 0 || len(vars) != 1 || vars[0] != want {
 			t.Errorf("%s: vars %+v findings %+v", c.name, vars, found)
 		}

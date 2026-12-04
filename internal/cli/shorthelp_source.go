@@ -5,7 +5,7 @@ var sourceShortHelp = map[string]string{
 	"source": `The source commands work on the stack folders of the host.
 
 - list, changes and log need no sudo for an administrator in the group qhost.
-- inspect, add, move, compare, remote, remove, diff, show, discard and abort need sudo.
+- inspect, add, move, compare, remote, remove, diff, show, discard, abort and follow-remote need sudo.
 - See 'qhost help sources'.
 
 Example:
@@ -103,6 +103,15 @@ Example:
 
 Example:
   sudo qhost source commit opt-stacks shop/compose.yaml --head <commit>`,
+
+	"source follow-remote": `follow-remote lets a stack folder whose working copy has commits the remote branch lacks follow the remote again.
+
+- Without --head and --remote it only shows the local commits it would leave and the stacks the poll deploys again.
+- With both, the local commits are kept under a ref of their own and the branch moves with 'git reset --keep'.
+- --undo <ref> --head <commit> moves the branch back while it is still at the remote commit. Run it with sudo.
+
+Example:
+  sudo qhost source follow-remote opt-stacks --head <commit> --remote <commit>`,
 
 	"source log": `log lists the latest commits of a stack folder, newest first, with author, subject and changed paths.
 

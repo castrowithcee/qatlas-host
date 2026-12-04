@@ -21,4 +21,4 @@
     to[1]: "dev@example.test"                                                   
     type: "smtp"                                                                
     user: "qd"                                                                  
-esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   ↑/↓ scroll  19/23
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/23
