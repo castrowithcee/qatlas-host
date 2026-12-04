@@ -68,7 +68,7 @@ func (s *containerService) act(ctx context.Context, verb, ref string, grace time
 	kind, _ := classify(project, dir, s.stackDirs())
 	// The container is looked up again here, so a grant must still cover what was found: one of its own stack.
 	if g, ok := grantOf(ctx); ok && (kind != control.ContainerKindOwn || project != g.Stack) {
-		return res, kind, control.ErrNotRoot()
+		return res, kind, control.NewError(control.CodeNotRoot, wayGrantNoCover)
 	}
 	res.Kind = kind
 	// The ID keeps every step on the container found, even if its name is reused meanwhile.

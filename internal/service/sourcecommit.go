@@ -51,7 +51,7 @@ func commitAnswer(err error) error {
 	case errors.Is(err, gitrepo.ErrPushRejected):
 		return control.NewError(control.CodePushRejected, "the remote branch moved and the changes could not be pushed on top of it; nothing was committed, read the changes again")
 	case errors.As(err, &refused):
-		return control.NewError(control.CodePushRejected, refusedText(refused)+"; nothing was committed")
+		return control.NewError(control.CodePushRejected, refusedText(refused)+"; nothing was committed"+wayPushRemote)
 	case strings.HasPrefix(err.Error(), "push failed"):
 		return pushFailure(err, "nothing was committed")
 	}
