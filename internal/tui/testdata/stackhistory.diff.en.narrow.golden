@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+◆ qhost                  ⠋ Run web-shop 0:42  [esc] back
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
   222222222222 Update the app image                     
@@ -21,4 +21,4 @@
                                                         
                                                         
 [ / search ]  [ w off ]  [ # off ]        lines 1-7 of 7
-/ search  w wrap lines  esc back  q quit  ? help  k keys
+/ search  esc back  q quit  ? help  k actions           

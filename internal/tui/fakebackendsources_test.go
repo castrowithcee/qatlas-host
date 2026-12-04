@@ -97,6 +97,7 @@ type fakeChanges struct {
 	// operations is the operation left open by folder, aborts the abort calls that reached it.
 	operations map[string]string
 	aborts     []control.SourceAbortArgs
+	follows    []control.SourceFollowRemoteArgs
 }
 
 func (f *fakeBackend) SourceDiff(_ context.Context, path, file string) (control.SourceDiffResult, error) {
@@ -143,4 +144,21 @@ func (f *fakeBackend) SourceAbort(_ context.Context, args control.SourceAbortArg
 	f.changes[args.Path] = slices.DeleteFunc(f.changes[args.Path], func(c control.SourceChange) bool { return c.Kind == control.ChangeConflict })
 	delete(f.operations, args.Path)
 	return control.SourceAbortResult{Path: args.Path, Operation: args.Operation}, nil
+}
+
+// SourceFollowRemote answers the plan of followRemote, and the follow once head and remote are passed.
+func (f *fakeBackend) SourceFollowRemote(_ context.Context, args control.SourceFollowRemoteArgs) (control.SourceFollowRemoteResult, error) {
+	if err := f.act("sourcefollow", args.Path); err != nil {
+		return control.SourceFollowRemoteResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.follows = append(f.follows, args)
+	res := control.SourceFollowRemoteResult{Path: args.Path, Head: commitA, Remote: commitB,
+		Commits:  []control.SourceFollowCommit{{ID: commitA, Author: "Ada", Subject: "local tweak"}},
+		Redeploy: []string{"web"}}
+	if args.Head != "" {
+		res.Followed, res.Ref = true, "refs/qhost/kept/20261204T000000Z"
+	}
+	return res, nil
 }

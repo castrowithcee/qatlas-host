@@ -28,8 +28,10 @@ const (
 	actStackOnly = kittui.ActionFilter
 	// actToggle ticks a stack in the Stacks list.
 	actToggle kittui.ActionID = "toggle"
+	// actSelfUpdate is the standard update action of the kit: it updates qhost itself, in every area.
+	actSelfUpdate = kittui.ActionUpdate
 	// The actions on stacks; each opens a confirmation first.
-	actUpdate                  = kittui.ActionUpdate
+	actUpdate  kittui.ActionID = "stackupdate"
 	actDeploy  kittui.ActionID = "deploy"
 	actPause   kittui.ActionID = "pause"
 	actUnpause kittui.ActionID = "unpause"
@@ -142,7 +144,7 @@ func std(id kittui.ActionID, help kittui.TextID) kittui.Action {
 
 func keyTable() []kittui.Action {
 	table := []kittui.Action{
-		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionKeys, kittui.TextKeyKeys), std(kittui.ActionKeysF4, kittui.TextKeyKeys), std(actCommand, kittui.TextKeyCommands),
+		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionActions, kittui.TextKeyActions), std(kittui.ActionActionsF4, kittui.TextKeyActions), std(actCommand, kittui.TextKeyCommands),
 		std(actBack, kittui.TextKeyBack),
 		std(actForceQuit, kittui.TextKeyQuit),
 		std(actQuit, kittui.TextKeyQuit),
@@ -160,14 +162,14 @@ func keyTable() []kittui.Action {
 		act(actArea, kittui.LevelMove, textKeyArea, areaKeys...),
 		std(actStackOnly, textKeyStackOnly),
 		act(actToggle, kittui.LevelMove, textKeyTick, "space"),
-		std(actUpdate, textKeyUpdate),
+		std(actSelfUpdate, textKeySelfUpdate), act(actUpdate, kittui.LevelLetter, textKeyUpdate, "u"),
 		act(actDeploy, kittui.LevelLetter, textKeyDeploy, "a"),
 		act(actPause, kittui.LevelLetter, textKeyPause, "p"),
 		act(actUnpause, kittui.LevelLetter, textKeyUnpause, "P"),
 		act(actPin, kittui.LevelLetter, textKeyPin, "y"),
 		act(actUnpin, kittui.LevelLetter, textKeyUnpin, "Y"),
 		act(actResume, kittui.LevelLetter, textKeyResume, "g"),
-		act(actCheck, kittui.LevelLetter, textKeyCheck, "u"),
+		act(actCheck, kittui.LevelLetter, textKeyCheck, "^"),
 		act(actStackStart, kittui.LevelLetter, textKeyStart, "S"),
 		act(actStackStop, kittui.LevelLetter, textKeyStop, "X"),
 		act(actStackRestart, kittui.LevelLetter, textKeyRestart, "Z"),
@@ -212,7 +214,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), historyKeys()...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

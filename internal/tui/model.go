@@ -92,6 +92,8 @@ type config struct {
 	hostProps HostProposals
 	// doctor runs the checks of the findings view; nil when the interface has none.
 	doctor DoctorRun
+	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
+	selfCheck SelfUpdateCheck
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
 }
@@ -185,7 +187,8 @@ type Model struct {
 	modal                                     *modal
 	run                                       *running
 	modalGen, runGen, rollbackGen, promoteGen int
-	stale, helpOpen                           bool // helpOpen is also set while the key overview is open
+	stale, helpOpen                           bool // helpOpen is also set while the action overview is open
+	edge                                      windowEdgeTimer
 	// after starts a timer and pulse the timer of the running work in the header; tests replace both.
 	after, pulse func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
 	hw           hostWork
@@ -193,7 +196,7 @@ type Model struct {
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
 	help     *kittui.Help
-	keyOv    *kittui.KeyOverview
+	actionOv *kittui.ActionOverview
 	// pnav is the overview or choice the path navigation opened; nil, or closed, when none shows.
 	pnav *kittui.PathNav
 	// cmdline is the open command line, nil while it is closed.
@@ -213,6 +216,10 @@ type Model struct {
 	hostLog HostLog
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
+	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
+	selfCheck SelfUpdateCheck
+	// updatedTo is the version this run installed; this interface still runs the old one.
+	updatedTo string
 	// usageSrc reads the load of the host, nil when the interface cannot reach it; send puts a message into the
 	// event loop from a goroutine and stays nil in tests.
 	usageSrc HostUsage
@@ -247,10 +254,10 @@ func newModel(c config) (*Model, error) {
 		prefs: c.prefs, savePrefs: c.savePrefs,
 		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
-		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick,
+		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -413,6 +420,8 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.applyHostProposal(msg)
 	case freeSwitchMsg:
 		m.applyFreeSwitch(msg)
+	case selfUpdateMsg:
+		m.applySelfUpdateCheck(msg)
 	case sudoInputMsg:
 		return m, m.applySudoInput(msg)
 	case hostRanMsg:
@@ -453,6 +462,12 @@ func (m *Model) apply(msg refreshMsg) {
 	m.prop.deployDone = true
 	defer m.noteProposals()
 	if msg.err != nil {
+		if m.updatedTo != "" {
+			// The deploy service restarts after the installation: say so instead of reporting an outage.
+			m.failure = ""
+			m.warn(m.text.Lookup(textSelfUpdateInstalled, m.updatedTo))
+			return
+		}
 		if m.markNotSetUp(msg.err) {
 			m.failure, m.loaded = "", true
 			return
@@ -675,6 +690,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			return nil
 		case actReload:
 			return m.reloadAll()
+		case actSelfUpdate:
+			return m.beginSelfUpdate()
 		case actSetupDeploy:
 			if m.setupOffered() {
 				return m.beginSetup()
@@ -705,7 +722,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actApprove, actReject, actToggle, actChanges, actCommit, actAbort, actHistory, actShowCommit:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actFollow, actAbort, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit:
 			switch m.area {
 			case areaSystem:
 				if cmd, handled := m.systemAction(id); handled {
@@ -1154,11 +1171,10 @@ func (m *Model) marks() []kittui.StatusMark {
 	}
 	marks = append(marks, m.uncommittedMarks()...)
 	if w := m.snap.status.Window; w != nil {
+		// A closed window is no news; only the running maintenance is shown.
 		if w.Open {
-			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: t.Lookup(textHeaderWindowOpen),
-				Short: []string{t.Lookup(textHeaderWindowOpenS)}})
-		} else {
-			marks = append(marks, kittui.StatusMark{Text: t.Lookup(textHeaderWindowShut), Short: []string{t.Lookup(textHeaderWindowShutS)}})
+			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderMaintenance),
+				Short: []string{t.Lookup(textHeaderMaintenanceS)}, Rank: kittui.MarkBeforeBack})
 		}
 	}
 	return marks

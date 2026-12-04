@@ -107,8 +107,8 @@ func TestPlanRefusals(t *testing.T) {
 	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": planTags}})
 	d := detector(srv.URL, anonymous)
 	app := imgVar("APP_VERSION", host+"/demo/app", "2.0.0")
-	defaulted := app
-	defaulted.Source = stacks.SourceDefault
+	unset := app
+	unset.Source = stacks.SourceUnset
 	filtered := planStack("minor", stacks.MajorStepwise, app)
 	filtered.Rules.Update.Tags = map[string]*regexp.Regexp{"APP_VERSION": regexp.MustCompile(`^2\.`)}
 	for _, tc := range []struct {
@@ -129,7 +129,7 @@ func TestPlanRefusals(t *testing.T) {
 			return st
 		}()},
 		{"no rules", "", PlanRefused, stacks.Stack{Name: "web", Images: []stacks.ImageVar{app}}},
-		{"not in .env", "", PlanRefused, planStack("minor", stacks.MajorStepwise, defaulted)},
+		{"not in .env", "", PlanRefused, planStack("minor", stacks.MajorStepwise, unset)},
 		{"registry", "", PlanRegistry, planStack("minor", stacks.MajorStepwise, imgVar("APP_VERSION", host+"/demo/missing", "2.0.0"))},
 	} {
 		got, err := d.Plan(context.Background(), tc.st, tc.target, "", nil)
@@ -151,8 +151,9 @@ func TestPlanSkipsAFailedVersionWithoutTarget(t *testing.T) {
 		target string
 		want   []engine.VersionStep
 	}{
-		{"locked version is not planned", map[string]string{"APP_VERSION": "3.1.0"}, "", nil},
-		{"locked step of the path is not planned", map[string]string{"APP_VERSION": "2.2.0"}, "", nil},
+		{"locked version is not planned, the steps before it are", map[string]string{"APP_VERSION": "3.1.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0")},
+		{"locked step of the path stops the path before it", map[string]string{"APP_VERSION": "2.2.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0")},
+		{"locked first step plans nothing", map[string]string{"APP_VERSION": "1.1.0"}, "", nil},
 		{"another variable does not lock", map[string]string{"DB_VERSION": "3.1.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0", "3.1.0")},
 		{"a lower lock does not matter", map[string]string{"APP_VERSION": "0.9.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0", "3.1.0")},
 		{"explicit version ignores the lock", map[string]string{"APP_VERSION": "1.1.0"}, "1.1.0", steps("APP_VERSION", "1.0.0", "1.1.0")},

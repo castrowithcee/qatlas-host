@@ -3,6 +3,8 @@ package updates
 import (
 	"context"
 	"errors"
+	"os"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
@@ -30,18 +32,37 @@ func TestCheckFindsVersionsOfAWholeImageVariableUnderItsRules(t *testing.T) {
 	}
 }
 
-func TestPlanRefusesAWholeImageVariable(t *testing.T) {
+func TestPlanUpdatesAVersionThatOnlyTheComposeDefaultGives(t *testing.T) {
 	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": demoTags}})
 	d := detector(srv.URL, anonymous)
-	for _, target := range []string{"", "1.1.0"} {
-		got, err := d.Plan(context.Background(), planStack("minor", stacks.MajorStepwise, wholeVar("1.0.0", stacks.SourceEnv)), target, "", nil)
-		var pe *PlanError
-		if !errors.As(err, &pe) || pe.Kind != PlanRefused || got != nil || !strings.Contains(pe.Text, "whole-image variables are updated from the next release") {
-			t.Errorf("target %q: %+v, %v", target, got, err)
+	tagVar := imgVar("X_TAG", host+"/demo/app", "1.0.0")
+	for name, img := range map[string]stacks.ImageVar{
+		"whole image, in .env": wholeVar("1.0.0", stacks.SourceEnv),
+		"whole image, default": wholeVar("1.0.0", stacks.SourceDefault),
+		"tag, default":         func() stacks.ImageVar { tagVar.Source = stacks.SourceDefault; return tagVar }(),
+	} {
+		got, err := d.Plan(context.Background(), planStack("minor", stacks.MajorStepwise, img), "1.1.0", "", nil)
+		if err != nil || len(got) == 0 || got[0].Variable != img.Var || got[0].From != "1.0.0" || got[len(got)-1].To != "1.1.0" {
+			t.Errorf("%s: %+v, %v", name, got, err)
 		}
 	}
 	// Nothing to update is no refusal.
-	if got, err := d.Plan(context.Background(), planStack("minor", stacks.MajorStepwise, wholeVar("2.1.0", stacks.SourceEnv)), "", "", nil); err != nil || got != nil {
+	if got, err := d.Plan(context.Background(), planStack("minor", stacks.MajorStepwise, wholeVar("2.1.0", stacks.SourceDefault)), "", "", nil); err != nil || got != nil {
 		t.Errorf("current: %+v, %v", got, err)
+	}
+}
+
+func TestPlanRefusesADefaultVersionThatSecretsEnvSets(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": demoTags}})
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, stacks.SecretsFile), []byte("X_IMAGE=demo/app:1.0.0\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	st := planStack("minor", stacks.MajorStepwise, wholeVar("1.0.0", stacks.SourceDefault))
+	st.Dir = dir
+	got, err := detector(srv.URL, anonymous).Plan(context.Background(), st, "1.1.0", "", nil)
+	var pe *PlanError
+	if !errors.As(err, &pe) || pe.Kind != PlanRefused || got != nil || !strings.Contains(pe.Text, "secrets.env") {
+		t.Errorf("%+v, %v", got, err)
 	}
 }

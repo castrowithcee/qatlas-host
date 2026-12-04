@@ -1,6 +1,7 @@
 package changelog
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"os"
@@ -12,10 +13,16 @@ import (
 )
 
 const (
-	cacheVersion  = 2
-	maxCacheBytes = 32 << 20
-	cacheSuffix   = ".json"
-	tmpPrefix     = ".tmp-"
+	// cacheVersion 3 holds lists that may be served up to CacheRetention after they were read. A program that
+	// reads version 2 treats every list older than an hour as gone, so it must neither replace nor clean them.
+	cacheVersion = 3
+	// previousCacheVersion is read as an empty cache and replaced, never refused.
+	previousCacheVersion = 2
+	// CacheRetention is how long a stored release list stays on disk and may be served as stale.
+	CacheRetention = 30 * 24 * time.Hour
+	maxCacheBytes  = 32 << 20
+	cacheSuffix    = ".json"
+	tmpPrefix      = ".tmp-"
 )
 
 type cacheFile struct {
@@ -66,7 +73,7 @@ func unreadableFormatError(path string) error {
 	if err != nil {
 		return nil
 	}
-	return formatnum.CheckJSON(path, "version", data, cacheVersion)
+	return formatnum.CheckJSON(path, "version", data, cacheVersion, previousCacheVersion)
 }
 
 func unreadableFormat(path string) bool { return unreadableFormatError(path) != nil }
@@ -128,4 +135,24 @@ func CleanCache(dir string, maxAge time.Duration, now time.Time) int {
 		}
 	}
 	return removed
+}
+
+// list returns the release list of repo and when it was read; asked tells whether GitHub was asked.
+func (c *Client) list(ctx context.Context, repo Repo) (rels []Release, fetched time.Time, asked bool, reason Reason) {
+	cached, ok := c.readCache(repo)
+	if ok && (c.opts.StoredOnly || c.opts.Now().Sub(cached.FetchedAt) < c.opts.CacheTTL) {
+		return cached.Releases, cached.FetchedAt, false, ""
+	}
+	if c.opts.StoredOnly {
+		return nil, time.Time{}, false, ReasonNotAllowedYet
+	}
+	rels, reason = c.fetch(ctx, repo)
+	if reason != "" {
+		return nil, time.Time{}, true, reason
+	}
+	now := c.opts.Now()
+	c.mu.Lock()
+	c.writeCache(repo, cacheFile{Version: cacheVersion, Repo: repo.String(), FetchedAt: now, Releases: rels})
+	c.mu.Unlock()
+	return rels, now, true, ""
 }

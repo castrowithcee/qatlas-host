@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht 2 Stacks[3 Läufe]4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
                                      [ W Log speichern ]
@@ -11,4 +11,4 @@
   info pull example/shop:5.2.0                          
                                                         
 [ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 1-6 von 6
-/ Suchen  L mitlaufen  q Beenden  ? Hilfe  k Tasten     
+/ Suchen  L mitlaufen  q Beenden  ? Hilfe  k Aktionen   

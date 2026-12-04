@@ -1,13 +1,13 @@
 ◆ qhost                                           ⠋ Run a-running-media-srv 0:42
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
 ────────────────────────────────────────────────────────────────────────────────
-    [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+    [ $ check all ] [ ^ check registries ] [ p pause ] [ u update ] [ a deploy ]
       STACK                 CURRENT         AVAILABLE      STATE     FINDINGS   
       ───────────────────────────────────────────────────────────────────────   
 > [ ] a-running-media-srv   1.4.2           1.5.0          running   none       
   [ ] b-rollback-media-srv  2.0.1           up to date     rollback  none       
   [ ] c-unreadable-media    -               -              broken    none       
-  [ ] d-removed-media-srv   3.1             4.0.0 (major)  removed   none       
+  [ ] d-removed-media-srv   3.1             4.0.0 (newer)  removed   none       
   [ ] e-stopped-media-srv   1.0             error          stopped   none       
   [ ] f-paused-media-srv    latest          n/a            paused    none       
   [ ] g-pinned-media-srv    1.41.0, 16.4.2  unchecked      pinned    none       
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-enter details  / search  space tick  n add  R reload  q quit  ? help  k keys    
+enter details  / search  space tick  n add  R reload  q quit  ? help  k actions 

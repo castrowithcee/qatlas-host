@@ -15,9 +15,9 @@ const (
 
 func majorEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyMajor:         "Update to major",
-		textAvailUpdateMajor: "%s · Major %s",
-		textAskMajor:         "Update %s to major version %s?",
+		textKeyMajor:         "Update to newest",
+		textAvailUpdateMajor: "%s · newer %s",
+		textAskMajor:         "Update %s to version %s?",
 		textWhatMajorStep:    "One time only: the stack goes through every major version on the way, one run per step (update.major stepwise). ",
 		textWhatMajorDirect:  "One time only: the stack jumps to the major version in one step (update.major direct). ",
 		textMajorTarget:      "%s -> %s",
@@ -27,9 +27,9 @@ func majorEnglish() map[kittui.TextID]string {
 
 func majorGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textKeyMajor:         "Auf Major aktualisieren",
-		textAvailUpdateMajor: "%s · Major %s",
-		textAskMajor:         "%s auf die Major-Version %s aktualisieren?",
+		textKeyMajor:         "Auf neueste aktualisieren",
+		textAvailUpdateMajor: "%s · neuer %s",
+		textAskMajor:         "%s auf die Version %s aktualisieren?",
 		textWhatMajorStep:    "Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein Lauf je Schritt (update.major stepwise). ",
 		textWhatMajorDirect:  "Nur dieses eine Mal: Der Stack springt in einem Schritt auf die Major-Version (update.major direct). ",
 		textMajorTarget:      "%s -> %s",

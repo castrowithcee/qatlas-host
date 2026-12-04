@@ -15,6 +15,8 @@ type ChangesBackend interface {
 	SourceDiscard(ctx context.Context, path string, files []string) (control.SourceDiscardResult, error)
 	SourceCommit(ctx context.Context, args control.SourceCommitArgs) (control.SourceCommitResult, error)
 	SourceAbort(ctx context.Context, args control.SourceAbortArgs) (control.SourceAbortResult, error)
+	// SourceFollowRemote previews (no head, no remote) or follows the remote of a diverged folder.
+	SourceFollowRemote(ctx context.Context, args control.SourceFollowRemoteArgs) (control.SourceFollowRemoteResult, error)
 }
 
 var _ ChangesBackend = (*ChannelBackend)(nil)
@@ -32,5 +34,10 @@ func (b *ChannelBackend) SourceDiscard(ctx context.Context, path string, files [
 // SourceCommit may push to the remote, so it has the limit of a call that reaches one.
 func (b *ChannelBackend) SourceCommit(ctx context.Context, args control.SourceCommitArgs) (res control.SourceCommitResult, err error) {
 	err = client.Do(ctx, b.endpoint, remoteCallLimit, control.SourceCommitCommand, args, &res)
+	return res, err
+}
+
+func (b *ChannelBackend) SourceFollowRemote(ctx context.Context, args control.SourceFollowRemoteArgs) (res control.SourceFollowRemoteResult, err error) {
+	err = b.call(ctx, control.SourceFollowRemoteCommand, args, &res)
 	return res, err
 }

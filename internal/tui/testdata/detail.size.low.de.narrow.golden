@@ -1,8 +1,8 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 ╭─ Größe ──────────────────────────────────────────────╮
 │ Daten (data/): 12.0 MiB                              │
 │ Volume db: mindestens 2.0 GiB                        │
@@ -21,4 +21,4 @@
 │   20261030T140200Z-0000000c                          │
 │ fehlgeschlagen  10-29 02:00  poll  850ms             │
 │   20261029T020000Z-00000010                          │
-R Neu laden  q Beenden  ? Hilfe  k Tasten               
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

@@ -1,7 +1,7 @@
 ◆ qhost                                                 
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ U update ] [ a deploy ]
+                   [ p pause ] [ u update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    CURRENT  AVAILABL ║
 ║           ────────────────────────────────────────── ║
@@ -27,4 +27,4 @@
                                                         
                                                         
                                                         
-enter details  / search  space tick  ? help  k keys     
+enter details  / search  space tick  ? help  k actions  

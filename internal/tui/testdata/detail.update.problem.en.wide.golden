@@ -1,4 +1,4 @@
-◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                                                                  ⠋ Run web-shop 0:42  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
    Overview  (Update rules)  Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
   …                                                                                                                     
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard  F9 help  F4 keys                                          tab next field  shift+tab previous field
+F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field

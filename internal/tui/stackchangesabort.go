@@ -20,7 +20,7 @@ import (
 const actAbort kittui.ActionID = "abortconflict"
 
 // abortKey is a key no other action of the Stacks area and no standard action uses.
-const abortKey = "~"
+const abortKey = "|"
 
 func abortKeys() []kittui.Action {
 	return []kittui.Action{act(actAbort, kittui.LevelLetter, textKeyAbort, abortKey)}
