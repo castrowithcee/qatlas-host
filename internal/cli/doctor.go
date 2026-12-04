@@ -234,10 +234,11 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
 	"Without sudo an administrator in the group qhost sees everything that is readable. The action log of the host\n" +
 	"service, the stored state of each deploy service and whether its engine answers are read through a read command\n" +
-	"of the service, with the same findings as with root. A check that needs root (the transitions, the credential\n" +
-	"stores, the configuration of the webhook receiver, the engine sockets of other users' rootless engines and the\n" +
-	"stack folders) shows as unchecked with the hint to run 'sudo qhost doctor'; so does a check whose service does\n" +
-	"not run or is too old to know the command, and a service process that only root can inspect.\n\n" +
+	"of the service, with the same findings as with root. A check that needs root (the transitions, the journal of\n" +
+	"the host changes, the credential stores, the configuration of the webhook receiver, the engine sockets of other\n" +
+	"users' rootless engines and the stack folders) shows as unchecked with the hint to run 'sudo qhost doctor'; so\n" +
+	"does a check whose service does not run or is too old to know the command, and a service process that only\n" +
+	"root can inspect.\n\n" +
 	"Exit codes: 0 when no finding has the severity error, also with warnings and unchecked checks; 3 when at\n" +
 	"least one has; 1 when the command itself fails; 2 for a wrong use. The report is on standard output, so a\n" +
 	"script reads the severity column.\n\n" +
