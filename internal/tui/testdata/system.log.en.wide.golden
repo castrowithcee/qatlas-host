@@ -6,11 +6,11 @@
   Service: host                                                                                                         
   Chain of hashes intact: 2 days with 42 entries checked.                                                               
                                                                                                                         
-  TIME                 USER  ACTION          RESULT              CHANGE                                                 
-  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────  
-> 2026-11-02 09:05:00  ada   host.change     success             folder.set-permissions 20261102T090000.000000Z-a1b2c3  
-  2026-11-02 09:04:00  root  control.refuse  failure: not-admin                                                         
-  2026-11-02 09:03:00  ada   log.list        success                                                                    
+  TIME                 USER  ACTION          RESULT              CHANGE                          CALLER                 
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> 2026-11-02 09:05:00  ada   host.change     success             folder.set-permissions 202611…  ada, no terminal, agent
+  2026-11-02 09:04:00  root  control.refuse  failure: not-admin                                  -                      
+  2026-11-02 09:03:00  ada   log.list        success                                             -                      
                                                                                                                         
                                                                                                                         
                                                                                                                         

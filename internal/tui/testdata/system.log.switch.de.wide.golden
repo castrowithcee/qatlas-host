@@ -6,11 +6,11 @@
   Dienst: Host                                                                                                          
   Kette der Hashes intakt: 2 Tage mit 42 Einträgen geprüft.                                                             
                                                                                                                         
-  ZEIT                 BENUTZER  AKTION          ERGEBNIS           ÄNDERUNG                                            
+  ZEIT                 BENUTZER  AKTION          ERGEBNIS           ÄNDERUNG                   AUFRUFER                 
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-> 2026-11-02 09:05:00  ada       host.change     Erfolg             folder.set-permissions 20261102T090000.000000Z-a1b2…
-  2026-11-02 09:04:00  root      control.refuse  Fehler: not-admin                                                      
-  2026-11-02 09:03:00  ada       log.list        Erfolg                                                                 
+> 2026-11-02 09:05:00  ada       host.change     Erfolg             folder.set-permissions 2…  ada, kein Terminal, Agent
+  2026-11-02 09:04:00  root      control.refuse  Fehler: not-admin                             -                        
+  2026-11-02 09:03:00  ada       log.list        Erfolg                                        -                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

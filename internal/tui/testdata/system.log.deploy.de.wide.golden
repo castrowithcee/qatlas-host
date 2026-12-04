@@ -5,11 +5,11 @@
                                                                                                      [ W Log speichern ]
   Dienst: Deploy, Engine system                                                                                         
                                                                                                                         
-  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS      HERKUNFT                                           
-  ───────────────────────────────────────────────────────────────────────────                                           
-> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg        tui                                                
-  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy  mcp                                                
-  2026-11-02 09:03:00  root      log.list       -      Erfolg        cli                                                
+  ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS      HERKUNFT  AUFRUFER                                 
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────                
+> 2026-11-02 09:05:00  ada       stacks.deploy  web    Erfolg        tui       Terminal                                 
+  2026-11-02 09:04:00  4242      stacks.update  db     Fehler: busy  mcp       ada, kein Terminal, Agent                
+  2026-11-02 09:03:00  root      log.list       -      Erfolg        cli       -                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

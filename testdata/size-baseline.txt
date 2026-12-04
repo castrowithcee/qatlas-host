@@ -7,7 +7,6 @@ cx internal/backup/backup_test.go:TestCreateRunsTheExactSequence 29
 cx internal/changelog/client.go:Client.get 20
 cx internal/changelog/client.go:pick 19
 cx internal/changelog/source.go:ParseSource 21
-cx internal/cli/audit.go:newAuditCommand 19
 cx internal/cli/audit_test.go:TestAuditShowsTheActionLogOfTheDeployService 18
 cx internal/cli/backup_test.go:TestBackupCreateAndList 16
 cx internal/cli/changelog_test.go:TestChangelogCommandJSONAndTable 22
@@ -139,7 +138,7 @@ cx internal/gitrepo/remote_test.go:TestPushBranchRefusesSecretsAndCreatesTheBran
 cx internal/gitrepo/revert.go:Repo.RevertStack 32
 cx internal/gitrepo/scan.go:Repo.ScanPush 22
 cx internal/gitrepo/scan.go:Repo.scanBlobs 21
-cx internal/host/auditlog/entry.go:Entry.Validate 18
+cx internal/host/auditlog/entry.go:Entry.Validate 16
 cx internal/host/hostadmin/hostadmin_test.go:TestFolderDirectoryAndFile 25
 cx internal/host/hostadmin/hostadmin_test.go:TestFolderSpecialBitsAndACL 17
 cx internal/host/hostadmin/hostadmin_test.go:TestUsersAndFlags 23
@@ -340,7 +339,7 @@ len architecture_test.go:TestArchitecture 200
 len e2e/fakes/mail.go:serveSMTP 100
 len internal/backup/backup.go:Manager.Create 96
 len internal/backup/backup.go:Manager.Restore 88
-len internal/cli/audit.go:newAuditCommand 98
+len internal/cli/audit.go:newAuditCommand 82
 len internal/cli/backup.go:newBackupCommand 101
 len internal/cli/cli_test.go:TestCommandTree 64
 len internal/cli/container_engines.go:locateContainer 98

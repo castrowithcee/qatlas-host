@@ -155,6 +155,8 @@ scenario_host_changes() {
 	rows=$(host_audit_rows)
 	printf '%s' "$rows" | grep -q "\"client_uid\":$admin_uid,\"action\":\"host.change\",\"result\":\"success\"[^}]*\"change\":\"folder.set-permissions$change_id\"" ||
 		fail "the action log does not record $change_id for uid $admin_uid: $rows"
+	printf '%s' "$rows" | grep -q "\"change\":\"folder.set-permissions$change_id\"[^}]*\"sudo_uid\":$admin_uid,\"terminal\":\(true\|false\)" ||
+		fail "the action log does not record the account behind sudo and the terminal for $change_id: $rows"
 	printf '%s' "$rows" | grep -q "\"client_uid\":$admin_uid,\"action\":\"host.change\",\"result\":\"success\"[^}]*\"change\":\"folder.set-permissions${undo_id}undoof$change_id\"" ||
 		fail "the action log does not record the undo $undo_id of $change_id for uid $admin_uid: $rows"
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the changes: $out"

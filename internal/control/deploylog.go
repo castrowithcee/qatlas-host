@@ -21,6 +21,8 @@ type DeployLogEntry struct {
 	Origin string `json:"origin"`
 	// Grant is the ID of the standing grant the request ran under; empty when it needed none.
 	Grant string `json:"grant,omitempty"`
+	// Caller is what the client claimed about itself; display only.
+	Caller
 }
 
 // DeployLogListResult answers LogListCommand of a deploy service; the filters are those of HostLogListArgs, with

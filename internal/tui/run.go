@@ -58,9 +58,15 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true}, nil
 }
 
+// requestContext is the context of every request of the interface: it claims the origin tui, a terminal and no
+// agent. The claims are for the action log only.
+func requestContext() context.Context {
+	return client.WithCaller(client.WithOrigin(context.Background(), control.OriginTUI), true, false)
+}
+
 // Run shows the interface on the terminal of opts until the person quits.
 func Run(opts Options) error {
-	ctx, cancel := context.WithCancel(client.WithOrigin(context.Background(), control.OriginTUI))
+	ctx, cancel := context.WithCancel(requestContext())
 	defer cancel()
 	env := os.Environ()
 	profile := kittui.DetectColorProfile(opts.Out, env)

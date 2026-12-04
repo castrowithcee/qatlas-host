@@ -27,12 +27,16 @@ func newAuditCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 		Long: "audit shows the action log that the host service keeps: one entry per request on its channel and per change of\n" +
 			"the host, with time, the user ID of the client, the action, the result with its error code, and the duration.\n" +
 			"An entry never holds an argument or a secret value. A change of the host names the person behind sudo, the\n" +
-			"registered action and its journal entry. The log is a hash chain; 'qhost audit verify' checks it. It is\n" +
+			"registered action and its journal entry; a local function that needs root, such as hook add, appears as\n" +
+			"'local <function>'. Every entry shows, where the client told, sudo_uid (the account behind sudo), terminal\n" +
+			"(a terminal was there) and agent (--agent was set). These are claims of the client like the origin, for\n" +
+			"display only and no protection: the service never decides by them, and an entry from before them leaves\n" +
+			"them empty. The log is a hash chain; 'qhost audit verify' checks it. It is\n" +
 			"not the log of the service itself ('qhost service log') and not the protocol of a run ('qhost stack log').\n\n" +
 			"--service deploy shows the log of a deploy service instead: one entry per request and per refusal, with time,\n" +
 			"the user ID of the client, the command, its class and scope, the stack of a command for one stack, the\n" +
 			"result with its error code, the duration and the origin (cli, tui, mcp or unknown) the client claimed, which\n" +
-			"is for display only. --action then shows one command, such as stack.restart. --engine chooses the deploy\n" +
+			"is for display only, as are sudo_uid, terminal and agent. --action then shows one command, such as stack.restart. --engine chooses the deploy\n" +
 			"service: " + instanceRule + " Every deploy service keeps its own log, readable only by its service user. The\n" +
 			"machine-readable output names the service and the engine.\n\n" +
 			"--since and --until take a duration back from now (90s, 15m, 2h) or a time (2026-01-02T15:04:05Z) and are\n" +
@@ -78,30 +82,10 @@ func newAuditCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 			}
 			rows := make([]output.Row, 0, len(res.Entries))
 			for _, e := range res.Entries {
-				row := output.Row{
-					"seq": int64(e.Seq), "time": e.Time.UTC().Format(time.RFC3339Nano), "action": e.Action,
-					"result": e.Result, "duration_ms": e.DurationMS,
-				}
-				if e.ErrorCode != "" {
-					row["error_code"] = e.ErrorCode
-				}
-				if e.ClientUID != nil {
-					row["client_uid"] = int64(*e.ClientUID)
-				}
-				if ch := e.Change; ch != nil {
-					text := ch.ActionID + " " + ch.JournalID
-					if ch.ProposalID != "" {
-						text += " proposal " + ch.ProposalID
-					}
-					if ch.UndoOf != "" {
-						text += " undo of " + ch.UndoOf
-					}
-					row["change"] = text
-				}
-				rows = append(rows, row)
+				rows = append(rows, hostAuditRow(e))
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-				Columns: []string{"seq", "time", "client_uid", "action", "result", "error_code", "duration_ms", "change"}, Rows: rows})
+				Columns: []string{"seq", "time", "client_uid", "action", "result", "error_code", "duration_ms", "change", "sudo_uid", "terminal", "agent"}, Rows: rows})
 		},
 	}
 	cmd.Flags().StringVar(&since, "since", "", "only entries from this time on: a duration back from now or an RFC 3339 time")
@@ -264,10 +248,54 @@ func auditDeployList(c *cobra.Command, program *cobracli.Program, state *notRunn
 		if e.ClientUID != nil {
 			row["client_uid"] = int64(*e.ClientUID)
 		}
+		callerFields(row, e.Caller)
 		target.label(c, row)
 		rows = append(rows, row)
 	}
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-		Columns: target.columns("seq", "time", "client_uid", "command", "class", "scope", "stack", "result", "error_code", "duration_ms", "origin", "grant"),
+		Columns: target.columns("seq", "time", "client_uid", "command", "class", "scope", "stack", "result", "error_code", "duration_ms", "origin", "grant", "sudo_uid", "terminal", "agent"),
 		Rows:    rows})
+}
+
+// hostAuditRow is the row of one entry of the log of the host service.
+func hostAuditRow(e control.HostLogEntry) output.Row {
+	row := output.Row{
+		"seq": int64(e.Seq), "time": e.Time.UTC().Format(time.RFC3339Nano), "action": e.Action,
+		"result": e.Result, "duration_ms": e.DurationMS,
+	}
+	if e.ErrorCode != "" {
+		row["error_code"] = e.ErrorCode
+	}
+	if e.ClientUID != nil {
+		row["client_uid"] = int64(*e.ClientUID)
+	}
+	callerFields(row, e.Caller)
+	if ch := e.Change; ch != nil {
+		text := ch.ActionID + " " + ch.JournalID
+		if ch.ProposalID != "" {
+			text += " proposal " + ch.ProposalID
+		}
+		if ch.UndoOf != "" {
+			text += " undo of " + ch.UndoOf
+		}
+		row["change"] = text
+	}
+	if e.Local != "" {
+		row["change"] = "local " + e.Local
+	}
+	return row
+}
+
+// callerFields adds what the client claimed about itself; a field the entry does not have stays out, as for an
+// entry an earlier version wrote.
+func callerFields(row output.Row, c control.Caller) {
+	if c.SudoUID != 0 {
+		row["sudo_uid"] = int64(c.SudoUID)
+	}
+	if c.Terminal != nil {
+		row["terminal"] = *c.Terminal
+	}
+	if c.Agent {
+		row["agent"] = true
+	}
 }

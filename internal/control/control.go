@@ -136,6 +136,8 @@ type Request struct {
 	// Origin names the client program that sends the request, for display in the action log only. It is an
 	// unverified claim and never decides anything; see NormalizeOrigin.
 	Origin string `json:"origin,omitempty"`
+	// Caller is what the client says about itself, for the action log only; see Caller.
+	Caller
 }
 
 // The values of Request.Origin a service records; any other value, and none, is recorded as OriginUnknown.

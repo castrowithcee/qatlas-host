@@ -47,7 +47,7 @@ func newDeployLogList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColUser}, {Title: textColFunction}, {Title: textColStack},
-		{Title: textColResult, Tone: tone}, {Title: textColOrigin, Flex: true, Optional: true}},
+		{Title: textColResult, Tone: tone}, {Title: textColOrigin, Flex: true, Optional: true}, {Title: textColCaller, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textDeployLogEmpty}, keys, text)
 	if err != nil {
 		return nil, err
@@ -151,7 +151,7 @@ func (m *Model) fillDeployLog(engine string) {
 			result = t.Lookup(textLogFailure)
 		}
 		cells := []string{e.Time.In(m.loc).Format("2006-01-02 15:04:05"), user, orDash(e.Command, dash), orDash(e.Stack, dash),
-			result, orDash(e.Origin, dash)}
+			result, orDash(e.Origin, dash), m.callerCell(e.Caller)}
 		d.rows = append(d.rows, cells)
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(strconv.FormatUint(e.Seq, 10) + "@" + e.Time.UTC().Format(time.RFC3339Nano)), Cells: cells})
 	}

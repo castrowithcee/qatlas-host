@@ -64,6 +64,8 @@ type Entry struct {
 	Origin string `json:"origin,omitempty"`
 	// Grant is the ID of the standing grant that let the request run without root; empty when none did.
 	Grant string `json:"grant,omitempty"`
+	// Caller is what the client claimed about the process behind the request; display only.
+	control.Caller
 }
 
 // Fields is what the server supplies for one finished request; the log adds the format number, the sequence
@@ -81,6 +83,8 @@ type Fields struct {
 	Origin string
 	// Grant is the ID of the grant the request ran under, empty for none.
 	Grant string
+	// Caller is copied as the client sent it.
+	Caller control.Caller
 }
 
 func (f Fields) entry() Entry {
@@ -88,7 +92,7 @@ func (f Fields) entry() Entry {
 	e := Entry{
 		Format: EntryFormat, ClientUID: &uid, Command: f.Command, Stack: f.Stack, ErrorCode: f.ErrorCode,
 		Result: ResultSuccess, DurationMS: f.Duration.Milliseconds(), Origin: control.NormalizeOrigin(f.Origin),
-		Grant: f.Grant,
+		Grant: f.Grant, Caller: f.Caller,
 	}
 	if f.Class != 0 {
 		e.Class = f.Class.String()

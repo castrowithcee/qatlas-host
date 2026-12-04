@@ -26,6 +26,8 @@ type fakeHandlers map[string]func(raw json.RawMessage) any
 type fakeService struct {
 	mu    sync.Mutex
 	calls []string
+	// requests are the requests that reached a handler, in order.
+	requests []control.Request
 }
 
 func (f *fakeService) count(command string) int {
@@ -90,6 +92,7 @@ func serveFake(t *testing.T, ep localipc.ServiceEndpoint, handlers fakeHandlers)
 				}
 				f.mu.Lock()
 				f.calls = append(f.calls, req.Command)
+				f.requests = append(f.requests, req)
 				f.mu.Unlock()
 				answer := h(req.Args)
 				if refusal, ok := answer.(*control.Error); ok {

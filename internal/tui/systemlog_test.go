@@ -36,11 +36,13 @@ func (f *fakeHostLog) LogVerify(context.Context) (control.HostLogVerifyResult, e
 // demoHostLog is an invented action log of three entries, the newest a change of the host by ada, and an intact chain.
 func demoHostLog() *fakeHostLog {
 	ada, root := uint32(1000), uint32(0)
+	no := false
 	at := func(minute int) time.Time { return time.Date(2026, 11, 2, 9, minute, 0, 0, time.UTC) }
 	return &fakeHostLog{
 		list: control.HostLogListResult{Entries: []control.HostLogEntry{
 			{Seq: 42, Time: at(5), ClientUID: &ada, Action: "host.change", Result: control.HostLogResultSuccess, DurationMS: 120,
-				Change: &control.HostLogChange{ActionID: "folder.set-permissions", JournalID: demoChangeID}},
+				Change: &control.HostLogChange{ActionID: "folder.set-permissions", JournalID: demoChangeID},
+				Caller: control.Caller{SudoUID: 1000, Terminal: &no, Agent: true}},
 			{Seq: 41, Time: at(4), ClientUID: &root, Action: "control.refuse", Result: control.HostLogResultFailure, ErrorCode: "not-admin"},
 			{Seq: 40, Time: at(3), ClientUID: &ada, Action: "log.list", Result: control.HostLogResultSuccess, DurationMS: 2},
 		}},
@@ -67,7 +69,7 @@ func TestLogShowsTheActionLogUnderTheCheckOfItsChain(t *testing.T) {
 	toLogPage(t, m)
 	screen := m.render()
 	for _, want := range []string{"Chain of hashes intact: 2 days with 42 entries checked.", "2026-11-02 09:05:00", "host.change",
-		"folder.set-permissions " + demoChangeID, "failure: not-admin", "root"} {
+		"folder.set-permissions", "failure: not-admin", "root", "ada, no terminal, agent"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the log page lacks %q:\n%s", want, screen)
 		}

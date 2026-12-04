@@ -13,6 +13,8 @@ import (
 	"strings"
 	"syscall"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
 // gitSearchPath is where the root client looks for git; nothing of the caller's PATH is used.
@@ -274,6 +276,13 @@ func requireRealDir(path string) error {
 // then changes the group and the mode of every planned path. Only the group changes: the owner argument is -1.
 // A path that became a symbolic link, or lies behind one, since the plan is skipped.
 func (h folderHost) applyPermissions(ctx context.Context, p *permPlan) error {
+	err := h.changePermissions(ctx, p)
+	// A failed record is not shown: the interface calls this without an output, and the entry is best effort.
+	_ = recordLocalCtx(ctx, control.LocalFolderPermissions, err)
+	return err
+}
+
+func (h folderHost) changePermissions(ctx context.Context, p *permPlan) error {
 	if p.secure != nil {
 		if err := h.secureGit(ctx, p.secure); err != nil {
 			return err

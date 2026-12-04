@@ -93,6 +93,7 @@ func instanceUsers(t *testing.T, root string) []string {
 
 func TestRootlessSetupShowsStepsRunsThemAndRepeatsWithoutChange(t *testing.T) {
 	root, ran := useRootlessHost(t, 0)
+	acceptLocalRecords(t)
 	code, stdout, stderr := run(t, "deploy-service", "setup", "--rootless", "alice", "--confirm", "--yes", "--output", "json")
 	if code != 0 {
 		t.Fatalf("code %d, stderr %q", code, stderr)
