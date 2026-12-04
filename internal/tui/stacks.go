@@ -142,6 +142,8 @@ type stackRow struct {
 	warnings   int
 	// notUpdated counts the images an update leaves alone, from the check.
 	notUpdated int
+	// patches counts the fixed-tag images that have a patch available, from the check.
+	patches int
 	// uncommitted is set when the status names the finding of uncommitted changes in the folder of the stack.
 	uncommitted bool
 }

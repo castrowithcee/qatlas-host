@@ -113,3 +113,35 @@ func TestRecordUpdatesRedactsAndRejectsInvalid(t *testing.T) {
 		t.Fatal("a check without a time was stored")
 	}
 }
+
+func TestPatchNotesAreStoredKeptAndValidated(t *testing.T) {
+	note := PatchNote{Service: "cache", Image: "registry.example.test/demo/cache", Current: "7.2.7-bookworm", Available: "7.2.8-bookworm"}
+	withPatch := sampleCheck
+	withPatch.Patches = []PatchNote{note}
+	r := newRig(t, "web")
+	if err := r.eng.RecordUpdates("web", withPatch); err != nil {
+		t.Fatal(err)
+	}
+	// A check that did not ask for patches keeps them, one that asked and found none drops them.
+	if err := r.eng.RecordUpdates("web", sampleCheck); err != nil {
+		t.Fatal(err)
+	}
+	if got := r.stack("web").Updates.Patches; len(got) != 1 || got[0] != note {
+		t.Fatalf("kept patches = %+v", got)
+	}
+	if err := r.eng.RecordUpdates("web", UpdateCheck{Checked: sampleCheck.Checked, Patches: []PatchNote{}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := r.stack("web").Updates.Patches; len(got) != 0 {
+		t.Fatalf("replaced patches = %+v", got)
+	}
+	for name, p := range map[string]PatchNote{
+		"no service": {Image: "i", Current: "1.0.0", Available: "1.0.1"},
+		"no target":  {Service: "s", Image: "i", Current: "1.0.0"},
+		"long text":  {Service: "s", Image: "i", Current: "1.0.0", Available: strings.Repeat("x", MaxUpdateText+1)},
+	} {
+		if err := validateUpdates(UpdateCheck{Checked: sampleCheck.Checked, Patches: []PatchNote{p}}); err == nil {
+			t.Errorf("%s was accepted", name)
+		}
+	}
+}

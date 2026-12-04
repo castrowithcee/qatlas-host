@@ -11,12 +11,16 @@ import (
 
 // findingProblems turns the image findings of the stack into the images an update leaves alone. floating names
 // the services whose image has a floating tag, which is judged by that finding alone.
-func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]bool) {
+func findingProblems(s stacks.Stack, patches []PatchHint) (skipped []problem, floating map[string]bool) {
 	floating = map[string]bool{}
 	for _, fd := range s.Findings {
 		switch fd.Kind {
 		case stacks.FindingFixedTag, stacks.FindingDefaultImage:
-			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail, fixVersionVariable))
+			p := newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail, fixVersionVariable)
+			if fd.Kind == stacks.FindingFixedTag {
+				p.withPatch(patches, fd.Tag)
+			}
+			skipped = append(skipped, p)
 		case stacks.FindingFloatingTag:
 			floating[fd.Service] = true
 			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",

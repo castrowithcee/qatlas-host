@@ -948,6 +948,9 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 		check.Items = check.Items[:MaxUpdateItems]
 	}
 	check.Items = append([]UpdateItem(nil), check.Items...)
+	if len(check.Patches) > MaxUpdateItems {
+		check.Patches = check.Patches[:MaxUpdateItems]
+	}
 	for i := range check.Items {
 		check.Items[i].Error = e.text(check.Items[i].Error)
 	}
@@ -957,7 +960,11 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	err := e.update(func(s State) (State, error) {
 		s = normalize(s)
 		cur := s.Stacks[stack]
-		cur.Updates = &check
+		c := check
+		if c.Patches == nil && cur.Updates != nil {
+			c.Patches = cur.Updates.Patches
+		}
+		cur.Updates = &c
 		s.Stacks[stack] = cur
 		return s, nil
 	})

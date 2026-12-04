@@ -699,8 +699,10 @@ type StackInfo struct {
 	Volumes  []string `json:"volumes,omitempty"`
 	Findings int      `json:"findings"`
 	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
-	NotUpdated int    `json:"not_updated"`
-	Error      string `json:"error,omitempty"`
+	NotUpdated int `json:"not_updated"`
+	// Patches counts the images with a fixed tag that have a patch available, a hint only.
+	Patches int    `json:"patches,omitempty"`
+	Error   string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
@@ -771,6 +773,9 @@ type NotUpdatedImage struct {
 	Kind    string `json:"kind"`
 	Reason  string `json:"reason"`
 	Fix     string `json:"fix"`
+	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
+	// only: qhost never takes it.
+	Patch string `json:"patch,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a

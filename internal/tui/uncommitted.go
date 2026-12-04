@@ -59,6 +59,9 @@ func findingsCell(r stackRow, t kittui.Translator, tones map[string]kittui.TextS
 	if r.notUpdated > 0 {
 		parts = append(parts, t.Lookup(textFindingsNotUpdated, r.notUpdated))
 	}
+	if r.patches > 0 {
+		parts = append(parts, t.Lookup(textFindingsPatches, r.patches))
+	}
 	if len(parts) == 0 {
 		return t.Lookup(textFindingsNone)
 	}
