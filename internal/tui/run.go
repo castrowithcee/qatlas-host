@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -82,7 +84,10 @@ func Run(opts Options) error {
 		m.root.in = opts.In
 	}
 	input := kittui.NewInputFilter(nil)
-	program := tea.NewProgram(m, tea.WithContext(ctx), tea.WithInput(opts.In), tea.WithOutput(opts.Out),
+	sigs := make(chan os.Signal, 1)
+	signal.Notify(sigs, syscall.SIGINT, syscall.SIGTERM)
+	defer signal.Stop(sigs)
+	program := newProgram(ctx, m, sigs, tea.WithInput(opts.In), tea.WithOutput(opts.Out),
 		tea.WithFilter(input.Filter), tea.WithColorProfile(colorProfile(profile)))
 	input.Attach(program.Send)
 	m.send = program.Send
