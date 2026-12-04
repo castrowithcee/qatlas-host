@@ -78,6 +78,8 @@ type Function struct {
 	Action string
 	// Source is where the backup comes from, for FuncBackup only; one of the stacks.Backup constants.
 	Source string
+	// NotUpdated lists every image of the stack an update leaves alone, for FuncUpdate only, without a cut-off.
+	NotUpdated []NotUpdatedImage
 }
 
 // Report is the answer for one stack: its functions in the order deploy, update, rollback, backup, redact, and
@@ -317,9 +319,6 @@ func deployFunction(s stacks.Stack, findings []Finding) Function {
 	return Function{Name: FuncDeploy, Works: true, Reason: reason}
 }
 
-// problem is why an image is not updated, and what a person would change.
-type problem struct{ cause, fix string }
-
 func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function {
 	f := Function{Name: FuncUpdate, Mode: s.UpdateMode()}
 	switch {
@@ -340,14 +339,13 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		switch {
 		case img.Source == stacks.SourceUnset:
 			if slices.Contains(secretKeys, img.Var) {
-				skipped = append(skipped, problem{fmt.Sprintf("service %s, image %s: variable %s is set in secrets.env, not in .env", img.Service, img.Image, img.Var),
-					"Move " + img.Var + " from secrets.env to .env."})
+				skipped = append(skipped, secretsEnvProblem(img))
 			}
 		case floating[img.Service]:
 		case img.Source == stacks.SourceDefault:
 			if blocked == nil {
-				blocked = &problem{fmt.Sprintf("service %s, image %s: the version of %s comes from a default in the compose file, not from .env", img.Service, img.Image, img.Var),
-					"Set " + img.Var + " in .env and drop the default from the image reference."}
+				p := defaultVersionProblem(img)
+				blocked = &p
 			}
 		case !isComplete(img.Value):
 			skipped = append(skipped, incompleteProblem(img))
@@ -356,13 +354,14 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		}
 	}
 
+	f.NotUpdated = notUpdatedImages(skipped)
 	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)
 	switch {
 	case blocked != nil:
-		f.Reason, f.Action = blocked.cause, blocked.fix
+		f.Reason, f.Action = blocked.cause(), blocked.fix()
 		return f
 	case len(vars) == 0 && len(skipped) > 0:
-		f.Reason, f.Action = skipped[0].cause+": deploy only", skipped[0].fix
+		f.Reason, f.Action = skipped[0].cause()+": deploy only", skipped[0].fix()
 		if len(skipped) > 1 {
 			f.Reason += fmt.Sprintf(" (%d more image(s) alike)", len(skipped)-1)
 		}
@@ -382,7 +381,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	f.Reason += shared
 	if len(skipped) > 0 {
 		f.Reason += notUpdated(skipped)
-		f.Action = skipped[0].fix
+		f.Action = skipped[0].fix()
 	}
 	return f
 }

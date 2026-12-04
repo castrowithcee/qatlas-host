@@ -763,9 +763,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 			out.ComposeFiles, out.EnvFiles = mapAll(in.ComposeFiles, printable), mapAll(in.EnvFiles, printable)
 		}
 		for _, f := range rep.Functions {
-			out.Functions = append(out.Functions, control.StackFunction{
-				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: text(f.Reason), Action: text(f.Action), Source: f.Source,
-			})
+			out.Functions = append(out.Functions, functionOf(f, text))
 		}
 		for _, f := range rep.Findings {
 			out.Findings = append(out.Findings, control.CheckFinding{
