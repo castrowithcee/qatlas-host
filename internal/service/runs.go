@@ -270,6 +270,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		item.Observe = runningObserve(s, time.Now())
+		item.Window = windowInfo(s.Window)
 		res = append(res, item)
 	}
 	return res

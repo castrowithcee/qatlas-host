@@ -33,6 +33,9 @@ type Event struct {
 	// EventRollbackFailed; FindingsMore counts those left out of the list.
 	Findings     []Finding
 	FindingsMore int
+	// DuringStack and DuringRun, or DuringAction for work that is no run, name the work of another stack that
+	// went on when the monitor found the event.
+	DuringStack, DuringRun, DuringAction string
 	// SendLogs is set by the Dispatcher for a channel that turned log lines on; without it the lines of the
 	// findings are never part of a message.
 	SendLogs bool
@@ -67,6 +70,10 @@ type body struct {
 	// The containers that were not ready before a rollback, and how many more were left out.
 	Findings     []Finding `json:"findings,omitempty"`
 	FindingsMore int       `json:"findings_more,omitempty"`
+	// The work of another stack that went on when the monitor found the event; an action has no run.
+	DuringStack  string `json:"during_stack,omitempty"`
+	DuringRun    string `json:"during_run,omitempty"`
+	DuringAction string `json:"during_action,omitempty"`
 }
 
 const shortCommit = 12
@@ -196,6 +203,7 @@ func Message(ev Event) kitnotify.Message {
 	if ev.Error != "" {
 		text = append(text, "Error: "+ev.Error)
 	}
+	text = append(text, duringText(ev)...)
 	text = append(text, findingsText(ev)...)
 	raw, _ := json.Marshal(webhookBody(ev))
 	return kitnotify.Message{Event: ev.Type, Subject: subject, Text: strings.Join(text, "\n"), JSON: raw}
@@ -213,7 +221,8 @@ func TestMessage() kitnotify.Message {
 
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause}
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause,
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:
 		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
