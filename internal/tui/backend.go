@@ -422,11 +422,6 @@ func (b *ChannelBackend) NotifyAdd(ctx context.Context, args control.NotifyAddAr
 	return res, err
 }
 
-func (b *ChannelBackend) NotifySet(ctx context.Context, args control.NotifySetArgs) (res control.NotifyChannelInfo, err error) {
-	err = b.call(ctx, control.NotifySetCommand, args, &res)
-	return res, err
-}
-
 func (b *ChannelBackend) NotifyRemove(ctx context.Context, name string) error {
 	return b.call(ctx, control.NotifyRemoveCommand, control.NotifyNameArgs{Name: name}, nil)
 }
