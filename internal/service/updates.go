@@ -218,7 +218,7 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 			if a.Changelog {
 				info.Changelogs = s.changelog.forStackKinds(cctx, st, check, a.Major, budget, skip)
 			}
-			info.Items = append(info.Items, updateInfos(check.Items)...)
+			info.Items = append(info.Items, updateInfos(check.Items, st.Rules)...)
 		}
 		res.Stacks = append(res.Stacks, info)
 	}
@@ -251,10 +251,14 @@ func (s *updatesService) refresh(ctx context.Context, list []stacks.Stack, skip 
 }
 
 // updateInfos is the stored items as the channel shows them.
-func updateInfos(items []engine.UpdateItem) []control.UpdateInfo {
+func updateInfos(items []engine.UpdateItem, rules *stacks.Rules) []control.UpdateInfo {
 	var out []control.UpdateInfo
 	for _, it := range items {
-		out = append(out, control.UpdateInfo{
+		var group string
+		if rules != nil {
+			group, _ = rules.Update.GroupOf(it.Variable)
+		}
+		out = append(out, control.UpdateInfo{Group: printable(group),
 			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
 			Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
 			Status: printable(it.Status), Error: printable(it.Error),
