@@ -31,6 +31,11 @@ var proposalKindOf = map[string]string{
 	"grant add":             control.ProposalKindGrant,
 	"host apply":            control.ProposalKindHostChange,
 	"source move":           control.ProposalKindSourceMove,
+	"stack pause":           control.ProposalKindStackHold,
+	"stack unpause":         control.ProposalKindStackHold,
+	"stack pin":             control.ProposalKindStackHold,
+	"stack unpin":           control.ProposalKindStackHold,
+	"stack resume":          control.ProposalKindStackHold,
 	"stack update":          control.ProposalKindUpdateVersion,
 }
 
