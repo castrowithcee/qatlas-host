@@ -86,6 +86,10 @@ type Env struct {
 	// CurrentUser is the name of the account that runs the doctor, whose sudo rules are the only ones it can read
 	// without root. Nil asks the system.
 	CurrentUser func() string
+	// Ask calls a read command of the service named by target (TargetHost, TargetDeploy or InstanceTarget) and
+	// decodes the result, so an administrator without root checks what only root can read as a file. Nil means a
+	// check that needs root is unchecked without it. An error of the service is a *control.Error.
+	Ask func(ctx context.Context, target, command string, result any) error
 	// Now is the clock of the name of a file set aside. Nil means time.Now.
 	Now func() time.Time
 }
