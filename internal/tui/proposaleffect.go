@@ -18,6 +18,9 @@ func (v *proposalView) diffFirst() bool {
 // kindEffectLines is what would keep the proposal from being applied now, first so it shows without scrolling,
 // followed by what applying it would change.
 func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
+	if eff.kind == control.ProposalKindRollback {
+		return m.rollbackEffectLines(eff, width)
+	}
 	if eff.src != nil {
 		return m.sourceEffectLines(eff, width)
 	}
@@ -122,6 +125,8 @@ func (m *Model) effectSection(lines []string, width int) []string {
 	switch {
 	case v.kind.noStack:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropNoStack, v.kind.stack), width)...)
+	case v.kind.moved && v.kind.kind == control.ProposalKindRollback:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropRollbackMoved), width)...)
 	case v.kind.moved:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
 	case v.kind.src != nil && v.kind.src.moved:

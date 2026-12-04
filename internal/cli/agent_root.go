@@ -37,6 +37,7 @@ var proposalKindOf = map[string]string{
 	"stack unpin":           control.ProposalKindStackHold,
 	"stack resume":          control.ProposalKindStackHold,
 	"stack update":          control.ProposalKindUpdateVersion,
+	"stack rollback":        control.ProposalKindRollback,
 	"source commit":         control.ProposalKindSourceChanges,
 	"source discard":        control.ProposalKindSourceChanges,
 }
