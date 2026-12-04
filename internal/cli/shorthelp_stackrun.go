@@ -113,7 +113,7 @@ Example:
 var stackConfigShortHelp = map[string]string{
 	"stack secret": `The secrets of a stack live in its secrets.env, which exists on this host only and is never versioned.
 
-- A key stands in secrets.env or in .env, never in both. Values are never shown or logged.
+- A key should stand in secrets.env or in .env, not in both: secrets.env wins at deploy. Values are never shown or logged.
 - A change does not redeploy the stack: it applies at the next deployment, so run 'qhost stack deploy <stack>' afterwards.
 - list needs no sudo for an administrator in the group qhost; set and delete need sudo.
 
@@ -124,7 +124,7 @@ Example:
 
 - The value is read without echo at a terminal, otherwise from standard input; it is never an argument.
 - A key has 1 to 128 characters (letters, digits, '_', '.', '-'), starting with a letter or '_'. A value has 4 to 8192 bytes of text without control characters.
-- A key that already stands in .env is refused. The file is created with mode 0600. The command waits for a run of the stack to end.
+- A key that also stands in .env is set with a warning, as secrets.env wins at deploy and .env stays in Git. The version variable of an image is refused, as updates write .env. The file is created with mode 0600. The command waits for a run of the stack to end.
 
 Example:
   sudo qhost stack secret set shop DB_PASSWORD`,
