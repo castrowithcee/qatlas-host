@@ -11,6 +11,7 @@ Auf einer Ordnerzeile:
 - {new} fügt einen Stack-Ordner hinzu. {enter}, {left} und {right} klappen den Ordner zu und auf.
 - {fetch} ruft das Remote jetzt ab und {edit} öffnet den Deploy-Schlüssel des Ordners. Beides nur bei einem Klon.
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
+- {follow} folgt dem Remote eines Ordners, dessen Abruf an Commits scheiterte, die dem Remote fehlen, nach einer Vorschau und sichert sie unter einem Ref.
 - {secure} macht das .git eines Ordners nur für root beschreibbar, wenn die Zeile sagt, dass dort kein Git läuft. Ohne root läuft sudo qhost source secure.
 - {delete} löst den Ordner.
 - {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat, und {commit} committet sie.

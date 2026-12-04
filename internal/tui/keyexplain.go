@@ -91,6 +91,7 @@ var keyNotes = []keyNote{
 	{actFiles, groupFiles, "Opens the files of the stack folder.", "Öffnet die Dateien des Stack-Ordners."},
 	{actRemote, groupFiles, "Gives the folder a remote repository to roll out from.", "Gibt dem Ordner ein Remote-Repository, aus dem ausgerollt wird."},
 	{actSecure, groupFiles, "Makes the folder safe to keep in a git repository.", "Macht den Ordner sicher für die Ablage in einem Git-Repository."},
+	{actFollow, groupFiles, "Moves the branch to the remote when it has commits the remote lacks, and keeps them under a ref.", "Setzt den Zweig auf den Remote, wenn er Commits hat, die dem Remote fehlen, und sichert sie unter einem Ref."},
 	{actChanges, groupFiles, "Lists the files of the folder that differ from the repository.", "Listet die Dateien des Ordners, die vom Repository abweichen."},
 	{actCommit, groupFiles, "Saves the changes of the folder as a commit.", "Sichert die Änderungen des Ordners als Commit."},
 	{actHistory, groupFiles, "Lists the earlier commits of the folder.", "Listet die früheren Commits des Ordners."},
