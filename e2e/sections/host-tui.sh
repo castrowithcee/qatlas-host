@@ -427,6 +427,7 @@ scenario_tui_file_edit() {
 	tui_wait 'Replace with file' 15
 	tui_send y
 	tui_wait 'Choose the file that replaces' 10
+	tui_send Escape
 	tui_browse_mark e2e-source.bin
 	tui_send Enter
 	tui_wait "Replace the content of $fe_dir/e2e-blob.bin" 10
