@@ -84,7 +84,7 @@ func (f *fakeBackend) SourceChanges(_ context.Context, path string) (control.Sou
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return control.SourceChangesResult{Path: path, Changes: slices.Clone(f.changes[path])}, nil
+	return control.SourceChangesResult{Path: path, Changes: slices.Clone(f.changes[path]), Operation: f.operations[path]}, nil
 }
 
 // fakeChanges is what the fake keeps of the uncommitted changes: the list source.changes gives by folder, the diff
@@ -94,6 +94,9 @@ type fakeChanges struct {
 	diffs    map[string]string
 	discards []control.SourceDiscardArgs
 	commits  []control.SourceCommitArgs
+	// operations is the operation left open by folder, aborts the abort calls that reached it.
+	operations map[string]string
+	aborts     []control.SourceAbortArgs
 }
 
 func (f *fakeBackend) SourceDiff(_ context.Context, path, file string) (control.SourceDiffResult, error) {
@@ -127,4 +130,17 @@ func (f *fakeBackend) SourceCommit(_ context.Context, args control.SourceCommitA
 	f.commits = append(f.commits, args)
 	delete(f.changes, args.Path)
 	return control.SourceCommitResult{Path: args.Path, Commit: commitB, Committed: args.Files}, nil
+}
+
+// SourceAbort drops the conflict of the folder: the unmerged paths and the open operation.
+func (f *fakeBackend) SourceAbort(_ context.Context, args control.SourceAbortArgs) (control.SourceAbortResult, error) {
+	if err := f.act("sourceabort", args.Path); err != nil {
+		return control.SourceAbortResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.aborts = append(f.aborts, args)
+	f.changes[args.Path] = slices.DeleteFunc(f.changes[args.Path], func(c control.SourceChange) bool { return c.Kind == control.ChangeConflict })
+	delete(f.operations, args.Path)
+	return control.SourceAbortResult{Path: args.Path, Operation: args.Operation}, nil
 }

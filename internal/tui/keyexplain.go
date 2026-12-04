@@ -93,6 +93,7 @@ var keyNotes = []keyNote{
 	{actSecure, groupFiles, "Makes the folder safe to keep in a git repository.", "Macht den Ordner sicher für die Ablage in einem Git-Repository."},
 	{actChanges, groupFiles, "Lists the files of the folder that differ from the repository.", "Listet die Dateien des Ordners, die vom Repository abweichen."},
 	{actCommit, groupFiles, "Saves the changes of the folder as a commit.", "Sichert die Änderungen des Ordners als Commit."},
+	{actAbort, groupFiles, "Aborts the open merge or other operation, after asking.", "Bricht den offenen Merge oder eine andere Operation ab, nach Rückfrage."},
 	{actHistory, groupFiles, "Lists the earlier commits of the folder.", "Listet die früheren Commits des Ordners."},
 	{actShowCommit, groupFiles, "Shows what the chosen commit changed.", "Zeigt, was der gewählte Commit geändert hat."},
 	{kittui.ActionTextNumbers, groupFiles, "Shows or hides the line numbers.", "Zeigt oder verbirgt die Zeilennummern."},
