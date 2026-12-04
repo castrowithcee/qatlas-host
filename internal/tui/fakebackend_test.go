@@ -98,7 +98,9 @@ type fakeBackend struct {
 	// secrets holds the key names by stack; secretSets and restores record the writes in order.
 	secrets    map[string][]string
 	secretSets []control.SecretSetArgs
-	restores   []control.BackupRestoreArgs
+	// secretWarns makes SecretSet answer with a warning for the key.
+	secretWarns map[string]bool
+	restores    []control.BackupRestoreArgs
 	// returns records the calls of Return; returnRes, when set, is the answer.
 	returns   []control.ReturnArgs
 	checks    []control.ReturnArgs

@@ -62,6 +62,16 @@ func TestSecretIsSetAfterConfirmationAndNeverShown(t *testing.T) {
 	contains(t, m, "SERVICE_TOKEN", "API_SIGNING_KEY")
 }
 
+func TestSecretSetShowsTheEnvWarningWithoutTheValue(t *testing.T) {
+	b := settingsBackend()
+	b.secretWarns = map[string]bool{"SERVICE_TOKEN": true}
+	m := newSettingsModel(t, b)
+	hidden := []string{hiddenA}
+	send(m, secretFormKeys()...)
+	sendHidden(t, m, hidden, "f2", "y")
+	containsFlat(t, m, "Secret SERVICE_TOKEN set", "SERVICE_TOKEN also stands in .env")
+}
+
 func TestSecretFormRefusesWhatTheServiceWouldRefuse(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
