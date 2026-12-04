@@ -1378,12 +1378,14 @@ type StackUpdates struct {
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;
 // Selected is the version within the stack's ceiling (the current one if nothing is newer) and MajorAvailable
-// a newer major version that is not taken automatically.
+// a newer major version that is not taken automatically. Next is the first step on the way to Selected, empty
+// when that is Selected itself.
 type UpdateInfo struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`

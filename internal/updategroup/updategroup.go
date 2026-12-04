@@ -43,7 +43,7 @@ func Merge(items []control.UpdateInfo) []Row {
 
 func same(a, b control.UpdateInfo) bool {
 	if a.Variable != b.Variable || a.Status != b.Status || a.Current != b.Current ||
-		a.Selected != b.Selected || a.MajorAvailable != b.MajorAvailable {
+		a.Selected != b.Selected || a.Next != b.Next || a.MajorAvailable != b.MajorAvailable {
 		return false
 	}
 	return a.Status == "error" || a.Error == b.Error

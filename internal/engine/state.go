@@ -236,12 +236,13 @@ type UpdateCheck struct {
 
 // UpdateItem is the outcome for one image variable. Selected is the version within the stack's ceiling and
 // equals Current when there is nothing newer; MajorAvailable is a newer major version that is never taken
-// automatically. Error is a short fixed text for a status of UpdateNotComparable or UpdateError.
+// automatically. Next is the first step of the path to Selected, empty when that is Selected itself. Error is a short fixed text for a status of UpdateNotComparable or UpdateError.
 type UpdateItem struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
