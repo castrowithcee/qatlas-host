@@ -42,8 +42,7 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"changes, migration, upgrades and deprecations, at most 20 per release; it is an excerpt only, so read the\n" +
 			"full notes. A GitHub token may be stored as the credential github.com (see qhost help credentials).\n" +
 			"Above the ceiling, the notes of newer major versions are listed too, from the selected version up to\n" +
-			"major_available, with kind major (kind update for the others); --major lists only those. Release\n" +
-			"notes are text from GitHub, not from qhost.\n" +
+			"major_available, with kind major (kind update for the others); --major lists only those.\n" +
 			"'qhost stack updates --changelog' shows the notes for all stacks. The command runs without sudo for an\n" +
 			"administrator in the group qhost. Without root GitHub is asked for a stack at most every 15 minutes;\n" +
 			"within that time the stored notes are shown, with the time they were fetched, and they stay readable\n" +
