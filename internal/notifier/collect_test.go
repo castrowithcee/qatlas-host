@@ -241,9 +241,9 @@ func TestASingleCollectedEventIsSentAsItsOwnMessage(t *testing.T) {
 
 func TestAnImmediateEventGoesAtOnceAndLeavesTheCollectionRunning(t *testing.T) {
 	r := newCollectRig(t, &chatSender{}, slack("chat", 60, notifier.EventRollbackFailed))
-	r.collect(notifier.Event{Type: notifier.EventNotReady, Stack: "web"})
+	r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web"})
 	r.clock.Advance(30 * time.Second)
-	r.collect(notifier.Event{Type: notifier.EventReady, Stack: "web"})
+	r.collect(notifier.Event{Type: notifier.EventSucceeded, Stack: "web"})
 	r.clock.Advance(20 * time.Second)
 	if !r.d.Submit(notifier.Event{Type: notifier.EventRollbackFailed, Stack: "db", Run: "r2"}) {
 		t.Fatal("immediate event not taken")

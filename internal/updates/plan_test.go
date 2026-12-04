@@ -151,8 +151,9 @@ func TestPlanSkipsAFailedVersionWithoutTarget(t *testing.T) {
 		target string
 		want   []engine.VersionStep
 	}{
-		{"locked version is not planned", map[string]string{"APP_VERSION": "3.1.0"}, "", nil},
-		{"locked step of the path is not planned", map[string]string{"APP_VERSION": "2.2.0"}, "", nil},
+		{"locked version is not planned, the steps before it are", map[string]string{"APP_VERSION": "3.1.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0")},
+		{"locked step of the path stops the path before it", map[string]string{"APP_VERSION": "2.2.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0")},
+		{"locked first step plans nothing", map[string]string{"APP_VERSION": "1.1.0"}, "", nil},
 		{"another variable does not lock", map[string]string{"DB_VERSION": "3.1.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0", "3.1.0")},
 		{"a lower lock does not matter", map[string]string{"APP_VERSION": "0.9.0"}, "", steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0", "3.1.0")},
 		{"explicit version ignores the lock", map[string]string{"APP_VERSION": "1.1.0"}, "1.1.0", steps("APP_VERSION", "1.0.0", "1.1.0")},
