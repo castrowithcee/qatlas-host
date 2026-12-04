@@ -118,6 +118,7 @@ type Backend interface {
 	HostWindow(ctx context.Context) (control.WindowResult, error)
 	Notifications(ctx context.Context) (control.NotifyListResult, error)
 	NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (control.NotifyChannelInfo, error)
+	NotifySet(ctx context.Context, args control.NotifySetArgs) (control.NotifyChannelInfo, error)
 	NotifyRemove(ctx context.Context, name string) error
 	NotifyTest(ctx context.Context, name string) (control.NotifyTestResult, error)
 	HostBackupBackend
