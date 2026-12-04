@@ -677,7 +677,9 @@ type StackInfo struct {
 	// Volumes are the names of the named volumes of the stack's compose files, sorted.
 	Volumes  []string `json:"volumes,omitempty"`
 	Findings int      `json:"findings"`
-	Error    string   `json:"error,omitempty"`
+	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
+	NotUpdated int    `json:"not_updated"`
+	Error      string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
@@ -735,6 +737,19 @@ type StackFunction struct {
 	Action   string `json:"action,omitempty"`
 	// Source is where the backup comes from, for the function backup only: one of the BackupSource values.
 	Source string `json:"source,omitempty"`
+	// NotUpdated lists every image the update leaves alone, for the function update only. Reason stays the short
+	// text for older clients.
+	NotUpdated []NotUpdatedImage `json:"not_updated,omitempty"`
+}
+
+// NotUpdatedImage is one image an update leaves alone. Kind is fixed-tag, floating-tag, default-image,
+// pre-release, no-version-core or secrets-env; Reason says why and Fix what a person would change.
+type NotUpdatedImage struct {
+	Service string `json:"service"`
+	Image   string `json:"image"`
+	Kind    string `json:"kind"`
+	Reason  string `json:"reason"`
+	Fix     string `json:"fix"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
