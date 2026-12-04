@@ -44,7 +44,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var kind, file, engine, reason string
 	c := &cobra.Command{
-		Use:   "submit --kind source-add|stack-settings|window|notify-channel|grant|rollback|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
+		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|grant|rollback|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
 		Short: "Submit a proposal read as JSON from a file or standard input",
 		Long: "submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. The\n" +
 			"content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from\n" +
@@ -52,7 +52,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"takes {\"path\": \"/absolute/folder\", \"url\": \"ssh://...\"}, url optional. The kind stack-settings takes\n" +
 			"{\"stack\": \"name\", \"settings\": {\"version\": 1, ...}}, with only the sections to change from 'qhost stack settings'. The kind window takes\n" +
 			"{\"days\": [\"mon\"], \"start\": \"03:00\", \"duration\": \"2h\", \"zone\": \"UTC\"}, at least one part. Nothing\n" +
-			"on the host changes. The kind notify-channel takes the fields of 'qhost notify add' except its secret parts, which a\n" +
+			"on the host changes. The kind source-move takes {\"path\": \"/absolute/folder\", \"into\": \"/absolute/source\"} and is checked with the preview of 'qhost source move': a block refuses it. The kind notify-channel takes the fields of 'qhost notify add' except its secret parts, which a\n" +
 			"proposal may not name: {\"name\": \"ops\", \"type\": \"webhook\", \"events\": [\"failed\"]}. The kind grant asks for a\n" +
 			"standing grant for yourself, never for another user: {\"action\": \"stack.restart\", \"stack\": \"name\",\n" +
 			"\"expires\": \"2030-01-31\", \"reason\": \"why\"}, expires optional, reason required, at most 500 characters;\n" +
@@ -93,7 +93,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: withProposalEngine(c, res.ID, proposalFields(program.Format(), res))})
 		},
 	}
-	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, stack-settings, window, notify-channel, grant, rollback, host-change or command")
+	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, grant, rollback, host-change or command")
 	c.Flags().StringVar(&reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
 	c.Flags().StringVar(&file, "file", "", "file with the content as JSON, or - for standard input (default)")
 	addEngineFlag(c, &engine, "Docker engine whose deploy service stores the proposal: "+engineIDs+" "+instanceDefault,
