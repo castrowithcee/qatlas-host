@@ -44,7 +44,7 @@ type number struct {
 // stores is the inventory. Every store here has its own test that a higher and a missing number are refused
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
-	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips"}}},
+	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4GetDigestDefaultsByType"}}},
 	{"notifier", "notifier/store.go", "notify-updates.json", "schema", false, number{Const: "fileSchema", Current: 1}},
 	{"service", "service/sources.go", "sources.json", "version", false, number{Const: "sourcesVersion", Current: 2, Older: []int{1}, Via: "migrateLegacy", Tests: map[int]string{1: "TestEarlierBindingStillBecomesTheFirstSource"}}},
 	{"service", "service/sources.go", "stacks-repo.json (earlier format, read for the transition)", "version", false, number{Const: "legacyVersion", Current: 1}},
