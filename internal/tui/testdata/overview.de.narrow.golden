@@ -11,7 +11,7 @@
 ║       4        ║ │       0        │ │       1        │
 ╚════════════════╝ ╰────────────────╯ ╰────────────────╯
 ╭─ Befunde ──────╮ ╭─ Updates ──────╮ ╭─ Nicht gesund ─╮
-│       1        │ │       2        │ │       0        │
+│       3        │ │       2        │ │       0        │
 ╰────────────────╯ ╰────────────────╯ ╰────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │                          0                           │
@@ -21,14 +21,14 @@
   Deploy-Dienst  erreichbar                             
   Hinweise                                              
   photo-album  Rollback                                 
+  demo-stack   ⚠ Warnungen                              
+  wiki         ⚠ Warnungen                              
   Letzte Läufe                                          
   web-shop     10-30 15:00  läuft                       
   demo-stack   10-30 14:02  erfolgreich                 
   web-shop     10-30 12:00  zurückgerollt               
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
-                                                        
-                                                        
                                                         
                                                         
                                                         

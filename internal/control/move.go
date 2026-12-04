@@ -73,7 +73,8 @@ type SourceMoveRunning struct {
 // among PlannedFiles, with the reason they would be left out for. PlannedFiles, Excluded and Ignore are what the commit
 // into the source would hold and what it would leave out, as source.inspect lists them for a folder of files,
 // relative to the project folder; BindMounts are the bind-mount sources of the project below its folder, relative to
-// it, whose group and mode the move leaves alone. SourceKind is SourceKindRemote or SourceKindLocal. Running lists the
+// it, whose group and mode the move leaves alone; PublishedPorts are the host ports the project publishes over tcp,
+// sorted, without those given by a variable. SourceKind is SourceKindRemote or SourceKindLocal. Running lists the
 // containers of the folder in the engine of the service; ContainersChecked and ContainersError say whether the
 // engine could be asked. The client adds Engine, the Docker engine of the source, ProjectEngines, the engines in
 // which containers of the folder run, and EnginesNotChecked.
@@ -94,6 +95,7 @@ type SourceMoveResult struct {
 	Warnings          []SourceMoveIssue   `json:"warnings"`
 	PlannedFiles      []string            `json:"planned_files,omitempty"`
 	BindMounts        []string            `json:"bind_mounts,omitempty"`
+	PublishedPorts    []int               `json:"published_ports,omitempty"`
 	Excluded          []SourceExcluded    `json:"excluded,omitempty"`
 	Included          []SourceExcluded    `json:"included,omitempty"`
 	Ignore            *SourceIgnore       `json:"ignore,omitempty"`
