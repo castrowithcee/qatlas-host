@@ -16,8 +16,12 @@ import (
 func nextWindow(t *testing.T, h *harness, clock *svcClock, since time.Time) time.Time {
 	t.Helper()
 	at := since.Add(24 * time.Hour)
-	clock.awaitTimer(t, at)
-	clock.Advance(at.Sub(clock.Now()))
+	// The scheduler never waits longer than an hour, so the clock moves on by the wait it has asked for.
+	for clock.Now().Before(at) {
+		step := min(time.Hour, at.Sub(clock.Now()))
+		clock.awaitTimer(t, clock.Now().Add(step))
+		clock.Advance(step)
+	}
 	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		var res control.WindowResult
 		if err := h.call(control.WindowShowCommand, nil, &res); err != nil {
