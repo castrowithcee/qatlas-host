@@ -100,8 +100,8 @@ func TestStateInFormat1IsWrittenAsTheCurrentFormat(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":3`) {
-		t.Fatalf("written state has no schema 3:\n%s", b)
+	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) {
+		t.Fatalf("written state has no schema 4:\n%s", b)
 	}
 	if runs, err := r.eng.Runs(""); err != nil || len(runs) != 1 {
 		t.Fatalf("runs after write = %+v, %v", runs, err)

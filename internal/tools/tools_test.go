@@ -2,6 +2,7 @@ package tools
 
 import (
 	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/jsonschema"
@@ -100,5 +101,21 @@ func TestContainerGetRefusesRevealArgument(t *testing.T) {
 	}
 	if err := jsonschema.ValidateJSON(e.Schema, []byte(`{"name":"demo","reveal":true}`)); err == nil {
 		t.Error("reveal accepted")
+	}
+}
+
+// The force argument of source.commit overrides a lock and is for root in the CLI and TUI only; the schema must
+// refuse it so MCP cannot ask for it.
+func TestSourceCommitRefusesForceArgument(t *testing.T) {
+	e, ok := Lookup("source.commit")
+	if !ok {
+		t.Fatal("source.commit is not in the table")
+	}
+	args := `{"path":"/srv/stacks","files":["web/.env"],"head":"` + strings.Repeat("a", 40) + `"`
+	if err := jsonschema.ValidateJSON(e.Schema, []byte(args+`}`)); err != nil {
+		t.Errorf("valid arguments refused: %v", err)
+	}
+	if err := jsonschema.ValidateJSON(e.Schema, []byte(args+`,"force":true}`)); err == nil {
+		t.Error("force accepted")
 	}
 }
