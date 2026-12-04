@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
    Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                                                 
   Das Repository nennt das Image-Label der laufenden Version. e übernimmt ihn   
   als Eintrag. Er gilt erst, wenn das Formular gespeichert ist.                 
-n hinzufügen  e ändern  d entfernen  esc fertig  ? Hilfe  k Tasten              
+n hinzufügen  e ändern  d entfernen  esc fertig  ? Hilfe  k Aktionen            

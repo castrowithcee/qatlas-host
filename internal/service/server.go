@@ -279,7 +279,7 @@ func (s *server) dispatch(ctx context.Context, uid uint32, raw []byte, start tim
 	return s.run(control.WithPeer(ctx, uid), s.withRunHint(command.Handle, fields.Stack), req.Args), true
 }
 
-// withRunHint adds the way out to the run-active refusal of a command on a stack that a run holds, for every
+// withRunHint names the cancel in the run-active refusal of a command on a stack that a run holds, for every
 // command at one place.
 func (s *server) withRunHint(handle control.Handler, stack string) control.Handler {
 	if s.runHolds == nil || stack == "" {
@@ -288,8 +288,8 @@ func (s *server) withRunHint(handle control.Handler, stack string) control.Handl
 	return func(ctx context.Context, args json.RawMessage) (any, error) {
 		v, err := handle(ctx, args)
 		var ce *control.Error
-		if errors.As(err, &ce) && ce.Code == control.CodeRunActive && s.runHolds(stack) {
-			return v, control.NewError(control.CodeRunActive, ce.Message+runActiveHint(stack))
+		if errors.As(err, &ce) && ce.Code == control.CodeRunActive && ce.Message == wayRunActive && s.runHolds(stack) {
+			return v, control.NewError(control.CodeRunActive, runActiveWay(stack))
 		}
 		return v, err
 	}

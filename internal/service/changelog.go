@@ -20,9 +20,6 @@ const (
 	sourceLabel = "org.opencontainers.image.source"
 	// changelogCacheDir is the cache directory below the state directory.
 	changelogCacheDir = "changelog-cache"
-	// changelogCacheMaxAge is how long an unused cache file stays on disk; the client treats older data as stale
-	// anyway.
-	changelogCacheMaxAge = 24 * time.Hour
 	// maxChangelogBytes bounds the release texts of one answer, well below control.MaxResponseBytes.
 	maxChangelogBytes = 512 << 10
 	// releaseOverhead is what a release costs in the answer besides its texts.
@@ -35,15 +32,18 @@ type changelogSource struct {
 	opts     changelog.Options
 	cacheDir string
 	regCred  func(string) (registry.Credential, error)
+	waits    *askWaits
 }
 
 func newChangelogSource(store *credentials.Store, regOpts registry.Options, opts changelog.Options, cacheDir string) *changelogSource {
 	opts.CacheDir = cacheDir
-	return &changelogSource{store: store, regOpts: regOpts, opts: opts, cacheDir: cacheDir, regCred: registryCredentialFrom(store)}
+	return &changelogSource{store: store, regOpts: regOpts, opts: opts, cacheDir: cacheDir, regCred: registryCredentialFrom(store), waits: &askWaits{}}
 }
 
 // clean removes stale cache files. It runs at start and before changelogs are fetched.
-func (c *changelogSource) clean() { changelog.CleanCache(c.cacheDir, changelogCacheMaxAge, time.Now()) }
+func (c *changelogSource) clean() {
+	changelog.CleanCache(c.cacheDir, changelog.CacheRetention, time.Now())
+}
 
 // token returns the stored GitHub token, or anonymous access when there is none or it cannot be read.
 func (c *changelogSource) token() changelog.Token {
@@ -59,9 +59,13 @@ type changelogBudget struct{ left int }
 
 // forStack returns the release notes of every item of the stored detection that has an update. Any failure
 // leaves the link or nothing for that item; this never fails a request.
-func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget) []control.ChangelogInfo {
+func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget, skipWait bool) []control.ChangelogInfo {
+	return updateNotes(ctx, c.fetcher(st.Name, skipWait), st, check, budget)
+}
+
+// updateNotes is forStack with the fetcher of the answer, which may serve more than one list.
+func updateNotes(ctx context.Context, f *changelogFetcher, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget) []control.ChangelogInfo {
 	var out []control.ChangelogInfo
-	f := c.fetcher()
 	done := map[string]bool{}
 	for _, it := range check.Items {
 		// The items of a variable shared by several images agree: fetch once.
@@ -69,26 +73,33 @@ func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check e
 			continue
 		}
 		done[it.Variable] = true
-		out = append(out, f.info(ctx, st, it.Variable, it.Image, it.Current, it.Selected, budget))
+		info := f.info(ctx, st, it.Variable, it.Image, it.Current, it.Selected, budget)
+		info.Kind = control.ChangelogKindUpdate
+		out = append(out, info)
 	}
 	return out
 }
 
 // forTarget returns the release notes after the current version of img up to target, which may lie above the
 // ceiling. Like forStack it never fails.
-func (c *changelogSource) forTarget(ctx context.Context, st stacks.Stack, img stacks.ImageVar, target string, budget *changelogBudget) control.ChangelogInfo {
-	return c.fetcher().info(ctx, st, img.Var, img.Image, img.Value, target, budget)
+func (c *changelogSource) forTarget(ctx context.Context, st stacks.Stack, img stacks.ImageVar, target string, budget *changelogBudget, skipWait bool) control.ChangelogInfo {
+	return c.fetcher(st.Name, skipWait).info(ctx, st, img.Var, img.Image, img.Value, target, budget)
 }
 
-func (c *changelogSource) fetcher() *changelogFetcher {
-	return &changelogFetcher{c: c, labels: &labelReader{c: c, clients: map[string]*registry.Client{}}}
+// fetcher serves one stack. Without skipWait it asks GitHub only when the wait since the last query of the
+// stack has passed; otherwise it serves what is stored.
+func (c *changelogSource) fetcher(stack string, skipWait bool) *changelogFetcher {
+	key := waitKey("changelog", stack)
+	return &changelogFetcher{c: c, key: key, storedOnly: !skipWait && !c.waits.ready(key, changelogWait), labels: &labelReader{c: c, clients: map[string]*registry.Client{}}}
 }
 
 // changelogFetcher serves one answer: it shares label lookups and makes the GitHub client on first use.
 type changelogFetcher struct {
-	c      *changelogSource
-	client *changelog.Client
-	labels *labelReader
+	c          *changelogSource
+	key        string
+	storedOnly bool
+	client     *changelog.Client
+	labels     *labelReader
 }
 
 func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, image, current, target string, budget *changelogBudget) control.ChangelogInfo {
@@ -96,6 +107,7 @@ func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, 
 		f.c.clean()
 		opts := f.c.opts
 		opts.Token = f.c.token()
+		opts.StoredOnly = f.storedOnly
 		f.client = changelog.New(opts)
 	}
 	var src changelog.Source
@@ -105,9 +117,13 @@ func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, 
 		src = changelog.ParseSource(f.labels.source(ctx, image, target))
 	}
 	res := f.client.Changelogs(ctx, src, current, target)
+	if res.Asked {
+		f.c.waits.note(f.key)
+	}
 	info := control.ChangelogInfo{
 		Variable: printable(variable), Current: printable(current), Target: printable(target),
 		Link: printable(res.Link), Reason: string(res.Reason), Releases: []control.ChangelogRelease{}, Omitted: res.Omitted,
+		Fetched: res.FetchedAt, Stale: res.Stale,
 	}
 	if src.GitHub {
 		info.Source = printable(src.Repo.String())
@@ -130,7 +146,8 @@ func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, 
 	return info
 }
 
-// labelReader reads the source label of images, one registry client per host and one lookup per image tag.
+// labelReader reads the source label of images, one registry client per host and one lookup per image in an
+// answer: the notes up to the ceiling and those up to the newest major version share it.
 type labelReader struct {
 	c       *changelogSource
 	clients map[string]*registry.Client
@@ -139,7 +156,7 @@ type labelReader struct {
 
 // source returns the label value, or "" when the image has none or the lookup fails for any reason.
 func (l *labelReader) source(ctx context.Context, image, tag string) string {
-	key := image + "\x00" + tag
+	key := image
 	if v, ok := l.seen[key]; ok {
 		return v
 	}

@@ -57,7 +57,7 @@ func (r *run) targetVersions() map[string]string {
 	}
 	set := make(map[string]string, len(steps))
 	for _, s := range steps {
-		set[s.Variable] = s.To
+		set[s.Variable] = r.envValue(s.Variable, s.To)
 	}
 	return set
 }

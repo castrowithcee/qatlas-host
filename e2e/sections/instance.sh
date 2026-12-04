@@ -235,7 +235,7 @@ scenario_service_log() {
 		fail "the entry has not the expected message: $line"
 	printf '%s' "$line" | grep -q 'no stacks repository is bound' || fail "the entry does not name the cause: $line"
 	text=$(as_admin 'qhost service log --level warn --tail 0') || fail "qhost service log failed: $text"
-	printf '%s\n' "$text" | grep -q ' WARN  maintenance window: the stacks cannot be read; nothing is checked or updated error="no stacks repository is bound"$' ||
+	printf '%s\n' "$text" | grep -q ' WARN  maintenance window: the stacks cannot be read; nothing is checked or updated error="no stacks repository is bound' ||
 		fail "the text output does not show the warning line: $text"
 	[ -z "$(as_admin 'qhost service log --level error --tail 0' | grep 'stacks cannot be read')" ] || fail 'the warning shows at the level error'
 	log "scenario: service log: $line"

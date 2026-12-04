@@ -25,10 +25,10 @@ func newNotifyCommand(program *cobracli.Program, state *notRunning, secrets *red
 		Short: "Manage the notification channels of the host",
 		Long: "A channel receives the events it selected: a webhook, a Slack channel, a Telegram chat or an e-mail\n" +
 			"address. The parts that grant the right to send are stored as credentials by the service and never shown\n" +
-			"again. list needs no sudo for an administrator in the group qhost; add, remove and test need sudo. See 'qhost help notifications'.",
+			"again. list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. See 'qhost help notifications'.",
 	}
 	group.AddCommand(newNotifyList(program, state), newNotifyAdd(program, state, secrets),
-		newNotifyRemove(program, state), newNotifyTest(program, state))
+		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state))
 	return group
 }
 

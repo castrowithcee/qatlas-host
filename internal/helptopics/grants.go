@@ -16,7 +16,7 @@ Commands:
 Actions, and no others:
 - stack.restart: restart a stack
 - container.restart: restart a container of the stack
-- update.check: trigger the update check of the stack
+- update.check: ask the registries and GitHub for the stack without the wait that applies to others
 - update.run: start an update of the stack within its update rule
 
 A user with access can ask for a grant for themselves with qhost proposal submit --kind grant; a person with root approves it with sudo qhost proposal approve (see qhost help proposals).
@@ -30,7 +30,7 @@ State: list shows every stored grant. A grant is valid, or not applied for one r
 Using a grant: an administrator in the group qhost with a valid grant runs exactly these commands without sudo, and nothing else:
 - stack.restart: qhost stack restart <stack>
 - container.restart: qhost container restart <name> for a container that belongs to the stack by its Compose labels, without a grace period; a foreign container or one without a stack is never covered
-- update.check: qhost stack updates --refresh <stack>, without --changelog
+- update.check: qhost stack updates --refresh and --changelog for the stack, and qhost stack changelog <stack>; the commands run without sudo anyway, the grant only lifts the wait between two fresh queries
 - update.run: qhost stack update <stack> for that one stack, without --version and --var
 Every other command and every other form, also stack start, stop, deploy, backup and container start, still needs sudo, and without a valid grant the answer is the usual request for sudo. The service reads the grants on every request: a withdrawn or expired grant ends with the next request, also on an open connection. The action log of the deploy service (qhost audit --service deploy) shows the id of the grant a request ran under in the column grant.
 

@@ -77,24 +77,26 @@ const (
 	textStateFailedS        kittui.TextID = "state.failed.short"
 	textAvailNotComparableS kittui.TextID = "avail.notcomparable.short"
 
-	textHeaderRefreshing  kittui.TextID = "header.refreshing"
-	textHeaderWindowOpen  kittui.TextID = "header.windowopen"
-	textHeaderWindowShut  kittui.TextID = "header.windowshut"
-	textHeaderWindowOpenS kittui.TextID = "header.windowopen.short"
-	textHeaderWindowShutS kittui.TextID = "header.windowshut.short"
-	textHeaderPollFailed  kittui.TextID = "header.pollfailed"
-	textHeaderPollFailedS kittui.TextID = "header.pollfailed.short"
-	textStacksLoading     kittui.TextID = "stacks.loading"
-	textStacksEmpty       kittui.TextID = "stacks.empty"
-	textDetailNone        kittui.TextID = "detail.none"
-	textErrNotRunning     kittui.TextID = "error.notrunning"
-	textErrNoAccess       kittui.TextID = "error.noaccess"
-	textErrNotRoot        kittui.TextID = "error.notroot"
-	textErrReserved       kittui.TextID = "error.reserved"
-	textErrService        kittui.TextID = "error.service"
-	textErrChannel        kittui.TextID = "error.channel"
-	textErrUnshownStacks  kittui.TextID = "error.unshownstacks"
-	textNoValue           kittui.TextID = "value.none"
+	textHeaderRefreshing   kittui.TextID = "header.refreshing"
+	textHeaderWindowOpen   kittui.TextID = "header.windowopen"
+	textHeaderWindowShut   kittui.TextID = "header.windowshut"
+	textHeaderWindowOpenS  kittui.TextID = "header.windowopen.short"
+	textHeaderWindowShutS  kittui.TextID = "header.windowshut.short"
+	textHeaderMaintenance  kittui.TextID = "header.maintenance"
+	textHeaderMaintenanceS kittui.TextID = "header.maintenance.short"
+	textHeaderPollFailed   kittui.TextID = "header.pollfailed"
+	textHeaderPollFailedS  kittui.TextID = "header.pollfailed.short"
+	textStacksLoading      kittui.TextID = "stacks.loading"
+	textStacksEmpty        kittui.TextID = "stacks.empty"
+	textDetailNone         kittui.TextID = "detail.none"
+	textErrNotRunning      kittui.TextID = "error.notrunning"
+	textErrNoAccess        kittui.TextID = "error.noaccess"
+	textErrNotRoot         kittui.TextID = "error.notroot"
+	textErrReserved        kittui.TextID = "error.reserved"
+	textErrService         kittui.TextID = "error.service"
+	textErrChannel         kittui.TextID = "error.channel"
+	textErrUnshownStacks   kittui.TextID = "error.unshownstacks"
+	textNoValue            kittui.TextID = "value.none"
 
 	textKeyStackOnly     kittui.TextID = "key.stackonly"
 	textKeyAllStacks     kittui.TextID = "key.allstacks"
@@ -209,8 +211,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -243,8 +245,8 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.German], proposalDecideGerman())
 	maps.Copy(c[i18n.English], joinTexts(proposalKindEnglish(), proposalMoveEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(proposalKindGerman(), proposalMoveGerman()))
-	maps.Copy(c[i18n.English], proposalGrantEnglish())
-	maps.Copy(c[i18n.German], proposalGrantGerman())
+	maps.Copy(c[i18n.English], joinTexts(proposalGrantEnglish(), proposalHoldEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(proposalGrantGerman(), proposalHoldGerman()))
 	maps.Copy(c[i18n.English], systemEnglish())
 	maps.Copy(c[i18n.German], systemGerman())
 	maps.Copy(c[i18n.English], folderEnglish())
@@ -279,6 +281,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], historyGerman())
 	maps.Copy(c[i18n.English], secureEnglish())
 	maps.Copy(c[i18n.German], secureGerman())
+	maps.Copy(c[i18n.English], followEnglish())
+	maps.Copy(c[i18n.German], followGerman())
 	maps.Copy(c[i18n.English], hookEnglish())
 	maps.Copy(c[i18n.German], hookGerman())
 	maps.Copy(c[i18n.English], hostBackupsEnglish())
@@ -319,6 +323,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.English], keyNoteTexts(i18n.English))
 	maps.Copy(c[i18n.German], keyNoteTexts(i18n.German))
 	maps.Copy(c[i18n.German], quitGerman())
+	maps.Copy(c[i18n.English], selfUpdateEnglish())
+	maps.Copy(c[i18n.German], selfUpdateGerman())
 }
 
 func baseCatalog() i18n.Catalogs[kittui.TextID] {
@@ -374,7 +380,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 
 			textAvailNotChecked:     "unchecked",
 			textAvailUpToDate:       "up to date",
-			textAvailMajor:          "%s (major)",
+			textAvailMajor:          "%s (newer)",
 			textAvailError:          "check failed",
 			textAvailNotComparable:  "not comparable",
 			textAvailErrorS:         "error",
@@ -390,24 +396,26 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsMany: "%d warnings",
 			textFindingsNotUpdated:   "%d not updated",
 
-			textHeaderRefreshing:  "refreshing",
-			textHeaderWindowOpen:  "maintenance window open",
-			textHeaderWindowShut:  "maintenance window closed",
-			textHeaderWindowOpenS: "window open",
-			textHeaderWindowShutS: "window closed",
-			textHeaderPollFailed:  "repository poll failed",
-			textHeaderPollFailedS: "poll failed",
-			textStacksLoading:     "Loading the stacks…",
-			textStacksEmpty:       "No stack folders yet. {new} adds one; on the command line: sudo qhost source add <path>",
-			textDetailNone:        "No stack chosen. Choose one in Stacks and press {enter}.",
-			textErrNotRunning:     "the qhost service is not running; start it, then press {reload}",
-			textErrNoAccess:       "this user may not use the qhost service; join the group qhost or run qhost with sudo",
-			textErrNotRoot:        "this needs root; quit and run sudo qhost",
-			textErrReserved:       "qhost is reserved for administrators (sudo)",
-			textErrService:        "the service refused the request: %s",
-			textErrChannel:        "cannot talk to the service: %s",
-			textErrUnshownStacks:  "the stack list could not be shown: %s",
-			textNoValue:           "-",
+			textHeaderRefreshing:   "refreshing",
+			textHeaderWindowOpen:   "maintenance window open",
+			textHeaderWindowShut:   "maintenance window closed",
+			textHeaderWindowOpenS:  "window open",
+			textHeaderWindowShutS:  "window closed",
+			textHeaderMaintenance:  "Maintenance active",
+			textHeaderMaintenanceS: "Maintenance",
+			textHeaderPollFailed:   "repository poll failed",
+			textHeaderPollFailedS:  "poll failed",
+			textStacksLoading:      "Loading the stacks…",
+			textStacksEmpty:        "No stack folders yet. {new} adds one; on the command line: sudo qhost source add <path>",
+			textDetailNone:         "No stack chosen. Choose one in Stacks and press {enter}.",
+			textErrNotRunning:      "the qhost service is not running; start it, then press {reload}",
+			textErrNoAccess:        "this user may not use the qhost service; join the group qhost or run qhost with sudo",
+			textErrNotRoot:         "this needs root; quit and run sudo qhost",
+			textErrReserved:        "qhost is reserved for administrators (sudo)",
+			textErrService:         "the service refused the request: %s",
+			textErrChannel:         "cannot talk to the service: %s",
+			textErrUnshownStacks:   "the stack list could not be shown: %s",
+			textNoValue:            "-",
 
 			textKeyStackOnly:     "this stack",
 			textKeyAllStacks:     "all stacks",
@@ -429,7 +437,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailLoading:    "Loading…",
 			textDetailNoImages:   "No image version variables.",
 			textItemUpdate:       "update available",
-			textItemMajor:        "newer major %s",
+			textItemMajor:        "newer version %s",
 			textChangelogNever:   "Never checked for updates, so there are no release notes.",
 			textChangelogNone:    "No update is available, so there are no release notes.",
 			textChangelogNoNotes: "No release notes.",
@@ -494,7 +502,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textTargetsMore:        "… and %d more",
 			textBusyRun:            "%s %d/%d: %s",
 			textPreviewNoUpdate:    "The stored detection shows no update. The service asks the registries again once you confirm.",
-			textPreviewMajor:       "A newer major version is not installed automatically.",
+			textPreviewMajor:       "A newer version beyond the rules is not installed automatically.",
 
 			textSummaryTitle:  "%s finished: %d ok, %d failed",
 			textSummaryNote:   "The result per stack.",
@@ -571,7 +579,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 
 			textAvailNotChecked:     "ungeprüft",
 			textAvailUpToDate:       "aktuell",
-			textAvailMajor:          "%s (Major)",
+			textAvailMajor:          "%s (neuer)",
 			textAvailError:          "Prüfung fehlgeschlagen",
 			textAvailNotComparable:  "nicht vergleichbar",
 			textAvailErrorS:         "Fehler",
@@ -587,24 +595,26 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsMany: "%d Warnungen",
 			textFindingsNotUpdated:   "%d nicht aktualisiert",
 
-			textHeaderRefreshing:  "wird aktualisiert",
-			textHeaderWindowOpen:  "Wartungsfenster offen",
-			textHeaderWindowShut:  "Wartungsfenster zu",
-			textHeaderWindowOpenS: "Fenster offen",
-			textHeaderWindowShutS: "Fenster zu",
-			textHeaderPollFailed:  "Abruf des Repositorys fehlgeschlagen",
-			textHeaderPollFailedS: "Abruf fehlgeschlagen",
-			textStacksLoading:     "Stacks werden geladen…",
-			textStacksEmpty:       "Noch keine Stack-Ordner. {new} fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>",
-			textDetailNone:        "Kein Stack gewählt. Wähle einen unter Stacks und drücke {enter}.",
-			textErrNotRunning:     "der qhost-Dienst läuft nicht; starte ihn und drücke dann {reload}",
-			textErrNoAccess:       "dieser Benutzer darf den qhost-Dienst nicht nutzen; tritt der Gruppe qhost bei oder starte qhost mit sudo",
-			textErrNotRoot:        "das braucht root; beende und starte sudo qhost",
-			textErrReserved:       "qhost ist Administratoren (sudo) vorbehalten",
-			textErrService:        "der Dienst hat die Anfrage abgelehnt: %s",
-			textErrChannel:        "keine Verbindung zum Dienst: %s",
-			textErrUnshownStacks:  "die Stack-Liste ließ sich nicht anzeigen: %s",
-			textNoValue:           "-",
+			textHeaderRefreshing:   "wird aktualisiert",
+			textHeaderWindowOpen:   "Wartungsfenster offen",
+			textHeaderWindowShut:   "Wartungsfenster zu",
+			textHeaderWindowOpenS:  "Fenster offen",
+			textHeaderWindowShutS:  "Fenster zu",
+			textHeaderMaintenance:  "Wartung aktiv",
+			textHeaderMaintenanceS: "Wartung",
+			textHeaderPollFailed:   "Abruf des Repositorys fehlgeschlagen",
+			textHeaderPollFailedS:  "Abruf fehlgeschlagen",
+			textStacksLoading:      "Stacks werden geladen…",
+			textStacksEmpty:        "Noch keine Stack-Ordner. {new} fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>",
+			textDetailNone:         "Kein Stack gewählt. Wähle einen unter Stacks und drücke {enter}.",
+			textErrNotRunning:      "der qhost-Dienst läuft nicht; starte ihn und drücke dann {reload}",
+			textErrNoAccess:        "dieser Benutzer darf den qhost-Dienst nicht nutzen; tritt der Gruppe qhost bei oder starte qhost mit sudo",
+			textErrNotRoot:         "das braucht root; beende und starte sudo qhost",
+			textErrReserved:        "qhost ist Administratoren (sudo) vorbehalten",
+			textErrService:         "der Dienst hat die Anfrage abgelehnt: %s",
+			textErrChannel:         "keine Verbindung zum Dienst: %s",
+			textErrUnshownStacks:   "die Stack-Liste ließ sich nicht anzeigen: %s",
+			textNoValue:            "-",
 
 			textKeyStackOnly:     "dieser Stack",
 			textKeyAllStacks:     "alle Stacks",
@@ -626,7 +636,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailLoading:    "Wird geladen…",
 			textDetailNoImages:   "Keine Image-Versionsvariablen.",
 			textItemUpdate:       "Update verfügbar",
-			textItemMajor:        "neuere Major-Version %s",
+			textItemMajor:        "neuere Version %s",
 			textChangelogNever:   "Nie auf Updates geprüft, daher gibt es keine Release-Notes.",
 			textChangelogNone:    "Kein Update verfügbar, daher gibt es keine Release-Notes.",
 			textChangelogNoNotes: "Keine Release-Notes.",
@@ -691,7 +701,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textTargetsMore:        "… und %d weitere",
 			textBusyRun:            "%s %d/%d: %s",
 			textPreviewNoUpdate:    "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
-			textPreviewMajor:       "Eine neuere Major-Version wird nicht automatisch installiert.",
+			textPreviewMajor:       "Eine neuere Version außerhalb der Regeln wird nicht automatisch installiert.",
 
 			textSummaryTitle:  "%s beendet: %d ok, %d fehlgeschlagen",
 			textSummaryNote:   "Das Ergebnis je Stack.",

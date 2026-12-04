@@ -423,7 +423,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		case e.activeCount() > 0:
 			note = "fast-forward skipped: a run is active"
 		default:
-			if ffErr = b.Copy.FastForward(ctx, remote); ffErr == nil {
+			if ffErr = followFailure(ctx, b.Copy, head, remote, b.Copy.FastForward(ctx, remote)); ffErr == nil {
 				res.FastForwarded = true
 				if head, err = b.Copy.Head(ctx); err != nil {
 					return res, err

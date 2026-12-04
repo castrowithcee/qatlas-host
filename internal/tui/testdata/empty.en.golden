@@ -1,4 +1,4 @@
-◆ qhost                        maintenance window closed
+◆ qhost                                                 
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
   No stack folders yet. n adds one; on the command line:
@@ -11,4 +11,4 @@
                                                         
                                                         
                                                         
-n add  m menu  R reload  q quit  ? help  k keys         
+n add  m menu  R reload  q quit  ? help  k actions      

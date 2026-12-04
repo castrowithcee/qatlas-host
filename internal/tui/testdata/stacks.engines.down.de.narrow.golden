@@ -1,7 +1,7 @@
 ◆ qhost                                                 
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ U update ] [ a deploy ]
+                   [ p pause ] [ u update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
 ║           STACK                    VERSION  VERFÜGBA ║
 ║           ────────────────────────────────────────── ║
@@ -27,4 +27,4 @@
                                                         
                                                         
                                                         
-enter Details  / Suchen  ? Hilfe  k Tasten              
+enter Details  / Suchen  ? Hilfe  k Aktionen            

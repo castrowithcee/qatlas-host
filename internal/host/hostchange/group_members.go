@@ -238,7 +238,7 @@ func (u userActions) guardMembers(ctx context.Context, group string, changes []m
 			removing = true
 			gone[c.Name] = c
 			if actor := ActingUID(ctx); actor != 0 && actor == c.UID {
-				return Refusef("you cannot take administrator rights or access to qhost from yourself")
+				return Refusef("you cannot take administrator rights or access to qhost from yourself" + wayOtherAdmin)
 			}
 		}
 	}
@@ -270,7 +270,7 @@ func (u userActions) guardMembers(ctx context.Context, group string, changes []m
 			return nil
 		}
 	}
-	return Refusef("the change would leave no administrator with access to qhost; one stays")
+	return Refusef("the change would leave no administrator with access to qhost; one stays" + wayOtherAdmin)
 }
 
 // inverseGroupSetMembers takes back exactly what the change did, guarded like a forward change: users it added

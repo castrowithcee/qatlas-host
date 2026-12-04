@@ -11,6 +11,7 @@ Auf einer Ordnerzeile:
 - {new} fügt einen Stack-Ordner hinzu. {enter}, {left} und {right} klappen den Ordner zu und auf.
 - {fetch} ruft das Remote jetzt ab und {edit} öffnet den Deploy-Schlüssel des Ordners. Beides nur bei einem Klon.
 - {remote} fügt einem lokalen Ordner ein Remote hinzu.
+- {follow} folgt dem Remote eines Ordners, dessen Abruf an Commits scheiterte, die dem Remote fehlen, nach einer Vorschau und sichert sie unter einem Ref.
 - {secure} macht das .git eines Ordners nur für root beschreibbar, wenn die Zeile sagt, dass dort kein Git läuft. Ohne root läuft sudo qhost source secure.
 - {delete} löst den Ordner.
 - {files} öffnet die Dateien des Ordners. {changes} öffnet seine Änderungen, wo er welche hat, und {commit} committet sie.
@@ -18,13 +19,15 @@ Auf einer Ordnerzeile:
 Auf einer Stack-Zeile:
 
 - {enter} öffnet den Stack oder den Fortschritt des Updates, das für ihn läuft. {toggle} markiert ihn für eine Aktion.
-- {update}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
+- {stackupdate}, {deploy} und die weiteren Buchstabentasten der Fußzeile führen eine Aktion auf den markierten Stacks aus, sonst auf dem gewählten.
 - {cancelrun} bricht den Lauf des gewählten Stacks nach einer Frage ab. Es wird nur angeboten, solange der Stack einen laufenden Lauf hat.
 - {check} fragt die Registries für die markierten Stacks ab, sonst für den gewählten, jeden in seiner Engine. {checkall} fragt sie für alle Stacks aller Engines ab, die du lesen darfst. Beide ändern nichts an den Stacks.
+- Ein Stack, dessen letzte Wartungsfenster mindestens zweimal in Folge übersprungen endeten, zeigt in der Spalte Befunde „N Fenster in Folge übersprungen“ in der Warnfarbe. Seine Details nennen den Grund.
 - Ein Stack, dessen Ordner nicht committete Änderungen hat, zeigt in der Spalte Befunde „nicht committet“ in der Warnfarbe, und der Kopf trägt dieselbe Marke. {changes} öffnet die Änderungen des Ordners mit den Dateien des Stacks markiert, {commit} committet den ganzen Ordner nach einer Frage, die jede Datei nennt, und der Befehl `:diff` ist ein weiterer Name von `:changes`. {changes} steht auch in der Aktionsleiste.
 
 Auf jeder Zeile:
 
+- {update} sucht nach einem neueren qhost und installiert es nach einer Frage über sudo. Die Oberfläche bietet danach das Beenden an und muss neu gestartet werden.
 - {search} filtert die Liste. {reload} liest sie neu.
 - {setupdeploy} richtet einen Deploy-Dienst ein oder öffnet die Befunde für einen, der nicht antwortet.
 - {area} wechselt den Bereich.

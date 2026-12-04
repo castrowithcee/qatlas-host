@@ -55,6 +55,9 @@ func findingsCell(r stackRow, t kittui.Translator, tones map[string]kittui.TextS
 	if r.uncommitted {
 		parts = append(parts, t.Lookup(textFolderUncommitted))
 	}
+	if r.window != nil && r.window.SkippedInRow >= skippedMark {
+		parts = append(parts, t.Lookup(textFindingsSkipped, r.window.SkippedInRow))
+	}
 	counted := len(parts) > 0
 	if r.notUpdated > 0 {
 		parts = append(parts, t.Lookup(textFindingsNotUpdated, r.notUpdated))

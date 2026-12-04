@@ -14,6 +14,7 @@ Mehrere Bereiche öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten
 - Dateien: die Formulare zum Anlegen, Umbenennen und Kopieren, die Fragen zum Editor und die Frage zu secrets.env.
 - Formulare: Änderungen verwerfen und das Ergebnis einer Einstellung.
 - Beenden und kopieren: die Frage vor dem Beenden, die Zeilen nach dem Ende und wie du Text kopierst.
+- qhost aktualisieren: die Prüfung, die Frage und der Neustart nach dem Installieren eines neueren Releases.
 - Laufende Arbeit: die Liste dessen, was auf dem Host läuft, und wie es endete.
 
 Die Auslastungszeile unter dem Kopf zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Einstellungen > Allgemein.

@@ -257,7 +257,7 @@ func TestStateWordsAreTranslated(t *testing.T) {
 	// At 120 cells the German row takes the short state words; 160 cells hold the long ones.
 	m := newTestModel(t, i18n.German, demoBackend(), 160, goldenRows)
 	screen := m.render()
-	for _, want := range []string{"pausiert nach Rollback", "läuft", "gepinnt", "entfernt", "ausstehend", "deployt", "Wartungsfenster zu"} {
+	for _, want := range []string{"pausiert nach Rollback", "läuft", "gepinnt", "entfernt", "ausstehend", "deployt"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("%q missing:\n%s", want, screen)
 		}
