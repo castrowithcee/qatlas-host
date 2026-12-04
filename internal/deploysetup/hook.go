@@ -15,6 +15,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"syscall"
 
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
@@ -225,7 +226,7 @@ func (h Host) PlanHook(ctx context.Context, listen string) (Plan, error) {
 			return h.chownHook(dir)
 		})
 	}
-	if info, err := os.Stat(h.path(HookConfigPath)); !exists || err != nil || listenChanged || info.Mode().Perm() != hookConfigMode {
+	if !exists || listenChanged || !h.ownFile(HookConfigPath, hookConfigMode) {
 		add("write "+HookConfigPath+" (root:"+HookService+", mode 0644): listen "+listen, func(context.Context) error {
 			return h.writeOwned(HookConfigPath, configJSON, h.chownHook)
 		})
@@ -294,10 +295,22 @@ func checkHookUser(groups map[string]group, accounts map[string]account) error {
 	return nil
 }
 
+// ownFile reports whether the host path p is a regular file, not a link, with mode perm and owned by the user
+// running the setup (root in production), which the receiver demands of its configuration.
+func (h Host) ownFile(p string, perm os.FileMode) bool {
+	info, err := h.lstat(h.path(p))
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm() != perm {
+		return false
+	}
+	st, ok := info.Sys().(*syscall.Stat_t)
+	return ok && int(st.Uid) == os.Geteuid()
+}
+
 // readHookConfig reads the stored configuration; exists is false when there is none. A file that does not parse
 // stops the setup, so that hooks are never overwritten.
 func (h Host) readHookConfig() (cfg hookservice.Config, exists bool, err error) {
-	f, err := os.Open(h.path(HookConfigPath))
+	// A link is never followed, and O_NONBLOCK keeps a pipe in its place from blocking the open.
+	f, err := os.OpenFile(h.path(HookConfigPath), os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
 	if errors.Is(err, fs.ErrNotExist) {
 		return hookservice.Config{}, false, nil
 	}
@@ -305,6 +318,9 @@ func (h Host) readHookConfig() (cfg hookservice.Config, exists bool, err error) 
 		return hookservice.Config{}, false, fmt.Errorf("read %s: %w", HookConfigPath, err)
 	}
 	defer f.Close()
+	if info, err := f.Stat(); err != nil || !info.Mode().IsRegular() {
+		return hookservice.Config{}, false, fmt.Errorf("read %s: not a regular file", HookConfigPath)
+	}
 	data, err := io.ReadAll(io.LimitReader(f, 1<<20))
 	if err != nil {
 		return hookservice.Config{}, false, fmt.Errorf("read %s: %w", HookConfigPath, err)

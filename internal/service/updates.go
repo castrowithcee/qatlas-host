@@ -252,6 +252,31 @@ func (s *updatesService) refresh(ctx context.Context, list []stacks.Stack, skip 
 	return fresh, held, nil
 }
 
+// planUpdates checks and plans every stack before the first one changes. A stack that is refused gets its
+// reason in refused; with exactly one stack the refusal is the error of the call instead.
+func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArgs) (plans [][]engine.VersionStep, refused []string, err error) {
+	plans = make([][]engine.VersionStep, len(a.Stacks))
+	refused = make([]string, len(a.Stacks))
+	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
+	defer cancel()
+	for i, name := range a.Stacks {
+		st, err := s.eng.CheckUpdate(pctx, name)
+		if err == nil {
+			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
+		}
+		if err == nil {
+			continue
+		}
+		answer := updateAnswer(pctx, err)
+		var ce *control.Error
+		if len(a.Stacks) == 1 || !errors.As(answer, &ce) {
+			return nil, nil, forStack(name, answer)
+		}
+		plans[i], refused[i] = nil, printable(ce.Message)
+	}
+	return plans, refused, nil
+}
+
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.UpdateRunArgs
 	if err := decodeArgs(raw, &a); err != nil {
@@ -272,24 +297,16 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 		}
 	}
 
-	// Every stack is checked and planned before the first one changes.
-	plans := make([][]engine.VersionStep, len(a.Stacks))
-	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	for i, name := range a.Stacks {
-		st, err := s.eng.CheckUpdate(pctx, name)
-		if err == nil {
-			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
-		}
-		if err != nil {
-			return nil, forStack(name, updateAnswer(pctx, err))
-		}
+	plans, refused, err := s.planUpdates(ctx, a)
+	if err != nil {
+		return nil, err
 	}
 
 	res := control.UpdateRunResult{Stacks: make([]control.StackUpdateRun, 0, len(a.Stacks))}
 	var done []string
 	for i, name := range a.Stacks {
 		item := control.StackUpdateRun{Name: printable(name), Steps: []control.UpdateStepInfo{}}
+		item.Error = refused[i]
 		if len(plans[i]) > 0 {
 			steps, err := s.eng.Update(ctx, name, plans[i])
 			if err != nil {

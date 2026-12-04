@@ -427,7 +427,8 @@ type StackSettingsSetResult struct {
 	Changed  bool          `json:"changed"`
 	Commit   string        `json:"commit,omitempty"`
 	Notice   string        `json:"notice,omitempty"`
-	// Warnings name settings entries that have no effect; the settings are saved all the same.
+	// Warnings name an HTTP check target the stack does not meet yet and settings entries that have no effect;
+	// the settings are saved all the same.
 	Warnings []string `json:"warnings,omitempty"`
 }
 
@@ -1352,7 +1353,9 @@ const UpdatesRefreshTimeout = 5 * time.Minute
 
 // UpdateRunCommand updates the image versions of stacks, one stack after another: each version step is a
 // commit of the stack's .env pushed to the branch and a run with backup, check and rollback. Every stack is
-// checked and planned before anything changes; the answer comes when the last stack is done.
+// checked and planned before anything changes. With several stacks a refused one is reported in its entry and
+// the others run; with exactly one the refusal is the error of the call. The answer comes when the last stack
+// is done.
 const UpdateRunCommand = "update.run"
 
 // MaxUpdateStacks bounds the stacks of one UpdateRunCommand.

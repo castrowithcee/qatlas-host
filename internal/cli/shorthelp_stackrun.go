@@ -24,7 +24,7 @@ Example:
 - --version names the version instead, also above the ceiling, for exactly one stack; --var names the variable it raises if the stack has several.
 - Each step pulls the new version first, stops the stack, backs up its data if it has backup rules, commits the version to .env, pushes it, starts and checks the stack. A failing step is rolled back; one that ends not-ready is not.
 - A version whose update failed is locked for its variable until a higher one appears; --version with exactly that version tries it again.
-- A stack that has no settings, was never deployed, has local changes, is paused or runs refuses the whole call. Exit code 1: not updated, 4: not-ready.
+- A stack that has no settings, was never deployed, has local changes, is paused or runs is refused: with one stack the call fails, with several it shows refused and the others still run. Exit code 1: not updated, 4: not-ready.
 - Run it with sudo; one stack without --version also runs without sudo when a grant for update.run covers it.
 
 Example:

@@ -37,11 +37,13 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"repository comes from update.changelog in the stack settings or else from the image label\n" +
 			"org.opencontainers.image.source. If no notes can be read, the row says why and shows a link instead;\n" +
 			"this never affects a deployment. The table and compact formats show the first line of each release's\n" +
-			"notes; json and toon carry the full text as body. A GitHub token may be stored as the credential\n" +
-			"github.com (see qhost help credentials). 'qhost stack updates --changelog' shows the notes for all\n" +
-			"stacks. The command runs without sudo for an administrator in the group qhost. Without root GitHub is asked\n" +
-			"for a stack at most every 15 minutes; within that time the stored notes are shown, with the time they were\n" +
-			"fetched, and they stay readable for 30 days. The notes are text from GitHub and not checked by qhost.",
+			"notes; json and toon carry the full text as body. The excerpt column shows the lines about breaking\n" +
+			"changes, migration, upgrades and deprecations, at most 20 per release; it is an excerpt only, so read the\n" +
+			"full notes. A GitHub token may be stored as the credential github.com (see qhost help credentials).\n" +
+			"'qhost stack updates --changelog' shows the notes for all stacks. The command runs without sudo for an\n" +
+			"administrator in the group qhost. Without root GitHub is asked for a stack at most every 15 minutes;\n" +
+			"within that time the stored notes are shown, with the time they were fetched, and they stay readable\n" +
+			"for 30 days. The notes are text from GitHub and not checked by qhost.",
 		Args: func(c *cobra.Command, args []string) error {
 			if err := cobra.ExactArgs(1)(c, args); err != nil {
 				return err
@@ -94,11 +96,19 @@ var changelogColumns = []string{"stack", "variable", "current", "target", "statu
 func encodeChangelogs(w io.Writer, format output.Format, list []stackChangelog) error {
 	columns := append([]string(nil), changelogColumns...)
 	if format == output.FormatJSON || format == output.FormatTOON {
-		columns = append(columns, "body")
+		columns = append(columns, "body", "excerpt")
 	} else {
-		columns = append(columns, "notes")
+		columns = append(columns, "notes", "excerpt")
 	}
-	return output.Encode(w, format, output.Collection{Columns: columns, Rows: changelogRows(list)})
+	rows := changelogRows(list)
+	if format != output.FormatJSON && format != output.FormatTOON {
+		for _, r := range rows {
+			if e, _ := r["excerpt"].(string); e != "" {
+				r["excerpt"] = strings.Join(strings.Split(e, "\n"), " | ")
+			}
+		}
+	}
+	return output.Encode(w, format, output.Collection{Columns: columns, Rows: rows})
 }
 
 // itemRow holds the columns every row of one image version variable shares.
@@ -147,6 +157,7 @@ func changelogRows(list []stackChangelog) []output.Row {
 					row["published"] = r.Published.UTC().Format(time.RFC3339)
 				}
 				row["body"], row["notes"] = r.Body, firstLine(r.Body)
+				row["excerpt"] = r.Excerpt
 				if i == len(it.Releases)-1 {
 					row["link"] = it.Link
 					if it.Omitted > 0 {
