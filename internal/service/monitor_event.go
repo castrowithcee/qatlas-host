@@ -29,6 +29,8 @@ type MonitorEvent struct {
 	Cause, Error string
 	// Since is when the failure was first observed; Time is when this transition was found.
 	Since, Time time.Time
+	// During is work of another stack that ran, or ended within one reading, when the event was found.
+	During During
 }
 
 func logMonitorEvent(log *slog.Logger, ev MonitorEvent) {
