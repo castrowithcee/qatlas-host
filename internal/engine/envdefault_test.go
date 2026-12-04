@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -74,7 +75,7 @@ func TestReturnRemovesTheLineTheUpdateAdded(t *testing.T) {
 	r.resetSteps()
 	plan, err := r.eng.CheckReturn(context.Background(), "web", first, DataKeep)
 	wantStep := VersionStep{Variable: "X_IMAGE", From: "1.0.2", To: "1.0.1"}
-	if err != nil || len(plan.Steps) != 1 || plan.Steps[0] != wantStep || len(plan.Unset) != 1 || plan.Unset[0] != "X_IMAGE" {
+	if err != nil || len(plan.Steps) != 1 || !reflect.DeepEqual(plan.Steps[0], wantStep) || len(plan.Unset) != 1 || plan.Unset[0] != "X_IMAGE" {
 		t.Fatalf("plan = %+v, %v", plan, err)
 	}
 	res, err := r.doReturn(first, DataKeep)

@@ -56,20 +56,57 @@ func TestGroupFailureOfOneImageFailsTheWholeGroup(t *testing.T) {
 	}
 }
 
-func TestPlanRefusesAGroupForNow(t *testing.T) {
+func groupRegistry(t *testing.T, tags []string) *Detector {
+	t.Helper()
 	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{
-		"acme/sched": {"1.0.0", "1.1.0"}, "acme/start": {"1.0.0", "1.1.0"}, "acme/runner": {"1.0.0", "1.1.0"}, "other/db": {"1.0.0"},
+		"acme/sched": tags, "acme/start": tags, "acme/runner": tags, "other/db": {"1.0.0"},
 	}})
-	d := detector(srv.URL, anonymous)
-	_, err := d.Plan(context.Background(), groupStack(), "", "", nil)
-	var pe *PlanError
-	if !errors.As(err, &pe) || pe.Kind != PlanRefused || pe.Variable != "SCHED_VERSION" {
-		t.Fatalf("plan error = %v", err)
+	return detector(srv.URL, anonymous)
+}
+
+func TestPlanMovesAGroupInOneStep(t *testing.T) {
+	d := groupRegistry(t, []string{"1.0.0", "1.1.0"})
+	got, err := d.Plan(context.Background(), groupStack(), "", "", nil)
+	want := []engine.VersionStep{{Variable: "SCHED_VERSION", Also: []string{"START_VERSION", "RUNNER_VERSION"}, From: "1.0.0", To: "1.1.0"}}
+	if err != nil || !sameSteps(got, want) {
+		t.Fatalf("plan %+v, %v; want %+v", got, err, want)
 	}
-	// A stack whose group has nothing to update, and variables outside a group, plan as before.
+	// A stack without the group plans one step per variable.
 	st := groupStack()
 	st.Rules.Update.Groups = nil
 	if got, err := d.Plan(context.Background(), st, "", "", nil); err != nil || len(got) != 3 {
 		t.Errorf("without the group: %+v, %v", got, err)
+	}
+}
+
+func TestPlanGroupGoesStepwiseForTheWholeGroup(t *testing.T) {
+	d := groupRegistry(t, []string{"1.0.0", "1.2.0", "2.3.0", "3.1.0"})
+	got, err := d.Plan(context.Background(), groupStack(), "3.1.0", "START_VERSION", nil)
+	if err != nil || len(got) != 3 {
+		t.Fatalf("plan %+v, %v", got, err)
+	}
+	for i, to := range []string{"1.2.0", "2.3.0", "3.1.0"} {
+		if got[i].Variable != "START_VERSION" || len(got[i].Also) != 2 || got[i].To != to {
+			t.Errorf("step %d = %+v", i, got[i])
+		}
+	}
+}
+
+func TestPlanGroupLockOfOneVariableCutsThePathForAll(t *testing.T) {
+	d := groupRegistry(t, []string{"1.0.0", "1.1.0"})
+	got, err := d.Plan(context.Background(), groupStack(), "", "", map[string]string{"RUNNER_VERSION": "1.1.0"})
+	if err != nil || len(got) != 0 {
+		t.Fatalf("plan %+v, %v", got, err)
+	}
+}
+
+func TestPlanRefusesAGroupOnDifferentVersions(t *testing.T) {
+	d := groupRegistry(t, []string{"1.0.0", "1.1.0"})
+	st := groupStack()
+	st.Images[1].Value = "0.9.0"
+	_, err := d.Plan(context.Background(), st, "", "", nil)
+	var pe *PlanError
+	if !errors.As(err, &pe) || pe.Kind != PlanRefused || pe.Variable != "START_VERSION" {
+		t.Fatalf("plan error = %v", err)
 	}
 }

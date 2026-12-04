@@ -45,20 +45,19 @@ func validateFailedVersions(m map[string]string) error {
 }
 
 // trackVersions updates what the run's result means for the versions of an update: a rolled-back step or
-// observed update locks its version, a successful update of a variable lifts its lock, and a successful or
+// observed update locks its version for every variable of its step, a successful update of a variable lifts its lock, and a successful or
 // not-ready step starts the observation of the stack when its settings ask for one. A not-ready step neither
 // locks nor lifts a lock.
 func (r *run) trackVersions(cur *StackState, rec RunRecord, now time.Time) {
 	cur.Observe = nil
 	switch {
 	case rec.Result == ResultSucceeded && r.change != nil && r.back == nil:
-		if liftsLock(cur.FailedVersions[r.change.Variable], r.change.To) {
-			delete(cur.FailedVersions, r.change.Variable)
-		}
+		cur.liftLocks(r.change.Variables(), r.change.To)
 	case rec.Result == ResultRolledBack && r.undo != nil:
-		cur.lockVersion(r.undo.Variable, r.undo.Version)
+		// The observation names the leading variable only: the others of its group failed with it.
+		cur.lockVersions(r.groupOf(r.undo.Variable), r.undo.Version)
 	case rec.Result == ResultRolledBack && r.change != nil && r.locksVersion():
-		cur.lockVersion(r.change.Variable, r.change.To)
+		cur.lockVersions(r.change.Variables(), r.change.To)
 	}
 	if d := r.st.ObserveTime(); (rec.Result == ResultSucceeded || rec.Result == ResultNotReady) && changesVersions(rec.Trigger) && d > 0 {
 		cur.Observe = &Observation{Run: rec.ID, From: r.deployed, Commit: rec.Commit, Backup: rec.Backup,
@@ -67,6 +66,16 @@ func (r *run) trackVersions(cur *StackState, rec RunRecord, now time.Time) {
 			cur.Observe.Variable, cur.Observe.Version = r.change.Variable, r.change.To
 		}
 	}
+}
+
+// groupOf returns the variables of the update group the variable is in, or the variable alone.
+func (r *run) groupOf(variable string) []string {
+	if r.st.Rules != nil {
+		if g, vars := r.st.Rules.Update.GroupOf(variable); g != "" {
+			return vars
+		}
+	}
+	return []string{variable}
 }
 
 // locksVersion says whether a rolled-back step locks its version: a promotion or a return never does, nor a run
@@ -97,6 +106,22 @@ func (s *StackState) lockVersion(variable, version string) {
 		s.FailedVersions = map[string]string{}
 	}
 	s.FailedVersions[variable] = version
+}
+
+// lockVersions records version as failed for every one of the variables.
+func (s *StackState) lockVersions(variables []string, version string) {
+	for _, v := range variables {
+		s.lockVersion(v, version)
+	}
+}
+
+// liftLocks lifts the lock of each variable that a successful update to version lifts.
+func (s *StackState) liftLocks(variables []string, version string) {
+	for _, v := range variables {
+		if liftsLock(s.FailedVersions[v], version) {
+			delete(s.FailedVersions, v)
+		}
+	}
 }
 
 // clonePtr copies the value p points to, nil stays nil.
