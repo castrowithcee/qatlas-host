@@ -284,6 +284,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	if failedVersions != "" {
 		labelWidth = max(labelWidth, lipgloss.Width(failedLabel))
 	}
+	windowLabel := m.windowLabel(r, &labelWidth)
 	row := func(label string, style kittui.TextStyle, value string) string {
 		return "  " + m.styles.Render(kittui.StyleHint, kittui.Pad(label, labelWidth)) + "  " +
 			m.styles.Render(style, m.styles.Truncate(kittui.Escape(value), max(width-labelWidth-4, 1)))
@@ -304,6 +305,9 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	}
 	if failedVersions != "" {
 		out = append(out, row(failedLabel, kittui.StyleWarn, m.text.Lookup(textFailedVersionsLine, failedVersions)))
+	}
+	if r.window != nil {
+		out = append(out, row(windowLabel, windowStyle(r.window), windowLine(m.text, m.loc, r.window)))
 	}
 	return out
 }

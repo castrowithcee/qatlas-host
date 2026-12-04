@@ -40,7 +40,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Long: "status shows the host service and the deploy service. For the host service it shows whether it runs and its version\n" +
 			"and start time; for a user of the group qhost who is no administrator it shows that it runs and is reserved for administrators. The deploy\n" +
 			"service is shown as not set up until 'sudo qhost deploy-service setup'; then status asks it for its version and start time, the state of the last poll of each stack folder\n" +
-			"and, per stack, what is deployed, pending or running, the last run result, a pause after a failed rollback, the operator's pause and pin, the observation time after an update, not_ready since when its HTTP check fails, and the findings,\n" +
+			"and, per stack, what is deployed, pending or running, the last run result, a pause after a failed rollback, the operator's pause and pin, the observation time after an update, not_ready since when its HTTP check fails, window, the result of its last maintenance window (result, time, for a skip the reason and the windows skipped in a row; absent until a window gave one), and the findings,\n" +
 			"whether the maintenance window is open and when it opens next (see 'qhost window'), and backups: on or off, the host's switch for all stacks\n" +
 			"(see 'qhost stack backup host'); where a stack's backup comes from is in 'qhost stack settings'. A stack is listed as\n" +
 			"stack.<name>; when another stack folder holds its name, as source.<id>.stack.<name> (see 'qhost help sources').\n" +
