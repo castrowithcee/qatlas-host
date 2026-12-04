@@ -36,6 +36,9 @@ type Event struct {
 	// SendLogs is set by the Dispatcher for a channel that turned log lines on; without it the lines of the
 	// findings are never part of a message.
 	SendLogs bool
+	// Delivered, if set, is told once every channel had its try at the event whether one of them delivered it.
+	// It runs in a goroutine of the Dispatcher and must return quickly without calling it.
+	Delivered func(delivered bool)
 }
 
 // Item is one image variable with an available version.

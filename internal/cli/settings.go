@@ -37,6 +37,7 @@ const settingsFields = "The settings are one object with these members, each opt
 	"  update.ceiling: patch, minor or major (minor);\n" +
 	"  update.major: direct or stepwise (stepwise); update.observe: minutes, 0 off, at most 1440 (60); update.tags: image version variable to a regular\n" +
 	"  expression its tags must match; update.changelog: image version variable to a GitHub repository;\n" +
+	"  update.line: image version variable to its release line, major (default) or minor;\n" +
 	"  update.promote_source: the stack whose versions 'qhost stack promote <stack>' takes over\n" +
 	"  backup.paths, backup.volumes, backup.command: data folders of the stack (data/ and mounted folders that are no configuration)\n" +
 	"  or paths below them, named volumes\n" +
@@ -301,6 +302,7 @@ func updateOutput(u *control.StackUpdateSettings, add func(string, any), byKey f
 	}
 	byKey("update.tags", u.Tags)
 	byKey("update.changelog", u.Changelog)
+	byKey("update.line", u.Line)
 	if u.PromoteSource != "" {
 		add("update.promote_source", u.PromoteSource)
 	}

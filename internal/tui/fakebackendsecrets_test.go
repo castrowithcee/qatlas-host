@@ -44,7 +44,11 @@ func (f *fakeBackend) SecretSet(ctx context.Context, stack, key, value string) (
 		f.secrets[stack] = append(f.secrets[stack], key)
 		slices.Sort(f.secrets[stack])
 	}
-	return control.SecretResult{Stack: stack, Key: key, Replaced: replaced}, nil
+	res := control.SecretResult{Stack: stack, Key: key, Replaced: replaced}
+	if f.secretWarns[key] {
+		res.Warnings = []string{"the key also stands in .env"}
+	}
+	return res, nil
 }
 
 func (f *fakeBackend) SecretDelete(ctx context.Context, stack, key string) (control.SecretResult, error) {
