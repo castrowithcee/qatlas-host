@@ -36,7 +36,7 @@ var updateRunColumns = []string{"stack", "variable", "from", "to", "run", "commi
 const updateLong = "update moves the image version variables of each named stack to the version its settings allow, asking\n" +
 	"the registries now; --version names the version instead, also above the ceiling, for exactly one stack.\n" +
 	"A stack with several image version variables needs --var NAME for the one --version raises, the others\n" +
-	"stay. A variable that is the tag of several images moves to a version all of them have, in one step. The version must be in the registry's tag list, of the same variant and higher than the\n" +
+	"stay. A variable that is the tag of several images moves to a version all of them have, in one step, and the variables of an update group move together in one step (see qhost help stack-settings). The version must be in the registry's tag list, of the same variant and higher than the\n" +
 	"current version. Under update.major stepwise a jump across major versions takes the highest version of\n" +
 	"each major version on the way, one step each. A variable with update.line minor takes one step per\n" +
 	"release line (MAJOR.MINOR) instead, always, also with update.major direct and for --version (see qhost help stack-settings).\n\n" +

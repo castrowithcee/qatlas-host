@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -60,7 +61,7 @@ func TestPromoteMapsByRepositoryAndCommitsOnce(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []VersionStep{{Variable: "APP_VERSION", From: "1.0.0", To: "1.2.0"}}
-	if len(prev.Steps) != 1 || prev.Steps[0] != want[0] || len(prev.Kept) != 1 || prev.Kept[0] != "DB_VERSION" || prev.Commit != commit(9) {
+	if len(prev.Steps) != 1 || !reflect.DeepEqual(prev.Steps, want) || len(prev.Kept) != 1 || prev.Kept[0] != "DB_VERSION" || prev.Commit != commit(9) {
 		t.Fatalf("preview = %+v", prev)
 	}
 	res, err := r.eng.Promote(context.Background(), "web", src, prev.Commit, registryCheck, nil)

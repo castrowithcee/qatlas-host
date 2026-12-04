@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -39,7 +40,7 @@ func TestPromoteOfASharedVariableIsOneStepWhenTheSourceAgrees(t *testing.T) {
 	src := sharedSource("1.2.0", "1.2.0")
 	res, err := r.eng.Promote(context.Background(), "web", src, commit(9), registryCheck, nil)
 	if err != nil || res.Result != ResultSucceeded || len(res.Steps) != 1 ||
-		res.Steps[0] != (VersionStep{Variable: "APP_VERSION", From: "1.0.0", To: "1.2.0"}) {
+		!reflect.DeepEqual(res.Steps[0], VersionStep{Variable: "APP_VERSION", From: "1.0.0", To: "1.2.0"}) {
 		t.Fatalf("promote: %v %+v", err, res)
 	}
 	if r.copy.called("commit") != 1 || !strings.Contains(r.env(), "APP_VERSION=1.2.0") {

@@ -30,7 +30,7 @@ func sparingObserved(ctx context.Context, eng interface {
 
 // observedFrom is the version the observed update started from. The engine state stores no such field, so it
 // is read from the head line of the update run's log, "run <stack> at <commit> (<trigger> <variable> <from> ->
-// <to>)". It is empty when the log is gone, cut or does not name the step.
+// <to>)", a group step naming each variable, joined by ", ". It is empty when the log is gone, cut or does not name the step.
 func observedFrom(o *control.ObserveInfo, readLog func(string) (string, error)) string {
 	if o.Run == "" || o.Variable == "" || o.ToVersion == "" {
 		return ""
@@ -40,7 +40,7 @@ func observedFrom(o *control.ObserveInfo, readLog func(string) (string, error)) 
 		return ""
 	}
 	head, _, _ := strings.Cut(text, "\n")
-	re := regexp.MustCompile(` ` + regexp.QuoteMeta(o.Variable) + ` (\S+) -> ` + regexp.QuoteMeta(o.ToVersion) + `\)$`)
+	re := regexp.MustCompile(` ` + regexp.QuoteMeta(o.Variable) + ` (\S+) -> ` + regexp.QuoteMeta(o.ToVersion) + `(?:,|\)$)`)
 	if m := re.FindStringSubmatch(head); m != nil {
 		return printable(m[1])
 	}

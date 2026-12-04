@@ -185,25 +185,21 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 	if o := src.State.Observe; o != nil && o.Until.After(e.cfg.Clock.Now()) {
 		prev.Observe = o
 	}
-	for _, group := range variableGroups(st.Images) {
-		img := group[0]
+	for _, group := range mergeUpdateGroups(variableGroups(st.Images), st.Rules) {
+		names := variablesOf(group)
 		to, ok, err := sharedVersion(group, versions)
 		switch {
 		case err != nil:
-			return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
+			return PromotePreview{}, fmt.Errorf("%s: %w", strings.Join(names, ","), err)
 		case !ok:
-			prev.Kept = append(prev.Kept, img.Var)
-			continue
-		case to == img.Value:
-			prev.Unchanged = append(prev.Unchanged, img.Var)
+			prev.Kept = append(prev.Kept, names...)
 			continue
 		}
-		for _, one := range group {
-			if err := prev.judge(ctx, one, to, src, check, digest); err != nil {
-				return PromotePreview{}, fmt.Errorf("%s: %w", img.Var, err)
+		for _, name := range names {
+			if err := prev.promoteVariable(ctx, group, name, to, src, check, digest); err != nil {
+				return PromotePreview{}, fmt.Errorf("%s: %w", name, err)
 			}
 		}
-		prev.Steps = append(prev.Steps, VersionStep{Variable: img.Var, From: img.Value, To: to})
 	}
 	return prev, nil
 }

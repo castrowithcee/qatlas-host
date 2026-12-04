@@ -637,6 +637,7 @@ scenario_update() {
 
 	scenario_return
 	scenario_default_image
+	scenario_group_update
 }
 
 # scenario_default_image updates a stack whose image only gets its version from defaults in the compose file, a whole
@@ -688,6 +689,49 @@ update:
 		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove demo-default' && git push -q origin main" || fail 'cannot remove demo-default'
 	restart_service
 	log "scenario: default image: DEMO_IMAGE was added by the update and removed by the return"
+}
+
+# scenario_group_update updates a stack whose two image versions form an update group: one run, one commit that sets
+# both lines, both containers on the new version, and one return that sets both back. The stack is made here and
+# removed again at the end, so no other scenario sees it.
+scenario_group_update() {
+	image=registry.$domain/demo/app
+	step 'demo-group, whose two image versions form an update group, is deployed'
+	as_admin "cd ~/stacks && git pull -q --ff-only && mkdir demo-group &&
+		printf 'services:\n  one:\n    image: $image:\${DEMO_ONE_VERSION}\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: demo-group-one\n      DEMO_HEALTH: \${DEMO_HEALTH}\n  two:\n    image: $image:\${DEMO_TWO_VERSION}\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: demo-group-two\n      DEMO_HEALTH: \${DEMO_HEALTH}\n' >demo-group/compose.yaml &&
+		printf 'DEMO_HEALTH=ok\nDEMO_ONE_VERSION=1.0.1\nDEMO_TWO_VERSION=1.0.1\n' >demo-group/.env &&
+		git add demo-group && git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add demo-group' &&
+		git push -q origin main" || fail 'cannot add demo-group to the stacks repository'
+	restart_service
+	wait_for 'the first run of demo-group' 240 stack_idle demo-group
+	settings_set demo-group 'version: 2
+update:
+  major: direct
+  groups:
+    demo: [DEMO_ONE_VERSION, DEMO_TWO_VERSION]
+'
+
+	step 'naming one variable of the group with a version updates both in one run and one commit'
+	out=$(qd --output json stack update demo-group --version 1.1.0 --var DEMO_ONE_VERSION) || fail "update of demo-group failed: $out"
+	update_run=$(json_values "$out" run | head -n 1)
+	[ -n "$update_run" ] && [ "$(json_values "$out" run | wc -l)" = 1 ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the update of demo-group was not one successful run: $out"
+	[ "$(stack_images demo-group | grep -cx "$image:1.1.0")" = 2 ] || fail "demo-group does not run 1.1.0 twice: $(stack_images demo-group)"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	[ "$(as_admin 'cd ~/stacks && git show HEAD:demo-group/.env')" = "$(printf 'DEMO_HEALTH=ok\nDEMO_ONE_VERSION=1.1.0\nDEMO_TWO_VERSION=1.1.0')" ] || fail "the branch does not hold both versions: $(as_admin 'cd ~/stacks && git show HEAD:demo-group/.env')"
+	[ "$(as_admin 'cd ~/stacks && git diff --name-only HEAD~1 HEAD')" = demo-group/.env ] || fail 'the update changed more than demo-group/.env'
+
+	step 'the return sets both versions back in one run'
+	out=$(qd --output json stack rollback demo-group "$update_run" --keep-data --yes) || fail "rollback of demo-group failed: $out"
+	printf '%s' "$out" | jq -e '.result == "succeeded"' >/dev/null || fail "unexpected answer of the rollback: $out"
+	[ "$(stack_images demo-group | grep -cx "$image:1.0.1")" = 2 ] || fail "demo-group does not run 1.0.1 twice after the return: $(stack_images demo-group)"
+	out=$(qd stack unpin demo-group) || fail "unpin failed: $out"
+
+	step 'demo-group is removed again'
+	docker exec "$host" sh -c 'cd /opt/stacks/demo-group && docker compose down' || fail 'cannot stop demo-group'
+	as_admin "cd ~/stacks && git pull -q --ff-only && git rm -rq demo-group .qatlas/qhost/demo-group.yaml &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove demo-group' && git push -q origin main" || fail 'cannot remove demo-group'
+	restart_service
+	log "scenario: group update: both versions were set by one run and set back by one return"
 }
 
 # demo_app_digest prints the manifest digest the test registry reports for the demo image tag $1.
