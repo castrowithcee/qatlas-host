@@ -94,7 +94,7 @@ type Env struct {
 func New(env Env) (*kit.Registry, error) {
 	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
 	for _, add := range []func(*kit.Registry, Env) error{
-		registerHostService, registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerAgentRisk, registerTransitions, registerDeployState, registerBinary,
+		registerHostService, registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerAgentRisk, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err

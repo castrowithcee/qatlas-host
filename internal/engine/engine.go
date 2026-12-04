@@ -209,9 +209,6 @@ type Config struct {
 	// RedactStack, when set, replaces Redact for the texts and run logs of one stack, so a stack's output is
 	// redacted with that stack's secrets only. Redact still serves texts of no single stack.
 	RedactStack func(stack, text string) string
-	// CheckSettings, when set, judges settings that are about to be saved against the stack as it would be with
-	// them; its error refuses them like any other setting that does not fit the stack.
-	CheckSettings func(st stacks.Stack, rules *stacks.Rules) error
 	// Interval between polls, DefaultInterval when zero, at least MinInterval.
 	Interval time.Duration
 	// RunTimeout bounds the run of a stack without settings and every rollback, DefaultRunTimeout when zero.
