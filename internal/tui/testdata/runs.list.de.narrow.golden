@@ -1,7 +1,7 @@
 ◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht 2 Stacks[3 Läufe]4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
- [ f dieser Stack ] [ v Dienstlog ] [ ^ Lauf abbrechen ]
+ [ f dieser Stack ] [ v Dienstlog ] [ ; Lauf abbrechen ]
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
 > web-shop     10-30 15:00  läuft                       
