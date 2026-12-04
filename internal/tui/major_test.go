@@ -87,17 +87,15 @@ func TestTheMajorJumpAsksWithNotesAndLeavesTheCeiling(t *testing.T) {
 	}
 }
 
-func TestTheMajorJumpWithoutRootRunsTheVersionCommandThroughSudo(t *testing.T) {
+func TestTheMajorJumpWithoutRootReadsTheNotesThenRunsTheVersionCommandThroughSudo(t *testing.T) {
 	b := majorBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
 	send(m, "enter", "*")
-	notes := "sudo qhost stack changelog --major --output json -- demo-stack"
-	if screen := m.render(); !shows(screen, notes) {
-		t.Fatalf("the question lacks %q:\n%s", notes, screen)
-	}
-	send(m, "y")
 	if screen := flat(m.render()); !strings.Contains(screen, "Update demo-stack to version 2.0.0?") || !strings.Contains(screen, "Big release") {
 		t.Fatalf("no preview with the notes:\n%s", m.render())
+	}
+	if len(f.reqs) != 0 {
+		t.Fatalf("sudo ran before the update was asked: %+v", f.reqs)
 	}
 	send(m, "y")
 	update := "sudo qhost stack update --version 2.0.0 --var APP_VERSION --output json -- demo-stack"
@@ -106,9 +104,8 @@ func TestTheMajorJumpWithoutRootRunsTheVersionCommandThroughSudo(t *testing.T) {
 	}
 	send(m, "y")
 	got := commandsOf(f)
-	wantNotes := []string{"stack", "changelog", "--major", "--output", "json", "--", "demo-stack"}
 	wantUpdate := []string{"stack", "update", "--version", "2.0.0", "--var", "APP_VERSION", "--output", "json", "--", "demo-stack"}
-	if len(got) < 2 || !slices.Equal(got[0], wantNotes) || !slices.Equal(got[len(got)-1], wantUpdate) {
+	if len(got) != 1 || !slices.Equal(got[0], wantUpdate) {
 		t.Fatalf("commands %v", got)
 	}
 	if len(b.updateArgs) != 0 {
