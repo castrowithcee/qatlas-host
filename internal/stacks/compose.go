@@ -56,7 +56,8 @@ type Finding struct {
 	Kind    string
 	Image   string
 	Detail  string
-	// Tag is the literal tag of a FindingFixedTag image; empty for a digest and for every other kind.
+	// Tag is the literal tag of a FindingFixedTag image and of a FindingFloatingTag image that has one; empty
+	// for a digest and for every other case.
 	Tag string
 }
 
@@ -247,6 +248,7 @@ func resolveImages(images []rawImage, env map[string]string) ([]ImageVar, []Find
 			if m == nil {
 				if floatingTags[tag] {
 					add(FindingFloatingTag, fmt.Sprintf("tag %q is floating", tag))
+					findings[len(findings)-1].Tag = tag
 				} else {
 					add(FindingFixedTag, fmt.Sprintf("tag %q is fixed in the compose file", tag))
 					findings[len(findings)-1].Tag = tag

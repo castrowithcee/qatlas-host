@@ -23,8 +23,10 @@ func findingProblems(s stacks.Stack, patches []PatchHint) (skipped []problem, fl
 			skipped = append(skipped, p)
 		case stacks.FindingFloatingTag:
 			floating[fd.Service] = true
-			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",
-				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags."))
+			p := newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",
+				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags.")
+			p.withPatch(patches, fd.Tag)
+			skipped = append(skipped, p)
 		}
 	}
 	return skipped, floating

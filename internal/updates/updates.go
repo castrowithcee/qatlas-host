@@ -53,6 +53,9 @@ type Detector struct {
 	Logger *slog.Logger
 	// Patches makes a check also ask for the patches of images with a fixed tag, see WithPatches.
 	Patches bool
+	// Running returns the fingerprints of the images a stack runs, nil for none. With Patches set, a check
+	// compares them with the digest of each floating or incomplete tag, see newer.
+	Running func(stack string) []engine.ImageFingerprint
 }
 
 // WithPatches returns a detector that, in addition, looks for patches of the same release line for the images
@@ -81,7 +84,7 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 	if d.Now != nil {
 		now = d.Now
 	}
-	run := &run{d: d, clients: map[string]*registry.Client{}, creds: map[string]error{}, tags: map[string]tagResult{}}
+	run := &run{d: d, clients: map[string]*registry.Client{}, creds: map[string]error{}, tags: map[string]tagResult{}, digests: map[string]string{}}
 	out := make(map[string]engine.UpdateCheck, len(list))
 	for _, st := range list {
 		if st.Err != nil || st.EnvErr != nil {
@@ -101,7 +104,7 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 			}
 		}
 		if d.Patches {
-			check.Patches = run.patches(ctx, st)
+			check.Patches = append(run.patches(ctx, st), run.newer(ctx, st)...)
 			if err := ctx.Err(); err != nil {
 				return out, run.retryAfter, err
 			}
@@ -136,6 +139,7 @@ type run struct {
 	clients map[string]*registry.Client
 	creds   map[string]error // hosts whose credential lookup failed
 	tags    map[string]tagResult
+	digests map[string]string // digest of repository:tag, "" when it could not be read
 	// retryAfter is the longest wait a registry asked for in this run.
 	retryAfter time.Duration
 }
