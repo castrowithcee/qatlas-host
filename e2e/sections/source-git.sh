@@ -425,6 +425,15 @@ source_poll_names_follow() {
 	qd --output json source list | jq -e --arg p "$1" '.sources[] | select(.path == $p) | .poll_error // "" | contains("source follow-remote")' >/dev/null
 }
 
+# source_diverged succeeds when the poll error of the source $1 names source follow-remote and no stack has a run or
+# other work. The poll that finds the divergence still starts the runs the local commit asks for, such as the retry of
+# a failed stack, and follow-remote and merge-remote refuse while one is active.
+source_diverged() {
+	source_poll_names_follow "$1" || return 1
+	diverged_status=$(qd --output json status) || return 1
+	! printf '%s' "$diverged_status" | grep -q '\.\(active_run\|busy\)":'
+}
+
 # scenario_source_follow proves source follow-remote. After scenario_source_move the clone /opt/stacks follows its
 # remote. A commit in the working copy that the remote lacks and a commit pushed from outside make it diverge: the poll
 # fails with a message that names the command. The preview lists the local commit and changes nothing. With the commits
@@ -446,7 +455,7 @@ scenario_source_follow() {
 	remote_tip=$(remote_head "$move_url")
 	[ -n "$remote_tip" ] && [ "$remote_tip" != "$local_head" ] || fail 'the commit from outside is not the head of the remote'
 	restart_service
-	wait_for 'the poll to name source follow-remote' 180 source_poll_names_follow "$into"
+	wait_for 'the poll to name source follow-remote and its runs to end' 300 source_diverged "$into"
 
 	step 'the preview lists the local commit and changes nothing'
 	out=$(qd --output json source follow-remote "$into") || fail "the preview failed: $out"
@@ -490,7 +499,7 @@ scenario_source_merge() {
 	remote_tip=$(remote_head "$move_url")
 	[ -n "$remote_tip" ] && [ "$remote_tip" != "$local_head" ] || fail 'the commit from outside is not the head of the remote'
 	restart_service
-	wait_for 'the poll to name source follow-remote' 180 source_poll_names_follow "$into"
+	wait_for 'the poll to name source follow-remote and its runs to end' 300 source_diverged "$into"
 
 	step 'the preview lists the local commit and changes nothing'
 	out=$(qd --output json source merge-remote "$into") || fail "the preview failed: $out"
@@ -522,7 +531,7 @@ scenario_source_merge() {
 	remote_tip=$(remote_head "$move_url")
 	# The merge works on the remote-tracking commit, which only a fetch of the poll brings in.
 	restart_service
-	wait_for 'the poll to name source follow-remote' 180 source_poll_names_follow "$into"
+	wait_for 'the poll to name source follow-remote and its runs to end' 300 source_diverged "$into"
 	out=$(qd_fails source merge-remote "$into" --head "$local_head" --remote "$remote_tip") || fail "a conflicting merge succeeded: $out"
 	printf '%s\n' "$out" | grep -q 'local-merge.txt' || fail "the refusal does not name the file: $out"
 	[ "$(folder_git "$into" rev-parse HEAD)" = "$local_head" ] || fail 'the refused merge moved the branch'
