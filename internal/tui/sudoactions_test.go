@@ -20,6 +20,9 @@ const (
 	reportAction = `{"stack":"%s","action":"%s","stopped":false}`
 	reportUpdate = `[{"stack":"demo-stack","variable":"APP_VERSION","from":"1.4.2","to":"1.5.0","run":"20261030T160000Z-0123abcd",` +
 		`"commit":"abcdef0123456789","result":"succeeded","error":""}]`
+	reportChangelogMajor = `[{"stack":"demo-stack","variable":"APP_VERSION","kind":"major","current":"1.5.0","target":"2.0.0","status":"release",` +
+		`"version":"2.0.0","published":"2026-10-29T09:00:00Z","name":"Big release","url":"","source":"example/app","link":"","reason":"",` +
+		`"omitted":null,"body":"Welcome.","excerpt":"excerpt only, read the full notes\nBreaking: the old API is gone."}]`
 	reportUpdates = `[{"stack":"demo-stack","update":"automatic","variable":"APP_VERSION","current":"1.4.2","available":"1.5.0",` +
 		`"major_available":"","status":"update","checked":"2026-10-30T03:05:00Z","error":""},` +
 		`{"stack":"photo-album","update":"automatic","variable":"ALBUM_VERSION","current":"2.0.1","available":"","status":"error",` +
@@ -48,6 +51,9 @@ func stackReports(argv []string) string {
 	case "update":
 		return reportUpdate
 	case "changelog":
+		if slices.Contains(argv, "--major") {
+			return reportChangelogMajor
+		}
 		return reportChangelog
 	case "updates":
 		if slices.Contains(argv, "--changelog") {

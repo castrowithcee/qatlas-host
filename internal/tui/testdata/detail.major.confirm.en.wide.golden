@@ -6,7 +6,8 @@
                                                                                                                         
   One time only: the stack goes through every major version on the way, one run per step (update.major stepwise). Watch 
   the stack afterwards: a failure within the observation time rolls the update back, and a migration after a major      
-  version may fail late. The ceiling in the update rules stays as it is.                                                
+  version may fail late. The ceiling in the update rules stays as it is. The check of this stack only proves that the   
+  containers run; a success does not prove a working migration.                                                         
                                                                                                                         
   demo-stack                                                                                                            
     APP_VERSION  example/app                                                                                            
@@ -14,14 +15,13 @@
     APP_VERSION -> 2.0.0                                                                                                
                                                                                                                         
   Changelog                                                                                                             
-    APP_VERSION  1.4.2 -> 2.0.0                                                                                         
+    APP_VERSION  1.5.0 -> 2.0.0                                                                                         
       source example/app                                                                                                
       2.0.0  Big release                                                                                                
-        Drops the old API.                                                                                              
-                                                                                                                        
-        - migrate first                                                                                                 
-                                                                                                                        
-                                                                                                                        
+        more at https://example.invalid/app/releases/2.0.0                                                              
+        From the release notes, written by the project and not checked by qhost:                                        
+          excerpt only, read the full notes                                                                             
+          Breaking: the old API is gone.                                                                                
                                                                                                                         
                                                                                                                         
                                                                                                                         

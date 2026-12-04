@@ -220,8 +220,8 @@ func (m *Model) askSudoChangelog(md *modal, wanted []string) {
 	t := m.text
 	args := []string{"stack", "updates", "--changelog", "--output", "json"}
 	if md.plan.to != nil {
-		// A jump reads the notes up to its target with the command of that name.
-		args = append(append([]string{"stack", "changelog"}, md.plan.sudoFlags()...), "--output", "json")
+		// A jump reads the notes of the major releases with the command of that name.
+		args = []string{"stack", "changelog", "--major", "--output", "json"}
 	}
 	if len(wanted) == 1 {
 		args = m.engineArgs(md.plan.engineOf(wanted[0]), append(args, "--", wanted[0]))
@@ -235,7 +235,7 @@ func (m *Model) askSudoChangelog(md *modal, wanted []string) {
 				m.failure = m.errorText(sudoProblem(r.problem))
 				return nil
 			}
-			notes := changelogsOf(rows, m.checkedAt)
+			notes := changelogsOf(rows, m.checkedAt, md.plan.to != nil)
 			for _, name := range wanted {
 				e := &changelogEntry{done: true}
 				if n, ok := notes[name]; ok {
@@ -267,6 +267,7 @@ type changelogRow struct {
 	Reason    string `json:"reason"`
 	Omitted   int    `json:"omitted"`
 	Body      string `json:"body"`
+	Excerpt   string `json:"excerpt"`
 }
 
 // stackNotes is what the rows say of the changelog of one stack.
@@ -280,11 +281,12 @@ type stackNotes struct {
 //
 // The rows do not carry the time of the check. Every row but "never-checked" says the stack was checked, so the time
 // comes from checked, the stored detection the interface holds.
-func changelogsOf(rows []changelogRow, checked func(stack string) time.Time) map[string]stackNotes {
+//
+// Rows of the major releases are left out unless major is set, and then the rows of the others are.
+func changelogsOf(rows []changelogRow, checked func(stack string) time.Time, major bool) map[string]stackNotes {
 	out := map[string]stackNotes{}
 	for _, row := range rows {
-		// The interface shows the notes up to the ceiling only; the major notes are for the command line.
-		if row.Kind == control.ChangelogKindMajor {
+		if row.Kind != "" && (row.Kind == control.ChangelogKindMajor) != major {
 			continue
 		}
 		n := out[row.Stack]
@@ -316,7 +318,7 @@ func changelogsOf(rows []changelogRow, checked func(stack string) time.Time) map
 				it.Omitted = row.Omitted
 			}
 			if row.Status == "release" {
-				rel := control.ChangelogRelease{Version: row.Version, Name: row.Name, URL: row.URL, Body: row.Body}
+				rel := control.ChangelogRelease{Version: row.Version, Name: row.Name, URL: row.URL, Body: row.Body, Excerpt: row.Excerpt}
 				rel.Published, _ = time.Parse(time.RFC3339, row.Published)
 				it.Releases = append(it.Releases, rel)
 			}

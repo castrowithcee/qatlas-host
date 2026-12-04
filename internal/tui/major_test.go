@@ -20,9 +20,13 @@ func majorBackend() *fakeBackend {
 			b.stacks.Stacks[i].Ceiling, b.stacks.Stacks[i].Major = "minor", "stepwise"
 		}
 	}
-	b.changelogs["demo-stack"] = control.ChangelogResult{Stack: "demo-stack", Checked: at(30, 3, 5), Items: []control.ChangelogInfo{{
-		Variable: "APP_VERSION", Current: "1.4.2", Target: "2.0.0", Source: "example/app",
-		Releases: []control.ChangelogRelease{{Version: "2.0.0", Name: "Big release", Body: "Drops the old API.\n\n- migrate first"}}}}}
+	b.changelogs["demo-stack"] = control.ChangelogResult{Stack: "demo-stack", Checked: at(30, 3, 5), Items: []control.ChangelogInfo{
+		{Variable: "APP_VERSION", Kind: control.ChangelogKindUpdate, Current: "1.4.2", Target: "1.5.0", Source: "example/app",
+			Releases: []control.ChangelogRelease{{Version: "1.5.0", Name: "Spring release", Body: "Adds a dark theme."}}},
+		{Variable: "APP_VERSION", Kind: control.ChangelogKindMajor, Current: "1.5.0", Target: "2.0.0", Source: "example/app",
+			Releases: []control.ChangelogRelease{{Version: "2.0.0", Name: "Big release", URL: "https://example.invalid/app/releases/2.0.0",
+				Body:    "Welcome.\n\nDrops the old API.\n\n- migrate first",
+				Excerpt: "excerpt only, read the full notes\nBreaking: the old API is gone."}}}}}
 	return b
 }
 
@@ -56,7 +60,8 @@ func TestTheMajorJumpAsksWithNotesAndLeavesTheCeiling(t *testing.T) {
 	send(m, "enter", "*")
 	screen := flat(m.render())
 	for _, want := range []string{"Update demo-stack to major version 2.0.0?", "APP_VERSION -> 2.0.0", "every major version on the way",
-		"Big release", "Drops the old API.", "observation time", "ceiling"} {
+		"Big release", "Breaking: the old API is gone.", "observation time", "ceiling",
+		"The check of this stack only proves that the containers run"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the confirmation lacks %q:\n%s", want, m.render())
 		}
@@ -64,7 +69,7 @@ func TestTheMajorJumpAsksWithNotesAndLeavesTheCeiling(t *testing.T) {
 	if len(b.updateArgs) != 0 {
 		t.Fatal("the update ran before the answer")
 	}
-	if want := (control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0", Variable: "APP_VERSION"}); b.changelogArgs[len(b.changelogArgs)-1] != want {
+	if want := (control.ChangelogArgs{Stack: "demo-stack", Major: true}); b.changelogArgs[len(b.changelogArgs)-1] != want {
 		t.Errorf("notes read with %+v", b.changelogArgs)
 	}
 	send(m, "y")
@@ -86,12 +91,12 @@ func TestTheMajorJumpWithoutRootRunsTheVersionCommandThroughSudo(t *testing.T) {
 	b := majorBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
 	send(m, "enter", "*")
-	notes := "sudo qhost stack changelog --version 2.0.0 --var APP_VERSION --output json -- demo-stack"
+	notes := "sudo qhost stack changelog --major --output json -- demo-stack"
 	if screen := m.render(); !shows(screen, notes) {
 		t.Fatalf("the question lacks %q:\n%s", notes, screen)
 	}
 	send(m, "y")
-	if screen := flat(m.render()); !strings.Contains(screen, "Update demo-stack to major version 2.0.0?") || !strings.Contains(screen, "Spring release") {
+	if screen := flat(m.render()); !strings.Contains(screen, "Update demo-stack to major version 2.0.0?") || !strings.Contains(screen, "Big release") {
 		t.Fatalf("no preview with the notes:\n%s", m.render())
 	}
 	send(m, "y")
@@ -101,7 +106,7 @@ func TestTheMajorJumpWithoutRootRunsTheVersionCommandThroughSudo(t *testing.T) {
 	}
 	send(m, "y")
 	got := commandsOf(f)
-	wantNotes := []string{"stack", "changelog", "--version", "2.0.0", "--var", "APP_VERSION", "--output", "json", "--", "demo-stack"}
+	wantNotes := []string{"stack", "changelog", "--major", "--output", "json", "--", "demo-stack"}
 	wantUpdate := []string{"stack", "update", "--version", "2.0.0", "--var", "APP_VERSION", "--output", "json", "--", "demo-stack"}
 	if len(got) < 2 || !slices.Equal(got[0], wantNotes) || !slices.Equal(got[len(got)-1], wantUpdate) {
 		t.Fatalf("commands %v", got)

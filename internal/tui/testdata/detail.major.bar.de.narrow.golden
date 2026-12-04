@@ -17,8 +17,8 @@
 │ Keine Container dieses Stacks.                                               │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 2.0.0                                                  │
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   Quelle example/app                                                         │
-│   2.0.0  Big release                                                         │
-│     Drops the old API.                                                       │
+│   1.5.0  Spring release                                                      │
+│     Adds a dark theme.                                                       │
 u Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Tasten                  

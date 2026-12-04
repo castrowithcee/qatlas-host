@@ -809,9 +809,9 @@ func (m *Model) previewLines(width int) []string {
 		case !e.done:
 			lines = append(lines, m.line(detailIndent, kittui.StyleHint, t.Lookup(textDetailLoading), width))
 		case e.err != nil:
-			lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, m.errorText(e.err), width)...)
+			lines = append(lines, m.previewFailLines(md.plan, e.err, width)...)
 		default:
-			lines = append(lines, m.changelogItemLines(e.res, width)...)
+			lines = append(lines, m.previewNoteLines(md.plan, e, width)...)
 		}
 	}
 	return lines

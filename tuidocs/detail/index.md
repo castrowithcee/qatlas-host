@@ -6,7 +6,7 @@ screens: [detail]
 ---
 # Stack detail
 
-The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Changelog, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions.
+The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Changelog, Major, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to the area you opened it from.
 
@@ -26,6 +26,10 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {hookadd} and {hookremove} manage webhooks. They work once a webhook receiver is set up.
 - {grantadd} and {grantremove} manage grants.
 - {containerlogs} opens the log of the containers and {files} the files of the stack folder.
+
+The Major panel appears while a newer major version is known. It lists each major release with its link and an excerpt about breaking changes and migration, never the whole note. The excerpt is text of the release author, shown under a line that says so, and it can miss a breaking change, so read the full notes at the link.
+
+{updatemajor} asks first. Above the question the preview shows the same excerpts and says what the check of the stack proves: with an HTTP check only that its target answers or contains its text, without one only that the containers run. A success does not prove a working migration. Yes stands once the notes are read or their read has failed. The preview then says "Release notes not read" and shows the link when one is known.
 
 The Size panel warns when the free space where backups are kept is below the expected backup. It appears once the service has measured the stack.
 
