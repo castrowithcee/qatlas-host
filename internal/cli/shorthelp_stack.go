@@ -106,6 +106,18 @@ Example:
 Example:
   sudo qhost stack deploy shop`,
 
+	"stack cancel": `cancel ends the run of a stack that waits for its turn or works, and the later steps of an update.
+
+- It returns at once; the run ends with the reason 'cancelled', see 'stack runs' and 'stack log <run>'.
+- A run still in line, or checking the data directories or pulling the images, ends failed and the stack is unchanged.
+- A run that got to stopping the stack or further is rolled back as after a failure, with its data restored where it has a backup.
+- No version is locked, but the commit counts as failed: start it again with 'stack deploy'.
+- A rollback in progress and work that is no run, such as a backup, cannot be cancelled.
+- It asks first (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
+
+Example:
+  sudo qhost stack cancel shop`,
+
 	"stack resume": `resume releases a halted automatic repair of a stack and clears the pause a failed rollback left on it.
 
 - It starts nothing and leaves the stack as it is; the failed commit stays marked.

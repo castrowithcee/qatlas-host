@@ -23,6 +23,7 @@ const runsShort = `A run deploys a stack at one commit: manually, on a new commi
 - Results: succeeded, failed, rolled-back, rollback-failed and not-ready, when the containers run but the HTTP check of the stack did not get its answer within check.http.ready_within.
 - A failed container check rolls back at once; a red HTTP check alone does not, the commit stays deployed and no tag is set. Before a rollback stops the containers, the run log gives the last lines of the log of each container that is not ready.
 - A run exceeding update.run_limit fails with the reason timeout and rolls back.
+- sudo qhost stack cancel <stack> ends a run in progress with the reason cancelled; a rollback in progress is refused.
 - Update by hand: qhost stack updates <stack> --refresh and --changelog look for versions and read the notes; qhost stack update <stack> --agent --yes runs the update with sudo or an update.run grant; qhost stack rollback <stack> <run> needs --keep-data or --restore-data, and --restore-data loses the data written since the update.
 - The runs of one deploy service run one after another; a run waits for the run before and for the host to calm down, at most 15 minutes.
 - After a run or rollback that succeeded, the fixed Git tag qhost/<host>/<stack>/<run> is set and pushed; a refused tag gives the finding tag-rejected.

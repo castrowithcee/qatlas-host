@@ -128,7 +128,7 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 		last := i == len(steps)-1 || out.result != ResultSucceeded
 		rec := r.record(out, last)
 		slotFree = last
-		e.notify(Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error})
+		e.notify(r.event(rec, out))
 		results[i].Run, results[i].Commit, results[i].Result, results[i].Error = rec.ID, rec.Commit, rec.Result, rec.Error
 		if rec.Result != ResultSucceeded {
 			break

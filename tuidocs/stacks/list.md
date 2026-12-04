@@ -23,6 +23,7 @@ On a stack row:
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
 - {stackupdate}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
 - {check} asks the registries about the ticked stacks, or the marked one, each in its engine. {checkall} asks them about all stacks of all engines you may read. Both change nothing in the stacks.
+- A stack for which the last two or more maintenance windows in a row ended skipped shows "N windows skipped in a row" in the Findings column in the warning colour; its detail gives the reason.
 - A stack whose folder has uncommitted changes shows "uncommitted" in the Findings column in the warning colour, and the header carries the same mark. {changes} opens the changes of the folder with the files of the stack marked, {commit} commits the whole folder after a question that names every file, and the command `:diff` is another name of `:changes`. {changes} is also in the action bar.
 
 On every row:

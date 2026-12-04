@@ -63,7 +63,7 @@ func (u userActions) captureLock(ctx context.Context, name string, permanent boo
 		return nil, err
 	}
 	if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-		return nil, Refusef("you cannot lock yourself")
+		return nil, Refusef("you cannot lock yourself" + wayOtherAdminActs)
 	}
 	var st lockState
 	if permanent {
