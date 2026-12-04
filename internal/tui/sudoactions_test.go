@@ -124,7 +124,7 @@ func TestStackActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 		{"start", "S", "demo-stack", []string{"stack", "start", "--yes", "--output", "json", "--", "demo-stack"}, "started, the stopped mark is removed"},
 		{"stop", "X", "demo-stack", []string{"stack", "stop", "--yes", "--output", "json", "--", "demo-stack"}, "stopped, it stays stopped"},
 		{"restart", "Z", "demo-stack", []string{"stack", "restart", "--yes", "--output", "json", "--", "demo-stack"}, "restarted"},
-		{"check", "u", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
+		{"check", "^", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := demoBackend()
@@ -209,7 +209,7 @@ func TestStackActionFailureOfTheCommandIsShownAndEndsTheSequence(t *testing.T) {
 func TestUpdateWithoutRootAsksForTheNotesThenForTheUpdate(t *testing.T) {
 	b := demoBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
-	send(m, "U")
+	send(m, "u")
 	if screen := flat(m.render()); !strings.Contains(screen, "This asks GitHub, so the request leaves the host.") ||
 		!shows(m.render(), "sudo qhost stack updates --changelog --output json -- demo-stack") {
 		t.Fatalf("the question lacks the sentence on GitHub or the command:\n%s", m.render())
@@ -248,7 +248,7 @@ func TestUpdateWithoutRootAsksForTheNotesThenForTheUpdate(t *testing.T) {
 // Declining the notes opens no preview and runs nothing.
 func TestUpdateWithoutRootDeclinedRunsNothing(t *testing.T) {
 	m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
-	send(m, "U", "n")
+	send(m, "u", "n")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("modal %v, requests %+v", m.modal != nil, f.reqs)
 	}
@@ -258,7 +258,7 @@ func TestUpdateWithoutRootDeclinedRunsNothing(t *testing.T) {
 func TestUpdateWithoutRootOfAStackWithoutUpdateSkipsTheNotes(t *testing.T) {
 	m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	selectStack(t, m, "mail-relay")
-	send(m, "U")
+	send(m, "u")
 	if !strings.Contains(flat(m.render()), "Update mail-relay?") || len(f.reqs) != 0 {
 		t.Fatalf("no preview:\n%s", m.render())
 	}
@@ -276,7 +276,7 @@ func TestUpdateWithoutRootReadsARefusalFromTheRows(t *testing.T) {
 	}
 	f.runErr = exitCode(t, "1")
 	f.stderr = "qhost: runtime: 1 of 1 stack(s) were not updated completely\n"
-	send(m, "U", "y", "y", "y")
+	send(m, "u", "y", "y", "y")
 	screen := flat(m.render())
 	for _, want := range []string{"refused: the stack has local changes", "0 ok, 1 failed"} {
 		if !strings.Contains(screen, want) {
@@ -291,7 +291,7 @@ func TestUpdateWithoutRootNotesFailureIsShown(t *testing.T) {
 	f.stderr = "qhost: permission: the service refused\n"
 	f.runErr = exitCode(t, "1")
 	f.reports = func([]string) string { return "" }
-	send(m, "U", "y")
+	send(m, "u", "y")
 	if !strings.Contains(flat(m.render()), "qhost reported: the service refused") {
 		t.Fatalf("no failure:\n%s", m.render())
 	}
@@ -303,7 +303,7 @@ func TestUpdateWithoutRootNotesFailureIsShown(t *testing.T) {
 // The check says that the registries are asked before the command.
 func TestCheckWithoutRootSaysThatTheRegistriesAreAsked(t *testing.T) {
 	m, _ := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
-	send(m, "u")
+	send(m, "^")
 	if !strings.Contains(flat(m.render()), "This asks the registries of the images, so the requests leave the host.") {
 		t.Fatalf("no sentence on the registries:\n%s", m.render())
 	}
@@ -311,7 +311,7 @@ func TestCheckWithoutRootSaysThatTheRegistriesAreAsked(t *testing.T) {
 
 // Cancelling any of the questions runs nothing.
 func TestStackActionWithoutRootCancelledRunsNothing(t *testing.T) {
-	for _, key := range []string{"a", "p", "S", "u"} {
+	for _, key := range []string{"a", "p", "S", "^"} {
 		for _, no := range []string{"n", "esc", "enter"} {
 			m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
 			send(m, key)
@@ -509,11 +509,11 @@ func TestGoldenSudoPauseOfSeveralStacksQuestion(t *testing.T) {
 }
 
 func TestGoldenSudoChangelogQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.changelog.sudo", demoBackend, "U")
+	goldenSudo(t, "stacks.changelog.sudo", demoBackend, "u")
 }
 
 func TestGoldenSudoCheckQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.check.sudo", demoBackend, "u")
+	goldenSudo(t, "stacks.check.sudo", demoBackend, "^")
 }
 
 func TestGoldenSudoCheckAllQuestion(t *testing.T) {

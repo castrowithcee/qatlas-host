@@ -55,7 +55,17 @@ func groupOrder(ps []pending) []pending {
 		}
 	}
 	out := slices.Clone(ps)
+	groups := duringGroups(ps)
+	var phrases []string
+	for _, p := range ps {
+		if g := groups[p.ev.Stack]; !slices.Contains(phrases, g) {
+			phrases = append(phrases, g)
+		}
+	}
 	slices.SortStableFunc(out, func(a, b pending) int {
+		if c := slices.Index(phrases, groups[a.ev.Stack]) - slices.Index(phrases, groups[b.ev.Stack]); c != 0 {
+			return c
+		}
 		if c := slices.Index(stacks, a.ev.Stack) - slices.Index(stacks, b.ev.Stack); c != 0 {
 			return c
 		}
@@ -67,11 +77,15 @@ func groupOrder(ps []pending) []pending {
 // digestText lists the first n of the grouped events, one line per stack and event with its times.
 func digestText(order []pending, n int) string {
 	var b strings.Builder
+	groups := duringGroups(order)
 	for i, p := range order[:n] {
 		switch {
 		case i == 0 || p.ev.Stack != order[i-1].ev.Stack:
 			if i > 0 {
 				b.WriteString("\n\n")
+			}
+			if g := groups[p.ev.Stack]; g != "" && (i == 0 || g != groups[order[i-1].ev.Stack]) {
+				b.WriteString(strings.ToUpper(g[:1]) + g[1:] + ":\n")
 			}
 			b.WriteString("Stack " + p.ev.Stack + ":\n- ")
 		case p.ev.Type != order[i-1].ev.Type:

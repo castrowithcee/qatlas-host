@@ -40,6 +40,8 @@ type Options struct {
 	HostProposals HostProposals
 	// Doctor runs the checks of the findings view; nil leaves the view out.
 	Doctor DoctorRun
+	// SelfUpdate checks for a newer release of qhost; nil leaves U without a way to check.
+	SelfUpdate SelfUpdateCheck
 	// HostUsage reads the load of the host for the Overview; nil shows that it cannot be read.
 	HostUsage HostUsage
 }
@@ -67,7 +69,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor, hostUsage: opts.HostUsage})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, hostUsage: opts.HostUsage})
 	if err != nil {
 		return err
 	}
