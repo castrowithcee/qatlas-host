@@ -1,4 +1,4 @@
-◆ qhost        ⠋ Lauf web-shop 0:42  ● nicht committet  Fenster zu  [esc] Zurück
+◆ qhost                    ⠋ Lauf web-shop 0:42  ● nicht committet  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-   
@@ -21,4 +21,4 @@
     diese Oberfläche als root oder führe sudo qhost source diff aus.            
                                                                                 
     $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm      
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten    ↑/↓ Scrollen  20/21
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  20/21
