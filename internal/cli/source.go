@@ -28,7 +28,7 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Use:   "source",
 		Short: "Inspect, take over, list and release stack folders, show their history, and show or discard their uncommitted changes",
 		Long: "The source commands work on the stack folders of the host. list needs no sudo for an administrator in\n" +
-			"the group qhost, and so do changes and log; inspect, add, move, compare, remote, remove, diff, show, discard and abort need sudo.\n" +
+			"the group qhost, and so do changes and log; inspect, add, move, compare, remote, remove, diff, show, discard, abort, resolve and commit-merge need sudo.\n" +
 			"See 'qhost help sources'.",
 	}
 	var url, engine string
@@ -86,7 +86,7 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	inspect.Flags().StringVar(&engine, "engine", "", "Docker engine the folder would be taken over into: system (default) or rootless:<user>")
 	group.AddCommand(inspect, newSourceAddCommand(program, state), newSourceRemoteCommand(program, state), newSourceCompareCommand(program, state), newSourceListCommand(program, state),
 		newSourceRemoveCommand(program, state), newSourceMoveCommand(program, state), newSourceChangesCommand(program, state),
-		newSourceDiffCommand(program, state), newSourceLogCommand(program, state), newSourceShowCommand(program, state), newSourceDiscardCommand(program, state), newSourceAbortCommand(program, state), newSourceCommitCommand(program, state), newSourceFollowRemoteCommand(program, state), newSourceMergeRemoteCommand(program, state), newSourceSecureCommand(program, state))
+		newSourceDiffCommand(program, state), newSourceLogCommand(program, state), newSourceShowCommand(program, state), newSourceDiscardCommand(program, state), newSourceAbortCommand(program, state), newSourceCommitCommand(program, state), newSourceResolveCommand(program, state), newSourceCommitMergeCommand(program, state), newSourceFollowRemoteCommand(program, state), newSourceMergeRemoteCommand(program, state), newSourceSecureCommand(program, state))
 	return group
 }
 

@@ -13,6 +13,9 @@ type LocalChanges interface {
 	Discard(ctx context.Context, paths []string) error
 	Conflict(ctx context.Context) (gitrepo.Conflict, error)
 	AbortConflict(ctx context.Context, expect gitrepo.Conflict) error
+	MergeHead(ctx context.Context) (string, error)
+	ResolveConflict(ctx context.Context, head, mergeHead, path string, take gitrepo.Take) error
+	CommitMerge(ctx context.Context, expectHead, expectMergeHead, message string) (string, error)
 	CommitPaths(ctx context.Context, expectHead string, paths []string, list []stacks.Stack, message string) (string, error)
 	Log(ctx context.Context, limit int) (commits []gitrepo.Commit, truncated bool, err error)
 	Show(ctx context.Context, commit string) (text string, truncated bool, err error)
