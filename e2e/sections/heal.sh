@@ -357,7 +357,7 @@ not_ready_gone() {
 # version running and status showing not_ready. It prints the update commit.
 ready_update() {
 	rc=0
-	out=$(qd --output json stack update "$1" --version "$2") || rc=$?
+	out=$(qd --output json stack update "$1" --version "$2" --yes) || rc=$?
 	[ "$rc" = 4 ] || fail "the update of $1 exited $rc, not 4: $out"
 	commit=$(json_values "$out" commit | head -n 1)
 	[ -n "$commit" ] || fail "the update of $1 reported no commit: $out"

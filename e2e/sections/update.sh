@@ -511,7 +511,7 @@ scenario_update() {
 	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 before the update: $(stack_images demo-stack)"
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	runs_before=$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
-	out=$(qd --output json stack update demo-stack --version 3.0.0) || fail "update to 3.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 3.0.0 --yes) || fail "update to 3.0.0 failed: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '3.0.0 ' ] || fail "a direct update is not one step to 3.0.0: $out"
 	run=$(json_values "$out" run | head -n 1)
 	commit=$(json_values "$out" commit | head -n 1)
@@ -538,7 +538,7 @@ scenario_update() {
 	update_reset 1.1.0 stepwise
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	runs_before=$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
-	out=$(qd --output json stack update demo-stack --version 3.0.0) || fail "stepwise update to 3.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 3.0.0 --yes) || fail "stepwise update to 3.0.0 failed: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '2.0.0 3.0.0 ' ] || fail "the jump to 3.0.0 is not the steps 2.0.0 and 3.0.0: $out"
 	[ "$(json_values "$out" result | sort -u)" = succeeded ] || fail "not every step succeeded: $out"
 	runs=$(json_values "$out" run)
@@ -572,7 +572,7 @@ scenario_update() {
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	deployed_before=$(stack_field demo-stack deployed)
 	runs_before=$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
-	out=$(qd_fails --output json stack update demo-stack --version 5.0.0) || fail "update across a failing step succeeded: $out"
+	out=$(qd_fails --output json stack update demo-stack --version 5.0.0 --yes) || fail "update across a failing step succeeded: $out"
 	log "scenario: failing jump: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '3.0.0 4.0.0 5.0.0 ' ] || fail "the jump to 5.0.0 is not the steps 3.0.0, 4.0.0 and 5.0.0: $out"
 	[ "$(json_values "$out" result | tr '\n' ' ')" = 'succeeded rolled-back skipped ' ] || fail "unexpected results of the steps: $out"
@@ -706,7 +706,7 @@ scenario_return() {
 
 	step 'an update of demo-stack to 2.0.0 is followed by a file in its backed-up data directory'
 	wait_for 'demo-stack to be idle' 120 stack_idle demo-stack
-	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "update to 2.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 2.0.0 --yes) || fail "update to 2.0.0 failed: $out"
 	update_run=$(json_values "$out" run | head -n 1)
 	[ -n "$update_run" ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the update to 2.0.0 did not succeed: $out"
 	[ "$(stack_images demo-stack)" = "$image:2.0.0" ] || fail "demo-stack does not run 2.0.0: $(stack_images demo-stack)"
@@ -750,7 +750,7 @@ scenario_return() {
 
 	step 'after unpin and a new update, rollback --keep-data leaves the file written after that update'
 	out=$(qd stack unpin demo-stack) || fail "unpin failed: $out"
-	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "second update to 2.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 2.0.0 --yes) || fail "second update to 2.0.0 failed: $out"
 	update_run=$(json_values "$out" run | head -n 1)
 	[ -n "$update_run" ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the second update to 2.0.0 did not succeed: $out"
 	[ "$(stack_images demo-stack)" = "$image:2.0.0" ] || fail "demo-stack does not run 2.0.0 again: $(stack_images demo-stack)"
