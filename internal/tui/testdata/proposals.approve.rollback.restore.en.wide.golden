@@ -1,0 +1,40 @@
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  rollback                                                                                                        p-0030
+                                                                                                                        
+  why proposed: The update of the demo app broke the login.                                                             
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 18:00                                                                                                
+  expires    11-13 18:00                                                                                                
+  state      open           ╔═ Approve a proposal ═════════════════════════════════════════╗                            
+                            ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+  Proposed                  ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+    stack: demo             ║   back? It is pinned afterwards.                             ║                            
+    update run: r-0001      ║                                                              ║                            
+                            ║ Yes runs the command shown. It marks the proposal as         ║                            
+  Effect if applied now     ║ approved and then sets the stack back with the data handling ║                            
+    The stack demo would go ║ you chose, the way qhost stack rollback does. It refuses and ║                            
+    These versions would be ║ applies nothing if the proposal or the way back is not the   ║                            
+       APP_VERSION: 2.0.0 ->║ one you see. The result is kept on the proposal.             ║                            
+       DB_VERSION: 16.2 -> 1║ Restore data: the stack is stopped, its current data is      ║                            
+    Afterwards the stack is ║ backed up if it has backup rules, and the backup of that     ║ves it on until you release 
+    it.                     ║ update is put back.                                          ║                            
+    You choose what happens ║ !! Restoring discards everything written to the data since   ║none is preselected.        
+                            ║ that update. This cannot be undone.                          ║                            
+                            ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
+                            ║   --restore-data --confirm --output json                     ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k keys                                                                                                          

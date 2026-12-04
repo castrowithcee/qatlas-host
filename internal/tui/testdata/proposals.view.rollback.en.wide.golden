@@ -1,0 +1,40 @@
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  rollback                                                                                                        p-0030
+                                                                                                                        
+  why proposed: The update of the demo app broke the login.                                                             
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 18:00                                                                                                
+  expires    11-13 18:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    stack: demo                                                                                                         
+    update run: r-0001                                                                                                  
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    The stack demo would go back to the state before the update run r-0001.                                             
+    These versions would be set:                                                                                        
+       APP_VERSION: 2.0.0 -> 1.9.0                                                                                      
+       DB_VERSION: 16.2 -> 16.1                                                                                         
+    Afterwards the stack is pinned on these versions: no update and no maintenance window moves it on until you release 
+    it.                                                                                                                 
+    You choose what happens to the data when you approve. The proposal holds no choice, and none is preselected.        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                                                  ↑/↓ scroll

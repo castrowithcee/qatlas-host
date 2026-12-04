@@ -142,6 +142,8 @@ func (m *Model) proposalKindWord(kind string) string {
 		return m.text.Lookup(textPropKindFree)
 	case control.ProposalKindGrant:
 		return m.text.Lookup(textPropKindGrant)
+	case control.ProposalKindRollback:
+		return m.text.Lookup(textPropKindRollback)
 	}
 	return proposalShort(kind)
 }

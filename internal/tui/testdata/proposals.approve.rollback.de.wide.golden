@@ -1,0 +1,40 @@
+◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ N ablehnen ] [ A freigeben ]
+  Rückweg                                                                                                         p-0030
+                                                                                                                        
+  Begründung: The update of the demo app broke the login.                                                               
+                                                                                                                        
+  von          ana (1001)                                                                                               
+  eingereicht  10-30 18:00                                                                                              
+  läuft ab     11-13 18:00  ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
+  Zustand      offen        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
+                            ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
+  Vorgeschlagen             ║   zurücksetzen?                                              ║                            
+    Stack: demo             ║                                                              ║                            
+    Update-Lauf: r-0001     ║ Wähle, was mit den Daten geschieht. Abbrechen ändert nichts. ║                            
+                            ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
+  Wirkung bei Anwendung jetz║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+    Der Stack demo würde auf║ Daten behalten: Die Daten bleiben, wie sie sind. Die ältere  ║                            
+    Diese Versionen würden g║ Version versteht Daten, die eine neuere migriert hat,        ║                            
+       APP_VERSION: 2.0.0 ->║ womöglich nicht.                                             ║                            
+       DB_VERSION: 16.2 -> 1║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
+    Danach ist der Stack auf║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║ster bewegt ihn weiter, bis 
+    du ihn freigibst.       ║ und das Backup dieses Updates wird eingespielt.              ║                            
+    Du wählst bei der Freiga║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║l, und keine ist vorgewählt.
+                            ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
+                            ║ rückgängig machen.                                           ║                            
+                            ║                                                              ║                            
+                            ║ [ Daten wiederherstellen ]  [ Daten behalten ]               ║                            
+                            ║ [ enter abbrechen ]                                          ║                            
+                            ║ d Daten wiederhers…  v Daten behalten  n/esc/enter abbrechen ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Tasten                                                                                                       

@@ -43,6 +43,13 @@ type kindEffect struct {
 	noStack bool
 	// taken is set when a channel of the name of the proposal exists, which refuses the approval.
 	taken bool
+	// rollback is the content of a rollback proposal and plan the way back the service checked for it, with the data
+	// kept. dataBackup is the backup restoring would put back, noRestore says there is none; moved says the way back is
+	// not the one the proposal was bound to.
+	rollback         control.ProposalRollback
+	plan             control.ReturnCheckResult
+	dataBackup       string
+	noRestore, moved bool
 	// sig is what the person is shown of the difference; two reads with the same sig show the same.
 	sig string
 }
@@ -58,7 +65,8 @@ func hostWindowEngine(engine string) bool { return engine == "" || engine == con
 // the CLI use.
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
-		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant
+		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant ||
+		kind == control.ProposalKindRollback
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
@@ -83,6 +91,12 @@ func loadKind(ctx context.Context, b Backend, msg *proposalMsg) {
 		}
 		eff.stack = eff.grant.Stack
 		raw, _ = json.Marshal(eff.grant)
+	case control.ProposalKindRollback:
+		var ok bool
+		if raw, ok = parseRollback(eff, msg.res.Content); !ok {
+			msg.bad = true
+			return
+		}
 	case control.ProposalKindNotifyChannel:
 		if json.Unmarshal(msg.res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
 			msg.bad = true
@@ -106,16 +120,23 @@ func loadKind(ctx context.Context, b Backend, msg *proposalMsg) {
 	if msg.res.State != control.ProposalOpen {
 		return
 	}
+	finishKind(ctx, b, msg, eff)
+}
+
+// finishKind reads what applies now and, when nothing is in the way of approving, the signature of what is shown.
+func finishKind(ctx context.Context, b Backend, msg *proposalMsg, eff *kindEffect) {
 	msg.effectErr = kindEffectOf(ctx, b, eff)
-	if msg.effectErr == nil && !eff.taken {
-		sig, _ := json.Marshal(struct {
-			Kind    string
-			Stack   string
-			Had     bool
-			Changes []approval.Change
-		}{eff.kind, eff.stack, eff.had, eff.changes})
-		eff.worked, eff.sig = true, string(sig)
+	if msg.effectErr != nil || eff.taken || eff.moved {
+		return
 	}
+	sig, _ := json.Marshal(struct {
+		Kind     string
+		Stack    string
+		Had      bool
+		Changes  []approval.Change
+		Rollback string
+	}{eff.kind, eff.stack, eff.had, eff.changes, eff.rollbackSig()})
+	eff.worked, eff.sig = true, string(sig)
 }
 
 // kindEffectOf reads what applies now for the kind of eff.
@@ -127,6 +148,8 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return grantKindEffect(ctx, b, eff)
 	case control.ProposalKindNotifyChannel:
 		return notifyKindEffect(ctx, b, eff)
+	case control.ProposalKindRollback:
+		return rollbackKindEffect(ctx, b, eff)
 	}
 	return windowKindEffect(ctx, b, eff)
 }
@@ -209,6 +232,9 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindGrant {
 		return m.grantContentLines(eff, width)
 	}
+	if eff.kind == control.ProposalKindRollback {
+		return m.rollbackContentLines(eff, width)
+	}
 	var lines []string
 	if eff.kind == control.ProposalKindStackSettings {
 		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
@@ -234,6 +260,7 @@ type kindApplied struct {
 	window   control.WindowResult
 	channel  control.NotifyChannelInfo
 	grant    grantResult
+	rollback control.ReturnRunResult
 }
 
 // approveKind asks for the approval of the open proposal with the difference shown. Nothing is changed until the
@@ -245,6 +272,10 @@ func (m *Model) approveKind() tea.Cmd {
 	t := m.text
 	if eff.kind == control.ProposalKindGrant {
 		m.askGrantSudo(eff, shown)
+		return nil
+	}
+	if eff.kind == control.ProposalKindRollback {
+		m.askRollbackData(eff, shown)
 		return nil
 	}
 	if eff.kind == control.ProposalKindNotifyChannel {
@@ -315,6 +346,9 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	t := m.text
 	if res.eff.kind == control.ProposalKindGrant {
 		return m.grantDone(res, done)
+	}
+	if res.eff.kind == control.ProposalKindRollback {
+		return []tea.Cmd{m.returnDone(res.rollback, done)}
 	}
 	if res.eff.kind == control.ProposalKindNotifyChannel {
 		done(t.Lookup(textDonePropChannel, res.channel.Name))

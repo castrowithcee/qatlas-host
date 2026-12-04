@@ -1,0 +1,24 @@
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
+────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
+  Rückwe╔═ Vorschlag freigeben ════════════════════════════════════════╗  p-0030
+        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║        
+  Begrün║   Vorschlag p-0030 freigeben und den Stack demo              ║        
+        ║   zurücksetzen? Danach ist er festgehalten.                  ║        
+  von   ║                                                              ║        
+  einger║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║        
+  läuft ║ als freigegeben und setzt dann den Stack mit der gewählten   ║        
+  Zustan║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║        
+        ║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║        
+  Vorges║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║        
+    Stac║ Vorschlag.                                                   ║        
+    Upda║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║        
+        ║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║        
+  Wirkun║ und das Backup dieses Updates wird eingespielt.              ║        
+    Der ║ Zeilen 1-3 von 8                                             ║gehen.  
+    Dies║                                                              ║        
+       A║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+       D║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+    Dana╚══════════════════════════════════════════════════════════════╝und kein
+? Hilfe  k Tasten                                                          19/22
