@@ -208,7 +208,6 @@ cx internal/service/hookmarks.go:markerService.scan 22
 cx internal/service/hookmarks_internal_test.go:TestForeignEntriesAreRemovedWithoutFollowingThem 24
 cx internal/service/inspect.go:inspectService.decide 20
 cx internal/service/inspect.go:planFiles 41
-cx internal/service/inspect_test.go:TestInspectCloneOfAMissingOrEmptyFolder 18
 cx internal/service/logstore.go:logService.handle 28
 cx internal/service/logstore_internal_test.go:TestLogStoreMasksSecretsInFilesAndAnswers 16
 cx internal/service/monitor.go:containerMonitor.detect 19

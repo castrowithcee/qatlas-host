@@ -15,7 +15,10 @@ import (
 // ErrHasGit means the folder already has a .git entry.
 var ErrHasGit = errors.New("the folder already has a .git entry")
 
-const firstCommitMessage = "Import the stack files"
+const (
+	firstCommitMessage = "Import the stack files"
+	emptyCommitMessage = "Start the stack folder"
+)
 
 // sharedInit says whether a new repository is shared with the group. Only the deploy service of the system engine
 // starts one as root: its sandbox refuses the setgid folders of a shared repository, and root needs no group.
@@ -40,7 +43,7 @@ func Init(ctx context.Context, cfg Config, dir string, files, excluded []string)
 	if err := r.claimForInit(); err != nil {
 		return "", err
 	}
-	commit, err := r.initIn(ctx, files, ignore)
+	commit, err := r.initIn(ctx, files, ignore, firstCommitMessage)
 	if err != nil {
 		_ = r.removeGit()
 		return "", err
@@ -108,12 +111,12 @@ func (r *Repo) removeGit() error {
 	return d.RemoveAll(".git")
 }
 
-func (r *Repo) initIn(ctx context.Context, files []string, ignore IgnorePlan) (string, error) {
+func (r *Repo) initIn(ctx context.Context, files []string, ignore IgnorePlan, message string) (string, error) {
 	git, tree, err := r.stage(ctx, files, ignore, "main")
 	if err != nil {
 		return "", err
 	}
-	commit, err := git("commit-tree", tree, "-m", firstCommitMessage)
+	commit, err := git("commit-tree", tree, "-m", message)
 	if err != nil {
 		return "", err
 	}
@@ -228,8 +231,11 @@ func (r *Repo) stageFiles(ctx context.Context, env, files []string, ignore Ignor
 		return "", fmt.Errorf("write the file list: %w", err)
 	}
 	git := r.gitIn(ctx, env)
-	if _, err := git("add", "--pathspec-from-file="+list.Name(), "--pathspec-file-nul"); err != nil {
-		return "", err
+	// A folder started empty has nothing to add: the tree is the empty one.
+	if len(files) > 0 {
+		if _, err := git("add", "--pathspec-from-file="+list.Name(), "--pathspec-file-nul"); err != nil {
+			return "", err
+		}
 	}
 	if err := r.stageIgnore(ctx, env, ignore); err != nil {
 		return "", err

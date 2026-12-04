@@ -18,17 +18,22 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
+// emptyFolderHelp is the part of the help of 'source add' about a folder without --url.
+const emptyFolderHelp = "without --url it becomes an empty stack folder: a git repository on branch main with one commit over an empty\n" +
+	"tree, made as qhost, without a remote, bound as a local source ('source remote' gives it a remote later;\n" +
+	"while its tree is empty it follows the remote and never replaces the remote's files); a clone with an origin\n"
+
 func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var url, fingerprint, engine, expectEffect, expectState, expectCommit string
 	var include []string
 	var gate *cobracli.Gate
 	add := &cobra.Command{
 		Use:   "add <path>",
-		Short: "Take over a folder as a stack folder and give the service the access it needs",
+		Short: "Take over a folder as a stack folder, or create an empty one, and give the service the access it needs",
 		Long: "add inspects the folder like 'source inspect', shows the case, the answer and the changes it would make,\n" +
 			"and applies them only after you confirm: at a terminal by answering the question, without a terminal\n" +
 			"with --yes. It never overwrites silently. A folder that is missing or empty is cloned from --url like\n" +
-			"'repo set' (and created with the owner and group of the service account and mode 0755 when missing); a clone with an origin\n" +
+			"'repo set' (and created with the owner and group of the service account and mode 0755 when missing);\n" + emptyFolderHelp +
 			"remote is taken over with that address; a repository without a remote is bound as a local source; a\n" +
 			"folder with files and no repository gets a repository with a first commit of the files its stacks refer to (compose files, .env, env_file, configs, build contexts, include and extends, read-only mounts; also\n" +
 			".gitignore, .gitattributes and the stack settings), branch main, as qhost; everything else is left out\n" +
@@ -85,7 +90,7 @@ func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			return runSourceAdd(c, program, gate, state, args[0], url, fingerprint, engine, expectEffect, expectState, expectCommit, include)
 		},
 	}
-	add.Flags().StringVar(&url, "url", "", "SSH address of the repository to clone, to expect as origin, or to join a folder of files with")
+	add.Flags().StringVar(&url, "url", "", "SSH address of the repository to clone, to expect as origin, or to join a folder of files with; a missing or empty folder without it is created empty")
 	add.Flags().StringVar(&fingerprint, "fingerprint", "",
 		"expected SHA256 fingerprint of the server's host key; required without a terminal")
 	add.Flags().StringVar(&engine, "engine", "", "Docker engine of the stack folder: system (default) or rootless:<user>")
@@ -192,7 +197,7 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	switch res.Case {
 	case control.SourceCaseReject:
 		return nil, usageFailure("the folder cannot be taken over: "+res.Reason, cmpFix(res.Fix))
-	case control.SourceCaseClone, control.SourceCaseAdopt, control.SourceCaseLocal, control.SourceCaseFiles:
+	case control.SourceCaseClone, control.SourceCaseEmpty, control.SourceCaseAdopt, control.SourceCaseLocal, control.SourceCaseFiles:
 	default:
 		return nil, folderFailure("the service answered with the unknown case "+res.Case, nil)
 	}
@@ -205,7 +210,7 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if repoURL == "" {
 		repoURL = url
 	}
-	if res.Case != control.SourceCaseLocal && res.Case != control.SourceCaseFiles && repoURL == "" {
+	if needsAddress(res.Case, repoURL) {
 		return nil, usageFailure("this folder needs the SSH address of its repository; nothing was changed", needURL)
 	}
 
@@ -241,7 +246,7 @@ func prepareSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 func planFolderAccess(ctx context.Context, res control.SourceInspectResult) (*permPlan, error) {
 	path, a := res.Path, res.Access
 	t := targetOf(ctx)
-	if res.Case == control.SourceCaseClone {
+	if freshFolder(res.Case) {
 		if a == nil || !a.SetsPermissions || a.ModePath != path {
 			return nil, nil
 		}
@@ -305,7 +310,7 @@ func executeSourceAdd(c *cobra.Command, program *cobracli.Program, state *notRun
 	if err := applyPlan(c, plan); err != nil {
 		return err
 	}
-	if err := folders.grant(c.Context(), path, false, notice); err != nil {
+	if err := folders.grant(c.Context(), path, res.Case == control.SourceCaseEmpty, notice); err != nil {
 		return err
 	}
 	var added control.SourceAddResult
@@ -535,6 +540,8 @@ func previewSourceAdd(w io.Writer, quiet bool, t engineTarget, res control.Sourc
 	case control.SourceCaseClone:
 		lines = append(lines, fmt.Sprintf("Clone %s into %s; a missing folder is created with owner %s:%s and mode %04o.",
 			url, res.Path, t.account(), t.account(), folderMode))
+	case control.SourceCaseEmpty:
+		lines = append(lines, emptyPreview(t, res.Path)...)
 	case control.SourceCaseAdopt:
 		lines = append(lines, fmt.Sprintf("Take over the clone %s with the address %s.", res.Path, url))
 	case control.SourceCaseFiles:

@@ -36,8 +36,8 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 	inspect := &cobra.Command{
 		Use:   "inspect <path>",
 		Short: "Classify a folder and show its permissions, files, stacks and container conflicts; changes nothing",
-		Long: "inspect tells which case applies to the folder: clone (missing or empty, gets a clone of the URL),\n" +
-			"adopt-clone (a clone with an origin remote), local (a repository without a remote), files (files\n" +
+		Long: "inspect tells which case applies to the folder: clone (missing or empty, with --url: gets a clone of the URL),\n" +
+			"empty (missing or empty, without --url: becomes an empty stack folder without a remote), adopt-clone (a clone with an origin remote), local (a repository without a remote), files (files\n" +
 			"without a repository; the first commit would take the listed files and leave out the listed ones with\n" +
 			"the reason) or reject (with the reason and what to do). It shows the owner, group and mode of the\n" +
 			"folder, whether the service can write there and whether source add would have to set permissions\n" +
@@ -53,7 +53,7 @@ func newSourceCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"folder on a read-only file system is rejected. A rejection is a complete answer and exits 0; read the\n" +
 			"case. Nothing is created, changed or fetched, and no value of secrets.env or of a secret-like .env key is shown. Run it with sudo.\n" +
 			"As root, inspect adds what 'source add' would do to the folder: missing (the folder does not exist yet,\n" +
-			"which matters for clone), permissions (changed paths and a summary, only when source add would change\n" +
+			"which matters for clone and empty), permissions (changed paths and a summary, only when source add would change\n" +
 			"permissions) and effect, a fingerprint of the case, missing, the listed and the left-out files and the\n" +
 			"permission changes. Pass the effect to 'source add --expect-effect' to apply exactly what was shown:\n" +
 			"add stops with the code state-changed when the effect differs by then. The address, the stacks and the\n" +

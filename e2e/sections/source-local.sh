@@ -546,6 +546,7 @@ EOF2
 	log 'scenario: a folder of files got a repository without a permission change, deployed 1.1.0 and rolled back 2.0.0 by a local revert'
 	scenario_source_files_include
 	scenario_source_files_root_reads
+	scenario_source_empty
 }
 
 # scenario_source_files_include proves the choice of an unclear file: the folder below /srv/qd-include mounts acme.json
@@ -605,6 +606,48 @@ EOF2
 	out=$(qd --output json source remove "$base" --yes) || fail "source remove of the folder with a writable file failed: $out"
 	docker exec "$host" docker compose -p demo-include down >/dev/null 2>&1 || fail 'cannot remove the containers of demo-include'
 	log 'scenario: an unclear file chosen with --include went into the first commit'
+}
+
+# empty_source_polled succeeds when source list shows the local source $1 with a head and without a poll error.
+empty_source_polled() {
+	qd_stdout --output json source list | jq -e --arg p "$1" \
+		'[.sources[] | select(.path == $p and .kind == "local" and (.poll_error // "") == "" and (.head // "") != "")] | length == 1' >/dev/null
+}
+
+# scenario_source_empty proves the empty stack folder: source add without --url for a missing folder creates it, starts
+# a repository with one commit over an empty tree and no remote, and binds it as a local source. Status and the
+# source list show it without an error. The source is released and the folder removed at the end.
+scenario_source_empty() {
+	base=/srv/qd-empty
+	docker exec "$host" rm -rf "$base" || fail 'cannot clear the folder of the empty source'
+
+	step 'source inspect finds a missing folder without an address to be case empty'
+	out=$(qd --output json source inspect "$base") || fail "source inspect failed: $out"
+	printf '%s' "$out" | jq -e '.case == "empty" and .missing == true' >/dev/null || fail "unexpected inspection of the missing folder: $out"
+
+	step 'source add without a terminal and without --yes is refused and creates nothing'
+	out=$(qd_fails source add "$base") || fail "source add without --yes succeeded: $out"
+	printf '%s' "$out" | grep -q 'confirmation-required' || fail "source add without --yes does not ask for confirmation: $out"
+	if docker exec "$host" test -e "$base"; then fail 'a refused source add created the folder'; fi
+
+	step 'source add --yes without --url creates an empty stack folder without a remote and binds it'
+	out=$(qd --output json source add "$base" --yes) || fail "source add of the empty folder failed: $out"
+	printf '%s\n' "$out" | tail -n 1 | jq -e '.kind == "local" and .path == "/srv/qd-empty"' >/dev/null || fail "unexpected source add result: $out"
+	wait_for 'the deploy service to answer' 30 qd status
+	[ "$(docker exec "$host" ls -A "$base")" = .git ] || fail "the empty folder holds more than .git: $(docker exec "$host" ls -A "$base")"
+	[ "$(docker exec "$host" git -C "$base" rev-list --count HEAD)" = 1 ] || fail 'the empty folder has not exactly one commit'
+	[ -z "$(docker exec "$host" git -C "$base" ls-tree -r --name-only HEAD)" ] || fail 'the first commit of the empty folder holds files'
+	[ -z "$(docker exec "$host" git -C "$base" remote)" ] || fail 'the empty folder has a remote'
+	[ "$(docker exec "$host" git -C "$base" symbolic-ref --short HEAD)" = main ] || fail 'the empty folder is not on branch main'
+
+	step 'status and the source list show the empty source without an error'
+	qd status >/dev/null || fail "status fails with an empty source: $(qd status)"
+	wait_for 'the empty source to be polled' 30 empty_source_polled "$base"
+
+	step 'source remove releases the empty source'
+	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
+	docker exec "$host" rm -rf "$base" || fail 'cannot remove the folder of the empty source'
+	log 'scenario: an empty stack folder without a remote was created, bound and shown without an error'
 }
 
 # git_unsafe_shown succeeds when source list shows the finding git-unsafe for the folder $1.
