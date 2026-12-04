@@ -15,6 +15,9 @@ type ChangesBackend interface {
 	SourceDiscard(ctx context.Context, path string, files []string) (control.SourceDiscardResult, error)
 	SourceCommit(ctx context.Context, args control.SourceCommitArgs) (control.SourceCommitResult, error)
 	SourceAbort(ctx context.Context, args control.SourceAbortArgs) (control.SourceAbortResult, error)
+	// SourceResolve settles one file of an open merge, SourceCommitMerge commits and publishes the merge once none is left.
+	SourceResolve(ctx context.Context, args control.SourceResolveArgs) (control.SourceResolveResult, error)
+	SourceCommitMerge(ctx context.Context, args control.SourceCommitMergeArgs) (control.SourceCommitMergeResult, error)
 	// SourceFollowRemote previews (no head, no remote) or follows the remote of a diverged folder.
 	SourceFollowRemote(ctx context.Context, args control.SourceFollowRemoteArgs) (control.SourceFollowRemoteResult, error)
 	// SourceMergeRemote previews (no head, no remote) or merges the remote into the local commits of a diverged folder.

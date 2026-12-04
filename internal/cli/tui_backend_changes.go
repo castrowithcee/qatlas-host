@@ -31,6 +31,16 @@ func (b *engineBackend) SourceAbort(ctx context.Context, args control.SourceAbor
 	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceAbortResult, error) { return c.SourceAbort(ctx, args) })
 }
 
+func (b *engineBackend) SourceResolve(ctx context.Context, args control.SourceResolveArgs) (control.SourceResolveResult, error) {
+	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceResolveResult, error) { return c.SourceResolve(ctx, args) })
+}
+
+func (b *engineBackend) SourceCommitMerge(ctx context.Context, args control.SourceCommitMergeArgs) (control.SourceCommitMergeResult, error) {
+	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceCommitMergeResult, error) {
+		return c.SourceCommitMerge(ctx, args)
+	})
+}
+
 func (b *engineBackend) SourceFollowRemote(ctx context.Context, args control.SourceFollowRemoteArgs) (control.SourceFollowRemoteResult, error) {
 	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceFollowRemoteResult, error) {
 		return c.SourceFollowRemote(ctx, args)
