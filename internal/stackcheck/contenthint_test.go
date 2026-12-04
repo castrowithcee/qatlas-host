@@ -1,6 +1,9 @@
 package stackcheck
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestNoContentCheckIsAHintNotAProblem(t *testing.T) {
 	withPort := goodCompose + "    ports: ['8080:80']\n"
@@ -33,5 +36,14 @@ func TestNoContentCheckQuietCases(t *testing.T) {
 	weak := goodCompose + "    expose: ['80']\n    healthcheck:\n      test: curl -f http://localhost\n"
 	if has(checkFiles(t, with(demoFiles(), map[string]string{"compose.yaml": weak}), fakeGit{}), RuleNoContentCheck) == nil {
 		t.Error("no hint for a reachability-only healthcheck")
+	}
+}
+
+func TestUnmetHTTPTargetIsAWarning(t *testing.T) {
+	const byService = "version: 1\ncheck:\n  http:\n    service: web\n    port: 8080\n"
+	r := report(t, with(demoFiles(), map[string]string{settingsKey: byService}), fakeGit{})
+	f := has(r.Findings, RuleUnmetHTTPTarget)
+	if f == nil || f.Severity != SeverityWarning || !strings.Contains(f.Cause, `no service "web"`) || !strings.Contains(f.Cause, "not ready") {
+		t.Fatalf("findings = %v", rules(r.Findings))
 	}
 }

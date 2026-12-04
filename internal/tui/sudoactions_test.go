@@ -373,6 +373,14 @@ func TestSettingsSaveWithoutRootHandsTheSettingsOnStandardInput(t *testing.T) {
 	contains(t, m, "Update rules of the stack demo-stack saved.", "0123456789ab")
 }
 
+// The warnings in the JSON answer of the command are shown after the save.
+func TestSettingsSaveWithoutRootShowsTheWarningsOfTheCommand(t *testing.T) {
+	m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
+	f.report = `{"stack":"demo-stack","changed":true,"commit":"0123456789abcdef","settings":{"version":1},"warnings":["check.http.service: no service \"web\"; every run ends as not ready"]}`
+	send(m, seq(toUpdateForm, keys("right", "f2", "y"))...)
+	contains(t, m, "Update rules of the stack demo-stack saved.", `no service "web"`)
+}
+
 // The message of qhost about the settings stands at the form, which stays open.
 func TestSettingsSaveWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)

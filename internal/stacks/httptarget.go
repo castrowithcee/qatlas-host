@@ -77,6 +77,14 @@ func validateServiceTarget(h HTTPSettings, hc *HTTPCheck) error {
 	return nil
 }
 
+// HTTPTargetError is the reason the stack cannot meet the target of an HTTP check as the compose files are.
+type HTTPTargetError struct{ Reason string }
+
+func (e *HTTPTargetError) Error() string { return e.Reason }
+
+// HTTPTargetConsequence is what a target the stack does not meet comes to, for the warning and the finding.
+const HTTPTargetConsequence = "until the stack meets the target, every run ends as not ready, and an update is rolled back after the observation time"
+
 // CheckHTTPTarget tells whether the service of an HTTP check fits the compose files of the stack: the service
 // exists and, for a rootless engine, publishes the port, since only the host port is reachable there. A check
 // with a URL always fits. A published port whose container side holds a variable is taken as published.
@@ -106,10 +114,10 @@ func CheckHTTPTarget(st Stack, h HTTPCheck, rootless bool) error {
 	}
 	switch {
 	case !known:
-		return fmt.Errorf("check.http.service: the compose files of the stack have no service %q", h.Service)
+		return &HTTPTargetError{fmt.Sprintf("check.http.service: the compose files of the stack have no service %q", h.Service)}
 	case rootless && !published:
-		return fmt.Errorf("check.http.port: this container engine is rootless, so service %q must publish port %d "+
-			"(ports in the compose file); only the published host port is reachable", h.Service, h.Port)
+		return &HTTPTargetError{fmt.Sprintf("check.http.port: this container engine is rootless, so service %q must publish port %d "+
+			"(ports in the compose file); only the published host port is reachable", h.Service, h.Port)}
 	}
 	return nil
 }
@@ -153,4 +161,17 @@ func (h HTTPCheck) settings() *HTTPSettings {
 		s.Excludes = ptr(h.Excludes)
 	}
 	return s
+}
+
+// UnmetHTTPTarget returns why the stack does not meet the HTTP check of its settings, nil when it does, has no
+// such check or cannot be read.
+func UnmetHTTPTarget(st Stack, rootless bool) *HTTPTargetError {
+	if st.Err != nil || st.Rules == nil || st.Rules.Check.HTTP == nil {
+		return nil
+	}
+	var te *HTTPTargetError
+	if err := CheckHTTPTarget(st, *st.Rules.Check.HTTP, rootless); errors.As(err, &te) {
+		return te
+	}
+	return nil
 }
