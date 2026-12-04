@@ -57,20 +57,25 @@ func (e *Engine) RecordWindow(stack string, r WindowResult) error {
 	return e.update(func(s State) (State, error) {
 		s = normalize(s)
 		cur := s.Stacks[stack]
-		prev := 0
-		if cur.Window != nil {
-			prev = cur.Window.SkippedInRow
-		}
-		switch r.Result {
-		case WindowSkipped:
-			r.SkippedInRow = prev + 1
-		case WindowDeferred:
-			r.SkippedInRow = prev
-		default:
-			r.SkippedInRow = 0
-		}
+		r.SkippedInRow = SkippedInRowAfter(cur.Window, r.Result)
 		cur.Window = &r
 		s.Stacks[stack] = cur
 		return s, nil
 	})
+}
+
+// SkippedInRowAfter is the counter of a stack after a window that ended with result, given the stored result
+// prev of the window before.
+func SkippedInRowAfter(prev *WindowResult, result string) int {
+	n := 0
+	if prev != nil {
+		n = prev.SkippedInRow
+	}
+	switch result {
+	case WindowSkipped:
+		return n + 1
+	case WindowDeferred:
+		return n
+	}
+	return 0
 }

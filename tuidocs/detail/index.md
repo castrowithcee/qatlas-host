@@ -14,7 +14,7 @@ The sub-tab line holds the pages Overview, Update rules, Backup, Compose and Che
 
 On the overview these keys open a form, a list or a question. Nothing changes before its answer:
 
-- {updatemajor} updates once to the newest major version. It works only while a newer major version is known. The ceiling stays.
+- {updatemajor} updates once to the newest version beyond the rules. It works only while such a version is known. The ceiling stays.
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.
 - {new} sets a secret and {delete} deletes one.

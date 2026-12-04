@@ -60,6 +60,7 @@ const (
 	ReasonInvalidAnswer  Reason = "GitHub sent an unusable answer"
 	ReasonCanceled       Reason = "the request was canceled"
 	ReasonInvalidRequest Reason = "the request could not be built"
+	ReasonNotAllowedYet  Reason = "a fresh query is not allowed yet and nothing is stored"
 )
 
 // Options configure a Client. The zero value is usable but caches nothing.
@@ -72,6 +73,9 @@ type Options struct {
 	Transport http.RoundTripper
 	// CacheDir holds the per-repository cache files. Empty disables the cache.
 	CacheDir string
+	// StoredOnly forbids asking GitHub: a stored release list is used however old it is, and none stored
+	// gives ReasonNotAllowedYet.
+	StoredOnly bool
 	// CacheTTL is how long a cache file counts as fresh. Default DefaultCacheTTL.
 	CacheTTL time.Duration
 	// RequestTimeout limits each request including reading the answer. Default DefaultRequestTimeout.
@@ -122,6 +126,11 @@ type Result struct {
 	Reason Reason
 	// FetchedAt is when the underlying release list was read from GitHub.
 	FetchedAt time.Time
+	// Stale is set when FetchedAt is older than CacheTTL: the list was served because a fresh query was not
+	// allowed.
+	Stale bool
+	// Asked is set when this call asked GitHub, whatever the answer.
+	Asked bool
 }
 
 // New returns a client with defaults applied.
@@ -189,12 +198,14 @@ func (c *Client) Changelogs(ctx context.Context, src Source, current, target str
 		res.Reason = ReasonNoReleases
 		return res
 	}
-	list, fetched, reason := c.list(ctx, src.Repo)
+	list, fetched, asked, reason := c.list(ctx, src.Repo)
+	res.Asked = asked
 	if reason != "" {
 		res.Reason = reason
 		return res
 	}
 	res.FetchedAt = fetched
+	res.Stale = c.opts.Now().Sub(fetched) >= c.opts.CacheTTL
 	res.Releases, res.Omitted = bound(pick(list, src.Repo.Name, cc, haveCur, tc, target))
 	if len(res.Releases) == 0 {
 		res.Reason = ReasonNoReleases
@@ -278,21 +289,6 @@ func bound(rels []Release) ([]Release, int) {
 		left -= len(body)
 	}
 	return rels, 0
-}
-
-func (c *Client) list(ctx context.Context, repo Repo) ([]Release, time.Time, Reason) {
-	if cached, ok := c.readCache(repo); ok && c.opts.Now().Sub(cached.FetchedAt) < c.opts.CacheTTL {
-		return cached.Releases, cached.FetchedAt, ""
-	}
-	rels, reason := c.fetch(ctx, repo)
-	if reason != "" {
-		return nil, time.Time{}, reason
-	}
-	now := c.opts.Now()
-	c.mu.Lock()
-	c.writeCache(repo, cacheFile{Version: cacheVersion, Repo: repo.String(), FetchedAt: now, Releases: rels})
-	c.mu.Unlock()
-	return rels, now, ""
 }
 
 type rawRelease struct {

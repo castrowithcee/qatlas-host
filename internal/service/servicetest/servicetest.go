@@ -44,6 +44,8 @@ type Git struct {
 	HostCommit                                                            string
 	CompareErr, AddRemoteErr, FetchBranchErr, CommitErr, PushErr, InitErr error
 	NotAncestor                                                           bool
+	// Follow is what the steps of following the remote answer; see follow.go.
+	Follow FollowState
 
 	mu        sync.Mutex
 	gate      chan struct{} // set by BlockFetch
@@ -156,20 +158,6 @@ func (g *Git) SetRemote(id string) {
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	g.Remote = id
-}
-
-// Clones is the number of clones made.
-func (g *Git) Clones() int {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	return g.clones
-}
-
-// LastConfig is the gitrepo configuration of the latest call.
-func (g *Git) LastConfig() gitrepo.Config {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	return g.last
 }
 
 // SetOrigin declares dir a working copy of url, as an earlier clone would have left it.

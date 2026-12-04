@@ -199,7 +199,6 @@ cx internal/service/containers_test.go:TestContainerListKindsAndStates 19
 cx internal/service/containers_test.go:TestContainerMetricsAreBoundedAndOptIn 17
 cx internal/service/containers_test.go:TestContainerTextIsMasked 22
 cx internal/service/credentials.go:registerCredentialCommands 18
-cx internal/service/grant_access.go:grantService.narrow 17
 cx internal/service/grants_test.go:TestGrantAddPlansFirstThenStoresAndListsIt 43
 cx internal/service/hold_test.go:TestOperatorMarksAreSetClearedAndShownInStatus 21
 cx internal/service/hookmarks.go:markerService.scan 22
