@@ -174,6 +174,7 @@ func registerNotifyCommands(r *control.Registry, n *notifyService) error {
 	for name, h := range map[string]control.Command{
 		control.NotifyListCommand:   reading(n.handleList),
 		control.NotifyAddCommand:    changing(n.handleAdd),
+		control.NotifySetCommand:    changing(n.handleSet),
 		control.NotifyRemoveCommand: changing(n.handleRemove),
 		control.NotifyTestCommand:   changing(n.handleTest),
 	} {
