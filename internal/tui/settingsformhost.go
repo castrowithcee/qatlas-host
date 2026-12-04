@@ -17,6 +17,8 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitUserKeyRemove(f, v)
 	case formUserDelete:
 		return m.submitUserDelete(f, v)
+	case formUserLock:
+		return m.submitUserLock(f, v)
 	case formGroupCreate:
 		return m.submitGroupCreate(f, v)
 	case formGroupMembers:

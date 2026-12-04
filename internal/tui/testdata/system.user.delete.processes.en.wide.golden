@@ -1,0 +1,40 @@
+◆ qhost                                                                                  ⠋ Run web-shop 0:42  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+  (Users)  Groups   Folders   Proposals   Changes   Log                                                                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                [ d delete ] [ e change ] [ n new user ]
+      NAME       UID    ADMIN               DOCKER  LOGIN    GROUPS                                                     
+      ─────────────────────────────────────────────────────────────                                                     
+  ▾ ■ Users (3)                                                                                                         
+      ada        1000   yes                 yes     unknown                                                             
+      ben        1001   yes, without qhost  no      unknown                                                             
+>     cleo       1002   no                  no      unknown  media                                                      
+  ▾ ■ System accounts (3)                                                                                               
+      root       0      no                  no      unknown                                                             
+      daemon     1      no                  no      unknown                                                             
+      nobody     65534  no  ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Lock cleo and end its running processes first, which       ║                            
+                            ║   cannot be undone. Delete the user cleo. The home and its   ║                            
+                            ║   files stay.                                                ║                            
+                            ║                                                              ║                            
+                            ║ Runs with sudo. This cannot be undone.                       ║                            
+                            ║ Processes to end (1), first by logout, then with SIGTERM:    ║                            
+                            ║ 4711 sleep 600                                               ║                            
+                            ║ $ usermod -L -e 1 cleo                                       ║                            
+                            ║ $ [builtin] end-processes cleo                               ║                            
+                            ║ $ userdel cleo                                               ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+╭─ cleo ───────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Home: /home/cleo                                                                                                     │
+│ Primary group: cleo                                                                                                  │
+│ Further groups: media                                                                                                │
+│ Access: no administrator                                                                                             │
+│ Login: unknown                                                                                                       │
+│ Login state and SSH keys are shown to root only.                                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+? help  k actions                                                                                                    3/6
