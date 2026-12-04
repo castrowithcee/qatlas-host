@@ -1,7 +1,7 @@
 ◆ qhost                                                                         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                         [ $ Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
+                                         [ $ Alle prüfen ] [ ^ Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (1)   lokal                                               abgerufen 2026-10-30 14:25       
