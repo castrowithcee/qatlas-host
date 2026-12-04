@@ -118,7 +118,7 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 
 func TestTheUpdatePreviewShowsNoMajorNotes(t *testing.T) {
 	m := newTestModel(t, i18n.English, majorBackend(), wideWidth, 80)
-	send(m, "U")
+	send(m, "u")
 	screen := flat(m.render())
 	if strings.Contains(screen, "Breaking:") || !strings.Contains(screen, "Spring release") {
 		t.Errorf("the update preview shows more than the notes up to the ceiling:\n%s", m.render())
