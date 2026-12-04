@@ -74,6 +74,7 @@ var keyNotes = []keyNote{
 
 	{actStackStart, groupContain, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, groupContain, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
+	{actCancelRun, groupStacks, "Ends the run of the stack that is going, and rolls the stack back if the run already changed it.", "Beendet den laufenden Lauf des Stacks und rollt den Stack zurück, falls der Lauf ihn schon verändert hat."},
 	{actStackRestart, groupContain, "Restarts all containers of the stack.", "Startet alle Container des Stacks neu."},
 	{actContainerLogs, groupContain, "Shows the output of the container, or of the whole stack.", "Zeigt die Ausgabe des Containers oder des ganzen Stacks."},
 
