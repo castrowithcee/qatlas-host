@@ -184,7 +184,7 @@ func TestRefusedUpdateLeadsToTheChanges(t *testing.T) {
 	b := uncommittedBackend()
 	b.updateRuns = map[string]control.StackUpdateRun{"demo-stack": {Name: "demo-stack", Error: "the stack has local changes"}}
 	m, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
-	send(m, "U", "y")
+	send(m, "u", "y")
 	containsFlat(t, m, "refused: the stack has local changes", "= changes")
 	send(m, "=")
 	if m.shownChanges() == nil {
