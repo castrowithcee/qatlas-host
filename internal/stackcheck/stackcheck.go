@@ -46,6 +46,7 @@ const (
 	RuleWeakHealthcheck     = "weak-healthcheck"
 	RuleNoContentCheck      = "no-content-check"
 	RuleCalendarVersionLine = "calendar-version-line"
+	RuleDefaultVersion      = "default-version-updated"
 	RuleUnmetHTTPTarget     = "unmet-http-target"
 
 	RuleWritableFileNotSaved = "writable-file-not-saved"
@@ -151,8 +152,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	out = append(out, errFindings(s)...)
 	out = append(out, folderFindings(s)...)
 	out = append(out, probeFindings(s, o)...)
-	out = append(out, contentHints(s)...)
-	out = append(out, calendarLineHints(s)...)
+	out = append(out, hints(s)...)
 	if s.Err == nil {
 		out = append(out, backupFindings(s)...)
 	}
@@ -341,9 +341,8 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string, patches 
 		return f
 	}
 
-	// skipped are images the update leaves alone; blocked stops the update of the whole stack.
+	// skipped are images the update leaves alone.
 	skipped, floating := findingProblems(s, patches)
-	var blocked *problem
 	var vars []string
 	for _, img := range s.Images {
 		switch {
@@ -352,11 +351,8 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string, patches 
 				skipped = append(skipped, secretsEnvProblem(img))
 			}
 		case floating[img.Service]:
-		case img.Source == stacks.SourceDefault:
-			if blocked == nil {
-				p := defaultVersionProblem(img)
-				blocked = &p
-			}
+		case img.Source == stacks.SourceDefault && slices.Contains(secretKeys, img.Var):
+			skipped = append(skipped, secretsEnvProblem(img))
 		case !isComplete(img.Value):
 			skipped = append(skipped, incompleteProblem(img))
 		case !slices.Contains(vars, img.Var):
@@ -367,9 +363,6 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string, patches 
 	f.NotUpdated = notUpdatedImages(skipped)
 	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)
 	switch {
-	case blocked != nil:
-		f.Reason, f.Action = blocked.cause(), blocked.fix()
-		return f
 	case len(vars) == 0 && len(skipped) > 0:
 		f.Reason, f.Action = skipped[0].cause()+": deploy only", skipped[0].fix()
 		if len(skipped) > 1 {
