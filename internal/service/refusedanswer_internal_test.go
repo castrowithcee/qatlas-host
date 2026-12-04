@@ -23,3 +23,15 @@ func TestAnswersNameWhatTheHookOfARefusingRemotePrinted(t *testing.T) {
 		t.Errorf("answer without output = %q", plain)
 	}
 }
+
+func TestCommitAnswerNamesTheAbortForAConflictOnly(t *testing.T) {
+	if msg := commitAnswer(&gitrepo.PathError{Path: "web/.env", Err: gitrepo.ErrUnmerged}).Error(); !strings.Contains(msg, "qhost source abort") {
+		t.Errorf("unmerged answer = %q", msg)
+	}
+	for _, cause := range []error{gitrepo.ErrExcluded, gitrepo.ErrNotRegular} {
+		msg := commitAnswer(&gitrepo.PathError{Path: "web/secrets.env", Err: cause}).Error()
+		if strings.Contains(msg, "abort") || !strings.Contains(msg, "host's own") {
+			t.Errorf("%v answer = %q", cause, msg)
+		}
+	}
+}

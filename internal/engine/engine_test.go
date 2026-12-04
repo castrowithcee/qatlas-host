@@ -34,6 +34,7 @@ type fakeCopy struct {
 	head, remote string
 	bases        map[string]string // commit id to the base it was built on
 	changes      []gitrepo.Change
+	conflict     gitrepo.Conflict
 	pathsErrs    []error // one per CommitPaths call, nil once used up
 	pathsCalls   []pathsCall
 	folders      map[[2]string][]string

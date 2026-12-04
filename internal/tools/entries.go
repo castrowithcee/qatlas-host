@@ -101,6 +101,8 @@ var entries = []Entry{
 		object([]string{"path", "commit"}, props{"path": str(), "commit": str()}), "source show"),
 	deployCmd("source.discard", ClassChange, ScopeDeploy, "Take local changes of a stack folder back, for the named files only.",
 		object([]string{"path", "files"}, props{"path": str(), "files": strList()}), "source discard"),
+	deployCmd("source.abort", ClassChange, ScopeDeploy, "Abort a merge, rebase or other operation left open in a stack folder, as the conflict was read.",
+		object([]string{"path"}, props{"path": str(), "operation": str(), "files": strList()}), "source abort"),
 	deployCmd("source.commit", ClassChange, ScopeDeploy, "Commit the named local changes of a stack folder, with a push when the source has a remote.",
 		object([]string{"path", "files", "head"}, props{"path": str(), "files": strList(), "head": str()}), "source commit"),
 	deployCmd("source.follow-remote", ClassChange, ScopeDeploy, "Let a stack folder whose working copy has commits the remote lacks follow the remote: the local commits are kept under a ref of their own. Without head and remote it only previews.",

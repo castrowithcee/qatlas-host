@@ -34,6 +34,9 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"only offers versions all those images have; if the registry cannot be asked for one of them, the row shows\n" +
 	"that image and its error. Images with another current value are listed in separate rows.\n\n" +
 	"Several stacks may be named, if they are all in one engine; the result lists them in the order given.\n\n" +
+	"The window column shows the result of the last maintenance window for the stack: updated, nothing-to-do, skipped or\n" +
+	"deferred, with its time, for a skip the reason and how many windows in a row ended skipped; it is empty until a window\n" +
+	"gave the stack a result.\n\n" +
 	"Without --refresh the result of the last check is shown with its time; a stack never checked says so.\n" +
 	"Right after the first successful run of a stack with nothing stored, the service checks it once on its\n" +
 	"own; that check only stores the result, updates nothing and sends no notice.\n" +
@@ -129,12 +132,15 @@ func listUpdates(c *cobra.Command, state *notRunning, limit time.Duration, a con
 	return res, nil
 }
 
-var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "cached", "error", "images"}
+var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "cached", "error", "images", "window"}
 
 func updateRows(res control.UpdatesResult) []output.Row {
 	var rows []output.Row
 	for _, s := range res.Stacks {
 		base := output.Row{"stack": s.Name, "update": s.Update}
+		if text := windowText(s.Window); text != "" {
+			base["window"] = text
+		}
 		if !s.Checked.IsZero() {
 			base["checked"] = s.Checked.UTC().Format(time.RFC3339)
 		}
@@ -143,6 +149,9 @@ func updateRows(res control.UpdatesResult) []output.Row {
 		}
 		only := func(status, text string) {
 			row := output.Row{"stack": s.Name, "update": s.Update, "status": status, "error": text}
+			if w, ok := base["window"]; ok {
+				row["window"] = w
+			}
 			rows = append(rows, row)
 		}
 		switch {
