@@ -180,6 +180,47 @@ check:
 	}
 }
 
+func TestUpdateLineSetting(t *testing.T) {
+	r, err := ParseSettings([]byte("version: 2\nupdate:\n  major: direct\n  line:\n    APP_VERSION: minor\n    DB_VERSION: major\n"))
+	if err != nil || !reflect.DeepEqual(r.Update.Line, map[string]string{"APP_VERSION": LineMinor}) {
+		t.Fatalf("rules = %+v, err = %v", r.Update, err)
+	}
+	if w := LineWarnings(r); len(w) != 1 || !strings.Contains(w[0], "update.line.APP_VERSION") {
+		t.Errorf("warnings = %v", w)
+	}
+	data, err := EncodeSettings(r)
+	if err != nil || !strings.Contains(string(data), "  line:\n    APP_VERSION: minor\n") {
+		t.Fatalf("encoded: %v\n%s", err, data)
+	}
+	// Settings without line stay as they were, in the file and without a warning.
+	r, err = ParseSettings([]byte("version: 2\nupdate:\n  major: direct\n"))
+	if err != nil || r.Update.Line != nil || LineWarnings(r) != nil || strings.Contains(string(mustEncode(t, r)), "line") {
+		t.Errorf("without line: %+v, %v", r.Update, err)
+	}
+	s := one(t, map[string]string{"compose.yaml": "services:\n  app:\n    image: registry.example.test/demo/app:${APP_VERSION}\n", ".env": "APP_VERSION=1.0.0\n",
+		settingsKey: "version: 2\nupdate:\n  line:\n    NOPE_VERSION: minor\n"})
+	if len(s.UnusedRules) != 1 || s.UnusedRules[0].Field != "update.line" {
+		t.Errorf("unused = %v", s.UnusedRules)
+	}
+}
+
+func mustEncode(t *testing.T, r *Rules) []byte {
+	t.Helper()
+	data, err := EncodeSettings(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return data
+}
+
+func TestUpdateLineSettingRefusesBadEntries(t *testing.T) {
+	for _, bad := range []string{"line: {APP_VERSION: patch}", "line: {'1APP': minor}"} {
+		if _, err := ParseSettings([]byte("version: 2\nupdate:\n  " + bad + "\n")); err == nil || !strings.Contains(err.Error(), "update.line.") {
+			t.Errorf("%s: err = %v", bad, err)
+		}
+	}
+}
+
 func TestEncodeSettingsWritesTheDefaults(t *testing.T) {
 	r, err := ParseSettings([]byte("version: 1\nbackup: {paths: [data]}\n"))
 	if err != nil {
@@ -271,15 +312,6 @@ func TestUpdateTriggerSettings(t *testing.T) {
 			t.Fatalf("%q: %v", c.body, err)
 		}
 	}
-}
-
-func mustEncode(t *testing.T, r *Rules) []byte {
-	t.Helper()
-	data, err := EncodeSettings(r)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return data
 }
 
 func TestPromoteSourceIsAStackNameButNeedNotExist(t *testing.T) {

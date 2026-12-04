@@ -132,7 +132,7 @@ func (s PromoteSource) ResolvedImages() ([]stacks.ImageVar, error) {
 		if !ok && img.Source == stacks.SourceDefault {
 			v, ok = img.Value, true
 		}
-		if img.Var == "" || !ok || v == "" {
+		if img.Var == "" || img.Whole || !ok || v == "" {
 			continue
 		}
 		img.Value, img.Source = v, stacks.SourceDefault
