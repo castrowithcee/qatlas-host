@@ -58,9 +58,7 @@ func useEndpoint(t *testing.T, ep localipc.ServiceEndpoint) {
 	serviceEndpoint = func() localipc.ServiceEndpoint { return ep }
 	t.Cleanup(func() { serviceEndpoint = old })
 	useDeploySetupDone(t)
-	missing := channeltest.Endpoint(t)
-	missing.Dir += "/missing"
-	useHostEndpoint(t, missing)
+	useHostEndpoint(t, channeltest.Absent(t))
 }
 
 // useDeploySetupDone makes the host look as if the setup of the deploy service ran: its unit is installed.
@@ -158,9 +156,7 @@ func TestStatusWithoutRunningService(t *testing.T) {
 }
 
 func TestStatusWithoutServiceDirectory(t *testing.T) {
-	ep := channeltest.Endpoint(t)
-	ep.Dir += "/missing"
-	useEndpoint(t, ep)
+	useEndpoint(t, channeltest.Absent(t))
 	if code, _, stderr := run(t, "status"); code != ExitServiceNotRunning || !strings.Contains(stderr, "not running") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}

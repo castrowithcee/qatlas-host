@@ -38,6 +38,17 @@ func Endpoint(t testing.TB) localipc.ServiceEndpoint {
 	}
 }
 
+// Absent returns a channel of the current user whose directory does not exist, so a dial fails with ENOENT. Nothing
+// is appended to the directory of Endpoint, so the path is no longer than that of Endpoint.
+func Absent(t testing.TB) localipc.ServiceEndpoint {
+	t.Helper()
+	ep := Endpoint(t)
+	if err := os.Remove(ep.Dir); err != nil {
+		t.Fatal(err)
+	}
+	return ep
+}
+
 // readyLimit bounds how long WaitReady keeps dialing.
 const readyLimit = 5 * time.Second
 
