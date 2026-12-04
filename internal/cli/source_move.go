@@ -112,15 +112,11 @@ func runSourceMove(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 	if err != nil {
 		return err
 	}
-	var res control.SourceMoveResult
-	if err := credentialCall(c, state, control.SourceMoveCommand, control.SourceMoveArgs{Path: path, Into: into, Include: include}, &res); err != nil {
-		return err
-	}
-	res, err = addMoveHost(c.Context(), res, path, into)
+	res, err := previewMove(c, state, path, into, include)
 	if err != nil {
 		return err
 	}
-	return runConfirmedMove(c, program, gate, state, addMoveSecrets(targetOf(c.Context()).inst != nil, res))
+	return runConfirmedMove(c, program, gate, state, res)
 }
 
 // addMoveHost adds to the answer of the service what only a client on the host can tell: the file system, the

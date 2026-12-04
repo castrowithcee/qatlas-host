@@ -136,6 +136,8 @@ func (m *Model) proposalKindWord(kind string) string {
 		return m.text.Lookup(textPropKindWindow)
 	case control.ProposalKindNotifyChannel:
 		return m.text.Lookup(textPropKindChannel)
+	case control.ProposalKindSourceMove:
+		return m.text.Lookup(textPropKindMove)
 	case control.ProposalKindHostChange:
 		return m.text.Lookup(textPropKindHostChange)
 	case control.ProposalKindCommand:

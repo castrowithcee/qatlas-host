@@ -5,7 +5,7 @@ package helptopics
 
 const proposalsShort = `A proposal asks for a change of the setup or of the host without sudo. An administrator in the group qhost submits it; only a person with root decides.
 
-- Kinds: source-add, stack-settings, window, notify-channel, grant, host-change and command. Content is a JSON object with only the fields the kind names; secrets are never part of it.
+- Kinds: source-add, source-move, stack-settings, window, notify-channel, grant, host-change and command. Content is a JSON object with only the fields the kind names; secrets are never part of it.
 - submit, list, show and withdraw run without sudo; sudo qhost proposal approve and reject need a person at a terminal and refuse --agent.
 - The fingerprint identifies exactly the content; approval is accepted only for the content you saw.
 - The kind command (shell commands) is off until root turns it on with sudo qhost proposal commands enable, and nothing checks or undoes it.

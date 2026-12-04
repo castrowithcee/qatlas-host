@@ -40,3 +40,14 @@ func contentHints(s stacks.Stack) []Finding {
 	}
 	return nil
 }
+
+// probeFindings are the findings about what decides that a run is ready: the healthchecks and the HTTP check.
+func probeFindings(s stacks.Stack, o options) []Finding {
+	te := stacks.UnmetHTTPTarget(s, o.rootless)
+	if te == nil {
+		return healthFindings(s)
+	}
+	return append(healthFindings(s), Finding{Stack: s.Name, Rule: RuleUnmetHTTPTarget, Severity: SeverityWarning,
+		Cause: te.Error() + "; " + stacks.HTTPTargetConsequence,
+		Fix:   "Add the service and publish the port in the compose files, or correct check.http in the stack settings (qhost help stack-settings)."})
+}
