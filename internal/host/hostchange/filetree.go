@@ -622,7 +622,7 @@ func (c *copier) copy(sdir int, sname string, ddir int, dname, rel string) error
 		}
 		return unix.Fchmod(out, copyMode(n.mode))
 	}
-	return Refusef("%s is a device, FIFO or socket; only files, folders and links are copied", spath)
+	return Refusef("%s is a device, FIFO or socket; only files, folders and links are copied"+reasonDevice, spath)
 }
 
 func (c *copier) copyFile(sdir int, sname, spath string, ddir int, dname string, n node) error {
