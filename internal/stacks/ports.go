@@ -18,6 +18,9 @@ type ServicePorts struct {
 	Image string
 	// Expose are the ports of expose, Published the container side of ports.
 	Expose, Published []int
+	// Host are the sorted host ports that ports publishes (tcp); a port with a variable or a range, and an
+	// entry without a host port, are left out.
+	Host []int
 }
 
 // All returns every port of the service, sorted and without duplicates.
@@ -74,6 +77,9 @@ func readServicePorts(dir string, files []string) []ServicePorts {
 				if n, ok := publishedTarget(e); ok {
 					p.Published = appendPort(p.Published, n)
 				}
+				if n, ok := publishedHost(e); ok {
+					p.Host = appendPort(p.Host, n)
+				}
 			}
 		}
 	}
@@ -81,6 +87,7 @@ func readServicePorts(dir string, files []string) []ServicePorts {
 	for _, p := range by {
 		sort.Ints(p.Expose)
 		sort.Ints(p.Published)
+		sort.Ints(p.Host)
 		out = append(out, *p)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Service < out[j].Service })
@@ -144,4 +151,27 @@ func publishedTarget(v any) (int, bool) {
 		return singlePort(t["target"])
 	}
 	return singlePort(v)
+}
+
+// publishedHost reads the host port of one entry of ports, in short or long syntax: [ip:]host:container or the
+// members published and target; an entry that names no host port gives false.
+func publishedHost(v any) (int, bool) {
+	switch t := v.(type) {
+	case string:
+		spec, proto, _ := strings.Cut(t, "/")
+		if proto != "" && proto != "tcp" {
+			return 0, false
+		}
+		parts := strings.Split(spec, ":")
+		if len(parts) < 2 {
+			return 0, false
+		}
+		return singlePort(parts[len(parts)-2])
+	case map[string]any:
+		if p, ok := t["protocol"].(string); ok && p != "tcp" {
+			return 0, false
+		}
+		return singlePort(t["published"])
+	}
+	return 0, false
 }
