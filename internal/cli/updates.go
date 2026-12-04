@@ -45,7 +45,8 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"checked time, or the stored release notes with their fetched time. root, and a user whose grant for\n" +
 	"update.check covers the named stack, are not held back (see qhost help grants).\n\n" +
 	"With --changelog the release notes between the current and the available version are shown instead of\n" +
-	"the version table (see qhost stack changelog).\n\n" +
+	"the version table, followed by those above the ceiling up to major_available, marked kind major;\n" +
+	"--major shows only the latter (see qhost stack changelog).\n\n" +
 	"With --suggest and one stack the command shows, per image version variable, the tag filter derived from the\n" +
 	"running version (prefix and ending fixed, the version as MAJOR.MINOR.PATCH) with a sentence on what it\n" +
 	"allows, the registry tags that pass it (newest first, at most 20), the version qhost would choose with it\n" +
@@ -55,11 +56,11 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"login and limits of --refresh, but nothing is stored or changed, so it runs without sudo like the listing."
 
 func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
-	var refresh, withChangelog bool
+	var refresh, withChangelog, major bool
 	var engine string
 	var sg suggestFlags
 	cmd := &cobra.Command{
-		Use:   "updates [stack]... [--refresh] [--changelog] | --suggest <stack> [--var <VAR>] [--filter <regex>]",
+		Use:   "updates [stack]... [--refresh] [--changelog [--major]] | --suggest <stack> [--var <VAR>] [--filter <regex>]",
 		Short: "Show the current and the available image versions of the stacks",
 		Long:  updatesLong,
 		Args:  cobra.ArbitraryArgs,
@@ -67,7 +68,10 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 			if err := checkSuggestUsage(sg, refresh, withChangelog, args); err != nil {
 				return err
 			}
-			a := control.UpdatesArgs{Refresh: refresh, Changelog: withChangelog}
+			if major && !withChangelog {
+				return usageFailure("--major needs --changelog", "Run 'qhost stack updates --changelog --major'.")
+			}
+			a := control.UpdatesArgs{Refresh: refresh, Changelog: withChangelog, Major: major}
 			stacks := args
 			if len(args) > 0 {
 				if err := routeStacks(c, state, engine, args...); err != nil {
@@ -100,6 +104,7 @@ func newUpdatesCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 		},
 	}
 	cmd.Flags().BoolVar(&refresh, "refresh", false, "ask the registries now and store the result")
+	cmd.Flags().BoolVar(&major, "major", false, "with --changelog: only the release notes above the ceiling, up to the newest major version")
 	cmd.Flags().BoolVar(&withChangelog, "changelog", false, "show the release notes of the available updates instead of the version table")
 	addSuggestFlags(cmd, &sg)
 	addEngineFlag(cmd, &engine, optionalStackEngineUsage, stackEngineNote+" "+wholeEngineNote)
