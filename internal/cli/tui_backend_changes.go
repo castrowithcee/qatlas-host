@@ -27,6 +27,10 @@ func (b *engineBackend) SourceCommit(ctx context.Context, args control.SourceCom
 	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceCommitResult, error) { return c.SourceCommit(ctx, args) })
 }
 
+func (b *engineBackend) SourceAbort(ctx context.Context, args control.SourceAbortArgs) (control.SourceAbortResult, error) {
+	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceAbortResult, error) { return c.SourceAbort(ctx, args) })
+}
+
 func (b *engineBackend) SourceFollowRemote(ctx context.Context, args control.SourceFollowRemoteArgs) (control.SourceFollowRemoteResult, error) {
 	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceFollowRemoteResult, error) {
 		return c.SourceFollowRemote(ctx, args)

@@ -92,6 +92,8 @@ var commandRows = []commandRow{
 		"Die nicht committeten Änderungen des Stack-Ordners zeigen"},
 	{actCommit, areaStacks, "commit", "Commit every uncommitted change of the stack folder", "committen|commit",
 		"Alle nicht committeten Änderungen des Stack-Ordners committen"},
+	{actAbort, areaStacks, "abort conflict", "Abort the merge or other operation left open in the stack folder", "konflikt abbrechen|abort conflict",
+		"Den im Stack-Ordner offen gebliebenen Merge oder eine andere Operation abbrechen"},
 	{actHistory, areaStacks, "history", "Show the latest commits of the stack folder", "verlauf|history",
 		"Die letzten Commits des Stack-Ordners zeigen"},
 	{actShowCommit, areaStacks, "commit diff", "Show the diff of the marked commit", "commit-diff|commit diff",
