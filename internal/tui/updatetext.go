@@ -50,6 +50,14 @@ const (
 	textMajorDirect   kittui.TextID = "major.direct"
 
 	textColVariable    kittui.TextID = "col.variable"
+	textColLine        kittui.TextID = "col.line"
+	textTitleLine      kittui.TextID = "title.line"
+	textFieldLine      kittui.TextID = "field.line"
+	textHintLine       kittui.TextID = "hint.line"
+	textHintLineValue  kittui.TextID = "hint.linevalue"
+	textLineIntro      kittui.TextID = "line.intro"
+	textLineEmpty      kittui.TextID = "line.empty"
+	textProblemLine    kittui.TextID = "problem.line"
 	textColPattern     kittui.TextID = "col.pattern"
 	textColRepository  kittui.TextID = "col.repository"
 	textHintVariable   kittui.TextID = "hint.variable"
@@ -88,7 +96,7 @@ func updateEnglish() map[kittui.TextID]string {
 		textFieldUpdateMode:      "Mode",
 		textHintUpdateMode:       "automatic updates in the maintenance window, manual only on request",
 		textFieldCeiling:         "Ceiling",
-		textHintCeiling:          "the largest version step taken by itself; major always follows the newest version, also across majors (a single jump: Update to major in the stack view)",
+		textHintCeiling:          "the largest version step taken by itself; major always follows the newest version, also across majors (a single jump: Update to newest in the stack view)",
 		textFieldMajor:           "Major jump",
 		textHintMajor:            "stepwise goes one major version at a time, direct jumps to the newest",
 		textFieldObserve:         "Observation (minutes)",
@@ -121,6 +129,14 @@ func updateEnglish() map[kittui.TextID]string {
 		textMajorStepwise: "stepwise",
 		textMajorDirect:   "direct",
 
+		textColLine:        "Line",
+		textTitleLine:      "Release lines",
+		textFieldLine:      "Release lines",
+		textHintLine:       "per version variable how far one update step reaches: major or minor",
+		textHintLineValue:  "major or minor",
+		textLineIntro:      "minor makes the variable move to the newest version of the next release line, one line at a time. major, the default, takes the newest version the ceiling allows. The ceiling stays as it is.",
+		textLineEmpty:      "No release lines, every variable is on major. {new} adds one.",
+		textProblemLine:    "The release line is major or minor.",
 		textColVariable:    "Variable",
 		textColPattern:     "Pattern",
 		textColRepository:  "Repository",
@@ -161,7 +177,7 @@ func updateGerman() map[kittui.TextID]string {
 		textFieldUpdateMode:      "Modus",
 		textHintUpdateMode:       "automatisch aktualisiert im Wartungsfenster, manuell nur auf Anforderung",
 		textFieldCeiling:         "Obergrenze",
-		textHintCeiling:          "der größte Versionssprung, der von selbst erfolgt; major folgt immer der neuesten Version, auch über Major-Grenzen (ein einzelner Sprung: Auf Major aktualisieren in der Stack-Ansicht)",
+		textHintCeiling:          "der größte Versionssprung, der von selbst erfolgt; major folgt immer der neuesten Version, auch über Major-Grenzen (ein einzelner Sprung: Auf neueste aktualisieren in der Stack-Ansicht)",
 		textFieldMajor:           "Major-Sprung",
 		textHintMajor:            "stepwise geht eine Major-Version nach der anderen, direct springt zur neuesten",
 		textFieldObserve:         "Beobachtung (Minuten)",
@@ -194,6 +210,14 @@ func updateGerman() map[kittui.TextID]string {
 		textMajorStepwise: "stepwise",
 		textMajorDirect:   "direct",
 
+		textColLine:        "Linie",
+		textTitleLine:      "Release-Linien",
+		textFieldLine:      "Release-Linien",
+		textHintLine:       "je Versionsvariable, wie weit ein Update-Schritt reicht: major oder minor",
+		textHintLineValue:  "major oder minor",
+		textLineIntro:      "minor lässt die Variable zur neuesten Version der nächsten Release-Linie gehen, eine Linie nach der anderen. major, der Standard, nimmt die neueste Version, die die Obergrenze erlaubt. Die Obergrenze bleibt unverändert.",
+		textLineEmpty:      "Keine Release-Linien, jede Variable steht auf major. {new} fügt eine hinzu.",
+		textProblemLine:    "Die Release-Linie ist major oder minor.",
 		textColVariable:    "Variable",
 		textColPattern:     "Muster",
 		textColRepository:  "Repository",

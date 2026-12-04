@@ -40,7 +40,7 @@
 │ No grants for this║   M          take versions of …  Takes the versions of another stack over    ║                   │
 ╰───────────────────║                                  into this one.                              ║───────────────────╯
 ╭─ Backups ─────────║   $          check all           Looks for newer images of all stacks of     ║───────────────────╮
-│ 20261030T140100Z-0║ 1-19 of 78                                                                   ║                   │
+│ 20261030T140100Z-0║ 1-19 of 79                                                                   ║                   │
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │

@@ -13,7 +13,7 @@
         ║ repository and pushed to its remote. The rules act on the    ║═══════╝
         ║ next update.                                                 ║ always 
         ║ ! update.ceiling: "patch" -> "major"                         ║(a      
-        ║                                                              ║        
+        ║                                                              ║)       
         ║ [ yes, do it ]  [ enter cancel ]                             ║───────╮
   Major ║ y yes, do it  n/esc/enter cancel                             ║     ▾ │
         ╚══════════════════════════════════════════════════════════════╝───────╯

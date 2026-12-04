@@ -149,7 +149,7 @@ func TestUpdatePreviewFlagsANewerMajorAndWorksWithoutChangelog(t *testing.T) {
 	m := newActionModel(t, b)
 	send(m, "down", "down", "down", "down", "u")
 	screen := m.render()
-	for _, want := range []string{"Update web-shop?", "newer major 6.0.0", "not installed automatically",
+	for _, want := range []string{"Update web-shop?", "newer version 6.0.0", "not installed automatically",
 		"The stored detection shows no update"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("preview misses %q:\n%s", want, screen)
