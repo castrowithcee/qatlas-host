@@ -92,6 +92,8 @@ type config struct {
 	hostProps HostProposals
 	// doctor runs the checks of the findings view; nil when the interface has none.
 	doctor DoctorRun
+	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
+	selfCheck SelfUpdateCheck
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
 }
@@ -213,6 +215,10 @@ type Model struct {
 	hostLog HostLog
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
+	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
+	selfCheck SelfUpdateCheck
+	// updatedTo is the version this run installed; this interface still runs the old one.
+	updatedTo string
 	// usageSrc reads the load of the host, nil when the interface cannot reach it; send puts a message into the
 	// event loop from a goroutine and stays nil in tests.
 	usageSrc HostUsage
@@ -250,7 +256,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick,
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -413,6 +419,8 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.applyHostProposal(msg)
 	case freeSwitchMsg:
 		m.applyFreeSwitch(msg)
+	case selfUpdateMsg:
+		m.applySelfUpdateCheck(msg)
 	case sudoInputMsg:
 		return m, m.applySudoInput(msg)
 	case hostRanMsg:
@@ -453,6 +461,12 @@ func (m *Model) apply(msg refreshMsg) {
 	m.prop.deployDone = true
 	defer m.noteProposals()
 	if msg.err != nil {
+		if m.updatedTo != "" {
+			// The deploy service restarts after the installation: say so instead of reporting an outage.
+			m.failure = ""
+			m.warn(m.text.Lookup(textSelfUpdateInstalled, m.updatedTo))
+			return
+		}
 		if m.markNotSetUp(msg.err) {
 			m.failure, m.loaded = "", true
 			return
@@ -675,6 +689,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			return nil
 		case actReload:
 			return m.reloadAll()
+		case actSelfUpdate:
+			return m.beginSelfUpdate()
 		case actSetupDeploy:
 			if m.setupOffered() {
 				return m.beginSetup()

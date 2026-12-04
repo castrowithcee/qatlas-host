@@ -2,7 +2,7 @@
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ u check registries ] [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
+                          [ ^ check registries ] [ E clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
                     ║ / search…                                                                    ║                    
   mode      automati║                                                                              ║                    
@@ -17,30 +17,30 @@
 │ No containers of t║                                  belongs to.                                 ║                   │
 ╰───────────────────║                                                                              ║───────────────────╯
 ╭─ Changelog ───────║ Stack actions                                                                ║───────────────────╮
-│ APP_VERSION  1.4.2║   a          deploy              Rolls out the stack from its repository     ║                   │
-│   source example/a║                                  right away.                                 ║                   │
-│   1.5.0  Spring re║   p          pause               Stops the stack from being updated until    ║                   │
-│     Adds a dark th║                                  you lift the pause.                         ║                   │
-│                   ║   P          unpause             Lets the stack be updated again.            ║                   │
-│     - faster start║   y          pin                 Keeps the stack on its current version.     ║                   │
-│     - fixes the up║   Y          unpin               Lets the stack move to newer versions       ║                   │
-│   1.4.3  2026-10-2║                                  again.                                      ║                   │
-│     Fixes a crash ║   g          resume              Takes the stack back into regular updates   ║                   │
-│   more at https://║                                  after a failed one.                         ║                   │
-╰───────────────────║   u          check registries    Looks for newer images of the stack at the  ║───────────────────╯
-╭─ Secrets ─────────║                                  registries.                                 ║───────────────────╮
-│ API_SIGNING_KEY   ║   B          back to before up…  Returns the stack to the state before its   ║                   │
-│ DB_PASSWORD       ║                                  last update.                                ║                   │
-╰───────────────────║   l          restore backup      Brings back the data of a backup of the     ║───────────────────╯
-╭─ Webhooks ────────║                                  stack.                                      ║───────────────────╮
-│ No webhook receive║   +          create data direc…  Creates the data directories the stack is   ║                   │
-╰───────────────────║                                  missing.                                    ║───────────────────╯
-╭─ Grants ──────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╮
-│ A grant applies to║                                  into this one.                              ║                   │
-│ No grants for this║   $          check all           Looks for newer images of all stacks of     ║                   │
-╰───────────────────║                                  every engine at the registries.             ║───────────────────╯
-╭─ Backups ─────────║   *          Update to major     Updates the stack once to the newest major  ║───────────────────╮
-│ 20261030T140100Z-0║ 1-19 of 77                                                                   ║                   │
+│ APP_VERSION  1.4.2║   u          update              Moves the stack to the newest versions its  ║                   │
+│   source example/a║                                  rules allow.                                ║                   │
+│   1.5.0  Spring re║   a          deploy              Rolls out the stack from its repository     ║                   │
+│     Adds a dark th║                                  right away.                                 ║                   │
+│                   ║   p          pause               Stops the stack from being updated until    ║                   │
+│     - faster start║                                  you lift the pause.                         ║                   │
+│     - fixes the up║   P          unpause             Lets the stack be updated again.            ║                   │
+│   1.4.3  2026-10-2║   y          pin                 Keeps the stack on its current version.     ║                   │
+│     Fixes a crash ║   Y          unpin               Lets the stack move to newer versions       ║                   │
+│   more at https://║                                  again.                                      ║                   │
+╰───────────────────║   g          resume              Takes the stack back into regular updates   ║───────────────────╯
+╭─ Secrets ─────────║                                  after a failed one.                         ║───────────────────╮
+│ API_SIGNING_KEY   ║   ^          check registries    Looks for newer images of the stack at the  ║                   │
+│ DB_PASSWORD       ║                                  registries.                                 ║                   │
+╰───────────────────║   B          back to before up…  Returns the stack to the state before its   ║───────────────────╯
+╭─ Webhooks ────────║                                  last update.                                ║───────────────────╮
+│ No webhook receive║   l          restore backup      Brings back the data of a backup of the     ║                   │
+╰───────────────────║                                  stack.                                      ║───────────────────╯
+╭─ Grants ──────────║   +          create data direc…  Creates the data directories the stack is   ║───────────────────╮
+│ A grant applies to║                                  missing.                                    ║                   │
+│ No grants for this║   M          take versions of …  Takes the versions of another stack over    ║                   │
+╰───────────────────║                                  into this one.                              ║───────────────────╯
+╭─ Backups ─────────║   $          check all           Looks for newer images of all stacks of     ║───────────────────╮
+│ 20261030T140100Z-0║ 1-19 of 78                                                                   ║                   │
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │

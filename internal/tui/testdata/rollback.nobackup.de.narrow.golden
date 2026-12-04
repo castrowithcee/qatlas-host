@@ -2,7 +2,7 @@
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   ╔═ Zurück auf den Stand davor ═════════════════════╗  
   ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf   ║  
   ║   20261030T140200Z-0000000c zurücksetzen?        ║  

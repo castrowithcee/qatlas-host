@@ -2,7 +2,7 @@
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
   (Overview)  Update rules   Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
-         [ E clear settings ] [ B back to before update ] [ U update ] [ o log ]
+         [ E clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
@@ -21,4 +21,4 @@
 │   example.invalid/db:16  1m                                                  │
 │   command: pg_isready -h localhost                                           │
 │   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response │
-u check registries  e update rules  R reload  q quit  ? help  k actions         
+^ check registries  e update rules  R reload  q quit  ? help  k actions         

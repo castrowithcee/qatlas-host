@@ -2,7 +2,7 @@
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ u Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+               [ ^ Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                ╔═ Versionen übernehmen ═══════════════════════════════════════╗                            
                             ║ ⚠ Die Image-Versionen von demo-stack auf die setzen, die     ║                            
   Modus    automatisch      ║   mail-relay betreibt?                                       ║                            

@@ -28,8 +28,10 @@ const (
 	actStackOnly = kittui.ActionFilter
 	// actToggle ticks a stack in the Stacks list.
 	actToggle kittui.ActionID = "toggle"
+	// actSelfUpdate is the standard update action of the kit: it updates qhost itself, in every area.
+	actSelfUpdate = kittui.ActionUpdate
 	// The actions on stacks; each opens a confirmation first.
-	actUpdate                  = kittui.ActionUpdate
+	actUpdate  kittui.ActionID = "stackupdate"
 	actDeploy  kittui.ActionID = "deploy"
 	actPause   kittui.ActionID = "pause"
 	actUnpause kittui.ActionID = "unpause"
@@ -160,14 +162,14 @@ func keyTable() []kittui.Action {
 		act(actArea, kittui.LevelMove, textKeyArea, areaKeys...),
 		std(actStackOnly, textKeyStackOnly),
 		act(actToggle, kittui.LevelMove, textKeyTick, "space"),
-		std(actUpdate, textKeyUpdate),
+		std(actSelfUpdate, textKeySelfUpdate), act(actUpdate, kittui.LevelLetter, textKeyUpdate, "u"),
 		act(actDeploy, kittui.LevelLetter, textKeyDeploy, "a"),
 		act(actPause, kittui.LevelLetter, textKeyPause, "p"),
 		act(actUnpause, kittui.LevelLetter, textKeyUnpause, "P"),
 		act(actPin, kittui.LevelLetter, textKeyPin, "y"),
 		act(actUnpin, kittui.LevelLetter, textKeyUnpin, "Y"),
 		act(actResume, kittui.LevelLetter, textKeyResume, "g"),
-		act(actCheck, kittui.LevelLetter, textKeyCheck, "u"),
+		act(actCheck, kittui.LevelLetter, textKeyCheck, "^"),
 		act(actStackStart, kittui.LevelLetter, textKeyStart, "S"),
 		act(actStackStop, kittui.LevelLetter, textKeyStop, "X"),
 		act(actStackRestart, kittui.LevelLetter, textKeyRestart, "Z"),

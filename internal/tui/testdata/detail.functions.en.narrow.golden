@@ -2,7 +2,7 @@
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ U update ] [ o log ]
+      [ B back to before update ] [ u update ] [ o log ]
 │   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
@@ -25,4 +25,4 @@
 │   To do: Add the line 'secrets.env' to the           │
 │   .gitignore.                                        │
 ╰──────────────────────────────────────────────────────╯
-u check registries  R reload  q quit  ? help  k actions 
+^ check registries  R reload  q quit  ? help  k actions 

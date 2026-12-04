@@ -23,8 +23,8 @@ func newActionModel(t *testing.T, b *fakeBackend) *Model {
 
 func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
-		{"a", "deploy:demo-stack"}, {"U", "update:demo-stack"}, {"p", "pause:demo-stack"},
-		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"u", "refresh:demo-stack"}, {"$", "refresh:*"},
+		{"a", "deploy:demo-stack"}, {"u", "update:demo-stack"}, {"p", "pause:demo-stack"},
+		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"^", "refresh:demo-stack"}, {"$", "refresh:*"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := demoBackend()
@@ -116,7 +116,7 @@ func TestResumeOnTheCursorStack(t *testing.T) {
 func TestUpdateShowsWhatChangesAndTheChangelogBeforeConfirming(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	cmd := press(m, "U")
+	cmd := press(m, "u")
 	screen := m.render()
 	for _, want := range []string{"Update demo-stack?", "APP_VERSION", "1.4.2 -> 1.5.0", "update available", "Loading"} {
 		if !strings.Contains(screen, want) {
@@ -147,7 +147,7 @@ func TestUpdateShowsWhatChangesAndTheChangelogBeforeConfirming(t *testing.T) {
 func TestUpdatePreviewFlagsANewerMajorAndWorksWithoutChangelog(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	send(m, "down", "down", "down", "down", "U")
+	send(m, "down", "down", "down", "down", "u")
 	screen := m.render()
 	for _, want := range []string{"Update web-shop?", "newer major 6.0.0", "not installed automatically",
 		"The stored detection shows no update"} {
@@ -167,7 +167,7 @@ func TestUpdatePreviewShowsAFailedChangelogAndStillAllowsTheUpdate(t *testing.T)
 	b := demoBackend()
 	b.errs["changelog:demo-stack"] = errServiceBusy()
 	m := newActionModel(t, b)
-	send(m, "U")
+	send(m, "u")
 	if !strings.Contains(m.render(), "the service is busy") {
 		t.Errorf("the failure is not shown:\n%s", m.render())
 	}
@@ -180,7 +180,7 @@ func TestUpdatePreviewShowsAFailedChangelogAndStillAllowsTheUpdate(t *testing.T)
 func TestLeavingThePreviewDropsLateChangelogs(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	cmd := press(m, "U")
+	cmd := press(m, "u")
 	send(m, "esc")
 	drain(m, cmd)
 	if m.modal != nil {
@@ -272,7 +272,7 @@ func TestUpdateOfSeveralStacksIsOneCallPerStack(t *testing.T) {
 	}
 	m := newActionModel(t, b)
 	tick(m, 0, 1, 5)
-	send(m, "U")
+	send(m, "u")
 	for _, want := range []string{"Update 3 stacks?", "demo-stack", "mail-relay", "wiki"} {
 		if !strings.Contains(m.render(), want) {
 			t.Errorf("preview misses %q:\n%s", want, m.render())
@@ -302,7 +302,7 @@ func TestASecondActionIsRefusedWhileOneRuns(t *testing.T) {
 	if !m.busy() {
 		t.Fatal("the action does not run")
 	}
-	for _, key := range []string{"p", "U", "u", "y"} {
+	for _, key := range []string{"p", "u", "^", "y"} {
 		send(m, key)
 		if m.modal != nil {
 			t.Fatalf("%s opened a question while an action runs", key)
@@ -335,7 +335,7 @@ func TestOnlyAConfirmedKeyTriggersAnAction(t *testing.T) {
 	m.render()
 	m.Update(tea.MouseWheelMsg{X: 3, Y: 5, Button: tea.MouseWheelDown})
 	m.Update(tea.MouseClickMsg{X: 3, Y: 5, Button: tea.MouseLeft})
-	send(m, "U", "d", "p", "i", "g", "c", "esc", "enter", "R")
+	send(m, "u", "d", "p", "i", "g", "c", "esc", "enter", "R")
 	if got := b.actions(); len(got) != 0 {
 		t.Fatalf("calls = %v", got)
 	}
@@ -345,7 +345,7 @@ func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
 	for _, area := range []string{"3"} {
-		send(m, area, "a", "U", "p", "y", "u")
+		send(m, area, "a", "u", "p", "y", "^")
 		if m.modal != nil {
 			t.Fatalf("area %s opened a question", area)
 		}
@@ -412,7 +412,7 @@ func TestSeveralRunsJumpToTheRunsList(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
 	tick(m, 0, 5)
-	send(m, "U")
+	send(m, "u")
 	// The message at the end of an update comes while its progress view is closed.
 	var held []tea.Msg
 	runHeld(m, press(m, "y"), &held)
@@ -460,11 +460,11 @@ func TestServiceErrorsOfActionsAreSanitized(t *testing.T) {
 		if !strings.Contains(screen, `evil\x1b[2J`) {
 			t.Errorf("profile %d: the escaped message is not shown:\n%s", profile, screen)
 		}
-		send(m, "enter", "U")
+		send(m, "enter", "u")
 		noBadBytes(t, "update preview", m.render(), profile)
 		send(m, "esc")
 		tick(m, 1, 5)
-		send(m, "U", "y")
+		send(m, "u", "y")
 		noBadBytes(t, "update summary", m.render(), profile)
 		send(m, "enter")
 		// A refused call that comes back as a failed channel.
@@ -482,7 +482,7 @@ func TestSmallTerminalsKeepTheirSizeWithAnOpenQuestion(t *testing.T) {
 	for _, width := range []int{minWidth, 44, 56, 80, 120, 200} {
 		for _, rows := range []int{minHeight, 14, 24} {
 			for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
-				for _, keys := range [][]string{{"y"}, {"U"}, {"U", "y"}, {"space", "a", "y"}, {"u"}, {"u", "y"}} {
+				for _, keys := range [][]string{{"y"}, {"u"}, {"u", "y"}, {"space", "a", "y"}, {"^"}, {"^", "y"}} {
 					m := newTestModel(t, lang, demoBackend(), width, rows)
 					send(m, keys...)
 					checkScreen(t, m.render(), width, rows)
