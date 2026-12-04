@@ -142,5 +142,5 @@ func (f *firstCheck) query(name string) (again bool) {
 		f.log.Warn("first update check: the registry check cannot be stored", "stack", name, "error", err)
 		return false
 	}
-	return slices.ContainsFunc(check.Items, updates.Throttled)
+	return slices.ContainsFunc(check.Items, updates.Transient)
 }

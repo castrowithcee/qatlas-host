@@ -1,8 +1,8 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
   ‹+2 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
 ────────────────────────────────────────────────────────
-      [ d entfernen ] [ s Test senden ] [ n hinzufügen ]
+         [ s Test senden ] [ e ändern ] [ n hinzufügen ]
   NAME      TYP      EREIGNISSE          ZIEL           
   ──────────────────────────────────────────────────────
 > ops-hook  webhook  failed,rolled-back  -              
@@ -21,4 +21,4 @@
                                                         
                                                         
                                                         
-? Hilfe  k Tasten                                    1/2
+? Hilfe  k Aktionen                                  1/2

@@ -147,6 +147,37 @@ func TestNotifyAddTypesAndSettings(t *testing.T) {
 	}
 }
 
+func mustContain(t *testing.T, out string, words ...string) {
+	t.Helper()
+	for _, w := range words {
+		if !strings.Contains(out, w) {
+			t.Fatalf("output %q lacks %q", out, w)
+		}
+	}
+}
+
+func TestNotifyAddDigestSettings(t *testing.T) {
+	startService(t, allow)
+	hook := newReceiver(t, http.StatusNoContent)
+	add := func(name string, extra ...string) string {
+		t.Helper()
+		code, stdout, stderr := runWithStdin(t, hook.URL+"/slack/"+name+"\n", append([]string{"notify", "add", name, "--type", "slack"}, extra...)...)
+		if code != 0 {
+			t.Fatalf("add %s: code %d, stderr %q", name, code, stderr)
+		}
+		return stdout
+	}
+	// The flags set both settings; without them the channel has the defaults; list shows them.
+	mustContain(t, add("digest", "--digest-wait", "90", "--immediate-events", "recovery-failed,failed"), "90", "failed,recovery-failed")
+	mustContain(t, add("plain"), "DIGEST_WAIT", "60", "rollback-failed,recovery-failed")
+	_, listed, _ := run(t, "notify", "list")
+	mustContain(t, listed, "DIGEST_WAIT", "IMMEDIATE_EVENTS", "90")
+	// A webhook refuses a wait.
+	if code, _, _ := runWithStdin(t, hook.URL+"/h\nsigning-key-demo\n", "notify", "add", "hook", "--type", "webhook", "--digest-wait", "5"); code == 0 {
+		t.Fatal("a webhook with a wait is added")
+	}
+}
+
 func TestNotifyErrors(t *testing.T) {
 	startService(t, allow)
 	hook := newReceiver(t, http.StatusNoContent)

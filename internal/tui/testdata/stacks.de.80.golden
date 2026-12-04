@@ -1,13 +1,13 @@
 ◆ qhost                                          ⠋ Lauf a-running-media-srv 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
- [ $ Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
+                      [ ; Lauf abbrechen ] [ p pause ] [ u update ] [ a deploy ]
       STACK                 VERSION         VERFÜGBAR      ZUSTAND   BEFUNDE    
       ──────────────────────────────────────────────────────────────────────    
 > [ ] a-running-media-srv   1.4.2           1.5.0          läuft     keine      
   [ ] b-rollback-media-srv  2.0.1           aktuell        Rollback  keine      
   [ ] c-unreadable-media    -               -              unlesbar  keine      
-  [ ] d-removed-media-srv   3.1             4.0.0 (Major)  entfernt  keine      
+  [ ] d-removed-media-srv   3.1             4.0.0 (neuer)  entfernt  keine      
   [ ] e-stopped-media-srv   1.0             Fehler         gestoppt  keine      
   [ ] f-paused-media-srv    latest          n. v.          pausiert  keine      
   [ ] g-pinned-media-srv    1.41.0, 16.4.2  ungeprüft      gepinnt   keine      
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-enter Details  / Suchen  space markieren  q Beenden  ? Hilfe  k Tasten          
+enter Details  / Suchen  space markieren  q Beenden  ? Hilfe  k Aktionen        

@@ -288,7 +288,7 @@ func (c *Client) blob(ctx context.Context, op string, repo Repo, base *url.URL, 
 	cur, _ := url.Parse(first)
 	for hop := 0; resp.status >= 300 && resp.status < 400; hop++ {
 		if !followable(resp.status) {
-			return nil, httpx.ClassifyStatus(op, resp.status, c.statusTexts(repo))
+			return nil, c.statusError(op, resp.status, repo)
 		}
 		if hop >= maxBlobRedirects {
 			return nil, invalid(op, fmt.Sprintf("the blob request exceeds %d redirects", maxBlobRedirects))
@@ -314,7 +314,7 @@ func (c *Client) blob(ctx context.Context, op string, repo Repo, base *url.URL, 
 			if status == http.StatusUnauthorized || status == http.StatusForbidden {
 				return nil, invalid(op, "the blob host denied the request")
 			}
-			return nil, httpx.ClassifyStatus(op, status, c.statusTexts(repo))
+			return nil, c.statusError(op, status, repo)
 		}
 	}
 	return resp.body, nil
@@ -491,21 +491,21 @@ func (c *Client) doFollow(ctx context.Context, op string, repo Repo, method, raw
 			return resp, nil
 		}
 		if status >= 300 && status < 400 {
-			return response{}, httpx.ClassifyStatus(op, status, c.statusTexts(repo))
+			return response{}, c.statusError(op, status, repo)
 		}
 		if status == http.StatusUnauthorized && attempt == 0 {
 			if auth, err = c.authorize(ctx, op, repo, base, resp.header.Values("Www-Authenticate"), scope); err != nil {
 				return response{}, err
 			}
 			if auth == "" {
-				return response{}, httpx.ClassifyStatus(op, status, c.statusTexts(repo))
+				return response{}, c.statusError(op, status, repo)
 			}
 			continue
 		}
 		if status >= 200 && status < 300 {
 			return resp, nil
 		}
-		return response{}, httpx.ClassifyStatus(op, status, c.statusTexts(repo))
+		return response{}, c.statusError(op, status, repo)
 	}
 }
 
@@ -523,7 +523,7 @@ func (c *Client) cachedAuth(host, scope string) string {
 func (c *Client) roundTrip(ctx context.Context, op string, repo Repo, method, rawURL, accept, auth string, limit int64) (response, int, error) {
 	resp, status, err := c.exchange(ctx, op, repo, method, rawURL, accept, auth, limit)
 	if err == nil && status >= 300 && status < 400 {
-		return response{}, 0, httpx.ClassifyStatus(op, status, c.statusTexts(repo))
+		return response{}, 0, c.statusError(op, status, repo)
 	}
 	return resp, status, err
 }
@@ -553,7 +553,7 @@ func (c *Client) exchange(ctx context.Context, op string, repo Repo, method, raw
 		if c.limits != nil {
 			c.limits.For(req.URL.Host).HoldFor(min(httpx.RetryAfter(res.Header), maxRetryHold))
 		}
-		return response{}, 0, retryAfterError{httpx.ClassifyStatus(op, res.StatusCode, c.statusTexts(repo)), httpx.RetryAfter(res.Header)}
+		return response{}, 0, retryAfterError{c.statusError(op, res.StatusCode, repo), httpx.RetryAfter(res.Header)}
 	}
 	out := response{header: res.Header}
 	if method != http.MethodHead && res.StatusCode >= 200 && res.StatusCode < 300 {
@@ -652,7 +652,7 @@ func (c *Client) bearer(ctx context.Context, op string, repo Repo, base *url.URL
 		return "", err
 	}
 	if status != http.StatusOK {
-		return "", httpx.ClassifyStatus(op, status, c.statusTexts(repo))
+		return "", c.statusError(op, status, repo)
 	}
 	var tok struct {
 		Token       string `json:"token"`

@@ -1,24 +1,24 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe[4 Einstellungen]5 Container 6 Vorschläge 7 System
   Allgemein Zugangsdaten Wartungsfenster(Benachrichtigungen)Webhooks Backups    
 ────────────────────────────────────────────────────────────────────────────────
   Einstellungen des Kanals                                                      
                                                                                 
-                    ╭──────────────────────────────────────────────────────────╮
-  Webhook-URL       │ (eingegeben, verborgen)                                  │
+                       ╭───────────────────────────────────────────────────────╮
+  Webhook-URL          │ (eingegeben, verborgen)                               │
         ╔═ Benachrichtigungskanal anlegen ═════════════════════════════╗───────╯
         ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║═══════╗
 > Signat║                                                              ║       ║
         ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║═══════╝
         ║ wieder.                                                      ║        
         ║ $ sudo qhost notify add --type webhook --events succeeded    ║───────╮
-  Logs m║   --output json -- deploy-hook                               ║     ▾ │
+  Wartez║   --output json -- deploy-hook                               ║       │
         ║                                                              ║───────╯
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
-        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
-        ╚══════════════════════════════════════════════════════════════╝        
+        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╮
+  Logs m║ y ja, mit sudo  n/esc/enter abbrechen                        ║     ▾ │
+        ╚══════════════════════════════════════════════════════════════╝───────╯
                                                                                 
                                                                                 
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
-? Hilfe  k Tasten                                                               
+? Hilfe  k Aktionen                                                             

@@ -34,6 +34,7 @@ func newFixture(t *testing.T) *fixture {
 	f := &fixture{t: t, root: t.TempDir(), proc: t.TempDir(), state: "active", pid: "42", root0: true}
 	f.write(HostUnitPath, packaging.HostUnit, 0o644)
 	f.write(ProgramPath, []byte("program"), 0o755)
+	f.write("/etc/group", []byte("root:x:0:\nsudo:x:27:\nqhost:x:990:\n"), 0o644)
 	f.dir(HostRunDir, 0o750)
 	f.dir("/var/lib/qhost", 0o700)
 	if err := os.Symlink(filepath.Join(f.root, ProgramPath), f.procExe("42")); err != nil {
@@ -137,7 +138,7 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 17 || r.HasError() {
+	if len(r.Findings) != 19 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

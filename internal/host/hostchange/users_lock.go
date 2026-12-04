@@ -25,32 +25,16 @@ type lockState struct {
 func hashLocked(h string) bool { return strings.HasPrefix(h, "!") || strings.HasPrefix(h, "*") }
 
 func (u userActions) planLock(args []string, _ []byte) (Plan, error) {
-	name, err := lockArgs(ActionUserLock, args)
+	rest, permanent := splitPermanent(args)
+	name, err := lockArgs(ActionUserLock, rest)
 	if err != nil {
 		return Plan{}, err
 	}
-	return Plan{
+	plan := Plan{
 		Sentence: "Lock " + name + ": no login is possible any more, with a password or an SSH key.",
 		Commands: []Command{{Argv: []string{"usermod", "-L", "-e", lockExpire, name}}},
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			usr, err := u.target(name, anyUID)
-			if err != nil {
-				return nil, err
-			}
-			if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-				return nil, Refusef("you cannot lock yourself")
-			}
-			st, err := u.lockSnapshot(usr.Name, usr.UID)
-			if err != nil {
-				return nil, err
-			}
-			if hashLocked(st.Hash) && usr.Expired != nil && *usr.Expired {
-				return nil, Refusef("nothing to change: %s is locked already", name)
-			}
-			if err := u.guardRevoke(ctx, usr); err != nil {
-				return nil, err
-			}
-			return json.Marshal(st)
+			return u.captureLock(ctx, name, permanent)
 		},
 		Check: func(context.Context) error {
 			now, err := u.shadow(name)
@@ -62,7 +46,12 @@ func (u userActions) planLock(args []string, _ []byte) (Plan, error) {
 			}
 			return nil
 		},
-	}, nil
+	}
+	if permanent {
+		plan.Sentence += permanentSuffix
+		plan.NotReversible = "locked with permanent: the previous lock state is not recorded"
+	}
+	return plan, nil
 }
 
 // releaseHash is the hash an unlock leaves: one leading "!" less, as usermod -U does where something remains,
@@ -128,7 +117,7 @@ func (u userActions) lockSnapshot(name string, uid int) (lockState, error) {
 		return lockState{}, err
 	}
 	if !validHash(sh.Hash) || !validDay(sh.Expire) {
-		return lockState{}, Refusef("the password or expiry entry of %s is empty or unusual and could not be restored", name)
+		return lockState{}, RefusePermanentf("the password or expiry entry of %s is empty or unusual and could not be restored", name)
 	}
 	return lockState{Name: name, UID: uid, Hash: sh.Hash, Expire: sh.Expire}, nil
 }
@@ -173,7 +162,7 @@ func (u userActions) inverseLock(prev json.RawMessage) (Plan, error) {
 			}
 			if st.Expire != "" && !lockedOut(usr) {
 				if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-					return nil, Refusef("you cannot lock yourself")
+					return nil, Refusef("you cannot lock yourself" + wayOtherAdminActs)
 				}
 				if err := u.guardRevoke(ctx, usr); err != nil {
 					return nil, err

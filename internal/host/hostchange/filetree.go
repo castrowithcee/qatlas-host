@@ -244,13 +244,13 @@ func (s *scanner) walk(dir int, name, rel string) error {
 	path := joinPath(s.path, rel)
 	n, err := statxAt(dir, name)
 	if errors.Is(err, errNoEntry) {
-		return missingError{&RefusedError{fmt.Sprintf("%s does not exist", path)}}
+		return missingError{&RefusedError{Msg: fmt.Sprintf("%s does not exist", path)}}
 	}
 	if err != nil {
 		return fmt.Errorf("read %s: %w", path, err)
 	}
 	if len(s.out.entries) > 0 && !sameMount(n, s.out.entries[0].node) {
-		return Refusef("%s lies on another file system or mount; mounts are not changed together with the tree", path)
+		return Refusef("%s lies on another file system or mount; mounts are not changed together with the tree"+reasonMount, path)
 	}
 	if len(s.out.entries) >= s.o.limit {
 		return fmt.Errorf("%w (more than %d)", ErrTooManyEntries, s.o.limit)
@@ -264,7 +264,7 @@ func (s *scanner) walk(dir int, name, rel string) error {
 	switch n.kind {
 	case kindOther:
 		if !s.o.specials {
-			return Refusef("%s is a device, FIFO or socket; only files, folders and links are copied or removed", path)
+			return Refusef("%s is a device, FIFO or socket; only files, folders and links are copied or removed"+reasonDevice, path)
 		}
 	case kindLink:
 		if e.link, err = readLink(dir, name, path); err != nil {
@@ -622,7 +622,7 @@ func (c *copier) copy(sdir int, sname string, ddir int, dname, rel string) error
 		}
 		return unix.Fchmod(out, copyMode(n.mode))
 	}
-	return Refusef("%s is a device, FIFO or socket; only files, folders and links are copied", spath)
+	return Refusef("%s is a device, FIFO or socket; only files, folders and links are copied"+reasonDevice, spath)
 }
 
 func (c *copier) copyFile(sdir int, sname, spath string, ddir int, dname string, n node) error {

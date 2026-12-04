@@ -29,22 +29,27 @@ const (
 
 // Rule IDs. They are stable and may be matched by other tools.
 const (
-	RuleUnsetImageVariable = "unset-image-variable"
-	RuleDuplicateKey       = "duplicate-key"
-	RuleUnreadableSecrets  = "unreadable-secrets-env"
-	RuleOpenSecretsEnv     = "open-secrets-env"
-	RuleTrackedSecretsEnv  = "tracked-secrets-env"
-	RuleSecretsNotIgnored  = "secrets-env-not-ignored"
-	RuleTrackedData        = "tracked-data"
-	RuleMissingComposeFile = "missing-compose-file"
-	RuleInvalidComposeFile = "invalid-compose-file"
-	RuleInvalidRules       = "invalid-rules-file"
-	RuleUnknownRulesVar    = "unknown-rules-variable"
-	RuleOldRulesFile       = "old-rules-file"
-	RuleUnreadableStack    = "unreadable-stack"
-	RuleIgnoredFolder      = "ignored-stack-folder"
-	RuleWeakHealthcheck    = "weak-healthcheck"
-	RuleNoContentCheck     = "no-content-check"
+	RuleUnsetImageVariable   = "unset-image-variable"
+	RuleDuplicateKey         = "duplicate-key"
+	RuleUnreadableSecrets    = "unreadable-secrets-env"
+	RuleOpenSecretsEnv       = "open-secrets-env"
+	RuleTrackedSecretsEnv    = "tracked-secrets-env"
+	RuleSecretsNotIgnored    = "secrets-env-not-ignored"
+	RuleTrackedData          = "tracked-data"
+	RuleMissingComposeFile   = "missing-compose-file"
+	RuleInvalidComposeFile   = "invalid-compose-file"
+	RuleInvalidRules         = "invalid-rules-file"
+	RuleUnknownRulesVar      = "unknown-rules-variable"
+	RuleOldRulesFile         = "old-rules-file"
+	RuleUnreadableStack      = "unreadable-stack"
+	RuleIgnoredFolder        = "ignored-stack-folder"
+	RuleWeakHealthcheck      = "weak-healthcheck"
+	RuleNoContentCheck       = "no-content-check"
+	RuleCalendarVersionLine  = "calendar-version-line"
+	RuleDefaultVersion       = "default-version-updated"
+	RuleGroupVersionMismatch = "group-version-mismatch"
+	RuleSuggestVersionGroup  = "suggest-version-group"
+	RuleUnmetHTTPTarget      = "unmet-http-target"
 
 	RuleWritableFileNotSaved = "writable-file-not-saved"
 	RuleDataDirNotSaved      = "data-dir-not-saved"
@@ -78,6 +83,8 @@ type Function struct {
 	Action string
 	// Source is where the backup comes from, for FuncBackup only; one of the stacks.Backup constants.
 	Source string
+	// NotUpdated lists every image of the stack an update leaves alone, for FuncUpdate only, without a cut-off.
+	NotUpdated []NotUpdatedImage
 }
 
 // Report is the answer for one stack: its functions in the order deploy, update, rollback, backup, redact, and
@@ -108,11 +115,17 @@ type Option func(*options)
 
 type options struct {
 	hostBackupOff bool
+	rootless      bool
 	slowProbes    map[string][]SlowProbe
+	patches       map[string][]PatchHint
+	windowSkips   map[string]SkippedWindows
 }
 
 // HostBackupOff tells Check that the host switched backups off for all stacks.
 func HostBackupOff(off bool) Option { return func(o *options) { o.hostBackupOff = off } }
+
+// Rootless tells Check that the container engine is rootless, where only a published port is reachable.
+func Rootless(on bool) Option { return func(o *options) { o.rootless = on } }
 
 // Check returns one report per stack, in the order of list. remote says the repository pushes to a remote, so a
 // versioned secret leaves the host. It fails only when git cannot answer; a stack that cannot be read is a
@@ -140,12 +153,13 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	}
 	out = append(out, errFindings(s)...)
 	out = append(out, folderFindings(s)...)
-	out = append(out, healthFindings(s)...)
-	out = append(out, contentHints(s)...)
+	out = append(out, probeFindings(s, o)...)
+	out = append(out, hints(s)...)
 	if s.Err == nil {
 		out = append(out, backupFindings(s)...)
 	}
 	out = append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...)
+	out = append(out, windowSkipFindings(s.Name, o.windowSkips[s.Name])...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
 	out = append(out, secretsFileFindings(s, secretsErr)...)
@@ -212,7 +226,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	bk := backupFunction(s, o.hostBackupOff)
 	return Report{Stack: s.Name, Findings: out, Functions: []Function{
 		deploy,
-		updateFunction(s, deploy.Works, keys),
+		updateFunction(s, deploy.Works, keys, o.patches[s.Name]),
 		rollbackFunction(deploy.Works, bk),
 		bk,
 		redactFunction(s, len(keys), secretsExist, secretsErr),
@@ -317,10 +331,7 @@ func deployFunction(s stacks.Stack, findings []Finding) Function {
 	return Function{Name: FuncDeploy, Works: true, Reason: reason}
 }
 
-// problem is why an image is not updated, and what a person would change.
-type problem struct{ cause, fix string }
-
-func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function {
+func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string, patches []PatchHint) Function {
 	f := Function{Name: FuncUpdate, Mode: s.UpdateMode()}
 	switch {
 	case !deployOK:
@@ -332,23 +343,18 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		return f
 	}
 
-	// skipped are images the update leaves alone; blocked stops the update of the whole stack.
-	skipped, floating := findingProblems(s)
-	var blocked *problem
+	// skipped are images the update leaves alone.
+	skipped, floating := findingProblems(s, patches)
 	var vars []string
 	for _, img := range s.Images {
 		switch {
 		case img.Source == stacks.SourceUnset:
 			if slices.Contains(secretKeys, img.Var) {
-				skipped = append(skipped, problem{fmt.Sprintf("service %s, image %s: variable %s is set in secrets.env, not in .env", img.Service, img.Image, img.Var),
-					"Move " + img.Var + " from secrets.env to .env."})
+				skipped = append(skipped, secretsEnvProblem(img))
 			}
 		case floating[img.Service]:
-		case img.Source == stacks.SourceDefault:
-			if blocked == nil {
-				blocked = &problem{fmt.Sprintf("service %s, image %s: the version of %s comes from a default in the compose file, not from .env", img.Service, img.Image, img.Var),
-					"Set " + img.Var + " in .env and drop the default from the image reference."}
-			}
+		case img.Source == stacks.SourceDefault && slices.Contains(secretKeys, img.Var):
+			skipped = append(skipped, secretsEnvProblem(img))
 		case !isComplete(img.Value):
 			skipped = append(skipped, incompleteProblem(img))
 		case !slices.Contains(vars, img.Var):
@@ -356,13 +362,11 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 		}
 	}
 
-	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)
+	f.NotUpdated = notUpdatedImages(skipped)
+	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)+originHint(s.Images, vars)
 	switch {
-	case blocked != nil:
-		f.Reason, f.Action = blocked.cause, blocked.fix
-		return f
 	case len(vars) == 0 && len(skipped) > 0:
-		f.Reason, f.Action = skipped[0].cause+": deploy only", skipped[0].fix
+		f.Reason, f.Action = skipped[0].cause()+": deploy only", skipped[0].fix()
 		if len(skipped) > 1 {
 			f.Reason += fmt.Sprintf(" (%d more image(s) alike)", len(skipped)-1)
 		}
@@ -382,7 +386,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	f.Reason += shared
 	if len(skipped) > 0 {
 		f.Reason += notUpdated(skipped)
-		f.Action = skipped[0].fix
+		f.Action = skipped[0].fix()
 	}
 	return f
 }

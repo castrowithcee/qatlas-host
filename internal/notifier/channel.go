@@ -38,6 +38,8 @@ const (
 	EventRecovered       = "recovered"
 	EventRecoveryFailed  = "recovery-failed"
 	EventUpdateAvailable = "update-available"
+	// EventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
+	EventPatchAvailable = "patch-available"
 	// EventNotReady is a run that started the stack but whose HTTP check stayed red; EventReady is the stack
 	// answering as wanted afterwards.
 	EventNotReady = "not-ready"
@@ -59,13 +61,15 @@ const (
 	CauseNotReady = "not-ready"
 	// CauseTimeout is a failed, rolled-back or rollback-failed run that ran out of its time limit.
 	CauseTimeout = "timeout"
+	// CauseCancelled is a failed, rolled-back or rollback-failed run that an operator cancelled.
+	CauseCancelled = "cancelled"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
 	CauseOOM = "oom"
 )
 
 // AllEvents lists every event in the order settings and answers show them.
 var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRollbackFailed, EventContainerFailed, EventRecovered,
-	EventRecoveryFailed, EventUpdateAvailable, EventNotReady, EventReady, EventCheckFailed}
+	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // The security of an SMTP channel.
 const (
@@ -105,6 +109,10 @@ type Channel struct {
 	// rollback-failed. Off unless the operator turns it on: container logs are foreign text and the message
 	// leaves the host.
 	SendLogs bool `json:"send_logs,omitempty"`
+	// DigestWait is the time in seconds without a new event after which the channel sends what it collected;
+	// 0 sends at once. ImmediateEvents are the events that never wait.
+	DigestWait      int      `json:"digest_wait"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
 // Secrets are the secret parts a channel is added with. Secret is the URL of a webhook or Slack channel, the
@@ -151,7 +159,7 @@ func NormalizeEvents(events []string) ([]string, error) {
 	}
 	for _, e := range events {
 		if !slices.Contains(AllEvents, e) {
-			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available, not-ready, ready, check-failed")
+			return nil, invalid("an event is not one of succeeded, failed, rolled-back, rollback-failed, container-failed, recovered, recovery-failed, update-available, patch-available, not-ready, ready, check-failed")
 		}
 	}
 	return out, nil
@@ -272,7 +280,7 @@ func Validate(c Channel, s *Secrets) (Channel, error) {
 	default:
 		return c, invalid("the channel type must be webhook, slack, telegram or smtp")
 	}
-	return c, nil
+	return checkDigest(c)
 }
 
 // plain reports whether s is valid text without control characters.

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strconv"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -24,10 +25,10 @@ func newNotifyCommand(program *cobracli.Program, state *notRunning, secrets *red
 		Short: "Manage the notification channels of the host",
 		Long: "A channel receives the events it selected: a webhook, a Slack channel, a Telegram chat or an e-mail\n" +
 			"address. The parts that grant the right to send are stored as credentials by the service and never shown\n" +
-			"again. list needs no sudo for an administrator in the group qhost; add, remove and test need sudo. See 'qhost help notifications'.",
+			"again. list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. See 'qhost help notifications'.",
 	}
 	group.AddCommand(newNotifyList(program, state), newNotifyAdd(program, state, secrets),
-		newNotifyRemove(program, state), newNotifyTest(program, state))
+		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state))
 	return group
 }
 
@@ -36,7 +37,7 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "List the notification channels",
-		Long:  "list shows each channel with its type, its events and its settings, never its secret parts.",
+		Long:  "list shows each channel with its type, events, digest wait, immediate events and settings, never its secret parts.",
 		Args:  cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := routeInstance(c, engine); err != nil {
@@ -49,10 +50,11 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 			rows := make([]output.Row, 0, len(res.Channels))
 			for _, ch := range res.Channels {
 				rows = append(rows, output.Row{"name": ch.Name, "type": ch.Type,
-					"events": strings.Join(ch.Events, ","), "settings": channelSettings(ch)})
+					"events": strings.Join(ch.Events, ","), "digest_wait": fmt.Sprint(ch.DigestWait),
+					"immediate_events": strings.Join(ch.ImmediateEvents, ","), "settings": channelSettings(ch)})
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(),
-				output.Collection{Columns: []string{"name", "type", "events", "settings"}, Rows: rows})
+				output.Collection{Columns: []string{"name", "type", "events", "digest_wait", "immediate_events", "settings"}, Rows: rows})
 		},
 	}
 	addEngineFlag(cmd, &engine, instanceEngineUsage, notifyEngineNote)
@@ -67,7 +69,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		Short: "Add a notification channel; its secret parts are read from the terminal or stdin",
 		Long: "add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a\n" +
 			"letter. --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready,\n" +
-			"container-failed, recovered, recovery-failed, update-available and check-failed; without it the channel receives all of them.\n\n" +
+			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
 			"--port, --security starttls (default) or tls, and --user.\n\n" +
@@ -136,8 +138,33 @@ func addNotifyAddFlags(add *cobra.Command, a *control.NotifyAddArgs) {
 	f.StringSliceVar(&a.To, "to", nil, "smtp: recipient addresses, comma separated or repeated")
 	f.StringVar(&a.ChatID, "chat-id", "", "telegram: chat to write to")
 	f.StringVar(&a.BaseURL, "base-url", "", "telegram: address of a Bot API server instead of the public one")
+	f.Var(&optionalInt{&a.DigestWait}, "digest-wait", "seconds without a new event before the channel sends what it collected, 0 to 600, 0 sends at once; "+
+		"default 60 for smtp, telegram and slack, 0 for a webhook, which takes only 0")
+	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events that never wait, comma separated, among the events of the channel; "+
+		"default rollback-failed and recovery-failed")
 	f.BoolVar(&a.SendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed (off by default, see the warning in the help)")
 }
+
+// optionalInt is a flag that leaves its pointer nil until it is given.
+type optionalInt struct{ p **int }
+
+func (o optionalInt) String() string {
+	if o.p == nil || *o.p == nil {
+		return ""
+	}
+	return strconv.Itoa(**o.p)
+}
+
+func (o optionalInt) Set(s string) error {
+	n, err := strconv.Atoi(s)
+	if err != nil {
+		return err
+	}
+	*o.p = &n
+	return nil
+}
+
+func (optionalInt) Type() string { return "int" }
 
 func newNotifyRemove(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
@@ -309,7 +336,8 @@ func channelSettings(ch control.NotifyChannelInfo) string {
 
 func channelFields(ch control.NotifyChannelInfo) []output.Field {
 	fields := []output.Field{{Name: "name", Value: ch.Name}, {Name: "type", Value: ch.Type},
-		{Name: "events", Value: strings.Join(ch.Events, ",")}}
+		{Name: "events", Value: strings.Join(ch.Events, ",")}, {Name: "digest_wait", Value: fmt.Sprint(ch.DigestWait)},
+		{Name: "immediate_events", Value: strings.Join(ch.ImmediateEvents, ",")}}
 	if s := channelSettings(ch); s != "" {
 		fields = append(fields, output.Field{Name: "settings", Value: s})
 	}

@@ -2,7 +2,7 @@
 title: Commit the changes
 order: 11
 keywords: [commit, push, refused, secrets, protected branch, runs]
-screens: [title:title.commit, title:title.commitrefused]
+screens: [title:title.commit, title:title.commitrefused, title:title.commitforce]
 ---
 # Commit the changes
 
@@ -16,6 +16,7 @@ The question names the number of files and the folder, and lists the files. The 
 
 A commit that would push secret-like files is refused. Keep secret values in secrets.env, which never leaves the host.
 If the remote refuses the push, as a protected branch does, change that at the git platform.
-If the folder moved on, a stack of the files no longer loads or a run of it is under way, nothing is committed. Check the list, fix the file, or commit again when the run has ended.
+If the folder moved on or a run of a stack of the files is under way, nothing is committed. Check the list, or commit again when the run has ended.
+If a stack of the files no longer loads, a second question with a warning offers to commit anyway, so a broken compose file can be repaired. It needs root, the action log records it, and new files other than compose, .env and settings files stay refused.
 
 Details: `qhost help sources`, `man qhost-source-commit`.

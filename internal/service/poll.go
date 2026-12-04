@@ -250,7 +250,7 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 	}
 	p.mu.Unlock()
 	cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	fresh, err := p.upd.detector.Check(cctx, list)
+	fresh, err := p.upd.hintDetector().Check(cctx, list)
 	cancel()
 	p.mu.Lock()
 	for _, st := range list {
@@ -273,6 +273,7 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 		if err := p.upd.eng.RecordUpdates(st.Name, check); err != nil {
 			p.log.Warn(p.label+": the registry check cannot be stored", "stack", st.Name, "error", err)
 		}
+		p.reportPatches(st, check)
 		switch st.UpdateMode() {
 		case stacks.ModeManual:
 			p.report(ctx, st, engine.UpdateCheck{Checked: check.Checked, Items: p.newlyAvailable(st.Name, check)})
@@ -370,7 +371,7 @@ func (p *pollService) backoff(fresh map[string]engine.UpdateCheck) {
 				continue
 			}
 			switch {
-			case updates.Throttled(it):
+			case updates.Transient(it):
 				throttled[repo.Host] = true
 			case it.Status == engine.UpdateAvailable || it.Status == engine.UpdateCurrent:
 				if _, seen := throttled[repo.Host]; !seen {

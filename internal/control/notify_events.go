@@ -6,4 +6,6 @@ const (
 	NotifyEventReady    = "ready"
 	// NotifyEventCheckFailed is a stack whose registry check failed until the end of the maintenance window.
 	NotifyEventCheckFailed = "check-failed"
+	// NotifyEventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
+	NotifyEventPatchAvailable = "patch-available"
 )

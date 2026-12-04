@@ -33,7 +33,7 @@ func TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed(t *testing.T) {
 	if err != nil || len(list) != 2 {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
-	if want := []string{"succeeded", "update-available", "ready", "check-failed"}; !slices.Equal(list[0].Events, want) {
+	if want := []string{"succeeded", "update-available", "patch-available", "ready", "check-failed"}; !slices.Equal(list[0].Events, want) {
 		t.Fatalf("alerts = %v, want %v", list[0].Events, want)
 	}
 	if want := []string{"succeeded", "failed", "not-ready", "ready"}; !slices.Equal(list[1].Events, want) {
@@ -45,7 +45,7 @@ func TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed(t *testing.T) {
 	if err := s.Remove("quiet"); err != nil {
 		t.Fatal(err)
 	}
-	if b, _ := os.ReadFile(path); !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) || !strings.Contains(string(b), "check-failed") {
+	if b, _ := os.ReadFile(path); !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":5`) || !strings.Contains(string(b), "check-failed") {
 		t.Fatalf("written file:\n%s", b)
 	}
 }
@@ -90,7 +90,7 @@ func TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips(t *testing.T)
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(path)
-	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) {
+	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":5`) {
 		t.Fatalf("written file:\n%s", b)
 	}
 	s2, _ := notifier.OpenSettings(dir)

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -31,10 +32,15 @@ var (
 // ReturnPlan is what a return does: the variables it sets, from the value the stack has to the value before
 // the target run's update, and, with DataRestore, the backup it restores.
 type ReturnPlan struct {
-	Run    string
-	Steps  []VersionStep
+	Run   string
+	Steps []VersionStep
+	// Unset names the variables whose line in .env the return removes, because the update added it: their
+	// steps go back to the compose file's default.
+	Unset  []string
 	Data   ReturnData
 	Backup string
+	// Head is the commit the working copy is at when CheckReturn made the plan; Return leaves it empty.
+	Head string
 }
 
 // ReturnResult is the outcome of a return that was started. Commit is the return's pushed commit, or the
@@ -48,6 +54,8 @@ type ReturnResult struct {
 // restores after the commit, empty for DataKeep.
 type returnJob struct {
 	changes []VersionStep
+	// unset are the variables whose line the commit removes from .env instead of setting it.
+	unset   []string
 	restore string
 	// message, when set, is the commit message instead of the return's.
 	message string
@@ -84,7 +92,12 @@ func (e *Engine) CheckReturn(ctx context.Context, name, runID string, data Retur
 	if _, err := e.updateBase(ctx, b, name, st.Folder, head, true); err != nil {
 		return ReturnPlan{}, err
 	}
-	return e.returnPlan(ctx, b, st, runID, data)
+	plan, err := e.returnPlan(ctx, b, st, runID, data)
+	if err != nil {
+		return ReturnPlan{}, err
+	}
+	plan.Head = head
+	return plan, nil
 }
 
 // Return sets the stack back to the image versions it had before the update run runID, as a run of its own with
@@ -152,7 +165,7 @@ func (e *Engine) Return(ctx context.Context, name, runID string, data ReturnData
 		e.cfg.Logger.Error("return not started", "stack", name, "error", err)
 		return res, nil
 	}
-	r.held, r.change, r.back = held, &plan.Steps[0], &returnJob{changes: plan.Steps}
+	r.held, r.change, r.back = held, &plan.Steps[0], &returnJob{changes: plan.Steps, unset: plan.Unset}
 	if data == DataRestore {
 		r.back.restore = plan.Backup
 	}
@@ -160,7 +173,7 @@ func (e *Engine) Return(ctx context.Context, name, runID string, data ReturnData
 	held = r.held
 	rec := r.record(out, true)
 	slotFree = true
-	e.notify(Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error})
+	e.notify(r.event(rec, out))
 	res.RunID, res.Commit, res.Result, res.Error = rec.ID, rec.Commit, rec.Result, rec.Error
 	return res, nil
 }
@@ -182,11 +195,11 @@ func (e *Engine) returnPlan(ctx context.Context, b Binding, st stacks.Stack, run
 	if !changesVersions(target.Trigger) || !rolledOut(target.Result) {
 		return ReturnPlan{}, ErrNotReturnable
 	}
-	steps, err := e.returnSteps(ctx, b, st, target.Commit)
+	steps, unset, err := e.returnSteps(ctx, b, st, target.Commit)
 	if err != nil {
 		return ReturnPlan{}, err
 	}
-	plan := ReturnPlan{Run: target.ID, Steps: steps, Data: data}
+	plan := ReturnPlan{Run: target.ID, Steps: steps, Unset: unset, Data: data}
 	if data == DataKeep {
 		return plan, nil
 	}
@@ -204,47 +217,77 @@ func (e *Engine) returnPlan(ctx context.Context, b Binding, st stacks.Stack, run
 }
 
 // returnSteps compares the .env of the update's commit with its parent's: every image version variable it
-// changed goes back to the parent's value, unless the stack has that value already.
-func (e *Engine) returnSteps(ctx context.Context, b Binding, st stacks.Stack, commit string) ([]VersionStep, error) {
-	wc := b.Copy
-	parent, err := wc.ParentOf(ctx, commit)
+// changed goes back to the parent's value, unless the stack has that value already. A variable whose line the
+// update added goes back to the compose file's default, and its name is in unset.
+func (e *Engine) returnSteps(ctx context.Context, b Binding, st stacks.Stack, commit string) (steps []VersionStep, unset []string, err error) {
+	env, err := e.envsOfUpdate(ctx, b, st, commit)
 	if err != nil {
-		return nil, fmt.Errorf("read the update's commit: %w", err)
+		return nil, nil, err
 	}
-	path := st.RepoPath(envName)
-	var env [2]map[string]string
-	for i, c := range []string{parent, commit} {
-		content, err := wc.FileAt(ctx, c, path)
-		if err != nil {
-			return nil, fmt.Errorf("read %s of the update: %w", envName, err)
-		}
-		if env[i], err = stacks.ParseEnv(content); err != nil {
-			return nil, fmt.Errorf("read %s of the update: %w", envName, e.errText(err))
-		}
-	}
-	var steps []VersionStep
 	changed := false
 	for _, img := range st.Images {
-		if img.Source != stacks.SourceEnv || slices.ContainsFunc(steps, func(s VersionStep) bool { return s.Variable == img.Var }) {
+		if img.Source == stacks.SourceUnset || slices.ContainsFunc(steps, func(s VersionStep) bool { return s.Variable == img.Var }) {
 			continue
 		}
 		before, had := env[0][img.Var]
 		after, has := env[1][img.Var]
-		if !had || !has || before == after || before == "" {
+		to, remove, ok := returnTarget(img, before, had, after, has)
+		if !ok {
 			continue
 		}
 		changed = true
-		if img.Value != before {
-			steps = append(steps, VersionStep{Variable: img.Var, From: img.Value, To: before})
+		if img.Value != to && (!remove || img.Source == stacks.SourceEnv) {
+			steps = append(steps, VersionStep{Variable: img.Var, From: img.Value, To: to})
+			if remove {
+				unset = append(unset, img.Var)
+			}
 		}
 	}
 	switch {
 	case !changed:
-		return nil, ErrNotReturnable
+		return nil, nil, ErrNotReturnable
 	case len(steps) == 0:
-		return nil, ErrNothingToReturn
+		return nil, nil, ErrNothingToReturn
 	}
-	return steps, nil
+	return steps, unset, nil
+}
+
+// envsOfUpdate reads the .env of the update's commit's parent and of the commit itself.
+func (e *Engine) envsOfUpdate(ctx context.Context, b Binding, st stacks.Stack, commit string) (env [2]map[string]string, err error) {
+	wc := b.Copy
+	parent, err := wc.ParentOf(ctx, commit)
+	if err != nil {
+		return env, fmt.Errorf("read the update's commit: %w", err)
+	}
+	for i, c := range []string{parent, commit} {
+		content, err := wc.FileAt(ctx, c, st.RepoPath(envName))
+		if err != nil {
+			return env, fmt.Errorf("read %s of the update: %w", envName, err)
+		}
+		if env[i], err = stacks.ParseEnv(content); err != nil {
+			return env, fmt.Errorf("read %s of the update: %w", envName, e.errText(err))
+		}
+	}
+	return env, nil
+}
+
+// returnTarget is the version a variable goes back to, given its value in the parent and in the update's
+// commit. remove is set when the update added the line, so the return removes it and the default applies. ok is
+// false when the update did not change the variable in a way that can be taken back.
+func returnTarget(img stacks.ImageVar, before string, had bool, after string, has bool) (to string, remove, ok bool) {
+	switch {
+	case !has || before == after:
+		return "", false, false
+	case !had:
+		return img.Default, true, img.Default != "" && after != ""
+	case before == "":
+		return "", false, false
+	case img.Whole:
+		// The whole value is the image; only a value of the image's own repository holds a tag to go back to.
+		tag, found := strings.CutPrefix(before, img.Image+":")
+		return tag, false, found && tag != ""
+	}
+	return before, false, true
 }
 
 func (e *Engine) errText(err error) error { return errors.New(e.text(err.Error())) }

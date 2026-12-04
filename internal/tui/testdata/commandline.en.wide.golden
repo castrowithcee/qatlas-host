@@ -1,14 +1,14 @@
-◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗2  maintenance window closed
+◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗         ⠋ Run web-shop 0:42
    1 ◉ Overview  [2 ▤ Stacks║ : search or run a command…                                   ║◎ System                    
 ────────────────────────────║                                                              ║────────────────────────────
-                            ║ > overview    Open the area Overview                       1 ║ ] [ U update ] [ a deploy ]
+                            ║ > overview    Open the area Overview                       1 ║ ] [ u update ] [ a deploy ]
       STACK        CURRENT  ║   stacks      Open the area Stacks                         2 ║        FINDINGS            
       ──────────────────────║   runs        Open the area Runs                           3 ║──────────────────          
 > [ ] demo-stack   1.4.2    ║   settings    Open the area Settings                       4 ║        1 warning           
   [ ] mail-relay   3.1      ║   containers  Open the area Containers                     5 ║        none                
   [ ] old-tool     -        ║   proposals   Open the area Proposals                      6 ║        none                
   [ ] photo-album  2.0.1    ║   system      Open the area System                         7 ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ 1-7 of 72                                                    ║00      none                
+  [ ] web-shop     5.2.0, 16║ 1-7 of 81                                                    ║00      none                
   [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
                             ║ enter open or confirm  esc back                              ║                            
-enter details  / search  spa╚══════════════════════════════════════════════════════════════╝ys           ↑/↓ choose  1/6
+enter details  / search  spa╚══════════════════════════════════════════════════════════════╝tions        ↑/↓ choose  1/6

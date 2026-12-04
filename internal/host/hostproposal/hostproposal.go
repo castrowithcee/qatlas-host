@@ -26,6 +26,7 @@ var notProposable = map[string]string{
 	hostchange.ActionFileCreateFolder: "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRename:       "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileCopy:         "files and folders are changed by a person; agents get no access to files",
+	hostchange.ActionFileReplace:      "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRemove:       "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionStateAside:       "a stored state file is set aside by a person, through qhost doctor --fix",
 }
@@ -56,6 +57,9 @@ func (c Checker) Check(action string, args, keys []string) ([]string, error) {
 	switch {
 	case action == hostchange.ActionUserCreate && len(args) > 1 && slices.Contains(args[1:], hostchange.OptionAdmin):
 		return nil, errors.New("user.create cannot be proposed with the admin switch: administrator rights are given by a person")
+	case slices.Contains(args, hostchange.OptionPermanent):
+		return nil, fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
+			action, hostchange.OptionPermanent)
 	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups, args[0]):
 		return nil, fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
 			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)

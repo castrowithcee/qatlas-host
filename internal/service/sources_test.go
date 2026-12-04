@@ -226,7 +226,7 @@ func TestUnreadableEngineStateOfOneSourceLeavesTheOther(t *testing.T) {
 	h.waitStatus("both sources deploy", bothSourcesSettled)
 	awaitFirstChecks(t, h, idle)
 	path := filepath.Join(h.state, "sources", sourceID(dir), "deploy", "state.json")
-	const doc = `{"schema":4,"stacks":{}}`
+	const doc = `{"schema":5,"stacks":{}}`
 	writeFile(t, path, doc)
 
 	var st control.StatusResult
@@ -235,7 +235,7 @@ func TestUnreadableEngineStateOfOneSourceLeavesTheOther(t *testing.T) {
 	}
 	srcs := st.Engine.Sources
 	if len(srcs) != 2 || srcs[0].Unreadable != "" || srcs[0].Head == "" ||
-		srcs[1].ID != sourceID(dir) || !strings.Contains(srcs[1].Unreadable, path) || !strings.Contains(srcs[1].Unreadable, "format number 4") {
+		srcs[1].ID != sourceID(dir) || !strings.Contains(srcs[1].Unreadable, path) || !strings.Contains(srcs[1].Unreadable, "format number 5") {
 		t.Fatalf("sources = %+v", srcs)
 	}
 	if len(stacksNamed(st, "demo-stack")) != 1 || len(stacksNamed(st, "web-stack")) != 0 {

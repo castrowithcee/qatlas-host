@@ -14,15 +14,15 @@ import (
 )
 
 const (
-	stateSchema = 3
+	stateSchema = 4
 	// keepRuns bounds the run history, and with it the run logs, per stack.
 	keepRuns = 50
 )
 
-// stateOlder are the older numbers of the state that are still read. Formats 2 and 3 only added optional
+// stateOlder are the older numbers of the state that are still read. Formats 2 to 4 only added optional
 // fields and a result word, so an older file is valid as it is; it is rewritten with stateSchema on the next
 // change.
-var stateOlder = []int{1, 2}
+var stateOlder = []int{1, 2, 3}
 
 // Results of a run.
 const (
@@ -166,6 +166,8 @@ type StackState struct {
 	// Readiness is set for a stack with an HTTP check by its last run and the monitor's checks; nil for one
 	// without, and in a state written before the field existed.
 	Readiness *Readiness `json:"readiness,omitempty"`
+	// Window is the result of the last maintenance window for the stack; nil until one gave it a result.
+	Window *WindowResult `json:"window,omitempty"`
 }
 
 // MaxRepairAttempts is how many restarts the monitor makes before it halts the repair of a stack.
@@ -230,19 +232,37 @@ const (
 type UpdateCheck struct {
 	Checked time.Time    `json:"checked"`
 	Items   []UpdateItem `json:"items,omitempty"`
+	// Patches are the patches available for images with a fixed tag, found by a run that asked for them. Nil
+	// means the run did not ask: RecordUpdates then keeps the earlier ones. They are only a hint and never taken.
+	Patches []PatchNote `json:"patches,omitempty"`
+}
+
+// PatchNote says that the image of a service, which has the fixed tag Current in the compose file, has a
+// higher patch of the same release line and variant on the registry. With Newer set, Current is a floating or
+// incomplete tag instead, and Available is the digest the registry now has under it, which differs from the
+// digest the service runs.
+type PatchNote struct {
+	Service   string `json:"service"`
+	Image     string `json:"image"`
+	Current   string `json:"current"`
+	Available string `json:"available"`
+	Newer     bool   `json:"newer,omitempty"`
 }
 
 // UpdateItem is the outcome for one image variable. Selected is the version within the stack's ceiling and
 // equals Current when there is nothing newer; MajorAvailable is a newer major version that is never taken
-// automatically. Error is a short fixed text for a status of UpdateNotComparable or UpdateError.
+// automatically. Next is the first step of the path to Selected, empty when that is Selected itself. Error is a short fixed text for a status of UpdateNotComparable or UpdateError.
 type UpdateItem struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Origin is stacks.OriginEnvironment for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // Pause records why a stack gets no runs: the run whose rollback failed and its redacted reason.
@@ -349,7 +369,7 @@ func validateState(s State) error {
 			return err
 		}
 		if err := errors.Join(validateObservation(st.Observe), validateFailedVersions(st.FailedVersions),
-			validateReadiness(st.Readiness)); err != nil {
+			validateReadiness(st.Readiness), validateWindow(st.Window)); err != nil {
 			return err
 		}
 	}
@@ -422,6 +442,7 @@ func (s State) clone() State {
 		if v.Updates != nil {
 			u := *v.Updates
 			u.Items = append([]UpdateItem(nil), u.Items...)
+			u.Patches = slices.Clone(u.Patches)
 			v.Updates = &u
 		}
 		v.Failure = clonePtr(v.Failure)
@@ -435,7 +456,7 @@ func (s State) clone() State {
 			}
 			v.Repair = &r
 		}
-		v.Observe, v.Readiness = clonePtr(v.Observe), clonePtr(v.Readiness)
+		v.Observe, v.Readiness, v.Window = clonePtr(v.Observe), clonePtr(v.Readiness), clonePtr(v.Window)
 		v.FailedVersions = maps.Clone(v.FailedVersions)
 		out.Stacks[k] = v
 	}

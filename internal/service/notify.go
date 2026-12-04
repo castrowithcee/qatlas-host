@@ -36,12 +36,15 @@ type notifyService struct {
 	secrets  *redact.Redactor
 	log      *slog.Logger
 	mu       sync.Mutex // serializes the commands that change channels
+	// sending holds the update notices on their way, by stack and variable, with their version.
+	sendingMu sync.Mutex
+	sending   map[[2]string]string
 	// appendLog is set once the engine exists, which is created after this service.
 	appendLog atomic.Pointer[func(run, text string) error]
 }
 
 func newNotifyService(stateDir string, creds *credentials.Store, opts notify.Options, secrets *redact.Redactor,
-	version string, log *slog.Logger) (*notifyService, error) {
+	version string, clock notifier.Clock, log *slog.Logger) (*notifyService, error) {
 	settings, err := notifier.OpenSettings(stateDir)
 	if err != nil {
 		return nil, err
@@ -64,9 +67,10 @@ func newNotifyService(stateDir string, creds *credentials.Store, opts notify.Opt
 	if err != nil {
 		return nil, err
 	}
-	n := &notifyService{settings: settings, seen: seen, creds: creds, test: test, secrets: secrets, log: log}
+	n := &notifyService{settings: settings, seen: seen, creds: creds, test: test, secrets: secrets, log: log,
+		sending: map[[2]string]string{}}
 	n.disp = notifier.NewDispatcher(notifier.DispatchConfig{
-		Sender: sender, Channels: settings.List, Creds: creds, Log: log, RunLog: n.runLog,
+		Sender: sender, Channels: settings.List, Creds: creds, Log: log, Clock: clock, RunLog: n.runLog,
 	})
 	return n, nil
 }
@@ -86,7 +90,7 @@ func (n *notifyService) runLog(run, text string) {
 	}
 }
 
-// close drains the dispatcher; the service calls it after the engine has stopped.
+// close sends the open digests and drains the dispatcher; the service calls it after the engine has stopped.
 func (n *notifyService) close() { n.disp.Close() }
 
 // runEvent is the engine's event hook. It only queues, so it returns at once whatever the channels do.
@@ -115,7 +119,8 @@ func (n *notifyService) monitorEvent(ev MonitorEvent) {
 		typ = notifier.EventRecoveryFailed
 	}
 	n.disp.Submit(notifier.Event{Type: typ, Stack: ev.Stack, Kind: ev.Kind, Container: ev.Container, Since: ev.Since,
-		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error})
+		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error,
+		DuringStack: ev.During.Stack, DuringRun: ev.During.Run, DuringAction: ev.During.Action})
 }
 
 // onePerVariable keeps the first item of each variable. Images that share a variable carry the same selected
@@ -133,13 +138,14 @@ func onePerVariable(items []engine.UpdateItem) []engine.UpdateItem {
 }
 
 // updateAvailable queues an update notice for the versions no notice was made for yet. The window reports
-// only stacks in manual mode. A version is recorded once it is queued; while no channel selects the event it
-// stays unrecorded, so a channel added later hears of the update at the next opening.
+// only stacks in manual mode. A version is recorded once a channel received the notice and is not queued again
+// while it is on its way; a notice no channel received, or that no channel selects, stays unrecorded, so the
+// next opening reports it again.
 func (n *notifyService) updateAvailable(notice UpdateNotice) {
 	var items []notifier.Item
 	for _, it := range onePerVariable(notice.Items) {
 		if it.Status == engine.UpdateAvailable && it.Selected != "" {
-			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected})
+			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected, Next: it.Next})
 		}
 	}
 	// The record keeps one version per variable: a version of the source counts only where the registry offers
@@ -149,31 +155,95 @@ func (n *notifyService) updateAvailable(notice UpdateNotice) {
 			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected})
 		}
 	}
-	fresh, err := n.seen.Fresh(notice.Stack, items)
+	n.submitFresh(notice.Stack, items, func(fresh []notifier.Item) notifier.Event {
+		return notifier.Event{Type: notifier.EventUpdateAvailable, Stack: notice.Stack, Items: fresh}
+	})
+}
+
+// patchAvailable queues a patch notice for the patches no notice was made for yet, once per service and
+// available tag, and records them like an update notice.
+func (n *notifyService) patchAvailable(stack string, notes []engine.PatchNote) {
+	var items []notifier.Item
+	for _, p := range notes {
+		items = append(items, notifier.Item{Variable: notifier.PatchKey(p.Service), Current: p.Current, Available: p.Available})
+	}
+	n.submitFresh(stack, items, func(fresh []notifier.Item) notifier.Event {
+		ev := notifier.Event{Type: notifier.EventPatchAvailable, Stack: stack}
+		for _, p := range notes {
+			if slices.ContainsFunc(fresh, func(i notifier.Item) bool { return i.Variable == notifier.PatchKey(p.Service) }) {
+				ev.Patches = append(ev.Patches, notifier.PatchItem{Service: p.Service, Image: p.Image, Current: p.Current, Available: p.Available})
+			}
+		}
+		return ev
+	})
+}
+
+// submitFresh queues the event build makes for the items no notice was made for yet.
+func (n *notifyService) submitFresh(stack string, items []notifier.Item, build func(fresh []notifier.Item) notifier.Event) {
+	// Claimed before the record is read: a notice on its way is recorded before it is released.
+	claimed := n.claim(stack, items)
+	fresh, err := n.seen.Fresh(stack, claimed)
+	n.release(stack, slices.DeleteFunc(claimed, func(it notifier.Item) bool { return slices.Contains(fresh, it) }))
 	if err != nil {
-		n.log.Warn("update notice skipped: the record of sent notices cannot be read", "stack", notice.Stack)
+		n.log.Warn("update notice skipped: the record of sent notices cannot be read", "stack", stack)
 		return
 	}
 	if len(fresh) == 0 {
 		return
 	}
-	if !n.disp.Submit(notifier.Event{Type: notifier.EventUpdateAvailable, Stack: notice.Stack, Items: fresh}) {
-		return
-	}
-	if err := n.seen.Mark(notice.Stack, fresh); err != nil {
-		n.log.Warn("the record of sent update notices cannot be stored", "stack", notice.Stack)
+	ev := build(fresh)
+	ev.Delivered = func(ok bool) { n.delivered(stack, fresh, ok) }
+	if !n.disp.Submit(ev) {
+		n.release(stack, fresh)
 	}
 }
 
+// claim marks the items as on their way and returns those that were not already.
+func (n *notifyService) claim(stack string, items []notifier.Item) []notifier.Item {
+	n.sendingMu.Lock()
+	defer n.sendingMu.Unlock()
+	var out []notifier.Item
+	for _, it := range items {
+		key := [2]string{stack, it.Variable}
+		if v, ok := n.sending[key]; !ok || v != it.Available {
+			n.sending[key] = it.Available
+			out = append(out, it)
+		}
+	}
+	return out
+}
+
+// release ends the way of the items.
+func (n *notifyService) release(stack string, items []notifier.Item) {
+	n.sendingMu.Lock()
+	defer n.sendingMu.Unlock()
+	for _, it := range items {
+		if key := [2]string{stack, it.Variable}; n.sending[key] == it.Available {
+			delete(n.sending, key)
+		}
+	}
+}
+
+// delivered records an update notice a channel received, before it ends its way, so it is never queued twice.
+func (n *notifyService) delivered(stack string, items []notifier.Item, ok bool) {
+	if ok {
+		if err := n.seen.Mark(stack, items); err != nil {
+			n.log.Warn("the record of sent update notices cannot be stored", "stack", stack)
+		}
+	}
+	n.release(stack, items)
+}
+
 // checkFailed queues the notice of a stack whose registry check failed until the end of the maintenance window.
-func (n *notifyService) checkFailed(stack, reason string) {
-	n.disp.Submit(notifier.Event{Type: notifier.EventCheckFailed, Stack: stack, Error: n.secrets.Apply(reason)})
+func (n *notifyService) checkFailed(stack, reason string, inRow int) {
+	n.disp.Submit(notifier.Event{Type: notifier.EventCheckFailed, Stack: stack, Error: n.secrets.Apply(reason), SkippedInRow: inRow})
 }
 
 func registerNotifyCommands(r *control.Registry, n *notifyService) error {
 	for name, h := range map[string]control.Command{
 		control.NotifyListCommand:   reading(n.handleList),
 		control.NotifyAddCommand:    changing(n.handleAdd),
+		control.NotifySetCommand:    changing(n.handleSet),
 		control.NotifyRemoveCommand: changing(n.handleRemove),
 		control.NotifyTestCommand:   changing(n.handleTest),
 	} {
@@ -188,6 +258,7 @@ func channelInfo(c notifier.Channel) control.NotifyChannelInfo {
 	return control.NotifyChannelInfo{
 		Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host, Port: c.Port, Security: c.Security,
 		User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL, SendLogs: c.SendLogs,
+		DigestWait: c.DigestWait, ImmediateEvents: c.ImmediateEvents,
 	}
 }
 
@@ -207,15 +278,25 @@ func (n *notifyService) handleList(_ context.Context, raw json.RawMessage) (any,
 	return res, nil
 }
 
+// addedChannel is the channel the arguments of notify.add describe, with the digest defaults of what they leave out.
+func addedChannel(a control.NotifyAddArgs) notifier.Channel {
+	c := notifier.Channel{
+		Name: a.Name, Type: a.Type, Events: a.Events, Host: a.Host, Port: a.Port, Security: a.Security,
+		User: a.User, From: a.From, To: a.To, ChatID: a.ChatID, BaseURL: a.BaseURL, SendLogs: a.SendLogs,
+	}
+	// An event list that is not valid is left for Validate to refuse.
+	if ev, err := notifier.NormalizeEvents(c.Events); err == nil {
+		c.Events = ev
+	}
+	return notifier.WithDigestDefaults(c, a.DigestWait, a.ImmediateEvents)
+}
+
 func (n *notifyService) handleAdd(_ context.Context, raw json.RawMessage) (any, error) {
 	var a control.NotifyAddArgs
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, err
 	}
-	c, err := notifier.Validate(notifier.Channel{
-		Name: a.Name, Type: a.Type, Events: a.Events, Host: a.Host, Port: a.Port, Security: a.Security,
-		User: a.User, From: a.From, To: a.To, ChatID: a.ChatID, BaseURL: a.BaseURL, SendLogs: a.SendLogs,
-	}, &notifier.Secrets{Secret: a.Secret, Key: a.Key})
+	c, err := notifier.Validate(addedChannel(a), &notifier.Secrets{Secret: a.Secret, Key: a.Key})
 	var ie *notifier.InvalidError
 	if err != nil {
 		if errors.As(err, &ie) {

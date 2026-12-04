@@ -53,22 +53,16 @@ func TestChangeWithoutRootIsHandedToSudo(t *testing.T) {
 	}
 }
 
-// The update preview reads the changelog through sudo without root, after the question that names GitHub and the
-// command, instead of ending with the message.
-func TestUpdatePreviewWithoutRootIsHandedToSudo(t *testing.T) {
-	b := noRootBackend()
+// The update preview reads the changelog through the service without root and asks no question about it.
+func TestUpdatePreviewWithoutRootReadsTheNotesThroughTheService(t *testing.T) {
+	b := demoBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
-	f.report = reportChangelog
-	send(m, "U")
-	if m.modal == nil || !strings.Contains(flat(m.render()), "This asks GitHub") {
-		t.Fatalf("no question with the sentence on GitHub:\n%s", m.render())
+	send(m, "u")
+	if !strings.Contains(flat(m.render()), "Spring release") || b.called("changelog") != 1 {
+		t.Fatalf("no preview with the notes:\n%s", m.render())
 	}
-	if len(b.actions()) != 0 || len(f.reqs) != 0 {
-		t.Fatalf("calls = %v, sudo = %v", b.actions(), f.reqs)
-	}
-	send(m, "y")
-	if len(f.execs) != 1 || !strings.Contains(flat(m.render()), "Spring release") {
-		t.Fatalf("no preview after the command:\n%s", m.render())
+	if len(f.reqs) != 0 || len(f.execs) != 0 {
+		t.Fatalf("sudo = %v, %v", f.reqs, f.execs)
 	}
 }
 

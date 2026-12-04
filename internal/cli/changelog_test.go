@@ -1,13 +1,17 @@
 package cli
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/output"
+
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/registry/registrytest"
 )
@@ -24,7 +28,7 @@ func startChangelog(t *testing.T) {
 			return
 		}
 		var out []map[string]any
-		for _, tag := range []string{"v1.3.0", "v1.2.4", "v1.2.3"} {
+		for _, tag := range []string{"v2.0.0", "v1.3.0", "v1.2.4", "v1.2.3"} {
 			out = append(out, map[string]any{"tag_name": tag, "name": "Release " + tag, "body": "\n\nFixes in " + tag + "\n- more",
 				"html_url": "https://github.com/example-org/example-app/releases/tag/" + tag, "published_at": "2026-01-02T03:04:05Z"})
 		}
@@ -55,7 +59,7 @@ func TestChangelogCommandJSONAndTable(t *testing.T) {
 		t.Fatalf("changelog: %d %s", code, stderr)
 	}
 	rows := rowsOf(t, out)
-	if len(rows) != 2 || rows[0]["version"] != "1.3.0" || rows[1]["version"] != "1.2.4" || rows[0]["status"] != "release" ||
+	if len(rows) != 3 || rows[0]["version"] != "1.3.0" || rows[1]["version"] != "1.2.4" || rows[0]["status"] != "release" ||
 		rows[0]["current"] != "1.2.3" || rows[0]["target"] != "1.3.0" || rows[0]["source"] != "example-org/example-app" ||
 		rows[0]["variable"] != "DEMO_APP_VERSION" ||
 		!strings.Contains(rows[0]["body"].(string), "Fixes in v1.3.0\n- more") {
@@ -85,10 +89,10 @@ func TestUpdatesChangelogFlag(t *testing.T) {
 			releases++
 		}
 	}
-	if releases != 2 || rowFor(rows, "plain-stack")["status"] != "no-updates" || rowFor(rows, "broken-stack")["status"] != "unreadable" {
+	if releases != 3 || rowFor(rows, "plain-stack")["kind"] != "major" || rowFor(rows, "broken-stack")["status"] != "unreadable" {
 		t.Fatalf("rows = %s", out)
 	}
-	if code, table, _ := run(t, "stack", "updates", "--changelog"); code != 0 || !strings.Contains(table, "NOTES") || !strings.Contains(table, "no-updates") {
+	if code, table, _ := run(t, "stack", "updates", "--changelog"); code != 0 || !strings.Contains(table, "NOTES") || !strings.Contains(table, "major") {
 		t.Fatalf("table: %d %q", code, table)
 	}
 }
@@ -126,5 +130,79 @@ func TestChangelogCommandToChosenVersion(t *testing.T) {
 	if code, _, stderr := run(t, "stack", "changelog", "demo-stack", "--version", "1.3.0", "--var", "OTHER_VERSION"); code == 0 ||
 		!strings.Contains(stderr, "no image version variable OTHER_VERSION") {
 		t.Fatalf("unknown --var: %d %q", code, stderr)
+	}
+}
+
+func TestEncodeChangelogsExcerpt(t *testing.T) {
+	excerpt := changelog.ExcerptNotice + "\n## Breaking Changes\n- The sample cache service is required"
+	list := []stackChangelog{{name: "demo-stack", items: []control.ChangelogInfo{{
+		Variable: "DEMO_APP_VERSION", Current: "1.2.3", Target: "2.0.0",
+		Releases: []control.ChangelogRelease{
+			{Version: "2.0.0", Body: "## Breaking Changes\n- The sample cache service is required", Excerpt: excerpt},
+			{Version: "1.3.0", Body: "- a fix"},
+		},
+	}}}}
+
+	var buf bytes.Buffer
+	if err := encodeChangelogs(&buf, output.FormatJSON, list); err != nil {
+		t.Fatal(err)
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal(buf.Bytes(), &rows); err != nil {
+		t.Fatalf("%v\n%s", err, buf.String())
+	}
+	if len(rows) != 2 || rows[0]["excerpt"] != excerpt {
+		t.Fatalf("rows = %v", rows)
+	}
+	if e, ok := rows[1]["excerpt"]; ok && e != "" {
+		t.Fatalf("release without keywords has excerpt %v", e)
+	}
+
+	flat := changelog.ExcerptNotice + " | ## Breaking Changes | - The sample cache service is required"
+	for _, f := range []output.Format{output.FormatTable, output.FormatCompact} {
+		buf.Reset()
+		if err := encodeChangelogs(&buf, f, list); err != nil {
+			t.Fatal(err)
+		}
+		// Compact escapes the separator inside a cell.
+		if !strings.Contains(strings.ReplaceAll(buf.String(), `\|`, "|"), flat) {
+			t.Fatalf("format %v lacks %q:\n%s", f, flat, buf.String())
+		}
+	}
+}
+
+// startCheckedChangelog starts the changelog fixtures and stores one update check of demo-stack.
+func startCheckedChangelog(t *testing.T) {
+	t.Helper()
+	startChangelog(t)
+	if code, _, stderr := run(t, "stack", "updates", "demo-stack", "--refresh"); code != 0 {
+		t.Fatalf("refresh: %d %s", code, stderr)
+	}
+}
+
+func TestChangelogCommandMajorOnly(t *testing.T) {
+	startCheckedChangelog(t)
+	code, out, stderr := run(t, "stack", "changelog", "demo-stack", "--output", "json")
+	if rows := rowsOf(t, out); code != 0 || len(rows) != 3 || rows[0]["kind"] != "update" || rows[2]["kind"] != "major" || rows[2]["current"] != "1.3.0" {
+		t.Fatalf("kinds: %d %s %s", code, out, stderr)
+	}
+	code, out, stderr = run(t, "stack", "changelog", "demo-stack", "--major", "--output", "json")
+	rows := rowsOf(t, out)
+	if code != 0 || len(rows) != 1 || rows[0]["version"] != "2.0.0" || rows[0]["kind"] != "major" || rows[0]["target"] != "2.0.0" {
+		t.Fatalf("--major: %d %s %s", code, out, stderr)
+	}
+}
+
+func TestUpdatesChangelogMajorFlag(t *testing.T) {
+	startCheckedChangelog(t)
+	code, out, stderr := run(t, "stack", "updates", "demo-stack", "--changelog", "--major", "--output", "json")
+	if rows := rowsOf(t, out); code != 0 || len(rows) != 1 || rows[0]["kind"] != "major" {
+		t.Fatalf("updates --changelog --major: %d %s %s", code, out, stderr)
+	}
+	if code, _, stderr := run(t, "stack", "updates", "demo-stack", "--major"); code == 0 || !strings.Contains(stderr, "--major needs --changelog") {
+		t.Fatalf("--major alone: %d %q", code, stderr)
+	}
+	if code, _, stderr := run(t, "stack", "changelog", "demo-stack", "--major", "--version", "1.3.0"); code == 0 || !strings.Contains(stderr, "--major does not combine") {
+		t.Fatalf("--major with --version: %d %q", code, stderr)
 	}
 }

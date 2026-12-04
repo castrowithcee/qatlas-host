@@ -6,11 +6,13 @@ screens: [stacks/changes, title:title.diff, title:title.localchanges]
 ---
 # Uncommitted changes
 
-The view lists the files of a stack folder that differ from its last commit, each marked modified, new or deleted, with its stack, empty for a file outside the stacks.
+The view lists the files of a stack folder that differ from its last commit, each marked modified, new, deleted or, in an open conflict, ! conflict, with its stack, empty for a file outside the stacks.
 
 - {enter} shows the diff of the marked file. Without root it is read through sudo after a question. Nothing changes.
 - {delete} discards the change of the marked file, after a question.
 - {commit} commits all files of the list, after a question.
+- {abortconflict} aborts an open merge or other conflict of the folder, after a question. It is offered only then.
+- {takemine}, {taketheirs}, {editconflict} and {commitmerge} settle an open merge and commit it, see "Resolve a merge conflict". They are offered only then.
 - {search} filters the list. {up} and {down} choose a file.
 - {back} leaves the view. {reload} reads the list again.
 

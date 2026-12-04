@@ -1,4 +1,4 @@
-◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                                                               ⠋ Lauf web-shop 0:42  [esc] Zurück
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
    Allgemein   Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -12,13 +12,13 @@
              ╰─────────────────────────────────────────────────────────────────────────────────────────────────────────╯
              ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ereignisse ║ >[x] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed  [ ] recovered   ║
-             ║  [ ] recovery-failed  [ ] update-available  [ ] not-ready  [ ] ready  [ ] check-failed                  ║
+             ║  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready  [ ] ready               ║
+             ║  [ ] check-failed                                                                                       ║
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt alle                                                              
                                                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-space Umschalten  F2 Speichern  esc verwerfen  ? Hilfe  k Tasten               tab Nächstes Feld  shift+tab Voriges Feld
+space Umschalten  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen             tab Nächstes Feld  shift+tab Voriges Feld

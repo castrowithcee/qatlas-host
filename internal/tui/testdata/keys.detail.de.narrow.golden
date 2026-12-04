@@ -1,9 +1,9 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
-  ╔═ Tasten ═════════════════════════════════════════╗  
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+  ╔═ Aktionen ═══════════════════════════════════════╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  
   ║ Bewegen und wählen                               ║  
@@ -29,19 +29,19 @@
 │ ║              dem dieser Eintrag gehört.          ║ │
 ╰─║                                                  ║─╯
 ╭─║ Stack-Aktionen                                   ║─╮
+│ ║   u          update                              ║ │
+│ ║              Setzt den Stack auf die neuesten    ║ │
+╰─║              Versionen, die seine Regeln         ║─╯
+╭─║              erlauben.                           ║─╮
 │ ║   a          deploy                              ║ │
 │ ║              Rollt den Stack sofort aus seinem   ║ │
 ╰─║              Repository aus.                     ║─╯
 ╭─║   p          pause                               ║─╮
 │ ║              Hält den Stack von Updates ab, bis  ║ │
 │ ║              du die Pause aufhebst.              ║ │
-╰─║   P          unpause                             ║─╯
-╭─║              Lässt den Stack wieder              ║─╮
-│ ║              aktualisieren.                      ║ │
-│ ║   y          pin                                 ║ │
-│ ║              Hält den Stack auf seiner aktuellen ║ │
-╰─║ 1-10 von 77                                      ║─╯
+│ ║   P          unpause                             ║ │
+╰─║ 1-10 von 86                                      ║─╯
 ╭─║                                                  ║─╮
 │ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-R Neu laden  q Beenden  ? Hilfe  k Tasten               
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

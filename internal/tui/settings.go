@@ -125,6 +125,7 @@ const (
 	opCredDelete
 	opWindowSet
 	opNotifyAdd
+	opNotifySet
 	opNotifyRemove
 	opNotifyTest
 	opSecretSet
@@ -173,7 +174,7 @@ func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, e
 	}
 	s.credList.SetFocused(true)
 	s.notifyList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
-		{Title: textColEvents, Optional: true}, {Title: textColTarget, Flex: true}},
+		{Title: textColEvents, Optional: true}, {Title: textColWait, Optional: true}, {Title: textColTarget, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys, text)
 	if err != nil {
 		return nil, err
@@ -368,7 +369,7 @@ func (m *Model) setChannels(list []control.NotifyChannelInfo) {
 		if len(c.Events) > 0 {
 			events = strings.Join(c.Events, ",")
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, channelTarget(c, m.text.Lookup(textNoValue))}}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, m.text.Lookup(textSecondsFormat, c.DigestWait), channelTarget(c, m.text.Lookup(textNoValue))}}
 	}
 	if err := s.notifyList.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
@@ -429,12 +430,6 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:
 		return m.askWindowReset(), true
-	case id == actAdd && s.page == pageNotify:
-		return m.openForm(m.notifyBasicsForm()), true
-	case id == actRemove && s.page == pageNotify:
-		return m.askNotifyRemove(), true
-	case id == actTest && s.page == pageNotify:
-		return m.askNotifyTest(), true
 	}
 	return nil, false
 }
@@ -608,7 +603,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		case res.Replaced:
 			text = t.Lookup(textDoneSecretReplaced, res.Key, res.Stack)
 		}
-		done(text, t.Lookup(textSecretAppliesLater))
+		done(text, secretDetails(t, res)...)
 		cmds = append(cmds, m.readSecrets())
 	case control.StackSettingsResult:
 		cmds = append(cmds, m.settingsFormFor(msg.op, res))
@@ -798,7 +793,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
 	case pageNotify:
 		own = append(own, m.instanceHints()...)
-		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
+		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3},
+			kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
 	case pageHooks:
 		own = append(own, m.hookHints()...)
@@ -890,4 +886,13 @@ func (m *Model) settingsPosition() string {
 		return l.Position()
 	}
 	return ""
+}
+
+// secretDetails are the lines under a secret change: when it applies and, for a key that also stands in .env, the warning.
+func secretDetails(t kittui.Translator, res control.SecretResult) []string {
+	details := []string{t.Lookup(textSecretAppliesLater)}
+	if len(res.Warnings) > 0 {
+		details = append(details, t.Lookup(textSecretShadowsEnv, kittui.Escape(res.Key)))
+	}
+	return details
 }

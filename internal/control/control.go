@@ -101,6 +101,10 @@ const (
 	CodeSecrets = "secrets-found"
 	// CodeHeadMoved answers a commit whose expected head is not the head of the working copy any more.
 	CodeHeadMoved = "head-moved"
+	// CodeNoConflict answers an abort of a folder that has no open operation and no unmerged path.
+	CodeNoConflict = "no-conflict"
+	// CodeConflictChanged answers an abort whose conflict is not the one that was read any more.
+	CodeConflictChanged = "conflict-changed"
 	// CodePushRejected answers a commit the remote did not take; the message gives its reason.
 	CodePushRejected = "push-rejected"
 
@@ -154,6 +158,13 @@ func NormalizeOrigin(origin string) string {
 	}
 	return OriginUnknown
 }
+
+// The locks a root request can override on purpose; the action log records the value. Protection checks are never
+// among them.
+const OverrideForce = "force"
+
+// ValidOverride reports whether v is a value the action log records as an override.
+func ValidOverride(v string) bool { return v == OverrideForce }
 
 // Response is what the service answers: a result on success, an error otherwise.
 type Response struct {
@@ -326,6 +337,20 @@ type StackStatus struct {
 	FailedVersions map[string]string `json:"failed_versions,omitempty"`
 	// Images are the fingerprints of the images the stack runs since its last successful run or rollback.
 	Images []FingerprintInfo `json:"images,omitempty"`
+	// Window is the result of the last maintenance window for the stack; nil until one gave it a result.
+	Window *WindowResultInfo `json:"window,omitempty"`
+}
+
+// WindowResultInfo is what the last maintenance window did with a stack. Result is updated, nothing-to-do,
+// skipped or deferred. Reason is the fixed text of why it skipped or deferred, Class the failure class of a
+// registry check (rate-limited, unreachable, timeout, server-error, invalid-answer, unauthorized, not-found or
+// no-credential), empty for another reason. SkippedInRow counts the windows in a row that ended skipped.
+type WindowResultInfo struct {
+	At           time.Time `json:"at"`
+	Result       string    `json:"result"`
+	Reason       string    `json:"reason,omitempty"`
+	Class        string    `json:"class,omitempty"`
+	SkippedInRow int       `json:"skipped_in_row,omitempty"`
 }
 
 // The commands that control runs. ResumeCommand clears the pause of a stack and starts no run.
@@ -427,7 +452,8 @@ type StackSettingsSetResult struct {
 	Changed  bool          `json:"changed"`
 	Commit   string        `json:"commit,omitempty"`
 	Notice   string        `json:"notice,omitempty"`
-	// Warnings name settings entries that have no effect; the settings are saved all the same.
+	// Warnings name an HTTP check target the stack does not meet yet and settings entries that have no effect;
+	// the settings are saved all the same.
 	Warnings []string `json:"warnings,omitempty"`
 }
 
@@ -676,7 +702,11 @@ type StackInfo struct {
 	// Volumes are the names of the named volumes of the stack's compose files, sorted.
 	Volumes  []string `json:"volumes,omitempty"`
 	Findings int      `json:"findings"`
-	Error    string   `json:"error,omitempty"`
+	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
+	NotUpdated int `json:"not_updated"`
+	// Patches counts the images with a fixed tag that have a patch available, a hint only.
+	Patches int    `json:"patches,omitempty"`
+	Error   string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
@@ -734,6 +764,25 @@ type StackFunction struct {
 	Action   string `json:"action,omitempty"`
 	// Source is where the backup comes from, for the function backup only: one of the BackupSource values.
 	Source string `json:"source,omitempty"`
+	// NotUpdated lists every image the update leaves alone, for the function update only. Reason stays the short
+	// text for older clients.
+	NotUpdated []NotUpdatedImage `json:"not_updated,omitempty"`
+}
+
+// NotUpdatedImage is one image an update leaves alone. Kind is fixed-tag, floating-tag, default-image,
+// pre-release, no-version-core or secrets-env; Reason says why and Fix what a person would change.
+type NotUpdatedImage struct {
+	Service string `json:"service"`
+	Image   string `json:"image"`
+	Kind    string `json:"kind"`
+	Reason  string `json:"reason"`
+	Fix     string `json:"fix"`
+	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
+	// only: qhost never takes it.
+	Patch string `json:"patch,omitempty"`
+	// Newer is set when the registry has a newer image under the image's floating or incomplete tag than the
+	// one that runs, a hint only: qhost never pulls it.
+	Newer bool `json:"newer_image,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -1012,6 +1061,8 @@ const (
 	ChangeModified = "modified"
 	ChangeNew      = "new"
 	ChangeDeleted  = "deleted"
+	// ChangeConflict is a path with an unresolved merge conflict; SourceChangesResult names the open operation.
+	ChangeConflict = "conflict"
 )
 
 // SourceChangesCommand lists the local changes of a bound stack folder that keep a stack out of a run, for all
@@ -1040,6 +1091,12 @@ type SourceChangesResult struct {
 	Path      string         `json:"path"`
 	Changes   []SourceChange `json:"changes"`
 	Truncated bool           `json:"truncated,omitempty"`
+	// Operation is the merge, rebase or other operation left open in the folder, empty when none is.
+	Operation string `json:"operation,omitempty"`
+	// Head and MergeHead are the full commit ids of an open merge, which SourceResolveCommand and
+	// SourceCommitMergeCommand are bound to; both are empty unless Operation is a merge.
+	Head      string `json:"head,omitempty"`
+	MergeHead string `json:"merge_head,omitempty"`
 }
 
 // SourceDiffCommand returns the diff of one local change. It shows file contents that the administrator may not
@@ -1077,6 +1134,8 @@ const SourceDiscardCommand = "source.discard"
 type SourceDiscardArgs struct {
 	Path  string   `json:"path"`
 	Files []string `json:"files"`
+	// Binding, when set, is checked again right before the files are taken back (see SourceBinding).
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceDiscardResult answers SourceDiscardCommand with the files that were taken back.
@@ -1091,7 +1150,10 @@ type SourceDiscardResult struct {
 // every stack the paths lie in must still load. A moved head is refused with CodeHeadMoved, a path that is no
 // change with CodeNotChanged, a stack that does not load with CodeUnreadable, secret-like files with CodeSecrets
 // and a push the remote did not take with CodePushRejected. A push that fails because the remote branch moved
-// is tried once more when the paths are still the same changes. Only root may run it. A stack of the paths with
+// is tried once more when the paths are still the same changes. Only root may run it.
+// Force overrides the refusal for a stack that does not load, for root alone and never through a grant: the
+// commit then takes only paths that are already versioned and compose, .env and settings files, and the action
+// log marks the request with OverrideForce. A stack of the paths with
 // an active run refuses it with CodeRunActive.
 const SourceCommitCommand = "source.commit"
 
@@ -1102,6 +1164,9 @@ type SourceCommitArgs struct {
 	Files   []string `json:"files"`
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
+	Force   bool     `json:"force,omitempty"`
+	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceCommitResult answers SourceCommitCommand with the new commit and the committed files.
@@ -1234,11 +1299,13 @@ type SecretListArgs struct {
 }
 
 // SecretResult answers SecretSetCommand and SecretDeleteCommand. Replaced is true when set overwrote a key.
-// Neither the run nor a redeploy is started: the new value applies at the next deployment.
+// Neither the run nor a redeploy is started: the new value applies at the next deployment. Warnings holds
+// notes on a set that went through, such as a key that also stands in .env; they name the key, never a value.
 type SecretResult struct {
-	Stack    string `json:"stack"`
-	Key      string `json:"key"`
-	Replaced bool   `json:"replaced,omitempty"`
+	Stack    string   `json:"stack"`
+	Key      string   `json:"key"`
+	Replaced bool     `json:"replaced,omitempty"`
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // SecretListResult answers SecretListCommand: the sorted key names, never values. A stack without a
@@ -1311,6 +1378,8 @@ type UpdatesArgs struct {
 	Refresh bool   `json:"refresh,omitempty"`
 	// Changelog adds the release notes of every available update to the result.
 	Changelog bool `json:"changelog,omitempty"`
+	// Major limits the release notes to those above the ceiling, up to the newest major version.
+	Major bool `json:"major,omitempty"`
 }
 
 // UpdatesResult answers UpdatesListCommand.
@@ -1330,21 +1399,32 @@ type StackUpdates struct {
 	Checked time.Time    `json:"checked,omitzero"`
 	Items   []UpdateInfo `json:"items"`
 	Error   string       `json:"error,omitempty"`
+	// Cached is set when a refresh was asked for but the wait between two fresh checks of the stack had not
+	// passed for this caller; the stored result is shown and Checked is its age.
+	Cached bool `json:"cached,omitempty"`
 	// Changelogs holds one entry per item with an available update; it is set only when asked for.
 	Changelogs []ChangelogInfo `json:"changelogs,omitempty"`
+	// Window is as in StackStatus.Window.
+	Window *WindowResultInfo `json:"window,omitempty"`
 }
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;
 // Selected is the version within the stack's ceiling (the current one if nothing is newer) and MajorAvailable
-// a newer major version that is not taken automatically.
+// a newer major version that is not taken automatically. Next is the first step on the way to Selected, empty
+// when that is Selected itself.
 type UpdateInfo struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
+	Group string `json:"group,omitempty"`
+	// Origin is "environment" for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.
@@ -1352,7 +1432,9 @@ const UpdatesRefreshTimeout = 5 * time.Minute
 
 // UpdateRunCommand updates the image versions of stacks, one stack after another: each version step is a
 // commit of the stack's .env pushed to the branch and a run with backup, check and rollback. Every stack is
-// checked and planned before anything changes; the answer comes when the last stack is done.
+// checked and planned before anything changes. With several stacks a refused one is reported in its entry and
+// the others run; with exactly one the refusal is the error of the call. The answer comes when the last stack
+// is done.
 const UpdateRunCommand = "update.run"
 
 // MaxUpdateStacks bounds the stacks of one UpdateRunCommand.
@@ -1448,6 +1530,7 @@ const (
 	NotifyAddCommand    = "notify.add"
 	NotifyRemoveCommand = "notify.remove"
 	NotifyTestCommand   = "notify.test"
+	NotifySetCommand    = "notify.set"
 )
 
 // The types of a notification channel.
@@ -1497,6 +1580,33 @@ type NotifyAddArgs struct {
 	// SendLogs turns on the last log lines of the containers that were not ready in rolled-back and
 	// rollback-failed. Only notify.add sets it; a proposal cannot.
 	SendLogs bool `json:"send_logs,omitempty"`
+	// DigestWait is the quiet time in seconds before the channel sends what it collected, 0 at once, at most
+	// 600; absent means 60 for smtp, telegram and slack and 0 for a webhook, which accepts only 0.
+	// ImmediateEvents are the events, among those the channel receives, that never wait; absent means
+	// rollback-failed and recovery-failed where received.
+	DigestWait      *int     `json:"digest_wait,omitempty"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
+}
+
+// NotifySetArgs are the arguments of NotifySetCommand: the name of an existing channel and the non-secret settings
+// to change. A field that is absent (nil, empty or 0) leaves the stored value as it is, so a setting cannot be
+// cleared, only replaced. The name and the type of a channel and its secret parts cannot be changed. Events
+// replaces the whole list; when it does and ImmediateEvents is absent, the immediate events the channel no longer
+// receives are dropped. The channel is checked like one added by NotifyAddCommand.
+type NotifySetArgs struct {
+	Name            string   `json:"name"`
+	Events          []string `json:"events,omitempty"`
+	Host            string   `json:"host,omitempty"`
+	Port            int      `json:"port,omitempty"`
+	Security        string   `json:"security,omitempty"`
+	User            string   `json:"user,omitempty"`
+	From            string   `json:"from,omitempty"`
+	To              []string `json:"to,omitempty"`
+	ChatID          string   `json:"chat_id,omitempty"`
+	BaseURL         string   `json:"base_url,omitempty"`
+	SendLogs        *bool    `json:"send_logs,omitempty"`
+	DigestWait      *int     `json:"digest_wait,omitempty"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
 // NotifyNameArgs are the arguments of NotifyRemoveCommand and NotifyTestCommand.
@@ -1518,10 +1628,13 @@ type NotifyChannelInfo struct {
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
 	SendLogs bool     `json:"send_logs,omitempty"`
+	// DigestWait is the quiet time in seconds before the channel sends what it collected; 0 sends at once.
+	DigestWait      int      `json:"digest_wait"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
-// NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand answers with the
-// channel it stored.
+// NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand and NotifySetCommand
+// answer with the channel they stored.
 type NotifyListResult struct {
 	Channels []NotifyChannelInfo `json:"channels"`
 }
@@ -1716,6 +1829,11 @@ const ProposalKindWindow = "window"
 // arguments of NotifyAddCommand without their secret parts.
 const ProposalKindNotifyChannel = "notify-channel"
 
+// ProposalKindUpdateVersion proposes moving one image version variable of a stack to a version its update check
+// offers, also above the stack's ceiling; its content is a ProposalUpdateVersion. Approving it runs what
+// UpdateRunCommand runs with Version and Variable.
+const ProposalKindUpdateVersion = "update-version"
+
 // ProposalKindHostChange proposes a change of the host with one action of the host administration; its content
 // is a ProposalHostChange. The host service keeps these proposals, the deploy service never sees them.
 const ProposalKindHostChange = "host-change"
@@ -1819,8 +1937,9 @@ type ProposalStackSettingsInput struct {
 }
 
 // ProposalNotifyChannel is the content of a proposal of kind ProposalKindNotifyChannel: the fields of
-// NotifyAddArgs without Secret and Key, the two secret parts. A proposal that names one of them is refused,
-// never trimmed; the person who approves enters them. The other fields have the meaning they have there.
+// NotifyAddArgs without Secret and Key, the two secret parts, and without SendLogs, DigestWait and
+// ImmediateEvents: a proposal gets the defaults of those. A proposal that names a secret part is refused, never
+// trimmed; the person who approves enters it. The other fields have the meaning they have there.
 type ProposalNotifyChannel struct {
 	Name     string   `json:"name"`
 	Type     string   `json:"type"`

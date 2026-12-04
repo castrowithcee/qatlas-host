@@ -1,17 +1,17 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
  [1 Übersicht]2 Stacks 3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   Auslastung                                            
-  CPU              ███▊░░░░░  42 %                      
-  Last             ██▎░░░░░░  1.00 0.50 0.25 (4 Kerne)  
-  Arbeitsspeicher  ██▎░░░░░░  2.0 GiB / 8.0 GiB  25 %   
+  CPU              ▊▊▊▊▖▖▖▖▖  42 %                      
+  Last             ▊▊▖▖▖▖▖▖▖  1.00 0.50 0.25 (4 Kerne)  
+  Arbeitsspeicher  ▊▊▖▖▖▖▖▖▖  2.0 GiB / 8.0 GiB  25 %   
   Swap             -                                    
-  /srv/example     ████████▌  95.0 GiB / 100.0 GiB  95 %
+  /srv/example     ▊▊▊▊▊▊▊▊▊  95.0 GiB / 100.0 GiB  95 %
 ╔═ > Laufend ════╗ ╭─ Gestoppt ─────╮ ╭─ Pausiert ─────╮
 ║       4        ║ │       0        │ │       1        │
 ╚════════════════╝ ╰────────────────╯ ╰────────────────╯
 ╭─ Befunde ──────╮ ╭─ Updates ──────╮ ╭─ Nicht gesund ─╮
-│       1        │ │       2        │ │       0        │
+│       3        │ │       2        │ │       0        │
 ╰────────────────╯ ╰────────────────╯ ╰────────────────╯
 ╭─ Vorschläge ─────────────────────────────────────────╮
 │                          0                           │
@@ -21,6 +21,8 @@
   Deploy-Dienst  erreichbar                             
   Hinweise                                              
   photo-album  Rollback                                 
+  demo-stack   ⚠ Warnungen                              
+  wiki         ⚠ Warnungen                              
   Letzte Läufe                                          
   web-shop     10-30 15:00  läuft                       
   demo-stack   10-30 14:02  erfolgreich                 
@@ -35,6 +37,4 @@
                                                         
                                                         
                                                         
-                                                        
-                                                        
-enter öffnen  esc Zurück  q Beenden  ? Hilfe  k Tasten  
+enter öffnen  esc Zurück  q Beenden  ? Hilfe  k Aktionen

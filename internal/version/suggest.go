@@ -44,7 +44,7 @@ func Matching(current string, tags []string, filter *regexp.Regexp) []string {
 	}
 	var found []parsedTag
 	for _, tag := range tags {
-		if p, kind := parseTag(tag); kind == kindOK && cur.sameLine(p) && (filter == nil || filter.MatchString(tag)) {
+		if p, kind := parseTag(tag); kind == kindOK && cur.sameVariant(p) && (filter == nil || filter.MatchString(tag)) {
 			found = append(found, p)
 		}
 	}

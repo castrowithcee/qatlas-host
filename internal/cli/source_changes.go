@@ -33,9 +33,11 @@ func newSourceChangesCommand(program *cobracli.Program, state *notRunning) *cobr
 		Use:   "changes <id|path>",
 		Short: "List the uncommitted changes of a stack folder with their kind",
 		Long: "changes lists the files of the stack folder that differ from the last commit, for all its stacks in one list, each\n" +
-			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, or deleted) and\n" +
-			"the stack it lies in, empty for a file outside the stacks. A change in a stack keeps that stack out of a run until\n" +
-			"it is committed or discarded with 'qhost source discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
+			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, deleted, or\n" +
+			"conflict, an unresolved merge) and the stack it lies in, empty for a file outside the stacks. An operation left\n" +
+			"open in the folder by hand, such as a merge or rebase, is named as the operation; 'qhost source abort' ends it.\n" +
+			"A change in a stack keeps that stack out of a run until it is committed or discarded with 'qhost source\n" +
+			"discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
 			"administrators in the group qhost may read; run it without sudo. --output json gives the list as data.\n\n" +
 			wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
@@ -70,9 +72,16 @@ func changesResult(format output.Format, res control.SourceChangesResult) output
 		if res.Truncated {
 			fields = append(fields, output.Field{Name: "truncated", Value: true})
 		}
-		return output.Object{Fields: fields}
+		if res.Operation != "" {
+			fields = append(fields, output.Field{Name: "operation", Value: res.Operation})
+		}
+		return output.Object{Fields: append(fields, mergeFields(res)...)}
 	}
 	fields := []output.Field{{Name: "path", Value: res.Path}, {Name: "count", Value: len(res.Changes)}}
+	if res.Operation != "" {
+		fields = append(fields, output.Field{Name: "operation", Value: res.Operation})
+	}
+	fields = append(fields, mergeFields(res)...)
 	for i, c := range res.Changes {
 		p := fmt.Sprintf("change.%d.", i+1)
 		fields = append(fields, output.Field{Name: p + "path", Value: c.Path}, output.Field{Name: p + "kind", Value: c.Kind})
@@ -177,6 +186,7 @@ func newSourceDiscardCommand(program *cobracli.Program, state *notRunning) *cobr
 
 func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine, head string
+	var force bool
 	cmd := &cobra.Command{
 		Use:   "commit <id|path> <file>... --head <commit>",
 		Short: "Commit the named uncommitted changes of a stack folder",
@@ -187,7 +197,10 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 			"still load. Secret-like files in the commit stop it, and a remote that refuses the push, such as a protected\n" +
 			"branch, is reported with its reason. The commit names the files and the person behind sudo. A stack of the\n" +
 			"files with an active run is refused. Afterwards the normal run starts at once, and a stack that fails is\n" +
-			"rolled back as always. Run it with sudo; --output json gives the commit and the files as data.\n\n" + wrapHelp(changesNote),
+			"rolled back as always. --force commits although a stack of the files does not load, so a broken compose file can\n" +
+			"be fixed by a commit: it takes only files that are already versioned and compose, .env and settings files,\n" +
+			"new other files stay refused, and the action log marks it (see 'qhost audit'). It needs root and no grant\n" +
+			"or agent covers it. Run it with sudo; --output json gives the commit and the files as data.\n\n" + wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) < 2 || len(args) > control.MaxDiscardPaths+1 {
 				return usageFailure("source commit takes the stack folder and between one and 200 files",
@@ -204,7 +217,7 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 				return err
 			}
 			var res control.SourceCommitResult
-			a := control.SourceCommitArgs{Path: path, Files: args[1:], Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+			a := control.SourceCommitArgs{Path: path, Files: args[1:], Head: head, SudoUID: uint32(changeEnv.sudoUID()), Force: force}
 			if err := credentialCall(c, state, control.SourceCommitCommand, a, &res); err != nil {
 				return err
 			}
@@ -223,6 +236,7 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 		},
 	}
 	cmd.Flags().StringVar(&head, "head", "", "the full commit id the changes were read at (required)")
+	cmd.Flags().BoolVar(&force, "force", false, "commit although a stack of the files does not load (root only)")
 	addEngineFlag(cmd, &engine, folderEngineUsage, folderEngineNote)
 	return cmd
 }

@@ -50,14 +50,14 @@ func (r *run) targetVersions() map[string]string {
 	case r.back != nil:
 		steps = r.back.changes
 	case r.change != nil:
-		steps = []VersionStep{*r.change}
+		steps = r.change.each()
 	}
 	if len(steps) == 0 {
 		return nil
 	}
 	set := make(map[string]string, len(steps))
 	for _, s := range steps {
-		set[s.Variable] = s.To
+		set[s.Variable] = r.envValue(s.Variable, s.To)
 	}
 	return set
 }

@@ -140,6 +140,12 @@ type stackRow struct {
 	lastAt     time.Time
 	errors     int
 	warnings   int
+	// notUpdated counts the images an update leaves alone, from the check.
+	notUpdated int
+	// patches counts the images that have a patch or a newer image under their tag available, from the check.
+	patches int
+	// window is the result of the last maintenance window the status reports; nil until one gave it a result.
+	window *control.WindowResultInfo
 	// uncommitted is set when the status names the finding of uncommitted changes in the folder of the stack.
 	uncommitted bool
 }
@@ -208,19 +214,10 @@ func buildRows(s snapshot) []stackRow {
 		}
 	}
 	for _, rep := range s.check.Stacks {
-		if len(rep.Findings) == 0 {
+		if len(rep.Findings) == 0 && notUpdatedCount(rep) == 0 {
 			continue
 		}
-		r := row(rep.Engine, rep.Stack)
-		for _, f := range rep.Findings {
-			switch f.Severity {
-			case "error":
-				r.errors++
-			case severityHint:
-			default:
-				r.warnings++
-			}
-		}
+		row(rep.Engine, rep.Stack).addCheck(rep)
 	}
 	for _, su := range s.updates.Stacks {
 		r := row(su.Engine, su.Name)

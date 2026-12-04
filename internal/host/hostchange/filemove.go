@@ -27,7 +27,7 @@ const (
 // optionPermanent lets a copy or a removal go beyond the limit of an undo; the change then cannot be undone. It is
 // an argument rather than a property of the tree, because the plan, which says whether a change can be undone,
 // reads nothing from the host.
-const optionPermanent = "permanent"
+const optionPermanent = OptionPermanent
 
 const permanentRemoval = "removed with permanent: the journal keeps nothing of what was removed"
 
@@ -78,14 +78,14 @@ func checkTreePath(path string, write bool) error {
 		return Refusef("%s is locked: %s", path, reason)
 	}
 	if isPseudoFS(path) {
-		return Refusef("%s lies in a virtual file system; the file actions do not work there", path)
+		return Refusef("%s lies in a virtual file system; the file actions do not work there"+reasonVirtualFS, path)
 	}
 	return nil
 }
 
 func refuseSystemRoot(path, done string) error {
 	if isSystemRoot(path) {
-		return Refusef("%s is a system folder; it is not %s as a whole", path, done)
+		return Refusef("%s is a system folder; it is not %s as a whole"+reasonSystemRoot, path, done)
 	}
 	return nil
 }
@@ -229,7 +229,7 @@ func captureRename(src, dst string) (fileRenameState, error) {
 			"remove, copy it instead", src, filepath.Dir(dst))
 	}
 	if n.kind == kindDir && !sameMount(n, sp) {
-		return fileRenameState{}, Refusef("%s is a mount point; it is not renamed", src)
+		return fileRenameState{}, Refusef("%s is a mount point; it is not renamed"+reasonMount, src)
 	}
 	if err := checkRenameTree(sdir, sname, src, dst); err != nil {
 		return fileRenameState{}, err
@@ -482,7 +482,7 @@ func captureRemove(path string, permanent bool) (removeState, error) {
 		return removeState{}, err
 	}
 	if top := s.entries[0].node; top.kind == kindDir && !sameMount(top, s.parent) {
-		return removeState{}, Refusef("%s is a mount point; it is not removed", path)
+		return removeState{}, Refusef("%s is a mount point; it is not removed"+reasonMount, path)
 	}
 	if permanent {
 		return removeState{Path: path, Permanent: true}, nil

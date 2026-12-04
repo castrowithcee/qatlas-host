@@ -38,6 +38,8 @@ type fakeGitHub struct {
 	auths    []string
 	status   int
 	repoName string
+	// bodies overrides the release body per tag; set it before the first request.
+	bodies map[string]string
 }
 
 func newFakeGitHub(t *testing.T) *fakeGitHub {
@@ -60,8 +62,12 @@ func newFakeGitHub(t *testing.T) *fakeGitHub {
 		}
 		var out []map[string]any
 		for _, tag := range []string{"v2.0.0", "v1.4.0", "v1.3.0", "v1.2.4", "v1.2.3"} {
+			body := "Notes of " + tag + "\n\n- change"
+			if b, ok := f.bodies[tag]; ok {
+				body = b
+			}
 			out = append(out, map[string]any{
-				"tag_name": tag, "name": "Release " + tag, "body": "Notes of " + tag + "\n\n- change",
+				"tag_name": tag, "name": "Release " + tag, "body": body,
 				"html_url": "https://github.com/" + demoRepo + "/releases/tag/" + tag, "published_at": "2026-01-02T03:04:05Z",
 			})
 		}
@@ -118,7 +124,7 @@ func releaseVersions(info control.ChangelogInfo) string {
 func TestChangelogRangeFromImageLabel(t *testing.T) {
 	h, gh := changelogHarness(t, map[string]string{sourceLabel: demoSourceURL}, nil)
 	s := refreshWithChangelog(t, h)
-	if len(s.Changelogs) != 1 {
+	if len(s.Changelogs) != 2 {
 		t.Fatalf("changelogs = %+v", s.Changelogs)
 	}
 	c := s.Changelogs[0]
@@ -135,7 +141,7 @@ func TestChangelogRangeFromImageLabel(t *testing.T) {
 	if err := h.call(control.ChangelogShowCommand, control.ChangelogArgs{Stack: "demo-stack"}, &one); err != nil {
 		t.Fatal(err)
 	}
-	if one.Stack != "demo-stack" || one.Checked.IsZero() || len(one.Items) != 1 || releaseVersions(one.Items[0]) != "1.3.0,1.2.4" {
+	if one.Stack != "demo-stack" || one.Checked.IsZero() || len(one.Items) != 2 || releaseVersions(one.Items[0]) != "1.3.0,1.2.4" {
 		t.Fatalf("show = %+v", one)
 	}
 	if paths, _ := gh.requests(); len(paths) != 1 {
@@ -151,7 +157,7 @@ func TestChangelogFromLabelBehindBlobRedirect(t *testing.T) {
 	gh := newFakeGitHub(t)
 	h := boundWith(t, nil, nil, withRegistry(srv.URL), withGitHub(gh))
 	s := refreshWithChangelog(t, h)
-	if len(s.Changelogs) != 1 {
+	if len(s.Changelogs) != 2 {
 		t.Fatalf("changelogs = %+v", s.Changelogs)
 	}
 	if c := s.Changelogs[0]; c.Source != demoRepo || c.Reason != "" || releaseVersions(c) != "1.3.0,1.2.4" {
@@ -168,10 +174,10 @@ func TestChangelogOnlyForItemsWithUpdate(t *testing.T) {
 	if err := h.call(control.UpdatesListCommand, control.UpdatesArgs{Refresh: true, Changelog: true}, &res); err != nil {
 		t.Fatal(err)
 	}
-	if got := stackNamed(res, "plain-stack"); len(got.Items) != 1 || got.Items[0].Status != "current" || len(got.Changelogs) != 0 {
+	if got := stackNamed(res, "plain-stack"); len(got.Items) != 1 || got.Items[0].Status != "current" || len(got.Changelogs) != 1 || got.Changelogs[0].Kind != control.ChangelogKindMajor {
 		t.Fatalf("plain-stack = %+v", got)
 	}
-	if got := stackNamed(res, "demo-stack"); len(got.Changelogs) != 1 {
+	if got := stackNamed(res, "demo-stack"); len(got.Changelogs) != 2 {
 		t.Fatalf("demo-stack = %+v", got)
 	}
 }
@@ -233,7 +239,7 @@ func TestChangelogLabelFailureFallsBack(t *testing.T) {
 				c.Registry = registry.Options{BaseURL: func(string) string { return srv.URL }, MinInterval: -1, Transport: manifestBreaker{answer}}
 			})
 			s := refreshWithChangelog(t, h)
-			if len(s.Items) != 1 || s.Items[0].Status != "update" || len(s.Changelogs) != 1 {
+			if len(s.Items) != 1 || s.Items[0].Status != "update" || len(s.Changelogs) != 2 {
 				t.Fatalf("stack = %+v", s)
 			}
 			if c := s.Changelogs[0]; c.Source != "" || len(c.Releases) != 0 || c.Reason != string(changelog.ReasonNoRepository) {
@@ -330,7 +336,7 @@ func TestChangelogCacheCleanedAtStart(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		old := time.Now().Add(-72 * time.Hour)
+		old := time.Now().Add(-40 * 24 * time.Hour)
 		for _, p := range []string{stale, foreign} {
 			if err := os.Chtimes(p, old, old); err != nil {
 				t.Fatal(err)
@@ -395,7 +401,7 @@ func TestChangelogChosenVersionAfterCheck(t *testing.T) {
 
 	// Without a version the stored detection decides, as before.
 	plain := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack"})
-	if plain.Checked.IsZero() || len(plain.Items) != 1 || plain.Items[0].Target != "1.3.0" || releaseVersions(plain.Items[0]) != "1.3.0,1.2.4" {
+	if plain.Checked.IsZero() || len(plain.Items) != 2 || plain.Items[0].Target != "1.3.0" || releaseVersions(plain.Items[0]) != "1.3.0,1.2.4" {
 		t.Fatalf("without version = %+v", plain)
 	}
 	if c := showChangelog(t, h, control.ChangelogArgs{Stack: "demo-stack", Version: "2.0.0"}); c.Checked.IsZero() ||
@@ -434,8 +440,24 @@ func TestChangelogOnceForAVariableSharedByImages(t *testing.T) {
 		"demo-stack/.env": "DEMO_APP_VERSION=1.2.3\n",
 	}, withRegistry(srv.URL), withGitHub(gh))
 	s := refreshWithChangelog(t, h)
-	if len(s.Items) != 2 || len(s.Changelogs) != 1 || s.Changelogs[0].Variable != demoDetectedVar ||
+	if len(s.Items) != 2 || len(s.Changelogs) != 2 || s.Changelogs[0].Variable != demoDetectedVar ||
 		releaseVersions(s.Changelogs[0]) != "1.3.0,1.2.4" {
 		t.Fatalf("items = %+v, changelogs = %+v", s.Items, s.Changelogs)
+	}
+}
+
+func TestChangelogReleaseCarriesExcerpt(t *testing.T) {
+	h, gh := changelogHarness(t, map[string]string{sourceLabel: demoSourceURL}, nil)
+	gh.bodies = map[string]string{"v1.3.0": "## Features\n- new thing\n\n## Breaking Changes\n- The sample cache service is required"}
+	c := refreshWithChangelog(t, h).Changelogs[0]
+	if releaseVersions(c) != "1.3.0,1.2.4" {
+		t.Fatalf("changelog = %+v", c)
+	}
+	want := changelog.ExcerptNotice + "\n## Breaking Changes\n- The sample cache service is required"
+	if c.Releases[0].Excerpt != want {
+		t.Fatalf("excerpt = %q, want %q", c.Releases[0].Excerpt, want)
+	}
+	if c.Releases[1].Excerpt != "" {
+		t.Fatalf("release without keywords has excerpt %q", c.Releases[1].Excerpt)
 	}
 }

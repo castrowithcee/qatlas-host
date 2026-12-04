@@ -55,10 +55,23 @@ func findingsCell(r stackRow, t kittui.Translator, tones map[string]kittui.TextS
 	if r.uncommitted {
 		parts = append(parts, t.Lookup(textFolderUncommitted))
 	}
+	if r.window != nil && r.window.SkippedInRow >= skippedMark {
+		parts = append(parts, t.Lookup(textFindingsSkipped, r.window.SkippedInRow))
+	}
+	counted := len(parts) > 0
+	if r.notUpdated > 0 {
+		parts = append(parts, t.Lookup(textFindingsNotUpdated, r.notUpdated))
+	}
+	if r.patches > 0 {
+		parts = append(parts, t.Lookup(textFindingsPatches, r.patches))
+	}
 	if len(parts) == 0 {
 		return t.Lookup(textFindingsNone)
 	}
 	findings := strings.Join(parts, ", ")
+	if !counted {
+		return findings // images left alone are no finding: the cell stays plain
+	}
 	tones[findings] = kittui.StyleWarn
 	if r.errors > 0 {
 		tones[findings] = kittui.StyleFail

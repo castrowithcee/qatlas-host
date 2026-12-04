@@ -203,13 +203,20 @@ func (d redactingDeployer) HasBackup(ctx context.Context, st stacks.Stack, id st
 
 // setSecretIn sets a secret and refreshes the book before and after: the old values are known while the file
 // is read, and the new value is replaced from then on.
-func setSecretIn(book *secretBook, st stacks.Stack, key, value string) (bool, error) {
+// A key that also stands in .env is set with a warning that names the key only.
+func setSecretIn(book *secretBook, st stacks.Stack, stack, key, value string) (control.SecretResult, error) {
 	book.register(st)
 	replaced, err := stacks.SetSecret(st, key, value)
-	if err == nil {
-		book.register(st)
+	if err != nil {
+		return control.SecretResult{}, err
 	}
-	return replaced, err
+	book.register(st)
+	res := control.SecretResult{Stack: stack, Key: key, Replaced: replaced}
+	if stacks.SecretShadowsEnv(st, key) {
+		res.Warnings = []string{"The key " + key + " also stands in .env of the stack. The value in secrets.env applies at deploy, " +
+			"and the value in .env stays visible in Git until you remove it there."}
+	}
+	return res, nil
 }
 
 // deleteSecretIn deletes a secret; the stack's own redactor drops the value, the service log keeps it.
@@ -234,7 +241,7 @@ func registerSecretCommands(r *control.Registry, eng *sourceSet,
 		switch {
 		case errors.Is(err, stacks.ErrInvalidSecretKey), errors.Is(err, stacks.ErrInvalidSecretValue):
 			return control.NewError(control.CodeInvalid, err.Error())
-		case errors.Is(err, stacks.ErrKeyInEnv):
+		case errors.Is(err, stacks.ErrKeyIsVersionVar):
 			return control.NewError(control.CodeKeyExists, err.Error())
 		case errors.Is(err, stacks.ErrNoSecret):
 			return control.NewError(control.CodeNoSuchSecret, err.Error())
@@ -258,16 +265,16 @@ func registerSecretCommands(r *control.Registry, eng *sourceSet,
 			if err := checkStack(a.Stack); err != nil {
 				return nil, err
 			}
-			replaced := false
+			var res control.SecretResult
 			err := eng.WithStack(ctx, a.Stack, "secret", func(_ context.Context, st stacks.Stack, _ string) error {
 				var err error
-				replaced, err = setSecretIn(book, st, a.Key, a.Value)
+				res, err = setSecretIn(book, st, a.Stack, a.Key, a.Value)
 				return err
 			})
 			if err != nil {
 				return nil, answer(a.Stack, err)
 			}
-			return control.SecretResult{Stack: a.Stack, Key: a.Key, Replaced: replaced}, nil
+			return res, nil
 		}), stackField),
 		control.SecretDeleteCommand: inStack(changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.SecretKeyArgs

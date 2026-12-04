@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen[5 Container]6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
                                               [ X stop ] [ Z restart ] [ o Log ]
@@ -21,4 +21,4 @@
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
-? Hilfe  k Tasten                                                            1/6
+? Hilfe  k Aktionen                                                          1/6

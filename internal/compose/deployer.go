@@ -101,7 +101,10 @@ func (d *Deployer) BackupSpace(ctx context.Context, st stacks.Stack, backup bool
 
 // Pull implements engine.Deployer.
 func (d *Deployer) Pull(ctx context.Context, st stacks.Stack, set map[string]string, log *engine.Log) error {
-	return d.Exec.PullVersions(ctx, st, set, log)
+	if err := d.Exec.PullVersions(ctx, st, set, log); err != nil {
+		return err
+	}
+	return d.Exec.PullEnvImages(ctx, st, set, log)
 }
 
 // Up implements engine.Deployer.

@@ -11,17 +11,22 @@ import (
 
 // findingProblems turns the image findings of the stack into the images an update leaves alone. floating names
 // the services whose image has a floating tag, which is judged by that finding alone.
-func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]bool) {
+func findingProblems(s stacks.Stack, patches []PatchHint) (skipped []problem, floating map[string]bool) {
 	floating = map[string]bool{}
 	for _, fd := range s.Findings {
-		cause := fmt.Sprintf("service %s, image %s: %s", fd.Service, fd.Image, fd.Detail)
 		switch fd.Kind {
 		case stacks.FindingFixedTag, stacks.FindingDefaultImage:
-			skipped = append(skipped, problem{cause, fixVersionVariable})
+			p := newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail, fixVersionVariable)
+			if fd.Kind == stacks.FindingFixedTag {
+				p.withPatch(patches, fd.Tag)
+			}
+			skipped = append(skipped, p)
 		case stacks.FindingFloatingTag:
 			floating[fd.Service] = true
-			skipped = append(skipped, problem{cause + ", so there is no version to compare",
-				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags."})
+			p := newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",
+				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags.")
+			p.withPatch(patches, fd.Tag)
+			skipped = append(skipped, p)
 		}
 	}
 	return skipped, floating
@@ -30,12 +35,12 @@ func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]boo
 // incompleteProblem says why the value of an image's version variable is not compared: it is a pre-release, or it
 // has no MAJOR.MINOR.PATCH core at all.
 func incompleteProblem(img stacks.ImageVar) problem {
-	what, fix := "which has no MAJOR.MINOR.PATCH core", "a release with a MAJOR.MINOR.PATCH core such as 1.2.3."
+	kind, what, fix := SkipNoCore, "which has no MAJOR.MINOR.PATCH core", "a release with a MAJOR.MINOR.PATCH core such as 1.2.3."
 	if p, ok := version.Split(img.Value); ok && p.Prerelease {
-		what, fix = "which is a pre-release that qhost does not compare", "a stable release such as 1.2.3."
+		kind, what, fix = SkipPrerelease, "which is a pre-release that qhost does not compare", "a stable release such as 1.2.3."
 	}
-	return problem{fmt.Sprintf("service %s, image %s: variable %s holds %q, %s", img.Service, img.Image, img.Var, img.Value, what),
-		"Set " + img.Var + " in .env to " + fix}
+	return newProblem(img.Service, img.Image, kind, fmt.Sprintf("variable %s holds %q, %s", img.Var, img.Value, what),
+		"Set "+img.Var+" in .env to "+fix)
 }
 
 // notUpdated names the first image the update leaves alone, in every update mode.
@@ -43,7 +48,7 @@ func notUpdated(skipped []problem) string {
 	if len(skipped) == 0 {
 		return ""
 	}
-	out := "; not updated: " + skipped[0].cause
+	out := "; not updated: " + skipped[0].cause()
 	if len(skipped) > 1 {
 		out += fmt.Sprintf(" (%d more image(s))", len(skipped)-1)
 	}
@@ -66,4 +71,24 @@ func sharedHint(images []stacks.ImageVar, vars []string) string {
 		}
 	}
 	return out
+}
+
+// originHint tells, for each of the updatable variables that stands in the environment of a service, where it
+// is and that the update pulls its image before the restart. It is "" when no variable does.
+func originHint(images []stacks.ImageVar, vars []string) string {
+	var out string
+	for _, v := range vars {
+		i := slices.IndexFunc(images, func(img stacks.ImageVar) bool { return img.Var == v && img.Origin == stacks.OriginEnvironment })
+		if i >= 0 {
+			out += "; variable " + v + " is in the environment of service " + images[i].Service +
+				", so the update pulls its image before the restart and only checks that the other services start"
+		}
+	}
+	return out
+}
+
+// secretsEnvProblem: the version variable of the image is set in secrets.env, which qhost does not update.
+func secretsEnvProblem(img stacks.ImageVar) problem {
+	return newProblem(img.Service, img.Image, SkipSecretsEnv,
+		fmt.Sprintf("variable %s is set in secrets.env, not in .env", img.Var), "Move "+img.Var+" from secrets.env to .env.")
 }

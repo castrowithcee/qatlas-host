@@ -34,17 +34,20 @@ type fakeCopy struct {
 	head, remote string
 	bases        map[string]string // commit id to the base it was built on
 	changes      []gitrepo.Change
+	conflict     gitrepo.Conflict
 	pathsErrs    []error // one per CommitPaths call, nil once used up
 	pathsCalls   []pathsCall
 	folders      map[[2]string][]string
 	fetchErr     error
+	diffErr      error // ChangedFolders fails with it
 	ffErr        error
 	revertErrs   []error
 	pushErrs     []error
 	tagErrs      []error // one per TagCommit call, nil once used up
 	tags         []tagCall
-	pruneIDs     []string // the run IDs PruneTags offers, oldest first
-	pruneErrs    []error  // one per PruneTags call, nil once used up
+	refs         []tagCall // SetDeployedRef calls: stack and commit
+	pruneIDs     []string  // the run IDs PruneTags offers, oldest first
+	pruneErrs    []error   // one per PruneTags call, nil once used up
 	pruneCalls   []string
 	pruned       []string
 	reverts      []revertCall
@@ -64,6 +67,7 @@ type fakeCopy struct {
 	calls         []string
 	fastForwarded int
 	ffTo          []string
+	follow        followFake
 }
 
 type revertCall struct{ Stack, Deployed, Failed, Reason, Base string }
@@ -220,6 +224,14 @@ func (f *fakeCopy) TagCommit(_ context.Context, name, c string) error {
 	return nil
 }
 
+// SetDeployedRef records the call.
+func (f *fakeCopy) SetDeployedRef(_ context.Context, stack, c string) error {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.refs = append(f.refs, tagCall{stack, c})
+	return nil
+}
+
 // PruneTags offers pruneIDs to pick, records what it chose and deletes nothing else.
 func (f *fakeCopy) PruneTags(_ context.Context, host, stack string, pick func([]string) []string) ([]string, error) {
 	f.mu.Lock()
@@ -307,6 +319,9 @@ func (f *fakeCopy) CommitPaths(_ context.Context, head string, paths []string, _
 func (f *fakeCopy) ChangedFolders(_ context.Context, from, to string) ([]string, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	if f.diffErr != nil {
+		return nil, f.diffErr
+	}
 	return f.folders[[2]string{from, to}], nil
 }
 func (f *fakeCopy) FastForward(_ context.Context, to string) error {

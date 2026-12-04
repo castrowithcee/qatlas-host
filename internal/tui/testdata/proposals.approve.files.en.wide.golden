@@ -1,4 +1,4 @@
-◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                                                                  ⠋ Run web-shop 0:42  [esc] back
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and     
@@ -37,4 +37,4 @@
     A .gitignore is created with the 2 paths left out in a block marked by qhost, and the first commit holds it. No     
     other file in the folder is written.                                                                                
     3 paths get the group of the service account with group write; the owner stays                                      
-y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys                                      ↑/↓ scroll  36/37
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions                                   ↑/↓ scroll  36/37

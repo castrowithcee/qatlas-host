@@ -36,16 +36,16 @@ func TestRegistryCheckTargetsAsRoot(t *testing.T) {
 		steps func(t *testing.T, m *Model)
 		want  []string
 	}{
-		{"cursor", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "u", "y") },
+		{"cursor", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "^", "y") },
 			[]string{"wiki@" + aliceEngine}},
 		{"ticked", func(t *testing.T, m *Model) {
 			markStack(t, m, control.EngineSystem, "wiki")
 			send(m, "space")
 			markStack(t, m, aliceEngine, "wiki")
-			send(m, "space", "u", "y")
+			send(m, "space", "^", "y")
 		}, []string{"wiki@system", "wiki@" + aliceEngine}},
 		{"all", func(t *testing.T, m *Model) { send(m, "$", "y") }, []string{"*@system", "*@" + aliceEngine}},
-		{"detail", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "enter", "u", "y") },
+		{"detail", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "enter", "^", "y") },
 			[]string{"wiki@" + aliceEngine}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -68,19 +68,19 @@ func TestRegistryCheckTargetsThroughSudo(t *testing.T) {
 		steps func(t *testing.T, m *Model)
 		want  [][]string
 	}{
-		{"cursor", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "u", "y") },
+		{"cursor", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "^", "y") },
 			[][]string{append(slices.Clone(updates), "--engine", aliceEngine, "--", "wiki")}},
 		{"ticked", func(t *testing.T, m *Model) {
 			markStack(t, m, control.EngineSystem, "wiki")
 			send(m, "space")
 			markStack(t, m, aliceEngine, "wiki")
-			send(m, "space", "u", "y")
+			send(m, "space", "^", "y")
 		}, [][]string{append(slices.Clone(updates), "--engine", control.EngineSystem, "--", "wiki"),
 			append(slices.Clone(updates), "--engine", aliceEngine, "--", "wiki")}},
 		{"all", func(t *testing.T, m *Model) { send(m, "$", "y") },
 			[][]string{append(slices.Clone(updates), "--engine", control.EngineSystem),
 				append(slices.Clone(updates), "--engine", aliceEngine)}},
-		{"detail", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "enter", "u", "y") },
+		{"detail", func(t *testing.T, m *Model) { markStack(t, m, aliceEngine, "wiki"); send(m, "enter", "^", "y") },
 			[][]string{append(slices.Clone(updates), "--engine", aliceEngine, "--", "wiki")}},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -104,7 +104,7 @@ func TestRegistryCheckWithGrant(t *testing.T) {
 		b.grants = map[string][]control.GrantInfo{"demo-stack": {grantFor("demo-stack", control.GrantActionUpdateCheck)}}
 		return b
 	}
-	for name, keys := range map[string][]string{"cursor": {"u"}, "detail": {"enter", "u"}} {
+	for name, keys := range map[string][]string{"cursor": {"^"}, "detail": {"enter", "^"}} {
 		t.Run(name, func(t *testing.T) {
 			b := grants()
 			m, f := grantStackModel(t, b)
@@ -118,7 +118,7 @@ func TestRegistryCheckWithGrant(t *testing.T) {
 			}
 		})
 	}
-	for name, keys := range map[string][]string{"ticked": {"space", "down", "space", "u"}, "all": {"$"}} {
+	for name, keys := range map[string][]string{"ticked": {"space", "down", "space", "^"}, "all": {"$"}} {
 		t.Run(name, func(t *testing.T) {
 			m, _ := grantStackModel(t, grants())
 			send(m, keys...)
@@ -134,7 +134,7 @@ func TestRegistryCheckIsInBarAndFooter(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 40)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{"[ u check registries ]", "[ $ check all ]"} {
+	for _, want := range []string{"[ ^ check registries ]", "[ $ check all ]"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the bar lacks %q:\n%s", want, screen)
 		}

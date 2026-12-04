@@ -1,14 +1,14 @@
-◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                                                               ⠋ Lauf web-shop 0:42  [esc] Zurück
   [1 ◉ Übersicht]  2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Auslastung                                                                                                            
-  CPU              ██████████▏░░░░░░░░░░░░░  42 %                        Kein Verlauf                                   
-  Last             ██████░░░░░░░░░░░░░░░░░░  1.00 0.50 0.25 (4 Kerne)    Kein Verlauf                                   
-  Arbeitsspeicher  ██████░░░░░░░░░░░░░░░░░░  2.0 GiB / 8.0 GiB  25 %     Kein Verlauf                                   
+  CPU              ▊▊▊▊▊▊▊▊▊▊▖▖▖▖▖▖▖▖▖▖▖▖▖▖  42 %                        Kein Verlauf                                   
+  Last             ▊▊▊▊▊▊▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖  1.00 0.50 0.25 (4 Kerne)    Kein Verlauf                                   
+  Arbeitsspeicher  ▊▊▊▊▊▊▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖▖  2.0 GiB / 8.0 GiB  25 %     Kein Verlauf                                   
   Swap             -                                                                                                    
-  /srv/example     ██████████████████████▊░  95.0 GiB / 100.0 GiB  95 %  Kein Verlauf                                   
+  /srv/example     ▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▊▖  95.0 GiB / 100.0 GiB  95 %  Kein Verlauf                                   
   Hinweise                                                                                                              
 > photo-album  Rollback                                                                                                 
-                                                                                                                        
-                                                                                                                        
-enter öffnen  esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten                   ↑/↓ Auswählen
+  demo-stack   ⚠ Warnungen                                                                                              
+  wiki         ⚠ Warnungen                                                                                              
+enter öffnen  esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                 ↑/↓ Auswählen

@@ -8,9 +8,9 @@ import (
 )
 
 // checkOptions are what a stack check assumes about the host: the backup switch and the running containers
-// whose healthcheck probes late.
+// whose healthcheck probes late, and the stacks the maintenance window skipped.
 func (r *repoService) checkOptions(ctx context.Context) []stackcheck.Option {
-	return []stackcheck.Option{r.backupOff(), stackcheck.SlowProbes(r.slowProbes(ctx))}
+	return []stackcheck.Option{r.backupOff(), stackcheck.Rootless(r.rootless), stackcheck.SlowProbes(r.slowProbes(ctx)), stackcheck.WindowSkips(r.windowSkips()), stackcheck.Patches(r.patchHints())}
 }
 
 // slowProbes lists, by Compose project, the running containers whose first healthcheck probe is due later

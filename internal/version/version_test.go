@@ -147,10 +147,58 @@ func TestPath(t *testing.T) {
 	}
 }
 
+func TestPathByMinorLine(t *testing.T) {
+	cal := []string{"2026.2.1", "2026.2.4", "2026.5.0", "2026.5.3", "2026.8.2", "2026.11.0", "2026.11.1", "2027.2.0", "2027.2.1", "2027.5.0"}
+	semver := []string{"1.4.0", "1.4.2", "1.5.0", "2.0.0", "2.1.0", "2.1.1"}
+	for _, tc := range []struct {
+		name, current, target string
+		candidates            []string
+		ceiling               string
+		want                  []string
+	}{
+		{"calendar lines", "2026.2.1", "2026.11.0", cal, "", []string{"2026.2.4", "2026.5.3", "2026.8.2", "2026.11.0"}},
+		{"target inside the current line", "2026.2.1", "2026.2.4", cal, "", []string{"2026.2.4"}},
+		{"year change", "2026.11.0", "2027.2.1", cal, "", []string{"2026.11.1", "2027.2.1"}},
+		{"semver majors", "1.4.0", "2.1.1", semver, "", []string{"1.4.2", "1.5.0", "2.0.0", "2.1.1"}},
+	} {
+		got, err := Path(Input{Current: tc.current, Candidates: tc.candidates, LineMinor: true}, tc.target, false)
+		if err != nil || !slices.Equal(got, tc.want) {
+			t.Errorf("%s: %v, %v; want %v", tc.name, got, err, tc.want)
+		}
+	}
+	// Without LineMinor the same input keeps its steps per major version.
+	got, err := Path(Input{Current: "2026.2.1", Candidates: cal}, "2027.5.0", true)
+	if err != nil || !slices.Equal(got, []string{"2026.11.1", "2027.5.0"}) {
+		t.Errorf("per major: %v, %v", got, err)
+	}
+}
+
 func TestCoreCompareAndString(t *testing.T) {
 	a, _ := Split("1.9.0")
 	b, _ := Split("apache-1.10.0")
 	if a.Compare(b.Core) != -1 || b.Compare(a.Core) != 1 || a.Compare(a.Core) != 0 || b.String() != "1.10.0" {
 		t.Error("Compare or String")
+	}
+}
+
+func TestAboveCeiling(t *testing.T) {
+	for _, c := range []struct {
+		current, target, ceiling string
+		want                     bool
+	}{
+		{"1.2.3", "2.0.0", "minor", true},
+		{"1.2.3", "2.0.0", "", true},
+		{"1.2.3", "1.9.0", "minor", false},
+		{"1.2.3", "1.3.0", "patch", true},
+		{"1.2.3", "1.2.9", "patch", false},
+		{"1.2.3", "9.0.0", "major", false},
+		{"1.2.3", "v2.0.0", "minor", true},
+		{"1.2.3", "1.2.3", "patch", false},
+		{"2.0.0", "1.0.0", "patch", false},
+		{"latest", "2.0.0", "minor", false},
+	} {
+		if got := AboveCeiling(c.current, c.target, c.ceiling); got != c.want {
+			t.Errorf("AboveCeiling(%q, %q, %q) = %v, want %v", c.current, c.target, c.ceiling, got, c.want)
+		}
 	}
 }

@@ -67,7 +67,7 @@ func TestUpdateFailedStepExitsWithOne(t *testing.T) {
 	dep := &checkDeployer{}
 	startUpdate(t, dep)
 	dep.fail.Store(true)
-	code, out, stderr := run(t, "stack", "update", "demo-stack", "--version", "2.0.0")
+	code, out, stderr := run(t, "stack", "update", "demo-stack", "--version", "2.0.0", "--yes")
 	if code != 1 || !strings.Contains(stderr, "1 of 1 stack(s) were not updated") || !strings.Contains(out, "skipped") {
 		t.Fatalf("failed step: %d %q %q", code, out, stderr)
 	}

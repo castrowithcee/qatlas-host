@@ -118,6 +118,14 @@ func wantCode(t *testing.T, err error, code string) {
 	}
 }
 
+// wantWay checks that the refusal names the qhost action that clears it.
+func wantWay(t *testing.T, err error, way string) {
+	t.Helper()
+	if err == nil || !strings.Contains(err.Error(), way) {
+		t.Fatalf("got %v, want the way %q", err, way)
+	}
+}
+
 func (h *harness) knownHosts() string {
 	data, _ := os.ReadFile(filepath.Join(h.state, "known_hosts"))
 	return string(data)
@@ -256,7 +264,9 @@ func TestSetRefusesAnotherURLForABoundFolder(t *testing.T) {
 		t.Fatal(err)
 	}
 	h.url = strings.Replace(h.url, "/stacks.git", "/other.git", 1)
-	wantCode(t, errOf(h.set(h.srv.Key().Fingerprint)), control.CodeRepoBound)
+	err := errOf(h.set(h.srv.Key().Fingerprint))
+	wantCode(t, err, control.CodeRepoBound)
+	wantWay(t, err, "qhost source remove")
 }
 
 func TestSetNeverCreatesTheStackFolder(t *testing.T) {

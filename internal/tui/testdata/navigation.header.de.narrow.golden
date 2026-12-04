@@ -1,4 +1,4 @@
-◆ qhost  [Benutzer ▾]   ⠋ Lauf web-shop 0:42  Fenster zu
+◆ qhost   System ▾ ›[Benutzer ▾]    ⠋ Lauf web-shop 0:42
 ────────────────────────────────────────────────────────
          [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
       NAME          UID    ADMIN       DOCKER  LOGIN    
@@ -11,4 +11,4 @@
 │ Primäre Gruppe: ada                                  │
 │ Weitere Gruppen: -                                   │
 ╰──────────────────────────────────────────────────────╯
-enter ändern  / Suchen  q Beenden  ? Hilfe  k Tasten    
+enter ändern  / Suchen  q Beenden  ? Hilfe  k Aktionen  

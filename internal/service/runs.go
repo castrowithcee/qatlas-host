@@ -22,19 +22,19 @@ func runsAnswer(err error) error {
 	}
 	switch {
 	case errors.Is(err, engine.ErrRunActive):
-		return control.NewError(control.CodeRunActive, "a run of this stack is already active")
+		return control.NewError(control.CodeRunActive, wayRunActive)
 	case errors.Is(err, engine.ErrLocalChanges):
 		return control.NewError(control.CodeLocalChanges, "the stack has local changes in the working copy and is skipped; qhost source changes lists them, qhost source commit or qhost source discard clears them")
 	case errors.Is(err, engine.ErrUnknownStack):
 		return control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
 	case errors.Is(err, engine.ErrUnreadable):
-		return control.NewError(control.CodeUnreadable, "the stack cannot be read")
+		return control.NewError(control.CodeUnreadable, wayUnreadable)
 	case errors.Is(err, engine.ErrNotUpdatable):
 		return control.NewError(control.CodeUnreadable, "the stack is deploy-only: its .env cannot be read, so it is not updated; 'qhost stack check' names the line")
 	case errors.Is(err, engine.ErrNoDeployer):
 		return control.NewError(control.CodeNoDeployer, "deployments are not available in this version")
 	case errors.Is(err, engine.ErrNoRepo):
-		return control.NewError(control.CodeNoRepo, "no stacks repository is bound")
+		return control.NewError(control.CodeNoRepo, wayNoRepo)
 	case errors.Is(err, engine.ErrStopped):
 		return control.NewError(control.CodeBusy, "the service is stopping")
 	}
@@ -131,6 +131,32 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 		}
 	}
 	return registerChangeWait(r, &eng.changes)
+}
+
+// registerCancelCommand registers the command that ends the run of a stack.
+func registerCancelCommand(r *control.Registry, eng *sourceSet) error {
+	return r.Register(control.CancelCommand, inStack(changing(func(_ context.Context, raw json.RawMessage) (any, error) {
+		var a control.CancelArgs
+		if err := decodeArgs(raw, &a); err != nil {
+			return nil, err
+		}
+		id, err := eng.Cancel(a.Stack)
+		if err != nil {
+			return nil, cancelAnswer(err)
+		}
+		return control.CancelResult{Stack: printable(a.Stack), Run: printable(id)}, nil
+	}), stackField))
+}
+
+// cancelAnswer maps an error of Cancel to a fixed answer.
+func cancelAnswer(err error) error {
+	switch {
+	case errors.Is(err, engine.ErrNoRun):
+		return control.NewError(control.CodeNoRun, "the stack has no run in progress")
+	case errors.Is(err, engine.ErrRollbackRunning):
+		return control.NewError(control.CodeRollbackRunning, "rollback in progress; it runs to its end")
+	}
+	return runsAnswer(err)
 }
 
 // holdHandler serves a command that sets or clears an operator mark.
@@ -244,6 +270,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		item.Observe = runningObserve(s, time.Now())
+		item.Window = windowInfo(s.Window)
 		res = append(res, item)
 	}
 	return res
@@ -282,4 +309,11 @@ func busyWord(snap engine.Snapshot, name string) string {
 		return ""
 	}
 	return printable(snap.Active[name])
+}
+
+// runActiveWay replaces wayRunActive in the refusal of a stack that a run holds: the run can also be cancelled.
+// Other work that holds the stack, such as a backup, cannot be cancelled, so its refusal keeps to the wait.
+func runActiveWay(stack string) string {
+	return "a run of this stack is already active; 'qhost stack cancel " + printable(stack) +
+		"' ends it, or run the command again when it has ended"
 }

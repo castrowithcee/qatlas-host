@@ -40,6 +40,9 @@ func (s securedGit) finish(m *Model, done func(string, ...string)) tea.Cmd {
 
 // stackFolderAction is folderAction with the key to secure the marked folder.
 func (m *Model) stackFolderAction(id kittui.ActionID) (tea.Cmd, bool) {
+	if id == actCancelRun {
+		return m.cancelRunKey()
+	}
 	if id != actSecure || m.set.keyOpen {
 		return m.folderAction(id)
 	}

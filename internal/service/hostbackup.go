@@ -2,6 +2,7 @@ package service
 
 import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stackcheck"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -9,8 +10,12 @@ import (
 // hostFacts is what a stack check reads of the host.
 type hostFacts struct {
 	hostBackupOff func() bool
+	// rootless tells whether the container engine is rootless.
+	rootless bool
 	// docker reads the running containers; nil means none are read.
 	docker Docker
+	// snapshot reads the engine state; nil means no window result is read.
+	snapshot func() (engine.Snapshot, error)
 }
 
 // backupOff reads the host-wide backup switch afresh for a stack check.

@@ -24,7 +24,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"versions the source runs, or that the source is missing or not proven (see 'qhost help promote'). Each\n" +
 			"variable shows once, as VAR=a (web) / b (worker) when services give it different values. A\n" +
 			"stack that cannot be read shows its problem and does not hide the others. The column findings counts the\n" +
-			"errors and warnings of 'qhost stack check' for the stack, as the TUI counts them, without the findings of the engine. Run it\n" +
+			"errors and warnings of 'qhost stack check' for the stack, as the TUI counts them, without the findings of the engine; the column not_updated counts the images an update leaves alone ('qhost stack check <stack>' lists them), and the column patches the ones with a fixed tag that have a patch of the same release line available, or a newer image under their floating or incomplete tag, which qhost only reports. Run it\n" +
 			"after 'qhost repo set'; it reads the working copy as it is and does not fetch. It runs without sudo for an administrator in the group qhost.\n\n" + wrapHelp(overviewEngineNote),
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -41,7 +41,7 @@ func newStacksCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 				rows = []output.Row{}
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(),
-				output.Collection{Columns: []string{"stack", "engine", "source", "state", "update", "ceiling", "trigger", "interval", "versions", "promote_source", "promote_versions", "findings", "error"}, Rows: rows})
+				output.Collection{Columns: []string{"stack", "engine", "source", "state", "update", "ceiling", "trigger", "interval", "versions", "promote_source", "promote_versions", "findings", "not_updated", "patches", "error"}, Rows: rows})
 		},
 	}
 }
@@ -66,7 +66,7 @@ func stackRows(engine string, stacks []control.StackInfo, promoted map[engineSta
 		}
 		row := output.Row{
 			"stack": s.Name, "engine": engine, "source": s.Source, "state": state, "update": s.Update, "ceiling": s.Ceiling, "trigger": s.Trigger,
-			"versions": strings.Join(versions, ", "), "findings": int64(s.Findings), "error": errText,
+			"versions": strings.Join(versions, ", "), "findings": int64(s.Findings), "not_updated": int64(s.NotUpdated), "patches": int64(s.Patches), "error": errText,
 		}
 		if s.PromoteSource != "" {
 			row["promote_source"], row["promote_versions"] = s.PromoteSource, promoted[engineStack{engine, s.Name}]

@@ -58,7 +58,7 @@ func TestHealthyReceiver(t *testing.T) {
 			}
 		}
 	}
-	if _, ok := r.Find("hook-setup"); ok || n != 5 {
+	if _, ok := r.Find("hook-setup"); ok || n != 6 {
 		t.Fatalf("%d findings of the receiver, %v", n, severities(r))
 	}
 }
