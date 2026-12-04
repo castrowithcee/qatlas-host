@@ -1,4 +1,4 @@
-◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                          ⠋ Run web-shop 0:42  [esc] back
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
@@ -21,4 +21,4 @@
        APP_VERSION: 2.0.0 -> 1.9.0                                              
        DB_VERSION: 16.2 -> 16.1                                                 
     Afterwards the stack is pinned on these versions: no update and no          
-esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   ↑/↓ scroll  19/22
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/22
