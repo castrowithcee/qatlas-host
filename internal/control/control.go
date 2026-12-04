@@ -1351,6 +1351,8 @@ type UpdatesArgs struct {
 	Refresh bool   `json:"refresh,omitempty"`
 	// Changelog adds the release notes of every available update to the result.
 	Changelog bool `json:"changelog,omitempty"`
+	// Major limits the release notes to those above the ceiling, up to the newest major version.
+	Major bool `json:"major,omitempty"`
 }
 
 // UpdatesResult answers UpdatesListCommand.

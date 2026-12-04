@@ -354,7 +354,7 @@ func (u userActions) planCreate(args []string, secret []byte) (Plan, error) {
 		Redact:   [][]byte{[]byte(pw)},
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if _, err := u.account(req.name); err == nil {
-				return nil, Refusef("the user %s exists already", req.name)
+				return nil, Refusef("the user %s exists already"+wayOtherName, req.name)
 			} else if !errors.Is(err, hostadmin.ErrNotFound) {
 				return nil, err
 			}
@@ -363,11 +363,11 @@ func (u userActions) planCreate(args []string, secret []byte) (Plan, error) {
 				return nil, err
 			}
 			if slices.ContainsFunc(groups, func(g hostadmin.Group) bool { return g.Name == req.name }) {
-				return nil, Refusef("a group %s exists already; the user would not get a group of its own", req.name)
+				return nil, Refusef("a group %s exists already; the user would not get a group of its own"+wayOtherName, req.name)
 			}
 			for _, path := range []string{home, filepath.Join(u.h.MailDir, req.name)} {
 				if _, err := os.Lstat(path); err == nil {
-					return nil, Refusef("%s exists already; undoing the creation would delete it", path)
+					return nil, Refusef("%s exists already; undoing the creation would delete it"+wayOtherName, path)
 				} else if !errors.Is(err, fs.ErrNotExist) {
 					return nil, err
 				}
@@ -417,7 +417,7 @@ func checkGroup(groups []hostadmin.Group, name string, regularOnly bool) error {
 		return Refusef("there is no group %s", name)
 	}
 	if regularOnly && !hostadmin.Regular(groups[i].GID) {
-		return Refusef("%s is a system group (GID %d) and cannot be given to a new user", name, groups[i].GID)
+		return Refusef("%s is a system group (GID %d) and cannot be given to a new user"+wayOtherGroup, name, groups[i].GID)
 	}
 	return nil
 }
@@ -440,13 +440,13 @@ func (u userActions) inverseCreate(prev json.RawMessage) (Plan, error) {
 			}
 			// Deleting an account stays a matter of regular accounts; only a created one is ever undone this way.
 			if !hostadmin.Regular(usr.UID) {
-				return nil, Refusef("%s is a system user (UID %d) and is not deleted here", st.Name, usr.UID)
+				return nil, Refusef("%s is a system user (UID %d) and is not deleted here"+reasonSystemUser, st.Name, usr.UID)
 			}
 			if usr.Home != st.Home {
 				return nil, Refusef("%s now has the home %s instead of %s", st.Name, usr.Home, st.Home)
 			}
 			if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-				return nil, Refusef("you cannot delete your own account")
+				return nil, Refusef("you cannot delete your own account" + wayOtherAdminActs)
 			}
 			if err := u.guardRevoke(ctx, usr); err != nil {
 				return nil, err

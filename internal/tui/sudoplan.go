@@ -254,6 +254,7 @@ func (m *Model) askSudoChangelog(md *modal, wanted []string) {
 type changelogRow struct {
 	Stack     string `json:"stack"`
 	Variable  string `json:"variable"`
+	Kind      string `json:"kind"`
 	Current   string `json:"current"`
 	Target    string `json:"target"`
 	Status    string `json:"status"`
@@ -282,6 +283,10 @@ type stackNotes struct {
 func changelogsOf(rows []changelogRow, checked func(stack string) time.Time) map[string]stackNotes {
 	out := map[string]stackNotes{}
 	for _, row := range rows {
+		// The interface shows the notes up to the ceiling only; the major notes are for the command line.
+		if row.Kind == control.ChangelogKindMajor {
+			continue
+		}
 		n := out[row.Stack]
 		n.res.Stack = row.Stack
 		switch row.Status {

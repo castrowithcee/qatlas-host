@@ -108,6 +108,9 @@ func (s *updatesService) handleChangelog(ctx context.Context, raw json.RawMessag
 	if a.Variable != "" && a.Version == "" {
 		return nil, control.NewError(control.CodeInvalid, "a variable needs a version")
 	}
+	if a.Major && a.Version != "" {
+		return nil, control.NewError(control.CodeInvalid, "major does not combine with a version")
+	}
 	list, err := s.loadStacks(a.Stack)
 	if err != nil {
 		return nil, err
@@ -135,7 +138,7 @@ func (s *updatesService) handleChangelog(ctx context.Context, raw json.RawMessag
 	case a.Version != "":
 		res.Items = []control.ChangelogInfo{s.changelog.forTarget(cctx, list[0], img, a.Version, budget, skip)}
 	case check != nil:
-		res.Items = s.changelog.forStack(cctx, list[0], *check, budget, skip)
+		res.Items = s.changelog.forStackKinds(cctx, list[0], *check, a.Major, budget, skip)
 	}
 	return res, nil
 }
@@ -213,7 +216,7 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		if ok {
 			info.Checked = check.Checked
 			if a.Changelog {
-				info.Changelogs = s.changelog.forStack(cctx, st, check, budget, skip)
+				info.Changelogs = s.changelog.forStackKinds(cctx, st, check, a.Major, budget, skip)
 			}
 			info.Items = append(info.Items, updateInfos(check.Items, st.Rules)...)
 		}

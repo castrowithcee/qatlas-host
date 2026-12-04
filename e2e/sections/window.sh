@@ -14,6 +14,12 @@ window_log() {
 	docker exec "$host" journalctl -u qhost-deploy --no-pager -o cat
 }
 
+# window_result_updated succeeds when qhost status shows the window result updated for demo-stack.
+window_result_updated() {
+	case $(stack_field demo-stack window) in updated\ at\ *) return 0 ;; esac
+	return 1
+}
+
 # scenario_window proves the maintenance window with the real service and a real, short window. demo-stack is in
 # automatic mode, demo-cache in manual mode, demo-paused is paused and demo-pinned is pinned, all four offer 1.1.0.
 # Afterwards demo-stack, reset to 1.0.1, is updated by the regular check with the update trigger interval and then
@@ -123,6 +129,11 @@ scenario_window() {
 		window_log | grep 'stack skipped' | grep "stack=$stack" | grep -q 'reason=' || fail "the service log does not say why $stack was skipped"
 		log "scenario: log: $(window_log | grep 'stack skipped' | grep "stack=$stack" | tail -n 1)"
 	done
+
+	step 'status and updates show the result of the window for the updated stack'
+	wait_for 'the window result of demo-stack' 30 window_result_updated
+	out=$(qd --output json stack updates demo-stack) || fail "updates demo-stack failed: $out"
+	case $(json_value "$out" window) in updated\ at\ *) ;; *) fail "updates does not show the window result of demo-stack: $out" ;; esac
 
 	step 'the marks are lifted and the window is moved away'
 	qd stack unpause demo-paused >/dev/null || fail 'unpause failed'
@@ -265,6 +276,11 @@ scenario_tui() {
 	qd stack updates --refresh >/dev/null || fail 'updates --refresh failed'
 	out=$(qd stack changelog demo-cache) || fail "changelog failed: $out"
 	printf '%s' "$out" | grep -q 'invented crash' || fail "the changelog of demo-cache has no release notes: $out"
+	out=$(qd --output json stack changelog demo-cache) || fail "changelog failed: $out"
+	printf '%s' "$out" | jq -e 'any(.[]; .kind == "major" and .version == "5.0.0") and any(.[]; .kind == "update" and .version == "1.1.0")' >/dev/null ||
+		fail "the changelog of demo-cache does not mark the major notes: $out"
+	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
+	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
 	step 'sudo qhost opens the interface on the overview, and Right on the tab line lists the demo stacks'
 	tui_tmux kill-server >/dev/null 2>&1 || true
