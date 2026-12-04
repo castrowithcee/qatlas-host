@@ -52,6 +52,7 @@ func addHook(t *testing.T, args ...string) (id, path, stderr string) {
 
 func TestHookAddStoresTheHashAndShowsTheSecretOnce(t *testing.T) {
 	root := hookFixture(t, map[string]string{"web": "webhook"})
+	acceptLocalRecords(t)
 	id, path, stderr := addHook(t, "web")
 	secret, ok := strings.CutPrefix(path, "/hook/")
 	if !ok || secret == "" {

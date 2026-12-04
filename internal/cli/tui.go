@@ -155,7 +155,7 @@ func newTUICommand() *cobra.Command {
 			// The interface refuses before it takes the terminal, so missing rights fail as every channel command
 			// does. A deploy service that does not answer is no failure: it is the case where the interface is
 			// needed. It shows the cause in the areas that need the service and offers the setup or the repair.
-			if _, err := backend.Status(client.WithOrigin(c.Context(), control.OriginTUI)); err != nil && !deployUnanswered(err) {
+			if _, err := backend.Status(client.WithCaller(client.WithOrigin(c.Context(), control.OriginTUI), true, false)); err != nil && !deployUnanswered(err) {
 				if handled, failed := regroup(err, c.ErrOrStderr()); handled {
 					return failed
 				}

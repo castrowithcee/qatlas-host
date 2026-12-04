@@ -66,6 +66,8 @@ type Entry struct {
 	Grant string `json:"grant,omitempty"`
 	// Override is the lock the request overrode, one of the control.Override values; empty when none.
 	Override string `json:"override,omitempty"`
+	// Caller is what the client claimed about the process behind the request; display only.
+	control.Caller
 }
 
 // Fields is what the server supplies for one finished request; the log adds the format number, the sequence
@@ -85,6 +87,8 @@ type Fields struct {
 	Grant string
 	// Override is the lock the request overrode, empty for none.
 	Override string
+	// Caller is copied as the client sent it.
+	Caller control.Caller
 }
 
 func (f Fields) entry() Entry {
@@ -92,7 +96,7 @@ func (f Fields) entry() Entry {
 	e := Entry{
 		Format: EntryFormat, ClientUID: &uid, Command: f.Command, Stack: f.Stack, ErrorCode: f.ErrorCode,
 		Result: ResultSuccess, DurationMS: f.Duration.Milliseconds(), Origin: control.NormalizeOrigin(f.Origin),
-		Grant: f.Grant, Override: f.Override,
+		Grant: f.Grant, Override: f.Override, Caller: f.Caller,
 	}
 	if f.Class != 0 {
 		e.Class = f.Class.String()

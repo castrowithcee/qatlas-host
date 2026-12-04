@@ -57,6 +57,7 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 	if err != nil {
 		return nil, nil, nil, err
 	}
+	agentRun = program.Agent
 	state := &notRunning{}
 	root.AddCommand(newVersionCommand(program), newRunCommand(), newStatusCommand(program, state),
 		newKeyCommand(program, state, secrets), newRepoCommand(program, state), newSourceCommand(program, state), newStackCommand(program, state, secrets),

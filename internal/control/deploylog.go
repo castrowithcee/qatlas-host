@@ -23,6 +23,8 @@ type DeployLogEntry struct {
 	Grant string `json:"grant,omitempty"`
 	// Override names the lock the request overrode, an Override value; empty when it overrode none.
 	Override string `json:"override,omitempty"`
+	// Caller is what the client claimed about itself; display only.
+	Caller
 }
 
 // DeployLogListResult answers LogListCommand of a deploy service; the filters are those of HostLogListArgs, with

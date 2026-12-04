@@ -9,6 +9,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
@@ -70,7 +71,7 @@ func newHookSetupCommand(program *cobracli.Program) *cobra.Command {
 				return err
 			}
 			return gate.Run(cobracli.Request{Question: hookQuestion(plan.Listen), Changes: true}, func() error {
-				if err := plan.Apply(ctx); err != nil {
+				if err := recordedApply(c, control.LocalHookServiceSetup, plan.Apply); err != nil {
 					return hookSetupFailure(err, true)
 				}
 				return emitHookSetup(c, program, plan, len(plan.Steps))

@@ -166,10 +166,18 @@ func folderFailure(message string, cause error) error {
 // grant makes the stack folder usable by the service: it creates a missing folder when create is set, adds the
 // folder to the drop-in and, when anything changed, reloads systemd, restarts the service and waits for its
 // control socket. The caller has confirmed the path before it passes create.
-func (h folderHost) grant(ctx context.Context, dir string, create bool, notice io.Writer) error {
+func (h folderHost) grant(ctx context.Context, dir string, create bool, notice io.Writer) (err error) {
 	if err := h.requireRoot(); err != nil {
 		return err
 	}
+	changed := false
+	// A failed record is not shown: the steps of the interface have no output, and the command's notice is not
+	// the place for it.
+	defer func() {
+		if changed || err != nil {
+			_ = recordLocalCtx(ctx, control.LocalFolderGrant, err)
+		}
+	}()
 	absent, err := h.missing(dir)
 	if err != nil {
 		return err
@@ -198,6 +206,7 @@ func (h folderHost) grant(ctx context.Context, dir string, create bool, notice i
 	if added {
 		_, _ = fmt.Fprintf(notice, "Granted the service write access to %s in %s.\n", dir, h.dropIn(t))
 	}
+	changed = true
 	return h.restart(ctx, notice)
 }
 

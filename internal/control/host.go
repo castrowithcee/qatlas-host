@@ -29,6 +29,9 @@ const (
 	// HostRecordCommand records a finished change of the host in the action log. Only root may call it: the
 	// sudo call that made the change is the proof.
 	HostRecordCommand = "host.record"
+	// HostLocalCommand records a finished change that a local function of the class root made without the
+	// journal of host changes. Only root may call it.
+	HostLocalCommand = "host.local"
 	// HostCommandsSetCommand turns the switch for proposals of free commands on or off; only root may call it.
 	HostCommandsSetCommand = "proposal.commands.set"
 	// HostCommandsStatusCommand reads that switch.
@@ -103,6 +106,10 @@ type HostLogEntry struct {
 	ErrorCode  string         `json:"error_code,omitempty"`
 	DurationMS int64          `json:"duration_ms,omitempty"`
 	Change     *HostLogChange `json:"change,omitempty"`
+	// Local names the local function of the class root an entry of host.local records.
+	Local string `json:"local,omitempty"`
+	// Caller is what the client claimed about itself; display only.
+	Caller
 }
 
 // HostLogChange names the change of the host an entry records: the registered action and the journal entries.

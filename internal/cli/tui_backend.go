@@ -603,7 +603,9 @@ func (b *engineBackend) HookServiceSetup(ctx context.Context, listen string) (tu
 	if err != nil {
 		return tui.HookSetupResult{}, routeFailure(hookSetupFailure(err, false))
 	}
-	if err := plan.Apply(ctx); err != nil {
+	err = plan.Apply(ctx)
+	_ = recordLocalCtx(ctx, control.LocalHookServiceSetup, err)
+	if err != nil {
 		return tui.HookSetupResult{}, routeFailure(hookSetupFailure(err, true))
 	}
 	return tui.HookSetupResult{Listen: plan.Listen}, nil
@@ -639,27 +641,6 @@ func (b *engineBackend) HookList(ctx context.Context, stack string) (tui.HookLis
 		}
 	}
 	return res, nil
-}
-
-// HookAdd does what 'sudo qhost hook add' does; the stack must exist in the engine the call names.
-func (b *engineBackend) HookAdd(ctx context.Context, stack string) (tui.HookAddResult, error) {
-	if _, err := deploySetup.host.ReadHooks(); err != nil {
-		return tui.HookAddResult{}, routeFailure(hookFailure(err))
-	}
-	t, err := b.locateTarget(ctx, stackItem(stack))
-	if err != nil {
-		return tui.HookAddResult{}, err
-	}
-	id, secret, listen, err := appendHook(stack, hookInstance(t))
-	if err != nil {
-		return tui.HookAddResult{}, routeFailure(err)
-	}
-	return tui.HookAddResult{ID: id, Listen: listen, Path: "/hook/" + secret}, nil
-}
-
-// HookRemove does what 'sudo qhost hook remove' does.
-func (b *engineBackend) HookRemove(_ context.Context, id string) error {
-	return routeFailure(removeHook(id))
 }
 
 func (b *engineBackend) Notifications(ctx context.Context) (control.NotifyListResult, error) {

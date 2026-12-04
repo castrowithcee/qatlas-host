@@ -7,8 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"os"
-	"strconv"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -52,20 +50,9 @@ type changeEnvironment struct {
 	shell hostchange.ShellExecutor
 }
 
-// sudoUID reads SUDO_UID strictly: plain decimal digits without sign, space or leading zero. Anything else,
-// and a missing variable, counts as 0, the narrow reading that root itself made the change; the journal
-// and the audit entry then name root rather than a guessed user.
-func sudoUID() int {
-	text := os.Getenv("SUDO_UID")
-	if text == "" || (len(text) > 1 && text[0] == '0') {
-		return 0
-	}
-	uid, err := strconv.ParseUint(text, 10, 31)
-	if err != nil {
-		return 0
-	}
-	return int(uid)
-}
+// sudoUID is SUDO_UID as control.SudoUIDFromEnv reads it: 0 counts as root itself, so the journal and the
+// audit entry name root rather than a guessed user.
+func sudoUID() int { return int(control.SudoUIDFromEnv()) }
 
 // recordChange hands a finished change to the action log of the host service. Only a final result is
 // recorded; the sentence and the commands stay in the journal.

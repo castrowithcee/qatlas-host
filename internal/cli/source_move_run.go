@@ -146,6 +146,7 @@ func executeMove(c *cobra.Command, program *cobracli.Program, state *notRunning,
 		m.ctx = context.WithoutCancel(m.ctx)
 		m.rollback()
 	}
+	recordMove(context.WithoutCancel(c.Context()), m.failedStep, m.cause)
 	return m.report(program.Format())
 }
 

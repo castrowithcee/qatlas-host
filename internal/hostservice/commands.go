@@ -23,6 +23,8 @@ type call struct {
 	change     *auditlog.Host
 	changeUID  uint32
 	changeCode string
+	// local names the local function of the class root that a host.local request reports.
+	local string
 
 	// stream is set by a handler that started a stream.
 	stream *usageStream
@@ -65,6 +67,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostLogVerifyCommand, auditlog.OperationLogRead, control.ClassRead, s.logVerify},
 		// The sudo call that made the change is the proof, so only root may report one.
 		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, hostRecord},
+		{control.HostLocalCommand, auditlog.OperationHostLocal, control.ClassChange, hostLocal},
 		{control.HostCommandsSetCommand, auditlog.OperationProposalCommands, control.ClassChange, s.commandsSet},
 		{control.HostCommandsStatusCommand, auditlog.OperationProposalRead, control.ClassRead, s.commandsStatus},
 		{control.HostUsageHistorySetCommand, auditlog.OperationUsageHistorySettings, control.ClassChange, s.historySet},
@@ -122,7 +125,8 @@ func (s *server) logList(c *call) (any, error) {
 		e := r.Entry
 		out.Entries[i] = control.HostLogEntry{
 			Seq: r.Seq, Time: r.Time, ClientUID: e.ClientUID, Action: e.Action,
-			Result: e.Result, ErrorCode: e.ErrorCode, DurationMS: e.DurationMS,
+			Result: e.Result, ErrorCode: e.ErrorCode, DurationMS: e.DurationMS, Local: e.LocalAction,
+			Caller: control.Caller{SudoUID: e.SudoUID, Terminal: e.Terminal, Agent: e.Agent},
 		}
 		if h := e.Host; h != nil {
 			out.Entries[i].Change = &control.HostLogChange{ActionID: h.ActionID, JournalID: h.JournalID, UndoOf: h.UndoOf, ProposalID: h.ProposalID}
@@ -170,5 +174,23 @@ func hostRecord(c *call) (any, error) {
 	}
 	// The request is served either way; the entry of a change that did not stand carries the code.
 	c.change, c.changeUID, c.changeCode = &change, a.SudoUID, code
+	return struct{}{}, nil
+}
+
+// hostLocal turns a host.local request into the entry of a local function of the class root. Only a function
+// of the fixed list is taken, so the entry holds a word of ours and no text of the client.
+func hostLocal(c *call) (any, error) {
+	var a control.HostLocalArgs
+	if err := json.Unmarshal(c.args, &a); err != nil || !control.ValidLocalAction(a.Action) {
+		return nil, badRequest()
+	}
+	switch a.Result {
+	case control.HostResultApplied:
+	case control.HostResultFailed:
+		c.changeCode = codeChangeFailed
+	default:
+		return nil, badRequest()
+	}
+	c.local = a.Action
 	return struct{}{}, nil
 }

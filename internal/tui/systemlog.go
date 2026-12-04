@@ -91,7 +91,7 @@ func newHostLogList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, 
 	}
 	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColTime}, {Title: textColUser}, {Title: textColAction}, {Title: textColResult, Tone: tone},
-		{Title: textColChange, Flex: true, Optional: true}},
+		{Title: textColChange, Flex: true, Optional: true}, {Title: textColCaller, Optional: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textLogEmpty}, keys, text)
 	if err != nil {
 		return nil, err
@@ -173,7 +173,10 @@ func (m *Model) fillHostLog() {
 				change = t.Lookup(textLogUndoOf, change, c.UndoOf)
 			}
 		}
-		cells := []string{e.Time.In(m.loc).Format("2006-01-02 15:04:05"), user, e.Action, result, change}
+		if e.Local != "" {
+			change = t.Lookup(textLogLocal, e.Local)
+		}
+		cells := []string{e.Time.In(m.loc).Format("2006-01-02 15:04:05"), user, e.Action, result, change, m.callerCell(e.Caller)}
 		p.rows = append(p.rows, cells)
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(strconv.FormatUint(e.Seq, 10) + "@" + e.Time.UTC().Format(time.RFC3339Nano)), Cells: cells})
 	}

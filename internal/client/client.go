@@ -38,6 +38,18 @@ func WithOrigin(ctx context.Context, origin string) context.Context {
 	return context.WithValue(ctx, originKey{}, origin)
 }
 
+type callerKey struct{}
+
+// WithCaller returns ctx whose requests tell the service whether the process has a terminal and runs as an
+// agent, and carry the account behind sudo, for the action log. These are claims for display and decide
+// nothing. A caller already in ctx stays.
+func WithCaller(ctx context.Context, terminal, agent bool) context.Context {
+	if _, ok := ctx.Value(callerKey{}).(control.Caller); ok {
+		return ctx
+	}
+	return context.WithValue(ctx, callerKey{}, control.Caller{SudoUID: control.SudoUIDFromEnv(), Terminal: &terminal, Agent: agent})
+}
+
 // Client is one connection to the service. It is not safe for concurrent calls.
 type Client struct {
 	conn net.Conn
@@ -105,6 +117,7 @@ func (c *Client) Call(ctx context.Context, command string, args, result any) err
 func request(ctx context.Context, command string, args any) (control.Request, error) {
 	req := control.Request{V: control.Version, Command: command}
 	req.Origin, _ = ctx.Value(originKey{}).(string)
+	req.Caller, _ = ctx.Value(callerKey{}).(control.Caller)
 	if args != nil {
 		raw, err := json.Marshal(args)
 		if err != nil {

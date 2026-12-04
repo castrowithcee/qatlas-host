@@ -20,6 +20,7 @@ scenario_deploy_audit() {
 	printf '%s' "$flat" | grep -q '"stack": *"demo-stack"' || fail "the audit log of the deploy service does not name the stack of the restart: $out"
 	printf '%s' "$flat" | grep -q '"client_uid": *0\b' || fail "the audit log of the deploy service has no request of root: $out"
 	printf '%s' "$flat" | grep -q '"origin": *"cli"' || fail "the audit log of the deploy service does not show the origin cli: $out"
+	printf '%s' "$flat" | grep -q '"terminal": *\(true\|false\)' || fail "the audit log of the deploy service does not show whether a terminal was there: $out"
 	printf '%s' "$flat" | grep -q '"service": *"deploy"' || fail "the audit output does not name the service: $out"
 	printf '%s' "$flat" | grep -q '"engine": *"system"' || fail "the audit output does not name the engine: $out"
 	if printf '%s' "$out" | grep -qF -- not-a-real-secret-e2e; then fail "a secret value shows in the audit log of the deploy service: $out"; fi

@@ -29,6 +29,7 @@ type Host struct {
 var (
 	hostActionPattern   = regexp.MustCompile(`^[a-z][a-z0-9-]*\.[a-z][a-z0-9-]*$`)
 	hostJournalPattern  = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)
+	localPattern        = regexp.MustCompile(`^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)?$`)
 	hostProposalPattern = regexp.MustCompile(`^h-[0-9a-f]{16}$`)
 )
 
@@ -51,6 +52,14 @@ func (h Host) Validate() error {
 	return nil
 }
 
+// Caller is what the client said about the process behind the action, display only and never a decision. Its
+// fields are those of the same name in the protocol; this package cannot import it.
+type Caller struct {
+	SudoUID  uint32 `json:"sudo_uid,omitempty"`
+	Terminal *bool  `json:"terminal,omitempty"`
+	Agent    bool   `json:"agent,omitempty"`
+}
+
 // Entry is the part of a log line that qhost owns, in the order it is written. No field ever holds an
 // argument, a result payload, or a secret.
 type Entry struct {
@@ -64,6 +73,9 @@ type Entry struct {
 	DurationMS int64   `json:"duration_ms,omitempty"`
 	// Host is set on the entries of OperationHostChange that name a change.
 	Host *Host `json:"host,omitempty"`
+	// LocalAction names the local function of the class root that an entry of OperationHostLocal records.
+	LocalAction string `json:"local_action,omitempty"`
+	Caller
 }
 
 // Fields is what a caller supplies for one completed action; the log adds the sequence number, the time and
@@ -79,13 +91,16 @@ type Fields struct {
 	Duration  time.Duration
 	// Host is required for a successful OperationHostChange and allowed for no other action.
 	Host *Host
+	// LocalAction is required for OperationHostLocal and allowed for no other action.
+	LocalAction string
+	Caller      Caller
 }
 
 func (f Fields) entry() Entry {
 	uid := f.ClientUID
 	return Entry{
 		Format: EntryFormat, ClientUID: &uid, Action: f.Action, Result: f.Result, ErrorCode: f.ErrorCode,
-		DurationMS: f.Duration.Milliseconds(), Host: f.Host,
+		DurationMS: f.Duration.Milliseconds(), Host: f.Host, LocalAction: f.LocalAction, Caller: f.Caller,
 	}
 }
 
@@ -131,8 +146,20 @@ func (e Entry) Validate() error {
 			return err
 		}
 	}
-	if e.DurationMS < 0 || e.DurationMS > MaxDuration.Milliseconds() {
+	return e.validateTail()
+}
+
+// validateTail checks the duration and the local action.
+func (e Entry) validateTail() error {
+	switch {
+	case e.DurationMS < 0 || e.DurationMS > MaxDuration.Milliseconds():
 		return errors.New("duration is out of range")
+	case e.LocalAction != "" && e.Action != OperationHostLocal:
+		return errors.New("only a local change names a local action")
+	case e.LocalAction == "" && e.Action == OperationHostLocal && e.Result == ResultSuccess:
+		return errors.New("a successful local change names its action")
+	case e.LocalAction != "" && !localPattern.MatchString(e.LocalAction):
+		return errors.New("local action has an invalid form")
 	}
 	return nil
 }
