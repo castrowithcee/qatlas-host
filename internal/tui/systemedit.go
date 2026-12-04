@@ -200,9 +200,9 @@ func (m *Model) openFileEditor(e *fileEdit, r hostRead) tea.Cmd {
 	case r.Kind != hostchange.KindFile:
 		refusal = t.Lookup(textEditOther, e.path)
 	case r.Binary:
-		refusal = t.Lookup(textEditBinary, e.path)
+		return m.askReplacePick(e, r.Size, t.Lookup(textEditBinary, e.path))
 	case r.TooLarge:
-		refusal = t.Lookup(textEditTooLarge, e.path, hostchange.MaxFileContent>>20)
+		return m.askReplacePick(e, r.Size, t.Lookup(textEditTooLarge, e.path, hostchange.MaxFileContent>>20))
 	}
 	if refusal != "" {
 		m.endEdit()

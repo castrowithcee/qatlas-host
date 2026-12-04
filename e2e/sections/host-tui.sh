@@ -315,7 +315,11 @@ scenario_tui_file_edit() {
 	[ "$fe_stat" = root:root:644 ] || fail "$fe_etc starts as $fe_stat, want root:root:644"
 	printf '%s\n' '#!/bin/sh' "printf '%s\\n' '$fe_new' >\"\$1\"" | as_admin "cat >'$fe_editor' && chmod 0755 '$fe_editor'" ||
 		fail 'cannot make the script that stands in for the editor'
-	as_admin "rm -rf '$fe_dir' && mkdir '$fe_dir' && touch '$fe_dir/keep.txt'" || fail "cannot make $fe_dir"
+	as_admin "rm -rf '$fe_dir' && mkdir '$fe_dir' && touch '$fe_dir/keep.txt' && head -c 2097152 /dev/urandom >'$fe_dir/e2e-blob.bin' &&
+		head -c 4096 /dev/urandom >'$fe_dir/e2e-source.bin'" || fail "cannot make $fe_dir"
+	fe_blob_sum=$(as_admin "cksum <'$fe_dir/e2e-blob.bin'")
+	fe_source_sum=$(as_admin "cksum <'$fe_dir/e2e-source.bin'")
+	[ "$fe_blob_sum" != "$fe_source_sum" ] || fail 'the binary file and its replacement are the same'
 	printf '%s:%s\n' "$admin" "$fe_login" | docker exec -i "$host" chpasswd || fail "cannot give $admin a password"
 	docker exec "$host" sh -ec "printf 'Defaults:%s timestamp_timeout=0\n' '$admin' >/etc/sudoers.d/e2e-ask && chmod 0440 /etc/sudoers.d/e2e-ask &&
 		visudo -c >/dev/null" || fail 'cannot make sudo ask for the password each time'
@@ -376,7 +380,7 @@ scenario_tui_file_edit() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
 	step 'in a folder of the administrator a file is created, renamed and removed, each after its question'
-	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "1 $tui_icon_overview Overview" 30
 	tui_send 7
@@ -418,6 +422,38 @@ scenario_tui_file_edit() {
 	tui_wait 'Done: Remove' 60
 	tui_send Enter
 	docker exec "$host" sh -c "[ ! -e '$fe_dir/e2e-renamed.txt' ] && [ -f '$fe_dir/keep.txt' ]" || fail "the renamed file was not removed, or keep.txt went with it"
+	tui_browse_mark e2e-blob.bin
+	tui_send e
+	tui_wait 'is a binary file, which the editor does not open' 15
+	tui_send y
+	tui_wait 'Choose the file that replaces' 10
+	tui_browse_mark e2e-source.bin
+	tui_send Enter
+	tui_wait "Replace the content of $fe_dir/e2e-blob.bin" 10
+	tui_has 'file-replace' || fail "the question does not show the command: $(tui_screen)"
+	tui_send y
+	tui_sudo_password "$fe_login"
+	tui_wait 'Done: Replace the content of' 60
+	tui_send Enter
+	[ "$(as_admin "cksum <'$fe_dir/e2e-blob.bin'")" = "$fe_source_sum" ] || fail "$fe_dir/e2e-blob.bin does not hold the source after the replace"
+	[ "$(as_admin "cksum <'$fe_dir/e2e-source.bin'")" = "$fe_source_sum" ] || fail "the replace changed the source file"
+	tui_system_tab Changes
+	tui_wait 'only root can read' 10
+	tui_send R
+	tui_wait "Replace the content of $fe_dir/e2e-blob.bin" 60
+	i=0
+	until tui_screen | grep "^> " | grep -q "Replace the content of $fe_dir/e2e-blob.bin"; do
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the newest change is not the replace of $fe_dir/e2e-blob.bin under the cursor: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_screen | grep "^> " | grep -q possible || fail "the replace of $fe_dir/e2e-blob.bin offers no undo: $(tui_screen)"
+	tui_send Enter
+	tui_wait 'Undo the change: Replace the content of' 10
+	tui_send y
+	tui_wait 'Done: Undo the change' 60
+	tui_send Enter
+	[ "$(as_admin "cksum <'$fe_dir/e2e-blob.bin'")" = "$fe_blob_sum" ] || fail "the undo did not bring the binary content of $fe_dir/e2e-blob.bin back"
 	tui_send Escape
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
@@ -429,7 +465,7 @@ scenario_tui_file_edit() {
 	docker exec "$host" usermod -p '!' "$admin" || fail "cannot lock the password of $admin again"
 	docker exec "$host" rm -f "$fe_etc"
 	as_admin "rm -rf '$fe_dir' '$fe_editor'"
-	log "scenario: the interface without sudo edited $fe_etc in a stand-in editor, undid it on Changes, and created, renamed and removed a file in $fe_dir"
+	log "scenario: the interface without sudo edited $fe_etc in a stand-in editor, undid it on Changes, and created, renamed and removed a file in $fe_dir, and replaced a binary file with another file and undid it"
 }
 
 # scenario_tui_host_proposal proves a proposal of the host from submission to undo. An administrator without sudo
