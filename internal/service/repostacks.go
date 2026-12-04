@@ -26,16 +26,17 @@ func (s *repoService) handleStacks(ctx context.Context, raw json.RawMessage) (an
 	if err != nil {
 		return nil, err
 	}
-	found := map[[2]string]int{}
+	found, notUpdated := map[[2]string]int{}, map[[2]string]int{}
 	for _, rep := range reports {
 		found[[2]string{rep.source, rep.Stack}] = rep.Problems()
+		notUpdated[[2]string{rep.source, rep.Stack}] = rep.NotUpdated()
 	}
 	res := control.StacksResult{Dir: s.firstDir(), Stacks: make([]control.StackInfo, 0, len(r.all))}
 	// Everything below comes from the working copy and may reach a terminal: it is reduced to printable text.
 	for _, ref := range sortedRefs(r.all) {
 		st := ref.st
 		info := control.StackInfo{Name: printable(st.Name), Folder: printable(st.Folder), Update: st.UpdateMode(), Images: []control.ImageInfo{},
-			Findings: found[[2]string{ref.src.conf.ID, st.Name}], Source: ref.src.conf.ID, SourceDir: ref.src.conf.Path}
+			Findings: found[[2]string{ref.src.conf.ID, st.Name}], NotUpdated: notUpdated[[2]string{ref.src.conf.ID, st.Name}], Source: ref.src.conf.ID, SourceDir: ref.src.conf.Path}
 		trigger, interval := st.UpdateTrigger()
 		info.Trigger, info.Interval = trigger, int(interval/time.Second)
 		if st.Rules != nil {
