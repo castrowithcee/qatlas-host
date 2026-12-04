@@ -30,6 +30,8 @@ type UserHost struct {
 	Lastlog, Lastlog2 string
 	// Proc is the process file system, read for the processes of a user before it is deleted.
 	Proc string
+	// Root is the prefix of the paths that tell a deploy instance and linger of a user; empty is the real root.
+	Root string
 	// lookup replaces the passwd lookup of the owner checks in tests, whose files all belong to one user.
 	lookup accountLookup
 }

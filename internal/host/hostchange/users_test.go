@@ -32,7 +32,7 @@ func sameList(t *testing.T, what string, got, want []string) {
 
 func TestDefaultRegistersTheUserActions(t *testing.T) {
 	sameList(t, "ids", Default().IDs(), []string{
-		"file.copy", "file.create-folder", "file.remove", "file.rename", "file.replace", "file.write", "folder.set-permissions", "group.create", "group.delete", "group.rename", "group.set-members", "state.set-aside", "user.add-groups", "user.add-key", "user.create", "user.create-service", "user.delete", "user.enable", "user.lock", "user.remove-groups", "user.remove-key",
+		"file.copy", "file.create-folder", "file.remove", "file.rename", "file.replace", "file.write", "folder.set-permissions", "group.create", "group.delete", "group.rename", "group.set-members", "state.set-aside", "user.add-groups", "user.add-key", "user.create", "user.create-service", "user.delete", "user.enable", "user.end-processes", "user.lock", "user.remove-groups", "user.remove-key",
 		"user.set-admin", "user.set-docker", "user.set-password", "user.unlock",
 	})
 }

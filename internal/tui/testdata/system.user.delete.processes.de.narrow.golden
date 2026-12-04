@@ -1,0 +1,24 @@
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+  (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
+────────────────────────────────────────────────────────────────────────────────
+                                 [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
+      NAME          UID    ADMIN           DOCKER  LOGIN      GRUPPEN           
+      ──╔═ Host ändern ════════════════════════════════════════════════╗        
+  ▾ ■ Be║ ⚠ cleo zuerst sperren und die laufenden Prozesse beenden,    ║        
+      ad║   was sich nicht rückgängig machen lässt. Den Benutzer cleo  ║        
+      be║   löschen. Home und Dateien bleiben.                         ║        
+>     cl║                                                              ║        
+  ▾ ■ Sy║ Läuft mit sudo. Das lässt sich nicht rückgängig machen.      ║        
+      ro║ Zu beendende Prozesse (1), zuerst per Abmeldung, dann mit    ║        
+      da║ SIGTERM:                                                     ║        
+      no║ 4711 sleep 600                                               ║        
+╭─ cleo ║ $ usermod -L -e 1 cleo                                       ║───────╮
+│ Home: ║ $ [builtin] end-processes cleo                               ║       │
+│ Primär║ $ userdel cleo                                               ║       │
+│ Weiter║                                                              ║       │
+│ Zugang║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+│ Login:║ y ja, mit sudo  n/esc/enter abbrechen                        ║       │
+│ Login-╚══════════════════════════════════════════════════════════════╝       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+? Hilfe  k Aktionen                                                          3/6

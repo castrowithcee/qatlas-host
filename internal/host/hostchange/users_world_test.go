@@ -45,7 +45,11 @@ type userWorld struct {
 	keepGroups bool
 	// useraddShell, when set, replaces the shell a useradd call asks for.
 	useraddShell string
-	host         UserHost
+	// signals are the signals the fake end-processes step sent, as "<signal> <pid>"; termProof processes
+	// survive SIGTERM and immortal ones every signal.
+	signals             []string
+	termProof, immortal map[int]bool
+	host                UserHost
 }
 
 type worldUser struct {
@@ -104,7 +108,7 @@ func newUserWorld(t *testing.T) *userWorld {
 		Accounts: h, HomeBase: filepath.Join(dir, "home"), MailDir: filepath.Join(dir, "mail"),
 		GShadow: filepath.Join(dir, "gshadow"),
 		Lastlog: filepath.Join(dir, "log", "lastlog"), Lastlog2: filepath.Join(dir, "lastlog2.db"),
-		Proc: filepath.Join(dir, "proc"),
+		Proc: filepath.Join(dir, "proc"), Root: filepath.Join(dir, "root"),
 	}
 	// A classic lastlog with room for the first regular users and no login recorded.
 	if err := os.WriteFile(w.host.Lastlog, make([]byte, 1001*lastlogRecord), 0o644); err != nil {
@@ -220,7 +224,7 @@ func (w *userWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		return append([]byte("simulated failure: "), c.Secret...), errors.New("exit status 1")
 	}
 	if c.Builtin {
-		return nil, runBuiltin(c, w.lookup)
+		return nil, w.builtin(c)
 	}
 	a := c.Argv
 	switch a[0] {

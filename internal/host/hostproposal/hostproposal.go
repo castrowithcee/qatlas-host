@@ -22,6 +22,7 @@ const viewPassword = "proposal-view-only"
 var notProposable = map[string]string{
 	hostchange.ActionUserSetPassword:  "a password is never part of a proposal",
 	hostchange.ActionUserSetAdmin:     "administrator rights are given by a person, not proposed",
+	hostchange.ActionUserEndProcesses: "ending the processes of a user is decided by a person; it cannot be undone",
 	hostchange.ActionFileWrite:        "file contents are never part of a proposal; agents get no access to files",
 	hostchange.ActionFileCreateFolder: "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRename:       "files and folders are changed by a person; agents get no access to files",
