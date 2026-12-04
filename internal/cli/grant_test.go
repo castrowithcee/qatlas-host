@@ -159,7 +159,7 @@ func TestGrantListShowsAnInvalidGrantAndAnUnreadableFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	code, out, stderr := run(t, "grant", "list", "--output", "json")
-	if code != 1 || len(rowsOf(t, out)) != 0 || !strings.Contains(stderr, "grants file cannot be read") {
+	if code != 1 || len(rowsOf(t, out)) != 0 || !strings.Contains(stderr, "grants file cannot be read") || !strings.Contains(stderr, "sudo qhost doctor --fix") {
 		t.Fatalf("unreadable: %d %q %q", code, out, stderr)
 	}
 	if got, _ := os.ReadFile(file); string(got) == string(data) || string(got) != "{broken" {

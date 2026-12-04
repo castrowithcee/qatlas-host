@@ -125,7 +125,7 @@ func TestProposalRefusalsOfTheService(t *testing.T) {
 		want string
 	}{
 		"limit":      {control.CodeProposalLimit, "qhost proposal withdraw"},
-		"foreign":    {control.CodeNotSubmitter, "submitter"},
+		"foreign":    {control.CodeNotSubmitter, "sudo qhost proposal reject <id>"},
 		"invalid":    {control.CodeInvalid, "Fix the argument"},
 		"no access":  {control.CodeNoAccess, "reserved for administrators"},
 		"unknown id": {control.CodeNotFound, "qhost proposal list"},
