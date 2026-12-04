@@ -303,6 +303,9 @@ func updateEdit(r updateRules) settingsEdit {
 		} else if r.trigger != defaultTrigger {
 			u.Trigger = r.trigger
 		}
+		if s.Update != nil {
+			u.Line = s.Update.Line // the form does not edit it
+		}
 		s.Update = u
 	}
 }

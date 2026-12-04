@@ -38,7 +38,8 @@ const updateLong = "update moves the image version variables of each named stack
 	"A stack with several image version variables needs --var NAME for the one --version raises, the others\n" +
 	"stay. A variable that is the tag of several images moves to a version all of them have, in one step. The version must be in the registry's tag list, of the same variant and higher than the\n" +
 	"current version. Under update.major stepwise a jump across major versions takes the highest version of\n" +
-	"each major version on the way, one step each.\n\n" +
+	"each major version on the way, one step each. A variable with update.line minor takes one step per\n" +
+	"release line (MAJOR.MINOR) instead, always, also with update.major direct and for --version (see qhost help stack-settings).\n\n" +
 	"Each step first pulls the new version while the stack keeps running; a failed pull fails the step before\n" +
 	"anything is stopped, backed up or committed, and a later attempt may take the version again. Then it\n" +
 	"stops the stack and backs up its data if the stack has backup rules, commits the new version to the\n" +
@@ -49,8 +50,9 @@ const updateLong = "update moves the image version variables of each named stack
 	"state again. " + updateLockHelp + " The stacks run\n" +
 	"one after another, in the order given, and each step waits for the run before, also one of another stack,\n" +
 	"and for the host to calm down, as every run does (see qhost help runs). Every stack is checked first: one\n" +
-	"that has no settings, was never deployed, has local changes or undeployed commits, is paused or has a run in progress refuses the whole call before\n" +
-	"anything changes. The deploy key needs write access to the branch. The command waits until the last\n" +
+	"that has no settings, was never deployed, has local changes or undeployed commits, is paused or has a run in progress is refused before\n" +
+	"anything changes: with one stack the call fails, with several the stack shows as refused with its reason and the\n" +
+	"others still run. The deploy key needs write access to the branch. The command waits until the last\n" +
 	"step is done and exits with 1 when a stack was not updated, otherwise with 4 when one ended not-ready.\n" +
 	"Run it with sudo; one stack without --version and --var also\n" +
 	"runs without sudo when a grant for update.run covers it (see qhost help grants)."

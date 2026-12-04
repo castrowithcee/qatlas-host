@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
@@ -40,6 +41,11 @@ type moveFake struct {
 	sizes                 []control.StackSize
 	chosen                string // a README the preview names as chosen (see shaped)
 	sizeErr               *control.Error
+	// extra adds handlers to the service, and blocks and ports are added to the preview; preview is the answer.
+	extra   fakeHandlers
+	blocks  []control.SourceMoveIssue
+	ports   []int
+	preview control.SourceMoveResult
 }
 
 func (f *moveFake) record(e string) {
@@ -78,7 +84,9 @@ func startMove(t *testing.T, change func(*moveFake), inSystemEngine ...bool) *mo
 	preview := movePreview()
 	preview.Running = []control.SourceMoveRunning{{Container: "myapp-app-1", Project: "myapp"}}
 	preview = f.shaped(preview)
-	startFakeService(t, fakeHandlers{
+	preview.Blocks, preview.PublishedPorts = append(preview.Blocks, f.blocks...), f.ports
+	f.preview = preview
+	handlers := fakeHandlers{
 		control.StatusCommand: statusWith([]string{f.into}),
 		control.SourceMoveCommand: func(raw json.RawMessage) any {
 			var a control.SourceMoveArgs
@@ -164,7 +172,9 @@ func startMove(t *testing.T, change func(*moveFake), inSystemEngine ...bool) *mo
 			f.head = moveRevert
 			return control.SourceFolderRevertResult{Path: a.Path, Folder: a.Folder, Revert: moveRevert, Head: moveRevert}
 		},
-	})
+	}
+	maps.Copy(handlers, f.extra)
+	startFakeService(t, handlers)
 	return f
 }
 

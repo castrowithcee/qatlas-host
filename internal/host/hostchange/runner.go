@@ -173,7 +173,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	if j.plan.Capture != nil {
 		if prev, err = j.plan.Capture(ctx); err != nil {
 			if ref, ok := isRefusal(err); ok {
-				return Result{}, &RefusedError{Msg: scrub(ref.Msg)}
+				return Result{}, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override}
 			}
 			return Result{}, fmt.Errorf("record the previous state: %s", scrub(err.Error()))
 		}

@@ -177,6 +177,7 @@ func newSourceDiscardCommand(program *cobracli.Program, state *notRunning) *cobr
 
 func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine, head string
+	var force bool
 	cmd := &cobra.Command{
 		Use:   "commit <id|path> <file>... --head <commit>",
 		Short: "Commit the named uncommitted changes of a stack folder",
@@ -187,7 +188,10 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 			"still load. Secret-like files in the commit stop it, and a remote that refuses the push, such as a protected\n" +
 			"branch, is reported with its reason. The commit names the files and the person behind sudo. A stack of the\n" +
 			"files with an active run is refused. Afterwards the normal run starts at once, and a stack that fails is\n" +
-			"rolled back as always. Run it with sudo; --output json gives the commit and the files as data.\n\n" + wrapHelp(changesNote),
+			"rolled back as always. --force commits although a stack of the files does not load, so a broken compose file can\n" +
+			"be fixed by a commit: it takes only files that are already versioned and compose, .env and settings files,\n" +
+			"new other files stay refused, and the action log marks it (see 'qhost audit'). It needs root and no grant\n" +
+			"or agent covers it. Run it with sudo; --output json gives the commit and the files as data.\n\n" + wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) < 2 || len(args) > control.MaxDiscardPaths+1 {
 				return usageFailure("source commit takes the stack folder and between one and 200 files",
@@ -204,7 +208,7 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 				return err
 			}
 			var res control.SourceCommitResult
-			a := control.SourceCommitArgs{Path: path, Files: args[1:], Head: head, SudoUID: uint32(changeEnv.sudoUID())}
+			a := control.SourceCommitArgs{Path: path, Files: args[1:], Head: head, SudoUID: uint32(changeEnv.sudoUID()), Force: force}
 			if err := credentialCall(c, state, control.SourceCommitCommand, a, &res); err != nil {
 				return err
 			}
@@ -223,6 +227,7 @@ func newSourceCommitCommand(program *cobracli.Program, state *notRunning) *cobra
 		},
 	}
 	cmd.Flags().StringVar(&head, "head", "", "the full commit id the changes were read at (required)")
+	cmd.Flags().BoolVar(&force, "force", false, "commit although a stack of the files does not load (root only)")
 	addEngineFlag(cmd, &engine, folderEngineUsage, folderEngineNote)
 	return cmd
 }

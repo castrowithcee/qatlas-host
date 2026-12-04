@@ -151,6 +151,9 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 	req := HostRequest{Args: argv, Secret: a.secret, EmptyInput: a.emptyInput}
 	after := func(out []byte, err error) tea.Cmd {
 		report, ok := parseReport(out)
+		if ok && m.offerPermanent(a, report) {
+			return nil
+		}
 		if ok {
 			m.hostResult(report, a)
 		} else {

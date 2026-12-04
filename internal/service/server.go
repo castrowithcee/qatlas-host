@@ -275,6 +275,7 @@ func (s *server) dispatch(ctx context.Context, uid uint32, raw []byte, start tim
 	if !ok {
 		return errorResponse(control.NewError(control.CodeUnknownCommand, "unknown command")), true
 	}
+	fields.Override = overrideOf(req.Command, req.Args)
 	return s.run(control.WithPeer(ctx, uid), s.withRunHint(command.Handle, fields.Stack), req.Args), true
 }
 

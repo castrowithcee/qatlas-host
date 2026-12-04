@@ -58,9 +58,14 @@ func awaitWindowDone(t *testing.T, h *harness) {
 }
 
 func limitDemoApp(reg *fakeRegistry, retryAfter string) {
+	failDemoApp(reg, http.StatusTooManyRequests, retryAfter)
+}
+
+// failDemoApp makes the registry answer every request for demo/app with status.
+func failDemoApp(reg *fakeRegistry, status int, retryAfter string) {
 	reg.mu.Lock()
 	defer reg.mu.Unlock()
-	reg.status, reg.only, reg.retryAfter = http.StatusTooManyRequests, "demo/app", retryAfter
+	reg.status, reg.only, reg.retryAfter = status, "demo/app", retryAfter
 }
 
 func newRetryRegistry(t *testing.T) *fakeRegistry {
@@ -161,5 +166,64 @@ func TestWindowRepeatDoesNotUpdateAfterANotReadyRun(t *testing.T) {
 	// the repeat stored its answer: the update is visible, not applied
 	if s := storedUpdates(t, h, "demo-stack"); s.Items[0].Status != "update" {
 		t.Fatalf("demo-stack updates = %+v", s)
+	}
+}
+
+func TestWindowAsksAgainAfterAServerErrorAndUpdatesInTheSameWindow(t *testing.T) {
+	reg, dep := newRetryRegistry(t), &sequentialDeployer{}
+	h, clock := retryHarness(t, reg, dep)
+	dep.reset(nil)
+	failDemoApp(reg, http.StatusInternalServerError, "")
+
+	startWindow(t, h, clock)
+	clock.awaitTimer(t, windowStart.Add(time.Minute))
+	reg.setStatus(0)
+	clock.Advance(time.Minute)
+	awaitWindowDone(t, h)
+
+	if pulls, _ := dep.pulled(); !slices.Equal(pulls, []string{"plain-stack", "demo-stack"}) {
+		t.Fatalf("pulls = %v", pulls)
+	}
+	if s := storedUpdates(t, h, "demo-stack"); s.Items[0].Current != "1.3.0" || s.Items[0].Status != "current" {
+		t.Fatalf("demo-stack updates = %+v", s)
+	}
+}
+
+func TestWindowDoesNotAskAgainAfterAnAnswerThatCannotPass(t *testing.T) {
+	for _, status := range []int{http.StatusUnauthorized, http.StatusForbidden, http.StatusNotFound} {
+		reg, dep := newRetryRegistry(t), &sequentialDeployer{}
+		h, clock := retryHarness(t, reg, dep)
+		failDemoApp(reg, status, "")
+		startWindow(t, h, clock)
+		awaitWindowDone(t, h)
+		asked := reg.listCount()
+		clock.Advance(time.Hour)
+		time.Sleep(50 * time.Millisecond)
+		if got := reg.listCount(); got != asked {
+			t.Fatalf("status %d: asked %d times after the first check", status, got-asked)
+		}
+		if strings.Contains(h.logs.String(), "asking again") {
+			t.Fatalf("status %d: the window asked again: %s", status, h.logs.String())
+		}
+	}
+}
+
+func TestWindowAsksAgainForTheStacksTheCheckTimeoutCutOff(t *testing.T) {
+	reg, dep := newRetryRegistry(t), &sequentialDeployer{}
+	h, clock := retryHarness(t, reg, dep)
+	dep.reset(nil)
+	restore := service.SetWindowCheckTimeout(time.Nanosecond) // the whole check runs into its timeout
+	t.Cleanup(restore)
+	startWindow(t, h, clock)
+	clock.awaitTimer(t, windowStart.Add(time.Minute))
+	if pulls, _ := dep.pulled(); len(pulls) != 0 {
+		t.Fatalf("pulls before the repeat = %v", pulls)
+	}
+	restore()
+	clock.Advance(time.Minute)
+	awaitWindowDone(t, h)
+
+	if pulls, _ := dep.pulled(); !slices.Equal(pulls, []string{"demo-stack", "plain-stack"}) {
+		t.Fatalf("pulls = %v", pulls)
 	}
 }

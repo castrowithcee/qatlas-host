@@ -49,6 +49,9 @@ func validateUpdateMaps(u *UpdateSettings, out *Update) error {
 		}
 		out.Changelog[k] = src.Repo.String()
 	}
+	if err := validateLines(u.Line, out); err != nil {
+		return err
+	}
 	if p := u.PromoteSource; p != "" {
 		if !stackName.MatchString(p) {
 			return fmt.Errorf("update.promote_source: %q is not a stack name", p)
@@ -56,6 +59,39 @@ func validateUpdateMaps(u *UpdateSettings, out *Update) error {
 		out.PromoteSource = p
 	}
 	return nil
+}
+
+// validateLines checks update.line and sets the variables on the line minor in out; major is the default and
+// is not kept.
+func validateLines(line map[string]string, out *Update) error {
+	for _, k := range slices.Sorted(maps.Keys(line)) {
+		if !envKey.MatchString(k) {
+			return fmt.Errorf("update.line.%s: not a variable name", k)
+		}
+		if err := oneOf("update.line."+k, line[k], LineMajor, LineMinor); err != nil {
+			return err
+		}
+		if line[k] == LineMinor {
+			if out.Line == nil {
+				out.Line = map[string]string{}
+			}
+			out.Line[k] = LineMinor
+		}
+	}
+	return nil
+}
+
+// LineWarnings names the variables on the line minor of rules that update.major: direct does not apply to,
+// because they always move line by line.
+func LineWarnings(rules *Rules) []string {
+	if rules == nil || rules.Update.Major != MajorDirect {
+		return nil
+	}
+	var out []string
+	for _, k := range slices.Sorted(maps.Keys(rules.Update.Line)) {
+		out = append(out, fmt.Sprintf("update.line.%s: minor always moves line by line, so update.major: direct does not apply to this variable", k))
+	}
+	return out
 }
 
 func validateBackup(paths, volumes, command []string) (*Backup, error) {
@@ -179,6 +215,7 @@ func unusedRules(rules *Rules, images []ImageVar) []UnusedRule {
 	}{
 		{"update.tags", slices.Collect(maps.Keys(rules.Update.Tags))},
 		{"update.changelog", slices.Collect(maps.Keys(rules.Update.Changelog))},
+		{"update.line", slices.Collect(maps.Keys(rules.Update.Line))},
 	} {
 		slices.Sort(f.vars)
 		for _, v := range f.vars {

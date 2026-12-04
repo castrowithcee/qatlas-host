@@ -63,6 +63,8 @@ type Input struct {
 	Ceiling string
 	// Filter, if set, restricts the candidates; it is not applied to Current.
 	Filter *regexp.Regexp
+	// LineMinor makes (major, minor) the release line Path steps through; false makes it the major version.
+	LineMinor bool
 }
 
 // Result is the outcome for one variable.
@@ -155,7 +157,7 @@ func Select(in Input) (Result, error) {
 // candidate parses tag and reports whether it is a stable, higher tag of cur's line that passes filter.
 func candidate(cur parsedTag, tag string, filter *regexp.Regexp) (parsedTag, bool) {
 	p, kind := parseTag(tag)
-	if kind != kindOK || !cur.sameLine(p) || !cur.less(p) || (filter != nil && !filter.MatchString(tag)) {
+	if kind != kindOK || !cur.sameVariant(p) || !cur.less(p) || (filter != nil && !filter.MatchString(tag)) {
 		return parsedTag{}, false
 	}
 	return p, true
@@ -185,6 +187,7 @@ var (
 // one of in.Candidates, of the same prefix and variant as Current, higher than it and pass in.Filter; the
 // ceiling is not applied, the caller has chosen target. With stepwise, the highest allowed candidate of each
 // major version from Current's up to the one below target's comes first, so no major version is skipped.
+// With in.LineMinor every (major, minor) release line is a step of its own, whatever stepwise says.
 func Path(in Input, target string, stepwise bool) ([]string, error) {
 	cur, kind := parseTag(in.Current)
 	if kind != kindOK {
@@ -195,32 +198,48 @@ func Path(in Input, target string, stepwise bool) ([]string, error) {
 	}
 	to, kind := parseTag(target)
 	switch {
-	case kind != kindOK || !cur.sameLine(to):
+	case kind != kindOK || !cur.sameVariant(to):
 		return nil, ErrOtherVariant
 	case !cur.less(to):
 		return nil, ErrNotHigher
 	case in.Filter != nil && !in.Filter.MatchString(target):
 		return nil, ErrFiltered
 	}
-	if !stepwise {
+	if !stepwise && !in.LineMinor {
 		return []string{target}, nil
 	}
-	best := map[uint64]parsedTag{}
+	return append(lineSteps(in, cur, to), target), nil
+}
+
+// lineSteps returns the highest candidate of each release line from cur's up to the one below to's, lowest line
+// first.
+func lineSteps(in Input, cur, to parsedTag) []string {
+	best := map[[2]uint64]parsedTag{}
+	end := lineKey(to, in.LineMinor)
 	for _, tag := range in.Candidates {
 		p, ok := candidate(cur, tag, in.Filter)
-		if !ok || p.major >= to.major {
+		k := lineKey(p, in.LineMinor)
+		if !ok || slices.Compare(k[:], end[:]) >= 0 {
 			continue
 		}
-		if b, ok := best[p.major]; !ok || higher(cur, p, b) {
-			best[p.major] = p
+		if b, ok := best[k]; !ok || higher(cur, p, b) {
+			best[k] = p
 		}
 	}
-	majors := slices.Sorted(maps.Keys(best))
-	path := make([]string, 0, len(majors)+1)
-	for _, m := range majors {
-		path = append(path, best[m].tag)
+	keys := slices.SortedFunc(maps.Keys(best), func(a, b [2]uint64) int { return slices.Compare(a[:], b[:]) })
+	path := make([]string, 0, len(keys)+1)
+	for _, k := range keys {
+		path = append(path, best[k].tag)
 	}
-	return append(path, target), nil
+	return path
+}
+
+// lineKey is the release line of p: its major version, or with minor its major and minor version.
+func lineKey(p parsedTag, minor bool) [2]uint64 {
+	if minor {
+		return [2]uint64{p.major, p.minor}
+	}
+	return [2]uint64{p.major}
 }
 
 // Core is the ordered part of a tag: the numbers of MAJOR.MINOR.PATCH.

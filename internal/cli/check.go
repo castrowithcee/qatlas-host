@@ -16,7 +16,8 @@ import (
 const checkLong = "check reports per stack of the bound stacks repository's working copy whether deploy, update (with\n" +
 	"its mode automatic, manual or none), rollback with data, backup and the redaction of secrets work\n" +
 	"with the stack's files, why not, and what a person would change; then the findings about the files,\n" +
-	"each with severity, cause and fix. Without an argument every stack is checked; several stacks must lie in one engine. With --output json\n" +
+	"each with severity, cause and fix. The column not_updated of the row update counts the images an update leaves alone;\n" +
+	"with named stacks each of them has a row not-updated with its kind, reason and fix, and the JSON answer lists all of them without a cut-off. Without an argument every stack is checked; several stacks must lie in one engine. With --output json\n" +
 	"the answer is the whole report. Secret values are never shown or logged, only key names are read. It\n" +
 	"reads the working copy as it is: it does not fetch and never changes a file. The exit code is 1 when\n" +
 	"at least one finding is an error: a stack that cannot be deployed or a secret that would reach the\n" +
@@ -74,7 +75,7 @@ func newCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 				res.NotChecked = append(res.NotChecked, one.NotChecked...)
 				sizes = append(sizes, checkSizes(c, s)...)
 			}
-			if err := encodeCheck(c.OutOrStdout(), program.Format(), res, sizes); err != nil {
+			if err := encodeCheck(c.OutOrStdout(), program.Format(), res, sizes, len(args) > 0); err != nil {
 				return err
 			}
 			if res.Errors > 0 {
@@ -91,8 +92,9 @@ func newCheckCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 }
 
 // encodeCheck writes the report: in JSON and TOON the result as it is, as text one row per function and per
-// finding of each stack.
-func encodeCheck(w io.Writer, format output.Format, res control.StacksCheckResult, sizes []control.StackSize) error {
+// finding of each stack. The column not_updated counts the images an update leaves alone; with named stacks
+// (detail) each of them also gets a row.
+func encodeCheck(w io.Writer, format output.Format, res control.StacksCheckResult, sizes []control.StackSize, detail bool) error {
 	if format == output.FormatJSON || format == output.FormatTOON {
 		return output.Encode(w, format, output.Object{Fields: []output.Field{
 			{Name: "dir", Value: res.Dir},
@@ -112,12 +114,23 @@ func encodeCheck(w io.Writer, format output.Format, res control.StacksCheckResul
 			if f.Mode != "" {
 				result += ", " + f.Mode
 			}
-			rows = append(rows, output.Row{"stack": st.Stack, "item": f.Function, "result": result, "reason": f.Reason, "action": f.Action})
+			row := output.Row{"stack": st.Stack, "item": f.Function, "result": result, "reason": f.Reason, "action": f.Action}
+			if f.Function == "update" {
+				row["not_updated"] = int64(len(f.NotUpdated))
+			}
+			rows = append(rows, row)
+			for _, n := range f.NotUpdated {
+				if !detail {
+					break
+				}
+				rows = append(rows, output.Row{"stack": st.Stack, "item": "not-updated", "result": n.Kind,
+					"reason": "service " + n.Service + ", image " + n.Image + ": " + n.Reason, "action": n.Fix})
+			}
 		}
 		for _, f := range st.Findings {
 			rows = append(rows, output.Row{"stack": st.Stack, "item": f.Rule, "result": f.Severity, "reason": f.Cause, "action": f.Fix})
 		}
 		rows = append(rows, sizeCheckRows(sizes, st.Stack)...)
 	}
-	return output.Encode(w, format, output.Collection{Columns: []string{"stack", "item", "result", "reason", "action"}, Rows: rows})
+	return output.Encode(w, format, output.Collection{Columns: []string{"stack", "item", "result", "reason", "action", "not_updated"}, Rows: rows})
 }

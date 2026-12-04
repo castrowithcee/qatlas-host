@@ -66,7 +66,7 @@ func (e *noticeEnv) start(t *testing.T) *notifyService {
 		t.Fatal(err)
 	}
 	log := slog.New(redactHandler{next: slog.NewTextHandler(&lockedWriter{mu: &e.mu, w: e.logs}, nil), r: &secrets})
-	n, err := newNotifyService(e.dir, store, e.opts, &secrets, "test", log)
+	n, err := newNotifyService(e.dir, store, e.opts, &secrets, "test", nil, log)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -273,5 +273,65 @@ func TestRollbackEventSendsLogLinesOnlyToTheChannelThatTurnedThemOn(t *testing.T
 	}
 	if with != 1 {
 		t.Fatalf("%d of %d bodies carry the log line: %q", with, len(e.bodies), e.bodies)
+	}
+}
+
+// addSlack adds a Slack channel with the default digest settings: it collects for 60 seconds.
+func (e *noticeEnv) addSlack(t *testing.T, n *notifyService, name string, events ...string) {
+	t.Helper()
+	raw, _ := json.Marshal(control.NotifyAddArgs{Name: name, Type: control.NotifySlack, Events: events, Secret: e.srv.URL + "/slack/" + noticeToken})
+	if _, err := n.handleAdd(context.Background(), raw); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func (e *noticeEnv) body(i int) string {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.bodies[i]
+}
+
+func TestStopSendsWhatAChannelCollected(t *testing.T) {
+	e := newNoticeEnv(t)
+	n := e.start(t)
+	e.addSlack(t, n, "chat")
+	since := time.Date(2026, 5, 4, 3, 0, 0, 0, time.UTC)
+	n.runEvent(engine.Event{Kind: engine.ResultFailed, Stack: "web", Run: "r1", Commit: "0123456789abcdef"})
+	n.monitorEvent(MonitorEvent{Stack: "db", Kind: engine.FailureNotReady, Since: since, Time: since})
+	if got := e.count(); got != 0 {
+		t.Fatalf("%d requests before the digest wait ended", got)
+	}
+	n.close()
+	if got := e.count(); got != 1 || !strings.Contains(e.body(0), "2 events for 2 stacks") {
+		t.Fatalf("%d requests: %q", got, e.bodies)
+	}
+}
+
+func TestUpdateNoticeNotDeliveredIsReportedAgain(t *testing.T) {
+	e := newNoticeEnv(t)
+	e.status = http.StatusInternalServerError
+	first := e.start(t)
+	e.addSlack(t, first, "chat", "update-available")
+	first.updateAvailable(notice("1.1.0"))
+	first.close()
+	failed := e.count()
+	if failed == 0 {
+		t.Fatal("the collected notice was not sent at the stop")
+	}
+	e.mu.Lock()
+	e.status = http.StatusOK
+	e.mu.Unlock()
+	for range 2 {
+		next := e.start(t)
+		// A notice on its way is not collected twice.
+		next.updateAvailable(notice("1.1.0"))
+		next.updateAvailable(notice("1.1.0"))
+		next.close()
+	}
+	if got := e.count(); got != failed+1 {
+		t.Fatalf("receiver saw %d requests after the failure, want 1", got-failed)
+	}
+	if body := e.body(failed); !strings.Contains(body, "Update available for stack web") || strings.Count(body, "1.1.0") != 1 {
+		t.Fatalf("body = %q", body)
 	}
 }

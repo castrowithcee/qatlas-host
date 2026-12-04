@@ -46,6 +46,8 @@ func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 	switch {
 	case eff.kind == control.ProposalKindGrant:
 		return m.grantEffectLines(eff, width)
+	case eff.kind == control.ProposalKindSourceMove:
+		return m.moveEffectLines(eff, width)
 	case eff.kind == control.ProposalKindNotifyChannel:
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropChannelNew), width)
 	case len(eff.changes) == 0 && eff.kind == control.ProposalKindWindow:

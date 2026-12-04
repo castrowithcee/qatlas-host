@@ -17,7 +17,7 @@ const envName = ".env"
 
 // Errors an update is refused with before anything changes.
 var (
-	ErrNotDeployed = errors.New("the stack was never deployed; deploy it first")
+	ErrNotDeployed = errors.New("the stack was never deployed; deploy it first with 'qhost stack deploy'")
 	ErrUndeployed  = errors.New("the stack has changes on the branch that are not deployed; deploy them first")
 	ErrStalePlan   = errors.New("the stack changed since its update was planned")
 )

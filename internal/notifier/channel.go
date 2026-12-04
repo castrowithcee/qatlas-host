@@ -107,6 +107,10 @@ type Channel struct {
 	// rollback-failed. Off unless the operator turns it on: container logs are foreign text and the message
 	// leaves the host.
 	SendLogs bool `json:"send_logs,omitempty"`
+	// DigestWait is the time in seconds without a new event after which the channel sends what it collected;
+	// 0 sends at once. ImmediateEvents are the events that never wait.
+	DigestWait      int      `json:"digest_wait"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
 // Secrets are the secret parts a channel is added with. Secret is the URL of a webhook or Slack channel, the
@@ -274,7 +278,7 @@ func Validate(c Channel, s *Secrets) (Channel, error) {
 	default:
 		return c, invalid("the channel type must be webhook, slack, telegram or smtp")
 	}
-	return c, nil
+	return checkDigest(c)
 }
 
 // plain reports whether s is valid text without control characters.
