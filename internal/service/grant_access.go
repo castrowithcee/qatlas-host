@@ -61,12 +61,9 @@ func (g *grantService) narrow(ctx context.Context, command string, raw json.RawM
 			return "", "", false
 		}
 		return control.GrantActionStackRestart, a.Stack, true
-	case control.UpdatesListCommand:
-		var a control.UpdatesArgs
-		if !strictArgs(raw, &a, "stack", "refresh", "changelog") || !a.Refresh || a.Changelog {
-			return "", "", false
-		}
-		return control.GrantActionUpdateCheck, a.Stack, true
+	case control.UpdatesListCommand, control.ChangelogShowCommand:
+		stack, ok := narrowQuery(command, raw)
+		return control.GrantActionUpdateCheck, stack, ok
 	case control.UpdateRunCommand:
 		var a control.UpdateRunArgs
 		if !strictArgs(raw, &a, "stacks", "version", "variable") || len(a.Stacks) != 1 || a.Version != "" || a.Variable != "" {
@@ -84,6 +81,19 @@ func (g *grantService) narrow(ctx context.Context, command string, raw json.RawM
 		return control.GrantActionContainerRestart, stack, ok
 	}
 	return "", "", false
+}
+
+// narrowQuery is narrow for the two commands update.check covers: a listing that refreshes or reads release
+// notes, and the release notes of a stack.
+func narrowQuery(command string, raw json.RawMessage) (stack string, ok bool) {
+	if command == control.ChangelogShowCommand {
+		var a control.ChangelogArgs
+		ok = strictArgs(raw, &a, "stack", "version", "variable")
+		return a.Stack, ok
+	}
+	var a control.UpdatesArgs
+	ok = strictArgs(raw, &a, "stack", "refresh", "changelog") && (a.Refresh || a.Changelog)
+	return a.Stack, ok
 }
 
 // strictArgs decodes raw into a as its handler does and also requires one JSON object whose members are among

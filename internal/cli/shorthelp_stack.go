@@ -80,10 +80,11 @@ Example:
 - Only the stored update check is used; refresh it with 'stack updates --refresh'. --version names the last version instead, --var one variable.
 - The repository comes from update.changelog in the stack settings or else from the image label org.opencontainers.image.source.
 - If no notes can be read, the row says why. A GitHub token may be stored as the credential github.com.
-- The command asks GitHub, so it needs sudo.
+- It runs without sudo. Without root GitHub is asked at most every 15 minutes per stack; within that time the stored notes are shown with the time they were fetched, for up to 30 days. A grant for update.check lifts the wait.
+- The notes are text from GitHub and not checked by qhost.
 
 Example:
-  sudo qhost stack changelog shop`,
+  qhost stack changelog shop`,
 
 	"stack check": `check reports per stack whether deploy, update, rollback with data, backup and the redaction of secrets work with the stack's files, why not, and what a person would change.
 
