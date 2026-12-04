@@ -226,9 +226,7 @@ func useInstanceEndpoints(t *testing.T, eps map[string]localipc.ServiceEndpoint)
 		if ep, ok := eps[i.User()]; ok {
 			return ep
 		}
-		ep := channeltest.Endpoint(t)
-		ep.Dir += "/missing"
-		return ep
+		return channeltest.Absent(t)
 	}
 	t.Cleanup(func() { instanceEndpoint = old })
 }
