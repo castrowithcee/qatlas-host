@@ -61,8 +61,8 @@ func validateUpdateMaps(u *UpdateSettings, out *Update) error {
 	return nil
 }
 
-// validateLines checks update.line and sets the variables on the line minor in out; major is the default and
-// is not kept.
+// validateLines checks update.line and keeps every entry in out; an explicit major is the default in effect
+// but stays visible, as it silences the calendar-version hint of qhost stack check.
 func validateLines(line map[string]string, out *Update) error {
 	for _, k := range slices.Sorted(maps.Keys(line)) {
 		if !envKey.MatchString(k) {
@@ -71,12 +71,10 @@ func validateLines(line map[string]string, out *Update) error {
 		if err := oneOf("update.line."+k, line[k], LineMajor, LineMinor); err != nil {
 			return err
 		}
-		if line[k] == LineMinor {
-			if out.Line == nil {
-				out.Line = map[string]string{}
-			}
-			out.Line[k] = LineMinor
+		if out.Line == nil {
+			out.Line = map[string]string{}
 		}
+		out.Line[k] = line[k]
 	}
 	return nil
 }
@@ -89,6 +87,9 @@ func LineWarnings(rules *Rules) []string {
 	}
 	var out []string
 	for _, k := range slices.Sorted(maps.Keys(rules.Update.Line)) {
+		if rules.Update.Line[k] != LineMinor {
+			continue
+		}
 		out = append(out, fmt.Sprintf("update.line.%s: minor always moves line by line, so update.major: direct does not apply to this variable", k))
 	}
 	return out
