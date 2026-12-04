@@ -66,3 +66,16 @@ func TestPlanRefusesADefaultVersionThatSecretsEnvSets(t *testing.T) {
 		t.Errorf("%+v, %v", got, err)
 	}
 }
+
+func TestCheckCarriesTheOriginOfAnEnvironmentVariable(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": demoTags}})
+	img := wholeVar("1.0.0", stacks.SourceDefault)
+	img.Origin = stacks.OriginEnvironment
+	got := check(t, detector(srv.URL, anonymous), stackOf("plain", "major", nil, img), stackOf("image", "major", nil, wholeVar("1.0.0", stacks.SourceDefault)))
+	if it := got["plain"].Items[0]; it.Origin != stacks.OriginEnvironment || it.Status != engine.UpdateAvailable {
+		t.Errorf("environment: %+v", it)
+	}
+	if it := got["image"].Items[0]; it.Origin != "" {
+		t.Errorf("image: %+v", it)
+	}
+}

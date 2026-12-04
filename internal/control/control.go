@@ -1417,6 +1417,8 @@ type UpdateInfo struct {
 	Error          string `json:"error,omitempty"`
 	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
 	Group string `json:"group,omitempty"`
+	// Origin is "environment" for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.

@@ -141,3 +141,14 @@ func TestUpdateOfAStackWithNoSkippedImageListsNone(t *testing.T) {
 		t.Errorf("not updated = %+v", n)
 	}
 }
+
+func TestUpdateReasonNamesAnEnvironmentVariableWithItsServiceInEveryCase(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:1.0.0\n    environment:\n      - RUNNER_IMAGE=${RUNNER_IMAGE:-registry.example.test/demo/runner:1.0.1}\n"
+	for name, env := range map[string]string{"default": "-", "in .env": "RUNNER_IMAGE=registry.example.test/demo/runner:1.0.2\n"} {
+		files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": env, settingsKey: "version: 1\nupdate:\n  mode: automatic\n"})
+		f := function(report(t, files, fakeGit{}), FuncUpdate)
+		if !f.Works || !strings.Contains(f.Reason, "RUNNER_IMAGE is in the environment of service app") {
+			t.Errorf("%s: update = %+v", name, f)
+		}
+	}
+}

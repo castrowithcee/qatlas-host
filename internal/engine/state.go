@@ -258,6 +258,8 @@ type UpdateItem struct {
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Origin is stacks.OriginEnvironment for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // Pause records why a stack gets no runs: the run whose rollback failed and its redacted reason.
