@@ -9,7 +9,7 @@ import (
 
 // hints are the findings that only suggest something: the content check and the default versions.
 func hints(s stacks.Stack) []Finding {
-	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s))
+	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s), groupHints(s))
 }
 
 // defaultVersionHints names each version variable that .env does not set and the update now takes up: the

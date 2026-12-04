@@ -152,7 +152,7 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	if len(img.Value) > 128 {
 		return fail(engine.UpdateNotComparable, textNotSemver)
 	}
-	imgs := variableImages(st.Images, img.Var)
+	imgs := detectionImages(st, img.Var)
 	tags, failed, text := r.common(ctx, imgs)
 	if failed >= 0 {
 		if imgs[failed].Image != img.Image {

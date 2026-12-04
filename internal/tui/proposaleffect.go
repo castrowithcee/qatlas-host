@@ -18,6 +18,9 @@ func (v *proposalView) diffFirst() bool {
 // kindEffectLines is what would keep the proposal from being applied now, first so it shows without scrolling,
 // followed by what applying it would change.
 func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
+	if eff.kind == control.ProposalKindRollback {
+		return m.rollbackEffectLines(eff, width)
+	}
 	var lines []string
 	t := m.text
 	if h := eff.hold; h != nil {
@@ -119,10 +122,14 @@ func (m *Model) effectSection(lines []string, width int) []string {
 	switch {
 	case v.kind.noStack:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropNoStack, v.kind.stack), width)...)
+	case v.kind.moved && v.kind.kind == control.ProposalKindRollback:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropRollbackMoved), width)...)
 	case v.kind.moved:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
 	case v.kind.taken:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
+	case v.kind.changed != "":
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(v.kind.changed), width)...)
 	case v.effectErr != nil:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropEffectFailed, m.serviceText(v.effectErr)), width)...)
 	case !v.kind.worked:
@@ -140,6 +147,8 @@ func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
 		return m.holdEffectLines(eff, width), true
 	case control.ProposalKindSourceMove:
 		return m.moveEffectLines(eff, width), true
+	case control.ProposalKindUpdateVersion:
+		return m.updateEffectLines(eff, width), true
 	case control.ProposalKindNotifyChannel:
 		return m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textPropChannelNew), width), true
 	}

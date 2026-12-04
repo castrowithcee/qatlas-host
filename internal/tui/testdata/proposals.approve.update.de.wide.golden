@@ -1,0 +1,40 @@
+◆ qhost                                                                               ⠋ Lauf web-shop 0:42  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-0030 freigeben und den Stack demo-stack   
+    auf diese Version aktualisieren?                                                                                    
+                                                                                                                        
+  Ja führt den gezeigten Befehl aus. Er prüft Version und Commit noch einmal, markiert den Vorschlag als freigegeben und
+  führt dann das Update aus, so wie qhost stack update --version es ausführt. Er lehnt ab und wendet nichts an, wenn der
+  Vorschlag nicht der gezeigte ist. Das Ergebnis bleibt am Vorschlag.                                                   
+    Stack: demo-stack                                                                                                   
+    Variable: APP_VERSION                                                                                               
+    Wechsel: 1.4.0 -> 2.1.0                                                                                             
+    !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln würden sie von allein nicht nehmen.        
+    !! qhost erkennt keine Änderungen daran, wie die App aufgebaut oder konfiguriert ist, etwa neue Einstellungen,      
+    umbenannte Volumes oder eine geänderte Datenbank. Lies die Release Notes, bevor du freigibst.                       
+    Schritte: Die neue Version wird geholt, der Stack wird gestoppt und gesichert, wenn er Backup-Regeln hat, die       
+    Änderung der .env-Datei wird committet und gepusht, dann wird der Stack gestartet und geprüft. Ein Schritt, der     
+    fehlschlägt, wird zurückgesetzt.                                                                                    
+    Release Notes: https://example.invalid/app/releases                                                                 
+                                                                                                                        
+    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                                 ↑/↓ Scrollen

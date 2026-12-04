@@ -98,7 +98,8 @@ func returnQuestion(p control.ReturnCheckResult) string {
 		p.Stack, p.Run, strings.Join(steps, ", "), data)
 }
 
-func showReturn(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.ReturnRunResult) error {
+// showReturn prints the outcome of a return; extra fields come first.
+func showReturn(c *cobra.Command, program *cobracli.Program, state *notRunning, res control.ReturnRunResult, extra ...output.Field) error {
 	commit := res.Commit
 	if program.Format() == output.FormatTable && len(commit) > maxShownCommit {
 		commit = commit[:maxShownCommit]
@@ -109,11 +110,11 @@ func showReturn(c *cobra.Command, program *cobracli.Program, state *notRunning, 
 	}
 	ok := res.Result == engine.ResultSucceeded
 	pinned := ok || res.Result == engine.ResultNotReady
-	fields := []output.Field{
+	fields := append(extra, []output.Field{
 		{Name: "stack", Value: res.Stack}, {Name: "update_run", Value: res.Run}, {Name: "data", Value: res.Data},
 		{Name: "versions", Value: strings.Join(steps, ", ")}, {Name: "run", Value: res.ReturnRun},
 		{Name: "commit", Value: commit}, {Name: "result", Value: res.Result}, {Name: "pinned", Value: pinned},
-	}
+	}...)
 	if res.Error != "" {
 		fields = append(fields, output.Field{Name: "error", Value: res.Error})
 	}

@@ -180,3 +180,25 @@ func TestCoreCompareAndString(t *testing.T) {
 		t.Error("Compare or String")
 	}
 }
+
+func TestAboveCeiling(t *testing.T) {
+	for _, c := range []struct {
+		current, target, ceiling string
+		want                     bool
+	}{
+		{"1.2.3", "2.0.0", "minor", true},
+		{"1.2.3", "2.0.0", "", true},
+		{"1.2.3", "1.9.0", "minor", false},
+		{"1.2.3", "1.3.0", "patch", true},
+		{"1.2.3", "1.2.9", "patch", false},
+		{"1.2.3", "9.0.0", "major", false},
+		{"1.2.3", "v2.0.0", "minor", true},
+		{"1.2.3", "1.2.3", "patch", false},
+		{"2.0.0", "1.0.0", "patch", false},
+		{"latest", "2.0.0", "minor", false},
+	} {
+		if got := AboveCeiling(c.current, c.target, c.ceiling); got != c.want {
+			t.Errorf("AboveCeiling(%q, %q, %q) = %v, want %v", c.current, c.target, c.ceiling, got, c.want)
+		}
+	}
+}
