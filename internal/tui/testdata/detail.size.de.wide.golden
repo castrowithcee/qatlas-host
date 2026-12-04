@@ -2,7 +2,7 @@
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-               [ u Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+               [ ^ Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                                                            │
 │   10-30 14:01  12.0 MiB                                                                                              │

@@ -335,6 +335,20 @@ type StackStatus struct {
 	FailedVersions map[string]string `json:"failed_versions,omitempty"`
 	// Images are the fingerprints of the images the stack runs since its last successful run or rollback.
 	Images []FingerprintInfo `json:"images,omitempty"`
+	// Window is the result of the last maintenance window for the stack; nil until one gave it a result.
+	Window *WindowResultInfo `json:"window,omitempty"`
+}
+
+// WindowResultInfo is what the last maintenance window did with a stack. Result is updated, nothing-to-do,
+// skipped or deferred. Reason is the fixed text of why it skipped or deferred, Class the failure class of a
+// registry check (rate-limited, unreachable, timeout, server-error, invalid-answer, unauthorized, not-found or
+// no-credential), empty for another reason. SkippedInRow counts the windows in a row that ended skipped.
+type WindowResultInfo struct {
+	At           time.Time `json:"at"`
+	Result       string    `json:"result"`
+	Reason       string    `json:"reason,omitempty"`
+	Class        string    `json:"class,omitempty"`
+	SkippedInRow int       `json:"skipped_in_row,omitempty"`
 }
 
 // The commands that control runs. ResumeCommand clears the pause of a stack and starts no run.
@@ -1360,6 +1374,8 @@ type StackUpdates struct {
 	Error   string       `json:"error,omitempty"`
 	// Changelogs holds one entry per item with an available update; it is set only when asked for.
 	Changelogs []ChangelogInfo `json:"changelogs,omitempty"`
+	// Window is as in StackStatus.Window.
+	Window *WindowResultInfo `json:"window,omitempty"`
 }
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;

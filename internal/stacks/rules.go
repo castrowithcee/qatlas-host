@@ -100,8 +100,8 @@ type Update struct {
 	// Changelog names the GitHub repository ("owner/name") whose releases describe the versions of an image
 	// variable. It takes precedence over the image label.
 	Changelog map[string]string
-	// Line holds the variables with a release line of their own, LineMinor; a variable without an entry has
-	// LineMajor. With LineMinor the variable always moves line by line, whatever Major says.
+	// Line holds the explicit update.line entries, LineMinor or LineMajor; a variable without an entry has
+	// LineMajor too. With LineMinor the variable always moves line by line, whatever Major says.
 	Line map[string]string
 	// PromoteSource names the stack this one takes its versions over from; "" when none. Nothing follows it
 	// by itself, and the stack need not exist.

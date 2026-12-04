@@ -42,14 +42,11 @@ func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 		}
 		return s
 	}
+	if lines, ok := m.ownEffectLines(eff, width); ok {
+		return lines
+	}
 	var lines []string
 	switch {
-	case eff.kind == control.ProposalKindGrant:
-		return m.grantEffectLines(eff, width)
-	case eff.kind == control.ProposalKindSourceMove:
-		return m.moveEffectLines(eff, width)
-	case eff.kind == control.ProposalKindNotifyChannel:
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropChannelNew), width)
 	case len(eff.changes) == 0 && eff.kind == control.ProposalKindWindow:
 		same := textPropWindowSame
 		if eff.host {
@@ -122,6 +119,8 @@ func (m *Model) effectSection(lines []string, width int) []string {
 	switch {
 	case v.kind.noStack:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropNoStack, v.kind.stack), width)...)
+	case v.kind.moved:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
 	case v.kind.taken:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
 	case v.effectErr != nil:
@@ -130,4 +129,19 @@ func (m *Model) effectSection(lines []string, width int) []string {
 		return lines
 	}
 	return append(lines, m.kindEffectLines(v.kind, width)...)
+}
+
+// ownEffectLines renders the effect of a kind that does not show a list of changed settings; false for the others.
+func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
+	switch eff.kind {
+	case control.ProposalKindGrant:
+		return m.grantEffectLines(eff, width), true
+	case control.ProposalKindStackHold:
+		return m.holdEffectLines(eff, width), true
+	case control.ProposalKindSourceMove:
+		return m.moveEffectLines(eff, width), true
+	case control.ProposalKindNotifyChannel:
+		return m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textPropChannelNew), width), true
+	}
+	return nil, false
 }
