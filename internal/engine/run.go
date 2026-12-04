@@ -116,7 +116,7 @@ func (r *run) event(rec RunRecord, out outcome) Event {
 func (r *run) perform() outcome {
 	head := "run " + r.e.stackText(r.rec.Stack, r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
 	if c := r.change; c != nil {
-		head += " " + r.e.stackText(r.rec.Stack, c.Variable+" "+c.From+" -> "+c.To)
+		head += " " + r.e.stackText(r.rec.Stack, c.text())
 	}
 	r.log.Step(head + ")")
 	if r.unbegun {

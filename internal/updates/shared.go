@@ -85,14 +85,26 @@ func (r *run) variableTags(ctx context.Context, st stacks.Stack, name string) ([
 	return tags, nil
 }
 
+// groupMembers returns the image of every variable that moves with img: img first, then the other variables
+// of its update group that the stack uses, in the stack's order. A variable outside a group moves alone.
+func groupMembers(st stacks.Stack, img stacks.ImageVar) []stacks.ImageVar {
+	out := []stacks.ImageVar{img}
+	group, vars := st.Rules.Update.GroupOf(img.Var)
+	if group == "" {
+		return out
+	}
+	for _, o := range st.Images {
+		if o.Var != img.Var && slices.Contains(vars, o.Var) && !slices.ContainsFunc(out, func(m stacks.ImageVar) bool { return m.Var == o.Var }) {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
 // notWritable says why the version of the image cannot be changed by an update, or "" when it can. A version
 // that only the compose file's default gives is written to .env, unless secrets.env sets the variable: that
-// file wins at deploy, so a line in .env would have no effect. A variable of an update group is refused until
-// a run moves a group.
+// file wins at deploy, so a line in .env would have no effect.
 func notWritable(st stacks.Stack, img stacks.ImageVar) string {
-	if group, _ := st.Rules.Update.GroupOf(img.Var); group != "" {
-		return "it is in the update group " + clip(group) + ", and a group cannot be updated yet"
-	}
 	switch img.Source {
 	case stacks.SourceEnv:
 		return ""

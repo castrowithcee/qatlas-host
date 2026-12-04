@@ -3,6 +3,7 @@ package updates
 import (
 	"context"
 	"errors"
+	"reflect"
 	"regexp"
 	"slices"
 	"strings"
@@ -50,7 +51,7 @@ func TestPlanTargets(t *testing.T) {
 			"", append(steps("APP_VERSION", "1.0.0", "1.1.0"), steps("DB_VERSION", "5.0.0", "5.0.1")...)},
 	} {
 		got, err := d.Plan(context.Background(), tc.st, tc.target, "", nil)
-		if err != nil || !slices.Equal(got, tc.want) {
+		if err != nil || !sameSteps(got, tc.want) {
 			t.Errorf("%s: %+v, %v; want %+v", tc.name, got, err, tc.want)
 		}
 	}
@@ -77,7 +78,7 @@ func TestPlanMinorLine(t *testing.T) {
 		{"explicit target", minor("patch", stacks.MajorDirect), "2.2.0", steps("APP_VERSION", "1.0.0", "1.0.1", "1.1.0", "2.0.0", "2.2.0")},
 	} {
 		got, err := d.Plan(context.Background(), tc.st, tc.target, "", nil)
-		if err != nil || !slices.Equal(got, tc.want) {
+		if err != nil || !sameSteps(got, tc.want) {
 			t.Errorf("%s: %+v, %v; want %+v", tc.name, got, err, tc.want)
 		}
 	}
@@ -88,7 +89,7 @@ func TestPlanVariable(t *testing.T) {
 	d := detector(srv.URL, anonymous)
 	st := planStack("minor", stacks.MajorStepwise, imgVar("APP_VERSION", host+"/demo/app", "1.0.0"), imgVar("DB_VERSION", host+"/demo/db", "5.0.0"))
 	got, err := d.Plan(context.Background(), st, "5.0.1", "DB_VERSION", nil)
-	if err != nil || !slices.Equal(got, steps("DB_VERSION", "5.0.0", "5.0.1")) {
+	if err != nil || !sameSteps(got, steps("DB_VERSION", "5.0.0", "5.0.1")) {
 		t.Errorf("named variable: %+v, %v", got, err)
 	}
 	for _, tc := range []struct{ variable, want string }{
@@ -159,14 +160,19 @@ func TestPlanSkipsAFailedVersionWithoutTarget(t *testing.T) {
 		{"explicit version ignores the lock", map[string]string{"APP_VERSION": "1.1.0"}, "1.1.0", steps("APP_VERSION", "1.0.0", "1.1.0")},
 	} {
 		got, err := d.Plan(context.Background(), st, tc.target, "", tc.failed)
-		if err != nil || !slices.Equal(got, tc.want) {
+		if err != nil || !sameSteps(got, tc.want) {
 			t.Errorf("%s: %+v, %v; want %+v", tc.name, got, err, tc.want)
 		}
 	}
 	// A higher version than the locked one is planned, as the path to it does not visit the locked one.
 	st = planStack("minor", stacks.MajorStepwise, app)
 	got, err := d.Plan(context.Background(), st, "", "", map[string]string{"APP_VERSION": "1.0.1"})
-	if err != nil || !slices.Equal(got, steps("APP_VERSION", "1.0.0", "1.1.0")) {
+	if err != nil || !sameSteps(got, steps("APP_VERSION", "1.0.0", "1.1.0")) {
 		t.Errorf("higher version: %+v, %v", got, err)
 	}
+}
+
+// sameSteps compares plans, where nil and empty are the same.
+func sameSteps(a, b []engine.VersionStep) bool {
+	return slices.EqualFunc(a, b, func(x, y engine.VersionStep) bool { return reflect.DeepEqual(x, y) })
 }

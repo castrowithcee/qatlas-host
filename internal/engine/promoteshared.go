@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"context"
 	"fmt"
 	"slices"
 	"strings"
@@ -28,9 +29,64 @@ func variableGroups(images []stacks.ImageVar) [][]stacks.ImageVar {
 	return groups
 }
 
+// mergeUpdateGroups joins the groups of the variables of one update group into one, at the place of the first,
+// so that the group is promoted together or not at all.
+func mergeUpdateGroups(groups [][]stacks.ImageVar, rules *stacks.Rules) [][]stacks.ImageVar {
+	if rules == nil {
+		return groups
+	}
+	var out [][]stacks.ImageVar
+	at := map[string]int{}
+	for _, g := range groups {
+		name, _ := rules.Update.GroupOf(g[0].Var)
+		if i, ok := at[name]; ok && name != "" {
+			out[i] = append(out[i], g...)
+			continue
+		}
+		at[name] = len(out)
+		out = append(out, g)
+	}
+	return out
+}
+
+// variablesOf returns the distinct variables of the images, in order.
+func variablesOf(group []stacks.ImageVar) []string {
+	var out []string
+	for _, img := range group {
+		if !slices.Contains(out, img.Var) {
+			out = append(out, img.Var)
+		}
+	}
+	return out
+}
+
+// promoteVariable adds the step of one variable of the group to the preview, or notes it as unchanged when it
+// already has the version. Every image of the variable is judged.
+func (p *PromotePreview) promoteVariable(ctx context.Context, group []stacks.ImageVar, name, to string, src PromoteSource, check VersionCheck, digest ManifestDigest) error {
+	var first *stacks.ImageVar
+	for _, img := range group {
+		if img.Var != name {
+			continue
+		}
+		if first == nil {
+			first = &img
+			if img.Value == to {
+				p.Unchanged = append(p.Unchanged, name)
+				return nil
+			}
+		}
+		if err := p.judge(ctx, img, to, src, check, digest); err != nil {
+			return err
+		}
+	}
+	p.Steps = append(p.Steps, VersionStep{Variable: name, From: first.Value, To: to})
+	return nil
+}
+
 // sharedVersion returns the version the source runs the images of a variable in. ok is false when the source
 // runs none of them. A source that runs only some of them, or runs them in different versions, gives
-// ErrSharedVariable, since one step moves all the images of the variable.
+// ErrSharedVariable, since one step moves all the images of the variable. The images of an update group count
+// as the images of one variable.
 func sharedVersion(group []stacks.ImageVar, versions map[string]string) (to string, ok bool, err error) {
 	parts := make([]string, len(group))
 	known, same := 0, true

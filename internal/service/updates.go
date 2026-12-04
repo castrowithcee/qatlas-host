@@ -335,7 +335,7 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 			}
 			for _, st := range steps {
 				item.Steps = append(item.Steps, control.UpdateStepInfo{
-					Variable: printable(st.Variable), From: printable(st.From), To: printable(st.To), Run: printable(st.Run),
+					Variable: printable(st.Names()), From: printable(st.From), To: printable(st.To), Run: printable(st.Run),
 					Commit: printable(st.Commit), Result: printable(st.Result), Error: printable(st.Error),
 				})
 			}

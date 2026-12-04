@@ -22,9 +22,36 @@ var (
 	ErrStalePlan   = errors.New("the stack changed since its update was planned")
 )
 
-// VersionStep is one step of an update: the image version variable moves from one version to the next.
+// VersionStep is one step of an update: the image version variable moves from one version to the next. Also
+// are the further variables of the same update group, which move in the same step from the same version to
+// the same one; a step without a group has none.
 type VersionStep struct {
 	Variable, From, To string
+	Also               []string
+}
+
+// Variables are the variables the step moves, the first one leading.
+func (s VersionStep) Variables() []string { return append([]string{s.Variable}, s.Also...) }
+
+// Names is Variables joined by commas, the way a group is shown.
+func (s VersionStep) Names() string { return strings.Join(s.Variables(), ",") }
+
+// each splits the step into one step per variable.
+func (s VersionStep) each() []VersionStep {
+	out := make([]VersionStep, 0, 1+len(s.Also))
+	for _, v := range s.Variables() {
+		out = append(out, VersionStep{Variable: v, From: s.From, To: s.To})
+	}
+	return out
+}
+
+// text is the step as the run log's head names it: "VAR from -> to", one such part per variable.
+func (s VersionStep) text() string {
+	parts := make([]string, 0, 1+len(s.Also))
+	for _, v := range s.Variables() {
+		parts = append(parts, v+" "+s.From+" -> "+s.To)
+	}
+	return strings.Join(parts, ", ")
 }
 
 // StepResult is the outcome of one step of an update. Run is empty for a step that was not attempted; Commit
@@ -69,7 +96,7 @@ func (e *Engine) CheckUpdate(ctx context.Context, name string) (stacks.Stack, er
 }
 
 // Update runs the steps one after another on the stack, each as a run of its own with trigger update: pull of
-// the new version, stop, backup, a commit that sets the variable in the stack's .env pushed to the branch, the
+// the new version, stop, backup, a commit that sets the variable (all variables of a group step) in the stack's .env pushed to the branch, the
 // working copy moved to it, up and check. A step that fails is rolled back like any run, and the later steps
 // are not attempted; the steps before it stay deployed. The stack's slot is held from the first step to the
 // last, so no other run of it starts in between.
@@ -209,10 +236,12 @@ func checkPlan(st stacks.Stack, steps []VersionStep) error {
 		}
 	}
 	for _, s := range steps {
-		if v, ok := values[s.Variable]; !ok || v != s.From || s.To == "" || s.To == s.From {
-			return ErrStalePlan
+		for _, name := range s.Variables() {
+			if v, ok := values[name]; !ok || v != s.From || s.To == "" || s.To == s.From {
+				return ErrStalePlan
+			}
+			values[name] = s.To
 		}
-		values[s.Variable] = s.To
 	}
 	return nil
 }
@@ -289,11 +318,11 @@ func (r *run) advance(ctx context.Context) error {
 	return r.follow(ctx, at, what)
 }
 
-// commitEdit is the message and the .env edit of the run's version commit: one variable for an update step,
-// every variable of a return. A variable without a line in .env gets one, and the message names it; a return
+// commitEdit is the message and the .env edit of the run's version commit: the variables of an update step
+// (one, or those of its group), every variable of a return. A variable without a line in .env gets one, and the message names it; a return
 // removes the line its update added.
 func (r *run) commitEdit() (string, func([]byte) ([]byte, error)) {
-	steps, verb := []VersionStep{*r.change}, "Update"
+	steps, verb := r.change.each(), "Update"
 	var unset []string
 	if r.back != nil {
 		steps, verb, unset = r.back.changes, "Return", r.back.unset

@@ -18,6 +18,7 @@ func TestObservedFromReadsTheStepOfTheRunLog(t *testing.T) {
 		want string
 	}{
 		"step named":  {logOf(head, nil), "1.9.0"},
+		"group step":  {logOf("x step run web at abc (update APP_VERSION 1.9.0 -> 2.0.0, DB_VERSION 1.9.0 -> 2.0.0)\n", nil), "1.9.0"},
 		"other step":  {logOf("x step run web at abc (update DB_VERSION 1 -> 2.0.0)\n", nil), ""},
 		"log missing": {logOf("", errors.New("gone")), ""},
 	} {
