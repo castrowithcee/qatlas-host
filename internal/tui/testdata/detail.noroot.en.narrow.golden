@@ -2,7 +2,7 @@
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ U update ] [ o log ]
+      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -44,4 +44,4 @@
 │ succeeded  10-30 14:02  update  48s                  │
 │   20261030T140200Z-0000000c                          │
 │ failed  10-29 02:00  poll  850ms                     │
-u check registries  R reload  q quit  ? help  k keys    
+^ check registries  R reload  q quit  ? help  k keys    

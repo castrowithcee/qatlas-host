@@ -1,7 +1,7 @@
 ◆ qhost                                                                         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                         [ $ Alle prüfen ] [ u Registries prüfen ] [ p pause ] [ U update ] [ a deploy ]
+                                         [ $ Alle prüfen ] [ ^ Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        V╔═ Tasten ═════════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
@@ -17,6 +17,8 @@
                     ║                                  Eintrag gehört.                             ║                    
                     ║                                                                              ║                    
                     ║ Stack-Aktionen                                                               ║                    
+                    ║   u          update              Setzt den Stack auf die neuesten Versionen, ║                    
+                    ║                                  die seine Regeln erlauben.                  ║                    
                     ║   a          deploy              Rollt den Stack sofort aus seinem           ║                    
                     ║                                  Repository aus.                             ║                    
                     ║   p          pause               Hält den Stack von Updates ab, bis du die   ║                    
@@ -29,7 +31,7 @@
                     ║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║                    
                     ║                                  Update wieder in die regelmäßigen Updates   ║                    
                     ║                                  auf.                                        ║                    
-                    ║   u          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
+                    ║   ^          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
                     ║                                  des Stacks.                                 ║                    
                     ║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║                    
                     ║                                  letzten Update zurück.                      ║                    
@@ -38,9 +40,7 @@
                     ║   +          Datenordner anleg…  Legt die Datenverzeichnisse an, die dem     ║                    
                     ║                                  Stack fehlen.                               ║                    
                     ║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                    
-                    ║                                  Stacks in diesen.                           ║                    
-                    ║   $          Alle prüfen         Sucht in den Registries nach neueren Images ║                    
-                    ║ 1-18 von 78                                                                  ║                    
+                    ║ 1-18 von 79                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
