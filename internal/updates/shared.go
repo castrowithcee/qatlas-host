@@ -23,6 +23,26 @@ func variableImages(images []stacks.ImageVar, name string) []stacks.ImageVar {
 	return out
 }
 
+// detectionImages returns the images whose tag lists bound the versions of the variable: those of the variable
+// itself, and, when the stack's settings put it in a group, those of every variable of the group. A version
+// is only offered when every one of them has it.
+func detectionImages(st stacks.Stack, name string) []stacks.ImageVar {
+	if st.Rules == nil {
+		return variableImages(st.Images, name)
+	}
+	group, vars := st.Rules.Update.GroupOf(name)
+	if group == "" {
+		return variableImages(st.Images, name)
+	}
+	var out []stacks.ImageVar
+	for _, img := range st.Images {
+		if slices.Contains(vars, img.Var) && !slices.ContainsFunc(out, func(o stacks.ImageVar) bool { return o.Image == img.Image }) {
+			out = append(out, img)
+		}
+	}
+	return out
+}
+
 // common returns the tags that every one of the images lists, in the order of the first listing. A listing
 // that failed, or an invalid image reference (textBadImage), stops it: failed is then the index of that image
 // and text says why, and there are no tags. Otherwise failed is -1. One image gives its listing as it is.
@@ -52,7 +72,7 @@ func (r *run) common(ctx context.Context, imgs []stacks.ImageVar) (tags []string
 // variableTags is common for Plan: the tags of the variable's images as candidates, or the PlanError, or the
 // context's error.
 func (r *run) variableTags(ctx context.Context, st stacks.Stack, name string) ([]string, error) {
-	tags, failed, text := r.common(ctx, variableImages(st.Images, name))
+	tags, failed, text := r.common(ctx, detectionImages(st, name))
 	if failed >= 0 && text == textBadImage {
 		return nil, &PlanError{Kind: PlanRefused, Variable: name, Text: text}
 	}
@@ -67,8 +87,12 @@ func (r *run) variableTags(ctx context.Context, st stacks.Stack, name string) ([
 
 // notWritable says why the version of the image cannot be changed by an update, or "" when it can. A version
 // that only the compose file's default gives is written to .env, unless secrets.env sets the variable: that
-// file wins at deploy, so a line in .env would have no effect.
+// file wins at deploy, so a line in .env would have no effect. A variable of an update group is refused until
+// a run moves a group.
 func notWritable(st stacks.Stack, img stacks.ImageVar) string {
+	if group, _ := st.Rules.Update.GroupOf(img.Var); group != "" {
+		return "it is in the update group " + clip(group) + ", and a group cannot be updated yet"
+	}
 	switch img.Source {
 	case stacks.SourceEnv:
 		return ""
