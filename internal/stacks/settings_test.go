@@ -182,14 +182,14 @@ check:
 
 func TestUpdateLineSetting(t *testing.T) {
 	r, err := ParseSettings([]byte("version: 2\nupdate:\n  major: direct\n  line:\n    APP_VERSION: minor\n    DB_VERSION: major\n"))
-	if err != nil || !reflect.DeepEqual(r.Update.Line, map[string]string{"APP_VERSION": LineMinor}) {
+	if err != nil || !reflect.DeepEqual(r.Update.Line, map[string]string{"APP_VERSION": LineMinor, "DB_VERSION": LineMajor}) {
 		t.Fatalf("rules = %+v, err = %v", r.Update, err)
 	}
 	if w := LineWarnings(r); len(w) != 1 || !strings.Contains(w[0], "update.line.APP_VERSION") {
 		t.Errorf("warnings = %v", w)
 	}
 	data, err := EncodeSettings(r)
-	if err != nil || !strings.Contains(string(data), "  line:\n    APP_VERSION: minor\n") {
+	if err != nil || !strings.Contains(string(data), "  line:\n    APP_VERSION: minor\n    DB_VERSION: major\n") {
 		t.Fatalf("encoded: %v\n%s", err, data)
 	}
 	// Settings without line stay as they were, in the file and without a warning.
