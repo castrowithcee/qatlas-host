@@ -1231,11 +1231,13 @@ type SecretListArgs struct {
 }
 
 // SecretResult answers SecretSetCommand and SecretDeleteCommand. Replaced is true when set overwrote a key.
-// Neither the run nor a redeploy is started: the new value applies at the next deployment.
+// Neither the run nor a redeploy is started: the new value applies at the next deployment. Warnings holds
+// notes on a set that went through, such as a key that also stands in .env; they name the key, never a value.
 type SecretResult struct {
-	Stack    string `json:"stack"`
-	Key      string `json:"key"`
-	Replaced bool   `json:"replaced,omitempty"`
+	Stack    string   `json:"stack"`
+	Key      string   `json:"key"`
+	Replaced bool     `json:"replaced,omitempty"`
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // SecretListResult answers SecretListCommand: the sorted key names, never values. A stack without a
