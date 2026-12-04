@@ -9,11 +9,12 @@ import (
 )
 
 // variableGroups groups the distinct images of each version variable, in the order the variables first appear.
-// A variable of one image gives a group of one.
+// A variable of one image gives a group of one. A variable that holds a whole image has none: promoting would
+// write a bare tag into it.
 func variableGroups(images []stacks.ImageVar) [][]stacks.ImageVar {
 	var groups [][]stacks.ImageVar
 	for _, img := range images {
-		if img.Var == "" {
+		if img.Var == "" || img.Whole {
 			continue
 		}
 		i := slices.IndexFunc(groups, func(g []stacks.ImageVar) bool { return g[0].Var == img.Var })
