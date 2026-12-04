@@ -211,6 +211,7 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		if st.Err != nil {
 			info.Error = printable(st.Err.Error())
 		}
+		info.Window = windowInfo(snap.State.Stacks[st.Name].Window)
 		check, ok := fresh[st.Name]
 		if !ok && snap.State.Stacks[st.Name].Updates != nil {
 			check, ok = *snap.State.Stacks[st.Name].Updates, true
@@ -220,17 +221,24 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 			if a.Changelog {
 				info.Changelogs = s.changelog.forStack(cctx, st, check, budget)
 			}
-			for _, it := range check.Items {
-				info.Items = append(info.Items, control.UpdateInfo{
-					Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
-					Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
-					Status: printable(it.Status), Error: printable(it.Error),
-				})
-			}
+			info.Items = append(info.Items, updateInfos(check.Items)...)
 		}
 		res.Stacks = append(res.Stacks, info)
 	}
 	return res, nil
+}
+
+// updateInfos is the stored items as the channel shows them.
+func updateInfos(items []engine.UpdateItem) []control.UpdateInfo {
+	var out []control.UpdateInfo
+	for _, it := range items {
+		out = append(out, control.UpdateInfo{
+			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
+			Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
+			Status: printable(it.Status), Error: printable(it.Error),
+		})
+	}
+	return out
 }
 
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
