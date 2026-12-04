@@ -34,6 +34,8 @@ type approveOptions struct {
 	include []string
 	// expires is the expiry the person sets for a grant proposal.
 	expires string
+	// keepData and restoreData are the data choice of a rollback proposal; the person makes it with the approval.
+	keepData, restoreData bool
 }
 
 // asks says the person is asked at the terminal.
@@ -44,6 +46,10 @@ func (o approveOptions) check() error {
 	if o.hostKey != "" && !strings.HasPrefix(o.hostKey, "SHA256:") {
 		return usageFailure("--host-key-fingerprint must look like SHA256:..., as ssh-keygen -l prints it",
 			"Copy the fingerprint of the server's host key.")
+	}
+	if o.keepData && o.restoreData {
+		return usageFailure("--keep-data and --restore-data exclude each other",
+			"--restore-data puts back the data from before the update; --keep-data leaves the data as it is.")
 	}
 	if !o.asks() {
 		return nil
