@@ -61,6 +61,20 @@ func stackAttention(r stackRow) (kittui.TextID, bool) {
 	return "", false
 }
 
+// stackWarning is why a stack that has no error still deserves a look, in one word: check warnings, uncommitted
+// changes or a last run that did not become ready; false when it has none.
+func stackWarning(r stackRow) (kittui.TextID, bool) {
+	switch {
+	case r.warnings > 0:
+		return textOvReasonWarnings, true
+	case r.uncommitted:
+		return textOvReasonUncommitted, true
+	case r.lastResult == "not-ready":
+		return textOvReasonNotReady, true
+	}
+	return "", false
+}
+
 // stackCounts counts the stacks by state. A stack with a finding stays in the count of its state as well.
 func stackCounts(rows []stackRow) (running, stopped, paused, updates int) {
 	for _, r := range rows {
@@ -132,6 +146,8 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 	issues := 0
 	for _, r := range rows {
 		if _, ok := stackAttention(r); ok {
+			issues++
+		} else if _, ok := stackWarning(r); ok {
 			issues++
 		}
 	}
@@ -219,6 +235,16 @@ func (m *Model) overviewHints(rows []stackRow) []ovLine {
 		if reason, ok := stackAttention(r); ok {
 			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: t.Lookup(reason),
 				tone: kittui.StyleFail, stack: stackRef{r.engine, r.name}, area: areaStacks})
+		}
+	}
+	// Warnings follow the errors; the glyph and the word keep them readable without colour.
+	for _, r := range rows {
+		if _, bad := stackAttention(r); bad {
+			continue
+		}
+		if reason, ok := stackWarning(r); ok {
+			out = append(out, ovLine{key: "hint:" + r.engine + "/" + r.name, label: m.stackLabel(r.engine, r.name), word: m.styles.Glyph(kittui.GlyphWarning) + " " + t.Lookup(reason),
+				tone: kittui.StyleWarn, stack: stackRef{r.engine, r.name}, area: areaStacks})
 		}
 	}
 	return out
