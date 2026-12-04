@@ -24,11 +24,16 @@ type NotUpdatedImage struct {
 	// Patch is the higher patch of the same release line a fixed-tag image has on the registry, "" for none.
 	// It is only a hint: qhost never takes it.
 	Patch string
+	// Newer is set when the registry has a newer image under the floating or incomplete tag than the one the
+	// service runs. It is only a hint: qhost never pulls it.
+	Newer bool
 }
 
-// PatchHint is a patch the last update check found for the fixed tag Current of a service's image.
+// PatchHint is a patch the last update check found for the fixed tag Current of a service's image, or, with
+// Newer set, a newer image under the floating or incomplete tag Current.
 type PatchHint struct {
 	Service, Image, Current, Available string
+	Newer                              bool
 }
 
 // Patches gives Check the patches found by the update checks, by stack name. A hint whose Current is no longer
@@ -39,6 +44,11 @@ func Patches(by map[string][]PatchHint) Option { return func(o *options) { o.pat
 func (p *problem) withPatch(hints []PatchHint, tag string) {
 	for _, h := range hints {
 		if h.Service == p.img.Service && h.Image == p.img.Image && h.Current == tag && tag != "" {
+			if h.Newer {
+				p.img.Newer = true
+				p.img.Reason += "; newer image under the same tag"
+				return
+			}
 			p.img.Patch = h.Available
 			p.img.Reason += "; patch available: " + h.Available
 			return
@@ -68,12 +78,13 @@ func notUpdatedImages(skipped []problem) []NotUpdatedImage {
 	return out
 }
 
-// Patches is how many images of the stack have a patch available that an update leaves alone.
+// Patches is how many images of the stack have a patch or a newer image under their tag available that an
+// update leaves alone.
 func (r Report) Patches() int {
 	n := 0
 	for _, f := range r.Functions {
 		for _, u := range f.NotUpdated {
-			if f.Name == FuncUpdate && u.Patch != "" {
+			if f.Name == FuncUpdate && (u.Patch != "" || u.Newer) {
 				n++
 			}
 		}

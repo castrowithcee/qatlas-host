@@ -250,7 +250,7 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 	}
 	p.mu.Unlock()
 	cctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	fresh, err := p.upd.detector.WithPatches().Check(cctx, list)
+	fresh, err := p.upd.hintDetector().Check(cctx, list)
 	cancel()
 	p.mu.Lock()
 	for _, st := range list {

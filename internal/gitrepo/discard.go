@@ -27,6 +27,9 @@ func IsNew(code string) bool { return code == "??" || strings.HasPrefix(code, "A
 // index and is not a new one.
 func IsDeleted(code string) bool { return !IsNew(code) && strings.Contains(code, "D") }
 
+// IsUnmerged reports whether the status code marks an unresolved merge.
+func IsUnmerged(code string) bool { return isUnmerged(code) }
+
 func isUnmerged(code string) bool {
 	return strings.Contains(code, "U") || code == "AA" || code == "DD"
 }

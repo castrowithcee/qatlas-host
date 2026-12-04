@@ -145,7 +145,7 @@ func (n *notifyService) updateAvailable(notice UpdateNotice) {
 	var items []notifier.Item
 	for _, it := range onePerVariable(notice.Items) {
 		if it.Status == engine.UpdateAvailable && it.Selected != "" {
-			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected})
+			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected, Next: it.Next})
 		}
 	}
 	// The record keeps one version per variable: a version of the source counts only where the registry offers

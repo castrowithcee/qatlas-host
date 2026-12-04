@@ -118,6 +118,7 @@ type Backend interface {
 	HostWindow(ctx context.Context) (control.WindowResult, error)
 	Notifications(ctx context.Context) (control.NotifyListResult, error)
 	NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (control.NotifyChannelInfo, error)
+	NotifySet(ctx context.Context, args control.NotifySetArgs) (control.NotifyChannelInfo, error)
 	NotifyRemove(ctx context.Context, name string) error
 	NotifyTest(ctx context.Context, name string) (control.NotifyTestResult, error)
 	HostBackupBackend
@@ -273,8 +274,10 @@ func (b *ChannelBackend) Log(ctx context.Context, run string) (res control.LogRe
 
 func (b *ChannelBackend) Changelog(ctx context.Context, args control.ChangelogArgs) (res control.ChangelogResult, err error) {
 	err = client.Do(ctx, b.endpoint, client.CallTimeout+control.ChangelogTimeout, control.ChangelogShowCommand, args, &res)
-	// The interface shows the notes up to the ceiling only; the major notes are for the command line.
-	res.Items = slices.DeleteFunc(res.Items, func(it control.ChangelogInfo) bool { return it.Kind == control.ChangelogKindMajor })
+	if !args.Major {
+		// The update preview shows the notes up to the ceiling only; the major notes are asked for on their own.
+		res.Items = slices.DeleteFunc(res.Items, func(it control.ChangelogInfo) bool { return it.Kind == control.ChangelogKindMajor })
+	}
 	return res, err
 }
 

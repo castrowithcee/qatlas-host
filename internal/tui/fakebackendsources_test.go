@@ -95,6 +95,7 @@ type fakeChanges struct {
 	discards []control.SourceDiscardArgs
 	commits  []control.SourceCommitArgs
 	follows  []control.SourceFollowRemoteArgs
+	merges   []control.SourceMergeRemoteArgs
 }
 
 func (f *fakeBackend) SourceDiff(_ context.Context, path, file string) (control.SourceDiffResult, error) {
@@ -143,6 +144,23 @@ func (f *fakeBackend) SourceFollowRemote(_ context.Context, args control.SourceF
 		Redeploy: []string{"web"}}
 	if args.Head != "" {
 		res.Followed, res.Ref = true, "refs/qhost/kept/20261204T000000Z"
+	}
+	return res, nil
+}
+
+// SourceMergeRemote answers the plan of the merge, and the merge once head and remote are passed.
+func (f *fakeBackend) SourceMergeRemote(_ context.Context, args control.SourceMergeRemoteArgs) (control.SourceMergeRemoteResult, error) {
+	if err := f.act("sourcemerge", args.Path); err != nil {
+		return control.SourceMergeRemoteResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.merges = append(f.merges, args)
+	res := control.SourceMergeRemoteResult{Path: args.Path, Head: commitA, Remote: commitB,
+		Commits:  []control.SourceFollowCommit{{ID: commitA, Author: "Ada", Subject: "local tweak"}},
+		Redeploy: []string{"web"}}
+	if args.Head != "" {
+		res.Merged, res.Commit = true, mergeCommit
 	}
 	return res, nil
 }

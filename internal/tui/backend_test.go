@@ -125,6 +125,12 @@ func TestChannelBackendSpeaksTheServiceCommands(t *testing.T) {
 	}
 }
 
+func TestChannelBackendSpeaksNotifySet(t *testing.T) {
+	ctx, ep := startBackendService(t)
+	_, err := NewBackend(ep).NotifySet(ctx, control.NotifySetArgs{})
+	checkSpeaks(t, "notifyset", err)
+}
+
 func TestChannelBackendWithoutService(t *testing.T) {
 	_, err := NewBackend(channeltest.Endpoint(t)).Status(context.Background())
 	if !errors.Is(err, client.ErrNotRunning) {

@@ -9,7 +9,7 @@ import (
 
 // hints are the findings that only suggest something: the content check and the default versions.
 func hints(s stacks.Stack) []Finding {
-	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s))
+	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s), groupHints(s))
 }
 
 // defaultVersionHints names each version variable that .env does not set and the update now takes up: the
@@ -33,6 +33,9 @@ func defaultVersionHints(s stacks.Stack) []Finding {
 		what := fmt.Sprintf("variable %s=%s:%s", img.Var, img.Image, img.Value)
 		if !img.Whole {
 			what = fmt.Sprintf("variable %s=%s", img.Var, img.Value)
+		}
+		if img.Origin == stacks.OriginEnvironment {
+			what += fmt.Sprintf(" (in the environment of service %s)", img.Service)
 		}
 		out = append(out, Finding{Stack: s.Name, Rule: RuleDefaultVersion, Severity: SeverityHint,
 			Cause: fmt.Sprintf("%s comes only from a default in the compose file, so an update adds it to .env with the new version and leaves the compose file unchanged", what),

@@ -722,7 +722,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actFollow, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actFollow, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun:
 			switch m.area {
 			case areaSystem:
 				if cmd, handled := m.systemAction(id); handled {
@@ -743,8 +743,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					return cmd
 				}
 			case areaRuns:
-				if id == actRollback && !m.log.open {
-					return m.rollbackFromRuns()
+				if cmd, handled := m.runsAction(id); handled {
+					return cmd
 				}
 			case areaContainers:
 				if id == actAdd {
@@ -1100,6 +1100,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(m.log.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaRuns:
 		own := append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...)
+		own = append(own, m.cancelHints()...)
 		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...), nav)
 	case m.area == areaStacks:
 		return m.stacksFooter(common, nav)

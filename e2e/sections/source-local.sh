@@ -200,6 +200,28 @@ EOF2
 	wait_for "the run $run" 240 run_finished demo-local "$run"
 	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the discard did not succeed: $(qd stack log "$run")"
 
+	step 'a merge left open by hand is listed as a conflict and aborted, and the stack is deployed again'
+	g="git -c user.name='E2E Root' -c user.email=root.qhoste2e.test"
+	secrets_before=$(docker exec "$host" cat "$base/demo-local/secrets.env")
+	# The conflicting file lies outside every stack folder, so its commits start no run.
+	docker exec "$host" sh -ec "cd '$base' && $g checkout -q -b side && echo side >shared.txt && git add shared.txt && $g commit -q -m side &&
+		git checkout -q main && echo main >shared.txt && git add shared.txt && $g commit -q -m main && ! $g merge side" >/dev/null 2>&1 ||
+		fail 'cannot leave a merge open in the local folder'
+	out=$(qd --output json source changes "$base") || fail "source changes failed during the merge: $out"
+	printf '%s' "$out" | jq -e '.operation == "merge" and any(.changes[]; .kind == "conflict" and .path == "shared.txt")' >/dev/null ||
+		fail "the open merge is not listed as a conflict: $out"
+	prev=$(newest_run demo-local)
+	out=$(qd source abort "$base" --yes) || fail "source abort failed: $out"
+	docker exec "$host" test ! -e "$base/.git/MERGE_HEAD" || fail 'source abort left the merge open'
+	[ "$(qd --output json source changes "$base" | jq '(.changes | length) + (.operation // "" | length)')" = 0 ] ||
+		fail 'the folder still has a conflict after the abort'
+	[ "$(docker exec "$host" cat "$base/demo-local/secrets.env")" = "$secrets_before" ] || fail 'source abort changed the secrets file of the host'
+	docker exec "$host" sh -ec "cd '$base' && git branch -q -D side" || fail 'cannot remove the side branch'
+	out=$(qd --output json stack deploy demo-local) || fail "demo-local cannot be deployed after the abort: $out"
+	run=$(next_run demo-local "$prev") || fail 'no run of demo-local after the abort'
+	wait_for "the run $run" 240 run_finished demo-local "$run"
+	qd stack log "$run" | grep -q ' result succeeded' || fail "the run after the abort did not succeed: $(qd stack log "$run")"
+
 	step 'the history of the stack folder is read without sudo, and its diffs only as root'
 	out=$(as_admin "qhost --output json source log $base") || fail "source log failed for the admin: $out"
 	printf '%s' "$out" | jq -e --arg id "$bad_local" '.commits | map(select(.id == $id)) | length == 1 and .[0].author == "E2E Root" and

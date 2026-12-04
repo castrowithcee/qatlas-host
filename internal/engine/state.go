@@ -238,25 +238,31 @@ type UpdateCheck struct {
 }
 
 // PatchNote says that the image of a service, which has the fixed tag Current in the compose file, has a
-// higher patch of the same release line and variant on the registry.
+// higher patch of the same release line and variant on the registry. With Newer set, Current is a floating or
+// incomplete tag instead, and Available is the digest the registry now has under it, which differs from the
+// digest the service runs.
 type PatchNote struct {
 	Service   string `json:"service"`
 	Image     string `json:"image"`
 	Current   string `json:"current"`
 	Available string `json:"available"`
+	Newer     bool   `json:"newer,omitempty"`
 }
 
 // UpdateItem is the outcome for one image variable. Selected is the version within the stack's ceiling and
 // equals Current when there is nothing newer; MajorAvailable is a newer major version that is never taken
-// automatically. Error is a short fixed text for a status of UpdateNotComparable or UpdateError.
+// automatically. Next is the first step of the path to Selected, empty when that is Selected itself. Error is a short fixed text for a status of UpdateNotComparable or UpdateError.
 type UpdateItem struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Origin is stacks.OriginEnvironment for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // Pause records why a stack gets no runs: the run whose rollback failed and its redacted reason.

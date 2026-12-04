@@ -11,6 +11,11 @@ import (
 type LocalChanges interface {
 	Diff(ctx context.Context, path string) (text string, truncated bool, err error)
 	Discard(ctx context.Context, paths []string) error
+	Conflict(ctx context.Context) (gitrepo.Conflict, error)
+	AbortConflict(ctx context.Context, expect gitrepo.Conflict) error
+	MergeHead(ctx context.Context) (string, error)
+	ResolveConflict(ctx context.Context, head, mergeHead, path string, take gitrepo.Take) error
+	CommitMerge(ctx context.Context, expectHead, expectMergeHead, message string) (string, error)
 	CommitPaths(ctx context.Context, expectHead string, paths []string, list []stacks.Stack, message string) (string, error)
 	Log(ctx context.Context, limit int) (commits []gitrepo.Commit, truncated bool, err error)
 	Show(ctx context.Context, commit string) (text string, truncated bool, err error)
@@ -18,6 +23,8 @@ type LocalChanges interface {
 	LocalCommits(ctx context.Context, remote string, limit int) (commits []gitrepo.Commit, truncated bool, err error)
 	FollowRemote(ctx context.Context, expectHead, remote string) (string, error)
 	UndoFollow(ctx context.Context, ref, expectHead string) error
+	// MergeRemote merges the remote and publishes the merge; see gitrepo.Repo.MergeRemote.
+	MergeRemote(ctx context.Context, expectHead, remote string) (string, error)
 	KeptRefs(ctx context.Context) ([]gitrepo.KeptRef, error)
 }
 

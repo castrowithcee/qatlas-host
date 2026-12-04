@@ -29,25 +29,27 @@ const (
 
 // Rule IDs. They are stable and may be matched by other tools.
 const (
-	RuleUnsetImageVariable  = "unset-image-variable"
-	RuleDuplicateKey        = "duplicate-key"
-	RuleUnreadableSecrets   = "unreadable-secrets-env"
-	RuleOpenSecretsEnv      = "open-secrets-env"
-	RuleTrackedSecretsEnv   = "tracked-secrets-env"
-	RuleSecretsNotIgnored   = "secrets-env-not-ignored"
-	RuleTrackedData         = "tracked-data"
-	RuleMissingComposeFile  = "missing-compose-file"
-	RuleInvalidComposeFile  = "invalid-compose-file"
-	RuleInvalidRules        = "invalid-rules-file"
-	RuleUnknownRulesVar     = "unknown-rules-variable"
-	RuleOldRulesFile        = "old-rules-file"
-	RuleUnreadableStack     = "unreadable-stack"
-	RuleIgnoredFolder       = "ignored-stack-folder"
-	RuleWeakHealthcheck     = "weak-healthcheck"
-	RuleNoContentCheck      = "no-content-check"
-	RuleCalendarVersionLine = "calendar-version-line"
-	RuleDefaultVersion      = "default-version-updated"
-	RuleUnmetHTTPTarget     = "unmet-http-target"
+	RuleUnsetImageVariable   = "unset-image-variable"
+	RuleDuplicateKey         = "duplicate-key"
+	RuleUnreadableSecrets    = "unreadable-secrets-env"
+	RuleOpenSecretsEnv       = "open-secrets-env"
+	RuleTrackedSecretsEnv    = "tracked-secrets-env"
+	RuleSecretsNotIgnored    = "secrets-env-not-ignored"
+	RuleTrackedData          = "tracked-data"
+	RuleMissingComposeFile   = "missing-compose-file"
+	RuleInvalidComposeFile   = "invalid-compose-file"
+	RuleInvalidRules         = "invalid-rules-file"
+	RuleUnknownRulesVar      = "unknown-rules-variable"
+	RuleOldRulesFile         = "old-rules-file"
+	RuleUnreadableStack      = "unreadable-stack"
+	RuleIgnoredFolder        = "ignored-stack-folder"
+	RuleWeakHealthcheck      = "weak-healthcheck"
+	RuleNoContentCheck       = "no-content-check"
+	RuleCalendarVersionLine  = "calendar-version-line"
+	RuleDefaultVersion       = "default-version-updated"
+	RuleGroupVersionMismatch = "group-version-mismatch"
+	RuleSuggestVersionGroup  = "suggest-version-group"
+	RuleUnmetHTTPTarget      = "unmet-http-target"
 
 	RuleWritableFileNotSaved = "writable-file-not-saved"
 	RuleDataDirNotSaved      = "data-dir-not-saved"
@@ -361,7 +363,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string, patches 
 	}
 
 	f.NotUpdated = notUpdatedImages(skipped)
-	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)
+	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)+originHint(s.Images, vars)
 	switch {
 	case len(vars) == 0 && len(skipped) > 0:
 		f.Reason, f.Action = skipped[0].cause()+": deploy only", skipped[0].fix()

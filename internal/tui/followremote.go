@@ -19,7 +19,7 @@ import (
 const actFollow kittui.ActionID = "follow"
 
 func followKeys() []kittui.Action {
-	return []kittui.Action{act(actFollow, kittui.LevelLetter, textKeyFollow, "~")}
+	return []kittui.Action{act(actFollow, kittui.LevelLetter, textKeyFollow, "~"), act(actMerge, kittui.LevelLetter, textKeyMerge, "_")}
 }
 
 // followCommand is the word of the command that the failed poll of a diverged folder names.
@@ -35,7 +35,7 @@ func (m *Model) followHint(f control.SourceStatus) []kittui.Hint {
 	if !folderDiverged(f) {
 		return nil
 	}
-	return []kittui.Hint{{Action: actFollow, Label: textKeyFollow, Priority: 2}}
+	return []kittui.Hint{{Action: actFollow, Label: textKeyFollow, Priority: 2}, {Action: actMerge, Label: textKeyMerge, Priority: 2}}
 }
 
 // followPreview is the answer of the first step; followDone the answer of the second.
@@ -78,19 +78,26 @@ func (m *Model) askFollowRemote() tea.Cmd {
 	return nil
 }
 
+// planDetails lists the local commits and the stacks deployed again, as the follow and the merge show them.
+func (m *Model) planDetails(commits []control.SourceFollowCommit, truncated bool, redeploy []string) []string {
+	t := m.text
+	var details []string
+	for _, c := range commits {
+		details = append(details, t.Lookup(textFollowCommit, short(c.ID), kittui.Escape(c.Subject), kittui.Escape(c.Author)))
+	}
+	if truncated {
+		details = append(details, t.Lookup(textFollowMore))
+	}
+	if len(redeploy) > 0 {
+		details = append(details, t.Lookup(textFollowRedeploy, kittui.Escape(strings.Join(redeploy, ", "))))
+	}
+	return details
+}
+
 // finish shows the plan and asks to follow it.
 func (p followPreview) finish(m *Model, _ func(string, ...string)) tea.Cmd {
 	t, f, res := m.text, p.folder, p.res
-	var details []string
-	for _, c := range res.Commits {
-		details = append(details, t.Lookup(textFollowCommit, short(c.ID), kittui.Escape(c.Subject), kittui.Escape(c.Author)))
-	}
-	if res.Truncated {
-		details = append(details, t.Lookup(textFollowMore))
-	}
-	if len(res.Redeploy) > 0 {
-		details = append(details, t.Lookup(textFollowRedeploy, kittui.Escape(strings.Join(res.Redeploy, ", "))))
-	}
+	details := m.planDetails(res.Commits, res.Truncated, res.Redeploy)
 	cb, ctx := m.backend.(ChangesBackend), m.engineCtx(f.Engine)
 	args := control.SourceFollowRemoteArgs{Path: f.Path, Head: res.Head, Remote: res.Remote}
 	m.askSetting(settingChange{title: textTitleFollow, question: t.Lookup(textAskFollow, len(res.Commits), f.Path),

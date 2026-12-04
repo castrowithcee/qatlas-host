@@ -24,8 +24,8 @@ func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
 	send(m, "3")
-	if got := strings.Join(runsBarIDs(m), " "); got != "servicelog filter" {
-		t.Fatalf("bar on a run that is no update: %q", got)
+	if got := strings.Join(runsBarIDs(m), " "); got != "cancelrun servicelog filter" {
+		t.Fatalf("bar on an active run that is no update: %q", got)
 	}
 	send(m, "down")
 	if got := strings.Join(runsBarIDs(m), " "); got != "rollback servicelog filter" {

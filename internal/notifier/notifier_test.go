@@ -565,3 +565,23 @@ func TestContainerFailedNamesTheOOMCause(t *testing.T) {
 		t.Errorf("a failure without cause names one: %q, %s", plain.Text, plain.JSON)
 	}
 }
+
+func TestUpdateAvailableNamesTheNextStep(t *testing.T) {
+	item := notifier.Item{Variable: "APP_VERSION", Current: "2026.2.1", Available: "2026.11.0", Next: "2026.2.4"}
+	m := notifier.Message(notifier.Event{Type: notifier.EventUpdateAvailable, Stack: "web", Items: []notifier.Item{item}})
+	if want := "APP_VERSION: 2026.2.1 -> 2026.2.4, then up to 2026.11.0"; !strings.Contains(m.Text, want) {
+		t.Errorf("text %q lacks %q", m.Text, want)
+	}
+	var body struct {
+		Items []map[string]string `json:"items"`
+	}
+	if err := json.Unmarshal(m.JSON, &body); err != nil || len(body.Items) != 1 ||
+		body.Items[0]["next"] != "2026.2.4" || body.Items[0]["available"] != "2026.11.0" || body.Items[0]["current"] != "2026.2.1" {
+		t.Errorf("json = %s, %v", m.JSON, err)
+	}
+	item.Next = ""
+	m = notifier.Message(notifier.Event{Type: notifier.EventUpdateAvailable, Stack: "web", Items: []notifier.Item{item}})
+	if strings.Contains(m.Text, "then up to") || strings.Contains(string(m.JSON), "next") {
+		t.Errorf("no step, but text %q json %s", m.Text, m.JSON)
+	}
+}

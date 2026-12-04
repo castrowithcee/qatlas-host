@@ -510,3 +510,12 @@ func TestUpdateFormWithoutALineWritesNoLine(t *testing.T) {
 		t.Fatalf("line %v", got)
 	}
 }
+
+func TestUpdateFormKeepsTheGroupsItDoesNotShow(t *testing.T) {
+	s := control.StackSettings{Version: 2, Update: &control.StackUpdateSettings{Mode: "manual",
+		Groups: map[string][]string{"acme": {"SCHED_VERSION", "RUNNER_VERSION"}}}}
+	updateEdit(updateRules{mode: "automatic", ceiling: "minor", major: "stepwise"})(&s)
+	if s.Update.Mode != "automatic" || len(s.Update.Groups["acme"]) != 2 {
+		t.Errorf("update = %+v", s.Update)
+	}
+}
