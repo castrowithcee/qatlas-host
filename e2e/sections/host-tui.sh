@@ -424,7 +424,7 @@ scenario_tui_file_edit() {
 	docker exec "$host" sh -c "[ ! -e '$fe_dir/e2e-renamed.txt' ] && [ -f '$fe_dir/keep.txt' ]" || fail "the renamed file was not removed, or keep.txt went with it"
 	tui_browse_mark e2e-blob.bin
 	tui_send e
-	tui_wait 'is larger than 1 MiB, which the editor does not open' 15
+	tui_wait 'Replace with file' 15
 	tui_send y
 	tui_wait 'Choose the file that replaces' 10
 	tui_browse_mark e2e-source.bin
@@ -432,7 +432,6 @@ scenario_tui_file_edit() {
 	tui_wait "Replace the content of $fe_dir/e2e-blob.bin" 10
 	tui_has 'file-replace' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
-	tui_sudo_password "$fe_login"
 	tui_wait 'Done: Replace the content of' 60
 	tui_send Enter
 	[ "$(as_admin "cksum <'$fe_dir/e2e-blob.bin'")" = "$fe_source_sum" ] || fail "$fe_dir/e2e-blob.bin does not hold the source after the replace"
