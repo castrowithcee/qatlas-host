@@ -11,7 +11,7 @@
       [ ] mail-relay               3.1          up to date     man · major   pending   none                             
       [ ] old-tool                 -            unchecked      -             removed   none                             
       [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (major)  automatic     running   none                             
+      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
       [ ] wiki                     1.41.0       unchecked      none          pinned    1 error, 2 warnings              
                                                                                                                         
                                                                                                                         

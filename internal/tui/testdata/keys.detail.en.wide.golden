@@ -39,7 +39,7 @@
 │ A grant applies to║                                  into this one.                              ║                   │
 │ No grants for this║   $          check all           Looks for newer images of all stacks of     ║                   │
 ╰───────────────────║                                  every engine at the registries.             ║───────────────────╯
-╭─ Backups ─────────║   *          Update to major     Updates the stack once to the newest major  ║───────────────────╮
+╭─ Backups ─────────║   *          Update to newest    Updates the stack once to the newest        ║───────────────────╮
 │ 20261030T140100Z-0║ 1-19 of 77                                                                   ║                   │
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │

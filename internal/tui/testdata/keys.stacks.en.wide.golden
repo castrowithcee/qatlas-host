@@ -38,7 +38,7 @@
                     ║                                  into this one.                              ║                    
                     ║   $          check all           Looks for newer images of all stacks of     ║                    
                     ║                                  every engine at the registries.             ║                    
-                    ║   *          Update to major     Updates the stack once to the newest major  ║                    
+                    ║   *          Update to newest    Updates the stack once to the newest        ║                    
                     ║                                  version, without changing its rules.        ║                    
                     ║ 1-20 of 77                                                                   ║                    
                     ║                                                                              ║                    

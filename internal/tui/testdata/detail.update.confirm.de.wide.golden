@@ -13,7 +13,7 @@
 > Obergrenze              ║ major                                                                                    ▾ ║
                           ╚════════════════════════════════════════════════════════════════════════════════════════════╝
                           der größte Versionssprung, der von selbst erfolgt; major folgt immer der neuesten Version,    
-                          auch über Major-Grenzen (ein einzelner Sprung: Auf Major aktualisieren in der Stack-Ansicht)  
+                          auch über Major-Grenzen (ein einzelner Sprung: Auf neueste aktualisieren in der Stack-Ansicht)
                           ╭─╔═ Update-Regeln eines Stacks ═════════════════════════════════╗───────────────────────────╮
   Major-Sprung            │ ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║                         ▾ │
                           ╰─║                                                              ║───────────────────────────╯

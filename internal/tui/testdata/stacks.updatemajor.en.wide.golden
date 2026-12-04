@@ -4,11 +4,11 @@
                                             [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
       STACK        CURRENT      AVAILABLE            MODE          STATE     LAST RUN                     FINDINGS      
       ──────────────────────────────────────────────────────────────────────────────────────────────────────────────    
-> [ ] demo-stack   1.4.2        1.5.0 · Major 2.0.0  auto · minor  deployed  succeeded 10-30 14:02        1 warning     
+> [ ] demo-stack   1.4.2        1.5.0 · newer 2.0.0  auto · minor  deployed  succeeded 10-30 14:02        1 warning     
   [ ] mail-relay   3.1          up to date           man · major   pending   succeeded 10-28 03:10        none          
   [ ] old-tool     -            unchecked            -             removed   succeeded                    none          
   [ ] photo-album  2.0.1        error                auto · major  rollback  rollback failed 10-29 03:10  1 error       
-  [ ] web-shop     5.2.0, 16.4  6.0.0 (major)        automatic     running   rolled back 10-30 12:00      none          
+  [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)        automatic     running   rolled back 10-30 12:00      none          
   [ ] wiki         1.41.0       unchecked            none          pinned    succeeded 10-27 03:10        2 warnings    
                                                                                                                         
                                                                                                                         

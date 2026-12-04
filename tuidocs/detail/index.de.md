@@ -12,7 +12,7 @@ Die Unterreiter-Zeile hält die Seiten Übersicht, Update-Regeln, Backup, Compos
 
 In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage. Vor der Antwort ändert sich nichts:
 
-- {updatemajor} aktualisiert einmalig auf die neueste Major-Version. Es geht nur, solange eine neuere Major-Version bekannt ist. Die Obergrenze bleibt.
+- {updatemajor} aktualisiert einmalig auf die neueste Version außerhalb der Regeln. Es geht nur, solange eine solche Version bekannt ist. Die Obergrenze bleibt.
 - {removesettings} entfernt alle Einstellungen des Stacks.
 - {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.
 - {new} setzt ein Secret und {delete} löscht eines.
