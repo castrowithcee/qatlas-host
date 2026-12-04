@@ -2,7 +2,7 @@
 title: Stack actions
 order: 1
 keywords: [update, deploy, pause, unpause, pin, unpin, resume, check, check all, start, stop, restart, confirm, preview, result]
-screens: [action:update, action:deploy, action:pause, action:unpause, action:pin, action:unpin, action:resume, action:check, action:checkall, action:stackstart, action:stackstop, action:stackrestart]
+screens: [action:stackupdate, action:deploy, action:pause, action:unpause, action:pin, action:unpin, action:resume, action:check, action:checkall, action:stackstart, action:stackstop, action:stackrestart]
 ---
 # Stack actions
 

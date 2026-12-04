@@ -1,7 +1,7 @@
 ◆ qhost        ● wird aktualisiert  ⠋ Lauf web-shop 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
-  [ p pause ] [ = Änderungen ] [ U update ] [ a deploy ]
+  [ p pause ] [ = Änderungen ] [ u update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal               …

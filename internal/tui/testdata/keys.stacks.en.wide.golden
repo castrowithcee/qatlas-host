@@ -1,7 +1,7 @@
 ◆ qhost                                                                   ⠋ Run web-shop 0:42  maintenance window closed
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ $ check all ] [ u check registries ] [ p pause ] [ U update ] [ a deploy ]
+                                            [ $ check all ] [ ^ check registries ] [ p pause ] [ u update ] [ a deploy ]
       STACK        C╔═ Keys ═══════════════════════════════════════════════════════════════════════╗FINDINGS            
       ──────────────║ / search…                                                                    ║──────────          
 > [ ] demo-stack   1║                                                                              ║1 warning           
@@ -16,6 +16,8 @@
                     ║                                  belongs to.                                 ║                    
                     ║                                                                              ║                    
                     ║ Stack actions                                                                ║                    
+                    ║   u          update              Moves the stack to the newest versions its  ║                    
+                    ║                                  rules allow.                                ║                    
                     ║   a          deploy              Rolls out the stack from its repository     ║                    
                     ║                                  right away.                                 ║                    
                     ║   p          pause               Stops the stack from being updated until    ║                    
@@ -26,7 +28,7 @@
                     ║                                  again.                                      ║                    
                     ║   g          resume              Takes the stack back into regular updates   ║                    
                     ║                                  after a failed one.                         ║                    
-                    ║   u          check registries    Looks for newer images of the stack at the  ║                    
+                    ║   ^          check registries    Looks for newer images of the stack at the  ║                    
                     ║                                  registries.                                 ║                    
                     ║   B          back to before up…  Returns the stack to the state before its   ║                    
                     ║                                  last update.                                ║                    
@@ -38,9 +40,7 @@
                     ║                                  into this one.                              ║                    
                     ║   $          check all           Looks for newer images of all stacks of     ║                    
                     ║                                  every engine at the registries.             ║                    
-                    ║   *          Update to newest    Updates the stack once to the newest        ║                    
-                    ║                                  version, without changing its rules.        ║                    
-                    ║ 1-20 of 77                                                                   ║                    
+                    ║ 1-20 of 78                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

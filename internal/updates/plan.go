@@ -163,7 +163,7 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 			// Path's errors are fixed texts.
 			return nil, &PlanError{Kind: PlanVersion, Variable: img.Var, Text: err.Error()}
 		}
-		if target == "" && failed[img.Var] != "" && slices.Contains(path, failed[img.Var]) {
+		if path = beforeLocked(path, target, failed[img.Var]); len(path) == 0 {
 			continue
 		}
 		if text := notWritable(img); text != "" {
@@ -176,6 +176,15 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		}
 	}
 	return steps, nil
+}
+
+// beforeLocked cuts the path before the locked version, which is never planned automatically; a target given by
+// hand ignores the lock.
+func beforeLocked(path []string, target, locked string) []string {
+	if i := slices.Index(path, locked); target == "" && locked != "" && i >= 0 {
+		return path[:i]
+	}
+	return path
 }
 
 // narrow returns the one variable a target applies to: the one named by variable, or the only one.
