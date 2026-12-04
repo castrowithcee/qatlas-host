@@ -18,6 +18,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/doctor"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
@@ -31,6 +32,7 @@ var doctorEnv = func(secrets *redact.Redactor) doctor.Env {
 		Root: selfUpdate.root, IsRoot: func() bool { return selfUpdate.euid() == 0 },
 		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition, SetAside: setAside,
 		Services: []doctor.Service{{Name: "host", Version: hostServiceVersion}, {Name: "deploy", Version: deployServiceVersion}},
+		Ask:      askService,
 	}
 	env.Folders = doctorFolders(env.Root)
 	env.RootlessScan = func(ctx context.Context) rootless.Scan { return folders.detector.Scan(ctx) }
@@ -126,6 +128,22 @@ func deployServiceVersion(ctx context.Context) (string, error) {
 	return st.Version, err
 }
 
+// askService is how the checks of 'qhost doctor' read through a service without root; see doctor.Env.Ask.
+func askService(ctx context.Context, target, command string, result any) error {
+	switch {
+	case target == doctor.TargetHost:
+		return call(ctx, hostEndpoint(), command, nil, result)
+	case target == doctor.TargetDeploy:
+		return call(ctx, serviceEndpoint(), command, nil, result)
+	}
+	user, _ := doctor.InstanceUser(target)
+	inst, err := deploysetup.NewInstance(user)
+	if err != nil {
+		return err
+	}
+	return call(ctx, inst.Endpoint(), command, nil, result)
+}
+
 // hostServiceVersion asks the host service for its version; a service that does not run has none.
 func hostServiceVersion(ctx context.Context) (string, error) {
 	var st hostservice.StatusResult
@@ -204,9 +222,12 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
 	"                 runs a program file that was replaced after its start\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
-	"Without sudo an administrator in the group qhost sees everything that is readable. A check that needs root\n" +
-	"(the action log, the transitions, the stored state, the engine sockets and the stack folders) shows as unchecked with the hint to run\n" +
-	"'sudo qhost doctor'; so does a service process that only root can inspect.\n\n" +
+	"Without sudo an administrator in the group qhost sees everything that is readable. The action log of the host\n" +
+	"service, the stored state of each deploy service and whether its engine answers are read through a read command\n" +
+	"of the service, with the same findings as with root. A check that needs root (the transitions, the engine\n" +
+	"sockets of other users' rootless engines and the stack folders) shows as unchecked with the hint to run\n" +
+	"'sudo qhost doctor'; so does a check whose service does not run or is too old to know the command, and a\n" +
+	"service process that only root can inspect.\n\n" +
 	"Exit codes: 0 when no finding has the severity error, also with warnings and unchecked checks; 3 when at\n" +
 	"least one has; 1 when the command itself fails; 2 for a wrong use. The report is on standard output, so a\n" +
 	"script reads the severity column.\n\n" +
