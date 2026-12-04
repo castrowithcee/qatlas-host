@@ -9,6 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
+
+	"github.com/castrowithcee/qatlas-host/internal/helptopics"
 )
 
 func TestAgentGuidePrintsTheSkillOfThisVersion(t *testing.T) {
@@ -221,3 +223,38 @@ func TestAgentGuideWriteNeedsAnExistingFolder(t *testing.T) {
 		t.Fatal("the missing folder was created")
 	}
 }
+
+const guideMaxLines = 100
+
+func TestAgentGuideStaysShortAndMapsOnlyExistingTopics(t *testing.T) {
+	text := guideText(t)
+	if tooLong(text) {
+		t.Errorf("the guide has more than %d lines: move module details into a help topic", guideMaxLines)
+	}
+	_, mapText, ok := strings.Cut(text, "## Map of the modules\n")
+	if !ok {
+		t.Fatal("the guide has no section \"Map of the modules\"")
+	}
+	mapText, _, _ = strings.Cut(mapText, "\n## ")
+	known := map[string]bool{}
+	for _, topic := range helptopics.All() {
+		known[topic.Name] = true
+	}
+	topics := regexp.MustCompile("`qhost help ([a-z][a-z0-9-]*)`").FindAllStringSubmatch(mapText, -1)
+	if len(topics) == 0 {
+		t.Fatal("the map names no help topic")
+	}
+	for _, m := range topics {
+		if !known[m[1]] {
+			t.Errorf("the map names the help topic %q, which does not exist", m[1])
+		}
+	}
+}
+
+func TestAgentGuideLimitCatchesALongText(t *testing.T) {
+	if tooLong(strings.Repeat("line\n", guideMaxLines)) || !tooLong(strings.Repeat("line\n", guideMaxLines+1)) {
+		t.Fatal("the limit does not sit at the maximum")
+	}
+}
+
+func tooLong(text string) bool { return strings.Count(text, "\n") > guideMaxLines }

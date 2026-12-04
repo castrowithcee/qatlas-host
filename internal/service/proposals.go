@@ -30,6 +30,8 @@ type proposalHooks struct {
 	currentSettings func(stack string) (*control.StackSettings, error)
 	// stackStatus returns the status of a stack as the status command shows it; false when there is none.
 	stackStatus func(stack string) (control.StackStatus, bool)
+	// mover answers the preview of a move that a proposal of kind source-move is checked with.
+	mover *inspectService
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -55,6 +57,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 	if kind == control.ProposalKindGrant {
 		return p.normalizeGrant(ctx, content)
+	}
+	if kind == control.ProposalKindSourceMove {
+		return p.normalizeSourceMove(ctx, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)

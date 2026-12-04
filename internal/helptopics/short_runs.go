@@ -9,7 +9,7 @@ const maintenanceWindowShort = `In the maintenance window every deploy service a
 - sudo qhost window set [--days D] [--start HH:MM] [--duration T] [--zone Z] changes the host window, with --engine <id> the own window of one service; sudo qhost window reset --engine <id> removes it; qhost window show lists them.
 - The host window is the file /etc/qhost-deploy/window.json, written only by the client under sudo; nobody edits it by hand.
 - A running service follows a change within seconds. A missing or damaged file means the default window and a warning in window show.
-- A stack whose registry limits requests or cannot be reached is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it still fails, the notification check-failed is sent.
+- A stack whose check failed for a transient reason (the registry limits requests, cannot be reached, does not answer in time or reports a server error) is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it still fails, the notification check-failed is sent.
 - Once a run of the window ends not-ready, no further stack begins until it opens again; once it has closed, nothing new begins.
 
 Examples:
@@ -23,6 +23,7 @@ const runsShort = `A run deploys a stack at one commit: manually, on a new commi
 - Results: succeeded, failed, rolled-back, rollback-failed and not-ready, when the containers run but the HTTP check of the stack did not get its answer within check.http.ready_within.
 - A failed container check rolls back at once; a red HTTP check alone does not, the commit stays deployed and no tag is set. Before a rollback stops the containers, the run log gives the last lines of the log of each container that is not ready.
 - A run exceeding update.run_limit fails with the reason timeout and rolls back.
+- Update by hand: qhost stack updates <stack> --refresh and --changelog look for versions and read the notes; qhost stack update <stack> --agent --yes runs the update with sudo or an update.run grant; qhost stack rollback <stack> <run> needs --keep-data or --restore-data, and --restore-data loses the data written since the update.
 - The runs of one deploy service run one after another; a run waits for the run before and for the host to calm down, at most 15 minutes.
 - After a run or rollback that succeeded, the fixed Git tag qhost/<host>/<stack>/<run> is set and pushed; a refused tag gives the finding tag-rejected.
 - qhost stack update, rollback, promote and source move exit with 4 when the run ended not-ready.
@@ -33,7 +34,7 @@ Examples:
 
 The complete text is in the manual: man qhost.`
 
-const overviewShort = `qhost runs as a service on a Linux host and keeps the Docker stacks of that host rolled out and up to date from its stacks repository.
+const overviewShort = `qhost is a platform of modules for a Linux host. It runs as a service and manages the host through modules: host administration, and the deployment of its Docker stacks from a stacks repository, which keeps them rolled out and up to date.
 
 More help:
 - qhost --help: all commands and help topics

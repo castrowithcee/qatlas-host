@@ -16,7 +16,6 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
-	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
@@ -61,13 +60,15 @@ func (e Env) instanceChecks(inst deploysetup.Instance, id string) []kit.Check {
 		})
 	}
 	ep := inst.Endpoint()
-	engine := area("engine", "engine socket", func(ctx context.Context) ([]kit.Finding, error) { return e.checkEngine(ctx, inst) })
-	engine.NeedsRoot = true
-	stored := area("stored", "stored state", func(context.Context) ([]kit.Finding, error) {
-		errs := service.StateRefusals(filepath.Join(e.Root, inst.StateDir()))
-		return e.refusalFindings(errs, stateScope{id: id + "-stored", dir: inst.StateDir(), service: inst.Unit()}), nil
-	})
-	stored.NeedsRoot = true
+	engine := area("engine", "engine socket", nil)
+	engine.Run = e.rootOrService(engine.Title,
+		func(ctx context.Context) ([]kit.Finding, error) { return e.checkEngine(ctx, inst) },
+		func(ctx context.Context) ([]kit.Finding, error) { return e.askInstanceEngine(ctx, inst, engine.Title) })
+	stored := area("stored", "stored state", nil)
+	stored.Run = e.storedState(stored.Title, InstanceTarget(user),
+		stateScope{id: id + "-stored", dir: inst.StateDir(), service: inst.Unit()}, nil)
+	credentials := e.restartAfter(e.credentialsCheck(credScope{id: id + "-credentials", stateDir: inst.StateDir(), owner: user},
+		"credential store of "+inst.Unit(), areaInstances), inst.Unit())
 	return []kit.Check{
 		e.restartAfter(plan(area("unit", "template unit", func(context.Context) ([]kit.Finding, error) { return e.checkTemplate(inst) })), inst.Unit()),
 		plan(syscheck.NewState(area("active", "state in systemd", nil), syscheck.StateSpec{
@@ -84,6 +85,7 @@ func (e Env) instanceChecks(inst deploysetup.Instance, id string) []kit.Check {
 		engine,
 		area("groups", "groups of the user", func(context.Context) ([]kit.Finding, error) { return e.checkGroups(user) }),
 		stored,
+		credentials,
 	}
 }
 
@@ -159,6 +161,16 @@ func (e Env) checkEngine(ctx context.Context, inst deploysetup.Instance) ([]kit.
 	default:
 		return bad("the socket does not accept a connection: " + err.Error())
 	}
+}
+
+// askInstanceEngine asks the service of the instance whether it reaches its engine.
+func (e Env) askInstanceEngine(ctx context.Context, inst deploysetup.Instance, title string) ([]kit.Finding, error) {
+	uid, err := e.deployHost().UserID(inst.User())
+	if err != nil {
+		return nil, nil // the subordinate ids report the missing user
+	}
+	return e.askEngine(ctx, title, InstanceTarget(inst.User()), deploysetup.EngineSocket(uid),
+		"Start the rootless Docker engine of "+inst.User()+" (user unit docker.service); qhost does not repair Docker.")
 }
 
 // dial connects to the unix socket at path and closes it again, with the dial of Env when it has one.

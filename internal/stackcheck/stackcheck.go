@@ -45,6 +45,7 @@ const (
 	RuleIgnoredFolder      = "ignored-stack-folder"
 	RuleWeakHealthcheck    = "weak-healthcheck"
 	RuleNoContentCheck     = "no-content-check"
+	RuleUnmetHTTPTarget    = "unmet-http-target"
 
 	RuleWritableFileNotSaved = "writable-file-not-saved"
 	RuleDataDirNotSaved      = "data-dir-not-saved"
@@ -108,11 +109,15 @@ type Option func(*options)
 
 type options struct {
 	hostBackupOff bool
+	rootless      bool
 	slowProbes    map[string][]SlowProbe
 }
 
 // HostBackupOff tells Check that the host switched backups off for all stacks.
 func HostBackupOff(off bool) Option { return func(o *options) { o.hostBackupOff = off } }
+
+// Rootless tells Check that the container engine is rootless, where only a published port is reachable.
+func Rootless(on bool) Option { return func(o *options) { o.rootless = on } }
 
 // Check returns one report per stack, in the order of list. remote says the repository pushes to a remote, so a
 // versioned secret leaves the host. It fails only when git cannot answer; a stack that cannot be read is a
@@ -140,7 +145,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	}
 	out = append(out, errFindings(s)...)
 	out = append(out, folderFindings(s)...)
-	out = append(out, healthFindings(s)...)
+	out = append(out, probeFindings(s, o)...)
 	out = append(out, contentHints(s)...)
 	if s.Err == nil {
 		out = append(out, backupFindings(s)...)

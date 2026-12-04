@@ -185,27 +185,36 @@ func (u userActions) checkGroupGone(name string) error {
 // --- delete ---
 
 func (u userActions) planGroupDelete(args []string, _ []byte) (Plan, error) {
-	name, err := u.singleName(args, ActionGroupDelete)
+	rest, permanent := splitPermanent(args)
+	name, err := u.singleName(rest, ActionGroupDelete)
 	if err != nil {
 		return Plan{}, err
 	}
-	return Plan{
+	plan := Plan{
 		Sentence: fmt.Sprintf("Delete the group %s; its members keep their accounts, and files of the group keep its group number.", name),
 		Commands: []Command{{Argv: []string{"groupdel", name}}},
 		Capture: func(context.Context) (json.RawMessage, error) {
-			st, err := u.deleteGroupSnapshot(name)
+			st, err := u.deleteGroupSnapshot(name, permanent)
 			if err != nil {
 				return nil, err
+			}
+			if permanent {
+				return json.Marshal(map[string]any{"name": name, "gid": st.GID})
 			}
 			return json.Marshal(st)
 		},
 		Check: func(context.Context) error { return u.checkGroupGone(name) },
-	}, nil
+	}
+	if permanent {
+		plan.Sentence += permanentSuffix
+		plan.NotReversible = "deleted with permanent: the group is not recorded for a restore"
+	}
+	return plan, nil
 }
 
 // deleteGroupSnapshot enforces the rules of a delete and records what the restore needs. A group whose delete
-// could not be undone exactly is refused.
-func (u userActions) deleteGroupSnapshot(name string) (groupState, error) {
+// could not be undone exactly is refused, unless permanent skips those checks; the protections stay.
+func (u userActions) deleteGroupSnapshot(name string, permanent bool) (groupState, error) {
 	groups, err := u.groupRows()
 	if err != nil {
 		return groupState{}, err
@@ -222,22 +231,10 @@ func (u userActions) deleteGroupSnapshot(name string) (groupState, error) {
 	} else if len(primary) > 0 {
 		return groupState{}, Refusef("the group %s is the primary group of %s and cannot be deleted", name, listWords(primary))
 	}
-	unusual := func(what string) error {
-		return Refusef("%s of the group %s is unusual and could not be restored; the delete is refused", what, name)
+	if permanent {
+		return groupState{Name: name, GID: g.gid}, nil
 	}
-	if n := slices.IndexFunc(groups, func(o groupRow) bool { return o.gid == g.gid && o.name != name }); n >= 0 {
-		return groupState{}, Refusef("the group %s shares GID %d with %s; the delete is refused because it could not be undone exactly", name, g.gid, groups[n].name)
-	}
-	users, err := accountRows(u.h.Accounts.PasswdPath)
-	if err != nil {
-		return groupState{}, err
-	}
-	for _, m := range g.members {
-		if rowOf(users, m) == nil {
-			return groupState{}, Refusef("%s is listed in the group %s but is no local user; the delete is refused because it could not be undone exactly", m, name)
-		}
-	}
-	if err := u.checkGroupSecrets(name); err != nil {
+	if err := u.checkGroupExact(groups, g); err != nil {
 		return groupState{}, err
 	}
 	st := groupState{Name: name, GID: g.gid, Members: g.members}
@@ -245,9 +242,27 @@ func (u userActions) deleteGroupSnapshot(name string) (groupState, error) {
 		st.Members = []string{}
 	}
 	if err := st.check(); err != nil {
-		return groupState{}, unusual(err.Error())
+		return groupState{}, RefusePermanentf("%s of the group %s is unusual and could not be restored; the delete is refused", err, name)
 	}
 	return st, nil
+}
+
+// checkGroupExact refuses a group whose delete an undo could not bring back exactly.
+func (u userActions) checkGroupExact(groups []groupRow, g groupRow) error {
+	name := g.name
+	if n := slices.IndexFunc(groups, func(o groupRow) bool { return o.gid == g.gid && o.name != name }); n >= 0 {
+		return RefusePermanentf("the group %s shares GID %d with %s; the delete is refused because it could not be undone exactly", name, g.gid, groups[n].name)
+	}
+	users, err := accountRows(u.h.Accounts.PasswdPath)
+	if err != nil {
+		return err
+	}
+	for _, m := range g.members {
+		if rowOf(users, m) == nil {
+			return RefusePermanentf("%s is listed in the group %s but is no local user; the delete is refused because it could not be undone exactly", m, name)
+		}
+	}
+	return u.checkGroupSecrets(name)
 }
 
 // checkGroupSecrets refuses a group that has a password or group administrators, which the restore does not
@@ -268,7 +283,7 @@ func (u userActions) checkGroupSecrets(name string) error {
 		return nil
 	}
 	if f[2] != "" || (f[1] != "" && f[1] != "!" && f[1] != "*") {
-		return Refusef("the group %s has a group password or group administrators, which could not be restored; the delete is refused", name)
+		return RefusePermanentf("the group %s has a group password or group administrators, which could not be restored; the delete is refused", name)
 	}
 	return nil
 }

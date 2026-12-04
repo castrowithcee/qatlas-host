@@ -120,12 +120,19 @@ func (e *ArgumentError) Error() string { return e.Msg }
 func Argf(format string, a ...any) error { return &ArgumentError{fmt.Sprintf(format, a...)} }
 
 // RefusedError marks a change that a protection rule or the state of the host refuses before anything runs.
-type RefusedError struct{ Msg string }
+// Override names the option that lifts the refusal; empty means nothing does.
+type RefusedError struct{ Msg, Override string }
 
 func (e *RefusedError) Error() string { return e.Msg }
 
 // Refusef builds a RefusedError.
-func Refusef(format string, a ...any) error { return &RefusedError{fmt.Sprintf(format, a...)} }
+func Refusef(format string, a ...any) error { return &RefusedError{Msg: fmt.Sprintf(format, a...)} }
+
+// RefusePermanentf builds a RefusedError that only root lifts, with the option permanent, for a change that
+// could not be undone exactly.
+func RefusePermanentf(format string, a ...any) error {
+	return &RefusedError{Msg: fmt.Sprintf(format, a...), Override: OptionPermanent}
+}
 
 type actorKey struct{}
 

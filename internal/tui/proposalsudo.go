@@ -105,6 +105,10 @@ func decodeKindApplied(eff *kindEffect, r sudoRun) (kindApplied, bool) {
 		applied.settings = control.StackSettingsSetResult{Stack: v.Stack, Changed: v.Changed, Commit: v.Commit}
 	case control.ProposalKindStackHold:
 		return applied, decodeHoldApplied(r)
+	case control.ProposalKindSourceMove:
+		if !decodeMoveApplied(r) {
+			return applied, false
+		}
 	case control.ProposalKindNotifyChannel:
 		res, ok := decodeNotifyAdd(r)
 		if !ok {
