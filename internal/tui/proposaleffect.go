@@ -46,6 +46,8 @@ func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 	switch {
 	case eff.kind == control.ProposalKindGrant:
 		return m.grantEffectLines(eff, width)
+	case eff.kind == control.ProposalKindStackHold:
+		return m.holdEffectLines(eff, width)
 	case eff.kind == control.ProposalKindNotifyChannel:
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropChannelNew), width)
 	case len(eff.changes) == 0 && eff.kind == control.ProposalKindWindow:
@@ -120,6 +122,8 @@ func (m *Model) effectSection(lines []string, width int) []string {
 	switch {
 	case v.kind.noStack:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropNoStack, v.kind.stack), width)...)
+	case v.kind.moved:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
 	case v.kind.taken:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
 	case v.effectErr != nil:
