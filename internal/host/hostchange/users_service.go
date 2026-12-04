@@ -81,7 +81,7 @@ func (u userActions) planCreateService(args []string, _ []byte) (Plan, error) {
 		Commands: []Command{{Argv: append(useradd, req.name)}},
 		Capture: func(context.Context) (json.RawMessage, error) {
 			if _, err := u.account(req.name); err == nil {
-				return nil, Refusef("the user %s exists already", req.name)
+				return nil, Refusef("the user %s exists already"+wayOtherName, req.name)
 			} else if !errors.Is(err, hostadmin.ErrNotFound) {
 				return nil, err
 			}
@@ -90,13 +90,13 @@ func (u userActions) planCreateService(args []string, _ []byte) (Plan, error) {
 				return nil, err
 			}
 			if slices.ContainsFunc(groups, func(g hostadmin.Group) bool { return g.Name == req.name }) {
-				return nil, Refusef("a group %s exists already; the user would not get a group of its own", req.name)
+				return nil, Refusef("a group %s exists already; the user would not get a group of its own"+wayOtherName, req.name)
 			}
 			// A directory at the usual home path is refused even without a home: the check afterwards could not
 			// tell it from one the creation made.
 			for _, path := range []string{filepath.Join(u.h.MailDir, req.name), u.home(req.name)} {
 				if _, err := os.Lstat(path); err == nil {
-					return nil, Refusef("%s exists already; undoing the creation would delete it", path)
+					return nil, Refusef("%s exists already; undoing the creation would delete it"+wayOtherName, path)
 				} else if !errors.Is(err, fs.ErrNotExist) {
 					return nil, err
 				}
@@ -194,7 +194,7 @@ func (u userActions) inverseCreateService(prev json.RawMessage) (Plan, error) {
 				return nil, Refusef("%s now has the home %s instead of %s", st.Name, usr.Home, st.Home)
 			}
 			if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-				return nil, Refusef("you cannot delete your own account")
+				return nil, Refusef("you cannot delete your own account" + wayOtherAdminActs)
 			}
 			if err := u.guardRevoke(ctx, usr); err != nil {
 				return nil, err

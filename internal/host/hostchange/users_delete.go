@@ -300,7 +300,7 @@ func (u userActions) deletable(ctx context.Context, name string) (hostadmin.User
 		return hostadmin.User{}, err
 	}
 	if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-		return hostadmin.User{}, Refusef("you cannot delete your own account")
+		return hostadmin.User{}, Refusef("you cannot delete your own account" + wayOtherAdminActs)
 	}
 	if err := u.guardRevoke(ctx, usr); err != nil {
 		return hostadmin.User{}, err
