@@ -8,6 +8,7 @@ Die Liste zeigt die Läufe des Deploy-Dienstes, die neuesten zuerst, mit Stack, 
 
 - {enter} öffnet das Log des Laufs unter dem Cursor.
 - {filter} beschränkt die Liste auf den unter Stacks markierten Stack und zeigt bei erneutem Drücken wieder alle Stacks. Ohne markierten Stack erscheint nur eine Warnung.
+- {cancelrun} bricht den Lauf unter dem Cursor nach einer Frage ab, solange er läuft. Jeder andere Lauf bleibt unberührt.
 - {rollback} setzt den Stack auf den Stand vor dem Lauf zurück und öffnet eine Frage zu den Daten des Stacks. Jeder andere Lauf als ein erfolgreicher oder nicht bereiter Update- oder Promote-Lauf zeigt nur eine Warnung.
 - {servicelog} öffnet das Log des Deploy-Dienstes.
 - {stackdetail} öffnet die Details des Stacks des Laufs unter dem Cursor.
