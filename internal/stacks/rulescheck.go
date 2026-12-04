@@ -7,6 +7,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 )
@@ -49,7 +50,7 @@ func validateUpdateMaps(u *UpdateSettings, out *Update) error {
 		}
 		out.Changelog[k] = src.Repo.String()
 	}
-	if err := validateLines(u.Line, out); err != nil {
+	if err := validateVariableEntries(u, out); err != nil {
 		return err
 	}
 	if p := u.PromoteSource; p != "" {
@@ -59,6 +60,14 @@ func validateUpdateMaps(u *UpdateSettings, out *Update) error {
 		out.PromoteSource = p
 	}
 	return nil
+}
+
+// validateVariableEntries checks the entries of update.line and update.groups.
+func validateVariableEntries(u *UpdateSettings, out *Update) error {
+	if err := validateLines(u.Line, out); err != nil {
+		return err
+	}
+	return validateGroups(u.Groups, out)
 }
 
 // validateLines checks update.line and keeps every entry in out; an explicit major is the default in effect
@@ -77,6 +86,77 @@ func validateLines(line map[string]string, out *Update) error {
 		out.Line[k] = line[k]
 	}
 	return nil
+}
+
+// validateGroups checks update.groups and keeps every group in out: a group needs at least two distinct
+// variables, and a variable belongs to one group only. Whether the stack has the variables is checked against
+// the stack, see GroupProblems.
+func validateGroups(groups map[string][]string, out *Update) error {
+	owner := map[string]string{}
+	for _, name := range slices.Sorted(maps.Keys(groups)) {
+		path := "update.groups." + name
+		if !stackName.MatchString(name) {
+			return fmt.Errorf("%s: not a group name (lower-case letters, digits, '_' and '-')", path)
+		}
+		vars := groups[name]
+		if len(vars) < 2 {
+			return fmt.Errorf("%s: a group needs at least two variables", path)
+		}
+		for _, v := range vars {
+			if !envKey.MatchString(v) {
+				return fmt.Errorf("%s: %q is not a variable name", path, v)
+			}
+			if other, ok := owner[v]; ok {
+				if other == name {
+					return fmt.Errorf("%s: %s is listed twice", path, v)
+				}
+				return fmt.Errorf("%s: %s is already in the group %s", path, v, other)
+			}
+			owner[v] = name
+		}
+		if out.Groups == nil {
+			out.Groups = map[string][]string{}
+		}
+		out.Groups[name] = slices.Clone(vars)
+	}
+	return nil
+}
+
+// GroupOf returns the name of the group the variable belongs to and the group's variables, or "" and nil.
+func (u Update) GroupOf(variable string) (name string, vars []string) {
+	for _, n := range slices.Sorted(maps.Keys(u.Groups)) {
+		if slices.Contains(u.Groups[n], variable) {
+			return n, u.Groups[n]
+		}
+	}
+	return "", nil
+}
+
+// GroupProblems names the groups whose variables do not carry one current version, which a group needs. A
+// variable the images do not have is left out here; unusedRules reports it. Without settings it is nil.
+func GroupProblems(rules *Rules, images []ImageVar) []string {
+	if rules == nil {
+		return nil
+	}
+	var out []string
+	for _, name := range slices.Sorted(maps.Keys(rules.Update.Groups)) {
+		values := map[string][]string{}
+		for _, img := range images {
+			if slices.Contains(rules.Update.Groups[name], img.Var) && img.Value != "" {
+				values[img.Value] = append(values[img.Value], img.Var)
+			}
+		}
+		if len(values) < 2 {
+			continue
+		}
+		var parts []string
+		for _, v := range slices.Sorted(maps.Keys(values)) {
+			slices.Sort(values[v])
+			parts = append(parts, strings.Join(slices.Compact(values[v]), ", ")+" at "+v)
+		}
+		out = append(out, fmt.Sprintf("update.groups.%s: the variables do not carry one version (%s); a group needs the same current version", name, strings.Join(parts, "; ")))
+	}
+	return out
 }
 
 // LineWarnings names the variables on the line minor of rules that update.major: direct does not apply to,
@@ -217,13 +297,22 @@ func unusedRules(rules *Rules, images []ImageVar) []UnusedRule {
 		{"update.tags", slices.Collect(maps.Keys(rules.Update.Tags))},
 		{"update.changelog", slices.Collect(maps.Keys(rules.Update.Changelog))},
 		{"update.line", slices.Collect(maps.Keys(rules.Update.Line))},
+		{"update.groups", groupVariables(rules.Update.Groups)},
 	} {
 		slices.Sort(f.vars)
-		for _, v := range f.vars {
+		for _, v := range slices.Compact(f.vars) {
 			if !known[v] {
 				out = append(out, UnusedRule{f.name, v})
 			}
 		}
+	}
+	return out
+}
+
+func groupVariables(groups map[string][]string) []string {
+	var out []string
+	for _, vars := range groups {
+		out = append(out, vars...)
 	}
 	return out
 }

@@ -318,6 +318,9 @@ func updateEdit(r updateRules) settingsEdit {
 		} else if r.trigger != defaultTrigger {
 			u.Trigger = r.trigger
 		}
+		if s.Update != nil {
+			u.Groups = s.Update.Groups // not shown in the form, kept as it is
+		}
 		s.Update = u
 	}
 }
