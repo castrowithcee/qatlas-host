@@ -113,6 +113,8 @@ var entries = []Entry{
 		object([]string{"path"}, props{"path": str(), "head": str(), "remote": str()}), "source follow-remote"),
 	deployCmd("source.follow-undo", ClassChange, ScopeDeploy, "Take a follow of the remote back: move the branch to the kept ref, while it is still at the remote commit.",
 		object([]string{"path", "ref", "head"}, props{"path": str(), "ref": str(), "head": str()}), "source follow-remote"),
+	deployCmd("source.merge-remote", ClassChange, ScopeDeploy, "Merge the remote into the local commits of a stack folder without touching the working copy, scan for secrets and push the merge as a fast-forward. No undo. Without head and remote it only previews.",
+		object([]string{"path"}, props{"path": str(), "head": str(), "remote": str()}), "source merge-remote"),
 	deployCmd("source.remove", ClassChange, ScopeDeploy, "Release a bound stack folder.", pathArg, "source remove"),
 	deployCmd("backup.create", ClassChange, ScopeStack, "Stop a stack, back up its data and start it again.", stackArg, "stack backup create"),
 	deployCmd("backup.list", ClassRead, ScopeStack, "List the backups of a stack.", stackArg, "stack backup list"),

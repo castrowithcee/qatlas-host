@@ -25,9 +25,9 @@ func fillOperation(ctx context.Context, e *engine.Engine, res *control.SourceCha
 	}
 }
 
-// mergeAnswer maps an error of resolving or of the merge commit to a fixed answer; the text of git or of a path
+// resolveAnswer maps an error of resolving or of the merge commit to a fixed answer; the text of git or of a path
 // is never passed on. What commitAnswer knows (secrets, the push, a stack that does not load) it answers.
-func mergeAnswer(err error) error {
+func resolveAnswer(err error) error {
 	switch {
 	case errors.Is(err, gitrepo.ErrNoConflict):
 		return control.NewError(control.CodeNoConflict, "the folder has no open merge; nothing was changed")
@@ -66,7 +66,7 @@ func resolveHandler(eng *sourceSet) control.Command {
 			return nil, err
 		}
 		if err := e.ResolveConflict(ctx, a.Head, a.MergeHead, a.File, gitrepo.Take(a.Take)); err != nil {
-			return nil, mergeAnswer(err)
+			return nil, resolveAnswer(err)
 		}
 		return control.SourceResolveResult{Path: a.Path, File: shown(a.File, false), Take: a.Take}, nil
 	})
@@ -87,7 +87,7 @@ func commitMergeHandler(eng *sourceSet) control.Command {
 		}
 		commit, err := e.CommitMerge(ctx, a.Head, a.MergeHead, committer(a.SudoUID))
 		if err != nil {
-			return nil, mergeAnswer(err)
+			return nil, resolveAnswer(err)
 		}
 		return control.SourceCommitMergeResult{Path: a.Path, Commit: commit}, nil
 	})

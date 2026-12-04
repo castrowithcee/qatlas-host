@@ -11,7 +11,7 @@ import (
 )
 
 // followHint tells how to leave a working copy whose branch has commits the remote lacks.
-const followHint = "run 'sudo qhost source follow-remote <id|path>' to follow the remote and keep the local commits under a ref"
+const followHint = "run 'sudo qhost source follow-remote <id|path>' to follow the remote and keep the local commits under a ref, or 'sudo qhost source merge-remote <id|path>' to merge the remote into them"
 
 // errDiverged is the refusal of a change that needs the working copy to follow a new commit it cannot reach.
 var errDiverged = errors.New("the working copy has commits the branch lacks and cannot follow a new commit; nothing was pushed; " + followHint)

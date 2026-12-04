@@ -2,152 +2,70 @@ package cli
 
 import (
 	"fmt"
+	"slices"
 
 	"github.com/spf13/cobra"
 
-	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// takeNote says what each --take does to the file.
-var takeNote = map[string]string{
-	"mine":    "takes the file of the branch that is checked out; the file as it stands in the folder is replaced",
-	"theirs":  "takes the file of the branch that was merged in; the file as it stands in the folder is replaced",
-	"working": "takes the file as it stands in the folder, which must have no conflict markers left",
-}
-
-// openMergeOf reads the open merge from the list of changes: its head and merge head, or a refusal when the
-// folder has no open merge, or an operation that can only be aborted.
-func openMergeOf(res control.SourceChangesResult) (head, mergeHead string, err error) {
-	switch {
-	case res.Operation == "" && res.MergeHead == "":
-		return "", "", &cli.Failure{Code: output.Code(control.CodeNoConflict), Message: "the folder has no open merge",
-			NextStep: "'qhost source changes <id|path>' lists the changes of the folder."}
-	case res.Operation != "merge" || res.Head == "" || res.MergeHead == "":
-		return "", "", &cli.Failure{Code: output.Code(control.CodeInvalid), Message: "the open " + res.Operation + " can only be aborted, not continued here",
-			NextStep: "Run 'sudo qhost source abort <id|path>' to take the folder back to before it."}
-	}
-	return res.Head, res.MergeHead, nil
-}
-
-func newSourceResolveCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
-	var engine, take string
-	var gate *cobracli.Gate
+func newSourceMergeRemoteCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
+	var engine, head, remote string
 	cmd := &cobra.Command{
-		Use:   "resolve <id|path> <file> --take mine|theirs|working [--yes]",
-		Short: "Resolve one unmerged file of a merge left open in a stack folder",
-		Long: "resolve settles one file of a merge that was left open in the stack folder by hand ('qhost source changes' lists\n" +
-			"it with the kind conflict and the operation merge). --take mine takes the file of the branch that is checked\n" +
-			"out, --take theirs the file of the branch that was merged in, and a side that has no such file deletes it.\n" +
-			"--take working takes the file as it stands in the folder, for a file you edited by hand, and is refused while\n" +
-			"conflict markers are left in it. The file as it stands in the folder is replaced by mine and theirs. When every\n" +
-			"file is resolved, 'qhost source commit-merge' commits the merge. It reads the head and the merge head from\n" +
-			"'qhost source changes' and binds to them: when the merge changed after that, nothing is resolved. A rebase or\n" +
-			"cherry-pick cannot be continued here, only aborted with 'qhost source abort'. A stack of the file with an\n" +
-			"active run refuses it. At a terminal it asks first (default no); without a terminal it refuses unless --yes is\n" +
-			"given (with --agent, --yes is always needed). Run it with sudo.\n\n" + wrapHelp(changesNote),
-		Args: func(_ *cobra.Command, args []string) error {
-			if len(args) != 2 {
-				return usageFailure("source resolve takes the stack folder and one file",
-					"Run 'qhost source resolve <id|path> <file> --take mine|theirs|working'.")
-			}
-			return nil
-		},
-		RunE: func(c *cobra.Command, args []string) error {
-			if _, ok := takeNote[take]; !ok {
-				return usageFailure("--take must be mine, theirs or working", "Pass --take mine, --take theirs or --take working.")
-			}
-			path, err := routeSource(c, state, engine, args[0])
-			if err != nil {
-				return err
-			}
-			var read control.SourceChangesResult
-			if err := credentialCall(c, state, control.SourceChangesCommand, control.SourceChangesArgs{Path: path}, &read); err != nil {
-				return err
-			}
-			head, mergeHead, err := openMergeOf(read)
-			if err != nil {
-				return err
-			}
-			// shown before the gate, so it is also there when the gate refuses for want of --yes
-			fmt.Fprintf(c.ErrOrStderr(), "%s has an open merge. Resolving %s with --take %s %s.\n", path, args[1], take, takeNote[take])
-			return gate.Run(cobracli.Request{Question: "Resolve it?"}, func() error {
-				a := control.SourceResolveArgs{Path: path, File: args[1], Take: take, Head: head, MergeHead: mergeHead}
-				var res control.SourceResolveResult
-				if err := credentialCall(c, state, control.SourceResolveCommand, a, &res); err != nil {
-					return err
-				}
-				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-					{Name: "path", Value: res.Path}, {Name: "file", Value: res.File}, {Name: "take", Value: res.Take}}})
-			})
-		},
-	}
-	cmd.Flags().StringVar(&take, "take", "", "which file settles the conflict: mine, theirs or working (required)")
-	addEngineFlag(cmd, &engine, folderEngineUsage, folderEngineNote)
-	gate = program.AddGate(cmd, cobracli.Gates{Question: true})
-	return cmd
-}
-
-func newSourceCommitMergeCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
-	var engine, head, mergeHead string
-	var gate *cobracli.Gate
-	cmd := &cobra.Command{
-		Use:   "commit-merge <id|path> --head <commit> --merge-head <commit> [--yes]",
-		Short: "Commit a merge whose files are all resolved",
-		Long: "commit-merge ends a merge that was left open in the stack folder once 'qhost source resolve' settled every file:\n" +
-			"it makes the merge commit with the two parents and pushes it as a plain fast-forward when the source has a\n" +
-			"remote, and only then moves the branch. --head and --merge-head are the full commit ids that 'qhost source\n" +
-			"changes' shows for the open merge; when either changed since, nothing is committed. Secret-like files in the\n" +
-			"commits to publish stop it, and a remote that refuses the push, such as a protected branch, is reported with\n" +
-			"its reason. Every stack of the folder must load and have no active run, and nothing overrides that. The\n" +
-			"commit names the person behind sudo. After the push there is no undo; before it, 'qhost source abort' takes\n" +
-			"the folder back. Afterwards the normal run starts at once. At a terminal it asks first (default no); without a\n" +
-			"terminal it refuses unless --yes is given (with --agent, --yes is always needed). Run it with sudo.\n\n" + wrapHelp(changesNote),
+		Use:   "merge-remote <id|path> [--head <commit> --remote <commit>]",
+		Short: "Merge the remote branch into the local commits of a stack folder and publish the merge",
+		Long: "merge-remote is the second way out (next to follow-remote) when the working copy of a stack folder has commits\n" +
+			"the remote branch lacks: it keeps them and publishes them. Without --head and --remote it shows what would\n" +
+			"happen and changes nothing: the local commits the merge keeps, the stacks the next poll deploys again, and the\n" +
+			"two commit ids to pass back. With both, it merges the remote commit into the branch without touching the\n" +
+			"working copy (git merge-tree, needs git 2.38 or later; with an older git use follow-remote), makes a merge\n" +
+			"commit, scans every commit that is not on the remote branch for secret-like files, pushes the merge as a plain\n" +
+			"fast-forward and moves the branch to it. Changes that are not committed stay, and git refuses when one would be\n" +
+			"overwritten. When the two sides change the same file differently, nothing is pushed or changed and the files are\n" +
+			"named: resolve each by hand. When the branch or the remote moved since the preview, nothing is changed. It\n" +
+			"refuses while a run is active, when a stack it touches or deploys again has local changes (see 'qhost source\n" +
+			"changes') or does not load, and while a merge, rebase or cherry-pick is open: abort it first. There is no undo\n" +
+			"once the merge is pushed. Run it with sudo; --output json gives the result as data.\n\n" +
+			wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
-				return usageFailure("source commit-merge takes exactly one argument, the id or path of the stack folder",
-					"Run 'qhost source commit-merge <id|path> --head <commit> --merge-head <commit>'.")
+				return usageFailure("source merge-remote takes exactly one argument, the id or path of the stack folder",
+					"Run 'qhost source merge-remote <id|path>'.")
 			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
-			if head == "" || mergeHead == "" {
-				return usageFailure("--head and --merge-head are required", "Pass the commit ids that 'qhost source changes' shows for the open merge.")
+			if err := checkFollowFlags(head, remote, ""); err != nil {
+				return err
 			}
 			path, err := routeSource(c, state, engine, args[0])
 			if err != nil {
 				return err
 			}
-			question := fmt.Sprintf("Commit the merge of %s into %s and publish it? There is no undo after the push.", shortCommit(mergeHead), path)
-			return gate.Run(cobracli.Request{Question: question}, func() error {
-				a := control.SourceCommitMergeArgs{Path: path, Head: head, MergeHead: mergeHead, SudoUID: uint32(changeEnv.sudoUID())}
-				var res control.SourceCommitMergeResult
-				if err := credentialCall(c, state, control.SourceCommitMergeCommand, a, &res); err != nil {
-					return err
-				}
-				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-					{Name: "path", Value: res.Path}, {Name: "commit", Value: res.Commit}}})
-			})
+			var res control.SourceMergeRemoteResult
+			a := control.SourceMergeRemoteArgs{Path: path, Head: head, Remote: remote}
+			if err := credentialCall(c, state, control.SourceMergeRemoteCommand, a, &res); err != nil {
+				return err
+			}
+			if !res.Merged && !structuredFormat(program.Format()) {
+				_, _ = fmt.Fprintf(c.ErrOrStderr(), "Nothing was changed. To merge and publish, run: sudo qhost source merge-remote %s --head %s --remote %s\n",
+					args[0], res.Head, res.Remote)
+			}
+			fields := followFields(program.Format(), control.SourceFollowRemoteResult{Path: res.Path, Head: res.Head, Remote: res.Remote,
+				Commits: res.Commits, Truncated: res.Truncated, Redeploy: res.Redeploy, Followed: res.Merged})
+			// followFields starts with path, head, remote and the followed flag, which is the merged flag here.
+			fields.Fields[3].Name = "merged"
+			if res.Commit != "" {
+				fields.Fields = slices.Insert(fields.Fields, 4, output.Field{Name: "commit", Value: res.Commit})
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), fields)
 		},
 	}
-	cmd.Flags().StringVar(&head, "head", "", "the full commit id of the checked-out branch, as 'source changes' shows it (required)")
-	cmd.Flags().StringVar(&mergeHead, "merge-head", "", "the full commit id of the merged branch, as 'source changes' shows it (required)")
+	cmd.Flags().StringVar(&head, "head", "", "the full commit id of the branch the preview showed")
+	cmd.Flags().StringVar(&remote, "remote", "", "the full commit id of the remote branch the preview showed")
 	addEngineFlag(cmd, &engine, folderEngineUsage, folderEngineNote)
-	gate = program.AddGate(cmd, cobracli.Gates{Question: true})
 	return cmd
-}
-
-// mergeFields names the commits of an open merge in the list of changes.
-func mergeFields(res control.SourceChangesResult) []output.Field {
-	var fields []output.Field
-	if res.Head != "" {
-		fields = append(fields, output.Field{Name: "head", Value: res.Head})
-	}
-	if res.MergeHead != "" {
-		fields = append(fields, output.Field{Name: "merge_head", Value: res.MergeHead})
-	}
-	return fields
 }

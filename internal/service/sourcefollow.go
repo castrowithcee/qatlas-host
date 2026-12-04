@@ -23,7 +23,7 @@ func followAnswer(err error) error {
 	case errors.Is(err, gitrepo.ErrNothingToFollow):
 		return control.NewError(control.CodeInvalid, "the branch has no commits the remote branch lacks; the poll follows it by itself")
 	case errors.Is(err, gitrepo.ErrOperationOpen):
-		return control.NewError(control.CodeInvalid, "a merge, rebase, cherry-pick or revert is open in the working copy; abort it first, nothing was changed")
+		return control.NewError(control.CodeInvalid, "a merge, rebase, cherry-pick or revert is open in the working copy; 'sudo qhost source abort <id|path>' aborts it, nothing was changed")
 	case errors.Is(err, engine.ErrLocalChanges):
 		return control.NewError(control.CodeLocalChanges, "a stack the move touches has local changes; commit or discard them first ('qhost source changes' lists them), nothing was changed")
 	case errors.Is(err, gitrepo.ErrResetRefused):

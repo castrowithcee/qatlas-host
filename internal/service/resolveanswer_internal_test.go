@@ -23,7 +23,7 @@ func TestMergeAnswerIsFixedAndNamesNoPathOrValue(t *testing.T) {
 		"head":        {gitrepo.ErrHeadMoved, control.CodeHeadMoved, "moved"},
 	}
 	for name, tc := range cases {
-		err, ok := mergeAnswer(tc.err).(*control.Error)
+		err, ok := resolveAnswer(tc.err).(*control.Error)
 		if !ok || err.Code != tc.code || !strings.Contains(err.Message, tc.text) || strings.Contains(err.Message, "secret-name") {
 			t.Errorf("%s: %v", name, err)
 		}
