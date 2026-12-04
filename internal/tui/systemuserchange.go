@@ -161,11 +161,10 @@ func (m *Model) pickChange(id string) tea.Cmd {
 	case chgDockerOff:
 		a.id, a.args, a.question = hostchange.ActionUserSetDocker, append(a.args, "off"), t.Lookup(textAskDockerOff, u.Name)
 	case chgLock:
-		if msg := m.selfGuard(u, textSelfLock, true); msg != "" {
-			m.warn(msg)
-			return nil
+		if handled, cmd := m.pickLock(u); handled {
+			return cmd
 		}
-		a.id, a.question, a.note = hostchange.ActionUserLock, t.Lookup(textAskLock, u.Name), t.Lookup(textLockStays)
+		a = m.lockAsk(u)
 	case chgUnlock:
 		a.id, a.question = hostchange.ActionUserUnlock, t.Lookup(textAskUnlock, u.Name)
 	case chgAddGroups, chgRemoveGroups:
