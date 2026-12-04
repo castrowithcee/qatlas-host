@@ -1865,7 +1865,8 @@ const (
 // of the host administration, its arguments as a list that is never evaluated by a shell, and the public SSH
 // keys of user.create and user.add-key in authorized_keys format. It holds no command and no password: the
 // initial password of user.create is entered by the person who approves. user.set-password, user.set-admin,
-// user.create with the admin switch and every member change of the groups sudo and qhost are refused.
+// user.end-processes, user.create with the admin switch and every member change of the groups sudo and qhost are
+// refused.
 type ProposalHostChange struct {
 	Action string   `json:"action"`
 	Args   []string `json:"args"`

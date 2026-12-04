@@ -59,8 +59,8 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"the action is one 'qhost grant' lists, and a valid equal grant refuses the proposal. " + updateVersionSubmitHelp + " " + rollbackSubmitHelp + " The kind stack-hold takes {\"stack\": \"name\", \"action\": \"pause\", \"reason\": \"why\"}, the action pause, unpause, pin, unpin or resume, and is refused when the action would change nothing. The kind host-change goes to the\n" +
 			"host service and takes one action of 'qhost help host-admin' with its arguments and, for user.create and\n" +
 			"user.add-key, public SSH keys: {\"action\": \"user.create\", \"args\": [\"anna\", \"group=dev\"], \"keys\": [\"ssh-ed25519 ...\"]}.\n" +
-			"It never holds a password; user.set-password, user.set-admin, user.create with admin and member changes of\n" +
-			"the groups sudo and qhost are refused. The kind command goes to the host service as well and takes\n" +
+			"It never holds a password; user.set-password, user.set-admin, user.end-processes, user.create with admin and\n" +
+			"member changes of the groups sudo and qhost are refused. The kind command goes to the host service as well and takes\n" +
 			"{\"commands\": [\"touch /srv/example/ready\"], \"reason\": \"why\"}: one to 10 commands, each one printable line of at\n" +
 			"most 1000 characters, and a reason of at most 1000 characters. It is accepted only while an administrator has\n" +
 			"turned it on with 'sudo qhost proposal commands enable'. --reason says in one to three sentences, at most 500\n" +

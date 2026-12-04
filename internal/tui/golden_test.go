@@ -57,6 +57,9 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The System area reads the processes of an empty table, not those of the machine.
+	procDir = t.TempDir()
+	t.Cleanup(func() { procDir = "/proc" })
 	m.Update(tea.WindowSizeMsg{Width: width, Height: height})
 	fixTimers(t, m)
 	load(t, m)

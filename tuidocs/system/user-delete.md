@@ -14,6 +14,6 @@ The form asks what happens to the home of the marked user.
 - {save} leads to the red question with the commands. {yes} runs it with sudo and {no} drops it.
 - {back} discards the form.
 
-Only the delete that keeps the home can be undone later from the Changes tab. A user with running processes is not deleted.
+Only the delete that keeps the home can be undone later from the Changes tab. A user with running processes is first locked and the processes are ended, which cannot be undone: the red question lists the processes and the three commands, and each step is its own entry in the Changes tab. A user with a deploy instance, linger or a container engine of their own is refused.
 
 Details: `qhost help host-tui`, `man qhost-host-user`.

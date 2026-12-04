@@ -83,6 +83,7 @@ func TestRefusedProposals(t *testing.T) {
 	}{
 		"set-admin":                  {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
 		"set-password":               {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
+		"end-processes":              {hostchange.ActionUserEndProcesses, []string{"demo-user"}, nil, "cannot be proposed"},
 		"file write":                 {hostchange.ActionFileWrite, []string{"/srv/demo/app.conf"}, nil, "cannot be proposed"},
 		"file create folder":         {hostchange.ActionFileCreateFolder, []string{"/srv/demo/data"}, nil, "cannot be proposed"},
 		"file rename":                {hostchange.ActionFileRename, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},

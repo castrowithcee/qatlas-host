@@ -5,7 +5,9 @@
 # password and creates the user, the journal shows the change, the undo removes the user, and a process of
 # a user outside the group qhost is not shown the proposal. The file browser shows a file the administrator may read directly and a
 # file only root may read after the password prompt of the real sudo. A script as the editor changes a file of /etc,
-# Changes undoes it, and a file is created, renamed and removed in the browser.
+# Changes undoes it, and a file is created, renamed and removed in the browser. A user with a running process is deleted
+# from the interface without sudo through the chain lock, end the processes, delete, which the journal holds as
+# three changes.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -221,6 +223,69 @@ scenario_tui_changes() {
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the changes from the interface: $out"
 	as_admin "rm -rf '$tc_dir'"
 	log "scenario: the interface without sudo changed $tc_dir to 750, listed the change on Changes and undid it back to $tc_before"
+}
+
+# scenario_tui_end_processes proves the delete of a user with a running process from the interface started without
+# sudo. The question names the process and shows the three commands; y runs lock, end-processes and delete as three
+# changes through sudo, the rule of $admin lets sudo run them without the password. Afterwards the user is gone, no
+# process of its UID runs, and the journal holds each of the three changes.
+scenario_tui_end_processes() {
+	tui_log=$work/tui-end-processes-screens.log
+	: >"$tui_log"
+	te_user=e2e-tuiproc
+	docker exec "$host" sh -c "id $te_user >/dev/null 2>&1 && userdel -r $te_user; rm -rf /home/$te_user; useradd -m -s /bin/bash $te_user" ||
+		fail "cannot make the user $te_user"
+	printf '%s:%s\n' "$te_user" 'E2e-proc-Pass-5521' | docker exec -i "$host" chpasswd || fail "cannot give $te_user a password"
+	te_uid=$(docker exec "$host" id -u "$te_user")
+	docker exec -d "$host" runuser -u "$te_user" -- sleep 600 || fail "cannot start a process of $te_user"
+	i=0
+	until docker exec "$host" pgrep -u "$te_uid" sleep >/dev/null 2>&1; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "no process of $te_user runs"
+		sleep 0.25
+	done
+
+	step 'the interface without sudo asks to lock the user, end its process and delete it, and shows the process'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_click "$te_user"
+	i=0
+	until tui_screen | grep -qE "^> +$te_user "; do
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the click did not mark $te_user: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_send d
+	tui_wait 'Delete user' 10
+	tui_send F2
+	tui_wait 'Processes to end (1)' 10
+	tui_has 'sleep 600' || fail "the question does not show the process: $(tui_screen)"
+	tui_has 'usermod -L' || fail "the question does not show the lock: $(tui_screen)"
+	tui_has "end-processes $te_user" || fail "the question does not show the end of the processes: $(tui_screen)"
+	tui_has "userdel $te_user" || fail "the question does not show the delete: $(tui_screen)"
+
+	step 'y runs the three changes: the user is gone, no process of its UID runs, the journal holds each change'
+	tui_send y
+	tui_wait 'Done: Lock' 90
+	tui_send Enter
+	docker exec "$host" id "$te_user" >/dev/null 2>&1 && fail "the user $te_user exists after the delete"
+	if docker exec "$host" pgrep -u "$te_uid" >/dev/null 2>&1; then fail "a process of UID $te_uid still runs"; fi
+	journal=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $journal"
+	for te_action in user.lock user.end-processes user.delete; do
+		printf '%s' "$journal" | jq -e --arg a "$te_action" --arg u "$te_user" \
+			'[.. | objects | select(.action? == $a and .result? == "applied" and (.sentence? // "" | contains($u)))] | length == 1' >/dev/null ||
+			fail "the journal does not hold exactly one applied $te_action of $te_user: $journal"
+	done
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" sh -c "rm -rf /home/$te_user; true"
+	log "scenario: the interface without sudo deleted $te_user with a running process through lock, end-processes and delete"
 }
 
 # scenario_tui_files proves the file browser of System > Folders started without sudo. A file the administrator may
