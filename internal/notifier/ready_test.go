@@ -34,7 +34,7 @@ func TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents(t *testing.T) {
 	if err != nil || len(list) != 2 {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
-	wantAlerts := []string{"succeeded", "failed", "update-available", "not-ready", "ready", "check-failed"}
+	wantAlerts := []string{"succeeded", "failed", "update-available", "patch-available", "not-ready", "ready", "check-failed"}
 	if list[0].Name != "alerts" || !slices.Equal(list[0].Events, wantAlerts) {
 		t.Fatalf("alerts = %+v, want %v", list[0], wantAlerts)
 	}
