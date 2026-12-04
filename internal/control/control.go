@@ -101,6 +101,10 @@ const (
 	CodeSecrets = "secrets-found"
 	// CodeHeadMoved answers a commit whose expected head is not the head of the working copy any more.
 	CodeHeadMoved = "head-moved"
+	// CodeNoConflict answers an abort of a folder that has no open operation and no unmerged path.
+	CodeNoConflict = "no-conflict"
+	// CodeConflictChanged answers an abort whose conflict is not the one that was read any more.
+	CodeConflictChanged = "conflict-changed"
 	// CodePushRejected answers a commit the remote did not take; the message gives its reason.
 	CodePushRejected = "push-rejected"
 
@@ -1009,6 +1013,8 @@ const (
 	ChangeModified = "modified"
 	ChangeNew      = "new"
 	ChangeDeleted  = "deleted"
+	// ChangeConflict is a path with an unresolved merge conflict; SourceChangesResult names the open operation.
+	ChangeConflict = "conflict"
 )
 
 // SourceChangesCommand lists the local changes of a bound stack folder that keep a stack out of a run, for all
@@ -1037,6 +1043,8 @@ type SourceChangesResult struct {
 	Path      string         `json:"path"`
 	Changes   []SourceChange `json:"changes"`
 	Truncated bool           `json:"truncated,omitempty"`
+	// Operation is the merge, rebase or other operation left open in the folder, empty when none is.
+	Operation string `json:"operation,omitempty"`
 }
 
 // SourceDiffCommand returns the diff of one local change. It shows file contents that the administrator may not

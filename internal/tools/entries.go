@@ -100,6 +100,8 @@ var entries = []Entry{
 		object([]string{"path", "commit"}, props{"path": str(), "commit": str()}), "source show"),
 	deployCmd("source.discard", ClassChange, ScopeDeploy, "Take local changes of a stack folder back, for the named files only.",
 		object([]string{"path", "files"}, props{"path": str(), "files": strList()}), "source discard"),
+	deployCmd("source.abort", ClassChange, ScopeDeploy, "Abort a merge, rebase or other operation left open in a stack folder, as the conflict was read.",
+		object([]string{"path"}, props{"path": str(), "operation": str(), "files": strList()}), "source abort"),
 	deployCmd("source.commit", ClassChange, ScopeDeploy, "Commit the named local changes of a stack folder, with a push when the source has a remote.",
 		object([]string{"path", "files", "head"}, props{"path": str(), "files": strList(), "head": str()}), "source commit"),
 	deployCmd("source.remove", ClassChange, ScopeDeploy, "Release a bound stack folder.", pathArg, "source remove"),

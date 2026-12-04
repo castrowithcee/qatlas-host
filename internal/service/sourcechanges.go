@@ -40,6 +40,10 @@ func changesAnswer(err error) error {
 	switch {
 	case errors.Is(err, engine.ErrNotChanged):
 		return control.NewError(control.CodeNotChanged, "the path is not a local change of the stack")
+	case errors.Is(err, engine.ErrNoConflict):
+		return control.NewError(control.CodeNoConflict, "the folder has no open merge, rebase or other operation to abort")
+	case errors.Is(err, engine.ErrConflictChanged):
+		return control.NewError(control.CodeConflictChanged, "the conflict changed since it was read; nothing was aborted, read the changes again")
 	case errors.Is(err, gitrepo.ErrUnmerged):
 		return control.NewError(control.CodeInvalid, "the path has an unresolved merge and is not discarded here")
 	case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrRunActive),
@@ -93,6 +97,9 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 				}
 				res.Changes = append(res.Changes, change)
 			}
+			if conflict, err := e.Conflict(ctx); err == nil {
+				res.Operation = conflict.Operation
+			}
 			return res, nil
 		}),
 		control.SourceDiffCommand: changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -112,6 +119,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: diff, Truncated: truncated}, nil
 		}),
 		control.SourceDiscardCommand: discardHandler(eng),
+		control.SourceAbortCommand:   abortHandler(eng),
 		control.SourceLogCommand:     logHandler(eng),
 		control.SourceShowCommand:    showHandler(eng),
 		control.SourceCommitCommand:  commitHandler(eng),
