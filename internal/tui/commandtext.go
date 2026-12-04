@@ -84,6 +84,8 @@ var commandRows = []commandRow{
 		"Die Dateien des markierten Stack-Ordners oder des Stacks öffnen"},
 	{actFollow, areaStacks, "follow remote", "Follow the remote of the marked folder, keeping its local commits under a ref", "remote folgen|follow remote|follow",
 		"Dem Remote des markierten Ordners folgen, seine lokalen Commits unter einem Ref sichern"},
+	{actMerge, areaStacks, "merge remote", "Merge the remote into the local commits of the marked folder and push the merge", "remote mergen|merge remote|merge",
+		"Den Remote in die lokalen Commits des markierten Ordners mergen und den Merge pushen"},
 	{actChanges, areaStacks, "changes|diff", "Show the uncommitted changes of the stack folder", "änderungen|changes|diff",
 		"Die nicht committeten Änderungen des Stack-Ordners zeigen"},
 	{actCommit, areaStacks, "commit", "Commit every uncommitted change of the stack folder", "committen|commit",

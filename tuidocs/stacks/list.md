@@ -13,6 +13,7 @@ On a folder row:
 - {new} adds a stack folder. {enter}, {left} and {right} fold and unfold the folder.
 - {fetch} fetches the remote now and {edit} opens the deploy key of the folder. Both only for a clone.
 - {remote} adds a remote to a local folder.
+- {merge} merges the remote into the local commits of the same kind of folder, after a preview, and pushes the merge.
 - {follow} follows the remote of a folder whose poll failed for commits the remote lacks, after a preview, and keeps them under a ref.
 - {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs sudo qhost source secure.
 - {delete} releases the folder.
