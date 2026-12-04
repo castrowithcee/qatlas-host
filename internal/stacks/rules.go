@@ -103,6 +103,9 @@ type Update struct {
 	// Line holds the explicit update.line entries, LineMinor or LineMajor; a variable without an entry has
 	// LineMajor too. With LineMinor the variable always moves line by line, whatever Major says.
 	Line map[string]string
+	// Groups holds the explicit update.groups entries: a group name to its variables, which share one version
+	// and are detected together. A variable is in at most one group.
+	Groups map[string][]string
 	// PromoteSource names the stack this one takes its versions over from; "" when none. Nothing follows it
 	// by itself, and the stack need not exist.
 	PromoteSource string
@@ -179,6 +182,9 @@ type UpdateSettings struct {
 	// Line maps an image version variable to its release line, major (default) or minor. Older qhost versions
 	// reject this field as unknown, so Settings writes it only when a variable has an entry.
 	Line map[string]string `yaml:"line,omitempty" json:"line,omitempty"`
+	// Groups maps a group name to its image version variables, which carry one version together. Older qhost
+	// versions reject this field as unknown, so Settings writes it only when a group exists.
+	Groups map[string][]string `yaml:"groups,omitempty" json:"groups,omitempty"`
 	// PromoteSource is the name of the stack whose versions promote takes over by default.
 	PromoteSource string `yaml:"promote_source,omitempty" json:"promote_source,omitempty"`
 }
@@ -295,6 +301,7 @@ func (r *Rules) Settings() Settings {
 	if len(r.Update.Line) > 0 {
 		s.Update.Line = maps.Clone(r.Update.Line)
 	}
+	s.Update.Groups = cloneGroups(r.Update.Groups)
 	s.Update.PromoteSource = r.Update.PromoteSource
 	if r.Backup == nil && r.BackupOff {
 		s.Backup = &BackupSettings{Enabled: ptr(false)}
@@ -334,6 +341,17 @@ func EncodeSettings(r *Rules) ([]byte, error) {
 		return nil, fmt.Errorf("encode the stack settings: %w", err)
 	}
 	return b.Bytes(), nil
+}
+
+func cloneGroups(groups map[string][]string) map[string][]string {
+	if len(groups) == 0 {
+		return nil
+	}
+	out := make(map[string][]string, len(groups))
+	for k, v := range groups {
+		out[k] = slices.Clone(v)
+	}
+	return out
 }
 
 func ptr[T any](v T) *T { return &v }

@@ -1400,6 +1400,8 @@ type UpdateInfo struct {
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
+	Group string `json:"group,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.
