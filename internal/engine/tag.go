@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
@@ -87,4 +88,24 @@ func (r *run) tagRun(commit string) (string, error) {
 		return "", err
 	}
 	return name, nil
+}
+
+// pinDeployed points the local ref of the stack at the commit it runs at, so a later diff against it survives
+// garbage collection and a force-push. A failure is only logged.
+func (r *run) pinDeployed(commit string) {
+	if commit == "" || r.b.Copy == nil {
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.e.base, tagTimeout)
+	defer cancel()
+	if err := r.b.Copy.SetDeployedRef(ctx, r.rec.Stack, commit); err != nil {
+		r.log.Printf("deployed ref not set: %s", err)
+	}
+}
+
+// diffDetail is the text of the diff-failed finding: the usual cause in plain words, the way out and git's
+// own error.
+func diffDetail(stack string, err error) string {
+	return fmt.Sprintf("the deployed commit is probably missing in this working copy (new clone, force-push or "+
+		"cleanup); run `sudo qhost deploy %s` to set the deployed state again. %s", stack, err)
 }

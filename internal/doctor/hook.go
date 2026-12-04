@@ -43,6 +43,7 @@ func registerHook(reg *kit.Registry, env Env) error {
 		plan(syscheck.NewPaths(area("hook-config-dir", "settings directory of the webhook receiver"), env.paths(syscheck.PathSpec{
 			ID: "dir", Path: deploysetup.HookConfigDir, Dir: true, Owner: "root", Group: deploysetup.HookService, Mode: fs.ModeDir | 0o755,
 		}))),
+		env.hookConfig(area("hook-config", "configuration file of the webhook receiver")),
 		plan(env.hookFolders(area("hook-folders", "marker folders of the webhook receiver"))),
 	)
 }
