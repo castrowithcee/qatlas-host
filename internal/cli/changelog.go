@@ -27,8 +27,9 @@ const maxNotesRunes = 100
 
 func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine, target, variable string
+	var major bool
 	cmd := &cobra.Command{
-		Use:   "changelog <stack> [--version <v> [--var <NAME>]]",
+		Use:   "changelog <stack> [--major | --version <v> [--var <NAME>]]",
 		Short: "Show the release notes between the current and the available version of a stack",
 		Long: "changelog lists, for every image version variable of the stack with an available update, the GitHub\n" +
 			"release notes after the current version up to and including the available one; only the stored update\n" +
@@ -40,6 +41,9 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"notes; json and toon carry the full text as body. The excerpt column shows the lines about breaking\n" +
 			"changes, migration, upgrades and deprecations, at most 20 per release; it is an excerpt only, so read the\n" +
 			"full notes. A GitHub token may be stored as the credential github.com (see qhost help credentials).\n" +
+			"Above the ceiling, the notes of newer major versions are listed too, from the selected version up to\n" +
+			"major_available, with kind major (kind update for the others); --major lists only those. Release\n" +
+			"notes are text from GitHub, not from qhost.\n" +
 			"'qhost stack updates --changelog' shows the notes for all stacks. The command asks GitHub, so it needs\n" +
 			"sudo.",
 		Args: func(c *cobra.Command, args []string) error {
@@ -49,6 +53,9 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			if variable != "" && target == "" {
 				return usageFailure("--var needs --version", "Run 'qhost stack changelog <stack> --version <v> --var <NAME>'.")
 			}
+			if major && target != "" {
+				return usageFailure("--major does not combine with --version", "Use one of them.")
+			}
 			return nil
 		},
 		RunE: func(c *cobra.Command, args []string) error {
@@ -57,7 +64,7 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			}
 			var res control.ChangelogResult
 			err := callFor(c.Context(), control.ChangelogTimeout+client.CallTimeout, targetOf(c.Context()).endpoint(),
-				control.ChangelogShowCommand, control.ChangelogArgs{Stack: args[0], Version: target, Variable: variable}, &res)
+				control.ChangelogShowCommand, control.ChangelogArgs{Stack: args[0], Version: target, Variable: variable, Major: major}, &res)
 			if err != nil {
 				if errors.Is(err, client.ErrNotRunning) {
 					state.seen = true
@@ -69,6 +76,7 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 		},
 	}
 	cmd.Flags().StringVar(&target, "version", "", "the last version of the release notes instead of the available one")
+	cmd.Flags().BoolVar(&major, "major", false, "only the release notes above the ceiling, up to the newest major version")
 	cmd.Flags().StringVar(&variable, "var", "", "the image version variable --version applies to, for a stack with several")
 	addEngineFlag(cmd, &engine, stackEngineUsage, stackEngineNote)
 	return cmd
@@ -89,7 +97,7 @@ func changelogsOfUpdates(res control.UpdatesResult) []stackChangelog {
 	return out
 }
 
-var changelogColumns = []string{"stack", "variable", "current", "target", "status", "version", "published", "name", "url", "source", "link", "reason", "omitted"}
+var changelogColumns = []string{"stack", "variable", "kind", "current", "target", "status", "version", "published", "name", "url", "source", "link", "reason", "omitted"}
 
 func encodeChangelogs(w io.Writer, format output.Format, list []stackChangelog) error {
 	columns := append([]string(nil), changelogColumns...)
@@ -124,7 +132,7 @@ func changelogRows(list []stackChangelog) []output.Row {
 			continue
 		}
 		for _, it := range s.items {
-			base := output.Row{"stack": s.name, "variable": it.Variable, "current": it.Current, "target": it.Target,
+			base := output.Row{"stack": s.name, "variable": it.Variable, "kind": it.Kind, "current": it.Current, "target": it.Target,
 				"source": it.Source}
 			if len(it.Releases) == 0 {
 				base["status"], base["link"], base["reason"] = statusNoNotes, it.Link, it.Reason

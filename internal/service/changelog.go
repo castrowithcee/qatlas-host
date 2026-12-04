@@ -60,8 +60,12 @@ type changelogBudget struct{ left int }
 // forStack returns the release notes of every item of the stored detection that has an update. Any failure
 // leaves the link or nothing for that item; this never fails a request.
 func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget) []control.ChangelogInfo {
+	return updateNotes(ctx, c.fetcher(), st, check, budget)
+}
+
+// updateNotes is forStack with the fetcher of the answer, which may serve more than one list.
+func updateNotes(ctx context.Context, f *changelogFetcher, st stacks.Stack, check engine.UpdateCheck, budget *changelogBudget) []control.ChangelogInfo {
 	var out []control.ChangelogInfo
-	f := c.fetcher()
 	done := map[string]bool{}
 	for _, it := range check.Items {
 		// The items of a variable shared by several images agree: fetch once.
@@ -69,7 +73,9 @@ func (c *changelogSource) forStack(ctx context.Context, st stacks.Stack, check e
 			continue
 		}
 		done[it.Variable] = true
-		out = append(out, f.info(ctx, st, it.Variable, it.Image, it.Current, it.Selected, budget))
+		info := f.info(ctx, st, it.Variable, it.Image, it.Current, it.Selected, budget)
+		info.Kind = control.ChangelogKindUpdate
+		out = append(out, info)
 	}
 	return out
 }
@@ -130,7 +136,8 @@ func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, 
 	return info
 }
 
-// labelReader reads the source label of images, one registry client per host and one lookup per image tag.
+// labelReader reads the source label of images, one registry client per host and one lookup per image in an
+// answer: the notes up to the ceiling and those up to the newest major version share it.
 type labelReader struct {
 	c       *changelogSource
 	clients map[string]*registry.Client
@@ -139,7 +146,7 @@ type labelReader struct {
 
 // source returns the label value, or "" when the image has none or the lookup fails for any reason.
 func (l *labelReader) source(ctx context.Context, image, tag string) string {
-	key := image + "\x00" + tag
+	key := image
 	if v, ok := l.seen[key]; ok {
 		return v
 	}

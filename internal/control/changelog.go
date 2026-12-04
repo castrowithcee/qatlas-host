@@ -16,7 +16,17 @@ type ChangelogArgs struct {
 	Version string `json:"version,omitempty"`
 	// Variable names the image version variable Version applies to; it needs Version.
 	Variable string `json:"variable,omitempty"`
+	// Major limits the answer to the release notes above the ceiling, up to the newest major version; it does not
+	// combine with Version.
+	Major bool `json:"major,omitempty"`
 }
+
+// The kinds of a ChangelogInfo: the notes up to the version the stack settings allow, and the notes above that,
+// up to the newest major version, which is never taken automatically.
+const (
+	ChangelogKindUpdate = "update"
+	ChangelogKindMajor  = "major"
+)
 
 // ChangelogResult answers ChangelogShowCommand. Checked is zero for a stack never checked.
 type ChangelogResult struct {
@@ -29,7 +39,9 @@ type ChangelogResult struct {
 // repository as owner/name, empty when none is known. Link is the page to read instead of or besides the
 // releases. Reason is a fixed short text that says why Releases is empty.
 type ChangelogInfo struct {
-	Variable string             `json:"variable"`
+	Variable string `json:"variable"`
+	// Kind is ChangelogKindUpdate or ChangelogKindMajor; empty for the notes up to a chosen version.
+	Kind     string             `json:"kind,omitempty"`
 	Current  string             `json:"current"`
 	Target   string             `json:"target"`
 	Source   string             `json:"source,omitempty"`
