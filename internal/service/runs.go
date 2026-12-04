@@ -311,8 +311,9 @@ func busyWord(snap engine.Snapshot, name string) string {
 	return printable(snap.Active[name])
 }
 
-// runActiveHint is added to the refusal of a stack that a run holds: the way out besides waiting. Other work
-// that holds the stack, such as a backup, cannot be cancelled, so its refusal keeps to the wait.
-func runActiveHint(stack string) string {
-	return "; wait for it to end, or end it with 'qhost stack cancel " + printable(stack) + "'"
+// runActiveWay replaces wayRunActive in the refusal of a stack that a run holds: the run can also be cancelled.
+// Other work that holds the stack, such as a backup, cannot be cancelled, so its refusal keeps to the wait.
+func runActiveWay(stack string) string {
+	return "a run of this stack is already active; 'qhost stack cancel " + printable(stack) +
+		"' ends it, or run the command again when it has ended"
 }
