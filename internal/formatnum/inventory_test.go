@@ -55,7 +55,7 @@ var stores = []store{
 	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 3, Older: []int{1, 2}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept"}}},
 	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true, number{Const: "runLogSchema", Current: 1}},
 	{"hookservice", "hookservice/config.go", "/etc/qhost-hook/config.json", "version", false, number{Const: "ConfigVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestUpdateConfigLiftsFormatOneToCurrentAndKeepsHooksWithoutTime"}}},
-	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 2}},
+	{"changelog", "changelog/cache.go", "<owner>_<repo>.json", "version", false, number{Const: "cacheVersion", Current: 3, Older: []int{2}, Tests: map[int]string{2: "TestVersion2CacheCountsAsEmptyAndIsReplaced"}}},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml", "version", false, number{Const: "settingsVersion", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestFormat1TimeoutBecomesReadyWithin"}}},
 	{"stacks", "stacks/rules.go", ".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)", "version", false, number{Const: "settingsVersionV1", Current: 1}},
 	{"proposals", "proposals/store.go", "proposals/<id>.json", "schema", true, number{Const: "recordSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestProposalOfFormat1IsStillRead"}}},
