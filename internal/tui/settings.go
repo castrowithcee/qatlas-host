@@ -501,11 +501,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		cmds = append(cmds, m.moveDone(res, done)...)
 	case inspected:
 		s.form, s.add = nil, res.flow
-		if m.askEngine(res.flow) {
-			return nil
-		}
-		m.showInspection(res.flow)
-		return nil
+		return m.afterInspection(res.flow)
 	case control.RepoProbeResult:
 		if s.add == nil {
 			return nil

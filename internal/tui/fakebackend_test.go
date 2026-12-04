@@ -74,11 +74,15 @@ type fakeBackend struct {
 	// The stack folders: inspects answers by path (unknown paths are rejected), folderList is the bound list,
 	// compare the answer of source.compare. fetchDirs, sourceAdds and removes record the calls in order; the
 	// reads (inspect, compare, list) are only counted, so a test can tell that nothing changing was called.
-	inspects   map[string]control.SourceInspectResult
-	folderList control.SourceListResult
-	compare    control.SourceCompareResult
-	fetchDirs  []string
-	sourceAdds []control.SourceAddArgs
+	inspects map[string]control.SourceInspectResult
+	// inspectsURL is the answer for a folder inspected with an address, which differs from the one without it.
+	inspectsURL map[string]control.SourceInspectResult
+	// inspectURLs records the address of every inspection, in order.
+	inspectURLs []string
+	folderList  control.SourceListResult
+	compare     control.SourceCompareResult
+	fetchDirs   []string
+	sourceAdds  []control.SourceAddArgs
 	// compares records the comparisons asked for; remotes the source.remote calls, and remoteRes is their answer.
 	compares []control.SourceCompareArgs
 	// inspectIncludes records the choice of unclear files of every inspection, in order.

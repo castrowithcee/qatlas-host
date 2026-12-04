@@ -119,7 +119,7 @@ var keyNotes = []keyNote{
 
 	{actYes, groupAnswers, "Confirms the question.", "Bestätigt die Frage."},
 	{actNo, groupAnswers, "Declines the question.", "Lehnt die Frage ab."},
-	{actWithRemote, groupAnswers, "Adds the folder together with the repository at an address.", "Fügt den Ordner zusammen mit dem Repository unter einer Adresse hinzu."},
+	{actWithRemote, groupAnswers, "Adds the folder together with the repository at an address, or clones a repository into a missing or empty folder.", "Fügt den Ordner zusammen mit dem Repository unter einer Adresse hinzu oder klont ein Repository in einen fehlenden oder leeren Ordner."},
 	{actChoose, groupAnswers, "Lets you pick which files of the folder to include.", "Lässt dich wählen, welche Dateien des Ordners aufgenommen werden."},
 	{actRollbackData, groupAnswers, "Returns the data of the stack as well as its version.", "Setzt neben der Version auch die Daten des Stacks zurück."},
 	{actRollbackKeep, groupAnswers, "Returns the version only and keeps the data as it is.", "Setzt nur die Version zurück und lässt die Daten, wie sie sind."},

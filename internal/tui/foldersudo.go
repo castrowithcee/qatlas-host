@@ -52,8 +52,16 @@ func (m *Model) inspectSudo(path string, foreign *foreignSource) tea.Cmd {
 // include is the choice of unclear files; the command plans with it and its effect belongs to it. A named engine
 // makes the command inspect the folder as it would be taken over into that engine.
 func (m *Model) inspectSudoFor(path string, foreign *foreignSource, proposal *proposalCtx, include []string, engine string) tea.Cmd {
+	return m.inspectSudoURL(path, "", foreign, proposal, include, engine)
+}
+
+// inspectSudoURL is inspectSudoFor for an address: a missing or empty folder is then inspected as the clone of it.
+func (m *Model) inspectSudoURL(path, url string, foreign *foreignSource, proposal *proposalCtx, include []string, engine string) tea.Cmd {
 	gen := m.beginSetting()
 	args := append([]string{"source", "inspect"}, includeArgs(include)...)
+	if url != "" {
+		args = append(args, "--url", url)
+	}
 	args = append(args, "--output", "json", "--", path)
 	return m.runSudo(m.engineArgs(engine, args), func(r sudoRun) tea.Cmd {
 		msg := settingMsg{gen: gen, op: opInspect, name: path}
@@ -63,9 +71,16 @@ func (m *Model) inspectSudoFor(path string, foreign *foreignSource, proposal *pr
 			msg.err = sudoProblem(r.problem)
 			return m.applySetting(msg)
 		}
+		if proposal != nil && url == "" && proposal.url != "" && got.Case == control.SourceCaseEmpty {
+			// The proposal carries an address, so its folder is the clone of it; the command inspects again with it.
+			return m.inspectSudoURL(path, proposal.url, foreign, proposal, include, engine)
+		}
 		flow := &addFlow{res: got.SourceInspectResult, effect: got.Effect, foreign: foreign,
-			missing: got.Missing && got.Case == control.SourceCaseClone, proposal: proposal, include: include,
+			missing: got.Missing && freshCase(got.Case), proposal: proposal, include: include,
 			engine: m.flowEngine(engine), engineSet: proposal != nil || engine != ""}
+		if got.Case == control.SourceCaseClone {
+			flow.url = url
+		}
 		if proposal != nil {
 			flow.proposal.effect = got.Effect
 		}
