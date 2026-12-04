@@ -42,7 +42,7 @@ func (s *inspectService) handleProject(ctx context.Context, raw json.RawMessage)
 	}
 	for _, src := range s.repo.set.sources() {
 		if overlaps(a.Path, src.conf.Path) {
-			return nil, control.NewError(control.CodeInvalid, "the folder overlaps a source, whose stacks only runs take down or up")
+			return nil, control.NewError(control.CodeInvalid, "the folder overlaps a source, whose stacks only runs take down or up"+wayProjectFolder)
 		}
 	}
 	if info, err := os.Lstat(a.Path); err != nil || !info.IsDir() {
@@ -50,11 +50,11 @@ func (s *inspectService) handleProject(ctx context.Context, raw json.RawMessage)
 	}
 	list, err := stacks.Load(a.Path)
 	if err != nil || len(list) != 1 || list[0].Folder != stacks.RootFolder || list[0].Err != nil {
-		return nil, control.NewError(control.CodeInvalid, "the folder is not one Compose project that loads, with its compose file at its root")
+		return nil, control.NewError(control.CodeInvalid, "the folder is not one Compose project that loads, with its compose file at its root"+wayProjectFolder)
 	}
 	st := list[0]
 	if st.Name != a.Project {
-		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("the folder holds the project %s, not %s", printable(st.Name), printable(a.Project)))
+		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("the folder holds the project %s, not %s", printable(st.Name), printable(a.Project))+wayProjectFolder)
 	}
 	red := &redact.Redactor{}
 	registerStackSecrets(red, st)
