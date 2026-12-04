@@ -299,13 +299,8 @@ func inspectFolderURL(ctx context.Context, b Backend, host Folders, path, url st
 	}
 	res = host.Engines(ctx, res)
 	flow.res = res
-	if res.Case == control.SourceCaseClone {
-		flow.url = url
-	}
-	if freshCase(res.Case) {
-		if flow.missing, err = host.Missing(path); err != nil {
-			return nil, hostError{err}
-		}
+	if err = flow.fresh(host, path, url); err != nil {
+		return nil, hostError{err}
 	}
 	if flow.plan, err = host.PlanPermissions(ctx, res); err != nil {
 		return nil, hostError{err}

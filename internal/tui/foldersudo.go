@@ -75,21 +75,26 @@ func (m *Model) inspectSudoURL(path, url string, foreign *foreignSource, proposa
 			// The proposal carries an address, so its folder is the clone of it; the command inspects again with it.
 			return m.inspectSudoURL(path, proposal.url, foreign, proposal, include, engine)
 		}
-		flow := &addFlow{res: got.SourceInspectResult, effect: got.Effect, foreign: foreign,
-			missing: got.Missing && freshCase(got.Case), proposal: proposal, include: include,
-			engine: m.flowEngine(engine), engineSet: proposal != nil || engine != ""}
-		if got.Case == control.SourceCaseClone {
-			flow.url = url
-		}
-		if proposal != nil {
-			flow.proposal.effect = got.Effect
-		}
-		if p := got.Permissions; p != nil {
-			flow.plan = PermPlan{Changed: p.Changed, Summary: p.Summary}
-		}
-		msg.res = inspected{flow}
+		msg.res = inspected{m.sudoFlow(got, url, foreign, proposal, include, engine)}
 		return m.applySetting(msg)
 	})
+}
+
+// sudoFlow is the add flow that goes on from the folder root inspected.
+func (m *Model) sudoFlow(got sudoInspection, url string, foreign *foreignSource, proposal *proposalCtx, include []string, engine string) *addFlow {
+	flow := &addFlow{res: got.SourceInspectResult, effect: got.Effect, foreign: foreign,
+		missing: got.Missing && freshCase(got.Case), proposal: proposal, include: include,
+		engine: m.flowEngine(engine), engineSet: proposal != nil || engine != ""}
+	if got.Case == control.SourceCaseClone {
+		flow.url = url
+	}
+	if proposal != nil {
+		flow.proposal.effect = got.Effect
+	}
+	if p := got.Permissions; p != nil {
+		flow.plan = PermPlan{Changed: p.Changed, Summary: p.Summary}
+	}
+	return flow
 }
 
 // askProbeSudo asks to read the host key of the server of the address with `sudo qhost repo probe`.

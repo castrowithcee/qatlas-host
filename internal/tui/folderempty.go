@@ -99,3 +99,14 @@ func (m *Model) afterInspection(flow *addFlow) tea.Cmd {
 	}
 	return nil
 }
+
+// fresh adds what the host tells of a folder the service would create: the address of a clone, and whether it is missing.
+func (f *addFlow) fresh(host Folders, path, url string) (err error) {
+	if f.res.Case == control.SourceCaseClone {
+		f.url = url
+	}
+	if freshCase(f.res.Case) {
+		f.missing, err = host.Missing(path)
+	}
+	return err
+}

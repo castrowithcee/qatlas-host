@@ -25,10 +25,11 @@ func TestProposalApproveEmptyFolderWithAddressClonesAsRoot(t *testing.T) {
 	m := proposalOpen(t, b, true, 1)
 	contains(t, m, "case: clone")
 	send(m, "A")
-	contains(t, m, "Clone a repository into "+emptyDir)
+	// The address is known, so the clone is not asked again: the host key is.
+	contains(t, m, "Trust this host key for", proposalURL)
 	send(m, "y")
-	contains(t, m, proposalURL)
-	send(m, "f2", "y", "y")
+	contains(t, m, "Approve proposal p-0004 and apply these changes to "+emptyDir+"?", "The host key is stored")
+	send(m, "y")
 	if len(b.sourceAdds) != 0 || len(b.repoSet) != 1 || b.repoSet[0].URL != proposalURL || b.repoSet[0].Dir != emptyDir {
 		t.Fatalf("adds %+v, binds %+v", b.sourceAdds, b.repoSet)
 	}
@@ -50,9 +51,8 @@ func TestProposalApproveEmptyFolderWithAddressClonesWithoutRoot(t *testing.T) {
 		return plain(argv)
 	}
 	send(m, "A")
-	contains(t, m, "Clone a repository into "+emptyDir)
-	send(m, "y")
-	contains(t, m, proposalURL)
+	// The address is known, so the clone is not asked again: the host key is.
+	contains(t, m, "Read the host key of the server of", proposalURL)
 	send(m, "f2", "y", "y")
 	args := approveArgsOf("p-0004", "--url", proposalURL, "--host-key-fingerprint", fingerprint, "--expect-effect", "effect-of-the-clone")
 	showsCommand(t, m, args)

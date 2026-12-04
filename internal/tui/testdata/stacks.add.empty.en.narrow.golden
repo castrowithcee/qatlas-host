@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Run web-shop 0:42  maintenance window closed
+◆ qhost                              ⠋ Run web-shop 0:42
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
   ⚠ Create /srv/empty-example as an empty stack folder, 
@@ -21,4 +21,4 @@
                                                         
   Changes after yes                                     
     The folder is created with owner root:root and mode 
-y create…  w clone …  n/esc/enter cancel  ? help  k keys
+y crea…  w clone…  n/esc/enter cancel  ? help  k actions
