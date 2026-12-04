@@ -25,8 +25,8 @@
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
-# (notification format 3 reads format 1), a channel for update-available has check-failed and one for failed alone
-# has not, and a stack of a local source whose HTTP check stays red after the start
+# (notification format 3 reads format 1), a channel for update-available has check-failed and patch-available and one for failed alone
+# has neither, and a stack of a local source whose HTTP check stays red after the start
 # ends its update not-ready: exit code 4, no rollback, the commit deployed, the observation running and the webhook
 # told not-ready. After a restart of the host, which makes /run afresh, the services start again and the start step
 # reports all three transitions as already recorded in its log.
@@ -395,7 +395,7 @@ or_state_format() {
 }
 
 # or_notify_extended checks that the channel of $old_release, which chose failed, now also has not-ready and ready,
-# and that the one that chose update-available has check-failed while the first has not.
+# and that the one that chose update-available has check-failed and patch-available while the first has neither.
 or_notify_extended() {
 	step 'the channel added by the old release for failed has not-ready and ready after the update'
 	line=$(qd notify list | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list)"
@@ -407,6 +407,10 @@ or_notify_extended() {
 	line=$(qd notify list | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd notify list)"
 	printf '%s' "$line" | grep -q 'update-available' || fail "the channel oldupdates lost update-available: $line"
 	printf '%s' "$line" | grep -q 'check-failed' || fail "the channel oldupdates has no check-failed after the update: $line"
+	step 'the channel added by the old release for update-available has patch-available after the update, the one for failed alone has not'
+	printf '%s' "$line" | grep -q 'patch-available' || fail "the channel oldupdates has no patch-available after the update: $line"
+	line=$(qd notify list | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list)"
+	if printf '%s' "$line" | grep -q 'patch-available'; then fail "the channel oldhook, which has no update-available, got patch-available: $line"; fi
 }
 
 # or_notify_logs_off checks that the channels of $old_release have the log-lines setting off after the update: list

@@ -49,6 +49,8 @@ type stackUpdater struct {
 	log    *slog.Logger
 	label  string
 	notify func(UpdateNotice)
+	// patches, when set, is told the patches of fixed tags a check found for a stack, in every mode.
+	patches func(stack string, notes []engine.PatchNote)
 	// outcome, when set, is told the result a stack got in the maintenance window, see record.
 	outcome func(stack string, r engine.WindowResult)
 	// promoted is shared by the copies of the updater, so the window and the regular check report a version once.
@@ -210,6 +212,7 @@ func appendIf(list []string, name string, ok bool) []string {
 // handle treats one stack with its fresh check: it is skipped, reported in manual mode, or updated in automatic
 // mode unless halt forbids it. It tells whether a step succeeded and whether a step ended not-ready.
 func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, open func() bool, notReady bool) (bool, bool) {
+	w.reportPatches(st, check)
 	switch {
 	case st.Err != nil:
 		w.record(st.Name, w.skipped(st.Name, "the stack cannot be read"))

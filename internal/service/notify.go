@@ -155,21 +155,46 @@ func (n *notifyService) updateAvailable(notice UpdateNotice) {
 			items = append(items, notifier.Item{Variable: it.Variable, Current: it.Current, Available: it.Selected})
 		}
 	}
+	n.submitFresh(notice.Stack, items, func(fresh []notifier.Item) notifier.Event {
+		return notifier.Event{Type: notifier.EventUpdateAvailable, Stack: notice.Stack, Items: fresh}
+	})
+}
+
+// patchAvailable queues a patch notice for the patches no notice was made for yet, once per service and
+// available tag, and records them like an update notice.
+func (n *notifyService) patchAvailable(stack string, notes []engine.PatchNote) {
+	var items []notifier.Item
+	for _, p := range notes {
+		items = append(items, notifier.Item{Variable: notifier.PatchKey(p.Service), Current: p.Current, Available: p.Available})
+	}
+	n.submitFresh(stack, items, func(fresh []notifier.Item) notifier.Event {
+		ev := notifier.Event{Type: notifier.EventPatchAvailable, Stack: stack}
+		for _, p := range notes {
+			if slices.ContainsFunc(fresh, func(i notifier.Item) bool { return i.Variable == notifier.PatchKey(p.Service) }) {
+				ev.Patches = append(ev.Patches, notifier.PatchItem{Service: p.Service, Image: p.Image, Current: p.Current, Available: p.Available})
+			}
+		}
+		return ev
+	})
+}
+
+// submitFresh queues the event build makes for the items no notice was made for yet.
+func (n *notifyService) submitFresh(stack string, items []notifier.Item, build func(fresh []notifier.Item) notifier.Event) {
 	// Claimed before the record is read: a notice on its way is recorded before it is released.
-	claimed := n.claim(notice.Stack, items)
-	fresh, err := n.seen.Fresh(notice.Stack, claimed)
-	n.release(notice.Stack, slices.DeleteFunc(claimed, func(it notifier.Item) bool { return slices.Contains(fresh, it) }))
+	claimed := n.claim(stack, items)
+	fresh, err := n.seen.Fresh(stack, claimed)
+	n.release(stack, slices.DeleteFunc(claimed, func(it notifier.Item) bool { return slices.Contains(fresh, it) }))
 	if err != nil {
-		n.log.Warn("update notice skipped: the record of sent notices cannot be read", "stack", notice.Stack)
+		n.log.Warn("update notice skipped: the record of sent notices cannot be read", "stack", stack)
 		return
 	}
 	if len(fresh) == 0 {
 		return
 	}
-	ev := notifier.Event{Type: notifier.EventUpdateAvailable, Stack: notice.Stack, Items: fresh,
-		Delivered: func(ok bool) { n.delivered(notice.Stack, fresh, ok) }}
+	ev := build(fresh)
+	ev.Delivered = func(ok bool) { n.delivered(stack, fresh, ok) }
 	if !n.disp.Submit(ev) {
-		n.release(notice.Stack, fresh)
+		n.release(stack, fresh)
 	}
 }
 
