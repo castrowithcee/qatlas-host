@@ -376,7 +376,7 @@ func (e *Engine) Poll(ctx context.Context) (PollResult, error) {
 		return PollResult{}, err
 	}
 	if err := e.fetch(ctx, b.Copy); err != nil {
-		perr := fmt.Errorf("fetch: %w", err)
+		perr := e.explainConflict(ctx, b, fmt.Errorf("fetch: %w", err))
 		e.recordPollError(perr)
 		return PollResult{}, perr
 	}
@@ -384,6 +384,7 @@ func (e *Engine) Poll(ctx context.Context) (PollResult, error) {
 	defer e.lock.Unlock()
 	res, perr := e.poll(ctx, b)
 	if perr != nil {
+		perr = e.explainConflict(ctx, b, perr)
 		e.recordPollError(perr)
 	}
 	return res, perr
@@ -941,6 +942,9 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 		check.Items = check.Items[:MaxUpdateItems]
 	}
 	check.Items = append([]UpdateItem(nil), check.Items...)
+	if len(check.Patches) > MaxUpdateItems {
+		check.Patches = check.Patches[:MaxUpdateItems]
+	}
 	for i := range check.Items {
 		check.Items[i].Error = e.text(check.Items[i].Error)
 	}
@@ -950,7 +954,11 @@ func (e *Engine) RecordUpdates(stack string, check UpdateCheck) error {
 	err := e.update(func(s State) (State, error) {
 		s = normalize(s)
 		cur := s.Stacks[stack]
-		cur.Updates = &check
+		c := check
+		if c.Patches == nil && cur.Updates != nil {
+			c.Patches = cur.Updates.Patches
+		}
+		cur.Updates = &c
 		s.Stacks[stack] = cur
 		return s, nil
 	})

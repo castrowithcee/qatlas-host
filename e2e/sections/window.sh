@@ -317,6 +317,30 @@ scenario_tui() {
 	tui_wait 'q quit' 10
 	log 'scenario: the command line asked before the update and n cancelled it'
 
+	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
+	tui_cursor_to demo-cache
+	tui_send Enter
+	i=0
+	until tui_screen | grep -qE 'written by the project|No excerpt'; do
+		i=$((i + 1))
+		[ "$i" -lt 12 ] || fail "the detail of demo-cache shows no Major section: $(tui_screen)"
+		tui_send PageDown
+		sleep 0.3
+	done
+	log 'scenario: Major section of demo-cache:'
+	tui_excerpt 'Major' 12
+	tui_send '*'
+	tui_wait 'Update demo-cache to version 5.0.0?' 30
+	tui_wait 'only proves that' 30
+	tui_screen | grep -qE 'written by the project|No excerpt' || fail "the major question shows no excerpt: $(tui_screen)"
+	log 'scenario: major question of demo-cache:'
+	tui_excerpt 'Update demo-cache to major' 14
+	tui_send n
+	tui_send Escape
+	tui_wait 'q quit' 10
+	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "demo-cache changed by the major question: $(stack_images demo-cache)"
+	log 'scenario: the major question of demo-cache was cancelled'
+
 	step 'u asks first: the question shows the versions and the changelog, nothing changes yet'
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	runs_before=$(stack_run_count demo-cache)

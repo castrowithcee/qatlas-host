@@ -52,6 +52,8 @@ type Item struct {
 	Variable  string `json:"variable"`
 	Current   string `json:"current,omitempty"`
 	Available string `json:"available"`
+	// Next is the first step on the way to Available, empty when that is Available itself.
+	Next string `json:"next,omitempty"`
 }
 
 // body is the JSON a webhook receives. The field names are stable.
@@ -199,6 +201,9 @@ func Message(ev Event) kitnotify.Message {
 			line := it.Variable + ": "
 			if it.Current != "" {
 				line += it.Current + " -> "
+			}
+			if it.Next != "" {
+				line += it.Next + ", then up to "
 			}
 			text = append(text, line+it.Available)
 		}

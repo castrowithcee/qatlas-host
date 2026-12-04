@@ -68,3 +68,24 @@ func (c *copyOf) KeptRefs(context.Context) ([]gitrepo.KeptRef, error) {
 	defer c.g.mu.Unlock()
 	return slices.Clone(c.g.Follow.Kept), nil
 }
+
+// MergedCommit is the commit MergeRemote makes.
+const MergedCommit = "3333333333333333333333333333333333333333"
+
+// MergeRemote moves the head to MergedCommit and makes the branch a fast-forward of it, as gitrepo does; Follow.Err
+// makes it fail.
+func (c *copyOf) MergeRemote(_ context.Context, head, remote string) (string, error) {
+	c.g.mu.Lock()
+	defer c.g.mu.Unlock()
+	switch {
+	case c.g.Follow.Err != nil:
+		return "", c.g.Follow.Err
+	case head != c.g.Head:
+		return "", gitrepo.ErrHeadMoved
+	case c.g.Remote != remote:
+		return "", gitrepo.ErrRemoteMoved
+	}
+	c.g.ops = append(c.g.ops, "merge")
+	c.g.Head, c.g.Remote, c.g.NotAncestor = MergedCommit, MergedCommit, false
+	return MergedCommit, nil
+}
