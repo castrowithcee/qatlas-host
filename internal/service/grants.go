@@ -63,7 +63,7 @@ func (g *grantService) load() ([]control.Grant, error) {
 	list, err := g.store.List()
 	if err != nil {
 		g.log.Warn("the grants file cannot be read; no grant counts", "error", printable(err.Error()))
-		return nil, control.NewError(control.CodeGrantsUnreadable, "the grants file cannot be read and is left unchanged; no grant counts until it is dealt with")
+		return nil, control.NewError(control.CodeGrantsUnreadable, wayGrantsFile)
 	}
 	return list, nil
 }

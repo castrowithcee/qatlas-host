@@ -14,6 +14,7 @@ Die Frage nennt die Zahl der Dateien und den Ordner und listet die Dateien. Der 
 
 Ein Commit, der geheimnisartige Dateien pushen würde, wird abgelehnt. Halte geheime Werte in secrets.env, die den Host nie verlässt.
 Lehnt das Remote den Push ab, wie es ein geschützter Branch tut, ändere das auf der Git-Plattform.
-Ist der Ordner weitergerückt, lässt sich ein Stack der Dateien nicht mehr laden oder läuft einer davon, wird nichts committet. Prüfe die Liste, behebe die Datei oder committe erneut, wenn der Lauf beendet ist.
+Ist der Ordner weitergerückt oder läuft ein Stack der Dateien, wird nichts committet. Prüfe die Liste oder committe erneut, wenn der Lauf beendet ist.
+Lässt sich ein Stack der Dateien nicht mehr laden, bietet eine zweite Frage mit Warnung an, trotzdem zu committen, damit sich eine kaputte Compose-Datei reparieren lässt. Das braucht root, das Aktionsprotokoll hält es fest, und neue Dateien außer Compose-, .env- und Einstellungsdateien bleiben gesperrt.
 
 Details: `qhost help sources`, `man qhost-source-commit`.

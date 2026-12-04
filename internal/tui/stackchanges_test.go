@@ -177,7 +177,6 @@ func TestCommitRefusalsAreShownInWords(t *testing.T) {
 		control.CodePushRejected: "the remote refused the push",
 		control.CodeHeadMoved:    "the folder moved on since the list was read",
 		control.CodeNotChanged:   "the list no longer matches the changes",
-		control.CodeUnreadable:   "a stack of the files no longer loads",
 		control.CodeRunActive:    "a run of a stack of the files is under way",
 	} {
 		b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: code, Message: "invented reason " + code}}
@@ -191,7 +190,7 @@ func TestCommitRefusalsAreShownInWords(t *testing.T) {
 
 	sudo, f := changesModel(t, changesBackend(), false)
 	f.runErr = errors.New("exit status 1")
-	for code, words := range map[string]string{"secrets-found": "would push secret-like files", "config-invalid": "no longer loads"} {
+	for code, words := range map[string]string{"secrets-found": "would push secret-like files"} {
 		f.stderr = "qhost: " + code + ": invented reason of the command\n"
 		send(sudo, ">", "y")
 		containsFlat(t, sudo, "Nothing was committed", words, "invented reason of the command")
@@ -271,7 +270,7 @@ func TestConflictIsShownAndAbortOnlyThere(t *testing.T) {
 	}
 	send(clean, abortKey)
 	if clean.modal != nil {
-		t.Fatalf("t asked without a conflict:\n%s", clean.render())
+		t.Fatalf("the abort key asked without a conflict:\n%s", clean.render())
 	}
 	de := newTestModel(t, i18n.German, conflictBackend(), wideWidth, 40)
 	de.euid = func() int { return 1000 }
@@ -321,4 +320,32 @@ func TestConflictRefusalsPointToTheAbort(t *testing.T) {
 		send(sudo, key, "y")
 		containsFlat(t, sudo, "unresolved conflict", "Abort it with "+abortKey)
 	}
+}
+
+// A refusal because a stack does not load leads to a second question with a warning; only its yes commits with
+// the override.
+func TestCommitOfAStackThatDoesNotLoadAsksASecondTimeWithAWarning(t *testing.T) {
+	b := changesBackend()
+	b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: control.CodeUnreadable, Message: "invented reason"}}
+	root, _ := changesModel(t, b, true)
+	send(root, ">", "y")
+	containsFlat(t, root, "Commit anyway", "does not load", "Warning", "action log", "invented reason")
+	send(root, "n")
+	if len(b.commits) != 0 {
+		t.Fatalf("commits after no: %+v", b.commits)
+	}
+	send(root, ">", "y")
+	containsFlat(t, root, "Commit anyway", "Warning")
+	b.errs = nil
+	send(root, "y")
+	if len(b.commits) != 1 || !b.commits[0].Force {
+		t.Fatalf("commits: %+v", b.commits)
+	}
+
+	sudo, f := changesModel(t, changesBackend(), false)
+	f.runErr = errors.New("exit status 1")
+	f.stderr = "qhost: config-invalid: invented reason of the command\n"
+	send(sudo, ">", "y")
+	containsFlat(t, sudo, "Commit anyway", "Warning")
+	showsCommand(t, sudo, []string{"source", "commit", "--head", commitA, "--output", "json", "--force", "--", stackDir, envFile, composeFile})
 }

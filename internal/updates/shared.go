@@ -64,3 +64,14 @@ func (r *run) variableTags(ctx context.Context, st stacks.Stack, name string) ([
 	}
 	return tags, nil
 }
+
+// notWritable says why the version of the image cannot be changed by an update, or "" when it can.
+func notWritable(img stacks.ImageVar) string {
+	switch {
+	case img.Whole:
+		return "whole-image variables are updated from the next release"
+	case img.Source != stacks.SourceEnv:
+		return "the version is not set in the stack's .env"
+	}
+	return ""
+}
