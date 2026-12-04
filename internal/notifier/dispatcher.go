@@ -21,7 +21,7 @@ type Sender interface {
 const (
 	DefaultQueue   = 64
 	DefaultTimeout = 3 * time.Minute
-	DefaultGrace   = 5 * time.Second
+	DefaultGrace   = 30 * time.Second
 )
 
 // DispatchConfig is what NewDispatcher needs.
@@ -31,36 +31,53 @@ type DispatchConfig struct {
 	Channels func() ([]Channel, error)
 	Creds    CredentialReader
 	Log      *slog.Logger
-	// Queue is how many events may wait; zero means DefaultQueue. A full queue drops the event.
+	// Clock times the digests; nil means the system clock.
+	Clock Clock
+	// Queue is how many deliveries may wait; zero means DefaultQueue. A full queue drops the delivery.
 	Queue int
-	// Timeout bounds the delivery of one event to all its channels; zero means DefaultTimeout.
+	// Timeout bounds one delivery to all its channels; zero means DefaultTimeout.
 	Timeout time.Duration
-	// Grace is how long Close lets the queue drain before it cancels the deliveries; zero means DefaultGrace.
+	// Grace is how long Close lets the queue and the digests it sends drain before it cancels the deliveries;
+	// zero means DefaultGrace.
 	Grace time.Duration
 	// RunLog, if set, is called from the delivery goroutine with the run of an event and a line about a
 	// failed delivery. Events without a run do not call it; its failure is its own business.
 	RunLog func(run, text string)
+
+	// idle, when set, is told the number of collecting submits the digest goroutine has seen each time it
+	// starts to wait. Tests only.
+	idle func(collected int)
 }
 
+// job is one delivery: an event to the channels that send it at once, or the digest of one channel.
 type job struct {
-	ev       Event
+	events   []pending
 	channels []Channel
+	digest   bool
 }
 
 // Dispatcher delivers events in its own goroutine, so a slow or broken channel never holds the caller. A
-// failed delivery is logged and never retried beyond the kit's own retries.
+// channel with a digest wait collects its events and sends them as one message (see collect.go). A failed
+// delivery is logged and never retried beyond the kit's own retries.
 type Dispatcher struct {
-	cfg    DispatchConfig
-	queue  chan job
-	ctx    context.Context
-	cancel context.CancelFunc
-	done   chan struct{}
+	cfg       DispatchConfig
+	clock     Clock
+	queue     chan job
+	ctx       context.Context
+	cancel    context.CancelFunc
+	done      chan struct{}
+	wake      chan struct{}
+	stop      chan struct{}
+	collector chan struct{}
+	closeOnce sync.Once
 
-	mu     sync.Mutex
-	closed bool
+	mu        sync.Mutex
+	closed    bool
+	digests   map[string]*digest
+	collected int
 }
 
-// NewDispatcher starts the delivery goroutine; Close stops it.
+// NewDispatcher starts the delivery and digest goroutines; Close stops them.
 func NewDispatcher(cfg DispatchConfig) *Dispatcher {
 	if cfg.Queue <= 0 {
 		cfg.Queue = DefaultQueue
@@ -74,28 +91,38 @@ func NewDispatcher(cfg DispatchConfig) *Dispatcher {
 	if cfg.Log == nil {
 		cfg.Log = slog.New(slog.DiscardHandler)
 	}
-	d := &Dispatcher{cfg: cfg, queue: make(chan job, cfg.Queue), done: make(chan struct{})}
+	d := &Dispatcher{cfg: cfg, clock: cfg.Clock, queue: make(chan job, cfg.Queue), done: make(chan struct{}),
+		wake: make(chan struct{}, 1), stop: make(chan struct{}), collector: make(chan struct{}), digests: map[string]*digest{}}
+	if d.clock == nil {
+		d.clock = realClock{}
+	}
 	d.ctx, d.cancel = context.WithCancel(context.Background())
 	go d.work()
+	go d.collect()
 	return d
 }
 
-// Submit queues the event for the channels that selected it and returns at once. It tells whether the event
-// was queued: false when no channel selected it, the settings cannot be read, the queue is full or the
-// dispatcher is closed.
+// Submit hands the event to the channels that selected it and returns at once: a channel that waits collects
+// it, every other one gets it queued. It tells whether the event was taken: false when no channel selected it,
+// the settings cannot be read, the queue is full for an event no channel collects or the dispatcher is closed.
+// When it returns true, ev.Delivered is called once every channel had its try.
 func (d *Dispatcher) Submit(ev Event) bool {
 	list, err := d.cfg.Channels()
 	if err != nil {
 		d.cfg.Log.Warn("notification not sent: the channel settings cannot be read", "event", ev.Type, "stack", ev.Stack)
 		return false
 	}
-	var to []Channel
+	var now, later []Channel
 	for _, c := range list {
-		if c.Subscribes(ev.Type) {
-			to = append(to, c)
+		switch {
+		case !c.Subscribes(ev.Type):
+		case waits(c, ev.Type):
+			later = append(later, c)
+		default:
+			now = append(now, c)
 		}
 	}
-	if len(to) == 0 {
+	if len(now)+len(later) == 0 {
 		return false
 	}
 	d.mu.Lock()
@@ -103,38 +130,67 @@ func (d *Dispatcher) Submit(ev Event) bool {
 	if d.closed {
 		return false
 	}
-	select {
-	case d.queue <- job{ev: ev, channels: to}:
-		return true
-	default:
-		d.cfg.Log.Warn("notification dropped: the queue is full", "event", ev.Type, "stack", ev.Stack, "run", ev.Run)
-		return false
+	p := pending{ev: ev, at: d.clock.Now(), t: newTracker(ev.Delivered, len(now)+len(later))}
+	if len(now) > 0 && !d.enqueue(job{events: []pending{p}, channels: now}) {
+		if len(later) == 0 {
+			return false
+		}
+		for range now {
+			p.t.finish(false)
+		}
 	}
+	if len(later) > 0 {
+		d.add(later, p)
+	}
+	return true
 }
 
-// Close stops taking events, gives the queued ones the grace time to leave and then cancels what is left.
-func (d *Dispatcher) Close() {
-	d.mu.Lock()
-	if !d.closed {
-		d.closed = true
-		close(d.queue)
-	}
-	d.mu.Unlock()
-	t := time.NewTimer(d.cfg.Grace)
-	defer t.Stop()
+// enqueue hands a job to the delivery goroutine; a full queue drops it with a warning. d.mu is held.
+func (d *Dispatcher) enqueue(j job) bool {
 	select {
-	case <-d.done:
-	case <-t.C:
-		d.cancel()
-		<-d.done
+	case d.queue <- j:
+		return true
+	default:
 	}
-	d.cancel()
+	attrs := eventAttrs(j.events)
+	if j.digest {
+		attrs = append([]any{"channel", j.channels[0].Name}, attrs...)
+	}
+	d.cfg.Log.Warn("notification dropped: the queue is full", attrs...)
+	return false
+}
+
+// Close stops taking events, queues every open digest, gives the queue the grace time to leave and then
+// cancels what is left.
+func (d *Dispatcher) Close() {
+	d.closeOnce.Do(func() {
+		grace, cancel := context.WithTimeout(context.Background(), d.cfg.Grace)
+		defer cancel()
+		context.AfterFunc(grace, d.cancel)
+		d.mu.Lock()
+		d.closed = true
+		open := d.digests
+		d.digests = nil
+		d.mu.Unlock()
+		close(d.stop)
+		<-d.collector
+		for _, g := range open {
+			// Blocking is bounded: once the grace time ends, the worker fails what is left at once.
+			d.queue <- g.job()
+		}
+		close(d.queue)
+		<-d.done
+	})
 }
 
 func (d *Dispatcher) work() {
 	defer close(d.done)
 	for j := range d.queue {
-		d.deliver(j)
+		if j.digest {
+			d.deliverDigest(j)
+		} else {
+			d.deliver(j)
+		}
 	}
 }
 
@@ -142,41 +198,97 @@ func (d *Dispatcher) work() {
 func (d *Dispatcher) deliver(j job) {
 	ctx, cancel := context.WithTimeout(d.ctx, d.cfg.Timeout)
 	defer cancel()
-	msg, logMsg := Message(j.ev), kitnotify.Message{}
-	if slices.ContainsFunc(j.channels, func(c Channel) bool { return c.SendLogs }) {
-		logMsg = MessageWithLogs(j.ev)
-	}
 	var wg sync.WaitGroup
 	for _, c := range j.channels {
-		m := msg
-		if c.SendLogs {
-			m = logMsg
-		}
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			d.send(ctx, c, j.ev, m)
-		}()
+		wg.Go(func() { d.send(ctx, c, j.events) })
 	}
 	wg.Wait()
 }
 
-func (d *Dispatcher) send(ctx context.Context, c Channel, ev Event, msg kitnotify.Message) {
-	attrs := []any{"channel", c.Name, "event", ev.Type, "stack", ev.Stack, "run", ev.Run}
+// deliverDigest sends what a channel collected with its settings as they are now: a channel removed meanwhile
+// drops it, and the events it no longer selects are left out.
+func (d *Dispatcher) deliverDigest(j job) {
+	name := j.channels[0].Name
+	list, err := d.cfg.Channels()
+	i := slices.IndexFunc(list, func(c Channel) bool { return c.Name == name })
+	switch {
+	case err != nil:
+		d.cfg.Log.Warn("collected notifications dropped: the channel settings cannot be read", "channel", name, "events", len(j.events))
+	case i < 0:
+		d.cfg.Log.Info("collected notifications dropped: the channel was removed", "channel", name, "events", len(j.events))
+	}
+	if err != nil || i < 0 {
+		finishAll(j.events, false)
+		return
+	}
+	c := list[i]
+	var keep []pending
+	for _, p := range j.events {
+		if c.Subscribes(p.ev.Type) {
+			keep = append(keep, p)
+		} else {
+			p.t.finish(false)
+		}
+	}
+	if len(keep) == 0 {
+		return
+	}
+	ctx, cancel := context.WithTimeout(d.ctx, d.cfg.Timeout)
+	defer cancel()
+	d.send(ctx, c, keep)
+}
+
+// messageFor is the message of the events for the channel: one event as it is, several as a digest.
+func messageFor(c Channel, ps []pending) kitnotify.Message {
+	switch {
+	case len(ps) > 1:
+		return digestMessage(ps)
+	case c.SendLogs:
+		return MessageWithLogs(ps[0].ev)
+	}
+	return Message(ps[0].ev)
+}
+
+// eventAttrs are the log attributes of the events of a delivery.
+func eventAttrs(ps []pending) []any {
+	if len(ps) == 1 {
+		ev := ps[0].ev
+		return []any{"event", ev.Type, "stack", ev.Stack, "run", ev.Run}
+	}
+	return []any{"events", len(ps)}
+}
+
+func (d *Dispatcher) send(ctx context.Context, c Channel, ps []pending) {
+	attrs := append([]any{"channel", c.Name}, eventAttrs(ps)...)
+	delivered := false
+	defer func() { finishAll(ps, delivered) }()
 	defer func() {
 		if p := recover(); p != nil {
 			d.cfg.Log.Error("notification not delivered: the sender panicked", append(attrs, "panic", fmt.Sprint(p))...)
 		}
 	}()
-	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, msg)
+	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, ps))
 	if err != nil {
 		d.cfg.Log.Warn("notification not delivered", append(attrs, "code", ErrorCode(err), "error", err.Error())...)
-		if ev.Run != "" && d.cfg.RunLog != nil {
-			d.cfg.RunLog(ev.Run, fmt.Sprintf("notification to channel %s not delivered: %s: %s", c.Name, ErrorCode(err), err.Error()))
-		}
+		d.logRuns(ps, fmt.Sprintf("notification to channel %s not delivered: %s: %s", c.Name, ErrorCode(err), err.Error()))
 		return
 	}
+	delivered = true
 	d.cfg.Log.Info("notification delivered", attrs...)
+}
+
+// logRuns writes the line into the log of each run among the events, once per run.
+func (d *Dispatcher) logRuns(ps []pending, text string) {
+	if d.cfg.RunLog == nil {
+		return
+	}
+	var runs []string
+	for _, p := range ps {
+		if p.ev.Run != "" && !slices.Contains(runs, p.ev.Run) {
+			runs = append(runs, p.ev.Run)
+			d.cfg.RunLog(p.ev.Run, text)
+		}
+	}
 }
 
 // Send delivers a message over a channel, reading its credentials first. A failure of the kit is an

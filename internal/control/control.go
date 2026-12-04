@@ -155,6 +155,13 @@ func NormalizeOrigin(origin string) string {
 	return OriginUnknown
 }
 
+// The locks a root request can override on purpose; the action log records the value. Protection checks are never
+// among them.
+const OverrideForce = "force"
+
+// ValidOverride reports whether v is a value the action log records as an override.
+func ValidOverride(v string) bool { return v == OverrideForce }
+
 // Response is what the service answers: a result on success, an error otherwise.
 type Response struct {
 	V      int             `json:"v"`
@@ -1106,7 +1113,10 @@ type SourceDiscardResult struct {
 // every stack the paths lie in must still load. A moved head is refused with CodeHeadMoved, a path that is no
 // change with CodeNotChanged, a stack that does not load with CodeUnreadable, secret-like files with CodeSecrets
 // and a push the remote did not take with CodePushRejected. A push that fails because the remote branch moved
-// is tried once more when the paths are still the same changes. Only root may run it. A stack of the paths with
+// is tried once more when the paths are still the same changes. Only root may run it.
+// Force overrides the refusal for a stack that does not load, for root alone and never through a grant: the
+// commit then takes only paths that are already versioned and compose, .env and settings files, and the action
+// log marks the request with OverrideForce. A stack of the paths with
 // an active run refuses it with CodeRunActive.
 const SourceCommitCommand = "source.commit"
 
@@ -1117,6 +1127,7 @@ type SourceCommitArgs struct {
 	Files   []string `json:"files"`
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
+	Force   bool     `json:"force,omitempty"`
 	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
 	Binding *SourceBinding `json:"binding,omitempty"`
 }
@@ -1251,11 +1262,13 @@ type SecretListArgs struct {
 }
 
 // SecretResult answers SecretSetCommand and SecretDeleteCommand. Replaced is true when set overwrote a key.
-// Neither the run nor a redeploy is started: the new value applies at the next deployment.
+// Neither the run nor a redeploy is started: the new value applies at the next deployment. Warnings holds
+// notes on a set that went through, such as a key that also stands in .env; they name the key, never a value.
 type SecretResult struct {
-	Stack    string `json:"stack"`
-	Key      string `json:"key"`
-	Replaced bool   `json:"replaced,omitempty"`
+	Stack    string   `json:"stack"`
+	Key      string   `json:"key"`
+	Replaced bool     `json:"replaced,omitempty"`
+	Warnings []string `json:"warnings,omitempty"`
 }
 
 // SecretListResult answers SecretListCommand: the sorted key names, never values. A stack without a

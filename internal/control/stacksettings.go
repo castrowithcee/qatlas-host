@@ -27,7 +27,7 @@ type StackComposeSettings struct {
 // trigger interval. Observe is the observation time after an update in
 // minutes, from 0 (off) to 1440, 60 when left out. RunLimit is the longest a run takes, a Go duration from 5m
 // to 6h, 30m when left out; the wait for readiness of the HTTP check comes on top. Tags maps an image version variable to a regular
-// expression its candidate tags must match; Changelog maps it to a GitHub repository (owner/name).
+// expression its candidate tags must match; Changelog maps it to a GitHub repository (owner/name); Line to its release line, major or minor.
 type StackUpdateSettings struct {
 	Mode      string            `json:"mode,omitempty"`
 	Trigger   string            `json:"trigger,omitempty"`
@@ -38,6 +38,8 @@ type StackUpdateSettings struct {
 	RunLimit  string            `json:"run_limit,omitempty"`
 	Tags      map[string]string `json:"tags,omitempty"`
 	Changelog map[string]string `json:"changelog,omitempty"`
+	// Line maps a variable to its release line, major (default) or minor.
+	Line map[string]string `json:"line,omitempty"`
 	// PromoteSource is the stack whose versions 'qhost stack promote <stack>' takes over; not the stack itself.
 	PromoteSource string `json:"promote_source,omitempty"`
 }

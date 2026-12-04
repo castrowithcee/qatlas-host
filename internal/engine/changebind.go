@@ -51,7 +51,7 @@ func (e *Engine) BindChanges(ctx context.Context, rels []string, commit bool) (C
 		return ChangeBinding{}, err
 	}
 	if commit {
-		if _, _, err := e.confirmed(all, list, rels); err != nil {
+		if _, _, err := e.confirmed(all, list, rels, false); err != nil {
 			return ChangeBinding{}, err
 		}
 	}
