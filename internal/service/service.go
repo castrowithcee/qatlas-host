@@ -220,6 +220,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	repo.rootless = rootlessEngine(cfg.Engine)
+	repo.snapshot = eng.Snapshot
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
@@ -268,7 +269,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
-		currentSettings: eng.currentSettings}
+		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
@@ -297,7 +298,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack = containers.ownStack
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
 		return err

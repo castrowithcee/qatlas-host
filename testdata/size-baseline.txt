@@ -199,7 +199,6 @@ cx internal/service/containers_test.go:TestContainerListKindsAndStates 19
 cx internal/service/containers_test.go:TestContainerMetricsAreBoundedAndOptIn 17
 cx internal/service/containers_test.go:TestContainerTextIsMasked 22
 cx internal/service/credentials.go:registerCredentialCommands 18
-cx internal/service/grant_access.go:grantService.narrow 17
 cx internal/service/grants_test.go:TestGrantAddPlansFirstThenStoresAndListsIt 43
 cx internal/service/hold_test.go:TestOperatorMarksAreSetClearedAndShownInStatus 21
 cx internal/service/hookmarks.go:markerService.scan 22
@@ -294,7 +293,6 @@ cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
 cx internal/tui/systemuserchange.go:Model.changesFor 18
 cx internal/tui/systemuserchange.go:Model.pickChange 16
 cx internal/uninstall/uninstall.go:Host.Plan 62
-cx internal/updates/plan.go:Detector.Plan 20
 cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710

@@ -29,23 +29,24 @@ const (
 
 // Rule IDs. They are stable and may be matched by other tools.
 const (
-	RuleUnsetImageVariable = "unset-image-variable"
-	RuleDuplicateKey       = "duplicate-key"
-	RuleUnreadableSecrets  = "unreadable-secrets-env"
-	RuleOpenSecretsEnv     = "open-secrets-env"
-	RuleTrackedSecretsEnv  = "tracked-secrets-env"
-	RuleSecretsNotIgnored  = "secrets-env-not-ignored"
-	RuleTrackedData        = "tracked-data"
-	RuleMissingComposeFile = "missing-compose-file"
-	RuleInvalidComposeFile = "invalid-compose-file"
-	RuleInvalidRules       = "invalid-rules-file"
-	RuleUnknownRulesVar    = "unknown-rules-variable"
-	RuleOldRulesFile       = "old-rules-file"
-	RuleUnreadableStack    = "unreadable-stack"
-	RuleIgnoredFolder      = "ignored-stack-folder"
-	RuleWeakHealthcheck    = "weak-healthcheck"
-	RuleNoContentCheck     = "no-content-check"
-	RuleUnmetHTTPTarget    = "unmet-http-target"
+	RuleUnsetImageVariable  = "unset-image-variable"
+	RuleDuplicateKey        = "duplicate-key"
+	RuleUnreadableSecrets   = "unreadable-secrets-env"
+	RuleOpenSecretsEnv      = "open-secrets-env"
+	RuleTrackedSecretsEnv   = "tracked-secrets-env"
+	RuleSecretsNotIgnored   = "secrets-env-not-ignored"
+	RuleTrackedData         = "tracked-data"
+	RuleMissingComposeFile  = "missing-compose-file"
+	RuleInvalidComposeFile  = "invalid-compose-file"
+	RuleInvalidRules        = "invalid-rules-file"
+	RuleUnknownRulesVar     = "unknown-rules-variable"
+	RuleOldRulesFile        = "old-rules-file"
+	RuleUnreadableStack     = "unreadable-stack"
+	RuleIgnoredFolder       = "ignored-stack-folder"
+	RuleWeakHealthcheck     = "weak-healthcheck"
+	RuleNoContentCheck      = "no-content-check"
+	RuleCalendarVersionLine = "calendar-version-line"
+	RuleUnmetHTTPTarget     = "unmet-http-target"
 
 	RuleWritableFileNotSaved = "writable-file-not-saved"
 	RuleDataDirNotSaved      = "data-dir-not-saved"
@@ -113,6 +114,7 @@ type options struct {
 	hostBackupOff bool
 	rootless      bool
 	slowProbes    map[string][]SlowProbe
+	windowSkips   map[string]SkippedWindows
 }
 
 // HostBackupOff tells Check that the host switched backups off for all stacks.
@@ -149,10 +151,12 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	out = append(out, folderFindings(s)...)
 	out = append(out, probeFindings(s, o)...)
 	out = append(out, contentHints(s)...)
+	out = append(out, calendarLineHints(s)...)
 	if s.Err == nil {
 		out = append(out, backupFindings(s)...)
 	}
 	out = append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...)
+	out = append(out, windowSkipFindings(s.Name, o.windowSkips[s.Name])...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
 	out = append(out, secretsFileFindings(s, secretsErr)...)
