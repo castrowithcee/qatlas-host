@@ -220,3 +220,15 @@ func TestPromoteNamedSourceOverrulesTheStoredOne(t *testing.T) {
 		t.Fatalf("run arguments = %+v", got)
 	}
 }
+
+func TestPromoteRowsShowASkippedVariableWithItsReason(t *testing.T) {
+	skip := []control.PromoteSkipInfo{{Variable: "RUNNER_IMAGE", Reason: "no fingerprint"}}
+	steps := []control.PromoteStepInfo{{Variable: "APP_TAG", From: "1.0.0", To: "1.1.0"}}
+	for name, c := range map[string][]control.PromoteStepInfo{"with steps": steps, "without": nil} {
+		rows := promoteRows(control.PromoteCheckResult{Stack: "prod", Steps: c, Skipped: skip})
+		last := rows[len(rows)-1]
+		if last["variable"] != "RUNNER_IMAGE" || last["result"] != previewSkipped || last["reason"] != "no fingerprint" {
+			t.Errorf("%s: rows = %+v", name, rows)
+		}
+	}
+}

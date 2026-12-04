@@ -261,7 +261,7 @@ func updateInfos(items []engine.UpdateItem, rules *stacks.Rules) []control.Updat
 		out = append(out, control.UpdateInfo{Group: printable(group),
 			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
 			Selected: printable(it.Selected), Next: printable(it.Next), MajorAvailable: printable(it.MajorAvailable),
-			Status: printable(it.Status), Error: printable(it.Error),
+			Status: printable(it.Status), Error: printable(it.Error), Origin: printable(it.Origin),
 		})
 	}
 	return out

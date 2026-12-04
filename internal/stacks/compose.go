@@ -44,6 +44,9 @@ type ImageVar struct {
 	// Default is the tag the compose file gives the variable when .env does not set it, empty when it has no
 	// default. Removing a line qhost added to .env brings the stack back to it.
 	Default string
+	// Origin is OriginEnvironment for a variable that stands in the environment of a service, empty for one in
+	// its image.
+	Origin string
 }
 
 // Sources of an ImageVar value.

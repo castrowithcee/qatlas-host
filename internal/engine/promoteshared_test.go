@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -92,5 +93,19 @@ func TestOneImageInSeveralServicesIsOneGroupOfOne(t *testing.T) {
 	to, ok, err := sharedVersion(groups[0], map[string]string{appRepo: "1.2.0"})
 	if to != "1.2.0" || !ok || err != nil {
 		t.Fatalf("version = %q %v %v", to, ok, err)
+	}
+}
+
+func TestSkippedVariablesNameEachWholeImageVariableOnceWithItsReason(t *testing.T) {
+	images := []stacks.ImageVar{
+		{Var: "APP_TAG", Image: "demo/app"},
+		{Var: "DB_IMAGE", Image: "demo/db", Whole: true},
+		{Var: "RUNNER_IMAGE", Image: "demo/runner", Whole: true, Origin: stacks.OriginEnvironment},
+		{Var: "RUNNER_IMAGE", Image: "demo/runner", Whole: true, Origin: stacks.OriginEnvironment},
+	}
+	got := skippedVariables(images)
+	want := []PromoteSkip{{"DB_IMAGE", skipWholeImage}, {"RUNNER_IMAGE", skipEnvironment}}
+	if !slices.Equal(got, want) {
+		t.Errorf("skipped = %+v", got)
 	}
 }
