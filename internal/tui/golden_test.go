@@ -74,7 +74,7 @@ func fixTimers(t *testing.T, m *Model) {
 	timersOf[m] = &timers{}
 	// The map would keep every model of the run alive.
 	t.Cleanup(func() { delete(timersOf, m) })
-	m.after, m.pulse, m.edgeAfter = timersOf[m].start, timersOf[m].startPulse, timersOf[m].startEdge
+	m.after, m.pulse, m.edge.after = timersOf[m].start, timersOf[m].startPulse, timersOf[m].startEdge
 	m.now = func() time.Time { return testNow }
 }
 

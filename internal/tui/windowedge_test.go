@@ -51,7 +51,7 @@ func TestWindowEdgeReadsAtOpeningAndClosing(t *testing.T) {
 			t.Fatalf("%s: a refresh of the same edge armed another timer: %v", name, r.edges)
 		}
 		// The message is delivered without draining, so the started read stays visible.
-		_, cmd := m.Update(windowEdgeMsg{at: m.edgeArmed})
+		_, cmd := m.Update(windowEdgeMsg{at: m.edge.armed})
 		if !m.loading || cmd == nil {
 			t.Fatalf("%s: the edge did not read the service", name)
 		}

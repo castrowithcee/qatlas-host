@@ -188,13 +188,10 @@ type Model struct {
 	run                                       *running
 	modalGen, runGen, rollbackGen, promoteGen int
 	stale, helpOpen                           bool // helpOpen is also set while the key overview is open
-	// edgeArmed is the window edge a timer was last set for, zero when none.
-	edgeArmed time.Time
+	edge                                      windowEdgeTimer
 	// after starts a timer and pulse the timer of the running work in the header; tests replace both.
 	after, pulse func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
-	// edgeAfter starts the timer of the window edge, apart from after so tests never fire it by accident.
-	edgeAfter func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
-	hw        hostWork
+	hw           hostWork
 	// euid and makeDirs are the user the interface runs as and the creation of data directories; tests replace them.
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
@@ -257,7 +254,7 @@ func newModel(c config) (*Model, error) {
 		prefs: c.prefs, savePrefs: c.savePrefs,
 		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
-		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edgeAfter: tea.Tick,
+		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck}
@@ -367,8 +364,6 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 		m.width, m.height = msg.Width, msg.Height
 	case tickMsg:
 		return m, m.onTick()
-	case windowEdgeMsg:
-		return m, m.onWindowEdge(msg)
 	case interface{ step(*Model) tea.Cmd }:
 		return m, msg.step(m)
 	case diagnoseMsg:
