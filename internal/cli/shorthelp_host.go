@@ -3,12 +3,12 @@ package cli
 // hostShortHelp is the short form of the commands about the program itself, the services, containers, credentials,
 // grants and diagnosis.
 var hostShortHelp = map[string]string{
-	"": `qhost runs as a service on a Linux host and keeps the Docker stacks of that host rolled out and up to date from its stacks repository.
+	"": `qhost is a platform of modules for a Linux host. It runs as a service and manages the host through modules: host administration, and the deployment of its Docker stacks from a stacks repository, which keeps them rolled out and up to date.
 
 Example:
   qhost status`,
 
-	"agent-guide": `agent-guide prints the guide for agents that matches this version of qhost: what an agent may read, change and propose, the usual workflows and the machine-readable outputs.
+	"agent-guide": `agent-guide prints the guide for agents that matches this version of qhost: what an agent may read, change and propose, the rules for every module, the machine-readable outputs and a map to the help of each module.
 
 - It is Markdown in the open SKILL.md format, so any agent that reads that format can take it over. It needs no sudo.
 - With --write <folder> it writes <folder>/qhost/SKILL.md instead of printing; the folder must exist and no link is followed.

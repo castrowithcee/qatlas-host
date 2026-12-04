@@ -143,6 +143,30 @@ func TestStackSettingsSetAcceptsAnUnusedVariableWithAWarning(t *testing.T) {
 	}
 }
 
+func TestStackSettingsSetSavesAnUnmetHTTPTargetWithAWarningInJSON(t *testing.T) {
+	e := startSettingsService(t)
+	in := "version: 1\ncheck:\n  http:\n    service: missing-service\n    port: 8080\n"
+	code, out, stderr := runWithStdin(t, in, "stack", "settings", "set", "plain-stack", "--file", "-", "--output", "json")
+	warnings, _ := objectOf(t, out)["warnings"].([]any)
+	if code != 0 || objectOf(t, out)["changed"] != true || len(warnings) != 1 ||
+		!strings.Contains(warnings[0].(string), `no service "missing-service"`) || !strings.Contains(warnings[0].(string), "not ready") ||
+		!strings.Contains(stderr, "missing-service") {
+		t.Fatalf("set: %d %q %q", code, out, stderr)
+	}
+	if len(e.git.Pushed()) != 1 {
+		t.Fatalf("pushed = %v", e.git.Pushed())
+	}
+}
+
+func TestStackSettingsSetStillRefusesUnusableComposeFiles(t *testing.T) {
+	e := startSettingsService(t)
+	in := "version: 1\ncompose:\n  files: [missing.yaml]\n"
+	code, out, stderr := runWithStdin(t, in, "stack", "settings", "set", "plain-stack", "--file", "-", "--output", "json")
+	if code == 0 || out != "" || !strings.Contains(stderr, "missing.yaml") || len(e.git.Pushed()) != 0 {
+		t.Fatalf("set: %d %q %q pushed %v", code, out, stderr, e.git.Pushed())
+	}
+}
+
 func TestStackSettingsSetRefusals(t *testing.T) {
 	e := startSettingsService(t)
 	for _, tc := range []struct {

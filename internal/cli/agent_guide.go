@@ -21,7 +21,7 @@ func newAgentGuideCommand() *cobra.Command {
 		Use:   "agent-guide [--write <folder> [--overwrite]]",
 		Short: "Print the guide for agents of this version as a SKILL.md",
 		Long: "agent-guide prints the guide for agents that matches this version of qhost: what an agent may read, change\n" +
-			"and propose, the usual workflows and the machine-readable outputs. It is Markdown in the open SKILL.md format,\n" +
+			"and propose, the rules for every module, the machine-readable outputs and a map to the help of each module. It is Markdown in the open SKILL.md format,\n" +
 			"with the frontmatter name and description, so any agent that reads that format can take it over. It needs no sudo.\n" +
 			"With --write <folder> it writes <folder>/qhost/SKILL.md instead of printing: the folder must exist, the folder\n" +
 			"qhost is created, and no link is followed. An existing SKILL.md is never replaced unless --overwrite is given.",

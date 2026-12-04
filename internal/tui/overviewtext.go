@@ -19,31 +19,34 @@ const (
 	textUsageNoSource    kittui.TextID = "usage.nosource"
 	textUsageNoHistory   kittui.TextID = "usage.nohistory"
 
-	textOvKeyOpen          kittui.TextID = "overview.key.open"
-	textOvCardRunning      kittui.TextID = "overview.card.running"
-	textOvCardStopped      kittui.TextID = "overview.card.stopped"
-	textOvCardPaused       kittui.TextID = "overview.card.paused"
-	textOvCardFindings     kittui.TextID = "overview.card.findings"
-	textOvCardUpdates      kittui.TextID = "overview.card.updates"
-	textOvCardUnhealthy    kittui.TextID = "overview.card.unhealthy"
-	textOvCardProposals    kittui.TextID = "overview.card.proposals"
-	textOvTitleServices    kittui.TextID = "overview.services"
-	textOvTitleAttention   kittui.TextID = "overview.attention"
-	textOvTitleRuns        kittui.TextID = "overview.runs"
-	textOvNoAttention      kittui.TextID = "overview.noattention"
-	textOvNoRuns           kittui.TextID = "overview.noruns"
-	textOvServiceHost      kittui.TextID = "overview.service.host"
-	textOvServiceDeploy    kittui.TextID = "overview.service.deploy"
-	textOvStateReachable   kittui.TextID = "overview.state.reachable"
-	textOvStateUnreachable kittui.TextID = "overview.state.unreachable"
-	textOvStateMissing     kittui.TextID = "overview.state.missing"
-	textOvReasonFailed     kittui.TextID = "overview.reason.failed"
-	textOvReasonRollback   kittui.TextID = "overview.reason.rollback"
-	textOvReasonData       kittui.TextID = "overview.reason.data"
-	textOvReasonUnreadable kittui.TextID = "overview.reason.unreadable"
-	textOvReasonContainer  kittui.TextID = "overview.reason.container"
-	textOvReasonHalted     kittui.TextID = "overview.reason.halted"
-	textOvReasonFindings   kittui.TextID = "overview.reason.findings"
+	textOvKeyOpen           kittui.TextID = "overview.key.open"
+	textOvCardRunning       kittui.TextID = "overview.card.running"
+	textOvCardStopped       kittui.TextID = "overview.card.stopped"
+	textOvCardPaused        kittui.TextID = "overview.card.paused"
+	textOvCardFindings      kittui.TextID = "overview.card.findings"
+	textOvCardUpdates       kittui.TextID = "overview.card.updates"
+	textOvCardUnhealthy     kittui.TextID = "overview.card.unhealthy"
+	textOvCardProposals     kittui.TextID = "overview.card.proposals"
+	textOvTitleServices     kittui.TextID = "overview.services"
+	textOvTitleAttention    kittui.TextID = "overview.attention"
+	textOvTitleRuns         kittui.TextID = "overview.runs"
+	textOvNoAttention       kittui.TextID = "overview.noattention"
+	textOvNoRuns            kittui.TextID = "overview.noruns"
+	textOvServiceHost       kittui.TextID = "overview.service.host"
+	textOvServiceDeploy     kittui.TextID = "overview.service.deploy"
+	textOvStateReachable    kittui.TextID = "overview.state.reachable"
+	textOvStateUnreachable  kittui.TextID = "overview.state.unreachable"
+	textOvStateMissing      kittui.TextID = "overview.state.missing"
+	textOvReasonFailed      kittui.TextID = "overview.reason.failed"
+	textOvReasonRollback    kittui.TextID = "overview.reason.rollback"
+	textOvReasonData        kittui.TextID = "overview.reason.data"
+	textOvReasonUnreadable  kittui.TextID = "overview.reason.unreadable"
+	textOvReasonContainer   kittui.TextID = "overview.reason.container"
+	textOvReasonHalted      kittui.TextID = "overview.reason.halted"
+	textOvReasonFindings    kittui.TextID = "overview.reason.findings"
+	textOvReasonWarnings    kittui.TextID = "overview.reason.warnings"
+	textOvReasonUncommitted kittui.TextID = "overview.reason.uncommitted"
+	textOvReasonNotReady    kittui.TextID = "overview.reason.notready"
 )
 
 func overviewEnglish() map[kittui.TextID]string {
@@ -63,31 +66,34 @@ func overviewEnglish() map[kittui.TextID]string {
 		textUsageNoSource:    "The load of the host cannot be read.",
 		textUsageNoHistory:   "No history",
 
-		textOvKeyOpen:          "open",
-		textOvCardRunning:      "Running",
-		textOvCardStopped:      "Stopped",
-		textOvCardPaused:       "Paused",
-		textOvCardFindings:     "Findings",
-		textOvCardUpdates:      "Updates",
-		textOvCardUnhealthy:    "Unhealthy",
-		textOvCardProposals:    "Proposals",
-		textOvTitleServices:    "Services",
-		textOvTitleAttention:   "Attention",
-		textOvTitleRuns:        "Recent runs",
-		textOvNoAttention:      "Nothing needs attention.",
-		textOvNoRuns:           "No runs yet.",
-		textOvServiceHost:      "Host service",
-		textOvServiceDeploy:    "Deploy service",
-		textOvStateReachable:   "reachable",
-		textOvStateUnreachable: "unreachable",
-		textOvStateMissing:     "missing",
-		textOvReasonFailed:     "failed",
-		textOvReasonRollback:   "rollback",
-		textOvReasonData:       "data",
-		textOvReasonUnreadable: "unreadable",
-		textOvReasonContainer:  "container",
-		textOvReasonHalted:     "halted",
-		textOvReasonFindings:   "findings",
+		textOvKeyOpen:           "open",
+		textOvCardRunning:       "Running",
+		textOvCardStopped:       "Stopped",
+		textOvCardPaused:        "Paused",
+		textOvCardFindings:      "Findings",
+		textOvCardUpdates:       "Updates",
+		textOvCardUnhealthy:     "Unhealthy",
+		textOvCardProposals:     "Proposals",
+		textOvTitleServices:     "Services",
+		textOvTitleAttention:    "Attention",
+		textOvTitleRuns:         "Recent runs",
+		textOvNoAttention:       "Nothing needs attention.",
+		textOvNoRuns:            "No runs yet.",
+		textOvServiceHost:       "Host service",
+		textOvServiceDeploy:     "Deploy service",
+		textOvStateReachable:    "reachable",
+		textOvStateUnreachable:  "unreachable",
+		textOvStateMissing:      "missing",
+		textOvReasonFailed:      "failed",
+		textOvReasonRollback:    "rollback",
+		textOvReasonData:        "data",
+		textOvReasonUnreadable:  "unreadable",
+		textOvReasonContainer:   "container",
+		textOvReasonHalted:      "halted",
+		textOvReasonFindings:    "findings",
+		textOvReasonWarnings:    "warnings",
+		textOvReasonUncommitted: "uncommitted",
+		textOvReasonNotReady:    "not ready",
 	}
 }
 
@@ -108,30 +114,33 @@ func overviewGerman() map[kittui.TextID]string {
 		textUsageNoSource:    "Die Auslastung des Hosts kann nicht gelesen werden.",
 		textUsageNoHistory:   "Kein Verlauf",
 
-		textOvKeyOpen:          "öffnen",
-		textOvCardRunning:      "Laufend",
-		textOvCardStopped:      "Gestoppt",
-		textOvCardPaused:       "Pausiert",
-		textOvCardFindings:     "Befunde",
-		textOvCardUpdates:      "Updates",
-		textOvCardUnhealthy:    "Nicht gesund",
-		textOvCardProposals:    "Vorschläge",
-		textOvTitleServices:    "Dienste",
-		textOvTitleAttention:   "Hinweise",
-		textOvTitleRuns:        "Letzte Läufe",
-		textOvNoAttention:      "Nichts braucht Aufmerksamkeit.",
-		textOvNoRuns:           "Noch keine Läufe.",
-		textOvServiceHost:      "Host-Dienst",
-		textOvServiceDeploy:    "Deploy-Dienst",
-		textOvStateReachable:   "erreichbar",
-		textOvStateUnreachable: "unerreichbar",
-		textOvStateMissing:     "fehlt",
-		textOvReasonFailed:     "fehlgeschlagen",
-		textOvReasonRollback:   "Rollback",
-		textOvReasonData:       "Datenordner",
-		textOvReasonUnreadable: "unlesbar",
-		textOvReasonContainer:  "Container",
-		textOvReasonHalted:     "angehalten",
-		textOvReasonFindings:   "Befunde",
+		textOvKeyOpen:           "öffnen",
+		textOvCardRunning:       "Laufend",
+		textOvCardStopped:       "Gestoppt",
+		textOvCardPaused:        "Pausiert",
+		textOvCardFindings:      "Befunde",
+		textOvCardUpdates:       "Updates",
+		textOvCardUnhealthy:     "Nicht gesund",
+		textOvCardProposals:     "Vorschläge",
+		textOvTitleServices:     "Dienste",
+		textOvTitleAttention:    "Hinweise",
+		textOvTitleRuns:         "Letzte Läufe",
+		textOvNoAttention:       "Nichts braucht Aufmerksamkeit.",
+		textOvNoRuns:            "Noch keine Läufe.",
+		textOvServiceHost:       "Host-Dienst",
+		textOvServiceDeploy:     "Deploy-Dienst",
+		textOvStateReachable:    "erreichbar",
+		textOvStateUnreachable:  "unerreichbar",
+		textOvStateMissing:      "fehlt",
+		textOvReasonFailed:      "fehlgeschlagen",
+		textOvReasonRollback:    "Rollback",
+		textOvReasonData:        "Datenordner",
+		textOvReasonUnreadable:  "unlesbar",
+		textOvReasonContainer:   "Container",
+		textOvReasonHalted:      "angehalten",
+		textOvReasonFindings:    "Befunde",
+		textOvReasonWarnings:    "Warnungen",
+		textOvReasonUncommitted: "nicht committet",
+		textOvReasonNotReady:    "nicht bereit",
 	}
 }
