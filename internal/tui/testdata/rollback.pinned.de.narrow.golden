@@ -1,7 +1,7 @@
 ◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ U update ] [ a deploy ]
+                   [ p pause ] [ u update ] [ a deploy ]
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
 > [ ] demo-stack   1.4.2    1.5.0      gepinnt  1 Warnu…

@@ -63,7 +63,6 @@ cx internal/cli/source_perms.go:planPermissions 18
 cx internal/cli/source_remote.go:compareFields 26
 cx internal/cli/source_remote_test.go:TestSourceAddFilesWithURLYesPassesTheShownState 18
 cx internal/cli/stack_datadir.go:runDatadir 18
-cx internal/cli/status.go:failureOf 84
 cx internal/cli/tui_backend_test.go:TestEngineBackendMergesTheListsAndMarksTheEngine 17
 cx internal/cli/uninstall_instances_test.go:TestUninstallRemovesEveryInstanceAndKeepsUsersAndHomes 19
 cx internal/cli/uninstall_test.go:TestUninstallShowsStepsAndKeepsStateAndStacks 16
@@ -251,7 +250,6 @@ cx internal/service/sources_test.go:TestFurtherSourceHasItsOwnKeyStateAndFetch 2
 cx internal/service/sources_test.go:TestLegacyBindingBecomesTheFirstSource 30
 cx internal/service/sources_test.go:TestNameCollisionKeepsTheDeployedStack 37
 cx internal/service/update_test.go:TestUpdateRunsStacksOneAfterAnotherAndReportsEach 25
-cx internal/service/updates.go:updatesService.handleList 16
 cx internal/service/updates.go:updatesService.handleRun 16
 cx internal/service/updates_test.go:TestUpdatesNeverCheckedThenRefreshThenStored 28
 cx internal/service/window_test.go:TestWindowFollowsTheHostFileUntilItHasAnOwnWindow 22
@@ -371,7 +369,6 @@ len internal/cli/source_move.go:addMoveHost 119
 len internal/cli/source_move_run_test.go:startMove 109
 len internal/cli/source_remote.go:compareFields 83
 len internal/cli/stack_datadir.go:runDatadir 83
-len internal/cli/status.go:failureOf 148
 len internal/cli/tools_calls.go:init 79
 len internal/cli/tui.go:newTUICommand 130
 len internal/cli/window.go:newWindowCommand 129
@@ -465,7 +462,6 @@ len internal/service/sources.go:sourceSet.resolve 62
 len internal/service/sources_test.go:TestFurtherSourceHasItsOwnKeyStateAndFetch 61
 len internal/service/sources_test.go:TestLegacyBindingBecomesTheFirstSource 82
 len internal/service/sources_test.go:TestNameCollisionKeepsTheDeployedStack 65
-len internal/service/updates.go:updatesService.handleList 64
 len internal/stackcheck/stackcheck.go:checkStack 91
 len internal/stackcheck/stackcheck.go:updateFunction 88
 len internal/stackcheck/stackcheck_test.go:TestFunctions 67

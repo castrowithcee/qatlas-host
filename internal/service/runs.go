@@ -22,19 +22,19 @@ func runsAnswer(err error) error {
 	}
 	switch {
 	case errors.Is(err, engine.ErrRunActive):
-		return control.NewError(control.CodeRunActive, "a run of this stack is already active")
+		return control.NewError(control.CodeRunActive, wayRunActive)
 	case errors.Is(err, engine.ErrLocalChanges):
 		return control.NewError(control.CodeLocalChanges, "the stack has local changes in the working copy and is skipped; qhost source changes lists them, qhost source commit or qhost source discard clears them")
 	case errors.Is(err, engine.ErrUnknownStack):
 		return control.NewError(control.CodeNoSuchStack, "no such stack in the working copy")
 	case errors.Is(err, engine.ErrUnreadable):
-		return control.NewError(control.CodeUnreadable, "the stack cannot be read")
+		return control.NewError(control.CodeUnreadable, wayUnreadable)
 	case errors.Is(err, engine.ErrNotUpdatable):
 		return control.NewError(control.CodeUnreadable, "the stack is deploy-only: its .env cannot be read, so it is not updated; 'qhost stack check' names the line")
 	case errors.Is(err, engine.ErrNoDeployer):
 		return control.NewError(control.CodeNoDeployer, "deployments are not available in this version")
 	case errors.Is(err, engine.ErrNoRepo):
-		return control.NewError(control.CodeNoRepo, "no stacks repository is bound")
+		return control.NewError(control.CodeNoRepo, wayNoRepo)
 	case errors.Is(err, engine.ErrStopped):
 		return control.NewError(control.CodeBusy, "the service is stopping")
 	}
@@ -244,6 +244,7 @@ func stackStatuses(snap engine.Snapshot) []control.StackStatus {
 			}
 		}
 		item.Observe = runningObserve(s, time.Now())
+		item.Window = windowInfo(s.Window)
 		res = append(res, item)
 	}
 	return res
