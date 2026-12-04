@@ -37,7 +37,7 @@ func validateUpdates(u UpdateCheck) error {
 		if it.Variable == "" || it.Image == "" {
 			return errors.New("invalid update item")
 		}
-		for _, t := range []string{it.Variable, it.Image, it.Current, it.Selected, it.MajorAvailable, it.Error} {
+		for _, t := range []string{it.Variable, it.Image, it.Current, it.Selected, it.Next, it.MajorAvailable, it.Error} {
 			if len(t) > MaxUpdateText {
 				return errors.New("update text too long")
 			}
