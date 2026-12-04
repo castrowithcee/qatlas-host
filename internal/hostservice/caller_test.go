@@ -86,6 +86,17 @@ func TestALocalChangeLeavesAnEntryOfAKnownFunctionOnly(t *testing.T) {
 	}
 }
 
+func TestALocalChangeNamesTheAccountBehindSudoAsItsUser(t *testing.T) {
+	t.Setenv("SUDO_UID", "1000")
+	e := start(t, 0)
+	if err := e.doAs(false, false, control.HostLocalCommand, control.HostLocalArgs{Action: control.LocalHookAdd, Result: control.HostResultApplied}); err != nil {
+		t.Fatal(err)
+	}
+	if en := e.entries(t)[0].Entry; en.ClientUID == nil || *en.ClientUID != 1000 {
+		t.Fatalf("entry = %+v", en)
+	}
+}
+
 func TestALocalChangeNeedsRoot(t *testing.T) {
 	e := start(t, 4100)
 	wantCode(t, e.do(control.HostLocalCommand, control.HostLocalArgs{Action: control.LocalHookAdd, Result: control.HostResultApplied}, nil), control.CodeNotRoot)

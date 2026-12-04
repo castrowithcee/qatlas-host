@@ -8,7 +8,6 @@ const (
 	textColOrigin   kittui.TextID = "col.origin"
 
 	textColCaller        kittui.TextID = "col.caller"
-	textCallerSudo       kittui.TextID = "caller.sudo"
 	textCallerTerminal   kittui.TextID = "caller.terminal"
 	textCallerNoTerminal kittui.TextID = "caller.noterminal"
 	textLogLocal         kittui.TextID = "hostlog.local"
@@ -28,7 +27,6 @@ func deployLogEnglish() map[kittui.TextID]string {
 		textColFunction:      "function",
 		textColOrigin:        "origin",
 		textColCaller:        "caller",
-		textCallerSudo:       "%s",
 		textCallerTerminal:   "terminal",
 		textCallerNoTerminal: "no terminal",
 		textCallerAgent:      "agent",
@@ -48,7 +46,6 @@ func deployLogGerman() map[kittui.TextID]string {
 		textColFunction:      "Funktion",
 		textColOrigin:        "Herkunft",
 		textColCaller:        "Aufrufer",
-		textCallerSudo:       "%s",
 		textCallerTerminal:   "Terminal",
 		textCallerNoTerminal: "kein Terminal",
 		textCallerAgent:      "Agent",

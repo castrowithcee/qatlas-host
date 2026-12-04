@@ -36,28 +36,23 @@ func TestCallerCellShowsWhatTheClientClaimed(t *testing.T) {
 	}{
 		{i18n.English, map[string]control.Caller{
 			"-": {}, "terminal": {Terminal: &yes}, "no terminal, agent": {Terminal: &no, Agent: true},
-			"ada, no terminal": {SudoUID: 1000, Terminal: &no},
+			"no terminal": {SudoUID: 1000, Terminal: &no},
 		}},
 		{i18n.German, map[string]control.Caller{"kein Terminal, Agent": {Terminal: &no, Agent: true}}},
 	} {
 		m, _ := systemModel(t, lang.lang, wideWidth, 40)
 		for want, c := range lang.want {
-			if got := m.callerCell(c, nil); got != want {
+			if got := m.callerCell(c); got != want {
 				t.Errorf("%v %+v = %q, want %q", lang.lang, c, got, want)
 			}
 		}
 	}
 }
 
-func TestCallerCellLeavesOutTheAccountThatIsTheUserOfTheRow(t *testing.T) {
+func TestCallerCellNeverShowsTheAccountBehindSudo(t *testing.T) {
 	yes := true
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
-	c := control.Caller{SudoUID: 1000, Terminal: &yes}
-	same, root := uint32(1000), uint32(0)
-	if got := m.callerCell(c, &same); got != "terminal" {
-		t.Errorf("same user = %q, want terminal", got)
-	}
-	if got := m.callerCell(c, &root); got != "ada, terminal" {
-		t.Errorf("root = %q, want the account behind sudo", got)
+	if got := m.callerCell(control.Caller{SudoUID: 1000, Terminal: &yes}); got != "terminal" {
+		t.Errorf("cell = %q, want terminal", got)
 	}
 }

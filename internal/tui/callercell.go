@@ -6,15 +6,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// callerCell is what the client claimed about itself in an action log entry: the account behind sudo, whether
-// a terminal was there and whether it ran as an agent. A claim for display; an entry without any shows a dash.
-// The account is left out when it is the user of the row already, so that the other columns keep their width.
-func (m *Model) callerCell(c control.Caller, user *uint32) string {
+// callerCell is what the client claimed about itself in an action log entry: whether a terminal was
+// there and whether it ran as an agent. A claim for display; an entry without any shows a dash. The account
+// behind sudo is the user of the row or stays in the audit output, so it never widens this column.
+func (m *Model) callerCell(c control.Caller) string {
 	t := m.text
 	var parts []string
-	if c.SudoUID != 0 && (user == nil || *user != c.SudoUID) {
-		parts = append(parts, t.Lookup(textCallerSudo, m.uidName(int(c.SudoUID))))
-	}
 	switch {
 	case c.Terminal == nil:
 	case *c.Terminal:

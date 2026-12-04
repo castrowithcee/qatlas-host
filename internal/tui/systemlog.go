@@ -176,7 +176,7 @@ func (m *Model) fillHostLog() {
 		if e.Local != "" {
 			change = t.Lookup(textLogLocal, e.Local)
 		}
-		cells := []string{e.Time.In(m.loc).Format("2006-01-02 15:04:05"), user, e.Action, result, change, m.callerCell(e.Caller, e.ClientUID)}
+		cells := []string{e.Time.In(m.loc).Format("2006-01-02 15:04:05"), user, e.Action, result, change, m.callerCell(e.Caller)}
 		p.rows = append(p.rows, cells)
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(strconv.FormatUint(e.Seq, 10) + "@" + e.Time.UTC().Format(time.RFC3339Nano)), Cells: cells})
 	}

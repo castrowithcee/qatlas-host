@@ -355,6 +355,10 @@ func (s *server) dispatch(uid uint32, raw []byte) (fields auditlog.Fields, code 
 	}
 	if c.local != "" {
 		fields.LocalAction, code = c.local, c.changeCode
+		// Like a change, a local function is the work of the human behind sudo, when the client names one.
+		if req.SudoUID != 0 {
+			fields.ClientUID = req.SudoUID
+		}
 	}
 	return fields, code, resp, true, c.stream
 }
