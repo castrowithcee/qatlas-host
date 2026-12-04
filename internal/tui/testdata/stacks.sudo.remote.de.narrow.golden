@@ -37,4 +37,4 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-y setzen und …  n/esc/enter abbrechen  ? Hilfe  k Tasten
+y setzen un…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

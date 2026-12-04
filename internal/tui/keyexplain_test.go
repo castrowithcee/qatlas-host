@@ -8,7 +8,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// TestEveryActionHasASentenceAndGroup keeps the key overview complete: every action of the table has a sentence
+// TestEveryActionHasASentenceAndGroup keeps the action overview complete: every action of the table has a sentence
 // and a group in both languages, each different from the short name and from each other.
 func TestEveryActionHasASentenceAndGroup(t *testing.T) {
 	cat := kittui.ModuleCatalog()

@@ -21,4 +21,4 @@
     legacy-blog (folder .)                                                      
       works: deploy                                                             
       does not work: backup                                                     
-y yes, do it  n/esc/enter cancel  ? help  k keys               ↑/↓ scroll  20/26
+y yes, do it  n/esc/enter cancel  ? help  k actions            ↑/↓ scroll  20/26

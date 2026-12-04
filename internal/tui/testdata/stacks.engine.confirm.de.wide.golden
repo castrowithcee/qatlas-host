@@ -37,4 +37,4 @@
     Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                                  
     3 paths get the group of the service account with group write; the owner stays                                      
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Tasten                                     ↑/↓ Scrollen
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                   ↑/↓ Scrollen

@@ -6,7 +6,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The groups of the key overview, in the order they first appear in keyNotes.
+// The groups of the action overview, in the order they first appear in keyNotes.
 const (
 	groupMove     kittui.TextID = "keygroup.move"
 	groupStacks   kittui.TextID = "keygroup.stacks"

@@ -21,4 +21,4 @@
   Ein Commit nimmt alle Date╚══════════════════════════════════════════════════════════════╝inem Bind-Mount, der Daten  
   enthält, gehören dem Host und sind nie Teil davon. Neue Dateien in einem schreibgeschützt eingebundenen               
   Konfigurationsordner gehören dazu.                                                                                    
-? Hilfe  k Tasten                                                                                                       
+? Hilfe  k Aktionen                                                                                                     
