@@ -376,7 +376,7 @@ func (e *Engine) Poll(ctx context.Context) (PollResult, error) {
 		return PollResult{}, err
 	}
 	if err := e.fetch(ctx, b.Copy); err != nil {
-		perr := fmt.Errorf("fetch: %w", err)
+		perr := e.explainConflict(ctx, b, fmt.Errorf("fetch: %w", err))
 		e.recordPollError(perr)
 		return PollResult{}, perr
 	}
@@ -384,6 +384,7 @@ func (e *Engine) Poll(ctx context.Context) (PollResult, error) {
 	defer e.lock.Unlock()
 	res, perr := e.poll(ctx, b)
 	if perr != nil {
+		perr = e.explainConflict(ctx, b, perr)
 		e.recordPollError(perr)
 	}
 	return res, perr

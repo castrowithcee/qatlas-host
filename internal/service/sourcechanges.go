@@ -40,8 +40,12 @@ func changesAnswer(err error) error {
 	switch {
 	case errors.Is(err, engine.ErrNotChanged):
 		return control.NewError(control.CodeNotChanged, "the path is not a local change of the stack")
+	case errors.Is(err, engine.ErrNoConflict):
+		return control.NewError(control.CodeNoConflict, "the folder has no open merge, rebase or other operation to abort")
+	case errors.Is(err, engine.ErrConflictChanged):
+		return control.NewError(control.CodeConflictChanged, "the conflict changed since it was read; nothing was aborted, read the changes again")
 	case errors.Is(err, gitrepo.ErrUnmerged):
-		return control.NewError(control.CodeInvalid, "the path has an unresolved merge and is not discarded here")
+		return control.NewError(control.CodeInvalid, "the path has an unresolved merge and is not discarded here; 'qhost source abort' takes the folder back to before it")
 	case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrRunActive),
 		errors.Is(err, engine.ErrStopped), errors.Is(err, engine.ErrBusy):
 		return runsAnswer(err)
@@ -70,31 +74,7 @@ func shownDiff(text string, truncated bool) (string, bool) {
 // The list is a read. The diff shows file contents, and discard and commit change files, so all three are root's alone.
 func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 	commands := map[string]control.Command{
-		control.SourceChangesCommand: reading(func(ctx context.Context, raw json.RawMessage) (any, error) {
-			var a control.SourceChangesArgs
-			if err := decodeArgs(raw, &a); err != nil {
-				return nil, err
-			}
-			e, err := eng.folderEngine(a.Path)
-			if err != nil {
-				return nil, err
-			}
-			changes, err := e.Changes(ctx)
-			if err != nil {
-				return nil, changesAnswer(err)
-			}
-			res := control.SourceChangesResult{Path: a.Path, Changes: make([]control.SourceChange, 0, len(changes))}
-			used := 0
-			for _, c := range changes {
-				change := control.SourceChange{Path: shown(c.Path, false), Kind: c.Kind, Stack: printable(c.Stack)}
-				if used += encodedLen(change); used > changesBudget {
-					res.Truncated = true
-					break
-				}
-				res.Changes = append(res.Changes, change)
-			}
-			return res, nil
-		}),
+		control.SourceChangesCommand: changesHandler(eng),
 		control.SourceDiffCommand: changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
 			var a control.SourceDiffArgs
 			if err := decodeArgs(raw, &a); err != nil {
@@ -112,6 +92,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: diff, Truncated: truncated}, nil
 		}),
 		control.SourceDiscardCommand: discardHandler(eng),
+		control.SourceAbortCommand:   abortHandler(eng),
 		control.SourceLogCommand:     logHandler(eng),
 		control.SourceShowCommand:    showHandler(eng),
 		control.SourceCommitCommand:  commitHandler(eng),
@@ -125,6 +106,38 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 		}
 	}
 	return nil
+}
+
+// changesHandler lists the local changes of a folder with the operation left open in it, if any.
+func changesHandler(eng *sourceSet) control.Command {
+	return reading(func(ctx context.Context, raw json.RawMessage) (any, error) {
+		var a control.SourceChangesArgs
+		if err := decodeArgs(raw, &a); err != nil {
+			return nil, err
+		}
+		e, err := eng.folderEngine(a.Path)
+		if err != nil {
+			return nil, err
+		}
+		changes, err := e.Changes(ctx)
+		if err != nil {
+			return nil, changesAnswer(err)
+		}
+		res := control.SourceChangesResult{Path: a.Path, Changes: make([]control.SourceChange, 0, len(changes))}
+		used := 0
+		for _, c := range changes {
+			change := control.SourceChange{Path: shown(c.Path, false), Kind: c.Kind, Stack: printable(c.Stack)}
+			if used += encodedLen(change); used > changesBudget {
+				res.Truncated = true
+				break
+			}
+			res.Changes = append(res.Changes, change)
+		}
+		if conflict, err := e.Conflict(ctx); err == nil {
+			res.Operation = conflict.Operation
+		}
+		return res, nil
+	})
 }
 
 func discardHandler(eng *sourceSet) control.Command {
