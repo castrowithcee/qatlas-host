@@ -39,6 +39,9 @@ func TestWindowSendsCheckFailedOnceForAStackThatStaysThrottledToTheEnd(t *testin
 	if !strings.Contains(string(got[0].Body), "DEMO_APP_VERSION: the registry limits requests") {
 		t.Fatalf("the reason is missing: %s", got[0].Body)
 	}
+	if !strings.Contains(string(got[0].Body), `"skipped_in_row":1`) {
+		t.Fatalf("the counter is missing: %s", got[0].Body)
+	}
 }
 
 func TestWindowSendsNoCheckFailedForAStackThatRecoversInARepeat(t *testing.T) {

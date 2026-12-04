@@ -220,6 +220,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	repo.rootless = rootlessEngine(cfg.Engine)
+	repo.snapshot = eng.Snapshot
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
