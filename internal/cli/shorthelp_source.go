@@ -5,7 +5,7 @@ var sourceShortHelp = map[string]string{
 	"source": `The source commands work on the stack folders of the host.
 
 - list, changes and log need no sudo for an administrator in the group qhost.
-- inspect, add, move, compare, remote, remove, diff, show, discard and follow-remote need sudo.
+- inspect, add, move, compare, remote, remove, diff, show, discard, abort and follow-remote need sudo.
 - See 'qhost help sources'.
 
 Example:
@@ -84,6 +84,15 @@ Example:
 
 Example:
   sudo qhost source discard opt-stacks shop/compose.yaml`,
+
+	"source abort": `abort takes a stack folder back to its state before a merge, rebase, cherry-pick, revert or apply left open in it by hand.
+
+- It shows the operation and the unmerged paths first, and asks (default no); without a terminal it needs --yes, with --agent always.
+- A resolution made by hand in those paths is lost. Files that are not versioned stay untouched. After a conflicting stash pop only the unmerged paths are restored, and the stash stays.
+- A stack with an active run is refused. Run it with sudo.
+
+Example:
+  sudo qhost source abort opt-stacks`,
 
 	"source commit": `commit makes one commit of exactly the named files and pushes it when the source has a remote.
 

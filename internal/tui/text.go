@@ -77,24 +77,26 @@ const (
 	textStateFailedS        kittui.TextID = "state.failed.short"
 	textAvailNotComparableS kittui.TextID = "avail.notcomparable.short"
 
-	textHeaderRefreshing  kittui.TextID = "header.refreshing"
-	textHeaderWindowOpen  kittui.TextID = "header.windowopen"
-	textHeaderWindowShut  kittui.TextID = "header.windowshut"
-	textHeaderWindowOpenS kittui.TextID = "header.windowopen.short"
-	textHeaderWindowShutS kittui.TextID = "header.windowshut.short"
-	textHeaderPollFailed  kittui.TextID = "header.pollfailed"
-	textHeaderPollFailedS kittui.TextID = "header.pollfailed.short"
-	textStacksLoading     kittui.TextID = "stacks.loading"
-	textStacksEmpty       kittui.TextID = "stacks.empty"
-	textDetailNone        kittui.TextID = "detail.none"
-	textErrNotRunning     kittui.TextID = "error.notrunning"
-	textErrNoAccess       kittui.TextID = "error.noaccess"
-	textErrNotRoot        kittui.TextID = "error.notroot"
-	textErrReserved       kittui.TextID = "error.reserved"
-	textErrService        kittui.TextID = "error.service"
-	textErrChannel        kittui.TextID = "error.channel"
-	textErrUnshownStacks  kittui.TextID = "error.unshownstacks"
-	textNoValue           kittui.TextID = "value.none"
+	textHeaderRefreshing   kittui.TextID = "header.refreshing"
+	textHeaderWindowOpen   kittui.TextID = "header.windowopen"
+	textHeaderWindowShut   kittui.TextID = "header.windowshut"
+	textHeaderWindowOpenS  kittui.TextID = "header.windowopen.short"
+	textHeaderWindowShutS  kittui.TextID = "header.windowshut.short"
+	textHeaderMaintenance  kittui.TextID = "header.maintenance"
+	textHeaderMaintenanceS kittui.TextID = "header.maintenance.short"
+	textHeaderPollFailed   kittui.TextID = "header.pollfailed"
+	textHeaderPollFailedS  kittui.TextID = "header.pollfailed.short"
+	textStacksLoading      kittui.TextID = "stacks.loading"
+	textStacksEmpty        kittui.TextID = "stacks.empty"
+	textDetailNone         kittui.TextID = "detail.none"
+	textErrNotRunning      kittui.TextID = "error.notrunning"
+	textErrNoAccess        kittui.TextID = "error.noaccess"
+	textErrNotRoot         kittui.TextID = "error.notroot"
+	textErrReserved        kittui.TextID = "error.reserved"
+	textErrService         kittui.TextID = "error.service"
+	textErrChannel         kittui.TextID = "error.channel"
+	textErrUnshownStacks   kittui.TextID = "error.unshownstacks"
+	textNoValue            kittui.TextID = "value.none"
 
 	textKeyStackOnly     kittui.TextID = "key.stackonly"
 	textKeyAllStacks     kittui.TextID = "key.allstacks"
@@ -210,8 +212,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -395,24 +397,26 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsMany: "%d warnings",
 			textFindingsNotUpdated:   "%d not updated",
 
-			textHeaderRefreshing:  "refreshing",
-			textHeaderWindowOpen:  "maintenance window open",
-			textHeaderWindowShut:  "maintenance window closed",
-			textHeaderWindowOpenS: "window open",
-			textHeaderWindowShutS: "window closed",
-			textHeaderPollFailed:  "repository poll failed",
-			textHeaderPollFailedS: "poll failed",
-			textStacksLoading:     "Loading the stacks…",
-			textStacksEmpty:       "No stack folders yet. {new} adds one; on the command line: sudo qhost source add <path>",
-			textDetailNone:        "No stack chosen. Choose one in Stacks and press {enter}.",
-			textErrNotRunning:     "the qhost service is not running; start it, then press {reload}",
-			textErrNoAccess:       "this user may not use the qhost service; join the group qhost or run qhost with sudo",
-			textErrNotRoot:        "this needs root; quit and run sudo qhost",
-			textErrReserved:       "qhost is reserved for administrators (sudo)",
-			textErrService:        "the service refused the request: %s",
-			textErrChannel:        "cannot talk to the service: %s",
-			textErrUnshownStacks:  "the stack list could not be shown: %s",
-			textNoValue:           "-",
+			textHeaderRefreshing:   "refreshing",
+			textHeaderWindowOpen:   "maintenance window open",
+			textHeaderWindowShut:   "maintenance window closed",
+			textHeaderWindowOpenS:  "window open",
+			textHeaderWindowShutS:  "window closed",
+			textHeaderMaintenance:  "Maintenance active",
+			textHeaderMaintenanceS: "Maintenance",
+			textHeaderPollFailed:   "repository poll failed",
+			textHeaderPollFailedS:  "poll failed",
+			textStacksLoading:      "Loading the stacks…",
+			textStacksEmpty:        "No stack folders yet. {new} adds one; on the command line: sudo qhost source add <path>",
+			textDetailNone:         "No stack chosen. Choose one in Stacks and press {enter}.",
+			textErrNotRunning:      "the qhost service is not running; start it, then press {reload}",
+			textErrNoAccess:        "this user may not use the qhost service; join the group qhost or run qhost with sudo",
+			textErrNotRoot:         "this needs root; quit and run sudo qhost",
+			textErrReserved:        "qhost is reserved for administrators (sudo)",
+			textErrService:         "the service refused the request: %s",
+			textErrChannel:         "cannot talk to the service: %s",
+			textErrUnshownStacks:   "the stack list could not be shown: %s",
+			textNoValue:            "-",
 
 			textKeyStackOnly:     "this stack",
 			textKeyAllStacks:     "all stacks",
@@ -593,24 +597,26 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsMany: "%d Warnungen",
 			textFindingsNotUpdated:   "%d nicht aktualisiert",
 
-			textHeaderRefreshing:  "wird aktualisiert",
-			textHeaderWindowOpen:  "Wartungsfenster offen",
-			textHeaderWindowShut:  "Wartungsfenster zu",
-			textHeaderWindowOpenS: "Fenster offen",
-			textHeaderWindowShutS: "Fenster zu",
-			textHeaderPollFailed:  "Abruf des Repositorys fehlgeschlagen",
-			textHeaderPollFailedS: "Abruf fehlgeschlagen",
-			textStacksLoading:     "Stacks werden geladen…",
-			textStacksEmpty:       "Noch keine Stack-Ordner. {new} fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>",
-			textDetailNone:        "Kein Stack gewählt. Wähle einen unter Stacks und drücke {enter}.",
-			textErrNotRunning:     "der qhost-Dienst läuft nicht; starte ihn und drücke dann {reload}",
-			textErrNoAccess:       "dieser Benutzer darf den qhost-Dienst nicht nutzen; tritt der Gruppe qhost bei oder starte qhost mit sudo",
-			textErrNotRoot:        "das braucht root; beende und starte sudo qhost",
-			textErrReserved:       "qhost ist Administratoren (sudo) vorbehalten",
-			textErrService:        "der Dienst hat die Anfrage abgelehnt: %s",
-			textErrChannel:        "keine Verbindung zum Dienst: %s",
-			textErrUnshownStacks:  "die Stack-Liste ließ sich nicht anzeigen: %s",
-			textNoValue:           "-",
+			textHeaderRefreshing:   "wird aktualisiert",
+			textHeaderWindowOpen:   "Wartungsfenster offen",
+			textHeaderWindowShut:   "Wartungsfenster zu",
+			textHeaderWindowOpenS:  "Fenster offen",
+			textHeaderWindowShutS:  "Fenster zu",
+			textHeaderMaintenance:  "Wartung aktiv",
+			textHeaderMaintenanceS: "Wartung",
+			textHeaderPollFailed:   "Abruf des Repositorys fehlgeschlagen",
+			textHeaderPollFailedS:  "Abruf fehlgeschlagen",
+			textStacksLoading:      "Stacks werden geladen…",
+			textStacksEmpty:        "Noch keine Stack-Ordner. {new} fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>",
+			textDetailNone:         "Kein Stack gewählt. Wähle einen unter Stacks und drücke {enter}.",
+			textErrNotRunning:      "der qhost-Dienst läuft nicht; starte ihn und drücke dann {reload}",
+			textErrNoAccess:        "dieser Benutzer darf den qhost-Dienst nicht nutzen; tritt der Gruppe qhost bei oder starte qhost mit sudo",
+			textErrNotRoot:         "das braucht root; beende und starte sudo qhost",
+			textErrReserved:        "qhost ist Administratoren (sudo) vorbehalten",
+			textErrService:         "der Dienst hat die Anfrage abgelehnt: %s",
+			textErrChannel:         "keine Verbindung zum Dienst: %s",
+			textErrUnshownStacks:   "die Stack-Liste ließ sich nicht anzeigen: %s",
+			textNoValue:            "-",
 
 			textKeyStackOnly:     "dieser Stack",
 			textKeyAllStacks:     "alle Stacks",

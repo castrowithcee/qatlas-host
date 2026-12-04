@@ -137,10 +137,14 @@ func causeNote(cause string) string {
 	return ""
 }
 
-// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time.
+// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time
+// and the operator for a run that was cancelled.
 func failedRun(ev Event) string {
-	if ev.Cause == CauseTimeout {
+	switch ev.Cause {
+	case CauseTimeout:
 		return "Run " + ev.Run + " exceeded its time limit at commit " + short(ev.Commit)
+	case CauseCancelled:
+		return "Run " + ev.Run + " was cancelled at commit " + short(ev.Commit)
 	}
 	return "Run " + ev.Run + " failed at commit " + short(ev.Commit)
 }

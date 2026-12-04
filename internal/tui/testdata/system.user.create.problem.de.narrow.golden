@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
   (Benutzer)  Gruppen   Ordner   Vorschläge   Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
@@ -10,12 +10,12 @@ Der Benutzer muss das Startpasswort beim ersten Login ändern.
 > Name            ║ cleo_                                                      ║
                   ╚════════════════════════════════════════════════════════════╝
                   Kleinbuchstaben, Ziffern, _ und -, höchstens 32.              
-                  [!] Diesen Benutzer gibt es schon. - Korrigiere das Feld.     
+                  [!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. 
+                  Korrigiere das Feld.                                          
                   ╭────────────────────────────────────────────────────────────╮
   Startpasswort   │ (eingegeben, verborgen)                                    │
                   ╰────────────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
                                                                                 
