@@ -22,7 +22,11 @@ func registerDeployState(reg *kit.Registry, env Env) error {
 	}
 	sc := stateScope{id: "deploy-stored", dir: DeployStateDir, service: deploysetup.Service}
 	// The hook configuration is readable by everyone and is not the state of the service, so it is read directly.
+	// With the receiver set up, the check hook-config owns its file and its repair.
 	hook := func() []error {
+		if deploysetup.HookInstalled(env.Root) {
+			return nil
+		}
 		if err := hookservice.CheckFormat(filepath.Join(env.Root, hookservice.DefaultConfigPath)); err != nil {
 			return []error{err}
 		}
