@@ -9,6 +9,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
@@ -32,6 +33,14 @@ type proposalHooks struct {
 	stackStatus func(stack string) (control.StackStatus, bool)
 	// mover answers the preview of a move that a proposal of kind source-move is checked with.
 	mover *inspectService
+	// updateBase returns the stored update check of the stack and the head of its repository.
+	updateBase func(stack string) (*engine.UpdateCheck, string, error)
+	// rollbackCheck checks the way back of a stack to the state before an update run like return.check does; kinds
+	// of rollbacks are refused without it.
+	rollbackCheck func(ctx context.Context, stack, run string) (control.ReturnCheckResult, error)
+	// bindChanges checks the files of a source-changes proposal and returns their binding; the kind is refused
+	// without it.
+	bindChanges func(ctx context.Context, source string, commit bool, files []string) (engine.ChangeBinding, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -52,6 +61,7 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 	control.ProposalKindWindow:        (*proposalHooks).normalizeWindow,
 	control.ProposalKindNotifyChannel: (*proposalHooks).normalizeNotifyChannel,
 	control.ProposalKindStackHold:     (*proposalHooks).normalizeStackHold,
+	control.ProposalKindUpdateVersion: (*proposalHooks).normalizeUpdateVersion,
 }
 
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
@@ -60,6 +70,12 @@ func (p *proposalHooks) normalize(ctx context.Context, kind string, content json
 	}
 	if kind == control.ProposalKindSourceMove {
 		return p.normalizeSourceMove(ctx, content)
+	}
+	if kind == control.ProposalKindRollback {
+		return p.normalizeRollback(ctx, content)
+	}
+	if kind == control.ProposalKindSourceChanges {
+		return p.normalizeSourceChanges(ctx, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)

@@ -33,7 +33,10 @@ const updatesLong = "updates lists, per stack and image version variable, the cu
 	"ordered, for example 'latest') and error (the registry could not be asked); the error column says why.\n" +
 	"A variable that is the tag of several images lists one row, with those images in the images column, and\n" +
 	"only offers versions all those images have; if the registry cannot be asked for one of them, the row shows\n" +
-	"that image and its error. Images with another current value are listed in separate rows.\n\n" +
+	"that image and its error. Images with another current value are listed in separate rows.\n" +
+	"The variables of an update group (update.groups in the stack settings) with the same result share one row: the\n" +
+	"variable column lists them joined by commas and the group column names the group; a version is only offered\n" +
+	"when every image of the group has it.\n\n" +
 	"Several stacks may be named, if they are all in one engine; the result lists them in the order given.\n\n" +
 	"The window column shows the result of the last maintenance window for the stack: updated, nothing-to-do, skipped or\n" +
 	"deferred, with its time, for a skip the reason and how many windows in a row ended skipped; it is empty until a window\n" +
@@ -133,7 +136,7 @@ func listUpdates(c *cobra.Command, state *notRunning, limit time.Duration, a con
 	return res, nil
 }
 
-var updateColumns = []string{"stack", "update", "variable", "current", "available", "next", "major_available", "status", "checked", "cached", "error", "images", "window"}
+var updateColumns = []string{"stack", "update", "variable", "current", "available", "next", "major_available", "status", "checked", "cached", "error", "images", "window", "group"}
 
 func updateRows(res control.UpdatesResult) []output.Row {
 	var rows []output.Row
@@ -164,7 +167,7 @@ func updateRows(res control.UpdatesResult) []output.Row {
 			base["status"] = statusNoVariables
 			rows = append(rows, base)
 		}
-		for _, it := range updategroup.Merge(s.Items) {
+		for _, it := range updategroup.Groups(updategroup.Merge(s.Items)) {
 			row := output.Row{}
 			for k, v := range base {
 				row[k] = v
@@ -173,6 +176,9 @@ func updateRows(res control.UpdatesResult) []output.Row {
 			row["next"] = it.Next
 			row["major_available"], row["status"], row["error"] = it.MajorAvailable, it.Status, it.Error
 			row["images"] = strings.Join(it.Images, ",")
+			if it.Group != "" {
+				row["group"] = it.Group
+			}
 			rows = append(rows, row)
 		}
 	}

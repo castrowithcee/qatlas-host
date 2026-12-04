@@ -20,6 +20,8 @@ type LocalChanges interface {
 	LocalCommits(ctx context.Context, remote string, limit int) (commits []gitrepo.Commit, truncated bool, err error)
 	FollowRemote(ctx context.Context, expectHead, remote string) (string, error)
 	UndoFollow(ctx context.Context, ref, expectHead string) error
+	// MergeRemote merges the remote and publishes the merge; see gitrepo.Repo.MergeRemote.
+	MergeRemote(ctx context.Context, expectHead, remote string) (string, error)
 	KeptRefs(ctx context.Context) ([]gitrepo.KeptRef, error)
 }
 

@@ -99,6 +99,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 
 		control.SourceFollowRemoteCommand: followHandler(eng),
 		control.SourceFollowUndoCommand:   followUndoHandler(eng),
+		control.SourceMergeRemoteCommand:  mergeHandler(eng),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {
@@ -151,6 +152,9 @@ func discardHandler(eng *sourceSet) control.Command {
 		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {
+			return nil, err
+		}
+		if err := checkBinding(ctx, e, a.Binding, a.Files, false); err != nil {
 			return nil, err
 		}
 		if err := e.Discard(ctx, a.Files); err != nil {

@@ -8,7 +8,8 @@
   Lauf je Schritt (update.major stepwise). Beobachte den Stack danach: Ein      
   Ausfall in der Beobachtungszeit setzt das Update zurück, und eine Migration   
   nach einer Major-Version kann spät fehlschlagen. Die Obergrenze in den Update-
-  Regeln bleibt unverändert.                                                    
+  Regeln bleibt unverändert. Die Prüfung dieses Stacks belegt nur, dass die     
+  Container laufen. Ein Erfolg belegt keine gelungene Migration.                
                                                                                 
   demo-stack                                                                    
     APP_VERSION  example/app                                                    
@@ -16,9 +17,8 @@
     APP_VERSION -> 2.0.0                                                        
                                                                                 
   Changelog                                                                     
-    APP_VERSION  1.4.2 -> 2.0.0                                                 
+    APP_VERSION  1.5.0 -> 2.0.0                                                 
       Quelle example/app                                                        
       2.0.0  Big release                                                        
-        Drops the old API.                                                      
-                                                                                
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/20
+        mehr unter https://example.invalid/app/releases/2.0.0                   
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/22

@@ -38,6 +38,8 @@ type ReturnCheckResult struct {
 	Data   string           `json:"data"`
 	Backup string           `json:"backup,omitempty"`
 	Steps  []ReturnStepInfo `json:"steps"`
+	// Head is the commit the stack's working copy was at when the check ran; the check answers it, a return does not.
+	Head string `json:"head,omitempty"`
 }
 
 // ReturnRunResult answers ReturnRunCommand for a return that was started. ReturnRun is the id of the

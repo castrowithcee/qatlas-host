@@ -703,8 +703,10 @@ type StackInfo struct {
 	Volumes  []string `json:"volumes,omitempty"`
 	Findings int      `json:"findings"`
 	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
-	NotUpdated int    `json:"not_updated"`
-	Error      string `json:"error,omitempty"`
+	NotUpdated int `json:"not_updated"`
+	// Patches counts the images with a fixed tag that have a patch available, a hint only.
+	Patches int    `json:"patches,omitempty"`
+	Error   string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
@@ -775,6 +777,9 @@ type NotUpdatedImage struct {
 	Kind    string `json:"kind"`
 	Reason  string `json:"reason"`
 	Fix     string `json:"fix"`
+	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
+	// only: qhost never takes it.
+	Patch string `json:"patch,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -1119,6 +1124,8 @@ const SourceDiscardCommand = "source.discard"
 type SourceDiscardArgs struct {
 	Path  string   `json:"path"`
 	Files []string `json:"files"`
+	// Binding, when set, is checked again right before the files are taken back (see SourceBinding).
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceDiscardResult answers SourceDiscardCommand with the files that were taken back.
@@ -1148,6 +1155,8 @@ type SourceCommitArgs struct {
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 	Force   bool     `json:"force,omitempty"`
+	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceCommitResult answers SourceCommitCommand with the new commit and the committed files.
@@ -1402,6 +1411,8 @@ type UpdateInfo struct {
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
+	Group string `json:"group,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.
@@ -1805,6 +1816,11 @@ const ProposalKindWindow = "window"
 // ProposalKindNotifyChannel proposes a notification channel; its content is a ProposalNotifyChannel, the
 // arguments of NotifyAddCommand without their secret parts.
 const ProposalKindNotifyChannel = "notify-channel"
+
+// ProposalKindUpdateVersion proposes moving one image version variable of a stack to a version its update check
+// offers, also above the stack's ceiling; its content is a ProposalUpdateVersion. Approving it runs what
+// UpdateRunCommand runs with Version and Variable.
+const ProposalKindUpdateVersion = "update-version"
 
 // ProposalKindHostChange proposes a change of the host with one action of the host administration; its content
 // is a ProposalHostChange. The host service keeps these proposals, the deploy service never sees them.
