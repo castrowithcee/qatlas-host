@@ -36,9 +36,7 @@ func credentialHandlers() fakeHandlers {
 // noSystemService makes the host look as if the deploy service of the system engine was never set up.
 func noSystemService(t *testing.T) {
 	t.Helper()
-	missing := channeltest.Endpoint(t)
-	missing.Dir += "/missing"
-	useEndpoint(t, missing)
+	useEndpoint(t, channeltest.Absent(t))
 	useDeploySetupRoot(t, t.TempDir())
 }
 

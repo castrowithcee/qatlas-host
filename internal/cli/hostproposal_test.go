@@ -291,9 +291,7 @@ func TestProposalListNamesAServiceThatDoesNotAnswer(t *testing.T) {
 // channelMissing is an endpoint where nothing listens.
 func channelMissing(t *testing.T) localipc.ServiceEndpoint {
 	t.Helper()
-	ep := channeltest.Endpoint(t)
-	ep.Dir = filepath.Join(ep.Dir, "missing")
-	return ep
+	return channeltest.Absent(t)
 }
 
 func TestHostApplyProposalAppliesAndKeepsTheResult(t *testing.T) {
