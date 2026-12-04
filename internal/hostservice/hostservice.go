@@ -326,6 +326,7 @@ func (s *server) dispatch(uid uint32, raw []byte) (fields auditlog.Fields, code 
 	if err := json.Unmarshal(raw, &req); err != nil || req.Command == "" {
 		return fail(control.NewError(control.CodeBadRequest, "request is not a valid command"), false)
 	}
+	fields.Caller = auditlog.Caller{SudoUID: req.SudoUID, Terminal: req.Terminal, Agent: req.Agent}
 	if req.V != control.Version {
 		return fail(control.NewError(control.CodeVersion,
 			fmt.Sprintf("protocol version %d is not supported; this service speaks version %d", req.V, control.Version)), false)
@@ -351,6 +352,13 @@ func (s *server) dispatch(uid uint32, raw []byte) (fields auditlog.Fields, code 
 	if c.change != nil {
 		// The entry of a change names the human behind sudo as its client, not root who reported it.
 		fields.ClientUID, fields.Host, code = c.changeUID, c.change, c.changeCode
+	}
+	if c.local != "" {
+		fields.LocalAction, code = c.local, c.changeCode
+		// Like a change, a local function is the work of the human behind sudo, when the client names one.
+		if req.SudoUID != 0 {
+			fields.ClientUID = req.SudoUID
+		}
 	}
 	return fields, code, resp, true, c.stream
 }

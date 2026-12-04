@@ -17,10 +17,13 @@ import (
 func demoDeployLog(f *fakeBackend) {
 	at := func(min int) time.Time { return time.Date(2026, 11, 2, 9, min, 0, 0, time.UTC) }
 	ada, root, unknown := uint32(1000), uint32(0), uint32(4242)
+	yes, no := true, false
 	f.deployLogs = map[string][]control.DeployLogEntry{
 		control.EngineSystem: {
-			{Seq: 9, Time: at(5), ClientUID: &ada, Command: "stacks.deploy", Stack: "web", Result: control.HostLogResultSuccess, Origin: "tui"},
-			{Seq: 8, Time: at(4), ClientUID: &unknown, Command: "stacks.update", Stack: "db", Result: control.HostLogResultFailure, ErrorCode: "busy", Origin: "mcp"},
+			{Seq: 9, Time: at(5), ClientUID: &ada, Command: "stacks.deploy", Stack: "web", Result: control.HostLogResultSuccess, Origin: "tui",
+				Caller: control.Caller{Terminal: &yes}},
+			{Seq: 8, Time: at(4), ClientUID: &unknown, Command: "stacks.update", Stack: "db", Result: control.HostLogResultFailure, ErrorCode: "busy", Origin: "mcp",
+				Caller: control.Caller{SudoUID: 1000, Terminal: &no, Agent: true}},
 			{Seq: 7, Time: at(3), ClientUID: &root, Command: "log.list", Result: control.HostLogResultSuccess, Origin: "cli"},
 		},
 		aliceEngine: {

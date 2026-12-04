@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/selfupdate"
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/release"
 )
@@ -366,7 +367,9 @@ func runSelfUpdate(c *cobra.Command, program *cobracli.Program, gate *cobracli.G
 	}
 	question := fmt.Sprintf("Update qhost from %s to %s. The service restarts.", version, target.Version)
 	return gate.Run(cobracli.Request{Question: question, Changes: true}, func() error {
-		return installSelfUpdate(c, program, updater, target, services)
+		err := installSelfUpdate(c, program, updater, target, services)
+		recordLocal(c, control.LocalUpdateInstall, err)
+		return err
 	})
 }
 

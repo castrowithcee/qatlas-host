@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/backup"
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 )
 
@@ -49,7 +50,9 @@ func newBackupHostCommand(program *cobracli.Program) *cobra.Command {
 					return &cli.Failure{Code: output.CodePermission, Message: "changing the host's backup switch needs root; run with sudo",
 						NextStep: "Run the same command with sudo."}
 				}
-				if err := backup.WriteHostSwitch(backupHostFile(), on); err != nil {
+				err := backup.WriteHostSwitch(backupHostFile(), on)
+				recordLocal(c, control.LocalBackupHost, err)
+				if err != nil {
 					return &cli.Failure{Code: output.CodeRuntime, Message: "the host's backup switch was not changed: " + err.Error(),
 						NextStep: "Fix or move aside " + backupHostFile() + " if it is damaged, then run the command again.", Cause: err}
 				}

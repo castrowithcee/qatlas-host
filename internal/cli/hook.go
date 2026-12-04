@@ -92,6 +92,7 @@ func newHookAddCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 					NextStep: "List the stacks with 'qhost stack list'."}
 			}
 			id, secret, listen, err := appendHook(stack, instance)
+			recordLocal(c, control.LocalHookAdd, err)
 			if err != nil {
 				return err
 			}
@@ -198,7 +199,9 @@ func newHookRemoveCommand(program *cobracli.Program) *cobra.Command {
 			id := args[0]
 			question := fmt.Sprintf("Remove the webhook %s? Its secret address stops working and cannot be brought back.", id)
 			return gate.Run(cobracli.Request{Question: question}, func() error {
-				if err := removeHook(id); err != nil {
+				err := removeHook(id)
+				recordLocal(c, control.LocalHookRemove, err)
+				if err != nil {
 					return err
 				}
 				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{

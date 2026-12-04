@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 	"github.com/castrowithcee/qatlas-host/internal/window"
@@ -62,7 +63,9 @@ func (t setupTarget) question() string {
 
 // apply carries the plan out and waits for the service to answer.
 func (t setupTarget) apply(ctx context.Context, plan deploysetup.Plan) error {
-	if err := plan.Apply(ctx); err != nil {
+	err := plan.Apply(ctx)
+	_ = recordLocalCtx(ctx, control.LocalDeployServiceSetup, err)
+	if err != nil {
 		return err
 	}
 	if deploySetup.wait != nil {
@@ -168,7 +171,7 @@ func newDeploySetupCommand(program *cobracli.Program) *cobra.Command {
 				if target.user != "" {
 					adoptHostWindow(c.ErrOrStderr())
 				}
-				if err := plan.Apply(ctx); err != nil {
+				if err := recordedApply(c, control.LocalDeployServiceSetup, plan.Apply); err != nil {
 					return setupFailure(err, true)
 				}
 				if deploySetup.wait != nil {

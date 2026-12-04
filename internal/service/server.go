@@ -242,7 +242,7 @@ func (s *server) dispatch(ctx context.Context, uid uint32, raw []byte, start tim
 	if err := json.Unmarshal(raw, &req); err != nil || req.Command == "" {
 		return errorResponse(control.NewError(control.CodeBadRequest, "request is not a valid command")), false
 	}
-	fields.Origin = req.Origin
+	fields.Origin, fields.Caller = req.Origin, req.Caller
 	if req.V != control.Version {
 		return errorResponse(control.NewError(control.CodeVersion,
 			fmt.Sprintf("protocol version %d is not supported; this service speaks version %d", req.V, control.Version))), false

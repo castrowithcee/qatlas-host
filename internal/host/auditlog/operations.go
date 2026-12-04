@@ -16,6 +16,10 @@ const (
 	// the human behind sudo as the client and the action in Host, never an argument.
 	OperationHostChange = "host.change"
 
+	// OperationHostLocal is a change that a local function of the class root made without the journal of host
+	// changes, such as adding a webhook. Its entry names the function in LocalAction, never an argument.
+	OperationHostLocal = "host.local"
+
 	// The proposals of changes of the host: a submission, a withdrawal, a read of the list or of one proposal,
 	// and root's approval, rejection and report of the result. The entry names the action, never the proposal,
 	// its content or a reason.
@@ -36,7 +40,7 @@ const (
 // knownOperations is every action Validate accepts, so a new one is added here.
 var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
-	OperationHostChange: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
+	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
 	OperationUsageHistorySettings: true,
 }

@@ -204,7 +204,8 @@ func call(ctx context.Context, ep localipc.ServiceEndpoint, command string, args
 
 // callFor is call with its own time limit, for commands that wait on a remote server.
 func callFor(ctx context.Context, limit time.Duration, ep localipc.ServiceEndpoint, command string, args, result any) error {
-	return client.Do(client.WithOrigin(ctx, control.OriginCLI), ep, limit, command, args, result)
+	ctx = client.WithCaller(client.WithOrigin(ctx, control.OriginCLI), callerTerminal(), callerAgent())
+	return client.Do(ctx, ep, limit, command, args, result)
 }
 
 // remoteNextStep is the next step for a refusal of the service that no case of failureOf names. The caller does
