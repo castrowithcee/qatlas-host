@@ -21,6 +21,9 @@ func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindRollback {
 		return m.rollbackEffectLines(eff, width)
 	}
+	if eff.src != nil {
+		return m.sourceEffectLines(eff, width)
+	}
 	var lines []string
 	t := m.text
 	if h := eff.hold; h != nil {
@@ -126,6 +129,8 @@ func (m *Model) effectSection(lines []string, width int) []string {
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropRollbackMoved), width)...)
 	case v.kind.moved:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
+	case v.kind.src != nil && v.kind.src.moved:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropSrcMoved), width)...)
 	case v.kind.taken:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
 	case v.kind.changed != "":
