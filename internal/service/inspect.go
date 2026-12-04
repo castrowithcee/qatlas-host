@@ -47,8 +47,9 @@ type inspectService struct {
 	log      *slog.Logger
 }
 
-func registerInspectCommands(r *control.Registry, repo *repoService, d Docker, projects projectRunner, log *slog.Logger) error {
+func registerInspectCommands(r *control.Registry, repo *repoService, d Docker, projects projectRunner, log *slog.Logger, hooks *proposalHooks) error {
 	s := &inspectService{repo: repo, docker: d, projects: projects, log: log}
+	hooks.mover = s
 	if err := r.Register(control.SourceInspectCommand, changing(s.handle)); err != nil {
 		return err
 	}
