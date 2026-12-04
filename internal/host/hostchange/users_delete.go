@@ -7,10 +7,6 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"path/filepath"
-	"strconv"
-	"strings"
-	"syscall"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 )
@@ -22,35 +18,8 @@ import (
 // hasProcesses reports whether a process runs with the user's UID as its real or effective UID. A process that
 // ends while the table is read is skipped.
 func (u userActions) hasProcesses(uid int) (bool, error) {
-	if u.h.Proc == "" {
-		return false, errors.New("the processes of the host cannot be read")
-	}
-	entries, err := os.ReadDir(u.h.Proc)
-	if err != nil {
-		return false, err
-	}
-	want := strconv.Itoa(uid)
-	for _, e := range entries {
-		if _, err := strconv.Atoi(e.Name()); err != nil {
-			continue
-		}
-		data, err := os.ReadFile(filepath.Join(u.h.Proc, e.Name(), "status"))
-		if errors.Is(err, fs.ErrNotExist) || errors.Is(err, syscall.ESRCH) {
-			continue
-		}
-		if err != nil {
-			return false, err
-		}
-		for _, line := range strings.Split(string(data), "\n") {
-			if rest, ok := strings.CutPrefix(line, "Uid:"); ok {
-				if ids := strings.Fields(rest); len(ids) >= 2 && (ids[0] == want || ids[1] == want) {
-					return true, nil
-				}
-				break
-			}
-		}
-	}
-	return false, nil
+	found, err := listProcesses(u.h.Proc, uid)
+	return len(found) > 0, err
 }
 
 // planDelete reads "<name>" or "<name> with-home".

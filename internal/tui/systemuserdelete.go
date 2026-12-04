@@ -47,6 +47,13 @@ func (m *Model) submitUserDelete(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 		a.args, a.question, a.note = append(a.args, "with-home"), t.Lookup(textAskDeleteHome, u.Name), ""
 		a.final = strings.TrimSpace(m.homeRiskText(u) + " " + t.Lookup(textDeleteFinal, u.Home))
 	}
+	if procs := m.userProcesses(u); len(procs) > 0 {
+		question := t.Lookup(textAskDeleteChain, u.Name, a.question)
+		if m.askChain(question, a.final, procs, u, deleteSteps(u, a), f) {
+			m.dropForm()
+		}
+		return nil
+	}
 	if m.askHost(a, f) {
 		m.dropForm()
 	}

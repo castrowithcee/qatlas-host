@@ -34,6 +34,11 @@ type hostAsk struct {
 	note string
 	// final replaces the consequence of a change that cannot be undone with one that names what goes.
 	final string
+	// lead are the lines in front of the commands, as the processes a change ends.
+	lead []kittui.DialogLine
+	// next, when set, runs after this change was applied: a chain of changes asked once. A step that is not applied
+	// ends the chain.
+	next *hostAsk
 	// danger makes the confirming answer red without a risk, as a delete does.
 	danger bool
 	// self is set where the change gives the person behind the interface the group qhost.
@@ -106,7 +111,7 @@ func (m *Model) confirmHost(p hostPlanned) {
 	if a.risk != "" {
 		consequence, irreversible, danger = a.risk+" "+consequence, true, true
 	}
-	m.askChange(a.question, consequence, irreversible, danger, nil, p.commands, func() tea.Cmd { return m.runHostChange(a) }, a.wipe)
+	m.askChange(a.question, consequence, irreversible, danger, a.lead, p.commands, func() tea.Cmd { return m.runHostChange(a) }, a.wipe)
 }
 
 // askChange shows the question of a change of the host: the sentence, the consequence, the lead lines and the exact
@@ -153,6 +158,9 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 		report, ok := parseReport(out)
 		if ok && m.offerPermanent(a, report) {
 			return nil
+		}
+		if ok && a.next != nil && report.Result == hostchange.ResultApplied {
+			return m.runHostChange(*a.next)
 		}
 		if ok {
 			m.hostResult(report, a)

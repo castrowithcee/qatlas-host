@@ -81,7 +81,7 @@ func RegisterUserActions(r *Registry, h UserHost) error {
 		{ID: ActionUserEnable, Plan: u.planEnable, Inverse: u.inverseMembership},
 		{ID: ActionUserLock, Plan: u.planLock, Inverse: u.inverseLock},
 		{ID: ActionUserUnlock, Plan: u.planUnlock, Inverse: u.inverseLock},
-		{ID: ActionUserDelete, Plan: u.planDelete, Inverse: u.inverseDelete},
+		{ID: ActionUserDelete, Plan: u.planDelete, Inverse: u.inverseDelete}, {ID: ActionUserEndProcesses, Plan: u.planEndProcesses},
 		{ID: ActionUserAddGroups, Plan: u.planGroups(true), Inverse: u.inverseMembership},
 		{ID: ActionUserRemoveGroups, Plan: u.planGroups(false), Inverse: u.inverseMembership},
 		{ID: ActionUserAddKey, WantsSecret: true, PreviewSecret: []byte(previewKey), Plan: u.planAddKey, Inverse: u.inverseAddKey},
