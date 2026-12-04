@@ -296,7 +296,6 @@ cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
 cx internal/tui/systemuserchange.go:Model.changesFor 18
 cx internal/tui/systemuserchange.go:Model.pickChange 16
 cx internal/uninstall/uninstall.go:Host.Plan 62
-cx internal/updates/plan.go:Detector.Plan 20
 cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
