@@ -245,3 +245,19 @@ func TestMovePreviewMarksTheLeftOutFilesThatCanBeChosen(t *testing.T) {
 		t.Fatalf("a data folder is offered:\n%s", m.render())
 	}
 }
+
+func TestAdoptAsksWhereEvenWithoutATargetAndSaysWhy(t *testing.T) {
+	b := adoptBackend(localResult(foreignStack()))
+	m := newTestModel(t, i18n.English, b, wideWidth, 40)
+	send(m, "5", "n")
+	form := m.set.form
+	if form == nil || form.kind != formAdoptTarget || string(form.form.Values()["target"].Choice) != moveOwn {
+		t.Fatalf("form %+v\n%s", form, m.render())
+	}
+	contains(t, m, "no stack folder of this engine can take it", "Stacks > Add a stack folder")
+	if b.called("sourceinspect") != 0 {
+		t.Fatalf("inspected before the choice: %d", b.called("sourceinspect"))
+	}
+	send(m, "f2")
+	contains(t, m, "Foreign project")
+}

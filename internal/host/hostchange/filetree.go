@@ -244,7 +244,7 @@ func (s *scanner) walk(dir int, name, rel string) error {
 	path := joinPath(s.path, rel)
 	n, err := statxAt(dir, name)
 	if errors.Is(err, errNoEntry) {
-		return missingError{&RefusedError{fmt.Sprintf("%s does not exist", path)}}
+		return missingError{&RefusedError{Msg: fmt.Sprintf("%s does not exist", path)}}
 	}
 	if err != nil {
 		return fmt.Errorf("read %s: %w", path, err)

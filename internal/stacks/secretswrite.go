@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -24,7 +25,7 @@ const (
 var (
 	ErrInvalidSecretKey   = errors.New("a secret key has 1 to 128 characters: letters, digits, '_', '.' or '-', starting with a letter or '_'")
 	ErrInvalidSecretValue = errors.New("a secret value has 4 to 8192 bytes of text without control characters; a value with a single quote must not contain '$'")
-	ErrKeyInEnv           = errors.New("the key already stands in .env; a key stands in exactly one of .env and secrets.env")
+	ErrKeyIsVersionVar    = errors.New("the key is the version variable of an image and stands in .env: a secret of that name would win at deploy and pull, while an update writes .env, so updates would have no effect; keep the key in .env and use another name for the secret")
 	ErrNoSecret           = errors.New("no such key in secrets.env")
 )
 
@@ -97,7 +98,7 @@ func encodeSecret(key, value string) (string, error) {
 // SetSecret sets key in secrets.env of the stack folder st.Dir, creating the file with mode 0600 (an existing
 // file keeps its group and its mode without rights for others), and reports whether the key replaced an existing
 // one. Every other line stays as it is. The caller holds the stack's run slot. The key must not stand in the
-// stack's .env.
+// stack's .env as the version variable of an image; any other key of .env is set and SecretShadowsEnv reports it.
 func SetSecret(st Stack, key, value string) (replaced bool, err error) {
 	if !ValidSecretKey(key) {
 		return false, ErrInvalidSecretKey
@@ -106,8 +107,8 @@ func SetSecret(st Stack, key, value string) (replaced bool, err error) {
 	if err != nil {
 		return false, err
 	}
-	if _, ok := st.Env[key]; ok {
-		return false, ErrKeyInEnv
+	if _, ok := st.Env[key]; ok && slices.ContainsFunc(st.Images, func(i ImageVar) bool { return i.Var == key }) {
+		return false, ErrKeyIsVersionVar
 	}
 	lines, err := secretLines(st.Dir)
 	if err != nil {
@@ -128,6 +129,12 @@ func SetSecret(st Stack, key, value string) (replaced bool, err error) {
 		out = append(out, line)
 	}
 	return replaced, writeSecretLines(st, out)
+}
+
+// SecretShadowsEnv reports whether key also stands in the stack's .env, where secrets.env wins at deploy.
+func SecretShadowsEnv(st Stack, key string) bool {
+	_, ok := st.Env[key]
+	return ok
 }
 
 // DeleteSecret removes every assignment of key from secrets.env of st.Dir; ErrNoSecret when there is none.

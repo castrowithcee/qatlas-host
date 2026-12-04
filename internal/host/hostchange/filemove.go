@@ -27,7 +27,7 @@ const (
 // optionPermanent lets a copy or a removal go beyond the limit of an undo; the change then cannot be undone. It is
 // an argument rather than a property of the tree, because the plan, which says whether a change can be undone,
 // reads nothing from the host.
-const optionPermanent = "permanent"
+const optionPermanent = OptionPermanent
 
 const permanentRemoval = "removed with permanent: the journal keeps nothing of what was removed"
 
