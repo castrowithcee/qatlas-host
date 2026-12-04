@@ -10,6 +10,7 @@ Die Ansicht listet die Dateien eines Stack-Ordners, die von seinem letzten Commi
 - {delete} verwirft die Änderung der markierten Datei, nach einer Frage.
 - {commit} committet alle Dateien der Liste, nach einer Frage.
 - {abortconflict} bricht einen offenen Merge oder anderen Konflikt des Ordners ab, nach einer Frage. Sie erscheint nur dann.
+- {takemine}, {taketheirs}, {editconflict} und {commitmerge} lösen einen offenen Merge und committen ihn, siehe „Merge-Konflikt lösen“. Sie werden nur dann angeboten.
 - {search} filtert die Liste. {up} und {down} wählen eine Datei.
 - {back} verlässt die Ansicht. {reload} liest die Liste neu.
 
