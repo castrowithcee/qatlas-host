@@ -169,8 +169,13 @@ func TestAContainerGrantCoversContainersOfItsStackOnly(t *testing.T) {
 		{control.ContainerStartCommand, control.ContainerActionArgs{Name: "demo-stack-app-1"}},
 		{control.StackRestartCommand, control.StackActionArgs{Stack: "demo-stack"}},
 	} {
-		if err := h.call(r.command, r.args, nil); !hasCode(err, control.CodeNotRoot) {
+		err := h.call(r.command, r.args, nil)
+		if !hasCode(err, control.CodeNotRoot) {
 			t.Errorf("%s %+v = %v, want %s", r.command, r.args, err, control.CodeNotRoot)
+		}
+		// The drifting container passes the first check and is refused by the lookup in the action.
+		if args, ok := r.args.(control.ContainerActionArgs); ok && args.Name == "drifting-app-1" {
+			wantWay(t, err, "qhost grant add")
 		}
 	}
 	if got := fd.calls(); len(got) != 0 {

@@ -137,3 +137,31 @@ func TestAGrantOfAnotherFormIsRefused(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+func TestAnOverrideIsRecordedAndAnEntryWithoutOneStillReads(t *testing.T) {
+	dir := t.TempDir()
+	logger, err := Open(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := logger.Append(Fields{ClientUID: 0, Command: control.SourceCommitCommand, Class: control.ClassChange, Scope: control.ScopeDeploy, Override: control.OverrideForce}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(dayBytes(t, dir)), `"override":"force"`) {
+		t.Fatal("the line does not carry the override")
+	}
+	// a line written before the member existed has none
+	if err := logger.Append(Fields{ClientUID: 0, Command: "status"}); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(strings.Split(strings.TrimSpace(string(dayBytes(t, dir))), "\n")[1], "override") {
+		t.Fatal("an entry without an override carries the member")
+	}
+	got, err := Read(dir, Query{Limit: 10})
+	if err != nil || len(got.Records) != 2 || got.Records[0].Entry.Override != "" || got.Records[1].Entry.Override != control.OverrideForce {
+		t.Fatalf("read = %+v, %v", got, err)
+	}
+	if err := (Entry{Format: EntryFormat, Result: ResultSuccess, Origin: control.OriginUnknown, Override: "anything"}).Validate(); err == nil {
+		t.Error("an unknown override passed")
+	}
+}

@@ -15,6 +15,7 @@ qhost runs as a service on a Linux host and manages it through modules. This gui
 - Reading needs no sudo. It works for root, and for members of the group `qhost` who are also administrators. Some reads, such as `qhost host file`, need root.
 - Every change to the host, the setup or a stack needs root (sudo). Do not use sudo yourself unless a person told you to.
 - The one exception is a standing grant for a stack action, given by a person with sudo. List the grants with `qhost grant list`. A grant never covers the host, secrets, credentials, settings, sources, access or admin rights.
+- With `--agent` as root, qhost refuses every `change` and `root` command with the code `agent-as-root` and changes nothing: an agent proposes a change, it does not make one. Reading and proposing still work.
 - Every function has a class: `read`, `propose`, `change` or `root`. If a command is refused, report it; do not look for a way around it.
 
 ## Safety rules

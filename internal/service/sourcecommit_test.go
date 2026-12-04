@@ -123,3 +123,50 @@ func TestCommitIsRootOnly(t *testing.T) {
 	}
 	p.as(0)
 }
+
+func (h *harness) commitForced(dir, head string, files ...string) error {
+	return h.call(control.SourceCommitCommand, control.SourceCommitArgs{Path: dir, Files: files, Head: head, SudoUID: 1000, Force: true}, nil)
+}
+
+func TestForcedCommitRepairsAStackThatDoesNotLoadAndIsLogged(t *testing.T) {
+	p := &peers{}
+	var seen atomic.Pointer[control.Registry]
+	h, dir := changesHarness(t, withPeers(t, p, &seen))
+	head := headOf(t, dir)
+	writeTree(t, dir, map[string]string{"web/compose.yaml": "services: [broken\n", "web/new.txt": "n\n"})
+
+	// without force the stack that does not load refuses the commit
+	_, err := h.commitPaths(dir, head, "web/compose.yaml")
+	wantCode(t, err, control.CodeUnreadable)
+	// force is for root: an administrator is refused, and nothing is committed
+	p.as(exampleAdmin)
+	wantCode(t, h.commitForced(dir, head, "web/compose.yaml"), control.CodeNotRoot)
+	p.as(0)
+	// a new file of the stack that does not load stays refused
+	wantCode(t, h.commitForced(dir, head, "web/compose.yaml", "web/new.txt"), control.CodeUnreadable)
+	if headOf(t, dir) != head {
+		t.Fatal("a refused commit moved the branch")
+	}
+	if err := h.commitForced(dir, head, "web/compose.yaml"); err != nil || headOf(t, dir) == head {
+		t.Fatalf("forced commit = %v", err)
+	}
+	var res control.DeployLogListResult
+	if err := h.call(control.HostLogListCommand, control.HostLogListArgs{Action: control.SourceCommitCommand}, &res); err != nil {
+		t.Fatal(err)
+	}
+	var forced int
+	for _, e := range res.Entries {
+		if e.Override == control.OverrideForce {
+			forced++
+			if e.Result != "success" && e.ErrorCode == "" {
+				t.Errorf("entry = %+v", e)
+			}
+		} else if e.Override != "" {
+			t.Errorf("entry = %+v", e)
+		}
+	}
+	// the request refused for its stack is marked as well, the one refused before it ran for want of root is not
+	if forced != 2 {
+		t.Fatalf("entries marked force: %d of %+v", forced, res.Entries)
+	}
+}
