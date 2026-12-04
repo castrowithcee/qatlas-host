@@ -128,6 +128,8 @@ func (m *Model) folderAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.askFollowRemote(), true
 	case actMerge:
 		return m.askMergeRemote(), true
+	case actRekey:
+		return m.askFolderRekey(), true
 	}
 	return nil, false
 }

@@ -76,6 +76,20 @@ func (s *Server) Rekey(t testing.TB) {
 	s.mu.Unlock()
 }
 
+// Signer is the signer of the key the server presents now; Use makes the server present it again later.
+func (s *Server) Signer() ssh.Signer {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.signer
+}
+
+// Use makes the server present the key of signer from now on.
+func (s *Server) Use(signer ssh.Signer) {
+	s.mu.Lock()
+	s.signer = signer
+	s.mu.Unlock()
+}
+
 // URL is an ssh:// URL without a user part for a repository path on this server.
 func (s *Server) URL() string {
 	return "ssh://" + net.JoinHostPort(s.Host, s.Port) + "/stacks.git"

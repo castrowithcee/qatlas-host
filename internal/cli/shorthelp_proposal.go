@@ -88,14 +88,14 @@ Example:
 var repoShortHelp = map[string]string{
 	"repo": `The service clones each stacks repository over SSH into its own stack folder, with a deploy key per folder, and keeps the servers' host keys in its own known_hosts file.
 
-- set and fetch change the host and probe asks a git server for its host key: run all three with sudo.
+- set, fetch and rekey change the host and probe asks a git server for its host key: run all four with sudo.
 
 Example:
   sudo qhost repo probe <ssh-url>`,
 
 	"repo set": `set shows the SSH host key of the server with its SHA256 fingerprint the first time, stores it only after you confirm it, and then clones the repository into the stack folder --dir.
 
-- Confirm at a terminal by answering, without a terminal with --fingerprint. A host pinned with another key is refused; the pinned key is never replaced.
+- Confirm at a terminal by answering, without a terminal with --fingerprint. A host pinned with another key is refused; only 'repo rekey' replaces it.
 - --dir is required and can be any absolute path. It must be empty or already a clone of this URL; a folder that does not exist is created after you confirm its path, or with --create.
 - --engine is system (default) or rootless:<user> with a deploy service instance set up. The engine of a folder never changes silently.
 - The folder is added to the systemd drop-in of the service, which restarts once. A folder bound earlier is never rebound to another URL.
@@ -116,8 +116,19 @@ Example:
 
 - Compare the fingerprint with the git platform before you pass it to --fingerprint of 'repo set', 'source add', 'source remote' or 'source compare'.
 - Nothing is stored. Run it with sudo.
+- A host pinned with another key is shown with changed and pinned_fingerprint, the old fingerprint.
 - See 'qhost help repository'.
 
 Example:
   sudo qhost repo probe <ssh-url>`,
+
+	"repo rekey": `rekey replaces the pinned host key of a git server that changed its key with the one it presents now.
+
+- Verify the new fingerprint with the git platform first, then pass the old one to --from and the new one to --to. Both are required; --yes does not replace them.
+- Both are checked again against the known_hosts file of the instance and the server. Every entry of the host is replaced, the old file stays next to it as a backup.
+- The address must be the one of a bound repository. Undo it by running rekey again with the fingerprints swapped.
+- Run it with sudo. See 'qhost help repository'.
+
+Example:
+  sudo qhost repo rekey <ssh-url> --from SHA256:<old> --to SHA256:<new>`,
 }
