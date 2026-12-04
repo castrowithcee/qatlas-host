@@ -93,6 +93,7 @@ type fakeBackend struct {
 	// service and that nothing else did.
 	credSets []control.CredentialSetArgs
 	adds     []control.NotifyAddArgs
+	sets     []control.NotifySetArgs
 	windows  []control.WindowSetArgs
 
 	// secrets holds the key names by stack; secretSets and restores record the writes in order.
