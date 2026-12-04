@@ -1087,6 +1087,10 @@ type SourceChangesResult struct {
 	Truncated bool           `json:"truncated,omitempty"`
 	// Operation is the merge, rebase or other operation left open in the folder, empty when none is.
 	Operation string `json:"operation,omitempty"`
+	// Head and MergeHead are the full commit ids of an open merge, which SourceResolveCommand and
+	// SourceCommitMergeCommand are bound to; both are empty unless Operation is a merge.
+	Head      string `json:"head,omitempty"`
+	MergeHead string `json:"merge_head,omitempty"`
 }
 
 // SourceDiffCommand returns the diff of one local change. It shows file contents that the administrator may not
