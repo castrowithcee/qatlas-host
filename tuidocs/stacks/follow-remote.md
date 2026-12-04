@@ -1,8 +1,8 @@
 ---
 title: Follow the remote
 order: 16
-keywords: [follow, remote, diverged, local commits, kept, ref, branch, poll]
-screens: [title:title.follow]
+keywords: [follow, merge, remote, diverged, local commits, kept, ref, branch, poll]
+screens: [title:title.follow, title:title.merge]
 ---
 # Follow the remote
 
@@ -15,4 +15,6 @@ A stack folder whose working copy has commits its remote branch lacks, as after 
 
 If the branch or the remote moved since the plan, a run is active, a stack it touches has local changes or a merge, rebase or cherry-pick is open, nothing changes and the notice says why.
 
-Details: `qhost help sources`, `man qhost-source-follow-remote`.
+{merge} offers the other way out: it keeps the local commits in the branch. It asks the same two questions. {yes} on the second makes a merge commit of the local commits and the remote commit, pushes it and moves the branch to it. The result names the merge commit. The push cannot be undone. If both sides changed the same file, a secret is in a local commit or git is older than 2.38, nothing changes and the notice says why.
+
+Details: `qhost help sources`, `man qhost-source-follow-remote`, `man qhost-source-merge-remote`.

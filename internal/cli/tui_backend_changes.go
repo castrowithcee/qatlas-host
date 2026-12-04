@@ -37,4 +37,10 @@ func (b *engineBackend) SourceFollowRemote(ctx context.Context, args control.Sou
 	})
 }
 
+func (b *engineBackend) SourceMergeRemote(ctx context.Context, args control.SourceMergeRemoteArgs) (control.SourceMergeRemoteResult, error) {
+	return onFolder(b, ctx, args.Path, false, func(c *tui.ChannelBackend) (control.SourceMergeRemoteResult, error) {
+		return c.SourceMergeRemote(ctx, args)
+	})
+}
+
 var _ tui.ChangesBackend = (*engineBackend)(nil)
