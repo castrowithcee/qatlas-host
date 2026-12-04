@@ -1,6 +1,7 @@
 package stacks
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -113,5 +114,22 @@ func WithSettings(root, folder string, rules *Rules) (s Stack, ok bool) {
 			}
 		}
 	}
+	if ok && s.Err == nil && rules != nil {
+		s.Err = groupError(s, rules)
+	}
 	return s, ok
+}
+
+// groupError is why the groups of rules do not fit the stack: a variable no image uses, or variables that do
+// not carry one version. Saved settings that drifted this way are only reported, see qhost stack check.
+func groupError(s Stack, rules *Rules) error {
+	for _, u := range s.UnusedRules {
+		if u.Field == "update.groups" {
+			return &RulesError{Err: fmt.Errorf("update.groups: %s is not used as a tag by any service image of the stack", u.Variable)}
+		}
+	}
+	if p := GroupProblems(rules, s.Images); len(p) > 0 {
+		return &RulesError{Err: errors.New(p[0])}
+	}
+	return nil
 }
