@@ -21,6 +21,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {stackupdate} updates the stack within its limit. It works only while an update is available.
 - {check} asks the registries about this stack. It changes nothing in the stack.
 - {restore} restores an older backup.
+- {cancelrun} cancels the run of the stack that is going, after a question. It is offered only while a run is going.
 - {rollback} goes back to the state before the last update. It needs a successful update run.
 - {promote} takes over the versions of another stack.
 - {hookadd} and {hookremove} manage webhooks. They work once a webhook receiver is set up.
