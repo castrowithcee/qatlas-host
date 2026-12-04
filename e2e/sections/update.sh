@@ -626,6 +626,15 @@ scenario_update() {
 	settings_set demo-stack "$(demo_stack_settings)"
 	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 again: $(stack_images demo-stack)"
 
+	step 'with several stacks, a refused one is reported and does not hold the others back'
+	update_reset 1.0.1 stepwise
+	settings_set demo-stack "$(demo_stack_settings)"
+	out=$(qd_fails --output json stack update demo-cache demo-stack) || fail "update of a refused and an updatable stack succeeded: $out"
+	[ "$(json_values "$out" result | tr '\n' ' ')" = 'refused succeeded ' ] || fail "unexpected results for demo-cache and demo-stack: $out"
+	printf '%s' "$out" | grep -q 'has no settings' || fail "the refusal does not say that demo-cache has no settings: $out"
+	printf '%s' "$out" | grep -q '1 of 2 stack(s) were not updated completely' || fail "the failure does not count the refused stack: $out"
+	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 after the call: $(stack_images demo-stack)"
+
 	scenario_return
 }
 

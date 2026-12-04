@@ -9,6 +9,8 @@ import (
 // hostFacts is what a stack check reads of the host.
 type hostFacts struct {
 	hostBackupOff func() bool
+	// rootless tells whether the container engine is rootless.
+	rootless bool
 	// docker reads the running containers; nil means none are read.
 	docker Docker
 }

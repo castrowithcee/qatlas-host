@@ -13,7 +13,7 @@ import (
 )
 
 // registerSettingsCommands registers stack.settings.get, stack.settings.set and stack.settings.remove.
-func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff func() bool, redact func(string) string, log *slog.Logger) error {
+func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff func() bool, rootless bool, redact func(string) string, log *slog.Logger) error {
 	commands := map[string]control.Command{
 		control.StackSettingsGetCommand: inStack(reading(settingsGet(eng, hostBackupOff, redact)), stackField),
 		control.StackSettingsSetCommand: inStack(changing(noticed(eng, control.ObserveActionSettingsSet, func(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -45,7 +45,7 @@ func registerSettingsCommands(r *control.Registry, eng *sourceSet, hostBackupOff
 			if err != nil {
 				return nil, err
 			}
-			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit, Warnings: unusedRuleWarnings(ctx, eng, a.Stack)}, nil
+			return control.StackSettingsSetResult{Stack: a.Stack, Settings: s, Changed: commit != "", Commit: commit, Warnings: savedWarnings(ctx, eng, a.Stack, rootless)}, nil
 		})), stackField),
 		control.StackSettingsRemoveCommand: inStack(changing(settingsRemove(eng, redact, log)), stackField),
 	}
@@ -111,20 +111,31 @@ func settingsRemove(eng *sourceSet, redact func(string) string, log *slog.Logger
 	}
 }
 
-// unusedRuleWarnings names the settings entries of the stack that have no effect, with the way out of a renamed
-// variable, and the line settings update.major: direct does not apply to. The settings are saved already, so a stack that cannot be read gives none.
-func unusedRuleWarnings(ctx context.Context, eng *sourceSet, stack string) []string {
+// savedWarnings names what is wrong with settings that are saved already: an HTTP target the stack does not
+// meet and entries that have no effect. A stack that cannot be read gives none.
+func savedWarnings(ctx context.Context, eng *sourceSet, stack string, rootless bool) []string {
 	st, err := eng.LoadStack(ctx, stack)
 	if err != nil {
 		return nil
 	}
 	var out []string
+	if te := stacks.UnmetHTTPTarget(st, rootless); te != nil {
+		out = append(out, printable(te.Error())+"; "+stacks.HTTPTargetConsequence)
+	}
+	return append(out, unusedRuleWarnings(st)...)
+}
+
+// unusedRuleWarnings names the settings entries of the stack that have no effect, with the way out of a renamed
+// variable, and the line settings update.major: direct does not apply to.
+func unusedRuleWarnings(st stacks.Stack) []string {
+	if len(st.UnusedRules) == 0 {
+		return stacks.LineWarnings(st.Rules)
+	}
+	var out []string
 	for _, u := range st.UnusedRules {
 		out = append(out, printable(u.String()))
 	}
-	if len(out) > 0 {
-		out = append(out, stacks.UnusedRuleFix)
-	}
+	out = append(out, stacks.UnusedRuleFix)
 	return append(out, stacks.LineWarnings(st.Rules)...)
 }
 

@@ -88,7 +88,7 @@ func newSettingsCommand(program *cobracli.Program, state *notRunning) *cobra.Com
 			"checks the settings against the stack, commits them to the stacks repository, pushes the commit and\n" +
 			"moves the working copy to it; the deploy key needs write access to the branch. It waits until no run\n" +
 			"is active. Settings that do not fit change nothing, and settings equal to the present ones commit\n" +
-			"nothing (changed false). An entry for a variable no image uses is saved with a warning; to rename a version\n" +
+			"nothing (changed false). An HTTP check whose target the stack does not meet yet and an entry for a variable no image uses are saved with a warning (also in the JSON output as warnings); to rename a version\n" +
 			"variable, add the entry for the new one, commit the compose files and .env, then remove the old entry." + settingsObserveHelp + "\n\n" + settingsFields,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {

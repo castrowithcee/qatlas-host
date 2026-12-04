@@ -370,7 +370,7 @@ func (p *pollService) backoff(fresh map[string]engine.UpdateCheck) {
 				continue
 			}
 			switch {
-			case updates.Throttled(it):
+			case updates.Transient(it):
 				throttled[repo.Host] = true
 			case it.Status == engine.UpdateAvailable || it.Status == engine.UpdateCurrent:
 				if _, seen := throttled[repo.Host]; !seen {

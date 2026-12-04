@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"syscall"
 	"time"
 
@@ -26,8 +27,10 @@ const (
 	DefaultRunDir = "/run/qhost-hook"
 
 	// ConfigVersion is the format number written to the file; 1 (hooks without a creation time) is still read.
-	ConfigVersion  = 2
-	maxConfigBytes = 1 << 20
+	ConfigVersion = 2
+	// MaxConfigBytes is the size above which the file is refused.
+	MaxConfigBytes = 1 << 20
+	maxConfigBytes = MaxConfigBytes
 	// SystemInstance names the deploy instance of the system engine.
 	SystemInstance = "system"
 )
@@ -111,7 +114,15 @@ func CheckFormat(path string) error {
 // number names; the setup uses it to keep the stored hooks.
 func ParseConfig(path string, data []byte) (Config, error) { return parseConfig(path, data) }
 
-func parseConfig(path string, data []byte) (Config, error) {
+func parseConfig(path string, data []byte) (Config, error) { return parseConfigWith(path, data, false) }
+
+// ParseConfigShared is ParseConfig that tolerates hooks which share a hash, so that SharedHashIDs and
+// DropSharedHashes can work on a file the receiver refuses for that reason alone.
+func ParseConfigShared(path string, data []byte) (Config, error) {
+	return parseConfigWith(path, data, true)
+}
+
+func parseConfigWith(path string, data []byte, sharedHash bool) (Config, error) {
 	if err := formatnum.CheckJSON(path, "version", data, ConfigVersion, 1); err != nil {
 		return Config{}, fmt.Errorf("hook configuration: %w", err)
 	}
@@ -132,7 +143,7 @@ func parseConfig(path string, data []byte) (Config, error) {
 		if err := h.validate(); err != nil {
 			return Config{}, fmt.Errorf("hook configuration: hook %d: %w", i, err)
 		}
-		if ids[h.ID] || hashes[h.Hash] {
+		if ids[h.ID] || hashes[h.Hash] && !sharedHash {
 			return Config{}, fmt.Errorf("hook configuration: hook %d repeats an id or a hash", i)
 		}
 		ids[h.ID], hashes[h.Hash] = true, true
@@ -159,12 +170,50 @@ func (h Hook) validate() error {
 	return nil
 }
 
+// SharedHashIDs lists the ids of the hooks whose hash another hook has too, in file order.
+func SharedHashIDs(c Config) []string {
+	count := map[string]int{}
+	for _, h := range c.Hooks {
+		count[h.Hash]++
+	}
+	var ids []string
+	for _, h := range c.Hooks {
+		if count[h.Hash] > 1 {
+			ids = append(ids, h.ID)
+		}
+	}
+	return ids
+}
+
+// DropSharedHashes removes every hook whose hash another hook has too, since nobody can tell which one the secret
+// belongs to, and returns their ids. The file is written as UpdateConfig writes it; one that is damaged in any
+// other way is left alone.
+func DropSharedHashes(path string, prepare func(tmp string) error) ([]string, error) {
+	var dropped []string
+	err := updateConfig(path, prepare, ParseConfigShared, func(c *Config) error {
+		dropped = SharedHashIDs(*c)
+		keep := c.Hooks[:0]
+		for _, h := range c.Hooks {
+			if !slices.Contains(dropped, h.ID) {
+				keep = append(keep, h)
+			}
+		}
+		c.Hooks = keep
+		return nil
+	})
+	return dropped, err
+}
+
 // UpdateConfig reads the file at path, lets edit change the configuration and writes the result back
 // atomically: a temporary file in the same folder, synced, then renamed over the file. prepare gives the
 // temporary file its owner before the rename. Nothing is written when the file is missing, does not
 // validate (a damaged or unknown file is never overwritten), edit fails or the result does not validate.
 // A lock on the folder serializes concurrent updates. The error for a missing file wraps fs.ErrNotExist.
 func UpdateConfig(path string, prepare func(tmp string) error, edit func(*Config) error) error {
+	return updateConfig(path, prepare, parseConfig, edit)
+}
+
+func updateConfig(path string, prepare func(tmp string) error, parse func(string, []byte) (Config, error), edit func(*Config) error) error {
 	dir := filepath.Dir(path)
 	d, err := os.Open(dir)
 	if err != nil {
@@ -188,7 +237,7 @@ func UpdateConfig(path string, prepare func(tmp string) error, edit func(*Config
 	if len(data) > maxConfigBytes {
 		return errors.New("hook configuration: file too large")
 	}
-	cfg, err := parseConfig(path, data)
+	cfg, err := parse(path, data)
 	if err != nil {
 		return err
 	}

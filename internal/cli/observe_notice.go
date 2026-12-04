@@ -54,5 +54,8 @@ func settingsSetFields(c *cobra.Command, format output.Format, res control.Stack
 	if res.Commit != "" {
 		fields = append(fields, output.Field{Name: "commit", Value: res.Commit})
 	}
+	if len(res.Warnings) > 0 && structuredFormat(format) {
+		fields = append(fields, output.Field{Name: "warnings", Value: res.Warnings})
+	}
 	return append(fields, settingsOutput(format, res.Settings)...)
 }
