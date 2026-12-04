@@ -424,7 +424,7 @@ scenario_tui_file_edit() {
 	docker exec "$host" sh -c "[ ! -e '$fe_dir/e2e-renamed.txt' ] && [ -f '$fe_dir/keep.txt' ]" || fail "the renamed file was not removed, or keep.txt went with it"
 	tui_browse_mark e2e-blob.bin
 	tui_send e
-	tui_wait 'is a binary file, which the editor does not open' 15
+	tui_wait 'is larger than 1 MiB, which the editor does not open' 15
 	tui_send y
 	tui_wait 'Choose the file that replaces' 10
 	tui_browse_mark e2e-source.bin
