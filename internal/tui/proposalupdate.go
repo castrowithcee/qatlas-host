@@ -155,3 +155,13 @@ func (m *Model) updateDone(res kindApplied, done func(text string, details ...st
 	done(m.text.Lookup(textDonePropUpdate, kittui.Escape(proposalShort(u.Stack)), kittui.Escape(proposalShort(u.Variable)), kittui.Escape(proposalShort(u.Version))))
 	return []tea.Cmd{m.reloadNow()}
 }
+
+// updateKindContent reads the content of an update-version proposal.
+func updateKindContent(eff *kindEffect, content json.RawMessage) (raw []byte, ok bool) {
+	if eff.update, ok = parseUpdateVersion(content); !ok {
+		return nil, false
+	}
+	eff.stack = eff.update.Stack
+	raw, _ = json.Marshal(eff.update)
+	return raw, true
+}
