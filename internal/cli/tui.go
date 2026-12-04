@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -78,8 +79,8 @@ func newTUICommand() *cobra.Command {
 			"the sub-tab line, and up or esc again to the tab line. Leaving the General form with unsaved changes,\n" +
 			"or choosing another sub-tab or area, first asks whether to discard them. Click a sub-tab to choose it.\n\n" +
 			"In Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
-			"after another: u update, d deploy, p pause, P unpause, i pin, I unpin, g resume (only for a stack paused\n" +
-			"after a failed rollback) and c asking the registries now about all stacks. Every action first asks:\n" +
+			"after another: u update, a deploy, p pause, P unpause, y pin, Y unpin, g resume (only for a stack paused\n" +
+			"after a failed rollback), ^ asking the registries about the stack and $ about all stacks. Every action first asks:\n" +
 			"y runs it, n, esc and enter cancel. The update question lists the version change of each variable and\n" +
 			"the changelog, and a newer major version is flagged as not installed automatically. A failed stack does\n" +
 			"not stop the others; the result lists every stack, the stacks that failed stay ticked, and l opens the\n" +
@@ -162,7 +163,7 @@ func newTUICommand() *cobra.Command {
 			}
 			hostChannel := tui.NewHostChannel(hostEndpoint())
 			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostProposals: hostChannel, HostUsage: hostChannel, Doctor: tuiDoctorRun}
+				HostLog: hostChannel, HostProposals: hostChannel, HostUsage: hostChannel, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck}
 			schema, err := tui.PrefsSchema()
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),
@@ -287,4 +288,13 @@ func lacksServiceGroup() bool {
 	}
 	groups, err := os.Getgroups()
 	return err == nil && !slices.Contains(groups, gid)
+}
+
+// tuiSelfUpdateCheck is the check U runs in the terminal interface; it needs no root.
+func tuiSelfUpdateCheck(ctx context.Context) (tui.SelfUpdateStatus, error) {
+	res, err := selfUpdate.client().Check(ctx)
+	if err != nil {
+		return tui.SelfUpdateStatus{}, selfUpdateFailure(err)
+	}
+	return tui.SelfUpdateStatus{Installed: res.Current, Latest: res.Latest, Available: res.UpdateAvailable}, nil
 }

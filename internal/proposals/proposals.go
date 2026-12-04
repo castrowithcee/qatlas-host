@@ -317,7 +317,7 @@ func (s *Store) Withdraw(ctx context.Context, raw json.RawMessage) (any, error) 
 		return nil, err
 	}
 	if uid != 0 && uid != rec.SubmitterUID {
-		return nil, control.NewError(control.CodeNotSubmitter, "only the submitter or root may withdraw a proposal")
+		return nil, control.NewError(control.CodeNotSubmitter, "only the submitter or root may withdraw a proposal; root can run 'qhost proposal withdraw' or 'qhost proposal reject'")
 	}
 	if err := s.transition(rec, control.ProposalWithdrawn); err != nil {
 		return nil, err

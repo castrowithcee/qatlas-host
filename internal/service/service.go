@@ -83,8 +83,8 @@ type Config struct {
 	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
 	// for nothing. The deploy service sets engine.HostGap.
 	RunGap engine.Gap
-	// Clock drives the poll loop, the maintenance window and the regular registry check; nil means the system
-	// clock. Tests inject their own.
+	// Clock drives the poll loop, the maintenance window, the regular registry check and the notification
+	// digests; nil means the system clock. Tests inject their own.
 	Clock engine.Clock
 	// Notify configures the notification sender; tests give it the roots of a local server and short waits. Its
 	// Redactor is ignored: the service's own redactor is used.
@@ -191,7 +191,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, log)
+	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}
@@ -268,7 +268,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
-		currentSettings: eng.currentSettings}
+		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}

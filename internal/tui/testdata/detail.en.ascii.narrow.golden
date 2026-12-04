@@ -2,7 +2,7 @@ qhost     | Run web-shop 0:42  window closed  [esc] back
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2>
   (Overview)  Update rules   Backup   Compose   Check   
 --------------------------------------------------------
-      [ B back to before update ] [ U update ] [ o log ]
+      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
   mode      automatic                                   
@@ -11,4 +11,4 @@ qhost     | Run web-shop 0:42  window closed  [esc] back
                                                         
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
-u check registries  R reload  q quit  ? help  k keys    
+^ check registries  R reload  q quit  ? help  k keys    

@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -20,7 +21,7 @@ func newSecretCommand(program *cobracli.Program, state *notRunning, secrets *red
 		Use:   "secret",
 		Short: "Set, list and delete the secrets of a stack",
 		Long: "The secrets of a stack live in its secrets.env, which exists on this host only and is never versioned.\n" +
-			"A key stands in secrets.env or in .env, never in both. A change does not redeploy the stack: it applies\n" +
+			"A key should stand in secrets.env or in .env, not in both: secrets.env wins at deploy. A change does not redeploy the stack: it applies\n" +
 			"at the next deployment, so run 'qhost stack deploy <stack>' afterwards. Values are never shown or\n" +
 			"logged. list reads and needs no sudo for an administrator in the group qhost; set and delete need sudo.",
 	}
@@ -33,9 +34,10 @@ func newSecretCommand(program *cobracli.Program, state *notRunning, secrets *red
 			"would show in the process list and the shell history. A key has 1 to 128 characters: letters, digits,\n" +
 			"'_', '.' or '-', starting with a letter or '_'. A value has 4 to 8192 bytes of text without control\n" +
 			"characters; a value with a single quote must not contain '$'. The file is created with mode 0600 if it\n" +
-			"does not exist, and an existing key is replaced. A key that already stands in .env is refused. The\n" +
-			"command waits for a run of the stack to end. Replacing an existing secrets.env keeps its group and\n" +
-			"its mode without rights for others.",
+			"does not exist, and an existing key is replaced. A key that also stands in .env is set with a warning:\n" +
+			"secrets.env wins at deploy, and the value in .env stays in Git until you remove it there. The version\n" +
+			"variable of an image is refused, because updates write .env. The command waits for a run of the stack\n" +
+			"to end. Replacing an existing secrets.env keeps its group and its mode without rights for others.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 2 {
 				return usageFailure("secret set takes exactly two arguments, the stack and the key; the value is never accepted as an argument",
@@ -61,10 +63,7 @@ func newSecretCommand(program *cobracli.Program, state *notRunning, secrets *red
 				control.SecretSetArgs{Stack: stack, Key: key, Value: value}, &res); err != nil {
 				return err
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-				{Name: "stack", Value: res.Stack}, {Name: "key", Value: res.Key}, {Name: "stored", Value: true},
-				{Name: "replaced", Value: res.Replaced},
-			}})
+			return output.Encode(c.OutOrStdout(), program.Format(), secretSetObject(program.Format(), res))
 		},
 	}
 	list := &cobra.Command{
@@ -130,8 +129,24 @@ func newSecretDeleteCommand(program *cobracli.Program, state *notRunning) *cobra
 	return del
 }
 
-// secretCall answers a key that stands in .env itself: the generic mapping of key-exists belongs to the
-// service key.
+// secretSetObject is the answer of set; warnings are a list in a structured format and one text otherwise.
+func secretSetObject(format output.Format, res control.SecretResult) output.Object {
+	fields := []output.Field{
+		{Name: "stack", Value: res.Stack}, {Name: "key", Value: res.Key}, {Name: "stored", Value: true},
+		{Name: "replaced", Value: res.Replaced},
+	}
+	if len(res.Warnings) > 0 {
+		var w any = res.Warnings
+		if !structuredFormat(format) {
+			w = strings.Join(res.Warnings, " ")
+		}
+		fields = append(fields, output.Field{Name: "warnings", Value: w})
+	}
+	return output.Object{Fields: fields}
+}
+
+// secretCall answers a key that is the version variable of an image: the generic mapping of key-exists belongs
+// to the service key.
 func secretCall(c *cobra.Command, state *notRunning, command string, args, result any) error {
 	err := credentialCall(c, state, command, args, result)
 	var f *cli.Failure
@@ -139,7 +154,7 @@ func secretCall(c *cobra.Command, state *notRunning, command string, args, resul
 		var remote *control.Error
 		if errors.As(f.Cause, &remote) && remote.Code == control.CodeKeyExists {
 			return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-				NextStep: "Keep the key in one file: remove it from .env in the stacks repository, or choose another key.", Cause: f.Cause}
+				NextStep: "Keep the key in .env, where updates write the version, and choose another key for the secret.", Cause: f.Cause}
 		}
 	}
 	return err
