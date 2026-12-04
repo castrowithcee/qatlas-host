@@ -1,6 +1,6 @@
 ---
 title: Dem Remote folgen
-keywords: [folgen, Remote, abgezweigt, lokale Commits, gesichert, Ref, Branch, Abruf]
+keywords: [folgen, mergen, Remote, abgezweigt, lokale Commits, gesichert, Ref, Branch, Abruf]
 ---
 # Dem Remote folgen
 
@@ -13,4 +13,6 @@ Ein Stack-Ordner, dessen Arbeitskopie Commits hat, die dem Remote-Zweig fehlen, 
 
 Ist der Zweig oder das Remote seit dem Plan weitergerückt, läuft ein Lauf, hat ein betroffener Stack lokale Änderungen oder ist ein Merge, Rebase oder Cherry-pick offen, ändert sich nichts und der Hinweis nennt den Grund.
 
-Details: `qhost help sources`, `man qhost-source-follow-remote`.
+{merge} bietet den anderen Ausweg: Er behält die lokalen Commits im Zweig. Er stellt dieselben zwei Fragen. {yes} bei der zweiten macht aus den lokalen Commits und dem Remote-Commit einen Merge-Commit, pusht ihn und setzt den Zweig darauf. Das Ergebnis nennt den Merge-Commit. Der Push lässt sich nicht zurücknehmen. Haben beide Seiten dieselbe Datei geändert, steckt ein Secret in einem lokalen Commit oder ist git älter als 2.38, ändert sich nichts und der Hinweis nennt den Grund.
+
+Details: `qhost help sources`, `man qhost-source-follow-remote`, `man qhost-source-merge-remote`.

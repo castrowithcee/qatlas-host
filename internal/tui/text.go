@@ -64,6 +64,7 @@ const (
 	textFindingsWarningsOne  kittui.TextID = "findings.warnings.one"
 	textFindingsWarningsMany kittui.TextID = "findings.warnings.many"
 	textFindingsNotUpdated   kittui.TextID = "findings.notupdated"
+	textFindingsPatches      kittui.TextID = "findings.patches"
 
 	textStateRollbackPauseS kittui.TextID = "state.rollbackpause.short"
 	textStatePendingS       kittui.TextID = "state.pending.short"
@@ -119,6 +120,7 @@ const (
 	textDetailNoImages   kittui.TextID = "detail.noimages"
 	textItemUpdate       kittui.TextID = "item.update"
 	textItemMajor        kittui.TextID = "item.major"
+	textItemNext         kittui.TextID = "item.next"
 	textChangelogNever   kittui.TextID = "changelog.never"
 	textChangelogNone    kittui.TextID = "changelog.none"
 	textChangelogNoNotes kittui.TextID = "changelog.nonotes"
@@ -211,8 +213,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -245,24 +247,24 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.German], proposalDecideGerman())
 	maps.Copy(c[i18n.English], joinTexts(proposalKindEnglish(), proposalMoveEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(proposalKindGerman(), proposalMoveGerman()))
-	maps.Copy(c[i18n.English], joinTexts(proposalGrantEnglish(), proposalHoldEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(proposalGrantGerman(), proposalHoldGerman()))
+	maps.Copy(c[i18n.English], joinTexts(proposalGrantEnglish(), proposalHoldEnglish(), proposalUpdateEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(proposalGrantGerman(), proposalHoldGerman(), proposalUpdateGerman()))
 	maps.Copy(c[i18n.English], systemEnglish())
 	maps.Copy(c[i18n.German], systemGerman())
 	maps.Copy(c[i18n.English], folderEnglish())
 	maps.Copy(c[i18n.German], folderGerman())
 	maps.Copy(c[i18n.English], joinTexts(fileEnglish(), fileChangeEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(fileGerman(), fileChangeGerman()))
-	maps.Copy(c[i18n.English], changesEnglish())
-	maps.Copy(c[i18n.German], changesGerman())
+	maps.Copy(c[i18n.English], joinTexts(changesEnglish(), proposalSourceChangesEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(changesGerman(), proposalSourceChangesGerman()))
 	maps.Copy(c[i18n.English], proposalHostEnglish())
 	maps.Copy(c[i18n.German], proposalHostGerman())
 	maps.Copy(c[i18n.English], moveEnglish())
 	maps.Copy(c[i18n.German], moveGerman())
 	maps.Copy(c[i18n.English], folderEngineEnglish())
 	maps.Copy(c[i18n.German], folderEngineGerman())
-	maps.Copy(c[i18n.English], joinTexts(rollbackEnglish(), observeEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(rollbackGerman(), observeGerman()))
+	maps.Copy(c[i18n.English], joinTexts(rollbackEnglish(), proposalRollbackEnglish(), observeEnglish(), cancelRunEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(rollbackGerman(), proposalRollbackGerman(), observeGerman(), cancelRunGerman()))
 	maps.Copy(c[i18n.English], promoteEnglish())
 	maps.Copy(c[i18n.German], promoteGerman())
 	addLateCatalogs(c)
@@ -282,7 +284,9 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.English], secureEnglish())
 	maps.Copy(c[i18n.German], secureGerman())
 	maps.Copy(c[i18n.English], followEnglish())
+	maps.Copy(c[i18n.English], mergeEnglish())
 	maps.Copy(c[i18n.German], followGerman())
+	maps.Copy(c[i18n.German], mergeGerman())
 	maps.Copy(c[i18n.English], hookEnglish())
 	maps.Copy(c[i18n.German], hookGerman())
 	maps.Copy(c[i18n.English], hostBackupsEnglish())
@@ -395,6 +399,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsOne:  "%d warning",
 			textFindingsWarningsMany: "%d warnings",
 			textFindingsNotUpdated:   "%d not updated",
+			textFindingsPatches:      "%d patch available",
 
 			textHeaderRefreshing:   "refreshing",
 			textHeaderWindowOpen:   "maintenance window open",
@@ -438,6 +443,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailNoImages:   "No image version variables.",
 			textItemUpdate:       "update available",
 			textItemMajor:        "newer version %s",
+			textItemNext:         "next step %s",
 			textChangelogNever:   "Never checked for updates, so there are no release notes.",
 			textChangelogNone:    "No update is available, so there are no release notes.",
 			textChangelogNoNotes: "No release notes.",
@@ -594,6 +600,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsWarningsOne:  "%d Warnung",
 			textFindingsWarningsMany: "%d Warnungen",
 			textFindingsNotUpdated:   "%d nicht aktualisiert",
+			textFindingsPatches:      "%d Patch verfügbar",
 
 			textHeaderRefreshing:   "wird aktualisiert",
 			textHeaderWindowOpen:   "Wartungsfenster offen",
@@ -637,6 +644,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailNoImages:   "Keine Image-Versionsvariablen.",
 			textItemUpdate:       "Update verfügbar",
 			textItemMajor:        "neuere Version %s",
+			textItemNext:         "nächster Schritt %s",
 			textChangelogNever:   "Nie auf Updates geprüft, daher gibt es keine Release-Notes.",
 			textChangelogNone:    "Kein Update verfügbar, daher gibt es keine Release-Notes.",
 			textChangelogNoNotes: "Keine Release-Notes.",

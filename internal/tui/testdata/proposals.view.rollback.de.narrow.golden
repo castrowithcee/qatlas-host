@@ -1,0 +1,24 @@
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
+────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
+  Rückweg                                                                 p-0030
+                                                                                
+  Begründung: The update of the demo app broke the login.                       
+                                                                                
+  von          ana (1001)                                                       
+  eingereicht  10-30 18:00                                                      
+  läuft ab     11-13 18:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Vorgeschlagen                                                                 
+    Stack: demo                                                                 
+    Update-Lauf: r-0001                                                         
+                                                                                
+  Wirkung bei Anwendung jetzt                                                   
+    Der Stack demo würde auf den Stand vor dem Update-Lauf r-0001 zurückgehen.  
+    Diese Versionen würden gesetzt:                                             
+       APP_VERSION: 2.0.0 -> 1.9.0                                              
+       DB_VERSION: 16.2 -> 16.1                                                 
+    Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und kein
+esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen    

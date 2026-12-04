@@ -30,7 +30,7 @@ Example:
 Example:
   sudo qhost stack update shop`,
 
-	"stack updates": `updates lists, per stack and image version variable, the current version, the version the settings allow (available) and major_available, which is never taken automatically.
+	"stack updates": `updates lists, per stack and image version variable, the current version, the version the settings allow (available), next (the first step on the way there, when it differs) and major_available, which is never taken automatically.
 
 - Without --refresh it shows the last check with its time; --refresh asks the registries now. Both run without sudo; without root a stack is asked at most every 5 minutes and the stored result shows cached, and a grant for update.check lifts the wait for a named stack.
 - --changelog shows the release notes instead.

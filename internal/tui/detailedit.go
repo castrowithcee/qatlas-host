@@ -83,6 +83,8 @@ func (m *Model) detailAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.versionAction(id), true
 	case actMajor:
 		return m.beginMajor(), true
+	case actCancelRun:
+		return m.cancelRunKey()
 	}
 	if open := m.detailOpener(id); open != nil {
 		return open(), true
@@ -331,6 +333,7 @@ func (m *Model) detailHints() []kittui.Hint {
 			hints = append(hints, kittui.Hint{Action: actMajor, Label: textKeyMajor, Priority: 2})
 		}
 	}
+	hints = append(hints, m.cancelHints()...)
 	hints = append(hints, kittui.Hint{Action: actEdit, Label: textKeyUpdateRules, Priority: 3},
 		kittui.Hint{Action: actBackup, Label: textKeyBackupForm, Priority: 3},
 		kittui.Hint{Action: actCompose, Label: textKeyComposeForm, Priority: 3},

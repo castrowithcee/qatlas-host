@@ -285,11 +285,6 @@ func (m *Model) openPreview(p plan, covered bool) tea.Cmd {
 			wanted = append(wanted, name)
 		}
 	}
-	if m.euid() != 0 && len(wanted) > 0 {
-		// The release notes come from GitHub, which the service asks only for root: the question names the command.
-		m.askSudoChangelog(md, wanted)
-		return nil
-	}
 	if !m.setPreviewDialog(md) {
 		return nil
 	}
@@ -351,7 +346,7 @@ func (m *Model) applyPreview(msg previewMsg) tea.Cmd {
 		return nil
 	}
 	if needsRoot(msg.err) {
-		// Reading a changelog asks GitHub, which needs root, and so does the update behind it: say so at once.
+		// An older service reads the changelog for root only, and so does the update behind it: say so at once.
 		m.modal = nil
 		m.warn(m.serviceText(msg.err))
 		return nil
@@ -809,9 +804,9 @@ func (m *Model) previewLines(width int) []string {
 		case !e.done:
 			lines = append(lines, m.line(detailIndent, kittui.StyleHint, t.Lookup(textDetailLoading), width))
 		case e.err != nil:
-			lines = append(lines, m.wrapped(detailIndent, kittui.StyleFail, m.errorText(e.err), width)...)
+			lines = append(lines, m.previewFailLines(md.plan, e.err, width)...)
 		default:
-			lines = append(lines, m.changelogItemLines(e.res, width)...)
+			lines = append(lines, m.previewNoteLines(md.plan, e, width)...)
 		}
 	}
 	return lines

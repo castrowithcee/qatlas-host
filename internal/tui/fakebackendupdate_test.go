@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -19,6 +20,10 @@ func (f *fakeBackend) Changelog(ctx context.Context, args control.ChangelogArgs)
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	if res, ok := f.changelogs[stack]; ok {
+		// Like the service, major items only on request; like the backend, none otherwise.
+		res.Items = slices.DeleteFunc(slices.Clone(res.Items), func(it control.ChangelogInfo) bool {
+			return (it.Kind == control.ChangelogKindMajor) != args.Major
+		})
 		return res, nil
 	}
 	return control.ChangelogResult{Stack: stack}, nil

@@ -21,6 +21,29 @@ type NotUpdatedImage struct {
 	Kind    string
 	Reason  string
 	Fix     string
+	// Patch is the higher patch of the same release line a fixed-tag image has on the registry, "" for none.
+	// It is only a hint: qhost never takes it.
+	Patch string
+}
+
+// PatchHint is a patch the last update check found for the fixed tag Current of a service's image.
+type PatchHint struct {
+	Service, Image, Current, Available string
+}
+
+// Patches gives Check the patches found by the update checks, by stack name. A hint whose Current is no longer
+// the tag in the compose file is ignored.
+func Patches(by map[string][]PatchHint) Option { return func(o *options) { o.patches = by } }
+
+// withPatch adds the hint for the image with the fixed tag, if the checks found one.
+func (p *problem) withPatch(hints []PatchHint, tag string) {
+	for _, h := range hints {
+		if h.Service == p.img.Service && h.Image == p.img.Image && h.Current == tag && tag != "" {
+			p.img.Patch = h.Available
+			p.img.Reason += "; patch available: " + h.Available
+			return
+		}
+	}
 }
 
 // problem is why an image is not updated, and what a person would change.
@@ -43,6 +66,19 @@ func notUpdatedImages(skipped []problem) []NotUpdatedImage {
 		out = append(out, p.img)
 	}
 	return out
+}
+
+// Patches is how many images of the stack have a patch available that an update leaves alone.
+func (r Report) Patches() int {
+	n := 0
+	for _, f := range r.Functions {
+		for _, u := range f.NotUpdated {
+			if f.Name == FuncUpdate && u.Patch != "" {
+				n++
+			}
+		}
+	}
+	return n
 }
 
 // NotUpdated is how many images the update leaves alone.

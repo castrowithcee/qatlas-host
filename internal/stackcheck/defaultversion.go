@@ -9,7 +9,7 @@ import (
 
 // hints are the findings that only suggest something: the content check and the default versions.
 func hints(s stacks.Stack) []Finding {
-	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s))
+	return slices.Concat(contentHints(s), calendarLineHints(s), defaultVersionHints(s), groupHints(s))
 }
 
 // defaultVersionHints names each version variable that .env does not set and the update now takes up: the
@@ -21,7 +21,7 @@ func defaultVersionHints(s stacks.Stack) []Finding {
 	if s.Err != nil || s.EnvErr != nil || s.UpdateMode() == stacks.ModeNone {
 		return nil
 	}
-	_, floating := findingProblems(s)
+	_, floating := findingProblems(s, nil)
 	var out []Finding
 	var seen []string
 	for _, img := range s.Images {
