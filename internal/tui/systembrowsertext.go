@@ -59,8 +59,8 @@ func fileEnglish() map[kittui.TextID]string {
 		textEditFolder:      "%s is a folder. Only files are edited.",
 		textEditLink:        "%s is a link. Links are never followed; edit the target itself.",
 		textEditOther:       "%s is no regular file. It is not edited.",
-		textEditBinary:      "%s is a binary file. Only text files are edited.",
-		textEditTooLarge:    "%s is larger than %d MiB. It is not edited here.",
+		textEditBinary:      "%s is a binary file, which the editor does not open. Replace its content with another file of this host?",
+		textEditTooLarge:    "%s is larger than %d MiB, which the editor does not open. Replace its content with another file of this host?",
 		textEditAsRoot: "The editor never runs as root, and qhost runs as root without sudo here. Start it with sudo from " +
 			"your own account to edit files.",
 		textEditNoUser:   "The account with UID %d is not on this host, so the editor has no user to run as.",
@@ -102,8 +102,8 @@ func fileGerman() map[kittui.TextID]string {
 		textEditFolder:      "%s ist ein Ordner. Bearbeitet werden nur Dateien.",
 		textEditLink:        "%s ist ein Link. Links werden nie verfolgt. Bearbeite das Ziel selbst.",
 		textEditOther:       "%s ist keine normale Datei. Sie wird nicht bearbeitet.",
-		textEditBinary:      "%s ist eine Binärdatei. Bearbeitet werden nur Textdateien.",
-		textEditTooLarge:    "%s ist größer als %d MiB. Sie wird hier nicht bearbeitet.",
+		textEditBinary:      "%s ist eine Binärdatei, die der Editor nicht öffnet. Den Inhalt durch eine andere Datei dieses Hosts ersetzen?",
+		textEditTooLarge:    "%s ist größer als %d MiB, was der Editor nicht öffnet. Den Inhalt durch eine andere Datei dieses Hosts ersetzen?",
 		textEditAsRoot: "Der Editor läuft nie als root, und qhost läuft hier als root ohne sudo. Starte es mit sudo aus " +
 			"deinem eigenen Konto, um Dateien zu bearbeiten.",
 		textEditNoUser:   "Das Konto mit der UID %d gibt es auf diesem Host nicht. Der Editor hat keinen Benutzer, als der er läuft.",
