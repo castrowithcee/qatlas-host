@@ -293,7 +293,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack = containers.ownStack
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := registerInspectCommands(registry, repo, dock, projects, log); err != nil {
 		return err

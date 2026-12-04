@@ -39,7 +39,9 @@ func newChangelogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"this never affects a deployment. The table and compact formats show the first line of each release's\n" +
 			"notes; json and toon carry the full text as body. A GitHub token may be stored as the credential\n" +
 			"github.com (see qhost help credentials). 'qhost stack updates --changelog' shows the notes for all\n" +
-			"stacks. The command asks GitHub, so it needs sudo.",
+			"stacks. The command runs without sudo for an administrator in the group qhost. Without root GitHub is asked\n" +
+			"for a stack at most every 15 minutes; within that time the stored notes are shown, with the time they were\n" +
+			"fetched, and they stay readable for 30 days. The notes are text from GitHub and not checked by qhost.",
 		Args: func(c *cobra.Command, args []string) error {
 			if err := cobra.ExactArgs(1)(c, args); err != nil {
 				return err
@@ -87,7 +89,7 @@ func changelogsOfUpdates(res control.UpdatesResult) []stackChangelog {
 	return out
 }
 
-var changelogColumns = []string{"stack", "variable", "current", "target", "status", "version", "published", "name", "url", "source", "link", "reason", "omitted"}
+var changelogColumns = []string{"stack", "variable", "current", "target", "status", "version", "published", "name", "url", "source", "link", "reason", "omitted", "fetched", "stale"}
 
 func encodeChangelogs(w io.Writer, format output.Format, list []stackChangelog) error {
 	columns := append([]string(nil), changelogColumns...)
@@ -97,6 +99,18 @@ func encodeChangelogs(w io.Writer, format output.Format, list []stackChangelog) 
 		columns = append(columns, "notes")
 	}
 	return output.Encode(w, format, output.Collection{Columns: columns, Rows: changelogRows(list)})
+}
+
+// itemRow holds the columns every row of one image version variable shares.
+func itemRow(stack string, it control.ChangelogInfo) output.Row {
+	base := output.Row{"stack": stack, "variable": it.Variable, "current": it.Current, "target": it.Target, "source": it.Source}
+	if !it.Fetched.IsZero() {
+		base["fetched"] = it.Fetched.UTC().Format(time.RFC3339)
+	}
+	if it.Stale {
+		base["stale"] = true
+	}
+	return base
 }
 
 func changelogRows(list []stackChangelog) []output.Row {
@@ -114,8 +128,7 @@ func changelogRows(list []stackChangelog) []output.Row {
 			continue
 		}
 		for _, it := range s.items {
-			base := output.Row{"stack": s.name, "variable": it.Variable, "current": it.Current, "target": it.Target,
-				"source": it.Source}
+			base := itemRow(s.name, it)
 			if len(it.Releases) == 0 {
 				base["status"], base["link"], base["reason"] = statusNoNotes, it.Link, it.Reason
 				if it.Omitted > 0 {

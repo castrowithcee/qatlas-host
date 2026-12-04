@@ -330,7 +330,7 @@ func TestChangelogCacheCleanedAtStart(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		old := time.Now().Add(-72 * time.Hour)
+		old := time.Now().Add(-40 * 24 * time.Hour)
 		for _, p := range []string{stale, foreign} {
 			if err := os.Chtimes(p, old, old); err != nil {
 				t.Fatal(err)

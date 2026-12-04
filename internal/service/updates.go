@@ -42,22 +42,20 @@ type updatesService struct {
 	eng       *sourceSet
 	detector  *updates.Detector
 	changelog *changelogSource
+	// grants lets the holder of an update.check grant skip the waits; nil until the service has wired it.
+	grants *grantService
 }
 
 func registerUpdateCommands(r *control.Registry, repo *repoService, eng *sourceSet, store *credentials.Store, opts registry.Options, clog changelog.Options) (*updatesService, error) {
 	cs := newChangelogSource(store, opts, clog, filepath.Join(repo.stateDir, changelogCacheDir))
 	cs.clean()
 	s := &updatesService{repo: repo, eng: eng, detector: &updates.Detector{Credential: registryCredentialFrom(store), Options: opts}, changelog: cs}
-	// A refresh asks the registries and records their answer, and changelogs ask GitHub and fill a cache: both
-	// make the listing a write. changelog.show always asks GitHub.
-	list := inStack(reading(s.handleList), stackField)
-	list.Writes = func(raw json.RawMessage) bool {
-		var a control.UpdatesArgs
-		return decodeArgs(raw, &a) != nil || a.Refresh || a.Changelog
-	}
+	// A refresh and the release notes ask a registry or GitHub, but change nothing of a stack: they are reads,
+	// and a caller without root waits between two fresh queries (see skipsWait). The record of a refresh is
+	// serialized by the engine state lock, not by the class.
 	for name, h := range map[string]control.Command{
-		control.UpdatesListCommand: list, control.UpdateRunCommand: inStack(changing(s.handleRun), stackList),
-		control.ChangelogShowCommand:  inStack(changing(s.handleChangelog), stackField),
+		control.UpdatesListCommand: inStack(reading(s.handleList), stackField), control.UpdateRunCommand: inStack(changing(s.handleRun), stackList),
+		control.ChangelogShowCommand:  inStack(reading(s.handleChangelog), stackField),
 		control.UpdatesSuggestCommand: inStack(reading(s.handleSuggest), stackField),
 		control.ReturnCheckCommand:    inStack(reading(s.handleReturnCheck), stackField),
 		control.ReturnRunCommand:      inStack(changing(noticed(s.eng, control.ObserveActionRollback, s.handleReturn)), stackField),
@@ -132,11 +130,12 @@ func (s *updatesService) handleChangelog(ctx context.Context, raw json.RawMessag
 	cctx, cancel := context.WithTimeout(ctx, control.ChangelogTimeout)
 	defer cancel()
 	budget := &changelogBudget{left: maxChangelogBytes}
+	skip := s.skipsWait(ctx, control.ChangelogShowCommand, raw)
 	switch {
 	case a.Version != "":
-		res.Items = []control.ChangelogInfo{s.changelog.forTarget(cctx, list[0], img, a.Version, budget)}
+		res.Items = []control.ChangelogInfo{s.changelog.forTarget(cctx, list[0], img, a.Version, budget, skip)}
 	case check != nil:
-		res.Items = s.changelog.forStack(cctx, list[0], *check, budget)
+		res.Items = s.changelog.forStack(cctx, list[0], *check, budget, skip)
 	}
 	return res, nil
 }
@@ -178,17 +177,12 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		return nil, err
 	}
 
+	skip := (a.Refresh || a.Changelog) && s.skipsWait(ctx, control.UpdatesListCommand, raw)
 	var fresh map[string]engine.UpdateCheck
+	var held map[string]bool
 	if a.Refresh {
-		rctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-		defer cancel()
-		if fresh, err = s.detector.Check(rctx, list); err != nil {
-			return nil, control.NewError(control.CodeBusy, "the update check did not finish in time")
-		}
-		for name, check := range fresh {
-			if err := s.eng.RecordUpdates(name, check); err != nil {
-				return nil, errors.New("the engine state cannot be written")
-			}
+		if fresh, held, err = s.refresh(ctx, list, skip); err != nil {
+			return nil, err
 		}
 	}
 	snap, err := s.eng.Snapshot()
@@ -207,7 +201,7 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		budget = &changelogBudget{left: maxChangelogBytes}
 	}
 	for _, st := range list {
-		info := control.StackUpdates{Name: printable(st.Name), Update: st.UpdateMode(), Items: []control.UpdateInfo{}}
+		info := control.StackUpdates{Name: printable(st.Name), Update: st.UpdateMode(), Items: []control.UpdateInfo{}, Cached: held[st.Name]}
 		if st.Err != nil {
 			info.Error = printable(st.Err.Error())
 		}
@@ -218,7 +212,7 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		if ok {
 			info.Checked = check.Checked
 			if a.Changelog {
-				info.Changelogs = s.changelog.forStack(cctx, st, check, budget)
+				info.Changelogs = s.changelog.forStack(cctx, st, check, budget, skip)
 			}
 			for _, it := range check.Items {
 				info.Items = append(info.Items, control.UpdateInfo{
@@ -231,6 +225,31 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		res.Stacks = append(res.Stacks, info)
 	}
 	return res, nil
+}
+
+// refresh asks the registries for the stacks that may be asked now and records the answers. A caller without
+// root is held back per stack for registryWait since the last query; held names those stacks.
+func (s *updatesService) refresh(ctx context.Context, list []stacks.Stack, skip bool) (fresh map[string]engine.UpdateCheck, held map[string]bool, err error) {
+	held = map[string]bool{}
+	ask := make([]stacks.Stack, 0, len(list))
+	for _, st := range list {
+		if s.changelog.waits.take(waitKey("registry", st.Name), registryWait, skip) {
+			ask = append(ask, st)
+		} else {
+			held[st.Name] = true
+		}
+	}
+	rctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
+	defer cancel()
+	if fresh, err = s.detector.Check(rctx, ask); err != nil {
+		return nil, nil, control.NewError(control.CodeBusy, "the update check did not finish in time")
+	}
+	for name, check := range fresh {
+		if err := s.eng.RecordUpdates(name, check); err != nil {
+			return nil, nil, errors.New("the engine state cannot be written")
+		}
+	}
+	return fresh, held, nil
 }
 
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
