@@ -112,17 +112,20 @@ func settingsRemove(eng *sourceSet, redact func(string) string, log *slog.Logger
 }
 
 // unusedRuleWarnings names the settings entries of the stack that have no effect, with the way out of a renamed
-// variable. The settings are saved already, so a stack that cannot be read gives none.
+// variable, and the line settings update.major: direct does not apply to. The settings are saved already, so a stack that cannot be read gives none.
 func unusedRuleWarnings(ctx context.Context, eng *sourceSet, stack string) []string {
 	st, err := eng.LoadStack(ctx, stack)
-	if err != nil || len(st.UnusedRules) == 0 {
+	if err != nil {
 		return nil
 	}
 	var out []string
 	for _, u := range st.UnusedRules {
 		out = append(out, printable(u.String()))
 	}
-	return append(out, stacks.UnusedRuleFix)
+	if len(out) > 0 {
+		out = append(out, stacks.UnusedRuleFix)
+	}
+	return append(out, stacks.LineWarnings(st.Rules)...)
 }
 
 // settingsOf turns rules into their wire form, which has the field names of the file.

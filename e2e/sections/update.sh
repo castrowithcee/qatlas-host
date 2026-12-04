@@ -567,6 +567,18 @@ scenario_update() {
 	[ "$(stack_field demo-stack deployed)" = "$second_commit" ] || fail "demo-stack is not recorded as deployed at $second_commit"
 	log "scenario: stepwise update: commits $(printf '%s' "$commits" | tr '\n' ' '), backups$backups"
 
+	step 'with update.line minor a jump takes one step per release line, also with update.major direct'
+	update_reset 1.0.0 stepwise
+	settings_set demo-stack "$(demo_stack_settings 'update:\n  major: direct\n  line:\n    DEMO_APP_VERSION: minor\n')"
+	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
+	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "line update to 2.0.0 failed: $out"
+	[ "$(json_values "$out" to | tr '\n' ' ')" = '1.0.1 1.1.0 2.0.0 ' ] || fail "the jump to 2.0.0 is not one step per release line: $out"
+	[ "$(json_values "$out" result | sort -u)" = succeeded ] || fail "not every line step succeeded: $out"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 3 ] || fail 'the line update did not create exactly three commits'
+	[ "$(stack_images demo-stack)" = "$image:2.0.0" ] || fail "demo-stack does not run 2.0.0: $(stack_images demo-stack)"
+	log "scenario: line update: $out"
+
 	step 'a failing middle step ends with a revert commit, the previous step stays, later steps are not attempted'
 	update_reset 2.0.0 stepwise
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
