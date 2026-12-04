@@ -107,7 +107,6 @@ func TestChannelBackendSpeaksTheServiceCommands(t *testing.T) {
 		"windowset":     func() error { _, err := b.WindowSet(ctx, control.WindowSetArgs{}); return err },
 		"notifications": func() error { _, err := b.Notifications(ctx); return err },
 		"notifyadd":     func() error { _, err := b.NotifyAdd(ctx, control.NotifyAddArgs{}); return err },
-		"notifyset":     func() error { _, err := b.NotifySet(ctx, control.NotifySetArgs{}); return err },
 		"notifyremove":  func() error { return b.NotifyRemove(ctx, "no-channel") },
 		"notifytest":    func() error { _, err := b.NotifyTest(ctx, "no-channel"); return err },
 		"secrets":       func() error { _, err := b.Secrets(ctx, "demo-stack"); return err },
@@ -124,6 +123,12 @@ func TestChannelBackendSpeaksTheServiceCommands(t *testing.T) {
 	for name, call := range calls {
 		checkSpeaks(t, name, call())
 	}
+}
+
+func TestChannelBackendSpeaksNotifySet(t *testing.T) {
+	ctx, ep := startBackendService(t)
+	_, err := NewBackend(ep).NotifySet(ctx, control.NotifySetArgs{})
+	checkSpeaks(t, "notifyset", err)
 }
 
 func TestChannelBackendWithoutService(t *testing.T) {

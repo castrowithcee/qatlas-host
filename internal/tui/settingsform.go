@@ -393,8 +393,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 			ps = append(ps, m.bad("secret", textProblemPasswordNoUser))
 		}
 	}
-	ps = append(ps, m.addDigestInto(&args, v)...)
-	if len(ps) > 0 {
+	if ps = append(ps, m.addDigestInto(&args, v)...); len(ps) > 0 {
 		f.problems(ps...)
 		return nil
 	}
