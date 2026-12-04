@@ -170,6 +170,9 @@ func promoteCheckResult(target string, p engine.PromotePreview) control.PromoteC
 	for _, v := range p.Kept {
 		res.Kept = append(res.Kept, printable(v))
 	}
+	for _, sk := range p.Skipped {
+		res.Skipped = append(res.Skipped, control.PromoteSkipInfo{Variable: printable(sk.Variable), Reason: printable(sk.Reason)})
+	}
 	if p.Observe != nil {
 		res.Observe = &control.ObserveInfo{Commit: printable(p.Observe.Commit), Until: p.Observe.Until}
 	}

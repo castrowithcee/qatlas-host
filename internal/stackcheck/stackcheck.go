@@ -358,7 +358,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	}
 
 	f.NotUpdated = notUpdatedImages(skipped)
-	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)
+	names, shared := strings.Join(vars, ", "), sharedHint(s.Images, vars)+originHint(s.Images, vars)
 	switch {
 	case len(vars) == 0 && len(skipped) > 0:
 		f.Reason, f.Action = skipped[0].cause()+": deploy only", skipped[0].fix()

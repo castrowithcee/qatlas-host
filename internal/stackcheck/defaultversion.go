@@ -34,6 +34,9 @@ func defaultVersionHints(s stacks.Stack) []Finding {
 		if !img.Whole {
 			what = fmt.Sprintf("variable %s=%s", img.Var, img.Value)
 		}
+		if img.Origin == stacks.OriginEnvironment {
+			what += fmt.Sprintf(" (in the environment of service %s)", img.Service)
+		}
 		out = append(out, Finding{Stack: s.Name, Rule: RuleDefaultVersion, Severity: SeverityHint,
 			Cause: fmt.Sprintf("%s comes only from a default in the compose file, so an update adds it to .env with the new version and leaves the compose file unchanged", what),
 			Fix:   "No change needed. To keep this version, switch off updates in the stack settings."})

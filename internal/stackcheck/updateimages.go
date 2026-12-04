@@ -67,6 +67,20 @@ func sharedHint(images []stacks.ImageVar, vars []string) string {
 	return out
 }
 
+// originHint tells, for each of the updatable variables that stands in the environment of a service, where it
+// is and that the update pulls its image before the restart. It is "" when no variable does.
+func originHint(images []stacks.ImageVar, vars []string) string {
+	var out string
+	for _, v := range vars {
+		i := slices.IndexFunc(images, func(img stacks.ImageVar) bool { return img.Var == v && img.Origin == stacks.OriginEnvironment })
+		if i >= 0 {
+			out += "; variable " + v + " is in the environment of service " + images[i].Service +
+				", so the update pulls its image before the restart and only checks that the other services start"
+		}
+	}
+	return out
+}
+
 // secretsEnvProblem: the version variable of the image is set in secrets.env, which qhost does not update.
 func secretsEnvProblem(img stacks.ImageVar) problem {
 	return newProblem(img.Service, img.Image, SkipSecretsEnv,

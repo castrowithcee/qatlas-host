@@ -122,7 +122,7 @@ func listUpdates(c *cobra.Command, state *notRunning, limit time.Duration, a con
 	return res, nil
 }
 
-var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "error", "images"}
+var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "error", "images", "origin"}
 
 func updateRows(res control.UpdatesResult) []output.Row {
 	var rows []output.Row
@@ -152,6 +152,7 @@ func updateRows(res control.UpdatesResult) []output.Row {
 			row["variable"], row["current"], row["available"] = it.Variable, it.Current, it.Selected
 			row["major_available"], row["status"], row["error"] = it.MajorAvailable, it.Status, it.Error
 			row["images"] = strings.Join(it.Images, ",")
+			row["origin"] = it.Origin
 			rows = append(rows, row)
 		}
 	}

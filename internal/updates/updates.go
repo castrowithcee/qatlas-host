@@ -124,7 +124,7 @@ type run struct {
 }
 
 func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) engine.UpdateItem {
-	it := engine.UpdateItem{Variable: clip(img.Var), Image: clip(img.Image), Current: clip(img.Value)}
+	it := engine.UpdateItem{Variable: clip(img.Var), Image: clip(img.Image), Current: clip(img.Value), Origin: img.Origin}
 	fail := func(status, text string) engine.UpdateItem {
 		it.Status, it.Error = status, text
 		return it

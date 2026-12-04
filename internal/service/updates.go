@@ -235,7 +235,7 @@ func updateInfos(items []engine.UpdateItem) []control.UpdateInfo {
 		out = append(out, control.UpdateInfo{
 			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
 			Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
-			Status: printable(it.Status), Error: printable(it.Error),
+			Status: printable(it.Status), Error: printable(it.Error), Origin: printable(it.Origin),
 		})
 	}
 	return out
