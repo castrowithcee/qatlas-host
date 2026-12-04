@@ -93,6 +93,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"gitrepo/remote.go", "git metadata in the working copy, git's format"},
 	{"hookservice/service.go", "empty marker files, which hold no content"},
 	{"hostkey/hostkey.go", "known_hosts in OpenSSH format"},
+	{"hostkey/replace.go", "known_hosts and its backup copy, both in OpenSSH format"},
 	{"releasegate/main.go", "the step outputs of a GitHub Actions job, in the format of GitHub Actions"},
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},

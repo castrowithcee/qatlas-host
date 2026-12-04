@@ -50,6 +50,8 @@ type settingsForm struct {
 	// user is what a form of System > Users is about, group what a form of System > Groups is about.
 	user  *userForm
 	group *hostadmin.Group
+	// rekey is the host key a rekey form is about.
+	rekey *rekeyFlow
 	// folder is the folder a form of System > Folders changes.
 	folder *hostadmin.Folder
 	// hprop is the proposal of the host a password form belongs to.

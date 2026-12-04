@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strings"
+
 	tea "charm.land/bubbletea/v2"
 
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -27,6 +29,8 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitFileForm(f, v)
 	case formProposalPassword:
 		return m.submitProposalPassword(f, v)
+	case formRekey:
+		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
 	}
 	return nil
 }
