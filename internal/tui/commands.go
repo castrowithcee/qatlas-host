@@ -37,7 +37,7 @@ func (m *Model) commands() []kittui.Command {
 // it. Elsewhere the reason names the area it belongs to, when there is one.
 func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(kittui.Context) (bool, string) {
 	return func(kittui.Context) (bool, string) {
-		if id == actDoctor {
+		if id == actDoctor || id == actSelfUpdate {
 			return true, ""
 		}
 		// The tab of an area takes a click while the General form has the keys, and the click is its way there.
