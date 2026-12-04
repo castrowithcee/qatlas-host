@@ -1,13 +1,17 @@
 package cli
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-kit/output"
+
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/registry/registrytest"
 )
@@ -126,5 +130,43 @@ func TestChangelogCommandToChosenVersion(t *testing.T) {
 	if code, _, stderr := run(t, "stack", "changelog", "demo-stack", "--version", "1.3.0", "--var", "OTHER_VERSION"); code == 0 ||
 		!strings.Contains(stderr, "no image version variable OTHER_VERSION") {
 		t.Fatalf("unknown --var: %d %q", code, stderr)
+	}
+}
+
+func TestEncodeChangelogsExcerpt(t *testing.T) {
+	excerpt := changelog.ExcerptNotice + "\n## Breaking Changes\n- The sample cache service is required"
+	list := []stackChangelog{{name: "demo-stack", items: []control.ChangelogInfo{{
+		Variable: "DEMO_APP_VERSION", Current: "1.2.3", Target: "2.0.0",
+		Releases: []control.ChangelogRelease{
+			{Version: "2.0.0", Body: "## Breaking Changes\n- The sample cache service is required", Excerpt: excerpt},
+			{Version: "1.3.0", Body: "- a fix"},
+		},
+	}}}}
+
+	var buf bytes.Buffer
+	if err := encodeChangelogs(&buf, output.FormatJSON, list); err != nil {
+		t.Fatal(err)
+	}
+	var rows []map[string]any
+	if err := json.Unmarshal(buf.Bytes(), &rows); err != nil {
+		t.Fatalf("%v\n%s", err, buf.String())
+	}
+	if len(rows) != 2 || rows[0]["excerpt"] != excerpt {
+		t.Fatalf("rows = %v", rows)
+	}
+	if e, ok := rows[1]["excerpt"]; ok && e != "" {
+		t.Fatalf("release without keywords has excerpt %v", e)
+	}
+
+	flat := changelog.ExcerptNotice + " | ## Breaking Changes | - The sample cache service is required"
+	for _, f := range []output.Format{output.FormatTable, output.FormatCompact} {
+		buf.Reset()
+		if err := encodeChangelogs(&buf, f, list); err != nil {
+			t.Fatal(err)
+		}
+		// Compact escapes the separator inside a cell.
+		if !strings.Contains(strings.ReplaceAll(buf.String(), `\|`, "|"), flat) {
+			t.Fatalf("format %v lacks %q:\n%s", f, flat, buf.String())
+		}
 	}
 }

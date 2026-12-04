@@ -11,7 +11,7 @@
 ║       4        ║ │       0        │ │       1        │
 ╚════════════════╝ ╰────────────────╯ ╰────────────────╯
 ╭─ Findings ─────╮ ╭─ Updates ──────╮ ╭─ Unhealthy ────╮
-│       1        │ │       2        │ │       0        │
+│       3        │ │       2        │ │       0        │
 ╰────────────────╯ ╰────────────────╯ ╰────────────────╯
 ╭─ Proposals ──────────────────────────────────────────╮
 │                          0                           │
@@ -21,14 +21,14 @@
   Deploy service  reachable                             
   Attention                                             
   photo-album  rollback                                 
+  demo-stack   ⚠ warnings                               
+  wiki         ⚠ warnings                               
   Recent runs                                           
   web-shop     10-30 15:00  running                     
   demo-stack   10-30 14:02  succeeded                   
   web-shop     10-30 12:00  rolled back                 
   photo-album  10-29 03:10  rollback failed             
   demo-stack   10-29 02:00  failed                      
-                                                        
-                                                        
                                                         
                                                         
                                                         
