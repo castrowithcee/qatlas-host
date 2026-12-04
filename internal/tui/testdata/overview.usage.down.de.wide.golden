@@ -4,7 +4,7 @@
   Auslastung                                                                                                            
   Der Host-Dienst ist nicht erreichbar. Fehler: keine Verbindung zum Dienst: connection refused                         
 ╔═ > Laufend ════════════════╗ ╭─ Gestoppt ────────────────╮ ╭─ Pausiert ────────────────╮ ╭─ Befunde ─────────────────╮
-║             4              ║ │             0             │ │             1             │ │             1             │
+║             4              ║ │             0             │ │             1             │ │             3             │
 ╚════════════════════════════╝ ╰───────────────────────────╯ ╰───────────────────────────╯ ╰───────────────────────────╯
 ╭─ Updates ────────────────────────────╮ ╭─ Nicht gesund ──────────────────────╮ ╭─ Vorschläge ────────────────────────╮
 │                  2                   │ │                  0                  │ │                  0                  │

@@ -186,6 +186,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		if err := registerAuditCommands(registry, auditDir); err != nil {
 			return err
 		}
+		if err := registerStateCheck(registry, cfg.StateDir); err != nil {
+			return err
+		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
 	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
@@ -296,7 +299,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	grantSvc.containerStack = containers.ownStack
 	projects, _ := cfg.Deployer.(projectRunner)
-	if err := registerInspectCommands(registry, repo, dock, projects, log); err != nil {
+	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{
