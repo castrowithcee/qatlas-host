@@ -34,3 +34,30 @@ func TestUpdateShowsPatchHintOfFixedTag(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateShowsNewerImageHintOfFloatingAndIncompleteTags(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n" +
+		"  web:\n    image: registry.example.test/demo/web:latest\n  db:\n    image: registry.example.test/demo/db:16-alpine\n"
+	list := load(t, with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DEMO_VERSION=1.2.3\n"}))
+	d := "sha256:" + strings.Repeat("a", 64)
+	hints := []PatchHint{
+		{Service: "web", Image: "registry.example.test/demo/web", Current: "latest", Available: d, Newer: true},
+		{Service: "db", Image: "registry.example.test/demo/db", Current: "16-alpine", Available: d, Newer: true},
+	}
+	reps, err := Check(context.Background(), list, fakeGit{}, true, Patches(map[string][]PatchHint{list[0].Name: hints}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	for _, u := range function(reps[0], FuncUpdate).NotUpdated {
+		if u.Newer {
+			n++
+			if u.Patch != "" || !strings.Contains(u.Reason, "newer image under the same tag") {
+				t.Errorf("image %+v", u)
+			}
+		}
+	}
+	if n != 2 || reps[0].Patches() != 2 {
+		t.Fatalf("newer images %d, count %d", n, reps[0].Patches())
+	}
+}

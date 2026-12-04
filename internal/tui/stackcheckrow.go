@@ -12,12 +12,12 @@ func notUpdatedCount(rep control.StackReport) int {
 	return 0
 }
 
-// patchCount is how many images of the checked stack have a patch available.
+// patchCount is how many images of the checked stack have a patch or a newer image available.
 func patchCount(rep control.StackReport) int {
 	n := 0
 	for _, f := range rep.Functions {
 		for _, u := range f.NotUpdated {
-			if f.Function == "update" && u.Patch != "" {
+			if f.Function == "update" && (u.Patch != "" || u.Newer) {
 				n++
 			}
 		}
