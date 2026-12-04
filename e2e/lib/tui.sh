@@ -137,8 +137,8 @@ tui_walk_down() {
 	done
 }
 
-# tui_adopt_own answers the first question of a takeover, which the interface asks while a source of the engine of
-# the project could take it in: the project becomes a source of its own.
+# tui_adopt_own answers the first question of a takeover, which the interface always asks: the project becomes a
+# source of its own.
 tui_adopt_own() {
 	tui_wait 'Take over as' 30
 	tui_wait 'a source of its own' 10
