@@ -21,4 +21,4 @@
 error: the fetch of /srv/stacks-example failed: the     
 service refused the request: cannot reach               
 git.example.test: connection refused                    
-enter details  / search  q quit  ? help  k keys         
+enter details  / search  q quit  ? help  k actions      

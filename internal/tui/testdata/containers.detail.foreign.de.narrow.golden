@@ -21,4 +21,4 @@
 │ kein Healthcheck                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Ports ──────────────────────────────────────────────────────────────────────╮
-esc Zurück  X stop  Z restart  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten
+esc Zurück  X stop  Z restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen      

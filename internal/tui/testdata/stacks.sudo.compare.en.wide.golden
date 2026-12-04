@@ -37,4 +37,4 @@
 │ last poll: Fri 2026-10-30 14:25                                                                                      │
 │ poll failed: the working copy has uncommitted changes in demo/compose.yaml                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-? help  k keys                                                                                                       1/6
+? help  k actions                                                                                                    1/6

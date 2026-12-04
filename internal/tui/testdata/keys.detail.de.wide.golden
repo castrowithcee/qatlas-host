@@ -3,7 +3,7 @@
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ ^ Registries prüfen ] [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
-  demo-stack        ╔═ Tasten ═════════════════════════════════════════════════════════════════════╗                    
+  demo-stack        ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
                     ║ / suchen…                                                                    ║                    
   Modus    automatis║                                                                              ║                    
   Zustand  deployt  ║ Bewegen und wählen                                                           ║                    
@@ -44,4 +44,4 @@
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │
-e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden  ? Hilfe  k Tasten
+e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

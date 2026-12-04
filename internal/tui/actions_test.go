@@ -505,8 +505,8 @@ func TestQuitStillWorksUnderAQuestion(t *testing.T) {
 	}
 }
 
-// The help lists no keys of its own; its page ends with the way to the key overview.
-func TestHelpListsNoKeysAndNamesTheKeyOverview(t *testing.T) {
+// The help lists no keys of its own; its page ends with the way to the action overview.
+func TestHelpListsNoKeysAndNamesTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	send(m, "?")
 	// The action bar behind the help shows pause, while no screen offers unpin, so only a key list names it.

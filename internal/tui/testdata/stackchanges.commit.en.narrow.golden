@@ -21,4 +21,4 @@
   ╚══════════════════════════════════════════════════╝  
   it. New files in a read-only mounted configuration    
   folder are part of it.                                
-? help  k keys                                          
+? help  k actions                                       
