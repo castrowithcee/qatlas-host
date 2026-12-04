@@ -24,9 +24,14 @@ type fileWorld struct {
 	chownErr error
 	// after runs once a write succeeded, to simulate a failure after the step changed the host.
 	after func(Command) error
+	// beforeReplace runs before a file-replace step, to change a file between the capture and the step.
+	beforeReplace func()
 }
 
 func (w *fileWorld) Run(_ context.Context, c Command) ([]byte, error) {
+	if w.beforeReplace != nil && c.Argv[0] == stepFileReplace {
+		w.beforeReplace()
+	}
 	if err := runFileStep(c, w.ops()); err != nil {
 		return nil, err
 	}
