@@ -26,6 +26,8 @@ type pending struct {
 	ev Event
 	at time.Time
 	t  *tracker
+	// note, if set, is the whole text of a digest entry that stands for several events.
+	note string
 }
 
 // tracker calls the Delivered function of an event once each of its channels had its try.

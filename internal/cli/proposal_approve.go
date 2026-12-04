@@ -159,6 +159,7 @@ var proposalApprovers = map[string]func(c *cobra.Command, program *cobracli.Prog
 	control.ProposalKindWindow:        approveWindow,
 	control.ProposalKindNotifyChannel: approveNotifyChannel,
 	control.ProposalKindGrant:         approveGrant,
+	control.ProposalKindStackHold:     approveStackHold,
 	control.ProposalKindSourceMove:    approveSourceMove,
 	control.ProposalKindRollback:      approveRollback,
 }
