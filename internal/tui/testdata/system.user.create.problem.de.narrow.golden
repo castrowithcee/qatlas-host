@@ -10,12 +10,12 @@ Der Benutzer muss das Startpasswort beim ersten Login ändern.
 > Name            ║ cleo_                                                      ║
                   ╚════════════════════════════════════════════════════════════╝
                   Kleinbuchstaben, Ziffern, _ und -, höchstens 32.              
-                  [!] Diesen Benutzer gibt es schon. - Korrigiere das Feld.     
+                  [!] Diesen Benutzer gibt es schon. Wähle einen anderen Namen. 
+                  Korrigiere das Feld.                                          
                   ╭────────────────────────────────────────────────────────────╮
   Startpasswort   │ (eingegeben, verborgen)                                    │
                   ╰────────────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -96,7 +96,7 @@ func (u userActions) planGroupCreate(args []string, _ []byte) (Plan, error) {
 				return nil, err
 			}
 			if _, ok := findGroup(groups, name); ok {
-				return nil, Refusef("the group %s exists already", name)
+				return nil, Refusef("the group %s exists already"+wayOtherName, name)
 			}
 			return json.Marshal(groupState{Name: name, GID: anyUID, Members: []string{}})
 		},
@@ -408,7 +408,7 @@ func (u userActions) renamePlan(st renameState, sentence string) Plan {
 				return nil, Refusef("the group %s is addressed by its name for administrator rights and access to qhost and is never renamed", st.Old)
 			}
 			if _, taken := findGroup(groups, st.New); taken {
-				return nil, Refusef("the group %s exists already", st.New)
+				return nil, Refusef("the group %s exists already"+wayOtherName, st.New)
 			}
 			members, gid, captured = g.members, g.gid, true
 			return json.Marshal(renameState{Old: st.Old, New: st.New, GID: g.gid})

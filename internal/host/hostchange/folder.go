@@ -274,9 +274,9 @@ func (f folderActions) planSetPermissions(args []string, _ []byte) (Plan, error)
 	system := IsSystemPath(path)
 	switch {
 	case isPseudoFS(path):
-		return Plan{}, Refusef("%s is a virtual file system; its permissions are not changed", path)
+		return Plan{}, Refusef("%s is a virtual file system; its permissions are not changed"+reasonVirtualFS, path)
 	case recursive && isSystemRoot(path):
-		return Plan{}, Refusef("%s is a system path and not changed together with everything below it", path)
+		return Plan{}, Refusef("%s is a system path and not changed together with everything below it"+reasonSystemRoot, path)
 	case system && !ack:
 		return Plan{}, Refusef("%s is a system path; changing it needs the acknowledgement of the system path", path)
 	}
