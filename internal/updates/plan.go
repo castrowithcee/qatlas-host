@@ -166,7 +166,7 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		if target == "" && failed[img.Var] != "" && slices.Contains(path, failed[img.Var]) {
 			continue
 		}
-		if text := notWritable(img); text != "" {
+		if text := notWritable(st, img); text != "" {
 			return nil, refuse(img.Var, text)
 		}
 		from := img.Value

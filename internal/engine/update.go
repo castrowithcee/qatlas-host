@@ -204,7 +204,7 @@ func (e *Engine) updateBase(ctx context.Context, b Binding, name, folder, head s
 func checkPlan(st stacks.Stack, steps []VersionStep) error {
 	values := map[string]string{}
 	for _, img := range st.Images {
-		if img.Source == stacks.SourceEnv {
+		if img.Source != stacks.SourceUnset {
 			values[img.Var] = img.Value
 		}
 	}
@@ -290,24 +290,38 @@ func (r *run) advance(ctx context.Context) error {
 }
 
 // commitEdit is the message and the .env edit of the run's version commit: one variable for an update step,
-// every variable of a return.
+// every variable of a return. A variable without a line in .env gets one, and the message names it; a return
+// removes the line its update added.
 func (r *run) commitEdit() (string, func([]byte) ([]byte, error)) {
 	steps, verb := []VersionStep{*r.change}, "Update"
+	var unset []string
 	if r.back != nil {
-		steps, verb = r.back.changes, "Return"
+		steps, verb, unset = r.back.changes, "Return", r.back.unset
 	}
 	parts := make([]string, len(steps))
 	for i, s := range steps {
 		parts[i] = fmt.Sprintf("%s from %s to %s", s.Variable, s.From, s.To)
+		_, has := r.st.Env[s.Variable]
+		switch {
+		case slices.Contains(unset, s.Variable):
+			parts[i] += fmt.Sprintf(" (removed the line %s from %s)", s.Variable, envName)
+		case !has:
+			parts[i] += fmt.Sprintf(" (added the line %s=%s to %s)", s.Variable, r.envValue(s.Variable, s.To), envName)
+		}
 	}
 	message := fmt.Sprintf("%s %s %s", verb, r.st.Name, strings.Join(parts, "; "))
 	if r.back != nil && r.back.message != "" {
 		message = r.back.message
 	}
 	edit := func(old []byte) ([]byte, error) {
-		var err error
 		for _, s := range steps {
-			if old, err = envfile.Set(old, s.Variable, s.To); err != nil {
+			var err error
+			if slices.Contains(unset, s.Variable) {
+				old, err = envfile.Remove(old, s.Variable)
+			} else {
+				old, err = r.setVersion(old, s)
+			}
+			if err != nil {
 				return nil, err
 			}
 		}

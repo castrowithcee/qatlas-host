@@ -107,8 +107,8 @@ func TestPlanRefusals(t *testing.T) {
 	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": planTags}})
 	d := detector(srv.URL, anonymous)
 	app := imgVar("APP_VERSION", host+"/demo/app", "2.0.0")
-	defaulted := app
-	defaulted.Source = stacks.SourceDefault
+	unset := app
+	unset.Source = stacks.SourceUnset
 	filtered := planStack("minor", stacks.MajorStepwise, app)
 	filtered.Rules.Update.Tags = map[string]*regexp.Regexp{"APP_VERSION": regexp.MustCompile(`^2\.`)}
 	for _, tc := range []struct {
@@ -129,7 +129,7 @@ func TestPlanRefusals(t *testing.T) {
 			return st
 		}()},
 		{"no rules", "", PlanRefused, stacks.Stack{Name: "web", Images: []stacks.ImageVar{app}}},
-		{"not in .env", "", PlanRefused, planStack("minor", stacks.MajorStepwise, defaulted)},
+		{"not in .env", "", PlanRefused, planStack("minor", stacks.MajorStepwise, unset)},
 		{"registry", "", PlanRegistry, planStack("minor", stacks.MajorStepwise, imgVar("APP_VERSION", host+"/demo/missing", "2.0.0"))},
 	} {
 		got, err := d.Plan(context.Background(), tc.st, tc.target, "", nil)
