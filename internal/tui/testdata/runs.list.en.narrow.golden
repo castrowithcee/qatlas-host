@@ -11,4 +11,4 @@
   demo-stack   10-29 02:00  failed           poll       
   mail-relay   10-28 03:10  succeeded        poll       
   wiki         10-27 03:10  succeeded        manual     
-enter log  / search  R reload  q quit  ? help  k keys   
+enter log  / search  R reload  q quit  ? help  k actions

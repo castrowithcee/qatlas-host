@@ -37,4 +37,4 @@
     A .gitignore is created with the 2 paths left out in a block marked by qhost, and the first commit holds it. No     
     other file in the folder is written.                                                                                
     No permission changes: the service can write already.                                                               
-y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys                                      ↑/↓ scroll  36/40
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions                                   ↑/↓ scroll  36/40

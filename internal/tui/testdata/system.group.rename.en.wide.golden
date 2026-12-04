@@ -37,4 +37,4 @@ Configurations such as sudoers address a group by its name; they keep the old na
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
-F2 save  esc discard  F9 help  F4 keys                                          tab next field  shift+tab previous field
+F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field

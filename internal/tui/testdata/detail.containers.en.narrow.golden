@@ -21,4 +21,4 @@
 │   example.invalid/db:16  1m                                                  │
 │   command: pg_isready -h localhost                                           │
 │   last result 2030-01-02 03:04:06, exit code 1: localhost:5432 - no response │
-^ check registries  e update rules  b backup  R reload  q quit  ? help  k keys  
+^ check registries  e update rules  R reload  q quit  ? help  k actions         

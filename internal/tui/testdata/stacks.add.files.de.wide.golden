@@ -21,4 +21,4 @@
     demo/data: bind-mount (Stack demo)                                                                                  
     demo/notes.txt: not-referenced                                                                                      
                                                                                                                         
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Tasten                              ↑/↓ Scrollen  20/35
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen                            ↑/↓ Scrollen  20/35

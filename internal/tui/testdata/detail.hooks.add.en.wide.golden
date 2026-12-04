@@ -61,4 +61,4 @@
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
 │   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-? help  k keys                                                                                                     58/66
+? help  k actions                                                                                                  58/66

@@ -21,4 +21,4 @@
 │   20261030T140200Z-0000000c                          │
 │ failed  10-29 02:00  poll  850ms                     │
 │   20261029T020000Z-00000010                          │
-^ check registries  R reload  q quit  ? help  k keys    
+^ check registries  R reload  q quit  ? help  k actions 

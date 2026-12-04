@@ -21,4 +21,4 @@
 │   line 4                                                                     │
 │   line 5                                                                     │
 │   [output shortened]                                                         │
-esc back  S start  , stack detail  m menu  R reload  q quit  ? help  k keys     
+esc back  S start  , stack detail  m menu  R reload  q quit  ? help  k actions  

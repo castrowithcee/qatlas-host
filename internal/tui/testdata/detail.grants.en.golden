@@ -45,4 +45,4 @@
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
-^ check registries  e update rules  b backup  R reload  q quit  ? help  k keys  
+^ check registries  e update rules  R reload  q quit  ? help  k actions         

@@ -37,4 +37,4 @@
 │ $ chown -h -- 1000:1000 /srv/media                                                                                   │
 │ $ chmod -- 0755 /srv/media                                                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-/ Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten                              ↑/↓ Auswählen  1/3
+/ Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                            ↑/↓ Auswählen  1/3

@@ -21,4 +21,4 @@
     env files: the running containers use /srv/demo-foreign/.env, a deploy would
     pass -                                                                      
     The first deploy would create new containers instead of taking over the     
-y yes, do it  n/esc/enter cancel  ? help  k keys               ↑/↓ scroll  20/36
+y yes, do it  n/esc/enter cancel  ? help  k actions            ↑/↓ scroll  20/36

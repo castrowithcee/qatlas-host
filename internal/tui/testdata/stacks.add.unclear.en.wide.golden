@@ -21,4 +21,4 @@
     checked before anything is pushed.                                                                                  
     [ ] demo/acme.json: writable-file                                                                                   
     [ ] demo/secrets/db.txt: secrets-file                                                                               
-y yes, do it  w with a remote  c choose files  n/esc/enter cancel  ? help  k keys                      ↑/↓ scroll  20/40
+y yes, do it  w with a remote  c choose files  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll  20/40

@@ -37,4 +37,4 @@
     A .gitignore is created with the 2 paths left out in a block marked by qhost, and the first commit holds it. No     
     other file in the folder is written.                                                                                
     3 paths get the group of the service account with group write; the owner stays                                      
-y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys                                      ↑/↓ scroll  36/37
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions                                   ↑/↓ scroll  36/37

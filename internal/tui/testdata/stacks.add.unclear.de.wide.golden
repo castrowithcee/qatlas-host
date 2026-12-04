@@ -21,4 +21,4 @@
     Sie bleiben draußen, solange du sie nicht wählst; die Wahl plant den Ordner neu. Eine gewählte Datei mit Secret-    
     Inhalt wird vor jedem Push weiter geprüft.                                                                          
     [ ] demo/acme.json: writable-file                                                                                   
-y ja, ausführen  w mit Remote  c Dateien wählen  n/esc/enter abbrechen  ? Hilfe  k Tasten            ↑/↓ Scrollen  20/41
+y ja, ausführen  w mit Remote  c Dateien wählen  n/esc/enter abbrechen  ? Hilfe  k Aktionen          ↑/↓ Scrollen  20/41

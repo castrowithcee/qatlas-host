@@ -44,4 +44,4 @@
 │ fehlgeschlagen  10-29 02:00  poll  850ms                                                                             │
 │   20261029T020000Z-00000010                                                                                          │
 │   compose pull failed: registry unreachable                                                                          │
-e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  d Geheimnis löschen  R Neu laden  q Beenden  ? Hilfe  k Tasten
+e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

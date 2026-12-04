@@ -21,4 +21,4 @@
     Env-Dateien: Die laufenden Container nutzen /srv/demo-foreign/.env, ein     
     Deploy übergäbe -                                                           
     Der erste Deploy legte neue Container an, statt die laufenden zu übernehmen.
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten    ↑/↓ Scrollen  20/35
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  20/35

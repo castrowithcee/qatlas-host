@@ -187,7 +187,7 @@ type Model struct {
 	modal                                     *modal
 	run                                       *running
 	modalGen, runGen, rollbackGen, promoteGen int
-	stale, helpOpen                           bool // helpOpen is also set while the key overview is open
+	stale, helpOpen                           bool // helpOpen is also set while the action overview is open
 	edge                                      windowEdgeTimer
 	// after starts a timer and pulse the timer of the running work in the header; tests replace both.
 	after, pulse func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
@@ -196,7 +196,7 @@ type Model struct {
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
 	help     *kittui.Help
-	keyOv    *kittui.KeyOverview
+	actionOv *kittui.ActionOverview
 	// pnav is the overview or choice the path navigation opened; nil, or closed, when none shows.
 	pnav *kittui.PathNav
 	// cmdline is the open command line, nil while it is closed.

@@ -21,4 +21,4 @@
     Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.                                      
     9 paths get the group of the service account with group write; the owner stays                                      
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-y weiter  n/esc/enter abbrechen  ? Hilfe  k Tasten                                                          ↑/↓ Scrollen
+y weiter  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                                        ↑/↓ Scrollen

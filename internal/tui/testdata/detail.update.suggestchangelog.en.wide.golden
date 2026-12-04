@@ -37,4 +37,4 @@
                                                                                                                         
   The repository is named by the image label of the running version. e takes it over as an entry. It counts only once   
   the form is saved.                                                                                                    
-n add  e edit  d remove  esc done  ? help  k keys                                                                       
+n add  e edit  d remove  esc done  ? help  k actions                                                                    

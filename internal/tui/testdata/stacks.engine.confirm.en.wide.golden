@@ -37,4 +37,4 @@
     other file in the folder is written.                                                                                
     3 paths get the group of the service account with group write; the owner stays                                      
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
-y yes, do it  w with a remote  n/esc/enter cancel  ? help  k keys                                             ↑/↓ scroll
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions                                          ↑/↓ scroll

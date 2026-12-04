@@ -21,4 +21,4 @@
 │       photo-album-web-1  ok       example.invalid/phot…  10m       0         │
 ╰──────────────────────────────────────────────────────────────────────────────╯
   Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                       
-enter Details  / Suchen  S start  R Neu laden  q Beenden  ? Hilfe  k Tasten     
+enter Details  / Suchen  S start  R Neu laden  q Beenden  ? Hilfe  k Aktionen   

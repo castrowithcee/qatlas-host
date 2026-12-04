@@ -21,4 +21,4 @@
       docker      999    ada                                                    
       nogroup     65534  nobody                                                 
                                                                                 
-enter members  / search  m menu  R reload  1-7 area  q quit  ? help  k keys     
+enter members  / search  m menu  R reload  1-7 area  q quit  ? help  k actions  

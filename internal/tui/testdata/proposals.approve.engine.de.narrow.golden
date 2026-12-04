@@ -21,4 +21,4 @@
     Ein Deploy würde in rootless:alice eine zweite Gruppe starten und die       
     anderen weiterlaufen lassen; nichts verschiebt sie.                         
     Eigentümer: root, Gruppe: root, Modus: 0755                                 
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Tasten    20/54
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen  20/54
