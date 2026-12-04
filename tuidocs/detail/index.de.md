@@ -4,7 +4,7 @@ keywords: [Stack-Details, Versionen, Backups, Webhooks, Freigaben, Update-Regeln
 ---
 # Stack-Details
 
-Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen.
+Die Details sind die Ansicht eines Stacks, kein Bereich. Sie zeigen den Stack, den du in Stacks mit {enter} oder in Container und Läufe mit {stackdetail} gewählt hast: seinen Modus, Zustand und seine Befunde, dann je ein Feld für Image-Versionen, Container, Changelog, Secrets, Webhooks, Freigaben, Backups, Größe, Letzte Läufe und Funktionen. Markierungen über den Feldern zeigen, solange sie zutreffen, einen gestoppten Stack, fehlende Datenordner, einen Ausfall, eine Reparatur, eine Beobachtung und übersprungene Versionen. Die Zeile Letztes Fenster nennt das Ergebnis des letzten Wartungsfensters für den Stack mit Zeit, dem Grund eines Überspringens und den Fenstern in Folge, die übersprungen wurden. Sie fehlt, bis ein Fenster dem Stack ein Ergebnis gegeben hat.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} und {last} blättern, und {up} ganz oben führt zur Unterreiter-Zeile. {reload} liest alles neu. {back} führt zurück in den Bereich, aus dem du sie geöffnet hast.
 
@@ -12,7 +12,7 @@ Die Unterreiter-Zeile hält die Seiten Übersicht, Update-Regeln, Backup, Compos
 
 In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage. Vor der Antwort ändert sich nichts:
 
-- {updatemajor} aktualisiert einmalig auf die neueste Major-Version. Es geht nur, solange eine neuere Major-Version bekannt ist. Die Obergrenze bleibt.
+- {updatemajor} aktualisiert einmalig auf die neueste Version außerhalb der Regeln. Es geht nur, solange eine solche Version bekannt ist. Die Obergrenze bleibt.
 - {removesettings} entfernt alle Einstellungen des Stacks.
 - {datadirs} legt die fehlenden Datenordner an. Es wirkt nur, solange das Feld welche listet.
 - {new} setzt ein Secret und {delete} löscht eines.

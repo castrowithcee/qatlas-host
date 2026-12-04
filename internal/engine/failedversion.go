@@ -57,7 +57,7 @@ func (r *run) trackVersions(cur *StackState, rec RunRecord, now time.Time) {
 		}
 	case rec.Result == ResultRolledBack && r.undo != nil:
 		cur.lockVersion(r.undo.Variable, r.undo.Version)
-	case rec.Result == ResultRolledBack && r.change != nil && r.back == nil:
+	case rec.Result == ResultRolledBack && r.change != nil && r.locksVersion():
 		cur.lockVersion(r.change.Variable, r.change.To)
 	}
 	if d := r.st.ObserveTime(); (rec.Result == ResultSucceeded || rec.Result == ResultNotReady) && changesVersions(rec.Trigger) && d > 0 {
@@ -68,6 +68,10 @@ func (r *run) trackVersions(cur *StackState, rec RunRecord, now time.Time) {
 		}
 	}
 }
+
+// locksVersion says whether a rolled-back step locks its version: a promotion or a return never does, nor a run
+// that Cancel ended, since the version did not fail.
+func (r *run) locksVersion() bool { return r.back == nil && !r.cancelled }
 
 // liftsLock reports whether a successful update to version lifts the lock on locked: only the locked version
 // itself or a higher one does. Versions that cannot be compared lift it only when equal.

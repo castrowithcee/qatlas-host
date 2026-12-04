@@ -1,4 +1,4 @@
-◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                          ⠋ Run web-shop 0:42  [esc] back
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
   (Overview)  Update rules   Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
@@ -45,4 +45,4 @@
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
-^ check registries  e update rules  b backup  R reload  q quit  ? help  k keys  
+^ check registries  e update rules  R reload  q quit  ? help  k actions         

@@ -112,7 +112,8 @@ func (d *Detector) PromoteDigest() engine.ManifestDigest {
 // variable, or the stack's only one when variable is empty; no other variable is considered. A move across
 // major versions under update.major stepwise visits the highest version of every major version on the way.
 // A variable that is the tag of several images only moves to a version every one of them has, and a failed
-// listing of any of them fails the variable. The variables keep the order of the stack's images; a stack with nothing to update has no steps. It only
+// listing of any of them fails the variable. The same holds for the variables of an update group; a variable of a
+// group is refused for now (notWritable), as no run moves a group yet. The variables keep the order of the stack's images; a stack with nothing to update has no steps. It only
 // reads.
 //
 // Without target, a variable is left out when its path would visit the version failed[variable], a version
@@ -166,7 +167,7 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		if path = beforeLocked(path, target, failed[img.Var]); len(path) == 0 {
 			continue
 		}
-		if text := notWritable(img); text != "" {
+		if text := notWritable(st, img); text != "" {
 			return nil, refuse(img.Var, text)
 		}
 		from := img.Value

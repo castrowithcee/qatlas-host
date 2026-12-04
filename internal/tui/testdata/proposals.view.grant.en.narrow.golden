@@ -1,4 +1,4 @@
-◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                          ⠋ Run web-shop 0:42  [esc] back
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
 ────────────────────────────────────────────────────────────────────────────────
                                          [ e expiry ] [ N reject ] [ A approve ]
@@ -21,4 +21,4 @@
     backup of the stack: set up                                                 
     health check of the stack: not set up                                       
     !! An update started with this grant commits and pushes to the source of the
-esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   ↑/↓ scroll  19/20
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/20

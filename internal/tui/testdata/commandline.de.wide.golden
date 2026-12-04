@@ -1,4 +1,4 @@
-◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗hop 0:42  Wartungsfenster zu
+◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗        ⠋ Lauf web-shop 0:42
    1 ◉ Übersicht  [2 ▤ Stack║ : Befehl suchen oder ausführen…                              ║ge   7 ◎ System             
 ────────────────────────────║                                                              ║────────────────────────────
                             ║ > übersicht      Den Bereich Übersicht öffnen              1 ║ ] [ u update ] [ a deploy ]
@@ -8,7 +8,7 @@
   [ ] mail-relay   3.1      ║   container      Den Bereich Container öffnen              5 ║10              keine       
   [ ] old-tool     -        ║   vorschläge     Den Bereich Vorschläge öffnen             6 ║                keine       
   [ ] photo-album  2.0.1    ║   system         Den Bereich System öffnen                 7 ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ 1-7 von 73                                                   ║2:00            keine       
+  [ ] web-shop     5.2.0, 16║ 1-7 von 74                                                   ║2:00            keine       
   [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
                             ║ enter Öffnen oder bestätigen  esc Zurück                     ║                            
-enter Details  / Suchen  spa╚══════════════════════════════════════════════════════════════╝Beenden  ? Hilfe  k Tasten  
+enter Details  / Suchen  spa╚══════════════════════════════════════════════════════════════╝Beenden  ? Hilfe  k Aktionen

@@ -1,8 +1,8 @@
-◆ qhost                                                                         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+◆ qhost                                                                                             ⠋ Lauf web-shop 0:42
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ $ Alle prüfen ] [ ^ Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
-      STACK        V╔═ Tasten ═════════════════════════════════════════════════════════════════════╗        BEFUNDE     
+      STACK        V╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
   [ ] mail-relay   3║ Bewegen und wählen                                                           ║        keine       
@@ -40,8 +40,8 @@
                     ║   +          Datenordner anleg…  Legt die Datenverzeichnisse an, die dem     ║                    
                     ║                                  Stack fehlen.                               ║                    
                     ║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                    
-                    ║ 1-18 von 78                                                                  ║                    
+                    ║ 1-18 von 79                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    
-enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten  
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen

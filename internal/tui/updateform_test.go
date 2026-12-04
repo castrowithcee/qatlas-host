@@ -20,7 +20,8 @@ var (
 	toTags       = seq(toUpdateForm, keys("down", "down", "down", "down", "down", "down", "down"))
 	toTrigger    = seq(toUpdateForm, keys("down", "down", "down", "down", "down"))
 	toChangelog  = seq(toTags, keys("down"))
-	toPromote    = seq(toChangelog, keys("down"))
+	toLine       = seq(toChangelog, keys("down"))
+	toPromote    = seq(toLine, keys("down"))
 )
 
 func intp(n int) *int { return &n }
@@ -437,5 +438,84 @@ func TestOnlyTheFourRiskyChangesAreMarked(t *testing.T) {
 		if _, got := m.settingsChangeLines([]approval.Change{change}); got != risky {
 			t.Errorf("%+v: risky = %v", change, got)
 		}
+	}
+}
+
+// savedLine saves the open form and returns the line setting of the one set the backend received.
+func savedLine(t *testing.T, m *Model, b *fakeBackend) map[string]string {
+	t.Helper()
+	send(m, "f2", "y")
+	if len(b.settingsSets) != 1 || b.settingsSets[0].Settings.Update == nil {
+		t.Fatalf("sets %+v", b.settingsSets)
+	}
+	return b.settingsSets[0].Settings.Update.Line
+}
+
+func TestUpdateFormShowsTheStoredLine(t *testing.T) {
+	m := newSettingsModel(t, updateBackend())
+	send(m, toLine...) // the field is below the first screen; focusing it scrolls it into view
+	contains(t, m, "Release lines", "APP_VERSION → minor")
+}
+
+func TestLineEditorSetsAVariableAndTheFormSavesIt(t *testing.T) {
+	b := settingsBackend()
+	m := newSettingsModel(t, b)
+	send(m, toLine...)
+	send(m, "enter", "n", "down")
+	send(m, typed("minor")...)
+	send(m, "f2")
+	send(m, "esc")
+	contains(t, m, "APP_VERSION → minor")
+	if got := savedLine(t, m, b); !reflect.DeepEqual(got, map[string]string{"APP_VERSION": "minor"}) {
+		t.Fatalf("line %v", got)
+	}
+}
+
+func TestLineEditorChangesAndRemovesAVariable(t *testing.T) {
+	b := updateBackend()
+	m := newSettingsModel(t, b)
+	send(m, toLine...)
+	send(m, "enter", "e", "down", "backspace", "backspace", "backspace", "backspace", "backspace")
+	send(m, typed("major")...)
+	send(m, "f2", "esc")
+	contains(t, m, "APP_VERSION → major")
+	if got := savedLine(t, m, b); !reflect.DeepEqual(got, map[string]string{"APP_VERSION": "major"}) {
+		t.Fatalf("line %v", got)
+	}
+
+	b = updateBackend()
+	m = newSettingsModel(t, b)
+	send(m, toLine...)
+	send(m, "enter", "d", "esc")
+	if got := savedLine(t, m, b); got != nil {
+		t.Fatalf("line %v", got)
+	}
+}
+
+func TestLineEditorRefusesAValueOtherThanMajorOrMinor(t *testing.T) {
+	m := newSettingsModel(t, settingsBackend())
+	send(m, toLine...)
+	send(m, "enter", "n", "down")
+	send(m, typed("later")...)
+	send(m, "f2")
+	contains(t, m, "The release line is major or minor.")
+}
+
+func TestUpdateFormWithoutALineWritesNoLine(t *testing.T) {
+	b := settingsBackend()
+	m := newSettingsModel(t, b)
+	send(m, toUpdateForm...)
+	send(m, "enter", "up", "enter")
+	if got := savedLine(t, m, b); got != nil {
+		t.Fatalf("line %v", got)
+	}
+}
+
+func TestUpdateFormKeepsTheGroupsItDoesNotShow(t *testing.T) {
+	s := control.StackSettings{Version: 2, Update: &control.StackUpdateSettings{Mode: "manual",
+		Groups: map[string][]string{"acme": {"SCHED_VERSION", "RUNNER_VERSION"}}}}
+	updateEdit(updateRules{mode: "automatic", ceiling: "minor", major: "stepwise"})(&s)
+	if s.Update.Mode != "automatic" || len(s.Update.Groups["acme"]) != 2 {
+		t.Errorf("update = %+v", s.Update)
 	}
 }

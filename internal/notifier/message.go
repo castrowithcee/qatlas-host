@@ -16,6 +16,9 @@ type Event struct {
 	Run    string
 	Commit string
 	Error  string
+	// SkippedInRow, for EventCheckFailed, is the number of maintenance windows in a row, this one included, that
+	// skipped the stack.
+	SkippedInRow int
 	// Items are the variables with a new version, for EventUpdateAvailable.
 	Items []Item
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
@@ -58,7 +61,9 @@ type body struct {
 	Run    string `json:"run,omitempty"`
 	Commit string `json:"commit,omitempty"`
 	Error  string `json:"error,omitempty"`
-	Items  []Item `json:"items,omitempty"`
+	// SkippedInRow is set on check-failed: the windows in a row, this one included, that skipped the stack.
+	SkippedInRow int    `json:"skipped_in_row,omitempty"`
+	Items        []Item `json:"items,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -130,10 +135,14 @@ func causeNote(cause string) string {
 	return ""
 }
 
-// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time.
+// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time
+// and the operator for a run that was cancelled.
 func failedRun(ev Event) string {
-	if ev.Cause == CauseTimeout {
+	switch ev.Cause {
+	case CauseTimeout:
 		return "Run " + ev.Run + " exceeded its time limit at commit " + short(ev.Commit)
+	case CauseCancelled:
+		return "Run " + ev.Run + " was cancelled at commit " + short(ev.Commit)
 	}
 	return "Run " + ev.Run + " failed at commit " + short(ev.Commit)
 }
@@ -217,7 +226,7 @@ func TestMessage() kitnotify.Message {
 
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause,
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
 		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:

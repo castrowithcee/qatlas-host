@@ -511,7 +511,7 @@ scenario_update() {
 	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 before the update: $(stack_images demo-stack)"
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	runs_before=$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
-	out=$(qd --output json stack update demo-stack --version 3.0.0) || fail "update to 3.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 3.0.0 --yes) || fail "update to 3.0.0 failed: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '3.0.0 ' ] || fail "a direct update is not one step to 3.0.0: $out"
 	run=$(json_values "$out" run | head -n 1)
 	commit=$(json_values "$out" commit | head -n 1)
@@ -538,7 +538,7 @@ scenario_update() {
 	update_reset 1.1.0 stepwise
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	runs_before=$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
-	out=$(qd --output json stack update demo-stack --version 3.0.0) || fail "stepwise update to 3.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 3.0.0 --yes) || fail "stepwise update to 3.0.0 failed: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '2.0.0 3.0.0 ' ] || fail "the jump to 3.0.0 is not the steps 2.0.0 and 3.0.0: $out"
 	[ "$(json_values "$out" result | sort -u)" = succeeded ] || fail "not every step succeeded: $out"
 	runs=$(json_values "$out" run)
@@ -572,7 +572,7 @@ scenario_update() {
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
 	deployed_before=$(stack_field demo-stack deployed)
 	runs_before=$(qd stack runs demo-stack | grep -c '[0-9]\{8\}T[0-9]\{6\}Z-')
-	out=$(qd_fails --output json stack update demo-stack --version 5.0.0) || fail "update across a failing step succeeded: $out"
+	out=$(qd_fails --output json stack update demo-stack --version 5.0.0 --yes) || fail "update across a failing step succeeded: $out"
 	log "scenario: failing jump: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '3.0.0 4.0.0 5.0.0 ' ] || fail "the jump to 5.0.0 is not the steps 3.0.0, 4.0.0 and 5.0.0: $out"
 	[ "$(json_values "$out" result | tr '\n' ' ')" = 'succeeded rolled-back skipped ' ] || fail "unexpected results of the steps: $out"
@@ -613,7 +613,7 @@ scenario_update() {
 	update_reset 1.0.0 stepwise
 	settings_set demo-stack "$(demo_stack_settings 'update:\n  major: direct\n  line:\n    DEMO_APP_VERSION: minor\n')"
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
-	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "line update to 2.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 2.0.0 --yes) || fail "line update to 2.0.0 failed: $out"
 	[ "$(json_values "$out" to | tr '\n' ' ')" = '1.0.1 1.1.0 2.0.0 ' ] || fail "the jump to 2.0.0 is not one step per release line: $out"
 	[ "$(json_values "$out" result | sort -u)" = succeeded ] || fail "not every line step succeeded: $out"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
@@ -636,6 +636,58 @@ scenario_update() {
 	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 after the call: $(stack_images demo-stack)"
 
 	scenario_return
+	scenario_default_image
+}
+
+# scenario_default_image updates a stack whose image only gets its version from defaults in the compose file, a whole
+# image (${DEMO_IMAGE:-...}) and a tag (${DEMO_TAG:-...}): the update adds the line to .env and leaves the compose
+# file alone, and a return removes the added line. The stack is made here and removed again at the end, so no other
+# scenario sees it.
+scenario_default_image() {
+	image=registry.$domain/demo/app
+	step 'demo-default, whose images take their versions from defaults in the compose file, is deployed'
+	as_admin "cd ~/stacks && git pull -q --ff-only && mkdir demo-default &&
+		printf 'services:\n  whole:\n    image: \${DEMO_IMAGE:-$image:1.0.1}\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: demo-default\n      DEMO_HEALTH: \${DEMO_HEALTH}\n' >demo-default/compose.yaml &&
+		printf 'DEMO_HEALTH=ok\n' >demo-default/.env &&
+		git add demo-default && git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add demo-default' &&
+		git push -q origin main" || fail 'cannot add demo-default to the stacks repository'
+	restart_service
+	wait_for 'the first run of demo-default' 240 stack_idle demo-default
+	[ "$(stack_images demo-default)" = "$image:1.0.1" ] || fail "demo-default does not run 1.0.1: $(stack_images demo-default)"
+	settings_set demo-default 'version: 1
+update:
+  major: direct
+'
+
+	step 'stack check names the variable as a hint, not as a problem'
+	out=$(qd --output json stack check demo-default) || fail "stack check of demo-default failed: $out"
+	printf '%s' "$out" | jq -e '(.stacks[0].findings | map(select(.rule == "default-version-updated" and .severity == "hint")) | length) == 1 and
+		(.stacks[0].functions[] | select(.function == "update") | .works) == true' >/dev/null || fail "unexpected check of demo-default: $out"
+
+	step 'the update adds DEMO_IMAGE to .env, leaves the compose file alone and runs the new image'
+	out=$(qd --output json stack update demo-default --version 1.1.0) || fail "update of demo-default failed: $out"
+	update_run=$(json_values "$out" run | head -n 1)
+	[ -n "$update_run" ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the update of demo-default did not succeed: $out"
+	[ "$(stack_images demo-default)" = "$image:1.1.0" ] || fail "demo-default does not run 1.1.0: $(stack_images demo-default)"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	[ "$(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')" = "$(printf 'DEMO_HEALTH=ok\nDEMO_IMAGE=%s:1.1.0' "$image")" ] || fail "the branch does not hold the added line: $(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')"
+	[ "$(as_admin 'cd ~/stacks && git diff --name-only HEAD~1 HEAD')" = demo-default/.env ] || fail 'the update changed more than demo-default/.env'
+	as_admin 'cd ~/stacks && git log -1 --format=%s' | grep -qF "added the line DEMO_IMAGE=$image:1.1.0 to .env" || fail 'the commit message does not name the added line'
+
+	step 'the return removes the added line and runs the default again'
+	out=$(qd --output json stack rollback demo-default "$update_run" --keep-data --yes) || fail "rollback of demo-default failed: $out"
+	printf '%s' "$out" | jq -e '.result == "succeeded"' >/dev/null || fail "unexpected answer of the rollback: $out"
+	[ "$(stack_images demo-default)" = "$image:1.0.1" ] || fail "demo-default does not run 1.0.1 after the return: $(stack_images demo-default)"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	[ "$(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')" = DEMO_HEALTH=ok ] || fail "the branch still holds the added line: $(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')"
+	out=$(qd stack unpin demo-default) || fail "unpin failed: $out"
+
+	step 'demo-default is removed again'
+	docker exec "$host" sh -c 'cd /opt/stacks/demo-default && docker compose down' || fail 'cannot stop demo-default'
+	as_admin "cd ~/stacks && git pull -q --ff-only && git rm -rq demo-default .qatlas/qhost/demo-default.yaml &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove demo-default' && git push -q origin main" || fail 'cannot remove demo-default'
+	restart_service
+	log "scenario: default image: DEMO_IMAGE was added by the update and removed by the return"
 }
 
 # demo_app_digest prints the manifest digest the test registry reports for the demo image tag $1.
@@ -718,7 +770,7 @@ scenario_return() {
 
 	step 'an update of demo-stack to 2.0.0 is followed by a file in its backed-up data directory'
 	wait_for 'demo-stack to be idle' 120 stack_idle demo-stack
-	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "update to 2.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 2.0.0 --yes) || fail "update to 2.0.0 failed: $out"
 	update_run=$(json_values "$out" run | head -n 1)
 	[ -n "$update_run" ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the update to 2.0.0 did not succeed: $out"
 	[ "$(stack_images demo-stack)" = "$image:2.0.0" ] || fail "demo-stack does not run 2.0.0: $(stack_images demo-stack)"
@@ -762,7 +814,7 @@ scenario_return() {
 
 	step 'after unpin and a new update, rollback --keep-data leaves the file written after that update'
 	out=$(qd stack unpin demo-stack) || fail "unpin failed: $out"
-	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "second update to 2.0.0 failed: $out"
+	out=$(qd --output json stack update demo-stack --version 2.0.0 --yes) || fail "second update to 2.0.0 failed: $out"
 	update_run=$(json_values "$out" run | head -n 1)
 	[ -n "$update_run" ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the second update to 2.0.0 did not succeed: $out"
 	[ "$(stack_images demo-stack)" = "$image:2.0.0" ] || fail "demo-stack does not run 2.0.0 again: $(stack_images demo-stack)"

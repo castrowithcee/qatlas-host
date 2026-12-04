@@ -43,6 +43,18 @@ type SourceLogResult struct {
 	Path      string            `json:"path"`
 	Commits   []SourceLogCommit `json:"commits"`
 	Truncated bool              `json:"truncated,omitempty"`
+	// Kept are the refs that keep local commits a follow of the remote left behind (see SourceFollowRemoteCommand),
+	// newest first and at most the limit.
+	Kept []SourceKeptRef `json:"kept,omitempty"`
+}
+
+// SourceKeptRef is one kept ref. Subject is the subject of the commit it keeps, foreign text with the characters
+// replaced that a terminal would act on.
+type SourceKeptRef struct {
+	Ref     string `json:"ref"`
+	Commit  string `json:"commit"`
+	Date    string `json:"date"`
+	Subject string `json:"subject"`
 }
 
 // SourceShowCommand returns the diff of one commit against its first parent. It shows file contents that the

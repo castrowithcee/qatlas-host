@@ -74,7 +74,7 @@ func fixTimers(t *testing.T, m *Model) {
 	timersOf[m] = &timers{}
 	// The map would keep every model of the run alive.
 	t.Cleanup(func() { delete(timersOf, m) })
-	m.after, m.pulse = timersOf[m].start, timersOf[m].startPulse
+	m.after, m.pulse, m.edge.after = timersOf[m].start, timersOf[m].startPulse, timersOf[m].startEdge
 	m.now = func() time.Time { return testNow }
 }
 
@@ -84,6 +84,13 @@ type timers struct {
 	waits  []time.Duration
 	fns    []func(time.Time) tea.Msg
 	pulses int
+	// edges are the waits of the window edge timer; fire never takes them.
+	edges []time.Duration
+}
+
+func (r *timers) startEdge(d time.Duration, _ func(time.Time) tea.Msg) tea.Cmd {
+	r.edges = append(r.edges, d)
+	return nil
 }
 
 func (r *timers) startPulse(time.Duration, func(time.Time) tea.Msg) tea.Cmd {

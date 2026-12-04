@@ -37,7 +37,7 @@ type windowService struct {
 	clock window.Clock
 	// checkFailed, when set, is told each stack whose registry check still failed at the end of the repeats, with
 	// the stored error text of each failed variable.
-	checkFailed func(stack, reason string)
+	checkFailed func(stack, reason string, inRow int)
 	// results are the notes of the opening that runs, see record; only run touches them.
 	results map[string]engine.WindowResult
 }
@@ -326,7 +326,7 @@ func (w *windowService) reportCheckFailed(list []stacks.Stack, fresh map[string]
 		reason := strings.Join(reasons, "; ")
 		w.log.Info("maintenance window: the registry check failed", "event", "check-failed", "stack", st.Name, "reason", reason)
 		if w.checkFailed != nil {
-			w.checkFailed(st.Name, reason)
+			w.checkFailed(st.Name, reason, w.skippedInRow(st.Name))
 		}
 	}
 }

@@ -1,4 +1,4 @@
-◆ qhost                                                    ⠋ Run web-shop 0:42  ● uncommitted  maintenance window closed
+◆ qhost                                                                               ⠋ Run web-shop 0:42  ● uncommitted
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                               [ $ check all ] [ ^ check registries ] [ p pause ] [ = changes ] [ u update ] [ a deploy ]
@@ -10,7 +10,7 @@
       [ ] mail-relay               3.1          up to date     man · major   pending   uncommitted                      
       [ ] old-tool                 -            unchecked      -             removed   none                             
       [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
-      [ ] web-shop                 5.2.0, 16.4  6.0.0 (major)  automatic     running   none                             
+      [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
       [ ] wiki                     1.41.0       unchecked      none          pinned    2 warnings                       
                                                                                                                         
                                                                                                                         
@@ -21,4 +21,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter details  / search  space tick  > commit  n add  m menu  R reload  1-7 area  q quit  ? help  k keys             1/6
+enter details  / search  space tick  > commit  n add  m menu  R reload  1-7 area  q quit  ? help  k actions          1/6

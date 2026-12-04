@@ -1,4 +1,4 @@
-◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+◆ qhost                             ⠋ Lauf web-shop 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   ⚠ In /srv/files-example ein Git-Repository anlegen und
@@ -21,4 +21,4 @@
   Dateien des ersten Commits (2)                        
     demo/.env                                           
     demo/compose.yaml                                   
-y ja…  w mi…  c Da…  n/esc/enter abb…  ? Hilfe  k Tasten
+y j…  w mi…  c Da…  n/esc/enter ab…  ? Hilfe  k Aktionen

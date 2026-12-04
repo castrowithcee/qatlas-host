@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+◆ qhost                  ⠋ Run web-shop 0:42  [esc] back
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
@@ -44,4 +44,4 @@
 ╭─ Last runs ──────────────────────────────────────────╮
 │ succeeded  10-28 03:10  poll  31s                    │
 │   20261028T031000Z-0000000e                          │
-e update rules  R reload  q quit  ? help  k keys        
+e update rules  R reload  q quit  ? help  k actions     
