@@ -28,6 +28,8 @@ type proposalHooks struct {
 	grants *grantService
 	// currentSettings returns the settings the stack has now, nil when it has none.
 	currentSettings func(stack string) (*control.StackSettings, error)
+	// mover answers the preview of a move that a proposal of kind source-move is checked with.
+	mover *inspectService
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -52,6 +54,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 	if kind == control.ProposalKindGrant {
 		return p.normalizeGrant(ctx, content)
+	}
+	if kind == control.ProposalKindSourceMove {
+		return p.normalizeSourceMove(ctx, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)
@@ -183,8 +188,8 @@ func (p *proposalHooks) normalizeNotifyChannel(content json.RawMessage) (any, *c
 		return nil, invalid("the content of a %s proposal must be a JSON object with the fields name, type, events, "+
 			"host, port, security, user, from, to, chat_id and base_url only", control.ProposalKindNotifyChannel)
 	}
-	ch, err := notifier.Validate(notifier.Channel{Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host, Port: c.Port,
-		Security: c.Security, User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL}, nil)
+	ch, err := notifier.Validate(addedChannel(control.NotifyAddArgs{Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host,
+		Port: c.Port, Security: c.Security, User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL}), nil)
 	if err != nil {
 		var ie *notifier.InvalidError
 		if errors.As(err, &ie) {

@@ -350,12 +350,22 @@ func refusedChange(c *cobra.Command, program *cobracli.Program, action string, e
 		{Name: "reversible", Value: false},
 		{Name: "error", Value: refusal.Msg},
 		{Name: "warning", Value: ""},
+		{Name: "override", Value: refusal.Override},
 	}, extra...)}); emitErr != nil {
 		return emitErr, true
 	}
-	return &cli.Failure{Code: codeChangeRefused, Message: "refused: " + refusal.Msg, Cause: err,
-		NextStep:      "Nothing was changed. Choose another target or action, or fix what the reason names.",
+	next := "Nothing was changed. Choose another target or action, or fix what the reason names."
+	if refusal.Override != "" {
+		next += " Or repeat the change as root with the option " + refusal.Override + ", which skips this check; the change then cannot be undone."
+	}
+	return &cli.Failure{Code: codeChangeRefused, Message: "refused: " + refusal.Msg, Cause: err, NextStep: next,
 		AgentNextStep: "Nothing ran. Do not try to work around the rule; tell the user the reason."}, true
+}
+
+// proposalRefusal is the message of a refused proposal, which cannot carry the option that would lift it.
+func proposalRefusal(r *hostchange.RefusedError) string {
+	r.Override = ""
+	return "refused: " + r.Msg
 }
 
 // finishChange prints the report. A change that did not stand is an error after the report, so that the exit

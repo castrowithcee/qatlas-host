@@ -6,11 +6,11 @@ keywords: [übernehmen, fremdes Projekt, eigene Quelle, Git-Repository, Umzug, S
 
 Das Übernehmen macht ein laufendes Compose-Projekt zu einem Stack-Ordner dieses Hosts, ausgehend von den Labels seiner Container. Vor der letzten Frage ändert sich nichts.
 
-Könnte eine Quelle derselben Engine das Projekt aufnehmen, fragt zuerst ein Formular, wie:
+Zuerst fragt ein Formular, wie:
 
 - Eine eigene Quelle macht den Ordner zu einem eigenen Stack-Ordner, mit einem neuen Git-Repository, wo er keines hat.
 - In eine bestehende Quelle verschoben gibt dem Projekt einen Ordner in einer bestehenden Quelle, siehe die Seite zum Umzug.
-- {enter} öffnet die Auswahl, {save} geht weiter, {back} verwirft das Formular. Ohne Auswahl läuft der Ablauf als eigene Quelle weiter.
+- {enter} öffnet die Auswahl, {save} geht weiter, {back} verwirft das Formular. Kann keine Quelle der Engine das Projekt aufnehmen, nennt das Formular den Grund und den Weg zu einer neuen (Stacks > Stack-Ordner hinzufügen); eigene Quelle bleibt die Wahl.
 
 Die nächsten Seiten sind die Fragen des Hinzufügens eines Stack-Ordners:
 

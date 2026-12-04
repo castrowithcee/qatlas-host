@@ -22,6 +22,8 @@ const (
 	textCapError           kittui.TextID = "cap.error"
 	textCapWarning         kittui.TextID = "cap.warning"
 	textCapHint            kittui.TextID = "cap.hint"
+	textCapNotUpdated      kittui.TextID = "cap.notupdated"
+	textCapNotUpdatedItem  kittui.TextID = "cap.notupdated.item"
 )
 
 // severityHint is the severity of a finding that names something to consider; it counts as no finding.
@@ -46,6 +48,8 @@ func capabilitiesEnglish() map[kittui.TextID]string {
 		textCapError:           "error",
 		textCapWarning:         "warning",
 		textCapHint:            "hint",
+		textCapNotUpdated:      "Images not updated (%d)",
+		textCapNotUpdatedItem:  "Service %s, image %s: %s",
 	}
 }
 
@@ -64,6 +68,8 @@ func capabilitiesGerman() map[kittui.TextID]string {
 		textCapError:           "Fehler",
 		textCapWarning:         "Warnung",
 		textCapHint:            "Hinweis",
+		textCapNotUpdated:      "Nicht aktualisierte Images (%d)",
+		textCapNotUpdatedItem:  "Dienst %s, Image %s: %s",
 	}
 }
 
@@ -102,6 +108,7 @@ func (m *Model) capabilityLines(stack string, width int) []string {
 		out = append(out, m.pair(detailIndent, name, word, tone, width))
 		out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, f.Reason, width)...)
 		action(f.Action)
+		out = append(out, m.notUpdatedLines(f.NotUpdated, width)...)
 	}
 	for _, f := range rep.Findings {
 		word, tone := t.Lookup(textCapWarning), kittui.StyleWarn
@@ -114,6 +121,22 @@ func (m *Model) capabilityLines(stack string, width int) []string {
 		out = append(out, m.pair(detailIndent, f.Rule, word, tone, width))
 		out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, f.Cause, width)...)
 		action(f.Fix)
+	}
+	return out
+}
+
+// notUpdatedLines lists every image the update leaves alone, each with its reason and what to do.
+func (m *Model) notUpdatedLines(list []control.NotUpdatedImage, width int) []string {
+	if len(list) == 0 {
+		return nil
+	}
+	t := m.text
+	out := []string{m.line(detailIndent+2, kittui.StyleText, t.Lookup(textCapNotUpdated, len(list)), width)}
+	for _, n := range list {
+		out = append(out, m.wrapped(detailIndent+4, kittui.StyleHint, t.Lookup(textCapNotUpdatedItem, n.Service, n.Image, n.Reason), width)...)
+		if n.Fix != "" {
+			out = append(out, m.wrapped(detailIndent+4, kittui.StyleText, t.Lookup(textCapAction, n.Fix), width)...)
+		}
 	}
 	return out
 }
