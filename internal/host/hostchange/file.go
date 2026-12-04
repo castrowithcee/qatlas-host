@@ -47,6 +47,9 @@ func RegisterFileActions(r *Registry) error {
 	if err := r.Register(Definition{ID: ActionFileCreateFolder, Plan: planCreateFolder, Inverse: inverseCreateFolder}); err != nil {
 		return err
 	}
+	if err := registerReplaceAction(r); err != nil {
+		return err
+	}
 	if err := registerTreeActions(r); err != nil {
 		return err
 	}
@@ -280,11 +283,11 @@ func resultOf(path string) (fileResult, error) {
 		return fileResult{}, err
 	}
 	defer unix.Close(fd)
-	data, err := readFD(fd)
+	sum, err := hashFD(fd)
 	if err != nil {
 		return fileResult{}, fmt.Errorf("read %s: %w", path, err)
 	}
-	return fileResult{Exists: true, Meta: &meta, SHA256: sha256Hex(data)}, nil
+	return fileResult{Exists: true, Meta: &meta, SHA256: sum}, nil
 }
 
 func checkWritten(state fileState, content []byte) error {
@@ -342,7 +345,7 @@ func inverseFileWrite(prev json.RawMessage) (Plan, error) {
 
 func checkFileState(st fileState) error {
 	bad := errors.New("the recorded state of the file is not usable")
-	if checkFilePath(st.Path) != nil || len(st.Content) > MaxFileContent {
+	if checkFilePath(st.Path) != nil || len(st.Content) > MaxUndoBytes {
 		return bad
 	}
 	if st.Existed != (st.Meta != nil) || (!st.Existed && len(st.Content) > 0) {

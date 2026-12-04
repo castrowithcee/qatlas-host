@@ -155,6 +155,13 @@ func NormalizeOrigin(origin string) string {
 	return OriginUnknown
 }
 
+// The locks a root request can override on purpose; the action log records the value. Protection checks are never
+// among them.
+const OverrideForce = "force"
+
+// ValidOverride reports whether v is a value the action log records as an override.
+func ValidOverride(v string) bool { return v == OverrideForce }
+
 // Response is what the service answers: a result on success, an error otherwise.
 type Response struct {
 	V      int             `json:"v"`
@@ -326,6 +333,20 @@ type StackStatus struct {
 	FailedVersions map[string]string `json:"failed_versions,omitempty"`
 	// Images are the fingerprints of the images the stack runs since its last successful run or rollback.
 	Images []FingerprintInfo `json:"images,omitempty"`
+	// Window is the result of the last maintenance window for the stack; nil until one gave it a result.
+	Window *WindowResultInfo `json:"window,omitempty"`
+}
+
+// WindowResultInfo is what the last maintenance window did with a stack. Result is updated, nothing-to-do,
+// skipped or deferred. Reason is the fixed text of why it skipped or deferred, Class the failure class of a
+// registry check (rate-limited, unreachable, timeout, server-error, invalid-answer, unauthorized, not-found or
+// no-credential), empty for another reason. SkippedInRow counts the windows in a row that ended skipped.
+type WindowResultInfo struct {
+	At           time.Time `json:"at"`
+	Result       string    `json:"result"`
+	Reason       string    `json:"reason,omitempty"`
+	Class        string    `json:"class,omitempty"`
+	SkippedInRow int       `json:"skipped_in_row,omitempty"`
 }
 
 // The commands that control runs. ResumeCommand clears the pause of a stack and starts no run.
@@ -1104,7 +1125,10 @@ type SourceDiscardResult struct {
 // every stack the paths lie in must still load. A moved head is refused with CodeHeadMoved, a path that is no
 // change with CodeNotChanged, a stack that does not load with CodeUnreadable, secret-like files with CodeSecrets
 // and a push the remote did not take with CodePushRejected. A push that fails because the remote branch moved
-// is tried once more when the paths are still the same changes. Only root may run it. A stack of the paths with
+// is tried once more when the paths are still the same changes. Only root may run it.
+// Force overrides the refusal for a stack that does not load, for root alone and never through a grant: the
+// commit then takes only paths that are already versioned and compose, .env and settings files, and the action
+// log marks the request with OverrideForce. A stack of the paths with
 // an active run refuses it with CodeRunActive.
 const SourceCommitCommand = "source.commit"
 
@@ -1115,6 +1139,7 @@ type SourceCommitArgs struct {
 	Files   []string `json:"files"`
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
+	Force   bool     `json:"force,omitempty"`
 }
 
 // SourceCommitResult answers SourceCommitCommand with the new commit and the committed files.
@@ -1347,6 +1372,8 @@ type StackUpdates struct {
 	Error   string       `json:"error,omitempty"`
 	// Changelogs holds one entry per item with an available update; it is set only when asked for.
 	Changelogs []ChangelogInfo `json:"changelogs,omitempty"`
+	// Window is as in StackStatus.Window.
+	Window *WindowResultInfo `json:"window,omitempty"`
 }
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;

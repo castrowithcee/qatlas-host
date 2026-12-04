@@ -38,6 +38,8 @@ type windowService struct {
 	// checkFailed, when set, is told each stack whose registry check still failed at the end of the repeats, with
 	// the stored error text of each failed variable.
 	checkFailed func(stack, reason string)
+	// results are the notes of the opening that runs, see record; only run touches them.
+	results map[string]engine.WindowResult
 }
 
 // stackUpdater reports and updates the stacks a scheduled registry check found updates for: the maintenance
@@ -47,6 +49,8 @@ type stackUpdater struct {
 	log    *slog.Logger
 	label  string
 	notify func(UpdateNotice)
+	// outcome, when set, is told the result a stack got in the maintenance window, see record.
+	outcome func(stack string, r engine.WindowResult)
 	// promoted is shared by the copies of the updater, so the window and the regular check report a version once.
 	promoted *promoteSeen
 }
@@ -56,6 +60,7 @@ func newWindowService(stateDir, hostFile string, hostPoll time.Duration, upd *up
 		clock = systemClock{}
 	}
 	w := &windowService{stackUpdater: stackUpdater{upd: upd, log: log, label: "maintenance window", notify: notify, promoted: &promoteSeen{}}, clock: clock}
+	w.outcome = w.setResult
 	sched, err := window.New(window.Config{StateDir: stateDir, HostFile: hostFile, HostPoll: hostPoll, Job: w.run, Clock: clock, Logger: log})
 	if err != nil {
 		return nil, err
@@ -159,6 +164,8 @@ func windowResult(st window.Status) control.WindowResult {
 // not be reached is asked again after the others, see retry. When the repeats end, every stack whose check still
 // carries an error is reported, see reportCheckFailed; nothing is reported when ctx has ended.
 func (w *windowService) run(ctx context.Context, open func() bool) {
+	w.results = nil
+	defer w.storeResults()
 	list, err := w.upd.loadStacks("")
 	if err != nil {
 		w.log.Warn("maintenance window: the stacks cannot be read; nothing is checked or updated", "error", err)
@@ -205,10 +212,10 @@ func appendIf(list []string, name string, ok bool) []string {
 func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, open func() bool, notReady bool) (bool, bool) {
 	switch {
 	case st.Err != nil:
-		w.skip(st.Name, "the stack cannot be read")
+		w.record(st.Name, w.skipped(st.Name, "the stack cannot be read"))
 		return false, false
 	case st.EnvErr != nil:
-		w.skip(st.Name, "the stack is deploy-only because its .env cannot be read")
+		w.record(st.Name, w.skipped(st.Name, "the stack is deploy-only because its .env cannot be read"))
 		return false, false
 	case st.UpdateMode() == stacks.ModeManual:
 		w.report(ctx, st, check)
@@ -218,6 +225,7 @@ func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engin
 	}
 	if reason := w.halt(open, notReady); reason != "" {
 		w.log.Info("maintenance window: stack waits for the next window", "stack", st.Name, "reason", reason)
+		w.record(st.Name, engine.WindowResult{Result: engine.WindowDeferred, Reason: reason})
 		return false, false
 	}
 	return w.update(ctx, st.Name, check, open)
@@ -397,41 +405,14 @@ func (u stackUpdater) report(ctx context.Context, st stacks.Stack, check engine.
 // update updates one stack in automatic mode and tells whether a step succeeded and whether a step ended
 // not-ready. open tells whether a new step may begin; the regular check passes one that always allows it.
 func (u stackUpdater) update(ctx context.Context, name string, check engine.UpdateCheck, open func() bool) (bool, bool) {
-	eng := u.upd.eng
-	verdict, err := eng.WindowEligibility(name)
-	switch {
-	case err != nil:
-		u.skip(name, "the engine state cannot be read")
-		return false, false
-	case !verdict.Allowed:
-		u.skip(name, "marked "+strings.Join(verdict.Reasons, ", "))
+	steps, res := u.plan(ctx, name, check)
+	if len(steps) == 0 {
+		u.record(name, res)
 		return false, false
 	}
-	if reason := nothingToUpdate(check); reason != "" {
-		u.skip(name, reason)
-		return false, false
-	}
-	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	st, err := eng.CheckUpdate(pctx, name)
-	var steps []engine.VersionStep
-	if err == nil {
-		var cur engine.StackState
-		if cur, _, err = eng.Stack(name); err == nil {
-			steps, err = u.upd.detector.Plan(pctx, st, "", "", cur.FailedVersions)
-		}
-	}
-	switch {
-	case err != nil:
-		u.skip(name, refusal(pctx, err))
-		return false, false
-	case len(steps) == 0:
-		u.skip(name, "nothing to update")
-		return false, false
-	}
-	results, err := eng.UpdateWhile(ctx, name, steps, open)
+	results, err := u.upd.eng.UpdateWhile(ctx, name, steps, open)
 	if err != nil {
-		u.skip(name, refusal(ctx, err))
+		u.record(name, u.skipped(name, refusal(ctx, err)))
 		return false, false
 	}
 	succeeded, failed, notReady := false, false, false
@@ -451,7 +432,44 @@ func (u stackUpdater) update(ctx context.Context, name string, check engine.Upda
 				"variable", r.Variable, "to", r.To, "reason", "the window has closed")
 		}
 	}
+	u.record(name, stepsOutcome(results))
 	return succeeded, notReady
+}
+
+// plan decides the steps of an automatic update. With none, the result says why: nothing to update, a skip, or
+// an empty result when the stack's marks forbid the window to touch it.
+func (u stackUpdater) plan(ctx context.Context, name string, check engine.UpdateCheck) ([]engine.VersionStep, engine.WindowResult) {
+	eng := u.upd.eng
+	verdict, err := eng.WindowEligibility(name)
+	switch {
+	case err != nil:
+		return nil, u.skipped(name, "the engine state cannot be read")
+	case !verdict.Allowed:
+		u.skip(name, "marked "+strings.Join(verdict.Reasons, ", "))
+		return nil, engine.WindowResult{}
+	}
+	if reason := nothingToUpdate(check); reason != "" {
+		u.skip(name, reason)
+		return nil, checkOutcome(check, reason)
+	}
+	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
+	defer cancel()
+	st, err := eng.CheckUpdate(pctx, name)
+	var steps []engine.VersionStep
+	if err == nil {
+		var cur engine.StackState
+		if cur, _, err = eng.Stack(name); err == nil {
+			steps, err = u.upd.detector.Plan(pctx, st, "", "", cur.FailedVersions)
+		}
+	}
+	switch {
+	case err != nil:
+		return nil, u.skipped(name, refusal(pctx, err))
+	case len(steps) == 0:
+		u.skip(name, "nothing to update")
+		return nil, engine.WindowResult{Result: engine.WindowNothingToDo}
+	}
+	return steps, engine.WindowResult{}
 }
 
 // nothingToUpdate says why a stored check offers no update, empty when it offers one.

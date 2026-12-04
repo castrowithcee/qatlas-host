@@ -219,9 +219,61 @@ func remoteNextStep(code string) string {
 	return "Read the message above, correct what it names and run the command again."
 }
 
+// refusal is the diagnostic of one refusal code of the service. An empty message means the one the service sent.
+type refusal struct {
+	code    output.Code
+	message string
+	usage   bool
+	next    string
+}
+
+// refusals holds the diagnostics of the service refusals that need no more than a fixed next step.
+var refusals = map[string]refusal{
+	control.CodeGrantsUnreadable: {code: output.CodeRuntime, next: "Run 'sudo qhost doctor --fix' to set the grants file aside; qhost never rewrites it."},
+	control.CodeGitUnsafe:        {code: output.CodeRuntime, next: "For a folder of the system engine run 'sudo qhost source secure <path>' to make its .git root-only."},
+	control.CodeNotRoot:          {code: output.CodePermission, next: "Run the same command with sudo, or let root add a grant for it with 'qhost grant add'."},
+	control.CodeNoAccess:         {code: output.CodePermission, message: "qhost is reserved for administrators (sudo)", next: "Ask an administrator for access, or run the command as root."},
+	control.CodeKeyExists:        {code: output.CodeConfirmationRequired, usage: true, next: "Run 'qhost key generate --replace' to replace it; the old key stops working at once."},
+	control.CodeInvalid:          {code: output.CodeInvalidRequest, usage: true, next: "Fix the argument and run the command again."},
+	control.CodeNotFound:         {code: output.CodeNotFound},
+	control.CodeNoSuchCredential: {code: output.CodeNotFound, next: "List the credentials with 'qhost credential list'."},
+	control.CodeNoSuchSecret:     {code: output.CodeNotFound, next: "List the secrets with 'qhost stack secret list <stack>'."},
+	control.CodeNoSuchSource:     {code: output.CodeNotFound, next: "List the bound folders with 'qhost source list'."},
+	control.CodeNoRepo:           {code: output.CodeNotFound, next: "Bind the stacks repository with 'qhost repo set <ssh-url>', or take over a folder with 'qhost source add <path>'."},
+	control.CodeRepoBound:        {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost source remove <path>' to unbind the folder, then bind it again, or bind the repository to another folder with --dir."},
+	control.CodeHostKey:          {code: output.CodeAuth, next: "Verify the new host key with the git platform's operator before changing anything; the pinned key is never replaced by this command."},
+	control.CodeRemote:           {code: output.CodeUnreachable, next: "Run 'qhost doctor' if the service itself may be the cause. Check the URL, the network and that the deploy key is entered in the git platform ('qhost key show')."},
+	control.CodeRunActive:        {code: output.CodeRuntime, next: "Wait for the active run to end ('qhost stack runs'), then run the command again."},
+	control.CodePaused:           {code: output.CodeRuntime, next: "Find out why the rollback failed ('qhost stack runs <stack>', 'qhost stack log <run>'), fix the stack, then run 'qhost stack resume <stack>'."},
+	control.CodePinned:           {code: output.CodeRuntime, next: "Unpin the stack with 'qhost stack unpin <stack>', then run the command again."},
+	control.CodeStackStopped:     {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost stack start <stack>' to start it and clear the mark, then run the command again."},
+	control.CodeStackAction:      {code: output.CodeRuntime, next: "Check the containers with 'qhost container list' and the service log; a start does not create missing containers."},
+	control.CodeNotPaused:        {code: output.CodeInvalidRequest, next: "Check the stack with 'qhost status'; only a paused stack can be resumed."},
+	control.CodeLocalChanges:     {code: output.CodeRuntime, next: "Resolve the local changes in the working copy of the stack; the stack is skipped until then."},
+	control.CodeNoSuchStack:      {code: output.CodeNotFound, next: "List the stacks with 'qhost stack list'; deploy one that is listed but never deployed with 'qhost stack deploy <stack>'."},
+	control.CodeNoSettings:       {code: output.CodeNotFound, next: "Nothing to remove; set update or check with the TUI or 'qhost stack settings set'."},
+	control.CodeNoSuchRun:        {code: output.CodeNotFound, next: "List the runs with 'qhost stack runs'."},
+	control.CodeUnreadable:       {code: output.CodeConfigInvalid, next: "Find the problem with 'qhost stack check', fix it in the stacks repository and run the command again."},
+	control.CodeNoDeployer:       {code: output.CodeRuntime, next: "Stacks are only reported in this version; nothing can be deployed yet."},
+	control.CodeConfirmation:     {code: output.CodeConfirmationRequired, usage: true, next: "Confirm the action explicitly."},
+	control.CodeNoBackups:        {code: output.CodeRuntime, next: "Update the service to a version that can back up stacks."},
+	control.CodeNoBackupRules:    {code: output.CodeInvalidRequest, usage: true, next: "The stack has no backup section, no data/ directory and no named volume of its own, so there is nothing to save. Add a backup section to the stack settings (qhost TUI or 'qhost stack settings set'), or a data/ directory or a named volume to the stack; see 'qhost help backups'."},
+	control.CodeNoSuchBackup:     {code: output.CodeNotFound, next: "List the backups with 'qhost stack backup list <stack>'."},
+	control.CodeOtherEngine:      {code: output.CodeInvalidRequest, next: "Run 'qhost stack backup restore <stack> <backup> --engine <engine>' with the engine the backup was made in ('qhost help backups'), or choose another backup from 'qhost stack backup list <stack>'."},
+	control.CodeBackupFailed:     {code: output.CodeRuntime, next: "Check the service log, then check that the stack runs; a failed backup is removed and a stopped stack is started again."},
+	control.CodeBadVersion:       {code: output.CodeInvalidRequest, usage: true, next: "Choose a version of the same variant above the current one; 'qhost stack updates <stack> --refresh' shows them."},
+	control.CodeRegistry:         {code: output.CodeUnreachable, next: "Run 'qhost doctor' if the service itself may be the cause. Check the network and the registry login (see 'qhost help credentials'), then run the command again."},
+	control.CodeNotUpdatable:     {code: output.CodeRuntime, next: "Resolve the cause named in the message (see 'qhost status' and 'qhost help stack-settings'), then run the command again."},
+	control.CodeBusy:             {code: output.CodeRuntime, next: "Run the command again in a moment."},
+	control.CodeHeadMoved:        {code: output.Code(control.CodeHeadMoved), next: "Read the changes again with 'qhost source changes <path>' and the head with 'qhost source list', then run the command again."},
+	control.CodeNotChanged:       {code: output.Code(control.CodeNotChanged), next: "Read the changes again with 'qhost source changes <path>' and name only files it lists, then run the command again."},
+	control.CodePushRejected:     {code: output.Code(control.CodePushRejected), next: "Nothing was committed or reverted. If the remote branch moved, read the changes again with 'qhost source changes <path>' and run the command again. If the message names a refusal such as a protected branch, change the setting at the git platform first, or point the folder at another remote with 'qhost source remote <path> <ssh-url>'."},
+}
+
 // failureOf turns a channel error into a diagnostic with a next step.
 func failureOf(err error) error {
 	var remote *control.Error
+	isRemote := errors.As(err, &remote)
 	switch {
 	case errors.Is(err, client.ErrNotRunning):
 		if !deployInstalled() {
@@ -229,139 +281,29 @@ func failureOf(err error) error {
 		}
 		return &cli.Failure{Code: output.CodeUnreachable, Message: "the deploy service is not running",
 			NextStep: "Run 'qhost doctor' to find the cause, or start it with 'sudo systemctl start qhost-deploy', then run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNotRoot:
-		return &cli.Failure{Code: output.CodePermission, Message: "only root may use the service; run the command with sudo",
-			NextStep: "Run the same command with sudo.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoAccess:
-		return &cli.Failure{Code: output.CodePermission, Message: "qhost is reserved for administrators (sudo)",
-			NextStep: "Ask an administrator for access, or run the command as root.", Cause: err}
 	case errors.Is(err, client.ErrNoAccess):
+		// A dial error never carries a service refusal, so this check does not compete with the table.
 		return &cli.Failure{Code: output.CodePermission, Message: "this user may not use the qhost service channel",
 			NextStep: "Ask an administrator to give this user access to qhost, or run the command with sudo.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeKeyExists:
-		return &cli.Failure{Code: output.CodeConfirmationRequired, Message: remote.Message, Usage: true,
-			NextStep: "Run 'qhost key generate --replace' to replace it; the old key stops working at once.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeInvalid:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "Fix the argument and run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNotFound:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchKey:
+	case isRemote && remote.Code == control.CodeNoSuchKey:
 		f := &cli.Failure{Code: output.CodeNotFound, Message: remote.Message, Cause: err}
 		// The message of a stack folder's key already names the command with its --dir.
 		if !strings.Contains(remote.Message, "qhost key generate") {
 			f.NextStep = "Create it first with 'qhost key generate'."
 		}
 		return f
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchCredential:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "List the credentials with 'qhost credential list'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchSecret:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "List the secrets with 'qhost stack secret list <stack>'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchSource:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "List the bound folders with 'qhost source list'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoRepo:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "Bind the stacks repository with 'qhost repo set <ssh-url>'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeRepoBound:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "Run 'qhost repo set' with the URL already bound to that folder, or bind the repository to another folder with --dir.",
-			Cause:    err}
-	case errors.As(err, &remote) && remote.Code == control.CodeHostKey:
-		return &cli.Failure{Code: output.CodeAuth, Message: remote.Message,
-			NextStep: "Verify the new host key with the git platform's operator before changing anything; the pinned key is never replaced by this command.",
-			Cause:    err}
-	case errors.As(err, &remote) && remote.Code == control.CodeRemote:
-		return &cli.Failure{Code: output.CodeUnreachable, Message: remote.Message,
-			NextStep: "Run 'qhost doctor' if the service itself may be the cause. Check the URL, the network and that the deploy key is entered in the git platform ('qhost key show').", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeSecrets:
+	case isRemote && remote.Code == control.CodeSecrets:
 		f := secretsFailure(remote.Message)
 		f.Cause = err
 		return f
-	case errors.As(err, &remote) && remote.Code == control.CodeRunActive:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Wait for the active run to end ('qhost stack runs'), then run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodePaused:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Find out why the rollback failed ('qhost stack runs <stack>', 'qhost stack log <run>'), fix the stack, then run 'qhost stack resume <stack>'.",
-			Cause:    err}
-	case errors.As(err, &remote) && remote.Code == control.CodePinned:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Unpin the stack with 'qhost stack unpin <stack>', then run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeStackStopped:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "Run 'qhost stack start <stack>' to start it and clear the mark, then run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeStackAction:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Check the containers with 'qhost container list' and the service log; a start does not create missing containers.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNotPaused:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message,
-			NextStep: "Check the stack with 'qhost status'; only a paused stack can be resumed.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeLocalChanges:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Resolve the local changes in the working copy of the stack; the stack is skipped until then.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "List the stacks with 'qhost stack list'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSettings:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "Nothing to remove; set update or check with the TUI or 'qhost stack settings set'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchRun:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "List the runs with 'qhost stack runs'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeUnreadable:
-		return &cli.Failure{Code: output.CodeConfigInvalid, Message: remote.Message,
-			NextStep: "Find the problem with 'qhost stack check', fix it in the stacks repository and run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoDeployer:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Stacks are only reported in this version; nothing can be deployed yet.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeConfirmation:
-		return &cli.Failure{Code: output.CodeConfirmationRequired, Message: remote.Message, Usage: true,
-			NextStep: "Confirm the action explicitly.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoBackups:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Update the service to a version that can back up stacks.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoBackupRules:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "The stack has no backup section, no data/ directory and no named volume of its own, so there is nothing to save. Add a backup section to the stack settings (qhost TUI or 'qhost stack settings set'), or a data/ directory or a named volume to the stack; see 'qhost help backups'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNoSuchBackup:
-		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
-			NextStep: "List the backups with 'qhost stack backup list <stack>'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeOtherEngine:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message,
-			NextStep: "Restore the backup through the service of the engine it was made in ('qhost help backups'); another backup of this engine can be chosen from 'qhost stack backup list <stack>'.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeBackupFailed:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Check the service log, then check that the stack runs; a failed backup is removed and a stopped stack is started again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeBadVersion:
-		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
-			NextStep: "Choose a version of the same variant above the current one; 'qhost stack updates <stack> --refresh' shows them.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeRegistry:
-		return &cli.Failure{Code: output.CodeUnreachable, Message: remote.Message,
-			NextStep: "Run 'qhost doctor' if the service itself may be the cause. Check the network and the registry login (see 'qhost help credentials'), then run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNotUpdatable:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Resolve the cause named in the message (see 'qhost status' and 'qhost help stack-settings'), then run the command again.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeBusy:
-		return &cli.Failure{Code: output.CodeRuntime, Message: remote.Message,
-			NextStep: "Run the command again in a moment.", Cause: err}
-	case errors.As(err, &remote) && remote.Code == control.CodeHeadMoved:
-		return &cli.Failure{Code: output.Code(control.CodeHeadMoved), Message: remote.Message,
-			NextStep: "Read the changes again with 'qhost source changes <path>' and the head with 'qhost source list', then run the command again.",
-			Cause:    err}
-	case errors.As(err, &remote) && remote.Code == control.CodeNotChanged:
-		return &cli.Failure{Code: output.Code(control.CodeNotChanged), Message: remote.Message,
-			NextStep: "Read the changes again with 'qhost source changes <path>' and name only files it lists, then run the command again.",
-			Cause:    err}
-	case errors.As(err, &remote) && remote.Code == control.CodePushRejected:
-		return &cli.Failure{Code: output.Code(control.CodePushRejected), Message: remote.Message,
-			NextStep: "Nothing was committed or reverted. If the remote branch moved, read the changes again with 'qhost source changes <path>' " +
-				"and run the command again. If the message names a refusal such as a protected branch, change the setting at the git platform first.",
-			Cause: err}
-	case errors.As(err, &remote):
+	case isRemote:
+		if r, ok := refusals[remote.Code]; ok {
+			msg := r.message
+			if msg == "" {
+				msg = remote.Message
+			}
+			return &cli.Failure{Code: r.code, Message: msg, Usage: r.usage, NextStep: r.next, Cause: err}
+		}
 		return &cli.Failure{Code: output.CodeRuntime, Message: "the service refused the request: " + remote.Message,
 			NextStep: remoteNextStep(remote.Code), Cause: err}
 	}

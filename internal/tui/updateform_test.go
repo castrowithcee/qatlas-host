@@ -43,7 +43,7 @@ func updateBackend() *fakeBackend {
 		Version: 1,
 		Compose: &control.StackComposeSettings{Files: []string{"compose.yaml", "compose.prod.yaml"}},
 		Update: &control.StackUpdateSettings{Mode: "automatic", Ceiling: "patch", Major: "direct", Observe: intp(15),
-			Tags: map[string]string{"APP_VERSION": `^1\.[0-9.]+$`}, Changelog: map[string]string{"APP_VERSION": "example/app"}, PromoteSource: "mail-relay"},
+			Tags: map[string]string{"APP_VERSION": `^1\.[0-9.]+$`}, Changelog: map[string]string{"APP_VERSION": "example/app"}, Line: map[string]string{"APP_VERSION": "minor"}, PromoteSource: "mail-relay"},
 		Backup: &control.StackBackupSettings{Paths: []string{"data/db"}, Retention: &control.StackRetentionSettings{Keep: 3}},
 		Check:  &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "http://localhost:8080/health"}},
 	}}
@@ -86,7 +86,7 @@ func TestUpdateRulesAreSavedAfterConfirmationAndKeepTheRest(t *testing.T) {
 	old := updateBackend().stackSettings["demo-stack"]
 	want := old
 	want.Update = &control.StackUpdateSettings{Mode: "manual", Ceiling: "major", Major: "stepwise", Observe: intp(0), RunLimit: "30m",
-		Tags: old.Update.Tags, Changelog: old.Update.Changelog, PromoteSource: "mail-relay"}
+		Tags: old.Update.Tags, Changelog: old.Update.Changelog, Line: old.Update.Line, PromoteSource: "mail-relay"}
 	if got.Stack != "demo-stack" || !reflect.DeepEqual(got.Settings, want) {
 		t.Fatalf("set %+v\nwant %+v", got.Settings.Update, want.Update)
 	}
