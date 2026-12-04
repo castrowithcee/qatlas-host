@@ -251,7 +251,7 @@ func (m *Model) rowClick(list *kittui.List, res kittui.MouseResult) tea.Cmd {
 	return nil
 }
 
-// helpMouse is the mouse while the help or the key overview is open: only it takes clicks and the wheel. A key of the list
+// helpMouse is the mouse while the help or the action overview is open: only it takes clicks and the wheel. A key of the list
 // closes it, as the key does.
 func (m *Model) helpMouse(res kittui.MouseResult) tea.Cmd {
 	if res.WheelSteps != 0 {

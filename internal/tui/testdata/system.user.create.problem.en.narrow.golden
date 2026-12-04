@@ -10,15 +10,15 @@ The user must change the initial password at the first login.
 > Name             ║ cleo_                                                     ║
                    ╚═══════════════════════════════════════════════════════════╝
                    Lower-case letters, digits, _ and -, at most 32.             
-                   [!] This user exists already. - Correct the field.           
+                   [!] This user exists already. Choose another name. - Correct 
+                   the field.                                                   
                    ╭───────────────────────────────────────────────────────────╮
   Initial password │ (entered, hidden)                                         │
                    ╰───────────────────────────────────────────────────────────╯
-                   ╭───────────────────────────────────────────────────────────╮
-  Repeat           │ (entered, hidden)                                         │
-                   ╰───────────────────────────────────────────────────────────╯
-                   [!] The two passwords differ. - Correct the field.           
   …                                                                             
                                                                                 
+                                                                                
+                                                                                
+                                                                                
 [ F2 save ]  [ esc discard ]                                                    
-F2 save  esc discard  F9 help  F4 keys  tab next field  shift+tab previous field
+F2 save  esc discard  F9 help  F4 actions                         tab next field

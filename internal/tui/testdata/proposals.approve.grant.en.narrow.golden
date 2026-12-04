@@ -21,4 +21,4 @@
                                                                                 
     $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires      
       2030-01-15 --confirm --output json                                        
-y yes, do it  n/esc/enter cancel  ? help  k keys                      ↑/↓ scroll
+y yes, do it  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll

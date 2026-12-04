@@ -21,4 +21,4 @@
 │ demo-stack-db-1  unhealthy                                                   │
 │   example.invalid/db:16  1m                                                  │
 │   command: pg_isready -h localhost                                           │
-^ check registries  e update rules  b backup  R reload  q quit  ? help  k keys  
+^ check registries  e update rules  R reload  q quit  ? help  k actions         

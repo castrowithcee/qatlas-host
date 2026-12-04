@@ -3,12 +3,14 @@ package tui
 import (
 	"context"
 	"math"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -171,32 +173,47 @@ func TestWithoutHistoryAWordTakesTheLineAndNoErrorShows(t *testing.T) {
 }
 
 func TestNarrowRoomShowsTheLastMinutesAndASmallTerminalDropsTheLineBeforeTheBar(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	low, high := m.styles.Sparkline([]float64{0}, 0, 100, 1), m.styles.Sparkline([]float64{100}, 0, 100, 1)
-	vals := append(make([]float64, 30), make([]float64, 30)...)
+	// The first half hour is low and the second is high, so the cells that are high tell how many minutes show.
+	vals := make([]float64, 60)
 	for i := 30; i < 60; i++ {
 		vals[i] = 100
 	}
-	m.ov.usage.lines.series = map[string]*spark{"cpu_percent": {first: clockMinute, vals: vals, n: 1}}
-	row := usageRow{label: "CPU", frac: 0.42, bar: true, text: "42 %", key: "cpu_percent", hi: 100}
 	// 2+3+2+24+2+4+2 = 39 cells come before the line.
-	wide := afterText(m.usageRows([]usageRow{row}, 39+60)[0])
-	if !strings.Contains(wide, low+high) || strings.Count(wide, high) != 30 {
-		t.Fatalf("wide: %q", wide)
-	}
-	narrow := afterText(m.usageRows([]usageRow{row}, 39+10)[0])
-	if strings.Contains(narrow, low) || strings.Count(narrow, high) != 10 {
-		t.Fatalf("narrow: %q", narrow)
-	}
-	bar := m.styles.Bar(0.42, 0, 24)
-	for _, width := range []int{39 + sparkMinWidth - 1, 39} {
-		got := m.usageRows([]usageRow{row}, width)[0]
-		if strings.Contains(afterText(got), high) || !strings.Contains(got, bar) {
-			t.Fatalf("width %d keeps the line or loses the bar: %q", width, got)
-		}
-	}
-	if got := afterText(m.usageRows([]usageRow{row}, 39+sparkMinWidth)[0]); !strings.Contains(got, high) {
-		t.Fatalf("the smallest line is missing: %q", got)
+	for _, tc := range []struct {
+		name    string
+		charset kittui.CharsetMode
+		perCell int // minutes a cell draws
+	}{{"unicode", kittui.CharsetUnicode, 2}, {"ascii", kittui.CharsetASCII, 1}} {
+		t.Run(tc.name, func(t *testing.T) {
+			m := newTestModelIn(t, i18n.English, demoBackend(), wideWidth, goldenRows, tc.charset)
+			cell := func(v float64) string { return m.styles.Sparkline(slices.Repeat([]float64{v}, tc.perCell), 0, 100, 1) }
+			low, high := cell(0), cell(100)
+			m.ov.usage.lines.series = map[string]*spark{"cpu_percent": {first: clockMinute, vals: vals, n: 1}}
+			row := usageRow{label: "CPU", frac: 0.42, bar: true, text: "42 %", key: "cpu_percent", hi: 100}
+			cells := sparkMinutes / tc.perCell
+			// The line spans the 60 minutes: 30 cells in Unicode, 60 in ASCII, and no more room is used.
+			for _, width := range []int{39 + cells, 39 + cells + 20} {
+				wide := afterText(m.usageRows([]usageRow{row}, width)[0])
+				if strings.Count(wide, high) != cells/2 || strings.Count(wide, low) != cells/2 {
+					t.Fatalf("width %d: %q", width, wide)
+				}
+			}
+			// Narrower, the line shows the last minutes only.
+			narrow := afterText(m.usageRows([]usageRow{row}, 39+10)[0])
+			if strings.Contains(narrow, low) || strings.Count(narrow, high) != 10 {
+				t.Fatalf("narrow: %q", narrow)
+			}
+			bar := m.styles.Bar(0.42, 0, 24)
+			for _, width := range []int{39 + sparkMinWidth - 1, 39} {
+				got := m.usageRows([]usageRow{row}, width)[0]
+				if strings.Contains(afterText(got), high) || !strings.Contains(got, bar) {
+					t.Fatalf("width %d keeps the line or loses the bar: %q", width, got)
+				}
+			}
+			if got := afterText(m.usageRows([]usageRow{row}, 39+sparkMinWidth)[0]); !strings.Contains(got, high) {
+				t.Fatalf("the smallest line is missing: %q", got)
+			}
+		})
 	}
 }
 

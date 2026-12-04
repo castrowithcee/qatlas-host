@@ -66,17 +66,12 @@ func TestAGrantRunsItsNarrowFormForItsStackOnly(t *testing.T) {
 	for _, r := range []request{
 		// Another stack.
 		{control.StackRestartCommand, control.StackActionArgs{Stack: "plain-stack"}},
-		{control.UpdatesListCommand, control.UpdatesArgs{Stack: "plain-stack", Refresh: true}},
 		{control.UpdateRunCommand, control.UpdateRunArgs{Stacks: []string{"plain-stack"}}},
 		// More than the narrow form.
 		{control.StackRestartCommand, map[string]any{"stack": "demo-stack", "extra": 1}},
 		{control.StackRestartCommand, map[string]any{"stack": "demo-stack", "STACK": "plain-stack"}},
 		{control.StackRestartCommand, json.RawMessage(`{"stack":"demo-stack","stack":"demo-stack"}`)},
 		{control.StackRestartCommand, map[string]any{"Stack": "demo-stack"}},
-		{control.UpdatesListCommand, control.UpdatesArgs{Stack: "demo-stack", Refresh: true, Changelog: true}},
-		{control.UpdatesListCommand, control.UpdatesArgs{Refresh: true}},
-		{control.UpdatesListCommand, control.UpdatesArgs{Changelog: true, Stack: "demo-stack"}},
-		{control.UpdatesListCommand, map[string]any{"stack": "demo-stack", "refresh": true, "extra": 1}},
 		{control.UpdateRunCommand, control.UpdateRunArgs{Stacks: []string{"demo-stack", "plain-stack"}}},
 		{control.UpdateRunCommand, control.UpdateRunArgs{Stacks: []string{"demo-stack", "demo-stack"}}},
 		{control.UpdateRunCommand, control.UpdateRunArgs{Stacks: []string{"demo-stack"}, Version: "1.3.0"}},
@@ -87,7 +82,6 @@ func TestAGrantRunsItsNarrowFormForItsStackOnly(t *testing.T) {
 		{control.StackStartCommand, control.StackActionArgs{Stack: "demo-stack"}},
 		{control.StackStopCommand, control.StackActionArgs{Stack: "demo-stack"}},
 		{control.DeployCommand, control.DeployArgs{Stack: "demo-stack"}},
-		{control.ChangelogShowCommand, control.ChangelogArgs{Stack: "demo-stack"}},
 		{control.BackupCreateCommand, control.BackupArgs{Stack: "demo-stack"}},
 		{control.ContainerRestartCommand, control.ContainerActionArgs{Name: "demo-stack-app-1"}},
 		{control.GrantAddCommand, control.GrantAddArgs{User: "example-admin", Action: control.GrantActionStackRestart, Stack: "plain-stack", Confirm: true}},
@@ -101,7 +95,6 @@ func TestAGrantRunsItsNarrowFormForItsStackOnly(t *testing.T) {
 	}
 	for _, r := range []request{
 		{control.StackRestartCommand, control.StackActionArgs{Stack: "demo-stack"}},
-		{control.UpdatesListCommand, control.UpdatesArgs{Stack: "demo-stack", Refresh: true}},
 		{control.UpdateRunCommand, control.UpdateRunArgs{Stacks: []string{"demo-stack"}}},
 	} {
 		if err := h.call(r.command, r.args, nil); err != nil {

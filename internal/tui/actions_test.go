@@ -149,7 +149,7 @@ func TestUpdatePreviewFlagsANewerMajorAndWorksWithoutChangelog(t *testing.T) {
 	m := newActionModel(t, b)
 	send(m, "down", "down", "down", "down", "u")
 	screen := m.render()
-	for _, want := range []string{"Update web-shop?", "newer major 6.0.0", "not installed automatically",
+	for _, want := range []string{"Update web-shop?", "newer version 6.0.0", "not installed automatically",
 		"The stored detection shows no update"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("preview misses %q:\n%s", want, screen)
@@ -505,8 +505,8 @@ func TestQuitStillWorksUnderAQuestion(t *testing.T) {
 	}
 }
 
-// The help lists no keys of its own; its page ends with the way to the key overview.
-func TestHelpListsNoKeysAndNamesTheKeyOverview(t *testing.T) {
+// The help lists no keys of its own; its page ends with the way to the action overview.
+func TestHelpListsNoKeysAndNamesTheActionOverview(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	send(m, "?")
 	// The action bar behind the help shows pause, while no screen offers unpin, so only a key list names it.

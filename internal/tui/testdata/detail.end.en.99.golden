@@ -13,4 +13,4 @@
 │   secrets.env is not listed in .gitignore                                                       │
 │   To do: Add the line 'secrets.env' to the .gitignore.                                          │
 ╰─────────────────────────────────────────────────────────────────────────────────────────────────╯
-e update rules  b backup  I compose  n set secret  R reload  q quit  ? help  k keys                
+e update rules  b backup  I compose  n set secret  R reload  q quit  ? help  k actions             

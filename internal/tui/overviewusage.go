@@ -258,7 +258,7 @@ func (m *Model) usageRows(rows []usageRow, width int) []string {
 	// The bars share one width, the room of the row with the longest text, so their ends stand in one column.
 	bar := min(24, width-label-6-textW)
 	// The line takes what the bar leaves, and is left out where that is too little.
-	lineW := min(sparkMinutes, width-(2+label+2+bar+2+textW+2))
+	lineW := min(sparkCells(m.styles.Charset()), width-(2+label+2+bar+2+textW+2))
 	out := make([]string, 0, len(rows))
 	for _, r := range rows {
 		line := "  " + kittui.Pad(kittui.Clip(r.label, label), label) + "  "

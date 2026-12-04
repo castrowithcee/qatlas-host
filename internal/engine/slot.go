@@ -44,6 +44,7 @@ func (e *Engine) unslot(name string) {
 	e.mu.Lock()
 	delete(e.active, name)
 	delete(e.runs, name) // runs is a subset of active
+	e.disarm(name)
 	e.mu.Unlock()
 }
 
@@ -64,6 +65,7 @@ func (e *Engine) endRun(name string, freeSlot bool) {
 	delete(e.runs, name)
 	if freeSlot {
 		delete(e.active, name)
+		e.disarm(name)
 	}
 	e.mu.Unlock()
 }

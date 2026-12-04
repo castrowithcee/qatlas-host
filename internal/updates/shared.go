@@ -65,13 +65,22 @@ func (r *run) variableTags(ctx context.Context, st stacks.Stack, name string) ([
 	return tags, nil
 }
 
-// notWritable says why the version of the image cannot be changed by an update, or "" when it can.
-func notWritable(img stacks.ImageVar) string {
-	switch {
-	case img.Whole:
-		return "whole-image variables are updated from the next release"
-	case img.Source != stacks.SourceEnv:
-		return "the version is not set in the stack's .env"
+// notWritable says why the version of the image cannot be changed by an update, or "" when it can. A version
+// that only the compose file's default gives is written to .env, unless secrets.env sets the variable: that
+// file wins at deploy, so a line in .env would have no effect.
+func notWritable(st stacks.Stack, img stacks.ImageVar) string {
+	switch img.Source {
+	case stacks.SourceEnv:
+		return ""
+	case stacks.SourceDefault:
+		keys, _, err := stacks.SecretKeys(st.Dir)
+		switch {
+		case err != nil:
+			return "secrets.env cannot be read"
+		case slices.Contains(keys, img.Var):
+			return "the version is set in secrets.env, which qhost does not update"
+		}
+		return ""
 	}
-	return ""
+	return "the version is not set in the stack's .env"
 }

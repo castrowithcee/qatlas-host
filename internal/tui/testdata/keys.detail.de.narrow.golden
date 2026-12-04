@@ -3,7 +3,7 @@
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
-  ╔═ Tasten ═════════════════════════════════════════╗  
+  ╔═ Aktionen ═══════════════════════════════════════╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  
   ║ Bewegen und wählen                               ║  
@@ -44,4 +44,4 @@
 ╭─║                                                  ║─╮
 │ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-R Neu laden  q Beenden  ? Hilfe  k Tasten               
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

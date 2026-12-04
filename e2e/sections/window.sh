@@ -265,6 +265,11 @@ scenario_tui() {
 	qd stack updates --refresh >/dev/null || fail 'updates --refresh failed'
 	out=$(qd stack changelog demo-cache) || fail "changelog failed: $out"
 	printf '%s' "$out" | grep -q 'invented crash' || fail "the changelog of demo-cache has no release notes: $out"
+	out=$(qd --output json stack changelog demo-cache) || fail "changelog failed: $out"
+	printf '%s' "$out" | jq -e 'any(.[]; .kind == "major" and .version == "5.0.0") and any(.[]; .kind == "update" and .version == "1.1.0")' >/dev/null ||
+		fail "the changelog of demo-cache does not mark the major notes: $out"
+	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
+	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
 	step 'sudo qhost opens the interface on the overview, and Right on the tab line lists the demo stacks'
 	tui_tmux kill-server >/dev/null 2>&1 || true
