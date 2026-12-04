@@ -8,10 +8,11 @@ import (
 
 // callerCell is what the client claimed about itself in an action log entry: the account behind sudo, whether
 // a terminal was there and whether it ran as an agent. A claim for display; an entry without any shows a dash.
-func (m *Model) callerCell(c control.Caller) string {
+// The account is left out when it is the user of the row already, so that the other columns keep their width.
+func (m *Model) callerCell(c control.Caller, user *uint32) string {
 	t := m.text
 	var parts []string
-	if c.SudoUID != 0 {
+	if c.SudoUID != 0 && (user == nil || *user != c.SudoUID) {
 		parts = append(parts, t.Lookup(textCallerSudo, m.uidName(int(c.SudoUID))))
 	}
 	switch {

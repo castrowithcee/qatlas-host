@@ -151,7 +151,7 @@ func (m *Model) fillDeployLog(engine string) {
 			result = t.Lookup(textLogFailure)
 		}
 		cells := []string{e.Time.In(m.loc).Format("2006-01-02 15:04:05"), user, orDash(e.Command, dash), orDash(e.Stack, dash),
-			result, orDash(e.Origin, dash), m.callerCell(e.Caller)}
+			result, orDash(e.Origin, dash), m.callerCell(e.Caller, e.ClientUID)}
 		d.rows = append(d.rows, cells)
 		items = append(items, kittui.ListItem{ID: kittui.ItemID(strconv.FormatUint(e.Seq, 10) + "@" + e.Time.UTC().Format(time.RFC3339Nano)), Cells: cells})
 	}

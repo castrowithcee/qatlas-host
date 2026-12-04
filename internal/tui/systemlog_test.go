@@ -69,7 +69,7 @@ func TestLogShowsTheActionLogUnderTheCheckOfItsChain(t *testing.T) {
 	toLogPage(t, m)
 	screen := m.render()
 	for _, want := range []string{"Chain of hashes intact: 2 days with 42 entries checked.", "2026-11-02 09:05:00", "host.change",
-		"folder.set-permissions", "failure: not-admin", "root", "ada, no terminal, agent"} {
+		"folder.set-permissions", "failure: not-admin", "root", "no terminal, agent"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the log page lacks %q:\n%s", want, screen)
 		}
