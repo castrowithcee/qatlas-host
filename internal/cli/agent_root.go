@@ -31,6 +31,7 @@ var proposalKindOf = map[string]string{
 	"grant add":             control.ProposalKindGrant,
 	"host apply":            control.ProposalKindHostChange,
 	"source move":           control.ProposalKindSourceMove,
+	"stack rollback":        control.ProposalKindRollback,
 }
 
 // rootGuarded returns the command lines that have a tool entry of the class change or root.
