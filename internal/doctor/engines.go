@@ -5,10 +5,12 @@ import (
 	"errors"
 	"io/fs"
 	"path/filepath"
+	"slices"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 )
@@ -29,8 +31,10 @@ func registerEngines(reg *kit.Registry, env Env) error {
 	active.Requires = []string{"engines-group"}
 	socket := area("engines-socket", "socket of the system engine")
 	socket.Requires = []string{"engines-group"}
-	socket.NeedsRoot = true
-	socket.Run = env.checkDockerSocket
+	socket.Run = env.rootOrService(socket.Title, env.checkDockerSocket, func(ctx context.Context) ([]kit.Finding, error) {
+		return env.askEngine(ctx, socket.Title, TargetDeploy, service.DefaultDockerSocket,
+			"Start the system Docker engine (systemctl start docker); qhost does not repair Docker.")
+	})
 	checks := []kit.Check{group,
 		syscheck.NewState(active, syscheck.StateSpec{Service: dockerService, Query: env.Query, Runner: env.Run}), socket}
 	if env.RootlessScan != nil {
@@ -67,6 +71,23 @@ func (e Env) checkDockerSocket(ctx context.Context) ([]kit.Finding, error) {
 	}
 	return []kit.Finding{{Severity: kit.SeverityError, Subject: service.DefaultDockerSocket, Cause: cause,
 		NextStep: "Start the system Docker engine (systemctl start docker); qhost does not repair Docker."}}, nil
+}
+
+// askEngine has the deploy service named by target list the containers, which it can only do when it reaches its
+// engine. It sends no change; the answer is the engine reachable or not.
+func (e Env) askEngine(ctx context.Context, title, target, socket, nextStep string) ([]kit.Finding, error) {
+	reason, err := e.ask(ctx, target, control.ContainerListCommand, nil)
+	var ce *control.Error
+	switch {
+	case errors.As(err, &ce) && slices.Contains([]string{control.CodeDockerUnreachable, control.CodeDockerPermission, control.CodeDockerTimeout}, ce.Code):
+		return []kit.Finding{{Severity: kit.SeverityError, Subject: socket,
+			Cause: "the deploy service cannot reach the engine: " + ce.Message, NextStep: nextStep}}, nil
+	case err != nil:
+		return nil, err
+	case reason != "":
+		return unchecked(title, reason), nil
+	}
+	return nil, nil
 }
 
 // checkOtherEngines reports each rootless engine without a deploy instance that is set up but cannot be asked. An

@@ -47,6 +47,9 @@ type ChangelogRelease struct {
 	Published time.Time `json:"published,omitzero"`
 	URL       string    `json:"url,omitempty"`
 	Body      string    `json:"body,omitempty"`
+	// Excerpt is the part of Body about breaking changes, migration and upgrades; untrusted text that starts
+	// with a notice that it is an excerpt only. It is computed when read and never stored.
+	Excerpt string `json:"excerpt,omitempty"`
 }
 
 // ChangelogTimeout bounds how long the service spends on the GitHub and label lookups of one request.

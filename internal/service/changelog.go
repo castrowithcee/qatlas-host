@@ -113,14 +113,15 @@ func (f *changelogFetcher) info(ctx context.Context, st stacks.Stack, variable, 
 		info.Source = printable(src.Repo.String())
 	}
 	for _, r := range res.Releases {
-		cost := len(r.Body) + len(r.Name) + len(r.URL) + len(r.Version) + releaseOverhead
+		excerpt := changelog.Excerpt(r.Body)
+		cost := len(r.Body) + len(excerpt) + len(r.Name) + len(r.URL) + len(r.Version) + releaseOverhead
 		if cost > budget.left {
 			info.Omitted++
 			continue
 		}
 		budget.left -= cost
 		info.Releases = append(info.Releases, control.ChangelogRelease{
-			Version: printable(r.Version), Name: printable(r.Name), Published: r.Published, URL: printable(r.URL), Body: r.Body,
+			Version: printable(r.Version), Name: printable(r.Name), Published: r.Published, URL: printable(r.URL), Body: r.Body, Excerpt: excerpt,
 		})
 	}
 	if len(info.Releases) == 0 && info.Reason == "" {

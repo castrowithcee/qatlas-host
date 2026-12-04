@@ -175,7 +175,7 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 	var refusal *hostchange.RefusedError
 	switch {
 	case errors.As(applyErr, &refusal):
-		result.Message = "refused: " + refusal.Msg
+		result.Message = proposalRefusal(refusal)
 	case applyErr != nil:
 		result.Message = applyErr.Error()
 	case !result.Applied:

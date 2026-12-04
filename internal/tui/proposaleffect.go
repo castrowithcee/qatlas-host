@@ -46,6 +46,8 @@ func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 	switch {
 	case eff.kind == control.ProposalKindGrant:
 		return m.grantEffectLines(eff, width)
+	case eff.kind == control.ProposalKindSourceMove:
+		return m.moveEffectLines(eff, width)
 	case eff.kind == control.ProposalKindUpdateVersion:
 		return m.updateEffectLines(eff, width)
 	case eff.kind == control.ProposalKindNotifyChannel:

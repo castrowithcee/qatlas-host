@@ -15,7 +15,7 @@ Example:
 	"proposal submit": `submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. Nothing on the host changes.
 
 - The content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from standard input, at most a little over 64 KiB.
-- Kinds: source-add, stack-settings, window, notify-channel, grant (for yourself only), update-version (a version the stored update check offers, also above the ceiling), host-change (one action of 'qhost help host-admin'; never a password) and command (one to 10 commands and a reason, accepted only while an administrator has turned it on).
+- Kinds: source-add, source-move, stack-settings, window, notify-channel, grant (for yourself only), update-version (a version the stored update check offers, also above the ceiling), host-change (one action of 'qhost help host-admin'; never a password) and command (one to 10 commands and a reason, accepted only while an administrator has turned it on).
 - --reason says in one to three sentences, at most 500 characters, why the change is proposed; the person who decides reads it first, and the approval covers it.
 - See 'qhost help proposals' for the schema of each kind.
 
