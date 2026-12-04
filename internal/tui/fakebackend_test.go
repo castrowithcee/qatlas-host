@@ -93,6 +93,7 @@ type fakeBackend struct {
 	// service and that nothing else did.
 	credSets []control.CredentialSetArgs
 	adds     []control.NotifyAddArgs
+	sets     []control.NotifySetArgs
 	windows  []control.WindowSetArgs
 
 	// secrets holds the key names by stack; secretSets and restores record the writes in order.
@@ -737,6 +738,32 @@ func (f *fakeBackend) NotifyAdd(ctx context.Context, args control.NotifyAddArgs)
 		Security: args.Security, User: args.User, From: args.From, To: args.To, ChatID: args.ChatID, BaseURL: args.BaseURL}
 	f.notify = append(f.notify, info)
 	return info, nil
+}
+
+func (f *fakeBackend) NotifySet(ctx context.Context, args control.NotifySetArgs) (control.NotifyChannelInfo, error) {
+	if err := f.actCtx(ctx, "notifyset", args.Name); err != nil {
+		return control.NotifyChannelInfo{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.sets = append(f.sets, args)
+	for i, c := range f.notify {
+		if c.Name != args.Name {
+			continue
+		}
+		if len(args.Events) > 0 {
+			c.Events = args.Events
+		}
+		if args.DigestWait != nil {
+			c.DigestWait = *args.DigestWait
+		}
+		if len(args.ImmediateEvents) > 0 {
+			c.ImmediateEvents = args.ImmediateEvents
+		}
+		f.notify[i] = c
+		return c, nil
+	}
+	return control.NotifyChannelInfo{}, control.NewError(control.CodeNotFound, "no such channel")
 }
 
 func (f *fakeBackend) NotifyRemove(ctx context.Context, name string) error {

@@ -2,11 +2,11 @@
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
    Allgemein   Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                      [ d entfernen ] [ s Test senden ] [ n hinzufügen ]
-  NAME      TYP      EREIGNISSE          ZIEL                                                                           
-  ────────────────────────────────────────────────────────────────────────────────                                      
-> ops-hook  webhook  failed,rolled-back  -                                                                              
-  ops-mail  smtp     alle                mail.example.test:587 -> ops@example.test                                      
+                                                         [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
+  NAME      TYP      EREIGNISSE          WARTEZEIT  ZIEL                                                                
+  ───────────────────────────────────────────────────────────────────────────────────────────                           
+> ops-hook  webhook  failed,rolled-back  0 s        -                                                                   
+  ops-mail  smtp     alle                60 s       mail.example.test:587 -> ops@example.test                           
                             ╔═ Benachrichtigungen ═════════════════════════════════════════╗                            
                             ║ ⚠ Eine Testnachricht über ops-hook senden?                   ║                            
                             ║                                                              ║                            

@@ -670,6 +670,10 @@ func (b *engineBackend) NotifyAdd(ctx context.Context, args control.NotifyAddArg
 	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.NotifyChannelInfo, error) { return c.NotifyAdd(ctx, args) })
 }
 
+func (b *engineBackend) NotifySet(ctx context.Context, args control.NotifySetArgs) (control.NotifyChannelInfo, error) {
+	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.NotifyChannelInfo, error) { return c.NotifySet(ctx, args) })
+}
+
 func (b *engineBackend) NotifyRemove(ctx context.Context, name string) error {
 	_, err := onInstance(b, ctx, func(c *tui.ChannelBackend) (struct{}, error) { return struct{}{}, c.NotifyRemove(ctx, name) })
 	return err

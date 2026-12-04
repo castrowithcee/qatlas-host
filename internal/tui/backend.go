@@ -117,6 +117,7 @@ type Backend interface {
 	HostWindow(ctx context.Context) (control.WindowResult, error)
 	Notifications(ctx context.Context) (control.NotifyListResult, error)
 	NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (control.NotifyChannelInfo, error)
+	NotifySet(ctx context.Context, args control.NotifySetArgs) (control.NotifyChannelInfo, error)
 	NotifyRemove(ctx context.Context, name string) error
 	NotifyTest(ctx context.Context, name string) (control.NotifyTestResult, error)
 	HostBackupBackend
@@ -415,6 +416,11 @@ func (b *ChannelBackend) Notifications(ctx context.Context) (res control.NotifyL
 
 func (b *ChannelBackend) NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (res control.NotifyChannelInfo, err error) {
 	err = b.call(ctx, control.NotifyAddCommand, args, &res)
+	return res, err
+}
+
+func (b *ChannelBackend) NotifySet(ctx context.Context, args control.NotifySetArgs) (res control.NotifyChannelInfo, err error) {
+	err = b.call(ctx, control.NotifySetCommand, args, &res)
 	return res, err
 }
 

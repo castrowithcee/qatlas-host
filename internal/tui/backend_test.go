@@ -107,6 +107,7 @@ func TestChannelBackendSpeaksTheServiceCommands(t *testing.T) {
 		"windowset":     func() error { _, err := b.WindowSet(ctx, control.WindowSetArgs{}); return err },
 		"notifications": func() error { _, err := b.Notifications(ctx); return err },
 		"notifyadd":     func() error { _, err := b.NotifyAdd(ctx, control.NotifyAddArgs{}); return err },
+		"notifyset":     func() error { _, err := b.NotifySet(ctx, control.NotifySetArgs{}); return err },
 		"notifyremove":  func() error { return b.NotifyRemove(ctx, "no-channel") },
 		"notifytest":    func() error { _, err := b.NotifyTest(ctx, "no-channel"); return err },
 		"secrets":       func() error { _, err := b.Secrets(ctx, "demo-stack"); return err },
