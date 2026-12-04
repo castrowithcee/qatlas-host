@@ -91,11 +91,13 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			diff, truncated := shownDiff(text, truncated)
 			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: diff, Truncated: truncated}, nil
 		}),
-		control.SourceDiscardCommand: discardHandler(eng),
-		control.SourceAbortCommand:   abortHandler(eng),
-		control.SourceLogCommand:     logHandler(eng),
-		control.SourceShowCommand:    showHandler(eng),
-		control.SourceCommitCommand:  commitHandler(eng),
+		control.SourceDiscardCommand:     discardHandler(eng),
+		control.SourceAbortCommand:       abortHandler(eng),
+		control.SourceLogCommand:         logHandler(eng),
+		control.SourceShowCommand:        showHandler(eng),
+		control.SourceCommitCommand:      commitHandler(eng),
+		control.SourceResolveCommand:     resolveHandler(eng),
+		control.SourceCommitMergeCommand: commitMergeHandler(eng),
 
 		control.SourceFollowRemoteCommand: followHandler(eng),
 		control.SourceFollowUndoCommand:   followUndoHandler(eng),
@@ -134,9 +136,7 @@ func changesHandler(eng *sourceSet) control.Command {
 			}
 			res.Changes = append(res.Changes, change)
 		}
-		if conflict, err := e.Conflict(ctx); err == nil {
-			res.Operation = conflict.Operation
-		}
+		fillOperation(ctx, e, &res)
 		return res, nil
 	})
 }

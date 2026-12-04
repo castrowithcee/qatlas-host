@@ -75,12 +75,13 @@ func changesResult(format output.Format, res control.SourceChangesResult) output
 		if res.Operation != "" {
 			fields = append(fields, output.Field{Name: "operation", Value: res.Operation})
 		}
-		return output.Object{Fields: fields}
+		return output.Object{Fields: append(fields, mergeFields(res)...)}
 	}
 	fields := []output.Field{{Name: "path", Value: res.Path}, {Name: "count", Value: len(res.Changes)}}
 	if res.Operation != "" {
 		fields = append(fields, output.Field{Name: "operation", Value: res.Operation})
 	}
+	fields = append(fields, mergeFields(res)...)
 	for i, c := range res.Changes {
 		p := fmt.Sprintf("change.%d.", i+1)
 		fields = append(fields, output.Field{Name: p + "path", Value: c.Path}, output.Field{Name: p + "kind", Value: c.Kind})
