@@ -51,6 +51,17 @@ type Detector struct {
 	Now func() time.Time
 	// Logger receives one line per failed listing of a checked variable; nil means none.
 	Logger *slog.Logger
+	// Patches makes a check also ask for the patches of images with a fixed tag, see WithPatches.
+	Patches bool
+}
+
+// WithPatches returns a detector that, in addition, looks for patches of the same release line for the images
+// with a fixed tag. Only the runs of the maintenance window and the interval use it, so no other check adds
+// registry requests.
+func (d *Detector) WithPatches() *Detector {
+	c := *d
+	c.Patches = true
+	return &c
 }
 
 // Check asks the registries once per repository and returns the result for each stack, keyed by name. A
@@ -85,6 +96,12 @@ func (d *Detector) CheckHinted(ctx context.Context, list []stacks.Stack) (map[st
 			}
 			seen[key] = true
 			check.Items = append(check.Items, run.item(ctx, st, img))
+			if err := ctx.Err(); err != nil {
+				return out, run.retryAfter, err
+			}
+		}
+		if d.Patches {
+			check.Patches = run.patches(ctx, st)
 			if err := ctx.Err(); err != nil {
 				return out, run.retryAfter, err
 			}
