@@ -160,7 +160,7 @@ func settingsAnswer(err error, redact func(string) string) error {
 	case errors.Is(err, engine.ErrNoSettings):
 		return control.NewError(control.CodeNoSettings, "the stack has no settings; it is already deployed only")
 	case errors.Is(err, engine.ErrUnreadable):
-		return control.NewError(control.CodeUnreadable, "the stack cannot be read; 'qhost stack check' names the problem")
+		return control.NewError(control.CodeUnreadable, wayUnreadable)
 	case errors.Is(err, engine.ErrLocalChanges):
 		return control.NewError(control.CodeLocalChanges, printable(redact(err.Error()))+"; commit or discard them first")
 	case errors.Is(err, context.DeadlineExceeded):

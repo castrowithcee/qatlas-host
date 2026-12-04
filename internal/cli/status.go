@@ -229,7 +229,9 @@ type refusal struct {
 
 // refusals holds the diagnostics of the service refusals that need no more than a fixed next step.
 var refusals = map[string]refusal{
-	control.CodeNotRoot:          {code: output.CodePermission, message: "only root may use the service; run the command with sudo", next: "Run the same command with sudo."},
+	control.CodeGrantsUnreadable: {code: output.CodeRuntime, next: "Run 'sudo qhost doctor --fix' to set the grants file aside; qhost never rewrites it."},
+	control.CodeGitUnsafe:        {code: output.CodeRuntime, next: "For a folder of the system engine run 'sudo qhost source secure <path>' to make its .git root-only."},
+	control.CodeNotRoot:          {code: output.CodePermission, next: "Run the same command with sudo, or let root add a grant for it with 'qhost grant add'."},
 	control.CodeNoAccess:         {code: output.CodePermission, message: "qhost is reserved for administrators (sudo)", next: "Ask an administrator for access, or run the command as root."},
 	control.CodeKeyExists:        {code: output.CodeConfirmationRequired, usage: true, next: "Run 'qhost key generate --replace' to replace it; the old key stops working at once."},
 	control.CodeInvalid:          {code: output.CodeInvalidRequest, usage: true, next: "Fix the argument and run the command again."},
@@ -237,8 +239,8 @@ var refusals = map[string]refusal{
 	control.CodeNoSuchCredential: {code: output.CodeNotFound, next: "List the credentials with 'qhost credential list'."},
 	control.CodeNoSuchSecret:     {code: output.CodeNotFound, next: "List the secrets with 'qhost stack secret list <stack>'."},
 	control.CodeNoSuchSource:     {code: output.CodeNotFound, next: "List the bound folders with 'qhost source list'."},
-	control.CodeNoRepo:           {code: output.CodeNotFound, next: "Bind the stacks repository with 'qhost repo set <ssh-url>'."},
-	control.CodeRepoBound:        {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost repo set' with the URL already bound to that folder, or bind the repository to another folder with --dir."},
+	control.CodeNoRepo:           {code: output.CodeNotFound, next: "Bind the stacks repository with 'qhost repo set <ssh-url>', or take over a folder with 'qhost source add <path>'."},
+	control.CodeRepoBound:        {code: output.CodeInvalidRequest, usage: true, next: "Run 'qhost source remove <path>' to unbind the folder, then bind it again, or bind the repository to another folder with --dir."},
 	control.CodeHostKey:          {code: output.CodeAuth, next: "Verify the new host key with the git platform's operator before changing anything; the pinned key is never replaced by this command."},
 	control.CodeRemote:           {code: output.CodeUnreachable, next: "Run 'qhost doctor' if the service itself may be the cause. Check the URL, the network and that the deploy key is entered in the git platform ('qhost key show')."},
 	control.CodeRunActive:        {code: output.CodeRuntime, next: "Wait for the active run to end ('qhost stack runs'), then run the command again."},
@@ -248,7 +250,7 @@ var refusals = map[string]refusal{
 	control.CodeStackAction:      {code: output.CodeRuntime, next: "Check the containers with 'qhost container list' and the service log; a start does not create missing containers."},
 	control.CodeNotPaused:        {code: output.CodeInvalidRequest, next: "Check the stack with 'qhost status'; only a paused stack can be resumed."},
 	control.CodeLocalChanges:     {code: output.CodeRuntime, next: "Resolve the local changes in the working copy of the stack; the stack is skipped until then."},
-	control.CodeNoSuchStack:      {code: output.CodeNotFound, next: "List the stacks with 'qhost stack list'."},
+	control.CodeNoSuchStack:      {code: output.CodeNotFound, next: "List the stacks with 'qhost stack list'; deploy one that is listed but never deployed with 'qhost stack deploy <stack>'."},
 	control.CodeNoSettings:       {code: output.CodeNotFound, next: "Nothing to remove; set update or check with the TUI or 'qhost stack settings set'."},
 	control.CodeNoSuchRun:        {code: output.CodeNotFound, next: "List the runs with 'qhost stack runs'."},
 	control.CodeUnreadable:       {code: output.CodeConfigInvalid, next: "Find the problem with 'qhost stack check', fix it in the stacks repository and run the command again."},
@@ -257,7 +259,7 @@ var refusals = map[string]refusal{
 	control.CodeNoBackups:        {code: output.CodeRuntime, next: "Update the service to a version that can back up stacks."},
 	control.CodeNoBackupRules:    {code: output.CodeInvalidRequest, usage: true, next: "The stack has no backup section, no data/ directory and no named volume of its own, so there is nothing to save. Add a backup section to the stack settings (qhost TUI or 'qhost stack settings set'), or a data/ directory or a named volume to the stack; see 'qhost help backups'."},
 	control.CodeNoSuchBackup:     {code: output.CodeNotFound, next: "List the backups with 'qhost stack backup list <stack>'."},
-	control.CodeOtherEngine:      {code: output.CodeInvalidRequest, next: "Restore the backup through the service of the engine it was made in ('qhost help backups'); another backup of this engine can be chosen from 'qhost stack backup list <stack>'."},
+	control.CodeOtherEngine:      {code: output.CodeInvalidRequest, next: "Run 'qhost stack backup restore <stack> <backup> --engine <engine>' with the engine the backup was made in ('qhost help backups'), or choose another backup from 'qhost stack backup list <stack>'."},
 	control.CodeBackupFailed:     {code: output.CodeRuntime, next: "Check the service log, then check that the stack runs; a failed backup is removed and a stopped stack is started again."},
 	control.CodeBadVersion:       {code: output.CodeInvalidRequest, usage: true, next: "Choose a version of the same variant above the current one; 'qhost stack updates <stack> --refresh' shows them."},
 	control.CodeRegistry:         {code: output.CodeUnreachable, next: "Run 'qhost doctor' if the service itself may be the cause. Check the network and the registry login (see 'qhost help credentials'), then run the command again."},
@@ -265,7 +267,7 @@ var refusals = map[string]refusal{
 	control.CodeBusy:             {code: output.CodeRuntime, next: "Run the command again in a moment."},
 	control.CodeHeadMoved:        {code: output.Code(control.CodeHeadMoved), next: "Read the changes again with 'qhost source changes <path>' and the head with 'qhost source list', then run the command again."},
 	control.CodeNotChanged:       {code: output.Code(control.CodeNotChanged), next: "Read the changes again with 'qhost source changes <path>' and name only files it lists, then run the command again."},
-	control.CodePushRejected:     {code: output.Code(control.CodePushRejected), next: "Nothing was committed or reverted. If the remote branch moved, read the changes again with 'qhost source changes <path>' and run the command again. If the message names a refusal such as a protected branch, change the setting at the git platform first."},
+	control.CodePushRejected:     {code: output.Code(control.CodePushRejected), next: "Nothing was committed or reverted. If the remote branch moved, read the changes again with 'qhost source changes <path>' and run the command again. If the message names a refusal such as a protected branch, change the setting at the git platform first, or point the folder at another remote with 'qhost source remote <path> <ssh-url>'."},
 }
 
 // failureOf turns a channel error into a diagnostic with a next step.
