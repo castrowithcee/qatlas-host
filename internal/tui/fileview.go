@@ -23,6 +23,7 @@ type fileView struct {
 	text     *kittui.TextView
 	fileGen  int
 	edit     *fileEdit
+	replace  *fileReplace // set while the source of a replacement is chosen in the browser
 	hooks    editHooks
 	chg      fileChanges
 	readPath func(path string) (hostchange.PathContent, error)

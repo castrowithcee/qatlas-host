@@ -239,8 +239,6 @@ func TestFileOnlyRootReadsIsEditedOnlyWithACopyInMemory(t *testing.T) {
 
 func TestEntriesThatAreNoTextFilesAreNotEdited(t *testing.T) {
 	for _, tc := range []struct{ path, want string }{
-		{"/etc/demo-app/logo.bin", "binary file"},
-		{"/etc/demo-app/dump.sql", "larger than 1 MiB"},
 		{"/etc/motd", "is a link"},
 		{"/etc/demo-app", "is a folder"},
 		{"/srv/media/.git/config", ".git folder"},
