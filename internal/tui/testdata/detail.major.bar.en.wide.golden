@@ -2,7 +2,7 @@
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-    [ ^ check registries ] [ E clear settings ] [ B back to before update ] [ * Update to major ] [ u update ] [ o log ]
+   [ ^ check registries ] [ E clear settings ] [ B back to before update ] [ * Update to newest ] [ u update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -11,7 +11,7 @@
                                                                                                                         
 ╭─ Image versions ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  example/app                                                                                             │
-│   1.4.2 -> 1.5.0  newer major 2.0.0  update available                                                                │
+│   1.4.2 -> 1.5.0  newer version 2.0.0  update available                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No containers of this stack.                                                                                         │

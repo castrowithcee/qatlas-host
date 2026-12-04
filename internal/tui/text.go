@@ -378,7 +378,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 
 			textAvailNotChecked:     "unchecked",
 			textAvailUpToDate:       "up to date",
-			textAvailMajor:          "%s (major)",
+			textAvailMajor:          "%s (newer)",
 			textAvailError:          "check failed",
 			textAvailNotComparable:  "not comparable",
 			textAvailErrorS:         "error",
@@ -433,7 +433,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailLoading:    "Loading…",
 			textDetailNoImages:   "No image version variables.",
 			textItemUpdate:       "update available",
-			textItemMajor:        "newer major %s",
+			textItemMajor:        "newer version %s",
 			textChangelogNever:   "Never checked for updates, so there are no release notes.",
 			textChangelogNone:    "No update is available, so there are no release notes.",
 			textChangelogNoNotes: "No release notes.",
@@ -498,7 +498,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textTargetsMore:        "… and %d more",
 			textBusyRun:            "%s %d/%d: %s",
 			textPreviewNoUpdate:    "The stored detection shows no update. The service asks the registries again once you confirm.",
-			textPreviewMajor:       "A newer major version is not installed automatically.",
+			textPreviewMajor:       "A newer version beyond the rules is not installed automatically.",
 
 			textSummaryTitle:  "%s finished: %d ok, %d failed",
 			textSummaryNote:   "The result per stack.",
@@ -575,7 +575,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 
 			textAvailNotChecked:     "ungeprüft",
 			textAvailUpToDate:       "aktuell",
-			textAvailMajor:          "%s (Major)",
+			textAvailMajor:          "%s (neuer)",
 			textAvailError:          "Prüfung fehlgeschlagen",
 			textAvailNotComparable:  "nicht vergleichbar",
 			textAvailErrorS:         "Fehler",
@@ -630,7 +630,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailLoading:    "Wird geladen…",
 			textDetailNoImages:   "Keine Image-Versionsvariablen.",
 			textItemUpdate:       "Update verfügbar",
-			textItemMajor:        "neuere Major-Version %s",
+			textItemMajor:        "neuere Version %s",
 			textChangelogNever:   "Nie auf Updates geprüft, daher gibt es keine Release-Notes.",
 			textChangelogNone:    "Kein Update verfügbar, daher gibt es keine Release-Notes.",
 			textChangelogNoNotes: "Keine Release-Notes.",
@@ -695,7 +695,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textTargetsMore:        "… und %d weitere",
 			textBusyRun:            "%s %d/%d: %s",
 			textPreviewNoUpdate:    "Die gespeicherte Prüfung zeigt kein Update. Der Dienst fragt die Registries nach deiner Bestätigung erneut ab.",
-			textPreviewMajor:       "Eine neuere Major-Version wird nicht automatisch installiert.",
+			textPreviewMajor:       "Eine neuere Version außerhalb der Regeln wird nicht automatisch installiert.",
 
 			textSummaryTitle:  "%s beendet: %d ok, %d fehlgeschlagen",
 			textSummaryNote:   "Das Ergebnis je Stack.",
