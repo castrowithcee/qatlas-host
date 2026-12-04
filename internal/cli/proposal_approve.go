@@ -76,7 +76,7 @@ func newProposalApprove(program *cobracli.Program, state *notRunning, secrets *r
 			"the user ID of the submitter, with the same checks again. It is refused when the stack or the access of the user\n" +
 			"is gone, when the name belongs to another user ID now, and when an equal grant exists, which it never replaces.\n" +
 			"--expires sets the last day, YYYY-MM-DD: with a requested expiry it may keep or shorten it, never extend or drop it.\n" +
-			"The result has the fields of 'qhost grant add' and proposal.\n" + "A proposal of the kind source-move shows the folder, the source, the target, the stack and the preview of 'qhost source move' with its blocks and warnings, and says that the project is down meanwhile, and that other stacks cannot be reached during the move when it publishes port 80 or 443. The preview is worked out again and must be the state the proposal was submitted with, else nothing is applied (proposal-changed); a block stops the move as for 'qhost source move'. The move is then run as 'sudo qhost source move' runs it, with its way back; the result is that of 'qhost source move'.\n" + rollbackApproveHelp,
+			"The result has the fields of 'qhost grant add' and proposal.\n" + "A proposal of the kind source-move shows the folder, the source, the target, the stack and the preview of 'qhost source move' with its blocks and warnings, and says that the project is down meanwhile, and that other stacks cannot be reached during the move when it publishes port 80 or 443. The preview is worked out again and must be the state the proposal was submitted with, else nothing is applied (proposal-changed); a block stops the move as for 'qhost source move'. The move is then run as 'sudo qhost source move' runs it, with its way back; the result is that of 'qhost source move'.\n\n" + updateVersionApproveHelp + "\n" + rollbackApproveHelp,
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
 			// Without --confirm a run with --fingerprint shows the proposal and this error then ends it.
@@ -161,6 +161,7 @@ var proposalApprovers = map[string]func(c *cobra.Command, program *cobracli.Prog
 	control.ProposalKindGrant:         approveGrant,
 	control.ProposalKindStackHold:     approveStackHold,
 	control.ProposalKindSourceMove:    approveSourceMove,
+	control.ProposalKindUpdateVersion: approveUpdateVersion,
 	control.ProposalKindRollback:      approveRollback,
 }
 

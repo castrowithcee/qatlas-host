@@ -25,7 +25,7 @@ type Event struct {
 	// Error is the redacted reason of a run that did not succeed.
 	Error string
 	// Cause is CauseObservation or CauseNotReady for the rollback of an update under observation, CauseTimeout
-	// for a run that ran out of time, empty otherwise.
+	// for a run that ran out of time, CauseCancelled for one that Cancel ended, empty otherwise.
 	Cause string
 	// Findings are the containers that were not ready before the run rolled back, empty without a rollback.
 	Findings Findings
@@ -57,6 +57,9 @@ type run struct {
 	undo *undo
 	// ticket is the place in the queue of a run started by start, see begin.
 	ticket *ticket
+	// stop is what Cancel ends; unbegun says Cancel took the run out of the line, cancelled that Cancel ended it.
+	stop               *stopper
+	unbegun, cancelled bool
 	// tracked caches the files git tracks in the stack folder for the data directory check.
 	tracked   []string
 	trackedOK bool
@@ -91,32 +94,41 @@ func (r *run) execute() {
 		r.held = false
 	}
 	rec := r.record(out, true)
-	ev := Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error}
-	ev.Findings = r.findings
-	if r.undo != nil {
-		ev.Cause = r.undo.cause()
-	}
-	if out.timeout {
-		ev.Cause = CauseTimeout
-	}
-	e.notify(ev)
+	e.notify(r.event(rec, out))
 }
 
-// perform runs the secured run under the run's own time limit. The run holds its turn in the queue, which it
-// gives up at the end.
+// event is the event of the run's recorded result.
+func (r *run) event(rec RunRecord, out outcome) Event {
+	ev := Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error, Findings: r.findings}
+	switch {
+	case out.timeout:
+		ev.Cause = CauseTimeout
+	case r.cancelled:
+		ev.Cause = CauseCancelled
+	case r.undo != nil:
+		ev.Cause = r.undo.cause()
+	}
+	return ev
+}
+
+// perform runs the secured run under the run's own time limit, ended early by Cancel. The run holds its turn in
+// the queue, which it gives up at the end; a run that Cancel took out of the line holds none and does nothing.
 func (r *run) perform() outcome {
-	defer r.e.cfg.Queue.leave()
-	ctx, cancel := context.WithTimeout(r.e.base, r.timeLimit())
-	defer cancel()
 	head := "run " + r.e.stackText(r.rec.Stack, r.st.Name) + " at " + r.rec.Commit + " (" + r.rec.Trigger
 	if c := r.change; c != nil {
 		head += " " + r.e.stackText(r.rec.Stack, c.Variable+" "+c.From+" -> "+c.To)
 	}
 	r.log.Step(head + ")")
+	if r.unbegun {
+		return r.unbegunOutcome()
+	}
+	defer r.e.cfg.Queue.leave()
+	ctx, cancel := context.WithTimeout(r.stop.ctx, r.timeLimit())
+	defer cancel()
 	if r.undo != nil {
 		return r.timedOut(ctx, r.reverse(ctx))
 	}
-	return r.timedOut(ctx, r.secured(ctx))
+	return r.cancelledOut(ctx, r.timedOut(ctx, r.secured(ctx)))
 }
 
 // record closes the run log, stores the result of the run in the state and returns the record. With
@@ -257,7 +269,7 @@ func (r *run) secured(ctx context.Context) outcome {
 	planned := r.planBackup(ctx)
 	if planned {
 		if err := r.step("stop", func() error { return d.Stop(ctx, st, log) }); err != nil {
-			return outcome{result: ResultFailed, cause: fmt.Errorf("stop: %w", err)}
+			return r.stopFailed(ctx, err)
 		}
 	}
 

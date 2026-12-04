@@ -213,7 +213,7 @@ func TestRollbackApproveRefusesAHeadThatChangedSinceSubmission(t *testing.T) {
 
 func TestProposalChangedRefusalCarriesTheServiceCode(t *testing.T) {
 	var remote *control.Error
-	if !errors.As(proposalChanged("x"), &remote) || remote.Code != control.CodeProposalChanged {
+	if !errors.As(rollbackChanged("x"), &remote) || remote.Code != control.CodeProposalChanged {
 		t.Fatalf("no proposal-changed cause: %v", remote)
 	}
 }

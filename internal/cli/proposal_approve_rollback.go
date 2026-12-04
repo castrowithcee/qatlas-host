@@ -112,7 +112,7 @@ func rollbackLastLook(c *cobra.Command, state *notRunning, first control.Proposa
 	}
 	if text != shown || again.Head != plan.Head {
 		_, _ = fmt.Fprint(c.ErrOrStderr(), "\nThe way back changed since it was shown. It is now:\n", text)
-		return proposalChanged("the way back changed since it was shown; nothing was applied")
+		return rollbackChanged("the way back changed since it was shown; nothing was applied")
 	}
 	return nil
 }
@@ -152,9 +152,9 @@ func returnStarted(res control.ReturnRunResult) bool {
 	return res.Result == engine.ResultSucceeded || res.Result == engine.ResultNotReady
 }
 
-// proposalChanged is the refusal of an approval whose proposal is no longer what was submitted, with the code
+// rollbackChanged is the refusal of an approval whose proposal is no longer what was submitted, with the code
 // the service answers in that case.
-func proposalChanged(message string) error {
+func rollbackChanged(message string) error {
 	return &cli.Failure{Code: output.CodeInvalidRequest, Message: message, Usage: true,
 		NextStep: "Reject the proposal and ask for a new one that starts from the stack as it is now.",
 		Cause:    control.NewError(control.CodeProposalChanged, message)}
@@ -168,7 +168,7 @@ func rollbackPlan(c *cobra.Command, state *notRunning, content control.ProposalR
 		return plan, "", err
 	}
 	if plan.Stack != content.Stack || plan.Run != content.Run || control.RollbackBase(plan) != content.Base {
-		return plan, "", proposalChanged("the stack or the way back changed since the proposal was submitted; nothing was applied")
+		return plan, "", rollbackChanged("the stack or the way back changed since the proposal was submitted; nothing was applied")
 	}
 	var out strings.Builder
 	fmt.Fprintf(&out, "  stack: %s\n  update run: %s\n", shortText(plan.Stack), shortText(plan.Run))

@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+◆ qhost                  ⠋ Run web-shop 0:42  [esc] back
   ‹+3 4 Settings 5 Containers[6 Proposals]7 System      
 ────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder  
@@ -37,4 +37,4 @@
       not listed in .gitignore                          
       not resolvable: env_file "${CONF_DIR}/app.env":   
       variable CONF_DIR has no value in .env            
-y yes, d…  w with a…  n/esc/enter cancel  ? help  k keys
+y yes,…  w with …  n/esc/enter cancel  ? help  k actions

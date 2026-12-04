@@ -162,7 +162,7 @@ func (u userActions) inverseLock(prev json.RawMessage) (Plan, error) {
 			}
 			if st.Expire != "" && !lockedOut(usr) {
 				if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-					return nil, Refusef("you cannot lock yourself")
+					return nil, Refusef("you cannot lock yourself" + wayOtherAdminActs)
 				}
 				if err := u.guardRevoke(ctx, usr); err != nil {
 					return nil, err

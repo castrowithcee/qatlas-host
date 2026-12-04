@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
@@ -45,4 +45,4 @@
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
 │ 20261023T031000Z-4567cdef                                                    │
-^ Registries prüfen  e Update-Regeln  R Neu laden  q Beenden  ? Hilfe  k Tasten 
+^ Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                

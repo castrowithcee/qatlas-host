@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
@@ -61,4 +61,4 @@
 │ Update  geht, automatisch                            │
 │   the maintenance window updates APP_VERSION by      │
 │   itself                                             │
-R Neu laden  q Beenden  ? Hilfe  k Tasten               
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

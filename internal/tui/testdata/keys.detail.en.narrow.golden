@@ -1,9 +1,9 @@
-◆ qhost   ⠋ Run web-shop 0:42  window closed  [esc] back
+◆ qhost                  ⠋ Run web-shop 0:42  [esc] back
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
-  ╔═ Keys ═══════════════════════════════════════════╗  
+  ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║  
   ║                                                  ║  
   ║ Moving and choosing                              ║  
@@ -40,8 +40,8 @@
 │ ║              Lets the stack be updated again.    ║ │
 │ ║   y          pin                                 ║ │
 │ ║              Keeps the stack on its current      ║ │
-╰─║ 1-11 of 78                                       ║─╯
+╰─║ 1-11 of 79                                       ║─╯
 ╭─║                                                  ║─╮
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-^ check registries  R reload  q quit  ? help  k keys    
+^ check registries  R reload  q quit  ? help  k actions 

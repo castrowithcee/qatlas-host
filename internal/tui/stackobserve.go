@@ -15,6 +15,7 @@ const observeLayout = "15:04"
 // setState takes the state of the status entry and, for a running observation, its end.
 func (r *stackRow) setState(st control.StackStatus) {
 	r.state = stateOf(st)
+	r.window = st.Window
 	if r.state == stateObserving {
 		r.observeUntil = st.Observe.Until
 	}

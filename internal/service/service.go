@@ -220,6 +220,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	repo.rootless = rootlessEngine(cfg.Engine)
+	repo.snapshot = eng.Snapshot
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
@@ -247,7 +248,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
-	if err := registerChangeCommands(registry, eng); err != nil {
+	if err := errors.Join(registerCancelCommand(registry, eng), registerChangeCommands(registry, eng)); err != nil {
 		return err
 	}
 	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
@@ -268,7 +269,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
-		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus, rollbackCheck: eng.rollbackCheck}
+		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus, updateBase: eng.updateBase, rollbackCheck: eng.rollbackCheck}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
@@ -297,7 +298,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack = containers.ownStack
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
 		return err
@@ -353,7 +354,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		check = kernelPeer
 	}
 	log.Info("service started")
-	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, log, audit)
+	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, eng.runHolds, log, audit)
 	log.Info("service stopped")
 	return nil
 }

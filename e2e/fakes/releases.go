@@ -41,6 +41,7 @@ type apiRelease struct {
 
 var inventedReleases = map[string][]apiRelease{
 	"qhoste2e-org/demo-image": {
+		{TagName: "v5.0.0", Name: "Demo image 5.0.0", Body: "Invented major release: drops the old invented flag.", PublishedAt: "2026-04-01T10:00:00Z"},
 		{TagName: "v1.2.0", Name: "Demo image 1.2.0", Body: "Adds the invented health endpoint.\n\n- faster start\n- smaller layers", PublishedAt: "2026-03-01T10:00:00Z"},
 		{TagName: "v1.1.0", Name: "Demo image 1.1.0", Body: "Fixes an invented crash on empty input.", PublishedAt: "2026-02-01T10:00:00Z"},
 		{TagName: "v1.0.0", Name: "Demo image 1.0.0", Body: "First invented release.", PublishedAt: "2026-01-01T10:00:00Z"},

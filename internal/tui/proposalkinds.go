@@ -29,7 +29,14 @@ type kindEffect struct {
 	move    control.ProposalSourceMove
 	// grant is the content of a grant proposal; expires is the date the person set for it, empty to keep the one
 	// asked for, and backup and check are what is known of the stack.
-	grant         control.ProposalGrant
+	grant control.ProposalGrant
+	// update is the content of an update-version proposal; above is set when its version is above the ceiling of
+	// the stack, notes are the release notes up to it, and changed is the text that says why its binding no longer holds.
+	update        control.ProposalUpdateVersion
+	above         bool
+	notes         control.ChangelogInfo
+	hasNotes      bool
+	changed       kittui.TextID
 	expires       string
 	backup, check setUp
 	// proposed lists every value of the content in full.
@@ -72,7 +79,7 @@ func hostWindowEngine(engine string) bool { return engine == "" || engine == con
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
 		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant ||
-		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindRollback
+		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
@@ -150,10 +157,11 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 // kindParsers read the content of the kinds that need no context into eff and return it as JSON; ok is false for
 // content this version does not show.
 var kindParsers = map[string]func(eff *kindEffect, content json.RawMessage) ([]byte, bool){
-	control.ProposalKindGrant:      grantKindContent,
-	control.ProposalKindStackHold:  (*kindEffect).loadHold,
-	control.ProposalKindSourceMove: moveKindContent,
-	control.ProposalKindRollback:   parseRollback,
+	control.ProposalKindGrant:         grantKindContent,
+	control.ProposalKindStackHold:     (*kindEffect).loadHold,
+	control.ProposalKindSourceMove:    moveKindContent,
+	control.ProposalKindUpdateVersion: updateKindContent,
+	control.ProposalKindRollback:      parseRollback,
 }
 
 // grantKindContent reads the content of a grant proposal.
@@ -182,6 +190,8 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return settingsKindEffect(ctx, b, eff)
 	case control.ProposalKindGrant:
 		return grantKindEffect(ctx, b, eff)
+	case control.ProposalKindUpdateVersion:
+		return updateKindEffect(ctx, b, eff)
 	case control.ProposalKindNotifyChannel:
 		return notifyKindEffect(ctx, b, eff)
 	case control.ProposalKindStackHold:
@@ -279,6 +289,9 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindSourceMove {
 		return m.moveContentLines(eff, width)
 	}
+	if eff.kind == control.ProposalKindUpdateVersion {
+		return m.updateContentLines(eff, width)
+	}
 	if eff.kind == control.ProposalKindRollback {
 		return m.rollbackContentLines(eff, width)
 	}
@@ -307,6 +320,7 @@ type kindApplied struct {
 	window   control.WindowResult
 	channel  control.NotifyChannelInfo
 	grant    grantResult
+	update   updateResult
 	rollback control.ReturnRunResult
 }
 
@@ -323,6 +337,10 @@ func (m *Model) approveKind() tea.Cmd {
 	}
 	if eff.kind == control.ProposalKindStackHold {
 		m.approveHold(eff, shown)
+		return nil
+	}
+	if eff.kind == control.ProposalKindUpdateVersion {
+		m.askUpdateSudo(eff, shown)
 		return nil
 	}
 	if eff.kind == control.ProposalKindRollback {
@@ -410,6 +428,9 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	if res.eff.kind == control.ProposalKindSourceMove {
 		done(t.Lookup(textDonePropMove, res.eff.move.Stack))
 		return []tea.Cmd{m.reloadNow()}
+	}
+	if res.eff.kind == control.ProposalKindUpdateVersion {
+		return m.updateDone(res, done)
 	}
 	if res.eff.kind == control.ProposalKindRollback {
 		return []tea.Cmd{m.returnDone(res.rollback, done)}

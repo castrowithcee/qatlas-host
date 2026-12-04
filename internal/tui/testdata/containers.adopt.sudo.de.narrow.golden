@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen[5 Container]6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?       
@@ -37,4 +37,4 @@
                                                                                 
                                                                                 
                                                                                 
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten           ↑/↓ Scrollen
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen         ↑/↓ Scrollen

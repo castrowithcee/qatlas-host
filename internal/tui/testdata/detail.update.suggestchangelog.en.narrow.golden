@@ -1,4 +1,4 @@
-◆ qhost               ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                          ⠋ Run web-shop 0:42  [esc] back
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers 6 Proposals 7 System       
    Overview  (Update rules)  Backup   Compose   Check                           
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
                                                                                 
   The repository is named by the image label of the running version. e takes it 
   over as an entry. It counts only once the form is saved.                      
-n add  e edit  d remove  esc done  ? help  k keys                               
+n add  e edit  d remove  esc done  ? help  k actions                            

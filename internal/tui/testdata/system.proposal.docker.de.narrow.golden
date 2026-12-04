@@ -1,4 +1,4 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
    Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll            
 ────────────────────────────────────────────────────────────────────────────────
@@ -21,4 +21,4 @@
   Befehle, wie von Hand eingegeben                                              
     $ usermod -aG docker cleo                                                   
                                                                                 
-y freigeben  n/esc/enter schließen  ? Hilfe  k Tasten               ↑/↓ Scrollen
+y freigeben  n/esc/enter schließen  ? Hilfe  k Aktionen             ↑/↓ Scrollen
