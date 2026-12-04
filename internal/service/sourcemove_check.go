@@ -24,9 +24,7 @@ func (m *mover) checkStack(ctx context.Context, st stacks.Stack, v verdict, text
 		Functions: make([]control.StackFunction, 0, len(rep.Functions)), Findings: make([]control.CheckFinding, 0, len(rep.Findings)),
 	}
 	for _, f := range rep.Functions {
-		out.Functions = append(out.Functions, control.StackFunction{
-			Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: text(f.Reason), Action: text(f.Action), Source: f.Source,
-		})
+		out.Functions = append(out.Functions, functionOf(f, text))
 	}
 	for _, f := range rep.Findings {
 		out.Findings = append(out.Findings, control.CheckFinding{

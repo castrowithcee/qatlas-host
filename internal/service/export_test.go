@@ -52,3 +52,9 @@ func GitUnsafeAnswer(err error) error { return gitUnsafeAnswer(err) }
 
 // ChangesAnswer exposes the answer of the change commands.
 func ChangesAnswer(err error) error { return changesAnswer(err) }
+
+// SetWindowCheckTimeout bounds the registry check of the window to d until the returned function restores it.
+func SetWindowCheckTimeout(d time.Duration) (restore func()) {
+	old := windowCheckTimeout.Swap(int64(d))
+	return func() { windowCheckTimeout.Store(old) }
+}

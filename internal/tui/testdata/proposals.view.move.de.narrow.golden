@@ -1,0 +1,24 @@
+◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
+────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
+  Umzug in eine Quelle                                                    p-0015
+                                                                                
+  von          ana (1001)                                                       
+  eingereicht  10-30 15:00                                                      
+  läuft ab     11-13 15:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Vorgeschlagen                                                                 
+    Stack: web                                                                  
+    Ordner: /srv/example/web                                                    
+    Quelle: /srv/stacks                                                         
+    Ziel: /srv/stacks/web                                                       
+                                                                                
+  Wirkung bei Anwendung jetzt                                                   
+    Das Projekt web zieht von /srv/example/web in die Quelle /srv/stacks um und 
+    bekommt den Ordner /srv/stacks/web.                                         
+    Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder     
+    gestartet. Schlägt ein Schritt fehl, wird alles zurückgenommen.             
+    Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar   
+esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten      
