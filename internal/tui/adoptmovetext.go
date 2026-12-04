@@ -8,6 +8,7 @@ const (
 	textTitleMove       kittui.TextID = "move.title"
 	textFieldMoveTarget kittui.TextID = "move.field"
 	textHintMoveTarget  kittui.TextID = "move.hint"
+	textHintMoveNone    kittui.TextID = "move.hint.none"
 	textMoveOwn         kittui.TextID = "move.own"
 	textMoveInto        kittui.TextID = "move.into"
 	textDetailMoveInto  kittui.TextID = "move.detail.into"
@@ -35,6 +36,7 @@ func moveEnglish() map[kittui.TextID]string {
 		textTitleMove:       "Move a project into a source",
 		textFieldMoveTarget: "Take over as",
 		textHintMoveTarget:  "a source of its own, or moved into a source that exists, where the preview shows what the move would do",
+		textHintMoveNone:    "a source of its own; no stack folder of this engine can take it, as there is none or each is itself a stack in its root folder: add an empty one under Stacks > Add a stack folder",
 		textMoveOwn:         "a source of its own",
 		textMoveInto:        "moved into the source %s",
 		textDetailMoveInto:  "source: %s",
@@ -65,6 +67,7 @@ func moveGerman() map[kittui.TextID]string {
 		textTitleMove:       "Projekt in eine Quelle verschieben",
 		textFieldMoveTarget: "Übernehmen als",
 		textHintMoveTarget:  "eigene Quelle oder in eine bestehende Quelle verschoben, wobei die Vorschau zeigt, was der Umzug täte",
+		textHintMoveNone:    "eigene Quelle; kein Stack-Ordner dieser Engine kann es aufnehmen, weil es keinen gibt oder jeder selbst ein Stack im Wurzelordner ist: lege unter Stacks > Stack-Ordner hinzufügen einen leeren an",
 		textMoveOwn:         "eigene Quelle",
 		textMoveInto:        "in die Quelle %s verschoben",
 		textDetailMoveInto:  "Quelle: %s",

@@ -447,9 +447,7 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 		rep := control.StackReport{Stack: printable(r.Stack), Source: r.source, Functions: make([]control.StackFunction, 0, len(r.Functions)),
 			Findings: make([]control.CheckFinding, 0, len(r.Findings))}
 		for _, f := range r.Functions {
-			rep.Functions = append(rep.Functions, control.StackFunction{
-				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: printable(f.Reason), Action: printable(f.Action), Source: f.Source,
-			})
+			rep.Functions = append(rep.Functions, functionOf(f, printable))
 		}
 		for _, f := range r.Findings {
 			switch f.Severity {

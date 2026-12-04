@@ -8,6 +8,7 @@ const notificationsShort = `A notification channel receives the events it select
 - Types: webhook (signed JSON), slack, telegram and smtp. Secrets are never an argument: they are asked for without echo or piped on standard input, stored as credentials and shown nowhere.
 - Events: succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available and check-failed.
 - Without --events a new channel receives all events.
+- --digest-wait (0 to 600 seconds, 0 at once) and --immediate-events set the quiet time of a channel and the events that never wait; defaults are 60 seconds and rollback-failed and recovery-failed for smtp, telegram and slack, and 0 for a webhook. They are stored, but delivery does not use them yet. An older qhost refuses the notify.json written with them as newer.
 - Container log lines go only with --send-logs, off by default: then rolled-back and rollback-failed carry the last 10 lines of each container that was not ready. Without it no text of an application leaves the host, only values read from Docker. A password an application prints itself is not replaced, so turn it on only for a channel you trust.
 - qhost notify list needs no sudo for an administrator in the group qhost; add, remove and test need sudo.
 - Delivery runs in the background and is retried; a failing channel never delays or fails a run.
