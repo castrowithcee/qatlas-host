@@ -104,7 +104,7 @@ const repositoryShort = `The service clones the stacks repository over SSH with 
 - On first contact the host key and its fingerprint are shown; confirm at a terminal, or pass --fingerprint SHA256:... without one. qhost repo probe shows it without storing anything.
 - The deploy key must be allowed to push tags; blocking tags under qhost/ ends each run with the finding tag-rejected.
 - A folder that does not exist is created only after you confirm its exact path; another folder becomes a further stack folder with its own key.
-- A host key that differs from the pinned one aborts every command.
+- A host key that differs from the pinned one aborts every command; qhost repo probe shows both fingerprints, and sudo qhost repo rekey replaces the pinned one after you verified the new one.
 
 Example:
 - sudo qhost repo set <ssh-url> --dir /opt/stacks
