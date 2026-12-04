@@ -7,7 +7,7 @@ const sourcesShort = `A host can deploy from several stack folders, each a sourc
 - A source is a folder with stacks. Its id comes from its path and never changes: /opt/stacks becomes opt-stacks. Commands that name a source take the id or the absolute path.
 - qhost source inspect <path> classifies a folder and changes nothing. qhost source add <path> takes it over after you confirm: clone, adopt-clone, local or files, or it rejects the folder with the reason.
 - qhost source move <folder> --into <source> shows what moving a project into a source would do, including the check of its stack, and does it after you confirm. If a step fails, everything is taken back.
-- qhost source changes, diff, discard and commit show, take back or commit uncommitted changes of a stack folder; abort ends a merge or rebase left open in it; log and show read its history.
+- qhost source changes, diff, discard and commit show, take back or commit uncommitted changes of a stack folder; abort ends a merge or rebase left open in it, and resolve and commit-merge settle a merge file by file and commit it; log and show read its history.
 - Every remote source has its own deploy key, and stack names are unique across all sources.
 
 Examples:
