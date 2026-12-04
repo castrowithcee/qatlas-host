@@ -70,7 +70,7 @@ func TestAClickOnAKeyActsLikeTheKey(t *testing.T) {
 
 func TestATargetOfAnEarlierFrameDoesNotAct(t *testing.T) {
 	m, _ := newMouseModel(t)
-	x, y := cellOf(t, m, "a deploy")
+	x, y := cellOf(t, m, "u check registries")
 	send(m, "3")
 	clickAt(m, x, y)
 	if m.modal != nil {

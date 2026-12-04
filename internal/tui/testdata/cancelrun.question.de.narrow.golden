@@ -1,0 +1,24 @@
+◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+────────────────────────────────────────────────────────
+      STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
+      ──────────────────────────────────────────────────
+  [ ] demo-stack   1.4.2    1.5.0      deployt  1 Warnu…
+  [ ] mail-relay   3.1      aktuell    offen    keine   
+  ╔═ Lauf abbrechen ═════════════════════════════════╗  
+  ║ ⚠ Den Lauf des Stacks web-shop abbrechen?        ║er
+> ║                                                  ║  
+  ║ Der Lauf endet als abgebrochen. Der Stack wird   ║u…
+  ║ zurückgerollt, falls der Lauf ihn schon          ║  
+  ║ verändert hat, und seine Daten werden aus dem    ║  
+  ║ Backup des Laufs wiederhergestellt.              ║  
+  ║                                                  ║  
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
+  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+? Hilfe  k Tasten                                    5/6

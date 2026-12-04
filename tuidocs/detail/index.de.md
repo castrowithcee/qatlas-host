@@ -19,6 +19,7 @@ In der Übersicht öffnen diese Tasten ein Formular, eine Liste oder eine Frage.
 - {update} aktualisiert den Stack innerhalb seiner Obergrenze. Es wirkt nur, solange ein Update verfügbar ist.
 - {check} fragt die Registries für diesen Stack ab. Es ändert nichts am Stack.
 - {restore} stellt ein älteres Backup wieder her.
+- {cancelrun} bricht den laufenden Lauf des Stacks nach einer Frage ab. Es wird nur angeboten, solange ein Lauf läuft.
 - {rollback} geht auf den Stand vor dem letzten Update zurück. Es braucht einen erfolgreichen Update-Lauf.
 - {promote} übernimmt die Versionen eines anderen Stacks.
 - {hookadd} und {hookremove} verwalten Webhooks. Sie wirken, sobald ein Webhook-Empfänger eingerichtet ist.
