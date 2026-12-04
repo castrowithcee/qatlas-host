@@ -203,8 +203,7 @@ func (s *repoService) handleSet(ctx context.Context, raw json.RawMessage) (any, 
 	existing := s.set.byPath(a.Dir)
 	switch {
 	case existing != nil && existing.conf.URL != a.URL:
-		return nil, control.NewError(control.CodeRepoBound,
-			"the stack folder is already bound to another repository; a different binding is not accepted")
+		return nil, control.NewError(control.CodeRepoBound, wayRepoBound)
 	case existing != nil:
 		src = existing.conf
 		// The working copy is the engine's to move; it stays where it is while it is looked at.
@@ -364,7 +363,7 @@ func (s *repoService) handleFetch(ctx context.Context, raw json.RawMessage) (any
 	}
 	srcs := s.set.sources()
 	if len(srcs) == 0 {
-		return nil, control.NewError(control.CodeNoRepo, "no stacks repository is bound")
+		return nil, control.NewError(control.CodeNoRepo, wayNoRepo)
 	}
 	if a.Dir != "" {
 		i := slices.IndexFunc(srcs, func(src *source) bool { return src.conf.Path == a.Dir })

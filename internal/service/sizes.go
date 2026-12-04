@@ -134,7 +134,7 @@ func ownedStack(eng *sourceSet, name string) (stacks.Stack, error) {
 			continue
 		}
 		if o.st.Err != nil {
-			return stacks.Stack{}, control.NewError(control.CodeUnreadable, "the stack cannot be read; 'qhost stack check' names the problem")
+			return stacks.Stack{}, control.NewError(control.CodeUnreadable, wayUnreadable)
 		}
 		return o.st, nil
 	}
