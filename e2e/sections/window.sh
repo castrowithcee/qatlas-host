@@ -14,6 +14,12 @@ window_log() {
 	docker exec "$host" journalctl -u qhost-deploy --no-pager -o cat
 }
 
+# window_result_updated succeeds when qhost status shows the window result updated for demo-stack.
+window_result_updated() {
+	case $(stack_field demo-stack window) in updated\ at\ *) return 0 ;; esac
+	return 1
+}
+
 # scenario_window proves the maintenance window with the real service and a real, short window. demo-stack is in
 # automatic mode, demo-cache in manual mode, demo-paused is paused and demo-pinned is pinned, all four offer 1.1.0.
 # Afterwards demo-stack, reset to 1.0.1, is updated by the regular check with the update trigger interval and then
@@ -123,6 +129,11 @@ scenario_window() {
 		window_log | grep 'stack skipped' | grep "stack=$stack" | grep -q 'reason=' || fail "the service log does not say why $stack was skipped"
 		log "scenario: log: $(window_log | grep 'stack skipped' | grep "stack=$stack" | tail -n 1)"
 	done
+
+	step 'status and updates show the result of the window for the updated stack'
+	wait_for 'the window result of demo-stack' 30 window_result_updated
+	out=$(qd --output json stack updates demo-stack) || fail "updates demo-stack failed: $out"
+	case $(json_value "$out" window) in updated\ at\ *) ;; *) fail "updates does not show the window result of demo-stack: $out" ;; esac
 
 	step 'the marks are lifted and the window is moved away'
 	qd stack unpause demo-paused >/dev/null || fail 'unpause failed'
@@ -265,6 +276,11 @@ scenario_tui() {
 	qd stack updates --refresh >/dev/null || fail 'updates --refresh failed'
 	out=$(qd stack changelog demo-cache) || fail "changelog failed: $out"
 	printf '%s' "$out" | grep -q 'invented crash' || fail "the changelog of demo-cache has no release notes: $out"
+	out=$(qd --output json stack changelog demo-cache) || fail "changelog failed: $out"
+	printf '%s' "$out" | jq -e 'any(.[]; .kind == "major" and .version == "5.0.0") and any(.[]; .kind == "update" and .version == "1.1.0")' >/dev/null ||
+		fail "the changelog of demo-cache does not mark the major notes: $out"
+	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
+	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
 	step 'sudo qhost opens the interface on the overview, and Right on the tab line lists the demo stacks'
 	tui_tmux kill-server >/dev/null 2>&1 || true
@@ -300,6 +316,30 @@ scenario_tui() {
 	tui_send n
 	tui_wait 'q quit' 10
 	log 'scenario: the command line asked before the update and n cancelled it'
+
+	step 'the detail of demo-cache lists the major notes as an excerpt, and * asks with it and says what the check proves'
+	tui_cursor_to demo-cache
+	tui_send Enter
+	i=0
+	until tui_screen | grep -qE 'written by the project|No excerpt'; do
+		i=$((i + 1))
+		[ "$i" -lt 12 ] || fail "the detail of demo-cache shows no Major section: $(tui_screen)"
+		tui_send PageDown
+		sleep 0.3
+	done
+	log 'scenario: Major section of demo-cache:'
+	tui_excerpt 'Major' 12
+	tui_send '*'
+	tui_wait 'Update demo-cache to version 5.0.0?' 30
+	tui_wait 'only proves that' 30
+	tui_screen | grep -qE 'written by the project|No excerpt' || fail "the major question shows no excerpt: $(tui_screen)"
+	log 'scenario: major question of demo-cache:'
+	tui_excerpt 'Update demo-cache to major' 14
+	tui_send n
+	tui_send Escape
+	tui_wait 'q quit' 10
+	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "demo-cache changed by the major question: $(stack_images demo-cache)"
+	log 'scenario: the major question of demo-cache was cancelled'
 
 	step 'u asks first: the question shows the versions and the changelog, nothing changes yet'
 	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')

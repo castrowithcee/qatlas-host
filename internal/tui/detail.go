@@ -43,13 +43,16 @@ type detailState struct {
 	backups   control.BackupListResult
 	secrets   control.SecretListResult
 	cl, bk    part
-	origin    originState
-	sec       part
-	sizes     sizeState
-	hooks     HookListResult
-	hk        part
-	grants    control.GrantListResult
-	gr        part
+	// major are the notes above the ceiling, read while a newer major version is known.
+	major  control.ChangelogResult
+	mj     part
+	origin originState
+	sec    part
+	sizes  sizeState
+	hooks  HookListResult
+	hk     part
+	grants control.GrantListResult
+	gr     part
 	// top is the first shown line; total and rows are what the last drawing found.
 	top, total, rows int
 	// tab is the page shown, read whether its form page has read its settings.
@@ -86,7 +89,7 @@ func (m *Model) loadDetail(force bool) tea.Cmd {
 			return changelogMsg{stack: stack, gen: gen, res: res, err: err}
 		})
 	}
-	return tea.Batch(append(cmds, m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
+	return tea.Batch(append(cmds, m.readMajorNotes(), m.readBackups(), m.readOrigin(), m.readSecrets(), m.readHooks(), m.readGrants(), m.readSizes())...)
 }
 
 func (m *Model) applyChangelog(msg changelogMsg) {
@@ -215,6 +218,9 @@ func (m *Model) detailLines(r stackRow, width int) []string {
 	}
 	section(textDetailContainers, func(w int) []string { return m.stackContainerLines(r.engine, r.name, w) })
 	section(textDetailChangelog, m.changelogLines)
+	if m.majorShown() {
+		section(textDetailMajor, m.majorLines)
+	}
 	section(textDetailSecrets, m.secretLines)
 	section(textDetailHooks, func(w int) []string { return m.hookSectionLines(r, w) })
 	section(textDetailGrants, m.grantSectionLines)
@@ -278,6 +284,7 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	if failedVersions != "" {
 		labelWidth = max(labelWidth, lipgloss.Width(failedLabel))
 	}
+	windowLabel := m.windowLabel(r, &labelWidth)
 	row := func(label string, style kittui.TextStyle, value string) string {
 		return "  " + m.styles.Render(kittui.StyleHint, kittui.Pad(label, labelWidth)) + "  " +
 			m.styles.Render(style, m.styles.Truncate(kittui.Escape(value), max(width-labelWidth-4, 1)))
@@ -298,6 +305,9 @@ func (m *Model) summaryLines(r stackRow, width int) []string {
 	}
 	if failedVersions != "" {
 		out = append(out, row(failedLabel, kittui.StyleWarn, m.text.Lookup(textFailedVersionsLine, failedVersions)))
+	}
+	if r.window != nil {
+		out = append(out, row(windowLabel, windowStyle(r.window), windowLine(m.text, m.loc, r.window)))
 	}
 	return out
 }
@@ -350,7 +360,7 @@ func (m *Model) failureText(f control.FailureInfo) string {
 
 // versionItem is one image version variable of a stack.
 type versionItem struct {
-	variable, image, current, selected, major, status, err string
+	variable, image, current, selected, next, major, status, err string
 }
 
 // versionItems reads the variables from the stored update detection, and from the working copy when the stack
@@ -366,7 +376,7 @@ func (m *Model) versionItems(engine, stack string) (items []versionItem, checkEr
 		if !su.Checked.IsZero() {
 			for _, it := range updategroup.Merge(su.Items) {
 				items = append(items, versionItem{variable: it.Variable, image: joinImages(it.Images), current: it.Current,
-					selected: it.Selected, major: it.MajorAvailable, status: it.Status, err: it.Error})
+					selected: it.Selected, next: it.Next, major: it.MajorAvailable, status: it.Status, err: it.Error})
 			}
 			return items, checkErr
 		}
@@ -415,6 +425,9 @@ func (m *Model) versionLines(engine, stack string, width int) []string {
 			status, tone = t.Lookup(textAvailUpToDate), kittui.StyleOK
 		case "update":
 			move += " -> " + it.selected
+			if it.next != "" {
+				move += "  " + t.Lookup(textItemNext, it.next)
+			}
 			status, tone = t.Lookup(textItemUpdate), kittui.StyleWarn
 		case "not-comparable":
 			status, tone = t.Lookup(textAvailNotComparable), kittui.StyleHint
@@ -492,14 +505,7 @@ func (m *Model) changelogItemLines(res control.ChangelogResult, width int) []str
 			out = append(out, m.wrapped(detailIndent+2, kittui.StyleHint, reason, width)...)
 		}
 		for _, rel := range it.Releases {
-			head := rel.Version
-			if rel.Name != "" && rel.Name != rel.Version {
-				head += "  " + rel.Name
-			}
-			if !rel.Published.IsZero() {
-				head += "  " + rel.Published.In(m.loc).Format("2006-01-02")
-			}
-			out = append(out, m.line(detailIndent+2, kittui.StyleActive, head, width))
+			out = append(out, m.line(detailIndent+2, kittui.StyleActive, m.releaseHead(rel), width))
 			out = append(out, m.bodyLines(rel.Body, detailIndent+4, width)...)
 		}
 		if it.Omitted > 0 {

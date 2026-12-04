@@ -9,7 +9,7 @@ import (
 )
 
 // detailBarOrder is the order of the bar of the stack detail, the most important action first.
-var detailBarOrder = []kittui.ActionID{actContainerLogs, actUpdate, actMajor, actRollback, actDataDirs, actRemoveSettings, actCheck}
+var detailBarOrder = []kittui.ActionID{actContainerLogs, actUpdate, actMajor, actCancelRun, actRollback, actDataDirs, actRemoveSettings, actCheck}
 
 // detailBarActions are the actions of the footer of the overview of the detail that stand in the bar, and only
 // those that can act on the stack now. The keys of the form pages lead to pages, not into the bar.

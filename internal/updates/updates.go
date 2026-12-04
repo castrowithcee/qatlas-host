@@ -145,7 +145,7 @@ type run struct {
 }
 
 func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) engine.UpdateItem {
-	it := engine.UpdateItem{Variable: clip(img.Var), Image: clip(img.Image), Current: clip(img.Value)}
+	it := engine.UpdateItem{Variable: clip(img.Var), Image: clip(img.Image), Current: clip(img.Value), Origin: img.Origin}
 	fail := func(status, text string) engine.UpdateItem {
 		it.Status, it.Error = status, text
 		return it
@@ -156,7 +156,7 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	if len(img.Value) > 128 {
 		return fail(engine.UpdateNotComparable, textNotSemver)
 	}
-	imgs := variableImages(st.Images, img.Var)
+	imgs := detectionImages(st, img.Var)
 	tags, failed, text := r.common(ctx, imgs)
 	if failed >= 0 {
 		if imgs[failed].Image != img.Image {
@@ -170,6 +170,7 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 	if st.Rules != nil {
 		in.Ceiling = st.Rules.Update.Ceiling
 		in.Filter = st.Rules.Update.Tags[img.Var]
+		in.LineMinor = st.Rules.Update.Line[img.Var] == stacks.LineMinor
 	}
 	sel, err := version.Select(in)
 	if err != nil {
@@ -188,7 +189,21 @@ func (r *run) item(ctx context.Context, st stacks.Stack, img stacks.ImageVar) en
 		it.Status = engine.UpdateCurrent
 	}
 	it.Selected, it.MajorAvailable = clip(sel.Selected), clip(sel.MajorAvailable)
+	if it.Status == engine.UpdateAvailable {
+		it.Next = clip(nextStep(st, in, sel.Selected))
+	}
 	return it
+}
+
+// nextStep is the first step of the path an update to target takes, empty when that is target itself or the
+// path cannot be built.
+func nextStep(st stacks.Stack, in version.Input, target string) string {
+	stepwise := st.Rules != nil && st.Rules.Update.Major == stacks.MajorStepwise
+	path, err := version.Path(in, target, stepwise)
+	if err != nil || len(path) < 2 {
+		return ""
+	}
+	return path[0]
 }
 
 // list returns the tags of the repository, asking the registry only the first time in a run.

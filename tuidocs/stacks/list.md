@@ -13,6 +13,8 @@ On a folder row:
 - {new} adds a stack folder. {enter}, {left} and {right} fold and unfold the folder.
 - {fetch} fetches the remote now and {edit} opens the deploy key of the folder. Both only for a clone.
 - {remote} adds a remote to a local folder.
+- {merge} merges the remote into the local commits of the same kind of folder, after a preview, and pushes the merge.
+- {follow} follows the remote of a folder whose poll failed for commits the remote lacks, after a preview, and keeps them under a ref.
 - {secure} makes the .git of a folder root-only when the row says git is not run there. Without root it runs sudo qhost source secure.
 - {delete} releases the folder.
 - {files} opens the files of the folder. {changes} opens its changes, where it has any, and {commit} commits them.
@@ -21,7 +23,9 @@ On a stack row:
 
 - {enter} opens the stack, or the progress of the update that runs for it. {toggle} ticks it for an action.
 - {stackupdate}, {deploy} and the further letter keys of the footer run an action on the ticked stacks, or on the marked one.
+- {cancelrun} cancels the run of the marked stack after a question. It is offered only while the stack has a run that is going.
 - {check} asks the registries about the ticked stacks, or the marked one, each in its engine. {checkall} asks them about all stacks of all engines you may read. Both change nothing in the stacks.
+- A stack for which the last two or more maintenance windows in a row ended skipped shows "N windows skipped in a row" in the Findings column in the warning colour; its detail gives the reason.
 - A stack whose folder has uncommitted changes shows "uncommitted" in the Findings column in the warning colour, and the header carries the same mark. {changes} opens the changes of the folder with the files of the stack marked, {commit} commits the whole folder after a question that names every file, and the command `:diff` is another name of `:changes`. {changes} is also in the action bar.
 
 On every row:

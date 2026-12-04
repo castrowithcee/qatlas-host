@@ -22,21 +22,40 @@ func TestUpdateNamesTheImagesThatAreOnlyDeployedInEveryMode(t *testing.T) {
 
 func TestUpdateTakesAWholeImageVariableForAVersionVariable(t *testing.T) {
 	const compose = "services:\n  db:\n    image: ${DB_IMAGE:-registry.example.test/demo/db:11.8.3-noble}\n"
-	r := report(t, with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "-"}), fakeGit{})
+	const auto = "version: 1\nupdate:\n  mode: automatic\n"
+	r := report(t, with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "-", settingsKey: auto}), fakeGit{})
 	f := function(r, FuncUpdate)
-	for _, want := range []string{"image registry.example.test/demo/db", "DB_IMAGE comes from a default in the compose file"} {
-		if !strings.Contains(f.Reason, want) {
-			t.Errorf("reason %q lacks %q", f.Reason, want)
-		}
+	if !f.Works || !strings.Contains(f.Reason, "DB_IMAGE") || len(f.NotUpdated) != 0 {
+		t.Errorf("update = %+v", f)
 	}
-	if f.Works || len(r.Findings) != 0 || len(f.NotUpdated) != 0 || !strings.Contains(f.Action, "registry.example.test/demo/db:11.8.3-noble") {
+	hints := ruleFindings(r, RuleDefaultVersion)
+	if len(hints) != 1 || hints[0].Severity != SeverityHint || !strings.Contains(hints[0].Cause, "DB_IMAGE=registry.example.test/demo/db:11.8.3-noble") {
+		t.Errorf("hints = %+v", hints)
+	}
+	// With the whole image in .env there is nothing new to say.
+	files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DB_IMAGE=registry.example.test/demo/db:11.8.4\n", settingsKey: auto})
+	r = report(t, files, fakeGit{})
+	if f = function(r, FuncUpdate); !f.Works || len(f.NotUpdated) != 0 || len(ruleFindings(r, RuleDefaultVersion)) != 0 {
+		t.Errorf("update with .env = %+v, findings %+v", f, r.Findings)
+	}
+}
+
+func TestUpdateTakesATagWithADefaultAndHonoursSecretsEnv(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${APP_TAG:-1.2.3}\n"
+	const auto = "version: 1\nupdate:\n  mode: automatic\n"
+	files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "-", settingsKey: auto})
+	r := report(t, files, fakeGit{})
+	if f := function(r, FuncUpdate); !f.Works || !strings.Contains(f.Reason, "APP_TAG") || len(ruleFindings(r, RuleDefaultVersion)) != 1 {
 		t.Errorf("update = %+v, findings %+v", f, r.Findings)
 	}
-	// With the whole image in .env the variable is named as updatable and is no longer listed as not updated.
-	files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DB_IMAGE=registry.example.test/demo/db:11.8.4\n"})
-	f = function(report(t, files, fakeGit{}), FuncUpdate)
-	if !strings.Contains(f.Reason, "DB_IMAGE") || len(f.NotUpdated) != 0 {
-		t.Errorf("update with .env = %+v", f)
+	// Updates off: no hint. secrets.env sets the variable: not updated, no hint.
+	if got := ruleFindings(report(t, with(files, map[string]string{settingsKey: "-"}), fakeGit{}), RuleDefaultVersion); len(got) != 0 {
+		t.Errorf("hint with updates off: %+v", got)
+	}
+	r = report(t, with(files, map[string]string{"secrets.env": goodSecrets + "APP_TAG=1.2.3\n"}), fakeGit{})
+	f := function(r, FuncUpdate)
+	if f.Works || len(f.NotUpdated) != 1 || f.NotUpdated[0].Kind != SkipSecretsEnv || len(ruleFindings(r, RuleDefaultVersion)) != 0 {
+		t.Errorf("update with secrets.env = %+v, findings %+v", f, r.Findings)
 	}
 }
 
@@ -120,5 +139,16 @@ func TestUpdateOfAStackWithNoSkippedImageListsNone(t *testing.T) {
 	r := report(t, demoFiles(), fakeGit{})
 	if n := function(r, FuncUpdate).NotUpdated; len(n) != 0 || r.NotUpdated() != 0 {
 		t.Errorf("not updated = %+v", n)
+	}
+}
+
+func TestUpdateReasonNamesAnEnvironmentVariableWithItsServiceInEveryCase(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:1.0.0\n    environment:\n      - RUNNER_IMAGE=${RUNNER_IMAGE:-registry.example.test/demo/runner:1.0.1}\n"
+	for name, env := range map[string]string{"default": "-", "in .env": "RUNNER_IMAGE=registry.example.test/demo/runner:1.0.2\n"} {
+		files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": env, settingsKey: "version: 1\nupdate:\n  mode: automatic\n"})
+		f := function(report(t, files, fakeGit{}), FuncUpdate)
+		if !f.Works || !strings.Contains(f.Reason, "RUNNER_IMAGE is in the environment of service app") {
+			t.Errorf("%s: update = %+v", name, f)
+		}
 	}
 }

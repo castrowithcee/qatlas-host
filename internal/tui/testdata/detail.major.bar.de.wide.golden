@@ -1,8 +1,8 @@
-◆ qhost                                                           ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                                                               ⠋ Lauf web-shop 0:42  [esc] Zurück
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-         [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ * Auf Major aktualisieren ] [ u update ] [ o Log ]
+       [ E Einstellungen entfernen ] [ B zurück auf Stand davor ] [ * Auf neueste aktualisieren ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -11,18 +11,25 @@
                                                                                                                         
 ╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  example/app                                                                                             │
-│   1.4.2 -> 1.5.0  neuere Major-Version 2.0.0  Update verfügbar                                                       │
+│   1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ APP_VERSION  1.4.2 -> 2.0.0                                                                                          │
+│ APP_VERSION  1.4.2 -> 1.5.0                                                                                          │
+│   Quelle example/app                                                                                                 │
+│   1.5.0  Spring release                                                                                              │
+│     Adds a dark theme.                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Major ──────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ APP_VERSION  1.5.0 -> 2.0.0                                                                                          │
 │   Quelle example/app                                                                                                 │
 │   2.0.0  Big release                                                                                                 │
-│     Drops the old API.                                                                                               │
-│                                                                                                                      │
-│     - migrate first                                                                                                  │
+│     mehr unter https://example.invalid/app/releases/2.0.0                                                            │
+│     Aus den Release-Notes, vom Projekt verfasst und von qhost nicht geprüft:                                         │
+│       excerpt only, read the full notes                                                                              │
+│       Breaking: the old API is gone.                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Geheimnisse ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ API_SIGNING_KEY                                                                                                      │
@@ -30,11 +37,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Einstellungen, Webhooks ein.                                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
-│ Keine Freigaben für diesen Stack.                                                                                    │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ 20261030T140100Z-0123abcd                                                                                            │
-^ Registries prüfen  e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Tasten
+^ Registries prüfen  e Update-Regeln  b Backup  I Compose  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  

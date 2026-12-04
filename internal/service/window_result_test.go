@@ -8,6 +8,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
 )
 
@@ -53,7 +54,9 @@ func requireWindow(t *testing.T, h *harness, name, result string, count int, at 
 
 func TestWindowStoresTheResultOfEachStackAndCountsSkippedWindowsInARow(t *testing.T) {
 	reg, dep := newRetryRegistry(t), &sequentialDeployer{}
-	h, clock := retryHarness(t, reg, dep)
+	// The clock moves on by whole days; a git poll or monitor timer it fires would start a run of a stack that
+	// meets the next window as an active run.
+	h, clock := retryHarness(t, reg, dep, func(c *service.Config) { c.MonitorInterval, c.PollInterval = 30*24*time.Hour, 30*24*time.Hour })
 	dep.reset(nil)
 	// 404 is no transient failure, so the window does not ask again.
 	failDemoApp(reg, http.StatusNotFound, "")

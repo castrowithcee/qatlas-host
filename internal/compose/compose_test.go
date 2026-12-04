@@ -54,7 +54,7 @@ func (r *fakeRunner) Run(_ context.Context, c Command) (Result, error) {
 		}
 		return Result{Output: []byte(r.psStderr)}, nil
 	}
-	if verb == r.failOn {
+	if r.failOn != "" && verb == r.failOn {
 		return Result{Output: []byte("boom")}, &ExitError{Code: 1}
 	}
 	return Result{Output: []byte(r.outputs[verb])}, nil

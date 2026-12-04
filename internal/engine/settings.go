@@ -207,7 +207,7 @@ func (e *Engine) settingsBase(ctx context.Context, b Binding, name string, rules
 	}
 	if head != remote {
 		if ok, err := wc.IsAncestor(ctx, head, remote); err != nil || !ok {
-			return errors.Join(errors.New("the working copy has commits the branch lacks and cannot follow a new commit; nothing was pushed"), err)
+			return errors.Join(errDiverged, err)
 		}
 		if err := wc.FastForward(ctx, remote); err != nil {
 			return fmt.Errorf("fast-forward: %w", err)

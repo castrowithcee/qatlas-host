@@ -1,8 +1,8 @@
-◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+◆ qhost                             ⠋ Lauf web-shop 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
                    [ p pause ] [ u update ] [ a deploy ]
-  ╔═ Tasten ═════════════════════════════════════════╗E 
+  ╔═ Aktionen ═══════════════════════════════════════╗E 
   ║ / suchen…                                        ║──
 > ║                                                  ║u…
   ║ Bewegen und wählen                               ║  
@@ -40,8 +40,8 @@
   ║              du die Pause aufhebst.              ║  
   ║   P          unpause                             ║  
   ║              Lässt den Stack wieder              ║  
-  ║ 1-10 von 78                                      ║  
+  ║ 1-10 von 81                                      ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-enter Details  / Suchen  ? Hilfe  k Tasten              
+enter Details  / Suchen  ? Hilfe  k Aktionen            

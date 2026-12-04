@@ -2,7 +2,7 @@ package updates
 
 import (
 	"context"
-	"slices"
+	"reflect"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/engine"
@@ -43,7 +43,7 @@ func TestPrefixAndBuildInCheckAndPlan(t *testing.T) {
 		for i := 1; i < len(tc.path); i++ {
 			want = append(want, engine.VersionStep{Variable: "V", From: tc.path[i-1], To: tc.path[i]})
 		}
-		if err != nil || !slices.Equal(got, want) {
+		if err != nil || !reflect.DeepEqual(got, want) {
 			t.Errorf("%s: plan %+v, %v; want %+v", tc.name, got, err, want)
 		}
 	}

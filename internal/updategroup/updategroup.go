@@ -43,8 +43,39 @@ func Merge(items []control.UpdateInfo) []Row {
 
 func same(a, b control.UpdateInfo) bool {
 	if a.Variable != b.Variable || a.Status != b.Status || a.Current != b.Current ||
-		a.Selected != b.Selected || a.MajorAvailable != b.MajorAvailable {
+		a.Selected != b.Selected || a.Next != b.Next || a.MajorAvailable != b.MajorAvailable {
 		return false
 	}
 	return a.Status == "error" || a.Error == b.Error
+}
+
+// Groups joins the rows of one update group that carry the same result into one row: Variable lists the
+// variables joined by commas, Images the images of all of them. Rows without a group, and rows of a group
+// with another result (the variables then differ in their current version), stay as they are.
+func Groups(rows []Row) []Row {
+	var out []Row
+	for _, r := range rows {
+		i := -1
+		if r.Group != "" {
+			i = slices.IndexFunc(out, func(o Row) bool { return o.Group == r.Group && sameResult(o.UpdateInfo, r.UpdateInfo) })
+		}
+		if i < 0 {
+			out = append(out, r)
+			continue
+		}
+		if r.Status == "error" && out[i].Error == updates.TextPeerFailed {
+			out[i].Error = r.Error // the variable that failed itself says why, not its peers
+		}
+		out[i].Variable += "," + r.Variable
+		out[i].Images = append(slices.Clone(out[i].Images), r.Images...)
+	}
+	return out
+}
+
+func sameResult(a, b control.UpdateInfo) bool {
+	a.Variable, a.Image, b.Variable, b.Image = "", "", "", ""
+	if a.Status == "error" && b.Status == "error" {
+		a.Error, b.Error = "", ""
+	}
+	return a == b
 }

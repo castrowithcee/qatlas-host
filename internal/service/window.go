@@ -37,7 +37,7 @@ type windowService struct {
 	clock window.Clock
 	// checkFailed, when set, is told each stack whose registry check still failed at the end of the repeats, with
 	// the stored error text of each failed variable.
-	checkFailed func(stack, reason string)
+	checkFailed func(stack, reason string, inRow int)
 	// results are the notes of the opening that runs, see record; only run touches them.
 	results map[string]engine.WindowResult
 }
@@ -326,7 +326,7 @@ func (w *windowService) reportCheckFailed(list []stacks.Stack, fresh map[string]
 		reason := strings.Join(reasons, "; ")
 		w.log.Info("maintenance window: the registry check failed", "event", "check-failed", "stack", st.Name, "reason", reason)
 		if w.checkFailed != nil {
-			w.checkFailed(st.Name, reason)
+			w.checkFailed(st.Name, reason, w.skippedInRow(st.Name))
 		}
 	}
 }
@@ -388,11 +388,14 @@ func (u stackUpdater) report(ctx context.Context, st stacks.Stack, check engine.
 	for _, it := range onePerVariable(check.Items) {
 		if it.Status == engine.UpdateAvailable && it.Selected != failed[it.Variable] {
 			items = append(items, it)
-			u.log.Info("update available", "event", "update-available", "stack", name, "mode", stacks.ModeManual,
-				"variable", it.Variable, "current", it.Current, "available", it.Selected)
 		}
 	}
-	promote := u.promoteNotice(ctx, st)
+	items = groupItems(items, st.Rules)
+	for _, it := range items {
+		u.log.Info("update available", "event", "update-available", "stack", name, "mode", stacks.ModeManual,
+			"variable", it.Variable, "current", it.Current, "available", it.Selected)
+	}
+	promote := groupItems(u.promoteNotice(ctx, st), st.Rules)
 	for _, it := range promote {
 		u.log.Info("update available in the source", "event", "update-available", "stack", name, "mode", stacks.ModeManual,
 			"source", st.Rules.Update.PromoteSource, "variable", it.Variable, "current", it.Current, "available", it.Selected)
@@ -419,17 +422,17 @@ func (u stackUpdater) update(ctx context.Context, name string, check engine.Upda
 	for _, r := range results {
 		switch {
 		case r.Run != "":
-			u.log.Info(u.label+": update step finished", "stack", name, "variable", r.Variable,
+			u.log.Info(u.label+": update step finished", "stack", name, "variable", r.Names(),
 				"from", r.From, "to", r.To, "run", r.Run, "result", r.Result)
 			succeeded = succeeded || r.Result == engine.ResultSucceeded
 			failed = failed || r.Result != engine.ResultSucceeded
 			notReady = notReady || r.Result == engine.ResultNotReady
 		case failed:
 			u.log.Info(u.label+": update step not attempted after a failed step", "stack", name,
-				"variable", r.Variable, "to", r.To)
+				"variable", r.Names(), "to", r.To)
 		default:
 			u.log.Info(u.label+": update step waits for the next window", "stack", name,
-				"variable", r.Variable, "to", r.To, "reason", "the window has closed")
+				"variable", r.Names(), "to", r.To, "reason", "the window has closed")
 		}
 	}
 	u.record(name, stepsOutcome(results))

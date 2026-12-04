@@ -59,7 +59,7 @@ func (m *Model) notifyBar(ready bool) []kittui.BarAction {
 	}
 	bar := []kittui.BarAction{barAction(actAdd, textKeyAdd, kittui.ButtonNormal)}
 	if _, ok := m.selectedChannel(); ok {
-		bar = append(bar, barAction(actTest, textKeyTest, kittui.ButtonNormal),
+		bar = append(bar, barAction(actEdit, textKeyEdit, kittui.ButtonNormal), barAction(actTest, textKeyTest, kittui.ButtonNormal),
 			barAction(actRemove, textKeyRemove, kittui.ButtonDanger))
 	}
 	return bar

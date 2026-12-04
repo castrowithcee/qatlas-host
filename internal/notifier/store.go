@@ -136,6 +136,20 @@ func (s *Settings) Add(c Channel) error {
 	return err
 }
 
+// Replace stores a validated channel in place of the one of the same name; ErrNotFound when there is none.
+func (s *Settings) Replace(c Channel) error {
+	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {
+		i := slices.IndexFunc(d.Channels, func(x Channel) bool { return x.Name == c.Name })
+		if i < 0 {
+			return d, ErrNotFound
+		}
+		d.Schema = settingsSchema
+		d.Channels[i] = c
+		return d, nil
+	})
+	return err
+}
+
 // Remove deletes a channel; ErrNotFound when it does not exist.
 func (s *Settings) Remove(name string) error {
 	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {

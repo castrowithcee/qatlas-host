@@ -65,6 +65,9 @@ func logHandler(eng *sourceSet) control.Command {
 			return nil, historyAnswer(err)
 		}
 		res := control.SourceLogResult{Path: a.Path, Commits: make([]control.SourceLogCommit, 0, len(commits)), Truncated: truncated}
+		if res.Kept, err = keptRefs(ctx, e, a.Limit); err != nil {
+			return nil, historyAnswer(err)
+		}
 		used := 0
 		for _, c := range commits {
 			entry := logCommit(c)

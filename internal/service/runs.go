@@ -133,6 +133,32 @@ func registerRunCommands(r *control.Registry, eng *sourceSet, version string, st
 	return registerChangeWait(r, &eng.changes)
 }
 
+// registerCancelCommand registers the command that ends the run of a stack.
+func registerCancelCommand(r *control.Registry, eng *sourceSet) error {
+	return r.Register(control.CancelCommand, inStack(changing(func(_ context.Context, raw json.RawMessage) (any, error) {
+		var a control.CancelArgs
+		if err := decodeArgs(raw, &a); err != nil {
+			return nil, err
+		}
+		id, err := eng.Cancel(a.Stack)
+		if err != nil {
+			return nil, cancelAnswer(err)
+		}
+		return control.CancelResult{Stack: printable(a.Stack), Run: printable(id)}, nil
+	}), stackField))
+}
+
+// cancelAnswer maps an error of Cancel to a fixed answer.
+func cancelAnswer(err error) error {
+	switch {
+	case errors.Is(err, engine.ErrNoRun):
+		return control.NewError(control.CodeNoRun, "the stack has no run in progress")
+	case errors.Is(err, engine.ErrRollbackRunning):
+		return control.NewError(control.CodeRollbackRunning, "rollback in progress; it runs to its end")
+	}
+	return runsAnswer(err)
+}
+
 // holdHandler serves a command that sets or clears an operator mark.
 func holdHandler(set func(context.Context, string, bool) (bool, error), on bool) control.Handler {
 	return func(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -283,4 +309,11 @@ func busyWord(snap engine.Snapshot, name string) string {
 		return ""
 	}
 	return printable(snap.Active[name])
+}
+
+// runActiveWay replaces wayRunActive in the refusal of a stack that a run holds: the run can also be cancelled.
+// Other work that holds the stack, such as a backup, cannot be cancelled, so its refusal keeps to the wait.
+func runActiveWay(stack string) string {
+	return "a run of this stack is already active; 'qhost stack cancel " + printable(stack) +
+		"' ends it, or run the command again when it has ended"
 }

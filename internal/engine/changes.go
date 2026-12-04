@@ -20,6 +20,7 @@ const (
 	ChangeModified = "modified"
 	ChangeNew      = "new"
 	ChangeDeleted  = "deleted"
+	ChangeConflict = "conflict"
 )
 
 // Change is one local change of the stack folder. Path is relative to the stack folder, the root of the working
@@ -75,6 +76,8 @@ func cleanPath(rel string) error {
 
 func kindOf(code string) string {
 	switch {
+	case gitrepo.IsUnmerged(code):
+		return ChangeConflict
 	case gitrepo.IsNew(code):
 		return ChangeNew
 	case gitrepo.IsDeleted(code):

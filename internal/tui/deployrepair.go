@@ -57,11 +57,12 @@ func (m *Model) refreshed(msg refreshMsg) tea.Cmd {
 	before := m.hostItems()
 	m.apply(msg)
 	m.noteHostEnds(before)
+	edge := m.armWindowEdge()
 	if m.stale {
 		m.stale = false
-		return m.reload()
+		return tea.Batch(edge, m.reload())
 	}
-	return nil
+	return edge
 }
 
 // downBody says why the service does not answer and what to do about it.

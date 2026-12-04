@@ -41,6 +41,12 @@ type ImageVar struct {
 	// Whole is set when the variable holds the whole image reference, such as ${DB_IMAGE:-name:1.2.3}, not
 	// only its tag. Image is then the repository part of the default, and Value is the tag of the reference.
 	Whole bool
+	// Default is the tag the compose file gives the variable when .env does not set it, empty when it has no
+	// default. Removing a line qhost added to .env brings the stack back to it.
+	Default string
+	// Origin is OriginEnvironment for a variable that stands in the environment of a service, empty for one in
+	// its image.
+	Origin string
 }
 
 // Sources of an ImageVar value.
@@ -259,7 +265,7 @@ func resolveImages(images []rawImage, env map[string]string) ([]ImageVar, []Find
 			if name == "" {
 				name = m[5]
 			}
-			iv := ImageVar{Service: img.service, Image: repo, Var: name, Source: SourceUnset}
+			iv := ImageVar{Service: img.service, Image: repo, Var: name, Source: SourceUnset, Default: defaultTag(dflt, hasDefault)}
 			v, set := env[name]
 			switch {
 			case set && (v != "" || op == ""):
@@ -335,4 +341,12 @@ func splitImage(ref string) (repo, tag string, hasTag bool, digest string) {
 		return rest[:colon], rest[colon+1:], true, digest
 	}
 	return rest, "", false, digest
+}
+
+// defaultTag is the default the compose file gives a variable, empty when it gives none.
+func defaultTag(dflt string, hasDefault bool) string {
+	if !hasDefault {
+		return ""
+	}
+	return dflt
 }

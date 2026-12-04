@@ -14,13 +14,14 @@ import (
 var ErrNotReady = errors.New("the stack is started but not ready")
 
 // check is the check step. A check that only the HTTP probe fails until its time ran out is no failure: the stack
-// runs, so the run ends not-ready, with the cause kept, instead of rolling back. Any other error is returned.
+// runs, so the run ends not-ready, with the cause kept, instead of rolling back. Any other error is returned, as
+// is a check that Cancel cut short.
 func (r *run) check(ctx context.Context, st stacks.Stack, out *outcome) error {
 	err := r.step("check", func() error { return r.e.cfg.Deployer.Check(ctx, st, r.log) })
 	switch {
 	case err == nil:
 		out.result = ResultSucceeded
-	case errors.Is(err, ErrNotReady):
+	case errors.Is(err, ErrNotReady) && !r.e.wasCancelled(ctx):
 		r.log.Printf("started, not ready")
 		out.result, out.cause = ResultNotReady, err
 		return nil

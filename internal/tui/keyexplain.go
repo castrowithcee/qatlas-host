@@ -6,7 +6,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The groups of the key overview, in the order they first appear in keyNotes.
+// The groups of the action overview, in the order they first appear in keyNotes.
 const (
 	groupMove     kittui.TextID = "keygroup.move"
 	groupStacks   kittui.TextID = "keygroup.stacks"
@@ -68,12 +68,13 @@ var keyNotes = []keyNote{
 	{actCheckAll, groupStacks, "Looks for newer images of all stacks of every engine at the registries.", "Sucht in den Registries nach neueren Images aller Stacks jeder Engine."},
 	{actRollback, groupStacks, "Returns the stack to the state before its last update.", "Setzt den Stack auf den Stand vor seinem letzten Update zurück."},
 	{actRestore, groupStacks, "Brings back the data of a backup of the stack.", "Stellt die Daten einer Sicherung des Stacks wieder her."},
-	{actMajor, groupStacks, "Updates the stack once to the newest major version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Major-Version, ohne seine Regeln zu ändern."},
+	{actMajor, groupStacks, "Updates the stack once to the newest version, without changing its rules.", "Aktualisiert den Stack einmal auf die neueste Version, ohne seine Regeln zu ändern."},
 	{actPromote, groupStacks, "Takes the versions of another stack over into this one.", "Übernimmt die Versionen eines anderen Stacks in diesen."},
 	{actDataDirs, groupStacks, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
 	{actStackStart, groupContain, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, groupContain, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
+	{actCancelRun, groupStacks, "Ends the run of the stack that is going, and rolls the stack back if the run already changed it.", "Beendet den laufenden Lauf des Stacks und rollt den Stack zurück, falls der Lauf ihn schon verändert hat."},
 	{actStackRestart, groupContain, "Restarts all containers of the stack.", "Startet alle Container des Stacks neu."},
 	{actContainerLogs, groupContain, "Shows the output of the container, or of the whole stack.", "Zeigt die Ausgabe des Containers oder des ganzen Stacks."},
 
@@ -92,6 +93,8 @@ var keyNotes = []keyNote{
 	{actFiles, groupFiles, "Opens the files of the stack folder.", "Öffnet die Dateien des Stack-Ordners."},
 	{actRemote, groupFiles, "Gives the folder a remote repository to roll out from.", "Gibt dem Ordner ein Remote-Repository, aus dem ausgerollt wird."},
 	{actSecure, groupFiles, "Makes the folder safe to keep in a git repository.", "Macht den Ordner sicher für die Ablage in einem Git-Repository."},
+	{actFollow, groupFiles, "Moves the branch to the remote when it has commits the remote lacks, and keeps them under a ref.", "Setzt den Zweig auf den Remote, wenn er Commits hat, die dem Remote fehlen, und sichert sie unter einem Ref."},
+	{actMerge, groupFiles, "Merges the remote into the commits the remote lacks and pushes the merge, when they do not conflict.", "Mergt den Remote in die Commits, die ihm fehlen, und pusht den Merge, wenn sie nicht kollidieren."},
 	{actChanges, groupFiles, "Lists the files of the folder that differ from the repository.", "Listet die Dateien des Ordners, die vom Repository abweichen."},
 	{actCommit, groupFiles, "Saves the changes of the folder as a commit.", "Sichert die Änderungen des Ordners als Commit."},
 	{actHistory, groupFiles, "Lists the earlier commits of the folder.", "Listet die früheren Commits des Ordners."},
