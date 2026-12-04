@@ -5,6 +5,7 @@ package tui
 
 import (
 	"context"
+	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
@@ -273,6 +274,8 @@ func (b *ChannelBackend) Log(ctx context.Context, run string) (res control.LogRe
 
 func (b *ChannelBackend) Changelog(ctx context.Context, args control.ChangelogArgs) (res control.ChangelogResult, err error) {
 	err = client.Do(ctx, b.endpoint, client.CallTimeout+control.ChangelogTimeout, control.ChangelogShowCommand, args, &res)
+	// The interface shows the notes up to the ceiling only; the major notes are for the command line.
+	res.Items = slices.DeleteFunc(res.Items, func(it control.ChangelogInfo) bool { return it.Kind == control.ChangelogKindMajor })
 	return res, err
 }
 

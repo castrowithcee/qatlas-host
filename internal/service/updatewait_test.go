@@ -138,7 +138,8 @@ func notesAsAdmin(t *testing.T, h *harness, p *peers, gh *fakeGitHub) (show func
 		if err := h.call(control.ChangelogShowCommand, control.ChangelogArgs{Stack: "demo-stack"}, &res); err != nil {
 			t.Fatal(err)
 		}
-		if len(res.Items) != 1 {
+		// The notes within the ceiling come first; the major notes follow.
+		if len(res.Items) == 0 || res.Items[0].Kind != control.ChangelogKindUpdate {
 			t.Fatalf("items = %+v", res.Items)
 		}
 		return res.Items[0]
@@ -167,7 +168,7 @@ func TestReleaseNotesWithoutRootComeStoredWithTheirAge(t *testing.T) {
 	if err := h.call(control.UpdatesListCommand, control.UpdatesArgs{Stack: "demo-stack", Changelog: true}, &res); err != nil {
 		t.Fatal(err)
 	}
-	if c := stackNamed(res, "demo-stack").Changelogs; len(c) != 1 || !c[0].Stale || requests() != 1 {
+	if c := stackNamed(res, "demo-stack").Changelogs; len(c) == 0 || !c[0].Stale || requests() != 1 {
 		t.Fatalf("listing = %+v, %d requests", c, requests())
 	}
 	// root is not held back.

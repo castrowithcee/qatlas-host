@@ -81,7 +81,7 @@ func (u userActions) guardRevoke(ctx context.Context, usr hostadmin.User) error 
 		return nil
 	}
 	if actor := ActingUID(ctx); actor != 0 && actor == usr.UID {
-		return Refusef("you cannot take administrator rights or access to qhost from yourself")
+		return Refusef("you cannot take administrator rights or access to qhost from yourself" + wayOtherAdmin)
 	}
 	users, err := u.h.Accounts.Users()
 	if err != nil {
@@ -92,7 +92,7 @@ func (u userActions) guardRevoke(ctx context.Context, usr hostadmin.User) error 
 			return nil
 		}
 	}
-	return Refusef("%s is the last administrator with access to qhost and stays one", usr.Name)
+	return Refusef("%s is the last administrator with access to qhost and stays one"+wayOtherAdmin, usr.Name)
 }
 
 // lockedOut reports an account that cannot log in at all: one that has ended, which is what a lock adds. A
