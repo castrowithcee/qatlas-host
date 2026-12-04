@@ -117,6 +117,7 @@ type options struct {
 	hostBackupOff bool
 	rootless      bool
 	slowProbes    map[string][]SlowProbe
+	patches       map[string][]PatchHint
 	windowSkips   map[string]SkippedWindows
 }
 
@@ -225,7 +226,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	bk := backupFunction(s, o.hostBackupOff)
 	return Report{Stack: s.Name, Findings: out, Functions: []Function{
 		deploy,
-		updateFunction(s, deploy.Works, keys),
+		updateFunction(s, deploy.Works, keys, o.patches[s.Name]),
 		rollbackFunction(deploy.Works, bk),
 		bk,
 		redactFunction(s, len(keys), secretsExist, secretsErr),
@@ -330,7 +331,7 @@ func deployFunction(s stacks.Stack, findings []Finding) Function {
 	return Function{Name: FuncDeploy, Works: true, Reason: reason}
 }
 
-func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function {
+func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string, patches []PatchHint) Function {
 	f := Function{Name: FuncUpdate, Mode: s.UpdateMode()}
 	switch {
 	case !deployOK:
@@ -343,7 +344,7 @@ func updateFunction(s stacks.Stack, deployOK bool, secretKeys []string) Function
 	}
 
 	// skipped are images the update leaves alone.
-	skipped, floating := findingProblems(s)
+	skipped, floating := findingProblems(s, patches)
 	var vars []string
 	for _, img := range s.Images {
 		switch {
