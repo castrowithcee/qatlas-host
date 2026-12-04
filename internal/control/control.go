@@ -1494,6 +1494,12 @@ type NotifyAddArgs struct {
 	// SendLogs turns on the last log lines of the containers that were not ready in rolled-back and
 	// rollback-failed. Only notify.add sets it; a proposal cannot.
 	SendLogs bool `json:"send_logs,omitempty"`
+	// DigestWait is the quiet time in seconds before the channel sends what it collected, 0 at once, at most
+	// 600; absent means 60 for smtp, telegram and slack and 0 for a webhook, which accepts only 0.
+	// ImmediateEvents are the events, among those the channel receives, that never wait; absent means
+	// rollback-failed and recovery-failed where received.
+	DigestWait      *int     `json:"digest_wait,omitempty"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
 // NotifyNameArgs are the arguments of NotifyRemoveCommand and NotifyTestCommand.
@@ -1515,6 +1521,9 @@ type NotifyChannelInfo struct {
 	ChatID   string   `json:"chat_id,omitempty"`
 	BaseURL  string   `json:"base_url,omitempty"`
 	SendLogs bool     `json:"send_logs,omitempty"`
+	// DigestWait is the quiet time in seconds before the channel sends what it collected; 0 sends at once.
+	DigestWait      int      `json:"digest_wait"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
 // NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand answers with the
@@ -1816,8 +1825,9 @@ type ProposalStackSettingsInput struct {
 }
 
 // ProposalNotifyChannel is the content of a proposal of kind ProposalKindNotifyChannel: the fields of
-// NotifyAddArgs without Secret and Key, the two secret parts. A proposal that names one of them is refused,
-// never trimmed; the person who approves enters them. The other fields have the meaning they have there.
+// NotifyAddArgs without Secret and Key, the two secret parts, and without SendLogs, DigestWait and
+// ImmediateEvents: a proposal gets the defaults of those. A proposal that names a secret part is refused, never
+// trimmed; the person who approves enters it. The other fields have the meaning they have there.
 type ProposalNotifyChannel struct {
 	Name     string   `json:"name"`
 	Type     string   `json:"type"`
