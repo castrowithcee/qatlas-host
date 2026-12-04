@@ -119,7 +119,8 @@ func (n *notifyService) monitorEvent(ev MonitorEvent) {
 		typ = notifier.EventRecoveryFailed
 	}
 	n.disp.Submit(notifier.Event{Type: typ, Stack: ev.Stack, Kind: ev.Kind, Container: ev.Container, Since: ev.Since,
-		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error})
+		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error,
+		DuringStack: ev.During.Stack, DuringRun: ev.During.Run, DuringAction: ev.During.Action})
 }
 
 // onePerVariable keeps the first item of each variable. Images that share a variable carry the same selected
