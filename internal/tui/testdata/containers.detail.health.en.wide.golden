@@ -37,4 +37,4 @@
 │ com.docker.compose.service=app                                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Environment variables (names only) ─────────────────────────────────────────────────────────────────────────────────╮
-esc back  S start  , stack detail  m menu  R reload  1-7 area  q quit  ? help  k keys                  ↑/↓ scroll  35/38
+esc back  S start  , stack detail  m menu  R reload  1-7 area  q quit  ? help  k actions               ↑/↓ scroll  35/38

@@ -10,7 +10,7 @@
       [ ] mail-relay       3.1          aktuell        man · major, Webhook       offen     keine                       
       [ ] old-tool         -            ungeprüft      -                          entfernt  keine                       
       [ ] photo-album      2.0.1        Fehler         auto · major               Rollback  1 Fehler                    
-      [ ] web-shop         5.2.0, 16.4  6.0.0 (Major)  automatisch, Abfrage 120s  läuft     keine                       
+      [ ] web-shop         5.2.0, 16.4  6.0.0 (neuer)  automatisch, Abfrage 120s  läuft     keine                       
       [ ] wiki             1.41.0       ungeprüft      keiner                     gepinnt   2 Warnungen                 
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Tasten  
+enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen

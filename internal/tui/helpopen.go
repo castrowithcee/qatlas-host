@@ -33,7 +33,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 	return nil, m.openByKey(msg)
 }
 
-// openByKey opens the help or the key overview for the key of its way in, and reports whether it did.
+// openByKey opens the help or the action overview for the key of its way in, and reports whether it did.
 func (m *Model) openByKey(msg tea.KeyPressMsg) bool {
 	id, ok := m.keys.Match(msg, kittui.InputNavigation)
 	// The dialog and the form do not handle the question mark, so it is taken here where it types nothing.
@@ -41,9 +41,9 @@ func (m *Model) openByKey(msg tea.KeyPressMsg) bool {
 	switch {
 	case ok && (id == actHelpF9 || byMark):
 		m.openHelp()
-	// k is reserved for the key overview, so no other binding of it exists; f4 reaches it from a text field too.
-	case ok && (id == kittui.ActionKeysF4 || id == kittui.ActionKeys && m.helpFocus() != kittui.InputText):
-		m.openKeyOverview()
+	// k is reserved for the action overview, so no other binding of it exists; f4 reaches it from a text field too.
+	case ok && (id == kittui.ActionActionsF4 || id == kittui.ActionActions && m.helpFocus() != kittui.InputText):
+		m.openActionOverview()
 	default:
 		return false
 	}

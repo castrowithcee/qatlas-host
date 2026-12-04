@@ -11,4 +11,4 @@ qhost     | Run web-shop 0:42  window closed  [esc] back
                                                         
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
-^ check registries  R reload  q quit  ? help  k keys    
+^ check registries  R reload  q quit  ? help  k actions 
