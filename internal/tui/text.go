@@ -209,8 +209,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
