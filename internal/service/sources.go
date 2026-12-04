@@ -768,6 +768,10 @@ func (s *sourceSet) RecordUpdates(name string, check engine.UpdateCheck) error {
 	return routedErr(s, name, func(e *engine.Engine) error { return e.RecordUpdates(name, check) })
 }
 
+func (s *sourceSet) RecordWindow(name string, r engine.WindowResult) error {
+	return routedErr(s, name, func(e *engine.Engine) error { return e.RecordWindow(name, r) })
+}
+
 func (s *sourceSet) RecordMonitor(name string, failure *engine.Failure, services []string) error {
 	return routedErr(s, name, func(e *engine.Engine) error { return e.RecordMonitor(name, failure, services) })
 }
