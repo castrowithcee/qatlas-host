@@ -687,7 +687,7 @@ update:
 	out=$(qd --output json stack updates demo-default --refresh) || fail "stack updates of demo-default failed: $out"
 	printf '%s' "$out" | jq -e '[.[] | select(.variable == "DEMO_RUNNER_IMAGE" and .origin == "environment")] | length == 1' >/dev/null ||
 		fail "stack updates does not show DEMO_RUNNER_IMAGE with the origin environment: $out"
-	out=$(qd --output json stack update demo-default --var DEMO_RUNNER_IMAGE --version 2.0.0) || fail "update of DEMO_RUNNER_IMAGE failed: $out"
+	out=$(qd --output json stack update demo-default --var DEMO_RUNNER_IMAGE --version 2.0.0 --yes) || fail "update of DEMO_RUNNER_IMAGE failed: $out"
 	[ "$(json_values "$out" result)" = succeeded ] || fail "the update of DEMO_RUNNER_IMAGE did not succeed: $out"
 	docker exec "$host" docker image inspect "$image:2.0.0" >/dev/null || fail "the image of DEMO_RUNNER_IMAGE was not pulled"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
