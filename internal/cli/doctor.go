@@ -170,17 +170,22 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; the socket and lock\n" +
 	"                 in /run/qhost-deploy belong to no other user; /etc/qhost-deploy\n" +
 	"                 belongs to root:root with mode 0755; /var/lib/qhost-deploy to root with mode 0700; the user and\n" +
-	"                 group qhost-deploy of earlier setups are gone\n" +
+	"                 group qhost-deploy of earlier setups are gone; the credential store below /var/lib/qhost-deploy\n" +
+	"                 (credentials/, deploy-key* and credentials/*) is private: owner root, mode 0700 for the folder and 0600\n" +
+	"                 for the files, regular files with one name, no link, no other entry\n" +
 	"  deploy instances  for each rootless engine set up with 'deploy-service setup --rootless', else one info\n" +
 	"                 finding says so: the template unit equals the one of this release; qhost-deploy@<user> is\n" +
 	"                 active; linger is on; the user has subordinate ids; /run/qhost-deploy-<user> is <user>:qhost\n" +
 	"                 with mode 2750 and /var/lib/qhost-deploy-<user> belongs to the user with mode 0700; the engine\n" +
 	"                 socket accepts a connection (checked as root, nothing is sent); the user is in neither qhost nor\n" +
-	"                 docker; every stored file of the instance that this version refuses is an error of its own\n" +
+	"                 docker; every stored file of the instance that this version refuses is an error of its own; its\n" +
+	"                 credential store is private as that of the system engine, with the user of the instance as owner\n" +
 	"  webhook receiver only when 'hook-service setup' ran, else one info finding says so: the unit equals the\n" +
 	"                 one of this release and is valid; systemd reports it active; the tmpfiles rule and the marker\n" +
 	"                 folders /run/qhost-hook and /run/qhost-hook/<instance> are as the setup makes them;\n" +
-	"                 /etc/qhost-hook is root:qhost-hook with mode 0755\n" +
+	"                 /etc/qhost-hook is root:qhost-hook with mode 0755; its config.json is a regular file, not a link,\n" +
+	"                 root:qhost-hook with mode 0644, within the size the receiver reads, valid and without a hash twice\n" +
+	"                 (a link is only reported, never followed, and no content of the file is shown)\n" +
 	"  docker engines the group docker exists, else one info finding says there is no system engine; docker is\n" +
 	"                 active; /var/run/docker.sock accepts a connection (checked as root, nothing is sent); a\n" +
 	"                 rootless engine without a deploy service that is set up but cannot be asked is a warning\n" +
@@ -200,7 +205,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  stored state   every stored file of the deploy service that this version refuses by its format number, that\n" +
 	"                 is damaged (not empty and no JSON object) or that it cannot read is an error of its own, with the\n" +
 	"                 file and the number found and the number read, over sources, grants, notifications, window, hook\n" +
-	"                 configuration and the engine state of each source; a missing or empty file is none\n" +
+	"                 configuration (until the receiver is set up, which then checks it) and the engine state of each source; a\n" +
+	"                 missing or empty file is none\n" +
 	"  program        /usr/local/bin/qhost exists; the running host and deploy services run its version; no service\n" +
 	"                 runs a program file that was replaced after its start\n\n" +
 	"A check whose prerequisite has a finding that is not ok is not run and shows as unchecked with the reason.\n\n" +
@@ -225,7 +231,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   mode. The engine, the subordinate ids and the groups of the user have no repair: nothing is\n" +
 	"                   repaired at Docker, and qhost does not change the groups of a user\n" +
 	"  webhook receiver the steps 'hook-service setup' plans with the stored address: unit, tmpfiles rule, marker\n" +
-	"                   folders, settings directory, start\n" +
+	"                   folders, settings directory, start; its config.json gets owner and mode, a file that is too large\n" +
+	"                   or does not validate is set aside as under 'stored state' and 'hook-service setup' writes a new\n" +
+	"                   one with the default address, the plan naming the hooks to issue again, and the hooks that share\n" +
+	"                   a hash are all removed from the file and named to issue again; the receiver then restarts\n" +
 	"  stack folders    the write grant of the bound folders of the system engine, as every command as root gives it;\n" +
 	"                   'qhost source secure' for .git; 'qhost stack datadir <stack>' for missing data directories,\n" +
 	"                   with the owner the finding proposes, which also deploys the stack; an owner or group\n" +
@@ -238,6 +247,11 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
+	"  credential store owner and mode of the folder and files without following a link, then a restart of the\n" +
+	"                   service; a link is moved to aside-<name>.aside-<UTC time stamp> in the state directory, kept and\n" +
+	"                   never followed, and the value is to be set again; a file with a second name is replaced by a\n" +
+	"                   private copy in the same folder (mode 0600, renamed over the name), while the other name, if it\n" +
+	"                   exists outside the store, stays; an entry of another kind or name has no repair. No value is shown\n" +
 	"  stored state     a stored file that this version refuses by its format number or that is damaged is renamed\n" +
 	"                   next to itself (<file>.aside-<UTC time stamp>), never deleted and never replacing a file; the\n" +
 	"                   journal of the host changes has it, so 'sudo qhost host undo <id>' moves it back while the old\n" +

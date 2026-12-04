@@ -9,7 +9,7 @@ const maintenanceWindowShort = `In the maintenance window every deploy service a
 - sudo qhost window set [--days D] [--start HH:MM] [--duration T] [--zone Z] changes the host window, with --engine <id> the own window of one service; sudo qhost window reset --engine <id> removes it; qhost window show lists them.
 - The host window is the file /etc/qhost-deploy/window.json, written only by the client under sudo; nobody edits it by hand.
 - A running service follows a change within seconds. A missing or damaged file means the default window and a warning in window show.
-- A stack whose registry limits requests or cannot be reached is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it still fails, the notification check-failed is sent.
+- A stack whose check failed for a transient reason (the registry limits requests, cannot be reached, does not answer in time or reports a server error) is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it still fails, the notification check-failed is sent.
 - Once a run of the window ends not-ready, no further stack begins until it opens again; once it has closed, nothing new begins.
 
 Examples:
