@@ -69,3 +69,48 @@ func TestUpdateOfASharedVariableIsAHintNotABlock(t *testing.T) {
 		}
 	}
 }
+
+func TestUpdateListsEveryNotUpdatedImageWithKindReasonAndFix(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n" +
+		"  db:\n    image: registry.example.test/demo/db:11.8.3\n" +
+		"  cache:\n    image: ${CACHE_IMAGE:-registry.example.test/demo/cache:7.2.1-alpine}\n" +
+		"  web:\n    image: registry.example.test/demo/web:latest\n" +
+		"  queue:\n    image: registry.example.test/demo/queue\n" +
+		"  mail:\n    image: registry.example.test/demo/mail:${MAIL_VERSION}\n"
+	files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DEMO_VERSION=1.2.3\nMAIL_VERSION=2.0.0-rc1\n", settingsKey: "-"})
+	r := report(t, files, fakeGit{})
+	f := function(r, FuncUpdate)
+	want := map[string]string{"db": "fixed-tag", "cache": "default-image", "web": "floating-tag", "queue": "floating-tag", "mail": SkipPrerelease}
+	if len(f.NotUpdated) != len(want) || r.NotUpdated() != len(want) {
+		t.Fatalf("not updated = %+v", f.NotUpdated)
+	}
+	for _, n := range f.NotUpdated {
+		if want[n.Service] != n.Kind || n.Image == "" || n.Reason == "" || n.Fix == "" {
+			t.Errorf("entry %+v, want kind %q", n, want[n.Service])
+		}
+		delete(want, n.Service)
+	}
+	if len(want) != 0 {
+		t.Errorf("missing services: %v", want)
+	}
+	if !strings.Contains(f.Reason, "(4 more image(s))") {
+		t.Errorf("the short reason changed: %q", f.Reason)
+	}
+}
+
+func TestUpdateListsAnImageWhoseVariableIsOnlyInSecrets(t *testing.T) {
+	const compose = "services:\n  app:\n    image: registry.example.test/demo/app:${DEMO_VERSION}\n" +
+		"  web:\n    image: registry.example.test/demo/web:${WEB_VERSION}\n"
+	files := with(demoFiles(), map[string]string{"compose.yaml": compose, ".env": "DEMO_VERSION=1.2.3\n", "secrets.env": "WEB_VERSION=1.0.0\n"})
+	f := function(report(t, files, fakeGit{}), FuncUpdate)
+	if len(f.NotUpdated) != 1 || f.NotUpdated[0].Kind != SkipSecretsEnv || f.NotUpdated[0].Service != "web" {
+		t.Errorf("not updated = %+v", f.NotUpdated)
+	}
+}
+
+func TestUpdateOfAStackWithNoSkippedImageListsNone(t *testing.T) {
+	r := report(t, demoFiles(), fakeGit{})
+	if n := function(r, FuncUpdate).NotUpdated; len(n) != 0 || r.NotUpdated() != 0 {
+		t.Errorf("not updated = %+v", n)
+	}
+}
