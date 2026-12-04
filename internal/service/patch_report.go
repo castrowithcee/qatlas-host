@@ -11,3 +11,11 @@ func (u stackUpdater) reportPatches(st stacks.Stack, check engine.UpdateCheck) {
 		u.patches(st.Name, check.Patches)
 	}
 }
+
+// appendIf appends name to list when ok.
+func appendIf(list []string, name string, ok bool) []string {
+	if ok {
+		return append(list, name)
+	}
+	return list
+}

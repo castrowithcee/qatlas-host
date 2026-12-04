@@ -202,13 +202,6 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 	w.upd.recheck(ctx, updated)
 }
 
-func appendIf(list []string, name string, ok bool) []string {
-	if ok {
-		return append(list, name)
-	}
-	return list
-}
-
 // handle treats one stack with its fresh check: it is skipped, reported in manual mode, or updated in automatic
 // mode unless halt forbids it. It tells whether a step succeeded and whether a step ended not-ready.
 func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, open func() bool, notReady bool) (bool, bool) {
