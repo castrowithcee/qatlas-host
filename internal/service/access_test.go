@@ -202,7 +202,7 @@ var stackScoped = map[string]func(stacks ...string) string{
 	control.ReturnCheckCommand: one, control.ReturnRunCommand: one, control.PromoteSourceCommand: one,
 	control.PromoteCheckCommand: one, control.PromoteRunCommand: one,
 	control.GrantAddCommand: one, control.GrantRemoveCommand: one,
-	control.StackSizeGetCommand: one, control.StackSizeMeasureCommand: one,
+	control.StackSizeGetCommand: one, control.StackSizeMeasureCommand: one, control.CancelCommand: one,
 }
 
 func one(stacks ...string) string {
