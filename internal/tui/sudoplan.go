@@ -179,6 +179,7 @@ type updateRow struct {
 	Variable       string `json:"variable"`
 	Current        string `json:"current"`
 	Available      string `json:"available"`
+	Next           string `json:"next"`
 	MajorAvailable string `json:"major_available"`
 	Status         string `json:"status"`
 	Checked        string `json:"checked"`
@@ -206,7 +207,7 @@ func updatesOf(rows []updateRow) control.UpdatesResult {
 			su.Error = row.Error
 		case "never-checked", "no-variables":
 		default:
-			su.Items = append(su.Items, control.UpdateInfo{Variable: row.Variable, Image: strings.ReplaceAll(row.Images, ",", ", "), Current: row.Current, Selected: row.Available,
+			su.Items = append(su.Items, control.UpdateInfo{Variable: row.Variable, Image: strings.ReplaceAll(row.Images, ",", ", "), Current: row.Current, Selected: row.Available, Next: row.Next,
 				MajorAvailable: row.MajorAvailable, Status: row.Status, Error: row.Error})
 		}
 	}
