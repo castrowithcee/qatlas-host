@@ -163,7 +163,7 @@ func TestSourceAddRefusesWhatIsNotALocalRepository(t *testing.T) {
 	noCommit := repoWith(t, "", localFiles())
 
 	for name, c := range map[string]struct{ path, want string }{
-		"missing":   {missing, "nothing to bind"},
+		"missing":   {missing, "does not exist"},
 		"clone":     {clone, "repo set"},
 		"files":     {files, "confirm the file list"},
 		"no commit": {noCommit, "first commit"},

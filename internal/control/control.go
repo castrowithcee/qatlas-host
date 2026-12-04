@@ -812,6 +812,9 @@ const SourceInspectCommand = "source.inspect"
 const (
 	// SourceCaseClone: the folder is missing or empty and gets a clone of the URL.
 	SourceCaseClone = "clone"
+	// SourceCaseEmpty: the folder is missing or empty and no URL was given; it becomes a local source with a
+	// repository of one commit over an empty tree.
+	SourceCaseEmpty = "empty"
 	// SourceCaseAdopt: the folder is a clone with an origin remote that is taken over as it is.
 	SourceCaseAdopt = "adopt-clone"
 	// SourceCaseLocal: the folder is a repository without a remote and runs locally.
@@ -866,7 +869,7 @@ func SourceChoosable(e SourceExcluded) bool { return SourceUnclear(e.Reason) || 
 // SourceInspectResult answers SourceInspectCommand.
 //
 // Case is one of the SourceCase constants. URL is the repository address of the clone, of the adopted clone and
-// of a folder of files that is to be joined with it. NeedsURL is set for a clone without a URL. Reason and Fix are set for a rejection. Access says who owns the
+// of a folder of files that is to be joined with it. NeedsURL is no longer set: a missing or empty folder without a URL is SourceCaseEmpty. Reason and Fix are set for a rejection. Access says who owns the
 // folder and what the service may do there; it is empty for a rejection. PlannedFiles, Excluded and Ignore are
 // set for SourceCaseFiles only; Included holds the unclear files that were chosen (they are among PlannedFiles,
 // with the reason they would be left out for). Stacks holds the stacks the folder would bring, none for a clone or a rejection;

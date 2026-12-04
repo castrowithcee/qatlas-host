@@ -151,13 +151,8 @@ scenario_tui_proposals() {
 	tui_has "$id1" || fail "the view does not show $id1: $(tui_screen)"
 	[ "$(prop_state "$id1")" = open ] || fail 'the proposal is not open before the approval'
 
-	step 'A leads through the clone, the address and the host key to the question; nothing is bound before yes'
+	step 'A leads through the host key to the question, the address of the proposal being the clone; nothing is bound before yes'
 	tui_send A
-	tui_wait "Clone a repository into $pa?" 30
-	tui_send y
-	tui_wait 'Address of the repository to clone' 10
-	tui_has "$url7" || fail "the address of the proposal is not prefilled: $(tui_screen)"
-	tui_send F2
 	tui_wait 'Trust this host key for' 60
 	tui_has "$(git_ed25519_fingerprint)" || fail "the host key question does not show the fingerprint: $(tui_screen)"
 	tui_send y

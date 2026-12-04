@@ -131,6 +131,7 @@ func TestSourceInspectCasesText(t *testing.T) {
 		"clone": {Case: control.SourceCaseClone, URL: inspectURL, Access: &control.SourceAccess{ModePath: "/srv", Mode: "0755",
 			OwnerID: 7, GroupID: 8, ServiceCanWrite: true}, Stacks: []control.SourceStack{}},
 		"needs": {Case: control.SourceCaseClone, NeedsURL: true, Access: inspectAccess("/srv/x"), Stacks: []control.SourceStack{}},
+		"empty": {Case: control.SourceCaseEmpty, Access: inspectAccess("/srv/x"), Stacks: []control.SourceStack{}},
 		"adopt": {Case: control.SourceCaseAdopt, URL: inspectURL, Access: func() *control.SourceAccess {
 			a := inspectAccess("/srv/x")
 			a.GitWritable = &gw
@@ -152,6 +153,7 @@ func TestSourceInspectCasesText(t *testing.T) {
 	}{
 		{"clone", []string{"clone", inspectURL, "OWNER", "7", "GROUP", "8", "MODE_PATH", "/srv", "SERVICE_CAN_WRITE", "true"}, nil},
 		{"needs", []string{"pass --url <ssh-url> to clone"}, nil},
+		{"empty", []string{"empty", "SOURCE_ADD_SETS_PERMISSIONS"}, []string{"URL"}},
 		{"adopt", []string{"adopt-clone", inspectURL, "GIT_WRITABLE", "true", "STACKS_ERROR", "CONTAINERS_ERROR", "docker is not reachable"}, nil},
 		{"local", []string{"local", "SOURCE_ADD_SETS_PERMISSIONS"}, []string{"URL"}},
 		{"reject", []string{"reject", "the folder is not empty", "Choose another folder."}, []string{"OWNER", "MODE"}},

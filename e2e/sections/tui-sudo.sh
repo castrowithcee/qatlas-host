@@ -1027,11 +1027,12 @@ scenario_tui_folder_sudo() {
 	tui_send F2
 	fs_password
 	tui_keep_engine 60
-	tui_wait "Clone a repository into $fs_clone?" 60
-	tui_send y
+	tui_wait "Create $fs_clone as an empty" 60
+	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "$fs_url"
 	tui_send F2
+	fs_password
 	tui_wait 'Read the host key of the server' 15
 	tui_has 'sudo qhost repo probe' || fail "the question does not show the probe command: $(tui_screen)"
 	tui_excerpt 'Read the host key' 14

@@ -11,7 +11,7 @@ var sourceShortHelp = map[string]string{
 Example:
   qhost source list`,
 
-	"source inspect": `inspect tells which case applies to a folder (clone, adopt-clone, local, files or reject), shows its permissions, files, stacks and container conflicts, and changes nothing.
+	"source inspect": `inspect tells which case applies to a folder (clone, empty, adopt-clone, local, files or reject), shows its permissions, files, stacks and container conflicts, and changes nothing.
 
 - A rejection is a complete answer and exits 0; read the case.
 - As root it also shows the effect: pass it to 'source add --expect-effect' to apply exactly what was shown.
@@ -23,13 +23,14 @@ Example:
 
 	"source add": `add inspects a folder like 'source inspect', shows the case and the changes it would make, and applies them only after you confirm: at a terminal by answering, without one with --yes.
 
-- A missing or empty folder is cloned from --url, a clone is taken over, a repository without a remote is bound locally, a folder of files gets a first commit of the files its stacks refer to.
+- A missing or empty folder is cloned from --url, or without --url created as an empty stack folder without a remote; a clone is taken over, a repository without a remote is bound locally, a folder of files gets a first commit of the files its stacks refer to.
 - Files left out go into a block of the .gitignore; --include <path> chooses an unclear file in advance.
 - --expect-effect applies exactly the effect that 'source inspect' showed; --engine names the Docker engine.
 - Run it with sudo. --yes never confirms a host key.
 
-Example:
-  sudo qhost source add /opt/stacks --url git@example.com:acme/stacks.git`,
+Examples:
+  sudo qhost source add /opt/stacks --url git@example.com:acme/stacks.git
+  sudo qhost source add /opt/stacks`,
 
 	"source list": `list shows every bound stack folder: path, id, kind, repository address, head commit, last poll, poll error and engine. It changes nothing.
 

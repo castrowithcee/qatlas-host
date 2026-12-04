@@ -138,6 +138,26 @@ func newFolder(t *testing.T) string {
 	return filepath.Join(tempBase(t), "stacks")
 }
 
+// wantEmptyCaseWithoutURL checks that a missing or empty folder without an address is an empty stack folder, not a
+// clone that lacks its address.
+func wantEmptyCaseWithoutURL(t *testing.T, h *harness, missing, parent string) {
+	t.Helper()
+	// Without an address the folder is an empty stack folder, not a clone that lacks its address.
+	if res := h.inspect(missing, ""); res.Case != control.SourceCaseEmpty || res.NeedsURL || res.URL != "" || res.Access == nil || res.Access.ModePath != parent {
+		t.Fatalf("missing without url = %+v", res)
+	}
+	empty := newFolder(t)
+	if err := os.Mkdir(empty, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if res := h.inspect(empty, originURL); res.Case != control.SourceCaseClone || res.Access.ModePath != empty {
+		t.Fatalf("empty folder = %+v", res)
+	}
+	if res := h.inspect(empty, ""); res.Case != control.SourceCaseEmpty || res.Access.ModePath != empty || len(res.Stacks) != 0 || len(res.PlannedFiles) != 0 {
+		t.Fatalf("empty folder without url = %+v", res)
+	}
+}
+
 func TestInspectCloneOfAMissingOrEmptyFolder(t *testing.T) {
 	h := realGitService(t)
 	parent := tempBase(t)
@@ -154,16 +174,7 @@ func TestInspectCloneOfAMissingOrEmptyFolder(t *testing.T) {
 		t.Fatal("a folder without a repository reports .git access")
 	}
 
-	if res := h.inspect(missing, ""); res.Case != control.SourceCaseClone || !res.NeedsURL || res.URL != "" {
-		t.Fatalf("clone without url = %+v", res)
-	}
-	empty := newFolder(t)
-	if err := os.Mkdir(empty, 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if res := h.inspect(empty, originURL); res.Case != control.SourceCaseClone || res.Access.ModePath != empty {
-		t.Fatalf("empty folder = %+v", res)
-	}
+	wantEmptyCaseWithoutURL(t, h, missing, parent)
 	for _, bad := range []string{"https://git.example.test/demo/stacks.git", "-oProxyCommand=id", "/srv/stacks.git"} {
 		wantReject(t, h.inspect(missing, bad), "not a supported SSH address")
 	}

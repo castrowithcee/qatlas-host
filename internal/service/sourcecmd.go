@@ -39,7 +39,8 @@ func registerSourceCommands(r *control.Registry, s *inspectService) error {
 // does it. A folder with files and no repository is started as one only with the confirmed file list and only
 // while that list is what the folder holds; any other case is refused, and so is a folder the service cannot
 // write, because it never changes permissions itself. With an address, a folder of files is joined with the
-// repository at that address instead (see addFilesRemote).
+// repository at that address instead (see addFilesRemote). A folder that is empty and without an address becomes
+// a local source with a repository of one commit over an empty tree (see addEmpty).
 func (s *inspectService) handleAdd(ctx context.Context, raw json.RawMessage) (any, error) {
 	var a control.SourceAddArgs
 	if err := decodeArgs(raw, &a); err != nil {
@@ -64,14 +65,10 @@ func (s *inspectService) handleAdd(ctx context.Context, raw json.RawMessage) (an
 			return s.addFilesRemote(ctx, a, v, access)
 		}
 		return s.addFiles(ctx, a, v.plan, access)
-	case control.SourceCaseReject:
-		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf("%s. %s", v.reason, v.fix))
-	case control.SourceCaseClone:
-		return nil, control.NewError(control.CodeInvalid,
-			"the folder is missing or empty, so there is nothing to bind; clone a repository into it with 'qhost repo set'")
+	case control.SourceCaseEmpty:
+		return s.addEmpty(ctx, a, access)
 	default:
-		return nil, control.NewError(control.CodeInvalid,
-			"the folder is a clone with a remote, which runs against that remote; bind it with 'qhost repo set'")
+		return nil, refuseAdd(v)
 	}
 	if !access.ServiceCanWrite || access.GitWritable == nil || !*access.GitWritable {
 		return nil, control.NewError(control.CodeInvalid, fmt.Sprintf(

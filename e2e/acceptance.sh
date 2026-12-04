@@ -181,8 +181,8 @@ acc_first_setup() {
 	tui_wait 'Add a stack folder' 10
 	tui_type "$acc_stacks"
 	tui_send F2
-	tui_wait "Clone a repository into $acc_stacks?" 10
-	tui_send y
+	tui_wait "Create $acc_stacks as an empty" 10
+	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
 	tui_send F2
@@ -260,8 +260,8 @@ acc_first_setup() {
 	tui_wait 'Add a stack folder' 10
 	tui_type "$acc_stacks"
 	tui_send F2
-	tui_wait "Clone a repository into $acc_stacks?" 10
-	tui_send y
+	tui_wait "Create $acc_stacks as an empty" 10
+	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
 	tui_send F2

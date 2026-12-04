@@ -92,7 +92,7 @@ func (m *mover) run(ctx context.Context) error {
 	case control.SourceCaseReject:
 		m.block(control.MoveFolderRejected, "the project folder cannot be moved: "+v.reason, v.fix)
 		return nil
-	case control.SourceCaseClone:
+	case control.SourceCaseClone, control.SourceCaseEmpty:
 		m.block(control.MoveNotAProject, "the folder is missing or empty, so there is no project to move",
 			"Give the folder of a Compose project.")
 		return nil
