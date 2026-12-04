@@ -34,6 +34,7 @@ const (
 	textDoneSecretReplaced   kittui.TextID = "done.secretreplaced"
 	textDoneSecretDeleted    kittui.TextID = "done.secretdeleted"
 	textSecretAppliesLater   kittui.TextID = "secret.applieslater"
+	textSecretShadowsEnv     kittui.TextID = "secret.shadowsenv"
 	textDoneRestored         kittui.TextID = "done.restored"
 	textDetailDataDirs       kittui.TextID = "detail.datadirs"
 	textDataDirLine          kittui.TextID = "datadirs.line"
@@ -116,6 +117,7 @@ func detailEnglish() map[kittui.TextID]string {
 		textDoneSecretReplaced:   "Secret %s of the stack %s replaced.",
 		textDoneSecretDeleted:    "Secret %s of the stack %s deleted.",
 		textSecretAppliesLater:   "The change applies at the next deployment.",
+		textSecretShadowsEnv:     "Warning: the key %s also stands in .env. The value in secrets.env applies at deploy, and the value in .env stays visible in Git until you remove it there.",
 		textDoneRestored:         "Backup %s restored for the stack %s.",
 		textDetailDataDirs:       "Missing data directories",
 		textDataDirLine:          "%s  owner %s",
@@ -199,6 +201,7 @@ func detailGerman() map[kittui.TextID]string {
 		textDoneSecretReplaced:   "Geheimnis %s des Stacks %s ersetzt.",
 		textDoneSecretDeleted:    "Geheimnis %s des Stacks %s gelöscht.",
 		textSecretAppliesLater:   "Die Änderung gilt ab dem nächsten Deployment.",
+		textSecretShadowsEnv:     "Warnung: Der Schlüssel %s steht auch in .env. Beim Deploy gilt der Wert aus secrets.env, und der Wert in .env bleibt in Git sichtbar, bis du ihn dort entfernst.",
 		textDoneRestored:         "Backup %s für den Stack %s eingespielt.",
 		textDetailDataDirs:       "Fehlende Datenordner",
 		textDataDirLine:          "%s  Besitzer %s",

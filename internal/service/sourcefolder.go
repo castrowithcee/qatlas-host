@@ -83,7 +83,7 @@ func (s *inspectService) handleFolderCommit(ctx context.Context, raw json.RawMes
 	if err := plan.ignore.Apply(root); err != nil {
 		return nil, control.NewError(control.CodeInvalid, "the .gitignore of the folder could not be written: "+printable(err.Error()))
 	}
-	commit, err := src.eng.CommitChanges(ctx, a.Head, paths, committer(a.SudoUID))
+	commit, err := src.eng.CommitChanges(ctx, a.Head, paths, committer(a.SudoUID), false)
 	if err != nil {
 		if !s.headMoved(ctx, src, a.Head) {
 			_ = plan.ignore.Revert(root)

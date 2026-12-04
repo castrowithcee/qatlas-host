@@ -169,3 +169,15 @@ func TestSourceCommitReachesTheInstanceThatHasTheFolderBound(t *testing.T) {
 		t.Fatal("commit did not reach only the instance that has the folder bound")
 	}
 }
+
+func TestSourceCommitForcePassesTheOverrideToTheService(t *testing.T) {
+	var seen []json.RawMessage
+	startFakeService(t, withStatus(changesHandlers(&seen), []string{"/srv/stacks"}, "web"))
+
+	if code, stdout, stderr := run(t, "source", "commit", "/srv/stacks", "web/.env", "--head", exampleHead, "--force", "--output", "json"); code != 0 {
+		t.Fatalf("commit: code %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	if want := `{"path":"/srv/stacks","files":["web/.env"],"head":"` + exampleHead + `","force":true}`; string(seen[len(seen)-1]) != want {
+		t.Fatalf("commit arguments = %s", seen[len(seen)-1])
+	}
+}

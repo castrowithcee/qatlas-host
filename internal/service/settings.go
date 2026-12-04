@@ -126,16 +126,17 @@ func savedWarnings(ctx context.Context, eng *sourceSet, stack string, rootless b
 }
 
 // unusedRuleWarnings names the settings entries of the stack that have no effect, with the way out of a renamed
-// variable.
+// variable, and the line settings update.major: direct does not apply to.
 func unusedRuleWarnings(st stacks.Stack) []string {
 	if len(st.UnusedRules) == 0 {
-		return nil
+		return stacks.LineWarnings(st.Rules)
 	}
 	var out []string
 	for _, u := range st.UnusedRules {
 		out = append(out, printable(u.String()))
 	}
-	return append(out, stacks.UnusedRuleFix)
+	out = append(out, stacks.UnusedRuleFix)
+	return append(out, stacks.LineWarnings(st.Rules)...)
 }
 
 // settingsOf turns rules into their wire form, which has the field names of the file.

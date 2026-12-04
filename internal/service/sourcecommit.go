@@ -81,11 +81,14 @@ func commitHandler(eng *sourceSet) control.Command {
 		if !commitIDRe.MatchString(a.Head) {
 			return nil, control.NewError(control.CodeInvalid, "the head must be a full commit id")
 		}
+		if _, granted := grantOf(ctx); granted && a.Force {
+			return nil, control.NewError(control.CodeNotRoot, "only root can override a lock")
+		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {
 			return nil, err
 		}
-		commit, err := e.CommitChanges(ctx, a.Head, a.Files, committer(a.SudoUID))
+		commit, err := e.CommitChanges(ctx, a.Head, a.Files, committer(a.SudoUID), a.Force)
 		if err != nil {
 			return nil, commitAnswer(err)
 		}
