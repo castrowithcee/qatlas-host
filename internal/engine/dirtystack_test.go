@@ -119,7 +119,7 @@ func TestFilesOutsideTheStacksAreCommittedAndHoldNothing(t *testing.T) {
 		t.Fatalf("discard: %v", err)
 	}
 	r.copy.set(func(f *fakeCopy) { f.changes = []gitrepo.Change{{Code: "??", Path: ".qatlas-brain/x.md"}} })
-	if _, err := r.eng.CommitChanges(ctx, r.copy.head, []string{".qatlas-brain/x.md"}, "alice"); err != nil {
+	if _, err := r.eng.CommitChanges(ctx, r.copy.head, []string{".qatlas-brain/x.md"}, "alice", false); err != nil {
 		t.Fatalf("commit: %v", err)
 	}
 	if len(r.dep.got()) != before {

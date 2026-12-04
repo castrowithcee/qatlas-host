@@ -66,6 +66,7 @@ type fakeCopy struct {
 	calls         []string
 	fastForwarded int
 	ffTo          []string
+	follow        followFake
 }
 
 type revertCall struct{ Stack, Deployed, Failed, Reason, Base string }

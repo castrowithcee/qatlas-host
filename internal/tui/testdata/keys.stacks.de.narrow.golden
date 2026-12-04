@@ -1,8 +1,8 @@
 ◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
-                   [ p pause ] [ U update ] [ a deploy ]
-  ╔═ Tasten ═════════════════════════════════════════╗E 
+                   [ p pause ] [ u update ] [ a deploy ]
+  ╔═ Aktionen ═══════════════════════════════════════╗E 
   ║ / suchen…                                        ║──
 > ║                                                  ║u…
   ║ Bewegen und wählen                               ║  
@@ -28,6 +28,10 @@
   ║              dem dieser Eintrag gehört.          ║  
   ║                                                  ║  
   ║ Stack-Aktionen                                   ║  
+  ║   u          update                              ║  
+  ║              Setzt den Stack auf die neuesten    ║  
+  ║              Versionen, die seine Regeln         ║  
+  ║              erlauben.                           ║  
   ║   a          deploy                              ║  
   ║              Rollt den Stack sofort aus seinem   ║  
   ║              Repository aus.                     ║  
@@ -36,12 +40,8 @@
   ║              du die Pause aufhebst.              ║  
   ║   P          unpause                             ║  
   ║              Lässt den Stack wieder              ║  
-  ║              aktualisieren.                      ║  
-  ║   y          pin                                 ║  
-  ║              Hält den Stack auf seiner aktuellen ║  
-  ║              Version.                            ║  
-  ║ 1-11 von 77                                      ║  
+  ║ 1-10 von 79                                      ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  
-enter Details  / Suchen  ? Hilfe  k Tasten              
+enter Details  / Suchen  ? Hilfe  k Aktionen            

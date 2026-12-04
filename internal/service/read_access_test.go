@@ -74,7 +74,7 @@ func TestAnAdministratorWithoutRootReadsButNeverWrites(t *testing.T) {
 	if err := h.call(control.RunsCommand, control.RunsArgs{}, &before); err != nil {
 		t.Fatal(err)
 	}
-	ops, pushed, clones, tags := len(h.git.Ops()), len(h.git.Pushed()), h.git.Clones(), tagListCalls(srv)
+	ops, pushed, clones := len(h.git.Ops()), len(h.git.Pushed()), h.git.Clones()
 
 	p.as(exampleAdmin)
 	for _, name := range reg.Names() {
@@ -88,15 +88,11 @@ func TestAnAdministratorWithoutRootReadsButNeverWrites(t *testing.T) {
 			t.Errorf("read %s = %v", name, err)
 		}
 	}
-	// A listing that would ask the registries or GitHub is a write; arguments it cannot read count as one.
-	for _, args := range []any{
-		control.UpdatesArgs{Refresh: true}, control.UpdatesArgs{Changelog: true}, control.UpdatesArgs{Stack: "demo-stack", Refresh: true},
-		map[string]any{"refresh": true, "unknown": 1}, map[string]any{"REFRESH": true}, "not an object",
-	} {
-		wantCode(t, h.call(control.UpdatesListCommand, args, nil), control.CodeNotRoot)
-	}
-	if err := h.call(control.UpdatesListCommand, control.UpdatesArgs{Stack: "demo-stack"}, nil); err != nil {
-		t.Fatalf("updates.list without refresh = %v", err)
+	// A listing that asks the registries or GitHub is a read too.
+	for _, args := range []control.UpdatesArgs{{}, {Stack: "demo-stack"}, {Refresh: true}, {Changelog: true}, {Stack: "demo-stack", Refresh: true}} {
+		if err := h.call(control.UpdatesListCommand, args, nil); err != nil {
+			t.Fatalf("updates.list %+v = %v", args, err)
+		}
 	}
 
 	for _, uid := range []uint32{exampleReader, exampleOutsider} {
@@ -112,9 +108,9 @@ func TestAnAdministratorWithoutRootReadsButNeverWrites(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(after.Runs) != len(before.Runs) || len(h.git.Ops()) != ops || len(h.git.Pushed()) != pushed ||
-		h.git.Clones() != clones || tagListCalls(srv) != tags || len(fd.calls()) != 0 {
-		t.Fatalf("a refused request had an effect: runs %d->%d, git %v, pushed %v, clones %d, tag lists %d->%d, docker %v",
-			len(before.Runs), len(after.Runs), h.git.Ops(), h.git.Pushed(), h.git.Clones(), tags, tagListCalls(srv), fd.calls())
+		h.git.Clones() != clones || len(fd.calls()) != 0 {
+		t.Fatalf("a refused request had an effect: runs %d->%d, git %v, pushed %v, clones %d, docker %v",
+			len(before.Runs), len(after.Runs), h.git.Ops(), h.git.Pushed(), h.git.Clones(), fd.calls())
 	}
 }
 
@@ -188,17 +184,17 @@ func TestReadAnswersHoldNoSecretValue(t *testing.T) {
 		control.BackupListCommand:       {control.BackupArgs{Stack: "plain-stack"}},
 		control.StackSettingsGetCommand: {control.StackSettingsArgs{Stack: "demo-stack"}},
 		control.UpdatesListCommand:      {control.UpdatesArgs{}},
-		control.WindowShowCommand:       {nil},
-		control.NotifyListCommand:       {nil},
-		control.ContainerListCommand:    {control.ContainerListArgs{}},
-		control.ContainerGetCommand:     {control.ContainerGetArgs{Name: app.Name}},
-		control.ServiceLogCommand:       {control.ServiceLogArgs{}},
-		control.HostLogListCommand:      {control.HostLogListArgs{}},
-		control.HostLogVerifyCommand:    {nil},
-		control.ProposalListCommand:     {nil},
-		control.ProposalShowCommand:     {control.ProposalIDArgs{ID: prop.ID}},
-		control.GrantListCommand:        {nil, control.GrantListArgs{Stack: "plain-stack"}},
-		control.ContainerLogsCommand:    {control.ContainerLogsArgs{Stack: "plain-stack"}, control.ContainerLogsArgs{Name: app.Name}},
+		control.ChangelogShowCommand:    {control.ChangelogArgs{Stack: "plain-stack"}, control.ChangelogArgs{Stack: "demo-stack"}},
+		control.WindowShowCommand:       {nil}, control.NotifyListCommand: {nil},
+		control.ContainerListCommand: {control.ContainerListArgs{}},
+		control.ContainerGetCommand:  {control.ContainerGetArgs{Name: app.Name}},
+		control.ServiceLogCommand:    {control.ServiceLogArgs{}},
+		control.HostLogListCommand:   {control.HostLogListArgs{}},
+		control.HostLogVerifyCommand: {nil},
+		control.ProposalListCommand:  {nil},
+		control.ProposalShowCommand:  {control.ProposalIDArgs{ID: prop.ID}},
+		control.GrantListCommand:     {nil, control.GrantListArgs{Stack: "plain-stack"}},
+		control.ContainerLogsCommand: {control.ContainerLogsArgs{Stack: "plain-stack"}, control.ContainerLogsArgs{Name: app.Name}},
 	}
 	maps.Copy(reads, otherReads(dep.ID, h.dir))
 	maps.Copy(reads, moreReads(dep.ID, h.dir))

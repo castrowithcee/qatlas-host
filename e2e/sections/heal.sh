@@ -3,7 +3,8 @@
 # restarts a dead or unhealthy container, and an update that fails after its start is rolled back in its observation
 # time. A stack whose HTTP check stays red after an update ends not-ready: it becomes ready by itself without a
 # rollback, or is rolled back at the end of a short observation (scenario_ready_start and scenario_ready_end,
-# overlapped with the observation of observe-demo). The repair and the observation run in real time: in the full run their start units run early and their end
+# overlapped with the observation of observe-demo). A run that waits for a red HTTP check is cancelled by qhost stack
+# cancel and ends rolled-back with the reason cancelled (scenario_cancel). The repair and the observation run in real time: in the full run their start units run early and their end
 # units late, so the delays overlap with other sections; in a run of this section the end units follow at once and
 # wait the time themselves, scenario_repair_end up to 7 minutes and scenario_observe_end up to 10 minutes.
 # Needs deploy: the bound /opt/stacks, the admin clone and demo-stack running with its data folder.
@@ -47,6 +48,7 @@ demo_leftovers_clean() {
 	stack_leftovers_clean repair-demo /opt/stacks/repair-demo
 	stack_leftovers_clean ready-demo /opt/stacks/ready-demo
 	stack_leftovers_clean never-demo /opt/stacks/never-demo
+	stack_leftovers_clean cancel-demo /opt/stacks/cancel-demo
 }
 
 # scenario_container_monitor proves that the failure monitor reports a container that dies outside qhost and then
@@ -428,4 +430,49 @@ scenario_ready_end() {
 	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q ready-demo never-demo .qatlas/qhost/ready-demo.yaml .qatlas/qhost/never-demo.yaml &&
 		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the ready-demo and never-demo stacks" && git push -q origin main'
 	log 'scenario: ready-demo became ready, never-demo was rolled back for not being ready'
+}
+
+# scenario_cancel proves qhost stack cancel in the check step: cancel-demo gets a commit whose version 1.3.0 never
+# answers /ready, within a wait of two minutes. While the run waits for it, the cancel answers at once, the run ends
+# rolled-back with the reason cancelled and the old version runs again. It restarts the deploy service, so it runs after
+# scenario_repair_end.
+scenario_cancel() {
+	step 'cancel-demo is deployed with an HTTP check'
+	ready_stack cancel-demo 18183 ''
+	restart_service
+	wait_for 'the first run of cancel-demo' 240 stack_settled cancel-demo succeeded
+	good=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
+	prev=$(newest_run cancel-demo)
+
+	step 'a run waiting for the HTTP check is cancelled and rolled back with the reason cancelled'
+	as_admin 'cd ~/stacks && sed -i "s/^DEMO_APP_VERSION=.*/DEMO_APP_VERSION=1.3.0/" cancel-demo/.env &&
+		sed -i "s/ready_within: 5s/ready_within: 120s/" .qatlas/qhost/cancel-demo.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -am "Update cancel-demo to a version that is never ready" && git push -q origin main'
+	bad=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
+	restart_service
+	run=$(next_run cancel-demo "$prev") || fail 'no run of cancel-demo started for the update commit'
+	wait_for "the check step of the run $run" 120 sh -c "docker exec $host qhost stack log $run | grep -q ' step check\$'"
+	out=$(qd --output json stack cancel cancel-demo --yes) || fail "stack cancel failed: $out"
+	[ "$(json_value "$out" run)" = "$run" ] && [ "$(json_value "$out" stack)" = cancel-demo ] || fail "stack cancel names another run or stack: $out"
+	printf '%s' "$out" | grep -q '"cancelled": *true' || fail "stack cancel does not say cancelled: $out"
+	wait_for "the run $run" 120 run_finished cancel-demo "$run"
+	run_log=$(qd stack log "$run")
+	printf '%s' "$run_log" | grep -q ' result rolled-back' || fail "the cancelled run did not end rolled-back: $run_log"
+	printf '%s' "$run_log" | grep -q 'cancelled' || fail "the run log does not name the reason cancelled: $run_log"
+	qd stack runs cancel-demo | grep -m 1 "$run" | grep -q 'cancelled' || fail "stack runs does not name the reason cancelled: $(qd stack runs cancel-demo)"
+	revert=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
+	[ "$revert" != "$bad" ] || fail 'no revert commit reached the remote branch'
+	[ "$(stack_field cancel-demo deployed)" = "$revert" ] || fail "cancel-demo is not recorded as deployed at the revert commit $revert"
+	[ "$(stack_images cancel-demo)" = "registry.$domain/demo/ready:1.0.0" ] || fail "cancel-demo does not run 1.0.0 again: $(stack_images cancel-demo)"
+	[ "$(as_admin "cd ~/stacks && git rev-parse $revert:cancel-demo")" = "$(as_admin "cd ~/stacks && git rev-parse $good:cancel-demo")" ] ||
+		fail 'the revert commit does not restore the cancel-demo folder'
+	log "scenario: run $run was cancelled in its check and rolled back by $revert"
+
+	step 'a stack without a run refuses the cancel'
+	out=$(qd_fails stack cancel cancel-demo --yes) || fail "stack cancel of an idle stack succeeded: $out"
+	printf '%s' "$out" | grep -q 'no run in progress' || fail "the refusal does not say that no run is in progress: $out"
+
+	step 'cancel-demo leaves the repository'
+	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q cancel-demo .qatlas/qhost/cancel-demo.yaml &&
+		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the cancel-demo stack" && git push -q origin main'
 }

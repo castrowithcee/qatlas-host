@@ -50,6 +50,10 @@ type ChangelogInfo struct {
 	Releases []ChangelogRelease `json:"releases"`
 	// Omitted counts releases left out to keep the answer small.
 	Omitted int `json:"omitted,omitempty"`
+	// Fetched is when the release list was read from GitHub; Stale is set when that is older than the cache
+	// stays fresh, because a fresh query was not allowed yet. Both are zero when no list was read.
+	Fetched time.Time `json:"fetched,omitzero"`
+	Stale   bool      `json:"stale,omitempty"`
 }
 
 // ChangelogRelease is one release; the texts are untrusted plain text from GitHub.

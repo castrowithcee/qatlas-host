@@ -37,4 +37,4 @@
     !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
     https://backup.example.test/upload/end-of-the-command"                                                              
     backup.paths[0]: "data"                                                                                             
-esc back  space hide content  m menu  R reload  1-7 area  q quit  ? help  k keys                       ↑/↓ scroll  35/39
+esc back  space hide content  m menu  R reload  1-7 area  q quit  ? help  k actions                    ↑/↓ scroll  35/39

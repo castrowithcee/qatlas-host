@@ -21,4 +21,4 @@
                                                         
                                                         
 [ / search ]  [ w off ]  [ # off ]        lines 1-7 of 7
-/ search  w wrap lines  esc back  q quit  ? help  k keys
+/ search  esc back  q quit  ? help  k actions           

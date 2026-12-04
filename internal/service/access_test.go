@@ -202,7 +202,7 @@ var stackScoped = map[string]func(stacks ...string) string{
 	control.ReturnCheckCommand: one, control.ReturnRunCommand: one, control.PromoteSourceCommand: one,
 	control.PromoteCheckCommand: one, control.PromoteRunCommand: one,
 	control.GrantAddCommand: one, control.GrantRemoveCommand: one,
-	control.StackSizeGetCommand: one, control.StackSizeMeasureCommand: one,
+	control.StackSizeGetCommand: one, control.StackSizeMeasureCommand: one, control.CancelCommand: one,
 }
 
 func one(stacks ...string) string {
@@ -263,9 +263,22 @@ func TestStackCommandsReadTheirStackFromTheArguments(t *testing.T) {
 			t.Errorf("update.run with %s: %+v", raw, got)
 		}
 	}
-	// The class does not depend on the scope: a refresh stays a change, also with a stack.
+}
+
+func TestQueriesOfRegistriesAndGitHubAreReads(t *testing.T) {
+	var seen atomic.Pointer[control.Registry]
+	runService(t, Config{Version: "x", PeerCheck: allowAll, registryHook: seen.Store})
+	reg := seen.Load()
+	// A refresh, release notes and the changelog command are reads: they ask a registry or GitHub, but change
+	// nothing of a stack.
 	list, _ := reg.Lookup(control.UpdatesListCommand)
-	if got := list.AccessFor(json.RawMessage(`{"stack":"demo-stack","refresh":true}`)); got.Class != control.ClassChange || got.Stack != "demo-stack" {
-		t.Errorf("refresh with a stack: %+v", got)
+	for _, raw := range []string{`{"stack":"demo-stack","refresh":true}`, `{"stack":"demo-stack","changelog":true}`} {
+		if got := list.AccessFor(json.RawMessage(raw)); got.Class != control.ClassRead || got.Stack != "demo-stack" {
+			t.Errorf("updates.list with %s: %+v", raw, got)
+		}
+	}
+	show, _ := reg.Lookup(control.ChangelogShowCommand)
+	if got := show.AccessFor(json.RawMessage(`{"stack":"demo-stack"}`)); got.Class != control.ClassRead || got.Stack != "demo-stack" {
+		t.Errorf("changelog.show: %+v", got)
 	}
 }

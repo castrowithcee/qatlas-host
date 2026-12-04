@@ -32,11 +32,11 @@ func majorBackend() *fakeBackend {
 
 func TestTheTableShowsTheUpdateAndTheMajorTogether(t *testing.T) {
 	m := newTestModel(t, i18n.English, majorBackend(), wideWidth, 40)
-	if screen := m.render(); !strings.Contains(screen, "1.5.0 · Major 2.0.0") {
+	if screen := m.render(); !strings.Contains(screen, "1.5.0 · newer 2.0.0") {
 		t.Fatalf("the table lacks the update and the major:\n%s", screen)
 	}
 	m = newTestModel(t, i18n.German, majorBackend(), wideWidth, 40)
-	if screen := m.render(); !strings.Contains(screen, "1.5.0 · Major 2.0.0") {
+	if screen := m.render(); !strings.Contains(screen, "1.5.0 · neuer 2.0.0") {
 		t.Fatalf("the German table lacks the update and the major:\n%s", screen)
 	}
 }
@@ -59,7 +59,7 @@ func TestTheMajorJumpAsksWithNotesAndLeavesTheCeiling(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 60)
 	send(m, "enter", "*")
 	screen := flat(m.render())
-	for _, want := range []string{"Update demo-stack to major version 2.0.0?", "APP_VERSION -> 2.0.0", "every major version on the way",
+	for _, want := range []string{"Update demo-stack to version 2.0.0?", "APP_VERSION -> 2.0.0", "every major version on the way",
 		"Big release", "Breaking: the old API is gone.", "observation time", "ceiling",
 		"The check of this stack only proves that the containers run"} {
 		if !strings.Contains(screen, want) {
@@ -96,7 +96,7 @@ func TestTheMajorJumpWithoutRootRunsTheVersionCommandThroughSudo(t *testing.T) {
 		t.Fatalf("the question lacks %q:\n%s", notes, screen)
 	}
 	send(m, "y")
-	if screen := flat(m.render()); !strings.Contains(screen, "Update demo-stack to major version 2.0.0?") || !strings.Contains(screen, "Big release") {
+	if screen := flat(m.render()); !strings.Contains(screen, "Update demo-stack to version 2.0.0?") || !strings.Contains(screen, "Big release") {
 		t.Fatalf("no preview with the notes:\n%s", m.render())
 	}
 	send(m, "y")

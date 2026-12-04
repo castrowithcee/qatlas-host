@@ -2,7 +2,7 @@
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -21,4 +21,4 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-? Hilfe  k Tasten                                  18/79
+? Hilfe  k Aktionen                                18/79

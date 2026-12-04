@@ -2,7 +2,7 @@
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
   (Overview)  Update rules   Backup   Compose   Check   
 ────────────────────────────────────────────────────────
-      [ B back to before update ] [ U update ] [ o log ]
+      [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
                                                         
   ╔═ Done ═══════════════════════════════════════════╗  
@@ -21,4 +21,4 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-? help  k keys                                     18/79
+? help  k actions                                  18/79

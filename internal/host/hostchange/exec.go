@@ -36,14 +36,14 @@ func validateCommand(c Command) error {
 		return fmt.Errorf("a command has no program")
 	}
 	if c.Builtin && !builtinSteps[c.Argv[0]] {
-		return fmt.Errorf("unknown built-in step %q", c.Argv[0])
+		return fmt.Errorf("unknown built-in step %q"+reasonOwnSteps, c.Argv[0])
 	}
 	for _, a := range c.Argv {
 		if bytes.IndexByte([]byte(a), 0) >= 0 {
-			return fmt.Errorf("an argument of %s contains a NUL byte", c.Argv[0])
+			return fmt.Errorf("an argument of %s contains a NUL byte"+reasonNULByte, c.Argv[0])
 		}
 		if len(c.Secret) > 0 && bytes.Contains([]byte(a), c.Secret) {
-			return fmt.Errorf("a secret must not be part of the arguments of %s", c.Argv[0])
+			return fmt.Errorf("a secret must not be part of the arguments of %s"+reasonSecretInArg, c.Argv[0])
 		}
 	}
 	if len(c.Secret) > 0 && bytes.Contains([]byte(c.label()), c.Secret) {

@@ -11,4 +11,4 @@
   step verify                                                                                                           
   info all services healthy                                                                                             
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 3-9 von 9
-/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  m Menü  R Neu laden  q Beenden  ? Hilfe  k Tasten 
+/ Suchen  L mitlaufen  T Zeitraum  w Zeilen umbrechen  t Zeitstempel  R Neu laden  q Beenden  ? Hilfe  k Aktionen       
