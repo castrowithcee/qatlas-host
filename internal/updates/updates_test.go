@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"log/slog"
+	"net/http"
 	"net/http/httptest"
 	"regexp"
 	"slices"
@@ -123,14 +125,11 @@ func TestErrorsAreRecordedPerVariable(t *testing.T) {
 			t.Errorf("%s: %+v", v, it)
 		}
 	}
-	// only an unreachable or rate-limiting registry makes the regular check wait longer
+	// only an unreachable registry here is transient
 	for v, it := range by {
-		if Throttled(it) != (v == "DOWN") {
-			t.Errorf("%s throttled = %v", v, Throttled(it))
+		if Transient(it) != (v == "DOWN") {
+			t.Errorf("%s transient = %v", v, Transient(it))
 		}
-	}
-	if !Throttled(engine.UpdateItem{Status: engine.UpdateError, Error: textRateLimited}) {
-		t.Error("rate-limited is not throttled")
 	}
 }
 
@@ -227,5 +226,136 @@ func TestLongValuesAreBounded(t *testing.T) {
 	it := got["s"].Items[0]
 	if len(it.Variable) > engine.MaxUpdateText || len(it.Current) > engine.MaxUpdateText || it.Status != engine.UpdateNotComparable {
 		t.Errorf("unbounded: %d %d %s", len(it.Variable), len(it.Current), it.Status)
+	}
+}
+
+type logLines struct {
+	mu    sync.Mutex
+	lines []string
+}
+
+func (l *logLines) Write(p []byte) (int, error) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.lines = append(l.lines, string(p))
+	return len(p), nil
+}
+
+func TestFailedListingIsLoggedWithClassAndStatus(t *testing.T) {
+	answer := func(status int, header map[string]string) *httptest.Server {
+		return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			for k, v := range header {
+				w.Header().Set(k, v)
+			}
+			w.WriteHeader(status)
+		}))
+	}
+	for _, tc := range []struct {
+		name   string
+		status int
+		header map[string]string
+		class  string
+		text   string
+		attrs  []string
+	}{
+		{"server", 500, nil, "server-error", textServerError, []string{"status=500"}},
+		{"limited", 429, map[string]string{"Retry-After": "7"}, "rate-limited", textRateLimited, []string{"status=429", "retry_after=7s"}},
+		{"timeout", 504, nil, "timeout", textTimeout, []string{"status=504"}},
+		{"unavailable", 503, nil, "unreachable", textUnreachable, []string{"status=503"}},
+		{"auth", 401, nil, "unauthorized", textAuth + "; store a login as credential registry.registry.example.test (see qhost help credentials)", []string{"status=401"}},
+		{"missing", 404, nil, "not-found", textNotFound, []string{"status=404"}},
+		{"redirect", 302, nil, "invalid-answer", textInvalidAnswer, []string{"status=302"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			srv := answer(tc.status, tc.header)
+			defer srv.Close()
+			var buf logLines
+			d := detector(srv.URL, anonymous)
+			d.Logger = slog.New(slog.NewTextHandler(&buf, nil))
+			got := check(t, d, stackOf("s", "", nil, imgVar("APP", host+"/demo/app", "1.0.0")))
+			if it := got["s"].Items[0]; it.Error != tc.text {
+				t.Errorf("text = %q, want %q", it.Error, tc.text)
+			}
+			if len(buf.lines) != 1 {
+				t.Fatalf("lines: %q", buf.lines)
+			}
+			line := buf.lines[0]
+			for _, want := range append(tc.attrs, "stack=s", "variable=APP", "image="+host+"/demo/app", "registry="+host, "class="+tc.class) {
+				if !strings.Contains(line, want) {
+					t.Errorf("%q misses %q", line, want)
+				}
+			}
+			if strings.Contains(line, "authorization") || strings.Contains(strings.ToLower(line), "bearer") || strings.Contains(line, "?") {
+				t.Errorf("line carries more than the cause: %q", line)
+			}
+		})
+	}
+}
+
+func TestPeerFailureAndUnreachableAreLoggedOnceForTheFailingImage(t *testing.T) {
+	var buf logLines
+	d := detector("http://127.0.0.1:1", anonymous)
+	d.Logger = slog.New(slog.NewTextHandler(&buf, nil))
+	check(t, d, stackOf("s", "", nil,
+		imgVar("V", host+"/demo/a", "1.0.0"), imgVar("V", host+"/demo/b", "1.0.0")))
+	if len(buf.lines) != 1 || !strings.Contains(buf.lines[0], "class=unreachable") || strings.Contains(buf.lines[0], "status=") {
+		t.Fatalf("lines: %q", buf.lines)
+	}
+}
+
+func TestTransientDecidesByTheStoredText(t *testing.T) {
+	for text, want := range map[string]bool{
+		"the registry could not be reached":             true, // as an older version stored it
+		"the registry limits requests; try again later": true,
+		textTimeout:       true,
+		textServerError:   true,
+		textAuth:          false,
+		textNotFound:      false,
+		textInvalidAnswer: false,
+		textNoCredential:  false,
+		textBadImage:      false,
+		textBadCeiling:    false,
+		TextPeerFailed:    false,
+		"an error text of an older version, never a class": false,
+	} {
+		if got := Transient(engine.UpdateItem{Status: engine.UpdateError, Error: text}); got != want {
+			t.Errorf("Transient(%q) = %v, want %v", text, got, want)
+		}
+	}
+	if Transient(engine.UpdateItem{Status: engine.UpdateCurrent, Error: textTimeout}) {
+		t.Error("an item that is not an error is transient")
+	}
+}
+
+func TestUncheckedFailsEveryVariableOfTheStacksNotDone(t *testing.T) {
+	at := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	done := map[string]engine.UpdateCheck{"done": {Checked: at}}
+	broken := stackOf("broken", "", nil, imgVar("V", host+"/demo/a", "1.0.0"))
+	broken.Err = errors.New("unreadable")
+	list := []stacks.Stack{
+		stackOf("done", "", nil, imgVar("V", host+"/demo/a", "1.0.0")),
+		broken,
+		stackOf("open", "", nil, imgVar("V", host+"/demo/a", "1.0.0"), imgVar("V", host+"/demo/a", "1.0.0"), imgVar("W", host+"/demo/b", "2.0.0")),
+	}
+	got := Unchecked(list, done, at)
+	if len(got) != 1 || len(got["open"].Items) != 2 || !got["open"].Checked.Equal(at) {
+		t.Fatalf("unchecked = %+v", got)
+	}
+	for _, it := range got["open"].Items {
+		if it.Status != engine.UpdateError || it.Error != textTimeout || !Transient(it) {
+			t.Errorf("item = %+v", it)
+		}
+	}
+}
+
+func TestCheckHintedKeepsTheStacksFinishedWhenTheContextEnds(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": demoTags}})
+	ctx, cancel := context.WithCancel(context.Background())
+	d := detector(srv.URL, anonymous)
+	list := []stacks.Stack{stackOf("a", "", nil, imgVar("V", host+"/demo/app", "1.0.0"))}
+	cancel()
+	got, _, err := d.CheckHinted(ctx, list)
+	if !errors.Is(err, context.Canceled) || got == nil {
+		t.Fatalf("got %+v, %v", got, err)
 	}
 }

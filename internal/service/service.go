@@ -207,7 +207,6 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	eng, err := openSources(cfg.StateDir, store, cfg.Git, engine.Config{
 		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, RedactStack: book.apply, Interval: cfg.PollInterval, Clock: cfg.Clock, Queue: engine.NewQueue(cfg.RunGap, cfg.Clock, log),
-		CheckSettings: checkHTTPTarget(rootlessEngine(cfg.Engine)),
 	}, log)
 	if err != nil {
 		return fmt.Errorf("prepare the stack folders: %w", err)
@@ -217,6 +216,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
+	repo.rootless = rootlessEngine(cfg.Engine)
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
@@ -224,6 +224,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
+	upd.detector.Logger = log
 	defer first.bind(ctx, upd, cfg.Clock)()
 	win, err := newWindowService(cfg.StateDir, cmp.Or(cfg.WindowHostFile, window.HostFilePath), cfg.WindowHostPoll, upd, cfg.Clock, log, func(n UpdateNotice) {
 		if cfg.OnUpdateAvailable != nil {
@@ -268,7 +269,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
-	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, secrets.Apply, log); err != nil {
+	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
 	if err := registerGrantCommands(registry, grantSvc); err != nil {
