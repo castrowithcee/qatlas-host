@@ -97,9 +97,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 				}
 				res.Changes = append(res.Changes, change)
 			}
-			if conflict, err := e.Conflict(ctx); err == nil {
-				res.Operation = conflict.Operation
-			}
+			fillOperation(ctx, e, &res)
 			return res, nil
 		}),
 		control.SourceDiffCommand: changing(func(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -118,11 +116,13 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			diff, truncated := shownDiff(text, truncated)
 			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: diff, Truncated: truncated}, nil
 		}),
-		control.SourceDiscardCommand: discardHandler(eng),
-		control.SourceAbortCommand:   abortHandler(eng),
-		control.SourceLogCommand:     logHandler(eng),
-		control.SourceShowCommand:    showHandler(eng),
-		control.SourceCommitCommand:  commitHandler(eng),
+		control.SourceDiscardCommand:     discardHandler(eng),
+		control.SourceAbortCommand:       abortHandler(eng),
+		control.SourceLogCommand:         logHandler(eng),
+		control.SourceShowCommand:        showHandler(eng),
+		control.SourceCommitCommand:      commitHandler(eng),
+		control.SourceResolveCommand:     resolveHandler(eng),
+		control.SourceCommitMergeCommand: commitMergeHandler(eng),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {

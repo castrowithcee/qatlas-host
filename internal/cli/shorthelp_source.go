@@ -5,7 +5,7 @@ var sourceShortHelp = map[string]string{
 	"source": `The source commands work on the stack folders of the host.
 
 - list, changes and log need no sudo for an administrator in the group qhost.
-- inspect, add, move, compare, remote, remove, diff, show, discard and abort need sudo.
+- inspect, add, move, compare, remote, remove, diff, show, discard, abort, resolve and commit-merge need sudo.
 - See 'qhost help sources'.
 
 Example:
@@ -93,6 +93,26 @@ Example:
 
 Example:
   sudo qhost source abort opt-stacks`,
+
+	"source resolve": `resolve settles one unmerged file of a merge left open in a stack folder.
+
+- --take mine takes the file of the checked-out branch, theirs the file of the merged branch, working the file as it stands in the folder; working is refused while conflict markers are left in it.
+- mine and theirs replace the file in the folder. It binds to the head and merge head that 'source changes' shows; when the merge changed, nothing is resolved.
+- It asks (default no); without a terminal it needs --yes, with --agent always. A rebase or cherry-pick can only be aborted. Run it with sudo.
+
+Example:
+  sudo qhost source resolve opt-stacks shop/.env --take mine
+
+Then, with every file resolved: sudo qhost source commit-merge opt-stacks --head <commit> --merge-head <commit>`,
+
+	"source commit-merge": `commit-merge commits a merge whose files are all resolved, with two parents, and pushes it when the source has a remote.
+
+- --head and --merge-head are the commit ids that 'source changes' shows for the open merge; when either changed, nothing is committed.
+- Secret-like files stop it, the push is a plain fast-forward, and every stack of the folder must load and have no active run. There is no undo after the push; before it, 'source abort' takes the folder back.
+- It asks (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
+
+Example:
+  sudo qhost source commit-merge opt-stacks --head <commit> --merge-head <commit>`,
 
 	"source commit": `commit makes one commit of exactly the named files and pushes it when the source has a remote.
 
