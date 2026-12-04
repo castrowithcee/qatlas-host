@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
@@ -44,6 +45,32 @@ func stackNamed(res control.UpdatesResult, name string) control.StackUpdates {
 		}
 	}
 	return control.StackUpdates{}
+}
+
+// The clock passes the default opening at 03:00 after binding; the host window of the harness keeps the window
+// shut, so no registry check stores anything.
+func TestUpdatesStayNeverCheckedWhenTheDefaultWindowWouldOpen(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": {"1.2.3", "1.3.0"}}})
+	at := time.Date(noon.Year(), noon.Month(), noon.Day(), 2, 0, 0, 0, time.Local)
+	clock := &svcClock{now: at}
+	h := newHarness(t)
+	h.closeWindow(at)
+	h.run(nil, withRegistry(srv.URL), withClock(clock, nil), func(c *service.Config) { c.MonitorInterval = 24 * time.Hour })
+	h.withKey()
+	if _, err := h.set(h.srv.Key().Fingerprint); err != nil {
+		t.Fatal(err)
+	}
+	// The scheduler waits at most an hour; its wait after looking at the window at 03:30 ends at 04:30.
+	clock.awaitTimer(t, at.Add(time.Hour))
+	clock.Advance(90 * time.Minute)
+	clock.awaitTimer(t, at.Add(150*time.Minute))
+	var res control.UpdatesResult
+	if err := h.call(control.UpdatesListCommand, control.UpdatesArgs{}, &res); err != nil {
+		t.Fatal(err)
+	}
+	if s := stackNamed(res, "demo-stack"); tagListCalls(srv) != 0 || !s.Checked.IsZero() {
+		t.Fatalf("demo-stack = %+v, tag lists %d", s, tagListCalls(srv))
+	}
 }
 
 func TestUpdatesNeverCheckedThenRefreshThenStored(t *testing.T) {
