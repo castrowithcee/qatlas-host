@@ -174,6 +174,24 @@ func allowed(cur, p parsedTag, ceiling string) bool {
 	return true
 }
 
+// AboveCeiling reports whether target is a higher version than current and lies above the ceiling, that is a
+// step the stack does not take by itself. Prefix and variant are ignored, so release tags such as "v2.0.0" can be
+// compared; an unknown or empty ceiling counts as minor, as in Select.
+func AboveCeiling(current, target, ceiling string) bool {
+	c, okCurrent := Split(current)
+	t, okTarget := Split(target)
+	if !okCurrent || !okTarget || c.Compare(t.Core) >= 0 {
+		return false
+	}
+	switch ceiling {
+	case CeilingPatch:
+		return t.Major != c.Major || t.Minor != c.Minor
+	case CeilingMajor:
+		return false
+	}
+	return t.Major != c.Major
+}
+
 // Errors of Path. Their texts are fixed and may be shown as they are.
 var (
 	ErrNotComparable = errors.New("the current version is not a complete stable MAJOR.MINOR.PATCH version")
