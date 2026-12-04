@@ -98,7 +98,7 @@ func TestAFooterAnswerInTheNarrowFallbackIsClickable(t *testing.T) {
 
 func TestASheetFooterAnswerCanBeClicked(t *testing.T) {
 	m, b := newMouseModel(t)
-	cmd := press(m, "U")
+	cmd := press(m, "u")
 	drain(m, cmd)
 	m.render()
 	x, y := cellOf(t, m, "y yes, do it")
@@ -111,7 +111,7 @@ func TestASheetFooterAnswerCanBeClicked(t *testing.T) {
 func TestTheWheelScrollsASheetAndStopsAtBothEnds(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 14)
 	m.mouseOn = true
-	drain(m, press(m, "U"))
+	drain(m, press(m, "u"))
 	m.render()
 	md := m.modal
 	if md.total <= md.rows {

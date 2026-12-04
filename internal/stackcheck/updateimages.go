@@ -14,14 +14,13 @@ import (
 func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]bool) {
 	floating = map[string]bool{}
 	for _, fd := range s.Findings {
-		cause := fmt.Sprintf("service %s, image %s: %s", fd.Service, fd.Image, fd.Detail)
 		switch fd.Kind {
 		case stacks.FindingFixedTag, stacks.FindingDefaultImage:
-			skipped = append(skipped, problem{cause, fixVersionVariable})
+			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail, fixVersionVariable))
 		case stacks.FindingFloatingTag:
 			floating[fd.Service] = true
-			skipped = append(skipped, problem{cause + ", so there is no version to compare",
-				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags."})
+			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",
+				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags."))
 		}
 	}
 	return skipped, floating
@@ -30,12 +29,12 @@ func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]boo
 // incompleteProblem says why the value of an image's version variable is not compared: it is a pre-release, or it
 // has no MAJOR.MINOR.PATCH core at all.
 func incompleteProblem(img stacks.ImageVar) problem {
-	what, fix := "which has no MAJOR.MINOR.PATCH core", "a release with a MAJOR.MINOR.PATCH core such as 1.2.3."
+	kind, what, fix := SkipNoCore, "which has no MAJOR.MINOR.PATCH core", "a release with a MAJOR.MINOR.PATCH core such as 1.2.3."
 	if p, ok := version.Split(img.Value); ok && p.Prerelease {
-		what, fix = "which is a pre-release that qhost does not compare", "a stable release such as 1.2.3."
+		kind, what, fix = SkipPrerelease, "which is a pre-release that qhost does not compare", "a stable release such as 1.2.3."
 	}
-	return problem{fmt.Sprintf("service %s, image %s: variable %s holds %q, %s", img.Service, img.Image, img.Var, img.Value, what),
-		"Set " + img.Var + " in .env to " + fix}
+	return newProblem(img.Service, img.Image, kind, fmt.Sprintf("variable %s holds %q, %s", img.Var, img.Value, what),
+		"Set "+img.Var+" in .env to "+fix)
 }
 
 // notUpdated names the first image the update leaves alone, in every update mode.
@@ -43,7 +42,7 @@ func notUpdated(skipped []problem) string {
 	if len(skipped) == 0 {
 		return ""
 	}
-	out := "; not updated: " + skipped[0].cause
+	out := "; not updated: " + skipped[0].cause()
 	if len(skipped) > 1 {
 		out += fmt.Sprintf(" (%d more image(s))", len(skipped)-1)
 	}
@@ -66,4 +65,23 @@ func sharedHint(images []stacks.ImageVar, vars []string) string {
 		}
 	}
 	return out
+}
+
+// secretsEnvProblem: the version variable of the image is set in secrets.env, which qhost does not update.
+func secretsEnvProblem(img stacks.ImageVar) problem {
+	return newProblem(img.Service, img.Image, SkipSecretsEnv,
+		fmt.Sprintf("variable %s is set in secrets.env, not in .env", img.Var), "Move "+img.Var+" from secrets.env to .env.")
+}
+
+// defaultVersionProblem: the version of the image comes only from a default in the compose file, which stops the
+// update of the whole stack.
+func defaultVersionProblem(img stacks.ImageVar) problem {
+	if img.Whole {
+		return newProblem(img.Service, img.Image, stacks.FindingDefaultImage,
+			fmt.Sprintf("the image %s comes from a default in the compose file, not from .env", img.Var),
+			"Set "+img.Var+" in .env to the whole image, such as "+img.Image+":"+img.Value+".")
+	}
+	return newProblem(img.Service, img.Image, stacks.FindingDefaultImage,
+		fmt.Sprintf("the version of %s comes from a default in the compose file, not from .env", img.Var),
+		"Set "+img.Var+" in .env and drop the default from the image reference.")
 }

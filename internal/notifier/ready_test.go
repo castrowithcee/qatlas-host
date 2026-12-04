@@ -52,7 +52,7 @@ func TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents(t *testing.T) {
 		t.Fatal(err)
 	}
 	b, _ := os.ReadFile(path)
-	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":4`) || !strings.Contains(string(b), "not-ready") {
+	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":5`) || !strings.Contains(string(b), "not-ready") {
 		t.Fatalf("written file:\n%s", b)
 	}
 	if errs := notifier.CheckFormats(dir); len(errs) != 0 {

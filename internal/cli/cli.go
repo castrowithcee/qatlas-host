@@ -44,9 +44,9 @@ func Run(args []string, stdout, stderr io.Writer) int {
 func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 	root := &cobra.Command{
 		Use:   "qhost",
-		Short: "Roll out and update the Docker stacks of a Linux host from its stacks repository",
-		Long: "qhost runs as a service on a Linux host and keeps the Docker stacks of that host rolled out and\n" +
-			"up to date from its stacks repository.",
+		Short: "Platform of modules for a Linux host: host administration and Docker stack deployment",
+		Long: "qhost is a platform of modules that runs as a service on a Linux host: host administration, and the\n" +
+			"deployment of its Docker stacks from a stacks repository, which keeps them rolled out and up to date.",
 		// At a terminal Run starts the interface instead, so the help shows only where no terminal is.
 		RunE: func(c *cobra.Command, _ []string) error { return c.Help() },
 		// The one place where a root client repairs a bound stack folder that lacks its grant.
@@ -71,6 +71,7 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 	root.AddCommand(doctorCmd)
 	applyShortHelp(root)
 	addYesFlags(program, root)
+	addAgentRootGuard(program, root)
 	return root, program, state, nil
 }
 

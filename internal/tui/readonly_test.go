@@ -59,7 +59,7 @@ func TestUpdatePreviewWithoutRootIsHandedToSudo(t *testing.T) {
 	b := noRootBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
 	f.report = reportChangelog
-	send(m, "U")
+	send(m, "u")
 	if m.modal == nil || !strings.Contains(flat(m.render()), "This asks GitHub") {
 		t.Fatalf("no question with the sentence on GitHub:\n%s", m.render())
 	}

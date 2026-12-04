@@ -64,6 +64,8 @@ type Entry struct {
 	Origin string `json:"origin,omitempty"`
 	// Grant is the ID of the standing grant that let the request run without root; empty when none did.
 	Grant string `json:"grant,omitempty"`
+	// Override is the lock the request overrode, one of the control.Override values; empty when none.
+	Override string `json:"override,omitempty"`
 }
 
 // Fields is what the server supplies for one finished request; the log adds the format number, the sequence
@@ -81,6 +83,8 @@ type Fields struct {
 	Origin string
 	// Grant is the ID of the grant the request ran under, empty for none.
 	Grant string
+	// Override is the lock the request overrode, empty for none.
+	Override string
 }
 
 func (f Fields) entry() Entry {
@@ -88,7 +92,7 @@ func (f Fields) entry() Entry {
 	e := Entry{
 		Format: EntryFormat, ClientUID: &uid, Command: f.Command, Stack: f.Stack, ErrorCode: f.ErrorCode,
 		Result: ResultSuccess, DurationMS: f.Duration.Milliseconds(), Origin: control.NormalizeOrigin(f.Origin),
-		Grant: f.Grant,
+		Grant: f.Grant, Override: f.Override,
 	}
 	if f.Class != 0 {
 		e.Class = f.Class.String()
@@ -144,8 +148,17 @@ func (e Entry) Validate() error {
 		return errors.New("origin is not a known value")
 	case e.DurationMS < 0 || e.DurationMS > MaxDuration.Milliseconds():
 		return errors.New("duration is out of range")
+	}
+	return e.validateMarks()
+}
+
+// validateMarks checks the grant and the override a request may carry.
+func (e Entry) validateMarks() error {
+	switch {
 	case e.Grant != "" && !control.ValidGrantID(e.Grant):
 		return errors.New("grant has an invalid form")
+	case e.Override != "" && !control.ValidOverride(e.Override):
+		return errors.New("override is not a known value")
 	}
 	return nil
 }

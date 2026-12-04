@@ -19,6 +19,8 @@ type readyCheck struct {
 	st    engine.StackState
 	h     stacks.HTTPCheck
 	ready bool
+	// snap is the engine state after the requests.
+	snap engine.Snapshot
 }
 
 // readiness checks the own stacks that have an HTTP check, once per reading after the repair attempts: one
@@ -73,6 +75,7 @@ func (m *containerMonitor) judgeAll(ctx context.Context, before engine.Snapshot,
 	now := m.Clock.Now().UTC()
 	for _, c := range due {
 		if after.Active[c.name] == "" && after.Claims[c.name] == before.Claims[c.name] {
+			c.snap = after
 			m.judgeReadiness(ctx, now, c)
 		}
 	}
@@ -101,9 +104,9 @@ func (m *containerMonitor) judgeReadiness(ctx context.Context, now time.Time, c 
 	}
 	switch {
 	case c.ready && !was:
-		m.Hook(MonitorEvent{Stack: c.name, Kind: engine.FailureNotReady, Recovered: true, Since: prev.Since, Time: now})
+		m.emit(c.snap, MonitorEvent{Stack: c.name, Kind: engine.FailureNotReady, Recovered: true, Since: prev.Since, Time: now})
 	case !c.ready && was:
-		m.Hook(MonitorEvent{Stack: c.name, Kind: engine.FailureNotReady, Since: now, Time: now})
+		m.emit(c.snap, MonitorEvent{Stack: c.name, Kind: engine.FailureNotReady, Since: now, Time: now})
 	case !c.ready:
 		m.rollbackNotReady(ctx, now, c.name, c.st, prev.Since)
 	}

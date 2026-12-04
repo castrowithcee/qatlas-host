@@ -211,6 +211,7 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 		if st.Err != nil {
 			info.Error = printable(st.Err.Error())
 		}
+		info.Window = windowInfo(snap.State.Stacks[st.Name].Window)
 		check, ok := fresh[st.Name]
 		if !ok && snap.State.Stacks[st.Name].Updates != nil {
 			check, ok = *snap.State.Stacks[st.Name].Updates, true
@@ -220,17 +221,49 @@ func (s *updatesService) handleList(ctx context.Context, raw json.RawMessage) (a
 			if a.Changelog {
 				info.Changelogs = s.changelog.forStack(cctx, st, check, budget)
 			}
-			for _, it := range check.Items {
-				info.Items = append(info.Items, control.UpdateInfo{
-					Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
-					Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
-					Status: printable(it.Status), Error: printable(it.Error),
-				})
-			}
+			info.Items = append(info.Items, updateInfos(check.Items)...)
 		}
 		res.Stacks = append(res.Stacks, info)
 	}
 	return res, nil
+}
+
+// updateInfos is the stored items as the channel shows them.
+func updateInfos(items []engine.UpdateItem) []control.UpdateInfo {
+	var out []control.UpdateInfo
+	for _, it := range items {
+		out = append(out, control.UpdateInfo{
+			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
+			Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
+			Status: printable(it.Status), Error: printable(it.Error),
+		})
+	}
+	return out
+}
+
+// planUpdates checks and plans every stack before the first one changes. A stack that is refused gets its
+// reason in refused; with exactly one stack the refusal is the error of the call instead.
+func (s *updatesService) planUpdates(ctx context.Context, a control.UpdateRunArgs) (plans [][]engine.VersionStep, refused []string, err error) {
+	plans = make([][]engine.VersionStep, len(a.Stacks))
+	refused = make([]string, len(a.Stacks))
+	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
+	defer cancel()
+	for i, name := range a.Stacks {
+		st, err := s.eng.CheckUpdate(pctx, name)
+		if err == nil {
+			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
+		}
+		if err == nil {
+			continue
+		}
+		answer := updateAnswer(pctx, err)
+		var ce *control.Error
+		if len(a.Stacks) == 1 || !errors.As(answer, &ce) {
+			return nil, nil, forStack(name, answer)
+		}
+		plans[i], refused[i] = nil, printable(ce.Message)
+	}
+	return plans, refused, nil
 }
 
 func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (any, error) {
@@ -253,24 +286,16 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 		}
 	}
 
-	// Every stack is checked and planned before the first one changes.
-	plans := make([][]engine.VersionStep, len(a.Stacks))
-	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
-	defer cancel()
-	for i, name := range a.Stacks {
-		st, err := s.eng.CheckUpdate(pctx, name)
-		if err == nil {
-			plans[i], err = s.detector.Plan(pctx, st, a.Version, a.Variable, nil)
-		}
-		if err != nil {
-			return nil, forStack(name, updateAnswer(pctx, err))
-		}
+	plans, refused, err := s.planUpdates(ctx, a)
+	if err != nil {
+		return nil, err
 	}
 
 	res := control.UpdateRunResult{Stacks: make([]control.StackUpdateRun, 0, len(a.Stacks))}
 	var done []string
 	for i, name := range a.Stacks {
 		item := control.StackUpdateRun{Name: printable(name), Steps: []control.UpdateStepInfo{}}
+		item.Error = refused[i]
 		if len(plans[i]) > 0 {
 			steps, err := s.eng.Update(ctx, name, plans[i])
 			if err != nil {

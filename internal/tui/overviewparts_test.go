@@ -37,7 +37,7 @@ func TestOverviewCardsCountTheData(t *testing.T) {
 	m.ct.loaded = true
 	m.prop.list = []control.ProposalInfo{{ID: "p1", State: control.ProposalOpen}, {ID: "p2", State: "approved"}}
 	m.sys.prop.read, m.sys.prop.err, m.sys.prop.items = true, nil, []control.ProposalInfo{{ID: "h1", State: control.ProposalOpen}}
-	want := map[string]string{"running": "4", "stopped": "0", "paused": "1", "findings": "1", "updates": "2", "unhealthy": "2", "proposals": "2"}
+	want := map[string]string{"running": "4", "stopped": "0", "paused": "1", "findings": "3", "updates": "2", "unhealthy": "2", "proposals": "2"}
 	for k, v := range want {
 		if got := cardValues(m)[k]; got != v {
 			t.Errorf("card %s = %q, want %q", k, got, v)
@@ -53,7 +53,9 @@ func TestOverviewCardsCountTheData(t *testing.T) {
 func TestOverviewHintsNameTheStacksWithTheirReason(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
 	hints := m.overviewData().hints
-	if len(hints) != 1 || hints[0].stack.name != "photo-album" || hints[0].word != "rollback" {
+	// The errors come first, the stacks with only a check warning follow.
+	if len(hints) != 3 || hints[0].stack.name != "photo-album" || hints[0].word != "rollback" ||
+		hints[1].stack.name != "demo-stack" || hints[1].tone != kittui.StyleWarn || hints[2].stack.name != "wiki" {
 		t.Fatalf("hints: %+v", hints)
 	}
 	if screen := m.render(); !strings.Contains(screen, "photo-album  rollback") {
@@ -61,7 +63,7 @@ func TestOverviewHintsNameTheStacksWithTheirReason(t *testing.T) {
 	}
 	m.snap.status.Engine.Stacks[0].Failure = &control.FailureInfo{Kind: "exited"}
 	m.fillStacks()
-	if got := m.overviewData().hints; len(got) != 2 || got[0].word != "container" {
+	if got := m.overviewData().hints; len(got) != 3 || got[0].word != "container" {
 		t.Errorf("a failed container is no hint: %+v", got)
 	}
 }

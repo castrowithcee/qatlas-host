@@ -7,7 +7,7 @@ import (
 )
 
 func TestGoldenUpdateConfirmation(t *testing.T) {
-	goldenScreens(t, "update.confirm", detailRows, demoBackend, "U")
+	goldenScreens(t, "update.confirm", detailRows, demoBackend, "u")
 }
 
 func TestGoldenPinConfirmation(t *testing.T) {

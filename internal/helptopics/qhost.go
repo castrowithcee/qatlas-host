@@ -6,7 +6,7 @@ func init() {
 	register(10, helptopics.Topic{Name: "qhost", Short: "What qhost is and what it is for", Text: overviewShort, Full: overview})
 }
 
-const overview = `qhost runs as a service on a Linux host and keeps the Docker stacks of that host rolled out and up to date from its stacks repository.
+const overview = `qhost is a platform of modules for a Linux host. It runs as a service and manages the host through modules: host administration, and the deployment of its Docker stacks from a stacks repository, which keeps them rolled out and up to date.
 
 More help:
 - qhost --help: all commands and help topics
