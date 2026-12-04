@@ -74,49 +74,10 @@ func isKindProposal(kind string) bool {
 // settings or window that apply now. It only reads, and needs no root.
 func loadKind(ctx context.Context, b Backend, msg *proposalMsg) {
 	eff := &kindEffect{kind: msg.res.Kind}
-	var raw []byte
-	switch msg.res.Kind {
-	case control.ProposalKindStackSettings:
-		var c control.ProposalStackSettings
-		if json.Unmarshal(msg.res.Content, &c) != nil || !stackNameRe.MatchString(c.Stack) {
-			msg.bad = true
-			return
-		}
-		eff.stack, eff.content = c.Stack, c
-		raw, _ = json.Marshal(c.Settings)
-	case control.ProposalKindGrant:
-		var ok bool
-		if eff.grant, ok = parseGrant(msg.res.Content); !ok {
-			msg.bad = true
-			return
-		}
-		eff.stack = eff.grant.Stack
-		raw, _ = json.Marshal(eff.grant)
-	case control.ProposalKindRollback:
-		var ok bool
-		if raw, ok = parseRollback(eff, msg.res.Content); !ok {
-			msg.bad = true
-			return
-		}
-	case control.ProposalKindNotifyChannel:
-		if json.Unmarshal(msg.res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
-			msg.bad = true
-			return
-		}
-		raw, _ = json.Marshal(eff.channel)
-	case control.ProposalKindSourceMove:
-		if !loadMoveContent(msg.res.Content, eff) {
-			msg.bad = true
-			return
-		}
-		raw, _ = json.Marshal(eff.move)
-	default:
-		if json.Unmarshal(msg.res.Content, &eff.window) != nil {
-			msg.bad = true
-			return
-		}
-		eff.host = hostWindowEngine(EngineOf(ctx))
-		raw, _ = json.Marshal(eff.window)
+	raw, ok := kindContent(ctx, msg.res, eff)
+	if !ok {
+		msg.bad = true
+		return
 	}
 	var err error
 	if eff.proposed, err = approval.Diff(nil, raw); err != nil {
@@ -150,6 +111,47 @@ func (eff *kindEffect) settle(readErr error) {
 		Rollback string
 	}{eff.kind, eff.stack, eff.had, eff.changes, eff.rollbackSig()})
 	eff.worked, eff.sig = true, string(sig)
+}
+
+// kindContent reads the content of the proposal res into eff and returns it as JSON; ok is false for content this
+// version does not show.
+func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindEffect) (raw []byte, ok bool) {
+	switch res.Kind {
+	case control.ProposalKindStackSettings:
+		var c control.ProposalStackSettings
+		if json.Unmarshal(res.Content, &c) != nil || !stackNameRe.MatchString(c.Stack) {
+			return nil, false
+		}
+		eff.stack, eff.content = c.Stack, c
+		raw, _ = json.Marshal(c.Settings)
+	case control.ProposalKindGrant:
+		if eff.grant, ok = parseGrant(res.Content); !ok {
+			return nil, false
+		}
+		eff.stack = eff.grant.Stack
+		raw, _ = json.Marshal(eff.grant)
+	case control.ProposalKindRollback:
+		if raw, ok = parseRollback(eff, res.Content); !ok {
+			return nil, false
+		}
+	case control.ProposalKindNotifyChannel:
+		if json.Unmarshal(res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
+			return nil, false
+		}
+		raw, _ = json.Marshal(eff.channel)
+	case control.ProposalKindSourceMove:
+		if !loadMoveContent(res.Content, eff) {
+			return nil, false
+		}
+		raw, _ = json.Marshal(eff.move)
+	default:
+		if json.Unmarshal(res.Content, &eff.window) != nil {
+			return nil, false
+		}
+		eff.host = hostWindowEngine(EngineOf(ctx))
+		raw, _ = json.Marshal(eff.window)
+	}
+	return raw, true
 }
 
 // kindEffectOf reads what applies now for the kind of eff.
