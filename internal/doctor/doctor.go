@@ -91,7 +91,7 @@ func New(env Env) (*kit.Registry, error) {
 	for _, add := range []func(*kit.Registry, Env) error{
 		registerHostService,
 		registerHostJournal,
-		registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerTransitions, registerDeployState, registerBinary,
+		registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err

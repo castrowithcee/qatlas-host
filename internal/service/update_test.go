@@ -102,8 +102,8 @@ func TestUpdateRefusesBeforeAnythingChanges(t *testing.T) {
 	}{
 		{control.UpdateRunArgs{}, control.CodeInvalid},
 		{control.UpdateRunArgs{Stacks: []string{"demo-stack", "demo-stack"}}, control.CodeInvalid},
-		{control.UpdateRunArgs{Stacks: []string{"demo-stack", "broken-stack"}}, control.CodeUnreadable},
-		{control.UpdateRunArgs{Stacks: []string{"demo-stack", "nope"}}, control.CodeNoSuchStack},
+		{control.UpdateRunArgs{Stacks: []string{"broken-stack"}}, control.CodeUnreadable},
+		{control.UpdateRunArgs{Stacks: []string{"nope"}}, control.CodeNoSuchStack},
 		{control.UpdateRunArgs{Stacks: []string{"demo-stack"}, Version: "1.2.3"}, control.CodeBadVersion},
 		{control.UpdateRunArgs{Stacks: []string{"demo-stack"}, Version: "0.9.2"}, control.CodeBadVersion},
 		{control.UpdateRunArgs{Stacks: []string{"demo-stack"}, Version: "9.9.9"}, control.CodeBadVersion},
@@ -114,6 +114,28 @@ func TestUpdateRefusesBeforeAnythingChanges(t *testing.T) {
 	}
 	if len(h.git.Pushed()) != 0 {
 		t.Fatalf("pushed = %q", h.git.Pushed())
+	}
+}
+
+func TestUpdateOfSeveralStacksRunsThePlannedOnesAndReportsTheRefused(t *testing.T) {
+	h := updateHarness(t, &fakeDeployer{})
+	res, err := h.update(control.UpdateRunArgs{Stacks: []string{"broken-stack", "demo-stack", "nope"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(res.Stacks) != 3 || res.Stacks[0].Name != "broken-stack" || res.Stacks[1].Name != "demo-stack" || res.Stacks[2].Name != "nope" {
+		t.Fatalf("stacks = %+v", res.Stacks)
+	}
+	for _, i := range []int{0, 2} {
+		if res.Stacks[i].Error == "" || len(res.Stacks[i].Steps) != 0 {
+			t.Fatalf("stack %d = %+v", i, res.Stacks[i])
+		}
+	}
+	if st := res.Stacks[1]; st.Error != "" || len(st.Steps) == 0 || st.Steps[0].Result != engine.ResultSucceeded {
+		t.Fatalf("demo-stack = %+v", st)
+	}
+	if len(h.git.Pushed()) == 0 {
+		t.Fatal("the planned stack was not updated")
 	}
 }
 
