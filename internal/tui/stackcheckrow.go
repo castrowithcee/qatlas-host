@@ -12,10 +12,24 @@ func notUpdatedCount(rep control.StackReport) int {
 	return 0
 }
 
+// patchCount is how many images of the checked stack have a patch available.
+func patchCount(rep control.StackReport) int {
+	n := 0
+	for _, f := range rep.Functions {
+		for _, u := range f.NotUpdated {
+			if f.Function == "update" && u.Patch != "" {
+				n++
+			}
+		}
+	}
+	return n
+}
+
 // addCheck takes the errors, the warnings and the images left alone from the check of the stack; hints count as
 // no finding.
 func (r *stackRow) addCheck(rep control.StackReport) {
 	r.notUpdated = notUpdatedCount(rep)
+	r.patches = patchCount(rep)
 	for _, f := range rep.Findings {
 		switch f.Severity {
 		case "error":

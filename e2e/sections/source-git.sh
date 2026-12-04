@@ -468,6 +468,71 @@ scenario_source_follow() {
 	log 'scenario: source follow-remote previewed, followed the remote and kept the local commit under a ref'
 }
 
+# scenario_source_merge proves source merge-remote. After scenario_source_follow the clone /opt/stacks follows its
+# remote. A local commit and a commit pushed from outside in another file make it diverge. The preview lists the local
+# commit and changes nothing. With the commits it passes back the remote head is a merge commit of the local commit and
+# the earlier remote head, the branch stands on it, and both files exist. A second divergence in which both sides change
+# the same file is refused with the file named and changes nothing; follow-remote then leaves the clone following the
+# remote for the scenarios after it.
+scenario_source_merge() {
+	into=/opt/stacks
+
+	step 'a local commit and a commit from outside in another file make the clone diverge'
+	# Earlier scenarios may leave untracked paths in the source; merging must not add to them.
+	merge_status=$(folder_git "$into" status --porcelain)
+	docker exec "$host" sh -ec "umask 022; printf 'local merge note\n' >'$into/local-merge.txt'" || fail 'cannot write in the clone'
+	folder_git "$into" add local-merge.txt >/dev/null && folder_git "$into" -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Local merge note' >/dev/null ||
+		fail 'cannot commit in the clone'
+	local_head=$(folder_git "$into" rev-parse HEAD)
+	as_admin "cd ~/stacks && git pull -q --ff-only && printf 'invented remote merge note\n' >remote-merge.txt && git add remote-merge.txt &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add a remote merge note' && git push -q origin main" ||
+		fail 'cannot push a commit from outside'
+	remote_tip=$(remote_head "$move_url")
+	[ -n "$remote_tip" ] && [ "$remote_tip" != "$local_head" ] || fail 'the commit from outside is not the head of the remote'
+	restart_service
+	wait_for 'the poll to name source follow-remote' 180 source_poll_names_follow "$into"
+
+	step 'the preview lists the local commit and changes nothing'
+	out=$(qd --output json source merge-remote "$into") || fail "the preview failed: $out"
+	printf '%s\n' "$out" | jq -e --arg h "$local_head" --arg r "$remote_tip" \
+		'.merged != true and .head == $h and .remote == $r and (.commits | length) == 1 and .commits[0].subject == "Local merge note"' >/dev/null ||
+		fail "unexpected preview: $out"
+	[ "$(folder_git "$into" rev-parse HEAD)" = "$local_head" ] || fail 'the preview moved the branch'
+	[ "$(remote_head "$move_url")" = "$remote_tip" ] || fail 'the preview pushed'
+
+	step 'merging pushes a merge commit of both sides and the branch stands on it'
+	out=$(qd --output json source merge-remote "$into" --head "$local_head" --remote "$remote_tip") || fail "merge-remote failed: $out"
+	merge_commit=$(printf '%s\n' "$out" | jq -r 'select(.merged == true) | .commit')
+	[ -n "$merge_commit" ] || fail "unexpected result: $out"
+	[ "$(remote_head "$move_url")" = "$merge_commit" ] || fail 'the remote head is not the merge commit'
+	[ "$(folder_git "$into" rev-parse HEAD)" = "$merge_commit" ] || fail 'the branch does not stand on the merge commit'
+	[ "$(folder_git "$into" rev-list --parents -n 1 "$merge_commit")" = "$merge_commit $local_head $remote_tip" ] ||
+		fail "the merge commit has other parents: $(folder_git "$into" rev-list --parents -n 1 "$merge_commit")"
+	docker exec "$host" sh -ec "test -f '$into/local-merge.txt' && test -f '$into/remote-merge.txt'" || fail 'the merge lacks one of the two files'
+	[ "$(folder_git "$into" status --porcelain)" = "$merge_status" ] || fail "merging left changes: $(folder_git "$into" status --porcelain)"
+
+	step 'a conflict is refused with the file named and changes nothing; follow-remote then ends the divergence'
+	docker exec "$host" sh -ec "umask 022; printf 'local side\n' >'$into/local-merge.txt'" || fail 'cannot write in the clone'
+	folder_git "$into" add local-merge.txt >/dev/null && folder_git "$into" -c user.name='E2E Root' -c user.email=root.qhoste2e.test commit -q -m 'Local side' >/dev/null ||
+		fail 'cannot commit in the clone'
+	local_head=$(folder_git "$into" rev-parse HEAD)
+	as_admin "cd ~/stacks && git pull -q --ff-only && printf 'remote side\n' >local-merge.txt && git add local-merge.txt &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remote side' && git push -q origin main" ||
+		fail 'cannot push a conflicting commit from outside'
+	remote_tip=$(remote_head "$move_url")
+	# The merge works on the remote-tracking commit, which only a fetch of the poll brings in.
+	restart_service
+	wait_for 'the poll to name source follow-remote' 180 source_poll_names_follow "$into"
+	out=$(qd_fails source merge-remote "$into" --head "$local_head" --remote "$remote_tip") || fail "a conflicting merge succeeded: $out"
+	printf '%s\n' "$out" | grep -q 'local-merge.txt' || fail "the refusal does not name the file: $out"
+	[ "$(folder_git "$into" rev-parse HEAD)" = "$local_head" ] || fail 'the refused merge moved the branch'
+	[ "$(remote_head "$move_url")" = "$remote_tip" ] || fail 'the refused merge pushed'
+	[ "$(folder_git "$into" status --porcelain)" = "$merge_status" ] || fail "the refused merge left changes: $(folder_git "$into" status --porcelain)"
+	out=$(qd --output json source follow-remote "$into" --head "$local_head" --remote "$remote_tip") || fail "follow-remote failed: $out"
+	[ "$(folder_git "$into" rev-parse HEAD)" = "$remote_tip" ] || fail 'the clone does not follow the remote again'
+	log 'scenario: source merge-remote previewed, merged both sides into a merge commit and refused a conflict'
+}
+
 # scenario_tui_move proves the move of a foreign Compose project into a source that exists, in the Containers area of
 # the interface started under sudo, so the command runs directly as root. A person runs the project tuimove from
 # /opt/qd-tmove/tuimove, outside every source, with a data folder and a file in a named volume. The takeover offers the
@@ -682,4 +747,63 @@ scenario_tui_remote() {
 	docker exec "$host" rm -rf "$tr_a" "$tr_b"
 	wait_for 'the deploy service to answer' 30 qd status
 	log 'scenario: the interface pushed a local folder to an empty remote and left a differing remote alone without the confirmation'
+}
+
+# scenario_source_resolve proves resolving a merge left open in a source with a remote. A person merges a side branch
+# into the branch of /opt/stacks by hand and both changed one file outside the stacks. source changes names the
+# operation merge and the two commits it is bound to, source resolve refuses --take working while the file has
+# conflict markers, --take mine settles it, and source commit-merge makes the merge commit with two parents and
+# pushes it as a fast-forward of the remote. Nothing is forced.
+scenario_source_resolve() {
+	into=/opt/stacks
+	merge_url=git@git.$domain:stacks.git
+	merge_git="git -c safe.directory=$into -c user.name=E2E-Root -c user.email=root.qhoste2e.test"
+
+	step 'a merge with a conflict in one file is left open in the source'
+	# The commits stay local, so the source must be at its remote first for the push to be a fast-forward.
+	restart_service
+	merge_tip=$(remote_head "$merge_url")
+	[ -n "$merge_tip" ] || fail 'the remote of the source has no head'
+	wait_for 'the source at the head of its remote' 120 source_head_is "$into" "$merge_tip"
+	merge_branch=$(folder_git "$into" rev-parse --abbrev-ref HEAD)
+	merge_before=$(qd --output json source changes "$into" | jq -c .changes)
+	docker exec "$host" sh -ec "umask 022; cd '$into' &&
+		printf 'base\n' >merge-note.txt && $merge_git add merge-note.txt && $merge_git commit -q -m 'Add the note' &&
+		$merge_git checkout -q -b qd-side && printf 'theirs\n' >merge-note.txt && $merge_git commit -q -am 'Change the note on the side' &&
+		$merge_git checkout -q '$merge_branch' && printf 'mine\n' >merge-note.txt && $merge_git commit -q -am 'Change the note here'" ||
+		fail 'cannot prepare the two branches'
+	if folder_git "$into" -c user.name=E2E-Root -c user.email=root.qhoste2e.test merge --no-edit qd-side >/dev/null; then fail 'the merge did not conflict'; fi
+
+	step 'source changes names the merge and its commits, and working is refused while the file has markers'
+	out=$(qd --output json source changes "$into") || fail "source changes failed: $out"
+	printf '%s' "$out" | jq -e '.operation == "merge" and ([.changes[] | select(.kind == "conflict" and .path == "merge-note.txt")] | length) == 1 and
+		(.head | length) == 40 and (.merge_head | length) == 40' >/dev/null || fail "unexpected source changes: $out"
+	merge_head=$(printf '%s' "$out" | jq -r .head)
+	merge_other=$(printf '%s' "$out" | jq -r .merge_head)
+	out=$(qd_fails source resolve "$into" merge-note.txt --take working --yes) || fail "resolve --take working with markers succeeded: $out"
+	printf '%s' "$out" | grep -q 'conflict markers' || fail "resolve --take working does not name the markers: $out"
+	out=$(qd_fails source commit-merge "$into" --head "$merge_head" --merge-head "$merge_other" --yes) || fail "commit-merge with an open file succeeded: $out"
+	printf '%s' "$out" | grep -q 'still to be resolved' || fail "commit-merge does not say a file is open: $out"
+
+	step 'mine settles the file and the merge commit is pushed with two parents'
+	out=$(qd --output json source resolve "$into" merge-note.txt --take mine --yes) || fail "source resolve failed: $out"
+	[ "$(docker exec "$host" cat "$into/merge-note.txt")" = mine ] || fail 'resolve --take mine did not take the file of the branch'
+	out=$(qd --output json source commit-merge "$into" --head "$merge_head" --merge-head "$merge_other" --yes) || fail "source commit-merge failed: $out"
+	merge_commit=$(printf '%s' "$out" | jq -r .commit)
+	[ "$(remote_head "$merge_url")" = "$merge_commit" ] || fail "the remote is not at the merge commit: $(remote_head "$merge_url")"
+	[ "$(remote_git rev-list --parents -n 1 "$merge_commit")" = "$merge_commit $merge_head $merge_other" ] ||
+		fail "the merge commit does not have the two parents: $(remote_git rev-list --parents -n 1 "$merge_commit")"
+	source_head_is "$into" "$merge_commit" || fail 'the working copy is not at the merge commit'
+	out=$(qd --output json source changes "$into") || fail "source changes failed after the merge: $out"
+	[ "$(printf '%s' "$out" | jq -c .changes)" = "$merge_before" ] && [ "$(printf '%s' "$out" | jq -r '.operation // ""')" = "" ] ||
+		fail "the merge left a change or an operation: $out"
+
+	step 'the note is removed again'
+	folder_git "$into" branch -q -D qd-side >/dev/null || fail 'cannot remove the side branch'
+	as_admin "cd ~/stacks && git pull -q --ff-only && git rm -q merge-note.txt &&
+		git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Remove the note' && git push -q origin main" ||
+		fail 'cannot remove the note from the remote'
+	restart_service
+	source_follows 'the source to drop the note' "$into" "$(remote_head "$merge_url")" 180
+	log 'scenario: a merge left open was resolved with source resolve and pushed as a merge commit with source commit-merge'
 }

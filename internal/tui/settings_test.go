@@ -35,7 +35,8 @@ func settingsBackend() *fakeBackend {
 	b.notify = []control.NotifyChannelInfo{
 		{Name: "ops-hook", Type: control.NotifyWebhook, Events: []string{"failed", "rolled-back"}},
 		{Name: "ops-mail", Type: control.NotifySMTP, Host: "mail.example.test", Port: 587, Security: "starttls",
-			From: "qhost@example.test", To: []string{"ops@example.test"}},
+			From: "qhost@example.test", To: []string{"ops@example.test"}, DigestWait: 60,
+			ImmediateEvents: []string{"rollback-failed", "recovery-failed"}},
 	}
 	return b
 }

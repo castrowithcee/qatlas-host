@@ -15,7 +15,7 @@ Example:
 	"proposal submit": `submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. Nothing on the host changes.
 
 - The content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from standard input, at most a little over 64 KiB.
-- Kinds: source-add, source-move, stack-settings, window, notify-channel, grant (for yourself only), stack-hold (pause, unpause, pin, unpin or resume of a stack), update-version (a version the stored update check offers, also above the ceiling), host-change (one action of 'qhost help host-admin'; never a password) and command (one to 10 commands and a reason, accepted only while an administrator has turned it on).
+- Kinds: source-add, source-move, stack-settings, window, notify-channel, grant (for yourself only), source-changes (commit or discard named files of a stack folder; paths only), stack-hold (pause, unpause, pin, unpin or resume of a stack), update-version (a version the stored update check offers, also above the ceiling), rollback (a stack and an update run; never a data choice), host-change (one action of 'qhost help host-admin'; never a password) and command (one to 10 commands and a reason, accepted only while an administrator has turned it on).
 - --reason says in one to three sentences, at most 500 characters, why the change is proposed; the person who decides reads it first, and the approval covers it.
 - See 'qhost help proposals' for the schema of each kind.
 
@@ -46,12 +46,12 @@ Example:
 Example:
   qhost proposal withdraw <id>`,
 
-	"proposal approve": `approve shows the proposal and, below it, what applying it would change, then applies it the way the matching command does ('source add', 'stack settings set', 'window set', 'notify add', 'grant add', 'stack update --version').
+	"proposal approve": `approve shows the proposal and, below it, what applying it would change, then applies it the way the matching command does ('source add', 'stack settings set', 'window set', 'notify add', 'grant add', 'stack update --version', 'stack rollback').
 
 - Right before anything is changed the proposal and its effect are worked out again; if either differs from what you saw, nothing is applied and the new effect is shown.
 - Only a person at a terminal may approve: there is no --yes, and --agent and input that is no terminal are refused. Run it with sudo. A proposal of the host is applied with 'sudo qhost host apply --proposal <id>' instead.
 - --fingerprint approves without a question, bound to the proposal as you reviewed it with 'proposal show'. Without --confirm it shows the effect and stops with exit code 2, taking no approval.
-- --url replaces the proposed address, --expires sets the last day of a grant, --engine picks the window of an engine.
+- --url replaces the proposed address, --expires sets the last day of a grant, --keep-data or --restore-data is the data choice a rollback needs, --engine picks the window of an engine.
 
 Example:
   sudo qhost proposal approve <id>`,

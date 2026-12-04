@@ -90,6 +90,9 @@ func commitHandler(eng *sourceSet) control.Command {
 		if err != nil {
 			return nil, err
 		}
+		if err := checkBinding(ctx, e, a.Binding, a.Files, true); err != nil {
+			return nil, err
+		}
 		commit, err := e.CommitChanges(ctx, a.Head, a.Files, committer(a.SudoUID), a.Force)
 		if err != nil {
 			return nil, commitAnswer(err)

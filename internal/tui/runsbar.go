@@ -18,6 +18,7 @@ func (m *Model) runsBarActions() []kittui.BarAction {
 	if r, ok := m.selectedRun(); ok && returnable(r) {
 		out = append(out, kittui.BarAction{Action: actRollback, Label: textKeyRollback})
 	}
+	out = append(out, m.cancelBarActions()...)
 	h := m.stackOnlyHint()
 	return append(out, kittui.BarAction{Action: actServiceLog, Label: textKeySvcLog}, kittui.BarAction{Action: actStackOnly, Label: h.Label})
 }

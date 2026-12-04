@@ -91,14 +91,17 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 			diff, truncated := shownDiff(text, truncated)
 			return control.SourceDiffResult{Path: a.Path, File: shown(a.File, false), Diff: diff, Truncated: truncated}, nil
 		}),
-		control.SourceDiscardCommand: discardHandler(eng),
-		control.SourceAbortCommand:   abortHandler(eng),
-		control.SourceLogCommand:     logHandler(eng),
-		control.SourceShowCommand:    showHandler(eng),
-		control.SourceCommitCommand:  commitHandler(eng),
+		control.SourceDiscardCommand:     discardHandler(eng),
+		control.SourceAbortCommand:       abortHandler(eng),
+		control.SourceLogCommand:         logHandler(eng),
+		control.SourceShowCommand:        showHandler(eng),
+		control.SourceCommitCommand:      commitHandler(eng),
+		control.SourceResolveCommand:     resolveHandler(eng),
+		control.SourceCommitMergeCommand: commitMergeHandler(eng),
 
 		control.SourceFollowRemoteCommand: followHandler(eng),
 		control.SourceFollowUndoCommand:   followUndoHandler(eng),
+		control.SourceMergeRemoteCommand:  mergeHandler(eng),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {
@@ -133,9 +136,7 @@ func changesHandler(eng *sourceSet) control.Command {
 			}
 			res.Changes = append(res.Changes, change)
 		}
-		if conflict, err := e.Conflict(ctx); err == nil {
-			res.Operation = conflict.Operation
-		}
+		fillOperation(ctx, e, &res)
 		return res, nil
 	})
 }
@@ -151,6 +152,9 @@ func discardHandler(eng *sourceSet) control.Command {
 		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {
+			return nil, err
+		}
+		if err := checkBinding(ctx, e, a.Binding, a.Files, false); err != nil {
 			return nil, err
 		}
 		if err := e.Discard(ctx, a.Files); err != nil {

@@ -703,8 +703,10 @@ type StackInfo struct {
 	Volumes  []string `json:"volumes,omitempty"`
 	Findings int      `json:"findings"`
 	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
-	NotUpdated int    `json:"not_updated"`
-	Error      string `json:"error,omitempty"`
+	NotUpdated int `json:"not_updated"`
+	// Patches counts the images with a fixed tag that have a patch available, a hint only.
+	Patches int    `json:"patches,omitempty"`
+	Error   string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
@@ -775,6 +777,9 @@ type NotUpdatedImage struct {
 	Kind    string `json:"kind"`
 	Reason  string `json:"reason"`
 	Fix     string `json:"fix"`
+	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
+	// only: qhost never takes it.
+	Patch string `json:"patch,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -1082,6 +1087,10 @@ type SourceChangesResult struct {
 	Truncated bool           `json:"truncated,omitempty"`
 	// Operation is the merge, rebase or other operation left open in the folder, empty when none is.
 	Operation string `json:"operation,omitempty"`
+	// Head and MergeHead are the full commit ids of an open merge, which SourceResolveCommand and
+	// SourceCommitMergeCommand are bound to; both are empty unless Operation is a merge.
+	Head      string `json:"head,omitempty"`
+	MergeHead string `json:"merge_head,omitempty"`
 }
 
 // SourceDiffCommand returns the diff of one local change. It shows file contents that the administrator may not
@@ -1119,6 +1128,8 @@ const SourceDiscardCommand = "source.discard"
 type SourceDiscardArgs struct {
 	Path  string   `json:"path"`
 	Files []string `json:"files"`
+	// Binding, when set, is checked again right before the files are taken back (see SourceBinding).
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceDiscardResult answers SourceDiscardCommand with the files that were taken back.
@@ -1148,6 +1159,8 @@ type SourceCommitArgs struct {
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 	Force   bool     `json:"force,omitempty"`
+	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceCommitResult answers SourceCommitCommand with the new commit and the committed files.
@@ -1391,17 +1404,21 @@ type StackUpdates struct {
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;
 // Selected is the version within the stack's ceiling (the current one if nothing is newer) and MajorAvailable
-// a newer major version that is not taken automatically.
+// a newer major version that is not taken automatically. Next is the first step on the way to Selected, empty
+// when that is Selected itself.
 type UpdateInfo struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
 	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
 	Group string `json:"group,omitempty"`
+	// Origin is "environment" for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.

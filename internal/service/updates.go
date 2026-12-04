@@ -260,8 +260,8 @@ func updateInfos(items []engine.UpdateItem, rules *stacks.Rules) []control.Updat
 		}
 		out = append(out, control.UpdateInfo{Group: printable(group),
 			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
-			Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
-			Status: printable(it.Status), Error: printable(it.Error),
+			Selected: printable(it.Selected), Next: printable(it.Next), MajorAvailable: printable(it.MajorAvailable),
+			Status: printable(it.Status), Error: printable(it.Error), Origin: printable(it.Origin),
 		})
 	}
 	return out
@@ -365,7 +365,7 @@ func returnArgs(raw json.RawMessage) (control.ReturnArgs, engine.ReturnData, err
 
 func returnCheckResult(a control.ReturnArgs, plan engine.ReturnPlan) control.ReturnCheckResult {
 	res := control.ReturnCheckResult{Stack: printable(a.Stack), Run: printable(plan.Run), Data: string(plan.Data),
-		Backup: printable(plan.Backup), Steps: make([]control.ReturnStepInfo, 0, len(plan.Steps))}
+		Backup: printable(plan.Backup), Head: printable(plan.Head), Steps: make([]control.ReturnStepInfo, 0, len(plan.Steps))}
 	for _, st := range plan.Steps {
 		res.Steps = append(res.Steps, control.ReturnStepInfo{Variable: printable(st.Variable), From: printable(st.From), To: printable(st.To)})
 	}

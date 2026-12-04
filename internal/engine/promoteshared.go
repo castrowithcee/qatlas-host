@@ -110,3 +110,30 @@ func sharedVersion(group []stacks.ImageVar, versions map[string]string) (to stri
 	}
 	return to, true, nil
 }
+
+// PromoteSkip is a version variable a promotion leaves alone and why.
+type PromoteSkip struct {
+	Variable, Reason string
+}
+
+// Why a promotion leaves a variable that holds a whole image alone.
+const (
+	skipWholeImage  = "the variable holds a whole image reference, which a promotion does not set"
+	skipEnvironment = "a service starts this image itself and no container runs it, so there is no fingerprint to compare and a promotion does not set it"
+)
+
+// skippedVariables names each variable that variableGroups leaves out, once, with the reason.
+func skippedVariables(images []stacks.ImageVar) []PromoteSkip {
+	var out []PromoteSkip
+	for _, img := range images {
+		if !img.Whole || slices.ContainsFunc(out, func(s PromoteSkip) bool { return s.Variable == img.Var }) {
+			continue
+		}
+		reason := skipWholeImage
+		if img.Origin == stacks.OriginEnvironment {
+			reason = skipEnvironment
+		}
+		out = append(out, PromoteSkip{img.Var, reason})
+	}
+	return out
+}

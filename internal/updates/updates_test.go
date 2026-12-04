@@ -359,3 +359,23 @@ func TestCheckHintedKeepsTheStacksFinishedWhenTheContextEnds(t *testing.T) {
 		t.Fatalf("got %+v, %v", got, err)
 	}
 }
+
+func TestNextStepOnlyWhenThePathHasSteps(t *testing.T) {
+	tags := []string{"2026.2.1", "2026.2.4", "2026.3.0", "2026.11.0"}
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": tags}})
+	for _, tc := range []struct{ name, line, major, next string }{
+		{"line minor", stacks.LineMinor, stacks.MajorDirect, "2026.2.4"},
+		{"direct", "", stacks.MajorDirect, ""},
+		{"stepwise within one major", "", stacks.MajorStepwise, ""},
+	} {
+		st := stackOf("s", stacks.CeilingMajor, nil, imgVar("APP_VERSION", host+"/demo/app", "2026.2.1"))
+		st.Rules.Update.Major = tc.major
+		if tc.line != "" {
+			st.Rules.Update.Line = map[string]string{"APP_VERSION": tc.line}
+		}
+		items := check(t, detector(srv.URL, anonymous), st)["s"].Items
+		if len(items) != 1 || items[0].Selected != "2026.11.0" || items[0].Next != tc.next {
+			t.Errorf("%s: %+v", tc.name, items)
+		}
+	}
+}

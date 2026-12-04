@@ -23,7 +23,8 @@ const (
 )
 
 const updatesLong = "updates lists, per stack and image version variable, the current version, the version the stack settings\n" +
-	"allow it to move to (available) and, if a newer major version exists, major_available, which is never\n" +
+	"allow it to move to (available), the first step on the way there (next, only when it differs from\n" +
+	"available: a stepwise update over major versions or an update.line minor variable moves in steps) and, if a newer major version exists, major_available, which is never\n" +
 	"taken automatically. The settings that count are update.ceiling and update.tags; a stack without settings\n" +
 	"is listed too. update.tags is optional: without a filter only complete MAJOR.MINOR.PATCH tags with the\n" +
 	"prefix, variant and build marker of the current tag are candidates, never a pre-release or a moving tag\n" +
@@ -135,7 +136,7 @@ func listUpdates(c *cobra.Command, state *notRunning, limit time.Duration, a con
 	return res, nil
 }
 
-var updateColumns = []string{"stack", "update", "variable", "current", "available", "major_available", "status", "checked", "cached", "error", "images", "window", "group"}
+var updateColumns = []string{"stack", "update", "variable", "current", "available", "next", "major_available", "status", "checked", "cached", "error", "images", "window", "group", "origin"}
 
 func updateRows(res control.UpdatesResult) []output.Row {
 	var rows []output.Row
@@ -172,11 +173,13 @@ func updateRows(res control.UpdatesResult) []output.Row {
 				row[k] = v
 			}
 			row["variable"], row["current"], row["available"] = it.Variable, it.Current, it.Selected
+			row["next"] = it.Next
 			row["major_available"], row["status"], row["error"] = it.MajorAvailable, it.Status, it.Error
 			row["images"] = strings.Join(it.Images, ",")
 			if it.Group != "" {
 				row["group"] = it.Group
 			}
+			row["origin"] = it.Origin
 			rows = append(rows, row)
 		}
 	}

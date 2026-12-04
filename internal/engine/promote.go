@@ -54,7 +54,9 @@ type PromotePreview struct {
 	Steps     []VersionStep
 	Unchanged []string
 	Kept      []string
-	Observe   *Observation
+	// Skipped are the variables a promotion cannot set, each with the reason.
+	Skipped []PromoteSkip
+	Observe *Observation
 	// Compare says the target compares the fingerprints of the images with the source's, see
 	// stacks.Rules.PromoteCompare.
 	Compare bool
@@ -185,6 +187,7 @@ func (e *Engine) PreviewPromote(ctx context.Context, target string, src PromoteS
 	if o := src.State.Observe; o != nil && o.Until.After(e.cfg.Clock.Now()) {
 		prev.Observe = o
 	}
+	prev.Skipped = skippedVariables(st.Images)
 	for _, group := range mergeUpdateGroups(variableGroups(st.Images), st.Rules) {
 		names := variablesOf(group)
 		to, ok, err := sharedVersion(group, versions)

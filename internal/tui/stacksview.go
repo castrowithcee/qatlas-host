@@ -106,7 +106,7 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actRemove, Label: textKeyRelease, Priority: 3}, add)
 		common = append(own, common...)
 	case len(m.rows) > 0:
-		common = append(append(append(m.actionHints(), m.rowChangesHints()...), add), common...)
+		common = append(append(append(append(m.actionHints(), m.cancelHints()...), m.rowChangesHints()...), add), common...)
 	default:
 		common = append([]kittui.Hint{add}, common...)
 	}

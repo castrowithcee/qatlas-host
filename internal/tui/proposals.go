@@ -148,6 +148,10 @@ func (m *Model) proposalKindWord(kind string) string {
 		return m.text.Lookup(textPropKindHold)
 	case control.ProposalKindUpdateVersion:
 		return m.text.Lookup(textPropKindUpdate)
+	case control.ProposalKindRollback:
+		return m.text.Lookup(textPropKindRollback)
+	case control.ProposalKindSourceChanges:
+		return m.text.Lookup(textPropKindSourceChanges)
 	}
 	return proposalShort(kind)
 }
@@ -276,6 +280,10 @@ func (m *Model) readProposal() tea.Cmd {
 func loadProposal(ctx context.Context, b Backend, host Folders, gen int, id string, root bool, include []string) proposalMsg {
 	msg := proposalMsg{gen: gen, id: id}
 	if msg.res, msg.err = b.ProposalShow(ctx, id); msg.err != nil {
+		return msg
+	}
+	if msg.res.Kind == control.ProposalKindSourceChanges {
+		loadSourceChanges(ctx, b, &msg, root)
 		return msg
 	}
 	if isKindProposal(msg.res.Kind) {

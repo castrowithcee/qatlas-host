@@ -292,7 +292,7 @@ func init() { windowCheckTimeout.Store(int64(control.UpdatesRefreshTimeout)) }
 func (w *windowService) check(ctx context.Context, list []stacks.Stack) (fresh map[string]engine.UpdateCheck, hint time.Duration, ok bool) {
 	cctx, cancel := context.WithTimeout(ctx, time.Duration(windowCheckTimeout.Load()))
 	defer cancel()
-	fresh, hint, err := w.upd.detector.CheckHinted(cctx, list)
+	fresh, hint, err := w.upd.detector.WithPatches().CheckHinted(cctx, list)
 	if err != nil {
 		if ctx.Err() != nil {
 			return nil, 0, false

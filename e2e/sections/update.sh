@@ -648,13 +648,13 @@ scenario_default_image() {
 	image=registry.$domain/demo/app
 	step 'demo-default, whose images take their versions from defaults in the compose file, is deployed'
 	as_admin "cd ~/stacks && git pull -q --ff-only && mkdir demo-default &&
-		printf 'services:\n  whole:\n    image: \${DEMO_IMAGE:-$image:1.0.1}\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: demo-default\n      DEMO_HEALTH: \${DEMO_HEALTH}\n' >demo-default/compose.yaml &&
+		printf 'services:\n  whole:\n    image: \${DEMO_IMAGE:-$image:1.0.1}\n    restart: unless-stopped\n    environment:\n      DEMO_NAME: demo-default\n      DEMO_HEALTH: \${DEMO_HEALTH}\n  launcher:\n    image: \${DEMO_IMAGE:-$image:1.0.1}\n    restart: unless-stopped\n    environment:\n      - DEMO_NAME=demo-launcher\n      - DEMO_HEALTH=\${DEMO_HEALTH}\n      - DEMO_RUNNER_IMAGE=\${DEMO_RUNNER_IMAGE:-$image:1.0.1}\n' >demo-default/compose.yaml &&
 		printf 'DEMO_HEALTH=ok\n' >demo-default/.env &&
 		git add demo-default && git -c user.name='E2E Admin' -c user.email=admin.qhoste2e.test commit -q -m 'Add demo-default' &&
 		git push -q origin main" || fail 'cannot add demo-default to the stacks repository'
 	restart_service
 	wait_for 'the first run of demo-default' 240 stack_idle demo-default
-	[ "$(stack_images demo-default)" = "$image:1.0.1" ] || fail "demo-default does not run 1.0.1: $(stack_images demo-default)"
+	[ "$(stack_images demo-default | sort -u)" = "$image:1.0.1" ] || fail "demo-default does not run 1.0.1: $(stack_images demo-default)"
 	settings_set demo-default 'version: 1
 update:
   major: direct
@@ -662,14 +662,14 @@ update:
 
 	step 'stack check names the variable as a hint, not as a problem'
 	out=$(qd --output json stack check demo-default) || fail "stack check of demo-default failed: $out"
-	printf '%s' "$out" | jq -e '(.stacks[0].findings | map(select(.rule == "default-version-updated" and .severity == "hint")) | length) == 1 and
+	printf '%s' "$out" | jq -e '(.stacks[0].findings | map(select(.rule == "default-version-updated" and .severity == "hint")) | length) == 2 and
 		(.stacks[0].functions[] | select(.function == "update") | .works) == true' >/dev/null || fail "unexpected check of demo-default: $out"
 
 	step 'the update adds DEMO_IMAGE to .env, leaves the compose file alone and runs the new image'
-	out=$(qd --output json stack update demo-default --version 1.1.0) || fail "update of demo-default failed: $out"
+	out=$(qd --output json stack update demo-default --var DEMO_IMAGE --version 1.1.0) || fail "update of demo-default failed: $out"
 	update_run=$(json_values "$out" run | head -n 1)
 	[ -n "$update_run" ] && [ "$(json_values "$out" result)" = succeeded ] || fail "the update of demo-default did not succeed: $out"
-	[ "$(stack_images demo-default)" = "$image:1.1.0" ] || fail "demo-default does not run 1.1.0: $(stack_images demo-default)"
+	[ "$(stack_images demo-default | sort -u)" = "$image:1.1.0" ] || fail "demo-default does not run 1.1.0: $(stack_images demo-default)"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')" = "$(printf 'DEMO_HEALTH=ok\nDEMO_IMAGE=%s:1.1.0' "$image")" ] || fail "the branch does not hold the added line: $(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')"
 	[ "$(as_admin 'cd ~/stacks && git diff --name-only HEAD~1 HEAD')" = demo-default/.env ] || fail 'the update changed more than demo-default/.env'
@@ -678,10 +678,22 @@ update:
 	step 'the return removes the added line and runs the default again'
 	out=$(qd --output json stack rollback demo-default "$update_run" --keep-data --yes) || fail "rollback of demo-default failed: $out"
 	printf '%s' "$out" | jq -e '.result == "succeeded"' >/dev/null || fail "unexpected answer of the rollback: $out"
-	[ "$(stack_images demo-default)" = "$image:1.0.1" ] || fail "demo-default does not run 1.0.1 after the return: $(stack_images demo-default)"
+	[ "$(stack_images demo-default | sort -u)" = "$image:1.0.1" ] || fail "demo-default does not run 1.0.1 after the return: $(stack_images demo-default)"
 	as_admin 'cd ~/stacks && git pull -q --ff-only'
 	[ "$(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')" = DEMO_HEALTH=ok ] || fail "the branch still holds the added line: $(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')"
 	out=$(qd stack unpin demo-default) || fail "unpin failed: $out"
+
+	step 'the image in the environment of the launcher is updated too: pulled first, line added to .env, no container runs it'
+	docker exec "$host" docker rmi "$image:2.0.0" >/dev/null 2>&1 || true
+	out=$(qd --output json stack updates demo-default --refresh) || fail "stack updates of demo-default failed: $out"
+	printf '%s' "$out" | jq -e '[.[] | select(.variable == "DEMO_RUNNER_IMAGE" and .origin == "environment")] | length == 1' >/dev/null ||
+		fail "stack updates does not show DEMO_RUNNER_IMAGE with the origin environment: $out"
+	out=$(qd --output json stack update demo-default --var DEMO_RUNNER_IMAGE --version 2.0.0 --yes) || fail "update of DEMO_RUNNER_IMAGE failed: $out"
+	[ "$(json_values "$out" result)" = succeeded ] || fail "the update of DEMO_RUNNER_IMAGE did not succeed: $out"
+	docker exec "$host" docker image inspect "$image:2.0.0" >/dev/null || fail "the image of DEMO_RUNNER_IMAGE was not pulled"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	[ "$(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')" = "$(printf 'DEMO_HEALTH=ok\nDEMO_RUNNER_IMAGE=%s:2.0.0' "$image")" ] || fail "the branch does not hold the added line of DEMO_RUNNER_IMAGE: $(as_admin 'cd ~/stacks && git show HEAD:demo-default/.env')"
+	[ "$(stack_images demo-default | sort -u)" = "$image:1.0.1" ] || fail "the update of DEMO_RUNNER_IMAGE changed the images the containers run: $(stack_images demo-default)"
 
 	step 'demo-default is removed again'
 	docker exec "$host" sh -c 'cd /opt/stacks/demo-default && docker compose down' || fail 'cannot stop demo-default'
