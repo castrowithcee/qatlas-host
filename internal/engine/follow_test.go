@@ -150,10 +150,10 @@ func TestPollErrorAndRefusalsOfADivergedBranchNameTheCommand(t *testing.T) {
 	r := divergedRig(t)
 	r.copy.set(func(f *fakeCopy) { f.ffErr = errors.New("not possible to fast-forward") })
 	_, err := r.eng.Poll(context.Background())
-	if err == nil || !strings.Contains(err.Error(), "follow-remote") {
+	if err == nil || !strings.Contains(err.Error(), "follow-remote") || !strings.Contains(err.Error(), "merge-remote") {
 		t.Fatalf("poll error = %v", err)
 	}
-	if snap, _ := r.eng.Snapshot(); !strings.Contains(snap.State.PollError, "follow-remote") {
+	if snap, _ := r.eng.Snapshot(); !strings.Contains(snap.State.PollError, "follow-remote") || !strings.Contains(snap.State.PollError, "merge-remote") {
 		t.Fatalf("recorded poll error = %q", snap.State.PollError)
 	}
 }
