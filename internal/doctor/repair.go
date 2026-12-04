@@ -18,6 +18,7 @@ var repairable = map[string]bool{
 	"deploy-unit": true, "deploy-active": true, "deploy-rule": true, "deploy-channel": true, "deploy-channel-files": true,
 	"deploy-config-dir": true, "deploy-state-dir": true, "deploy-remains": true, "deploy-stored": true,
 	"transitions":     true,
+	"host-journal":    true,
 	"binary-replaced": true, "binary-replaced-deploy": true,
 	"hook-unit": true, "hook-active": true, "hook-rule": true, "hook-config-dir": true, "hook-folders": true,
 }

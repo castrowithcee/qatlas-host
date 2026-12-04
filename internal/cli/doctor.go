@@ -165,6 +165,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 unit under /etc/systemd/system; systemd reports the service active; /run/qhost belongs to\n" +
 	"                 qhost:qhost with mode 0750; /var/lib/qhost belongs to qhost with mode 0700; the hash chain\n" +
 	"                 of the action log is intact, as 'qhost audit verify' checks it\n" +
+	"  host changes   only where /var/lib/qhost-host exists, else no finding: the folder is root-owned and closed to\n" +
+	"                 writes by others; journal and transitions belong to root with mode 0700; the latest 50 journal\n" +
+	"                 entries to root with mode 0600. The repair sets owner and mode and follows no link; a link or\n" +
+	"                 another file type is reported only, to be dealt with by hand. Its journal entry is written afterwards\n" +
 	"  deploy service only when 'deploy-service setup' ran, else one info finding says so: the\n" +
 	"                 unit equals the one of this release and is valid; systemd reports it active; the tmpfiles rule\n" +
 	"                 and /run/qhost-deploy (root:qhost, 2750) are as the setup makes them; the socket and lock\n" +
