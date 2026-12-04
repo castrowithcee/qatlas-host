@@ -163,6 +163,7 @@ var entries = []Entry{
 		object(nil, props{"from": timestamp(), "to": timestamp(), "action": str(), "result": oneOf("success", "failure"),
 			"limit": integer(), "after": str()}), "audit"),
 	deployCmd("log.verify", ClassRead, ScopeDeploy, "Check the hash chain of the action log of the deploy service.", none, "audit verify"),
+	deployCmd("state.check", ClassRead, ScopeDeploy, "Check the stored state of the deploy service against the format numbers this version reads. Answers file names, format numbers and the kind of finding, never file content.", none, "doctor"),
 	deployCmd("proposal.submit", ClassPropose, ScopeDeploy, "Submit a proposal of a change to the setup, with an optional reason in words.",
 		object([]string{"kind", "content"}, props{"kind": str(), "content": anyObject(), "reason": str()}), "proposal submit"),
 	deployCmd("proposal.list", ClassRead, ScopeDeploy, "List the proposals of the deploy service.", none, "proposal list"),

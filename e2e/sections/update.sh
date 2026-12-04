@@ -609,10 +609,31 @@ scenario_update() {
 	[ -z "$deployed_before" ] || [ "$deployed_before" != "$revert" ] || fail 'no revert was made'
 	log "scenario: failing jump: run $bad_run rolled back, step commit $step_commit kept, revert $revert, 5.0.0 not attempted"
 
+	step 'with update.line minor a jump takes one step per release line, also with update.major direct'
+	update_reset 1.0.0 stepwise
+	settings_set demo-stack "$(demo_stack_settings 'update:\n  major: direct\n  line:\n    DEMO_APP_VERSION: minor\n')"
+	head_before=$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')
+	out=$(qd --output json stack update demo-stack --version 2.0.0) || fail "line update to 2.0.0 failed: $out"
+	[ "$(json_values "$out" to | tr '\n' ' ')" = '1.0.1 1.1.0 2.0.0 ' ] || fail "the jump to 2.0.0 is not one step per release line: $out"
+	[ "$(json_values "$out" result | sort -u)" = succeeded ] || fail "not every line step succeeded: $out"
+	as_admin 'cd ~/stacks && git pull -q --ff-only'
+	[ "$(as_admin "cd ~/stacks && git rev-list --count $head_before..HEAD")" = 3 ] || fail 'the line update did not create exactly three commits'
+	[ "$(stack_images demo-stack)" = "$image:2.0.0" ] || fail "demo-stack does not run 2.0.0: $(stack_images demo-stack)"
+	log "scenario: line update: $out"
+
 	step 'the demo-stack settings and version are restored'
 	update_reset 1.1.0 stepwise
 	settings_set demo-stack "$(demo_stack_settings)"
 	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 again: $(stack_images demo-stack)"
+
+	step 'with several stacks, a refused one is reported and does not hold the others back'
+	update_reset 1.0.1 stepwise
+	settings_set demo-stack "$(demo_stack_settings)"
+	out=$(qd_fails --output json stack update demo-cache demo-stack) || fail "update of a refused and an updatable stack succeeded: $out"
+	[ "$(json_values "$out" result | tr '\n' ' ')" = 'refused succeeded ' ] || fail "unexpected results for demo-cache and demo-stack: $out"
+	printf '%s' "$out" | grep -q 'has no settings' || fail "the refusal does not say that demo-cache has no settings: $out"
+	printf '%s' "$out" | grep -q '1 of 2 stack(s) were not updated completely' || fail "the failure does not count the refused stack: $out"
+	[ "$(stack_images demo-stack)" = "$image:1.1.0" ] || fail "demo-stack does not run 1.1.0 after the call: $(stack_images demo-stack)"
 
 	scenario_return
 }

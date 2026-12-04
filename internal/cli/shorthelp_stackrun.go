@@ -24,7 +24,7 @@ Example:
 - --version names the version instead, also above the ceiling, for exactly one stack; --var names the variable it raises if the stack has several.
 - Each step pulls the new version first, stops the stack, backs up its data if it has backup rules, commits the version to .env, pushes it, starts and checks the stack. A failing step is rolled back; one that ends not-ready is not.
 - A version whose update failed is locked for its variable until a higher one appears; --version with exactly that version tries it again.
-- A stack that has no settings, was never deployed, has local changes, is paused or runs refuses the whole call. Exit code 1: not updated, 4: not-ready.
+- A stack that has no settings, was never deployed, has local changes, is paused or runs is refused: with one stack the call fails, with several it shows refused and the others still run. Exit code 1: not updated, 4: not-ready.
 - Run it with sudo; one stack without --version also runs without sudo when a grant for update.run covers it.
 
 Example:
@@ -113,7 +113,7 @@ Example:
 var stackConfigShortHelp = map[string]string{
 	"stack secret": `The secrets of a stack live in its secrets.env, which exists on this host only and is never versioned.
 
-- A key stands in secrets.env or in .env, never in both. Values are never shown or logged.
+- A key should stand in secrets.env or in .env, not in both: secrets.env wins at deploy. Values are never shown or logged.
 - A change does not redeploy the stack: it applies at the next deployment, so run 'qhost stack deploy <stack>' afterwards.
 - list needs no sudo for an administrator in the group qhost; set and delete need sudo.
 
@@ -124,7 +124,7 @@ Example:
 
 - The value is read without echo at a terminal, otherwise from standard input; it is never an argument.
 - A key has 1 to 128 characters (letters, digits, '_', '.', '-'), starting with a letter or '_'. A value has 4 to 8192 bytes of text without control characters.
-- A key that already stands in .env is refused. The file is created with mode 0600. The command waits for a run of the stack to end.
+- A key that also stands in .env is set with a warning, as secrets.env wins at deploy and .env stays in Git. The version variable of an image is refused, as updates write .env. The file is created with mode 0600. The command waits for a run of the stack to end.
 
 Example:
   sudo qhost stack secret set shop DB_PASSWORD`,

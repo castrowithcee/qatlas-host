@@ -83,8 +83,8 @@ type Config struct {
 	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
 	// for nothing. The deploy service sets engine.HostGap.
 	RunGap engine.Gap
-	// Clock drives the poll loop, the maintenance window and the regular registry check; nil means the system
-	// clock. Tests inject their own.
+	// Clock drives the poll loop, the maintenance window, the regular registry check and the notification
+	// digests; nil means the system clock. Tests inject their own.
 	Clock engine.Clock
 	// Notify configures the notification sender; tests give it the roots of a local server and short waits. Its
 	// Redactor is ignored: the service's own redactor is used.
@@ -186,9 +186,12 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		if err := registerAuditCommands(registry, auditDir); err != nil {
 			return err
 		}
+		if err := registerStateCheck(registry, cfg.StateDir); err != nil {
+			return err
+		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, log)
+	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}
@@ -207,7 +210,6 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	eng, err := openSources(cfg.StateDir, store, cfg.Git, engine.Config{
 		Deployer: deployer, Events: first.after(notifier.runEvent), Redact: secrets.Apply, RedactStack: book.apply, Interval: cfg.PollInterval, Clock: cfg.Clock, Queue: engine.NewQueue(cfg.RunGap, cfg.Clock, log),
-		CheckSettings: checkHTTPTarget(rootlessEngine(cfg.Engine)),
 	}, log)
 	if err != nil {
 		return fmt.Errorf("prepare the stack folders: %w", err)
@@ -217,6 +219,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		return err
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
+	repo.rootless = rootlessEngine(cfg.Engine)
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
@@ -224,6 +227,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
+	upd.detector.Logger = log
 	defer first.bind(ctx, upd, cfg.Clock)()
 	win, err := newWindowService(cfg.StateDir, cmp.Or(cfg.WindowHostFile, window.HostFilePath), cfg.WindowHostPoll, upd, cfg.Clock, log, func(n UpdateNotice) {
 		if cfg.OnUpdateAvailable != nil {
@@ -268,7 +272,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
-	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, secrets.Apply, log); err != nil {
+	if err := registerSettingsCommands(registry, eng, cfg.HostBackupOff, rootlessEngine(cfg.Engine), secrets.Apply, log); err != nil {
 		return err
 	}
 	if err := registerGrantCommands(registry, grantSvc); err != nil {
@@ -295,7 +299,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	grantSvc.containerStack = containers.ownStack
 	projects, _ := cfg.Deployer.(projectRunner)
-	if err := registerInspectCommands(registry, repo, dock, projects, log); err != nil {
+	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
 		return err
 	}
 	mon := newContainerMonitor(monitorConfig{

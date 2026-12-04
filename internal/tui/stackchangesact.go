@@ -126,7 +126,11 @@ func diffSpans(text string) [][]kittui.TextSpan {
 }
 
 // askCommit asks to commit every file of the list at the head it was read at.
-func (m *Model) askCommit() tea.Cmd {
+func (m *Model) askCommit() tea.Cmd { return m.askCommitOf(false, "") }
+
+// askCommitOf is askCommit; force asks the second question after a refusal because a stack does not load, and
+// why is the reason the service gave.
+func (m *Model) askCommitOf(force bool, why string) tea.Cmd {
 	c, t := &m.sf.changes, m.text
 	cb, can := m.backend.(ChangesBackend)
 	if !can {
@@ -150,14 +154,18 @@ func (m *Model) askCommit() tea.Cmd {
 		what = textWhatCommitRemote
 	}
 	ctx, uid := m.engineCtx(f.Engine), uint32(m.humanUID())
-	m.askSetting(settingChange{title: textTitleCommit, question: t.Lookup(textAskCommit, len(files), f.Path),
-		consequence: t.Lookup(what), details: details, op: opChanges, name: f.Path,
+	title, question, consequence, flags := textTitleCommit, t.Lookup(textAskCommit, len(files), f.Path), t.Lookup(what), []string{}
+	if force {
+		title, question, consequence, flags = textTitleCommitForce, t.Lookup(textAskCommitForce, f.Path), t.Lookup(textWhatCommitForce, why), []string{"--force"}
+	}
+	m.askSetting(settingChange{title: title, question: question, consequence: consequence, danger: force,
+		details: details, op: opChanges, name: f.Path,
 		direct: func(Backend) (any, error) {
-			res, err := cb.SourceCommit(ctx, control.SourceCommitArgs{Path: f.Path, Files: files, Head: head, SudoUID: uid})
-			return commitAnswer(res, err)
+			res, err := cb.SourceCommit(ctx, control.SourceCommitArgs{Path: f.Path, Files: files, Head: head, SudoUID: uid, Force: force})
+			return commitAnswer(res, err, force)
 		},
-		args:   m.engineArgs(f.Engine, append([]string{"source", "commit", "--head", head, "--output", "json", "--", f.Path}, files...)),
-		decode: decodeCommit})
+		args:   m.engineArgs(f.Engine, append(append([]string{"source", "commit", "--head", head, "--output", "json"}, flags...), append([]string{"--", f.Path}, files...)...)),
+		decode: func(r sudoRun) (any, bool) { return decodeCommit(r, force) }})
 	return nil
 }
 
@@ -168,14 +176,17 @@ type committed struct{ control.SourceCommitResult }
 type commitRefused struct {
 	text   kittui.TextID
 	detail string
+	// unreadable marks the refusal that root may override once; forced marks one that already was tried with
+	// the override.
+	unreadable, forced bool
 }
 
 // commitAnswer turns a refusal of the service into its words; any other failure stays one.
-func commitAnswer(res control.SourceCommitResult, err error) (any, error) {
+func commitAnswer(res control.SourceCommitResult, err error, forced bool) (any, error) {
 	var remote *control.Error
 	if errors.As(err, &remote) {
 		if text, ok := refusals[remote.Code]; ok {
-			return commitRefused{text: text, detail: kittui.Escape(remote.Message)}, nil
+			return commitRefused{text: text, detail: kittui.Escape(remote.Message), unreadable: text == textRefusedUnreadable, forced: forced}, nil
 		}
 	}
 	if err != nil {
@@ -185,13 +196,13 @@ func commitAnswer(res control.SourceCommitResult, err error) (any, error) {
 }
 
 // decodeCommit reads what source commit printed, or the refusal it reported.
-func decodeCommit(r sudoRun) (any, bool) {
+func decodeCommit(r sudoRun, forced bool) (any, bool) {
 	var res control.SourceCommitResult
 	if r.decode(&res) && res.Commit != "" {
 		return committed{res}, true
 	}
 	if text, ok := refusals[r.code]; ok {
-		return commitRefused{text: text, detail: r.problem}, true
+		return commitRefused{text: text, detail: r.problem, unreadable: text == textRefusedUnreadable, forced: forced}, true
 	}
 	return nil, false
 }
@@ -213,6 +224,9 @@ func (c committed) finish(m *Model, _ func(string, ...string)) tea.Cmd {
 
 // finish says in words why nothing was committed and reads the list again.
 func (r commitRefused) finish(m *Model, _ func(string, ...string)) tea.Cmd {
+	if r.unreadable && !r.forced {
+		return m.askCommitOf(true, r.detail)
+	}
 	m.tell(textTitleCommitRefused, m.text.Lookup(r.text), []string{r.detail})
 	return tea.Batch(m.reloadNow(), m.readChanges())
 }

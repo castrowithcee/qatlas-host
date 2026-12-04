@@ -145,7 +145,8 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		if err != nil {
 			return nil, err
 		}
-		in := version.Input{Current: img.Value, Candidates: tags, Ceiling: st.Rules.Update.Ceiling, Filter: st.Rules.Update.Tags[img.Var]}
+		in := version.Input{Current: img.Value, Candidates: tags, Ceiling: st.Rules.Update.Ceiling, Filter: st.Rules.Update.Tags[img.Var],
+			LineMinor: st.Rules.Update.Line[img.Var] == stacks.LineMinor}
 		to := target
 		if to == "" {
 			sel, err := version.Select(in)
@@ -165,8 +166,8 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 		if target == "" && failed[img.Var] != "" && slices.Contains(path, failed[img.Var]) {
 			continue
 		}
-		if img.Source != stacks.SourceEnv {
-			return nil, refuse(img.Var, "the version is not set in the stack's .env")
+		if text := notWritable(img); text != "" {
+			return nil, refuse(img.Var, text)
 		}
 		from := img.Value
 		for _, v := range path {

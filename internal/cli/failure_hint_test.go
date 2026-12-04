@@ -115,3 +115,25 @@ func TestFailureOfRefusalHintFitsTheCode(t *testing.T) {
 		})
 	}
 }
+
+func TestFailureOfRefusalsNameTheirWay(t *testing.T) {
+	for _, tc := range []struct{ code, way string }{
+		{control.CodeNotRoot, "qhost grant add"},
+		{control.CodeGrantsUnreadable, "sudo qhost doctor --fix"},
+		{control.CodeNoRepo, "qhost source add"},
+		{control.CodeRunActive, "qhost stack runs"},
+		{control.CodeUnreadable, "qhost stack check"},
+		{control.CodeNoSuchStack, "qhost stack deploy"},
+		{control.CodePushRejected, "qhost source remote"},
+		{control.CodeGitUnsafe, "sudo qhost source secure"},
+		{control.CodeRepoBound, "qhost source remove"},
+		{control.CodeOtherEngine, "--engine"},
+	} {
+		t.Run(tc.code, func(t *testing.T) {
+			var f *cli.Failure
+			if !errors.As(failureOf(control.NewError(tc.code, "refused")), &f) || !strings.Contains(f.NextStep, tc.way) {
+				t.Fatalf("failure %+v, want the way %q", f, tc.way)
+			}
+		})
+	}
+}

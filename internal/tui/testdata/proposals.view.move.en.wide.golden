@@ -1,0 +1,40 @@
+◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  move into a source                                                                                              p-0015
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 15:00                                                                                                
+  expires    11-13 15:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    stack: web                                                                                                          
+    folder: /srv/example/web                                                                                            
+    source: /srv/stacks                                                                                                 
+    target: /srv/stacks/web                                                                                             
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    The project web moves from /srv/example/web into the source /srv/stacks and gets the folder /srv/stacks/web.        
+    While it moves it is stopped for a short time, then started again from the new folder. If a step fails, everything  
+    is taken back.                                                                                                      
+    It publishes port 80 or 443. Other stacks that are reached through it may not be reachable while it moves.          
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                                                  ↑/↓ scroll

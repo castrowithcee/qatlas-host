@@ -160,8 +160,8 @@ func TestAdoptNeedsAForeignProject(t *testing.T) {
 
 func TestAdoptFromListGroupAndDetailChangesNothingWithoutYes(t *testing.T) {
 	for name, keys := range map[string][]string{
-		"container": {"5", "n", "n"}, "group": {"5", "up", "n", "n"}, "detail": {"5", "enter", "n", "n"},
-		"enter does not confirm": {"5", "n", "enter"},
+		"container": {"5", "n", "f2", "n"}, "group": {"5", "up", "n", "f2", "n"}, "detail": {"5", "enter", "n", "f2", "n"},
+		"enter does not confirm": {"5", "n", "f2", "enter"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			b := adoptBackend(localResult(foreignStack()))
@@ -181,7 +181,7 @@ func TestAdoptFromListGroupAndDetailChangesNothingWithoutYes(t *testing.T) {
 func TestAdoptShowsTheFormAndAddsTheFolderAfterYes(t *testing.T) {
 	b := adoptBackend(localResult(foreignStack()))
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
-	send(m, "5", "n")
+	send(m, "5", "n", "f2")
 	contains(t, m, "Foreign project", "folder: "+foreignDir, "project: legacy-blog",
 		"compose files (labels): "+foreignDir+"/compose.yaml", "env files (labels): "+foreignDir+"/.env", "works: deploy", "does not work: backup")
 	if m.modal == nil || b.called("sourceinspect") != 1 {
@@ -209,7 +209,7 @@ func TestAdoptWithTwoEnginesAsksForTheEngineInTheContainersArea(t *testing.T) {
 	b := adoptBackend(localResult(foreignStack()))
 	b.engines = []string{control.EngineSystem, aliceEngine}
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
-	send(m, "5", "n")
+	send(m, "5", "n", "f2")
 	if got := engineChoiceOf(t, m); got != control.EngineSystem {
 		t.Fatalf("preselected %q", got)
 	}
@@ -234,7 +234,7 @@ func TestAdoptWarnsAboutAnotherProjectAndFilesWithoutBlocking(t *testing.T) {
 	st.EnvFiles = nil
 	b := adoptBackend(localResult(st))
 	m := newTestModel(t, i18n.English, b, wideWidth, 50)
-	send(m, "5", "n")
+	send(m, "5", "n", "f2")
 	contains(t, m, "Warning", "belong to legacy-blog, a deploy would use blog", "compose files: the running containers use", "a deploy would pass -", "create new containers instead of taking over")
 	send(m, "y")
 	if len(b.sourceAdds) != 1 {
@@ -250,7 +250,7 @@ func TestAdoptWarningStaysBeforeTheLastQuestionOfAClone(t *testing.T) {
 	b := adoptBackend(res)
 	b.dirKeys = map[string]control.KeyResult{foreignDir: {Fingerprint: fingerprint}}
 	m := newTestModel(t, i18n.English, b, wideWidth, 50)
-	send(m, "5", "n")
+	send(m, "5", "n", "f2")
 	contains(t, m, "Warning")
 	send(m, "y", "y")
 	contains(t, m, "Warning", "create new containers instead of taking over", "Changes after yes")
@@ -284,6 +284,10 @@ func TestAdoptRejectsWithTheCauseAndNoWayOn(t *testing.T) {
 			}
 			m := newTestModel(t, i18n.English, b, wideWidth, 40)
 			send(m, "5", "up", "n")
+			// A project whose labels already rule it out is refused before the question where it goes.
+			if m.set.form != nil {
+				send(m, "f2")
+			}
 			contains(t, m, "cannot be taken over", c.want)
 			if b.called("sourceinspect") != c.call {
 				t.Fatalf("inspections = %d, want %d", b.called("sourceinspect"), c.call)

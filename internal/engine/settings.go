@@ -241,11 +241,6 @@ func (e *Engine) fitRules(b Binding, st stacks.Stack, rules *stacks.Rules) error
 	case with.Err != nil:
 		return fmt.Errorf("%w: %s", ErrUnreadable, e.text(with.Err.Error()))
 	}
-	if e.cfg.CheckSettings != nil {
-		if err := e.cfg.CheckSettings(with, rules); err != nil {
-			return fmt.Errorf("%w: %s", ErrInvalidSettings, e.text(err.Error()))
-		}
-	}
 	return nil
 }
 

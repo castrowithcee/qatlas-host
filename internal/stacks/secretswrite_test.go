@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"syscall"
 	"testing"
 )
@@ -86,9 +87,24 @@ func TestSecretValuesReadBackExactly(t *testing.T) {
 	}
 }
 
+func TestSetSecretKeyInEnvIsSetAndReported(t *testing.T) {
+	st := secretStack(t, map[string]string{"IN_ENV": "x"})
+	if _, err := SetSecret(st, "IN_ENV", fakeSecretValue); err != nil {
+		t.Fatal(err)
+	}
+	if !SecretShadowsEnv(st, "IN_ENV") || SecretShadowsEnv(st, "OTHER") {
+		t.Fatal("SecretShadowsEnv is wrong")
+	}
+	if got := readSecretsFile(t, st); !strings.Contains(got, "IN_ENV=") {
+		t.Fatalf("not written: %q", got)
+	}
+}
+
 func TestSetSecretRefusals(t *testing.T) {
 	st := secretStack(t, map[string]string{"IN_ENV": "x"})
-	if _, err := SetSecret(st, "IN_ENV", fakeSecretValue); !errors.Is(err, ErrKeyInEnv) {
+	st.Images = []ImageVar{{Service: "app", Var: "APP_VERSION"}}
+	st.Env["APP_VERSION"] = "1.0.0"
+	if _, err := SetSecret(st, "APP_VERSION", fakeSecretValue); !errors.Is(err, ErrKeyIsVersionVar) || strings.Contains(err.Error(), fakeSecretValue) {
 		t.Fatalf("err = %v", err)
 	}
 	for _, key := range []string{"", "1BAD", "A B", "A=B", "../x"} {

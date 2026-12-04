@@ -89,6 +89,7 @@ Example:
 
 - --head is the full commit id that 'source changes' was read at; when the branch moved, nothing is committed.
 - Secret-like files stop the commit. A stack with an active run is refused.
+- --force commits although a stack of the files does not load (root only, logged); new files other than compose, .env and settings files stay refused.
 - Afterwards the normal run starts at once. Run it with sudo.
 
 Example:

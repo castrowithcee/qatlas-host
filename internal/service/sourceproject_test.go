@@ -68,6 +68,9 @@ func TestProjectGoesDownAndUpInItsFolderOutsideTheSources(t *testing.T) {
 	} {
 		wantCode(t, h.project(bad.path, bad.name, bad.action), control.CodeInvalid)
 	}
+	for _, bad := range []struct{ path, name string }{{p, "other-name"}, {filepath.Join(into, "other"), "other"}, {filepath.Join(p, "data"), "data"}} {
+		wantWay(t, h.project(bad.path, bad.name, control.SourceProjectDown), "qhost source inspect")
+	}
 	want := []string{"down myapp " + p, "up myapp " + p}
 	if d.pmu.Lock(); !slices.Equal(d.projects, want) {
 		t.Fatalf("calls = %v", d.projects)

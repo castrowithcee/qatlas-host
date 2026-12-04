@@ -56,6 +56,33 @@ func TestPlanTargets(t *testing.T) {
 	}
 }
 
+func TestPlanMinorLine(t *testing.T) {
+	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": planTags, "demo/db": {"5.0.0", "5.0.1"}}})
+	d := detector(srv.URL, anonymous)
+	app := imgVar("APP_VERSION", host+"/demo/app", "1.0.0")
+	minor := func(ceiling, major string) stacks.Stack {
+		st := planStack(ceiling, major, app)
+		st.Rules.Update.Line = map[string]string{"APP_VERSION": stacks.LineMinor}
+		return st
+	}
+	for _, tc := range []struct {
+		name   string
+		st     stacks.Stack
+		target string
+		want   []engine.VersionStep
+	}{
+		{"ceiling minor stays in the major version", minor("minor", stacks.MajorStepwise), "", steps("APP_VERSION", "1.0.0", "1.0.1", "1.1.0")},
+		{"ceiling major goes line by line", minor("major", stacks.MajorStepwise), "", steps("APP_VERSION", "1.0.0", "1.0.1", "1.1.0", "2.0.0", "2.2.0", "3.0.0", "3.1.0")},
+		{"major direct does not apply", minor("major", stacks.MajorDirect), "", steps("APP_VERSION", "1.0.0", "1.0.1", "1.1.0", "2.0.0", "2.2.0", "3.0.0", "3.1.0")},
+		{"explicit target", minor("patch", stacks.MajorDirect), "2.2.0", steps("APP_VERSION", "1.0.0", "1.0.1", "1.1.0", "2.0.0", "2.2.0")},
+	} {
+		got, err := d.Plan(context.Background(), tc.st, tc.target, "", nil)
+		if err != nil || !slices.Equal(got, tc.want) {
+			t.Errorf("%s: %+v, %v; want %+v", tc.name, got, err, tc.want)
+		}
+	}
+}
+
 func TestPlanVariable(t *testing.T) {
 	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": planTags, "demo/db": {"5.0.0", "5.0.1"}}})
 	d := detector(srv.URL, anonymous)
