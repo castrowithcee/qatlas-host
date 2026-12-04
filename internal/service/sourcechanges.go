@@ -153,6 +153,9 @@ func discardHandler(eng *sourceSet) control.Command {
 		if err != nil {
 			return nil, err
 		}
+		if err := checkBinding(ctx, e, a.Binding, a.Files, false); err != nil {
+			return nil, err
+		}
 		if err := e.Discard(ctx, a.Files); err != nil {
 			return nil, changesAnswer(err)
 		}

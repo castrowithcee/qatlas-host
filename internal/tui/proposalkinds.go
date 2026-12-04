@@ -32,11 +32,13 @@ type kindEffect struct {
 	grant control.ProposalGrant
 	// update is the content of an update-version proposal; above is set when its version is above the ceiling of
 	// the stack, notes are the release notes up to it, and changed is the text that says why its binding no longer holds.
-	update        control.ProposalUpdateVersion
-	above         bool
-	notes         control.ChangelogInfo
-	hasNotes      bool
-	changed       kittui.TextID
+	update   control.ProposalUpdateVersion
+	above    bool
+	notes    control.ChangelogInfo
+	hasNotes bool
+	changed  kittui.TextID
+	// src is the content and effect of a source-changes proposal.
+	src           *sourceEffect
 	expires       string
 	backup, check setUp
 	// proposed lists every value of the content in full.
@@ -79,7 +81,7 @@ func hostWindowEngine(engine string) bool { return engine == "" || engine == con
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
 		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant ||
-		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback
+		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback || kind == control.ProposalKindSourceChanges
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
@@ -295,6 +297,9 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindRollback {
 		return m.rollbackContentLines(eff, width)
 	}
+	if eff.src != nil {
+		return m.sourceContentLines(eff, width)
+	}
 	var lines []string
 	if eff.kind == control.ProposalKindStackSettings {
 		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
@@ -322,6 +327,7 @@ type kindApplied struct {
 	grant    grantResult
 	update   updateResult
 	rollback control.ReturnRunResult
+	source   sourceResult
 }
 
 // approveKind asks for the approval of the open proposal with the difference shown. Nothing is changed until the
@@ -345,6 +351,10 @@ func (m *Model) approveKind() tea.Cmd {
 	}
 	if eff.kind == control.ProposalKindRollback {
 		m.askRollbackData(eff, shown)
+		return nil
+	}
+	if eff.src != nil {
+		m.askSourceChangesSudo(eff, shown)
 		return nil
 	}
 	if eff.kind == control.ProposalKindNotifyChannel {
@@ -434,6 +444,9 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	}
 	if res.eff.kind == control.ProposalKindRollback {
 		return []tea.Cmd{m.returnDone(res.rollback, done)}
+	}
+	if res.eff.src != nil {
+		return m.sourceChangesDone(res, done)
 	}
 	if res.eff.kind == control.ProposalKindNotifyChannel {
 		done(t.Lookup(textDonePropChannel, res.channel.Name))
