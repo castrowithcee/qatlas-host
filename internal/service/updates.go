@@ -260,8 +260,8 @@ func updateInfos(items []engine.UpdateItem, rules *stacks.Rules) []control.Updat
 		}
 		out = append(out, control.UpdateInfo{Group: printable(group),
 			Variable: printable(it.Variable), Image: printable(it.Image), Current: printable(it.Current),
-			Selected: printable(it.Selected), MajorAvailable: printable(it.MajorAvailable),
-			Status: printable(it.Status), Error: printable(it.Error),
+			Selected: printable(it.Selected), Next: printable(it.Next), MajorAvailable: printable(it.MajorAvailable),
+			Status: printable(it.Status), Error: printable(it.Error), Origin: printable(it.Origin),
 		})
 	}
 	return out
@@ -335,7 +335,7 @@ func (s *updatesService) handleRun(ctx context.Context, raw json.RawMessage) (an
 			}
 			for _, st := range steps {
 				item.Steps = append(item.Steps, control.UpdateStepInfo{
-					Variable: printable(st.Variable), From: printable(st.From), To: printable(st.To), Run: printable(st.Run),
+					Variable: printable(st.Names()), From: printable(st.From), To: printable(st.To), Run: printable(st.Run),
 					Commit: printable(st.Commit), Result: printable(st.Result), Error: printable(st.Error),
 				})
 			}
@@ -468,4 +468,14 @@ func forStack(name string, err error) error {
 		return err
 	}
 	return control.NewError(ce.Code, printable(name)+": "+ce.Message)
+}
+
+// hintDetector is the detector of the window and interval runs: besides the versions it looks for patches and
+// for newer images under floating tags, which it compares with the fingerprints the state holds at its start.
+func (s *updatesService) hintDetector() *updates.Detector {
+	d := s.detector.WithPatches()
+	if snap, err := s.eng.Snapshot(); err == nil {
+		d.Running = func(stack string) []engine.ImageFingerprint { return snap.State.Stacks[stack].Images }
+	}
+	return d
 }

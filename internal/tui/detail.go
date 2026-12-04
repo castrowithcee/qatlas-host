@@ -360,7 +360,7 @@ func (m *Model) failureText(f control.FailureInfo) string {
 
 // versionItem is one image version variable of a stack.
 type versionItem struct {
-	variable, image, current, selected, major, status, err string
+	variable, image, current, selected, next, major, status, err string
 }
 
 // versionItems reads the variables from the stored update detection, and from the working copy when the stack
@@ -376,7 +376,7 @@ func (m *Model) versionItems(engine, stack string) (items []versionItem, checkEr
 		if !su.Checked.IsZero() {
 			for _, it := range updategroup.Merge(su.Items) {
 				items = append(items, versionItem{variable: it.Variable, image: joinImages(it.Images), current: it.Current,
-					selected: it.Selected, major: it.MajorAvailable, status: it.Status, err: it.Error})
+					selected: it.Selected, next: it.Next, major: it.MajorAvailable, status: it.Status, err: it.Error})
 			}
 			return items, checkErr
 		}
@@ -425,6 +425,9 @@ func (m *Model) versionLines(engine, stack string, width int) []string {
 			status, tone = t.Lookup(textAvailUpToDate), kittui.StyleOK
 		case "update":
 			move += " -> " + it.selected
+			if it.next != "" {
+				move += "  " + t.Lookup(textItemNext, it.next)
+			}
 			status, tone = t.Lookup(textItemUpdate), kittui.StyleWarn
 		case "not-comparable":
 			status, tone = t.Lookup(textAvailNotComparable), kittui.StyleHint

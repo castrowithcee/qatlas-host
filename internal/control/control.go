@@ -780,6 +780,9 @@ type NotUpdatedImage struct {
 	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
 	// only: qhost never takes it.
 	Patch string `json:"patch,omitempty"`
+	// Newer is set when the registry has a newer image under the image's floating or incomplete tag than the
+	// one that runs, a hint only: qhost never pulls it.
+	Newer bool `json:"newer_image,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -1404,17 +1407,21 @@ type StackUpdates struct {
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;
 // Selected is the version within the stack's ceiling (the current one if nothing is newer) and MajorAvailable
-// a newer major version that is not taken automatically.
+// a newer major version that is not taken automatically. Next is the first step on the way to Selected, empty
+// when that is Selected itself.
 type UpdateInfo struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
 	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
 	Group string `json:"group,omitempty"`
+	// Origin is "environment" for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.

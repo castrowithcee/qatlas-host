@@ -120,6 +120,7 @@ const (
 	textDetailNoImages   kittui.TextID = "detail.noimages"
 	textItemUpdate       kittui.TextID = "item.update"
 	textItemMajor        kittui.TextID = "item.major"
+	textItemNext         kittui.TextID = "item.next"
 	textChangelogNever   kittui.TextID = "changelog.never"
 	textChangelogNone    kittui.TextID = "changelog.none"
 	textChangelogNoNotes kittui.TextID = "changelog.nonotes"
@@ -212,8 +213,8 @@ const (
 
 func catalog() i18n.Catalogs[kittui.TextID] {
 	c := baseCatalog()
-	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman()))
+	maps.Copy(c[i18n.English], joinTexts(settingsEnglish(), usageLineEnglish(), notifyLogsEnglish(), windowEnglish(), notifyEditEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(settingsGerman(), usageLineGerman(), notifyLogsGerman(), windowGerman(), notifyEditGerman()))
 	maps.Copy(c[i18n.English], detailEnglish())
 	maps.Copy(c[i18n.German], detailGerman())
 	maps.Copy(c[i18n.English], updateEnglish())
@@ -444,6 +445,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailNoImages:   "No image version variables.",
 			textItemUpdate:       "update available",
 			textItemMajor:        "newer version %s",
+			textItemNext:         "next step %s",
 			textChangelogNever:   "Never checked for updates, so there are no release notes.",
 			textChangelogNone:    "No update is available, so there are no release notes.",
 			textChangelogNoNotes: "No release notes.",
@@ -644,6 +646,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textDetailNoImages:   "Keine Image-Versionsvariablen.",
 			textItemUpdate:       "Update verfügbar",
 			textItemMajor:        "neuere Version %s",
+			textItemNext:         "nächster Schritt %s",
 			textChangelogNever:   "Nie auf Updates geprüft, daher gibt es keine Release-Notes.",
 			textChangelogNone:    "Kein Update verfügbar, daher gibt es keine Release-Notes.",
 			textChangelogNoNotes: "Keine Release-Notes.",

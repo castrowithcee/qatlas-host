@@ -330,6 +330,8 @@ func loadStack(root, folder string, settingsOf func(name string) (*Rules, error)
 			return fail(err)
 		}
 		s.Images, s.Findings = resolveImages(images, env)
+		envVars, envFindings := resolveEnvImages(readEnvImages(dir, files), env)
+		s.Images, s.Findings = append(s.Images, envVars...), append(s.Findings, envFindings...)
 	}
 
 	name := base

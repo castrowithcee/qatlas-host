@@ -30,11 +30,12 @@ Example:
 Example:
   sudo qhost stack update shop`,
 
-	"stack updates": `updates lists, per stack and image version variable, the current version, the version the settings allow (available) and major_available, which is never taken automatically.
+	"stack updates": `updates lists, per stack and image version variable, the current version, the version the settings allow (available), next (the first step on the way there, when it differs) and major_available, which is never taken automatically.
 
 - Without --refresh it shows the last check with its time; --refresh asks the registries now. Both run without sudo; without root a stack is asked at most every 5 minutes and the stored result shows cached, and a grant for update.check lifts the wait for a named stack.
 - --changelog shows the release notes instead.
 - --suggest <stack> shows the tag filter derived from the running version, the tags that pass it and the changelog repository; --var and --filter narrow it. Nothing is stored and it needs no sudo.
+- origin is environment for a variable that gives a service an image to start itself, as in RUNNER_IMAGE=${RUNNER_IMAGE:-name:1.2.3} under environment:, and empty for the image of a service. qhost pulls that image before the restart and does not compare fingerprints.
 - Statuses: current, update, not-comparable, error. Without update.tags only complete MAJOR.MINOR.PATCH tags are candidates.
 
 Example:

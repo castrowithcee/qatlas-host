@@ -29,7 +29,7 @@ func TestSharedVariableOnlyMovesToVersionsAllImagesHave(t *testing.T) {
 	st := sharedStack(stacks.MajorStepwise, "1.0.0", "web", "api", "exporter")
 	// 1.2.0 is missing at one image and 1.4.0 at two: neither is taken
 	got, err := d.Plan(context.Background(), st, "", "", nil)
-	if want := steps("APP_VERSION", "1.0.0", "1.3.0"); err != nil || !slices.Equal(got, want) {
+	if want := steps("APP_VERSION", "1.0.0", "1.3.0"); err != nil || !sameSteps(got, want) {
 		t.Fatalf("plan = %+v, %v; want %+v", got, err, want)
 	}
 	items := check(t, d, st)["web"].Items
@@ -55,7 +55,7 @@ func TestSharedVariableMajorStepsAreInTheIntersection(t *testing.T) {
 	}})
 	d := detector(srv.URL, anonymous)
 	got, err := d.Plan(context.Background(), sharedStack(stacks.MajorStepwise, "1.0.0", "web", "api", "job"), "", "", nil)
-	if want := steps("APP_VERSION", "1.0.0", "2.4.0", "3.0.0"); err != nil || !slices.Equal(got, want) {
+	if want := steps("APP_VERSION", "1.0.0", "2.4.0", "3.0.0"); err != nil || !sameSteps(got, want) {
 		t.Errorf("plan = %+v, %v; want %+v", got, err, want)
 	}
 }
@@ -95,7 +95,7 @@ func TestSingleImageVariableInSeveralServicesFindsWhatItDid(t *testing.T) {
 	want := steps("APP_VERSION", "1.0.0", "1.1.0", "2.2.0", "3.1.0")
 	for _, st := range []stacks.Stack{one, many} {
 		got, err := d.Plan(context.Background(), st, "", "", nil)
-		if err != nil || !slices.Equal(got, want) {
+		if err != nil || !sameSteps(got, want) {
 			t.Errorf("plan = %+v, %v; want %+v", got, err, want)
 		}
 		items := check(t, d, st)["web"].Items

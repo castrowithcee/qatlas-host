@@ -14,7 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-var promotePreviewColumns = []string{"stack", "variable", "from", "to", "result", "source_commit", "compare_images"}
+var promotePreviewColumns = []string{"stack", "variable", "from", "to", "result", "source_commit", "compare_images", "reason"}
 
 // sourceCommitForm is the form of a full commit id, SHA-1 or SHA-256.
 var sourceCommitForm = regexp.MustCompile(`^(?:[0-9a-f]{40}|[0-9a-f]{64})$`)
@@ -24,6 +24,7 @@ const (
 	previewSet       = "set"
 	previewUnchanged = "unchanged"
 	previewKept      = "kept"
+	previewSkipped   = "skipped"
 )
 
 func newPromoteCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
@@ -117,10 +118,14 @@ func promoteRows(p control.PromoteCheckResult) []output.Row {
 	for _, v := range p.Kept {
 		rows = append(rows, output.Row{"stack": p.Stack, "variable": v, "result": previewKept, "source_commit": commit, "compare_images": p.Compare})
 	}
-	if len(p.Steps) == 0 {
-		return []output.Row{{"stack": p.Stack, "result": resultCurrent, "compare_images": p.Compare}}
+	skipped := make([]output.Row, 0, len(p.Skipped))
+	for _, s := range p.Skipped {
+		skipped = append(skipped, output.Row{"stack": p.Stack, "variable": s.Variable, "result": previewSkipped, "reason": s.Reason, "compare_images": p.Compare})
 	}
-	return rows
+	if len(p.Steps) == 0 {
+		return append([]output.Row{{"stack": p.Stack, "result": resultCurrent, "compare_images": p.Compare}}, skipped...)
+	}
+	return append(rows, skipped...)
 }
 
 func encodePromoteRows(c *cobra.Command, program *cobracli.Program, rows []output.Row) error {
