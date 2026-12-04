@@ -193,6 +193,7 @@ func (m *mover) checkProject(ctx context.Context, v verdict) error {
 	}
 	st := list[0]
 	m.res.BindMounts = mapAll(st.DataMounts(), maskControl)
+	m.res.PublishedPorts = publishedHostPorts(st)
 	red := &redact.Redactor{}
 	registerStackSecrets(red, st)
 	text := func(t string) string { return printable(red.Apply(t)) }
@@ -264,4 +265,18 @@ func (m *mover) checkNameTaken(name string) {
 			}
 		}
 	}
+}
+
+// publishedHostPorts are the host ports the services of the stack publish, sorted and without duplicates.
+func publishedHostPorts(st stacks.Stack) []int {
+	var out []int
+	for _, p := range st.Ports {
+		for _, n := range p.Host {
+			if !slices.Contains(out, n) {
+				out = append(out, n)
+			}
+		}
+	}
+	slices.Sort(out)
+	return out
 }

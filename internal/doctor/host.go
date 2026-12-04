@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/doctor/syscheck"
 	"github.com/castrowithcee/qatlas-kit/sysservice"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/logview"
@@ -38,8 +39,7 @@ func registerHostService(reg *kit.Registry, env Env) error {
 	stateDir := area("host-state-dir", "state directory of the host service")
 	audit := area("host-audit", "hash chain of the action log of the host service")
 	audit.Requires = []string{"host-state-dir"}
-	audit.NeedsRoot = true
-	audit.Run = env.verifyAuditLog
+	audit.Run = env.rootOrService(audit.Title, env.verifyAuditLog, env.askAuditLog)
 	return register(reg,
 		syscheck.NewUnit(area("host-unit", "unit of the host service"), syscheck.UnitSpec{
 			Service: HostService, Path: HostUnitPath, Want: packaging.HostUnit, Root: env.Root,
@@ -71,9 +71,25 @@ func (e Env) verifyAuditLog(context.Context) ([]kit.Finding, error) {
 	if err != nil {
 		return nil, fmt.Errorf("verify the action log: %w", err)
 	}
-	res := logview.VerifyResult(report)
+	return auditFindings(logview.VerifyResult(report)), nil
+}
+
+// askAuditLog has the host service walk the chain with its command log.verify.
+func (e Env) askAuditLog(ctx context.Context) ([]kit.Finding, error) {
+	var res control.HostLogVerifyResult
+	reason, err := e.ask(ctx, TargetHost, control.HostLogVerifyCommand, &res)
+	switch {
+	case err != nil:
+		return nil, fmt.Errorf("verify the action log: %w", err)
+	case reason != "":
+		return unchecked("hash chain of the action log of the host service", reason), nil
+	}
+	return auditFindings(res), nil
+}
+
+func auditFindings(res control.HostLogVerifyResult) []kit.Finding {
 	if res.Intact {
-		return nil, nil
+		return nil
 	}
 	var causes []string
 	for _, p := range res.Problems {
@@ -86,5 +102,5 @@ func (e Env) verifyAuditLog(context.Context) ([]kit.Finding, error) {
 		ID: "host-audit.broken", Severity: kit.SeverityError, Subject: hostservice.DefaultStateDir + "/logs",
 		Cause:    "the hash chain of the action log is broken: " + strings.Join(causes, "; "),
 		NextStep: "Keep the log files as they are and restore them from a backup if needed; 'qhost audit verify' shows the report.",
-	}}, nil
+	}}
 }

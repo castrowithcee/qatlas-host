@@ -167,3 +167,35 @@ func TestUpdateConfigLiftsFormatOneToCurrentAndKeepsHooksWithoutTime(t *testing.
 		t.Fatalf("a hook without a time got one: %s", data)
 	}
 }
+
+func TestSharedHashesAreRefusedButFoundAndDropped(t *testing.T) {
+	shared, other := newSecret(t), newSecret(t)
+	a, b := hookFor("h-0a1b2c3d", "web", "system", shared), hookFor("h-1a1b2c3d", "api", "system", shared)
+	keep := hookFor("h-2a1b2c3d", "db", "system", other)
+	path := filepath.Join(t.TempDir(), "config.json")
+	writeConfig(t, path, cfgOf(a, keep, b), 0o644)
+	if _, err := LoadConfig(path, uint32(os.Getuid())); err == nil {
+		t.Fatal("the shared hash is accepted")
+	}
+	data, _ := os.ReadFile(path)
+	c, err := ParseConfigShared(path, data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ids := SharedHashIDs(c); len(ids) != 2 || ids[0] != a.ID || ids[1] != b.ID {
+		t.Fatalf("shared ids %v", ids)
+	}
+	dropped, err := DropSharedHashes(path, nil)
+	if err != nil || len(dropped) != 2 {
+		t.Fatalf("dropped %v, error %v", dropped, err)
+	}
+	got, err := LoadConfig(path, uint32(os.Getuid()))
+	if err != nil || len(got.Hooks) != 1 || got.Hooks[0] != keep {
+		t.Fatalf("after the drop: %+v, error %v", got, err)
+	}
+	// A repeated id stays a refusal, which the drop does not touch.
+	writeConfig(t, path, cfgOf(keep, keep), 0o644)
+	if _, err := DropSharedHashes(path, nil); err == nil {
+		t.Fatal("a repeated id was repaired")
+	}
+}

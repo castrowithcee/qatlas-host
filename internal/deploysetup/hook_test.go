@@ -477,3 +477,49 @@ func TestDeploySetupMakesItsFolderBeforeItStarts(t *testing.T) {
 		})
 	}
 }
+
+func TestHookSetupDoesNotFollowALinkAsConfiguration(t *testing.T) {
+	h := newHookHost(t)
+	h.setUpDeploy()
+	if _, err := h.setUpHook(""); err != nil {
+		t.Fatal(err)
+	}
+	h.put("/elsewhere.json", "not the configuration\n")
+	full := h.host.path(HookConfigPath)
+	if err := os.Remove(full); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(h.host.path("/elsewhere.json"), full); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.host.PlanHook(context.Background(), ""); err == nil {
+		t.Fatal("the plan reads through the link")
+	}
+	if got := h.read("/elsewhere.json"); got != "not the configuration\n" {
+		t.Errorf("the target of the link changed: %q", got)
+	}
+}
+
+func TestHookSetupRewritesAConfigurationOfAnotherOwner(t *testing.T) {
+	h := newHookHost(t)
+	h.setUpDeploy()
+	if _, err := h.setUpHook(""); err != nil {
+		t.Fatal(err)
+	}
+	real := h.host.Lstat
+	h.host.Lstat = func(p string) (os.FileInfo, error) {
+		info, err := os.Lstat(p)
+		if err != nil || p != h.host.path(HookConfigPath) {
+			return info, err
+		}
+		return ownedInfo{info, os.Geteuid() + 1, 0}, nil
+	}
+	plan, err := h.host.PlanHook(context.Background(), "")
+	if err != nil || len(plan.Steps) != 1 || !strings.HasPrefix(plan.Steps[0].Command, "write "+HookConfigPath) {
+		t.Fatalf("plan %v, error %v", plan.Commands(), err)
+	}
+	h.host.Lstat = real
+	if again, err := h.host.PlanHook(context.Background(), ""); err != nil || !again.Empty() {
+		t.Fatalf("a configuration of the right owner plans %v, error %v", again.Commands(), err)
+	}
+}

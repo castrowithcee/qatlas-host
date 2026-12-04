@@ -45,6 +45,7 @@ type WorkingCopy interface {
 	FileAt(ctx context.Context, commit, path string) ([]byte, error)
 	Push(ctx context.Context, commit string) error
 	TagCommit(ctx context.Context, name, commit string) error
+	SetDeployedRef(ctx context.Context, stack, commit string) error
 	PruneTags(ctx context.Context, hostname, stack string, pick func(ids []string) []string) ([]string, error)
 	engine.LocalChanges
 	TrackedFiles(ctx context.Context, dir string) ([]string, error)
@@ -446,9 +447,7 @@ func (s *repoService) handleCheck(ctx context.Context, raw json.RawMessage) (any
 		rep := control.StackReport{Stack: printable(r.Stack), Source: r.source, Functions: make([]control.StackFunction, 0, len(r.Functions)),
 			Findings: make([]control.CheckFinding, 0, len(r.Findings))}
 		for _, f := range r.Functions {
-			rep.Functions = append(rep.Functions, control.StackFunction{
-				Function: f.Name, Works: f.Works, Mode: f.Mode, Reason: printable(f.Reason), Action: printable(f.Action), Source: f.Source,
-			})
+			rep.Functions = append(rep.Functions, functionOf(f, printable))
 		}
 		for _, f := range r.Findings {
 			switch f.Severity {
