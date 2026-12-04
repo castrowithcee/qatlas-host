@@ -63,6 +63,7 @@ const (
 	textFindingsErrorsMany   kittui.TextID = "findings.errors.many"
 	textFindingsWarningsOne  kittui.TextID = "findings.warnings.one"
 	textFindingsWarningsMany kittui.TextID = "findings.warnings.many"
+	textFindingsNotUpdated   kittui.TextID = "findings.notupdated"
 
 	textStateRollbackPauseS kittui.TextID = "state.rollbackpause.short"
 	textStatePendingS       kittui.TextID = "state.pending.short"
@@ -240,8 +241,8 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.English], proposalDecideEnglish())
 	maps.Copy(c[i18n.German], proposalGerman())
 	maps.Copy(c[i18n.German], proposalDecideGerman())
-	maps.Copy(c[i18n.English], proposalKindEnglish())
-	maps.Copy(c[i18n.German], proposalKindGerman())
+	maps.Copy(c[i18n.English], joinTexts(proposalKindEnglish(), proposalMoveEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(proposalKindGerman(), proposalMoveGerman()))
 	maps.Copy(c[i18n.English], proposalGrantEnglish())
 	maps.Copy(c[i18n.German], proposalGrantGerman())
 	maps.Copy(c[i18n.English], systemEnglish())
@@ -272,6 +273,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.German], observeViewGerman())
 	maps.Copy(c[i18n.English], freeEnglish())
 	maps.Copy(c[i18n.German], freeGerman())
+	maps.Copy(c[i18n.English], permanentEnglish())
+	maps.Copy(c[i18n.German], permanentGerman())
 	maps.Copy(c[i18n.English], historyEnglish())
 	maps.Copy(c[i18n.German], historyGerman())
 	maps.Copy(c[i18n.English], secureEnglish())
@@ -385,6 +388,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsErrorsMany:   "%d errors",
 			textFindingsWarningsOne:  "%d warning",
 			textFindingsWarningsMany: "%d warnings",
+			textFindingsNotUpdated:   "%d not updated",
 
 			textHeaderRefreshing:  "refreshing",
 			textHeaderWindowOpen:  "maintenance window open",
@@ -581,6 +585,7 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textFindingsErrorsMany:   "%d Fehler",
 			textFindingsWarningsOne:  "%d Warnung",
 			textFindingsWarningsMany: "%d Warnungen",
+			textFindingsNotUpdated:   "%d nicht aktualisiert",
 
 			textHeaderRefreshing:  "wird aktualisiert",
 			textHeaderWindowOpen:  "Wartungsfenster offen",

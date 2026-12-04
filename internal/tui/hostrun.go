@@ -267,6 +267,8 @@ type hostReport struct {
 	Reversible bool     `json:"reversible"`
 	Error      string   `json:"error"`
 	Warning    string   `json:"warning"`
+	// Override names the option that lifts a refusal.
+	Override string `json:"override"`
 }
 
 // parseReport reads the report of a run; false when the output holds none.
