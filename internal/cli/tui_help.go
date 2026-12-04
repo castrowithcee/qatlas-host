@@ -34,4 +34,7 @@ const tuiLongMore = "\n\n" +
 	"stack. S, X and Z start, stop and restart the container on the cursor or in the detail after a question, also a\n" +
 	"foreign or single one, and a on a foreign project takes it over as a stack folder or moves it into a source that\n" +
 	"exists (see qhost help sources). o opens the output of the container on the cursor, or in the stack detail of\n" +
-	"all containers of the stack; it follows once a second and takes a period with T and a search with /."
+	"all containers of the stack; it follows once a second and takes a period with T and a search with /.\n\n" +
+	"U in any area updates qhost itself: it checks for a newer release, asks, and installs it through sudo qhost\n" +
+	"update (without sudo as root). The interface then reports the new version and offers to quit; it does not\n" +
+	"restart itself, and the old version keeps running until you start it again."

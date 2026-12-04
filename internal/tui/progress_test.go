@@ -81,7 +81,7 @@ func startUpdate(t *testing.T, m *Model, b *fakeBackend, stacks ...string) []tea
 		selectStack(t, m, name)
 		send(m, "space")
 	}
-	send(m, "home", "U")
+	send(m, "home", "u")
 	var held []tea.Msg
 	runHeld(m, press(m, "y"), &held)
 	return held
@@ -239,7 +239,7 @@ func TestUpdateWithoutRootRunsInTheBackgroundUnderTheView(t *testing.T) {
 			`"commit":"abcdef0123456789","result":"succeeded","error":""}]`
 	}
 	selectStack(t, m, "mail-relay")
-	send(m, "U", "y", "y")
+	send(m, "u", "y", "y")
 	if len(f.execs) != 1 || !slices.Contains(f.execs[0].Args, "-v") {
 		t.Fatalf("the terminal was handed to more than the password check: %v", f.execs)
 	}

@@ -243,8 +243,8 @@ func catalog() i18n.Catalogs[kittui.TextID] {
 	maps.Copy(c[i18n.German], proposalDecideGerman())
 	maps.Copy(c[i18n.English], joinTexts(proposalKindEnglish(), proposalMoveEnglish()))
 	maps.Copy(c[i18n.German], joinTexts(proposalKindGerman(), proposalMoveGerman()))
-	maps.Copy(c[i18n.English], joinTexts(proposalGrantEnglish(), proposalUpdateEnglish()))
-	maps.Copy(c[i18n.German], joinTexts(proposalGrantGerman(), proposalUpdateGerman()))
+	maps.Copy(c[i18n.English], joinTexts(proposalGrantEnglish(), proposalHoldEnglish(), proposalUpdateEnglish()))
+	maps.Copy(c[i18n.German], joinTexts(proposalGrantGerman(), proposalHoldGerman(), proposalUpdateGerman()))
 	maps.Copy(c[i18n.English], systemEnglish())
 	maps.Copy(c[i18n.German], systemGerman())
 	maps.Copy(c[i18n.English], folderEnglish())
@@ -319,6 +319,8 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 	maps.Copy(c[i18n.English], keyNoteTexts(i18n.English))
 	maps.Copy(c[i18n.German], keyNoteTexts(i18n.German))
 	maps.Copy(c[i18n.German], quitGerman())
+	maps.Copy(c[i18n.English], selfUpdateEnglish())
+	maps.Copy(c[i18n.German], selfUpdateGerman())
 }
 
 func baseCatalog() i18n.Catalogs[kittui.TextID] {

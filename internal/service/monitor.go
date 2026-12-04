@@ -103,7 +103,9 @@ type containerMonitor struct {
 	// repairErr is the last refusal of a repair attempt per stack, so a lasting one is logged once.
 	repairErr map[string]string
 	events    monitorEvents
-	digest    containerDigest
+	// cur is the engine state of the reading in progress, for the work that went on during an event.
+	cur    engine.Snapshot
+	digest containerDigest
 }
 
 // repairAttempt is a repair attempt that is due. containers are the IDs to restart, none for the whole stack;
@@ -175,6 +177,7 @@ func (m *containerMonitor) step(ctx context.Context) {
 		return
 	}
 	m.streak(nil, "")
+	m.cur = after
 	m.noteContainers(all)
 	busy := busyStacks(before, after)
 	// The attempts run after the evaluation, so a slow restart does not age the reading of the other stacks.
@@ -262,7 +265,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 			if !m.record(name, &f, st.Services) {
 				continue
 			}
-			m.Hook(MonitorEvent{Stack: name, Kind: kind, Container: container, Cause: m.events.cause(now, cs, failed, container), Since: f.Since, Time: now.UTC()})
+			m.emit(m.cur, MonitorEvent{Stack: name, Kind: kind, Container: container, Cause: m.events.cause(now, cs, failed, container), Since: f.Since, Time: now.UTC()})
 			open = &f
 		case kind != "":
 			m.clean[name] = 0
@@ -273,7 +276,7 @@ func (m *containerMonitor) evaluate(now time.Time, dirs map[string]string, state
 				f := st.Failure
 				r := st.Repair
 				restarted := r != nil && r.Halted == nil && r.Attempts > 0 && !r.Last.Before(f.Since) && !rolledBack(st, f.Since)
-				m.Hook(MonitorEvent{Stack: name, Kind: f.Kind, Container: f.Container, Recovered: true,
+				m.emit(m.cur, MonitorEvent{Stack: name, Kind: f.Kind, Container: f.Container, Recovered: true,
 					Restarted: restarted, Since: f.Since, Time: now.UTC()})
 				open = nil
 			}
@@ -331,7 +334,7 @@ func (m *containerMonitor) planRepair(now time.Time, name string, cur *engine.Re
 	if r.Attempts >= engine.MaxRepairAttempts {
 		r.Next, r.Halted = time.Time{}, &engine.Hold{Since: now.UTC()}
 		if m.recordRepair(name, &r) {
-			m.Hook(MonitorEvent{Stack: name, Kind: kind, Container: container, Halted: true, Attempts: r.Attempts,
+			m.emit(m.cur, MonitorEvent{Stack: name, Kind: kind, Container: container, Halted: true, Attempts: r.Attempts,
 				Since: f.Since, Time: now.UTC()})
 		}
 		return repairAttempt{}, false
@@ -483,7 +486,7 @@ func (m *containerMonitor) rollback(ctx context.Context, a repairAttempt) {
 		r.Next, r.Halted = time.Time{}, &engine.Hold{Since: now}
 		if m.recordRepair(a.stack, &r) {
 			delete(m.repairErr, a.stack)
-			m.Hook(MonitorEvent{Stack: a.stack, Kind: a.failure.Kind, Container: a.failure.Container, Halted: true,
+			m.emit(m.cur, MonitorEvent{Stack: a.stack, Kind: a.failure.Kind, Container: a.failure.Container, Halted: true,
 				Attempts: r.Attempts, Cause: notifier.CauseBackupMissing, Error: printable(err.Error()), Since: a.failure.Since, Time: now})
 		}
 		return

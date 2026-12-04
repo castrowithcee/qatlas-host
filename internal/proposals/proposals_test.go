@@ -228,6 +228,8 @@ func TestWithdraw(t *testing.T) {
 	info, _ := h.submit(admin, kindExample, okContent)
 	if err := h.withdraw(other, info.ID); codeOf(t, err) != control.CodeNotSubmitter {
 		t.Fatalf("withdraw of another user's proposal = %v", err)
+	} else if !strings.Contains(err.Error(), "qhost proposal withdraw") || !strings.Contains(err.Error(), "qhost proposal reject") {
+		t.Fatalf("the refusal names no way: %v", err)
 	}
 	if got, _ := h.show(info.ID); got.State != control.ProposalOpen {
 		t.Fatalf("state after a refused withdrawal = %s", got.State)
