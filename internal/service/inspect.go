@@ -59,7 +59,6 @@ func registerInspectCommands(r *control.Registry, repo *repoService, d Docker, p
 // verdict is the outcome of looking at a folder: a case, or a rejection with its reason and fix.
 type verdict struct {
 	kase, url, reason, fix string
-	needsURL               bool
 	// view and remote are what the stack check asks git; set for the cases that bring stacks.
 	view   stackcheck.Git
 	remote bool
@@ -92,7 +91,7 @@ func (s *inspectService) handle(ctx context.Context, raw json.RawMessage) (any, 
 	if v.plan != nil {
 		defer v.plan.close()
 	}
-	res.Case, res.URL, res.Reason, res.Fix, res.NeedsURL, res.Access = v.kase, v.url, v.reason, v.fix, v.needsURL, access
+	res.Case, res.URL, res.Reason, res.Fix, res.Access = v.kase, v.url, v.reason, v.fix, access
 	if v.plan != nil {
 		res.PlannedFiles = v.plan.planned
 		res.Excluded = v.plan.excluded
@@ -128,7 +127,7 @@ func (s *inspectService) classify(ctx context.Context, a control.SourceInspectAr
 			"a choice of unclear files applies only to a folder of files without a repository")
 	}
 	target := a.Path
-	if v.kase == control.SourceCaseClone {
+	if v.kase == control.SourceCaseClone || v.kase == control.SourceCaseEmpty {
 		// A missing folder is created below its nearest existing parent.
 		for {
 			if _, err := os.Lstat(target); err == nil {
@@ -190,12 +189,12 @@ func (s *inspectService) decide(ctx context.Context, a control.SourceInspectArgs
 	entries, err := os.ReadDir(a.Path)
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
-		return verdict{kase: control.SourceCaseClone, url: a.URL, needsURL: a.URL == ""}, nil
+		return missingVerdict(a.URL), nil
 	case err != nil:
 		return rejected("the service cannot read the folder",
 			"Give the service read permission on the folder, or choose another folder."), nil
 	case len(entries) == 0:
-		return verdict{kase: control.SourceCaseClone, url: a.URL, needsURL: a.URL == ""}, nil
+		return missingVerdict(a.URL), nil
 	}
 
 	gi, err := os.Lstat(filepath.Join(a.Path, ".git"))

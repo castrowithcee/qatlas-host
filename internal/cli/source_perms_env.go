@@ -28,7 +28,7 @@ func planAccessFiles(ctx context.Context, res control.SourceInspectResult) (*per
 		return planSystemGit(res)
 	}
 	p, err := planFolderAccess(ctx, res)
-	if err != nil || res.Access == nil || len(res.Access.UnreadableEnvFiles) == 0 || res.Case == control.SourceCaseClone {
+	if err != nil || res.Access == nil || len(res.Access.UnreadableEnvFiles) == 0 || freshFolder(res.Case) {
 		return p, err
 	}
 	t := targetOf(ctx)

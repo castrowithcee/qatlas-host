@@ -51,7 +51,7 @@ func planSecretsEnv(dir string, rels []string, group bool) []secretFix {
 // withSecrets adds the secrets.env files of the stacks of res to the plan, which may be nil. A secrets.env in a
 // bind-mount source stays as it is, and one that the plan lists as an unreadable env file is handled here.
 func withSecrets(ctx context.Context, p *permPlan, res control.SourceInspectResult) (*permPlan, error) {
-	if res.Case == control.SourceCaseClone || res.Path == "" {
+	if freshFolder(res.Case) || res.Path == "" {
 		return p, nil
 	}
 	dir := res.Path

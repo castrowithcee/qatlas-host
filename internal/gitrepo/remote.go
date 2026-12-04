@@ -83,7 +83,7 @@ func (r *Repo) CompareRemote(ctx context.Context, url string) (Comparison, error
 	if err != nil {
 		return Comparison{}, err
 	}
-	return r.compare(ctx, url, branch, nil)
+	return r.compareHost(ctx, url, branch)
 }
 
 // FolderPlan chooses the files of a folder without a repository for the comparison with a remote. It is given
@@ -448,7 +448,8 @@ func (r *Repo) SaveLocalHistory(ctx context.Context, commit string) error {
 }
 
 // ResetBranch moves the checked-out branch to commit and sets origin/<branch> as its upstream. The commit must
-// have exactly the tree of HEAD, so the index and the working copy stay as they are, and the history the
+// have exactly the tree of HEAD, so the index and the working copy stay as they are, or HEAD has an empty tree,
+// and the files of the commit are then checked out, and the history the
 // branch has now must be safe: saved under LocalHistoryRef, or part of the new commit. The branch is only
 // moved from the commit it is at now.
 func (r *Repo) ResetBranch(ctx context.Context, commit string) error {
@@ -467,11 +468,9 @@ func (r *Repo) ResetBranch(ctx context.Context, commit string) error {
 	if err != nil {
 		return err
 	}
-	if headTree, err := r.revParse(ctx, "HEAD^{tree}"); err != nil || headTree != tree {
-		if err != nil {
-			return err
-		}
-		return ErrTreeMismatch
+	fromEmpty, err := r.headMayMove(ctx, tree)
+	if err != nil {
+		return err
 	}
 	if commit != head {
 		safe := false
@@ -484,9 +483,8 @@ func (r *Repo) ResetBranch(ctx context.Context, commit string) error {
 		if !safe {
 			return ErrHistoryNotSaved
 		}
-		if _, err := r.run(ctx, true, maxErrorText, "update-ref", "-m", "qhost: follow the remote",
-			"refs/heads/"+branch, commit, head); err != nil {
-			return fmt.Errorf("move the branch failed: %w", err)
+		if err := r.followBranch(ctx, branch, commit, head, fromEmpty); err != nil {
+			return err
 		}
 	}
 	return r.SetUpstream(ctx)

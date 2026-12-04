@@ -300,7 +300,7 @@ func loadProposal(ctx context.Context, b Backend, host Folders, gen int, id stri
 		msg.needsRoot = true
 		return msg
 	}
-	res, err := inspectFolder(ctx, b, host, msg.content.Path, include)
+	res, err := inspectProposalFolder(ctx, b, host, msg.content.Path, msg.content.URL, include)
 	if err != nil {
 		msg.effectErr = err
 		return msg

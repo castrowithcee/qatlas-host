@@ -140,8 +140,8 @@ scenario_tui_setup() {
 	tui_type /opt/stacks
 	tui_send F2
 	tui_keep_engine 30
-	tui_wait 'Clone a repository into /opt/stacks?' 10
-	tui_send y
+	tui_wait 'Create /opt/stacks as an empty' 10
+	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
 	tui_send F2
@@ -278,8 +278,8 @@ scenario_tui_setup() {
 	tui_type /opt/stacks
 	tui_send F2
 	tui_keep_engine 30
-	tui_wait 'Clone a repository into /opt/stacks?' 10
-	tui_send y
+	tui_wait 'Create /opt/stacks as an empty' 10
+	tui_send w
 	tui_wait 'Address of the repository to clone' 10
 	tui_type "git@git.$domain:stacks.git"
 	tui_send F2

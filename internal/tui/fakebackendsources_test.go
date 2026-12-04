@@ -18,6 +18,10 @@ func (f *fakeBackend) SourceInspect(ctx context.Context, path, url string, inclu
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.inspectIncludes = append(f.inspectIncludes, slices.Clone(include))
+	f.inspectURLs = append(f.inspectURLs, url)
+	if res, ok := f.inspectsURL[path]; ok && url != "" {
+		return res, nil
+	}
 	if res, ok := f.inspects[path]; ok {
 		return planWithInclude(res, include)
 	}

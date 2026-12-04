@@ -278,10 +278,10 @@ func (m *Model) submitFolder(f *settingsForm, path string) tea.Cmd {
 	return m.writeCall(opInspect, path, func(b Backend) (any, error) { return inspectFolder(ctx, b, host, path, nil) })
 }
 
-// inspectFolder asks the service what the folder is and adds what only the host can tell: a read-only file
-// system, a missing folder and the permissions the service would need. It only reads.
-func inspectFolder(ctx context.Context, b Backend, host Folders, path string, include []string) (any, error) {
-	res, err := b.SourceInspect(ctx, path, "", include)
+// inspectFolderURL asks the service what the folder is and adds what only the host can tell: a read-only file
+// system, a missing folder and the permissions the service would need. It only reads. A clone keeps its address.
+func inspectFolderURL(ctx context.Context, b Backend, host Folders, path, url string, include []string) (any, error) {
+	res, err := b.SourceInspect(ctx, path, url, include)
 	if err != nil {
 		return nil, err
 	}
@@ -301,10 +301,8 @@ func inspectFolder(ctx context.Context, b Backend, host Folders, path string, in
 	}
 	res = host.Engines(ctx, res)
 	flow.res = res
-	if res.Case == control.SourceCaseClone {
-		if flow.missing, err = host.Missing(path); err != nil {
-			return nil, hostError{err}
-		}
+	if err = flow.fresh(host, path, url); err != nil {
+		return nil, hostError{err}
 	}
 	if flow.plan, err = host.PlanPermissions(ctx, res); err != nil {
 		return nil, hostError{err}
@@ -330,6 +328,8 @@ func (m *Model) showInspection(flow *addFlow) {
 	case control.SourceCaseClone:
 		m.askSheet(title, t.Lookup(textAskFolderClone, res.Path), t.Lookup(textWhatFolderClone), body, cont,
 			func() tea.Cmd { return m.openForm(m.folderURLForm()) })
+	case control.SourceCaseEmpty:
+		m.askEmpty(flow)
 	case control.SourceCaseAdopt:
 		flow.url = res.URL
 		m.askSheet(title, t.Lookup(textAskFolderAdopt, res.Path, res.URL), t.Lookup(textWhatFolderAdopt), body, cont,
@@ -387,8 +387,7 @@ func (m *Model) submitFolderURL(f *settingsForm, url string) tea.Cmd {
 		m.dropForm()
 		return nil
 	}
-	m.set.add.url = url
-	return m.probeFolder()
+	return m.afterURL(url)
 }
 
 // probeFolder reads the host key the server of the address presents; it stores nothing.
@@ -474,7 +473,7 @@ func (m *Model) keyDone(checked keyChecked) tea.Cmd {
 		return cmd
 	}
 	question := t.Lookup(textAskFolderAdopt, flow.res.Path, flow.url)
-	if flow.res.Case == control.SourceCaseClone {
+	if freshCase(flow.res.Case) {
 		question = t.Lookup(textAskFolderCloneFinal, flow.url, flow.res.Path)
 	}
 	body := func(width int) []string {
@@ -718,6 +717,8 @@ func (m *Model) changeLines(flow *addFlow, width int) []string {
 			lines = append(lines, text(t.Lookup(textChangeCreate))...)
 		}
 		lines = append(lines, text(t.Lookup(textChangeClone))...)
+	case control.SourceCaseEmpty:
+		lines = append(lines, m.emptyChangeLines(flow, text)...)
 	case control.SourceCaseAdopt:
 		lines = append(lines, text(t.Lookup(textChangeAdopt))...)
 	case control.SourceCaseFiles:
@@ -747,6 +748,8 @@ func caseText(c string) kittui.TextID {
 	switch c {
 	case control.SourceCaseClone:
 		return textCaseClone
+	case control.SourceCaseEmpty:
+		return textCaseEmpty
 	case control.SourceCaseAdopt:
 		return textCaseAdopt
 	case control.SourceCaseLocal:
