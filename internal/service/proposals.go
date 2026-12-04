@@ -35,6 +35,9 @@ type proposalHooks struct {
 	mover *inspectService
 	// updateBase returns the stored update check of the stack and the head of its repository.
 	updateBase func(stack string) (*engine.UpdateCheck, string, error)
+	// rollbackCheck checks the way back of a stack to the state before an update run like return.check does; kinds
+	// of rollbacks are refused without it.
+	rollbackCheck func(ctx context.Context, stack, run string) (control.ReturnCheckResult, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -64,6 +67,9 @@ func (p *proposalHooks) normalize(ctx context.Context, kind string, content json
 	}
 	if kind == control.ProposalKindSourceMove {
 		return p.normalizeSourceMove(ctx, content)
+	}
+	if kind == control.ProposalKindRollback {
+		return p.normalizeRollback(ctx, content)
 	}
 	if n, ok := proposalNormalizers[kind]; ok {
 		return n(p, content)
