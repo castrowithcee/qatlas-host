@@ -1,0 +1,40 @@
+◆ qhost                                        ⠋ Run web-shop 0:42  ● uncommitted  maintenance window closed  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  local changes                                                                                                   p-0030
+                                                                                                                        
+  why proposed: Our bot changed the version of the demo stack.                                                          
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 18:00                                                                                                
+  expires    11-13 18:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    folder: /srv/stacks-example                                                                                         
+    action: commit these files                                                                                          
+    files (2):                                                                                                          
+      demo-stack/.env                                                                                                   
+      demo-stack/compose.yaml                                                                                           
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    affected stacks: demo-stack                                                                                         
+    After the commit, a run deploys the affected stacks again with these files.                                         
+    The commit is pushed to the remote of the folder, if it has one, after a check for secrets.                         
+    Only root sees the diff of the files, because it can hold secrets. Open this interface as root, or run sudo qhost   
+    source diff.                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k keys                                                  ↑/↓ scroll

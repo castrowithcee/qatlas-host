@@ -29,6 +29,7 @@ type kindEffect struct {
 	// grant is the content of a grant proposal; expires is the date the person set for it, empty to keep the one
 	// asked for, and backup and check are what is known of the stack.
 	grant         control.ProposalGrant
+	src           *sourceEffect
 	expires       string
 	backup, check setUp
 	// proposed lists every value of the content in full.
@@ -58,7 +59,8 @@ func hostWindowEngine(engine string) bool { return engine == "" || engine == con
 // the CLI use.
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
-		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant
+		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant ||
+		kind == control.ProposalKindSourceChanges
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
@@ -209,6 +211,9 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindGrant {
 		return m.grantContentLines(eff, width)
 	}
+	if eff.src != nil {
+		return m.sourceContentLines(eff, width)
+	}
 	var lines []string
 	if eff.kind == control.ProposalKindStackSettings {
 		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
@@ -234,6 +239,7 @@ type kindApplied struct {
 	window   control.WindowResult
 	channel  control.NotifyChannelInfo
 	grant    grantResult
+	source   sourceResult
 }
 
 // approveKind asks for the approval of the open proposal with the difference shown. Nothing is changed until the
@@ -245,6 +251,10 @@ func (m *Model) approveKind() tea.Cmd {
 	t := m.text
 	if eff.kind == control.ProposalKindGrant {
 		m.askGrantSudo(eff, shown)
+		return nil
+	}
+	if eff.src != nil {
+		m.askSourceChangesSudo(eff, shown)
 		return nil
 	}
 	if eff.kind == control.ProposalKindNotifyChannel {
@@ -315,6 +325,9 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	t := m.text
 	if res.eff.kind == control.ProposalKindGrant {
 		return m.grantDone(res, done)
+	}
+	if res.eff.src != nil {
+		return m.sourceChangesDone(res, done)
 	}
 	if res.eff.kind == control.ProposalKindNotifyChannel {
 		done(t.Lookup(textDonePropChannel, res.channel.Name))

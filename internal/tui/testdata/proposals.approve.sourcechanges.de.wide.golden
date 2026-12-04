@@ -1,0 +1,40 @@
+◆ qhost                                        ⠋ Lauf web-shop 0:42  ● nicht committet  Wartungsfenster zu  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container  [6 ◈ Vorschläge]  7 ◎ System             
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-0030 freigeben und die lokalen Änderungen  
+    dieser Dateien LÖSCHEN?                                                                                             
+                                                                                                                        
+  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben und löscht dann die lokalen Änderungen   
+  genau dieser Dateien, so wie qhost source discard es tut. Sie lassen sich nicht zurückholen. Er lehnt ab und ändert   
+  nichts, wenn Head oder eine Datei nicht mehr so ist wie beim Einreichen.                                              
+    Ordner: /srv/stacks-example                                                                                         
+    Aktion: lokale Änderungen dieser Dateien VERWERFEN                                                                  
+    Dateien (2):                                                                                                        
+      demo-stack/.env                                                                                                   
+      demo-stack/compose.yaml                                                                                           
+    betroffene Stacks: demo-stack                                                                                       
+    !! Die lokalen Änderungen dieser Dateien werden gelöscht. Sie lassen sich nicht zurückholen.                        
+    Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne diese Oberfläche als root oder führe sudo
+    qhost source diff aus.                                                                                              
+                                                                                                                        
+    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten                                                   ↑/↓ Scrollen
