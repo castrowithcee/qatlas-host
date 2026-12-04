@@ -29,8 +29,8 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 		Use:   "repo",
 		Short: "Bind and update the stacks repositories",
 		Long: "The service clones each stacks repository over SSH into its own stack folder, with a deploy key per\n" +
-			"folder, and keeps the servers' host keys in its own known_hosts file. set and fetch change the host and\n" +
-			"probe asks a git server for its host key, so run all three with sudo.",
+			"folder, and keeps the servers' host keys in its own known_hosts file. set, fetch and rekey change the host and\n" +
+			"probe asks a git server for its host key, so run all four with sudo.",
 	}
 	var dir, fingerprint, engine string
 	var create bool
@@ -55,8 +55,8 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 			"The service runs sandboxed, so the folder is added to the systemd drop-in\n" +
 			"10-stack-folders.conf of its unit (entries are only ever added; for the system engine\n" +
 			"/etc/systemd/system/qhost-deploy.service.d/, for an instance the .d directory of its unit) and the\n" +
-			"service restarts once. A host that is pinned with another key is refused and the pinned key is never\n" +
-			"replaced. Each further folder becomes a further source next to those bound earlier; a folder bound\n" +
+			"service restarts once. A host that is pinned with another key is refused; only 'repo rekey' replaces it.\n" +
+			"Each further folder becomes a further source next to those bound earlier; a folder bound\n" +
 			"earlier is never rebound to another URL. The first folder uses the deploy key of 'qhost key\n" +
 			"generate', every further one its own key from 'qhost key generate --dir <path>'. See 'qhost help sources'.",
 		Args: func(_ *cobra.Command, args []string) error {
@@ -146,7 +146,7 @@ func newRepoCommand(program *cobracli.Program, state *notRunning) *cobra.Command
 		},
 	}
 	addEngineFlag(probe, &probeEngine, instanceEngineUsage, probeEngineNote)
-	group.AddCommand(set, fetch, probe)
+	group.AddCommand(set, fetch, probe, newRepoRekeyCommand(program, state))
 	return group
 }
 
@@ -158,17 +158,22 @@ func runRepoProbe(c *cobra.Command, program *cobracli.Program, state *notRunning
 		return usageFailure(err.Error(), "Pass the SSH URL of the repository.")
 	}
 	var probe control.RepoProbeResult
-	if err := repoCall(c, state, control.RepoProbeCommand, control.RepoProbeArgs{URL: url}, &probe); err != nil {
+	if err := repoCall(c, state, control.RepoProbeCommand, control.RepoProbeArgs{URL: url, AllowChanged: true}, &probe); err != nil {
 		return err
 	}
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
+	fields := []output.Field{
 		{Name: "host", Value: probe.Host},
 		{Name: "port", Value: probe.Port},
 		{Name: "key_type", Value: probe.KeyType},
 		{Name: "public_key", Value: probe.PublicKey},
 		{Name: "fingerprint", Value: probe.Fingerprint},
 		{Name: "pinned", Value: probe.Pinned},
-	}})
+	}
+	if probe.Changed {
+		fields = append(fields, output.Field{Name: "changed", Value: true},
+			output.Field{Name: "pinned_fingerprint", Value: probe.PinnedFingerprint})
+	}
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 }
 
 func runRepoSet(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate, state *notRunning, url, dir, fingerprint, engine string, create bool) error {

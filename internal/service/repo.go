@@ -150,6 +150,9 @@ func (s *repoService) handleProbe(ctx context.Context, raw json.RawMessage) (any
 		return nil, err
 	}
 	if state == hostkey.Changed {
+		if a.AllowChanged {
+			return s.changedProbe(host, port, key)
+		}
 		return nil, changedKeyError(host, port)
 	}
 	return control.RepoProbeResult{
@@ -470,6 +473,7 @@ func registerRepoCommands(r *control.Registry, s *repoService) error {
 		control.RepoProbeCommand:   changing(s.handleProbe),
 		control.RepoSetCommand:     changing(s.handleSet),
 		control.RepoFetchCommand:   changing(s.handleFetch),
+		control.RepoRekeyCommand:   changing(s.handleRekey),
 		control.StacksListCommand:  reading(s.handleStacks),
 		control.StacksCheckCommand: inStack(reading(s.handleCheck), stackField),
 	}

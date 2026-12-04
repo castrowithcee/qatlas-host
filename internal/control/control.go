@@ -599,6 +599,9 @@ const (
 // RepoProbeArgs are the arguments of RepoProbeCommand.
 type RepoProbeArgs struct {
 	URL string `json:"url"`
+	// AllowChanged asks for an answer instead of the host key error when the host is pinned with another key.
+	// A caller without it, as every older client, still gets the error.
+	AllowChanged bool `json:"allow_changed,omitempty"`
 }
 
 // RepoProbeResult answers RepoProbeCommand with the host key the server presents. Pinned says the service
@@ -610,6 +613,10 @@ type RepoProbeResult struct {
 	PublicKey   string `json:"public_key"`
 	Fingerprint string `json:"fingerprint"`
 	Pinned      bool   `json:"pinned"`
+	// Changed and PinnedFingerprint are set only for AllowChanged: the host is pinned with another key, the one
+	// of this fingerprint (the first, where several are pinned).
+	Changed           bool   `json:"changed,omitempty"`
+	PinnedFingerprint string `json:"pinned_fingerprint,omitempty"`
 }
 
 // RepoSetArgs are the arguments of RepoSetCommand. Fingerprint is the host key the operator confirmed.
