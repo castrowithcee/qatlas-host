@@ -28,7 +28,14 @@ type kindEffect struct {
 	channel control.ProposalNotifyChannel
 	// grant is the content of a grant proposal; expires is the date the person set for it, empty to keep the one
 	// asked for, and backup and check are what is known of the stack.
-	grant         control.ProposalGrant
+	grant control.ProposalGrant
+	// update is the content of an update-version proposal; above is set when its version is above the ceiling of
+	// the stack, notes are the release notes up to it, and changed is the text that says why its binding no longer holds.
+	update        control.ProposalUpdateVersion
+	above         bool
+	notes         control.ChangelogInfo
+	hasNotes      bool
+	changed       kittui.TextID
 	expires       string
 	backup, check setUp
 	// proposed lists every value of the content in full.
@@ -58,44 +65,17 @@ func hostWindowEngine(engine string) bool { return engine == "" || engine == con
 // the CLI use.
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
-		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant
+		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant || kind == control.ProposalKindUpdateVersion
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
 // settings or window that apply now. It only reads, and needs no root.
 func loadKind(ctx context.Context, b Backend, msg *proposalMsg) {
 	eff := &kindEffect{kind: msg.res.Kind}
-	var raw []byte
-	switch msg.res.Kind {
-	case control.ProposalKindStackSettings:
-		var c control.ProposalStackSettings
-		if json.Unmarshal(msg.res.Content, &c) != nil || !stackNameRe.MatchString(c.Stack) {
-			msg.bad = true
-			return
-		}
-		eff.stack, eff.content = c.Stack, c
-		raw, _ = json.Marshal(c.Settings)
-	case control.ProposalKindGrant:
-		var ok bool
-		if eff.grant, ok = parseGrant(msg.res.Content); !ok {
-			msg.bad = true
-			return
-		}
-		eff.stack = eff.grant.Stack
-		raw, _ = json.Marshal(eff.grant)
-	case control.ProposalKindNotifyChannel:
-		if json.Unmarshal(msg.res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
-			msg.bad = true
-			return
-		}
-		raw, _ = json.Marshal(eff.channel)
-	default:
-		if json.Unmarshal(msg.res.Content, &eff.window) != nil {
-			msg.bad = true
-			return
-		}
-		eff.host = hostWindowEngine(EngineOf(ctx))
-		raw, _ = json.Marshal(eff.window)
+	raw, ok := kindContent(ctx, msg.res, eff)
+	if !ok {
+		msg.bad = true
+		return
 	}
 	var err error
 	if eff.proposed, err = approval.Diff(nil, raw); err != nil {
@@ -118,6 +98,44 @@ func loadKind(ctx context.Context, b Backend, msg *proposalMsg) {
 	}
 }
 
+// kindContent reads the content of the proposal res into eff and returns it as JSON; ok is false for content this
+// version does not show.
+func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindEffect) (raw []byte, ok bool) {
+	switch res.Kind {
+	case control.ProposalKindStackSettings:
+		var c control.ProposalStackSettings
+		if json.Unmarshal(res.Content, &c) != nil || !stackNameRe.MatchString(c.Stack) {
+			return nil, false
+		}
+		eff.stack, eff.content = c.Stack, c
+		raw, _ = json.Marshal(c.Settings)
+	case control.ProposalKindGrant:
+		if eff.grant, ok = parseGrant(res.Content); !ok {
+			return nil, false
+		}
+		eff.stack = eff.grant.Stack
+		raw, _ = json.Marshal(eff.grant)
+	case control.ProposalKindUpdateVersion:
+		if eff.update, ok = parseUpdateVersion(res.Content); !ok {
+			return nil, false
+		}
+		eff.stack = eff.update.Stack
+		raw, _ = json.Marshal(eff.update)
+	case control.ProposalKindNotifyChannel:
+		if json.Unmarshal(res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
+			return nil, false
+		}
+		raw, _ = json.Marshal(eff.channel)
+	default:
+		if json.Unmarshal(res.Content, &eff.window) != nil {
+			return nil, false
+		}
+		eff.host = hostWindowEngine(EngineOf(ctx))
+		raw, _ = json.Marshal(eff.window)
+	}
+	return raw, true
+}
+
 // kindEffectOf reads what applies now for the kind of eff.
 func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 	switch eff.kind {
@@ -125,6 +143,8 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return settingsKindEffect(ctx, b, eff)
 	case control.ProposalKindGrant:
 		return grantKindEffect(ctx, b, eff)
+	case control.ProposalKindUpdateVersion:
+		return updateKindEffect(ctx, b, eff)
 	case control.ProposalKindNotifyChannel:
 		return notifyKindEffect(ctx, b, eff)
 	}
@@ -209,6 +229,9 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindGrant {
 		return m.grantContentLines(eff, width)
 	}
+	if eff.kind == control.ProposalKindUpdateVersion {
+		return m.updateContentLines(eff, width)
+	}
 	var lines []string
 	if eff.kind == control.ProposalKindStackSettings {
 		lines = m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
@@ -234,6 +257,7 @@ type kindApplied struct {
 	window   control.WindowResult
 	channel  control.NotifyChannelInfo
 	grant    grantResult
+	update   updateResult
 }
 
 // approveKind asks for the approval of the open proposal with the difference shown. Nothing is changed until the
@@ -245,6 +269,10 @@ func (m *Model) approveKind() tea.Cmd {
 	t := m.text
 	if eff.kind == control.ProposalKindGrant {
 		m.askGrantSudo(eff, shown)
+		return nil
+	}
+	if eff.kind == control.ProposalKindUpdateVersion {
+		m.askUpdateSudo(eff, shown)
 		return nil
 	}
 	if eff.kind == control.ProposalKindNotifyChannel {
@@ -315,6 +343,9 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	t := m.text
 	if res.eff.kind == control.ProposalKindGrant {
 		return m.grantDone(res, done)
+	}
+	if res.eff.kind == control.ProposalKindUpdateVersion {
+		return m.updateDone(res, done)
 	}
 	if res.eff.kind == control.ProposalKindNotifyChannel {
 		done(t.Lookup(textDonePropChannel, res.channel.Name))
