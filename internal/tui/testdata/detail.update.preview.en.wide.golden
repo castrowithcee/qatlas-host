@@ -1,4 +1,4 @@
-◆ qhost                                                       ⠋ Run web-shop 0:42  maintenance window closed  [esc] back
+◆ qhost                                                                                  ⠋ Run web-shop 0:42  [esc] back
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
    Overview  (Update rules)  Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -37,4 +37,4 @@
                                                                                                                         
   Matching tags, newest first: 1.5.0, 1.4.3, 1.4.2, and 7 more                                                          
   qhost would choose: 1.5.0                                                                                             
-F2 save  esc discard  F9 help  F4 keys                                          tab next field  shift+tab previous field
+F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field

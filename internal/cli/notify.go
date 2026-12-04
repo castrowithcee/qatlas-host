@@ -25,10 +25,10 @@ func newNotifyCommand(program *cobracli.Program, state *notRunning, secrets *red
 		Short: "Manage the notification channels of the host",
 		Long: "A channel receives the events it selected: a webhook, a Slack channel, a Telegram chat or an e-mail\n" +
 			"address. The parts that grant the right to send are stored as credentials by the service and never shown\n" +
-			"again. list needs no sudo for an administrator in the group qhost; add, remove and test need sudo. See 'qhost help notifications'.",
+			"again. list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. See 'qhost help notifications'.",
 	}
 	group.AddCommand(newNotifyList(program, state), newNotifyAdd(program, state, secrets),
-		newNotifyRemove(program, state), newNotifyTest(program, state))
+		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state))
 	return group
 }
 
@@ -69,7 +69,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		Short: "Add a notification channel; its secret parts are read from the terminal or stdin",
 		Long: "add stores a channel. A name has 1 to 32 characters: lowercase letters, digits or '-', starting with a\n" +
 			"letter. --events takes a comma list of succeeded, failed, rolled-back, rollback-failed, not-ready, ready,\n" +
-			"container-failed, recovered, recovery-failed, update-available and check-failed; without it the channel receives all of them.\n\n" +
+			"container-failed, recovered, recovery-failed, update-available, patch-available and check-failed; without it the channel receives all of them.\n\n" +
 			"Settings by type: webhook and slack take none; telegram takes --chat-id and optionally --base-url (the\n" +
 			"address of a Bot API server); smtp takes --host, --from and --to (a comma list or repeated), optionally\n" +
 			"--port, --security starttls (default) or tls, and --user.\n\n" +

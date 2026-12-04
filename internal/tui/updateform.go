@@ -16,7 +16,7 @@ import (
 )
 
 // The update rules of a stack: a form in the detail with the mode, the ceiling, the major jump, the
-// observation time and, per version variable, a tag filter and a changelog repository. It sets the update
+// observation time and, per version variable, a tag filter, a changelog repository and a release line. It sets the update
 // section only; the rest of the settings stays as the service holds it.
 
 const formUpdate formKind = formFolderURL + 1
@@ -39,7 +39,7 @@ var (
 	repoOwnerRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9-]{0,38}$`)
 	repoNameRe  = regexp.MustCompile(`^[A-Za-z0-9._-]{1,100}$`)
 	// fieldPathRe finds the field path the service names in a refusal, such as "update.tags.APP_VERSION:".
-	fieldPathRe = regexp.MustCompile(`update\.(mode|ceiling|major|observe|run_limit|trigger|interval|tags|changelog|promote_source)(?:\.([A-Za-z0-9_.-]+?))?:`)
+	fieldPathRe = regexp.MustCompile(`update\.(mode|ceiling|major|observe|run_limit|trigger|interval|tags|changelog|line|promote_source)(?:\.([A-Za-z0-9_.-]+?))?:`)
 )
 
 // Defaults of a stack's rules when it has none, as the service applies them.
@@ -74,6 +74,17 @@ func checkChangelog(m *Model, e listEntry) []kittui.FormProblem {
 	}
 	if !validRepo(e.value) {
 		ps = append(ps, m.bad("value", textProblemRepo))
+	}
+	return ps
+}
+
+func checkLine(m *Model, e listEntry) []kittui.FormProblem {
+	var ps []kittui.FormProblem
+	if !varNameRe.MatchString(e.key) {
+		ps = append(ps, m.bad("key", textProblemVarName))
+	}
+	if e.value != "major" && e.value != "minor" {
+		ps = append(ps, m.bad("value", textProblemLine))
 	}
 	return ps
 }
@@ -165,7 +176,7 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	}
 	before := settingsOf(res)
 	u := updateRulesOf(before)
-	tags, logs := u.tags, u.changelog
+	tags, logs, lines := u.tags, u.changelog, u.line
 	vars := m.stackVars(stack)
 	tagEd := m.newListEditor(listEditorSpec{field: "tags", title: textTitleTags, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColPattern, valueHint: textHintPattern, intro: textTagsIntro, empty: textTagsEmpty,
@@ -173,7 +184,10 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 	logEd := m.newListEditor(listEditorSpec{field: "changelog", title: textTitleChangelog, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
 		valueLabel: textColRepository, valueHint: textHintRepository, intro: textChangelogIntro, empty: textChangelogEmpty,
 		choices: choicesWith(vars, logs), check: checkChangelog}, logs)
-	if tagEd == nil || logEd == nil {
+	lineEd := m.newListEditor(listEditorSpec{field: "line", title: textTitleLine, pair: true, keyLabel: textColVariable, keyHint: textHintVariable,
+		valueLabel: textColLine, valueHint: textHintLineValue, intro: textLineIntro, empty: textLineEmpty,
+		choices: choicesWith(vars, lines), check: checkLine}, lines)
+	if tagEd == nil || logEd == nil || lineEd == nil {
 		return nil
 	}
 	pick := func(id string, label, hint kittui.TextID, cur string, cs ...kittui.Choice) kittui.FormField {
@@ -195,13 +209,14 @@ func (m *Model) updateFormFor(res control.StackSettingsResult) tea.Cmd {
 		textField("interval", textFieldInterval, textHintInterval, strconv.Itoa(u.interval)),
 		list(tagEd, textFieldTags, textHintTags),
 		list(logEd, textFieldChangelog, textHintChangelog),
+		list(lineEd, textFieldLine, textHintLine),
 		textField("promote_source", textFieldPromoteSource, textHintPromoteSource, u.promoteSource),
 	})
 	if f == nil {
 		return nil
 	}
 	f.stack, f.before = stack, before
-	f.lists = map[kittui.FieldID]*listEditor{"tags": tagEd, "changelog": logEd}
+	f.lists = map[kittui.FieldID]*listEditor{"tags": tagEd, "changelog": logEd, "line": lineEd}
 	m.openForm(f)
 	return m.askSuggest(f)
 }
@@ -215,13 +230,13 @@ func cmpOr(v, def string) string {
 
 // updateRules are the values a saved form came to.
 type updateRules struct {
-	mode, ceiling, major string
-	promoteSource        string
-	observe              int
-	runLimit             string
-	trigger              string
-	interval             int
-	tags, changelog      []listEntry
+	mode, ceiling, major  string
+	promoteSource         string
+	observe               int
+	runLimit              string
+	trigger               string
+	interval              int
+	tags, changelog, line []listEntry
 }
 
 // updateRulesOf are the rules the form shows for the settings: the stored ones, the defaults for what they leave out.
@@ -238,7 +253,7 @@ func updateRulesOf(s control.StackSettings) updateRules {
 		if cur.Interval != nil {
 			r.interval = *cur.Interval
 		}
-		r.tags, r.changelog, r.promoteSource = entriesOf(cur.Tags), entriesOf(cur.Changelog), cur.PromoteSource
+		r.tags, r.changelog, r.line, r.promoteSource = entriesOf(cur.Tags), entriesOf(cur.Changelog), entriesOf(cur.Line), cur.PromoteSource
 	}
 	return r
 }
@@ -247,7 +262,7 @@ func updateRulesOf(s control.StackSettings) updateRules {
 // confirmation. Nothing is sent before its yes.
 func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	r := updateRules{mode: string(v["mode"].Choice), ceiling: string(v["ceiling"].Choice), major: string(v["major"].Choice),
-		trigger: string(v["trigger"].Choice), promoteSource: strings.TrimSpace(v["promote_source"].Text), tags: f.lists["tags"].entries, changelog: f.lists["changelog"].entries}
+		trigger: string(v["trigger"].Choice), promoteSource: strings.TrimSpace(v["promote_source"].Text), tags: f.lists["tags"].entries, changelog: f.lists["changelog"].entries, line: f.lists["line"].entries}
 	var ps []kittui.FormProblem
 	n, err := strconv.Atoi(strings.TrimSpace(v["observe"].Text))
 	if err != nil || n < 0 || n > maxObserveMinutes {
@@ -268,7 +283,7 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 		field   kittui.FieldID
 		entries []listEntry
 		check   func(*Model, listEntry) []kittui.FormProblem
-	}{{"tags", r.tags, checkTag}, {"changelog", r.changelog, checkChangelog}} {
+	}{{"tags", r.tags, checkTag}, {"changelog", r.changelog, checkChangelog}, {"line", r.line, checkLine}} {
 		for _, e := range group.entries {
 			for _, p := range group.check(m, e) {
 				ps = append(ps, kittui.FormProblem{Field: group.field, Cause: e.key + ": " + p.Cause, NextStep: p.NextStep})
@@ -297,11 +312,14 @@ func (m *Model) submitUpdate(f *settingsForm, v map[kittui.FieldID]kittui.FormVa
 func updateEdit(r updateRules) settingsEdit {
 	return func(s *control.StackSettings) {
 		u := &control.StackUpdateSettings{Mode: r.mode, Ceiling: r.ceiling, Major: r.major, Observe: &r.observe,
-			RunLimit: r.runLimit, Tags: mapOf(r.tags), Changelog: mapOf(r.changelog), PromoteSource: r.promoteSource}
+			RunLimit: r.runLimit, Tags: mapOf(r.tags), Changelog: mapOf(r.changelog), Line: mapOf(r.line), PromoteSource: r.promoteSource}
 		if r.trigger == "interval" {
 			u.Trigger, u.Interval = r.trigger, &r.interval
 		} else if r.trigger != defaultTrigger {
 			u.Trigger = r.trigger
+		}
+		if s.Update != nil {
+			u.Groups = s.Update.Groups // not shown in the form, kept as it is
 		}
 		s.Update = u
 	}
@@ -318,6 +336,9 @@ func updateDoc(r updateRules) any {
 	}
 	if len(r.changelog) > 0 {
 		u["changelog"] = mapOf(r.changelog)
+	}
+	if len(r.line) > 0 {
+		u["line"] = mapOf(r.line)
 	}
 	if r.promoteSource != "" {
 		u["promote_source"] = r.promoteSource

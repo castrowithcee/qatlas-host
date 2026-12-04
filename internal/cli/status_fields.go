@@ -68,6 +68,7 @@ func entryFields(prefix, engine string, e control.EngineStatus) []output.Field {
 			out = append(out, output.Field{Name: p + "repair", Value: repairText(r)})
 		}
 		out = append(append(out, notReadyFields(p, s)...), updateFields(p, s)...)
+		out = append(out, lastWindowFields(p, s)...)
 	}
 	return out
 }

@@ -15,7 +15,7 @@ func gitUnsafeAnswer(err error) error {
 	if !ok {
 		return nil
 	}
-	return control.NewError(control.CodeGitUnsafe, "git is not run in this folder: "+printable(reason))
+	return control.NewError(control.CodeGitUnsafe, "git is not run in this folder: "+printable(reason)+wayGitUnsafe)
 }
 
 // stackStateAnswer maps the errors of a stack's hold states to a fixed answer, nil for any other error.

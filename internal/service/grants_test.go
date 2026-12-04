@@ -234,8 +234,10 @@ func TestDamagedGrantsFileStaysAsItIsAndIsReported(t *testing.T) {
 		if res.Problem == "" || len(res.Grants) != 0 {
 			t.Errorf("%s: list = %+v, want a problem and no grant", name, res)
 		}
-		wantCode(t, h.call(control.GrantAddCommand,
-			control.GrantAddArgs{User: "example-admin", Action: "stack.restart", Stack: "plain-stack", Confirm: true}, nil), control.CodeGrantsUnreadable)
+		err := h.call(control.GrantAddCommand,
+			control.GrantAddArgs{User: "example-admin", Action: "stack.restart", Stack: "plain-stack", Confirm: true}, nil)
+		wantCode(t, err, control.CodeGrantsUnreadable)
+		wantWay(t, err, "sudo qhost doctor --fix")
 		wantCode(t, h.call(control.GrantAddCommand,
 			control.GrantAddArgs{User: "example-admin", Action: "stack.restart", Stack: "plain-stack"}, nil), control.CodeGrantsUnreadable)
 		wantCode(t, h.call(control.GrantRemoveCommand, control.GrantRemoveArgs{ID: "g-00000001"}, nil), control.CodeGrantsUnreadable)

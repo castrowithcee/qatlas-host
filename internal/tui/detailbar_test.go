@@ -82,9 +82,9 @@ func TestUpdateInTheDetailStartsThePlanOfTheShownStack(t *testing.T) {
 	for _, click := range []bool{false, true} {
 		m.modal = nil
 		if click {
-			clickOn(t, m, "[ U update ]")
+			clickOn(t, m, "[ u update ]")
 		} else {
-			send(m, "U")
+			send(m, "u")
 		}
 		if m.modal == nil || m.modal.kind != modalPreview || len(m.modal.plan.stacks) != 1 || m.modal.plan.stacks[0] != stack {
 			t.Fatalf("click %v: no preview for %s: %+v", click, stack, m.modal)
@@ -103,8 +103,8 @@ func TestUpdateIsMissingFromTheDetailWithoutAnUpdate(t *testing.T) {
 			t.Fatal("update stands in the bar without an update")
 		}
 	}
-	send(m, "U")
+	send(m, "u")
 	if m.modal != nil {
-		t.Fatal("U opened a plan without an update")
+		t.Fatal("u opened a plan without an update")
 	}
 }

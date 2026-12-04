@@ -13,7 +13,7 @@ func functionOf(f stackcheck.Function, clean func(string) string) control.StackF
 	}
 	for _, n := range f.NotUpdated {
 		out.NotUpdated = append(out.NotUpdated, control.NotUpdatedImage{
-			Service: clean(n.Service), Image: clean(n.Image), Kind: n.Kind, Reason: clean(n.Reason), Fix: clean(n.Fix),
+			Service: clean(n.Service), Image: clean(n.Image), Kind: n.Kind, Reason: clean(n.Reason), Fix: clean(n.Fix), Patch: clean(n.Patch), Newer: n.Newer,
 		})
 	}
 	return out

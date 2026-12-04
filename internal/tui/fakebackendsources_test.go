@@ -84,7 +84,11 @@ func (f *fakeBackend) SourceChanges(_ context.Context, path string) (control.Sou
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	return control.SourceChangesResult{Path: path, Changes: slices.Clone(f.changes[path])}, nil
+	res := control.SourceChangesResult{Path: path, Changes: slices.Clone(f.changes[path]), Operation: f.operations[path]}
+	if res.Operation == "merge" {
+		res.Head, res.MergeHead = commitA, commitB
+	}
+	return res, nil
 }
 
 // fakeChanges is what the fake keeps of the uncommitted changes: the list source.changes gives by folder, the diff
@@ -94,6 +98,14 @@ type fakeChanges struct {
 	diffs    map[string]string
 	discards []control.SourceDiscardArgs
 	commits  []control.SourceCommitArgs
+	// operations is the operation left open by folder, aborts the abort calls that reached it.
+	operations map[string]string
+	aborts     []control.SourceAbortArgs
+	// resolves and mergeCommits are the calls that settle an open merge.
+	resolves     []control.SourceResolveArgs
+	mergeCommits []control.SourceCommitMergeArgs
+	follows      []control.SourceFollowRemoteArgs
+	merges       []control.SourceMergeRemoteArgs
 }
 
 func (f *fakeBackend) SourceDiff(_ context.Context, path, file string) (control.SourceDiffResult, error) {
@@ -127,4 +139,85 @@ func (f *fakeBackend) SourceCommit(_ context.Context, args control.SourceCommitA
 	f.commits = append(f.commits, args)
 	delete(f.changes, args.Path)
 	return control.SourceCommitResult{Path: args.Path, Commit: commitB, Committed: args.Files}, nil
+}
+
+// SourceAbort drops the conflict of the folder: the unmerged paths and the open operation.
+func (f *fakeBackend) SourceAbort(_ context.Context, args control.SourceAbortArgs) (control.SourceAbortResult, error) {
+	if err := f.act("sourceabort", args.Path); err != nil {
+		return control.SourceAbortResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.aborts = append(f.aborts, args)
+	f.changes[args.Path] = slices.DeleteFunc(f.changes[args.Path], func(c control.SourceChange) bool { return c.Kind == control.ChangeConflict })
+	delete(f.operations, args.Path)
+	return control.SourceAbortResult{Path: args.Path, Operation: args.Operation}, nil
+}
+
+// SourceResolve settles the file: it is a modified file of the list afterwards.
+func (f *fakeBackend) SourceResolve(_ context.Context, args control.SourceResolveArgs) (control.SourceResolveResult, error) {
+	if err := f.act("sourceresolve", args.Path); err != nil {
+		return control.SourceResolveResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.resolves = append(f.resolves, args)
+	for i, c := range f.changes[args.Path] {
+		if c.Path == args.File {
+			f.changes[args.Path][i].Kind = control.ChangeModified
+		}
+	}
+	return control.SourceResolveResult{Path: args.Path, File: args.File, Take: args.Take}, nil
+}
+
+// SourceCommitMerge ends the merge once no file is left in conflict, as the service does.
+func (f *fakeBackend) SourceCommitMerge(_ context.Context, args control.SourceCommitMergeArgs) (control.SourceCommitMergeResult, error) {
+	if err := f.act("sourcecommitmerge", args.Path); err != nil {
+		return control.SourceCommitMergeResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.mergeCommits = append(f.mergeCommits, args)
+	for _, c := range f.changes[args.Path] {
+		if c.Kind == control.ChangeConflict {
+			return control.SourceCommitMergeResult{}, &control.Error{Code: control.CodeInvalid, Message: "some files of the merge are still to be resolved; nothing was committed"}
+		}
+	}
+	f.changes[args.Path] = nil
+	delete(f.operations, args.Path)
+	return control.SourceCommitMergeResult{Path: args.Path, Commit: commitB}, nil
+}
+
+// SourceFollowRemote answers the plan of followRemote, and the follow once head and remote are passed.
+func (f *fakeBackend) SourceFollowRemote(_ context.Context, args control.SourceFollowRemoteArgs) (control.SourceFollowRemoteResult, error) {
+	if err := f.act("sourcefollow", args.Path); err != nil {
+		return control.SourceFollowRemoteResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.follows = append(f.follows, args)
+	res := control.SourceFollowRemoteResult{Path: args.Path, Head: commitA, Remote: commitB,
+		Commits:  []control.SourceFollowCommit{{ID: commitA, Author: "Ada", Subject: "local tweak"}},
+		Redeploy: []string{"web"}}
+	if args.Head != "" {
+		res.Followed, res.Ref = true, "refs/qhost/kept/20261204T000000Z"
+	}
+	return res, nil
+}
+
+// SourceMergeRemote answers the plan of the merge, and the merge once head and remote are passed.
+func (f *fakeBackend) SourceMergeRemote(_ context.Context, args control.SourceMergeRemoteArgs) (control.SourceMergeRemoteResult, error) {
+	if err := f.act("sourcemerge", args.Path); err != nil {
+		return control.SourceMergeRemoteResult{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.merges = append(f.merges, args)
+	res := control.SourceMergeRemoteResult{Path: args.Path, Head: commitA, Remote: commitB,
+		Commits:  []control.SourceFollowCommit{{ID: commitA, Author: "Ada", Subject: "local tweak"}},
+		Redeploy: []string{"web"}}
+	if args.Head != "" {
+		res.Merged, res.Commit = true, mergeCommit
+	}
+	return res, nil
 }

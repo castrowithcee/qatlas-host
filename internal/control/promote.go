@@ -116,6 +116,12 @@ type PromoteStepInfo struct {
 	To       string `json:"to"`
 }
 
+// PromoteSkipInfo is a variable of the target a promotion leaves alone, with the reason.
+type PromoteSkipInfo struct {
+	Variable string `json:"variable"`
+	Reason   string `json:"reason"`
+}
+
 // PromoteCheckResult answers PromoteCheckCommand. Steps is empty when nothing is to do. Unchanged are the
 // variables of the target that already have the source's version, Kept those whose image the source does
 // not have. Observe is the source's running observation time, nil when none runs.
@@ -127,6 +133,8 @@ type PromoteCheckResult struct {
 	Steps        []PromoteStepInfo `json:"steps"`
 	Unchanged    []string          `json:"unchanged"`
 	Kept         []string          `json:"kept"`
+	// Skipped are the variables a promotion cannot set, each with the reason.
+	Skipped []PromoteSkipInfo `json:"skipped,omitempty"`
 	// Compare says the target compares the fingerprints of the images with the source's.
 	Compare bool         `json:"compare,omitempty"`
 	Observe *ObserveInfo `json:"observe,omitempty"`

@@ -21,7 +21,7 @@ func commitRig(t *testing.T) *rig {
 
 func TestCommitChangesCommitsTheSortedPathsAndNamesThePerson(t *testing.T) {
 	r := commitRig(t)
-	c, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/old.txt", "web/.env"}, "alice (1000)")
+	c, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/old.txt", "web/.env"}, "alice (1000)", false)
 	if err != nil || c != commit(3001) {
 		t.Fatalf("commit = %q, %v", c, err)
 	}
@@ -37,7 +37,7 @@ func TestCommitChangesCommitsTheSortedPathsAndNamesThePerson(t *testing.T) {
 func TestCommitChangesRefusesAListThatIsNotExactlyChangesAndAStackThatDoesNotLoad(t *testing.T) {
 	r := commitRig(t)
 	for _, p := range []string{"web/secrets.env", "web/missing.txt", "../db/.env", "", "web"} {
-		if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env", p}, "x"); !errors.Is(err, ErrNotChanged) {
+		if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env", p}, "x", false); !errors.Is(err, ErrNotChanged) {
 			t.Errorf("commit with %q = %v", p, err)
 		}
 	}
@@ -45,7 +45,7 @@ func TestCommitChangesRefusesAListThatIsNotExactlyChangesAndAStackThatDoesNotLoa
 		t.Fatal(err)
 	}
 	r.copy.set(func(f *fakeCopy) { f.changes = append(f.changes, gitrepo.Change{Code: " M", Path: "web/compose.yaml"}) })
-	if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"db/.env", "web/compose.yaml"}, "x"); !errors.Is(err, ErrUnreadable) {
+	if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"db/.env", "web/compose.yaml"}, "x", false); !errors.Is(err, ErrUnreadable) {
 		t.Fatalf("a stack that does not load: %v", err)
 	}
 	if len(r.copy.pathsCalls) != 0 {
@@ -60,7 +60,7 @@ func TestCommitChangesDuringARunIsRefused(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer release()
-	if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env", "db/.env"}, "x"); err != ErrRunActive {
+	if _, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env", "db/.env"}, "x", false); err != ErrRunActive {
 		t.Fatalf("commit = %v", err)
 	}
 	if len(r.copy.pathsCalls) != 0 {
@@ -71,7 +71,7 @@ func TestCommitChangesDuringARunIsRefused(t *testing.T) {
 func TestCommitChangesRepeatsOnceAfterARejectedPushOnTheNewRemoteHead(t *testing.T) {
 	r := commitRig(t)
 	r.copy.set(func(f *fakeCopy) { f.remote, f.pathsErrs = commit(2), []error{gitrepo.ErrPushRejected} })
-	c, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env"}, "x")
+	c, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env"}, "x", false)
 	if err != nil || c != commit(3002) {
 		t.Fatalf("commit = %q, %v", c, err)
 	}
@@ -102,7 +102,7 @@ func TestCommitChangesGivesUpWhenTheRepeatCannotKeepTheSameChanges(t *testing.T)
 		t.Run(name, func(t *testing.T) {
 			r := commitRig(t)
 			r.copy.set(set)
-			_, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env"}, "x")
+			_, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"web/.env"}, "x", false)
 			// the vanished change is not a push problem, it is a list that no longer matches
 			if !errors.Is(err, gitrepo.ErrPushRejected) && !(strings.HasPrefix(name, "the change") && errors.Is(err, ErrNotChanged)) {
 				t.Fatalf("commit = %v", err)
@@ -114,7 +114,7 @@ func TestCommitChangesGivesUpWhenTheRepeatCannotKeepTheSameChanges(t *testing.T)
 func TestCommitChangesPassesAMovedHeadOn(t *testing.T) {
 	r := commitRig(t)
 	r.copy.set(func(f *fakeCopy) { f.pathsErrs = []error{gitrepo.ErrHeadMoved} })
-	if _, err := r.eng.CommitChanges(t.Context(), commit(9), []string{"web/.env"}, "x"); !errors.Is(err, gitrepo.ErrHeadMoved) {
+	if _, err := r.eng.CommitChanges(t.Context(), commit(9), []string{"web/.env"}, "x", false); !errors.Is(err, gitrepo.ErrHeadMoved) {
 		t.Fatalf("commit = %v", err)
 	}
 	if len(r.copy.pathsCalls) != 1 {
@@ -124,7 +124,7 @@ func TestCommitChangesPassesAMovedHeadOn(t *testing.T) {
 
 func TestCommitChangesLeavesTheNextPollFreeToFastForwardACommitFromOutside(t *testing.T) {
 	r := commitRig(t)
-	c, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"db/.env", "web/.env", "web/old.txt"}, "x")
+	c, err := r.eng.CommitChanges(t.Context(), commit(1), []string{"db/.env", "web/.env", "web/old.txt"}, "x", false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -135,5 +135,35 @@ func TestCommitChangesLeavesTheNextPollFreeToFastForwardACommitFromOutside(t *te
 	}
 	if snap, _ := r.eng.Snapshot(); snap.State.Note != "" || snap.State.PollError != "" {
 		t.Fatalf("note = %q, poll error = %q", snap.State.Note, snap.State.PollError)
+	}
+}
+
+func TestCommitChangesForceCommitsAStackThatDoesNotLoadWithinItsLimits(t *testing.T) {
+	r := commitRig(t)
+	if err := os.WriteFile(filepath.Join(r.wc, "web", "compose.yaml"), []byte("services: [broken\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	r.copy.set(func(f *fakeCopy) {
+		f.changes = append(f.changes, gitrepo.Change{Code: " M", Path: "web/compose.yaml"}, gitrepo.Change{Code: "??", Path: "web/new.txt"},
+			gitrepo.Change{Code: "??", Path: "web/compose.override.yaml"}, gitrepo.Change{Code: "??", Path: "db/new.txt"})
+	})
+	list := []string{"web/compose.yaml", "web/.env"}
+	if _, err := r.eng.CommitChanges(t.Context(), commit(1), list, "x", false); !errors.Is(err, ErrUnreadable) {
+		t.Fatalf("without force: %v", err)
+	}
+	// a new file of a stack that does not load stays refused: its bind mounts are unknown
+	if _, err := r.eng.CommitChanges(t.Context(), commit(1), append(list, "web/new.txt"), "x", true); !errors.Is(err, ErrUnreadable) {
+		t.Fatalf("new file with force: %v", err)
+	}
+	if len(r.copy.pathsCalls) != 0 {
+		t.Fatalf("committed anyway: %+v", r.copy.pathsCalls)
+	}
+	// a new compose file, and a new file of a stack that loads, are fine
+	all := append(list, "web/compose.override.yaml", "db/new.txt")
+	if _, err := r.eng.CommitChanges(t.Context(), commit(1), all, "x", true); err != nil {
+		t.Fatalf("with force: %v", err)
+	}
+	if got := r.copy.pathsCalls; len(got) != 1 || len(got[0].Paths) != 4 {
+		t.Fatalf("calls = %+v", got)
 	}
 }

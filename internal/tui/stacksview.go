@@ -99,13 +99,14 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 		if f.GitUnsafe != "" {
 			own = append(own, kittui.Hint{Action: actSecure, Label: textKeySecure, Priority: 2})
 		}
+		own = append(own, m.followHint(f)...)
 		own = append(own, m.changesHint(f)...)
 		own = append(own, historyHint)
 		own = append(own, kittui.Hint{Action: actFiles, Label: textKeyFiles, Priority: 3},
 			kittui.Hint{Action: actRemove, Label: textKeyRelease, Priority: 3}, add)
 		common = append(own, common...)
 	case len(m.rows) > 0:
-		common = append(append(append(m.actionHints(), m.rowChangesHints()...), add), common...)
+		common = append(append(append(append(m.actionHints(), m.cancelHints()...), m.rowChangesHints()...), add), common...)
 	default:
 		common = append([]kittui.Hint{add}, common...)
 	}

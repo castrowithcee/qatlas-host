@@ -5,7 +5,7 @@ var sourceShortHelp = map[string]string{
 	"source": `The source commands work on the stack folders of the host.
 
 - list, changes and log need no sudo for an administrator in the group qhost.
-- inspect, add, move, compare, remote, remove, diff, show and discard need sudo.
+- inspect, add, move, compare, remote, remove, diff, show, discard, abort, resolve, commit-merge, follow-remote and merge-remote need sudo.
 - See 'qhost help sources'.
 
 Example:
@@ -85,14 +85,62 @@ Example:
 Example:
   sudo qhost source discard opt-stacks shop/compose.yaml`,
 
+	"source abort": `abort takes a stack folder back to its state before a merge, rebase, cherry-pick, revert or apply left open in it by hand.
+
+- It shows the operation and the unmerged paths first, and asks (default no); without a terminal it needs --yes, with --agent always.
+- A resolution made by hand in those paths is lost. Files that are not versioned stay untouched. After a conflicting stash pop only the unmerged paths are restored, and the stash stays.
+- A stack with an active run is refused. Run it with sudo.
+
+Example:
+  sudo qhost source abort opt-stacks`,
+
+	"source resolve": `resolve settles one unmerged file of a merge left open in a stack folder.
+
+- --take mine takes the file of the checked-out branch, theirs the file of the merged branch, working the file as it stands in the folder; working is refused while conflict markers are left in it.
+- mine and theirs replace the file in the folder. It binds to the head and merge head that 'source changes' shows; when the merge changed, nothing is resolved.
+- It asks (default no); without a terminal it needs --yes, with --agent always. A rebase or cherry-pick can only be aborted. Run it with sudo.
+
+Example:
+  sudo qhost source resolve opt-stacks shop/.env --take mine
+
+Then, with every file resolved: sudo qhost source commit-merge opt-stacks --head <commit> --merge-head <commit>`,
+
+	"source commit-merge": `commit-merge commits a merge whose files are all resolved, with two parents, and pushes it when the source has a remote.
+
+- --head and --merge-head are the commit ids that 'source changes' shows for the open merge; when either changed, nothing is committed.
+- Secret-like files stop it, the push is a plain fast-forward, and every stack of the folder must load and have no active run. There is no undo after the push; before it, 'source abort' takes the folder back.
+- It asks (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
+
+Example:
+  sudo qhost source commit-merge opt-stacks --head <commit> --merge-head <commit>`,
+
 	"source commit": `commit makes one commit of exactly the named files and pushes it when the source has a remote.
 
 - --head is the full commit id that 'source changes' was read at; when the branch moved, nothing is committed.
 - Secret-like files stop the commit. A stack with an active run is refused.
+- --force commits although a stack of the files does not load (root only, logged); new files other than compose, .env and settings files stay refused.
 - Afterwards the normal run starts at once. Run it with sudo.
 
 Example:
   sudo qhost source commit opt-stacks shop/compose.yaml --head <commit>`,
+
+	"source follow-remote": `follow-remote lets a stack folder whose working copy has commits the remote branch lacks follow the remote again.
+
+- Without --head and --remote it only shows the local commits it would leave and the stacks the poll deploys again.
+- With both, the local commits are kept under a ref of their own and the branch moves with 'git reset --keep'.
+- --undo <ref> --head <commit> moves the branch back while it is still at the remote commit. Run it with sudo.
+
+Example:
+  sudo qhost source follow-remote opt-stacks --head <commit> --remote <commit>`,
+
+	"source merge-remote": `merge-remote lets a stack folder whose working copy has commits the remote branch lacks keep them and publish them.
+
+- Without --head and --remote it only shows the local commits it keeps and the stacks the poll deploys again.
+- With both, the remote is merged in without touching the working copy (git 2.38 or later), every unpublished commit is scanned for secrets, the merge is pushed as a fast-forward and the branch moves to it.
+- A conflict names the files and changes nothing: resolve each by hand. There is no undo once it is pushed. Run it with sudo.
+
+Example:
+  sudo qhost source merge-remote opt-stacks --head <commit> --remote <commit>`,
 
 	"source log": `log lists the latest commits of a stack folder, newest first, with author, subject and changed paths.
 

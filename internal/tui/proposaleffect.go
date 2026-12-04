@@ -18,6 +18,12 @@ func (v *proposalView) diffFirst() bool {
 // kindEffectLines is what would keep the proposal from being applied now, first so it shows without scrolling,
 // followed by what applying it would change.
 func (m *Model) kindEffectLines(eff *kindEffect, width int) []string {
+	if eff.kind == control.ProposalKindRollback {
+		return m.rollbackEffectLines(eff, width)
+	}
+	if eff.src != nil {
+		return m.sourceEffectLines(eff, width)
+	}
 	var lines []string
 	t := m.text
 	if h := eff.hold; h != nil {
@@ -42,14 +48,11 @@ func (m *Model) kindChangeLines(eff *kindEffect, width int) []string {
 		}
 		return s
 	}
+	if lines, ok := m.ownEffectLines(eff, width); ok {
+		return lines
+	}
 	var lines []string
 	switch {
-	case eff.kind == control.ProposalKindGrant:
-		return m.grantEffectLines(eff, width)
-	case eff.kind == control.ProposalKindSourceMove:
-		return m.moveEffectLines(eff, width)
-	case eff.kind == control.ProposalKindNotifyChannel:
-		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropChannelNew), width)
 	case len(eff.changes) == 0 && eff.kind == control.ProposalKindWindow:
 		same := textPropWindowSame
 		if eff.host {
@@ -122,12 +125,37 @@ func (m *Model) effectSection(lines []string, width int) []string {
 	switch {
 	case v.kind.noStack:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropNoStack, v.kind.stack), width)...)
+	case v.kind.moved && v.kind.kind == control.ProposalKindRollback:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropRollbackMoved), width)...)
+	case v.kind.moved:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropHoldMoved, v.kind.stack), width)...)
+	case v.kind.src != nil && v.kind.src.moved:
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropSrcMoved), width)...)
 	case v.kind.taken:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, v.kind.channel.Name), width)...)
+	case v.kind.changed != "":
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(v.kind.changed), width)...)
 	case v.effectErr != nil:
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropEffectFailed, m.serviceText(v.effectErr)), width)...)
 	case !v.kind.worked:
 		return lines
 	}
 	return append(lines, m.kindEffectLines(v.kind, width)...)
+}
+
+// ownEffectLines renders the effect of a kind that does not show a list of changed settings; false for the others.
+func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
+	switch eff.kind {
+	case control.ProposalKindGrant:
+		return m.grantEffectLines(eff, width), true
+	case control.ProposalKindStackHold:
+		return m.holdEffectLines(eff, width), true
+	case control.ProposalKindSourceMove:
+		return m.moveEffectLines(eff, width), true
+	case control.ProposalKindUpdateVersion:
+		return m.updateEffectLines(eff, width), true
+	case control.ProposalKindNotifyChannel:
+		return m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textPropChannelNew), width), true
+	}
+	return nil, false
 }

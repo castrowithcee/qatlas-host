@@ -228,6 +228,8 @@ func TestWithdraw(t *testing.T) {
 	info, _ := h.submit(admin, kindExample, okContent)
 	if err := h.withdraw(other, info.ID); codeOf(t, err) != control.CodeNotSubmitter {
 		t.Fatalf("withdraw of another user's proposal = %v", err)
+	} else if !strings.Contains(err.Error(), "qhost proposal withdraw") || !strings.Contains(err.Error(), "qhost proposal reject") {
+		t.Fatalf("the refusal names no way: %v", err)
 	}
 	if got, _ := h.show(info.ID); got.State != control.ProposalOpen {
 		t.Fatalf("state after a refused withdrawal = %s", got.State)
@@ -485,5 +487,28 @@ func TestRetryResultReopensTheProposalWithTheReason(t *testing.T) {
 	}
 	if got := h.state(a.ID); got.State != control.ProposalFailed {
 		t.Fatalf("after a final result: %+v", got)
+	}
+}
+
+// A program that does not know a kind still reads and lists a stored proposal of it, as a host that was
+// downgraded after a proposal of the newer kind (for example update-version) was stored, and refuses a new one.
+func TestStoredProposalOfAnUnknownKindIsReadAndNotSubmitted(t *testing.T) {
+	h := newHarness(t)
+	newer := New(filepath.Dir(h.dir), filepath.Join(filepath.Dir(filepath.Dir(h.dir)), "passwd"), func() time.Time { return h.now },
+		slog.New(slog.DiscardHandler), func(_ context.Context, _ string, content json.RawMessage) (any, *control.Error) { return content, nil })
+	raw, _ := json.Marshal(control.ProposalSubmitArgs{Kind: control.ProposalKindUpdateVersion, Content: json.RawMessage(`{"stack":"web"}`)})
+	v, err := newer.Submit(control.WithPeer(context.Background(), admin), raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	id := v.(control.ProposalInfo).ID
+	if got, err := h.show(id); err != nil || got.Kind != control.ProposalKindUpdateVersion || got.State != control.ProposalOpen {
+		t.Fatalf("show = %+v, %v", got, err)
+	}
+	if l, err := h.p.List(context.Background(), nil); err != nil || len(l.(control.ProposalListResult).Proposals) != 1 {
+		t.Fatalf("list = %+v, %v", l, err)
+	}
+	if _, err := h.submit(admin, control.ProposalKindUpdateVersion, `{"stack":"web"}`); codeOf(t, err) != control.CodeInvalid {
+		t.Fatalf("submit = %v", err)
 	}
 }

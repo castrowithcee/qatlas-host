@@ -28,29 +28,11 @@ func Set(content []byte, name, value string) ([]byte, error) {
 		}
 	}
 
-	var hit []byte
-	var from, to int // byte range of the old value text (including quotes) within content
-	pos := 0
-	for pos < len(content) {
-		end := len(content)
-		if i := bytes.IndexByte(content[pos:], '\n'); i >= 0 {
-			end = pos + i
-		}
-		line := content[pos:end]
-		if n := len(line); n > 0 && line[n-1] == '\r' {
-			line = line[:n-1]
-		}
-		if s, e, ok := valueSpan(string(line), name); ok {
-			if hit != nil {
-				return nil, fmt.Errorf("variable %s is defined more than once", name)
-			}
-			hit, from, to = line, pos+s, pos+e
-		}
-		pos = end + 1
+	loc, err := locate(content, name)
+	if err != nil {
+		return nil, err
 	}
-	if hit == nil {
-		return nil, fmt.Errorf("variable %s not found", name)
-	}
+	hit, from, to := loc.line, loc.from, loc.to
 
 	old := content[from:to]
 	var repl string
@@ -74,6 +56,46 @@ func Set(content []byte, name, value string) ([]byte, error) {
 	out = append(out, repl...)
 	out = append(out, content[to:]...)
 	return out, nil
+}
+
+// location is where the one assignment of a variable stands: its line (without line end), the byte range of the
+// line including its line end, and the byte range of the value text within content.
+type location struct {
+	line                  []byte
+	start, next, from, to int
+}
+
+// ErrNotFound is returned, wrapped, by Set and Remove for a variable that is not assigned.
+var ErrNotFound = errors.New("not found")
+
+// locate finds the one line that assigns name. It is an error if there is none or more than one.
+func locate(content []byte, name string) (location, error) {
+	var loc location
+	found := false
+	pos := 0
+	for pos < len(content) {
+		end := len(content)
+		next := end
+		if i := bytes.IndexByte(content[pos:], '\n'); i >= 0 {
+			end = pos + i
+			next = end + 1
+		}
+		line := content[pos:end]
+		if n := len(line); n > 0 && line[n-1] == '\r' {
+			line = line[:n-1]
+		}
+		if s, e, ok := valueSpan(string(line), name); ok {
+			if found {
+				return location{}, fmt.Errorf("variable %s is defined more than once", name)
+			}
+			found, loc = true, location{line: line, start: pos, next: next, from: pos + s, to: pos + e}
+		}
+		pos = next
+	}
+	if !found {
+		return location{}, fmt.Errorf("variable %s %w", name, ErrNotFound)
+	}
+	return loc, nil
 }
 
 // checkUnquoted refuses values that would not read back as value without quotes.

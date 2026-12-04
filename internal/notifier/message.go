@@ -16,8 +16,13 @@ type Event struct {
 	Run    string
 	Commit string
 	Error  string
+	// SkippedInRow, for EventCheckFailed, is the number of maintenance windows in a row, this one included, that
+	// skipped the stack.
+	SkippedInRow int
 	// Items are the variables with a new version, for EventUpdateAvailable.
 	Items []Item
+	// Patches are the services with a patch, for EventPatchAvailable.
+	Patches []PatchItem
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -33,15 +38,31 @@ type Event struct {
 	// EventRollbackFailed; FindingsMore counts those left out of the list.
 	Findings     []Finding
 	FindingsMore int
+	// DuringStack and DuringRun, or DuringAction for work that is no run, name the work of another stack that
+	// went on when the monitor found the event.
+	DuringStack, DuringRun, DuringAction string
 	// SendLogs is set by the Dispatcher for a channel that turned log lines on; without it the lines of the
 	// findings are never part of a message.
 	SendLogs bool
+	// Delivered, if set, is told once every channel had its try at the event whether one of them delivered it.
+	// It runs in a goroutine of the Dispatcher and must return quickly without calling it.
+	Delivered func(delivered bool)
 }
 
 // Item is one image variable with an available version.
 type Item struct {
 	Variable  string `json:"variable"`
 	Current   string `json:"current,omitempty"`
+	Available string `json:"available"`
+	// Next is the first step on the way to Available, empty when that is Available itself.
+	Next string `json:"next,omitempty"`
+}
+
+// PatchItem is one service whose fixed tag Current has the patch Available on the registry.
+type PatchItem struct {
+	Service   string `json:"service"`
+	Image     string `json:"image"`
+	Current   string `json:"current"`
 	Available string `json:"available"`
 }
 
@@ -52,7 +73,11 @@ type body struct {
 	Run    string `json:"run,omitempty"`
 	Commit string `json:"commit,omitempty"`
 	Error  string `json:"error,omitempty"`
-	Items  []Item `json:"items,omitempty"`
+	// SkippedInRow is set on check-failed: the windows in a row, this one included, that skipped the stack.
+	SkippedInRow int    `json:"skipped_in_row,omitempty"`
+	Items        []Item `json:"items,omitempty"`
+	// Patches is set on patch-available.
+	Patches []PatchItem `json:"patches,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -64,6 +89,10 @@ type body struct {
 	// The containers that were not ready before a rollback, and how many more were left out.
 	Findings     []Finding `json:"findings,omitempty"`
 	FindingsMore int       `json:"findings_more,omitempty"`
+	// The work of another stack that went on when the monitor found the event; an action has no run.
+	DuringStack  string `json:"during_stack,omitempty"`
+	DuringRun    string `json:"during_run,omitempty"`
+	DuringAction string `json:"during_action,omitempty"`
 }
 
 const shortCommit = 12
@@ -120,10 +149,14 @@ func causeNote(cause string) string {
 	return ""
 }
 
-// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time.
+// failedRun is the start of the text of a failed run: it names the time limit for a run that ran out of time
+// and the operator for a run that was cancelled.
 func failedRun(ev Event) string {
-	if ev.Cause == CauseTimeout {
+	switch ev.Cause {
+	case CauseTimeout:
 		return "Run " + ev.Run + " exceeded its time limit at commit " + short(ev.Commit)
+	case CauseCancelled:
+		return "Run " + ev.Run + " was cancelled at commit " + short(ev.Commit)
 	}
 	return "Run " + ev.Run + " failed at commit " + short(ev.Commit)
 }
@@ -181,6 +214,9 @@ func Message(ev Event) kitnotify.Message {
 			if it.Current != "" {
 				line += it.Current + " -> "
 			}
+			if it.Next != "" {
+				line += it.Next + ", then up to "
+			}
 			text = append(text, line+it.Available)
 		}
 	default:
@@ -189,6 +225,7 @@ func Message(ev Event) kitnotify.Message {
 	if ev.Error != "" {
 		text = append(text, "Error: "+ev.Error)
 	}
+	text = append(text, duringText(ev)...)
 	text = append(text, findingsText(ev)...)
 	raw, _ := json.Marshal(webhookBody(ev))
 	return kitnotify.Message{Event: ev.Type, Subject: subject, Text: strings.Join(text, "\n"), JSON: raw}
@@ -206,7 +243,8 @@ func TestMessage() kitnotify.Message {
 
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause}
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Patches: ev.Patches, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
+		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:
 		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore

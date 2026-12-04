@@ -142,6 +142,10 @@ type stackRow struct {
 	warnings   int
 	// notUpdated counts the images an update leaves alone, from the check.
 	notUpdated int
+	// patches counts the images that have a patch or a newer image under their tag available, from the check.
+	patches int
+	// window is the result of the last maintenance window the status reports; nil until one gave it a result.
+	window *control.WindowResultInfo
 	// uncommitted is set when the status names the finding of uncommitted changes in the folder of the stack.
 	uncommitted bool
 }

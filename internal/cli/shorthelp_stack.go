@@ -80,10 +80,11 @@ Example:
 - Only the stored update check is used; refresh it with 'stack updates --refresh'. --version names the last version instead, --var one variable.
 - The repository comes from update.changelog in the stack settings or else from the image label org.opencontainers.image.source.
 - If no notes can be read, the row says why. A GitHub token may be stored as the credential github.com.
-- The command asks GitHub, so it needs sudo.
+- It runs without sudo. Without root GitHub is asked at most every 15 minutes per stack; within that time the stored notes are shown with the time they were fetched, for up to 30 days. A grant for update.check lifts the wait.
+- The notes are text from GitHub and not checked by qhost.
 
 Example:
-  sudo qhost stack changelog shop`,
+  qhost stack changelog shop`,
 
 	"stack check": `check reports per stack whether deploy, update, rollback with data, backup and the redaction of secrets work with the stack's files, why not, and what a person would change.
 
@@ -104,6 +105,18 @@ Example:
 
 Example:
   sudo qhost stack deploy shop`,
+
+	"stack cancel": `cancel ends the run of a stack that waits for its turn or works, and the later steps of an update.
+
+- It returns at once; the run ends with the reason 'cancelled', see 'stack runs' and 'stack log <run>'.
+- A run still in line, or checking the data directories or pulling the images, ends failed and the stack is unchanged.
+- A run that got to stopping the stack or further is rolled back as after a failure, with its data restored where it has a backup.
+- No version is locked, but the commit counts as failed: start it again with 'stack deploy'.
+- A rollback in progress and work that is no run, such as a backup, cannot be cancelled.
+- It asks first (default no); without a terminal it needs --yes, with --agent always. Run it with sudo.
+
+Example:
+  sudo qhost stack cancel shop`,
 
 	"stack resume": `resume releases a halted automatic repair of a stack and clears the pause a failed rollback left on it.
 

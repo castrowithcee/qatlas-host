@@ -94,11 +94,7 @@ func (m *Model) openStackFiles(f control.SourceStatus, dir []string) tea.Cmd {
 		m.warn(m.text.Lookup(textActionBusy))
 		return nil
 	}
-	if s.view.root != f.Path {
-		old := s.view
-		s.view = fileView{root: f.Path, readPath: old.readPath, hooks: old.hooks, rules: m.stackRules(f.Path)}
-		s.view.chg.measure = old.chg.measure
-	}
+	m.stackViewOf(f.Path)
 	s.folder, s.open, s.mounts = f, true, nil
 	m.enter(areaStacks)
 	v := &s.view
@@ -109,6 +105,18 @@ func (m *Model) openStackFiles(f control.SourceStatus, dir []string) tea.Cmd {
 	v.started, v.preview = true, nil
 	v.fileGen++
 	return tea.Batch(m.loadSystem(false), m.fileResult(v, b.Load(dir)), m.readMounts())
+}
+
+// stackViewOf is the file view over the stack folder root, made new where it was over another folder; the view
+// keeps its hooks. The edit of a file of the folder runs in it.
+func (m *Model) stackViewOf(root string) *fileView {
+	s := &m.sf
+	if s.view.root != root {
+		old := s.view
+		s.view = fileView{root: root, readPath: old.readPath, hooks: old.hooks, rules: m.stackRules(root)}
+		s.view.chg.measure = old.chg.measure
+	}
+	return &s.view
 }
 
 // stackRules are the rules of the browser over the stack folder root.

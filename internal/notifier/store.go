@@ -18,7 +18,9 @@ import (
 const (
 	settingsFile = "notify.json"
 	seenFile     = "notify-updates.json"
-	fileSchema   = 1 // notify-updates.json
+	// fileSchema is the format number of notify-updates.json. Number 2 added the keys of patch notices
+	// (PatchKey) next to the variables; number 1 is still read, its keys are all variables.
+	fileSchema = 2
 	// settingsSchema is the format number of notify.json.
 	settingsSchema = 5
 	maxSeen        = 4096
@@ -31,9 +33,12 @@ var (
 )
 
 // fileOlder are the older numbers of notify.json that are still read. Format 1 had no not-ready and ready
-// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings; see upgradeDoc. Only the
+// events, format 2 no check-failed, format 3 no send_logs, format 4 no digest settings and no patch-available; see upgradeDoc. Only the
 // newest format is written.
 var fileOlder = []int{1, 2, 3, 4}
+
+// seenOlder are the older numbers of notify-updates.json that are still read.
+var seenOlder = []int{1}
 
 type settingsDoc struct {
 	Schema   int       `json:"schema"`
@@ -136,6 +141,20 @@ func (s *Settings) Add(c Channel) error {
 	return err
 }
 
+// Replace stores a validated channel in place of the one of the same name; ErrNotFound when there is none.
+func (s *Settings) Replace(c Channel) error {
+	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {
+		i := slices.IndexFunc(d.Channels, func(x Channel) bool { return x.Name == c.Name })
+		if i < 0 {
+			return d, ErrNotFound
+		}
+		d.Schema = settingsSchema
+		d.Channels[i] = c
+		return d, nil
+	})
+	return err
+}
+
 // Remove deletes a channel; ErrNotFound when it does not exist.
 func (s *Settings) Remove(name string) error {
 	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {
@@ -152,7 +171,7 @@ func (s *Settings) Remove(name string) error {
 
 type seenDoc struct {
 	Schema int `json:"schema"`
-	// Versions maps stack, then variable, to the version an update notice was last made for.
+	// Versions maps stack, then variable or PatchKey, to the version an update or patch notice was last made for.
 	Versions map[string]map[string]string `json:"versions"`
 }
 
@@ -166,11 +185,11 @@ type Seen struct {
 func OpenSeen(stateDir string) (*Seen, error) {
 	path := filepath.Join(stateDir, seenFile)
 	st, err := configfile.NewStore(path, configfile.Codec[seenDoc]{
-		Validate: func(d seenDoc) error { return formatnum.Check(path, "schema", d.Schema, fileSchema) },
+		Validate: func(d seenDoc) error { return formatnum.Check(path, "schema", d.Schema, fileSchema, seenOlder...) },
 		Encode:   func(d seenDoc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (seenDoc, error) {
 			var d seenDoc
-			if err := formatnum.CheckJSON(path, "schema", b, fileSchema); err != nil {
+			if err := formatnum.CheckJSON(path, "schema", b, fileSchema, seenOlder...); err != nil {
 				return d, err
 			}
 			return d, strictDecode(b, &d)
@@ -182,7 +201,11 @@ func OpenSeen(stateDir string) (*Seen, error) {
 	return &Seen{store: st}, nil
 }
 
-// Fresh returns the items whose version no notice was made for yet. An unreadable record is an error, so the
+// PatchKey is the key under which the record keeps the patch notice of a service. A variable name has no colon,
+// so it never meets a variable.
+func PatchKey(service string) string { return "service:" + service }
+
+// Fresh returns the items whose version no notice was made for yet. Variable is the key, a variable or a PatchKey. An unreadable record is an error, so the
 // caller does not repeat every notice.
 func (s *Seen) Fresh(stack string, items []Item) ([]Item, error) {
 	d, _, err := s.store.LoadVersioned()
@@ -231,7 +254,8 @@ func CheckFormat(stateDir string) error {
 // upgradeDoc turns an older document into the newest format, one format after the other. From format 1 a channel
 // that selected failed also selects not-ready and ready; from format 2 a channel that selected update-available
 // also selects check-failed; from format 3 every channel has send_logs off; from format 4 every channel has
-// the digest settings of its type (WithDigestDefaults). A channel that selected something else, or nothing, is
+// the digest settings of its type (WithDigestDefaults) and every channel that selected update-available also
+// selects patch-available. A channel that selected something else, or nothing, is
 // left as it is. A later format adds its step as one more call below.
 func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 1 {
@@ -253,6 +277,7 @@ func upgradeDoc(d settingsDoc) settingsDoc {
 		for i, c := range d.Channels {
 			d.Channels[i] = WithDigestDefaults(c, nil, nil)
 		}
+		d = addEventsFor(d, EventUpdateAvailable, EventPatchAvailable)
 		d.Schema = 5
 	}
 	return d
@@ -277,7 +302,7 @@ func CheckFormats(stateDir string) []error {
 	if err := formatnum.CheckFile(filepath.Join(stateDir, settingsFile), "schema", settingsSchema, fileOlder...); err != nil {
 		errs = append(errs, err)
 	}
-	if err := formatnum.CheckFile(filepath.Join(stateDir, seenFile), "schema", fileSchema); err != nil {
+	if err := formatnum.CheckFile(filepath.Join(stateDir, seenFile), "schema", fileSchema, seenOlder...); err != nil {
 		errs = append(errs, err)
 	}
 	return errs

@@ -36,9 +36,10 @@ var updateRunColumns = []string{"stack", "variable", "from", "to", "run", "commi
 const updateLong = "update moves the image version variables of each named stack to the version its settings allow, asking\n" +
 	"the registries now; --version names the version instead, also above the ceiling, for exactly one stack.\n" +
 	"A stack with several image version variables needs --var NAME for the one --version raises, the others\n" +
-	"stay. A variable that is the tag of several images moves to a version all of them have, in one step. The version must be in the registry's tag list, of the same variant and higher than the\n" +
+	"stay. A variable that is the tag of several images moves to a version all of them have, in one step, and the variables of an update group move together in one step (see qhost help stack-settings). The version must be in the registry's tag list, of the same variant and higher than the\n" +
 	"current version. Under update.major stepwise a jump across major versions takes the highest version of\n" +
-	"each major version on the way, one step each.\n\n" +
+	"each major version on the way, one step each. A variable with update.line minor takes one step per\n" +
+	"release line (MAJOR.MINOR) instead, always, also with update.major direct and for --version (see qhost help stack-settings).\n\n" +
 	"Each step first pulls the new version while the stack keeps running; a failed pull fails the step before\n" +
 	"anything is stopped, backed up or committed, and a later attempt may take the version again. Then it\n" +
 	"stops the stack and backs up its data if the stack has backup rules, commits the new version to the\n" +
@@ -53,6 +54,13 @@ const updateLong = "update moves the image version variables of each named stack
 	"anything changes: with one stack the call fails, with several the stack shows as refused with its reason and the\n" +
 	"others still run. The deploy key needs write access to the branch. The command waits until the last\n" +
 	"step is done and exits with 1 when a stack was not updated, otherwise with 4 when one ended not-ready.\n" +
+	"A --version above the ceiling of the stack (for update.ceiling minor: another major version) first shows the\n" +
+	"range, the release notes of the releases above the ceiling with their link and an excerpt about breaking\n" +
+	"changes and migration, and what the HTTP check of the stack proves: qhost does not see changes to the structure\n" +
+	"of an app, such as new required services. At a terminal it asks, default no; without a terminal or with --agent\n" +
+	"it needs --yes, which also answers the question of a script. If the notes cannot be read, the link and\n" +
+	"'release notes not read' are shown and the update can still be confirmed. A version within the ceiling is not\n" +
+	"asked about. Release notes are text from GitHub, not from qhost.\n" +
 	"Run it with sudo; one stack without --version and --var also\n" +
 	"runs without sudo when a grant for update.run covers it (see qhost help grants)."
 
@@ -78,6 +86,11 @@ func newUpdateCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			if err := routeStacks(c, state, engine, args...); err != nil {
 				return err
 			}
+			if target != "" {
+				if err := confirmAboveCeiling(c, program, state, args[0], target, variable); err != nil {
+					return err
+				}
+			}
 			var res control.UpdateRunResult
 			a := control.UpdateRunArgs{Stacks: args, Version: target, Variable: variable}
 			if err := remoteCall(c, state, updateCallLimit, control.UpdateRunCommand, a, &res); err != nil {
@@ -90,6 +103,7 @@ func newUpdateCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			return updateFailure(state, len(res.Stacks), failed, notReady)
 		},
 	}
+	program.AddGate(cmd, cobracli.Gates{Question: true})
 	cmd.Flags().StringVar(&target, "version", "", "the version to move to instead of the one the rules allow")
 	cmd.Flags().StringVar(&variable, "var", "", "the image version variable --version raises, for a stack with several")
 	addEngineFlag(cmd, &engine, stackEngineUsage, stackEngineNote+" Every stack of one call must be in the same engine.")

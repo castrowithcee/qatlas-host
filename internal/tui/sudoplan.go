@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"slices"
 	"strings"
 	"time"
 
@@ -180,6 +179,7 @@ type updateRow struct {
 	Variable       string `json:"variable"`
 	Current        string `json:"current"`
 	Available      string `json:"available"`
+	Next           string `json:"next"`
 	MajorAvailable string `json:"major_available"`
 	Status         string `json:"status"`
 	Checked        string `json:"checked"`
@@ -207,128 +207,9 @@ func updatesOf(rows []updateRow) control.UpdatesResult {
 			su.Error = row.Error
 		case "never-checked", "no-variables":
 		default:
-			su.Items = append(su.Items, control.UpdateInfo{Variable: row.Variable, Image: strings.ReplaceAll(row.Images, ",", ", "), Current: row.Current, Selected: row.Available,
+			su.Items = append(su.Items, control.UpdateInfo{Variable: row.Variable, Image: strings.ReplaceAll(row.Images, ",", ", "), Current: row.Current, Selected: row.Available, Next: row.Next,
 				MajorAvailable: row.MajorAvailable, Status: row.Status, Error: row.Error})
 		}
 	}
 	return res
-}
-
-// askSudoChangelog asks for the release notes the update preview shows; they come from GitHub, so the question says
-// so before it shows the command. The preview opens with the notes once they are read.
-func (m *Model) askSudoChangelog(md *modal, wanted []string) {
-	t := m.text
-	args := []string{"stack", "updates", "--changelog", "--output", "json"}
-	if md.plan.to != nil {
-		// A jump reads the notes up to its target with the command of that name.
-		args = append(append([]string{"stack", "changelog"}, md.plan.sudoFlags()...), "--output", "json")
-	}
-	if len(wanted) == 1 {
-		args = m.engineArgs(md.plan.engineOf(wanted[0]), append(args, "--", wanted[0]))
-	}
-	m.askSudo(sudoAsk{title: textKeyUpdate, question: t.Lookup(textAskChangelog, m.subject(md.plan)),
-		consequence: t.Lookup(textWhatChangelog), remote: t.Lookup(textSudoRemoteGitHub),
-		lead: dialogLines(m.targetDetails(wanted)), args: args,
-		done: func(r sudoRun) tea.Cmd {
-			var rows []changelogRow
-			if !r.decode(&rows) {
-				m.failure = m.errorText(sudoProblem(r.problem))
-				return nil
-			}
-			notes := changelogsOf(rows, m.checkedAt)
-			for _, name := range wanted {
-				e := &changelogEntry{done: true}
-				if n, ok := notes[name]; ok {
-					e.res, e.err = n.res, n.err
-				}
-				md.changelogs[name] = e
-			}
-			if m.setPreviewDialog(md) {
-				m.modal = md
-			}
-			return nil
-		}})
-}
-
-// changelogRow is a row of `stack updates --changelog --output json`.
-type changelogRow struct {
-	Stack     string `json:"stack"`
-	Variable  string `json:"variable"`
-	Current   string `json:"current"`
-	Target    string `json:"target"`
-	Status    string `json:"status"`
-	Version   string `json:"version"`
-	Published string `json:"published"`
-	Name      string `json:"name"`
-	URL       string `json:"url"`
-	Source    string `json:"source"`
-	Link      string `json:"link"`
-	Reason    string `json:"reason"`
-	Omitted   int    `json:"omitted"`
-	Body      string `json:"body"`
-}
-
-// stackNotes is what the rows say of the changelog of one stack.
-type stackNotes struct {
-	res control.ChangelogResult
-	err error
-}
-
-// changelogsOf turns the rows back into one answer per stack: a row that is a release joins the item of its image
-// version variable, the others stand for an item without notes or for a stack that could not be read.
-//
-// The rows do not carry the time of the check. Every row but "never-checked" says the stack was checked, so the time
-// comes from checked, the stored detection the interface holds.
-func changelogsOf(rows []changelogRow, checked func(stack string) time.Time) map[string]stackNotes {
-	out := map[string]stackNotes{}
-	for _, row := range rows {
-		n := out[row.Stack]
-		n.res.Stack = row.Stack
-		switch row.Status {
-		case "unreadable":
-			n.err = sudoProblem(row.Reason)
-		case "never-checked":
-		case "no-updates":
-			n.res.Checked = checked(row.Stack)
-		default:
-			n.res.Checked = checked(row.Stack)
-			i := slices.IndexFunc(n.res.Items, func(it control.ChangelogInfo) bool {
-				return it.Variable == row.Variable && it.Target == row.Target
-			})
-			if i < 0 {
-				i = len(n.res.Items)
-				n.res.Items = append(n.res.Items, control.ChangelogInfo{Variable: row.Variable, Current: row.Current, Target: row.Target,
-					Source: row.Source})
-			}
-			it := &n.res.Items[i]
-			if row.Link != "" {
-				it.Link = row.Link
-			}
-			if row.Reason != "" {
-				it.Reason = row.Reason
-			}
-			if row.Omitted > 0 {
-				it.Omitted = row.Omitted
-			}
-			if row.Status == "release" {
-				rel := control.ChangelogRelease{Version: row.Version, Name: row.Name, URL: row.URL, Body: row.Body}
-				rel.Published, _ = time.Parse(time.RFC3339, row.Published)
-				it.Releases = append(it.Releases, rel)
-			}
-		}
-		out[row.Stack] = n
-	}
-	return out
-}
-
-// checkedAt is when the stored detection last checked the stack for updates; when the interface holds none, the
-// time of now, since the rows of a checked stack only exist after a check.
-func (m *Model) checkedAt(stack string) time.Time {
-	engine := m.stackEngineOf(stack)
-	for _, su := range m.snap.updates.Stacks {
-		if su.Name == stack && inEngine(su.Engine, engine) && !su.Checked.IsZero() {
-			return su.Checked
-		}
-	}
-	return time.Now()
 }

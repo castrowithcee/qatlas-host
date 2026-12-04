@@ -83,8 +83,8 @@ type Config struct {
 	// RunGap is the wait between two runs of the service, whose runs all go through one engine.Queue; zero waits
 	// for nothing. The deploy service sets engine.HostGap.
 	RunGap engine.Gap
-	// Clock drives the poll loop, the maintenance window and the regular registry check; nil means the system
-	// clock. Tests inject their own.
+	// Clock drives the poll loop, the maintenance window, the regular registry check and the notification
+	// digests; nil means the system clock. Tests inject their own.
 	Clock engine.Clock
 	// Notify configures the notification sender; tests give it the roots of a local server and short waits. Its
 	// Redactor is ignored: the service's own redactor is used.
@@ -191,7 +191,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, log)
+	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}
@@ -220,6 +220,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	repo.rootless = rootlessEngine(cfg.Engine)
+	repo.snapshot = eng.Snapshot
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err
 	}
@@ -238,7 +239,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return fmt.Errorf("prepare the maintenance window: %w", err)
 	}
-	win.checkFailed = notifier.checkFailed
+	win.checkFailed, win.patches = notifier.checkFailed, notifier.patchAvailable
 	poll := newPollService(win, cfg.Clock)
 	first.poll = poll
 	if err := registerWindowCommands(registry, win); err != nil {
@@ -247,7 +248,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
-	if err := registerChangeCommands(registry, eng); err != nil {
+	if err := errors.Join(registerCancelCommand(registry, eng), registerChangeCommands(registry, eng)); err != nil {
 		return err
 	}
 	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,
@@ -268,7 +269,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		stackKnown: eng.hasStack, stackSetup: eng.stackSetupWith(cfg.HostBackupOff), log: log,
 	}
 	hooks := &proposalHooks{log: log, stackKnown: eng.hasStack, channelKnown: notifier.hasChannel, grants: grantSvc,
-		currentSettings: eng.currentSettings}
+		currentSettings: eng.currentSettings, stackStatus: eng.stackStatus, updateBase: eng.updateBase, rollbackCheck: eng.rollbackCheck, bindChanges: eng.sourceBindings()}
 	if err := registerProposalCommands(registry, cfg.StateDir, db.passwd, proposalNow, hooks); err != nil {
 		return err
 	}
@@ -297,7 +298,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err != nil {
 		return err
 	}
-	grantSvc.containerStack = containers.ownStack
+	grantSvc.containerStack, upd.grants, upd.changelog.waits.now = containers.ownStack, grantSvc, grantNow
 	projects, _ := cfg.Deployer.(projectRunner)
 	if err := registerInspectCommands(registry, repo, dock, projects, log, hooks); err != nil {
 		return err
@@ -353,7 +354,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		check = kernelPeer
 	}
 	log.Info("service started")
-	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, log, audit)
+	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, eng.runHolds, log, audit)
 	log.Info("service stopped")
 	return nil
 }

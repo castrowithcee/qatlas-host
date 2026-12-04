@@ -41,8 +41,10 @@ func commitAnswer(err error) error {
 		return control.NewError(control.CodeHeadMoved, "the branch moved since the changes were read; nothing was committed, read the changes again")
 	case errors.Is(err, engine.ErrNotChanged), errors.Is(err, gitrepo.ErrNotChanged), errors.Is(err, gitrepo.ErrUnchanged):
 		return control.NewError(control.CodeNotChanged, which+" is not a local change of the stack any more; nothing was committed, read the changes again")
-	case errors.Is(err, gitrepo.ErrUnmerged), errors.Is(err, gitrepo.ErrExcluded), errors.Is(err, gitrepo.ErrNotRegular):
-		return control.NewError(control.CodeInvalid, which+" has an unresolved merge, is the host's own or is not a regular file; nothing was committed")
+	case errors.Is(err, gitrepo.ErrUnmerged):
+		return control.NewError(control.CodeInvalid, which+" has an unresolved merge; nothing was committed, 'qhost source abort' takes the folder back to before it")
+	case errors.Is(err, gitrepo.ErrExcluded), errors.Is(err, gitrepo.ErrNotRegular):
+		return control.NewError(control.CodeInvalid, which+" is the host's own or is not a regular file; nothing was committed")
 	case errors.Is(err, engine.ErrUnreadable):
 		return control.NewError(control.CodeUnreadable, "a stack of the files does not load, so nothing was committed: "+
 			strings.TrimPrefix(printable(err.Error()), "the stack cannot be read: "))
@@ -51,7 +53,7 @@ func commitAnswer(err error) error {
 	case errors.Is(err, gitrepo.ErrPushRejected):
 		return control.NewError(control.CodePushRejected, "the remote branch moved and the changes could not be pushed on top of it; nothing was committed, read the changes again")
 	case errors.As(err, &refused):
-		return control.NewError(control.CodePushRejected, refusedText(refused)+"; nothing was committed")
+		return control.NewError(control.CodePushRejected, refusedText(refused)+"; nothing was committed"+wayPushRemote)
 	case strings.HasPrefix(err.Error(), "push failed"):
 		return pushFailure(err, "nothing was committed")
 	}
@@ -81,11 +83,17 @@ func commitHandler(eng *sourceSet) control.Command {
 		if !commitIDRe.MatchString(a.Head) {
 			return nil, control.NewError(control.CodeInvalid, "the head must be a full commit id")
 		}
+		if _, granted := grantOf(ctx); granted && a.Force {
+			return nil, control.NewError(control.CodeNotRoot, "only root can override a lock")
+		}
 		e, err := eng.folderEngine(a.Path)
 		if err != nil {
 			return nil, err
 		}
-		commit, err := e.CommitChanges(ctx, a.Head, a.Files, committer(a.SudoUID))
+		if err := checkBinding(ctx, e, a.Binding, a.Files, true); err != nil {
+			return nil, err
+		}
+		commit, err := e.CommitChanges(ctx, a.Head, a.Files, committer(a.SudoUID), a.Force)
 		if err != nil {
 			return nil, commitAnswer(err)
 		}

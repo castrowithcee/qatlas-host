@@ -177,7 +177,6 @@ func TestCommitRefusalsAreShownInWords(t *testing.T) {
 		control.CodePushRejected: "the remote refused the push",
 		control.CodeHeadMoved:    "the folder moved on since the list was read",
 		control.CodeNotChanged:   "the list no longer matches the changes",
-		control.CodeUnreadable:   "a stack of the files no longer loads",
 		control.CodeRunActive:    "a run of a stack of the files is under way",
 	} {
 		b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: code, Message: "invented reason " + code}}
@@ -191,7 +190,7 @@ func TestCommitRefusalsAreShownInWords(t *testing.T) {
 
 	sudo, f := changesModel(t, changesBackend(), false)
 	f.runErr = errors.New("exit status 1")
-	for code, words := range map[string]string{"secrets-found": "would push secret-like files", "config-invalid": "no longer loads"} {
+	for code, words := range map[string]string{"secrets-found": "would push secret-like files"} {
 		f.stderr = "qhost: " + code + ": invented reason of the command\n"
 		send(sudo, ">", "y")
 		containsFlat(t, sudo, "Nothing was committed", words, "invented reason of the command")
@@ -251,4 +250,102 @@ func TestChangesOpenFromTheBrowserAndByClick(t *testing.T) {
 	if m.shownChanges() != nil || m.shownStackFiles() == nil {
 		t.Fatalf("esc did not lead back to the browser:\n%s", m.render())
 	}
+}
+
+// conflictBackend is changesBackend with an open merge that leaves compose.yaml unmerged.
+func conflictBackend() *fakeBackend {
+	b := changesBackend()
+	b.changes[stackDir][1].Kind = control.ChangeConflict
+	b.operations = map[string]string{stackDir: "merge"}
+	return b
+}
+
+// A conflict shows its operation and marks the unmerged path; the action to abort it exists only then.
+func TestConflictIsShownAndAbortOnlyThere(t *testing.T) {
+	m, _ := changesModel(t, conflictBackend(), false)
+	containsFlat(t, m, "Merge open", "! conflict", "abort conflict")
+	clean, _ := changesModel(t, changesBackend(), false)
+	if strings.Contains(clean.render(), "abort conflict") || strings.Contains(clean.render(), "Merge open") {
+		t.Fatalf("a folder without conflict offers the abort:\n%s", clean.render())
+	}
+	send(clean, abortKey)
+	if clean.modal != nil {
+		t.Fatalf("the abort key asked without a conflict:\n%s", clean.render())
+	}
+	de := newTestModel(t, i18n.German, conflictBackend(), wideWidth, 40)
+	de.euid = func() int { return 1000 }
+	send(de, "up", "=")
+	containsFlat(t, de, "Merge offen", "Konflikt abbrechen")
+}
+
+// Without root the abort asks with the operation, the paths and the warning, and runs the exact command; as root the
+// service gets the operation and paths as read. Afterwards the list is read again.
+func TestAbortConflictAsksAndRunsTheCommand(t *testing.T) {
+	m, f := changesModel(t, conflictBackend(), false)
+	f.reports = func([]string) string { return jsonOf(t, control.SourceAbortResult{Path: stackDir, Operation: "merge"}) }
+	send(m, abortKey)
+	containsFlat(t, m, "Abort the conflict in "+stackDir+"?", "Merge open", composeFile, "resolution made by hand", "is lost")
+	want := []string{"source", "abort", "--yes", "--output", "json", "--", stackDir}
+	showsCommand(t, m, want)
+	send(m, "n")
+	if len(commandsOf(f)) != 0 {
+		t.Fatalf("cancel ran %q", commandsOf(f))
+	}
+
+	b := conflictBackend()
+	root, _ := changesModel(t, b, true)
+	send(root, abortKey, "y")
+	if len(b.aborts) != 1 || b.aborts[0].Path != stackDir || b.aborts[0].Operation != "merge" || !slices.Equal(b.aborts[0].Files, []string{composeFile}) {
+		t.Fatalf("aborts %+v", b.aborts)
+	}
+	if root.sf.changes.hasConflict() || len(root.sf.changes.res.Changes) != 1 {
+		t.Fatalf("the list did not come back without the conflict:\n%s", root.render())
+	}
+}
+
+// Commit and discard of a folder with a conflict point to the abort instead of a raw error.
+func TestConflictRefusalsPointToTheAbort(t *testing.T) {
+	refusal := &control.Error{Code: control.CodeInvalid, Message: "unresolved merge; 'qhost source abort' takes the folder back"}
+	b := conflictBackend()
+	m, _ := changesModel(t, b, true)
+	for _, key := range []string{">", "d"} {
+		b.errs = map[string]error{"sourcecommit:" + stackDir: refusal, "sourcediscard:" + stackDir: refusal}
+		send(m, key, "y")
+		containsFlat(t, m, "unresolved conflict", "Abort it with "+abortKey)
+	}
+	sudo, f := changesModel(t, conflictBackend(), false)
+	f.runErr = errors.New("exit status 1")
+	f.stderr = "qhost: invalid-argument: unresolved merge; 'qhost source abort' takes the folder back\n"
+	for _, key := range []string{">", "d"} {
+		send(sudo, key, "y")
+		containsFlat(t, sudo, "unresolved conflict", "Abort it with "+abortKey)
+	}
+}
+
+// A refusal because a stack does not load leads to a second question with a warning; only its yes commits with
+// the override.
+func TestCommitOfAStackThatDoesNotLoadAsksASecondTimeWithAWarning(t *testing.T) {
+	b := changesBackend()
+	b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: control.CodeUnreadable, Message: "invented reason"}}
+	root, _ := changesModel(t, b, true)
+	send(root, ">", "y")
+	containsFlat(t, root, "Commit anyway", "does not load", "Warning", "action log", "invented reason")
+	send(root, "n")
+	if len(b.commits) != 0 {
+		t.Fatalf("commits after no: %+v", b.commits)
+	}
+	send(root, ">", "y")
+	containsFlat(t, root, "Commit anyway", "Warning")
+	b.errs = nil
+	send(root, "y")
+	if len(b.commits) != 1 || !b.commits[0].Force {
+		t.Fatalf("commits: %+v", b.commits)
+	}
+
+	sudo, f := changesModel(t, changesBackend(), false)
+	f.runErr = errors.New("exit status 1")
+	f.stderr = "qhost: config-invalid: invented reason of the command\n"
+	send(sudo, ">", "y")
+	containsFlat(t, sudo, "Commit anyway", "Warning")
+	showsCommand(t, sudo, []string{"source", "commit", "--head", commitA, "--output", "json", "--force", "--", stackDir, envFile, composeFile})
 }

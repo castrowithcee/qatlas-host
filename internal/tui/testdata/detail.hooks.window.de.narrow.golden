@@ -1,8 +1,8 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-     [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+     [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
   Modus    automatisch                                  
@@ -61,4 +61,4 @@
 │ Deploy  geht                                         │
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
-R Neu laden  q Beenden  ? Hilfe  k Tasten               
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

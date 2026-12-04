@@ -32,3 +32,17 @@ func TestUpdateRowsShowTheErrorOfTheFailedImage(t *testing.T) {
 		t.Fatalf("rows = %v", rows)
 	}
 }
+
+func TestUpdateRowsShowAGroupAsOneRow(t *testing.T) {
+	up := func(variable, image string) control.UpdateInfo {
+		return control.UpdateInfo{Variable: variable, Image: image, Group: "acme", Current: "1.0.0", Selected: "1.3.0", Status: "update"}
+	}
+	res := control.UpdatesResult{Stacks: []control.StackUpdates{{Name: "s", Checked: time.Now(), Items: []control.UpdateInfo{
+		up("SCHED_VERSION", "reg.example.test/acme/sched"), up("RUNNER_VERSION", "reg.example.test/acme/runner"),
+		{Variable: "DB_VERSION", Image: "reg.example.test/other/db", Current: "1.0.0", Selected: "1.0.0", Status: "current"},
+	}}}}
+	rows := updateRows(res)
+	if len(rows) != 2 || rows[0]["variable"] != "SCHED_VERSION,RUNNER_VERSION" || rows[0]["group"] != "acme" || rows[1]["group"] != nil {
+		t.Fatalf("rows = %v", rows)
+	}
+}

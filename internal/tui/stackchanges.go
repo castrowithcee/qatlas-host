@@ -23,7 +23,7 @@ const (
 )
 
 func changesKeys() []kittui.Action {
-	return []kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "="), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}
+	return append([]kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "="), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}, append(abortKeys(), resolveKeys()...)...)
 }
 
 // opChanges labels the writes of the view; no branch reads it, so it shares the one of the return.
@@ -108,7 +108,8 @@ func (m *Model) openChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 		m.fillChanges()
 	}
 	c.open, c.folder, c.diff, c.want, c.commitAsk = true, f, nil, stack, false
-	return m.readChanges()
+	// The accounts are what the editor of a conflict file runs as under root.
+	return tea.Batch(m.readChanges(), m.loadSystem(false))
 }
 
 // changesMsg carries the changes of the folder the view shows, with the head of the folder read before them.
@@ -171,6 +172,8 @@ func (m *Model) fillChanges() {
 			kind = t.Lookup(textChangeNew)
 		case control.ChangeDeleted:
 			kind = t.Lookup(textChangeDeleted)
+		case control.ChangeConflict:
+			kind = "! " + t.Lookup(textChangeConflict)
 		}
 		items[i] = kittui.ListItem{ID: kittui.ItemID(ch.Path), Cells: []string{ch.Path, kind, ch.Stack}}
 	}
@@ -225,8 +228,10 @@ func (m *Model) changesAction(c *stackChanges, id kittui.ActionID) (tea.Cmd, boo
 		return m.askDiscard(), true
 	case id == actCommit && len(c.res.Changes) > 0:
 		return m.askCommit(), true
+	case id == actAbort && c.hasConflict():
+		return m.askAbort(), true
 	}
-	return nil, false
+	return m.resolveAction(c, id)
 }
 
 // changesBack is esc in the view: it clears a search, closes the diff, and leaves the view from the list.
@@ -264,11 +269,19 @@ func (m *Model) stackChangesFooter(c *stackChanges) []kittui.Hint {
 // changesButtons are the actions of the list that its button row offers to a click.
 func (m *Model) changesButtons(c *stackChanges) []kittui.Hint {
 	var out []kittui.Hint
+	merge := c.openMerge()
 	if _, ok := m.selectedChange(); ok {
-		out = append(out, kittui.Hint{Action: actEnter, Label: textKeyDiff}, kittui.Hint{Action: actRemove, Label: textKeyDiscard})
+		out = append(out, kittui.Hint{Action: actEnter, Label: textKeyDiff})
+		if !merge {
+			out = append(out, kittui.Hint{Action: actRemove, Label: textKeyDiscard})
+		}
 	}
-	if len(c.res.Changes) > 0 {
+	if len(c.res.Changes) > 0 && !merge {
 		out = append(out, kittui.Hint{Action: actCommit, Label: textKeyCommit})
+	}
+	out = append(out, m.resolveButtons(c)...)
+	if c.hasConflict() {
+		out = append(out, kittui.Hint{Action: actAbort, Label: textKeyAbort})
 	}
 	return out
 }
@@ -283,6 +296,9 @@ func (m *Model) stackChangesView(c *stackChanges, width, height int) string {
 	head := []string{m.line(detailMargin, kittui.StyleActive, t.Lookup(textChangesOf, c.folder.Path), width)}
 	if !c.read.loaded {
 		head = append(head, m.partLines(c.read, width)...)
+	}
+	if c.hasConflict() {
+		head = append(head, m.wrapped(detailMargin, kittui.StyleFail, m.conflictWarning(c), width)...)
 	}
 	if c.res.Truncated {
 		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, t.Lookup(textChangesCut), width)...)

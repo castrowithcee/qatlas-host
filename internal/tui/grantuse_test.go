@@ -31,7 +31,7 @@ func TestCoveredStackActionCallsTheServiceWithoutSudo(t *testing.T) {
 		taps                           int
 	}{
 		{"restart", control.GrantActionStackRestart, "Z", "restart:demo-stack", "restarted", 1},
-		{"update", control.GrantActionUpdateRun, "U", "update:demo-stack", "APP_VERSION: 1.4.2 -> 1.5.0", 1},
+		{"update", control.GrantActionUpdateRun, "u", "update:demo-stack", "APP_VERSION: 1.4.2 -> 1.5.0", 1},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := demoBackend()

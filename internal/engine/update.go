@@ -17,14 +17,41 @@ const envName = ".env"
 
 // Errors an update is refused with before anything changes.
 var (
-	ErrNotDeployed = errors.New("the stack was never deployed; deploy it first")
+	ErrNotDeployed = errors.New("the stack was never deployed; deploy it first with 'qhost stack deploy'")
 	ErrUndeployed  = errors.New("the stack has changes on the branch that are not deployed; deploy them first")
 	ErrStalePlan   = errors.New("the stack changed since its update was planned")
 )
 
-// VersionStep is one step of an update: the image version variable moves from one version to the next.
+// VersionStep is one step of an update: the image version variable moves from one version to the next. Also
+// are the further variables of the same update group, which move in the same step from the same version to
+// the same one; a step without a group has none.
 type VersionStep struct {
 	Variable, From, To string
+	Also               []string
+}
+
+// Variables are the variables the step moves, the first one leading.
+func (s VersionStep) Variables() []string { return append([]string{s.Variable}, s.Also...) }
+
+// Names is Variables joined by commas, the way a group is shown.
+func (s VersionStep) Names() string { return strings.Join(s.Variables(), ",") }
+
+// each splits the step into one step per variable.
+func (s VersionStep) each() []VersionStep {
+	out := make([]VersionStep, 0, 1+len(s.Also))
+	for _, v := range s.Variables() {
+		out = append(out, VersionStep{Variable: v, From: s.From, To: s.To})
+	}
+	return out
+}
+
+// text is the step as the run log's head names it: "VAR from -> to", one such part per variable.
+func (s VersionStep) text() string {
+	parts := make([]string, 0, 1+len(s.Also))
+	for _, v := range s.Variables() {
+		parts = append(parts, v+" "+s.From+" -> "+s.To)
+	}
+	return strings.Join(parts, ", ")
 }
 
 // StepResult is the outcome of one step of an update. Run is empty for a step that was not attempted; Commit
@@ -69,7 +96,7 @@ func (e *Engine) CheckUpdate(ctx context.Context, name string) (stacks.Stack, er
 }
 
 // Update runs the steps one after another on the stack, each as a run of its own with trigger update: pull of
-// the new version, stop, backup, a commit that sets the variable in the stack's .env pushed to the branch, the
+// the new version, stop, backup, a commit that sets the variable (all variables of a group step) in the stack's .env pushed to the branch, the
 // working copy moved to it, up and check. A step that fails is rolled back like any run, and the later steps
 // are not attempted; the steps before it stay deployed. The stack's slot is held from the first step to the
 // last, so no other run of it starts in between.
@@ -128,7 +155,7 @@ func (e *Engine) UpdateWhile(ctx context.Context, name string, steps []VersionSt
 		last := i == len(steps)-1 || out.result != ResultSucceeded
 		rec := r.record(out, last)
 		slotFree = last
-		e.notify(Event{Kind: rec.Result, Stack: rec.Stack, Run: rec.ID, Commit: rec.Commit, Error: rec.Error})
+		e.notify(r.event(rec, out))
 		results[i].Run, results[i].Commit, results[i].Result, results[i].Error = rec.ID, rec.Commit, rec.Result, rec.Error
 		if rec.Result != ResultSucceeded {
 			break
@@ -204,15 +231,17 @@ func (e *Engine) updateBase(ctx context.Context, b Binding, name, folder, head s
 func checkPlan(st stacks.Stack, steps []VersionStep) error {
 	values := map[string]string{}
 	for _, img := range st.Images {
-		if img.Source == stacks.SourceEnv {
+		if img.Source != stacks.SourceUnset {
 			values[img.Var] = img.Value
 		}
 	}
 	for _, s := range steps {
-		if v, ok := values[s.Variable]; !ok || v != s.From || s.To == "" || s.To == s.From {
-			return ErrStalePlan
+		for _, name := range s.Variables() {
+			if v, ok := values[name]; !ok || v != s.From || s.To == "" || s.To == s.From {
+				return ErrStalePlan
+			}
+			values[name] = s.To
 		}
-		values[s.Variable] = s.To
 	}
 	return nil
 }
@@ -289,25 +318,39 @@ func (r *run) advance(ctx context.Context) error {
 	return r.follow(ctx, at, what)
 }
 
-// commitEdit is the message and the .env edit of the run's version commit: one variable for an update step,
-// every variable of a return.
+// commitEdit is the message and the .env edit of the run's version commit: the variables of an update step
+// (one, or those of its group), every variable of a return. A variable without a line in .env gets one, and the message names it; a return
+// removes the line its update added.
 func (r *run) commitEdit() (string, func([]byte) ([]byte, error)) {
-	steps, verb := []VersionStep{*r.change}, "Update"
+	steps, verb := r.change.each(), "Update"
+	var unset []string
 	if r.back != nil {
-		steps, verb = r.back.changes, "Return"
+		steps, verb, unset = r.back.changes, "Return", r.back.unset
 	}
 	parts := make([]string, len(steps))
 	for i, s := range steps {
 		parts[i] = fmt.Sprintf("%s from %s to %s", s.Variable, s.From, s.To)
+		_, has := r.st.Env[s.Variable]
+		switch {
+		case slices.Contains(unset, s.Variable):
+			parts[i] += fmt.Sprintf(" (removed the line %s from %s)", s.Variable, envName)
+		case !has:
+			parts[i] += fmt.Sprintf(" (added the line %s=%s to %s)", s.Variable, r.envValue(s.Variable, s.To), envName)
+		}
 	}
 	message := fmt.Sprintf("%s %s %s", verb, r.st.Name, strings.Join(parts, "; "))
 	if r.back != nil && r.back.message != "" {
 		message = r.back.message
 	}
 	edit := func(old []byte) ([]byte, error) {
-		var err error
 		for _, s := range steps {
-			if old, err = envfile.Set(old, s.Variable, s.To); err != nil {
+			var err error
+			if slices.Contains(unset, s.Variable) {
+				old, err = envfile.Remove(old, s.Variable)
+			} else {
+				old, err = r.setVersion(old, s)
+			}
+			if err != nil {
 				return nil, err
 			}
 		}
@@ -341,7 +384,7 @@ func (r *run) unchangedOnBranch(ctx context.Context) error {
 		return err
 	}
 	if ok, err := wc.IsAncestor(ctx, head, remote); err != nil || !ok {
-		return errors.Join(errors.New("the working copy has commits the branch lacks and cannot follow a new commit; nothing was pushed"), err)
+		return errors.Join(errDiverged, err)
 	}
 	if remote == r.deployed {
 		return nil

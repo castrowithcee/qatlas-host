@@ -112,15 +112,15 @@ func (d *Detector) PromoteDigest() engine.ManifestDigest {
 // variable, or the stack's only one when variable is empty; no other variable is considered. A move across
 // major versions under update.major stepwise visits the highest version of every major version on the way.
 // A variable that is the tag of several images only moves to a version every one of them has, and a failed
-// listing of any of them fails the variable. The variables keep the order of the stack's images; a stack with nothing to update has no steps. It only
-// reads.
+// listing of any of them fails the variable. The variables of an update group move together in one step
+// (VersionStep.Also), to a version all of them have; a group whose variables are not on one version is refused,
+// and so is the group when one of its variables cannot be written. A version locked for any of them cuts the
+// path for all. The steps keep the order of the stack's images, a group at its first variable; a stack with
+// nothing to update has no steps. It only reads.
 //
 // Without target, a variable is left out when its path would visit the version failed[variable], a version
 // whose update failed and was rolled back; failed is not consulted with target.
 func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable string, failed map[string]string) ([]engine.VersionStep, error) {
-	refuse := func(variable, text string) error {
-		return &PlanError{Kind: PlanRefused, Variable: variable, Text: text}
-	}
 	if err := updatable(st); err != nil {
 		return nil, err
 	}
@@ -138,43 +138,98 @@ func (d *Detector) Plan(ctx context.Context, st stacks.Stack, target, variable s
 	}
 
 	run := &run{d: d, clients: map[string]*registry.Client{}, creds: map[string]error{}, tags: map[string]tagResult{}}
-	stepwise := st.Rules.Update.Major == stacks.MajorStepwise
 	var steps []engine.VersionStep
+	var done []string
 	for _, img := range vars {
-		tags, err := run.variableTags(ctx, st, img.Var)
+		if slices.Contains(done, img.Var) {
+			continue
+		}
+		members := groupMembers(st, img)
+		for _, m := range members {
+			done = append(done, m.Var)
+		}
+		got, err := run.planGroup(ctx, st, members, target, failed)
 		if err != nil {
 			return nil, err
 		}
-		in := version.Input{Current: img.Value, Candidates: tags, Ceiling: st.Rules.Update.Ceiling, Filter: st.Rules.Update.Tags[img.Var]}
-		to := target
-		if to == "" {
-			sel, err := version.Select(in)
-			if err != nil {
-				return nil, refuse(img.Var, textBadCeiling)
-			}
-			if sel.Status != version.StatusUpdate {
-				continue
-			}
-			to = sel.Selected
-		}
-		path, err := version.Path(in, to, stepwise)
-		if err != nil {
-			// Path's errors are fixed texts.
-			return nil, &PlanError{Kind: PlanVersion, Variable: img.Var, Text: err.Error()}
-		}
-		if target == "" && failed[img.Var] != "" && slices.Contains(path, failed[img.Var]) {
-			continue
-		}
-		if img.Source != stacks.SourceEnv {
-			return nil, refuse(img.Var, "the version is not set in the stack's .env")
-		}
-		from := img.Value
-		for _, v := range path {
-			steps = append(steps, engine.VersionStep{Variable: img.Var, From: from, To: v})
-			from = v
-		}
+		steps = append(steps, got...)
 	}
 	return steps, nil
+}
+
+// planGroup returns the steps of one variable and the variables that move with it, the first of members
+// leading, or none when there is nothing to update.
+func (r *run) planGroup(ctx context.Context, st stacks.Stack, members []stacks.ImageVar, target string, failed map[string]string) ([]engine.VersionStep, error) {
+	img := members[0]
+	refuse := func(variable, text string) error {
+		return &PlanError{Kind: PlanRefused, Variable: variable, Text: text}
+	}
+	for _, m := range members[1:] {
+		if m.Value != img.Value {
+			return nil, refuse(m.Var, "it is in the update group with "+clip(img.Var)+", which has another version")
+		}
+	}
+	tags, err := r.variableTags(ctx, st, img.Var)
+	if err != nil {
+		return nil, err
+	}
+	in := version.Input{Current: img.Value, Candidates: tags, Ceiling: st.Rules.Update.Ceiling, Filter: st.Rules.Update.Tags[img.Var],
+		LineMinor: st.Rules.Update.Line[img.Var] == stacks.LineMinor}
+	to := target
+	if to == "" {
+		sel, err := version.Select(in)
+		if err != nil {
+			return nil, refuse(img.Var, textBadCeiling)
+		}
+		if sel.Status != version.StatusUpdate {
+			return nil, nil
+		}
+		to = sel.Selected
+	}
+	path, err := version.Path(in, to, st.Rules.Update.Major == stacks.MajorStepwise)
+	if err != nil {
+		// Path's errors are fixed texts.
+		return nil, &PlanError{Kind: PlanVersion, Variable: img.Var, Text: err.Error()}
+	}
+	var also []string
+	for _, m := range members {
+		path = beforeLocked(path, target, failed[m.Var])
+		if m.Var != img.Var {
+			also = append(also, m.Var)
+		}
+	}
+	if len(path) == 0 {
+		return nil, nil
+	}
+	if m, text := firstNotWritable(st, members); text != "" {
+		return nil, refuse(m, text)
+	}
+	var steps []engine.VersionStep
+	from := img.Value
+	for _, v := range path {
+		steps = append(steps, engine.VersionStep{Variable: img.Var, Also: also, From: from, To: v})
+		from = v
+	}
+	return steps, nil
+}
+
+// firstNotWritable returns the first variable of members that an update cannot write, and why.
+func firstNotWritable(st stacks.Stack, members []stacks.ImageVar) (variable, text string) {
+	for _, m := range members {
+		if text := notWritable(st, m); text != "" {
+			return m.Var, text
+		}
+	}
+	return "", ""
+}
+
+// beforeLocked cuts the path before the locked version, which is never planned automatically; a target given by
+// hand ignores the lock.
+func beforeLocked(path []string, target, locked string) []string {
+	if i := slices.Index(path, locked); target == "" && locked != "" && i >= 0 {
+		return path[:i]
+	}
+	return path
 }
 
 // narrow returns the one variable a target applies to: the one named by variable, or the only one.

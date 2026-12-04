@@ -29,6 +29,9 @@ type fileEdit struct {
 	// viaSudo says the text was read through sudo, which a preview of the file would need again.
 	viaSudo bool
 	text    []byte
+	// after, when set, runs once the file is as the person wants it: written, or left unchanged by the editor. It
+	// replaces what the place runs after a write.
+	after func() tea.Cmd
 }
 
 // The messages of the editor, which Update hands to applyEdit.
@@ -138,7 +141,11 @@ func (m *Model) applyEdit(msg tea.Msg) tea.Cmd {
 			return m.applyEditRead(e, msg)
 		}
 	case exteditor.UnchangedMsg:
+		after := e.after
 		m.endEdit()
+		if after != nil {
+			return after()
+		}
 	case exteditor.FailedMsg:
 		m.endEdit()
 		m.failure = t.Lookup(kittui.TextError, t.Lookup(textEditFailed, e.path, msg.Err.Error()))
@@ -264,7 +271,15 @@ func (m *Model) askFileWrite(e *fileEdit) {
 	e.dir.remove()
 	// file.write always reads standard input, so an emptied text still gets one rather than the terminal.
 	a := hostAsk{id: hostchange.ActionFileWrite, args: hostchange.FileArgs(e.path), secret: e.text, emptyInput: true,
-		question: t.Lookup(textAskFileWrite, e.path), then: func(applied bool) tea.Cmd { return m.afterFileWrite(p, e.path, e.viaSudo, applied) }}
+		question: t.Lookup(textAskFileWrite, e.path), then: func(applied bool) tea.Cmd {
+			if e.after != nil {
+				if applied {
+					return e.after()
+				}
+				return nil
+			}
+			return m.afterFileWrite(p, e.path, e.viaSudo, applied)
+		}}
 	if hostchange.IsSystemPath(e.path) {
 		a.risk = t.Lookup(textRiskFileWriteSystem)
 	}

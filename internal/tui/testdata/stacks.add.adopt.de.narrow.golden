@@ -1,4 +1,4 @@
-◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+◆ qhost                             ⠋ Lauf web-shop 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   ⚠ Den Klon /srv/clone-example mit der Adresse         
@@ -21,4 +21,4 @@
       funktioniert: deploy                              
                                                         
   Änderungen nach Ja                                    
-y weiter  n/esc/enter abbrechen  ? Hilfe  k Tasten      
+y weiter  n/esc/enter abbrechen  ? Hilfe  k Aktionen    

@@ -93,16 +93,22 @@ type fakeBackend struct {
 	// service and that nothing else did.
 	credSets []control.CredentialSetArgs
 	adds     []control.NotifyAddArgs
+	sets     []control.NotifySetArgs
 	windows  []control.WindowSetArgs
 
 	// secrets holds the key names by stack; secretSets and restores record the writes in order.
 	secrets    map[string][]string
 	secretSets []control.SecretSetArgs
-	restores   []control.BackupRestoreArgs
+	// secretWarns makes SecretSet answer with a warning for the key.
+	secretWarns map[string]bool
+	restores    []control.BackupRestoreArgs
 	// returns records the calls of Return; returnRes, when set, is the answer.
 	returns   []control.ReturnArgs
 	checks    []control.ReturnArgs
 	returnRes *control.ReturnRunResult
+	// returnHead is the head ReturnCheck answers; noRestore makes a check with the data restored fail, as a run without a backup does.
+	returnHead string
+	noRestore  bool
 	promoteFake
 	// stackSettings: settings by stack (none: only deployed); stackBackup: the effective backup the read reports (none: older
 	// service); settingsSets, settingsRemoves: the writes; errs "settings:<stack>", "settingsset:<stack>", "settingsremove:<stack>".
@@ -771,8 +777,15 @@ func (f *fakeBackend) ReturnCheck(_ context.Context, args control.ReturnArgs) (c
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.checks = append(f.checks, args)
-	return control.ReturnCheckResult{Stack: args.Stack, Run: args.Run, Data: args.Data,
-		Steps: []control.ReturnStepInfo{{Variable: "APP_VERSION", From: "2.0.0", To: "1.9.0"}, {Variable: "DB_VERSION", From: "16.2", To: "16.1"}}}, nil
+	if f.noRestore && args.Data == control.ReturnRestoreData {
+		return control.ReturnCheckResult{}, control.NewError(control.CodeInternal, "the run made no backup")
+	}
+	res := control.ReturnCheckResult{Stack: args.Stack, Run: args.Run, Data: args.Data, Head: f.returnHead,
+		Steps: []control.ReturnStepInfo{{Variable: "APP_VERSION", From: "2.0.0", To: "1.9.0"}, {Variable: "DB_VERSION", From: "16.2", To: "16.1"}}}
+	if args.Data == control.ReturnRestoreData {
+		res.Backup = "20261030T140200Z-backup"
+	}
+	return res, nil
 }
 
 func (f *fakeBackend) Return(ctx context.Context, args control.ReturnArgs) (control.ReturnRunResult, error) {

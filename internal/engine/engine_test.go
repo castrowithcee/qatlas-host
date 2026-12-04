@@ -34,6 +34,7 @@ type fakeCopy struct {
 	head, remote string
 	bases        map[string]string // commit id to the base it was built on
 	changes      []gitrepo.Change
+	conflict     gitrepo.Conflict
 	pathsErrs    []error // one per CommitPaths call, nil once used up
 	pathsCalls   []pathsCall
 	folders      map[[2]string][]string
@@ -66,6 +67,7 @@ type fakeCopy struct {
 	calls         []string
 	fastForwarded int
 	ffTo          []string
+	follow        followFake
 }
 
 type revertCall struct{ Stack, Deployed, Failed, Reason, Base string }

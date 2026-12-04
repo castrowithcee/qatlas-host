@@ -106,8 +106,8 @@ func parseTag(tag string) (parsedTag, parseKind) {
 	return p, kindOK
 }
 
-// sameLine reports whether b has the prefix, variant and build marker of a: the tags that are compared.
-func (a parsedTag) sameLine(b parsedTag) bool {
+// sameVariant reports whether b has the prefix, variant and build marker of a: the tags that are compared.
+func (a parsedTag) sameVariant(b parsedTag) bool {
 	return a.prefix == b.prefix && a.variant == b.variant && a.buildMark == b.buildMark
 }
 

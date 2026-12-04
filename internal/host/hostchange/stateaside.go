@@ -53,7 +53,7 @@ func checkAsidePaths(src, dst string) error {
 		return err
 	}
 	if !isStateFile(src) {
-		return Refusef("%s is not a stored state file of qhost; only those are set aside", src)
+		return Refusef("%s is not a stored state file of qhost; only those are set aside"+reasonStateFile, src)
 	}
 	if rest, ok := strings.CutPrefix(dst, src+".aside-"); !ok || !asideSuffix.MatchString(rest) {
 		return Argf("the new name must be the file name, \".aside-\" and a UTC time stamp such as 20300102T030405Z")
@@ -99,7 +99,7 @@ func requirePlainFile(path string) error {
 	case err != nil:
 		return fmt.Errorf("read %s: %w", path, err)
 	case n.kind != kindFile:
-		return Refusef("%s is not a regular file (a link is not followed); it is not set aside", path)
+		return Refusef("%s is not a regular file (a link is not followed); it is not set aside"+reasonStateLink, path)
 	}
 	return nil
 }

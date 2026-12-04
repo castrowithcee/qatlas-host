@@ -37,7 +37,9 @@ type windowService struct {
 	clock window.Clock
 	// checkFailed, when set, is told each stack whose registry check still failed at the end of the repeats, with
 	// the stored error text of each failed variable.
-	checkFailed func(stack, reason string)
+	checkFailed func(stack, reason string, inRow int)
+	// results are the notes of the opening that runs, see record; only run touches them.
+	results map[string]engine.WindowResult
 }
 
 // stackUpdater reports and updates the stacks a scheduled registry check found updates for: the maintenance
@@ -47,6 +49,10 @@ type stackUpdater struct {
 	log    *slog.Logger
 	label  string
 	notify func(UpdateNotice)
+	// patches, when set, is told the patches of fixed tags a check found for a stack, in every mode.
+	patches func(stack string, notes []engine.PatchNote)
+	// outcome, when set, is told the result a stack got in the maintenance window, see record.
+	outcome func(stack string, r engine.WindowResult)
 	// promoted is shared by the copies of the updater, so the window and the regular check report a version once.
 	promoted *promoteSeen
 }
@@ -56,6 +62,7 @@ func newWindowService(stateDir, hostFile string, hostPoll time.Duration, upd *up
 		clock = systemClock{}
 	}
 	w := &windowService{stackUpdater: stackUpdater{upd: upd, log: log, label: "maintenance window", notify: notify, promoted: &promoteSeen{}}, clock: clock}
+	w.outcome = w.setResult
 	sched, err := window.New(window.Config{StateDir: stateDir, HostFile: hostFile, HostPoll: hostPoll, Job: w.run, Clock: clock, Logger: log})
 	if err != nil {
 		return nil, err
@@ -159,6 +166,8 @@ func windowResult(st window.Status) control.WindowResult {
 // not be reached is asked again after the others, see retry. When the repeats end, every stack whose check still
 // carries an error is reported, see reportCheckFailed; nothing is reported when ctx has ended.
 func (w *windowService) run(ctx context.Context, open func() bool) {
+	w.results = nil
+	defer w.storeResults()
 	list, err := w.upd.loadStacks("")
 	if err != nil {
 		w.log.Warn("maintenance window: the stacks cannot be read; nothing is checked or updated", "error", err)
@@ -193,22 +202,16 @@ func (w *windowService) run(ctx context.Context, open func() bool) {
 	w.upd.recheck(ctx, updated)
 }
 
-func appendIf(list []string, name string, ok bool) []string {
-	if ok {
-		return append(list, name)
-	}
-	return list
-}
-
 // handle treats one stack with its fresh check: it is skipped, reported in manual mode, or updated in automatic
 // mode unless halt forbids it. It tells whether a step succeeded and whether a step ended not-ready.
 func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, open func() bool, notReady bool) (bool, bool) {
+	w.reportPatches(st, check)
 	switch {
 	case st.Err != nil:
-		w.skip(st.Name, "the stack cannot be read")
+		w.record(st.Name, w.skipped(st.Name, "the stack cannot be read"))
 		return false, false
 	case st.EnvErr != nil:
-		w.skip(st.Name, "the stack is deploy-only because its .env cannot be read")
+		w.record(st.Name, w.skipped(st.Name, "the stack is deploy-only because its .env cannot be read"))
 		return false, false
 	case st.UpdateMode() == stacks.ModeManual:
 		w.report(ctx, st, check)
@@ -218,6 +221,7 @@ func (w *windowService) handle(ctx context.Context, st stacks.Stack, check engin
 	}
 	if reason := w.halt(open, notReady); reason != "" {
 		w.log.Info("maintenance window: stack waits for the next window", "stack", st.Name, "reason", reason)
+		w.record(st.Name, engine.WindowResult{Result: engine.WindowDeferred, Reason: reason})
 		return false, false
 	}
 	return w.update(ctx, st.Name, check, open)
@@ -284,7 +288,7 @@ func init() { windowCheckTimeout.Store(int64(control.UpdatesRefreshTimeout)) }
 func (w *windowService) check(ctx context.Context, list []stacks.Stack) (fresh map[string]engine.UpdateCheck, hint time.Duration, ok bool) {
 	cctx, cancel := context.WithTimeout(ctx, time.Duration(windowCheckTimeout.Load()))
 	defer cancel()
-	fresh, hint, err := w.upd.detector.CheckHinted(cctx, list)
+	fresh, hint, err := w.upd.hintDetector().CheckHinted(cctx, list)
 	if err != nil {
 		if ctx.Err() != nil {
 			return nil, 0, false
@@ -318,7 +322,7 @@ func (w *windowService) reportCheckFailed(list []stacks.Stack, fresh map[string]
 		reason := strings.Join(reasons, "; ")
 		w.log.Info("maintenance window: the registry check failed", "event", "check-failed", "stack", st.Name, "reason", reason)
 		if w.checkFailed != nil {
-			w.checkFailed(st.Name, reason)
+			w.checkFailed(st.Name, reason, w.skippedInRow(st.Name))
 		}
 	}
 }
@@ -380,11 +384,14 @@ func (u stackUpdater) report(ctx context.Context, st stacks.Stack, check engine.
 	for _, it := range onePerVariable(check.Items) {
 		if it.Status == engine.UpdateAvailable && it.Selected != failed[it.Variable] {
 			items = append(items, it)
-			u.log.Info("update available", "event", "update-available", "stack", name, "mode", stacks.ModeManual,
-				"variable", it.Variable, "current", it.Current, "available", it.Selected)
 		}
 	}
-	promote := u.promoteNotice(ctx, st)
+	items = groupItems(items, st.Rules)
+	for _, it := range items {
+		u.log.Info("update available", "event", "update-available", "stack", name, "mode", stacks.ModeManual,
+			"variable", it.Variable, "current", it.Current, "available", it.Selected)
+	}
+	promote := groupItems(u.promoteNotice(ctx, st), st.Rules)
 	for _, it := range promote {
 		u.log.Info("update available in the source", "event", "update-available", "stack", name, "mode", stacks.ModeManual,
 			"source", st.Rules.Update.PromoteSource, "variable", it.Variable, "current", it.Current, "available", it.Selected)
@@ -397,19 +404,52 @@ func (u stackUpdater) report(ctx context.Context, st stacks.Stack, check engine.
 // update updates one stack in automatic mode and tells whether a step succeeded and whether a step ended
 // not-ready. open tells whether a new step may begin; the regular check passes one that always allows it.
 func (u stackUpdater) update(ctx context.Context, name string, check engine.UpdateCheck, open func() bool) (bool, bool) {
+	steps, res := u.plan(ctx, name, check)
+	if len(steps) == 0 {
+		u.record(name, res)
+		return false, false
+	}
+	results, err := u.upd.eng.UpdateWhile(ctx, name, steps, open)
+	if err != nil {
+		u.record(name, u.skipped(name, refusal(ctx, err)))
+		return false, false
+	}
+	succeeded, failed, notReady := false, false, false
+	for _, r := range results {
+		switch {
+		case r.Run != "":
+			u.log.Info(u.label+": update step finished", "stack", name, "variable", r.Names(),
+				"from", r.From, "to", r.To, "run", r.Run, "result", r.Result)
+			succeeded = succeeded || r.Result == engine.ResultSucceeded
+			failed = failed || r.Result != engine.ResultSucceeded
+			notReady = notReady || r.Result == engine.ResultNotReady
+		case failed:
+			u.log.Info(u.label+": update step not attempted after a failed step", "stack", name,
+				"variable", r.Names(), "to", r.To)
+		default:
+			u.log.Info(u.label+": update step waits for the next window", "stack", name,
+				"variable", r.Names(), "to", r.To, "reason", "the window has closed")
+		}
+	}
+	u.record(name, stepsOutcome(results))
+	return succeeded, notReady
+}
+
+// plan decides the steps of an automatic update. With none, the result says why: nothing to update, a skip, or
+// an empty result when the stack's marks forbid the window to touch it.
+func (u stackUpdater) plan(ctx context.Context, name string, check engine.UpdateCheck) ([]engine.VersionStep, engine.WindowResult) {
 	eng := u.upd.eng
 	verdict, err := eng.WindowEligibility(name)
 	switch {
 	case err != nil:
-		u.skip(name, "the engine state cannot be read")
-		return false, false
+		return nil, u.skipped(name, "the engine state cannot be read")
 	case !verdict.Allowed:
 		u.skip(name, "marked "+strings.Join(verdict.Reasons, ", "))
-		return false, false
+		return nil, engine.WindowResult{}
 	}
 	if reason := nothingToUpdate(check); reason != "" {
 		u.skip(name, reason)
-		return false, false
+		return nil, checkOutcome(check, reason)
 	}
 	pctx, cancel := context.WithTimeout(ctx, control.UpdatesRefreshTimeout)
 	defer cancel()
@@ -423,35 +463,12 @@ func (u stackUpdater) update(ctx context.Context, name string, check engine.Upda
 	}
 	switch {
 	case err != nil:
-		u.skip(name, refusal(pctx, err))
-		return false, false
+		return nil, u.skipped(name, refusal(pctx, err))
 	case len(steps) == 0:
 		u.skip(name, "nothing to update")
-		return false, false
+		return nil, engine.WindowResult{Result: engine.WindowNothingToDo}
 	}
-	results, err := eng.UpdateWhile(ctx, name, steps, open)
-	if err != nil {
-		u.skip(name, refusal(ctx, err))
-		return false, false
-	}
-	succeeded, failed, notReady := false, false, false
-	for _, r := range results {
-		switch {
-		case r.Run != "":
-			u.log.Info(u.label+": update step finished", "stack", name, "variable", r.Variable,
-				"from", r.From, "to", r.To, "run", r.Run, "result", r.Result)
-			succeeded = succeeded || r.Result == engine.ResultSucceeded
-			failed = failed || r.Result != engine.ResultSucceeded
-			notReady = notReady || r.Result == engine.ResultNotReady
-		case failed:
-			u.log.Info(u.label+": update step not attempted after a failed step", "stack", name,
-				"variable", r.Variable, "to", r.To)
-		default:
-			u.log.Info(u.label+": update step waits for the next window", "stack", name,
-				"variable", r.Variable, "to", r.To, "reason", "the window has closed")
-		}
-	}
-	return succeeded, notReady
+	return steps, engine.WindowResult{}
 }
 
 // nothingToUpdate says why a stored check offers no update, empty when it offers one.

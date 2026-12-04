@@ -1,0 +1,24 @@
+◆ qhost                                                               [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
+────────────────────────────────────────────────────────────────────────────────
+                                                      [ N reject ] [ A approve ]
+  stack hold                                                              p-0021
+                                                                                
+  from       ana (1001)                                                         
+  submitted  10-30 14:00                                                        
+  expires    11-13 14:00                                                        
+  state      open                                                               
+                                                                                
+  Proposed                                                                      
+    stack: demo                                                                 
+    action: resume                                                              
+    reason: freeze before the release                                           
+                                                                                
+  Effect if applied now                                                         
+    Stack demo: the pause after a failed rollback and the halt of the automatic 
+    repair are cleared. Nothing is started; the failed commit stays marked.     
+    The pause was set because: rollback of demo failed (run 20261029T031000Z-   
+    0000000a)                                                                   
+                                                                                
+                                                                                
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions       ↑/↓ scroll

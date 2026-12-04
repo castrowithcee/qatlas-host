@@ -24,9 +24,6 @@ const (
 		`"major_available":"","status":"update","checked":"2026-10-30T03:05:00Z","error":""},` +
 		`{"stack":"photo-album","update":"automatic","variable":"ALBUM_VERSION","current":"2.0.1","available":"","status":"error",` +
 		`"checked":"2026-10-30T03:05:00Z","error":"registry unreachable"}]`
-	reportChangelog = `[{"stack":"demo-stack","variable":"APP_VERSION","current":"1.4.2","target":"1.5.0","status":"release",` +
-		`"version":"1.5.0","published":"2026-10-29T09:00:00Z","name":"Spring release","url":"","source":"example/app","link":"https://example.invalid/app/releases",` +
-		`"reason":"","omitted":null,"body":"Adds a dark theme.\n\n- faster start"}]`
 )
 
 // stackReports answers each command of the Stacks area the way qhost does.
@@ -47,12 +44,7 @@ func stackReports(argv []string) string {
 		return fmt.Sprintf(reportAction, stack, verb)
 	case "update":
 		return reportUpdate
-	case "changelog":
-		return reportChangelog
 	case "updates":
-		if slices.Contains(argv, "--changelog") {
-			return reportChangelog
-		}
 		return reportUpdates
 	}
 	return ""
@@ -124,7 +116,7 @@ func TestStackActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 		{"start", "S", "demo-stack", []string{"stack", "start", "--yes", "--output", "json", "--", "demo-stack"}, "started, the stopped mark is removed"},
 		{"stop", "X", "demo-stack", []string{"stack", "stop", "--yes", "--output", "json", "--", "demo-stack"}, "stopped, it stays stopped"},
 		{"restart", "Z", "demo-stack", []string{"stack", "restart", "--yes", "--output", "json", "--", "demo-stack"}, "restarted"},
-		{"check", "u", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
+		{"check", "^", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := demoBackend()
@@ -204,38 +196,29 @@ func TestStackActionFailureOfTheCommandIsShownAndEndsTheSequence(t *testing.T) {
 	}
 }
 
-// An update asks for the release notes first: it says that GitHub is asked, shows the command and runs nothing
-// before y. Then the preview, then the question of the update itself.
-func TestUpdateWithoutRootAsksForTheNotesThenForTheUpdate(t *testing.T) {
+// An update without root shows the notes read through the service at once, with no question about them, then asks for
+// the update itself with its command.
+func TestUpdateWithoutRootShowsTheNotesThenAsksForTheUpdate(t *testing.T) {
 	b := demoBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
-	send(m, "U")
-	if screen := flat(m.render()); !strings.Contains(screen, "This asks GitHub, so the request leaves the host.") ||
-		!shows(m.render(), "sudo qhost stack updates --changelog --output json -- demo-stack") {
-		t.Fatalf("the question lacks the sentence on GitHub or the command:\n%s", m.render())
-	}
-	if len(f.reqs) != 0 {
-		t.Fatalf("sudo ran before the answer: %+v", f.reqs)
-	}
-	send(m, "y")
-	notes := []string{"stack", "updates", "--changelog", "--output", "json", "--", "demo-stack"}
-	if got := commandsOf(f); len(got) != 1 || !slices.Equal(got[0], notes) {
-		t.Fatalf("commands %v, want %v", got, notes)
-	}
+	send(m, "u")
 	screen := flat(m.render())
 	for _, want := range []string{"Update demo-stack?", "Spring release", "Adds a dark theme.", "1.4.2"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the preview lacks %q:\n%s", want, m.render())
 		}
 	}
+	if strings.Contains(screen, "GitHub") || len(f.reqs) != 0 || len(f.execs) != 0 {
+		t.Fatalf("a question about the notes or a sudo run before the update: %+v %v\n%s", f.reqs, f.execs, m.render())
+	}
 	send(m, "y")
 	update := []string{"stack", "update", "--output", "json", "--", "demo-stack"}
-	if !shows(m.render(), "sudo qhost "+strings.Join(update, " ")) || len(commandsOf(f)) != 1 {
+	if !shows(m.render(), "sudo qhost "+strings.Join(update, " ")) || len(commandsOf(f)) != 0 {
 		t.Fatalf("the update itself is not asked for with its command:\n%s", m.render())
 	}
 	send(m, "y")
-	if got := commandsOf(f); len(got) != 2 || !slices.Equal(got[1], update) {
-		t.Fatalf("commands %v, want the update last", got)
+	if got := commandsOf(f); len(got) != 1 || !slices.Equal(got[0], update) {
+		t.Fatalf("commands %v, want only the update", got)
 	}
 	if screen = flat(m.render()); !strings.Contains(screen, "APP_VERSION: 1.4.2 -> 1.5.0") || !strings.Contains(screen, "1 ok, 0 failed") {
 		t.Errorf("no result:\n%s", m.render())
@@ -245,20 +228,20 @@ func TestUpdateWithoutRootAsksForTheNotesThenForTheUpdate(t *testing.T) {
 	}
 }
 
-// Declining the notes opens no preview and runs nothing.
+// Cancelling the preview runs nothing.
 func TestUpdateWithoutRootDeclinedRunsNothing(t *testing.T) {
 	m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
-	send(m, "U", "n")
+	send(m, "u", "n")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("modal %v, requests %+v", m.modal != nil, f.reqs)
 	}
 }
 
-// A stack without an update has nothing to read from GitHub: the preview opens at once, and the update is asked for.
+// A stack without an update has no notes: the preview opens at once, and the update is asked for.
 func TestUpdateWithoutRootOfAStackWithoutUpdateSkipsTheNotes(t *testing.T) {
 	m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
 	selectStack(t, m, "mail-relay")
-	send(m, "U")
+	send(m, "u")
 	if !strings.Contains(flat(m.render()), "Update mail-relay?") || len(f.reqs) != 0 {
 		t.Fatalf("no preview:\n%s", m.render())
 	}
@@ -276,7 +259,7 @@ func TestUpdateWithoutRootReadsARefusalFromTheRows(t *testing.T) {
 	}
 	f.runErr = exitCode(t, "1")
 	f.stderr = "qhost: runtime: 1 of 1 stack(s) were not updated completely\n"
-	send(m, "U", "y", "y", "y")
+	send(m, "u", "y", "y")
 	screen := flat(m.render())
 	for _, want := range []string{"refused: the stack has local changes", "0 ok, 1 failed"} {
 		if !strings.Contains(screen, want) {
@@ -285,25 +268,10 @@ func TestUpdateWithoutRootReadsARefusalFromTheRows(t *testing.T) {
 	}
 }
 
-// The notes that GitHub did not answer, and the failure of the command, are said.
-func TestUpdateWithoutRootNotesFailureIsShown(t *testing.T) {
-	m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
-	f.stderr = "qhost: permission: the service refused\n"
-	f.runErr = exitCode(t, "1")
-	f.reports = func([]string) string { return "" }
-	send(m, "U", "y")
-	if !strings.Contains(flat(m.render()), "qhost reported: the service refused") {
-		t.Fatalf("no failure:\n%s", m.render())
-	}
-	if m.modal != nil && m.modal.kind == modalPreview {
-		t.Error("a preview opened without notes")
-	}
-}
-
 // The check says that the registries are asked before the command.
 func TestCheckWithoutRootSaysThatTheRegistriesAreAsked(t *testing.T) {
 	m, _ := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
-	send(m, "u")
+	send(m, "^")
 	if !strings.Contains(flat(m.render()), "This asks the registries of the images, so the requests leave the host.") {
 		t.Fatalf("no sentence on the registries:\n%s", m.render())
 	}
@@ -311,7 +279,7 @@ func TestCheckWithoutRootSaysThatTheRegistriesAreAsked(t *testing.T) {
 
 // Cancelling any of the questions runs nothing.
 func TestStackActionWithoutRootCancelledRunsNothing(t *testing.T) {
-	for _, key := range []string{"a", "p", "S", "u"} {
+	for _, key := range []string{"a", "p", "S", "^"} {
 		for _, no := range []string{"n", "esc", "enter"} {
 			m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
 			send(m, key)
@@ -508,12 +476,8 @@ func TestGoldenSudoPauseOfSeveralStacksQuestion(t *testing.T) {
 	goldenSudo(t, "stacks.pause.sudo", demoBackend, "home", "space", "down", "space", "p")
 }
 
-func TestGoldenSudoChangelogQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.changelog.sudo", demoBackend, "U")
-}
-
 func TestGoldenSudoCheckQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.check.sudo", demoBackend, "u")
+	goldenSudo(t, "stacks.check.sudo", demoBackend, "^")
 }
 
 func TestGoldenSudoCheckAllQuestion(t *testing.T) {
