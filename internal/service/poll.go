@@ -273,6 +273,7 @@ func (p *pollService) check(ctx context.Context, now time.Time, list []stacks.St
 		if err := p.upd.eng.RecordUpdates(st.Name, check); err != nil {
 			p.log.Warn(p.label+": the registry check cannot be stored", "stack", st.Name, "error", err)
 		}
+		p.reportPatches(st, check)
 		switch st.UpdateMode() {
 		case stacks.ModeManual:
 			p.report(ctx, st, engine.UpdateCheck{Checked: check.Checked, Items: p.newlyAvailable(st.Name, check)})

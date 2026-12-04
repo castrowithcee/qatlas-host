@@ -21,6 +21,8 @@ type Event struct {
 	SkippedInRow int
 	// Items are the variables with a new version, for EventUpdateAvailable.
 	Items []Item
+	// Patches are the services with a patch, for EventPatchAvailable.
+	Patches []PatchItem
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -56,6 +58,14 @@ type Item struct {
 	Next string `json:"next,omitempty"`
 }
 
+// PatchItem is one service whose fixed tag Current has the patch Available on the registry.
+type PatchItem struct {
+	Service   string `json:"service"`
+	Image     string `json:"image"`
+	Current   string `json:"current"`
+	Available string `json:"available"`
+}
+
 // body is the JSON a webhook receives. The field names are stable.
 type body struct {
 	Event  string `json:"event"`
@@ -66,6 +76,8 @@ type body struct {
 	// SkippedInRow is set on check-failed: the windows in a row, this one included, that skipped the stack.
 	SkippedInRow int    `json:"skipped_in_row,omitempty"`
 	Items        []Item `json:"items,omitempty"`
+	// Patches is set on patch-available.
+	Patches []PatchItem `json:"patches,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -231,7 +243,7 @@ func TestMessage() kitnotify.Message {
 
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Patches: ev.Patches, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
 		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:

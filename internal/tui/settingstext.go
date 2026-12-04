@@ -155,6 +155,7 @@ const (
 	textEventRecoveryFailed   kittui.TextID = "event.recoveryfailed"
 	textEventUpdateAvailable  kittui.TextID = "event.updateavailable"
 	textEventCheckFailed      kittui.TextID = "event.checkfailed"
+	textEventPatchAvailable   kittui.TextID = "event.patchavailable"
 	textFieldName             kittui.TextID = "field.name"
 	textHintName              kittui.TextID = "hint.name"
 	textFieldType             kittui.TextID = "field.type"
@@ -459,6 +460,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textEventRecoveryFailed:   "recovery-failed",
 		textEventUpdateAvailable:  "update-available",
 		textEventCheckFailed:      "check-failed",
+		textEventPatchAvailable:   "patch-available",
 		textFieldName:             "Name",
 		textHintName:              "lowercase letters, digits and -, starting with a letter, up to 32",
 		textFieldType:             "Type",
@@ -764,6 +766,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textEventRecoveryFailed:   "recovery-failed",
 		textEventUpdateAvailable:  "update-available",
 		textEventCheckFailed:      "check-failed",
+		textEventPatchAvailable:   "patch-available",
 		textFieldName:             "Name",
 		textHintName:              "Kleinbuchstaben, Ziffern und -, mit einem Buchstaben beginnend, bis 32",
 		textFieldType:             "Typ",
