@@ -81,6 +81,7 @@ source-git     scenario_source_remote
 source-git     scenario_source_move
 source-git     scenario_tui_move
 source-git     scenario_tui_remote
+source-git     scenario_source_merge
 tui-proposals  scenario_adopt
 tui-proposals  scenario_tui_proposals
 tui-proposals  scenario_tui_proposal_kinds
