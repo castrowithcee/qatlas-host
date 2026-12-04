@@ -243,6 +243,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
+	if err := registerCancelCommand(registry, eng); err != nil {
+		return err
+	}
 	if err := registerChangeCommands(registry, eng); err != nil {
 		return err
 	}
@@ -349,7 +352,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		check = kernelPeer
 	}
 	log.Info("service started")
-	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, log, audit)
+	serve(ctx, l, registry, check, db.authorize, grantSvc.cover, eng.runHolds, log, audit)
 	log.Info("service stopped")
 	return nil
 }

@@ -59,6 +59,8 @@ const (
 	CauseNotReady = "not-ready"
 	// CauseTimeout is a failed, rolled-back or rollback-failed run that ran out of its time limit.
 	CauseTimeout = "timeout"
+	// CauseCancelled is a failed, rolled-back or rollback-failed run that an operator cancelled.
+	CauseCancelled = "cancelled"
 	// CauseOOM is a container-failed whose container was killed for lack of memory shortly before.
 	CauseOOM = "oom"
 )

@@ -41,6 +41,7 @@ var entries = []Entry{
 		object(nil, props{"since": integer()})),
 	deployCmd("log", ClassRead, ScopeDeploy, "Show the protocol of one run.", object([]string{"id"}, props{"id": str()}), "stack log"),
 	deployCmd("resume", ClassChange, ScopeStack, "Clear the pause after a failed rollback or a halted repair.", stackArg, "stack resume"),
+	deployCmd("cancel", ClassChange, ScopeStack, "End the run of a stack that waits for its turn or works; a run that changed the stack rolls back.", stackArg, "stack cancel"),
 	deployCmd("pause", ClassChange, ScopeStack, "Keep the maintenance window from running a stack.", stackArg, "stack pause"),
 	deployCmd("unpause", ClassChange, ScopeStack, "Let the maintenance window run a stack again.", stackArg, "stack unpause"),
 	deployCmd("pin", ClassChange, ScopeStack, "Hold the image versions of a stack.", stackArg, "stack pin"),
