@@ -780,6 +780,9 @@ type NotUpdatedImage struct {
 	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
 	// only: qhost never takes it.
 	Patch string `json:"patch,omitempty"`
+	// Newer is set when the registry has a newer image under the image's floating or incomplete tag than the
+	// one that runs, a hint only: qhost never pulls it.
+	Newer bool `json:"newer_image,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a

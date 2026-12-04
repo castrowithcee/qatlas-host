@@ -469,3 +469,13 @@ func forStack(name string, err error) error {
 	}
 	return control.NewError(ce.Code, printable(name)+": "+ce.Message)
 }
+
+// hintDetector is the detector of the window and interval runs: besides the versions it looks for patches and
+// for newer images under floating tags, which it compares with the fingerprints the state holds at its start.
+func (s *updatesService) hintDetector() *updates.Detector {
+	d := s.detector.WithPatches()
+	if snap, err := s.eng.Snapshot(); err == nil {
+		d.Running = func(stack string) []engine.ImageFingerprint { return snap.State.Stacks[stack].Images }
+	}
+	return d
+}

@@ -17,7 +17,7 @@ func (r *repoService) patchHints() map[string][]stackcheck.PatchHint {
 			continue
 		}
 		for _, p := range st.Updates.Patches {
-			out[name] = append(out[name], stackcheck.PatchHint{Service: p.Service, Image: p.Image, Current: p.Current, Available: p.Available})
+			out[name] = append(out[name], stackcheck.PatchHint{Service: p.Service, Image: p.Image, Current: p.Current, Available: p.Available, Newer: p.Newer})
 		}
 	}
 	return out

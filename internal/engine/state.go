@@ -238,12 +238,15 @@ type UpdateCheck struct {
 }
 
 // PatchNote says that the image of a service, which has the fixed tag Current in the compose file, has a
-// higher patch of the same release line and variant on the registry.
+// higher patch of the same release line and variant on the registry. With Newer set, Current is a floating or
+// incomplete tag instead, and Available is the digest the registry now has under it, which differs from the
+// digest the service runs.
 type PatchNote struct {
 	Service   string `json:"service"`
 	Image     string `json:"image"`
 	Current   string `json:"current"`
 	Available string `json:"available"`
+	Newer     bool   `json:"newer,omitempty"`
 }
 
 // UpdateItem is the outcome for one image variable. Selected is the version within the stack's ceiling and
