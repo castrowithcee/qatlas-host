@@ -32,7 +32,7 @@ Example:
 
 	"stack updates": `updates lists, per stack and image version variable, the current version, the version the settings allow (available), next (the first step on the way there, when it differs) and major_available, which is never taken automatically.
 
-- Without --refresh it shows the last check with its time; --refresh asks the registries now and needs sudo, or a grant for update.check for named stacks.
+- Without --refresh it shows the last check with its time; --refresh asks the registries now. Both run without sudo; without root a stack is asked at most every 5 minutes and the stored result shows cached, and a grant for update.check lifts the wait for a named stack.
 - --changelog shows the release notes instead.
 - --suggest <stack> shows the tag filter derived from the running version, the tags that pass it and the changelog repository; --var and --filter narrow it. Nothing is stored and it needs no sudo.
 - Statuses: current, update, not-comparable, error. Without update.tags only complete MAJOR.MINOR.PATCH tags are candidates.

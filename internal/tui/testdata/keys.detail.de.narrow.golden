@@ -3,7 +3,7 @@
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
-  ╔═ Tasten ═════════════════════════════════════════╗  
+  ╔═ Aktionen ═══════════════════════════════════════╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  
   ║ Bewegen und wählen                               ║  
@@ -40,8 +40,8 @@
 │ ║              Hält den Stack von Updates ab, bis  ║ │
 │ ║              du die Pause aufhebst.              ║ │
 │ ║   P          unpause                             ║ │
-╰─║ 1-10 von 78                                      ║─╯
+╰─║ 1-10 von 79                                      ║─╯
 ╭─║                                                  ║─╮
 │ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-R Neu laden  q Beenden  ? Hilfe  k Tasten               
+R Neu laden  q Beenden  ? Hilfe  k Aktionen             

@@ -210,14 +210,15 @@ func (n *notifyService) delivered(stack string, items []notifier.Item, ok bool) 
 }
 
 // checkFailed queues the notice of a stack whose registry check failed until the end of the maintenance window.
-func (n *notifyService) checkFailed(stack, reason string) {
-	n.disp.Submit(notifier.Event{Type: notifier.EventCheckFailed, Stack: stack, Error: n.secrets.Apply(reason)})
+func (n *notifyService) checkFailed(stack, reason string, inRow int) {
+	n.disp.Submit(notifier.Event{Type: notifier.EventCheckFailed, Stack: stack, Error: n.secrets.Apply(reason), SkippedInRow: inRow})
 }
 
 func registerNotifyCommands(r *control.Registry, n *notifyService) error {
 	for name, h := range map[string]control.Command{
 		control.NotifyListCommand:   reading(n.handleList),
 		control.NotifyAddCommand:    changing(n.handleAdd),
+		control.NotifySetCommand:    changing(n.handleSet),
 		control.NotifyRemoveCommand: changing(n.handleRemove),
 		control.NotifyTestCommand:   changing(n.handleTest),
 	} {

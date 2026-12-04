@@ -21,4 +21,4 @@
                                                                                 
   Commands, as typed by hand                                                    
     $ usermod -aG docker cleo                                                   
-y approve  n/esc/enter close  ? help  k keys                          ↑/↓ scroll
+y approve  n/esc/enter close  ? help  k actions                       ↑/↓ scroll

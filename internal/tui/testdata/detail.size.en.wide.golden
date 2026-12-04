@@ -21,4 +21,4 @@
 │ Measured 10-30 14:30                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Last runs ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-e update rules  b backup  I compose  n set secret  d delete secret  l restore backup  R reload  q quit  ? help  k keys  
+e update rules  b backup  I compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 
