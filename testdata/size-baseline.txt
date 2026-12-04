@@ -62,7 +62,6 @@ cx internal/cli/source_perms.go:planPermissions 18
 cx internal/cli/source_remote.go:compareFields 26
 cx internal/cli/source_remote_test.go:TestSourceAddFilesWithURLYesPassesTheShownState 18
 cx internal/cli/stack_datadir.go:runDatadir 18
-cx internal/cli/status.go:failureOf 84
 cx internal/cli/tui_backend_test.go:TestEngineBackendMergesTheListsAndMarksTheEngine 17
 cx internal/cli/uninstall_instances_test.go:TestUninstallRemovesEveryInstanceAndKeepsUsersAndHomes 19
 cx internal/cli/uninstall_test.go:TestUninstallShowsStepsAndKeepsStateAndStacks 16
@@ -371,7 +370,6 @@ len internal/cli/source_move.go:addMoveHost 119
 len internal/cli/source_move_run_test.go:startMove 109
 len internal/cli/source_remote.go:compareFields 83
 len internal/cli/stack_datadir.go:runDatadir 83
-len internal/cli/status.go:failureOf 148
 len internal/cli/tools_calls.go:init 79
 len internal/cli/tui.go:newTUICommand 130
 len internal/cli/window.go:newWindowCommand 129

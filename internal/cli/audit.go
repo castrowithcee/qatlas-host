@@ -240,7 +240,7 @@ func auditDeployList(c *cobra.Command, program *cobracli.Program, state *notRunn
 			"seq": int64(e.Seq), "time": e.Time.UTC().Format(time.RFC3339Nano), "result": e.Result,
 			"duration_ms": e.DurationMS, "origin": e.Origin,
 		}
-		for k, v := range map[string]string{"command": e.Command, "class": e.Class, "scope": e.Scope, "stack": e.Stack, "error_code": e.ErrorCode, "grant": e.Grant} {
+		for k, v := range map[string]string{"command": e.Command, "class": e.Class, "scope": e.Scope, "stack": e.Stack, "error_code": e.ErrorCode, "grant": e.Grant, "override": e.Override} {
 			if v != "" {
 				row[k] = v
 			}
@@ -253,7 +253,7 @@ func auditDeployList(c *cobra.Command, program *cobracli.Program, state *notRunn
 		rows = append(rows, row)
 	}
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-		Columns: target.columns("seq", "time", "client_uid", "command", "class", "scope", "stack", "result", "error_code", "duration_ms", "origin", "grant", "sudo_uid", "terminal", "agent"),
+		Columns: target.columns("seq", "time", "client_uid", "command", "class", "scope", "stack", "result", "error_code", "duration_ms", "origin", "grant", "override", "sudo_uid", "terminal", "agent"),
 		Rows:    rows})
 }
 

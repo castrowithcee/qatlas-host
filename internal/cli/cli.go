@@ -72,6 +72,7 @@ func newRoot() (*cobra.Command, *cobracli.Program, *notRunning, error) {
 	root.AddCommand(doctorCmd)
 	applyShortHelp(root)
 	addYesFlags(program, root)
+	addAgentRootGuard(program, root)
 	return root, program, state, nil
 }
 

@@ -395,11 +395,11 @@ func (s *sourceSet) newSourceConfig(conf sourcesConfig, url, dir string) (source
 	for _, other := range conf.Sources {
 		if overlaps(other.Path, dir) {
 			return sourceConfig{}, control.NewError(control.CodeInvalid, fmt.Sprintf(
-				"the stack folder must not contain or lie inside the stack folder %s bound earlier", other.Path))
+				"the stack folder must not contain or lie inside the stack folder %s bound earlier"+wayOverlap, other.Path))
 		}
 		if other.ID == c.ID {
 			return sourceConfig{}, control.NewError(control.CodeInvalid, fmt.Sprintf(
-				"the stack folder gets the id %s, which the stack folder %s already has", c.ID, other.Path))
+				"the stack folder gets the id %s, which the stack folder %s already has"+wayOverlap, c.ID, other.Path))
 		}
 	}
 	return c, nil
@@ -612,11 +612,11 @@ func (s *sourceSet) resolve() resolution {
 // copy can be read.
 func (s *sourceSet) ownedStacks() ([]stackRef, resolution, error) {
 	if len(s.sources()) == 0 {
-		return nil, resolution{}, control.NewError(control.CodeNoRepo, "no stacks repository is bound")
+		return nil, resolution{}, control.NewError(control.CodeNoRepo, wayNoRepo)
 	}
 	r := s.resolve()
 	if r.readable == 0 {
-		return nil, r, control.NewError(control.CodeNoRepo, "the working copy cannot be read; run 'qhost repo set' again")
+		return nil, r, control.NewError(control.CodeNoRepo, wayNoRepoCopy)
 	}
 	return r.owned, r, nil
 }
