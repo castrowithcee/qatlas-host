@@ -99,6 +99,7 @@ func registerChangeCommands(r *control.Registry, eng *sourceSet) error {
 
 		control.SourceFollowRemoteCommand: followHandler(eng),
 		control.SourceFollowUndoCommand:   followUndoHandler(eng),
+		control.SourceMergeRemoteCommand:  mergeHandler(eng),
 	}
 	for name, h := range commands {
 		if err := r.Register(name, h); err != nil {
