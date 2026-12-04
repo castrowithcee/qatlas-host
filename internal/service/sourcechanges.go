@@ -45,7 +45,7 @@ func changesAnswer(err error) error {
 	case errors.Is(err, engine.ErrConflictChanged):
 		return control.NewError(control.CodeConflictChanged, "the conflict changed since it was read; nothing was aborted, read the changes again")
 	case errors.Is(err, gitrepo.ErrUnmerged):
-		return control.NewError(control.CodeInvalid, "the path has an unresolved merge and is not discarded here")
+		return control.NewError(control.CodeInvalid, "the path has an unresolved merge and is not discarded here; 'qhost source abort' takes the folder back to before it")
 	case errors.Is(err, engine.ErrUnknownStack), errors.Is(err, engine.ErrNoRepo), errors.Is(err, engine.ErrRunActive),
 		errors.Is(err, engine.ErrStopped), errors.Is(err, engine.ErrBusy):
 		return runsAnswer(err)

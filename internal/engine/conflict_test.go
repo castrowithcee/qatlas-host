@@ -2,7 +2,9 @@ package engine
 
 import (
 	"context"
+	"errors"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
@@ -90,5 +92,57 @@ func TestAbortWithoutAnOperationHoldsOnlyTheStacksOfTheUnmergedPaths(t *testing.
 	}
 	if got, _ := r.eng.Conflict(t.Context()); !got.Open() {
 		t.Fatal("a refused abort changed the conflict")
+	}
+}
+
+func TestPollNamesAnOpenOperationInsteadOfGitsText(t *testing.T) {
+	cases := map[string]struct {
+		conflict gitrepo.Conflict
+		set      func(f *fakeCopy)
+		want     string
+	}{
+		// a merge leaves HEAD on its branch, so only the fast-forward fails
+		"merge": {gitrepo.Conflict{Operation: gitrepo.OpMerge, Paths: []string{"web/.env"}},
+			func(f *fakeCopy) {
+				f.remote, f.ffErr = commit(2), errors.New("fast-forward failed: you have unmerged files")
+			},
+			"an unfinished merge"},
+		// a rebase detaches HEAD, so the poll fails at the fetch
+		"rebase": {gitrepo.Conflict{Operation: gitrepo.OpRebase},
+			func(f *fakeCopy) { f.fetchErr = errors.New("the working copy is not on a branch") },
+			"an unfinished rebase"},
+		"stash pop": {gitrepo.Conflict{Paths: []string{"web/.env"}},
+			func(f *fakeCopy) {
+				f.remote, f.ffErr = commit(2), errors.New("fast-forward failed: you have unmerged files")
+			},
+			"unmerged files"},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			r := newRig(t, "web")
+			r.copy.set(func(f *fakeCopy) { f.conflict = tc.conflict })
+			r.copy.set(tc.set)
+			if _, err := r.eng.Poll(context.Background()); err == nil {
+				t.Fatal("no error")
+			}
+			snap, _ := r.eng.Snapshot()
+			got := snap.State.PollError
+			if !strings.Contains(got, tc.want) || !strings.Contains(got, "sudo qhost source abort "+r.wc) || strings.Contains(got, "fast-forward failed") ||
+				strings.Contains(got, "not on a branch") {
+				t.Fatalf("poll error = %q", got)
+			}
+		})
+	}
+}
+
+func TestPollErrorStaysWithoutAConflict(t *testing.T) {
+	r := newRig(t, "web")
+	r.copy.set(func(f *fakeCopy) { f.fetchErr = errors.New("network down") })
+	if _, err := r.eng.Poll(context.Background()); err == nil {
+		t.Fatal("no error")
+	}
+	snap, _ := r.eng.Snapshot()
+	if got := snap.State.PollError; !strings.Contains(got, "network down") || strings.Contains(got, "abort") {
+		t.Fatalf("poll error = %q", got)
 	}
 }

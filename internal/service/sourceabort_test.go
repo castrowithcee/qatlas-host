@@ -4,6 +4,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 
@@ -116,6 +117,26 @@ func TestAbortIsRootOnlyAndAClassChange(t *testing.T) {
 		t.Fatalf("abort = %+v, %v", c, ok)
 	}
 	p.as(0)
+	if _, err := h.abort(dir, "merge", "web/.env"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCommitAndDiscardNameTheWayOutOfAConflictOnly(t *testing.T) {
+	h, dir := changesHarness(t)
+	openMerge(t, dir)
+	head := headOf(t, dir)
+
+	_, err := h.commitPaths(dir, head, "web/.env")
+	wantCode(t, err, control.CodeInvalid)
+	if !strings.Contains(err.Error(), "qhost source abort") {
+		t.Fatalf("commit refusal = %v", err)
+	}
+	_, err = h.discard(dir, "web/.env")
+	wantCode(t, err, control.CodeInvalid)
+	if !strings.Contains(err.Error(), "qhost source abort") {
+		t.Fatalf("discard refusal = %v", err)
+	}
 	if _, err := h.abort(dir, "merge", "web/.env"); err != nil {
 		t.Fatal(err)
 	}

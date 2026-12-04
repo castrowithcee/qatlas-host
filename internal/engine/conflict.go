@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"fmt"
 	"slices"
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
@@ -83,4 +84,18 @@ func conflictOwners(c gitrepo.Conflict, list []stacks.Stack) []string {
 	}
 	slices.Sort(owners)
 	return slices.Compact(owners)
+}
+
+// explainConflict replaces a poll error by a plain finding while the folder has an open operation or unmerged
+// paths: git's own text about them says neither what is open nor how to get out. Any other error stays.
+func (e *Engine) explainConflict(ctx context.Context, b Binding, perr error) error {
+	c, err := b.Copy.Conflict(ctx)
+	if err != nil || !c.Open() {
+		return perr
+	}
+	what := "unmerged files"
+	if c.Operation != gitrepo.OpNone {
+		what = "an unfinished " + c.Operation
+	}
+	return fmt.Errorf("the stacks folder has %s, so new commits are not taken over; run: sudo qhost source abort %s", what, b.Dir)
 }
