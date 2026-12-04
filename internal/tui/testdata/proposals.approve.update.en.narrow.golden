@@ -21,4 +21,4 @@
     the stack is started and checked. A step that fails is rolled back.         
     release notes: https://example.invalid/app/releases                         
                                                                                 
-y yes, do it  n/esc/enter cancel  ? help  k keys               ↑/↓ scroll  20/22
+y yes, do it  n/esc/enter cancel  ? help  k actions            ↑/↓ scroll  20/22
