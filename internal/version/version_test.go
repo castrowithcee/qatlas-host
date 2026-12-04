@@ -147,6 +147,32 @@ func TestPath(t *testing.T) {
 	}
 }
 
+func TestPathByMinorLine(t *testing.T) {
+	cal := []string{"2026.2.1", "2026.2.4", "2026.5.0", "2026.5.3", "2026.8.2", "2026.11.0", "2026.11.1", "2027.2.0", "2027.2.1", "2027.5.0"}
+	semver := []string{"1.4.0", "1.4.2", "1.5.0", "2.0.0", "2.1.0", "2.1.1"}
+	for _, tc := range []struct {
+		name, current, target string
+		candidates            []string
+		ceiling               string
+		want                  []string
+	}{
+		{"calendar lines", "2026.2.1", "2026.11.0", cal, "", []string{"2026.2.4", "2026.5.3", "2026.8.2", "2026.11.0"}},
+		{"target inside the current line", "2026.2.1", "2026.2.4", cal, "", []string{"2026.2.4"}},
+		{"year change", "2026.11.0", "2027.2.1", cal, "", []string{"2026.11.1", "2027.2.1"}},
+		{"semver majors", "1.4.0", "2.1.1", semver, "", []string{"1.4.2", "1.5.0", "2.0.0", "2.1.1"}},
+	} {
+		got, err := Path(Input{Current: tc.current, Candidates: tc.candidates, LineMinor: true}, tc.target, false)
+		if err != nil || !slices.Equal(got, tc.want) {
+			t.Errorf("%s: %v, %v; want %v", tc.name, got, err, tc.want)
+		}
+	}
+	// Without LineMinor the same input keeps its steps per major version.
+	got, err := Path(Input{Current: "2026.2.1", Candidates: cal}, "2027.5.0", true)
+	if err != nil || !slices.Equal(got, []string{"2026.11.1", "2027.5.0"}) {
+		t.Errorf("per major: %v, %v", got, err)
+	}
+}
+
 func TestCoreCompareAndString(t *testing.T) {
 	a, _ := Split("1.9.0")
 	b, _ := Split("apache-1.10.0")

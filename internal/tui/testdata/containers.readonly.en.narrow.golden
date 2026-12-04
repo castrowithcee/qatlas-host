@@ -21,4 +21,4 @@
 │       ──────────────────────────────────────────────────────────────────     │
 │       old-shop-web-1  stopped  example.invalid/shop:1   -       0            │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-enter details  / search  X stop  Z restart  R reload  q quit  ? help  k keys    
+enter details  / search  X stop  Z restart  R reload  q quit  ? help  k actions 

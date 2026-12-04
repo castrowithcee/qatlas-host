@@ -1,0 +1,53 @@
+package cli
+
+import (
+	"net/http"
+	"strings"
+	"testing"
+)
+
+func TestNotifySetChangesSettingsWithoutAskingForSecrets(t *testing.T) {
+	startService(t, allow)
+	hook := newReceiver(t, http.StatusNoContent)
+	if code, _, stderr := runWithStdin(t, hook.URL+"/chat-path\n", "notify", "add", "chat", "--type", "slack", "--events", "failed,rollback-failed"); code != 0 {
+		t.Fatalf("add: code %d, stderr %q", code, stderr)
+	}
+	code, stdout, stderr := runWithStdin(t, "", "notify", "set", "chat", "--digest-wait", "0", "--events", "failed,succeeded")
+	if code != 0 || !strings.Contains(stdout, "succeeded") {
+		t.Fatalf("set: code %d, stdout %q, stderr %q", code, stdout, stderr)
+	}
+	_, listed, _ := run(t, "notify", "list")
+	if !strings.Contains(listed, "succeeded,failed") || strings.Contains(listed, "rollback-failed") {
+		t.Fatalf("list = %q", listed)
+	}
+	// The stored secret still delivers.
+	if code, out, errOut := run(t, "notify", "test", "chat"); code != 0 || !strings.Contains(out, "SENT") {
+		t.Fatalf("test: code %d, stdout %q, stderr %q", code, out, errOut)
+	}
+	if path, _, _ := hook.last(); path != "/chat-path" {
+		t.Fatalf("the receiver got %q", path)
+	}
+}
+
+func TestNotifySetErrors(t *testing.T) {
+	startService(t, allow)
+	hook := newReceiver(t, http.StatusNoContent)
+	if code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "one", "--type", "webhook"); code != 0 {
+		t.Fatalf("add: code %d, stderr %q", code, stderr)
+	}
+	for name, c := range map[string]struct {
+		args []string
+		want string
+	}{
+		"webhook wait":   {[]string{"notify", "set", "one", "--digest-wait", "5"}, "webhook"},
+		"unknown":        {[]string{"notify", "set", "missing", "--digest-wait", "5"}, "no such channel"},
+		"nothing":        {[]string{"notify", "set", "one"}, "without a setting"},
+		"no name":        {[]string{"notify", "set", "--digest-wait", "5"}, "channel name"},
+		"secret as flag": {[]string{"notify", "set", "one", "--secret", "x"}, "unknown flag"},
+	} {
+		code, _, stderr := run(t, c.args...)
+		if code == 0 || !strings.Contains(stderr, c.want) {
+			t.Errorf("%s: code %d, stderr %q", name, code, stderr)
+		}
+	}
+}

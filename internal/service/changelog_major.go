@@ -10,9 +10,9 @@ import (
 
 // forStackKinds returns the notes up to the ceiling (unless majorOnly) followed by the notes above it up to the
 // newest major version. The budget goes to the first ones first, so notes within the ceiling win.
-func (c *changelogSource) forStackKinds(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, majorOnly bool, budget *changelogBudget) []control.ChangelogInfo {
+func (c *changelogSource) forStackKinds(ctx context.Context, st stacks.Stack, check engine.UpdateCheck, majorOnly bool, budget *changelogBudget, skipWait bool) []control.ChangelogInfo {
 	var out []control.ChangelogInfo
-	f := c.fetcher() // one for both lists, so each image label is read once per answer
+	f := c.fetcher(st.Name, skipWait) // one for both lists, so each image label is read once per answer
 	if !majorOnly {
 		out = updateNotes(ctx, f, st, check, budget)
 	}

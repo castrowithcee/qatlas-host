@@ -2,7 +2,7 @@
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
-                             [ B zurück auf Stand davor ] [ U update ] [ o Log ]
+                             [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                    
                                                                                 
   Modus    automatisch                                                          
@@ -21,4 +21,4 @@
 │   Quelle example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
 │     Adds a dark theme.                                                       │
-? Hilfe  k Tasten                                                          18/69
+? Hilfe  k Aktionen                                                        18/69

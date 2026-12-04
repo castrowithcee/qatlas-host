@@ -242,10 +242,11 @@ type Engine struct {
 	// afterResult is a test seam called right after a run's result is stored; nil in production.
 	afterResult func(stack string)
 
-	mu     sync.Mutex // guards active, closed, holds, idle and wg.Add
+	mu     sync.Mutex // guards active, stops, closed, holds, idle and wg.Add
 	active map[string]string
-	runs   map[string]string // stack to the id of its run in progress, a subset of active
-	claims map[string]uint64 // takes and frees of claim per stack, see Snapshot.Claims
+	runs   map[string]string   // stack to the id of its run in progress, a subset of active
+	stops  map[string]*stopper // stack to what Cancel ends, see Cancel
+	claims map[string]uint64   // takes and frees of claim per stack, see Snapshot.Claims
 	closed bool
 	wg     sync.WaitGroup
 	// holds counts the runs and claims that rely on the working copy staying where it is; idle is closed and
@@ -291,7 +292,7 @@ func New(cfg Config) (*Engine, error) {
 	}
 	e := &Engine{
 		cfg: cfg, lock: cfg.Lock, refs: cfg.Refs, store: store, logs: logStore{dir: filepath.Join(dir, runsDir)},
-		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, claims: map[string]uint64{}, idle: make(chan struct{}),
+		wake: make(chan struct{}, 1), active: map[string]string{}, runs: map[string]string{}, stops: map[string]*stopper{}, claims: map[string]uint64{}, idle: make(chan struct{}),
 	}
 	if e.lock == nil {
 		e.lock = &sync.Mutex{}
@@ -345,15 +346,6 @@ func (e *Engine) Wake() {
 	case e.wake <- struct{}{}:
 	default:
 	}
-}
-
-// Close cancels the active runs, waits for them and refuses further runs. It is safe to call twice.
-func (e *Engine) Close() {
-	e.mu.Lock()
-	e.closed = true
-	e.mu.Unlock()
-	e.cancel()
-	e.wg.Wait()
 }
 
 // Wait returns when no run is active. It is meant for tests and shutdown.
@@ -431,7 +423,7 @@ func (e *Engine) poll(ctx context.Context, b Binding) (PollResult, error) {
 		case e.activeCount() > 0:
 			note = "fast-forward skipped: a run is active"
 		default:
-			if ffErr = b.Copy.FastForward(ctx, remote); ffErr == nil {
+			if ffErr = followFailure(ctx, b.Copy, head, remote, b.Copy.FastForward(ctx, remote)); ffErr == nil {
 				res.FastForwarded = true
 				if head, err = b.Copy.Head(ctx); err != nil {
 					return res, err
@@ -892,10 +884,11 @@ func (e *Engine) start(b Binding, st stacks.Stack, commit, trigger string, u *un
 	e.active[st.Name], e.runs[st.Name] = id, id
 	e.holds++
 	e.wg.Add(1)
+	stop := e.arm(st.Name, u != nil)
 	e.mu.Unlock()
 
 	r := &run{
-		e: e, b: b, st: st, deployed: deployed, held: true, undo: u,
+		e: e, b: b, st: st, deployed: deployed, held: true, undo: u, stop: stop,
 		log: &Log{w: w, redact: e.stackRedactor(st.Name), now: e.cfg.Clock.Now},
 		rec: RunRecord{ID: id, Stack: st.Name, Commit: commit, Trigger: trigger, Started: now},
 	}

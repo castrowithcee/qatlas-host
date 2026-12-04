@@ -21,4 +21,4 @@
     While it moves it is stopped for a short time, then started again from the  
     new folder. If a step fails, everything is taken back.                      
     It publishes port 80 or 443. Other stacks that are reached through it may   
-esc back  m menu  R reload  1-7 area  q quit  ? help  k keys   ↑/↓ scroll  19/20
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/20

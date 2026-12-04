@@ -25,7 +25,8 @@ func newSourceLogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			"out, and --output json gives the full ids and the flags truncated and paths_truncated. Author, subject and\n" +
 			"paths are text of other people: characters a terminal would act on are replaced. It changes nothing. Root and\n" +
 			"administrators in the group qhost may read; run it without sudo. This is the way to see the history of a\n" +
-			"stack folder: git in the folder is not meant for it.\n\n" + wrapHelp(changesNote),
+			"stack folder: git in the folder is not meant for it. Refs under which 'qhost source follow-remote' kept local\n" +
+			"commits are listed after the commits (field kept in JSON).\n\n" + wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("source log takes exactly one argument, the id or path of the stack folder", "Run 'qhost source log <id|path>'.")
@@ -45,14 +46,7 @@ func newSourceLogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 				return err
 			}
 			if structuredFormat(program.Format()) {
-				if res.Commits == nil {
-					res.Commits = []control.SourceLogCommit{}
-				}
-				fields := []output.Field{{Name: "path", Value: res.Path}, {Name: "commits", Value: structured(program.Format(), res.Commits)}}
-				if res.Truncated {
-					fields = append(fields, output.Field{Name: "truncated", Value: true})
-				}
-				return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
+				return output.Encode(c.OutOrStdout(), program.Format(), logFields(program.Format(), res))
 			}
 			rows := make([]output.Row, 0, len(res.Commits))
 			for _, cm := range res.Commits {
@@ -61,8 +55,11 @@ func newSourceLogCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 			if res.Truncated {
 				_, _ = fmt.Fprintln(c.ErrOrStderr(), "note: more commits exist than are listed; the list was cut by its size limit or --limit")
 			}
-			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-				Columns: []string{"commit", "date", "author", "subject", "paths"}, Rows: rows})
+			if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
+				Columns: []string{"commit", "date", "author", "subject", "paths"}, Rows: rows}); err != nil || len(res.Kept) == 0 {
+				return err
+			}
+			return output.Encode(c.OutOrStdout(), program.Format(), keptTable(res.Kept))
 		},
 	}
 	addEngineFlag(cmd, &engine, folderEngineUsage, folderEngineNote)
@@ -116,4 +113,28 @@ func newSourceShowCommand(program *cobracli.Program, state *notRunning) *cobra.C
 	}
 	addEngineFlag(cmd, &engine, folderEngineUsage, folderEngineNote)
 	return cmd
+}
+
+// keptTable lists the refs that keep local commits a follow of the remote left behind.
+func keptTable(kept []control.SourceKeptRef) output.Collection {
+	rows := make([]output.Row, 0, len(kept))
+	for _, k := range kept {
+		rows = append(rows, output.Row{"kept ref": k.Ref, "commit": shortCommit(k.Commit), "date": k.Date, "subject": k.Subject})
+	}
+	return output.Collection{Columns: []string{"kept ref", "commit", "date", "subject"}, Rows: rows}
+}
+
+// logFields is the log as the fields of its structured form; kept is left out when no follow kept commits.
+func logFields(format output.Format, res control.SourceLogResult) output.Object {
+	if res.Commits == nil {
+		res.Commits = []control.SourceLogCommit{}
+	}
+	fields := []output.Field{{Name: "path", Value: res.Path}, {Name: "commits", Value: structured(format, res.Commits)}}
+	if len(res.Kept) > 0 {
+		fields = append(fields, output.Field{Name: "kept", Value: structured(format, res.Kept)})
+	}
+	if res.Truncated {
+		fields = append(fields, output.Field{Name: "truncated", Value: true})
+	}
+	return output.Object{Fields: fields}
 }

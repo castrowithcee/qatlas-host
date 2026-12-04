@@ -79,3 +79,14 @@ func unreadableText(err error) string {
 	}
 	return printable(err.Error())
 }
+
+// Cancel ends the run of a stack at the source responsible for it.
+func (s *sourceSet) Cancel(name string) (string, error) {
+	return routed(s, name, func(e *engine.Engine) (string, error) { return e.Cancel(name) })
+}
+
+// runHolds tells whether a run, not other work, holds the slot of the stack.
+func (s *sourceSet) runHolds(name string) bool {
+	snap, err := s.Snapshot()
+	return err == nil && snap.Runs[name] != ""
+}

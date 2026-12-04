@@ -14,11 +14,11 @@ The sub-tab line holds the pages Overview, Update rules, Backup, Compose and Che
 
 On the overview these keys open a form, a list or a question. Nothing changes before its answer:
 
-- {updatemajor} updates once to the newest major version. It works only while a newer major version is known. The ceiling stays.
+- {updatemajor} updates once to the newest version beyond the rules. It works only while such a version is known. The ceiling stays.
 - {removesettings} removes all settings of the stack.
 - {datadirs} creates the missing data directories. It works only while the panel lists some.
 - {new} sets a secret and {delete} deletes one.
-- {update} updates the stack within its limit. It works only while an update is available.
+- {stackupdate} updates the stack within its limit. It works only while an update is available.
 - {check} asks the registries about this stack. It changes nothing in the stack.
 - {restore} restores an older backup.
 - {rollback} goes back to the state before the last update. It needs a successful update run.
