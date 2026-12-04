@@ -1,8 +1,8 @@
-◆ qhost   ⠋ Run web-shop 0:42  maintenance window closed
+◆ qhost                              ⠋ Run web-shop 0:42
   1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
                    [ p pause ] [ u update ] [ a deploy ]
-  ╔═ Keys ═══════════════════════════════════════════╗  
+  ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║──
 > ║                                                  ║g 
   ║ Moving and choosing                              ║  
@@ -40,8 +40,8 @@
   ║   y          pin                                 ║  
   ║              Keeps the stack on its current      ║  
   ║              version.                            ║  
-  ║ 1-12 of 78                                       ║  
+  ║ 1-12 of 86                                       ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  
-enter details  / search  space tick  ? help  k keys     
+enter details  / search  space tick  ? help  k actions  

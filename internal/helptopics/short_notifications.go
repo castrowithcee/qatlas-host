@@ -6,11 +6,12 @@ package helptopics
 const notificationsShort = `A notification channel receives the events it selected. Channels belong to a deploy service, not to a stack, and the commands take --engine as qhost credential does.
 
 - Types: webhook (signed JSON), slack, telegram and smtp. Secrets are never an argument: they are asked for without echo or piped on standard input, stored as credentials and shown nowhere.
-- Events: succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available and check-failed.
+- Events: succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available and check-failed.
 - Without --events a new channel receives all events.
 - --digest-wait (0 to 600 seconds, 0 at once) and --immediate-events set the quiet time of a channel and the events that never wait; defaults are 60 seconds and rollback-failed and recovery-failed for smtp, telegram and slack, and 0 for a webhook. A channel that waits sends one message per digest wait without a new event, at the latest 5 minutes after the first one; a single event goes out as it is, several as one list. An older qhost refuses the notify.json written with them as newer.
 - Container log lines go only with --send-logs, off by default: then rolled-back and rollback-failed carry the last 10 lines of each container that was not ready. Without it no text of an application leaves the host, only values read from Docker. A password an application prints itself is not replaced, so turn it on only for a channel you trust.
-- qhost notify list needs no sudo for an administrator in the group qhost; add, remove and test need sudo.
+- qhost notify list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo.
+- qhost notify set changes the settings of a channel without asking for its secrets again; only the flags given change something.
 - Delivery runs in the background and is retried; a failing channel never delays or fails a run.
 
 Examples:

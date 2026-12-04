@@ -114,7 +114,6 @@ cx internal/engine/state.go:validateState 20
 cx internal/engine/update_test.go:TestUpdateCommitsPushesAndDeploysOneStep 32
 cx internal/engine/update_test.go:TestUpdateFailureInTheMiddleStepRevertsOnlyThatStep 18
 cx internal/engine/update_test.go:TestUpdateWhileBeginsNoStepOnceToldToStop 17
-cx internal/envfile/envfile.go:Set 18
 cx internal/envfile/envfile.go:valueSpan 18
 cx internal/formatnum/inventory_test.go:writerFiles 22
 cx internal/gitrepo/commit.go:Repo.CommitFile 30
@@ -198,7 +197,6 @@ cx internal/service/containers_test.go:TestContainerListKindsAndStates 19
 cx internal/service/containers_test.go:TestContainerMetricsAreBoundedAndOptIn 17
 cx internal/service/containers_test.go:TestContainerTextIsMasked 22
 cx internal/service/credentials.go:registerCredentialCommands 18
-cx internal/service/grant_access.go:grantService.narrow 17
 cx internal/service/grants_test.go:TestGrantAddPlansFirstThenStoresAndListsIt 43
 cx internal/service/hold_test.go:TestOperatorMarksAreSetClearedAndShownInStatus 21
 cx internal/service/hookmarks.go:markerService.scan 22
@@ -462,7 +460,6 @@ len internal/service/sources_test.go:TestFurtherSourceHasItsOwnKeyStateAndFetch 
 len internal/service/sources_test.go:TestLegacyBindingBecomesTheFirstSource 82
 len internal/service/sources_test.go:TestNameCollisionKeepsTheDeployedStack 65
 len internal/stackcheck/stackcheck.go:checkStack 91
-len internal/stackcheck/stackcheck.go:updateFunction 88
 len internal/stackcheck/stackcheck_test.go:TestFunctions 67
 len internal/stacks/rules.go:validateRules 115
 len internal/stacks/settings_test.go:TestEncodeSettingsIsCanonicalBlockYAML 62

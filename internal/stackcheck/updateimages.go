@@ -11,16 +11,22 @@ import (
 
 // findingProblems turns the image findings of the stack into the images an update leaves alone. floating names
 // the services whose image has a floating tag, which is judged by that finding alone.
-func findingProblems(s stacks.Stack) (skipped []problem, floating map[string]bool) {
+func findingProblems(s stacks.Stack, patches []PatchHint) (skipped []problem, floating map[string]bool) {
 	floating = map[string]bool{}
 	for _, fd := range s.Findings {
 		switch fd.Kind {
 		case stacks.FindingFixedTag, stacks.FindingDefaultImage:
-			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail, fixVersionVariable))
+			p := newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail, fixVersionVariable)
+			if fd.Kind == stacks.FindingFixedTag {
+				p.withPatch(patches, fd.Tag)
+			}
+			skipped = append(skipped, p)
 		case stacks.FindingFloatingTag:
 			floating[fd.Service] = true
-			skipped = append(skipped, newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",
-				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags."))
+			p := newProblem(fd.Service, fd.Image, fd.Kind, fd.Detail+", so there is no version to compare",
+				"Set the version in .env to a release with a MAJOR.MINOR.PATCH core such as 1.2.3; do not use latest or other floating tags.")
+			p.withPatch(patches, fd.Tag)
+			skipped = append(skipped, p)
 		}
 	}
 	return skipped, floating
@@ -67,21 +73,22 @@ func sharedHint(images []stacks.ImageVar, vars []string) string {
 	return out
 }
 
+// originHint tells, for each of the updatable variables that stands in the environment of a service, where it
+// is and that the update pulls its image before the restart. It is "" when no variable does.
+func originHint(images []stacks.ImageVar, vars []string) string {
+	var out string
+	for _, v := range vars {
+		i := slices.IndexFunc(images, func(img stacks.ImageVar) bool { return img.Var == v && img.Origin == stacks.OriginEnvironment })
+		if i >= 0 {
+			out += "; variable " + v + " is in the environment of service " + images[i].Service +
+				", so the update pulls its image before the restart and only checks that the other services start"
+		}
+	}
+	return out
+}
+
 // secretsEnvProblem: the version variable of the image is set in secrets.env, which qhost does not update.
 func secretsEnvProblem(img stacks.ImageVar) problem {
 	return newProblem(img.Service, img.Image, SkipSecretsEnv,
 		fmt.Sprintf("variable %s is set in secrets.env, not in .env", img.Var), "Move "+img.Var+" from secrets.env to .env.")
-}
-
-// defaultVersionProblem: the version of the image comes only from a default in the compose file, which stops the
-// update of the whole stack.
-func defaultVersionProblem(img stacks.ImageVar) problem {
-	if img.Whole {
-		return newProblem(img.Service, img.Image, stacks.FindingDefaultImage,
-			fmt.Sprintf("the image %s comes from a default in the compose file, not from .env", img.Var),
-			"Set "+img.Var+" in .env to the whole image, such as "+img.Image+":"+img.Value+".")
-	}
-	return newProblem(img.Service, img.Image, stacks.FindingDefaultImage,
-		fmt.Sprintf("the version of %s comes from a default in the compose file, not from .env", img.Var),
-		"Set "+img.Var+" in .env and drop the default from the image reference.")
 }

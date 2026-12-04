@@ -97,8 +97,10 @@ type server struct {
 	check     PeerCheck
 	authorize authorizer
 	grant     grantCheck
-	log       *slog.Logger
-	audit     auditSink
+	// runHolds tells whether a run holds the stack; nil adds nothing to a run-active refusal.
+	runHolds func(stack string) bool
+	log      *slog.Logger
+	audit    auditSink
 
 	mu    sync.Mutex
 	conns map[net.Conn]struct{}
@@ -108,8 +110,8 @@ type server struct {
 // serve accepts connections on l until ctx ends, then closes l and every open connection and waits for the
 // handlers. It owns l.
 // grant may be nil: then no change runs without root.
-func serve(ctx context.Context, l net.Listener, registry *control.Registry, check PeerCheck, authorize authorizer, grant grantCheck, log *slog.Logger, audit auditSink) {
-	s := &server{registry: registry, check: check, authorize: authorize, grant: grant, log: log, audit: audit, conns: map[net.Conn]struct{}{}}
+func serve(ctx context.Context, l net.Listener, registry *control.Registry, check PeerCheck, authorize authorizer, grant grantCheck, runHolds func(string) bool, log *slog.Logger, audit auditSink) {
+	s := &server{registry: registry, check: check, authorize: authorize, grant: grant, runHolds: runHolds, log: log, audit: audit, conns: map[net.Conn]struct{}{}}
 	stop := context.AfterFunc(ctx, func() {
 		_ = l.Close()
 		s.mu.Lock()
@@ -274,7 +276,23 @@ func (s *server) dispatch(ctx context.Context, uid uint32, raw []byte, start tim
 		return errorResponse(control.NewError(control.CodeUnknownCommand, "unknown command")), true
 	}
 	fields.Override = overrideOf(req.Command, req.Args)
-	return s.run(control.WithPeer(ctx, uid), command.Handle, req.Args), true
+	return s.run(control.WithPeer(ctx, uid), s.withRunHint(command.Handle, fields.Stack), req.Args), true
+}
+
+// withRunHint names the cancel in the run-active refusal of a command on a stack that a run holds, for every
+// command at one place.
+func (s *server) withRunHint(handle control.Handler, stack string) control.Handler {
+	if s.runHolds == nil || stack == "" {
+		return handle
+	}
+	return func(ctx context.Context, args json.RawMessage) (any, error) {
+		v, err := handle(ctx, args)
+		var ce *control.Error
+		if errors.As(err, &ce) && ce.Code == control.CodeRunActive && ce.Message == wayRunActive && s.runHolds(stack) {
+			return v, control.NewError(control.CodeRunActive, runActiveWay(stack))
+		}
+		return v, err
+	}
 }
 
 // record appends the one entry a request leaves; code is empty for success. A failed write is reported and

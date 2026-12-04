@@ -35,7 +35,7 @@ func TestSettingsBarOffersOnlyTheActionsOfTheRowAndPage(t *testing.T) {
 
 	m = newSettingsModel(t, settingsBackend())
 	send(m, toNotify...)
-	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actTest, actRemove}) {
+	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actEdit, actTest, actRemove}) {
 		t.Fatalf("notifications: %v", got)
 	}
 
@@ -84,7 +84,7 @@ func TestSettingsBarShowsAndRunsItsActionsWithoutRepeatingThemInTheFooter(t *tes
 	send(m, toNotify...)
 	m.mouseOn = true
 	screen := m.render()
-	for _, want := range []string{"[ n add ]", "[ s send test ]", "[ d remove ]"} {
+	for _, want := range []string{"[ n add ]", "[ e edit ]", "[ s send test ]", "[ d remove ]"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the bar lacks %q\n%s", want, screen)
 		}

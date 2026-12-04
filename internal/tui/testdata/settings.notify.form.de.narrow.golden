@@ -1,4 +1,4 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
   ‹+2 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
 ────────────────────────────────────────────────────────
@@ -13,12 +13,12 @@
              ║  [ ] rolled-back  [ ] rollback-failed   ║
              ║  [ ] container-failed  [ ] recovered    ║
              ║  [ ] recovery-failed                    ║
-             ║  [ ] update-available  [ ] not-ready    ║
+             ║  [ ] update-available                   ║
+             ║  [ ] patch-available  [ ] not-ready     ║
              ║  [ ] ready  [ ] check-failed            ║
              ╚═════════════════════════════════════════╝
              Leertaste hakt an; nichts angehakt heißt   
              alle                                       
                                                         
-                                                        
 [ F2 speichern ]  [ esc Verwerfen ]                     
-space Umschalten  F2 Speichern  ? Hilfe  k Tasten       
+space Umschalten  F2 Speichern  ? Hilfe  k Aktionen     

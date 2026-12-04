@@ -17,6 +17,8 @@ import (
 
 type formKind int
 
+const formNotifyEdit formKind = formWindowHost + 1
+
 const (
 	formCred formKind = iota
 	formWindow
@@ -33,6 +35,8 @@ type settingsForm struct {
 	pathState
 	// notify is what the first step of a channel collected.
 	notify control.NotifyAddArgs
+	// edit is the channel an edit form changes.
+	edit *control.NotifyChannelInfo
 	stackSettings
 	// dirs and stackDir are the missing directories and the stack folder a data directory form is about.
 	dirs     []control.DirInfo
@@ -119,6 +123,7 @@ var notifyEvents = []struct {
 	{control.NotifyEventRolledBack, textEventRolledBack}, {control.NotifyEventRollbackFailed, textEventRollbackFailed},
 	{control.NotifyEventContainerFailed, textEventContainerFailed}, {control.NotifyEventRecovered, textEventRecovered},
 	{control.NotifyEventRecoveryFailed, textEventRecoveryFailed}, {control.NotifyEventUpdateAvailable, textEventUpdateAvailable},
+	{control.NotifyEventPatchAvailable, textEventPatchAvailable},
 	{control.NotifyEventNotReady, textEventNotReady}, {control.NotifyEventReady, textEventReady},
 	{control.NotifyEventCheckFailed, textEventCheckFailed},
 }
@@ -172,7 +177,7 @@ func (m *Model) notifyDetailForm(basics control.NotifyAddArgs) *settingsForm {
 			textField("user", textFieldUser, textHintUser, ""), notifySecretFields(basics.Type)[0],
 			textField("from", textFieldFrom, textHintFrom, ""), textField("to", textFieldTo, textHintTo, "")}
 	}
-	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(fields, notifyLogsField()))
+	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(append(fields, addDigestFields(basics)...), notifyLogsField()))
 	if f != nil {
 		f.notify = basics
 	}
@@ -215,6 +220,8 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitNotifyBasics(f, text("name"), string(v["type"].Choice), v["events"].Selected)
 	case formNotifyDetail:
 		return m.submitNotifyDetail(f, v)
+	case formNotifyEdit:
+		return m.submitNotifyEdit(f, v)
 	case formHookListen:
 		return m.submitHookListen(f, text("listen"))
 	case formGrant:
@@ -387,7 +394,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 			ps = append(ps, m.bad("secret", textProblemPasswordNoUser))
 		}
 	}
-	if len(ps) > 0 {
+	if ps = append(ps, m.addDigestInto(&args, v)...); len(ps) > 0 {
 		f.problems(ps...)
 		return nil
 	}

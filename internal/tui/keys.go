@@ -122,6 +122,8 @@ const (
 	actGrantRemove kittui.ActionID = "grantremove"
 	// actWork opens the list of the running work and the ends shown in the header.
 	actWork kittui.ActionID = "work"
+	// actCancelRun ends the run of a stack that is going.
+	actCancelRun kittui.ActionID = "cancelrun"
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
@@ -144,7 +146,7 @@ func std(id kittui.ActionID, help kittui.TextID) kittui.Action {
 
 func keyTable() []kittui.Action {
 	table := []kittui.Action{
-		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionKeys, kittui.TextKeyKeys), std(kittui.ActionKeysF4, kittui.TextKeyKeys), std(actCommand, kittui.TextKeyCommands),
+		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionActions, kittui.TextKeyActions), std(kittui.ActionActionsF4, kittui.TextKeyActions), std(actCommand, kittui.TextKeyCommands),
 		std(actBack, kittui.TextKeyBack),
 		std(actForceQuit, kittui.TextKeyQuit),
 		std(actQuit, kittui.TextKeyQuit),
@@ -214,7 +216,7 @@ func keyTable() []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), historyKeys()...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), workKeys()...)...)...)...))
+	return addKeyNotes(append(append(append(table, append(promoteKeys(), append(secureKeys(), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), historyKeys()...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), cancelKeys()...)...)...)...)...))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

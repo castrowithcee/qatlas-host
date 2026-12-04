@@ -33,9 +33,11 @@ func newSourceChangesCommand(program *cobracli.Program, state *notRunning) *cobr
 		Use:   "changes <id|path>",
 		Short: "List the uncommitted changes of a stack folder with their kind",
 		Long: "changes lists the files of the stack folder that differ from the last commit, for all its stacks in one list, each\n" +
-			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, or deleted) and\n" +
-			"the stack it lies in, empty for a file outside the stacks. A change in a stack keeps that stack out of a run until\n" +
-			"it is committed or discarded with 'qhost source discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
+			"with its path below the folder, its kind (modified, new, which is not versioned yet or added, deleted, or\n" +
+			"conflict, an unresolved merge) and the stack it lies in, empty for a file outside the stacks. An operation left\n" +
+			"open in the folder by hand, such as a merge or rebase, is named as the operation; 'qhost source abort' ends it.\n" +
+			"A change in a stack keeps that stack out of a run until it is committed or discarded with 'qhost source\n" +
+			"discard'; a file outside the stacks holds nothing back. It changes nothing. Root and\n" +
 			"administrators in the group qhost may read; run it without sudo. --output json gives the list as data.\n\n" +
 			wrapHelp(changesNote),
 		Args: func(_ *cobra.Command, args []string) error {
@@ -70,9 +72,16 @@ func changesResult(format output.Format, res control.SourceChangesResult) output
 		if res.Truncated {
 			fields = append(fields, output.Field{Name: "truncated", Value: true})
 		}
-		return output.Object{Fields: fields}
+		if res.Operation != "" {
+			fields = append(fields, output.Field{Name: "operation", Value: res.Operation})
+		}
+		return output.Object{Fields: append(fields, mergeFields(res)...)}
 	}
 	fields := []output.Field{{Name: "path", Value: res.Path}, {Name: "count", Value: len(res.Changes)}}
+	if res.Operation != "" {
+		fields = append(fields, output.Field{Name: "operation", Value: res.Operation})
+	}
+	fields = append(fields, mergeFields(res)...)
 	for i, c := range res.Changes {
 		p := fmt.Sprintf("change.%d.", i+1)
 		fields = append(fields, output.Field{Name: p + "path", Value: c.Path}, output.Field{Name: p + "kind", Value: c.Kind})

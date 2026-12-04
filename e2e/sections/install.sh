@@ -255,8 +255,8 @@ scenario_host_changes() {
 
 	step 'the protection rules refuse changing the own account, the group sudo and a system path, and leave no journal entry'
 	before=$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')
-	for refused in "user.lock $admin|you cannot lock yourself" "user.delete $admin|you cannot delete your own account" \
-		"user.set-admin $admin off|from yourself" "group.delete sudo|" "group.delete qhost|" "folder.set-permissions /etc $admin $grp read-write read nothing|system path"; do
+	for refused in "user.lock $admin|first make another user an administrator" "user.delete $admin|first make another user an administrator" \
+		"user.set-admin $admin off|qhost host apply user.set-admin" "group.delete sudo|never deleted" "group.delete qhost|never deleted" "folder.set-permissions /etc $admin $grp read-write read nothing|system path"; do
 		args=${refused%%|*}
 		want=${refused#*|}
 		if out=$(as_admin "sudo qhost --output json host apply $args --confirm 2>&1"); then fail "the rule did not refuse 'host apply $args': $out"; fi

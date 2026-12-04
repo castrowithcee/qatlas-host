@@ -101,6 +101,10 @@ const (
 	CodeSecrets = "secrets-found"
 	// CodeHeadMoved answers a commit whose expected head is not the head of the working copy any more.
 	CodeHeadMoved = "head-moved"
+	// CodeNoConflict answers an abort of a folder that has no open operation and no unmerged path.
+	CodeNoConflict = "no-conflict"
+	// CodeConflictChanged answers an abort whose conflict is not the one that was read any more.
+	CodeConflictChanged = "conflict-changed"
 	// CodePushRejected answers a commit the remote did not take; the message gives its reason.
 	CodePushRejected = "push-rejected"
 
@@ -701,8 +705,10 @@ type StackInfo struct {
 	Volumes  []string `json:"volumes,omitempty"`
 	Findings int      `json:"findings"`
 	// NotUpdated counts the images an update leaves alone; 'stack check' lists them.
-	NotUpdated int    `json:"not_updated"`
-	Error      string `json:"error,omitempty"`
+	NotUpdated int `json:"not_updated"`
+	// Patches counts the images with a fixed tag that have a patch available, a hint only.
+	Patches int    `json:"patches,omitempty"`
+	Error   string `json:"error,omitempty"`
 	// Stopped is set while the stack was stopped through qhost.
 	Stopped *HoldInfo `json:"stopped,omitempty"`
 	// Source and SourceDir are the id and the path of the stack folder the stack comes from; Engine is the engine
@@ -773,6 +779,12 @@ type NotUpdatedImage struct {
 	Kind    string `json:"kind"`
 	Reason  string `json:"reason"`
 	Fix     string `json:"fix"`
+	// Patch is a higher patch of the same release line that a fixed-tag image has on the registry, a hint
+	// only: qhost never takes it.
+	Patch string `json:"patch,omitempty"`
+	// Newer is set when the registry has a newer image under the image's floating or incomplete tag than the
+	// one that runs, a hint only: qhost never pulls it.
+	Newer bool `json:"newer_image,omitempty"`
 }
 
 // CheckFinding is one problem of a stack's files. Severity is "error" when the stack cannot be deployed or a
@@ -1048,6 +1060,8 @@ const (
 	ChangeModified = "modified"
 	ChangeNew      = "new"
 	ChangeDeleted  = "deleted"
+	// ChangeConflict is a path with an unresolved merge conflict; SourceChangesResult names the open operation.
+	ChangeConflict = "conflict"
 )
 
 // SourceChangesCommand lists the local changes of a bound stack folder that keep a stack out of a run, for all
@@ -1076,6 +1090,12 @@ type SourceChangesResult struct {
 	Path      string         `json:"path"`
 	Changes   []SourceChange `json:"changes"`
 	Truncated bool           `json:"truncated,omitempty"`
+	// Operation is the merge, rebase or other operation left open in the folder, empty when none is.
+	Operation string `json:"operation,omitempty"`
+	// Head and MergeHead are the full commit ids of an open merge, which SourceResolveCommand and
+	// SourceCommitMergeCommand are bound to; both are empty unless Operation is a merge.
+	Head      string `json:"head,omitempty"`
+	MergeHead string `json:"merge_head,omitempty"`
 }
 
 // SourceDiffCommand returns the diff of one local change. It shows file contents that the administrator may not
@@ -1113,6 +1133,8 @@ const SourceDiscardCommand = "source.discard"
 type SourceDiscardArgs struct {
 	Path  string   `json:"path"`
 	Files []string `json:"files"`
+	// Binding, when set, is checked again right before the files are taken back (see SourceBinding).
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceDiscardResult answers SourceDiscardCommand with the files that were taken back.
@@ -1142,6 +1164,8 @@ type SourceCommitArgs struct {
 	Head    string   `json:"head"`
 	SudoUID uint32   `json:"sudo_uid,omitempty"`
 	Force   bool     `json:"force,omitempty"`
+	// Binding, when set, is checked again right before the commit (see SourceBinding); its Head must be Head.
+	Binding *SourceBinding `json:"binding,omitempty"`
 }
 
 // SourceCommitResult answers SourceCommitCommand with the new commit and the committed files.
@@ -1353,6 +1377,8 @@ type UpdatesArgs struct {
 	Refresh bool   `json:"refresh,omitempty"`
 	// Changelog adds the release notes of every available update to the result.
 	Changelog bool `json:"changelog,omitempty"`
+	// Major limits the release notes to those above the ceiling, up to the newest major version.
+	Major bool `json:"major,omitempty"`
 }
 
 // UpdatesResult answers UpdatesListCommand.
@@ -1372,6 +1398,9 @@ type StackUpdates struct {
 	Checked time.Time    `json:"checked,omitzero"`
 	Items   []UpdateInfo `json:"items"`
 	Error   string       `json:"error,omitempty"`
+	// Cached is set when a refresh was asked for but the wait between two fresh checks of the stack had not
+	// passed for this caller; the stored result is shown and Checked is its age.
+	Cached bool `json:"cached,omitempty"`
 	// Changelogs holds one entry per item with an available update; it is set only when asked for.
 	Changelogs []ChangelogInfo `json:"changelogs,omitempty"`
 	// Window is as in StackStatus.Window.
@@ -1380,15 +1409,21 @@ type StackUpdates struct {
 
 // UpdateInfo is the outcome for one image variable. Status is current, update, not-comparable or error;
 // Selected is the version within the stack's ceiling (the current one if nothing is newer) and MajorAvailable
-// a newer major version that is not taken automatically.
+// a newer major version that is not taken automatically. Next is the first step on the way to Selected, empty
+// when that is Selected itself.
 type UpdateInfo struct {
 	Variable       string `json:"variable"`
 	Image          string `json:"image"`
 	Current        string `json:"current,omitempty"`
 	Selected       string `json:"selected,omitempty"`
+	Next           string `json:"next,omitempty"`
 	MajorAvailable string `json:"major_available,omitempty"`
 	Status         string `json:"status"`
 	Error          string `json:"error,omitempty"`
+	// Group is the update group of the variable, when the settings put it in one; an older service leaves it out.
+	Group string `json:"group,omitempty"`
+	// Origin is "environment" for a variable in the environment of a service, empty otherwise.
+	Origin string `json:"origin,omitempty"`
 }
 
 // UpdatesRefreshTimeout bounds how long the service spends asking registries for one refresh.
@@ -1494,6 +1529,7 @@ const (
 	NotifyAddCommand    = "notify.add"
 	NotifyRemoveCommand = "notify.remove"
 	NotifyTestCommand   = "notify.test"
+	NotifySetCommand    = "notify.set"
 )
 
 // The types of a notification channel.
@@ -1551,6 +1587,27 @@ type NotifyAddArgs struct {
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
+// NotifySetArgs are the arguments of NotifySetCommand: the name of an existing channel and the non-secret settings
+// to change. A field that is absent (nil, empty or 0) leaves the stored value as it is, so a setting cannot be
+// cleared, only replaced. The name and the type of a channel and its secret parts cannot be changed. Events
+// replaces the whole list; when it does and ImmediateEvents is absent, the immediate events the channel no longer
+// receives are dropped. The channel is checked like one added by NotifyAddCommand.
+type NotifySetArgs struct {
+	Name            string   `json:"name"`
+	Events          []string `json:"events,omitempty"`
+	Host            string   `json:"host,omitempty"`
+	Port            int      `json:"port,omitempty"`
+	Security        string   `json:"security,omitempty"`
+	User            string   `json:"user,omitempty"`
+	From            string   `json:"from,omitempty"`
+	To              []string `json:"to,omitempty"`
+	ChatID          string   `json:"chat_id,omitempty"`
+	BaseURL         string   `json:"base_url,omitempty"`
+	SendLogs        *bool    `json:"send_logs,omitempty"`
+	DigestWait      *int     `json:"digest_wait,omitempty"`
+	ImmediateEvents []string `json:"immediate_events,omitempty"`
+}
+
 // NotifyNameArgs are the arguments of NotifyRemoveCommand and NotifyTestCommand.
 type NotifyNameArgs struct {
 	Name string `json:"name"`
@@ -1575,8 +1632,8 @@ type NotifyChannelInfo struct {
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
-// NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand answers with the
-// channel it stored.
+// NotifyListResult answers NotifyListCommand, the channels in name order. NotifyAddCommand and NotifySetCommand
+// answer with the channel they stored.
 type NotifyListResult struct {
 	Channels []NotifyChannelInfo `json:"channels"`
 }
@@ -1770,6 +1827,11 @@ const ProposalKindWindow = "window"
 // ProposalKindNotifyChannel proposes a notification channel; its content is a ProposalNotifyChannel, the
 // arguments of NotifyAddCommand without their secret parts.
 const ProposalKindNotifyChannel = "notify-channel"
+
+// ProposalKindUpdateVersion proposes moving one image version variable of a stack to a version its update check
+// offers, also above the stack's ceiling; its content is a ProposalUpdateVersion. Approving it runs what
+// UpdateRunCommand runs with Version and Variable.
+const ProposalKindUpdateVersion = "update-version"
 
 // ProposalKindHostChange proposes a change of the host with one action of the host administration; its content
 // is a ProposalHostChange. The host service keeps these proposals, the deploy service never sees them.

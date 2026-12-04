@@ -24,8 +24,8 @@ func TestRunsBarOffersOnlyWhatTheMarkedRowAllows(t *testing.T) {
 	m := newSettingsModel(t, returnBackend())
 	m.mouseOn = true
 	send(m, "3")
-	if got := strings.Join(runsBarIDs(m), " "); got != "servicelog filter" {
-		t.Fatalf("bar on a run that is no update: %q", got)
+	if got := strings.Join(runsBarIDs(m), " "); got != "cancelrun servicelog filter" {
+		t.Fatalf("bar on an active run that is no update: %q", got)
 	}
 	send(m, "down")
 	if got := strings.Join(runsBarIDs(m), " "); got != "rollback servicelog filter" {
@@ -80,8 +80,8 @@ func TestRunsBarGivesWayOnANarrowWidth(t *testing.T) {
 	if !strings.Contains(screen, "[ B back to before update ]") || strings.Contains(screen, "[ v ") {
 		t.Fatalf("the narrow bar keeps the first action and cuts the rest\n%s", screen)
 	}
-	// The one-line footer has no room for the cut action; the key overview lists it.
-	if f := footerOf(m); !strings.Contains(f, "k keys") {
+	// The one-line footer has no room for the cut action; the action overview lists it.
+	if f := footerOf(m); !strings.Contains(f, "k actions") {
 		t.Fatalf("the footer lost the keys hint\n%s", f)
 	}
 	send(m, "k", "/", "s", "e", "r", "v", "i", "c", "e")

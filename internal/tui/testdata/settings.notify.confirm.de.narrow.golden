@@ -1,24 +1,24 @@
-◆ qhost   ⠋ Lauf web-shop 0:42  Fenster zu  [esc] Zurück
+◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
   ‹+2 Wartungsfenster(Benachrichtigungen)Webhooks +1›   
 ────────────────────────────────────────────────────────
   Einstellungen des Kanals                              
                                                         
-                    ╭──────────────────────────────────╮
-  Webhook-URL       │ (eingegeben, verborgen)          │
-                    ╰──────────────────────────────────╯
+                     ╭─────────────────────────────────╮
+  Webhook-URL        │ (eingegeben, verborgen)         │
+                     ╰─────────────────────────────────╯
   ╔═ Benachrichtigungskanal anlegen ═════════════════╗═╗
 > ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║ ║
   ║                                                  ║═╝
-  ║ Der Dienst speichert die geheimen Teile und      ║  
+  ║ Der Dienst speichert die geheimen Teile und      ║t 
   ║ zeigt sie nie wieder.                            ║─╮
   ║                                                  ║ │
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
-  ╚══════════════════════════════════════════════════╝  
-                                                        
-                                                        
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
+  ║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
+  ╚══════════════════════════════════════════════════╝─╮
+  Logs mitsenden     │ aus                           ▾ │
+                     ╰─────────────────────────────────╯
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
-? Hilfe  k Tasten                                       
+? Hilfe  k Aktionen                                     

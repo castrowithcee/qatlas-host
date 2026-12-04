@@ -81,6 +81,11 @@ type Env struct {
 	// RootlessScan asks the rootless engines of the host's users. Nil leaves out the check of the engines
 	// that have no deploy instance.
 	RootlessScan func(ctx context.Context) rootless.Scan
+	// Sudo runs 'sudo' with the arguments and returns its output; it is always called with -n. Nil runs the real one.
+	Sudo func(ctx context.Context, args ...string) ([]byte, error)
+	// CurrentUser is the name of the account that runs the doctor, whose sudo rules are the only ones it can read
+	// without root. Nil asks the system.
+	CurrentUser func() string
 	// Ask calls a read command of the service named by target (TargetHost, TargetDeploy or InstanceTarget) and
 	// decodes the result, so an administrator without root checks what only root can read as a file. Nil means a
 	// check that needs root is unchecked without it. An error of the service is a *control.Error.
@@ -95,7 +100,7 @@ func New(env Env) (*kit.Registry, error) {
 	for _, add := range []func(*kit.Registry, Env) error{
 		registerHostService,
 		registerHostJournal,
-		registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
+		registerDeployService, registerInstances, registerHook, registerEngines, registerFolders, registerOwners, registerAgentRisk, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err

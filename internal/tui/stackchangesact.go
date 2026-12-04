@@ -188,6 +188,9 @@ func commitAnswer(res control.SourceCommitResult, err error, forced bool) (any, 
 		if text, ok := refusals[remote.Code]; ok {
 			return commitRefused{text: text, detail: kittui.Escape(remote.Message), unreadable: text == textRefusedUnreadable, forced: forced}, nil
 		}
+		if isConflictRefusal(remote.Code, remote.Message) {
+			return conflictRefused{}, nil
+		}
 	}
 	if err != nil {
 		return nil, err
@@ -203,6 +206,9 @@ func decodeCommit(r sudoRun, forced bool) (any, bool) {
 	}
 	if text, ok := refusals[r.code]; ok {
 		return commitRefused{text: text, detail: r.problem, unreadable: text == textRefusedUnreadable, forced: forced}, true
+	}
+	if isConflictRefusal(r.code, r.problem) {
+		return conflictRefused{}, true
 	}
 	return nil, false
 }
@@ -269,11 +275,18 @@ func (m *Model) askDiscard() tea.Cmd {
 		danger: danger, op: opChanges, name: f.Path,
 		direct: func(Backend) (any, error) {
 			res, err := cb.SourceDiscard(ctx, f.Path, []string{ch.Path})
+			var remote *control.Error
+			if errors.As(err, &remote) && isConflictRefusal(remote.Code, remote.Message) {
+				return conflictRefused{}, nil
+			}
 			return discarded{res, ch.Path, ch.Kind}, err
 		},
 		args: m.engineArgs(f.Engine, []string{"source", "discard", "--yes", "--output", "json", "--", f.Path, ch.Path}),
 		decode: func(r sudoRun) (any, bool) {
 			var res control.SourceDiscardResult
+			if isConflictRefusal(r.code, r.problem) {
+				return conflictRefused{}, true
+			}
 			if !r.decode(&res) || res.Path == "" {
 				return nil, false
 			}

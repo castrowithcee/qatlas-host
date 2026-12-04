@@ -1,11 +1,20 @@
 package notifier
 
-// laterMessage writes the notification of a check-failed event and, for any other event, the one of
-// readinessMessage. The reason of a check-failed event is its Error.
+import "strconv"
+
+// laterMessage writes the notification of a patch-available or check-failed event and, for any other event, the
+// one of readinessMessage. The reason of a check-failed event is its Error.
 func laterMessage(ev Event) (string, []string) {
-	if ev.Type != EventCheckFailed {
+	switch ev.Type {
+	case EventPatchAvailable:
+		return patchMessage(ev)
+	case EventCheckFailed:
+	default:
 		return readinessMessage(ev)
 	}
-	return "Stack " + ev.Stack + ": registry check failed", []string{
-		"The registry check of stack " + ev.Stack + " failed in the maintenance window, also after the repeats within it, so its versions were not checked and it was not updated in this window."}
+	text := "The registry check of stack " + ev.Stack + " failed in the maintenance window, also after the repeats within it, so its versions were not checked and it was not updated in this window."
+	if ev.SkippedInRow >= 2 {
+		text += " It is the " + strconv.Itoa(ev.SkippedInRow) + ". window in a row that skipped the stack."
+	}
+	return "Stack " + ev.Stack + ": registry check failed", []string{text}
 }

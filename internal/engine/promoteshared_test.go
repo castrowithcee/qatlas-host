@@ -5,6 +5,8 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -39,7 +41,7 @@ func TestPromoteOfASharedVariableIsOneStepWhenTheSourceAgrees(t *testing.T) {
 	src := sharedSource("1.2.0", "1.2.0")
 	res, err := r.eng.Promote(context.Background(), "web", src, commit(9), registryCheck, nil)
 	if err != nil || res.Result != ResultSucceeded || len(res.Steps) != 1 ||
-		res.Steps[0] != (VersionStep{Variable: "APP_VERSION", From: "1.0.0", To: "1.2.0"}) {
+		!reflect.DeepEqual(res.Steps[0], VersionStep{Variable: "APP_VERSION", From: "1.0.0", To: "1.2.0"}) {
 		t.Fatalf("promote: %v %+v", err, res)
 	}
 	if r.copy.called("commit") != 1 || !strings.Contains(r.env(), "APP_VERSION=1.2.0") {
@@ -92,5 +94,19 @@ func TestOneImageInSeveralServicesIsOneGroupOfOne(t *testing.T) {
 	to, ok, err := sharedVersion(groups[0], map[string]string{appRepo: "1.2.0"})
 	if to != "1.2.0" || !ok || err != nil {
 		t.Fatalf("version = %q %v %v", to, ok, err)
+	}
+}
+
+func TestSkippedVariablesNameEachWholeImageVariableOnceWithItsReason(t *testing.T) {
+	images := []stacks.ImageVar{
+		{Var: "APP_TAG", Image: "demo/app"},
+		{Var: "DB_IMAGE", Image: "demo/db", Whole: true},
+		{Var: "RUNNER_IMAGE", Image: "demo/runner", Whole: true, Origin: stacks.OriginEnvironment},
+		{Var: "RUNNER_IMAGE", Image: "demo/runner", Whole: true, Origin: stacks.OriginEnvironment},
+	}
+	got := skippedVariables(images)
+	want := []PromoteSkip{{"DB_IMAGE", skipWholeImage}, {"RUNNER_IMAGE", skipEnvironment}}
+	if !slices.Equal(got, want) {
+		t.Errorf("skipped = %+v", got)
 	}
 }

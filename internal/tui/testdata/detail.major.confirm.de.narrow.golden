@@ -1,24 +1,24 @@
-◆ qhost                   ⠋ Lauf web-shop 0:42  Wartungsfenster zu  [esc] Zurück
+◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen 5 Container 6 Vorschläge 7 System
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
 ────────────────────────────────────────────────────────────────────────────────
-  ⚠ demo-stack auf die Major-Version 2.0.0 aktualisieren?                       
+  ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                             
                                                                                 
   Nur dieses eine Mal: Der Stack geht über jede Major-Version auf dem Weg, ein  
   Lauf je Schritt (update.major stepwise). Beobachte den Stack danach: Ein      
   Ausfall in der Beobachtungszeit setzt das Update zurück, und eine Migration   
   nach einer Major-Version kann spät fehlschlagen. Die Obergrenze in den Update-
-  Regeln bleibt unverändert.                                                    
+  Regeln bleibt unverändert. Die Prüfung dieses Stacks belegt nur, dass die     
+  Container laufen. Ein Erfolg belegt keine gelungene Migration.                
                                                                                 
   demo-stack                                                                    
     APP_VERSION  example/app                                                    
-      1.4.2 -> 1.5.0  neuere Major-Version 2.0.0  Update verfügbar              
+      1.4.2 -> 1.5.0  neuere Version 2.0.0  Update verfügbar                    
     APP_VERSION -> 2.0.0                                                        
                                                                                 
   Changelog                                                                     
-    APP_VERSION  1.4.2 -> 2.0.0                                                 
+    APP_VERSION  1.5.0 -> 2.0.0                                                 
       Quelle example/app                                                        
       2.0.0  Big release                                                        
-        Drops the old API.                                                      
-                                                                                
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Tasten    ↑/↓ Scrollen  19/20
+        mehr unter https://example.invalid/app/releases/2.0.0                   
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/22

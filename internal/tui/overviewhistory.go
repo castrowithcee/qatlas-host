@@ -6,6 +6,7 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -27,11 +28,19 @@ func (h *HostChannel) UsageHistory(ctx context.Context) (res control.HostUsageHi
 // metricFilesystem is the metric of the history that has one series per mount.
 const metricFilesystem = "filesystem_used_bytes"
 
-// The longest line, in minutes, and the width below which a line is not drawn.
+// The longest line, in minutes, and the width in cells below which a line is not drawn.
 const (
 	sparkMinutes  = 60
 	sparkMinWidth = 8
 )
+
+// sparkCells is the width of a line that spans sparkMinutes: Unicode draws two minutes per cell, ASCII one.
+func sparkCells(c kittui.CharsetMode) int {
+	if c == kittui.CharsetUnicode {
+		return (sparkMinutes + 1) / 2
+	}
+	return sparkMinutes
+}
 
 // spark is the series of one value, one mean per minute. first is the minute (unix time over 60) of vals[0];
 // a minute without a value holds NaN. n counts the measurements in the last minute, which is still open.

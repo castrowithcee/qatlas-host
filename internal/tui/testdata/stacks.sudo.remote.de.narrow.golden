@@ -1,4 +1,4 @@
-◆ qhost         ⠋ Lauf web-shop 0:42  Wartungsfenster zu
+◆ qhost                             ⠋ Lauf web-shop 0:42
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
   Die Dateien unterscheiden sich. Ja fügt einen Commit  
@@ -37,4 +37,4 @@
       1111111111111111111111111111111111111111 --yes    
       --output json -- /srv/local-example               
       ssh://git.example.test/ops/local-example.git      
-y setzen und …  n/esc/enter abbrechen  ? Hilfe  k Tasten
+y setzen un…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

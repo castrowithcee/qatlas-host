@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -59,11 +60,11 @@ func TestReturnTakesTheVersionsFromTheParentOfTheRunCommit(t *testing.T) {
 	events := r.withEvents()
 	plan, err := r.eng.CheckReturn(context.Background(), "web", a, DataKeep)
 	want := []VersionStep{{Variable: "APP_VERSION", From: "1.2.0", To: "1.0.0"}}
-	if err != nil || !slices.Equal(plan.Steps, want) || plan.Backup != "" {
+	if err != nil || !reflect.DeepEqual(plan.Steps, want) || plan.Backup != "" {
 		t.Fatalf("plan = %+v, %v", plan, err)
 	}
 	res, err := r.doReturn(a, DataKeep)
-	if err != nil || res.Result != ResultSucceeded || res.Commit != commit(2004) || res.RunID == "" || !slices.Equal(res.Steps, want) {
+	if err != nil || res.Result != ResultSucceeded || res.Commit != commit(2004) || res.RunID == "" || !reflect.DeepEqual(res.Steps, want) {
 		t.Fatalf("result = %+v, %v", res, err)
 	}
 	// DB_VERSION was changed by a later update and stays

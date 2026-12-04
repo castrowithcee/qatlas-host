@@ -187,7 +187,8 @@ type Model struct {
 	modal                                     *modal
 	run                                       *running
 	modalGen, runGen, rollbackGen, promoteGen int
-	stale, helpOpen                           bool // helpOpen is also set while the key overview is open
+	stale, helpOpen                           bool // helpOpen is also set while the action overview is open
+	edge                                      windowEdgeTimer
 	// after starts a timer and pulse the timer of the running work in the header; tests replace both.
 	after, pulse func(time.Duration, func(time.Time) tea.Msg) tea.Cmd
 	hw           hostWork
@@ -195,7 +196,7 @@ type Model struct {
 	euid     func() int
 	makeDirs func(datadir.Request) (datadir.Result, error)
 	help     *kittui.Help
-	keyOv    *kittui.KeyOverview
+	actionOv *kittui.ActionOverview
 	// pnav is the overview or choice the path navigation opened; nil, or closed, when none shows.
 	pnav *kittui.PathNav
 	// cmdline is the open command line, nil while it is closed.
@@ -253,7 +254,7 @@ func newModel(c config) (*Model, error) {
 		prefs: c.prefs, savePrefs: c.savePrefs,
 		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
-		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick,
+		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
 		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck}
@@ -721,7 +722,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actFollow, actAbort, actTakeMine, actTakeTheirs, actEditConflict, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun:
 			switch m.area {
 			case areaSystem:
 				if cmd, handled := m.systemAction(id); handled {
@@ -742,8 +743,8 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 					return cmd
 				}
 			case areaRuns:
-				if id == actRollback && !m.log.open {
-					return m.rollbackFromRuns()
+				if cmd, handled := m.runsAction(id); handled {
+					return cmd
 				}
 			case areaContainers:
 				if id == actAdd {
@@ -1099,6 +1100,7 @@ func (m *Model) footer() []kittui.Hint {
 		return append(m.log.view.Hints(), append([]kittui.Hint{saveLogHint()}, common...)...)
 	case m.area == areaRuns:
 		own := append([]kittui.Hint{m.stackOnlyHint(), {Action: actServiceLog, Label: textKeySvcLog, Priority: 2}}, m.rollbackRunHints()...)
+		own = append(own, m.cancelHints()...)
 		return m.listFooter(m.runsList, len(m.runByID), textKeyLog, append(append(own, m.stackDetailHints()...), common...), nav)
 	case m.area == areaStacks:
 		return m.stacksFooter(common, nav)
@@ -1170,11 +1172,10 @@ func (m *Model) marks() []kittui.StatusMark {
 	}
 	marks = append(marks, m.uncommittedMarks()...)
 	if w := m.snap.status.Window; w != nil {
+		// A closed window is no news; only the running maintenance is shown.
 		if w.Open {
-			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusOK, Text: t.Lookup(textHeaderWindowOpen),
-				Short: []string{t.Lookup(textHeaderWindowOpenS)}})
-		} else {
-			marks = append(marks, kittui.StatusMark{Text: t.Lookup(textHeaderWindowShut), Short: []string{t.Lookup(textHeaderWindowShutS)}})
+			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderMaintenance),
+				Short: []string{t.Lookup(textHeaderMaintenanceS)}, Rank: kittui.MarkBeforeBack})
 		}
 	}
 	return marks
