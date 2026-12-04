@@ -121,6 +121,9 @@ func (eff *kindEffect) settle(readErr error) {
 // kindContent reads the content of the proposal res into eff and returns it as JSON; ok is false for content this
 // version does not show.
 func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindEffect) (raw []byte, ok bool) {
+	if parse, found := kindParsers[res.Kind]; found {
+		return parse(eff, res.Content)
+	}
 	switch res.Kind {
 	case control.ProposalKindStackSettings:
 		var c control.ProposalStackSettings
@@ -129,30 +132,11 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 		}
 		eff.stack, eff.content = c.Stack, c
 		raw, _ = json.Marshal(c.Settings)
-	case control.ProposalKindGrant:
-		if eff.grant, ok = parseGrant(res.Content); !ok {
-			return nil, false
-		}
-		eff.stack = eff.grant.Stack
-		raw, _ = json.Marshal(eff.grant)
-	case control.ProposalKindStackHold:
-		if raw, ok = eff.loadHold(res.Content); !ok {
-			return nil, false
-		}
-	case control.ProposalKindRollback:
-		if raw, ok = parseRollback(eff, res.Content); !ok {
-			return nil, false
-		}
 	case control.ProposalKindNotifyChannel:
 		if json.Unmarshal(res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
 			return nil, false
 		}
 		raw, _ = json.Marshal(eff.channel)
-	case control.ProposalKindSourceMove:
-		if !loadMoveContent(res.Content, eff) {
-			return nil, false
-		}
-		raw, _ = json.Marshal(eff.move)
 	default:
 		if json.Unmarshal(res.Content, &eff.window) != nil {
 			return nil, false
@@ -160,6 +144,34 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 		eff.host = hostWindowEngine(EngineOf(ctx))
 		raw, _ = json.Marshal(eff.window)
 	}
+	return raw, true
+}
+
+// kindParsers read the content of the kinds that need no context into eff and return it as JSON; ok is false for
+// content this version does not show.
+var kindParsers = map[string]func(eff *kindEffect, content json.RawMessage) ([]byte, bool){
+	control.ProposalKindGrant:      grantKindContent,
+	control.ProposalKindStackHold:  (*kindEffect).loadHold,
+	control.ProposalKindSourceMove: moveKindContent,
+	control.ProposalKindRollback:   parseRollback,
+}
+
+// grantKindContent reads the content of a grant proposal.
+func grantKindContent(eff *kindEffect, content json.RawMessage) (raw []byte, ok bool) {
+	if eff.grant, ok = parseGrant(content); !ok {
+		return nil, false
+	}
+	eff.stack = eff.grant.Stack
+	raw, _ = json.Marshal(eff.grant)
+	return raw, true
+}
+
+// moveKindContent reads the content of a source-move proposal.
+func moveKindContent(eff *kindEffect, content json.RawMessage) ([]byte, bool) {
+	if !loadMoveContent(content, eff) {
+		return nil, false
+	}
+	raw, _ := json.Marshal(eff.move)
 	return raw, true
 }
 
