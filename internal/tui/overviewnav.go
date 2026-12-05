@@ -18,7 +18,7 @@ func (m *Model) syncOverview() tea.Cmd {
 	} else if !show {
 		m.ov.visible = false
 	}
-	return tea.Batch(append(cmds, m.syncUsage())...)
+	return tea.Batch(append(cmds, m.syncUsage(), m.usageCmd())...)
 }
 
 // readHostProposalsOnce reads the proposals of the host service unless a read is under way.

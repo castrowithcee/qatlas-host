@@ -103,7 +103,7 @@ func (m *Model) startWaits() tea.Cmd {
 
 // onTick is the periodic refresh: a read as before, or only a look for new services while all are waited on.
 func (m *Model) onTick() tea.Cmd {
-	own := tea.Batch(m.usageTick(), m.overviewTick())
+	own := tea.Batch(m.usageTick(), m.usageCmd(), m.overviewTick())
 	if m.pushing() {
 		return tea.Batch(m.listEngines(), own, m.tick())
 	}
