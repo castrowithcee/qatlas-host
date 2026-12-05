@@ -1,12 +1,12 @@
-◆ qhost                  ⠋ Run web-shop 0:42  [esc] back
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
  (General)Credentials Maintenance window +3›            
 ────────────────────────────────────────────────────────
-             ╔═════════════════════════════════════════╗
-> Theme      ║ catppuccin mocha                      ▾ ║
-             ╚═════════════════════════════════════════╝
-             the colors of the interface                
-             ╭─────────────────────────────────────────╮
+                     ╔═════════════════════════════════╗
+> Theme              ║ catppuccin mocha              ▾ ║
+                     ╚═════════════════════════════════╝
+                     the colors of the interface        
+                     ╭─────────────────────────────────╮
   ╔═ Discard the changes ════════════════════════════╗ │
   ║ ⚠ Discard the changes to this form?              ║─╯
   ║                                                  ║─╮
@@ -15,9 +15,9 @@
   ║ [ yes, do it ]  [ enter cancel ]                 ║─╮
   ║ y yes, do it  n/esc/enter cancel                 ║ │
   ╚══════════════════════════════════════════════════╝─╯
-             ╭─────────────────────────────────────────╮
-  Icons      │ Unicode                               ▾ │
-             ╰─────────────────────────────────────────╯
+                     ╭─────────────────────────────────╮
+  Icons              │ Unicode                       ▾ │
+                     ╰─────────────────────────────────╯
   …                                                     
                                                         
 [ F2 save ]  [ esc discard ]                            

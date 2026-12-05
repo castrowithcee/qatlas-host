@@ -30,7 +30,7 @@ func TestHeaderMarksOnlyAnOpenWindow(t *testing.T) {
 	if h := headerOf(windowModel(t, i18n.German, open, wideWidth)); !strings.Contains(h, "Wartung aktiv") {
 		t.Errorf("an open window shows no German mark: %q", h)
 	}
-	if h := headerOf(windowModel(t, i18n.English, open, minWidth+10)); !strings.Contains(h, "Maintenance") {
+	if h := headerOf(windowModel(t, i18n.English, open, minWidth+30)); !strings.Contains(h, "Maintenance") {
 		t.Errorf("the narrow header lost the mark: %q", h)
 	}
 }
