@@ -5,22 +5,23 @@
       STACK        V╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
-  [ ] mail-relay   3║ Bewegen und wählen                                                           ║        keine       
-  [ ] old-tool     -║ > ←          Links               Wechselt zum vorigen Tab oder Wert.         ║        keine       
-  [ ] photo-album  2║   →          Rechts              Wechselt zum nächsten Tab oder Wert.        ║ 03:10  1 Fehler    
-  [ ] web-shop     5║   1-7        Bereich             Öffnet den Bereich mit dieser Nummer.       ║        keine       
-  [ ] wiki         1║   space      markieren           Setzt oder entfernt das Häkchen am          ║        2 Warnungen 
+  [ ] mail-relay   3║ Dieser Bildschirm                                                            ║        keine       
+  [ ] old-tool     -║ > $          Alle prüfen         Sucht in den Registries nach neueren Images ║        keine       
+  [ ] photo-album  2║ >                                aller Stacks jeder Engine.                  ║ 03:10  1 Fehler    
+  [ ] web-shop     5║   n          hinzufügen          Legt einen neuen Eintrag an.                ║        keine       
+  [ ] wiki         1║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║        2 Warnungen 
+                    ║                                  Bildschirms.                                ║                    
+                    ║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║                    
+                    ║                                  Bildschirms.                                ║                    
+                    ║   Stackzeile                                                                 ║                    
+                    ║   space      markieren           Setzt oder entfernt das Häkchen am          ║                    
                     ║                                  gewählten Eintrag.                          ║                    
-                    ║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║                    
-                    ║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║                    
-                    ║   ,          Stack-Details       Öffnet das Detail des Stacks, zu dem dieser ║                    
-                    ║                                  Eintrag gehört.                             ║                    
-                    ║                                                                              ║                    
-                    ║ Stack-Aktionen                                                               ║                    
                     ║   u          update              Setzt den Stack auf die neuesten Versionen, ║                    
                     ║                                  die seine Regeln erlauben.                  ║                    
                     ║   a          deploy              Rollt den Stack sofort aus seinem           ║                    
                     ║                                  Repository aus.                             ║                    
+                    ║   ^          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
+                    ║                                  des Stacks.                                 ║                    
                     ║   p          pause               Hält den Stack von Updates ab, bis du die   ║                    
                     ║                                  Pause aufhebst.                             ║                    
                     ║   P          unpause             Lässt den Stack wieder aktualisieren.       ║                    
@@ -28,19 +29,18 @@
                     ║                                  Version.                                    ║                    
                     ║   Y          unpin               Lässt den Stack wieder auf neuere Versionen ║                    
                     ║                                  wechseln.                                   ║                    
+                    ║   S          start               Startet alle Container des Stacks.          ║                    
+                    ║   X          stop                Stoppt alle Container des Stacks.           ║                    
+                    ║   Z          restart             Startet alle Container des Stacks neu.      ║                    
                     ║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║                    
                     ║                                  Update wieder in die regelmäßigen Updates   ║                    
                     ║                                  auf.                                        ║                    
-                    ║   ^          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
-                    ║                                  des Stacks.                                 ║                    
-                    ║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║                    
-                    ║                                  letzten Update zurück.                      ║                    
-                    ║   l          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║                    
-                    ║                                  wieder her.                                 ║                    
-                    ║   +          Datenordner anleg…  Legt die Datenverzeichnisse an, die dem     ║                    
-                    ║                                  Stack fehlen.                               ║                    
-                    ║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                    
-                    ║ 1-18 von 87                                                                  ║                    
+                    ║                                                                              ║                    
+                    ║ Überall                                                                      ║                    
+                    ║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║                    
+                    ║                                  dieses Bildschirms.                         ║                    
+                    ║   :          Befehle             Öffnet die Befehlszeile, um einen Befehl    ║                    
+                    ║ 1-17 von 25                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

@@ -21,10 +21,13 @@ func (m *Model) helpPart() helpPart {
 }
 
 func (m *Model) openActionOverview() {
-	o, err := kittui.NewActionOverview(kittui.ActionOverviewSpec{
+	keys := m.pageKeys()
+	spec := kittui.ActionOverviewSpec{
 		Keys: kittui.ActionOverviewKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
 			Last: actLast, Enter: actEnter, Search: actSearch, Back: actBack, Overview: kittui.ActionActions},
-		CloseOutside: true}, m.allKeys, m.text)
+		CloseOutside: true}
+	spec.Screen, spec.Everywhere = m.overviewLists(keys)
+	o, err := kittui.NewActionOverview(spec, keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

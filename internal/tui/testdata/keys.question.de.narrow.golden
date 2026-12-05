@@ -1,0 +1,47 @@
+◆ qhost                             ⠋ Lauf web-shop 0:42
+  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+────────────────────────────────────────────────────────
+  ⚠ Update von demo-stack ausführen?                    
+                                                        
+  Jeder Stack wird gesichert, per Commit geändert und   
+  Schritt für Schritt ausgerollt, ein Stack nach dem    
+  anderen; ein fehlgeschlagener Schritt wird            
+  zurückgerollt. Die gezeigten Versionen stammen aus der
+  letzten Prüfung, der Dienst fragt die Registries      
+  erneut ab.                                            
+                                                        
+  demo-stack                                            
+    APP_VERSION  example/app                            
+      1.4.2 -> 1.5.0  Update verfügbar                  
+  ╔═ Aktionen ═══════════════════════════════════════╗  
+  ║ / suchen…                                        ║  
+  ║                                                  ║  
+  ║ Dieser Bildschirm                                ║  
+  ║ > y       ja, ausführen                          ║  
+  ║ >         Bestätigt die Frage.                   ║  
+  ║   n/esc   abbrechen                              ║  
+  ║           Lehnt die Frage ab.                    ║  
+  ║                                                  ║  
+  ║ Überall                                          ║  
+  ║   ?/F9    Hilfe                                  ║  
+  ║           Öffnet die Hilfe mit Themen und den    ║  
+  ║           Tasten dieses Bildschirms.             ║  
+  ║   ctrl+c  Beenden                                ║  
+  ║           Beendet das Programm sofort, ohne      ║  
+  ║           Rückfrage.                             ║  
+  ║                                                  ║  
+  ║ enter ausführen  / Suchen  esc/k Schließen       ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

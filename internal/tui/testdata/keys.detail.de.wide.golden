@@ -6,41 +6,41 @@
   demo-stack        ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
                     ║ / suchen…                                                                    ║                    
   Modus    automatis║                                                                              ║                    
-  Zustand  deployt  ║ Bewegen und wählen                                                           ║                    
-  Befunde  1 Warnung║ > ←          Links               Wechselt zum vorigen Tab oder Wert.         ║                    
-                    ║   →          Rechts              Wechselt zum nächsten Tab oder Wert.        ║                    
-╭─ Image-Versionen ─║   1-7        Bereich             Öffnet den Bereich mit dieser Nummer.       ║───────────────────╮
-│ APP_VERSION  examp║   space      markieren           Setzt oder entfernt das Häkchen am          ║                   │
-│   1.4.2 -> 1.5.0  ║                                  gewählten Eintrag.                          ║                   │
-╰───────────────────║   tab        nächstes Feld       Wechselt zum nächsten Feld des Formulars.   ║───────────────────╯
-╭─ Container ───────║   shift+tab  voriges Feld        Wechselt zum vorigen Feld des Formulars.    ║───────────────────╮
-│ Keine Container di║   ,          Stack-Details       Öffnet das Detail des Stacks, zu dem dieser ║                   │
-╰───────────────────║                                  Eintrag gehört.                             ║───────────────────╯
-╭─ Changelog ───────║                                                                              ║───────────────────╮
-│ APP_VERSION  1.4.2║ Stack-Aktionen                                                               ║                   │
-│   Quelle example/a║   u          update              Setzt den Stack auf die neuesten Versionen, ║                   │
-│   1.5.0  Spring re║                                  die seine Regeln erlauben.                  ║                   │
-│     Adds a dark th║   a          deploy              Rollt den Stack sofort aus seinem           ║                   │
-│                   ║                                  Repository aus.                             ║                   │
-│     - faster start║   p          pause               Hält den Stack von Updates ab, bis du die   ║                   │
-│     - fixes the up║                                  Pause aufhebst.                             ║                   │
-│   1.4.3  2026-10-2║   P          unpause             Lässt den Stack wieder aktualisieren.       ║                   │
-│     Fixes a crash ║   y          pin                 Hält den Stack auf seiner aktuellen         ║                   │
-│   mehr unter https║                                  Version.                                    ║                   │
-╰───────────────────║   Y          unpin               Lässt den Stack wieder auf neuere Versionen ║───────────────────╯
-╭─ Geheimnisse ─────║                                  wechseln.                                   ║───────────────────╮
-│ API_SIGNING_KEY   ║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║                   │
-│ DB_PASSWORD       ║                                  Update wieder in die regelmäßigen Updates   ║                   │
-╰───────────────────║                                  auf.                                        ║───────────────────╯
-╭─ Webhooks ────────║   ^          Registries prüfen   Sucht in den Registries nach neueren Images ║───────────────────╮
-│ Kein Webhook-Empfä║                                  des Stacks.                                 ║                   │
-╰───────────────────║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║───────────────────╯
-╭─ Freigaben ───────║                                  letzten Update zurück.                      ║───────────────────╮
-│ Eine Freigabe gilt║   l          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║                   │
-│ Keine Freigaben fü║                                  wieder her.                                 ║                   │
-╰───────────────────║   +          Datenordner anleg…  Legt die Datenverzeichnisse an, die dem     ║───────────────────╯
-╭─ Backups ─────────║                                  Stack fehlen.                               ║───────────────────╮
-│ 20261030T140100Z-0║ 1-18 von 87                                                                  ║                   │
+  Zustand  deployt  ║ Dieser Bildschirm                                                            ║                    
+  Befunde  1 Warnung║ > u          update              Setzt den Stack auf die neuesten Versionen, ║                    
+                    ║ >                                die seine Regeln erlauben.                  ║                    
+╭─ Image-Versionen ─║   ^          Registries prüfen   Sucht in den Registries nach neueren Images ║───────────────────╮
+│ APP_VERSION  examp║                                  des Stacks.                                 ║                   │
+│   1.4.2 -> 1.5.0  ║   B          zurück auf Stand …  Setzt den Stack auf den Stand vor seinem    ║                   │
+╰───────────────────║                                  letzten Update zurück.                      ║───────────────────╯
+╭─ Container ───────║   e          ändern              Bearbeitet den gewählten Eintrag.           ║───────────────────╮
+│ Keine Container di║   b          Backup              Öffnet die Sicherungseinstellungen des      ║                   │
+╰───────────────────║                                  Stacks.                                     ║───────────────────╯
+╭─ Changelog ───────║   I          Compose             Öffnet die Compose-Einstellungen des        ║───────────────────╮
+│ APP_VERSION  1.4.2║                                  Stacks.                                     ║                   │
+│   Quelle example/a║   %          Prüfung             Öffnet die Prüfungen, die entscheiden, ob   ║                   │
+│   1.5.0  Spring re║                                  der Stack gut läuft.                        ║                   │
+│     Adds a dark th║   E          Einstellungen ent…  Entfernt alle Einstellungen des Stacks,     ║                   │
+│                   ║                                  nach Rückfrage.                             ║                   │
+│     - faster start║   o          Log                 Zeigt die Ausgabe des Containers oder des   ║                   │
+│     - fixes the up║                                  ganzen Stacks.                              ║                   │
+│   1.4.3  2026-10-2║   Q          Dateien             Öffnet die Dateien des Stack-Ordners.       ║                   │
+│     Fixes a crash ║   n          hinzufügen          Legt einen neuen Eintrag an.                ║                   │
+│   mehr unter https║   d          entfernen           Löscht den gewählten Eintrag nach einer     ║                   │
+╰───────────────────║                                  Rückfrage.                                  ║───────────────────╯
+╭─ Geheimnisse ─────║   l          Backup einspielen   Stellt die Daten einer Sicherung des Stacks ║───────────────────╮
+│ API_SIGNING_KEY   ║                                  wieder her.                                 ║                   │
+│ DB_PASSWORD       ║   z          freigeben           Erlaubt einem Benutzer, eine Aktion auf dem ║                   │
+╰───────────────────║                                  Stack auszuführen.                          ║───────────────────╯
+╭─ Webhooks ────────║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║───────────────────╮
+│ Kein Webhook-Empfä║                                  Bildschirms.                                ║                   │
+╰───────────────────║   shift+tab  voriges Feld        Setzt den Fokus auf den vorigen Teil des    ║───────────────────╯
+╭─ Freigaben ───────║                                  Bildschirms.                                ║───────────────────╮
+│ Eine Freigabe gilt║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
+│ Keine Freigaben fü║                                  Stacks in diesen.                           ║                   │
+╰───────────────────║                                                                              ║───────────────────╯
+╭─ Backups ─────────║ Überall                                                                      ║───────────────────╮
+│ 20261030T140100Z-0║ 1-17 von 26                                                                  ║                   │
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │

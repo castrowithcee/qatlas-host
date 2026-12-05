@@ -1,0 +1,47 @@
+◆ qhost                                                                                  ⠋ Run web-shop 0:42  [esc] back
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   Overview   Update rules  (Backup)  Compose   Check                                                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Backup of a stack                                                                                                     
+                                                                                                                        
+  Backup of the stack demo-stack. Update rules, check and compose files stay as they are.                               
+                                                                                                                        
+                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
+> Backups for this stack ║ on                                                                                        ▾ ║
+                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+                         off stops the automatic backups of this stack before a run; the lists below stay as they are   
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Data directories       │ none                                                                                        │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                    ╔═ Actions ════════════════════════════════════════════════════════════════════╗───────────────────╮
+  Volumes           ║ / search…                                                                    ║s)                 │
+                    ║                                                                              ║───────────────────╯
+                    ║ This screen                                                                  ║───────────────────╮
+  Command           ║ > F2         save            Saves your changes.                             ║                   │
+                    ║   tab        next field      Moves to the next field of the form.            ║───────────────────╯
+                    ║   shift+tab  previous field  Moves to the previous field of the form.        ║───────────────────╮
+  Keep (number)     ║                                                                              ║                   │
+                    ║ Everywhere                                                                   ║───────────────────╯
+                    ║   ?/F9       help            Opens the help with topics and the keys of this ║───────────────────╮
+  Maximum age (days)║                              screen.                                         ║                   │
+                    ║   :          commands        Opens the command line to run a command by      ║───────────────────╯
+                    ║                              name.                                           ║                    
+                    ║   F3         running work    Lists the work under way and how the last work  ║                    
+                    ║                              ended.                                          ║                    
+                    ║   ctrl+c     quit            Ends the program at once, without asking.       ║                    
+                    ║                                                                              ║                    
+                    ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
+                    ╚══════════════════════════════════════════════════════════════════════════════╝                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+enter choose  F2 save  esc discard  ? help  k actions                           tab next field  shift+tab previous field

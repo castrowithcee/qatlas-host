@@ -1,0 +1,47 @@
+◆ qhost                                                                                              ⠋ Run web-shop 0:42
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Update demo-stack?                                                                                                  
+                                                                                                                        
+  Each stack is backed up, committed and deployed step by step, one stack after another; a failed step is rolled back.  
+  The versions shown are from the last check, the service asks the registries again.                                    
+                                                                                                                        
+  demo-stack                                                                                                            
+    APP_VERSION  example/app                                                                                            
+      1.4.2 -> 1.5.0  update available                                                                                  
+                                                                                                                        
+  Changelog                                                                                                             
+    APP_VERSION  1.4.2 -> 1.5.0                                                                                         
+      source example/app                                                                                                
+      1.5.0  Spring release  2026-10-29                                                                                 
+        Adds a dark theme.                                                                                              
+                    ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
+        - faster sta║ / search…                                                                    ║                    
+        - fixes the ║                                                                              ║                    
+      1.4.3  2026-10║ This screen                                                                  ║                    
+        Fixes a cras║ > y       yes, do it  Confirms the question.                                 ║                    
+      more at https:║   n/esc   cancel      Declines the question.                                 ║                    
+                    ║                                                                              ║                    
+                    ║ Everywhere                                                                   ║                    
+                    ║   ?/F9    help        Opens the help with topics and the keys of this        ║                    
+                    ║                       screen.                                                ║                    
+                    ║   ctrl+c  quit        Ends the program at once, without asking.              ║                    
+                    ║                                                                              ║                    
+                    ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
+                    ╚══════════════════════════════════════════════════════════════════════════════╝                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+y yes, do it  n/esc/enter cancel  ? help  k actions                                                           ↑/↓ scroll

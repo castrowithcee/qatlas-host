@@ -13,4 +13,4 @@ The interface has one area for each job: Overview, Stacks, Runs, Settings, Conta
 - {help.outline} opens the overview and {search} the search.
 - {menu} opens the menu with all areas and their pages in every navigation form.
 
-{keys} or {keys.f4} opens the action overview of the screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.
+{keys} or {keys.f4} opens the action overview. Under This screen it explains the keys of the screen in a sentence each, under Everywhere the keys that act on every screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.
