@@ -116,7 +116,7 @@ func TestRepairKeyOwnsItsKeyAlone(t *testing.T) {
 	if !ok || id != kitview.ActionRepair {
 		t.Fatalf("the repair key %q is %q, want %q", doctorRepairKey, id, kitview.ActionRepair)
 	}
-	if id, _ := m.keys.Match(keyMsg("F"), kittui.InputNavigation); id != actFetch {
+	if id, _ := m.keys.Page(onStacks).Match(keyMsg("F"), kittui.InputNavigation); id != actFetch {
 		t.Fatalf("F is %q, want the fetch of a folder", id)
 	}
 }

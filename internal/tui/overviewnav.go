@@ -132,7 +132,7 @@ func (m *Model) keyFromOverview(msg tea.KeyPressMsg) tea.Cmd {
 	if from == "" || m.area != from {
 		return m.key(msg)
 	}
-	id, ok := m.keys.Match(msg, m.input())
+	id, ok := m.pageKeys().Match(msg, m.input())
 	onTabs := m.focus() == kittui.ZoneTabs
 	cmd := m.key(msg)
 	if ok && id == actBack && !onTabs && m.area == from && m.focus() == kittui.ZoneTabs {

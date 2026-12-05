@@ -47,7 +47,7 @@ func (m *Model) fillDiff(d *changeDiff, diff string, truncated bool, err error) 
 		d.note = m.serviceText(err)
 		return
 	}
-	v, err := kittui.NewTextView(kittui.TextViewSpec{Keys: textKeys()}, m.keys, m.text)
+	v, err := kittui.NewTextView(kittui.TextViewSpec{Keys: textKeys()}, m.pageKeys(), m.text)
 	if err != nil {
 		d.note = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -219,7 +219,7 @@ func (c committed) finish(m *Model, _ func(string, ...string)) tea.Cmd {
 	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleCommit,
 		Question:    t.Lookup(textDoneCommitted, len(c.Committed), short(c.Commit)),
 		Consequence: t.Lookup(textCommitRuns), Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter},
-		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerRuns}}}, m.keys, m.text)
+		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}, {Action: actShowLog, Label: textAnswerRuns}}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	} else {

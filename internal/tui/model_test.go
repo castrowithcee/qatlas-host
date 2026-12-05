@@ -22,7 +22,7 @@ func TestCatalogsAreComplete(t *testing.T) {
 	if err := kittui.CheckCatalogs(catalog()); err != nil {
 		t.Fatal(err)
 	}
-	keys, err := kittui.NewKeymap(keyTable(), kittui.CharsetUnicode)
+	_, keys, err := newKeymaps(kittui.CharsetUnicode)
 	if err != nil {
 		t.Fatal(err)
 	}

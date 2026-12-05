@@ -36,10 +36,7 @@ func (m *Model) helpScreens() []string {
 	if m.formShown() && !m.set.form.tabPage() {
 		ids = append(ids, titleScreen(m.set.form.title))
 	}
-	area, base := string(m.area), string(m.area)
-	if m.area == areaSettings || m.area == areaSystem {
-		base += "/" + string(m.activeTab())
-	}
+	area, base := string(m.area), m.page()
 	if state := m.helpState(); state != "" {
 		ids = append(ids, base+"/"+state)
 	}

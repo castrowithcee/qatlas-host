@@ -201,7 +201,7 @@ func (m *Model) ctUpdate(msg tea.KeyPressMsg) (open kittui.ItemID, handled bool)
 		m.ctList, m.ct.engine = secs[i].list, secs[i].engine
 		m.setZone(m.zone)
 	}
-	id, ok := m.keys.Match(msg, kittui.InputNavigation)
+	id, ok := m.pageKeys().Match(msg, kittui.InputNavigation)
 	if ok && (id == actFirst || id == actLast) {
 		at := slices.IndexFunc(secs, func(s *ctSection) bool { return s.navigable() })
 		if id == actLast {

@@ -118,7 +118,7 @@ func (m *Model) askRollbackData(eff *kindEffect, shown *proposalCtx) {
 		spec.Danger = actRollbackData
 	}
 	spec.Details, spec.Answers = details, answers
-	dialog, err := newDialog(spec, m.keys, t)
+	dialog, err := newDialog(spec, m.pageKeys(), t)
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return

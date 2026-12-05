@@ -167,7 +167,7 @@ func (m *Model) containerDialog(kind actionKind, d control.ContainerDetail) (*ki
 	question, consequence, lead := m.containerQuestion(kind, d)
 	return newDialog(kittui.DialogSpec{Title: kindTexts[kind].word, Question: question, Consequence: consequence, Details: lead,
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
+		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
 }
 
 // containerSudo is the question of an interface without root, which runs `sudo qhost container <verb>`, with
@@ -241,7 +241,7 @@ func (m *Model) applyContainerDone(msg ctDoneMsg) tea.Cmd {
 	md.title = t.Lookup(textSummaryTitle, t.Lookup(kindTexts[msg.kind].word), 1-failed, failed)
 	dialog, err := newDialog(kittui.DialogSpec{Title: kindTexts[msg.kind].word, Question: md.title,
 		Consequence: t.Lookup(textSummaryNoteCt), Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}},
-		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, t)
+		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	} else {

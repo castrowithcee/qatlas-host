@@ -74,7 +74,7 @@ func (m *Model) showPreview(p *fileView, gen int, r hostRead) {
 	}
 	if p.text == nil {
 		v, err := kittui.NewTextView(kittui.TextViewSpec{Keys: textKeys(), MaxLines: kittui.TextViewMaxLines, Numbers: true},
-			m.keys, m.text)
+			m.pageKeys(), m.text)
 		if err != nil {
 			pv.note = t.Lookup(kittui.TextError, err.Error())
 			return

@@ -24,7 +24,7 @@ func (m *Model) openActionOverview() {
 	o, err := kittui.NewActionOverview(kittui.ActionOverviewSpec{
 		Keys: kittui.ActionOverviewKeys{Up: actUp, Down: actDown, PageUp: actPageUp, PageDown: actPageDown, First: actFirst,
 			Last: actLast, Enter: actEnter, Search: actSearch, Back: actBack, Overview: kittui.ActionActions},
-		CloseOutside: true}, m.keys, m.text)
+		CloseOutside: true}, m.allKeys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -40,7 +40,7 @@ func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
 		return nil
 	}
 	overview := m.actionOv != nil
-	if overview && act == actArea && (msg == nil || !m.keys.Is(*msg, act, m.input())) {
+	if overview && act == actArea && (msg == nil || !m.pageKeys().Is(*msg, act, m.input())) {
 		return nil
 	}
 	m.helpOpen, m.actionOv = false, nil
@@ -48,7 +48,7 @@ func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
 	case !overview && act == kittui.ActionActions:
 		m.openActionOverview()
 	case overview && act != actBack && act != kittui.ActionActions:
-		if msg != nil && m.keys.Is(*msg, act, kittui.InputNavigation) {
+		if msg != nil && m.allKeys.Is(*msg, act, kittui.InputNavigation) {
 			return m.press(*msg)
 		}
 		return m.actionClick(act)

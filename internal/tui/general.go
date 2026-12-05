@@ -164,7 +164,7 @@ func (mem listMemory) restore(l *kittui.List) {
 // filled from what was read before, keeping cursor, ticks and filter of the lists. The returned command reads
 // again what cannot be rebuilt from memory.
 func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
-	text, err := kittui.NewTranslator(lang, catalog(), m.keys)
+	text, err := kittui.NewTranslator(lang, catalog(), m.allKeys)
 	var set *settingsState
 	var stacks, runs, containers, proposals *kittui.List
 	if err == nil {
@@ -200,7 +200,7 @@ func (m *Model) relocalize(lang i18n.Lang) tea.Cmd {
 		mem[i] = remember(*l)
 		*l = fresh[i]
 	}
-	m.lang, m.text, m.frame = lang, text, kittui.NewFrame(m.keys, text)
+	m.lang, m.text = lang, text
 	// The lists of the sections hold the old translator; they are built again from what was read.
 	m.secs, m.secLists, m.baseList = nil, nil, nil
 	m.ct.secs, m.ct.lists, m.ct.base = nil, nil, nil

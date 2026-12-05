@@ -253,7 +253,7 @@ func (m *Model) askEditAgain(e *fileEdit, problem syntaxProblem) {
 // askQuestion shows a question whose yes runs yes; every other answer, and a dialog that cannot be shown, runs drop.
 func (m *Model) askQuestion(spec kittui.DialogSpec, yes func() tea.Cmd, drop func()) {
 	spec.Default, spec.Keys = actNo, kittui.DialogKeys{Enter: actEnter}
-	dialog, err := newDialog(spec, m.keys, m.text)
+	dialog, err := newDialog(spec, m.pageKeys(), m.text)
 	if err != nil {
 		drop()
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())

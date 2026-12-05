@@ -83,7 +83,7 @@ func (m *Model) openChanges() tea.Cmd {
 		return nil
 	}
 	list, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColChange}}, Keys: listKeys(),
-		Search: kittui.SearchByKey, Wrap: true, Empty: textUsersEmpty}, m.keys, m.text)
+		Search: kittui.SearchByKey, Wrap: true, Empty: textUsersEmpty}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil

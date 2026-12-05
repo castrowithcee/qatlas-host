@@ -209,7 +209,7 @@ func (m *Model) stackUpdate(msg tea.KeyPressMsg) (open kittui.ItemID, handled bo
 	if len(m.secs) < 2 || m.list.Input() == kittui.InputText {
 		return m.list.Update(msg)
 	}
-	id, ok := m.keys.Match(msg, kittui.InputNavigation)
+	id, ok := m.pageKeys().Match(msg, kittui.InputNavigation)
 	if ok && (id == actFirst || id == actLast) {
 		// Home and End reach the first row of the first section and the last row of the last one.
 		at := slices.IndexFunc(m.secs, func(s *stackSection) bool { return s.navigable() })

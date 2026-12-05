@@ -292,13 +292,13 @@ func (m *Model) pressName(name string) tea.Cmd {
 // keyOf is a key press that triggers the action under the input focus of the screen.
 func (m *Model) keyOf(id kittui.ActionID) (tea.KeyPressMsg, bool) {
 	focus := m.input()
-	for _, a := range m.keys.Actions() {
+	for _, a := range m.pageKeys().Actions() {
 		if a.ID != id {
 			continue
 		}
 		for _, name := range a.DefaultKeys {
 			if msg, ok := parseKey(name); ok {
-				if got, ok := m.keys.Match(msg, focus); ok && got == id {
+				if got, ok := m.pageKeys().Match(msg, focus); ok && got == id {
 					return msg, true
 				}
 			}

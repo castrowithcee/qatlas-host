@@ -92,7 +92,7 @@ func (m *Model) startProgress() tea.Cmd {
 	keys := logKeys()
 	// The view follows one run; a period would only hide its lines.
 	keys.Filter = ""
-	view, err := kittui.NewLogView(kittui.LogViewSpec{Lines: logBufferLines, Keys: keys, Now: m.now}, m.keys, m.text)
+	view, err := kittui.NewLogView(kittui.LogViewSpec{Lines: logBufferLines, Keys: keys, Now: m.now}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
