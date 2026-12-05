@@ -1,22 +1,22 @@
-◆ qhost                                       ⠋ Lauf web-shop 0:42  [esc] Zurück
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe[4 Einstellungen]5 Container 6 Vorschläge 7 System
  (Allgemein)Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups    
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
-                         ╭─────────────────────────────────────────────────────╮
-  Fußzeile               │ eine Zeile                                        ▾ │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╔═════════════════════════════════════════════════════╗
-> Verlauf der Auslastung ║ an                                                ▾ ║
-                         ╚═════════════════════════════════════════════════════╝
-                         zeichnet die Last des Hosts auf; aus beendet das       
-                         Aufzeichnen, vorhandene Daten altern aus               
-                         ╭─────────────────────────────────────────────────────╮
-  Rohwerte behalten      │ 1d                                                  │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────╮
-  Minuten behalten       │ 7d                                                  │
-                         ╰─────────────────────────────────────────────────────╯
+                            ╭──────────────────────────────────────────────────╮
+  Fußzeile                  │ eine Zeile                                     ▾ │
+                            ╰──────────────────────────────────────────────────╯
+                            ╔══════════════════════════════════════════════════╗
+> Verlauf der Auslastung    ║ an                                             ▾ ║
+                            ╚══════════════════════════════════════════════════╝
+                            zeichnet die Last des Hosts auf; aus beendet das    
+                            Aufzeichnen, vorhandene Daten altern aus            
+                            ╭──────────────────────────────────────────────────╮
+  Rohwerte behalten         │ 1d                                               │
+                            ╰──────────────────────────────────────────────────╯
+                            ╭──────────────────────────────────────────────────╮
+  Minuten behalten          │ 7d                                               │
+                            ╰──────────────────────────────────────────────────╯
   …                                                                             
                                                                                 
                                                                                 

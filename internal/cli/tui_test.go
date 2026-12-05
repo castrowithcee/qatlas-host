@@ -65,6 +65,20 @@ func TestNoArgumentsAtATerminalStartsTheInterface(t *testing.T) {
 	}
 }
 
+func TestTUICommandPassesTheVersionAndTheEnvironmentSwitch(t *testing.T) {
+	for value, want := range map[string]bool{"": false, "1": true} {
+		t.Setenv("QHOST_NO_UPDATE_CHECK", value)
+		startService(t, func(net.Conn) (uint32, error) { return 0, nil })
+		out, started := fakeTerminal(t)
+		if code, stderr := runOn(out, "tui"); code != 0 || len(*started) != 1 {
+			t.Fatalf("code %d, stderr %q", code, stderr)
+		}
+		if o := (*started)[0]; o.Version != version || o.NoReleaseCheck != want {
+			t.Fatalf("QHOST_NO_UPDATE_CHECK=%q: version %q, off %v", value, o.Version, o.NoReleaseCheck)
+		}
+	}
+}
+
 func TestTUICommandReadsThePreferences(t *testing.T) {
 	startService(t, func(net.Conn) (uint32, error) { return 0, nil })
 	out, started := fakeTerminal(t)
