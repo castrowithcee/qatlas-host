@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -44,7 +45,7 @@ type ovUsageState struct {
 	cur    *control.HostUsageResult
 	err    error
 	reason kittui.TextID // why single reads replace the stream; empty while the stream is used
-	lines  lineState     // the lines beside the bars
+	lines  lineState     // the lines beside the values
 }
 
 // usageMsg is a measurement or the end of the stream of generation gen; single marks a read of one measurement.
@@ -63,8 +64,8 @@ func (m *Model) syncUsage() tea.Cmd {
 	switch {
 	case visible && !u.shown:
 		u.shown, u.err, u.reason = true, nil, ""
-		u.lines = lineState{visit: u.lines.visit + 1}
-		return tea.Batch(m.openUsage(), m.readLines())
+		u.lines = lineState{}
+		return m.openUsage()
 	case !visible && u.shown:
 		u.shown = false
 		m.closeUsage()
@@ -140,7 +141,7 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 	}
 	if msg.err == nil && !msg.done {
 		u.cur, u.err = &msg.res, nil
-		u.lines.record(msg.res, m.now())
+		u.lines.record(msg.res)
 		m.feedUsage(msg.res)
 		return nil
 	}
@@ -150,7 +151,7 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 			return nil
 		}
 		u.cur, u.err = &msg.res, nil
-		u.lines.record(msg.res, m.now())
+		u.lines.record(msg.res)
 		return nil
 	}
 	// The stream ended. Only a service that cannot offer it again changes to single reads for good.
@@ -171,7 +172,7 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 	return nil
 }
 
-// Levels at which a bar turns to a warning and to a failure, in percent.
+// Levels at which a value turns to a warning and to a failure, in percent.
 const (
 	usageWarnAt = 75
 	usageFailAt = 90
@@ -192,25 +193,25 @@ func (m *Model) usageSection(width int) []string {
 	cur := u.cur
 	rows := []usageRow{m.emptyRow(m.text.Lookup(textUsageCPU)), m.emptyRow(m.text.Lookup(textUsageLoad))}
 	if cur.CPUPercent != nil {
-		rows[0] = m.percentRow(textUsageCPU, *cur.CPUPercent, fmt.Sprintf("%.0f %%", *cur.CPUPercent), lineKey("cpu_percent", ""), 100)
+		rows[0] = m.percentRow(textUsageCPU, *cur.CPUPercent, fmt.Sprintf("%.0f %%", *cur.CPUPercent), "cpu", 100)
 	}
 	if l := cur.Load; l != nil {
-		// The bar shows the load of one minute against the cores, which says nothing about the longer ones.
+		// The line shows the load of one minute against the cores, which says nothing about the longer ones.
 		text := fmt.Sprintf("%.2f %.2f %.2f", l.One, l.Five, l.Fifteen)
 		if cur.Cores > 0 {
-			rows[1] = m.percentRow(textUsageLoad, l.One/float64(cur.Cores)*100, t.Lookup(textUsageCores, text, cur.Cores), lineKey("load_one", ""), float64(cur.Cores))
+			rows[1] = m.percentRow(textUsageLoad, l.One/float64(cur.Cores)*100, t.Lookup(textUsageCores, text, cur.Cores), "load", float64(cur.Cores))
 		} else {
 			rows[1] = usageRow{label: t.Lookup(textUsageLoad), text: text}
 		}
 	}
-	rows = append(rows, m.memoryRow(textUsageMemory, "memory_used_bytes", cur.Memory), m.memoryRow(textUsageSwap, "swap_used_bytes", cur.Swap))
+	rows = append(rows, m.memoryRow(textUsageMemory, "memory", cur.Memory), m.memoryRow(textUsageSwap, "swap", cur.Swap))
 	for _, fs := range cur.Filesystems {
 		label := kittui.Escape(fs.Mount)
 		if fs.TotalBytes == 0 {
 			rows = append(rows, m.emptyRow(label))
 			continue
 		}
-		rows = append(rows, m.sizedRow(label, lineKey(metricFilesystem, fs.Mount), fs.UsedBytes, fs.TotalBytes))
+		rows = append(rows, m.sizedRow(label, "fs:"+fs.Mount, fs.UsedBytes, fs.TotalBytes))
 	}
 	lines = append(lines, m.usageRows(rows, width)...)
 	switch {
@@ -222,11 +223,10 @@ func (m *Model) usageSection(width int) []string {
 	return lines
 }
 
-// usageRow is one line of the section: a label, a bar when the value has a fraction, and the value as text.
+// usageRow is one line of the section: a label, the value as text and, when the value has a series, its line.
 type usageRow struct {
 	label string
-	frac  float64
-	bar   bool
+	frac  float64 // the value against its scale, for the warning levels
 	text  string
 	key   string  // the series of its line
 	hi    float64 // the value at the top of its line; the bottom is 0
@@ -237,7 +237,7 @@ func (m *Model) emptyRow(label string) usageRow {
 }
 
 func (m *Model) percentRow(label kittui.TextID, percent float64, text, key string, hi float64) usageRow {
-	return usageRow{label: m.text.Lookup(label), frac: percent / 100, bar: true, text: text, key: key, hi: hi}
+	return usageRow{label: m.text.Lookup(label), frac: percent / 100, text: text, key: key, hi: hi}
 }
 
 // memoryRow is empty for a value the host does not provide, as without swap.
@@ -245,12 +245,12 @@ func (m *Model) memoryRow(label kittui.TextID, key string, mem *usage.Memory) us
 	if mem == nil || mem.TotalBytes == 0 {
 		return m.emptyRow(m.text.Lookup(label))
 	}
-	return m.sizedRow(m.text.Lookup(label), lineKey(key, ""), mem.UsedBytes, mem.TotalBytes)
+	return m.sizedRow(m.text.Lookup(label), key, mem.UsedBytes, mem.TotalBytes)
 }
 
 func (m *Model) sizedRow(label, key string, used, total uint64) usageRow {
 	frac := float64(used) / float64(total)
-	return usageRow{label: label, frac: frac, bar: true, key: key, hi: float64(total),
+	return usageRow{label: label, frac: frac, key: key, hi: float64(total),
 		text: fmt.Sprintf("%s / %s  %.0f %%", humanSize(int64(used)), humanSize(int64(total)), frac*100)}
 }
 
@@ -258,47 +258,40 @@ func (m *Model) usageRows(rows []usageRow, width int) []string {
 	label, textW := 0, 0
 	for _, r := range rows {
 		label = max(label, lipgloss.Width(r.label))
-		if r.bar {
+		if r.key != "" {
 			textW = max(textW, lipgloss.Width(r.text))
 		}
 	}
 	label = min(label, max(width/3, 8))
-	// The bars share one width, the room of the row with the longest text, so their ends stand in one column.
-	bar := min(24, width-label-6-textW)
-	// The line takes what the bar leaves, and is left out where that is too little.
-	lineW := min(sparkCells(m.styles.Charset()), width-(2+label+2+bar+2+textW+2))
+	// The lines share one start, behind the widest text, and take what is left up to lineMaxCells.
+	lineW := min(lineMaxCells, width-(2+label+2+textW+2))
 	out := make([]string, 0, len(rows))
 	for _, r := range rows {
 		line := "  " + kittui.Pad(kittui.Clip(r.label, label), label) + "  "
-		if r.bar && bar >= 6 {
-			level := kittui.BarNormal
-			switch pct := r.frac * 100; {
-			case pct >= usageFailAt:
-				level = kittui.BarCritical
-			case pct >= usageWarnAt:
-				level = kittui.BarWarn
-			}
-			line += m.styles.Bar(r.frac, level, bar) + "  "
-			if lineW >= sparkMinWidth {
-				line += kittui.Pad(r.text, textW) + "  " + m.usageLine(r, lineW)
-				out = append(out, kittui.Clip(line, width))
-				continue
-			}
+		if r.key == "" || lineW < lineMinCells {
+			out = append(out, kittui.Clip(line+m.usageText(r), width))
+			continue
 		}
-		out = append(out, kittui.Clip(line+r.text, width))
+		text := m.usageText(r)
+		line += text + strings.Repeat(" ", textW-lipgloss.Width(r.text)) + "  "
+		line += m.styles.SparklineWith(m.ov.usage.lines[r.key], 0, r.hi, lineW, lineOptions)
+		out = append(out, kittui.Clip(line, width))
 	}
 	return out
 }
 
-// usageLine draws the line of a row: the last minutes of its series, or a dimmed word where there is no history.
-func (m *Model) usageLine(r usageRow, width int) string {
-	l := &m.ov.usage.lines
-	if l.off {
-		return m.styles.Render(kittui.StyleHint, kittui.Clip(m.text.Lookup(textUsageNoHistory), width))
+// lineOptions draw a single dot per measurement, coloured by its own value, so the line is no filled bar.
+var lineOptions = kittui.ChartOptions{Fill: kittui.ChartLine, Color: kittui.ChartColorValue}
+
+// usageText is the value of a row, in the style of its warning level.
+func (m *Model) usageText(r usageRow) string {
+	switch pct := r.frac * 100; {
+	case r.key == "":
+		return r.text
+	case pct >= usageFailAt:
+		return m.styles.Render(kittui.StyleFail, r.text)
+	case pct >= usageWarnAt:
+		return m.styles.Render(kittui.StyleWarn, r.text)
 	}
-	var vals []float64
-	if s := l.series[r.key]; s != nil {
-		vals = s.vals
-	}
-	return m.styles.Sparkline(vals, 0, r.hi, width)
+	return r.text
 }

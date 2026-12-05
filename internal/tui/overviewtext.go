@@ -17,7 +17,6 @@ const (
 	textUsageUnreachable kittui.TextID = "usage.unreachable"
 	textUsageStale       kittui.TextID = "usage.stale"
 	textUsageNoSource    kittui.TextID = "usage.nosource"
-	textUsageNoHistory   kittui.TextID = "usage.nohistory"
 
 	textOvKeyOpen           kittui.TextID = "overview.key.open"
 	textOvCardRunning       kittui.TextID = "overview.card.running"
@@ -64,7 +63,6 @@ func overviewEnglish() map[kittui.TextID]string {
 		textUsageUnreachable: "The host service cannot be reached. %s",
 		textUsageStale:       "The values are not current. %s",
 		textUsageNoSource:    "The load of the host cannot be read.",
-		textUsageNoHistory:   "No history",
 
 		textOvKeyOpen:           "open",
 		textOvCardRunning:       "Running",
@@ -112,7 +110,6 @@ func overviewGerman() map[kittui.TextID]string {
 		textUsageUnreachable: "Der Host-Dienst ist nicht erreichbar. %s",
 		textUsageStale:       "Die Werte sind nicht aktuell. %s",
 		textUsageNoSource:    "Die Auslastung des Hosts kann nicht gelesen werden.",
-		textUsageNoHistory:   "Kein Verlauf",
 
 		textOvKeyOpen:           "öffnen",
 		textOvCardRunning:       "Laufend",
