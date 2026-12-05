@@ -1,9 +1,9 @@
 ◆ ╔═ Commands ═══════════════════════════════════════╗42
   ║ : res_                                           ║2›
 ──║                                                  ║──
-  ║ > resume          Resume the marked or ticked… g ║ ]
-  ║   restart stack   Restart the containers of t… Z ║  
-  ║   restore backup  Choose a backup of the stac… l ║──
+  ║ > do resume          Resume the marked or tic… g ║ ]
+  ║   do restart stack   Restart the containers o… Z ║  
+  ║   do restore backup  Choose a backup of the s… l ║──
 > ║                                                  ║g 
   ║ enter open or confirm  esc back                  ║  
   ╚══════════════════════════════════════════════════╝  

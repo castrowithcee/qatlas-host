@@ -10,6 +10,7 @@ const (
 	textCmdOpenArea kittui.TextID = "cmd.openarea"
 	textCmdNotHere  kittui.TextID = "cmd.nothere"
 	textCmdArea     kittui.TextID = "cmd.area"
+	textCmdTab      kittui.TextID = "cmd.tab"
 	// textCmdOpenDetail is the reason of a command of the stack detail elsewhere.
 	textCmdOpenDetail kittui.TextID = "cmd.opendetail"
 )
@@ -127,6 +128,7 @@ func commandCatalog(row func(commandRow) (name, desc string)) map[kittui.TextID]
 func commandEnglish() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.en, r.enDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "open the area %s first", "not available in this view", "Open the area %s"
+	c[textCmdTab] = "Open the page %s of the area %s"
 	c[textCmdOpenDetail] = "open the detail of a stack first"
 	return c
 }
@@ -134,6 +136,7 @@ func commandEnglish() map[kittui.TextID]string {
 func commandGerman() map[kittui.TextID]string {
 	c := commandCatalog(func(r commandRow) (string, string) { return r.de, r.deDesc })
 	c[textCmdOpenArea], c[textCmdNotHere], c[textCmdArea] = "öffne zuerst den Bereich %s", "in dieser Ansicht nicht verfügbar", "Den Bereich %s öffnen"
+	c[textCmdTab] = "Die Seite %s des Bereichs %s öffnen"
 	c[textCmdOpenDetail] = "öffne zuerst die Details eines Stacks"
 	return c
 }
