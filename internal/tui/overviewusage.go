@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
@@ -24,9 +25,9 @@ type HostUsage interface {
 	Usage(ctx context.Context) (control.HostUsageResult, error)
 }
 
-// UsageStream implements HostUsage with the interval the service defaults to.
+// UsageStream implements HostUsage with the tick of every live display of the load.
 func (h *HostChannel) UsageStream(ctx context.Context, each func(control.HostUsageResult) error) error {
-	return client.StreamUsage(ctx, h.endpoint, 0, each)
+	return client.StreamUsage(ctx, h.endpoint, int(liveLoadEvery/time.Second), each)
 }
 
 // Usage implements HostUsage.
@@ -127,7 +128,13 @@ func (m *Model) usageTick() tea.Cmd {
 	return m.openUsage()
 }
 
+// step applies the message; the end of the stream hands the line back its own chain.
 func (msg usageMsg) step(m *Model) tea.Cmd {
+	next := msg.apply(m)
+	return tea.Batch(next, m.usageCmd())
+}
+
+func (msg usageMsg) apply(m *Model) tea.Cmd {
 	u := &m.ov.usage
 	if msg.gen != u.gen || !u.shown || msg.single && u.cancel != nil {
 		return nil
@@ -135,6 +142,7 @@ func (msg usageMsg) step(m *Model) tea.Cmd {
 	if msg.err == nil && !msg.done {
 		u.cur, u.err = &msg.res, nil
 		u.lines.record(msg.res)
+		m.feedUsage(msg.res)
 		return nil
 	}
 	if msg.single {
