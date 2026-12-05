@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -198,6 +199,7 @@ func (m *Model) toggleUsage() tea.Cmd {
 
 // usageCommand is the entry of the command line.
 func (m *Model) usageCommand() kittui.Command {
-	return kittui.Command{Name: m.text.Lookup(textCmdUsageName), Description: kittui.TextCommandUsage,
+	names := strings.Split(m.text.Lookup(textCmdUsageName), "|")
+	return kittui.Command{Name: names[0], Aliases: names[1:], Kind: kittui.CommandDo, Description: kittui.TextCommandUsage,
 		Action: kittui.ActionUsage, Available: kittui.Always}
 }

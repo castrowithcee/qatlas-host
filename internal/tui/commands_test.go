@@ -144,7 +144,7 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		send(probe, ":")
 		commands := probe.cmdline.Matches()
 		release(probe)
-		if len(commands) != len(areas())+len(commandRows)+1 { // the usage command has no key
+		if len(commands) != len(areas())+len(subTabs())+len(commandRows)+1 { // the usage command has no key
 			t.Fatalf("%s: %d commands listed", st.name, len(commands))
 		}
 		// A key that changes nothing leaves the model as it was, so the next key tries the same screen.
@@ -235,4 +235,76 @@ func TestCommandAsksAsItsKeyDoes(t *testing.T) {
 func TestGoldenCommandLine(t *testing.T) {
 	goldenScreens(t, "commandline", goldenRows, demoBackend, ":")
 	goldenScreens(t, "commandline.typed", goldenRows, demoBackend, ":", "r", "e", "s")
+}
+
+func subTabs() (tabs []kittui.Tab) {
+	for _, a := range areas() {
+		tabs = append(tabs, a.Tabs...)
+	}
+	return tabs
+}
+
+// Every command carries a kind, and the bare name, the go prefix and the do prefix find it as the kind says.
+func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
+	for _, c := range m.commands() {
+		if c.Kind != kittui.CommandGo && c.Kind != kittui.CommandDo {
+			t.Errorf("%q has kind %q", c.Name, c.Kind)
+		}
+	}
+	for _, tc := range []struct {
+		typed, want string
+		found       bool
+	}{
+		{"update stacks", "update stacks", true}, {"do update stacks", "update stacks", true},
+		{"go update stacks", "update stacks", false}, {"go runs", "runs", true}, {"do runs", "runs", false},
+		{"go doctor", "doctor", true}, {"do wrap lines", "wrap lines", true}, {"go wrap lines", "wrap lines", false},
+	} {
+		send(m, ":")
+		for _, k := range strings.Split(tc.typed, "") {
+			send(m, k)
+		}
+		found := slices.ContainsFunc(m.cmdline.Matches(), func(c kittui.Command) bool { return c.Name == tc.want })
+		if found != tc.found {
+			t.Errorf("%q finds %q: %v, want %v", tc.typed, tc.want, found, tc.found)
+		}
+		send(m, "esc")
+	}
+}
+
+// Every sub-tab is a go target that opens its page, with no key in its key column, and only while its area is
+// shown. English covers the Settings area and German the System area, so each page is run once in one language.
+func TestSubTabCommandsOpenThePage(t *testing.T) {
+	for _, tc := range []struct {
+		lang i18n.Lang
+		area kittui.AreaID
+	}{{i18n.English, areaSettings}, {i18n.German, areaSystem}, {i18n.German, areaSettings}, {i18n.English, areaSystem}} {
+		for _, a := range areas() {
+			if a.ID != tc.area {
+				continue
+			}
+			for _, tab := range a.Tabs {
+				m := newTestModel(t, tc.lang, demoBackend(), wideWidth, 30)
+				var c kittui.Command
+				for _, cmd := range m.commands() {
+					if cmd.Area == a.ID && cmd.Tab == tab.ID {
+						c = cmd
+					}
+				}
+				if c.Name == "" || c.Kind != kittui.CommandGo || c.Action != "" {
+					t.Fatalf("%s %s: command %+v", a.ID, tab.ID, c)
+				}
+				runCommand(m, "go "+c.Name)
+				if m.cmdline == nil {
+					t.Fatalf("%q ran from outside its area", c.Name)
+				}
+				send(m, "esc")
+				drain(m, m.enter(a.ID))
+				runCommand(m, "go "+c.Name)
+				if m.cmdline != nil || m.activeTab() != tab.ID {
+					t.Errorf("%q: line open %v, tab %q, want %q", c.Name, m.cmdline != nil, m.activeTab(), tab.ID)
+				}
+			}
+		}
+	}
 }
