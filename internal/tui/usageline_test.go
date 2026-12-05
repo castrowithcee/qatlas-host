@@ -89,8 +89,8 @@ func TestUsageLineUsesAsciiArrowsWithoutIcons(t *testing.T) {
 func TestUsageLineStartsOneTickAndMeasuresEveryTwoSeconds(t *testing.T) {
 	m := usageModel(t, i18n.English, wideWidth, goldenRows)
 	r := timersOf[m]
-	if len(r.waits) != 1 || r.waits[0] != usageEvery {
-		t.Fatalf("timers %v, want one of %v", r.waits, usageEvery)
+	if len(r.waits) != 1 || r.waits[0] != liveLoadEvery {
+		t.Fatalf("timers %v, want one of %v", r.waits, liveLoadEvery)
 	}
 	calls := 0
 	m.usage.sample = func(ctx context.Context) (hostmetrics.Snapshot, error) {
