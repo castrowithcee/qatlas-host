@@ -8,9 +8,9 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// TestEveryActionHasASentenceAndGroup keeps the action overview complete: every action of the table has a sentence
-// and a group in both languages, each different from the short name and from each other.
-func TestEveryActionHasASentenceAndGroup(t *testing.T) {
+// TestEveryActionHasASentence keeps the action overview complete: every action of the table has a sentence in both
+// languages.
+func TestEveryActionHasASentence(t *testing.T) {
 	cat := kittui.ModuleCatalog()
 	for lang, texts := range catalog() {
 		maps.Copy(cat[lang], texts)
@@ -24,9 +24,6 @@ func TestEveryActionHasASentenceAndGroup(t *testing.T) {
 			texts := cat[lang]
 			if texts[a.Explain] == "" {
 				t.Errorf("%s: no %s sentence %s", a.ID, lang, a.Explain)
-			}
-			if a.Group != "" && texts[a.Group] == "" {
-				t.Errorf("%s: no %s group name %s", a.ID, lang, a.Group)
 			}
 		}
 	}

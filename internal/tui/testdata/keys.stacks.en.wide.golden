@@ -5,42 +5,42 @@
       STACK        C╔═ Actions ════════════════════════════════════════════════════════════════════╗FINDINGS            
       ──────────────║ / search…                                                                    ║──────────          
 > [ ] demo-stack   1║                                                                              ║1 warning           
-  [ ] mail-relay   3║ Moving and choosing                                                          ║none                
-  [ ] old-tool     -║ > ←          left                Moves to the previous tab or value.         ║none                
-  [ ] photo-album  2║   →          right               Moves to the next tab or value.             ║1 error             
-  [ ] web-shop     5║   1-7        area                Opens the area with that number.            ║none                
-  [ ] wiki         1║   space      tick                Ticks or unticks the selected entry.        ║2 warnings          
-                    ║   tab        next field          Moves to the next field of the form.        ║                    
-                    ║   shift+tab  previous field      Moves to the previous field of the form.    ║                    
-                    ║   ,          stack detail        Opens the detail of the stack this entry    ║                    
-                    ║                                  belongs to.                                 ║                    
+  [ ] mail-relay   3║ This screen                                                                  ║none                
+  [ ] old-tool     -║ > $          check all         Looks for newer images of all stacks of every ║none                
+  [ ] photo-album  2║ >                              engine at the registries.                     ║1 error             
+  [ ] web-shop     5║   n          add               Creates a new item.                           ║none                
+  [ ] wiki         1║   tab        next field        Moves the focus to the next part of the       ║2 warnings          
+                    ║                                screen.                                       ║                    
+                    ║   shift+tab  previous field    Moves the focus to the previous part of the   ║                    
+                    ║                                screen.                                       ║                    
+                    ║   Stack row                                                                  ║                    
+                    ║   space      tick              Ticks or unticks the selected entry.          ║                    
+                    ║   u          update            Moves the stack to the newest versions its    ║                    
+                    ║                                rules allow.                                  ║                    
+                    ║   a          deploy            Rolls out the stack from its repository right ║                    
+                    ║                                away.                                         ║                    
+                    ║   ^          check registries  Looks for newer images of the stack at the    ║                    
+                    ║                                registries.                                   ║                    
+                    ║   p          pause             Stops the stack from being updated until you  ║                    
+                    ║                                lift the pause.                               ║                    
+                    ║   P          unpause           Lets the stack be updated again.              ║                    
+                    ║   y          pin               Keeps the stack on its current version.       ║                    
+                    ║   Y          unpin             Lets the stack move to newer versions again.  ║                    
+                    ║   S          start             Starts all containers of the stack.           ║                    
+                    ║   X          stop              Stops all containers of the stack.            ║                    
+                    ║   Z          restart           Restarts all containers of the stack.         ║                    
+                    ║   g          resume            Takes the stack back into regular updates     ║                    
+                    ║                                after a failed one.                           ║                    
                     ║                                                                              ║                    
-                    ║ Stack actions                                                                ║                    
-                    ║   u          update              Moves the stack to the newest versions its  ║                    
-                    ║                                  rules allow.                                ║                    
-                    ║   a          deploy              Rolls out the stack from its repository     ║                    
-                    ║                                  right away.                                 ║                    
-                    ║   p          pause               Stops the stack from being updated until    ║                    
-                    ║                                  you lift the pause.                         ║                    
-                    ║   P          unpause             Lets the stack be updated again.            ║                    
-                    ║   y          pin                 Keeps the stack on its current version.     ║                    
-                    ║   Y          unpin               Lets the stack move to newer versions       ║                    
-                    ║                                  again.                                      ║                    
-                    ║   g          resume              Takes the stack back into regular updates   ║                    
-                    ║                                  after a failed one.                         ║                    
-                    ║   ^          check registries    Looks for newer images of the stack at the  ║                    
-                    ║                                  registries.                                 ║                    
-                    ║   B          back to before up…  Returns the stack to the state before its   ║                    
-                    ║                                  last update.                                ║                    
-                    ║   l          restore backup      Brings back the data of a backup of the     ║                    
-                    ║                                  stack.                                      ║                    
-                    ║   +          create data direc…  Creates the data directories the stack is   ║                    
-                    ║                                  missing.                                    ║                    
-                    ║   M          take versions of …  Takes the versions of another stack over    ║                    
-                    ║                                  into this one.                              ║                    
-                    ║   $          check all           Looks for newer images of all stacks of     ║                    
-                    ║                                  every engine at the registries.             ║                    
-                    ║ 1-20 of 87                                                                   ║                    
+                    ║ Everywhere                                                                   ║                    
+                    ║   ?/F9       help              Opens the help with topics and the keys of    ║                    
+                    ║                                this screen.                                  ║                    
+                    ║   :          commands          Opens the command line to run a command by    ║                    
+                    ║                                name.                                         ║                    
+                    ║   m          menu              Opens the menu with all areas and their       ║                    
+                    ║                                pages.                                        ║                    
+                    ║   1-7        area              Opens the area with that number.              ║                    
+                    ║ 1-20 of 25                                                                   ║                    
                     ║                                                                              ║                    
                     ║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                    
                     ╚══════════════════════════════════════════════════════════════════════════════╝                    

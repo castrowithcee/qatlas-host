@@ -15,4 +15,4 @@ The interface has one area for each job: Overview, Stacks, Runs, Settings, Conta
 
 The header shows the running version of qhost at the top right. When a newer stable release exists, "<version> available" stands beside it, and a click on it starts the self-update like {update}. The interface looks for it at start and then at most once a day, in the background and without a message when it fails, has no network or is a development build. Turn the check off in Settings > General or with the environment variable `QHOST_NO_UPDATE_CHECK=1`, which wins.
 
-{keys} or {keys.f4} opens the action overview of the screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.
+{keys} or {keys.f4} opens the action overview. Under This screen it explains the keys of the screen in a sentence each, under Everywhere the keys that act on every screen. {help.f9} and {keys.f4} also work inside a text field, where the question mark and the letter are typed as characters.

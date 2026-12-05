@@ -1,0 +1,47 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                                                               
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Backup eines Stacks                                                                                                   
+                                                                                                                        
+  Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien bleiben unverändert.                         
+                                                                                                                        
+                           ╔═══════════════════════════════════════════════════════════════════════════════════════════╗
+> Backups für diesen Stack ║ an                                                                                      ▾ ║
+                           ╚═══════════════════════════════════════════════════════════════════════════════════════════╝
+                           aus stoppt die automatischen Backups dieses Stacks vor einem Lauf; die Listen unten bleiben  
+                           erhalten                                                                                     
+                           ╭───────────────────────────────────────────────────────────────────────────────────────────╮
+  Datenordner              │ keine                                                                                     │
+                    ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗───────────────────╯
+                    ║ / suchen…                                                                    ║───────────────────╮
+  Volumes           ║                                                                              ║rtaste hakt ab)    │
+                    ║ Dieser Bildschirm                                                            ║───────────────────╯
+                    ║ > F2         speichern        Speichert Ihre Änderungen.                     ║───────────────────╮
+  Befehl            ║   tab        nächstes Feld    Wechselt zum nächsten Feld des Formulars.      ║                   │
+                    ║   shift+tab  voriges Feld     Wechselt zum vorigen Feld des Formulars.       ║───────────────────╯
+                    ║                                                                              ║───────────────────╮
+  Aufbewahren (Anzah║ Überall                                                                      ║                   │
+                    ║   ?/F9       Hilfe            Öffnet die Hilfe mit Themen und den Tasten     ║───────────────────╯
+                    ║                               dieses Bildschirms.                            ║───────────────────╮
+  Höchstalter (Tage)║   :          Befehle          Öffnet die Befehlszeile, um einen Befehl über  ║                   │
+                    ║                               seinen Namen auszuführen.                      ║───────────────────╯
+                    ║   F3         laufende Arbeit  Listet die laufende Arbeit und wie die letzte  ║                    
+                    ║                               Arbeit endete.                                 ║                    
+                    ║   ctrl+c     Beenden          Beendet das Programm sofort, ohne Rückfrage.   ║                    
+                    ║                                                                              ║                    
+                    ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    
+                    ╚══════════════════════════════════════════════════════════════════════════════╝                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen              tab Nächstes Feld  shift+tab Voriges Feld

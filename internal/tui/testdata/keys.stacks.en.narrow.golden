@@ -5,33 +5,32 @@
   ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║──
 > ║                                                  ║g 
-  ║ Moving and choosing                              ║  
-  ║ > ←          left                                ║  
-  ║ >            Moves to the previous tab or value. ║  
-  ║   →          right                               ║  
-  ║              Moves to the next tab or value.     ║gs
-  ║   1-7        area                                ║  
-  ║              Opens the area with that number.    ║  
+  ║ This screen                                      ║  
+  ║ > $          check all                           ║  
+  ║ >            Looks for newer images of all       ║  
+  ║ >            stacks of every engine at the       ║  
+  ║ >            registries.                         ║gs
+  ║   n          add                                 ║  
+  ║              Creates a new item.                 ║  
+  ║   tab        next field                          ║  
+  ║              Moves the focus to the next part of ║  
+  ║              the screen.                         ║  
+  ║   shift+tab  previous field                      ║  
+  ║              Moves the focus to the previous     ║  
+  ║              part of the screen.                 ║  
+  ║   Stack row                                      ║  
   ║   space      tick                                ║  
   ║              Ticks or unticks the selected       ║  
   ║              entry.                              ║  
-  ║   tab        next field                          ║  
-  ║              Moves to the next field of the      ║  
-  ║              form.                               ║  
-  ║   shift+tab  previous field                      ║  
-  ║              Moves to the previous field of the  ║  
-  ║              form.                               ║  
-  ║   ,          stack detail                        ║  
-  ║              Opens the detail of the stack this  ║  
-  ║              entry belongs to.                   ║  
-  ║                                                  ║  
-  ║ Stack actions                                    ║  
   ║   u          update                              ║  
   ║              Moves the stack to the newest       ║  
   ║              versions its rules allow.           ║  
   ║   a          deploy                              ║  
   ║              Rolls out the stack from its        ║  
   ║              repository right away.              ║  
+  ║   ^          check registries                    ║  
+  ║              Looks for newer images of the stack ║  
+  ║              at the registries.                  ║  
   ║   p          pause                               ║  
   ║              Stops the stack from being updated  ║  
   ║              until you lift the pause.           ║  
@@ -40,7 +39,8 @@
   ║   y          pin                                 ║  
   ║              Keeps the stack on its current      ║  
   ║              version.                            ║  
-  ║ 1-12 of 87                                       ║  
+  ║   Y          unpin                               ║  
+  ║ 1-11 of 25                                       ║  
   ║                                                  ║  
   ║ enter run  / search  esc/k close    ↑ up  ↓ down ║  
   ╚══════════════════════════════════════════════════╝  

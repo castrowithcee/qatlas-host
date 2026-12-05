@@ -5,29 +5,23 @@
   ╔═ Aktionen ═══════════════════════════════════════╗E 
   ║ / suchen…                                        ║──
 > ║                                                  ║u…
-  ║ Bewegen und wählen                               ║  
-  ║ > ←          Links                               ║  
-  ║ >            Wechselt zum vorigen Tab oder Wert. ║er
-  ║   →          Rechts                              ║  
-  ║              Wechselt zum nächsten Tab oder      ║u…
-  ║              Wert.                               ║  
-  ║   1-7        Bereich                             ║  
-  ║              Öffnet den Bereich mit dieser       ║  
-  ║              Nummer.                             ║  
+  ║ Dieser Bildschirm                                ║  
+  ║ > $          Alle prüfen                         ║  
+  ║ >            Sucht in den Registries nach        ║er
+  ║ >            neueren Images aller Stacks jeder   ║  
+  ║ >            Engine.                             ║u…
+  ║   n          hinzufügen                          ║  
+  ║              Legt einen neuen Eintrag an.        ║  
+  ║   tab        nächstes Feld                       ║  
+  ║              Setzt den Fokus auf den nächsten    ║  
+  ║              Teil des Bildschirms.               ║  
+  ║   shift+tab  voriges Feld                        ║  
+  ║              Setzt den Fokus auf den vorigen     ║  
+  ║              Teil des Bildschirms.               ║  
+  ║   Stackzeile                                     ║  
   ║   space      markieren                           ║  
   ║              Setzt oder entfernt das Häkchen am  ║  
   ║              gewählten Eintrag.                  ║  
-  ║   tab        nächstes Feld                       ║  
-  ║              Wechselt zum nächsten Feld des      ║  
-  ║              Formulars.                          ║  
-  ║   shift+tab  voriges Feld                        ║  
-  ║              Wechselt zum vorigen Feld des       ║  
-  ║              Formulars.                          ║  
-  ║   ,          Stack-Details                       ║  
-  ║              Öffnet das Detail des Stacks, zu    ║  
-  ║              dem dieser Eintrag gehört.          ║  
-  ║                                                  ║  
-  ║ Stack-Aktionen                                   ║  
   ║   u          update                              ║  
   ║              Setzt den Stack auf die neuesten    ║  
   ║              Versionen, die seine Regeln         ║  
@@ -35,12 +29,18 @@
   ║   a          deploy                              ║  
   ║              Rollt den Stack sofort aus seinem   ║  
   ║              Repository aus.                     ║  
+  ║   ^          Registries prüfen                   ║  
+  ║              Sucht in den Registries nach        ║  
+  ║              neueren Images des Stacks.          ║  
   ║   p          pause                               ║  
   ║              Hält den Stack von Updates ab, bis  ║  
   ║              du die Pause aufhebst.              ║  
   ║   P          unpause                             ║  
   ║              Lässt den Stack wieder              ║  
-  ║ 1-10 von 87                                      ║  
+  ║              aktualisieren.                      ║  
+  ║   y          pin                                 ║  
+  ║              Hält den Stack auf seiner aktuellen ║  
+  ║ 1-10 von 25                                      ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  
   ╚══════════════════════════════════════════════════╝  

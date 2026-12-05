@@ -6,41 +6,41 @@
   demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
                     ║ / search…                                                                    ║                    
   mode      automati║                                                                              ║                    
-  state     deployed║ Moving and choosing                                                          ║                    
-  findings  1 warnin║ > ←          left                Moves to the previous tab or value.         ║                    
-                    ║   →          right               Moves to the next tab or value.             ║                    
-╭─ Image versions ──║   1-7        area                Opens the area with that number.            ║───────────────────╮
-│ APP_VERSION  examp║   space      tick                Ticks or unticks the selected entry.        ║                   │
-│   1.4.2 -> 1.5.0  ║   tab        next field          Moves to the next field of the form.        ║                   │
-╰───────────────────║   shift+tab  previous field      Moves to the previous field of the form.    ║───────────────────╯
-╭─ Containers ──────║   ,          stack detail        Opens the detail of the stack this entry    ║───────────────────╮
-│ No containers of t║                                  belongs to.                                 ║                   │
-╰───────────────────║                                                                              ║───────────────────╯
-╭─ Changelog ───────║ Stack actions                                                                ║───────────────────╮
-│ APP_VERSION  1.4.2║   u          update              Moves the stack to the newest versions its  ║                   │
-│   source example/a║                                  rules allow.                                ║                   │
-│   1.5.0  Spring re║   a          deploy              Rolls out the stack from its repository     ║                   │
-│     Adds a dark th║                                  right away.                                 ║                   │
-│                   ║   p          pause               Stops the stack from being updated until    ║                   │
-│     - faster start║                                  you lift the pause.                         ║                   │
-│     - fixes the up║   P          unpause             Lets the stack be updated again.            ║                   │
-│   1.4.3  2026-10-2║   y          pin                 Keeps the stack on its current version.     ║                   │
-│     Fixes a crash ║   Y          unpin               Lets the stack move to newer versions       ║                   │
-│   more at https://║                                  again.                                      ║                   │
-╰───────────────────║   g          resume              Takes the stack back into regular updates   ║───────────────────╯
-╭─ Secrets ─────────║                                  after a failed one.                         ║───────────────────╮
-│ API_SIGNING_KEY   ║   ^          check registries    Looks for newer images of the stack at the  ║                   │
-│ DB_PASSWORD       ║                                  registries.                                 ║                   │
-╰───────────────────║   B          back to before up…  Returns the stack to the state before its   ║───────────────────╯
-╭─ Webhooks ────────║                                  last update.                                ║───────────────────╮
-│ No webhook receive║   l          restore backup      Brings back the data of a backup of the     ║                   │
+  state     deployed║ This screen                                                                  ║                    
+  findings  1 warnin║ > u          update              Moves the stack to the newest versions its  ║                    
+                    ║ >                                rules allow.                                ║                    
+╭─ Image versions ──║   ^          check registries    Looks for newer images of the stack at the  ║───────────────────╮
+│ APP_VERSION  examp║                                  registries.                                 ║                   │
+│   1.4.2 -> 1.5.0  ║   B          back to before up…  Returns the stack to the state before its   ║                   │
+╰───────────────────║                                  last update.                                ║───────────────────╯
+╭─ Containers ──────║   e          edit                Edits the selected item.                    ║───────────────────╮
+│ No containers of t║   b          backup              Opens the backup settings of the stack.     ║                   │
+╰───────────────────║   I          compose             Opens the compose file settings of the      ║───────────────────╯
+╭─ Changelog ───────║                                  stack.                                      ║───────────────────╮
+│ APP_VERSION  1.4.2║   %          checks              Opens the checks that decide whether the    ║                   │
+│   source example/a║                                  stack runs well.                            ║                   │
+│   1.5.0  Spring re║   E          clear settings      Removes all settings of the stack after     ║                   │
+│     Adds a dark th║                                  asking.                                     ║                   │
+│                   ║   o          log                 Shows the output of the container, or of    ║                   │
+│     - faster start║                                  the whole stack.                            ║                   │
+│     - fixes the up║   Q          files               Opens the files of the stack folder.        ║                   │
+│   1.4.3  2026-10-2║   n          add                 Creates a new item.                         ║                   │
+│     Fixes a crash ║   d          remove              Deletes the selected item, after asking.    ║                   │
+│   more at https://║   l          restore backup      Brings back the data of a backup of the     ║                   │
 ╰───────────────────║                                  stack.                                      ║───────────────────╯
-╭─ Grants ──────────║   +          create data direc…  Creates the data directories the stack is   ║───────────────────╮
-│ A grant applies to║                                  missing.                                    ║                   │
-│ No grants for this║   M          take versions of …  Takes the versions of another stack over    ║                   │
-╰───────────────────║                                  into this one.                              ║───────────────────╯
-╭─ Backups ─────────║   $          check all           Looks for newer images of all stacks of     ║───────────────────╮
-│ 20261030T140100Z-0║ 1-19 of 87                                                                   ║                   │
+╭─ Secrets ─────────║   z          grant               Allows a user to run an action on the       ║───────────────────╮
+│ API_SIGNING_KEY   ║                                  stack.                                      ║                   │
+│ DB_PASSWORD       ║   tab        next field          Moves the focus to the next part of the     ║                   │
+╰───────────────────║                                  screen.                                     ║───────────────────╯
+╭─ Webhooks ────────║   shift+tab  previous field      Moves the focus to the previous part of the ║───────────────────╮
+│ No webhook receive║                                  screen.                                     ║                   │
+╰───────────────────║   M          take versions of …  Takes the versions of another stack over    ║───────────────────╯
+╭─ Grants ──────────║                                  into this one.                              ║───────────────────╮
+│ A grant applies to║                                                                              ║                   │
+│ No grants for this║ Everywhere                                                                   ║                   │
+╰───────────────────║   ?/F9       help                Opens the help with topics and the keys of  ║───────────────────╯
+╭─ Backups ─────────║                                  this screen.                                ║───────────────────╮
+│ 20261030T140100Z-0║ 1-18 of 26                                                                   ║                   │
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │
