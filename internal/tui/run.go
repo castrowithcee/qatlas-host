@@ -44,6 +44,11 @@ type Options struct {
 	Doctor DoctorRun
 	// SelfUpdate checks for a newer release of qhost; nil leaves U without a way to check.
 	SelfUpdate SelfUpdateCheck
+	// Version is the running version of qhost, shown in the header; "dev" marks a development build, which is never
+	// checked for a newer release.
+	Version string
+	// NoReleaseCheck switches the background check for a newer release off whatever the preferences say.
+	NoReleaseCheck bool
 	// HostUsage reads the load of the host for the Overview; nil shows that it cannot be read.
 	HostUsage HostUsage
 }
@@ -59,7 +64,7 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		ids = append(ids, string(a.ID))
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
-		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true}, nil
+		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true, ReleaseCheck: true}, nil
 }
 
 // requestContext is the context of every request of the interface: it claims the origin tui, a terminal and no
@@ -77,7 +82,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, hostUsage: opts.HostUsage})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage})
 	if err != nil {
 		return err
 	}

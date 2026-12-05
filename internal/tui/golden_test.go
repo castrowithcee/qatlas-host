@@ -49,7 +49,7 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 		host = fb.host
 	}
 	m, err := newModel(config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
-		profile: kittui.ProfileNone, charset: charset, start: areaStacks, loc: time.UTC,
+		profile: kittui.ProfileNone, charset: charset, start: areaStacks, loc: time.UTC, rel: releaseState{version: "v1.2.3"},
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaStacks), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
 		// The System area reads the invented account files and has no way to run anything as root.

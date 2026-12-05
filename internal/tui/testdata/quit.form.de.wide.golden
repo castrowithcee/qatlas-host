@@ -1,23 +1,23 @@
-◆ qhost                                                                               ⠋ Lauf web-shop 0:42  [esc] Zurück
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
   (Allgemein)  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                   ╔═══════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Design           ║ catppuccin mocha                                                                                ▾ ║
-                   ╚═══════════════════════════════════════════════════════════════════════════════════════════════════╝
-                   die Farben der Oberfläche                                                                            
-                   ╭────────╔═ Beenden ════════════════════════════════════════════════════╗───────────────────────────╮
-  Startbereich     │ Stacks ║ ⚠ Trotzdem beenden?                                          ║                         ▾ │
-                   ╰────────║                                                              ║───────────────────────────╯
-                   ╭────────║ Das Beenden verliert oder bricht ab, was hier steht.         ║───────────────────────────╮
-  Sprache          │ English║ Das offene Formular hat Änderungen, die nicht gespeichert    ║                         ▾ │
-                   ╰────────║ sind. Sie gehen verloren.                                    ║───────────────────────────╯
-                   ╭────────║                                                              ║───────────────────────────╮
-  Maus             │ an     ║ [ Beenden ]  [ enter Bleiben ]                               ║                         ▾ │
-                   ╰────────║ y Beenden  n/esc/enter Bleiben                               ║───────────────────────────╯
-                   ╭────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
-  Symbole          │ Unicode                                                                                         ▾ │
-                   ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
+                            ╔══════════════════════════════════════════════════════════════════════════════════════════╗
+> Design                    ║ catppuccin mocha                                                                       ▾ ║
+                            ╚══════════════════════════════════════════════════════════════════════════════════════════╝
+                            die Farben der Oberfläche                                                                   
+                            ╔═ Beenden ════════════════════════════════════════════════════╗───────────────────────────╮
+  Startbereich              ║ ⚠ Trotzdem beenden?                                          ║                         ▾ │
+                            ║                                                              ║───────────────────────────╯
+                            ║ Das Beenden verliert oder bricht ab, was hier steht.         ║───────────────────────────╮
+  Sprache                   ║ Das offene Formular hat Änderungen, die nicht gespeichert    ║                         ▾ │
+                            ║ sind. Sie gehen verloren.                                    ║───────────────────────────╯
+                            ║                                                              ║───────────────────────────╮
+  Maus                      ║ [ Beenden ]  [ enter Bleiben ]                               ║                         ▾ │
+                            ║ y Beenden  n/esc/enter Bleiben                               ║───────────────────────────╯
+                            ╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+  Symbole                   │ Unicode                                                                                ▾ │
+                            ╰──────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

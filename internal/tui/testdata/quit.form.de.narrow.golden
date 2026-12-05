@@ -1,11 +1,11 @@
-◆ qhost               ⠋ Lauf web-shop 0:42  [esc] Zurück
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
  (Allgemein)Zugangsdaten Wartungsfenster +3›            
 ────────────────────────────────────────────────────────
-                   ╔═══════════════════════════════════╗
-> Design           ║ catppuccin mocha                ▾ ║
-                   ╚═══════════════════════════════════╝
-                   die Farben der Oberfläche            
+                     ╔═════════════════════════════════╗
+> Design             ║ catppuccin mocha              ▾ ║
+                     ╚═════════════════════════════════╝
+                     die Farben der Oberfläche          
   ╔═ Beenden ════════════════════════════════════════╗─╮
   ║ ⚠ Trotzdem beenden?                              ║ │
   ║                                                  ║─╯
@@ -17,7 +17,7 @@
   ║ [ Beenden ]  [ enter Bleiben ]                   ║─╯
   ║ y Beenden  n/esc/enter Bleiben                   ║─╮
   ╚══════════════════════════════════════════════════╝ │
-                   ╰───────────────────────────────────╯
+                     ╰─────────────────────────────────╯
   …                                                     
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
