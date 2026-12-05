@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
@@ -10,11 +11,15 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 	"github.com/castrowithcee/qatlas-kit/tui/hostusage"
 	"github.com/castrowithcee/qatlas-kit/uiprefs"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 )
 
-// usageEvery is the tick of the usage line. The kit starts no timer, so the interface owns it and runs it only
-// while the line shows.
-const usageEvery = 2 * time.Second
+// liveLoadEvery is the one tick of every live display of the host load: the usage line and the stream of the
+// overview. A shorter tick makes the CPU share over 200 ms jump without saying more. Whole seconds, as the stream
+// takes them.
+const liveLoadEvery = 2 * time.Second
 
 // The fields of the usage line and the footer in the General form.
 const (
@@ -47,18 +52,24 @@ type usageState struct {
 // usageShown tells whether the line is wanted and has a source.
 func (m *Model) usageShown() bool { return m.usage.sample != nil && m.prefs.UsageLine }
 
-// usageCmd starts or ends the measuring chain to match what shows, so start, the settings form and the command
-// share one path. Without a visible line nothing is measured and no timer runs. The measurement runs in a
-// command, never in Update, so a slow source cannot block the screen.
+// usageFed tells that the stream of the overview is open and feeds the line, so the line measures nothing itself.
+func (m *Model) usageFed() bool { return m.ov.usage.shown && m.ov.usage.cancel != nil }
+
+// usageCmd starts or ends the measuring chain to match what shows, so start, the settings form, the command and
+// the stream share one path. Without a visible line, or while the stream feeds it, nothing is measured and no
+// timer runs. The measurement runs in a command, never in Update, so a slow source cannot block the screen.
 func (m *Model) usageCmd() tea.Cmd {
-	switch want := m.usageShown(); {
+	switch want := m.usageShown() && !m.usageFed(); {
 	case want && !m.usage.on:
 		m.usage.on = true
 		m.usage.gen++
 		return m.sampleCmd()
 	case !want && m.usage.on:
-		m.usage.on, m.usage.values = false, nil
+		m.usage.on = false
 		m.usage.gen++ // the pending tick or result of the earlier run ends the chain
+	}
+	if !m.usageShown() {
+		m.usage.values = nil
 	}
 	return nil
 }
@@ -84,14 +95,51 @@ func (s usageSampled) step(m *Model) tea.Cmd {
 		return nil
 	}
 	if s.err == nil {
-		charset := m.charset
-		if m.prefs.Icons == uiprefs.IconsNone {
-			charset = kittui.CharsetASCII
-		}
-		m.usage.values, _ = hostusage.Values(s.snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
+		m.setUsageValues(s.snap)
 	}
 	gen := s.gen
-	return m.after(usageEvery, func(time.Time) tea.Msg { return usageTick{gen} })
+	return m.after(liveLoadEvery, func(time.Time) tea.Msg { return usageTick{gen} })
+}
+
+func (m *Model) setUsageValues(snap hostmetrics.Snapshot) {
+	charset := m.charset
+	if m.prefs.Icons == uiprefs.IconsNone {
+		charset = kittui.CharsetASCII
+	}
+	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
+}
+
+// feedUsage shows a measurement of the stream in the line. The stream has no network or GPU, so the line drops
+// those values while it feeds it, rather than keep the last own ones. The disk is the root file system, which is
+// what the own measurement reads.
+func (m *Model) feedUsage(r control.HostUsageResult) {
+	if !m.usageShown() {
+		return
+	}
+	snap := hostmetrics.Snapshot{}
+	if r.CPUPercent != nil {
+		snap.CPU = hostmetrics.Load{Percent: *r.CPUPercent, Available: true}
+	}
+	snap.Memory = usageOf(r.Memory)
+	snap.Swap = usageOf(r.Swap)
+	for _, fs := range r.Filesystems {
+		if fs.Mount == "/" && fs.TotalBytes > 0 {
+			snap.Filesystems = []hostmetrics.Filesystem{{Path: fs.Mount, Usage: usageOf(&usage.Memory{TotalBytes: fs.TotalBytes, UsedBytes: fs.UsedBytes})}}
+		}
+	}
+	m.setUsageValues(snap)
+}
+
+// usageOf maps a measurement of the host service; memory is used as Total minus Available on both sides.
+func usageOf(mem *usage.Memory) hostmetrics.Usage {
+	if mem == nil {
+		return hostmetrics.Usage{}
+	}
+	u := hostmetrics.Usage{Used: mem.UsedBytes, Total: mem.TotalBytes, Available: true}
+	if mem.TotalBytes > 0 {
+		u.Percent = float64(mem.UsedBytes) / float64(mem.TotalBytes) * 100
+	}
+	return u
 }
 
 // footerRows is the preference as the frame takes it.
@@ -151,6 +199,7 @@ func (m *Model) toggleUsage() tea.Cmd {
 
 // usageCommand is the entry of the command line.
 func (m *Model) usageCommand() kittui.Command {
-	return kittui.Command{Name: m.text.Lookup(textCmdUsageName), Description: kittui.TextCommandUsage,
+	names := strings.Split(m.text.Lookup(textCmdUsageName), "|")
+	return kittui.Command{Name: names[0], Aliases: names[1:], Kind: kittui.CommandDo, Description: kittui.TextCommandUsage,
 		Action: kittui.ActionUsage, Available: kittui.Always}
 }

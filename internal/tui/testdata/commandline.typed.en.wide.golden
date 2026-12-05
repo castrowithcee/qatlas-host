@@ -1,9 +1,9 @@
 ◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
    1 ◉ Overview  [2 ▤ Stacks║ : res_                                                       ║◎ System                    
 ────────────────────────────║                                                              ║────────────────────────────
-                            ║ > resume          Resume the marked or ticked stacks afte… g ║ ] [ u update ] [ a deploy ]
-      STACK        CURRENT  ║   restart stack   Restart the containers of the marked or… Z ║        FINDINGS            
-      ──────────────────────║   restore backup  Choose a backup of the stack to restore  l ║──────────────────          
+                            ║ > do resume          Resume the marked or ticked stacks a… g ║ ] [ u update ] [ a deploy ]
+      STACK        CURRENT  ║   do restart stack   Restart the containers of the marked… Z ║        FINDINGS            
+      ──────────────────────║   do restore backup  Choose a backup of the stack to rest… l ║──────────────────          
 > [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
   [ ] mail-relay   3.1      ║ enter open or confirm  esc back                              ║        none                
   [ ] old-tool     -        ╚══════════════════════════════════════════════════════════════╝        none                
