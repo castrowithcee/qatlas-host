@@ -12,4 +12,6 @@ Die Oberfläche hat für jede Aufgabe einen Bereich: Übersicht, Stacks, Läufe,
 - {help.outline} öffnet die Übersicht und {search} die Suche.
 - {menu} öffnet in jeder Navigationsform das Menü mit allen Bereichen und ihren Seiten.
 
+Der Kopf zeigt oben rechts die laufende Version von qhost. Gibt es ein neueres stabiles Release, steht „<Version> verfügbar“ daneben, und ein Klick darauf startet das Selbst-Update wie {update}. Die Oberfläche sucht beim Start und danach höchstens einmal am Tag nach einem neueren Release, im Hintergrund und ohne Meldung bei Fehler, ohne Netz oder in einem Entwicklungs-Build. Schalte die Prüfung in Einstellungen > Allgemein oder mit der Umgebungsvariable `QHOST_NO_UPDATE_CHECK=1` ab, die Vorrang hat.
+
 {keys} oder {keys.f4} öffnet die Aktionsübersicht. Unter Dieser Bildschirm erklärt sie die Tasten des Bildschirms mit je einem Satz, unter Überall die Tasten, die auf jedem Bildschirm wirken. {help.f9} und {keys.f4} wirken auch in einem Textfeld, wo das Fragezeichen und der Buchstabe als Zeichen getippt werden.

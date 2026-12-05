@@ -94,6 +94,7 @@ type config struct {
 	doctor DoctorRun
 	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
 	selfCheck SelfUpdateCheck
+	rel       releaseState
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
 }
@@ -216,8 +217,9 @@ type Model struct {
 	hostLog HostLog
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
-	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
+	// selfCheck asks for a newer release of qhost; nil when the interface cannot; rel is its background check.
 	selfCheck SelfUpdateCheck
+	rel       releaseState
 	// updatedTo is the version this run installed; this interface still runs the old one.
 	updatedTo string
 	// usageSrc reads the load of the host, nil when the interface cannot reach it; send puts a message into the
@@ -257,7 +259,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck, rel: c.rel}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -331,7 +333,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.releaseCmd(), m.releaseTick()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -1152,33 +1154,6 @@ func (m *Model) listFooter(list *kittui.List, rows int, enter kittui.TextID, com
 		hints = append(hints, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}
 	return append(append(hints, common...), nav...)
-}
-
-// marks are the status marks of the header.
-func (m *Model) marks() []kittui.StatusMark {
-	t := m.text
-	var marks []kittui.StatusMark
-	// The refresh comes and goes before the running work, so that mark keeps its place.
-	if m.loading {
-		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusBusy, Text: t.Lookup(textHeaderRefreshing)})
-	}
-	marks = append(marks, m.workMarks()...)
-	if !m.loaded {
-		return marks
-	}
-	if m.snap.status.Engine.PollError != "" {
-		marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderPollFailed),
-			Short: []string{t.Lookup(textHeaderPollFailedS)}})
-	}
-	marks = append(marks, m.uncommittedMarks()...)
-	if w := m.snap.status.Window; w != nil {
-		// A closed window is no news; only the running maintenance is shown.
-		if w.Open {
-			marks = append(marks, kittui.StatusMark{Kind: kittui.StatusWarn, Text: t.Lookup(textHeaderMaintenance),
-				Short: []string{t.Lookup(textHeaderMaintenanceS)}, Rank: kittui.MarkBeforeBack})
-		}
-	}
-	return marks
 }
 
 func (m *Model) message() *kittui.Message {

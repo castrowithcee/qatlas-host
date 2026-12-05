@@ -69,6 +69,7 @@ func (m *Model) generalForm() *settingsForm {
 	}
 	fields = append(fields, m.usageFields()...)
 	fields = append(fields, m.historyFields()...)
+	fields = append(fields, m.releaseField())
 	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
 }
 
@@ -93,11 +94,13 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	next.Editor = strings.TrimSpace(v[fieldEditor].Text)
 	next.Language, next.MouseEnabled = string(v["language"].Choice), v["mouse"].Choice == mouseChoiceOn
 	takeUsageFields(&next, v)
+	next.ReleaseCheck = v[fieldRelease].Choice == mouseChoiceOn
 	if err := m.savePrefs(next); err != nil {
 		f.problem(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
 		return nil
 	}
 	cmd := m.applyPrefs(next)
+	cmd = tea.Batch(cmd, m.releaseCmd())
 	if c := string(v[fieldFreeCmds].Choice); c != "" && (c == freeChoiceOn) != m.free.enabled {
 		var then func()
 		if histArgs != nil {

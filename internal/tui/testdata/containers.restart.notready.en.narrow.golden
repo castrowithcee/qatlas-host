@@ -1,4 +1,4 @@
-◆ qhost      ⠋ Run web-shop 0:42  ● Restart demo-stack-app-1: failed  [esc] back
+◆ qhost          ⠋ Run web-shop 0:42  ● Restart demo-stack-app-1: failed  v1.2.3
   1 Overview 2 Stacks 3 Runs 4 Settings[5 Containers]6 Proposals 7 System       
 ────────────────────────────────────────────────────────────────────────────────
   restart finished: 0 ok, 1 failed                                              

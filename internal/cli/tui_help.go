@@ -37,4 +37,7 @@ const tuiLongMore = "\n\n" +
 	"all containers of the stack; it follows once a second and takes a period with T and a search with /.\n\n" +
 	"U in any area updates qhost itself: it checks for a newer release, asks, and installs it through sudo qhost\n" +
 	"update (without sudo as root). The interface then reports the new version and offers to quit; it does not\n" +
-	"restart itself, and the old version keeps running until you start it again."
+	"restart itself, and the old version keeps running until you start it again.\n\n" +
+	"The header shows the running version, and \"<version> available\" beside it when a newer stable release exists, which a click\n" +
+	"on it installs like U. qhost looks for it in the background at start and at most once a day, silently on failure and never\n" +
+	"in a development build. Switch the check off under General or with QHOST_NO_UPDATE_CHECK=1, which wins."
