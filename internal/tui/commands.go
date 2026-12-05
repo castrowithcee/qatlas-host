@@ -22,15 +22,47 @@ func (m *Model) commands() []kittui.Command {
 	cmds := make([]kittui.Command, 0, len(areas())+len(commandRows))
 	for i, a := range areas() {
 		title := m.text.Lookup(a.Title)
-		cmds = append(cmds, kittui.Command{Name: strings.ToLower(title), Description: textCmdArea, DescriptionArgs: []any{title},
-			Action: actArea, Key: i + 1, Area: a.ID, Available: m.commandAvailable(actArea, "")})
+		cmds = append(cmds, kittui.Command{Name: strings.ToLower(title), Kind: kittui.CommandGo, Description: textCmdArea,
+			DescriptionArgs: []any{title}, Action: actArea, Key: i + 1, Area: a.ID, Available: m.commandAvailable(actArea, "")})
+	}
+	for _, a := range areas() {
+		for _, t := range a.Tabs {
+			area, page := m.text.Lookup(a.Title), m.text.Lookup(t.Title)
+			cmds = append(cmds, kittui.Command{Name: strings.ToLower(area + " " + page), Kind: kittui.CommandGo,
+				Description: textCmdTab, DescriptionArgs: []any{page, area}, Area: a.ID, Tab: t.ID,
+				Available: m.tabAvailable(a)})
+		}
 	}
 	for _, r := range commandRows {
 		names := strings.Split(m.text.Lookup(commandText(r.id, "name")), "|")
-		cmds = append(cmds, kittui.Command{Name: names[0], Aliases: names[1:], Description: commandText(r.id, "desc"),
+		cmds = append(cmds, kittui.Command{Name: names[0], Aliases: names[1:], Kind: commandKind(r.id), Description: commandText(r.id, "desc"),
 			Action: r.id, Available: m.commandAvailable(r.id, r.home)})
 	}
 	return append(cmds, m.usageCommand())
+}
+
+// goActions are the actions whose command only opens something, where the others trigger or switch.
+var goActions = map[kittui.ActionID]bool{
+	actMenu: true, actDoctor: true, actContainerLogs: true, actServiceLog: true, actStackDetail: true, actFiles: true,
+	actChanges: true, actHistory: true, actShowCommit: true, actRights: true, actBackup: true, actCompose: true,
+	actCheckForm: true,
+}
+
+func commandKind(id kittui.ActionID) kittui.CommandKind {
+	if goActions[id] {
+		return kittui.CommandGo
+	}
+	return kittui.CommandDo
+}
+
+// tabAvailable is where the sub-tabs of area a take a click: while that area is shown.
+func (m *Model) tabAvailable(a kittui.Area) func(kittui.Context) (bool, string) {
+	return func(kittui.Context) (bool, string) {
+		if m.area == a.ID {
+			return true, ""
+		}
+		return false, m.text.Lookup(textCmdOpenArea, m.text.Lookup(a.Title))
+	}
 }
 
 // commandAvailable is where the key of action id acts: the key line of the view offers it, as the help lists
@@ -99,6 +131,9 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 		return nil
 	}
 	m.cmdline = nil
+	if c.Tab != "" {
+		return m.selectTab(c.Tab)
+	}
 	if c.Area != "" {
 		return m.areaClick(c.Area)
 	}
