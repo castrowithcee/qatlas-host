@@ -101,7 +101,7 @@ func (m *Model) openDoctor(filter string) tea.Cmd {
 		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.openDoctor(filter) })
 	}
 	view, err := kitview.New(kitview.Spec{Keys: kitview.Keys{List: listKeys(), Recheck: actReload,
-		Repair: kitview.ActionRepair, Confirm: actYes, Cancel: actNo}, Check: m.dv.check, Repair: m.repairFinding}, m.keys, m.text)
+		Repair: kitview.ActionRepair, Confirm: actYes, Cancel: actNo}, Check: m.dv.check, Repair: m.repairFinding}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -174,7 +174,7 @@ func (m *Model) doctorKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 		}
 	}
 	focus := v.Input()
-	id, ok := m.keys.Match(msg, focus)
+	id, ok := m.pageKeys().Match(msg, focus)
 	if !ok {
 		return nil, true
 	}
@@ -230,15 +230,15 @@ func (m *Model) doctorPane(width, height int) string {
 func (m *Model) doctorScreen(screen string) (string, []kittui.Target) {
 	v := m.dv.view
 	spec := m.frameSpec()
-	room := m.frame.Workspace(spec)
+	room := m.frame().Workspace(spec)
 	if over, ts, ok := v.ModalOverlay(m.styles, screen, m.width, m.height, room); ok {
 		return over, ts
 	}
 	spec.Footer, spec.Input, spec.Position, spec.Back = v.Hints(), kittui.InputNavigation, "", nil
-	room = m.frame.Workspace(spec)
+	room = m.frame().Workspace(spec)
 	body, targets := v.ModalView(m.styles, room.Width, room.Height)
 	spec.Workspace = body
-	view, frame := m.frame.Render(m.styles, spec)
+	view, frame := m.frame().Render(m.styles, spec)
 	targets = kittui.OffsetTargets(targets, room.X, room.Y)
 	for _, t := range frame {
 		if t.Rect.Y >= room.Y+room.Height {

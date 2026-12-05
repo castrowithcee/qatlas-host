@@ -107,10 +107,10 @@ type Model struct {
 	deploy  DeploySetup
 	// notSetUp is set while the deploy service does not exist; the areas that need it show how to set it up.
 	notSetUp bool
-	keys     *kittui.Keymap
-	text     kittui.Translator
-	lang     i18n.Lang
-	frame    *kittui.Frame
+	// keys is the key table with the pages of its actions; allKeys is the same table without pages.
+	keys, allKeys *kittui.Keymap
+	text          kittui.Translator
+	lang          i18n.Lang
 	// outage is the state of a deploy service that is set up but does not answer.
 	outage
 	// diagnosing is set while a diagnostic package is being collected.
@@ -238,11 +238,11 @@ type Model struct {
 }
 
 func newModel(c config) (*Model, error) {
-	keys, err := kittui.NewKeymap(keyTable(), c.charset)
+	keys, all, err := newKeymaps(c.charset)
 	if err != nil {
 		return nil, err
 	}
-	text, err := kittui.NewTranslator(c.lang, catalog(), keys)
+	text, err := kittui.NewTranslator(c.lang, catalog(), all)
 	if err != nil {
 		return nil, err
 	}
@@ -250,7 +250,7 @@ func newModel(c config) (*Model, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang, frame: kittui.NewFrame(keys, text),
+	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, allKeys: all, text: text, lang: c.lang,
 		prefs: c.prefs, savePrefs: c.savePrefs,
 		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
@@ -304,7 +304,7 @@ func newModel(c config) (*Model, error) {
 // The three lists are built with the translator, so a change of language builds them again.
 func (m *Model) newStackList(text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: stackColumns(text, m.tones), Keys: stackListKeys(), Ticks: true,
-		Search: kittui.SearchByKey, Empty: textStacksEmpty}, m.keys, text)
+		Search: kittui.SearchByKey, Empty: textStacksEmpty}, m.keys.Page(onStacks), text)
 	if err == nil {
 		l.SetFocused(true)
 	}
@@ -313,7 +313,7 @@ func (m *Model) newStackList(text kittui.Translator) (*kittui.List, error) {
 
 func (m *Model) newRunsList(text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: runColumns(text, m.runTones), Keys: listKeys(),
-		Search: kittui.SearchByKey, Empty: textRunsEmpty}, m.keys, text)
+		Search: kittui.SearchByKey, Empty: textRunsEmpty}, m.keys.Page(onRuns), text)
 	if err == nil {
 		l.SetFocused(true)
 	}
@@ -322,7 +322,7 @@ func (m *Model) newRunsList(text kittui.Translator) (*kittui.List, error) {
 
 func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: containerColumns(text, m.ctTones), Keys: listKeys(),
-		Search: kittui.SearchByKey, Empty: textCtEmpty}, m.keys, text)
+		Search: kittui.SearchByKey, Empty: textCtEmpty}, m.keys.Page(onContainers), text)
 	if err == nil {
 		l.SetFocused(true)
 		l.SetGrouped(true)
@@ -654,7 +654,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if m.formFocused() {
 		if m.formBlocked() {
-			if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+			if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
 				return m.quit()
 			}
 			return nil
@@ -663,7 +663,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	if m.area == areaRuns && m.log.open && m.log.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
-		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
 			return m.quit()
 		}
 		m.log.view.Update(msg)
@@ -678,7 +678,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			return cmd
 		}
 	}
-	if id, ok := m.keys.Match(msg, focus); ok {
+	if id, ok := m.pageKeys().Match(msg, focus); ok {
 		if cmd, handled := m.navKey(id, msg, focus); handled {
 			return cmd
 		}
@@ -891,7 +891,7 @@ func (m *Model) above() kittui.FocusZone {
 // topEdge leads to the zone above the content when an up key found no row above it: a list reports the key as
 // not handled at its first row, and a text without a scroll position never handles it.
 func (m *Model) topEdge(handled bool, msg tea.KeyPressMsg) {
-	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actUp && !handled {
+	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actUp && !handled {
 		m.setZone(m.above())
 	}
 }
@@ -1255,7 +1255,7 @@ func (m *Model) render() string {
 		return m.styles.Paint(m.resizeView(), m.width, m.height)
 	}
 	spec := m.frameSpec()
-	room := m.frame.Workspace(spec)
+	room := m.frame().Workspace(spec)
 	scrolls := m.area == areaDetail || m.area == areaContainers && m.ctv.open || m.area == areaProposals && m.pv.open || m.modal != nil && m.modal.sheet()
 	if scrolls && room.Height > 1 {
 		// Probe one row short, so the counter and the scroll position are known before the footer is sized.
@@ -1265,7 +1265,7 @@ func (m *Model) render() string {
 				// The widest counter keeps the footer height the same while scrolling.
 				sized := spec
 				sized.Position = total + "/" + total
-				room = m.frame.Workspace(sized)
+				room = m.frame().Workspace(sized)
 			}
 		}
 	}
@@ -1273,7 +1273,7 @@ func (m *Model) render() string {
 	if scrolls {
 		spec.Position = m.scrollNote
 	}
-	view, targets := m.frame.Render(m.styles, spec)
+	view, targets := m.frame().Render(m.styles, spec)
 	frameTargets := targets
 	if m.modal != nil {
 		// Nothing of the screen beneath takes a click while a question or a sheet is open; a sheet keeps the
@@ -1292,11 +1292,11 @@ func (m *Model) render() string {
 			view, targets = over, ot
 		} else {
 			spec.Footer, spec.Input, spec.Position, spec.Back = m.modal.dialog.Hints(), kittui.InputNavigation, "", nil
-			room = m.frame.Workspace(spec)
+			room = m.frame().Workspace(spec)
 			var wt []kittui.Target
 			spec.Workspace, wt = m.modal.dialog.View(m.styles, room.Width, room.Height)
 			var ft []kittui.Target
-			view, ft = m.frame.Render(m.styles, spec)
+			view, ft = m.frame().Render(m.styles, spec)
 			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog, ft)...)
 		}
 	}
@@ -1308,10 +1308,10 @@ func (m *Model) render() string {
 			view, targets = over, ot
 		} else {
 			spec.Footer, spec.Input, spec.Position, spec.Back = m.helpPart().Hints(), m.helpPart().Input(), "", nil
-			room = m.frame.Workspace(spec)
+			room = m.frame().Workspace(spec)
 			var wt []kittui.Target
 			spec.Workspace, wt = m.helpPart().View(m.styles, room.Width, room.Height)
-			view, _ = m.frame.Render(m.styles, spec)
+			view, _ = m.frame().Render(m.styles, spec)
 			targets = kittui.OffsetTargets(wt, room.X, room.Y)
 		}
 	}

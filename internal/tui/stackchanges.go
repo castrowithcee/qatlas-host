@@ -95,7 +95,7 @@ func (m *Model) openChangesOf(f control.SourceStatus, stack string) tea.Cmd {
 	c := &m.sf.changes
 	if c.list == nil {
 		l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColFile}, {Title: textColKind},
-			{Title: textColStack, Flex: true}}, Keys: listKeys(), Search: kittui.SearchByKey, Empty: textChangesNone}, m.keys, m.text)
+			{Title: textColStack, Flex: true}}, Keys: listKeys(), Search: kittui.SearchByKey, Empty: textChangesNone}, m.pageKeys(), m.text)
 		if err != nil {
 			m.failure = m.text.Lookup(kittui.TextError, err.Error())
 			return nil

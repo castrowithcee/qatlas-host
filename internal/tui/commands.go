@@ -73,17 +73,17 @@ func (m *Model) commandHints() []kittui.Hint {
 // commandKey gives a key to the open command line, or opens it on its key; taken is false for any other key.
 func (m *Model) commandKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 	if m.cmdline != nil {
-		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
 			return m.quit(), true
 		}
 		line, done := m.cmdline.Update(msg)
 		return m.commandDone(line, done), true
 	}
-	if id, ok := m.keys.Match(msg, m.input()); !ok || id != actCommand || m.modal != nil || m.helpOpen {
+	if id, ok := m.pageKeys().Match(msg, m.input()); !ok || id != actCommand || m.modal != nil || m.helpOpen {
 		return nil, false
 	}
 	line, err := kittui.NewCommandLine(kittui.CommandLineSpec{Commands: m.commands(), Keys: kittui.CommandLineKeys{
-		Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, Enter: actEnter, Back: actBack}}, m.keys, m.text)
+		Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, Enter: actEnter, Back: actBack}}, m.allKeys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil, true
@@ -146,10 +146,10 @@ func (m *Model) commandScreen(screen string) (string, []kittui.Target) {
 	}
 	spec := m.frameSpec()
 	spec.Footer, spec.Input, spec.Position, spec.Back = m.cmdline.Hints(), kittui.InputText, "", nil
-	room := m.frame.Workspace(spec)
+	room := m.frame().Workspace(spec)
 	body, targets := m.cmdline.View(m.styles, room.Width, room.Height)
 	spec.Workspace = body
-	view, frame := m.frame.Render(m.styles, spec)
+	view, frame := m.frame().Render(m.styles, spec)
 	targets = kittui.OffsetTargets(targets, room.X, room.Y)
 	for _, t := range frame {
 		if t.Rect.Y >= room.Y+room.Height {

@@ -87,7 +87,7 @@ func (m *Model) beginSetup() tea.Cmd {
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerSetupSystem}, {Action: actRootless, Label: textAnswerSetupRootless},
 			{Action: actNo, Label: textAnswerCancel}},
 		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
-	dialog, err := newDialog(spec, m.keys, m.text)
+	dialog, err := newDialog(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -120,7 +120,7 @@ func (m *Model) askRootlessUser() tea.Cmd {
 		Input:   &kittui.DialogInput{Suggest: suggest},
 		Answers: []kittui.Answer{{Action: actEnter, Label: textAnswerSetupSteps}, {Action: actBack, Label: textAnswerCancel}},
 		Default: actEnter,
-		Keys:    kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, Complete: actNext}}, m.keys, m.text)
+		Keys:    kittui.DialogKeys{Enter: actEnter, Up: actUp, Down: actDown, Complete: actNext}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -167,7 +167,7 @@ func (m *Model) askSetup(user string) tea.Cmd {
 	spec := kittui.DialogSpec{Title: textSetupTitle, Question: question, Consequence: consequence, Details: details,
 		Answers: []kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
 		Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}
-	dialog, err := newDialog(spec, m.keys, m.text)
+	dialog, err := newDialog(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil

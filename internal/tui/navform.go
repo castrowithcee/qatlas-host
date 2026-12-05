@@ -100,7 +100,7 @@ func (m *Model) navOpen() bool { return m.pnav != nil && m.pnav.Open() }
 
 // openNav builds the overlay anew, so it always speaks the language in force, and opens it with open.
 func (m *Model) openNav(open func(*kittui.PathNav, kittui.FrameSpec) bool) {
-	nav, err := kittui.NewPathNav(pathNavKeys(), m.keys, m.text)
+	nav, err := kittui.NewPathNav(pathNavKeys(), m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -222,7 +222,7 @@ func (m *Model) navCommon(common []kittui.Hint) []kittui.Hint {
 
 // navKeyOpen gives a key to the open overlay; no key reaches the screen behind it.
 func (m *Model) navKeyOpen(msg tea.KeyPressMsg) tea.Cmd {
-	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
 		return m.quit()
 	}
 	choice, _ := m.pnav.Update(msg)
@@ -292,10 +292,10 @@ func (m *Model) navOverlay(spec kittui.FrameSpec, view string, room kittui.Rect)
 		return over, ot
 	}
 	spec.Footer, spec.Input, spec.Position, spec.Back = m.pnav.Hints(), kittui.InputNavigation, "", nil
-	room = m.frame.Workspace(spec)
+	room = m.frame().Workspace(spec)
 	wv, wt := m.pnav.View(m.styles, room.Width, room.Height)
 	spec.Workspace = wv
-	view, _ = m.frame.Render(m.styles, spec)
+	view, _ = m.frame().Render(m.styles, spec)
 	return view, kittui.OffsetTargets(wt, room.X, room.Y)
 }
 
@@ -306,9 +306,9 @@ func (m *Model) logFilterOverlay(lv *kittui.LogView, spec kittui.FrameSpec, view
 		return over, ot
 	}
 	spec.Footer, spec.Input, spec.Position, spec.Back = lv.Hints(), lv.Input(), "", nil
-	room = m.frame.Workspace(spec)
+	room = m.frame().Workspace(spec)
 	wv, wt := lv.ModalView(m.styles, room.Width, room.Height)
 	spec.Workspace = wv
-	view, _ = m.frame.Render(m.styles, spec)
+	view, _ = m.frame().Render(m.styles, spec)
 	return view, kittui.OffsetTargets(wt, room.X, room.Y)
 }

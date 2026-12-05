@@ -11,7 +11,7 @@ import (
 )
 
 func (m *Model) openHelp() {
-	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
+	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.allKeys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -27,7 +27,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		if act, handled := m.helpPart().Update(msg); handled {
 			return m.helpAnswer(act, &msg), true
 		}
-		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
+		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && (id == actQuit || id == actForceQuit) {
 			return m.quit(), true
 		}
 		return nil, true
@@ -37,7 +37,7 @@ func (m *Model) helpKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 
 // openByKey opens the help or the action overview for the key of its way in, and reports whether it did.
 func (m *Model) openByKey(msg tea.KeyPressMsg) bool {
-	id, ok := m.keys.Match(msg, kittui.InputNavigation)
+	id, ok := m.pageKeys().Match(msg, kittui.InputNavigation)
 	// The dialog and the form do not handle the question mark, so it is taken here where it types nothing.
 	byMark := id == actHelp && m.helpFocus() != kittui.InputText && (m.modal != nil || m.formFocused())
 	switch {

@@ -163,7 +163,7 @@ func (m *Model) hookAdded(res HookAddResult, stack string) tea.Cmd {
 	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleHookSecret, Question: t.Lookup(textHookSecretShown, res.ID, stack),
 		Notice: true, Details: dialogLines([]string{address, t.Lookup(textHookSecretOnce)}),
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
+		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 	} else {

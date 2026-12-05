@@ -269,7 +269,7 @@ func clockText(d time.Duration) string {
 // workKey opens the list of the running work for its key, on every screen without a question, the help or a
 // form that takes every key.
 func (m *Model) workKey(msg tea.KeyPressMsg) (tea.Cmd, bool) {
-	if id, ok := m.keys.Match(msg, m.input()); !ok || id != actWork || m.modal != nil || m.helpOpen ||
+	if id, ok := m.pageKeys().Match(msg, m.input()); !ok || id != actWork || m.modal != nil || m.helpOpen ||
 		m.area == areaRuns && m.log.open && m.log.view.FilterOpen() {
 		return nil, false
 	}
@@ -300,7 +300,7 @@ func (m *Model) openWorkList() tea.Cmd {
 		answers = append(answers, kittui.Answer{Action: actShowLog, Label: textAnswerProgress})
 	}
 	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleWork, Question: t.Lookup(textWorkCount, len(items)),
-		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, t)
+		Notice: true, Details: lines, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return nil

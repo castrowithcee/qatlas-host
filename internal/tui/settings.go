@@ -168,14 +168,14 @@ func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, e
 	s := &settingsState{page: pageGeneral}
 	var err error
 	s.credList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColModified, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textCredsEmpty}, keys.Page(onCreds), text)
 	if err != nil {
 		return nil, err
 	}
 	s.credList.SetFocused(true)
 	s.notifyList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
 		{Title: textColEvents, Optional: true}, {Title: textColWait, Optional: true}, {Title: textColTarget, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys.Page(onNotify), text)
 	if err != nil {
 		return nil, err
 	}
@@ -701,7 +701,7 @@ func (m *Model) askSheet(title kittui.TextID, question, consequence string, body
 		spec.Notice, spec.Details = true, dialogLines([]string{consequence})
 		spec.Answers = []kittui.Answer{{Action: actNo, Label: textAnswerClose}}
 	}
-	dialog, err := newDialog(spec, m.keys, m.text)
+	dialog, err := newDialog(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return
@@ -718,7 +718,7 @@ func (m *Model) tell(title kittui.TextID, text string, details []string) {
 	dialog, err := newDialog(kittui.DialogSpec{Title: title, Question: text, Notice: true,
 		Details: dialogLines(details),
 		Answers: []kittui.Answer{{Action: actNo, Label: textAnswerClose}}, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
+		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

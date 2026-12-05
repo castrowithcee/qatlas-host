@@ -94,7 +94,7 @@ func proposalColumns(t kittui.Translator, tones map[string]kittui.TextStyle) []k
 
 func (m *Model) newProposalList(text kittui.Translator) (*kittui.List, error) {
 	l, err := kittui.NewList(kittui.ListSpec{Columns: proposalColumns(text, m.propTones), Keys: listKeys(),
-		Search: kittui.SearchByKey, Empty: textPropEmpty}, m.keys, text)
+		Search: kittui.SearchByKey, Empty: textPropEmpty}, m.keys.Page(onProposals), text)
 	if err == nil {
 		l.SetFocused(true)
 	}

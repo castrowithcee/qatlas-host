@@ -250,7 +250,7 @@ func (m *Model) confirmDialog(p plan, answers []kittui.Answer) (*kittui.Dialog, 
 	}
 	return newDialog(kittui.DialogSpec{Title: info.word, Question: t.Lookup(info.ask, m.subject(p)),
 		Consequence: m.planConsequence(p), Details: dialogLines(details), Answers: answers, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, t)
+		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
 }
 
 // targetDetails lists the stacks of an action that has several, up to maxListedTargets.
@@ -372,7 +372,7 @@ func (m *Model) modalKey(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		return m.answer(answer)
 	}
-	if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok {
+	if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok {
 		if id == actForceQuit {
 			return m.quit()
 		}
@@ -587,7 +587,7 @@ func (m *Model) finish() tea.Cmd {
 	answers = m.offerChanges(md, answers)
 	dialog, err := newDialog(kittui.DialogSpec{Title: kindTexts[r.plan.kind].word, Question: md.title,
 		Consequence: m.text.Lookup(textSummaryNote), Answers: answers, Default: actNo,
-		Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, m.text)
+		Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return m.reloadNow()

@@ -52,7 +52,7 @@ func (m *Model) endProgress(r *running) {
 	}
 	answers = m.offerChanges(md, answers)
 	dialog, err := newDialog(kittui.DialogSpec{Title: textTitleUpdateDone, Question: title, Consequence: note, Notice: true,
-		Details: details, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.keys, t)
+		Details: details, Answers: answers, Default: actNo, Keys: kittui.DialogKeys{Enter: actEnter}}, m.pageKeys(), t)
 	if err != nil {
 		m.failure = t.Lookup(kittui.TextError, err.Error())
 		return

@@ -260,7 +260,7 @@ func (m *Model) containerLogKey(msg tea.KeyPressMsg) tea.Cmd {
 	l := &m.clog
 	if l.view.FilterOpen() {
 		// The period form takes every key; only the forced quit passes.
-		if id, ok := m.keys.Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
+		if id, ok := m.pageKeys().Match(msg, kittui.InputNavigation); ok && id == actForceQuit {
 			return m.quit()
 		}
 		l.view.Update(msg)
@@ -270,7 +270,7 @@ func (m *Model) containerLogKey(msg tea.KeyPressMsg) tea.Cmd {
 	if focus == kittui.InputText && l.view.Update(msg) {
 		return nil
 	}
-	if id, ok := m.keys.Match(msg, focus); ok {
+	if id, ok := m.pageKeys().Match(msg, focus); ok {
 		if cmd, handled := m.navKey(id, msg, focus); handled {
 			return cmd
 		}

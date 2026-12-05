@@ -122,7 +122,7 @@ func (m *Model) askLines(title kittui.TextID, question, consequence string, line
 	if destructive {
 		spec.Danger, spec.Irreversible = actYes, true
 	}
-	dialog, err := newDialog(spec, m.keys, m.text)
+	dialog, err := newDialog(spec, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

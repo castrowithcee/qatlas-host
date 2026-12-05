@@ -209,7 +209,7 @@ func (m *Model) suggestLines(f *settingsForm, width int) []string {
 	case s.note != "":
 		lines = append(lines, m.wrapped(detailIndent, kittui.StyleWarn, s.note, width)...)
 	}
-	lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textSuggestHelp, m.keys.Label(actCheckProbe)), width)...)
+	lines = append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textSuggestHelp, m.pageKeys().Label(actCheckProbe)), width)...)
 	return append(lines, "")
 }
 
@@ -248,7 +248,7 @@ func checkProbeKeys() []kittui.Action {
 // formKey hands a key to the open form. The probe key asks the suggestion once.
 func (m *Model) formKey(msg tea.KeyPressMsg) tea.Cmd {
 	f := m.set.form
-	if f.csug != nil && m.keys.Is(msg, actCheckProbe, f.form.Input()) {
+	if f.csug != nil && m.pageKeys().Is(msg, actCheckProbe, f.form.Input()) {
 		return m.probeSuggestion(f)
 	}
 	cmd := m.formKeyStep(msg)

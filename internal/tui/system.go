@@ -99,13 +99,13 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 	s.userList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColName}, {Title: textColUID}, {Title: textColAdmin}, {Title: textColDocker},
 		{Title: textColLogin}, {Title: textColGroups, Flex: true, Optional: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUsersEmpty, NoGroup: textGroupSystemUsers}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUsersEmpty, NoGroup: textGroupSystemUsers}, keys.Page(onUsers), text)
 	if err != nil {
 		return nil, err
 	}
 	s.groupList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
 		{Title: textColName}, {Title: textColGID}, {Title: textColMembers, Flex: true}},
-		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textGroupsEmpty, NoGroup: textGroupSystemGroups}, keys, text)
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textGroupsEmpty, NoGroup: textGroupSystemGroups}, keys.Page(onGroups), text)
 	if err != nil {
 		return nil, err
 	}
@@ -114,13 +114,13 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 		l.SetGrouped(true)
 	}
 	s.jrnl.byID = map[kittui.ItemID]journalEntry{}
-	if s.jrnl.list, err = newJournalList(keys, text); err != nil {
+	if s.jrnl.list, err = newJournalList(keys.Page(onJournal), text); err != nil {
 		return nil, err
 	}
-	if s.hlog.list, err = newHostLogList(keys, text); err != nil {
+	if s.hlog.list, err = newHostLogList(keys.Page(onHostLog), text); err != nil {
 		return nil, err
 	}
-	if s.hlog.dlist, err = newDeployLogList(keys, text); err != nil {
+	if s.hlog.dlist, err = newDeployLogList(keys.Page(onHostLog), text); err != nil {
 		return nil, err
 	}
 	s.prop.tones, s.prop.byID = map[string]kittui.TextStyle{}, map[kittui.ItemID]control.ProposalInfo{}

@@ -230,7 +230,7 @@ func (m *Model) showLog(row runRow) tea.Cmd {
 // newLogView builds a log view that starts with the period filter.
 func (m *Model) newLogView(filter kittui.LogFilter) (*heldLogView, error) {
 	view, err := kittui.NewLogView(kittui.LogViewSpec{Lines: logBufferLines, Keys: logKeys(), Filter: filter, Now: m.now,
-		Units: []kittui.LogFilterUnit{kittui.LogUnitMinutes, kittui.LogUnitHours, kittui.LogUnitDays}}, m.keys, m.text)
+		Units: []kittui.LogFilterUnit{kittui.LogUnitMinutes, kittui.LogUnitHours, kittui.LogUnitDays}}, m.pageKeys(), m.text)
 	if err != nil {
 		return nil, err
 	}

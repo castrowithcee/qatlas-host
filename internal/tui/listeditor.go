@@ -54,7 +54,7 @@ func (m *Model) newListEditor(spec listEditorSpec, entries []listEntry) *listEdi
 	if spec.pair {
 		cols = []kittui.Column{{Title: spec.keyLabel}, {Title: spec.valueLabel, Flex: true}}
 	}
-	list, err := kittui.NewList(kittui.ListSpec{Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: spec.empty}, m.keys, m.text)
+	list, err := kittui.NewList(kittui.ListSpec{Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: spec.empty}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -133,7 +133,7 @@ func (m *Model) entryForm(e *listEditor, en listEntry) *kittui.Form {
 		}
 	}
 	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Buttons: []kittui.FormButton{
-		{Action: actSave, Label: textKeyApply, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.keys, m.text)
+		{Action: actSave, Label: textKeyApply, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -169,7 +169,7 @@ func (m *Model) entryStep(e *listEditor, msg tea.KeyPressMsg) tea.Cmd {
 	case act == actBack:
 		e.entry = nil
 	default:
-		if id, ok := m.keys.Match(msg, e.entry.Input()); ok && id == actForceQuit {
+		if id, ok := m.pageKeys().Match(msg, e.entry.Input()); ok && id == actForceQuit {
 			return m.quit()
 		}
 	}
@@ -199,7 +199,7 @@ func (m *Model) listStep(f *settingsForm, msg tea.KeyPressMsg) tea.Cmd {
 	if handled {
 		return nil
 	}
-	id, ok := m.keys.Match(msg, e.list.Input())
+	id, ok := m.pageKeys().Match(msg, e.list.Input())
 	if !ok {
 		return nil
 	}

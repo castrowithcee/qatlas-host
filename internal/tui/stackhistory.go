@@ -86,7 +86,7 @@ func (m *Model) openHistory(f control.SourceStatus) tea.Cmd {
 }
 
 func newHistoryList(cols []kittui.Column, empty kittui.TextID, m *Model) (*kittui.List, error) {
-	l, err := kittui.NewList(kittui.ListSpec{Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: empty}, m.keys, m.text)
+	l, err := kittui.NewList(kittui.ListSpec{Columns: cols, Keys: listKeys(), Search: kittui.SearchByKey, Empty: empty}, m.pageKeys(), m.text)
 	if err == nil {
 		l.SetFocused(true)
 	}

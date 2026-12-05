@@ -99,7 +99,7 @@ func (m *Model) openForm(f *settingsForm) tea.Cmd {
 
 func (m *Model) newSettingsForm(kind formKind, title kittui.TextID, fields []kittui.FormField) *settingsForm {
 	form, err := kittui.NewForm(kittui.FormSpec{Fields: fields, Keys: formKeys(), Buttons: []kittui.FormButton{
-		{Action: actSave, Label: textKeySave, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.keys, m.text)
+		{Action: actSave, Label: textKeySave, Primary: true}, {Action: actBack, Label: kittui.TextKeyDiscard}}}, m.pageKeys(), m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil
@@ -423,7 +423,7 @@ func (m *Model) formKeyStep(msg tea.KeyPressMsg) tea.Cmd {
 	if cmd, done := m.formAct(act, handled); done {
 		return cmd
 	}
-	if id, ok := m.keys.Match(msg, f.form.Input()); ok {
+	if id, ok := m.pageKeys().Match(msg, f.form.Input()); ok {
 		switch {
 		case id == actForceQuit:
 			return m.quit()
