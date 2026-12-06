@@ -35,6 +35,10 @@ const (
 	OperationProposalCommands = "proposal.commands"
 	// OperationUsageHistorySettings is a change of the settings of the usage history.
 	OperationUsageHistorySettings = "usage.history.settings"
+	// OperationStorageRead is a read of the overview of the stored data; OperationStorageCleanup is root's
+	// cleanup of expired data.
+	OperationStorageRead    = "storage.read"
+	OperationStorageCleanup = "storage.cleanup"
 )
 
 // knownOperations is every action Validate accepts, so a new one is added here.
@@ -42,7 +46,7 @@ var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
 	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
-	OperationUsageHistorySettings: true,
+	OperationUsageHistorySettings: true, OperationStorageRead: true, OperationStorageCleanup: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

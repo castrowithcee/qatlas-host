@@ -147,6 +147,8 @@ type server struct {
 	// historyCfg is the settings file of the usage history.
 	historyCfg  *usagehistory.Settings
 	usageSource usage.Source
+	// storageFree is the free-space check before the history database is compacted; nil means the real one.
+	storageFree usagehistory.FreeFunc
 	ticker      func(time.Duration) (<-chan time.Time, func())
 	// history and now are set before the first request; history is nil only in tests that never read it.
 	history  *collector

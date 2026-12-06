@@ -225,6 +225,8 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none),
+	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),

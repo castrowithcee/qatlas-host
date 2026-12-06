@@ -46,9 +46,10 @@ func DefaultConfig() Config {
 
 // Store is an open history database. It is safe for concurrent use.
 type Store struct {
-	db  *sql.DB
-	kit *sqlite.DB
-	cfg Config
+	path string
+	db   *sql.DB
+	kit  *sqlite.DB
+	cfg  Config
 }
 
 // Open opens or creates the database at path. A file that is not this store's, or that a newer version wrote,
@@ -74,7 +75,7 @@ func Open(path string, cfg Config) (*Store, error) {
 		}
 		return nil, fmt.Errorf("open the usage history: %w", err)
 	}
-	return &Store{db: kit.SQL(), kit: kit, cfg: cfg}, nil
+	return &Store{path: path, db: kit.SQL(), kit: kit, cfg: cfg}, nil
 }
 
 // Close closes the database.

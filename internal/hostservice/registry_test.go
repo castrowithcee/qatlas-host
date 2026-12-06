@@ -39,6 +39,8 @@ func TestEveryCommandIsClassifiedWithTheHostScope(t *testing.T) {
 		control.HostUsageHistorySetCommand:      control.ClassChange,
 		control.HostUsageHistorySettingsCommand: control.ClassRead,
 		control.HostUsageStreamCommand:          control.ClassRead,
+		control.StorageCommand:                  control.ClassRead,
+		control.StorageCleanupCommand:           control.ClassChange,
 		control.ProposalApproveCommand:          control.ClassChange,
 		control.ProposalRejectCommand:           control.ClassChange,
 		control.ProposalResultCommand:           control.ClassChange,
