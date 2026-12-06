@@ -92,10 +92,10 @@ func withPages(table []kittui.Action) []kittui.Action {
 	return table
 }
 
-// newKeymaps builds the key table and the same table without pages. The help, the action overview, the command
+// newKeymaps builds the key table for the given number of shown areas and the same table without pages. The help, the action overview, the command
 // line and the texts name the keys of every page, so they read the table without pages.
-func newKeymaps(charset kittui.CharsetMode) (keys, all *kittui.Keymap, err error) {
-	table := keyTable()
+func newKeymaps(charset kittui.CharsetMode, areas int) (keys, all *kittui.Keymap, err error) {
+	table := keyTable(areas)
 	if keys, err = kittui.NewKeymap(table, charset); err != nil {
 		return nil, nil, err
 	}

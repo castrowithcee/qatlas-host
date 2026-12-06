@@ -60,6 +60,8 @@ scenario_uninstall() {
 		groupadd --system qhost-deploy
 		useradd --system --no-create-home --shell /usr/sbin/nologin --gid qhost-deploy qhost-deploy' || fail 'cannot put the deploy service back'
 	wait_for 'the services to answer' 30 service_serving
+	# The choice of the purpose areas is the file /etc/qhost/areas.json; it is written through the command.
+	as_admin 'sudo qhost area on deploy' >/dev/null || fail 'cannot write the choice of the purpose areas'
 	image=registry.$domain/demo/app:1.0.0
 	docker exec "$host" docker rm -f "$prefix-uninstall-probe" >/dev/null 2>&1 || true
 	docker exec "$host" docker run -d --name "$prefix-uninstall-probe" "$image" >/dev/null || fail 'cannot start the probe container'
@@ -67,7 +69,7 @@ scenario_uninstall() {
 	[ -n "$containers" ] || fail 'no container runs before the uninstall'
 	[ "$(docker exec "$host" systemctl is-active "$un_unit")" = active ] || fail "the instance $un_unit does not run before the uninstall"
 	for p in "$un_template" "$un_rule" "$un_channel" "$un_state" "$un_config" "$un_dropin" /usr/local/lib/systemd/system/qhost-hook.service \
-		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/qhost-hook /etc/qhost-deploy/window.json; do
+		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/qhost-hook /etc/qhost-deploy/window.json /etc/qhost/areas.json; do
 		docker exec "$host" test -e "$p" || fail "$p is missing before the uninstall"
 	done
 	as_rootless "docker rm -f $un_ct >/dev/null 2>&1; docker run -d --quiet --name $un_ct demo/app:1.0.0" >/dev/null ||
@@ -133,6 +135,7 @@ scenario_uninstall() {
 		docker exec "$host" test -d "$p" || fail "uninstall without --purge removed $p"
 	done
 	docker exec "$host" test -f /etc/qhost-deploy/window.json || fail 'uninstall without --purge removed the host window file'
+	docker exec "$host" test -f /etc/qhost/areas.json || fail 'uninstall without --purge removed the choice of the purpose areas'
 	docker exec "$host" sh -ec 'id qhost && id qhost-hook && getent group qhost && getent group qhost-hook' >/dev/null ||
 		fail 'uninstall without --purge removed a user or a group'
 	if docker exec "$host" id qhost-deploy >/dev/null 2>&1 || docker exec "$host" getent group qhost-deploy >/dev/null 2>&1; then
@@ -142,7 +145,7 @@ scenario_uninstall() {
 
 	step 'sudo qhost uninstall --purge removes the three state folders, the configuration of the deploy services and of the receiver, the state and configuration of the instance, the users and the group'
 	out=$(as_admin 'sudo /root/qhost.copy uninstall --purge --yes --confirm 2>&1') || fail "uninstall --purge failed: $out"
-	for p in /var/lib/qhost /var/lib/qhost-deploy /etc/qhost-deploy /var/lib/qhost-host /etc/qhost-hook "$un_state" "$un_config"; do
+	for p in /var/lib/qhost /var/lib/qhost-deploy /etc/qhost-deploy /var/lib/qhost-host /etc/qhost-hook /etc/qhost/areas.json "$un_state" "$un_config"; do
 		if docker exec "$host" test -e "$p"; then fail "uninstall --purge left $p: $out"; fi
 	done
 	for u in qhost qhost-deploy qhost-hook; do

@@ -479,10 +479,11 @@ func TestStartNoticeNamesTheKeyOfEachKind(t *testing.T) {
 }
 
 func TestNoticeKeysOpenTheirAreas(t *testing.T) {
-	if k := areaKey(areaProposals); k != "6" {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	if k := m.areaKey(areaProposals); k != "6" {
 		t.Fatalf("key of the proposals area %q", k)
 	}
-	for id, key := range map[kittui.AreaID]string{areaProposals: areaKey(areaProposals), areaSystem: areaKey(areaSystem)} {
+	for id, key := range map[kittui.AreaID]string{areaProposals: m.areaKey(areaProposals), areaSystem: m.areaKey(areaSystem)} {
 		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 		send(m, key)
 		if m.area != id {

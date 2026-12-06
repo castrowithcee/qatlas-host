@@ -816,6 +816,36 @@ scenario_tui_check() {
 	tui_wait "Settings of the stack $check_stack removed." 60
 	tui_send Enter
 	tui_send Escape
+
+	step 'Settings: Areas hides Deployment and shows it again, and hiding stops and removes nothing'
+	# The host has a deploy service and no file, so Deployment is shown by default; only root writes the file.
+	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "default"' >/dev/null ||
+		fail "area show does not say on by default: $(qd area show)"
+	if as_admin 'qhost area off deploy' >/dev/null 2>&1; then fail 'area off without root succeeded'; fi
+	if docker exec "$host" test -e /etc/qhost/areas.json; then fail 'a refused area off wrote the file'; fi
+	tui_subtab Areas
+	tui_wait 'Deployment is shown' 10
+	tui_send e
+	tui_wait 'Hide Deployment?' 10
+	tui_has 'keeps running and keeps deploying on its schedule' || fail "the question does not say that the service keeps running: $(tui_screen)"
+	tui_send y
+	tui_wait 'Deployment is hidden.' 20
+	tui_send Enter
+	qd_stdout --output json area show | jq -e '.deploy == "off" and .deploy_source == "file"' >/dev/null ||
+		fail "area show does not say off after hiding: $(qd area show)"
+	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'hiding Deployment stopped the deploy service'
+	service_serving || fail 'the services do not answer after hiding Deployment'
+	if tui_screen | grep -Eq '[0-9] [^ ]+ Stacks'; then fail "the tab line still shows Stacks: $(tui_screen)"; fi
+	tui_send e
+	tui_wait 'Show Deployment?' 10
+	tui_send y
+	tui_wait 'Deployment is shown.' 20
+	tui_send Enter
+	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "file"' >/dev/null ||
+		fail "area show does not say on after showing: $(qd area show)"
+	tui_screen | grep -Eq '[0-9] [^ ]+ Stacks' || fail "the tab line does not show Stacks again: $(tui_screen)"
+	docker exec "$host" rm -f /etc/qhost/areas.json
+	log 'scenario: Deployment hidden and shown through the interface; the deploy service kept running'
 	tui_send 2
 	sleep 0.3
 	tui_send q

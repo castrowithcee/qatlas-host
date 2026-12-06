@@ -32,6 +32,19 @@ type fakeDeploy struct {
 	instanceCommands map[string][]string
 	warnings         map[string][]string
 	refusals         map[string]error
+	// hidden is the choice to hide Deployment; the zero value shows it, as a host that chose so does.
+	hidden      bool
+	areaProblem string
+	areaWrites  []bool
+}
+
+func (f *fakeDeploy) Area() AreaInfo {
+	return AreaInfo{On: !f.hidden, Chosen: true, Problem: f.areaProblem}
+}
+func (f *fakeDeploy) SetArea(_ context.Context, on bool) error {
+	f.areaWrites = append(f.areaWrites, on)
+	f.hidden = !on
+	return nil
 }
 
 func (f *fakeDeploy) Installed() bool { return f.installed }

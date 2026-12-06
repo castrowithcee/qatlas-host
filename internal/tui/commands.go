@@ -19,13 +19,14 @@ func commandText(id kittui.ActionID, part string) kittui.TextID {
 
 // commands are the commands in the language of the interface: the areas first, then the actions.
 func (m *Model) commands() []kittui.Command {
-	cmds := make([]kittui.Command, 0, len(areas())+len(commandRows))
-	for i, a := range areas() {
+	shown := m.shownAreas()
+	cmds := make([]kittui.Command, 0, len(shown)+len(commandRows))
+	for i, a := range shown {
 		title := m.text.Lookup(a.Title)
 		cmds = append(cmds, kittui.Command{Name: strings.ToLower(title), Kind: kittui.CommandGo, Description: textCmdArea,
 			DescriptionArgs: []any{title}, Action: actArea, Key: i + 1, Area: a.ID, Available: m.commandAvailable(actArea, "")})
 	}
-	for _, a := range areas() {
+	for _, a := range shown {
 		for _, t := range a.Tabs {
 			area, page := m.text.Lookup(a.Title), m.text.Lookup(t.Title)
 			cmds = append(cmds, kittui.Command{Name: strings.ToLower(area + " " + page), Kind: kittui.CommandGo,
