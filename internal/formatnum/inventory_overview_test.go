@@ -42,6 +42,7 @@ var overview = map[string]struct {
 
 	"/etc/qhost-deploy/window.json":                                {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-deploy/backup.json":                                {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost/areas.json":                                        {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost/schedule.json":                                     {Reason: "a file below /etc, which no service keeps data in"},
 	"/var/spool/qhost-events/<instance>/<time>-<id>.json":          {Reason: "events a deploy instance hands to the host service, removed once read; no state folder"},
 	"notify-import.json (host service, handed over by the update)": {Reason: "handed over once by an update and removed by the host service when it took the channels"},

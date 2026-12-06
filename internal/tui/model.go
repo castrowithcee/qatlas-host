@@ -110,6 +110,10 @@ type Model struct {
 	deploy  DeploySetup
 	// notSetUp is set while the deploy service does not exist; the areas that need it show how to set it up.
 	notSetUp bool
+	// choice is the choice to show Deployment, read again with every refresh.
+	choice AreaInfo
+	// keyAreas is the number of areas the digit keys are bound for.
+	keyAreas int
 	// keys is the key table with the pages of its actions.
 	keys *kittui.Keymap
 	text kittui.Translator
@@ -244,7 +248,7 @@ type Model struct {
 }
 
 func newModel(c config) (*Model, error) {
-	keys, err := newKeymaps(c.charset)
+	keys, err := newKeymaps(c.charset, shownCount(c.deploy))
 	if err != nil {
 		return nil, err
 	}
@@ -258,7 +262,7 @@ func newModel(c config) (*Model, error) {
 	}
 	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang,
 		prefs: c.prefs, savePrefs: c.savePrefs,
-		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
+		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, keyAreas: shownCount(c.deploy), area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
@@ -273,9 +277,7 @@ func newModel(c config) (*Model, error) {
 	if m.now = c.now; m.now == nil {
 		m.now = time.Now
 	}
-	if slices.ContainsFunc(areas(), func(a kittui.Area) bool { return a.ID == c.start }) {
-		m.area = c.start
-	}
+	m.startArea(c.start)
 	if m.list, err = m.newStackList(text); err != nil {
 		return nil, err
 	}
@@ -1035,8 +1037,8 @@ func (m *Model) setZone(z kittui.FocusZone) {
 // leave text input and forms to their own handling.
 func (m *Model) navKey(id kittui.ActionID, msg tea.KeyPressMsg, focus kittui.InputFocus) (tea.Cmd, bool) {
 	if id == actArea {
-		if i := slices.Index(areaKeys, kittui.KeyName(msg)); i >= 0 {
-			return m.enter(areas()[i].ID), true
+		if shown, i := m.shownAreas(), slices.Index(areaKeys, kittui.KeyName(msg)); i >= 0 && i < len(shown) {
+			return m.enter(shown[i].ID), true
 		}
 		return nil, true
 	}

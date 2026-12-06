@@ -97,10 +97,11 @@ func withPages(table []kittui.Action) []kittui.Action {
 	return table
 }
 
-// newKeymaps builds the one key table. Keys act through the view of a page (pageKeys); texts, help and the command
-// line only name actions, which the kit lets them do for every page.
-func newKeymaps(charset kittui.CharsetMode) (*kittui.Keymap, error) {
-	return kittui.NewKeymap(keyTable(), charset)
+// newKeymaps builds the one key table, with the digit keys for the given number of shown areas. Keys act through
+// the view of a page (pageKeys); texts, help and the command line only name actions, which the kit lets them do
+// for every page.
+func newKeymaps(charset kittui.CharsetMode, areas int) (*kittui.Keymap, error) {
+	return kittui.NewKeymap(keyTable(areas), charset)
 }
 
 // page is the page of the key table the screen belongs to: its area, and in Settings and System the page of the

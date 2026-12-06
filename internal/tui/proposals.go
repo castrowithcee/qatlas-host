@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
-	"slices"
 	"strings"
 	"time"
 
@@ -223,8 +222,8 @@ func (m *Model) noteProposals() {
 	var text string
 	switch {
 	case deploy > 0 && host > 0:
-		text = m.text.Lookup(textPropNoticeBoth, n, deploy, areaKey(areaProposals), m.text.Lookup(textAreaProposals),
-			host, areaKey(areaSystem), m.text.Lookup(textAreaSystem))
+		text = m.text.Lookup(textPropNoticeBoth, n, deploy, m.areaKey(areaProposals), m.text.Lookup(textAreaProposals),
+			host, m.areaKey(areaSystem), m.text.Lookup(textAreaSystem))
 	default:
 		id, area := textPropNotice, areaProposals
 		if n == 1 {
@@ -233,18 +232,9 @@ func (m *Model) noteProposals() {
 		if deploy == 0 {
 			area = areaSystem
 		}
-		text = m.text.Lookup(id, n, areaKey(area))
+		text = m.text.Lookup(id, n, m.areaKey(area))
 	}
 	m.notice = m.text.Lookup(kittui.TextWarning, text)
-}
-
-// areaKey is the key that opens the area id, taken from its place in the tab line.
-func areaKey(id kittui.AreaID) string {
-	i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == id })
-	if i < 0 || i >= len(areaKeys) {
-		return ""
-	}
-	return areaKeys[i]
 }
 
 func (m *Model) proposalTime(t time.Time) string {

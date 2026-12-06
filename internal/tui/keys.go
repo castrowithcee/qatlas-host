@@ -133,6 +133,14 @@ const (
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
 var areaKeys = []string{"1", "2", "3", "4", "5", "6", "7"}
 
+// digitKeys is how many digit keys the table binds: the number given, else one for every area.
+func digitKeys(n []int) int {
+	if len(n) > 0 {
+		return n[0]
+	}
+	return len(areaKeys)
+}
+
 func act(id kittui.ActionID, level kittui.KeyLevel, help kittui.TextID, keys ...string) kittui.Action {
 	return kittui.Action{ID: id, Level: level, DefaultKeys: keys, Help: help}
 }
@@ -148,7 +156,9 @@ func std(id kittui.ActionID, help kittui.TextID) kittui.Action {
 	panic("tui: no standard action " + string(id))
 }
 
-func keyTable() []kittui.Action {
+// keyTable is the key table; with a number it binds the digit keys of the first areas only, the ones the tab line
+// shows.
+func keyTable(areas ...int) []kittui.Action {
 	table := []kittui.Action{
 		std(actHelp, kittui.TextKeyHelp), std(actHelpF9, kittui.TextKeyHelp), std(kittui.ActionActions, kittui.TextKeyActions), std(kittui.ActionActionsF4, kittui.TextKeyActions), std(actCommand, kittui.TextKeyCommands),
 		std(actBack, kittui.TextKeyBack),
@@ -165,7 +175,7 @@ func keyTable() []kittui.Action {
 		act(actPageDown, kittui.LevelMove, kittui.TextKeyPageDown, "pgdown"),
 		act(actEnter, kittui.LevelMove, kittui.TextKeyEnter, "enter"),
 		std(actSearch, kittui.TextKeySearch), act(actOutline, kittui.LevelHelp, kittui.TextHelpOutline, "o"),
-		act(actArea, kittui.LevelMove, textKeyArea, areaKeys...),
+		act(actArea, kittui.LevelMove, textKeyArea, areaKeys[:digitKeys(areas)]...),
 		std(actStackOnly, textKeyStackOnly),
 		act(actToggle, kittui.LevelMove, textKeyTick, "space"),
 		std(actSelfUpdate, textKeySelfUpdate), act(actUpdate, kittui.LevelLetter, textKeyUpdate, "u"),

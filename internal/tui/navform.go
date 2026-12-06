@@ -199,7 +199,7 @@ func (m *Model) stepLine(id kittui.ActionID, sub bool) tea.Cmd {
 	if sub {
 		return m.stepTab(step)
 	}
-	cmd := m.enter(kittui.StepArea(areas(), m.tabArea(), step))
+	cmd := m.enter(kittui.StepArea(m.shownAreas(), m.tabArea(), step))
 	m.setZone(kittui.ZoneTabs)
 	return cmd
 }

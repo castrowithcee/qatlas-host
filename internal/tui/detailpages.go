@@ -59,7 +59,7 @@ func detailSubtabs() []kittui.Tab {
 
 // frameAreas are the areas of the tab line; while the detail is shown, the area it marks carries its pages.
 func (m *Model) frameAreas(set iconSet) []kittui.Area {
-	as := areasWith(set)
+	as := m.filterAreas(areasWith(set))
 	if m.area != areaDetail {
 		return as
 	}

@@ -6,7 +6,7 @@ screens: ["settings"]
 ---
 # Settings
 
-Settings has one tab for each job: General, Credentials, Maintenance window, Notifications, Webhooks, Backups, Host channels and Storage. The tab line is focused when you arrive.
+Settings has one tab for each job: General, Credentials, Maintenance window, Notifications, Webhooks, Backups, Host channels, Storage and Areas. The tab line is focused when you arrive.
 
 - {left} and {right} step between the tabs, {next} moves into the page of a tab.
 - {reload} reads the page again. {back} leaves the form or the page you are on.

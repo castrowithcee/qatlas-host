@@ -13,7 +13,7 @@ import (
 )
 
 // The Storage page of Settings: every store of the host service and of the deploy services.
-var toStorage = keys("4", "up", "left", "down")
+var toStorage = keys("4", "up", "left", "left", "down")
 
 func oldestAt(day int) *time.Time {
 	t := at(day, 3, 4)

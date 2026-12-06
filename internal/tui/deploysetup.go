@@ -28,6 +28,19 @@ type DeploySetup interface {
 	Plan(ctx context.Context, user string) (SetupPlan, error)
 	// Run carries the setup out; it needs root and returns when the service answers.
 	Run(ctx context.Context, user string) error
+	// Area reads the choice to show the deploy area: from the file of the host, else from whether a deploy service
+	// is set up. It reaches no service.
+	Area() AreaInfo
+	// SetArea writes the choice (on false hides the area); it needs root. It stops and removes nothing.
+	SetArea(ctx context.Context, on bool) error
+}
+
+// AreaInfo is the choice to show the deploy area. Chosen says the file holds it, not the default. Problem says why
+// the file cannot be used, in which case On is the default and nothing may be written.
+type AreaInfo struct {
+	On      bool
+	Chosen  bool
+	Problem string
 }
 
 // SetupPlan is what a setup still has to do. Without commands there is nothing to do.

@@ -12,7 +12,7 @@ import (
 )
 
 // The way to the page of the host channels: the last sub-tab, reached by left from the first.
-var toHostNotify = keys("4", "up", "left", "left", "down")
+var toHostNotify = keys("4", "up", "left", "left", "left", "down") // Areas is the last tab, Storage and Host channels the ones before
 
 func hostChannelBackend() *fakeBackend {
 	b := settingsBackend()
