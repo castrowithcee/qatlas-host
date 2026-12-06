@@ -73,6 +73,11 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostUsageHistorySetCommand, auditlog.OperationUsageHistorySettings, control.ClassChange, s.historySet},
 		{control.HostUsageHistorySettingsCommand, auditlog.OperationUsageRead, control.ClassRead, s.historySettings},
 		{control.HostUsageStreamCommand, auditlog.OperationUsageRead, control.ClassRead, s.startUsageStream},
+		{control.NotifyListCommand, auditlog.OperationNotifyRead, control.ClassRead, s.notifyList},
+		{control.NotifyAddCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifyAdd},
+		{control.NotifySetCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifySet},
+		{control.NotifyRemoveCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifyRemove},
+		{control.NotifyTestCommand, auditlog.OperationNotifyTest, control.ClassChange, s.notifyTest},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err

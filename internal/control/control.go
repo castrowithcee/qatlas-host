@@ -1533,7 +1533,8 @@ type WindowResult struct {
 
 // The commands of the notification channels. A channel receives the events it selected; its secret parts live
 // in the credential store and never travel back over the channel. NotifyTestCommand sends one test message
-// and answers with the error code of the notification kit when the delivery fails.
+// and answers with the error code of the notification kit when the delivery fails. A deploy service serves
+// them for the channels of its instance, the host service for the channels of the host.
 const (
 	NotifyListCommand   = "notify.list"
 	NotifyAddCommand    = "notify.add"

@@ -3,7 +3,8 @@
 // the administrator right in the group database on every request, and keeps the action log as a hash chain in
 // its state directory; it is the only writer of that log. It also keeps the proposals of changes of the host,
 // which it checks without touching the host. It knows no package of the deploy part and never talks to the
-// container engine.
+// container engine. It keeps the notification channels of the host with their credentials and delivers to
+// them, without any deploy instance.
 package hostservice
 
 import (
@@ -22,6 +23,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -29,6 +31,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -75,6 +78,8 @@ type Config struct {
 	// time.NewTicker. Tests set them.
 	usage  *usage.Source
 	ticker func(time.Duration) (<-chan time.Time, func())
+	// notifySender replaces the senders of the notification kit. Tests set it.
+	notifySender notifier.Sender
 }
 
 // Run serves the channel until ctx ends.
@@ -85,6 +90,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if err := os.MkdirAll(cfg.StateDir, 0o700); err != nil {
 		return fmt.Errorf("prepare the state directory: %w", err)
 	}
+	// secrets collects every credential of the store, so no line of the service log carries one.
+	secrets := &redact.Redactor{}
+	log = slog.New(redactHandler{next: log.Handler(), r: secrets})
 	audit, err := auditlog.Open(LogDir(cfg.StateDir))
 	if err != nil {
 		return err
@@ -118,6 +126,11 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	l, err := cfg.Endpoint.ListenWith(localipc.ListenOptions{Refused: s.refused})
 	if err != nil {
 		return fmt.Errorf("listen: %w", err)
+	}
+	// Opening the credential store sweeps the leftovers of an interrupted write, so it waits for the lock of
+	// the channel, which keeps a second service away.
+	if s.notify = openNotify(cfg, secrets, log); s.notify != nil {
+		defer s.notify.close()
 	}
 	hist := s.newHistory(log, cfg, now)
 	s.history, s.now = hist, now
@@ -154,6 +167,8 @@ type server struct {
 	db       admins.Database
 	commands *control.Registry
 	actions  map[string]string
+	// notify is nil while the channels of the host cannot be used.
+	notify *hostNotify
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream.
