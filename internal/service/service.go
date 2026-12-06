@@ -89,6 +89,9 @@ type Config struct {
 	// Notify configures the notification sender; tests give it the roots of a local server and short waits. Its
 	// Redactor is ignored: the service's own redactor is used.
 	Notify notify.Options
+	// EventDir is the drop folder this instance hands its events to the host service through while it follows the
+	// channels of the host. Empty means it cannot follow.
+	EventDir string
 	// HookDir is the folder the webhook receiver leaves its markers for this instance in, one file per stack to
 	// check at once. Empty means no markers are taken. A folder that does not exist is no error.
 	HookDir string
@@ -191,7 +194,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 		}
 	}
 	started := time.Now().UTC().Truncate(time.Second)
-	notifier, err := newNotifyService(cfg.StateDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
+	notifier, err := newNotifyService(cfg.StateDir, cfg.EventDir, store, cfg.Notify, credSecrets, cfg.Version, cfg.Clock, log)
 	if err != nil {
 		return fmt.Errorf("prepare the notifications: %w", err)
 	}

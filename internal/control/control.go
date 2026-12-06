@@ -1655,6 +1655,24 @@ type NotifyTestResult struct {
 	Type string `json:"type"`
 }
 
+// NotifyFollowShowCommand and NotifyFollowSetCommand read and switch whether a deploy instance follows the
+// channels of the host: it then drops its events for the host service and sends none through its own channels,
+// which stay as they are. Only a deploy service serves them, and only root may switch.
+const (
+	NotifyFollowShowCommand = "notify.follow.show"
+	NotifyFollowSetCommand  = "notify.follow.set"
+)
+
+// NotifyFollowArgs are the arguments of NotifyFollowSetCommand; FollowHost is required.
+type NotifyFollowArgs struct {
+	FollowHost *bool `json:"follow_host"`
+}
+
+// NotifyFollowInfo answers both follow commands with the setting as it is now.
+type NotifyFollowInfo struct {
+	FollowHost bool `json:"follow_host"`
+}
+
 // ContainerListCommand shows every container of the host, grouped into stacks of this host, foreign Compose
 // projects and single containers. ContainerGetCommand shows the details of one container. Both only read.
 const (

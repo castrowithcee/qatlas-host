@@ -125,6 +125,8 @@ func TestPlanRemovesAGroupThatIsLeftAlone(t *testing.T) {
 		}
 		return nil
 	}
+	// The setup created the state folder, which the repair gives to root.
+	f.host.Chown = func(string, int, int) error { return nil }
 	p, _ := f.host.Plan(context.Background())
 	if err := p.Apply(context.Background()); err != nil {
 		t.Fatal(err)
