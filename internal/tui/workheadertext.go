@@ -9,6 +9,11 @@ const (
 	textWorkAction     kittui.TextID = "work.action"
 	textWorkRun        kittui.TextID = "work.run"
 	textWorkWindow     kittui.TextID = "work.window"
+	textWorkWindowWait kittui.TextID = "work.window.wait"
+	textHeavyWindow    kittui.TextID = "heavy.window"
+	textHeavyBackup    kittui.TextID = "heavy.backup"
+	textHeavyUpdate    kittui.TextID = "heavy.host-update"
+	textHeavyOther     kittui.TextID = "heavy.other"
 	textWorkCount      kittui.TextID = "work.count"
 	textWorkNone       kittui.TextID = "work.none"
 	textWorkEnd        kittui.TextID = "work.end"
@@ -26,6 +31,11 @@ func hostWorkEnglish() map[kittui.TextID]string {
 		textWorkAction:     "%s %s",
 		textWorkRun:        "Run %s",
 		textWorkWindow:     "Maintenance window",
+		textWorkWindowWait: "Maintenance window waits for %s",
+		textHeavyWindow:    "another window",
+		textHeavyBackup:    "a backup",
+		textHeavyUpdate:    "a host update",
+		textHeavyOther:     "another heavy task",
 		textWorkCount:      "%d running",
 		textWorkNone:       "Nothing is running.",
 		textWorkEnd:        "%s: %s",
@@ -44,6 +54,11 @@ func hostWorkGerman() map[kittui.TextID]string {
 		textWorkAction:     "%s %s",
 		textWorkRun:        "Lauf %s",
 		textWorkWindow:     "Wartungsfenster",
+		textWorkWindowWait: "Wartungsfenster wartet auf %s",
+		textHeavyWindow:    "ein anderes Fenster",
+		textHeavyBackup:    "ein Backup",
+		textHeavyUpdate:    "ein Host-Update",
+		textHeavyOther:     "eine andere aufwendige Aufgabe",
 		textWorkCount:      "%d laufend",
 		textWorkNone:       "Es läuft nichts.",
 		textWorkEnd:        "%s: %s",

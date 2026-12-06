@@ -103,6 +103,9 @@ type Config struct {
 	WindowHostFile string
 	// WindowHostPoll is how often the service looks whether that file changed; zero means ten seconds. Tests shorten it.
 	WindowHostPoll time.Duration
+	// HeavyLine is the abstract socket name of the host's line of heavy tasks the maintenance window takes its turn
+	// in; empty takes no turn. The deploy service sets heavy.DefaultName; tests give a name of their own.
+	HeavyLine string
 	// HookInterval is the time between looks into HookDir; zero means two seconds. Tests shorten it.
 	HookInterval time.Duration
 	// MonitorInterval is the time between container readings of the failure monitor; zero means 30 seconds.
@@ -233,7 +236,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	upd.detector.Logger = log
 	defer first.bind(ctx, upd, cfg.Clock)()
-	win, err := newWindowService(cfg.StateDir, cmp.Or(cfg.WindowHostFile, window.HostFilePath), cfg.WindowHostPoll, upd, cfg.Clock, log, func(n UpdateNotice) {
+	win, err := newWindowService(cfg.StateDir, cmp.Or(cfg.WindowHostFile, window.HostFilePath), cfg.WindowHostPoll, cfg.HeavyLine, upd, cfg.Clock, log, func(n UpdateNotice) {
 		if cfg.OnUpdateAvailable != nil {
 			cfg.OnUpdateAvailable(n)
 		}

@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
+	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 )
@@ -131,7 +132,7 @@ func newDeployRunCommand() *cobra.Command {
 				return err
 			}
 			cfg.Sizes, deployer.Space = sizes, sizes.Warn
-			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.EventDir = target.socket, target.engine, target.hookDir, target.eventDir
+			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.EventDir, cfg.HeavyLine = target.socket, target.engine, target.hookDir, target.eventDir, heavy.DefaultName
 			return service.Run(ctx, log, cfg)
 		},
 	}

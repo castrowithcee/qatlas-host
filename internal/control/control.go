@@ -1529,6 +1529,9 @@ type WindowResult struct {
 	NextOpening time.Time `json:"next_opening"`
 	LastRun     time.Time `json:"last_run,omitzero"`
 	Running     bool      `json:"running,omitempty"`
+	// WaitingFor is set while the run of the window waits for its turn among the heavy tasks of the host: the kind
+	// of the task that holds it, window, backup, host-update or other.
+	WaitingFor string `json:"waiting_for,omitempty"`
 }
 
 // The commands of the notification channels. A channel receives the events it selected; its secret parts live
