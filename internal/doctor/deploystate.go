@@ -38,7 +38,13 @@ func registerDeployState(reg *kit.Registry, env Env) error {
 
 // stateScope is the state of one deploy service: the check ID of its findings, its directory and the unit that
 // reads it.
-type stateScope struct{ id, dir, service string }
+type stateScope struct {
+	id, dir, service string
+	// read lists the refusals of the files in a directory; nil means those of a deploy service.
+	read func(dir string) []error
+	// byHand is set when the host action that sets a file aside does not reach the directory.
+	byHand bool
+}
 
 // storedState reads the refusals of the state of sc from the files with root, and from the service named by target
 // without. extra adds refusals of files that are read directly either way.
@@ -51,7 +57,11 @@ func (e Env) storedState(title, target string, sc stateScope, extra func() []err
 	}
 	return e.rootOrService(title,
 		func(context.Context) ([]kit.Finding, error) {
-			refusals := refusalsOf(service.StateRefusals(filepath.Join(e.Root, sc.dir)))
+			read := service.StateRefusals
+			if sc.read != nil {
+				read = sc.read
+			}
+			refusals := refusalsOf(read(filepath.Join(e.Root, sc.dir)))
 			return e.refusalFindings(append(refusals, more()...), sc), nil
 		},
 		func(ctx context.Context) ([]kit.Finding, error) {
@@ -70,7 +80,7 @@ func (e Env) storedState(title, target string, sc stateScope, extra func() []err
 func refusalsOf(errs []error) []control.StateRefusal {
 	out := make([]control.StateRefusal, len(errs))
 	for i, err := range errs {
-		out[i] = service.RefusalOf(err)
+		out[i] = control.RefusalOf(err)
 	}
 	return out
 }
@@ -94,6 +104,16 @@ func (e Env) refusalFinding(r control.StateRefusal, slugs slugger, sc stateScope
 		return strings.ReplaceAll(s, e.Root, "")
 	}
 	file := strip(r.File)
+	aside := func() *kit.Repair {
+		if sc.byHand {
+			return nil
+		}
+		return e.asideRepair(file, sc.service)
+	}
+	fix := "or set it aside with 'sudo qhost doctor --fix', which keeps it."
+	if sc.byHand {
+		fix = "or, with the service stopped, move it away by hand: the service then starts without its channels."
+	}
 	switch r.Kind {
 	case control.StateRefusalFormat:
 		cause := fmt.Sprintf("the file has format number %d, this version reads %d", r.Found, r.Expected)
@@ -101,13 +121,13 @@ func (e Env) refusalFinding(r control.StateRefusal, slugs slugger, sc stateScope
 			cause = fmt.Sprintf("the file has no format number (field %q), this version reads %d", r.Field, r.Expected)
 		}
 		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file, Cause: cause,
-			NextStep: "Use the qhost version that wrote the file, or set it aside with 'sudo qhost doctor --fix', which keeps it.",
-			Repair:   e.asideRepair(file, sc.service)}
+			NextStep: "Use the qhost version that wrote the file, " + fix,
+			Repair:   aside()}
 	case control.StateRefusalDamaged:
 		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
 			Cause:    "the file is damaged: it holds no JSON object, so this version cannot read it",
-			NextStep: "Restore the file from a copy, or set it aside with 'sudo qhost doctor --fix', which keeps it.",
-			Repair:   e.asideRepair(file, sc.service)}
+			NextStep: "Restore the file from a copy, " + fix,
+			Repair:   aside()}
 	case control.StateRefusalUnreadable:
 		return kit.Finding{ID: sc.id + "." + slugs.of(file), Severity: kit.SeverityError, Subject: file,
 			Cause:    "the file cannot be read: " + strip(r.Reason),

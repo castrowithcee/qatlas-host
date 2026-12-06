@@ -225,7 +225,7 @@ scenario_tui_proposal_kinds() {
 	pk_start=$(window_field start)
 	pk_duration=$(window_field duration)
 	pk_zone=$(window_field zone)
-	if qd --output json notify list | grep -q '"prop-hook"'; then fail 'the channel prop-hook exists before the proposal'; fi
+	if qd --output json notify list --engine system | grep -q '"prop-hook"'; then fail 'the channel prop-hook exists before the proposal'; fi
 	[ "$(as_admin 'qhost --output json proposal list' | jq '(if type == "array" then . else .proposals end) | [.[]? | select(.state == "open")] | length')" = 0 ] ||
 		fail 'a proposal is open before the section'
 
@@ -320,21 +320,21 @@ scenario_tui_proposal_kinds() {
 	tui_send F2
 	tui_wait 'and add the channel prop-hook (webhook)?' 30
 	[ "$(prop_state "$id")" = open ] || fail 'the channel proposal left the state open before yes'
-	if qd --output json notify list | grep -q '"prop-hook"'; then fail 'the channel exists before yes'; fi
+	if qd --output json notify list --engine system | grep -q '"prop-hook"'; then fail 'the channel exists before yes'; fi
 	tui_send y
 	tui_wait 'The channel prop-hook is added.' 60
 	tui_send Enter
 	wait_for 'the channel proposal to be applied' 30 prop_is "$id" applied
 	tui_tmux kill-server >/dev/null 2>&1 || true
-	out=$(qd notify list) || fail "notify list failed: $out"
+	out=$(qd notify list --engine system) || fail "notify list failed: $out"
 	printf '%s\n' "$out" | grep '^prop-hook ' | grep -q webhook || fail "the channel prop-hook is not listed as a webhook: $out"
-	out=$(qd notify test prop-hook) || fail "notify test prop-hook failed: $out"
+	out=$(qd notify test --engine system prop-hook) || fail "notify test prop-hook failed: $out"
 	hook_seen "$pk_hook_path" test || fail 'the webhook receiver did not record the test message of the approved channel'
 	out=$(as_admin "qhost --output json proposal show $id") || fail "proposal show failed: $out"
 	for value in "$pk_hook_url" "$pk_hook_path" "$pk_hook_key"; do
 		if printf '%s' "$out" | grep -qF -- "$value"; then fail 'a secret part of the channel is kept on the proposal'; fi
 	done
-	out=$(qd notify remove prop-hook --yes) || fail "notify remove prop-hook failed: $out"
-	if qd --output json notify list | grep -q '"prop-hook"'; then fail 'the channel prop-hook remains'; fi
+	out=$(qd notify remove --engine system prop-hook --yes) || fail "notify remove prop-hook failed: $out"
+	if qd --output json notify list --engine system | grep -q '"prop-hook"'; then fail 'the channel prop-hook remains'; fi
 	log "scenario: the proposals of a stack's settings, the window and a webhook channel were approved in the interface and applied; settings and window are back, the channel is removed"
 }

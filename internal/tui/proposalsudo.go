@@ -109,7 +109,7 @@ func decodeKindApplied(eff *kindEffect, r sudoRun) (kindApplied, bool) {
 		if !decodeMoveApplied(r) {
 			return applied, false
 		}
-	case control.ProposalKindNotifyChannel:
+	case control.ProposalKindNotifyChannel, control.ProposalKindHostNotifyChannel:
 		res, ok := decodeNotifyAdd(r)
 		if !ok {
 			return applied, false

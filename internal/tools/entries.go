@@ -29,6 +29,13 @@ var (
 	proposalArg = idArg
 	promoteArg  = object([]string{"stack", "source"}, props{"stack": str(), "source": anyObject(), "commit": str()})
 	returnArg   = object([]string{"stack", "run", "data"}, props{"stack": str(), "run": str(), "data": str()})
+	// The channels of an instance and those of the host take the same arguments.
+	notifyAddArg = object([]string{"name", "type"}, props{"name": str(), "type": str(), "events": strList(), "secret": str(), "key": str(),
+		"host": str(), "port": integer(), "security": str(), "user": str(), "from": str(), "to": strList(),
+		"chat_id": str(), "base_url": str()})
+	notifySetArg = object([]string{"name"}, props{"name": str(), "events": strList(), "host": str(), "port": integer(), "security": str(),
+		"user": str(), "from": str(), "to": strList(), "chat_id": str(), "base_url": str(), "send_logs": boolean(),
+		"digest_wait": integer(), "immediate_events": strList()})
 )
 
 var entries = []Entry{
@@ -150,14 +157,9 @@ var entries = []Entry{
 		object(nil, props{"days": strList(), "start": str(), "duration": str(), "zone": str()}), "window set"),
 	deployCmd("window.reset", ClassChange, ScopeDeploy, "Remove the own maintenance window, so the service follows the host window again.", none, "window reset"),
 	deployCmd("notify.list", ClassRead, ScopeDeploy, "List the notification channels.", none, "notify list"),
-	deployCmd("notify.add", ClassChange, ScopeDeploy, "Add a notification channel.",
-		object([]string{"name", "type"}, props{"name": str(), "type": str(), "events": strList(), "secret": str(), "key": str(),
-			"host": str(), "port": integer(), "security": str(), "user": str(), "from": str(), "to": strList(),
-			"chat_id": str(), "base_url": str()}), "notify add"),
+	deployCmd("notify.add", ClassChange, ScopeDeploy, "Add a notification channel.", notifyAddArg, "notify add"),
 	deployCmd("notify.set", ClassChange, ScopeDeploy, "Change the non-secret settings of a notification channel; secret parts, name and type stay.",
-		object([]string{"name"}, props{"name": str(), "events": strList(), "host": str(), "port": integer(), "security": str(),
-			"user": str(), "from": str(), "to": strList(), "chat_id": str(), "base_url": str(), "send_logs": boolean(),
-			"digest_wait": integer(), "immediate_events": strList()}), "notify set"),
+		notifySetArg, "notify set"),
 	deployCmd("notify.remove", ClassChange, ScopeDeploy, "Remove a notification channel.", nameArg, "notify remove"),
 	deployCmd("notify.test", ClassChange, ScopeDeploy, "Send a test message through a channel.", nameArg, "notify test"),
 	deployCmd("container.list", ClassRead, ScopeDeploy, "List the containers of the host. A container state is ok with a passing health check and running without one.",
@@ -228,6 +230,14 @@ var entries = []Entry{
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),
+	hostCmd("state.check", ClassRead, "Check the stored state of the host service against the format numbers this version reads. Answers file names, format numbers and the kind of finding, never file content."+
+		" The host service has its own state file for the notification channels.", none),
+	hostCmd("notify.list", ClassRead, "List the notification channels of the host.", none),
+	hostCmd("notify.add", ClassChange, "Add a notification channel of the host.", notifyAddArg),
+	hostCmd("notify.set", ClassChange, "Change the non-secret settings of a notification channel of the host; secret parts, name and type stay.",
+		notifySetArg),
+	hostCmd("notify.remove", ClassChange, "Remove a notification channel of the host.", nameArg),
+	hostCmd("notify.test", ClassChange, "Send a test message from the host service through a channel of the host.", nameArg),
 	hostCmd("proposal.submit", ClassPropose, "Submit a proposal of a change to the host, with an optional reason in words.",
 		object([]string{"kind", "content"}, props{"kind": str(), "content": anyObject(), "reason": str()}), "proposal submit"),
 	hostCmd("proposal.list", ClassRead, "List the proposals of the host service.", none, "proposal list"),
