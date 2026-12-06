@@ -42,3 +42,9 @@ func OpenHostSettings(stateDir string) (*Settings, error) {
 	}
 	return &Settings{store: st, schema: hostSettingsSchema}, nil
 }
+
+// CheckHostFormat reads the file of the channels of the host in stateDir and checks its format number,
+// changing nothing. A file that does not exist passes.
+func CheckHostFormat(stateDir string) error {
+	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema)
+}

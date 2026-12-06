@@ -230,6 +230,8 @@ var entries = []Entry{
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
 		"and one per interval (2 to 60 seconds, default 5) until the connection closes.",
 		object(nil, props{"interval_seconds": integer()})),
+	hostCmd("state.check", ClassRead, "Check the stored state of the host service against the format numbers this version reads. Answers file names, format numbers and the kind of finding, never file content."+
+		" The host service has its own state file for the notification channels.", none),
 	hostCmd("notify.list", ClassRead, "List the notification channels of the host.", none),
 	hostCmd("notify.add", ClassChange, "Add a notification channel of the host.", notifyAddArg),
 	hostCmd("notify.set", ClassChange, "Change the non-secret settings of a notification channel of the host; secret parts, name and type stay.",

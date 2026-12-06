@@ -73,6 +73,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.HostUsageHistorySetCommand, auditlog.OperationUsageHistorySettings, control.ClassChange, s.historySet},
 		{control.HostUsageHistorySettingsCommand, auditlog.OperationUsageRead, control.ClassRead, s.historySettings},
 		{control.HostUsageStreamCommand, auditlog.OperationUsageRead, control.ClassRead, s.startUsageStream},
+		{control.StateCheckCommand, auditlog.OperationControlStatus, control.ClassRead, s.stateCheck},
 		{control.NotifyListCommand, auditlog.OperationNotifyRead, control.ClassRead, s.notifyList},
 		{control.NotifyAddCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifyAdd},
 		{control.NotifySetCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifySet},

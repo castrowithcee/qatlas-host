@@ -107,7 +107,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	}
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
-		logDir: LogDir(cfg.StateDir), commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
+		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker,
 		db:     admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns:  map[net.Conn]bool{},
@@ -149,12 +149,13 @@ type auditLogger interface {
 }
 
 type server struct {
-	version string
-	started time.Time
-	log     *slog.Logger
-	peer    func(net.Conn) (uint32, error)
-	audit   auditLogger
-	logDir  string
+	version  string
+	started  time.Time
+	log      *slog.Logger
+	peer     func(net.Conn) (uint32, error)
+	audit    auditLogger
+	logDir   string
+	stateDir string
 	// commandSwitch is nil only in tests that never call a command.
 	commandSwitch *proposals.CommandSwitch
 	// historyCfg is the settings file of the usage history.
