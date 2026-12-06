@@ -92,18 +92,10 @@ func withPages(table []kittui.Action) []kittui.Action {
 	return table
 }
 
-// newKeymaps builds the key table and the same table without pages. The help, the action overview, the command
-// line and the texts name the keys of every page, so they read the table without pages.
-func newKeymaps(charset kittui.CharsetMode) (keys, all *kittui.Keymap, err error) {
-	table := keyTable()
-	if keys, err = kittui.NewKeymap(table, charset); err != nil {
-		return nil, nil, err
-	}
-	for i := range table {
-		table[i].Pages = nil
-	}
-	all, err = kittui.NewKeymap(table, charset)
-	return keys, all, err
+// newKeymaps builds the one key table. Keys act through the view of a page (pageKeys); texts, help and the command
+// line only name actions, which the kit lets them do for every page.
+func newKeymaps(charset kittui.CharsetMode) (*kittui.Keymap, error) {
+	return kittui.NewKeymap(keyTable(), charset)
 }
 
 // page is the page of the key table the screen belongs to: its area, and in Settings and System the page of the
