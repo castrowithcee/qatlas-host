@@ -24,7 +24,7 @@ func newActionModel(t *testing.T, b *fakeBackend) *Model {
 func TestEveryActionCallsTheServiceOnlyAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
 		{"a", "deploy:demo-stack"}, {"u", "update:demo-stack"}, {"p", "pause:demo-stack"},
-		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"^", "refresh:demo-stack"}, {"$", "refresh:*"},
+		{"P", "unpause:demo-stack"}, {"y", "pin:demo-stack"}, {"Y", "unpin:demo-stack"}, {"G", "refresh:demo-stack"}, {"K", "refresh:*"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := demoBackend()
@@ -302,7 +302,7 @@ func TestASecondActionIsRefusedWhileOneRuns(t *testing.T) {
 	if !m.busy() {
 		t.Fatal("the action does not run")
 	}
-	for _, key := range []string{"p", "u", "^", "y"} {
+	for _, key := range []string{"p", "u", "G", "y"} {
 		send(m, key)
 		if m.modal != nil {
 			t.Fatalf("%s opened a question while an action runs", key)
@@ -345,7 +345,7 @@ func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
 	for _, area := range []string{"3"} {
-		send(m, area, "a", "u", "p", "y", "^")
+		send(m, area, "a", "u", "p", "y", "G")
 		if m.modal != nil {
 			t.Fatalf("area %s opened a question", area)
 		}
@@ -355,7 +355,7 @@ func TestActionsAreOnlyOnTheStacksArea(t *testing.T) {
 func TestRegistryQueryAsksAllStacksAndReportsCounts(t *testing.T) {
 	b := demoBackend()
 	m := newActionModel(t, b)
-	send(m, "$")
+	send(m, "K")
 	if !strings.Contains(m.render(), "Ask the registries now about all stacks?") {
 		t.Fatalf("question:\n%s", m.render())
 	}
@@ -482,7 +482,7 @@ func TestSmallTerminalsKeepTheirSizeWithAnOpenQuestion(t *testing.T) {
 	for _, width := range []int{minWidth, 44, 56, 80, 120, 200} {
 		for _, rows := range []int{minHeight, 14, 24} {
 			for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
-				for _, keys := range [][]string{{"y"}, {"u"}, {"u", "y"}, {"space", "a", "y"}, {"^"}, {"^", "y"}} {
+				for _, keys := range [][]string{{"y"}, {"u"}, {"u", "y"}, {"space", "a", "y"}, {"G"}, {"G", "y"}} {
 					m := newTestModel(t, lang, demoBackend(), width, rows)
 					send(m, keys...)
 					checkScreen(t, m.render(), width, rows)
@@ -542,7 +542,7 @@ func TestRefreshUnderWayIsFollowedByAnother(t *testing.T) {
 
 func TestStackActionsCallTheServiceOnlyAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
-		{"S", "start:demo-stack"}, {"X", "stop:demo-stack"}, {"Z", "restart:demo-stack"},
+		{"s", "start:demo-stack"}, {"S", "stop:demo-stack"}, {"ctrl+r", "restart:demo-stack"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := demoBackend()
@@ -569,7 +569,7 @@ func TestStackActionsCallTheServiceOnlyAfterConfirmation(t *testing.T) {
 
 func TestStopSaysTheStackStaysStopped(t *testing.T) {
 	m := newActionModel(t, demoBackend())
-	send(m, "X")
+	send(m, "S")
 	screen := m.render()
 	for _, want := range []string{"Stop demo-stack and keep it stopped until it is started?", "stack stays stopped until it is started"} {
 		if !strings.Contains(screen, want) {
@@ -582,7 +582,7 @@ func TestStackActionEndsAtTheFirstFailure(t *testing.T) {
 	b := demoBackend()
 	b.errs["stop:mail-relay"] = control.NewError(control.CodeStackAction, "compose stop failed")
 	m := newActionModel(t, b)
-	send(m, "space", "down", "space", "end", "space", "X", "y")
+	send(m, "space", "down", "space", "end", "space", "S", "y")
 	if got := b.actions(); !slices.Equal(got, []string{"stop:demo-stack", "stop:mail-relay"}) {
 		t.Fatalf("calls = %v", got)
 	}
@@ -601,7 +601,7 @@ func TestStackActionEndsAtTheFirstFailure(t *testing.T) {
 func TestRestartOfAStoppedStackIsRefusedBeforeAsking(t *testing.T) {
 	b := stoppedBackend()
 	m := newActionModel(t, b)
-	send(m, "space", "down", "space", "Z")
+	send(m, "space", "down", "space", "ctrl+r")
 	if m.modal != nil || len(b.actions()) != 0 || !strings.Contains(m.render(), "mail-relay is stopped; restart does not apply") {
 		t.Fatalf("restart was not refused:\n%s", m.render())
 	}
@@ -616,7 +616,7 @@ func TestStackActionErrorsAreTranslated(t *testing.T) {
 		b := demoBackend()
 		b.errs["restart:demo-stack"] = control.NewError(tt.code, "boom")
 		m := newActionModel(t, b)
-		send(m, "Z", "y")
+		send(m, "ctrl+r", "y")
 		if !strings.Contains(m.render(), tt.want) {
 			t.Errorf("%s: summary misses %q:\n%s", tt.code, tt.want, m.render())
 		}

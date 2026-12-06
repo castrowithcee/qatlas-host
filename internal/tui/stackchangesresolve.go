@@ -19,16 +19,18 @@ import (
 // committed. Only a merge is offered this; any other open operation can only be aborted. Both actions need root like
 // the others of the view and bind to the head and merge head as the list read them.
 
-// The actions of the view that settle a merge. Each key is a sign no other action of the Stacks area uses.
+// The actions of the view that settle a merge. Editing the conflict file is the standard edit of the kit.
 const (
-	actTakeMine     kittui.ActionID = "takemine"
-	actTakeTheirs   kittui.ActionID = "taketheirs"
-	actEditConflict kittui.ActionID = "editconflict"
-	actCommitMerge  kittui.ActionID = "commitmerge"
+	actTakeMine    kittui.ActionID = "takemine"
+	actTakeTheirs  kittui.ActionID = "taketheirs"
+	actCommitMerge kittui.ActionID = "commitmerge"
 )
 
 const (
-	takeMineKey, takeTheirsKey, editConflictKey, commitMergeKey = "(", ")", "}", "{"
+	takeMineKey, takeTheirsKey, commitMergeKey = "<", ">", "^"
+
+	// editConflictKey is the key of the standard edit, which edits the marked conflict file here.
+	editConflictKey = "e"
 
 	takeMine, takeTheirs, takeWorking = "mine", "theirs", "working"
 )
@@ -37,7 +39,6 @@ func resolveKeys() []kittui.Action {
 	return []kittui.Action{
 		act(actTakeMine, kittui.LevelLetter, textKeyTakeMine, takeMineKey),
 		act(actTakeTheirs, kittui.LevelLetter, textKeyTakeTheirs, takeTheirsKey),
-		act(actEditConflict, kittui.LevelLetter, textKeyEditConflict, editConflictKey),
 		act(actCommitMerge, kittui.LevelLetter, textKeyCommitMerge, commitMergeKey),
 	}
 }
@@ -94,7 +95,7 @@ func (m *Model) resolveAction(c *stackChanges, id kittui.ActionID) (tea.Cmd, boo
 		return m.askResolve(ch.Path, takeMine), true
 	case actTakeTheirs:
 		return m.askResolve(ch.Path, takeTheirs), true
-	case actEditConflict:
+	case actEdit:
 		return m.editConflict(ch.Path), true
 	}
 	return nil, false
@@ -109,7 +110,7 @@ func (m *Model) resolveButtons(c *stackChanges) []kittui.Hint {
 	case c.openMerge():
 		if _, ok := m.selectedConflict(c); ok {
 			return []kittui.Hint{{Action: actTakeMine, Label: textKeyTakeMine}, {Action: actTakeTheirs, Label: textKeyTakeTheirs},
-				{Action: actEditConflict, Label: textKeyEditConflict}}
+				{Action: actEdit, Label: textKeyEditConflict}}
 		}
 	}
 	return nil

@@ -1,12 +1,12 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                            [ $ check all ] [ ^ check registries ] [ p pause ] [ u update ] [ a deploy ]
+                                            [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
       STACK        C╔═ Actions ════════════════════════════════════════════════════════════════════╗FINDINGS            
       ──────────────║ / search…                                                                    ║──────────          
 > [ ] demo-stack   1║                                                                              ║1 warning           
   [ ] mail-relay   3║ This screen                                                                  ║none                
-  [ ] old-tool     -║ > $          check all         Looks for newer images of all stacks of every ║none                
+  [ ] old-tool     -║ > K          check all         Looks for newer images of all stacks of every ║none                
   [ ] photo-album  2║ >                              engine at the registries.                     ║1 error             
   [ ] web-shop     5║   n          add               Creates a new item.                           ║none                
   [ ] wiki         1║   tab        next field        Moves the focus to the next part of the       ║2 warnings          
@@ -19,16 +19,16 @@
                     ║                                rules allow.                                  ║                    
                     ║   a          deploy            Rolls out the stack from its repository right ║                    
                     ║                                away.                                         ║                    
-                    ║   ^          check registries  Looks for newer images of the stack at the    ║                    
+                    ║   G          check registries  Looks for newer images of the stack at the    ║                    
                     ║                                registries.                                   ║                    
                     ║   p          pause             Stops the stack from being updated until you  ║                    
                     ║                                lift the pause.                               ║                    
                     ║   P          unpause           Lets the stack be updated again.              ║                    
                     ║   y          pin               Keeps the stack on its current version.       ║                    
                     ║   Y          unpin             Lets the stack move to newer versions again.  ║                    
-                    ║   S          start             Starts all containers of the stack.           ║                    
-                    ║   X          stop              Stops all containers of the stack.            ║                    
-                    ║   Z          restart           Restarts all containers of the stack.         ║                    
+                    ║   s          start             Starts all containers of the stack.           ║                    
+                    ║   S          stop              Stops all containers of the stack.            ║                    
+                    ║   ctrl+r     restart           Restarts all containers of the stack.         ║                    
                     ║   g          resume            Takes the stack back into regular updates     ║                    
                     ║                                after a failed one.                           ║                    
                     ║                                                                              ║                    

@@ -108,7 +108,7 @@ func TestDetailPageKeysJumpIntoTheirForm(t *testing.T) {
 		key  string
 		tab  detailTab
 		kind formKind
-	}{{"e", tabRules, formUpdate}, {"b", tabBackup, formBackup}, {"I", tabCompose, formCompose}, {"%", tabCheck, formCheck}} {
+	}{{"e", tabRules, formUpdate}, {"b", tabBackup, formBackup}, {"p", tabCompose, formCompose}, {"H", tabCheck, formCheck}} {
 		m := newSettingsModel(t, updateBackend())
 		send(m, "enter", c.key)
 		wantPage(t, m, c.tab, c.kind, true)
@@ -215,7 +215,7 @@ func TestDetailBarKeepsTheActionsAndLeavesThePagesOut(t *testing.T) {
 		t.Fatalf("a form page has a bar: %v", got)
 	}
 	// On a form page the actions of the overview do nothing.
-	send(m, "esc", "+")
+	send(m, "esc", "D")
 	if m.set.form == nil || m.set.form.kind != formUpdate {
 		t.Fatal("a key of the overview acted on a form page")
 	}

@@ -21,4 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 Fehler: der Abruf von /srv/stacks-example ist fehlgeschlagen: der Dienst hat die Anfrage abgelehnt: cannot reach        
 git.example.test: connection refused                                                                                    
-enter Details  / Suchen  space markieren  @ Verlauf  Q Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     
+enter Details  / Suchen  space markieren  h Verlauf  I Dateien  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     

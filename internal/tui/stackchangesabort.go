@@ -19,8 +19,8 @@ import (
 // actAbort is the action of the view that aborts the conflict; it is offered only while the list holds one.
 const actAbort kittui.ActionID = "abortconflict"
 
-// abortKey is a key no other action of the Stacks area and no standard action uses.
-const abortKey = "|"
+// abortKey is the b of abort, the first letter of its name that no other action of the Stacks area holds.
+const abortKey = "b"
 
 func abortKeys() []kittui.Action {
 	return []kittui.Action{act(actAbort, kittui.LevelLetter, textKeyAbort, abortKey)}

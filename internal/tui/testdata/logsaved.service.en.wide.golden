@@ -11,4 +11,4 @@
                                                                                                                         
 [ L following ]  [ / search ]  [ T period: all ]  [ w wrap lines off ]  [ t timestamps off ]              lines 1-4 of 4
 Log saved to /home/demo/qhost/qhost-service-qhost-20261030-180000.log                                                   
-/ search  L follow  T period  w wrap lines  t timestamps  W save log  ! level  D diagnose  q quit  ? help  k actions    
+/ search  L follow  T period  w wrap lines  t timestamps  A save log  l level  D diagnose  q quit  ? help  k actions    

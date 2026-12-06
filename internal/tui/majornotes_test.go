@@ -70,7 +70,7 @@ func TestTheMajorPreviewSaysWhatTheCheckProves(t *testing.T) {
 			b := majorBackend()
 			checkWith(b, c.check)
 			m := newTestModel(t, i18n.English, b, wideWidth, 80)
-			send(m, "enter", "*")
+			send(m, "enter", "N")
 			if screen := flat(m.render()); !strings.Contains(screen, c.want) || !strings.Contains(screen, "y yes") {
 				t.Errorf("the question lacks %q or its yes answer:\n%s", c.want, m.render())
 			}
@@ -82,7 +82,7 @@ func TestTheMajorPreviewSaysWhatTheCheckProvesInGerman(t *testing.T) {
 	b := majorBackend()
 	checkWith(b, &control.StackCheckSettings{HTTP: &control.StackHTTPSettings{URL: "https://shop.example.invalid/health", Contains: "ready"}})
 	m := newTestModel(t, i18n.German, b, wideWidth, 80)
-	send(m, "enter", "*")
+	send(m, "enter", "N")
 	want := `belegt nur, dass https://shop.example.invalid/health den Text "ready" enthält.`
 	if screen := flat(m.render()); !strings.Contains(screen, want) {
 		t.Errorf("the German question lacks %q:\n%s", want, m.render())
@@ -95,7 +95,7 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 	it := majorItem(b)
 	it.Releases, it.Reason, it.Link = nil, "release notes not found", "https://example.invalid/app/releases"
 	m := newTestModel(t, i18n.English, b, wideWidth, 80)
-	send(m, "enter", "*")
+	send(m, "enter", "N")
 	screen := flat(m.render())
 	for _, want := range []string{"Release notes not read.", "release notes not found", "more at https://example.invalid/app/releases", "y yes"} {
 		if !strings.Contains(screen, want) {
@@ -107,7 +107,7 @@ func TestTheMajorJumpAllowsYesWithUnreadNotesAndShowsTheLink(t *testing.T) {
 	b = majorBackend()
 	b.errs["changelog:demo-stack"] = errServiceBusy()
 	m = newTestModel(t, i18n.English, b, wideWidth, 80)
-	send(m, "enter", "*")
+	send(m, "enter", "N")
 	screen = flat(m.render())
 	for _, want := range []string{"the service is busy", "Release notes not read.", "y yes"} {
 		if !strings.Contains(screen, want) {

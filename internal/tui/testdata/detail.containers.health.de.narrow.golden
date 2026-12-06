@@ -21,4 +21,4 @@
 │ demo-stack-db-1  ungesund                                                    │
 │   example.invalid/db:16  1m                                                  │
 │   Kommando: pg_isready -h localhost                                          │
-^ Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                
+G Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                

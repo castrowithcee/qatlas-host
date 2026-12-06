@@ -2,7 +2,7 @@
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-             [ E Einstellungen entfernen ] [ + Datenordner anlegen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+             [ s Einstellungen entfernen ] [ D Datenordner anlegen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
   Modus    automatisch                                                                                                  
@@ -12,7 +12,7 @@
 ╭─ Fehlende Datenordner ───────────────────────────────────────────────────────────────────────────────────────────────╮
 │ data/db  Besitzer 1000:1000                                                                                          │
 │ data/files  Besitzer 1000:1000                                                                                       │
-│ Der Stack wartet, bis diese Ordner existieren. + legt sie mit dem bestätigten Besitzer und Modus an und rollt den    │
+│ Der Stack wartet, bis diese Ordner existieren. D legt sie mit dem bestätigten Besitzer und Modus an und rollt den    │
 │ Stack danach aus.                                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -21,4 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                                                                                       │
-^ Registries prüfen  e Update-Regeln  b Backup  I Compose  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  
+G Registries prüfen  e Update-Regeln  b Backup  p Compose  R Neu laden  q Beenden  ? Hilfe  k Aktionen                  

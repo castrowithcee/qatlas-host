@@ -16,16 +16,15 @@ import (
 // leads back one level at a time and from the list to there. Author, subject and paths are shown as the service
 // masked them.
 
-// actHistory opens the view; actShowCommit shows the diff of the marked commit, as a sign since every letter is
-// the key of an action already.
+// actHistory opens the view; actShowCommit shows the diff of the marked commit.
 const (
 	actHistory    kittui.ActionID = "history"
 	actShowCommit kittui.ActionID = "showcommit"
 )
 
 func historyKeys() []kittui.Action {
-	return []kittui.Action{act(actHistory, kittui.LevelLetter, textKeyHistory, "@"),
-		act(actShowCommit, kittui.LevelLetter, textKeyDiff, "<")}
+	return []kittui.Action{act(actHistory, kittui.LevelLetter, textKeyHistory, "h"),
+		act(actShowCommit, kittui.LevelLetter, textKeyDiff, "D")}
 }
 
 const historyDateLayout = "2006-01-02 15:04"

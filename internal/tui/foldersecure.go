@@ -24,7 +24,7 @@ type FolderSecurer interface {
 }
 
 func secureKeys() []kittui.Action {
-	return []kittui.Action{act(actSecure, kittui.LevelLetter, textKeySecure, "&")}
+	return []kittui.Action{act(actSecure, kittui.LevelLetter, textKeySecure, "E")}
 }
 
 // securedGit is the answer of securing a folder: the folder and how many entries changed.

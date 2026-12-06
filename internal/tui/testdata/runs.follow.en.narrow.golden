@@ -1,7 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   1 Overview 2 Stacks[3 Runs]4 Settings 5 Containers +2›
 ────────────────────────────────────────────────────────
-                                          [ W save log ]
+                                          [ A save log ]
   web-shop            running  20261030T150000Z-0000000b
   step check                                            
   info compose file is valid                            

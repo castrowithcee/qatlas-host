@@ -61,4 +61,4 @@
 │ Deploy  works                                        │
 │   Compose starts the stack from compose.yaml         │
 │ Update  works, automatic                             │
-^ check registries  R reload  q quit  ? help  k actions 
+G check registries  R reload  q quit  ? help  k actions 

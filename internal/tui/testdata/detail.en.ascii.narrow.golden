@@ -11,4 +11,4 @@ qhost            | Run web-shop 0:42  v1.2.3  [esc] back
                                                         
 +- Image versions -------------------------------------+
 | APP_VERSION  example/app                             |
-^ check registries  R reload  q quit  ? help  k actions 
+G check registries  R reload  q quit  ? help  k actions 

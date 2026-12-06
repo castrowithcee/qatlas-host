@@ -66,7 +66,7 @@ func TestRunsBarOfTheOpenLogIsSave(t *testing.T) {
 	if got := strings.Join(runsBarIDs(m), " "); got != "savelog" {
 		t.Fatalf("bar in the log: %q", got)
 	}
-	contains(t, m, "[ W save log ]")
+	contains(t, m, "[ A save log ]")
 	send(m, "esc", "v")
 	if got := runsBarIDs(m); len(got) != 0 {
 		t.Fatalf("bar over the service log: %v", got)

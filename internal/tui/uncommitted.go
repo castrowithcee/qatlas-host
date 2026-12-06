@@ -20,7 +20,7 @@ import (
 const findingLocalChanges = control.CodeLocalChanges
 
 // commitKey is the key of actCommit, named in the hint after a save.
-const commitKey = ">"
+const commitKey = "+"
 
 // actShowChanges is the answer of a result that leads to the view Changes.
 const actShowChanges kittui.ActionID = "showchanges"

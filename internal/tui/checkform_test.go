@@ -15,7 +15,7 @@ import (
 // The ways to the check form of the first stack and from there to its fields: container check, HTTP check,
 // address, service with port, path and scheme, status and timeout.
 var (
-	toCheckForm = keys("enter", "%")
+	toCheckForm = keys("enter", "H")
 	toHTTP      = seq(toCheckForm, keys("down"))
 	toURL       = seq(toCheckForm, keys("down", "down"))
 	toService   = seq(toCheckForm, keys("down", "down", "down"))
@@ -213,13 +213,13 @@ func TestCheckShowsAnotherServiceRefusalAboveTheForm(t *testing.T) {
 func TestDetailOffersTheCheckFormAndTheRemoval(t *testing.T) {
 	m := newTestModel(t, i18n.English, updateBackend(), footerWidth, 40)
 	send(m, "enter")
-	contains(t, m, "% checks", "E clear settings")
+	contains(t, m, "H checks", "s clear settings")
 }
 
 func TestRemovingTheSettingsCallsTheServiceOnlyAfterTheQuestion(t *testing.T) {
 	b := updateBackend()
 	m := newSettingsModel(t, b)
-	send(m, "enter", "E")
+	send(m, "enter", "s")
 	contains(t, m, "Remove all settings of the stack demo-stack?", "deletes the settings file", "Afterwards")
 	if m.modal == nil || m.modal.dialog == nil {
 		t.Fatal("no question")
@@ -241,7 +241,7 @@ func TestCancellingTheRemovalChangesNothing(t *testing.T) {
 	for _, no := range []string{"n", "esc", "enter"} {
 		b := updateBackend()
 		m := newSettingsModel(t, b)
-		send(m, "enter", "E", no)
+		send(m, "enter", "s", no)
 		if m.modal != nil || len(b.settingsRemoves) != 0 || len(b.stackSettings) != 1 {
 			t.Fatalf("%s: modal %v, removes %v", no, m.modal, b.settingsRemoves)
 		}
@@ -251,7 +251,7 @@ func TestCancellingTheRemovalChangesNothing(t *testing.T) {
 func TestRemovingNoSettingsSaysSoPlainly(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
-	send(m, "enter", "E", "y")
+	send(m, "enter", "s", "y")
 	contains(t, m, "The stack demo-stack has no settings", "already deploy only")
 	if len(b.settingsRemoves) != 0 || m.modal != nil {
 		t.Fatalf("removes %v", b.settingsRemoves)
@@ -263,7 +263,7 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	m := newTestModel(t, i18n.English, b, footerWidth, 40)
 	m.mouseOn = true
 	send(m, "enter")
-	x, y := cellOf(t, m, "% checks")
+	x, y := cellOf(t, m, "H checks")
 	clickAt(m, x, y)
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the click did not open the check form")
@@ -271,7 +271,7 @@ func TestAClickOnTheHintsOpensTheCheckFormAndTheRemovalLikeTheKeys(t *testing.T)
 	// Esc leaves the form for the sub-tab line, where right wraps to the overview and its bar.
 	send(m, "esc", "right")
 	m.render()
-	x, y = cellOf(t, m, "E clear settings")
+	x, y = cellOf(t, m, "s clear settings")
 	clickAt(m, x, y)
 	if m.modal == nil {
 		t.Fatal("the click did not open the question")

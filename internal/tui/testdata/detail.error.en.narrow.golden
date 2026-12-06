@@ -44,4 +44,4 @@
 ╭─ Backups ────────────────────────────────────────────╮
 │ error: the service refused the request: the service  │
 │ is busy                                              │
-^ check registries  R reload  q quit  ? help  k actions 
+G check registries  R reload  q quit  ? help  k actions 
