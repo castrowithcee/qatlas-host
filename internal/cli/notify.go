@@ -29,7 +29,7 @@ func newNotifyCommand(program *cobracli.Program, state *notRunning, secrets *red
 			"the commands act on the channels of the host, which work without a deployment; --engine names the deploy service whose\n" +
 			"channels are meant instead. See 'qhost help notifications'.",
 	}
-	group.AddCommand(newNotifyList(program, state), newNotifyAdd(program, state, secrets),
+	group.AddCommand(newNotifyList(program, state), withVaultOffer(newNotifyAdd(program, state, secrets), program, state, secrets),
 		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state))
 	return group
 }
@@ -85,7 +85,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 			"  slack     the incoming-webhook URL\n" +
 			"  telegram  the bot token\n" +
 			"  smtp      the password, only with --user; without --user nothing is read\n" +
-			"A secret has 4 to 8192 bytes of text without control characters.",
+			"A secret has 4 to 8192 bytes of text without control characters." + notifyAddVaultHelp,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("notify add takes exactly one argument, the channel name; secret parts are never accepted as arguments",
@@ -300,6 +300,8 @@ func notifyFailure(remote *control.Error, shared *cli.Failure) error {
 	case control.CodeChannelExists:
 		return &cli.Failure{Code: output.CodeInvalidRequest, Message: remote.Message, Usage: true,
 			NextStep: "Choose another name, or remove the channel first with 'qhost notify remove <name>'.", Cause: remote}
+	case control.CodeVaultLocked:
+		return vaultFailure(remote)
 	case control.CodeNoSuchChannel:
 		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message,
 			NextStep: "List the channels with 'qhost notify list'.", Cause: remote}

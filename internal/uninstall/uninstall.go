@@ -48,8 +48,8 @@ const (
 	deployStateDir = "/var/lib/qhost-deploy"
 	// deployConfigDir is the configuration every deploy service reads, the host window among it.
 	deployConfigDir = "/etc/qhost-deploy"
-	// journalDir is the root-only folder of the journal of the changes of the host and of the log and backups of the
-	// transitions.
+	// journalDir is the root-only folder of the journal of the changes of the host, of the log and backups of the
+	// transitions and of the machine key of the vault; it follows the rule of the journal, so it stays unless purged.
 	journalDir = "/var/lib/qhost-host"
 )
 
@@ -117,10 +117,10 @@ func (p Plan) Sentence() string {
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
 	}
-	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes, the user qhost and the group qhost stay."
+	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the user qhost and the group qhost stay."
 	if p.Purge {
 		s += " The state and the log of both services, including credentials and backups, the configuration of the deploy " +
-			"services with the host window, the journal of the host changes, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
+			"services with the host window, the journal of the host changes with the machine key of the vault, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}
 	if len(p.Instances) > 0 {

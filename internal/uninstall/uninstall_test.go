@@ -148,6 +148,8 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	write("/var/lib/qhost/credentials/notify.ops.key", "invented")
 	write("/var/lib/qhost-deploy/secrets", "invented")
 	write("/var/lib/qhost-host/journal/1.json", "invented")
+	write("/var/lib/qhost-host/vault/machine-key", "invented")
+	write("/var/lib/qhost/vault/document", "invented")
 	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\n")
 	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\ndocker:x:998:qhost-deploy\n")
 	stack := "/srv/stacks"
@@ -236,7 +238,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 		t.Error("the empty drop-in directory stays")
 	}
 	for _, p := range append(bystanders, "/var/lib/qhost/state.json", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops", "/var/lib/qhost-deploy/secrets",
-		"/var/lib/qhost-host/journal/1.json", "/etc/passwd", "/etc/group") {
+		"/var/lib/qhost-host/journal/1.json", "/var/lib/qhost-host/vault/machine-key", "/var/lib/qhost/vault/document", "/etc/passwd", "/etc/group") {
 		if !exists(f.root, p) {
 			t.Errorf("%s was removed", p)
 		}
@@ -270,7 +272,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	assertOnlyTargetsVanished(t, before, tree(t, f.root), true)
 	// The channels of the host, their settings and credentials, lie in the state directory, which goes whole.
 	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops",
-		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy"} {
+		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost/vault/document", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/var/lib/qhost-host/vault/machine-key", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy"} {
 		if exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}

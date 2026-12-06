@@ -75,6 +75,7 @@ var commandRows = []commandRow{
 	{actApprove, areaProposals, "approve", "Approve the open proposal", "freigeben|approve", "Den geöffneten Vorschlag freigeben"},
 	{actReject, areaProposals, "reject", "Reject the open proposal", "ablehnen|reject", "Den geöffneten Vorschlag ablehnen"},
 	{actInstance, areaSettings, "instance", "Choose the deploy service whose settings are shown", "instanz|instance", "Den Deploy-Dienst wählen, dessen Einstellungen gezeigt werden"},
+	{actVault, areaSettings, "vault", "Set up, open or change the vault of the host credentials", "tresor|vault", "Den Tresor der Host-Zugangsdaten einrichten, öffnen oder ändern"},
 	{actHookAdd, areaDetail, "add hook", "Add a webhook for the stack", "hook anlegen|add hook", "Einen Webhook für den Stack anlegen"},
 	{actCancelRun, "", "cancel run", "Cancel the run of the marked stack that is going", "lauf abbrechen|cancel run",
 		"Den laufenden Lauf des markierten Stacks abbrechen"},

@@ -3,11 +3,11 @@
   ‹+3 Benachrichtigungen Webhooks Backups(Host-Kanäle)  
 ────────────────────────────────────────────────────────
          [ s Test senden ] [ e ändern ] [ n hinzufügen ]
+    Tresor: offen. Er verschlüsselt die Zugangsdaten des
+    Hosts und öffnet sich nach einem Neustart selbst.   
   NAME       TYP      EREIGNISSE  WARTEZEIT  ZIEL       
   ───────────────────────────────────────────────       
-> host-hook  webhook  failed      0 s        -          
-                                                        
-  ╔═ Benachrichtigungen ═════════════════════════════╗  
+> ╔═ Benachrichtigungen ═════════════════════════════╗  
   ║ ⚠ Eine Testnachricht über host-hook senden?      ║  
   ║                                                  ║  
   ║ Eine kurze Nachricht geht einmal an den Kanal,   ║  
