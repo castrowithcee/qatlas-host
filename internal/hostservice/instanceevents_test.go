@@ -19,6 +19,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
 
@@ -134,7 +135,12 @@ func TestADroppedEventReachesTheHostChannelThatSelectedItAndIsRemoved(t *testing
 		t.Fatal(err)
 	}
 	sender := &fakeSender{}
-	n, err := newHostNotify(state, "v9.9.9", &redact.Redactor{}, sender, slog.New(slog.NewTextHandler(&lockedBuffer{}, nil)))
+	secrets := &redact.Redactor{}
+	creds, err := hostvault.Open(state, secrets.Add, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n, err := newHostNotify(state, "v9.9.9", creds, secrets, sender, slog.New(slog.NewTextHandler(&lockedBuffer{}, nil)))
 	if err != nil {
 		t.Fatal(err)
 	}

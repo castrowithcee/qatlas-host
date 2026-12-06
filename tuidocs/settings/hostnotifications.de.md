@@ -1,6 +1,6 @@
 ---
 title: Host-Kanäle
-keywords: [Host, Kanäle, Benachrichtigungen, Webhook, Slack, Telegram, SMTP, Ereignisse, Test]
+keywords: [Host, Kanäle, Tresor, Passphrase, Wiederherstellungsschlüssel, gesperrt, Benachrichtigungen, Webhook, Slack, Telegram, SMTP, Ereignisse, Test]
 ---
 # Host-Kanäle
 
@@ -12,5 +12,16 @@ Dieser Reiter listet die Benachrichtigungskanäle des Hosts selbst. Sie gehören
 - {reload} liest die Liste neu.
 
 Die geheimen Teile eines Kanals sind verborgen und werden nie wieder angezeigt.
+
+## Tresor
+
+Die Zeile über der Liste zeigt den Tresor, der die Zugangsdaten des Host-Dienstes verschlüsselt, etwa die geheimen Teile dieser Kanäle.
+
+- Ohne Tresor und mit unverschlüsselt gespeicherten Zugangsdaten sagt die Zeile das. {vault} richtet den Tresor ein: Du wählst zweimal eine Passphrase und ob der Host-Dienst den Tresor nach einem Neustart selbst öffnet, mit einem Maschinenschlüssel, den nur root liest, oder nur ein Mensch (streng). Der Wiederherstellungsschlüssel erscheint einmal im Ergebnis. Bewahre ihn dort auf, wo der Server ihn nicht hat.
+- Ein gesperrter Tresor heißt: Die Kanäle des Hosts können nicht senden. {vault} öffnet ihn mit Passphrase oder Wiederherstellungsschlüssel, in ein verdecktes Feld eingefügt und direkt weitergereicht, nie auf dem Server gespeichert.
+- Bei offenem Tresor wechselt {vault} zwischen Maschinenschlüssel und strengem Weg, ändert die Passphrase oder ersetzt den Wiederherstellungsschlüssel. Jedes fragt die Passphrase ab.
+- Ohne root zeigt die Frage den Befehl `sudo qhost vault`, der läuft.
+
+Details: `qhost help host-vault`, `man qhost-vault`.
 
 Details: `qhost help notifications`, `man qhost-notify`.

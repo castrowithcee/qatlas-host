@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe[4 Einstellungen]5 Container 6 Vorschläge 7 System
+  ‹+2 Wartungsfenster Benachrichtigungen Webhooks Backups(Host-Kanäle)Bereiche  
+────────────────────────────────────────────────────────────────────────────────
+  Tresor einrichten                                                             
+                                                                                
+                             ╭─────────────────────────────────────────────────╮
+  Passph╔═ Tresor ändern ══════════════════════════════════════════════╗       │
+        ║ ⚠ Den Tresor mit dieser Passphrase einrichten?               ║───────╯
+        ║                                                              ║═══════╗
+> Passph║ Die Zugangsdaten des Hosts wandern in den Tresor und werden  ║       ║
+        ║ unverschlüsselt entfernt. Der Wiederherstellungsschlüssel    ║═══════╝
+        ║ erscheint einmal: bewahre ihn dort auf, wo der Server ihn    ║ndern.  
+        ║ nicht hat.                                                   ║ wenn du
+        ║ $ sudo qhost vault setup --stdin --output json               ║        
+        ║                                                              ║───────╮
+  Öffnet║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║     ▾ │
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╯
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+? Hilfe  k Aktionen                                                             

@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
@@ -29,6 +30,8 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/usr/local/lib/systemd/system/qhost-deploy.service",
 		"/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf",
 		"/etc/systemd/system/qhost-deploy.service.d",
+		"/etc/systemd/system/qhost.service.d/20-vault-machine-key.conf",
+		"/etc/systemd/system/qhost.service.d",
 		"/etc/tmpfiles.d/qhost-deploy.conf",
 		"/run/qhost-deploy",
 		"/usr/local/lib/systemd/system/qhost-hook.service",
@@ -52,7 +55,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 13 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 15 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -62,20 +65,21 @@ func TestConstantsMatchTheInstalledLayout(t *testing.T) {
 	host := sysservice.ServicePaths("qhost", "")
 	deploy := sysservice.ServicePaths("qhost", "qhost-deploy")
 	for name, pair := range map[string][2]string{
-		"binary":       {binaryPath, host.Program},
-		"host unit":    {hostUnitPath, host.Unit},
-		"deploy unit":  {deployUnitPath, deploy.Unit},
-		"deploy unit2": {deployUnitPath, deploysetup.UnitPath()},
-		"host state":   {hostStateDir, host.State},
-		"deploy state": {deployStateDir, deploy.State},
-		"host state 2": {hostStateDir, hostservice.DefaultStateDir},
-		"deploy st. 2": {deployStateDir, service.DefaultStateDir},
-		"deploy conf.": {deployConfigDir, deploy.Config},
-		"host window":  {deployConfigDir, filepath.Dir(window.HostFilePath)},
-		"channel":      {channelDir, control.DeployEndpoint().Dir},
-		"journal":      {journalDir, filepath.Dir(hostchange.DefaultJournalDir)},
-		"host name":    {hostService, "qhost"},
-		"deploy name":  {deployService, deploysetup.Service},
+		"binary":        {binaryPath, host.Program},
+		"host unit":     {hostUnitPath, host.Unit},
+		"deploy unit":   {deployUnitPath, deploy.Unit},
+		"deploy unit2":  {deployUnitPath, deploysetup.UnitPath()},
+		"host state":    {hostStateDir, host.State},
+		"deploy state":  {deployStateDir, deploy.State},
+		"host state 2":  {hostStateDir, hostservice.DefaultStateDir},
+		"deploy st. 2":  {deployStateDir, service.DefaultStateDir},
+		"deploy conf.":  {deployConfigDir, deploy.Config},
+		"host window":   {deployConfigDir, filepath.Dir(window.HostFilePath)},
+		"channel":       {channelDir, control.DeployEndpoint().Dir},
+		"journal":       {journalDir, filepath.Dir(hostchange.DefaultJournalDir)},
+		"vault drop-in": {vaultDropIn, hostvault.DropInPath},
+		"host name":     {hostService, "qhost"},
+		"deploy name":   {deployService, deploysetup.Service},
 	} {
 		if pair[0] != pair[1] {
 			t.Errorf("%s: %q, installed layout %q", name, pair[0], pair[1])
@@ -151,6 +155,8 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	write("/var/lib/qhost/credentials/notify.ops.key", "invented")
 	write("/var/lib/qhost-deploy/secrets", "invented")
 	write("/var/lib/qhost-host/journal/1.json", "invented")
+	write("/var/lib/qhost-host/vault/machine-key", "invented")
+	write("/var/lib/qhost/vault/document", "invented")
 	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\n")
 	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\ndocker:x:998:qhost-deploy\n")
 	stack := "/srv/stacks"
@@ -223,6 +229,15 @@ func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool)
 	}
 }
 
+func assertDropInDirsGone(t *testing.T, f *fakeHost) {
+	t.Helper()
+	for _, d := range []string{dropInDir, vaultDropInDir} {
+		if exists(f.root, d) {
+			t.Errorf("the empty drop-in directory %s stays", d)
+		}
+	}
+}
+
 func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 	f, _, bystanders := newHost(t)
 	before := tree(t, f.root)
@@ -231,15 +246,13 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 	assertOnlyTargetsVanished(t, before, after, false)
 
 	for _, p := range Targets(false, testPages) {
-		if p != dropInDir && exists(f.root, p) {
+		if filepath.Ext(p) != ".d" && exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}
 	}
-	if exists(f.root, dropInDir) {
-		t.Error("the empty drop-in directory stays")
-	}
+	assertDropInDirsGone(t, f)
 	for _, p := range append(bystanders, "/var/lib/qhost/state.json", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops", "/var/lib/qhost-deploy/secrets",
-		"/var/lib/qhost-host/journal/1.json", "/etc/qhost/areas.json", "/etc/passwd", "/etc/group") {
+		"/var/lib/qhost-host/journal/1.json", "/var/lib/qhost-host/vault/machine-key", "/var/lib/qhost/vault/document", "/etc/qhost/areas.json", "/etc/passwd", "/etc/group") {
 		if !exists(f.root, p) {
 			t.Errorf("%s was removed", p)
 		}
@@ -273,7 +286,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	assertOnlyTargetsVanished(t, before, tree(t, f.root), true)
 	// The channels of the host, their settings and credentials, lie in the state directory, which goes whole.
 	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops",
-		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy", "/var/spool/qhost-events", "/etc/qhost/areas.json"} {
+		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost/vault/document", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/var/lib/qhost-host/vault/machine-key", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy", "/var/spool/qhost-events", "/etc/qhost/areas.json"} {
 		if exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}

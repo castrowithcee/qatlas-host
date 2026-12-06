@@ -44,13 +44,16 @@ const (
 	// another drop-in of the administrator is in it.
 	dropInFile = "/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf"
 	dropInDir  = "/etc/systemd/system/qhost-deploy.service.d"
+	// vaultDropIn hands the machine key of the vault to the host unit; vaultDropInDir stays if it is not empty.
+	vaultDropIn    = "/etc/systemd/system/qhost.service.d/20-vault-machine-key.conf"
+	vaultDropInDir = "/etc/systemd/system/qhost.service.d"
 
 	hostStateDir   = "/var/lib/qhost"
 	deployStateDir = "/var/lib/qhost-deploy"
 	// deployConfigDir is the configuration every deploy service reads, the host window among it.
 	deployConfigDir = "/etc/qhost-deploy"
-	// journalDir is the root-only folder of the journal of the changes of the host and of the log and backups of the
-	// transitions.
+	// journalDir is the root-only folder of the journal of the changes of the host, of the log and backups of the
+	// transitions and of the machine key of the vault; it follows the rule of the journal, so it stays unless purged.
 	journalDir = "/var/lib/qhost-host"
 )
 
@@ -113,15 +116,15 @@ func (p Plan) Commands() []string {
 // Sentence says in plain words what the removal does and what stays.
 func (p Plan) Sentence() string {
 	s := "Remove qhost and the deploy service from this host: both services are stopped and disabled, and the program, " +
-		"the units, the drop-in of the deploy unit, the rule of its channel, its drop folder for events and the manpages are deleted."
+		"the units, the drop-ins of the deploy unit and of the vault key, the rule of its channel, its drop folder for events and the manpages are deleted."
 	deploy := p.removesDeployAccount()
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
 	}
-	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes, the empty spool folder /var/spool/qhost-events, the user qhost and the group qhost stay."
+	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the user qhost and the group qhost stay."
 	if p.Purge {
 		s += " The state and the log of both services, including credentials and backups, the configuration of the deploy " +
-			"services with the host window, the journal of the host changes, the spool folder /var/spool/qhost-events, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
+			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}
 	if len(p.Instances) > 0 {
@@ -162,7 +165,7 @@ func (p Plan) Apply(ctx context.Context) error {
 // the program. It is the only list of what is deleted.
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
-	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, tmpfilesPath, channelDir,
+	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
 		deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir()}
 	for _, i := range instances {
@@ -286,16 +289,15 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			reload = true
 		}
 	}
-	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), dropInFile} {
+	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath()} {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}
 	}
-	if ok, err := exists(dropInFile); err != nil {
+	if found, err := h.planDropIns(&plan, exists, file); err != nil {
 		return Plan{}, err
-	} else if ok {
+	} else if found {
 		reload = true
-		add("rmdir "+dropInDir+" if it is empty", func(context.Context) error { return h.removeEmptyDir(dropInDir) })
 	}
 	if err := file(tmpfilesPath); err != nil {
 		return Plan{}, err

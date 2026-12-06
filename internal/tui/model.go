@@ -403,7 +403,7 @@ func (m *Model) dispatch(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case grantsMsg:
 		m.applyGrants(msg)
 	case settingsLoadMsg:
-		m.applySettingsLoad(msg)
+		m.settingsLoaded(msg)
 	case keyLoadMsg:
 		m.applyKeyLoad(msg)
 	case settingMsg:
