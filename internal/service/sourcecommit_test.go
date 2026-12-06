@@ -20,6 +20,13 @@ func (h *harness) commitPaths(dir, head string, files ...string) (control.Source
 	return res, err
 }
 
+// deployedAndFree also asks for the end of the run: the run reports the deployment before it frees the stack, and
+// a commit refuses a stack that is still held.
+func deployedAndFree(st control.StatusResult, name, head string) bool {
+	s := stacksNamed(st, name)
+	return len(s) == 1 && s[0].Deployed == head && s[0].ActiveRun == "" && s[0].Busy == ""
+}
+
 func TestCommitTakesExactlyTheNamedPathsAndTheStacksRunAgain(t *testing.T) {
 	clock := &svcClock{now: noon}
 	dep := &fakeDeployer{}
@@ -32,9 +39,8 @@ func TestCommitTakesExactlyTheNamedPathsAndTheStacksRunAgain(t *testing.T) {
 		t.Fatal(err)
 	}
 	head := headOf(t, dir)
-	h.advanceUntil(clock, time.Hour, "web deployed", func(st control.StatusResult) bool {
-		s := stacksNamed(st, "web")
-		return len(s) == 1 && s[0].Deployed == head
+	h.advanceUntil(clock, time.Hour, "web deployed and free", func(st control.StatusResult) bool {
+		return deployedAndFree(st, "web", head)
 	})
 	writeTree(t, dir, map[string]string{"web/.env": "WEB_VERSION=9.9.9\n", "db/.env": "WEB_VERSION=2.0.0\n",
 		"web/secrets.env": "TOKEN=demo\n"})
