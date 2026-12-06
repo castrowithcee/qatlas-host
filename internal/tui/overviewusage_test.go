@@ -175,7 +175,13 @@ func TestAServiceWithoutTheStreamOrWithItsLimitIsReadEveryRefresh(t *testing.T) 
 				t.Fatalf("no values or no reason:\n%s", screen)
 			}
 			drain(m, m.usageTick())
-			if n, r := f.counts(); n != 1 || r != 2 {
+			// A service without the stream is only read; one at its limit is asked for the stream again.
+			if code == control.CodeBusy {
+				waitFor(t, f.started, "the first stream")
+				waitFor(t, f.started, "the second try")
+			}
+			n, r := f.counts()
+			if code == control.CodeUnknownCommand && (n != 1 || r != 2) || code == control.CodeBusy && n != 2 {
 				t.Fatalf("after a refresh: %d streams, %d single reads", n, r)
 			}
 		})
