@@ -229,6 +229,7 @@ acc_first_setup() {
 	sleep 0.3
 
 	step 'Settings: a webhook channel is added and its test message is sent'
+	own_channels
 	tui_subtab Notifications
 	tui_wait 's send test' 10
 	tui_send n

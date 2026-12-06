@@ -111,6 +111,19 @@ hook_seen() {
 		grep -F "\"X-Qhost-Event\":\"$2\"" | grep -F '"X-Qhost-Signature":"' | grep -qF -- "$stack_pattern"
 }
 
+# hook_count prints how many signed requests the webhook receiver recorded to the path $1 with the event $2 and
+# the stack $3 in its body.
+hook_count() {
+	docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F "\"path\":\"$1\"" |
+		grep -F "\"X-Qhost-Event\":\"$2\"" | grep -F '"X-Qhost-Signature":"' | grep -cF -- "\\\"stack\\\":\\\"$3\\\"" || true
+}
+
+# own_channels lets the system instance send through its own channels, as the channel steps of a section that adds
+# them with --engine system expect; a new system instance follows the channels of the host.
+own_channels() {
+	out=$(qd notify follow off --engine system) || fail "notify follow off failed: $out"
+}
+
 # hook_has succeeds when the webhook receiver recorded a signed request to the path $1 for the event $2 whose
 # body contains every further fixed string.
 hook_has() {

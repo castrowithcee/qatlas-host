@@ -123,6 +123,7 @@ deploy_baseline() {
 	[ "$(docker exec "$host" stat -c %U:%a /opt/stacks/demo-stack/secrets.env)" = root:600 ] || fail 'secrets.env has the wrong owner or mode'
 
 	step 'a webhook channel is added from standard input'
+	own_channels
 	out=$(qd_in "$hook_url
 $hook_signing_value
 " notify add --engine system hook --type webhook --events succeeded,rolled-back) || fail "notify add failed: $out"

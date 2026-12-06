@@ -90,6 +90,9 @@ type settingsState struct {
 	notifyList *kittui.List
 	notifyData map[kittui.ItemID]control.NotifyChannelInfo
 	notifyRead []control.NotifyChannelInfo
+	// follow is whether the instance follows the host, known once the page read it.
+	follow      control.NotifyFollowInfo
+	followKnown bool
 
 	// hooks is the read of the webhook receiver, hookInfo what it answered.
 	hooks    part
@@ -154,6 +157,7 @@ const (
 	opMovePreview
 	opMove
 	opHostBackups
+	opNotifyFollow
 )
 
 // settingMsg carries the answer of a write. A write answers with the name it concerned, never with a value.
@@ -275,7 +279,7 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		engines := m.windowEngines()
 		return read(&s.window, func() (any, error) { return readWindows(m.ctx, b, engines), nil })
 	case pageNotify, pageHostNotify:
-		return read(&s.notify, func() (any, error) { return b.Notifications(ctx) })
+		return read(&s.notify, func() (any, error) { return readNotifyPage(ctx, b, page == pageNotify) })
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
@@ -327,9 +331,10 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 			s.windows = res
 			m.refreshPageForm(formWindowHost)
 		}
-	case control.NotifyListResult:
+	case notifyPage:
 		if msg.err == nil {
-			m.setChannels(res.Channels)
+			m.setChannels(res.list.Channels)
+			s.follow, s.followKnown = res.follow, res.known
 		}
 	case HookServiceInfo:
 		if msg.err == nil {
@@ -752,6 +757,7 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 			kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
 	case pageNotify, pageHostNotify:
 		own = append(own, m.instanceHints()...)
+		own = append(own, m.followHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3},
 			kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
@@ -775,7 +781,7 @@ func (m *Model) settingsView(width, height int) string {
 		return m.formView(width, height)
 	}
 	if list := s.activeList(); list != nil {
-		head := m.instanceLines(width)
+		head := append(m.instanceLines(width), m.followLines(width)...)
 		height -= len(head)
 		if perInstance(s.page) && !m.instanceChosen() {
 			return strings.Join(head[:min(len(head), height+len(head))], "\n")

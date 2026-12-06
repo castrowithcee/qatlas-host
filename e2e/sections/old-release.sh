@@ -395,6 +395,7 @@ $hook_signing_value
 
 	or_notify_extended
 	or_notify_logs_off
+	or_notify_host
 	or_not_ready
 	or_state_format
 }
@@ -412,18 +413,18 @@ or_state_format() {
 # and that the one that chose update-available has check-failed and patch-available while the first has neither.
 or_notify_extended() {
 	step 'the channel added by the old release for failed has not-ready and ready after the update'
-	line=$(qd notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list --engine system)"
+	line=$(qd_stdout notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd_stdout notify list --engine system)"
 	printf '%s' "$line" | grep -q 'failed' || fail "the channel oldhook lost failed: $line"
 	printf '%s' "$line" | grep -q 'not-ready' || fail "the channel oldhook has no not-ready after the update: $line"
 	printf '%s' "$line" | grep -Eq '(^|[ ,])ready($|[ ,])' || fail "the channel oldhook has no ready after the update: $line"
 	if printf '%s' "$line" | grep -q 'check-failed'; then fail "the channel oldhook, which has no update-available, got check-failed: $line"; fi
 	step 'the channel added by the old release for update-available has check-failed after the update'
-	line=$(qd notify list --engine system | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd notify list --engine system)"
+	line=$(qd_stdout notify list --engine system | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd_stdout notify list --engine system)"
 	printf '%s' "$line" | grep -q 'update-available' || fail "the channel oldupdates lost update-available: $line"
 	printf '%s' "$line" | grep -q 'check-failed' || fail "the channel oldupdates has no check-failed after the update: $line"
 	step 'the channel added by the old release for update-available has patch-available after the update, the one for failed alone has not'
 	printf '%s' "$line" | grep -q 'patch-available' || fail "the channel oldupdates has no patch-available after the update: $line"
-	line=$(qd notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list --engine system)"
+	line=$(qd_stdout notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd_stdout notify list --engine system)"
 	if printf '%s' "$line" | grep -q 'patch-available'; then fail "the channel oldhook, which has no update-available, got patch-available: $line"; fi
 }
 
@@ -431,9 +432,40 @@ or_notify_extended() {
 # shows send_logs=on only for a channel that has it on.
 or_notify_logs_off() {
 	step 'the channels added by the old release have the container log lines off after the update'
-	out=$(qd notify list --engine system) || fail "notify list failed after the update: $out"
+	out=$(qd_stdout notify list --engine system) || fail "notify list failed after the update: $out"
 	printf '%s\n' "$out" | grep -q '^oldhook ' || fail "the channel oldhook is gone after the update: $out"
 	if printf '%s\n' "$out" | grep -q 'send_logs'; then fail "a channel of $old_release has send_logs on after the update: $out"; fi
+}
+
+# or_test_count prints how many test messages the webhook receiver recorded; or_test_more succeeds when it recorded
+# more than $1.
+or_test_count() {
+	docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -cF '"X-Qhost-Event":"test"' || true
+}
+or_test_more() {
+	[ "$(or_test_count)" -gt "$1" ]
+}
+
+# or_notify_host checks that the channels the old release made for the system instance are channels of the host after
+# the update, with their credentials, and that the system instance follows them while its own stay as they were.
+or_notify_host() {
+	step 'the channels of the old release are channels of the host after the update'
+	out=$(qd_stdout notify list) || fail "notify list of the host failed after the update: $out"
+	for name in oldhook oldupdates; do
+		printf '%s\n' "$out" | grep -q "^$name " || fail "the host has no channel $name after the update: $out"
+	done
+	printf '%s\n' "$out" | grep '^oldhook ' | grep -q 'failed' || fail "the channel oldhook of the host lost failed: $out"
+	# The receiver keeps the requests of earlier sections, so the test message shows as one more.
+	tests=$(or_test_count)
+	out=$(qd notify test oldhook) || fail "the channel oldhook of the host cannot send with the credentials it took over: $out"
+	wait_for 'the test message through the channel oldhook of the host' 30 or_test_more "$tests"
+
+	step 'the system instance follows the channels of the host, and its own channels stay as they were'
+	out=$(qd --output json notify follow --engine system) || fail "notify follow failed after the update: $out"
+	printf '%s' "$out" | jq -e '.follow_host == true' >/dev/null || fail "the system instance does not follow the host after the update: $out"
+	out=$(qd notify list --engine system) || fail "notify list of the instance failed after the update: $out"
+	printf '%s\n' "$out" | grep -q '^oldhook ' || fail "the instance lost its channel oldhook: $out"
+	printf '%s' "$out" | grep -q 'follows the channels of the host' || fail "the list of the instance does not say that it follows the host: $out"
 }
 
 # or_not_ready adds the stack old-slow to the local source, deploys it without a check and then gives it an HTTP
@@ -483,6 +515,13 @@ check:
 	[ -n "$(stack_field old-slow observe)" ] || fail "the observation of old-slow does not run: $(qd --output json status | tr ',' '\n' | grep old-slow)"
 	[ -z "$(stack_field old-slow failed_versions)" ] || fail "a version of old-slow is locked: $(stack_field old-slow failed_versions)"
 	wait_for 'the webhook for the not-ready run of old-slow' 60 hook_seen /notify not-ready old-slow
+
+	step 'the not-ready event of the system instance reached the receiver exactly once, through the channel of the host'
+	# The channel oldhook of the instance and its copy at the host have the same address, so an instance that sent
+	# itself as well would show twice. The host service picks up every 5 seconds; wait out two rounds.
+	sleep 12
+	[ "$(hook_count /notify not-ready old-slow)" = 1 ] ||
+		fail "the receiver recorded not-ready of old-slow $(hook_count /notify not-ready old-slow) times, not once"
 }
 
 # scenario_old_reboot restarts the host container of scenario_old_update, whose /run is a tmpfs: systemd boots,

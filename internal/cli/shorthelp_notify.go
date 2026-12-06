@@ -5,8 +5,9 @@ var notifyShortHelp = map[string]string{
 	"notify": `A channel receives the events it selected: a webhook, a Slack channel, a Telegram chat or an e-mail address.
 
 - list shows the channels, add creates one, set changes its settings, remove deletes one and test sends one test message.
+- follow shows or switches whether a deploy service uses the channels of the host instead of its own.
 - The parts that grant the right to send are stored as credentials by the service and never shown again.
-- list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. See 'qhost help notifications'.
+- list needs no sudo for an administrator in the group qhost; add, set, remove, test and follow on or off need sudo. See 'qhost help notifications'.
 
 Example:
   qhost notify list`,
@@ -14,7 +15,7 @@ Example:
 	"notify list": `list shows each channel with its type, its events and its settings, never its secret parts.
 
 - It needs no sudo for an administrator in the group qhost.
-- --engine selects the deploy service whose channels are shown.
+- --engine selects the deploy service whose channels are shown. A service that follows the host says so: its own channels then rest.
 
 Example:
   qhost notify list`,
@@ -56,4 +57,14 @@ Example:
 
 Example:
   sudo qhost notify test ops`,
+
+	"notify follow": `follow shows or switches whether a deploy service follows the channels of the host.
+
+- A service that follows hands its events to the host service and sends none through its own channels, which stay and rest. 'on' needs the drop folder of the host service.
+- Without an argument it shows the setting; on and off switch it and need sudo.
+- --engine names the service. Without it the command reaches the service of the system engine, else the only one.
+- A new service of the system engine follows the host; the instance of a rootless engine keeps its own channels.
+
+Example:
+  sudo qhost notify follow off --engine system`,
 }

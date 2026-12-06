@@ -2,10 +2,10 @@
   1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
   ‹+2 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
-                                               [ n add ]
+                             [ ~ follow host ] [ n add ]
+  This instance sends through its own channels below,   
+  not through those of the host.                        
   No notification channels. n adds one.                 
-                                                        
-                                                        
                                                         
                                                         
                                                         
