@@ -22,7 +22,8 @@ func registerHostVault(reg *kit.Registry, env Env) error {
 	vaultCheck := kit.Check{ID: "host-vault", Title: vaultTitle, Area: areaHost, Run: env.vaultStatus}
 	keyCheck := kit.Check{ID: "host-vault-key", Title: "machine key of the vault", Area: areaHost, NeedsRoot: true}
 	keyCheck.Run = func(ctx context.Context) ([]kit.Finding, error) {
-		return syscheck.NewPaths(keyCheck, env.paths(env.machineKeySpecs()...)).Run(ctx)
+		findings, err := syscheck.NewPaths(keyCheck, env.paths(env.machineKeySpecs()...)).Run(ctx)
+		return append(findings, env.dropInFindings()...), err
 	}
 	return register(reg, vaultCheck, keyCheck)
 }
@@ -75,6 +76,28 @@ func lockedStep(res control.VaultStatusResult) string {
 		return " To make a new machine key, run 'sudo qhost vault strict off' once it is open."
 	}
 	return ""
+}
+
+// dropInFindings checks that the drop-in which makes systemd hand over the machine key exists exactly while the key
+// does: without it the service never sees the key, and without the key the unit fails to start.
+func (e Env) dropInFindings() []kit.Finding {
+	_, keyErr := os.Lstat(filepath.Join(e.Root, hostvault.MachineKeyPath))
+	data, dropErr := os.ReadFile(filepath.Join(e.Root, hostvault.DropInPath))
+	hasKey, hasDropIn := keyErr == nil, dropErr == nil
+	switch {
+	case hasKey && !(hasDropIn && string(data) == hostvault.DropInContent):
+		cause := "the drop-in is missing, so systemd does not hand the machine key to the host service"
+		if hasDropIn {
+			cause = "the drop-in does not hand the machine key to the host service as expected"
+		}
+		return []kit.Finding{{ID: "host-vault-key.dropin", Severity: kit.SeverityError, Subject: hostvault.DropInPath, Cause: cause,
+			NextStep: "Run 'sudo qhost vault strict off' to make a new machine key and the drop-in."}}
+	case !hasKey && hasDropIn:
+		return []kit.Finding{{ID: "host-vault-key.dropin", Severity: kit.SeverityError, Subject: hostvault.DropInPath,
+			Cause:    "the drop-in names a machine key that does not exist, so the host service fails to start",
+			NextStep: "Run 'sudo qhost vault strict on' to remove the drop-in, then 'systemctl daemon-reload'."}}
+	}
+	return nil
 }
 
 // machineKeySpecs lists the folder and the file of the machine key that exist, so a host without them has no

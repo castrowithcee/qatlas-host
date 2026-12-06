@@ -28,6 +28,12 @@ const (
 	// apart from the state and the configuration of the host service, which backups and copies take along.
 	MachineKeyPath = "/var/lib/qhost-host/vault/machine-key"
 
+	// DropInPath is the systemd drop-in that hands the machine key to the service. It exists only while the machine
+	// key does: LoadCredential= on a missing file stops the start of the unit.
+	DropInPath = "/etc/systemd/system/qhost.service.d/20-vault-machine-key.conf"
+	// DropInContent is the content of the drop-in.
+	DropInContent = "[Service]\nLoadCredential=" + MachineKeyCredential + ":" + MachineKeyPath + "\n"
+
 	schema         = 1
 	machineKeyFile = "key.machine"
 )

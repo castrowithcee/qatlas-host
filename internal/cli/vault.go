@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bufio"
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -132,18 +133,23 @@ func runVaultSetup(c *cobra.Command, program *cobracli.Program, state *notRunnin
 	if strict {
 		return nil
 	}
-	return keepMachineKey(keys.MachineKey)
+	return keepMachineKey(c.Context(), keys.MachineKey)
 }
 
-// keepMachineKey stores the machine key the service made, or says how to make another.
-func keepMachineKey(key string) error {
+// keepMachineKey stores the machine key the service made and the drop-in that hands it to the service, or says how
+// to make another.
+func keepMachineKey(ctx context.Context, key string) error {
 	if key == "" {
 		return &cli.Failure{Code: output.CodeRuntime, Message: "the host service made no machine key",
 			NextStep: "Run 'sudo qhost vault strict off' to make one."}
 	}
-	if err := storeMachineKey(machineKeyPath, key); err != nil {
+	err := storeMachineKey(machineKeyPath, key)
+	if err == nil {
+		err = storeMachineKeyDropIn(ctx, machineKeyDropIn)
+	}
+	if err != nil {
 		return &cli.Failure{Code: output.CodeRuntime, Cause: err,
-			Message:  "the machine key cannot be stored at " + machineKeyPath + ", so the vault stays locked after a restart",
+			Message:  "the machine key cannot be stored at " + machineKeyPath + " or handed to the service through " + machineKeyDropIn + ", so the vault stays locked after a restart",
 			NextStep: "Fix the cause, then run 'sudo qhost vault strict off' to make and store a new machine key; or open the vault by hand after a restart."}
 	}
 	return nil
@@ -192,9 +198,9 @@ func newVaultStrict(program *cobracli.Program, state *notRunning, secrets *redac
 	cmd := &cobra.Command{
 		Use:   "strict on|off",
 		Short: "Choose how the vault opens after a restart: only by a person (on) or by the machine key (off)",
-		Long: "strict on removes the machine key from the vault and deletes the stored one: after a restart the vault stays locked\n" +
-			"until a person opens it. strict off makes a new machine key and stores it as root in " + credentialsMachineKeyDoc + ", so\n" +
-			"the host service opens the vault itself again. Both ask for the passphrase at the terminal.",
+		Long: "strict on removes the machine key from the vault and deletes the stored one with its systemd drop-in: after a restart the vault stays locked\n" +
+			"until a person opens it. strict off makes a new machine key and stores it as root in " + credentialsMachineKeyDoc + " and adds the drop-in\n" +
+			"for qhost.service that hands it over, so the host service opens the vault itself again. Both ask for the passphrase at the terminal.",
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 || args[0] != "on" && args[0] != "off" {
 				return usageFailure("vault strict takes exactly one argument, on or off", "Run 'sudo qhost vault strict on' or 'sudo qhost vault strict off'.")
@@ -216,12 +222,17 @@ func newVaultStrict(program *cobracli.Program, state *notRunning, secrets *redac
 				return err
 			}
 			if strict {
+				if err := removeMachineKeyDropIn(c.Context(), machineKeyDropIn); err != nil {
+					return &cli.Failure{Code: output.CodeRuntime, Cause: err,
+						Message:  "the drop-in " + machineKeyDropIn + " cannot be removed",
+						NextStep: "Delete the file and the machine key by hand, then run 'systemctl daemon-reload'."}
+				}
 				if err := removeMachineKey(machineKeyPath); err != nil {
 					return &cli.Failure{Code: output.CodeRuntime, Cause: err,
 						Message:  "the old machine key at " + machineKeyPath + " cannot be deleted; it no longer opens the vault",
 						NextStep: "Delete the file by hand."}
 				}
-			} else if err := keepMachineKey(keys.MachineKey); err != nil {
+			} else if err := keepMachineKey(c.Context(), keys.MachineKey); err != nil {
 				return err
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{{Name: "strict", Value: strict}}})

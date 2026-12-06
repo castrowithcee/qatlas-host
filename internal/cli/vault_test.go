@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -11,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/vault"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 )
 
 // vaultFake is the vault part of a host service: it answers what a real one would and records what reached it.
@@ -90,13 +92,22 @@ func useVaultTerminal(t *testing.T, answer bool, secrets ...string) {
 	t.Cleanup(func() { vaultSecret, vaultConfirm, vaultTerminal, vaultEuid = oldSecret, oldConfirm, oldTerm, oldEuid })
 }
 
-func useMachineKeyPath(t *testing.T) string {
+// useMachineKeyPath puts the machine key and its drop-in below a temporary folder and records the systemctl calls
+// instead of running them.
+func useMachineKeyPath(t *testing.T) (key, dropIn string, cmds *[]string) {
 	t.Helper()
-	path := filepath.Join(t.TempDir(), "qhost-host", "vault", "machine-key")
-	old := machineKeyPath
-	machineKeyPath = path
-	t.Cleanup(func() { machineKeyPath = old })
-	return path
+	root := t.TempDir()
+	key = filepath.Join(root, "qhost-host", "vault", "machine-key")
+	dropIn = filepath.Join(root, "etc", "systemd", "system", "qhost.service.d", "20-vault-machine-key.conf")
+	cmds = new([]string)
+	oldKey, oldDropIn, oldFolders := machineKeyPath, machineKeyDropIn, folders
+	machineKeyPath, machineKeyDropIn = key, dropIn
+	folders.systemctl = func(_ context.Context, args ...string) error {
+		*cmds = append(*cmds, strings.Join(args, " "))
+		return nil
+	}
+	t.Cleanup(func() { machineKeyPath, machineKeyDropIn, folders = oldKey, oldDropIn, oldFolders })
+	return key, dropIn, cmds
 }
 
 func inventedPassphrase() string { return "pass-" + strings.Repeat("p", 8) + "-demo" }
@@ -154,7 +165,7 @@ func TestVaultUnlockTakesTheSecretFromStdinWithoutShowingIt(t *testing.T) {
 func TestVaultSetupShowsTheRecoveryKeyOnceAndKeepsTheMachineKeyForRootOnly(t *testing.T) {
 	fake := newVaultFake()
 	startFakeHostService(t, fake.handlers())
-	path := useMachineKeyPath(t)
+	path, dropIn, cmds := useMachineKeyPath(t)
 	pass := inventedPassphrase()
 	useVaultTerminal(t, false, pass, pass)
 
@@ -181,12 +192,40 @@ func TestVaultSetupShowsTheRecoveryKeyOnceAndKeepsTheMachineKeyForRootOnly(t *te
 	if len(left) != 0 {
 		t.Fatalf("temporary files are left: %v", left)
 	}
+	assertDropInReloaded(t, dropIn, *cmds)
+}
+
+// assertDropInReloaded checks the drop-in (content, mode 0644) and that systemd read it.
+func assertDropInReloaded(t *testing.T, dropIn string, cmds []string) {
+	t.Helper()
+	if data, err := os.ReadFile(dropIn); err != nil || string(data) != hostvault.DropInContent {
+		t.Fatalf("drop-in: %q, %v", data, err)
+	}
+	if info, err := os.Stat(dropIn); err != nil || info.Mode().Perm() != 0o644 {
+		t.Fatalf("drop-in mode: %v, %v", info, err)
+	}
+	if strings.Join(cmds, ";") != "daemon-reload" {
+		t.Fatalf("systemctl calls: %q", cmds)
+	}
+}
+
+func TestVaultSetupStrictWritesNoDropIn(t *testing.T) {
+	fake := newVaultFake()
+	startFakeHostService(t, fake.handlers())
+	_, dropIn, cmds := useMachineKeyPath(t)
+	useVaultTerminal(t, false, inventedPassphrase(), inventedPassphrase())
+	if code, _, stderr := run(t, "vault", "setup", "--strict"); code != 0 {
+		t.Fatalf("code %d, stderr %q", code, stderr)
+	}
+	if _, err := os.Stat(dropIn); !os.IsNotExist(err) || len(*cmds) != 0 {
+		t.Fatalf("drop-in %v, systemctl %q", err, *cmds)
+	}
 }
 
 func TestVaultSetupAsksTheSecondTimeAndRefusesADifferentOne(t *testing.T) {
 	fake := newVaultFake()
 	startFakeHostService(t, fake.handlers())
-	useMachineKeyPath(t)
+	_, _, _ = useMachineKeyPath(t)
 	useVaultTerminal(t, false, inventedPassphrase(), inventedPassphrase()+"x")
 	if code, _, stderr := run(t, "vault", "setup"); code == 0 || !strings.Contains(stderr, "differ") || fake.history() != "" {
 		t.Fatalf("code %d, stderr %q, history %q", code, stderr, fake.history())
@@ -196,16 +235,25 @@ func TestVaultSetupAsksTheSecondTimeAndRefusesADifferentOne(t *testing.T) {
 func TestVaultStrictDeletesTheMachineKeyAndOffWritesANewOne(t *testing.T) {
 	fake := newVaultFake()
 	startFakeHostService(t, fake.handlers())
-	path := useMachineKeyPath(t)
+	path, dropIn, cmds := useMachineKeyPath(t)
 	if err := storeMachineKey(path, "old-"+fake.machine); err != nil {
 		t.Fatal(err)
 	}
+	if err := storeMachineKeyDropIn(context.Background(), dropIn); err != nil {
+		t.Fatal(err)
+	}
+	*cmds = nil
 	useVaultTerminal(t, false, inventedPassphrase(), inventedPassphrase())
 	if code, _, stderr := run(t, "vault", "strict", "on"); code != 0 {
 		t.Fatalf("on: code %d, stderr %q", code, stderr)
 	}
-	if _, err := os.Stat(path); !os.IsNotExist(err) {
-		t.Fatalf("the machine key is still there: %v", err)
+	for _, p := range []string{path, dropIn} {
+		if _, err := os.Stat(p); !os.IsNotExist(err) {
+			t.Fatalf("%s is still there: %v", p, err)
+		}
+	}
+	if strings.Join(*cmds, ";") != "daemon-reload" {
+		t.Fatalf("systemctl calls: %q", *cmds)
 	}
 	if code, _, stderr := run(t, "vault", "strict", "off"); code != 0 {
 		t.Fatalf("off: code %d, stderr %q", code, stderr)
@@ -213,13 +261,46 @@ func TestVaultStrictDeletesTheMachineKeyAndOffWritesANewOne(t *testing.T) {
 	if data, err := os.ReadFile(path); err != nil || string(data) != fake.machine {
 		t.Fatalf("machine key file: %q, %v", data, err)
 	}
+	if data, err := os.ReadFile(dropIn); err != nil || string(data) != hostvault.DropInContent {
+		t.Fatalf("drop-in: %q, %v", data, err)
+	}
 	if code, _, _ := run(t, "vault", "strict", "maybe"); code == 0 {
 		t.Fatal("a third word is accepted")
 	}
 }
 
+func TestMachineKeyDropInIsNeverWrittenThroughALink(t *testing.T) {
+	_, dropIn, _ := useMachineKeyPath(t)
+	if err := storeMachineKeyDropIn(context.Background(), dropIn); err != nil {
+		t.Fatal(err)
+	}
+	target := filepath.Join(t.TempDir(), "elsewhere")
+	if err := os.Remove(dropIn); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(target, dropIn); err != nil {
+		t.Fatal(err)
+	}
+	if err := removeMachineKeyDropIn(context.Background(), dropIn); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Lstat(dropIn); !os.IsNotExist(err) {
+		t.Fatalf("the link stays: %v", err)
+	}
+	dir := filepath.Dir(dropIn)
+	if err := os.RemoveAll(dir); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(t.TempDir(), dir); err != nil {
+		t.Fatal(err)
+	}
+	if err := storeMachineKeyDropIn(context.Background(), dropIn); err == nil {
+		t.Fatal("a link as the folder was followed")
+	}
+}
+
 func TestMachineKeyIsNeverWrittenThroughALink(t *testing.T) {
-	path := useMachineKeyPath(t)
+	path, _, _ := useMachineKeyPath(t)
 	if err := storeMachineKey(path, "first"); err != nil {
 		t.Fatal(err)
 	}
@@ -273,7 +354,7 @@ func TestNotifyAddOffersTheVaultAtATerminalWithoutOne(t *testing.T) {
 		handlers[k] = v
 	}
 	startFakeHostService(t, handlers)
-	useMachineKeyPath(t)
+	_, _, _ = useMachineKeyPath(t)
 	pass := inventedPassphrase()
 	useVaultTerminal(t, true, pass, pass)
 	url, _ := inventedWebhookSecrets()

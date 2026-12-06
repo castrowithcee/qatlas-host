@@ -1,12 +1,15 @@
 package doctor
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 )
 
 const machineKeyFile = "/var/lib/qhost-host/vault/machine-key"
@@ -49,6 +52,8 @@ func TestMachineKeyFolderAndFileMustBeRootsAlone(t *testing.T) {
 	f := newFixture(t)
 	f.dir("/var/lib/qhost-host", 0o700)
 	f.dir("/var/lib/qhost-host/vault", 0o700)
+	f.dir("/etc/systemd/system/qhost.service.d", 0o755)
+	f.write(hostvault.DropInPath, []byte(hostvault.DropInContent), 0o644)
 	f.write(machineKeyFile, []byte("key"), 0o600)
 	f.want("host-vault-key", kit.SeverityOK)
 
@@ -65,4 +70,28 @@ func TestVaultCheckIsUncheckedWhenTheServiceCannotAnswer(t *testing.T) {
 	f := newFixture(t)
 	f.env.Ask = nil
 	f.want("host-vault", kit.SeverityUnchecked)
+}
+
+func TestMachineKeyDropInExistsExactlyWhileTheKeyDoes(t *testing.T) {
+	f := newFixture(t)
+	f.dir("/var/lib/qhost-host", 0o700)
+	f.dir("/var/lib/qhost-host/vault", 0o700)
+	f.dir("/etc/systemd/system/qhost.service.d", 0o755)
+	f.write(machineKeyFile, []byte("key"), 0o600)
+	if got := f.want("host-vault-key.dropin", kit.SeverityError); !strings.Contains(got.Cause, "missing") || !strings.Contains(got.NextStep, "sudo qhost vault strict off") {
+		t.Errorf("missing drop-in: %+v", got)
+	}
+	f.write(hostvault.DropInPath, []byte("[Service]\n"), 0o644)
+	if got := f.want("host-vault-key.dropin", kit.SeverityError); !strings.Contains(got.Cause, "as expected") {
+		t.Errorf("wrong drop-in: %+v", got)
+	}
+	f.write(hostvault.DropInPath, []byte(hostvault.DropInContent), 0o644)
+	f.want("host-vault-key", kit.SeverityOK)
+
+	if err := os.Remove(filepath.Join(f.root, machineKeyFile)); err != nil {
+		t.Fatal(err)
+	}
+	if got := f.want("host-vault-key.dropin", kit.SeverityError); !strings.Contains(got.NextStep, "sudo qhost vault strict on") {
+		t.Errorf("drop-in without key: %+v", got)
+	}
 }

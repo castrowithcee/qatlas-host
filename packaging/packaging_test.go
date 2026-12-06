@@ -97,23 +97,18 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 	}
 }
 
-// systemd hands the machine key of the vault to the host service at its start, read as root from a file the service
-// cannot reach; without the file the empty default lets the service start with the vault locked. The file lies
-// apart from the state, the configuration and the channel of the service, which backups and copies take along, and
+// The machine key reaches the service through a drop-in that exists only while the key does: LoadCredential= on a
+// missing file stops the start of the unit, and a fresh host or one without a vault has no key. The key lies apart
+// from the state, the configuration and the channel of the service, which backups and copies take along, and
 // below the folder of root that neither service reaches.
-func TestHostUnitPassesTheMachineKeyOnlyThroughSystemd(t *testing.T) {
-	lines := unitLines(readFile(t, loadConfig(t).Service.Unit))
-	load := "LoadCredential=" + hostvault.MachineKeyCredential + ":" + hostvault.MachineKeyPath
-	fallback := "SetCredential=" + hostvault.MachineKeyCredential + ":"
-	for _, want := range []string{load, fallback} {
-		if !lines[want] {
-			t.Errorf("host unit lacks the line %q", want)
+func TestHostUnitNamesNoCredentialAndTheKeyLiesApart(t *testing.T) {
+	for l := range unitLines(readFile(t, loadConfig(t).Service.Unit)) {
+		if strings.Contains(l, "Credential") {
+			t.Errorf("host unit names a credential: %q", l)
 		}
 	}
-	for l := range lines {
-		if strings.Contains(l, "Credential") && l != load && l != fallback {
-			t.Errorf("host unit passes another credential: %q", l)
-		}
+	if want := "[Service]\nLoadCredential=vault-machine-key:/var/lib/qhost-host/vault/machine-key\n"; hostvault.DropInContent != want {
+		t.Errorf("drop-in content %q", hostvault.DropInContent)
 	}
 	for _, kept := range []string{"/etc/", "/var/lib/qhost/", "/run/qhost/"} {
 		if strings.HasPrefix(hostvault.MachineKeyPath, kept) {
