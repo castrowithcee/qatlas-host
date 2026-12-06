@@ -52,13 +52,20 @@ type usageState struct {
 // usageShown tells whether the line is wanted and has a source.
 func (m *Model) usageShown() bool { return m.usage.sample != nil && m.prefs.UsageLine }
 
-// usageFed tells that the stream of the overview is open and feeds the line, so the line measures nothing itself.
-func (m *Model) usageFed() bool { return m.ov.usage.shown && m.ov.usage.cancel != nil }
+// usageFed tells that the host service feeds the line: its stream is open and has given a measurement, so the
+// line measures nothing itself. Until then, and after the stream broke, the line measures with its own source.
+func (m *Model) usageFed() bool {
+	return m.ov.usage.shown && m.ov.usage.cancel != nil && m.ov.usage.live
+}
 
-// usageCmd starts or ends the measuring chain to match what shows, so start, the settings form, the command and
-// the stream share one path. Without a visible line, or while the stream feeds it, nothing is measured and no
-// timer runs. The measurement runs in a command, never in Update, so a slow source cannot block the screen.
-func (m *Model) usageCmd() tea.Cmd {
+// usageCmd keeps the stream of the host service and the own measuring chain in line with what shows, so start,
+// the settings form, the command, the refresh and the stream share one path.
+func (m *Model) usageCmd() tea.Cmd { return tea.Batch(m.syncUsage(), m.ownUsageCmd()) }
+
+// ownUsageCmd starts or ends the own measuring chain: it runs for a visible line the host service does not feed.
+// Without a visible line, or while the service feeds it, nothing is measured and no timer runs. The measurement
+// runs in a command, never in Update, so a slow source cannot block the screen.
+func (m *Model) ownUsageCmd() tea.Cmd {
 	switch want := m.usageShown() && !m.usageFed(); {
 	case want && !m.usage.on:
 		m.usage.on = true
@@ -109,9 +116,9 @@ func (m *Model) setUsageValues(snap hostmetrics.Snapshot) {
 	m.usage.values, _ = hostusage.Values(snap, hostusage.Options{Charset: charset}) // the default thresholds never fail
 }
 
-// feedUsage shows a measurement of the stream in the line. The stream has no network or GPU, so the line drops
-// those values while it feeds it, rather than keep the last own ones. The disk is the root file system, which is
-// what the own measurement reads.
+// feedUsage shows a measurement of the host service in the line. The disk is the root file system, which is
+// what the own measurement reads. Network and GPU are absent from an older service or one without a source, and
+// then show no value.
 func (m *Model) feedUsage(r control.HostUsageResult) {
 	if !m.usageShown() {
 		return
@@ -126,6 +133,16 @@ func (m *Model) feedUsage(r control.HostUsageResult) {
 		if fs.Mount == "/" && fs.TotalBytes > 0 {
 			snap.Filesystems = []hostmetrics.Filesystem{{Path: fs.Mount, Usage: usageOf(&usage.Memory{TotalBytes: fs.TotalBytes, UsedBytes: fs.UsedBytes})}}
 		}
+	}
+	if n := r.Network; n != nil {
+		snap.Network = hostmetrics.Network{ReceivedPerSecond: n.ReceivedBytesPerSecond, SentPerSecond: n.SentBytesPerSecond, Available: true}
+	}
+	for _, g := range r.GPUs {
+		gpu := hostmetrics.GPU{Name: g.Name, Memory: usageOf(g.Memory)}
+		if g.UtilizationPercent != nil {
+			gpu.Utilization = hostmetrics.Load{Percent: *g.UtilizationPercent, Available: true}
+		}
+		snap.GPUs = append(snap.GPUs, gpu)
 	}
 	m.setUsageValues(snap)
 }

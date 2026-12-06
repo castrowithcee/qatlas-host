@@ -81,6 +81,8 @@ type Config struct {
 	// time.NewTicker. Tests set them.
 	usage  *usage.Source
 	ticker func(time.Duration) (<-chan time.Time, func())
+	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
+	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
 }
@@ -104,23 +106,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if now == nil {
 		now = time.Now
 	}
-	peer := cfg.peerUID
-	if peer == nil {
-		peer = localipc.PeerUID
-	}
-	s := &server{
-		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
-		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
-		ticker: cfg.ticker,
-		db:     admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns:  map[net.Conn]bool{},
-	}
-	if cfg.usage != nil {
-		s.usageSource = *cfg.usage
-	}
-	if s.ticker == nil {
-		s.ticker = realTicker
-	}
+	s := newServer(cfg, log, audit, now)
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
@@ -144,6 +130,32 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	return nil
 }
 
+// newServer builds the server of Run with the defaults of what cfg leaves out.
+func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.Time) *server {
+	peer := cfg.peerUID
+	if peer == nil {
+		peer = localipc.PeerUID
+	}
+	s := &server{
+		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
+		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
+		ticker: cfg.ticker, newSampler: cfg.sampler,
+		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns: map[net.Conn]bool{},
+	}
+	if cfg.usage != nil {
+		s.usageSource = *cfg.usage
+	}
+	if s.ticker == nil {
+		s.ticker = realTicker
+	}
+	if s.newSampler == nil {
+		s.newSampler = newKitSampler
+	}
+	s.hub = usageHub{s: s}
+	return s
+}
+
 // auditLogger is where the server records requests; *auditlog.Logger satisfies it.
 type auditLogger interface {
 	Append(auditlog.Fields) error
@@ -163,6 +175,8 @@ type server struct {
 	historyCfg  *usagehistory.Settings
 	usageSource usage.Source
 	ticker      func(time.Duration) (<-chan time.Time, func())
+	newSampler  func() sampler
+	hub         usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
 	history  *collector
 	now      func() time.Time
