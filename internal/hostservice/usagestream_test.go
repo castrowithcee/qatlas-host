@@ -94,6 +94,16 @@ func (ft *fakeTicker) wantInterval(t *testing.T, want time.Duration) {
 	}
 }
 
+// wantStopped waits until the measurement has stopped because its last stream has left the hub.
+func (ft *fakeTicker) wantStopped(t *testing.T) {
+	t.Helper()
+	select {
+	case <-ft.stopped:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the measurement runs without a stream")
+	}
+}
+
 // openStream is a stream a test client holds open.
 type openStream struct {
 	values chan control.HostUsageResult
@@ -214,11 +224,7 @@ func TestTheMeasurementStopsWithoutAStreamAndStartsAgain(t *testing.T) {
 	ft.wantInterval(t, measureInterval)
 	o.cancel()
 	o.result(t)
-	select {
-	case <-ft.stopped:
-	case <-time.After(5 * time.Second):
-		t.Fatal("the measurement runs without a stream")
-	}
+	ft.wantStopped(t)
 	if got := cs.calls.Load(); got != 1 {
 		t.Fatalf("%d measurements", got)
 	}
@@ -326,12 +332,14 @@ func TestAStopEndsOpenStreamsWithAnError(t *testing.T) {
 }
 
 // A failed measurement ends the streams that wait for it with an error, in the first and in a later beat, and
-// leaves the hub able to serve the next stream.
+// leaves the hub able to serve the next stream. A client sees the error before its stream has left the hub, so
+// the test waits for the stop: a stream joining the old run would wait for its next tick.
 func TestAFailedMeasurementEndsTheStreamsWithAnError(t *testing.T) {
 	e, ft, _ := startStreams(t, 4100)
 	ft.failRead.Store(true)
 	wantCode(t, e.stream(t, 2).result(t), control.CodeInternal)
 	ft.failRead.Store(false)
+	ft.wantStopped(t)
 
 	a, b := e.stream(t, 2), e.stream(t, 2)
 	a.next(t)
@@ -341,6 +349,7 @@ func TestAFailedMeasurementEndsTheStreamsWithAnError(t *testing.T) {
 	wantCode(t, a.result(t), control.CodeInternal)
 	wantCode(t, b.result(t), control.CodeInternal)
 	ft.failRead.Store(false)
+	ft.wantStopped(t)
 
 	c := e.stream(t, 2)
 	if u := c.next(t); u.Memory == nil || u.Memory.TotalBytes != testMemTotal {
