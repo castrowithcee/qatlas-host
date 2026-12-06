@@ -15,11 +15,11 @@ import (
 // steps need root, so without it they run `source follow-remote` through sudo), shows the local commits and the stacks
 // that are deployed again, and then asks to follow, bound to the head and remote commit the preview showed.
 
-// actFollow follows the remote; a sign, since every letter is the key of an action already.
+// actFollow follows the remote.
 const actFollow kittui.ActionID = "follow"
 
 func followKeys() []kittui.Action {
-	return []kittui.Action{act(actFollow, kittui.LevelLetter, textKeyFollow, "~"), act(actMerge, kittui.LevelLetter, textKeyMerge, "_")}
+	return []kittui.Action{act(actFollow, kittui.LevelLetter, textKeyFollow, "o"), act(actMerge, kittui.LevelLetter, textKeyMerge, "M")}
 }
 
 // followCommand is the word of the command that the failed poll of a diverged folder names.

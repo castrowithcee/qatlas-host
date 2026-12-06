@@ -46,7 +46,7 @@ func exitCode(t *testing.T, code string) error {
 // answer it prints; the service is not called directly.
 func TestContainerActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 	for _, tt := range []struct{ key, verb, done string }{
-		{"S", "start", "started"}, {"X", "stop", "stopped"}, {"Z", "restart", "restarted"},
+		{"s", "start", "started"}, {"S", "stop", "stopped"}, {"ctrl+r", "restart", "restarted"},
 	} {
 		t.Run(tt.verb, func(t *testing.T) {
 			b := containersBackend()
@@ -87,7 +87,7 @@ func TestContainerActionWithoutRootCancelledRunsNothing(t *testing.T) {
 	m, f := sudoCtModel(t, b, ctReport("demo-stack-app-1"))
 	selectContainer(t, m, "demo-stack-app-1")
 	for _, no := range []string{"n", "esc", "enter"} {
-		send(m, "Z")
+		send(m, "ctrl+r")
 		if m.modal == nil {
 			t.Fatal("no question")
 		}
@@ -123,7 +123,7 @@ func TestContainerActionWithoutRootFailuresAreUnderstandable(t *testing.T) {
 				f.runErr = exitCode(t, tt.exit)
 			}
 			selectContainer(t, m, "demo-stack-app-1")
-			send(m, "S", "y")
+			send(m, "s", "y")
 			screen := flat(m.render())
 			if !strings.Contains(screen, tt.want) || !strings.Contains(screen, "0 ok, 1 failed") {
 				t.Errorf("no explanation %q:\n%s", tt.want, m.render())
@@ -144,7 +144,7 @@ func TestContainerActionWithoutSudoSaysSo(t *testing.T) {
 	m, f := sudoCtModel(t, b, "")
 	m.root.run = func(HostRequest) (*exec.Cmd, error) { return nil, ErrNoSudo }
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	if screen := flat(m.render()); !strings.Contains(screen, "sudo is not installed on this host") || len(f.execs) != 0 {
 		t.Fatalf("no explanation without sudo:\n%s", m.render())
 	}
@@ -156,7 +156,7 @@ func TestContainerActionWithoutRootReadsTheAnswerOfAFailedCommand(t *testing.T) 
 	m, f := sudoCtModel(t, b, `{"name":"demo-stack-app-1","kind":"own","state":"unhealthy","engine_state":"running","health":"unhealthy","not_ready":"unhealthy"}`)
 	f.runErr, f.stderr = exitCode(t, "1"), "qhost: runtime: container demo-stack-app-1 is not ready: unhealthy"
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	screen := flat(m.render())
 	for _, want := range []string{"0 ok, 1 failed", "restarted, but the container is not ready: its health check fails"} {
 		if !strings.Contains(screen, want) {
@@ -186,7 +186,7 @@ func TestHandoverClearsTheScreenBeforeTheCommand(t *testing.T) {
 		return func() tea.Msg { return fn(err) }
 	}
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	if len(atStart) != 1 || atStart[0] != clearScreen {
 		t.Fatalf("the terminal before the command: %q", atStart)
 	}
@@ -213,9 +213,9 @@ func TestContainerActionWithoutRootLetsSudoAskAgain(t *testing.T) {
 		return f.exec(c, fn)
 	}
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y", "esc")
+	send(m, "ctrl+r", "y", "esc")
 	held = false // the timeout of sudo is over
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	if prompts != 2 || len(f.execs) != 2 || len(f.bgs) != 0 {
 		t.Fatalf("prompts %d, execs %d, runs %d", prompts, len(f.execs), len(f.bgs))
 	}
@@ -235,7 +235,7 @@ func TestContainerActionAsRootCallsTheServiceDirectly(t *testing.T) {
 	m, f := sudoCtModel(t, b, "")
 	m.euid = func() int { return 0 }
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z")
+	send(m, "ctrl+r")
 	if strings.Contains(m.render(), "sudo qhost") {
 		t.Fatalf("the question of root shows a sudo command:\n%s", m.render())
 	}
@@ -274,11 +274,11 @@ func TestSudoCommandQuotes(t *testing.T) {
 }
 
 func TestGoldenContainerRestartWithoutRoot(t *testing.T) {
-	goldenContainerActionAs(t, 1000, "containers.restart.sudo", containersBackend, "example-cache", "Z")
+	goldenContainerActionAs(t, 1000, "containers.restart.sudo", containersBackend, "example-cache", "ctrl+r")
 }
 
 func TestGoldenContainerStopWithoutRoot(t *testing.T) {
-	goldenContainerActionAs(t, 1000, "containers.stop.sudo", containersBackend, "demo-stack-app-1", "X")
+	goldenContainerActionAs(t, 1000, "containers.stop.sudo", containersBackend, "demo-stack-app-1", "S")
 }
 
 // With the settings on standard input the run has two steps. The one without a prompt (sudo -n) that finds no held

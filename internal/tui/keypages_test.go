@@ -85,7 +85,7 @@ func TestThePageFollowsTheAreaAndTheTabOfSettingsAndSystem(t *testing.T) {
 	}
 	send(m, "7")
 	m.sys.page = pageLog
-	if m.page() != onHostLog || !m.pageKeys().Is(keyMsg("H"), actInstance, kittui.InputNavigation) {
+	if m.page() != onHostLog || !m.pageKeys().Is(keyMsg("I"), actInstance, kittui.InputNavigation) {
 		t.Fatalf("the page of the log of System is %q", m.page())
 	}
 	if m.pageKeys().Is(keyMsg("u"), actUpdate, kittui.InputNavigation) {

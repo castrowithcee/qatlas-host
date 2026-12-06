@@ -66,7 +66,7 @@ func TestSettingsBarWithSeveralInstancesEndsWithTheChoiceAndWaitsForOne(t *testi
 	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actInstance}) {
 		t.Fatalf("window of the system instance: %v", got)
 	}
-	send(m, "H")
+	send(m, "I")
 	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actRemove, actInstance}) {
 		t.Fatalf("window with an own one: %v", got)
 	}
@@ -103,7 +103,7 @@ func TestSettingsBarCutsTheLastActionsAtANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoWindowsBackend(), 40, 30)
 	m.euid = func() int { return 0 }
 	send(m, toWindowPage[:4]...)
-	send(m, "H")
+	send(m, "I")
 	screen := m.render()
 	if !strings.Contains(screen, "[ n own window ]") || !strings.Contains(screen, "[ d follow host ]") || strings.Contains(screen, "[ H ") {
 		t.Fatalf("the bar does not give way from the left, the last actions first\n%s", screen)

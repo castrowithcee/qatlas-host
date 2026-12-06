@@ -455,13 +455,13 @@ func TestServiceFailuresOfSettingsAreShownWithoutAValue(t *testing.T) {
 func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
-	send(m, "d", "e", "b", "F", "G", "s")
+	send(m, "d", "e", "b", "F", "O")
 	if m.modal != nil || m.set.form != nil || len(b.actions()) != 0 {
 		t.Fatal("a settings key acted in the Stacks area")
 	}
 	send(m, toSubtabs...)
 	send(m, "right", "right")
-	send(m, "b", "F", "G", "s")
+	send(m, "b", "F", "O", "s")
 	if m.modal != nil || m.set.form != nil && m.set.form.kind != formWindowHost || len(b.actions()) != 0 || m.set.page != pageWindow {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)
 	}

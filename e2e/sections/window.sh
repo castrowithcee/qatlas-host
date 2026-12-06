@@ -329,7 +329,7 @@ scenario_tui() {
 	done
 	log 'scenario: Major section of demo-cache:'
 	tui_excerpt 'Major' 12
-	tui_send '*'
+	tui_send N
 	tui_wait 'Update demo-cache to version 5.0.0?' 30
 	tui_wait 'only proves that' 30
 	tui_screen | grep -qE 'written by the project|No excerpt' || fail "the major question shows no excerpt: $(tui_screen)"
@@ -467,14 +467,14 @@ scenario_tui() {
 		fail "the service log does not name the wait of demo-pinned: $(window_log | grep 'waited' | tail -n 3)"
 	log "scenario: two stacks updated one after another: $first_commit, $second_commit; $(printf '%s\n' "$second_log" | grep -m 1 ' info waited ')"
 
-	step 'X asks first and stops demo-cache; status, stack list and the interface show it as stopped'
+	step 'S asks first and stops demo-cache; status, stack list and the interface show it as stopped'
 	# The progress view of the update above is still open; esc closes it.
 	tui_send Escape
 	tui_send 2
 	tui_wait '[ ] demo-cache' 10
 	tui_send Home
 	tui_cursor_to demo-cache
-	tui_send X
+	tui_send S
 	tui_wait 'Stop demo-cache and keep it stopped until it is started?' 15
 	log 'scenario: stop question of demo-cache:'
 	tui_excerpt 'Stop demo-cache' 12
@@ -522,8 +522,8 @@ scenario_tui() {
 	tui_cursor_to demo-cache
 	tui_screen | grep -qE 'demo-cache .* stopped ' || fail "the cursor left demo-cache's stopped row after the commit: $(tui_screen)"
 
-	step 'S asks first and starts demo-cache; the mark is gone and the interface no longer shows it as stopped'
-	tui_send S
+	step 's asks first and starts demo-cache; the mark is gone and the interface no longer shows it as stopped'
+	tui_send s
 	tui_wait 'Start demo-cache?' 15
 	[ -n "$(stack_field demo-cache stopped)" ] || fail 'the question already lifted the stopped mark'
 	tui_send y
@@ -663,16 +663,16 @@ scenario_tui() {
 	}
 	tui_screen | grep -qE " $foreign +ok " || fail "the Containers area does not show $foreign as ok before the stop: $(tui_screen)"
 
-	ct_action X Stop stop
+	ct_action S Stop stop
 	ct_expect stopped exited
 	log "scenario: the stop through the Containers area left $foreign stopped in the list and exited in docker"
 
-	ct_action S Start start
+	ct_action s Start start
 	ct_expect ok running
 	log "scenario: the start through the Containers area left $foreign ok in the list and running in docker"
 
 	started=$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$foreign")
-	ct_action Z Restart restart
+	ct_action C-r Restart restart
 	ct_expect ok running
 	[ "$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$foreign")" != "$started" ] ||
 		fail "the restart did not restart $foreign: $(tui_screen)"

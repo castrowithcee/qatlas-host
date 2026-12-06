@@ -2,7 +2,7 @@
   1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
    Users   Groups   Folders   Proposals   Changes  (Log)                        
 ────────────────────────────────────────────────────────────────────────────────
-                                                                  [ W save log ]
+                                                                  [ A save log ]
   Service: deploy, engine system                                                
                                                                                 
   TIME                 USER  FUNCTION       STACK  RESULT         ORIGIN        
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-H service  / search  m menu  R reload  1-7 area  q quit  ? help  k actions   1/3
+I service  / search  m menu  R reload  1-7 area  q quit  ? help  k actions   1/3

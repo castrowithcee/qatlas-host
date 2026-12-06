@@ -88,7 +88,7 @@ scenario_tui_sudo() {
 	tui_wait "$sa_single" 15
 	tui_send Home
 	tui_walk_down "$sa_single" tui_ct_cursor_on "$sa_single"
-	tui_send Z
+	tui_send C-r
 	tui_wait "Restart container $sa_single" 15
 	tui_has 'sudo qhost container restart' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
@@ -307,7 +307,7 @@ EOF2
 	tui_send Enter
 	tui_wait 'Missing data directories' 15
 	tui_wait 'owner 1000:1000' 10
-	tui_send +
+	tui_send D
 	tui_wait 'Create data directories' 10
 	tui_wait '1000:1000' 10
 	tui_send Tab
@@ -763,7 +763,7 @@ scenario_tui_stack_files() {
 	tui_send Right
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
-	tui_send Q
+	tui_send I
 	tui_wait 'demo-stack/' 15
 	tui_browse_to demo-stack
 	tui_wait 'compose.yaml' 10
@@ -817,7 +817,7 @@ scenario_tui_stack_files() {
 	tui_send Right
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
-	tui_send Q
+	tui_send I
 	tui_wait 'demo-stack/' 15
 	tui_browse_to demo-stack
 	tui_wait 'compose.yaml' 10
@@ -900,7 +900,7 @@ scenario_tui_stack_changes() {
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
 	tui_wait 'This folder has uncommitted changes' 30
-	tui_send -l '='
+	tui_send N
 	tui_wait 'Uncommitted changes of /opt/stacks' 15
 	tui_wait 'demo-stack/compose.yaml' 15
 	tui_has 'demo-stack/.env' || fail "the changes do not list .env: $(tui_screen)"
@@ -916,7 +916,7 @@ scenario_tui_stack_changes() {
 
 	step 'the commit goes to the remote and its run deploys demo-stack'
 	sc_prev=$(newest_run demo-stack)
-	tui_send -l '>'
+	tui_send -l '+'
 	tui_wait 'Commit 2 files of /opt/stacks?' 15
 	tui_has 'sudo qhost source commit' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y

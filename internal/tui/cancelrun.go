@@ -11,10 +11,10 @@ import (
 // opCancelRun labels the write; no branch reads the op of a cancel, so it shares the one of the return.
 const opCancelRun = opReturn
 
-// cancelKeys is the key of ending the run of a stack that is going. The letters t, T, L and V are taken
-// by the log view of the kit and k, ^, ~, @, < and > by other actions, so it is a sign that none uses.
+// cancelKeys is the key of ending the run of a stack that is going. Every letter of its name is taken on one of its
+// pages, so it is the exclamation mark, a sign that stops.
 func cancelKeys() []kittui.Action {
-	return []kittui.Action{act(actCancelRun, kittui.LevelLetter, textKeyCancelRun, ";")}
+	return []kittui.Action{act(actCancelRun, kittui.LevelLetter, textKeyCancelRun, "!")}
 }
 
 // cancelledRun is the answer of a cancelled run, from the service or read from the command.

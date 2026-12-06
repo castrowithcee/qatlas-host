@@ -2,7 +2,7 @@
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen  (Protokoll)                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                     [ W Log speichern ]
+                                                                                                     [ A Log speichern ]
   Dienst: Deploy, Engine system                                                                                         
                                                                                                                         
   ZEIT                 BENUTZER  FUNKTION       STACK  ERGEBNIS      HERKUNFT  AUFRUFER                                 
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-H Dienst  / Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                  ↑/↓ Auswählen  1/3
+I Dienst  / Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                  ↑/↓ Auswählen  1/3

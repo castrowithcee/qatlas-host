@@ -39,7 +39,7 @@ func rootModel(t *testing.T) (*Model, *fakeBackend) {
 
 func TestCancelRunIsOfferedOnlyWithAnActiveRun(t *testing.T) {
 	m, b := rootModel(t)
-	send(m, ";")
+	send(m, "!")
 	if m.modal != nil || len(b.actions()) != 0 || strings.Contains(m.render(), "cancel run") {
 		t.Fatalf("offered on a stack without an active run:\n%s", m.render())
 	}
@@ -51,7 +51,7 @@ func TestCancelRunIsOfferedOnlyWithAnActiveRun(t *testing.T) {
 	if strings.Contains(m.render(), "cancel run") {
 		t.Fatalf("offered in the detail of a stack without an active run:\n%s", m.render())
 	}
-	send(m, ";")
+	send(m, "!")
 	if m.modal != nil {
 		t.Fatal("the key opened a question in the detail of a stack without an active run")
 	}
@@ -60,7 +60,7 @@ func TestCancelRunIsOfferedOnlyWithAnActiveRun(t *testing.T) {
 	for r, ok := m.selectedRun(); ok && r.active; r, ok = m.selectedRun() {
 		send(m, "down")
 	}
-	send(m, ";")
+	send(m, "!")
 	if m.modal != nil {
 		t.Fatal("the key acts on a run that is over")
 	}
@@ -75,13 +75,13 @@ func TestCancelRunAsksWithTheConsequenceFromEveryScreen(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			m, b := rootModel(t)
 			to(t, m)
-			send(m, ";")
+			send(m, "!")
 			contains(t, m, "Cancel the run of stack web-shop?", "The run ends as cancelled")
 			send(m, "n")
 			if len(b.actions()) != 0 {
 				t.Fatalf("cancelled before the confirmation: %v", b.actions())
 			}
-			send(m, ";", "y")
+			send(m, "!", "y")
 			if got := b.actions(); !slices.Equal(got, []string{"cancel:web-shop"}) {
 				t.Fatalf("calls %v", got)
 			}
@@ -95,7 +95,7 @@ func TestCancelRunWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, b, wideWidth, 40)
 	f.report = `{"stack":"web-shop","run":"20261030T150000Z-0000000b","cancelled":true}`
 	toActiveStack(m)
-	send(m, ";")
+	send(m, "!")
 	showsCommand(t, m, cancelSudo)
 	if len(f.reqs) != 0 {
 		t.Fatalf("sudo ran before the answer: %+v", f.reqs)
@@ -114,7 +114,7 @@ func TestCancelRunFailureIsShown(t *testing.T) {
 	m, b := rootModel(t)
 	b.errs = map[string]error{"cancel:web-shop": errors.New("no run in progress")}
 	toActiveStack(m)
-	send(m, ";", "y")
+	send(m, "!", "y")
 	contains(t, m, "no run in progress")
 }
 
@@ -124,10 +124,10 @@ func TestCancelRunIsGermanToo(t *testing.T) {
 	m.euid = func() int { return 0 }
 	toActiveStack(m)
 	contains(t, m, "Lauf abbrechen")
-	send(m, ";")
+	send(m, "!")
 	contains(t, m, "Den Lauf des Stacks web-shop abbrechen?", "Der Lauf endet als abgebrochen")
 }
 
 func TestGoldenCancelRunQuestion(t *testing.T) {
-	goldenScreens(t, "cancelrun.question", detailEditRows, demoBackend, "end", "up", ";")
+	goldenScreens(t, "cancelrun.question", detailEditRows, demoBackend, "end", "up", "!")
 }

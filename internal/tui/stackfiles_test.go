@@ -80,7 +80,7 @@ func stackFilesModel(t *testing.T, lang i18n.Lang, b *fakeBackend, width, rows i
 	}}
 	m.root = f.hook()
 	reads := fakeStackFiles(m)
-	send(m, "up", "Q")
+	send(m, "up", "I")
 	if m.shownStackFiles() == nil || m.sf.view.root != stackDir {
 		t.Fatalf("Q on the folder row did not open its files:\n%s", m.render())
 	}
@@ -142,7 +142,7 @@ func TestStackFolderAsLinkIsNotFollowed(t *testing.T) {
 	m.sf.view.readPath = func(p string) (hostchange.PathContent, error) {
 		return readDemo(map[string]demoNode{stackDir: {kind: hostchange.KindLink, mode: 0o777, target: "/etc"}}, p, false)
 	}
-	send(m, "up", "Q")
+	send(m, "up", "I")
 	containsFlat(t, m, "this is no longer a folder")
 }
 
@@ -314,7 +314,7 @@ func TestDetailOpensTheFilesOfItsStack(t *testing.T) {
 	if m.area != areaDetail {
 		t.Fatalf("area %s", m.area)
 	}
-	send(m, "Q")
+	send(m, "I")
 	if m.shownStackFiles() == nil || !slices.Equal(m.sf.view.browser.Dir(), []string{"demo-stack"}) {
 		t.Fatalf("the detail opened %v:\n%s", m.sf.view.browser, m.render())
 	}

@@ -42,9 +42,9 @@ func TestGoldenCheckConfirmLocal(t *testing.T) {
 }
 
 func TestGoldenSettingsRemoveAsk(t *testing.T) {
-	goldenUpdate(t, "detail.settings.removeask", updateBackend, keys("enter", "E")...)
+	goldenUpdate(t, "detail.settings.removeask", updateBackend, keys("enter", "s")...)
 }
 
 func TestGoldenSettingsRemoveNone(t *testing.T) {
-	goldenUpdate(t, "detail.settings.removenone", settingsBackend, keys("enter", "E", "y")...)
+	goldenUpdate(t, "detail.settings.removenone", settingsBackend, keys("enter", "s", "y")...)
 }
