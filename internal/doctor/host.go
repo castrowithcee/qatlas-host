@@ -40,6 +40,11 @@ func registerHostService(reg *kit.Registry, env Env) error {
 	audit := area("host-audit", "hash chain of the action log of the host service")
 	audit.Requires = []string{"host-state-dir"}
 	audit.Run = env.rootOrService(audit.Title, env.verifyAuditLog, env.askAuditLog)
+	// The state files of the host service are owned by its user: root reads them, an administrator asks the service.
+	stored := area("host-stored", "stored state of the host service")
+	stored.Requires = []string{"host-state-dir"}
+	stored.Run = env.storedState(stored.Title, TargetHost,
+		stateScope{id: "host-stored", dir: hostservice.DefaultStateDir, service: HostService, read: hostservice.StateRefusals, byHand: true}, nil)
 	return register(reg,
 		syscheck.NewUnit(area("host-unit", "unit of the host service"), syscheck.UnitSpec{
 			Service: HostService, Path: HostUnitPath, Want: packaging.HostUnit, Root: env.Root,
@@ -58,6 +63,7 @@ func registerHostService(reg *kit.Registry, env Env) error {
 			ID: "dir", Path: hostservice.DefaultStateDir, Dir: true, Owner: HostService, Mode: fs.ModeDir | 0o700,
 		})), HostService),
 		audit,
+		stored,
 	)
 }
 

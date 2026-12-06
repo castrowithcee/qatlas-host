@@ -104,7 +104,7 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
 	}
-	if n := len(settingsPages); n != 6 {
+	if n := len(settingsPages); n != 7 {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its sub-tab is chosen, without enter.
@@ -114,8 +114,8 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		page settingsPage
 		want string
 	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Duration"}, {"right", pageNotify, "ops-hook"},
-		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageGeneral, "Theme"},
-		{"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
+		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageHostNotify, "ops-hook"},
+		{"right", pageGeneral, "Theme"}, {"left", pageHostNotify, "ops-hook"}, {"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
 		{"left", pageNotify, "ops-mail"}} {
 		send(m, c.step)
 		if m.set.page != c.page || m.focus() != kittui.ZoneSubtabs {

@@ -76,11 +76,16 @@ var stackNameRe = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,62}$`)
 // where `proposal approve` without --engine sets it: the system service or a host with one engine.
 func hostWindowEngine(engine string) bool { return engine == "" || engine == control.EngineSystem }
 
+// isChannelKind says the kind adds a notification channel: of a deploy service or of the host service.
+func isChannelKind(kind string) bool {
+	return kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindHostNotifyChannel
+}
+
 // isKindProposal says the kind is one that is shown with its effect and applied through the write the forms and
 // the CLI use.
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
-		kind == control.ProposalKindNotifyChannel || kind == control.ProposalKindGrant ||
+		isChannelKind(kind) || kind == control.ProposalKindGrant ||
 		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback || kind == control.ProposalKindSourceChanges
 }
 
@@ -141,7 +146,7 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 		}
 		eff.stack, eff.content = c.Stack, c
 		raw, _ = json.Marshal(c.Settings)
-	case control.ProposalKindNotifyChannel:
+	case control.ProposalKindNotifyChannel, control.ProposalKindHostNotifyChannel:
 		if json.Unmarshal(res.Content, &eff.channel) != nil || !channelNameRe.MatchString(eff.channel.Name) {
 			return nil, false
 		}
@@ -194,7 +199,7 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return grantKindEffect(ctx, b, eff)
 	case control.ProposalKindUpdateVersion:
 		return updateKindEffect(ctx, b, eff)
-	case control.ProposalKindNotifyChannel:
+	case control.ProposalKindNotifyChannel, control.ProposalKindHostNotifyChannel:
 		return notifyKindEffect(ctx, b, eff)
 	case control.ProposalKindStackHold:
 		return holdKindEffect(ctx, b, eff)
@@ -357,7 +362,7 @@ func (m *Model) approveKind() tea.Cmd {
 		m.askSourceChangesSudo(eff, shown)
 		return nil
 	}
-	if eff.kind == control.ProposalKindNotifyChannel {
+	if isChannelKind(eff.kind) {
 		return m.openForm(m.proposalSecretsForm(eff, shown))
 	}
 	if eff.kind == control.ProposalKindSourceMove {
@@ -448,7 +453,7 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	if res.eff.src != nil {
 		return m.sourceChangesDone(res, done)
 	}
-	if res.eff.kind == control.ProposalKindNotifyChannel {
+	if isChannelKind(res.eff.kind) {
 		done(t.Lookup(textDonePropChannel, res.channel.Name))
 		return []tea.Cmd{m.reloadNow()}
 	}

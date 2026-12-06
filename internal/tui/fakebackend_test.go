@@ -728,9 +728,9 @@ func (f *fakeBackend) Notifications(ctx context.Context) (control.NotifyListResu
 	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	f.engineLog = append(f.engineLog, "notifications:@"+EngineOf(ctx))
+	f.engineLog = append(f.engineLog, "notifications:@"+callTarget(ctx))
 	if f.notifyBy != nil {
-		return control.NotifyListResult{Channels: f.notifyBy[EngineOf(ctx)]}, nil
+		return control.NotifyListResult{Channels: f.notifyBy[callTarget(ctx)]}, nil
 	}
 	return control.NotifyListResult{Channels: append([]control.NotifyChannelInfo(nil), f.notify...)}, nil
 }
@@ -943,7 +943,7 @@ func (f *fakeBackend) Engines(context.Context) ([]string, error) {
 // actCtx is act that also records the engine the call was addressed to, as "<call>:<arg>@<engine>".
 func (f *fakeBackend) actCtx(ctx context.Context, call, arg string) error {
 	f.mu.Lock()
-	f.engineLog = append(f.engineLog, call+":"+arg+"@"+EngineOf(ctx))
+	f.engineLog = append(f.engineLog, call+":"+arg+"@"+callTarget(ctx))
 	f.mu.Unlock()
 	return f.act(call, arg)
 }
@@ -1012,7 +1012,7 @@ func (f *fakeBackend) ProposalShow(ctx context.Context, id string) (control.Prop
 	f.count("proposal")
 	f.mu.Lock()
 	f.acts = append(f.acts, "proposalshow:"+id)
-	f.proposalEngines = append(f.proposalEngines, "show:"+id+"@"+EngineOf(ctx))
+	f.proposalEngines = append(f.proposalEngines, "show:"+id+"@"+callTarget(ctx))
 	f.mu.Unlock()
 	if err := f.fail("proposal", id); err != nil {
 		return control.ProposalShowResult{}, err
@@ -1042,7 +1042,7 @@ func (f *fakeBackend) proposalAct(call string, id string) error {
 func (f *fakeBackend) ProposalApprove(ctx context.Context, args control.ProposalApproveArgs) (control.ProposalInfo, error) {
 	err := f.proposalAct("proposalapprove", args.ID)
 	f.mu.Lock()
-	f.proposalEngines = append(f.proposalEngines, "approve:"+args.ID+"@"+EngineOf(ctx))
+	f.proposalEngines = append(f.proposalEngines, "approve:"+args.ID+"@"+callTarget(ctx))
 	f.mu.Unlock()
 	f.mu.Lock()
 	f.proposalApproves = append(f.proposalApproves, args)
@@ -1053,7 +1053,7 @@ func (f *fakeBackend) ProposalApprove(ctx context.Context, args control.Proposal
 func (f *fakeBackend) ProposalReject(ctx context.Context, args control.ProposalRejectArgs) (control.ProposalInfo, error) {
 	err := f.proposalAct("proposalreject", args.ID)
 	f.mu.Lock()
-	f.proposalEngines = append(f.proposalEngines, "reject:"+args.ID+"@"+EngineOf(ctx))
+	f.proposalEngines = append(f.proposalEngines, "reject:"+args.ID+"@"+callTarget(ctx))
 	f.mu.Unlock()
 	f.mu.Lock()
 	f.proposalRejects = append(f.proposalRejects, args)
@@ -1064,7 +1064,7 @@ func (f *fakeBackend) ProposalReject(ctx context.Context, args control.ProposalR
 func (f *fakeBackend) ProposalResult(ctx context.Context, args control.ProposalResultArgs) (control.ProposalInfo, error) {
 	err := f.proposalAct("proposalresult", args.ID)
 	f.mu.Lock()
-	f.proposalEngines = append(f.proposalEngines, "result:"+args.ID+"@"+EngineOf(ctx))
+	f.proposalEngines = append(f.proposalEngines, "result:"+args.ID+"@"+callTarget(ctx))
 	f.mu.Unlock()
 	f.mu.Lock()
 	f.proposalResults = append(f.proposalResults, args)
@@ -1090,7 +1090,7 @@ func (f *fakeBackend) Diagnose(ctx context.Context) *diagnose.Package {
 // noteEngine records the engine a read was addressed to, as "<call>:<arg>@<engine>".
 func (f *fakeBackend) noteEngine(ctx context.Context, call, arg string) {
 	f.mu.Lock()
-	f.engineLog = append(f.engineLog, call+":"+arg+"@"+EngineOf(ctx))
+	f.engineLog = append(f.engineLog, call+":"+arg+"@"+callTarget(ctx))
 	f.mu.Unlock()
 }
 
@@ -1177,4 +1177,12 @@ func (f *fakeBackend) HookRemove(ctx context.Context, id string) error {
 		f.hooks[stack] = slices.DeleteFunc(list, func(h HookInfo) bool { return h.ID == id })
 	}
 	return nil
+}
+
+// callTarget is where a routing backend would send the call of ctx: "host" for the host service, else the engine.
+func callTarget(ctx context.Context) string {
+	if HostOf(ctx) {
+		return engineHost
+	}
+	return EngineOf(ctx)
 }

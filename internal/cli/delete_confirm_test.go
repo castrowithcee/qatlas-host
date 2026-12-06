@@ -54,11 +54,11 @@ func TestCredentialDeleteWithoutTerminalNeedsYes(t *testing.T) {
 func TestNotifyRemoveWithoutTerminalNeedsYes(t *testing.T) {
 	startService(t, allow)
 	hook := newReceiver(t, 204)
-	if code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "one", "--type", "webhook"); code != 0 {
+	if code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "--engine", "system", "one", "--type", "webhook"); code != 0 {
 		t.Fatalf("add: %d %q", code, stderr)
 	}
-	refused(t, "notify", "remove", "one")
-	if _, stdout, _ := run(t, "notify", "list"); !strings.Contains(stdout, "one") {
+	refused(t, "notify", "remove", "--engine", "system", "one")
+	if _, stdout, _ := run(t, "notify", "list", "--engine", "system"); !strings.Contains(stdout, "one") {
 		t.Fatalf("a refused remove removed the channel: %q", stdout)
 	}
 }

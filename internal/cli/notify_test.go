@@ -54,17 +54,17 @@ func TestNotifyAddFromStdinNeverShowsSecrets(t *testing.T) {
 	hook := newReceiver(t, http.StatusNoContent)
 	url := hook.URL + "/hook/demo-path-secret"
 
-	code, stdout, stderr := runWithStdin(t, url+"\n"+demoHookKey+"\n", "notify", "add", "ops-hook", "--type", "webhook", "--events", "succeeded,rolled-back")
+	code, stdout, stderr := runWithStdin(t, url+"\n"+demoHookKey+"\n", "notify", "add", "--engine", "system", "ops-hook", "--type", "webhook", "--events", "succeeded,rolled-back")
 	if code != 0 || !strings.Contains(stdout, "ops-hook") {
 		t.Fatalf("add: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	all := []string{stdout, stderr}
-	code, stdout, stderr = run(t, "notify", "list")
+	code, stdout, stderr = run(t, "notify", "list", "--engine", "system")
 	if code != 0 || !strings.Contains(stdout, "ops-hook") || !strings.Contains(stdout, "succeeded,rolled-back") {
 		t.Fatalf("list: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	all = append(all, stdout, stderr)
-	code, stdout, stderr = runWithStdin(t, "", "notify", "list", "--output", "json")
+	code, stdout, stderr = runWithStdin(t, "", "notify", "list", "--engine", "system", "--output", "json")
 	if code != 0 {
 		t.Fatalf("list json: code %d, stderr %q", code, stderr)
 	}
@@ -73,7 +73,7 @@ func TestNotifyAddFromStdinNeverShowsSecrets(t *testing.T) {
 	if err := json.Unmarshal([]byte(stdout), &rows); err != nil || len(rows) != 1 || rows[0]["type"] != "webhook" {
 		t.Fatalf("list json rows %v, %v", rows, err)
 	}
-	code, stdout, stderr = run(t, "notify", "test", "ops-hook", "--output", "json")
+	code, stdout, stderr = run(t, "notify", "test", "--engine", "system", "ops-hook", "--output", "json")
 	if code != 0 {
 		t.Fatalf("test: code %d, stderr %q", code, stderr)
 	}
@@ -104,10 +104,10 @@ func TestNotifyAddTypesAndSettings(t *testing.T) {
 		args  []string
 		want  []string
 	}{
-		{hook.URL + "/slack/x\n", []string{"notify", "add", "chat", "--type", "slack"}, nil},
-		{"123456:demo-bot-token\n", []string{"notify", "add", "bot", "--type", "telegram", "--chat-id", "-1001", "--base-url", hook.URL + "/telegram"},
+		{hook.URL + "/slack/x\n", []string{"notify", "add", "--engine", "system", "chat", "--type", "slack"}, nil},
+		{"123456:demo-bot-token\n", []string{"notify", "add", "--engine", "system", "bot", "--type", "telegram", "--chat-id", "-1001", "--base-url", hook.URL + "/telegram"},
 			[]string{"chat_id=-1001", "base_url=" + hook.URL + "/telegram"}},
-		{demoSMTPLogin + "\n", []string{"notify", "add", "mail", "--type", "smtp", "--host", "mail.example.test", "--from", "qhost@example.test",
+		{demoSMTPLogin + "\n", []string{"notify", "add", "--engine", "system", "mail", "--type", "smtp", "--host", "mail.example.test", "--from", "qhost@example.test",
 			"--to", "ops@example.test,dev@example.test", "--user", "qhost"},
 			[]string{"host=mail.example.test", "security=starttls", "user=qhost", "to=ops@example.test,dev@example.test"}},
 	}
@@ -127,20 +127,20 @@ func TestNotifyAddTypesAndSettings(t *testing.T) {
 	}
 	// Telegram and Slack deliver to the local receiver; the SMTP channel needs a server, so it is not tested here.
 	for _, name := range []string{"chat", "bot"} {
-		if code, stdout, stderr := run(t, "notify", "test", name); code != 0 || !strings.Contains(stdout, "SENT") {
+		if code, stdout, stderr := run(t, "notify", "test", "--engine", "system", name); code != 0 || !strings.Contains(stdout, "SENT") {
 			t.Fatalf("test %s: code %d, stdout %q, stderr %q", name, code, stdout, stderr)
 		}
 	}
 	// Container log lines are off unless asked for; asking prints the warning and list shows the setting.
-	code, stdout, stderr := runWithStdin(t, hook.URL+"/slack/y\n", "notify", "add", "logchat", "--type", "slack", "--send-logs")
+	code, stdout, stderr := runWithStdin(t, hook.URL+"/slack/y\n", "notify", "add", "--engine", "system", "logchat", "--type", "slack", "--send-logs")
 	if code != 0 || !strings.Contains(stdout, "send_logs=on") || !strings.Contains(stderr, "Warning: container log lines") {
 		t.Fatalf("send-logs: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if _, listed, _ := run(t, "notify", "list"); strings.Count(listed, "send_logs=on") != 1 {
+	if _, listed, _ := run(t, "notify", "list", "--engine", "system"); strings.Count(listed, "send_logs=on") != 1 {
 		t.Fatalf("list = %q", listed)
 	}
 	// A SMTP channel without a user reads no secret from standard input.
-	code, _, stderr = runWithStdin(t, "", "notify", "add", "relay", "--type", "smtp", "--host", "relay.example.test",
+	code, _, stderr = runWithStdin(t, "", "notify", "add", "--engine", "system", "relay", "--type", "smtp", "--host", "relay.example.test",
 		"--from", "qhost@example.test", "--to", "ops@example.test")
 	if code != 0 {
 		t.Fatalf("smtp without user: code %d, stderr %q", code, stderr)
@@ -161,7 +161,7 @@ func TestNotifyAddDigestSettings(t *testing.T) {
 	hook := newReceiver(t, http.StatusNoContent)
 	add := func(name string, extra ...string) string {
 		t.Helper()
-		code, stdout, stderr := runWithStdin(t, hook.URL+"/slack/"+name+"\n", append([]string{"notify", "add", name, "--type", "slack"}, extra...)...)
+		code, stdout, stderr := runWithStdin(t, hook.URL+"/slack/"+name+"\n", append([]string{"notify", "add", "--engine", "system", name, "--type", "slack"}, extra...)...)
 		if code != 0 {
 			t.Fatalf("add %s: code %d, stderr %q", name, code, stderr)
 		}
@@ -170,10 +170,10 @@ func TestNotifyAddDigestSettings(t *testing.T) {
 	// The flags set both settings; without them the channel has the defaults; list shows them.
 	mustContain(t, add("digest", "--digest-wait", "90", "--immediate-events", "recovery-failed,failed"), "90", "failed,recovery-failed")
 	mustContain(t, add("plain"), "DIGEST_WAIT", "60", "rollback-failed,recovery-failed")
-	_, listed, _ := run(t, "notify", "list")
+	_, listed, _ := run(t, "notify", "list", "--engine", "system")
 	mustContain(t, listed, "DIGEST_WAIT", "IMMEDIATE_EVENTS", "90")
 	// A webhook refuses a wait.
-	if code, _, _ := runWithStdin(t, hook.URL+"/h\nsigning-key-demo\n", "notify", "add", "hook", "--type", "webhook", "--digest-wait", "5"); code == 0 {
+	if code, _, _ := runWithStdin(t, hook.URL+"/h\nsigning-key-demo\n", "notify", "add", "--engine", "system", "hook", "--type", "webhook", "--digest-wait", "5"); code == 0 {
 		t.Fatal("a webhook with a wait is added")
 	}
 }
@@ -181,18 +181,18 @@ func TestNotifyAddDigestSettings(t *testing.T) {
 func TestNotifyErrors(t *testing.T) {
 	startService(t, allow)
 	hook := newReceiver(t, http.StatusNoContent)
-	if code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "one", "--type", "webhook"); code != 0 {
+	if code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "--engine", "system", "one", "--type", "webhook"); code != 0 {
 		t.Fatalf("add: code %d, stderr %q", code, stderr)
 	}
 
 	// channel-exists
-	code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "one", "--type", "webhook")
+	code, _, stderr := runWithStdin(t, hook.URL+"/a\n"+demoHookKey+"\n", "notify", "add", "--engine", "system", "one", "--type", "webhook")
 	if code != 2 || !strings.Contains(stderr, "exists") {
 		t.Fatalf("duplicate: code %d, stderr %q", code, stderr)
 	}
 	// no-such-channel
 	for _, sub := range []string{"remove", "test"} {
-		code, _, stderr = run(t, "notify", sub, "missing", "--yes")
+		code, _, stderr = run(t, "notify", sub, "--engine", "system", "missing", "--yes")
 		if code == 0 || !strings.Contains(stderr, "no such channel") || !strings.Contains(stderr, "notify list") {
 			t.Fatalf("%s missing: code %d, stderr %q", sub, code, stderr)
 		}
@@ -200,10 +200,10 @@ func TestNotifyErrors(t *testing.T) {
 	notFound := code
 	// invalid-argument: the service refuses the name, the events and a foreign setting
 	for _, args := range [][]string{
-		{"notify", "add", "Bad_Name", "--type", "slack"},
-		{"notify", "add", "x", "--type", "slack", "--events", "exploded"},
-		{"notify", "add", "x", "--type", "slack", "--host", "mail.example.test"},
-		{"notify", "add", "x", "--type", "carrier-pigeon"},
+		{"notify", "add", "--engine", "system", "Bad_Name", "--type", "slack"},
+		{"notify", "add", "--engine", "system", "x", "--type", "slack", "--events", "exploded"},
+		{"notify", "add", "--engine", "system", "x", "--type", "slack", "--host", "mail.example.test"},
+		{"notify", "add", "--engine", "system", "x", "--type", "carrier-pigeon"},
 	} {
 		code, _, stderr := runWithStdin(t, hook.URL+"/b\n", args...)
 		if code != 2 || stderr == "" {
@@ -212,21 +212,21 @@ func TestNotifyErrors(t *testing.T) {
 	}
 	// The shape of the input.
 	for _, in := range []string{"", hook.URL + "/only-one-line\n", "\n" + demoHookKey + "\n", hook.URL + "/a\n" + demoHookKey + "\nextra\n"} {
-		code, _, stderr := runWithStdin(t, in, "notify", "add", "shape", "--type", "webhook")
+		code, _, stderr := runWithStdin(t, in, "notify", "add", "--engine", "system", "shape", "--type", "webhook")
 		if code != 2 || !strings.Contains(stderr, "standard input") && !strings.Contains(stderr, "empty") {
 			t.Fatalf("input %q: code %d, stderr %q", in, code, stderr)
 		}
 	}
-	code, _, stderr = runWithStdin(t, "", "notify", "add", "a", "b")
+	code, _, stderr = runWithStdin(t, "", "notify", "add", "--engine", "system", "a", "b")
 	if code != 2 || !strings.Contains(stderr, "exactly one argument") {
 		t.Fatalf("two names: code %d, stderr %q", code, stderr)
 	}
 
 	// remove, then the name is free again
-	if code, stdout, stderr := run(t, "notify", "remove", "one", "--yes"); code != 0 || !strings.Contains(stdout, "REMOVED") {
+	if code, stdout, stderr := run(t, "notify", "remove", "--engine", "system", "one", "--yes"); code != 0 || !strings.Contains(stdout, "REMOVED") {
 		t.Fatalf("remove: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
-	if code, stdout, _ := run(t, "notify", "list", "--output", "json"); code != 0 || strings.TrimSpace(stdout) != "[]" {
+	if code, stdout, _ := run(t, "notify", "list", "--engine", "system", "--output", "json"); code != 0 || strings.TrimSpace(stdout) != "[]" {
 		t.Fatalf("list after remove: code %d, stdout %q", code, stdout)
 	}
 	if notFound == 0 {
@@ -237,10 +237,10 @@ func TestNotifyErrors(t *testing.T) {
 func TestNotifyTestFailureCarriesKitCode(t *testing.T) {
 	startService(t, allow)
 	denied := newReceiver(t, http.StatusUnauthorized)
-	if code, _, stderr := runWithStdin(t, denied.URL+"/x\n", "notify", "add", "denied", "--type", "slack"); code != 0 {
+	if code, _, stderr := runWithStdin(t, denied.URL+"/x\n", "notify", "add", "--engine", "system", "denied", "--type", "slack"); code != 0 {
 		t.Fatalf("add: code %d, stderr %q", code, stderr)
 	}
-	code, _, stderr := run(t, "notify", "test", "denied")
+	code, _, stderr := run(t, "notify", "test", "--engine", "system", "denied")
 	if code == 0 || !strings.Contains(stderr, "refused") {
 		t.Fatalf("auth: code %d, stderr %q", code, stderr)
 	}
@@ -248,24 +248,24 @@ func TestNotifyTestFailureCarriesKitCode(t *testing.T) {
 	gone := newReceiver(t, http.StatusNoContent)
 	url := gone.URL + "/x"
 	gone.Close()
-	if code, _, stderr := runWithStdin(t, url+"\n", "notify", "add", "gone", "--type", "slack"); code != 0 {
+	if code, _, stderr := runWithStdin(t, url+"\n", "notify", "add", "--engine", "system", "gone", "--type", "slack"); code != 0 {
 		t.Fatalf("add: code %d, stderr %q", code, stderr)
 	}
-	code, stdout, stderr := run(t, "notify", "test", "gone", "--output", "json")
+	code, stdout, stderr := run(t, "notify", "test", "--engine", "system", "gone", "--output", "json")
 	if code == 0 || strings.Contains(stdout+stderr, url) {
 		t.Fatalf("unreachable: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	if !strings.Contains(stderr, "unreachable") {
 		t.Fatalf("the error class is not named: %q", stderr)
 	}
-	if _, out, errOut := run(t, "notify", "test", "denied", "--output", "json"); !strings.Contains(out+errOut, "auth") {
+	if _, out, errOut := run(t, "notify", "test", "--engine", "system", "denied", "--output", "json"); !strings.Contains(out+errOut, "auth") {
 		t.Fatalf("the auth class is not named: %q %q", out, errOut)
 	}
 }
 
 func TestNotifyNeedsRunningService(t *testing.T) {
 	useEndpoint(t, channeltest.Endpoint(t))
-	code, _, stderr := run(t, "notify", "list")
+	code, _, stderr := run(t, "notify", "list", "--engine", "system")
 	if code != ExitServiceNotRunning || !strings.Contains(stderr, "not running") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}

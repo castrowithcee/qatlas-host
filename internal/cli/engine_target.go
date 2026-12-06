@@ -30,6 +30,8 @@ const rootlessPrefix = "rootless:"
 // serves the engine. The zero value is the system engine.
 type engineTarget struct {
 	inst *deploysetup.Instance
+	// host makes the host service the target, for the commands that act on what the host itself keeps.
+	host bool
 }
 
 type engineKey struct{}
@@ -55,6 +57,9 @@ func (t engineTarget) id() string {
 
 // endpoint is the channel of the deploy service of the engine.
 func (t engineTarget) endpoint() localipc.ServiceEndpoint {
+	if t.host {
+		return hostEndpoint()
+	}
 	if t.inst == nil {
 		return serviceEndpoint()
 	}
@@ -148,6 +153,9 @@ func lookupOwner(name string) (uid, gid int, err error) {
 // point at the unit of the system engine.
 func targetFailure(ctx context.Context, err error) error {
 	t := targetOf(ctx)
+	if t.host {
+		return hostFailure(err)
+	}
 	if t.inst != nil && errors.Is(err, client.ErrNotRunning) {
 		return &cli.Failure{Code: output.CodeUnreachable, Cause: err,
 			Message:  "the deploy service for the rootless engine of " + t.inst.User() + " is not running",

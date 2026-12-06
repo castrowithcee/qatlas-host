@@ -26,13 +26,13 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 		Use:   "proposal",
 		Short: "Submit, list, show, withdraw, approve and reject proposals of changes to the setup and the host",
 		Long: "A proposal asks for a change of the setup, for example a stack folder, or of the host, for example a user.\n" +
-			"The service that owns its kind checks and stores it and changes nothing: the host service keeps the kind\n" +
-			"host-change, a deploy service every other kind. A host has one deploy service for the system engine and\n" +
+			"The service that owns its kind checks and stores it and changes nothing: the host service keeps the kinds\n" +
+			"host-change, command and host-notify-channel, a deploy service every other kind. A host has one deploy service for the system engine and\n" +
 			"one for each rootless engine, and a proposal belongs to the one it was submitted to; list shows the\n" +
 			"proposals of all services with their engine. Every command runs\n" +
 			"without sudo for an administrator in the group qhost; a proposal can be withdrawn by its submitter or by\n" +
 			"root. approve and reject are for root at a terminal; a proposal of the host is approved with\n" +
-			"'sudo qhost host apply --proposal <id>'. See 'qhost help proposals'.",
+			"'sudo qhost host apply --proposal <id>', or for the kind host-notify-channel with 'sudo qhost proposal approve <id>'. See 'qhost help proposals'.",
 	}
 	group.AddCommand(newProposalSubmit(program, state), newProposalList(program, state),
 		newProposalShow(program, state), newProposalWithdraw(program, state),
@@ -44,7 +44,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var kind, file, engine, reason string
 	c := &cobra.Command{
-		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|grant|stack-hold|update-version|rollback|source-changes|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
+		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|update-version|rollback|source-changes|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
 		Short: "Submit a proposal read as JSON from a file or standard input",
 		Long: "submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. The\n" +
 			"content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from\n" +
@@ -53,7 +53,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"{\"stack\": \"name\", \"settings\": {\"version\": 1, ...}}, with only the sections to change from 'qhost stack settings'. The kind window takes\n" +
 			"{\"days\": [\"mon\"], \"start\": \"03:00\", \"duration\": \"2h\", \"zone\": \"UTC\"}, at least one part. Nothing\n" +
 			"on the host changes. The kind source-move takes {\"path\": \"/absolute/folder\", \"into\": \"/absolute/source\"} and is checked with the preview of 'qhost source move': a block refuses it. The kind notify-channel takes the fields of 'qhost notify add' except its secret parts, which a\n" +
-			"proposal may not name: {\"name\": \"ops\", \"type\": \"webhook\", \"events\": [\"failed\"]}. The kind grant asks for a\n" +
+			"proposal may not name: {\"name\": \"ops\", \"type\": \"webhook\", \"events\": [\"failed\"]}. The kind host-notify-channel takes the same fields for a channel of the host and goes to the host service. The kind grant asks for a\n" +
 			"standing grant for yourself, never for another user: {\"action\": \"stack.restart\", \"stack\": \"name\",\n" +
 			"\"expires\": \"2030-01-31\", \"reason\": \"why\"}, expires optional, reason required, at most 500 characters;\n" +
 			"the action is one 'qhost grant' lists, and a valid equal grant refuses the proposal. " + updateVersionSubmitHelp + " " + rollbackSubmitHelp + " The kind stack-hold takes {\"stack\": \"name\", \"action\": \"pause\", \"reason\": \"why\"}, the action pause, unpause, pin, unpin or resume, and is refused when the action would change nothing. The kind host-change goes to the\n" +
@@ -93,12 +93,12 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: withProposalEngine(c, res.ID, proposalFields(program.Format(), res))})
 		},
 	}
-	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, grant, stack-hold, update-version, rollback, source-changes, host-change or command")
+	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, update-version, rollback, source-changes, host-change or command")
 	c.Flags().StringVar(&reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
 	c.Flags().StringVar(&file, "file", "", "file with the content as JSON, or - for standard input (default)")
 	addEngineFlag(c, &engine, "Docker engine whose deploy service stores the proposal: "+engineIDs+" "+instanceDefault,
 		"The proposal goes to "+instanceRule+" The proposal itself carries no engine: the deploy service that stored it is "+
-			"the one that applies it. The kinds host-change and command go to the host service and take no --engine.")
+			"the one that applies it. The kinds host-change, command and host-notify-channel go to the host service and take no --engine.")
 	return c
 }
 
@@ -321,7 +321,7 @@ func hostProposalID(id string) bool { return strings.HasPrefix(id, control.HostP
 
 // hostKind reports whether the host service keeps proposals of kind.
 func hostKind(kind string) bool {
-	return kind == control.ProposalKindHostChange || kind == control.ProposalKindCommand
+	return kind == control.ProposalKindHostChange || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel
 }
 
 func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Command {

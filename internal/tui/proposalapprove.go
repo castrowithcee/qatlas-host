@@ -269,7 +269,17 @@ func (m *Model) proposalDecided(d *proposalDone) tea.Cmd {
 		m.failure = m.text.Lookup(kittui.TextError, m.text.Lookup(textPropResultLost, m.serviceText(d.resultErr)))
 	}
 	m.keep = m.failure
-	return tea.Batch(m.reloadNow(), m.readProposal())
+	return tea.Batch(m.reloadNow(), m.readProposal(), m.rereadHostProposals())
+}
+
+// rereadHostProposals reads the list of System > Proposals again when it is shown, after a proposal of the host
+// was decided; elsewhere the list is marked so that it is read when it is shown.
+func (m *Model) rereadHostProposals() tea.Cmd {
+	m.sys.prop.stale = true
+	if m.area == areaSystem && m.sys.page == pageProposals {
+		return m.readHostProposals()
+	}
+	return nil
 }
 
 func (m *Model) proposalRejectForm() *settingsForm {
