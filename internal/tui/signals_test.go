@@ -22,7 +22,7 @@ func (noInit) Init() tea.Cmd { return nil }
 func TestSigintOfTheHandoverDoesNotEndTheInterface(t *testing.T) {
 	m, f := sudoCtModel(t, containersBackend(), "")
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z")
+	send(m, "ctrl+r")
 	sigs := make(chan os.Signal)
 	aborted := exitCode(t, "130")
 	m.root.exec = func(c tea.ExecCommand, fn tea.ExecCallback) tea.Cmd {

@@ -47,14 +47,14 @@ func deployLogPage(t *testing.T, m *Model, engines ...string) *fakeBackend {
 func TestGoldenSystemLogDeploy(t *testing.T) {
 	goldenSystem(t, "system.log.deploy", func(t *testing.T, m *Model) {
 		deployLogPage(t, m, control.EngineSystem, aliceEngine)
-		send(m, "H")
+		send(m, "I")
 	})
 }
 
 func TestGoldenSystemLogSwitch(t *testing.T) {
 	goldenSystem(t, "system.log.switch", func(t *testing.T, m *Model) {
 		deployLogPage(t, m, control.EngineSystem, aliceEngine)
-		send(m, "H", "H", "H")
+		send(m, "I", "I", "I")
 	})
 }
 
@@ -62,7 +62,7 @@ func TestGoldenSystemLogDeployDown(t *testing.T) {
 	goldenSystem(t, "system.log.deploy.down", func(t *testing.T, m *Model) {
 		b := deployLogPage(t, m, control.EngineSystem, aliceEngine)
 		b.errs = map[string]error{"deploylog:" + aliceEngine: client.ErrNotRunning}
-		send(m, "H", "H")
+		send(m, "I", "I")
 	})
 }
 
@@ -70,7 +70,7 @@ func TestLogSwitchesBetweenHostAndEveryInstance(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	b := deployLogPage(t, m, control.EngineSystem, aliceEngine)
 	for i, want := range []string{"Service: deploy, engine " + control.EngineSystem, "Service: deploy, engine " + aliceEngine, "Service: host"} {
-		send(m, "H")
+		send(m, "I")
 		if screen := m.render(); !strings.Contains(screen, want) {
 			t.Fatalf("step %d lacks %q:\n%s", i, want, screen)
 		}
@@ -86,7 +86,7 @@ func TestLogSwitchesBetweenHostAndEveryInstance(t *testing.T) {
 func TestLogDeployColumnsShowUserNameOrUID(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	deployLogPage(t, m, control.EngineSystem)
-	send(m, "H")
+	send(m, "I")
 	screen := m.render()
 	for _, want := range []string{"TIME", "USER", "FUNCTION", "STACK", "RESULT", "ORIGIN", "stacks.deploy", "web", "ada", "tui",
 		"4242", "failure: busy", "mcp", "root"} {
@@ -100,13 +100,13 @@ func TestLogFilterAndSaveWorkOnTheChosenService(t *testing.T) {
 	home := saveInto(t)
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	deployLogPage(t, m, control.EngineSystem, aliceEngine)
-	send(m, "H", "H")
+	send(m, "I", "I")
 	send(m, "/")
 	send(m, typed("alice-app")...)
 	if screen := m.render(); !strings.Contains(screen, "alice-app") || strings.Contains(screen, "stacks.deploy") {
 		t.Errorf("the filter does not work on the entries of the chosen instance:\n%s", screen)
 	}
-	send(m, "enter", "W")
+	send(m, "enter", "A")
 	if !strings.Contains(m.result, "Log saved to") {
 		t.Fatalf("result %q, notice %q: the log was not saved", m.result, m.notice)
 	}
@@ -131,7 +131,7 @@ func TestLogSaveOfTheHostServiceHoldsHostEntries(t *testing.T) {
 	t.Cleanup(func() { saveLogFile = old })
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	deployLogPage(t, m, control.EngineSystem)
-	send(m, "W")
+	send(m, "A")
 	if !strings.Contains(got, "host.change") || strings.Contains(got, "stacks.deploy") {
 		t.Errorf("saved %q", got)
 	}
@@ -140,7 +140,7 @@ func TestLogSaveOfTheHostServiceHoldsHostEntries(t *testing.T) {
 func TestLogReloadReadsTheChosenService(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	b := deployLogPage(t, m, control.EngineSystem, aliceEngine)
-	send(m, "H", "H", "R")
+	send(m, "I", "I", "R")
 	if got := strings.Join(b.deployLogArgs, ","); got != control.EngineSystem+","+aliceEngine+","+aliceEngine {
 		t.Errorf("engines asked %q", got)
 	}
@@ -157,12 +157,12 @@ func TestLogDeployNoteForInstanceThatIsDown(t *testing.T) {
 		m, _ := systemModel(t, i18n.English, wideWidth, 40)
 		b := deployLogPage(t, m, control.EngineSystem, aliceEngine)
 		b.errs = map[string]error{"deploylog:" + aliceEngine: c.err}
-		send(m, "H", "H")
+		send(m, "I", "I")
 		screen := flat(m.render())
 		if !strings.Contains(screen, c.want) || m.failure != "" {
 			t.Errorf("%s: want %q, failure %q:\n%s", name, c.want, m.failure, screen)
 		}
-		send(m, "H")
+		send(m, "I")
 		if !strings.Contains(m.render(), "folder.set-permissions") {
 			t.Errorf("%s: the host log is lost after a down instance", name)
 		}
@@ -172,7 +172,7 @@ func TestLogDeployNoteForInstanceThatIsDown(t *testing.T) {
 func TestLogHasNoSwitchWithoutDeployService(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	deployLogPage(t, m)
-	send(m, "H")
+	send(m, "I")
 	if screen := m.render(); strings.Contains(screen, "Service:") || m.sys.hlog.svc != "" {
 		t.Errorf("a host without deploy service offers a choice:\n%s", screen)
 	}

@@ -226,9 +226,7 @@ func (m *Model) storeName(service, key string) string {
 	return key
 }
 
-// storageKeys is the key of cleaning up. The letters c and u, and their capitals, are taken or reserved for other
-// actions, every other letter of the name is in use and so are ctrl+c and the signs on the number row and the
-// brackets, so it is a sign that none uses.
+// storageKeys is the key of cleaning up: c is the copy of the kit, so it takes the initial of the second word.
 func storageKeys() []kittui.Action {
-	return []kittui.Action{act(actStorageClean, kittui.LevelLetter, textKeyStorageClean, "'")}
+	return []kittui.Action{act(actStorageClean, kittui.LevelLetter, textKeyStorageClean, "u")}
 }

@@ -31,12 +31,12 @@ func downModel(t *testing.T, lang i18n.Lang, d *fakeDeploy, euid, width, rows in
 func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 	want := map[string]map[i18n.Lang][]string{
 		"notrunning": {
-			i18n.English: {"is set up, but it is not running", "G opens the findings", "journalctl -u qhost-deploy"},
-			i18n.German:  {"ist eingerichtet, läuft aber nicht", "G öffnet die Befunde", "journalctl -u qhost-deploy"},
+			i18n.English: {"is set up, but it is not running", "O opens the findings", "journalctl -u qhost-deploy"},
+			i18n.German:  {"ist eingerichtet, läuft aber nicht", "O öffnet die Befunde", "journalctl -u qhost-deploy"},
 		},
 		"refused": {
-			i18n.English: {"refused this connection", "G opens the findings", "System, Log"},
-			i18n.German:  {"diese Verbindung abgelehnt", "G öffnet die Befunde", "System, Log"},
+			i18n.English: {"refused this connection", "O opens the findings", "System, Log"},
+			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde", "System, Log"},
 		},
 	}
 	for name, cause := range downCauses {
@@ -56,11 +56,11 @@ func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 func TestUnreachableServiceKeepsSettingsAndSystemUsable(t *testing.T) {
 	m, _ := downModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, 40, downCauses["refused"])
 	send(m, "7")
-	if screen := m.render(); strings.Contains(screen, "G opens the findings") || !strings.Contains(screen, "cleo") {
+	if screen := m.render(); strings.Contains(screen, "O opens the findings") || !strings.Contains(screen, "cleo") {
 		t.Fatalf("the System area is hidden by the cause:\n%s", screen)
 	}
 	send(m, "4")
-	if strings.Contains(m.render(), "G opens the findings") {
+	if strings.Contains(m.render(), "O opens the findings") {
 		t.Fatalf("the Settings area is hidden by the cause:\n%s", m.render())
 	}
 }
@@ -68,7 +68,7 @@ func TestUnreachableServiceKeepsSettingsAndSystemUsable(t *testing.T) {
 // Failures that say nothing about the service not answering stay errors of the message line.
 func TestOtherFailuresAreNoUnreachableService(t *testing.T) {
 	m, _ := downModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows, errors.New("boom"))
-	if m.down != downNone || strings.Contains(m.render(), "G opens the findings") {
+	if m.down != downNone || strings.Contains(m.render(), "O opens the findings") {
 		t.Fatalf("an unrelated failure shows the repair:\n%s", m.render())
 	}
 }

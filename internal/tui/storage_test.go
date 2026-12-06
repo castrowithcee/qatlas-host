@@ -70,7 +70,7 @@ func TestStorageCleanAsksThenRunsTheCommandThroughSudo(t *testing.T) {
 	f.report = `[{"service":"host","store":"metrics.db","freed":"2.0M","note":"not compacted, too little free space: the folder has 1.0M free","freed_bytes":0,"code":"no-space","message":"the folder has 1.0M free"},` +
 		`{"service":"system","store":"audit/","freed":"1.0K","note":"","freed_bytes":1024,"code":"","message":""}]`
 	send(m, toStorage...)
-	send(m, "'")
+	send(m, "u")
 	contains(t, m, "older than its retention", "gone for good")
 	showsCommand(t, m, storageCleanArgs)
 	if len(f.reqs) != 0 {
@@ -90,7 +90,7 @@ func TestStorageCleanAsksThenRunsTheCommandThroughSudo(t *testing.T) {
 func TestStorageCleanDoesNotRunAfterNo(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
 	send(m, toStorage...)
-	send(m, "'", "n")
+	send(m, "u", "n")
 	if len(f.reqs) != 0 || m.modal != nil {
 		t.Fatalf("after n: %+v, question %v", f.reqs, m.modal != nil)
 	}
@@ -100,7 +100,7 @@ func TestStorageCleanFailureIsShown(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
 	f.report = `{}`
 	send(m, toStorage...)
-	send(m, "'", "y")
+	send(m, "u", "y")
 	if m.failure == "" {
 		t.Fatalf("no failure shown: %q %v\n%s", m.notice, f.reqs, m.render())
 	}
@@ -114,7 +114,7 @@ func TestStorageCleanIsInTheActionOverviewOfThePage(t *testing.T) {
 		if m.actionOv == nil {
 			t.Fatal("k did not open the action overview")
 		}
-		contains(t, m, "'", want)
+		contains(t, m, "u", want)
 	}
 }
 
@@ -122,7 +122,7 @@ func TestStorageCleanIsNotOfferedBeforeTheStoresAreRead(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
 	send(m, "4", "up", "right", "right", "right", "right", "right", "right")
 	m.set.storage = part{}
-	send(m, "'")
+	send(m, "u")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatal("the key asked before the stores were read")
 	}
@@ -145,7 +145,7 @@ func TestGoldenSettingsStorageUnreadable(t *testing.T) {
 }
 
 func TestGoldenSettingsStorageCleanQuestion(t *testing.T) {
-	goldenScreens(t, "settings.storage.confirm", settingsRows, storageBackend, seq(toStorage, keys("'"))...)
+	goldenScreens(t, "settings.storage.confirm", settingsRows, storageBackend, seq(toStorage, keys("u"))...)
 }
 
 func TestGoldenSettingsStorageCleaned(t *testing.T) {
@@ -155,7 +155,7 @@ func TestGoldenSettingsStorageCleaned(t *testing.T) {
 				m, f := sudoDetailModel(t, lang, storageBackend(), dim[0], dim[1])
 				f.report = `[{"service":"host","store":"metrics.db","freed":"0B","note":"not compacted, too little free space: the folder has 1.0M free, the file needs 3.0M","freed_bytes":0,"code":"no-space","message":"the folder has 1.0M free, the file needs 3.0M"},` +
 					`{"service":"system","store":"audit/","freed":"1.0K","note":"","freed_bytes":1024,"code":"","message":""}]`
-				send(m, seq(toStorage, keys("'", "y"))...)
+				send(m, seq(toStorage, keys("u", "y"))...)
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "settings.storage.cleaned."+name+"."+size+".golden", screen+"\n")
@@ -167,6 +167,6 @@ func TestGoldenSettingsStorageCleaned(t *testing.T) {
 func TestStorageCleanShowsTheMessageOfAStoreThatCouldNotBeCleaned(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
 	f.report = `[{"service":"system","store":"audit/","freed":"0B","note":"a day file is in use","freed_bytes":0,"code":"busy","message":"a day file is in use"}]`
-	send(m, seq(toStorage, keys("'", "y"))...)
+	send(m, seq(toStorage, keys("u", "y"))...)
 	contains(t, m, "Deploy system, Action log: freed 0 B, a day file is in use")
 }

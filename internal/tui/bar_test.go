@@ -80,7 +80,7 @@ func TestAClickOnAContainerBarButtonActsLikeItsKeyAndTheFooterDoesNotRepeatIt(t 
 	m.mouseOn = true
 	selectContainer(t, m, "demo-stack-app-1")
 	screen := m.render()
-	for _, want := range []string{"[ o log ]", "[ Z restart ]", "[ X stop ]"} {
+	for _, want := range []string{"[ o log ]", "[ ctrl+r restart ]", "[ S stop ]"} {
 		if !strings.Contains(screen, want) {
 			t.Fatalf("the bar misses %q\n%s", want, screen)
 		}
@@ -89,7 +89,7 @@ func TestAClickOnAContainerBarButtonActsLikeItsKeyAndTheFooterDoesNotRepeatIt(t 
 	if foot := strings.Join(lines[len(lines)-3:], "\n"); strings.Contains(foot, "stop") || strings.Contains(foot, "restart") {
 		t.Fatalf("the footer repeats an action of the bar\n%s", screen)
 	}
-	clickOn(t, m, "[ X stop ]")
+	clickOn(t, m, "[ S stop ]")
 	if m.modal == nil || m.modal.kind != modalAsk {
 		t.Fatalf("a click on stop did not ask like the key\n%s", m.render())
 	}

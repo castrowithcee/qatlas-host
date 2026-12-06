@@ -22,9 +22,9 @@ func TestTheStacksBarShowsTheActionsOfTheMarkedRowOnly(t *testing.T) {
 		want    []string
 		not     []string
 	}{
-		"running stack":      {func() { send(m, "home", "down") }, []string{"[ a deploy ]", "[ u update ]", "[ p pause ]", "[ ^ check registries ]"}, []string{"resume"}},
+		"running stack":      {func() { send(m, "home", "down") }, []string{"[ a deploy ]", "[ u update ]", "[ p pause ]", "[ G check registries ]"}, []string{"resume"}},
 		"folder with remote": {func() { onFolder(t, m, stackDir) }, []string{"[ n add ]", "[ F fetch now ]", "[ e deploy key ]", "[ d release ]"}, []string{"add remote ]", "deploy ]"}},
-		"local folder":       {func() { onFolder(t, m, localDir) }, []string{"[ n add ]", "[ O add remote ]", "[ d release ]"}, []string{"fetch", "deploy key"}},
+		"local folder":       {func() { onFolder(t, m, localDir) }, []string{"[ n add ]", "[ A add remote ]", "[ d release ]"}, []string{"fetch", "deploy key"}},
 		"deploy key view":    {func() { onFolder(t, m, stackDir); m.set.keyOpen = true }, []string{"[ e set key ]"}, []string{"add ]", "release"}},
 	} {
 		t.Run(name, func(t *testing.T) {

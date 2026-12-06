@@ -36,7 +36,7 @@ var (
 
 // remoteKeys mark the local folder, open the form, enter the address and confirm the host key.
 func remoteKeys() []string {
-	return seq(toFolders, keys("up", "up", "O"), typed(remoteURL), keys("f2", "y"))
+	return seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "y"))
 }
 
 func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
@@ -46,7 +46,7 @@ func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
 	if slices.Contains(hintLabels(m), "add remote") {
 		t.Fatalf("hint on a folder with a remote: %v", hintLabels(m))
 	}
-	send(m, "O")
+	send(m, "A")
 	if m.set.form != nil || m.set.add != nil {
 		t.Fatal("O acted on a folder with a remote")
 	}
@@ -55,7 +55,7 @@ func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
 	if _, onFolder := m.selectedFolder(); onFolder {
 		t.Fatal("the mark is still on the folder")
 	}
-	send(m, "O")
+	send(m, "A")
 	if m.set.form != nil {
 		t.Fatal("O acted on a stack row")
 	}
@@ -68,7 +68,7 @@ func TestRemoteKeyOnlyOnTheRowOfALocalFolder(t *testing.T) {
 func TestRemoteOfAnEmptyRepositoryPushesAfterYes(t *testing.T) {
 	b := remoteBackend(cmpEmpty)
 	m := newSettingsModel(t, b)
-	send(m, seq(toFolders, keys("up", "up", "O"))...)
+	send(m, seq(toFolders, keys("up", "up", "A"))...)
 	if m.set.form == nil || m.set.form.kind != formFolderURL {
 		t.Fatal("no form for the address")
 	}
@@ -112,7 +112,7 @@ func TestRemoteOfADifferentRepositoryListsThePathsAndAsksForTheCommit(t *testing
 		if len(b.remotes) != 0 {
 			t.Fatalf("%s changed the folder: %v", k, b.remotes)
 		}
-		send(m, seq(toFolders, keys("up", "up", "O"), typed(remoteURL), keys("f2", "y"))...)
+		send(m, seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "y"))...)
 	}
 	send(m, "y")
 	if len(b.remotes) != 1 || b.remotes[0].ExpectState != control.SourceRemoteDifferent || b.remotes[0].ExpectCommit != commitA {
@@ -170,8 +170,8 @@ func TestRemoteWithoutDeployKeyOpensTheKeyViewAndComparesNothing(t *testing.T) {
 
 func TestRemoteCancelAtEveryStepChangesNothing(t *testing.T) {
 	for name, ks := range map[string][]string{
-		"form":     seq(toFolders, keys("up", "up", "O", "esc")),
-		"host key": seq(toFolders, keys("up", "up", "O"), typed(remoteURL), keys("f2", "n")),
+		"form":     seq(toFolders, keys("up", "up", "A", "esc")),
+		"host key": seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "n")),
 		"question": seq(remoteKeys(), keys("n")),
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -309,7 +309,7 @@ func TestFolderOfFilesWithSecretsInThePushIsRefused(t *testing.T) {
 
 func TestGoldenStacksRemoteForm(t *testing.T) {
 	goldenScreens(t, "stacks.remote.form", settingsRows, func() *fakeBackend { return remoteBackend(cmpDiff) },
-		seq(toFolders, keys("up", "up", "O"))...)
+		seq(toFolders, keys("up", "up", "A"))...)
 }
 
 func TestGoldenStacksRemoteDifferent(t *testing.T) {

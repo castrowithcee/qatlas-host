@@ -72,7 +72,7 @@ func TestContainerActionWithoutRootIsHandedToSudo(t *testing.T) {
 	b.errs["ctrestart:0123456789ab"] = control.ErrNotRoot()
 	m, f := sudoCtModel(t, b, ctReport("demo-stack-app-1"))
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	screen := m.render()
 	if strings.Contains(screen, "this needs root; quit and run sudo qhost") || len(b.actions()) != 0 {
 		t.Fatalf("the action was refused instead of handed to sudo:\n%s", screen)

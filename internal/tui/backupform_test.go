@@ -18,7 +18,7 @@ var (
 	toCommand     = seq(toBackupForm, keys("down", "down", "down"))
 	toKeep        = seq(toBackupForm, keys("down", "down", "down", "down"))
 	toMaxAge      = seq(toBackupForm, keys("down", "down", "down", "down", "down"))
-	toComposeForm = keys("enter", "I")
+	toComposeForm = keys("enter", "p")
 )
 
 // backupBackend has stored settings that hold a backup with a volume the compose files no longer have, and
@@ -308,5 +308,5 @@ func TestOrderedListMovesAnEntryAndKeepsTheCursorOnIt(t *testing.T) {
 func TestDetailOffersTheBackupAndComposeForms(t *testing.T) {
 	m := newSettingsModel(t, backupBackend())
 	send(m, "enter")
-	contains(t, m, "b backup", "I compose")
+	contains(t, m, "b backup", "p compose")
 }

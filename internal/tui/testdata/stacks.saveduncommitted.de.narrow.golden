@@ -1,7 +1,7 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
-  [ p pause ] [ = Änderungen ] [ u update ] [ a deploy ]
+  [ p pause ] [ N Änderungen ] [ u update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal               …
@@ -19,6 +19,6 @@
                                                         
                                                         
                                                         
-Gespeichert, noch nicht committet. > committet den      
+Gespeichert, noch nicht committet. + committet den      
 Ordner.                                                 
 enter Details  / Suchen  ? Hilfe  k Aktionen            

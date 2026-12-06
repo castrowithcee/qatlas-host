@@ -50,7 +50,7 @@ func historyModel(t *testing.T, b *fakeBackend, root bool) (*Model, *fakeRoot) {
 // openHistoryOfRow opens the history of the first stack folder through the entry the key of the Stacks area will
 // call.
 func openHistoryOfRow(m *Model) {
-	send(m, "up", "@")
+	send(m, "up", "h")
 	m.render()
 }
 
@@ -59,9 +59,9 @@ func TestHistoryOpensFromTheBrowser(t *testing.T) {
 	m := newTestModel(t, i18n.English, historyBackend(), wideWidth, 40)
 	m.euid, m.mouseOn = func() int { return 1000 }, true
 	fakeStackFiles(m)
-	send(m, "up", "Q")
-	contains(t, m, "@ history")
-	send(m, "@")
+	send(m, "up", "I")
+	contains(t, m, "h history")
+	send(m, "h")
 	if m.shownHistory() == nil {
 		t.Fatalf("@ in the browser did not open the history:\n%s", m.render())
 	}
@@ -114,7 +114,7 @@ func TestHistoryDiffAsksForSudoWithoutRoot(t *testing.T) {
 	f.reports = func([]string) string {
 		return jsonOf(t, control.SourceShowResult{Path: stackDir, Commit: commitB, Diff: historyDiff})
 	}
-	send(m, "<")
+	send(m, "D")
 	want := []string{"source", "show", "--output", "json", "--", stackDir, commitB}
 	containsFlat(t, m, "Show the diff of commit "+short(commitB)+"?")
 	showsCommand(t, m, want)
@@ -135,7 +135,7 @@ func TestHistoryDiffAsksForSudoWithoutRoot(t *testing.T) {
 	}
 
 	root, rf := historyModel(t, historyBackend(), true)
-	send(root, "enter", "<")
+	send(root, "enter", "D")
 	if root.modal != nil || len(rf.reqs) != 0 {
 		t.Fatalf("root was asked or ran a command: %v\n%s", rf.reqs, root.render())
 	}

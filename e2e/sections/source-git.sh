@@ -686,7 +686,7 @@ scenario_tui_remote() {
 	tui_send 2
 	tui_folder_to "$tr_a"
 	tui_wait 'add remote' 10
-	tui_send O
+	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"
 	tui_send F2
@@ -707,7 +707,7 @@ scenario_tui_remote() {
 	step 'with the key in place the empty repository is compared, n changes nothing and y pushes'
 	tui_send Escape
 	tui_folder_to "$tr_a"
-	tui_send O
+	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"
 	tui_send F2
@@ -721,7 +721,7 @@ scenario_tui_remote() {
 	[ -z "$(remote_head "$tr_url6")" ] || fail 'the answer n pushed'
 	[ -z "$(folder_git "$tr_a" remote)" ] || fail 'the answer n gave the folder a remote'
 	tui_folder_to "$tr_a"
-	tui_send O
+	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url6"
 	tui_send F2
@@ -739,7 +739,7 @@ scenario_tui_remote() {
 	step 'a repository with other files is listed and cancel changes nothing'
 	register_folder_key "$tr_b"
 	tui_folder_to "$tr_b"
-	tui_send O
+	tui_send A
 	tui_wait 'Add a remote' 10
 	tui_type "$tr_url3"
 	tui_send F2

@@ -879,7 +879,7 @@ scenario_tui_containers_engine() {
 	tui_excerpt "Engine $tc_engine" 12
 
 	step 'a restart from the section runs through sudo with --engine and restarts the container of that engine only'
-	tui_send Z
+	tui_send C-r
 	tui_wait "Restart container $tc_ct" 15
 	# The dialog may break the command after --engine.
 	tui_has 'sudo qhost container restart --yes --output json --engine' && tui_has "$tc_engine --" ||

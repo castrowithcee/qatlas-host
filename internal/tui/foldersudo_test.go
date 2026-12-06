@@ -301,7 +301,7 @@ func TestRemoteWithoutRootRunsSourceRemote(t *testing.T) {
 
 // sudoRemoteKeys are remoteKeys without root: the probe is asked first, so it takes one more yes before the host key.
 func sudoRemoteKeys() []string {
-	return seq(toFolders, keys("up", "up", "O"), typed(remoteURL), keys("f2", "y", "y"))
+	return seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "y", "y"))
 }
 
 // A foreign project is inspected through sudo and taken over with source add after the last question.
@@ -402,7 +402,7 @@ func TestFolderAddWithoutRootCancelRunsNothing(t *testing.T) {
 		{"clone last question", seq(addKeys(cloneDir), keys("y"), typed(repoURL), keys("f2", "y", "y", "n")), 2},
 		{"adopt last question", seq(addKeys(adoptDir), keys("y", "y", "y", "esc")), 2},
 		{"files compare", seq(addKeys(filesDir), keys("w"), typed(remoteURL), keys("f2", "y", "y", "n")), 2},
-		{"remote probe", seq(toFolders, keys("up", "up", "O"), typed(remoteURL), keys("f2", "n")), 0},
+		{"remote probe", seq(toFolders, keys("up", "up", "A"), typed(remoteURL), keys("f2", "n")), 0},
 		{"remote compare", seq(sudoRemoteKeys(), keys("n")), 1},
 		{"remote last question", seq(sudoRemoteKeys(), keys("y", "n")), 2},
 	} {

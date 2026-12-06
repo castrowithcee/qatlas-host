@@ -30,7 +30,7 @@ func TestSelfUpdateKeysAreTheStandardOnes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for key, want := range map[string]kittui.ActionID{"U": actSelfUpdate, "u": actUpdate, "^": actCheck} {
+	for key, want := range map[string]kittui.ActionID{"U": actSelfUpdate, "u": actUpdate, "G": actCheck} {
 		if id, ok := keys.Page(onStacks).Match(keyMsg(key), kittui.InputNavigation); !ok || id != want {
 			t.Errorf("key %s runs %q (found %v), want %q", key, id, ok, want)
 		}

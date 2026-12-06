@@ -12,7 +12,7 @@
 ╭─ Missing data directories ───────────────────────────╮
 │ data/db  owner 1000:1000                             │
 │ data/files  owner 1000:1000                          │
-│ The stack waits until these directories exist. +     │
+│ The stack waits until these directories exist. D     │
 │ creates them with an owner and mode you confirm,     │
 │ then deploys the stack.                              │
 ╰──────────────────────────────────────────────────────╯
@@ -21,4 +21,4 @@
 │   1.4.2 -> 1.5.0  update available                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────╮
-+ create data directories  q quit  ? help  k actions    
+D create data directories  q quit  ? help  k actions    
