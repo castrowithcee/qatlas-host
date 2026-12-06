@@ -38,6 +38,9 @@ func useHookHostRoot(t *testing.T, euid int) (string, *[]string) {
 		case "useradd":
 			return appendLine(filepath.Join(root, "etc/passwd"), "qhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\n")
 		case "systemd-tmpfiles":
+			if strings.HasSuffix(args[1], "qhost-events.conf") {
+				return makeRuleFolders(root, args[1])
+			}
 			return os.MkdirAll(filepath.Join(root, "run/qhost-hook/system"), 0o755)
 		case "systemctl":
 			enabled = enabled || args[0] == "enable"

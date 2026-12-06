@@ -57,6 +57,9 @@ func useRootlessHost(t *testing.T, euid int) (string, *[]string) {
 			case "loginctl":
 				writeTestFile(t, filepath.Join(root, "var/lib/systemd/linger", args[1]), "")
 			case "systemd-tmpfiles":
+				if strings.HasSuffix(args[1], "qhost-events.conf") {
+					return makeRuleFolders(root, args[1])
+				}
 				user := strings.TrimSuffix(strings.TrimPrefix(path.Base(args[1]), "qhost-deploy-"), ".conf")
 				return os.MkdirAll(filepath.Join(root, "run", "qhost-deploy-"+user), 0o755)
 			}

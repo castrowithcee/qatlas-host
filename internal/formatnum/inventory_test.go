@@ -70,6 +70,7 @@ var stores = []store{
 	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
 	{"usagehistory", "host/usagehistory/settings.go", "usage-history.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
+	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 }
 
 // exceptions are source files that write below a state folder or to the host but hold no document of this
@@ -94,6 +95,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"gitrepo/preview.go", "git metadata in the working copy, git's format"},
 	{"gitrepo/remote.go", "git metadata in the working copy, git's format"},
 	{"hookservice/service.go", "empty marker files, which hold no content"},
+	{"hostservice/instanceevents.go", "removes the event files of the deploy instances after reading them and writes none"},
 	{"hostkey/hostkey.go", "known_hosts in OpenSSH format"},
 	{"hostkey/replace.go", "known_hosts and its backup copy, both in OpenSSH format"},
 	{"releasegate/main.go", "the step outputs of a GitHub Actions job, in the format of GitHub Actions"},

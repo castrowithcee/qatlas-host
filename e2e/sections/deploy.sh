@@ -15,6 +15,11 @@
 # its own deployed commit.
 # Sourced by run.sh; defines only functions and constants.
 
+# drop_empty succeeds when the drop folder $1 holds no file.
+drop_empty() {
+	[ -z "$(docker exec "$host" ls -A "$1")" ]
+}
+
 # bind_source binds the stacks repository at /opt/stacks with its own deploy key and a confirmed host key, after
 # the refusals of an unconfirmed binding, and pushes demo-cache 1.1.0 for the first deploys. It sets url.
 bind_source() {
@@ -523,8 +528,19 @@ $hook_signing_value
 	out=$(qd notify test hostmon) || fail "notify test hostmon failed: $out"
 	[ "$(docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -cF '"path":"/notify"' || true)" -gt "$sent" ] ||
 		fail 'the receiver did not record the test message of the channel of the host'
+	step 'an event dropped in the folder of the system instance reaches the channel of the host, and the file goes'
+	drop=/var/spool/qhost-events/system
+	[ "$(docker exec "$host" stat -c %U:%G:%a "$drop")" = root:qhost:2770 ] ||
+		fail "$drop is $(docker exec "$host" stat -c %U:%G:%a "$drop"), want root:qhost:2770"
+	# Written under a name the pickup skips and renamed, as the writer of an instance does; the file belongs to root,
+	# the owner the pickup expects in the folder of the system instance.
+	docker exec "$host" sh -ec "umask 027 && printf '%s' '{\"schema\":1,\"type\":\"succeeded\",\"stack\":\"drop-demo\"}' >'$drop/.e2e.tmp' &&
+		mv '$drop/.e2e.tmp' '$drop/00000000000000000001-e2e.json'" || fail 'cannot drop the event'
+	wait_for 'the webhook for the dropped event' 60 hook_seen /notify succeeded drop-demo
+	wait_for 'the pickup to remove the dropped file' 30 drop_empty "$drop"
+
 	out=$(qd notify remove hostmon --yes) || fail "notify remove hostmon failed: $out"
-	log 'scenario: all four channel types delivered a test message, no secret part showed anywhere, and a channel of the host delivered one too'
+	log 'scenario: all four channel types delivered a test message, no secret part showed anywhere, a channel of the host delivered one too and heard an event dropped by the system instance'
 }
 
 # scenario_containers proves that qhost container list and show tell the three kinds apart on the host: the

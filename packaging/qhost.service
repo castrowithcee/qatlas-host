@@ -16,6 +16,8 @@ ConfigurationDirectory=qhost
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
+# The parent of the drop folders, so that a folder created after the start is writable without a restart.
+ReadWritePaths=-/var/spool
 Restart=on-failure
 
 [Install]

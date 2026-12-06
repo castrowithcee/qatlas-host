@@ -38,6 +38,7 @@ func oldHost(t *testing.T) (*fakeHost, *[]string) {
 		if strings.HasPrefix(line, "systemd-tmpfiles ") {
 			f.channel = rightChannel
 			_ = os.MkdirAll(filepath.Join(f.root, "run/qhost-deploy"), 0o755)
+			f.makeEventFolders(line)
 		}
 		switch line {
 		case "userdel qhost-deploy":

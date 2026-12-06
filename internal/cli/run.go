@@ -11,13 +11,16 @@ import (
 	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 )
 
-// hostEndpoint and hostStateDir name the channel and the state of the host service; tests replace them.
+// hostEndpoint, hostStateDir and hostEventDrops name the channel and the state of the host service and the drop
+// folders of the deploy instances; tests replace them.
 var (
-	hostEndpoint = control.HostEndpoint
-	hostStateDir = func() string { return hostservice.DefaultStateDir }
+	hostEndpoint   = control.HostEndpoint
+	hostStateDir   = func() string { return hostservice.DefaultStateDir }
+	hostEventDrops = func() string { return eventdrop.DefaultRoot }
 )
 
 // protectMemory keeps other processes of the service user from attaching to or dumping the host service; tests
@@ -40,7 +43,7 @@ func newRunCommand() *cobra.Command {
 			ctx, stop := signal.NotifyContext(c.Context(), syscall.SIGTERM, syscall.SIGINT)
 			defer stop()
 			return hostservice.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
-				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StateDir: hostStateDir()})
+				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StateDir: hostStateDir(), InstanceEvents: hostEventDrops()})
 		},
 	}
 }

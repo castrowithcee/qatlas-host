@@ -87,3 +87,31 @@ func TestDeployUnitAllowsOnlyTheStepAfterTheStartAsItsOneExecStartPost(t *testin
 		}
 	}
 }
+
+// The system instance may write only its own drop folder for events: not the root folder, not another instance's,
+// and the lock on the paths of the host service stays.
+func TestDeployUnitAllowsOnlyItsOwnDropFolderAndKeepsTheLock(t *testing.T) {
+	const own = "ReadWritePaths=-/var/spool/qhost-events/system\n"
+	if !strings.Contains(string(packaging.DeployUnit), own) {
+		t.Fatal("the shipped unit lacks its drop folder")
+	}
+	for _, extra := range []string{"ReadWritePaths=-/var/spool/qhost-events", "ReadWritePaths=-/var/spool/qhost-events/alice",
+		"ReadWritePaths=/run/qhost", "ReadWritePaths=/var/lib/qhost", "ReadWritePaths=-/var/spool/qhost-events/system/.."} {
+		unit := strings.Replace(string(packaging.DeployUnit), own, own+extra+"\n", 1)
+		if err := ValidateDeployUnit([]byte(unit)); err == nil {
+			t.Errorf("a unit with %q passed", extra)
+		}
+	}
+	for _, loosened := range []string{"InaccessiblePaths=", "ReadOnlyPaths=", "BindPaths=/run/qhost", "TemporaryFileSystem=/run/qhost"} {
+		unit := strings.Replace(string(packaging.DeployUnit), "[Service]\n", "[Service]\n"+loosened+"\n", 1)
+		if err := ValidateDeployUnit([]byte(unit)); err == nil {
+			t.Errorf("a unit with %q passed", loosened)
+		}
+	}
+	for _, line := range []string{"InaccessiblePaths=-/run/qhost", "InaccessiblePaths=-/var/lib/qhost"} {
+		unit := strings.Replace(string(packaging.DeployUnit), line+"\n", "", 1)
+		if err := ValidateDeployUnit([]byte(unit)); err == nil {
+			t.Errorf("a unit without %q passed", line)
+		}
+	}
+}
