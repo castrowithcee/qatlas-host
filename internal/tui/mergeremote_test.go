@@ -17,7 +17,7 @@ func TestMergeRemoteAsRootPreviewsThenMerges(t *testing.T) {
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
 	contains(t, m, "merge remote")
-	send(m, "_", "y")
+	send(m, "M", "y")
 	says(t, m, "Merge the remote into 1 local commit(s) of", "local tweak", "Deployed again: web")
 	if len(b.merges) != 1 || b.merges[0].Head != "" {
 		t.Fatalf("calls before the answer: %+v", b.merges)
@@ -36,7 +36,7 @@ func TestMergeRemoteWithoutRootRunsTheCommandTwice(t *testing.T) {
 	f.report = `{"path":"` + stackDir + `","head":"` + commitA + `","remote":"` + commitB + `","commits":[{"id":"` + commitA +
 		`","author":"Ada","subject":"local tweak"}],"redeploy":["web"]}`
 	onFolder(t, m, stackDir)
-	send(m, "_")
+	send(m, "M")
 	says(t, m, "sudo qhost source merge-remote --output json -- "+stackDir)
 	send(m, "y")
 	says(t, m, "local tweak", "sudo qhost source merge-remote --head "+commitA+" --remote "+commitB)
@@ -51,7 +51,7 @@ func TestMergeRemoteIsOnlyOfferedForADivergedFolder(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
-	send(m, "_")
+	send(m, "M")
 	contains(t, m, "no commits its remote lacks")
 	if len(b.merges) != 0 {
 		t.Fatalf("calls %+v", b.merges)

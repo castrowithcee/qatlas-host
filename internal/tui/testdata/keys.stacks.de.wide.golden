@@ -1,12 +1,12 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                         [ $ Alle prüfen ] [ ^ Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
+                                         [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        V╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗        BEFUNDE     
       ──────────────║ / suchen…                                                                    ║─────────────────── 
 > [ ] demo-stack   1║                                                                              ║        1 Warnung   
   [ ] mail-relay   3║ Dieser Bildschirm                                                            ║        keine       
-  [ ] old-tool     -║ > $          Alle prüfen         Sucht in den Registries nach neueren Images ║        keine       
+  [ ] old-tool     -║ > K          Alle prüfen         Sucht in den Registries nach neueren Images ║        keine       
   [ ] photo-album  2║ >                                aller Stacks jeder Engine.                  ║ 03:10  1 Fehler    
   [ ] web-shop     5║   n          hinzufügen          Legt einen neuen Eintrag an.                ║        keine       
   [ ] wiki         1║   tab        nächstes Feld       Setzt den Fokus auf den nächsten Teil des   ║        2 Warnungen 
@@ -20,7 +20,7 @@
                     ║                                  die seine Regeln erlauben.                  ║                    
                     ║   a          deploy              Rollt den Stack sofort aus seinem           ║                    
                     ║                                  Repository aus.                             ║                    
-                    ║   ^          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
+                    ║   G          Registries prüfen   Sucht in den Registries nach neueren Images ║                    
                     ║                                  des Stacks.                                 ║                    
                     ║   p          pause               Hält den Stack von Updates ab, bis du die   ║                    
                     ║                                  Pause aufhebst.                             ║                    
@@ -29,9 +29,9 @@
                     ║                                  Version.                                    ║                    
                     ║   Y          unpin               Lässt den Stack wieder auf neuere Versionen ║                    
                     ║                                  wechseln.                                   ║                    
-                    ║   S          start               Startet alle Container des Stacks.          ║                    
-                    ║   X          stop                Stoppt alle Container des Stacks.           ║                    
-                    ║   Z          restart             Startet alle Container des Stacks neu.      ║                    
+                    ║   s          start               Startet alle Container des Stacks.          ║                    
+                    ║   S          stop                Stoppt alle Container des Stacks.           ║                    
+                    ║   ctrl+r     restart             Startet alle Container des Stacks neu.      ║                    
                     ║   g          resume              Nimmt den Stack nach einem fehlgeschlagenen ║                    
                     ║                                  Update wieder in die regelmäßigen Updates   ║                    
                     ║                                  auf.                                        ║                    

@@ -3,7 +3,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist noch nicht eingerichtet. Er rollt deine Stacks aus und  
   hält sie aktuell, läuft als eigener Systembenutzer getrennt vom Host-Dienst   
-  und hat Zugriff auf Docker. G richtet ihn ein; auf der Kommandozeile: sudo    
+  und hat Zugriff auf Docker. O richtet ihn ein; auf der Kommandozeile: sudo    
   qhost deploy-service setup                                                    
                                                                                 
                                                                                 
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-G Deploy-Dienst einrichten  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen 
+O Deploy-Dienst einrichten  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

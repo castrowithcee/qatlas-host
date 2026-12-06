@@ -75,7 +75,7 @@ func TestUncommittedFindingIsAWarningWord(t *testing.T) {
 
 // = and :changes open the changes of the folder with the file of the stack marked; :diff is the same.
 func TestChangesOpenFromAStackRow(t *testing.T) {
-	for _, open := range []func(*Model){func(m *Model) { send(m, "=") }, func(m *Model) { runCommand(m, "changes") },
+	for _, open := range []func(*Model){func(m *Model) { send(m, "N") }, func(m *Model) { runCommand(m, "changes") },
 		func(m *Model) { runCommand(m, "diff") }} {
 		m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 		open(m)
@@ -88,7 +88,7 @@ func TestChangesOpenFromAStackRow(t *testing.T) {
 	}
 	m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 	selectStack(t, m, "mail-relay")
-	send(m, "=")
+	send(m, "N")
 	if ch, _ := m.selectedChange(); ch.Path != "mail-relay/.env" {
 		t.Fatalf("the file of the marked stack is not marked: %+v", ch)
 	}
@@ -121,7 +121,7 @@ func TestBarOffersChangesOnAStackRow(t *testing.T) {
 
 // > and :commit on a stack row ask to commit the folder and name every file, as the question of the view does.
 func TestCommitFromAStackRowAsksForTheFolder(t *testing.T) {
-	for name, commit := range map[string]func(*Model){"key": func(m *Model) { send(m, ">") }, "command": func(m *Model) { runCommand(m, "commit") }} {
+	for name, commit := range map[string]func(*Model){"key": func(m *Model) { send(m, "+") }, "command": func(m *Model) { runCommand(m, "commit") }} {
 		t.Run(name, func(t *testing.T) {
 			b := uncommittedBackend()
 			m, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
@@ -140,7 +140,7 @@ func TestCommitFromAStackRowAsksForTheFolder(t *testing.T) {
 		})
 	}
 	sudo, f := uncommittedModel(t, i18n.English, uncommittedBackend(), false, wideWidth)
-	send(sudo, ">")
+	send(sudo, "+")
 	showsCommand(t, sudo, []string{"source", "commit", "--head", commitA, "--output", "json", "--", stackDir, envFile, composeFile, "mail-relay/.env"})
 	if len(commandsOf(f)) != 0 {
 		t.Fatal("sudo ran before the answer")
@@ -185,8 +185,8 @@ func TestRefusedUpdateLeadsToTheChanges(t *testing.T) {
 	b.updateRuns = map[string]control.StackUpdateRun{"demo-stack": {Name: "demo-stack", Error: "the stack has local changes"}}
 	m, _ := uncommittedModel(t, i18n.English, b, true, wideWidth)
 	send(m, "u", "y")
-	containsFlat(t, m, "refused: the stack has local changes", "= changes")
-	send(m, "=")
+	containsFlat(t, m, "refused: the stack has local changes", "N changes")
+	send(m, "N")
 	if m.shownChanges() == nil {
 		t.Fatalf("the answer did not open the changes:\n%s", m.render())
 	}
@@ -230,7 +230,7 @@ func TestErrorCodeOfSudoAndService(t *testing.T) {
 func TestSavedHintNamesTheCommitKey(t *testing.T) {
 	m, _ := uncommittedModel(t, i18n.English, uncommittedBackend(), true, wideWidth)
 	m.afterStackWrite(stackDir + "/demo-stack/.env")
-	if !strings.Contains(m.result, "Saved, not committed yet. > commits the folder.") {
+	if !strings.Contains(m.result, "Saved, not committed yet. + commits the folder.") {
 		t.Fatalf("result %q", m.result)
 	}
 }

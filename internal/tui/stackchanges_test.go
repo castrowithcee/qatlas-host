@@ -45,7 +45,7 @@ func changesModel(t *testing.T, b *fakeBackend, root bool) (*Model, *fakeRoot) {
 	m.root = f.hook()
 	send(m, "up")
 	contains(t, m, "changes")
-	send(m, "=")
+	send(m, "N")
 	if m.shownChanges() == nil {
 		t.Fatalf("= on the folder row did not open its changes:\n%s", m.render())
 	}
@@ -73,7 +73,7 @@ func TestChangesListTheFilesOfTheService(t *testing.T) {
 		t.Fatalf("esc kept the changes:\n%s", m.render())
 	}
 	// A folder without changes has no view of them.
-	send(m, "home", "=")
+	send(m, "home", "N")
 	if m.shownChanges() != nil || !strings.Contains(m.notice, "has no uncommitted changes") {
 		t.Fatalf("= on a folder without changes: %q\n%s", m.notice, m.render())
 	}
@@ -140,7 +140,7 @@ func TestCommitRunsTheExactCommand(t *testing.T) {
 	f.reports = func([]string) string {
 		return jsonOf(t, control.SourceCommitResult{Path: stackDir, Commit: commitB, Committed: []string{envFile, composeFile}})
 	}
-	send(m, ">")
+	send(m, "+")
 	want := []string{"source", "commit", "--head", commitB, "--output", "json", "--", stackDir, envFile, composeFile}
 	containsFlat(t, m, "Commit 2 files of "+stackDir+"?", "pushes the commit")
 	showsCommand(t, m, want)
@@ -157,7 +157,7 @@ func TestCommitRunsTheExactCommand(t *testing.T) {
 	b := changesBackend()
 	b.errs = map[string]error{"sourcelist:": errors.New("invented failure")}
 	root, _ := changesModel(t, b, true)
-	send(root, ">", "y")
+	send(root, "+", "y")
 	wantArgs := control.SourceCommitArgs{Path: stackDir, Files: []string{envFile, composeFile}, Head: commitA, SudoUID: 1000}
 	if len(b.commits) != 1 || b.commits[0].Path != wantArgs.Path || !slices.Equal(b.commits[0].Files, wantArgs.Files) ||
 		b.commits[0].Head != wantArgs.Head || b.commits[0].SudoUID != wantArgs.SudoUID {
@@ -180,7 +180,7 @@ func TestCommitRefusalsAreShownInWords(t *testing.T) {
 		control.CodeRunActive:    "a run of a stack of the files is under way",
 	} {
 		b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: code, Message: "invented reason " + code}}
-		send(m, ">", "y")
+		send(m, "+", "y")
 		containsFlat(t, m, "Commit refused", "Nothing was committed", words, "invented reason "+code)
 		send(m, "enter")
 		if m.modal != nil || m.shownChanges() == nil {
@@ -192,7 +192,7 @@ func TestCommitRefusalsAreShownInWords(t *testing.T) {
 	f.runErr = errors.New("exit status 1")
 	for code, words := range map[string]string{"secrets-found": "would push secret-like files"} {
 		f.stderr = "qhost: " + code + ": invented reason of the command\n"
-		send(sudo, ">", "y")
+		send(sudo, "+", "y")
 		containsFlat(t, sudo, "Nothing was committed", words, "invented reason of the command")
 		send(sudo, "enter")
 	}
@@ -238,8 +238,8 @@ func TestChangesOpenFromTheBrowserAndByClick(t *testing.T) {
 	m := newTestModel(t, i18n.English, changesBackend(), wideWidth, 40)
 	m.euid, m.mouseOn = func() int { return 1000 }, true
 	fakeStackFiles(m)
-	send(m, "up", "Q")
-	contains(t, m, "= changes")
+	send(m, "up", "I")
+	contains(t, m, "N changes")
 	clickOn(t, m, "This folder has uncommitted changes")
 	if m.shownChanges() == nil {
 		t.Fatalf("a click on the note in the browser did not open the changes:\n%s", m.render())
@@ -274,7 +274,7 @@ func TestConflictIsShownAndAbortOnlyThere(t *testing.T) {
 	}
 	de := newTestModel(t, i18n.German, conflictBackend(), wideWidth, 40)
 	de.euid = func() int { return 1000 }
-	send(de, "up", "=")
+	send(de, "up", "N")
 	containsFlat(t, de, "Merge offen", "Konflikt abbrechen")
 }
 
@@ -308,7 +308,7 @@ func TestConflictRefusalsPointToTheAbort(t *testing.T) {
 	refusal := &control.Error{Code: control.CodeInvalid, Message: "unresolved merge; 'qhost source abort' takes the folder back"}
 	b := conflictBackend()
 	m, _ := changesModel(t, b, true)
-	for _, key := range []string{">", "d"} {
+	for _, key := range []string{"+", "d"} {
 		b.errs = map[string]error{"sourcecommit:" + stackDir: refusal, "sourcediscard:" + stackDir: refusal}
 		send(m, key, "y")
 		containsFlat(t, m, "unresolved conflict", "Abort it with "+abortKey)
@@ -316,7 +316,7 @@ func TestConflictRefusalsPointToTheAbort(t *testing.T) {
 	sudo, f := changesModel(t, conflictBackend(), false)
 	f.runErr = errors.New("exit status 1")
 	f.stderr = "qhost: invalid-argument: unresolved merge; 'qhost source abort' takes the folder back\n"
-	for _, key := range []string{">", "d"} {
+	for _, key := range []string{"+", "d"} {
 		send(sudo, key, "y")
 		containsFlat(t, sudo, "unresolved conflict", "Abort it with "+abortKey)
 	}
@@ -328,13 +328,13 @@ func TestCommitOfAStackThatDoesNotLoadAsksASecondTimeWithAWarning(t *testing.T) 
 	b := changesBackend()
 	b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: control.CodeUnreadable, Message: "invented reason"}}
 	root, _ := changesModel(t, b, true)
-	send(root, ">", "y")
+	send(root, "+", "y")
 	containsFlat(t, root, "Commit anyway", "does not load", "Warning", "action log", "invented reason")
 	send(root, "n")
 	if len(b.commits) != 0 {
 		t.Fatalf("commits after no: %+v", b.commits)
 	}
-	send(root, ">", "y")
+	send(root, "+", "y")
 	containsFlat(t, root, "Commit anyway", "Warning")
 	b.errs = nil
 	send(root, "y")
@@ -345,7 +345,7 @@ func TestCommitOfAStackThatDoesNotLoadAsksASecondTimeWithAWarning(t *testing.T) 
 	sudo, f := changesModel(t, changesBackend(), false)
 	f.runErr = errors.New("exit status 1")
 	f.stderr = "qhost: config-invalid: invented reason of the command\n"
-	send(sudo, ">", "y")
+	send(sudo, "+", "y")
 	containsFlat(t, sudo, "Commit anyway", "Warning")
 	showsCommand(t, sudo, []string{"source", "commit", "--head", commitA, "--output", "json", "--force", "--", stackDir, envFile, composeFile})
 }

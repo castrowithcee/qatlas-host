@@ -20,7 +20,7 @@ type updateTarget struct {
 
 // majorKeys is the key of the one-time update to the newest major version. It is no letter, as every letter is taken.
 func majorKeys() []kittui.Action {
-	return []kittui.Action{act(actMajor, kittui.LevelLetter, textKeyMajor, "*")}
+	return []kittui.Action{act(actMajor, kittui.LevelLetter, textKeyMajor, "N")}
 }
 
 // majorTarget is the newest major version the stored detection found for the stack, with its variable. A stack

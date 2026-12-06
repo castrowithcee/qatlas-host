@@ -2,7 +2,7 @@
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                   [ E clear settings ] [ + create data directories ] [ B back to before update ] [ u update ] [ o log ]
+                   [ s clear settings ] [ D create data directories ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                                                            
                                                                                                                         
   mode      automatic                                                                                                   
@@ -12,7 +12,7 @@
 ╭─ Missing data directories ───────────────────────────────────────────────────────────────────────────────────────────╮
 │ data/db  owner 1000:1000                                                                                             │
 │ data/files  owner 1000:1000                                                                                          │
-│ The stack waits until these directories exist. + creates them with an owner and mode you confirm, then deploys the   │
+│ The stack waits until these directories exist. D creates them with an owner and mode you confirm, then deploys the   │
 │ stack.                                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Image versions ─────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -21,4 +21,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ No containers of this stack.                                                                                         │
-^ check registries  e update rules  b backup  I compose  n set secret  R reload  q quit  ? help  k actions              
+G check registries  e update rules  b backup  p compose  n set secret  R reload  q quit  ? help  k actions              

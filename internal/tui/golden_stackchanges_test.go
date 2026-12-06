@@ -24,7 +24,7 @@ func goldenStackChanges(t *testing.T, prefix string, root bool, setup func(*fake
 					uid = 0
 				}
 				m.euid, m.human = func() int { return uid }, func() int { return 1000 }
-				send(m, append([]string{"up", "="}, keys...)...)
+				send(m, append([]string{"up", "N"}, keys...)...)
 				screen := m.render()
 				checkScreen(t, screen, width, settingsRows)
 				checkGolden(t, prefix+"."+name+"."+size+".golden", screen+"\n")
@@ -42,12 +42,12 @@ func TestGoldenStackChangesDiff(t *testing.T) {
 }
 
 func TestGoldenStackChangesCommit(t *testing.T) {
-	goldenStackChanges(t, "stackchanges.commit", false, nil, ">")
+	goldenStackChanges(t, "stackchanges.commit", false, nil, "+")
 }
 
 func TestGoldenStackChangesSecretsRefused(t *testing.T) {
 	goldenStackChanges(t, "stackchanges.secrets", true, func(b *fakeBackend) {
 		b.errs = map[string]error{"sourcecommit:" + stackDir: &control.Error{Code: control.CodeSecrets,
 			Message: "secret-like files would be pushed: demo-stack/.env (env file with values)"}}
-	}, ">", "y")
+	}, "+", "y")
 }

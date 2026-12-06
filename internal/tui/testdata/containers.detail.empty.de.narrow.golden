@@ -1,7 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen[5 Container]6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
-                                              [ X stop ] [ Z restart ] [ o Log ]
+                                         [ S stop ] [ ctrl+r restart ] [ o Log ]
   demo-stack-app-1                                                              
                                                                                 
   Gruppe     eigener Stack demo-stack                                           
@@ -21,4 +21,4 @@
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (nur lesend)                                      │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc Zurück  S start  R Neu laden  q Beenden  ? Hilfe  k Aktionen                
+esc Zurück  s start  R Neu laden  q Beenden  ? Hilfe  k Aktionen                

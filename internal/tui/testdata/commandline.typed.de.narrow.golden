@@ -1,11 +1,11 @@
 ◆ ╔═ Befehle ════════════════════════════════════════╗.3
   ║ : res_                                           ║  
 ──║                                                  ║──
-  ║ > do wiederaufnehmen    Die markierten oder a… g ║ ]
-  ║   do stack neu starten  Die Container der mar… Z ║E 
-  ║   do backup einspielen  Ein Backup des Stacks… l ║──
-> ║   do tresor             Den Tresor der Host-Z… $ ║u…
-  ║   do ihres nehmen       Die markierte Konflik… ) ║  
+  ║ > do wiederaufnehmen    Die markierten o…      g ║ ]
+  ║   do stack neu starten  Die Container de… ctrl+r ║E 
+  ║   do backup einspielen  Ein Backup des S…      l ║──
+> ║   do tresor             Den Tresor der H…      $ ║u…
+  ║   do ihres nehmen       Die markierte Ko…      > ║  
   ║                                                  ║  
   ║ enter Öffnen oder bestätigen  esc Zurück         ║er
   ╚══════════════════════════════════════════════════╝  

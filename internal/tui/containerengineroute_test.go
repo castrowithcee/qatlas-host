@@ -20,7 +20,7 @@ func TestContainerActionAndLogGoToTheEngineOfTheMarkedRow(t *testing.T) {
 			b.ctLogLines = []control.ContainerLogLine{{Source: "example-cache", Stream: "stdout", Text: "hello"}}
 			m := ctModel(t, b)
 			selectIn(t, m, tt.engine, "example-cache")
-			send(m, "Z", "y")
+			send(m, "ctrl+r", "y")
 			if want := "ctrestart:" + tt.id + "@" + tt.engine; !slices.Contains(b.engineLog, want) || len(b.actions()) != 1 {
 				t.Fatalf("engine log %v, actions %v, want %s", b.engineLog, b.actions(), want)
 			}
@@ -39,7 +39,7 @@ func TestContainerActionFromTheDetailGoesToItsEngine(t *testing.T) {
 	b := twoEnginesContainers()
 	m := ctModel(t, b)
 	selectIn(t, m, ctAlice, "example-cache")
-	send(m, "enter", "X", "y")
+	send(m, "enter", "S", "y")
 	if want := "ctstop:a11ce0000001@" + ctAlice; !slices.Contains(b.engineLog, want) {
 		t.Fatalf("engine log %v, want %s", b.engineLog, want)
 	}
@@ -50,7 +50,7 @@ func TestContainerActionOnOneEngineNamesNone(t *testing.T) {
 	b := containersBackend()
 	m := ctModel(t, b)
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	if want := "ctrestart:0123456789ab@"; !slices.Contains(b.engineLog, want) {
 		t.Fatalf("engine log %v, want %s", b.engineLog, want)
 	}
@@ -61,7 +61,7 @@ func TestContainerActionWithoutRootNamesTheEngine(t *testing.T) {
 	b := twoEnginesContainers()
 	m, f := sudoCtModel(t, b, ctReport("example-cache"))
 	selectIn(t, m, ctAlice, "example-cache")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	want := []string{"container", "restart", "--yes", "--output", "json", "--engine", ctAlice, "--", "a11ce0000001"}
 	if len(f.reqs) != 1 || !slices.Equal(f.reqs[0].Args, want) || len(b.actions()) != 0 {
 		t.Fatalf("requests %+v, want %q", f.reqs, want)
@@ -72,7 +72,7 @@ func TestContainerActionWithoutRootNamesTheEngine(t *testing.T) {
 func TestContainerActionWithoutRootOnOneEngineNamesNone(t *testing.T) {
 	m, f := sudoCtModel(t, containersBackend(), ctReport("demo-stack-app-1"))
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	if len(f.reqs) != 1 || slices.Contains(f.reqs[0].Args, "--engine") {
 		t.Fatalf("requests %+v", f.reqs)
 	}

@@ -53,15 +53,15 @@ func commandStates() []commandState {
 	states = append(states, commandState{"file browser", demoBackend, browser, false},
 		commandState{"file preview", demoBackend, preview, false})
 	// The browser over a stack folder and the masked preview of its secrets.env, over the invented stack folder.
-	secrets := []string{"up", "Q"}
+	secrets := []string{"up", "I"}
 	for _, name := range []string{"demo-stack", "secrets.env"} {
 		secrets = append(append(append(secrets, "/"), typed(name)...), "enter", "enter")
 	}
 	// The changes of a stack folder and the diff of one of its files.
-	return append(states, commandState{"stack file browser", stackFilesBackend, []string{"up", "Q"}, false},
+	return append(states, commandState{"stack file browser", stackFilesBackend, []string{"up", "I"}, false},
 		commandState{"stack secrets preview", stackFilesBackend, secrets, false},
-		commandState{"stack changes", changesBackend, []string{"up", "="}, false},
-		commandState{"stack diff", changesBackend, []string{"up", "=", "enter"}, false})
+		commandState{"stack changes", changesBackend, []string{"up", "N"}, false},
+		commandState{"stack diff", changesBackend, []string{"up", "N", "enter"}, false})
 }
 
 // release drops the timer record the test models keep in a global map, which would hold every model of the

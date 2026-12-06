@@ -2,7 +2,7 @@
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                         [ ^ Registries prüfen ] [ E Einstellungen entfernen ] [ o Log ]
+                                                         [ G Registries prüfen ] [ s Einstellungen entfernen ] [ o Log ]
   mail-relay                                                                                                            
                                                                                                                         
   Modus    manuell                                                                                                      
@@ -11,7 +11,7 @@
                                                                                                                         
 ╭─ Gestoppt ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Gestoppt seit 10-29 16:40                                                                                            │
-│ Der Stack bleibt gestoppt: Commits, das Wartungsfenster und Updates lassen ihn aus. S startet ihn und hebt die       │
+│ Der Stack bleibt gestoppt: Commits, das Wartungsfenster und Updates lassen ihn aus. s startet ihn und hebt die       │
 │ Markierung auf.                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Image-Versionen ────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -44,4 +44,4 @@
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Nicht geprüft.                                                                                                       │
-e Update-Regeln  b Backup  I Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   
+e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

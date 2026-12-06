@@ -1,7 +1,7 @@
 ◆ qhost  ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
 ────────────────────────────────────────────────────────
-  [ p pause ] [ = Änderungen ] [ u update ] [ a deploy ]
+  [ p pause ] [ N Änderungen ] [ u update ] [ a deploy ]
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
   ▾ [ ] ■ /srv/local-example (0)   lokal               …

@@ -6,7 +6,7 @@
   ║ / suchen…                                        ║──
 > ║                                                  ║u…
   ║ Dieser Bildschirm                                ║  
-  ║ > $          Alle prüfen                         ║  
+  ║ > K          Alle prüfen                         ║  
   ║ >            Sucht in den Registries nach        ║er
   ║ >            neueren Images aller Stacks jeder   ║  
   ║ >            Engine.                             ║u…
@@ -29,7 +29,7 @@
   ║   a          deploy                              ║  
   ║              Rollt den Stack sofort aus seinem   ║  
   ║              Repository aus.                     ║  
-  ║   ^          Registries prüfen                   ║  
+  ║   G          Registries prüfen                   ║  
   ║              Sucht in den Registries nach        ║  
   ║              neueren Images des Stacks.          ║  
   ║   p          pause                               ║  

@@ -2,8 +2,8 @@
    1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                                                                 
-  G öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; :doctor
-  öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: System, Log zeigt es (H wählt den Dienst).           
+  O öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; :doctor
+  öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: System, Log zeigt es (I wählt den Dienst).           
   Auf der Kommandozeile: qhost doctor, journalctl -u qhost-deploy                                                       
                                                                                                                         
                                                                                                                         
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-G Befunde zeigen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                                   1/6
+O Befunde zeigen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                                   1/6

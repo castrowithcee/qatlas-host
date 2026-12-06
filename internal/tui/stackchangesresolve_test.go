@@ -31,6 +31,15 @@ func markConflict(t *testing.T, m *Model, file string) {
 	t.Fatalf("could not mark %s:\n%s", file, m.render())
 }
 
+// The action overview of the conflict list keeps the sentence of editing the conflict file, though the key is the
+// standard edit.
+func TestOverviewOfAConflictNamesTheEditOfTheConflictFile(t *testing.T) {
+	m, _ := changesModel(t, mergeBackend(), false)
+	markConflict(t, m, envFile)
+	send(m, "k")
+	containsFlat(t, m, "Edits the marked conflict file in the editor, then settles it with the result, after asking.")
+}
+
 // The keys that settle a merge exist only for a merge in conflict, on a conflict file; a rebase has the abort alone.
 func TestResolveActionsOnlyForAMergeConflict(t *testing.T) {
 	m, _ := changesModel(t, mergeBackend(), false)
@@ -65,7 +74,7 @@ func TestResolveActionsOnlyForAMergeConflict(t *testing.T) {
 
 	de := newTestModel(t, i18n.German, mergeBackend(), wideWidth, 40)
 	de.euid = func() int { return 1000 }
-	send(de, "up", "=")
+	send(de, "up", "N")
 	markConflict(t, de, envFile)
 	containsFlat(t, de, "Meins nehmen", "Ihres nehmen", "Bearbeiten")
 }

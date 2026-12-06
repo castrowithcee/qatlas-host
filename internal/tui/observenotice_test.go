@@ -16,8 +16,8 @@ var observeAsks = []struct {
 	keys   []string
 	en, de string
 }{
-	{"stop", keys("X"), "Stopping turns off the monitoring", "Stoppen schaltet die Überwachung ab"},
-	{"restart", keys("Z"), "interrupts a data migration", "unterbricht eine Datenmigration"},
+	{"stop", keys("S"), "Stopping turns off the monitoring", "Stoppen schaltet die Überwachung ab"},
+	{"restart", keys("ctrl+r"), "interrupts a data migration", "unterbricht eine Datenmigration"},
 	{"deploy", keys("a"), "A run ends the observation", "Ein Lauf beendet die Beobachtung"},
 	{"rollback", seq(rollbackFromRuns, keys("v")), "The return is a run", "Der Rückweg ist ein Lauf"},
 	{"restore", seq(toRestore, keys("enter")), "Restoring replaces the current data", "Wiederherstellen ersetzt die aktuellen Daten"},
@@ -85,7 +85,7 @@ func TestAnObservationDoesNotBlockTheAction(t *testing.T) {
 	b := observedBackend(true)
 	m := newTestModel(t, i18n.English, b, wideWidth, 60)
 	m.euid = func() int { return 0 }
-	drain(m, press(m, "X", "y"))
+	drain(m, press(m, "S", "y"))
 	if got := b.actions(); len(got) != 1 || got[0] != "stop:demo-stack" {
 		t.Fatalf("calls = %v", got)
 	}

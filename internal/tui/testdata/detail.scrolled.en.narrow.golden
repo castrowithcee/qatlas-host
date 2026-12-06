@@ -13,4 +13,4 @@
 │   1.5.0  Spring release  2026-10-29                  │
 │     Adds a dark theme.                               │
 │                                                      │
-^ check registries  R reload  q quit  ? help  k actions 
+G check registries  R reload  q quit  ? help  k actions 

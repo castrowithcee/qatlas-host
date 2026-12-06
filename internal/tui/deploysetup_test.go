@@ -96,7 +96,7 @@ func TestNotSetUpShowsHowToSetUpInEveryDockerArea(t *testing.T) {
 		m, _ := notSetUpModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, goldenRows)
 		send(m, area)
 		screen := m.render()
-		for _, want := range []string{"The deploy service is not set up yet", "G sets it up"} {
+		for _, want := range []string{"The deploy service is not set up yet", "O sets it up"} {
 			if !strings.Contains(screen, want) {
 				t.Errorf("area %s lacks %q:\n%s", area, want, screen)
 			}
@@ -110,7 +110,7 @@ func TestNotSetUpShowsHowToSetUpInEveryDockerArea(t *testing.T) {
 func TestSetupAsksWithCommandsAndRunsOnlyAfterYes(t *testing.T) {
 	d := newFakeDeploy()
 	m, b := notSetUpModel(t, i18n.English, d, 0, wideWidth, 24)
-	send(m, "G", "y")
+	send(m, "O", "y")
 	screen := m.render()
 	for _, want := range []string{"Set up the deploy service now?", "$ systemd-tmpfiles --create", "$ systemctl enable --now qhost-deploy"} {
 		if !strings.Contains(screen, want) {
@@ -121,7 +121,7 @@ func TestSetupAsksWithCommandsAndRunsOnlyAfterYes(t *testing.T) {
 	if d.ran != 0 || m.modal != nil {
 		t.Fatal("cancel ran the setup or left the question open")
 	}
-	send(m, "G", "y")
+	send(m, "O", "y")
 	b.statusErr = nil
 	drain(m, press(m, "y"))
 	if d.ran != 1 {
@@ -140,7 +140,7 @@ func TestSetupFailureIsShown(t *testing.T) {
 	d := newFakeDeploy()
 	d.runErr = errors.New("systemd-tmpfiles: exit status 1")
 	m, _ := notSetUpModel(t, i18n.English, d, 0, wideWidth, 24)
-	send(m, "G", "y")
+	send(m, "O", "y")
 	drain(m, press(m, "y"))
 	if screen := m.render(); !strings.Contains(screen, "systemd-tmpfiles: exit status 1") || !m.notSetUp {
 		t.Fatalf("failure not shown:\n%s", screen)
@@ -178,7 +178,7 @@ func TestGoldenSetupConfirmation(t *testing.T) {
 		for size, wh := range setupSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m, _ := notSetUpModel(t, lang, newFakeDeploy(), 0, wh[0], wh[1])
-				send(m, "G", "y")
+				send(m, "O", "y")
 				screen := m.render()
 				checkScreen(t, screen, wh[0], wh[1])
 				checkGolden(t, "deploy.setup.confirm."+name+"."+size+".golden", screen+"\n")
@@ -192,7 +192,7 @@ func TestGoldenSetupSudoConfirmation(t *testing.T) {
 		for size, wh := range setupSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m, _ := notSetUpModel(t, lang, newFakeDeploy(), 1000, wh[0], wh[1])
-				send(m, "G", "y")
+				send(m, "O", "y")
 				screen := m.render()
 				checkScreen(t, screen, wh[0], wh[1])
 				checkGolden(t, "deploy.setup.sudo."+name+"."+size+".golden", screen+"\n")
@@ -231,14 +231,14 @@ func TestInstanceSetupIsOfferedInStacksOfARunningHost(t *testing.T) {
 	if screen := m.render(); !strings.Contains(screen, "set up deploy service") {
 		t.Fatalf("no hint for the setup:\n%s", screen)
 	}
-	send(m, "G")
+	send(m, "O")
 	contains(t, m, "Which deploy service do you want to set up?", "system engine", "rootless engine")
 }
 
 func TestInstanceSetupListsUsersAndAsksWithWarningAndSteps(t *testing.T) {
 	d := instanceDeploy()
 	m, b := instanceModel(t, i18n.English, d, 0, wideWidth, 30)
-	send(m, "G", "r")
+	send(m, "O", "r")
 	contains(t, m, "with an engine: demo_ops, bob")
 	send(m, "d", "e", "m", "o", "_", "o", "p", "s", "enter")
 	contains(t, m, "Set up the deploy service for the", "! demo_ops is an",
@@ -251,7 +251,7 @@ func TestInstanceSetupListsUsersAndAsksWithWarningAndSteps(t *testing.T) {
 		t.Fatal("cancel ran the setup or left the question open")
 	}
 	_ = b
-	send(m, "G", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
+	send(m, "O", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
 	drain(m, press(m, "y"))
 	if d.ran != 1 || d.ranFor[0] != "demo_ops" {
 		t.Fatalf("setup ran %d times for %v", d.ran, d.ranFor)
@@ -264,7 +264,7 @@ func TestInstanceSetupAcceptsATypedNameOutsideTheList(t *testing.T) {
 	d.users = nil
 	d.instanceCommands["carol"] = []string{"loginctl enable-linger carol"}
 	m, _ := instanceModel(t, i18n.English, d, 0, wideWidth, 30)
-	send(m, "G", "r")
+	send(m, "O", "r")
 	contains(t, m, "no user with an engine found")
 	send(m, "c", "a", "r", "o", "l", "enter")
 	contains(t, m, "rootless engine of carol", "$ loginctl enable-linger carol")
@@ -273,7 +273,7 @@ func TestInstanceSetupAcceptsATypedNameOutsideTheList(t *testing.T) {
 func TestInstanceSetupShowsRefusalWithReason(t *testing.T) {
 	d := instanceDeploy()
 	m, _ := instanceModel(t, i18n.English, d, 0, wideWidth, 30)
-	send(m, "G", "r", "b", "o", "b", "enter")
+	send(m, "O", "r", "b", "o", "b", "enter")
 	if m.modal != nil || d.ran != 0 {
 		t.Fatal("a refused user got a question")
 	}
@@ -284,7 +284,7 @@ func TestRepeatedInstanceSetupSaysThereIsNothingToDo(t *testing.T) {
 	d := instanceDeploy()
 	d.instanceCommands["demo_ops"] = nil
 	m, _ := instanceModel(t, i18n.English, d, 0, wideWidth, 30)
-	send(m, "G", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
+	send(m, "O", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
 	if m.modal != nil || d.ran != 0 {
 		t.Fatal("a finished setup asked again")
 	}
@@ -295,7 +295,7 @@ func TestSystemSetupOfARunningHostSaysThereIsNothingToDo(t *testing.T) {
 	d := instanceDeploy()
 	d.commands = nil
 	m, _ := instanceModel(t, i18n.English, d, 0, wideWidth, 30)
-	send(m, "G", "y")
+	send(m, "O", "y")
 	contains(t, m, "nothing to do")
 }
 
@@ -303,7 +303,7 @@ func TestInstanceSetupOnAHostWithoutServiceKeepsTheSetupScreen(t *testing.T) {
 	d := instanceDeploy()
 	d.installed = false
 	m, _ := notSetUpModel(t, i18n.English, d, 0, wideWidth, 30)
-	send(m, "G", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
+	send(m, "O", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
 	drain(m, press(m, "y"))
 	if !m.notSetUp {
 		t.Fatal("an instance of a rootless engine marked the service of the system engine as set up")
@@ -312,9 +312,9 @@ func TestInstanceSetupOnAHostWithoutServiceKeepsTheSetupScreen(t *testing.T) {
 
 func TestGoldenInstanceSetup(t *testing.T) {
 	steps := map[string][]string{
-		"choose": {"G"},
-		"user":   {"G", "r"},
-		"ask":    {"G", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter"},
+		"choose": {"O"},
+		"user":   {"O", "r"},
+		"ask":    {"O", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter"},
 	}
 	for step, keys := range steps {
 		for name, lang := range goldenLangs {
@@ -338,14 +338,14 @@ func TestSetupWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 	m, b := notSetUpModel(t, i18n.English, d, 1000, wideWidth, 30)
 	f := &fakeRoot{report: setupJSON}
 	m.root = f.hook()
-	send(m, "G", "y")
+	send(m, "O", "y")
 	contains(t, m, "Set up the deploy service now?", "$ systemd-tmpfiles --create",
 		"$ sudo qhost deploy-service setup", "--confirm --yes --output")
 	send(m, "n")
 	if len(f.reqs) != 0 || d.ran != 0 || m.modal != nil {
 		t.Fatalf("cancel ran something: %+v", f.reqs)
 	}
-	send(m, "G", "y")
+	send(m, "O", "y")
 	b.statusErr = nil
 	send(m, "y")
 	want := []string{"deploy-service", "setup", "--confirm", "--yes", "--output", "json"}
@@ -362,7 +362,7 @@ func TestInstanceSetupWithoutRootPassesTheUser(t *testing.T) {
 	m, _ := instanceModel(t, i18n.English, d, 1000, wideWidth, 30)
 	f := &fakeRoot{report: setupJSON}
 	m.root = f.hook()
-	send(m, "G", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
+	send(m, "O", "r", "d", "e", "m", "o", "_", "o", "p", "s", "enter")
 	contains(t, m, "$ sudo qhost deploy-service setup", "--rootless demo_ops", "--confirm --yes --output")
 	send(m, "y")
 	want := []string{"deploy-service", "setup", "--rootless", "demo_ops", "--confirm", "--yes", "--output", "json"}

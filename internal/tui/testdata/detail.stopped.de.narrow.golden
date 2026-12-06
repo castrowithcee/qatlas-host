@@ -2,7 +2,7 @@
   1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
  (Übersicht)Update-Regeln Backup Compose Prüfung        
 ────────────────────────────────────────────────────────
-                 [ E Einstellungen entfernen ] [ o Log ]
+                 [ s Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
                                                         
   Modus    manuell                                      
@@ -12,7 +12,7 @@
 ╭─ Gestoppt ───────────────────────────────────────────╮
 │ Gestoppt seit 10-29 16:40                            │
 │ Der Stack bleibt gestoppt: Commits, das              │
-│ Wartungsfenster und Updates lassen ihn aus. S        │
+│ Wartungsfenster und Updates lassen ihn aus. s        │
 │ startet ihn und hebt die Markierung auf.             │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Image-Versionen ────────────────────────────────────╮
