@@ -42,10 +42,12 @@ func (s *server) measureUsage(ctx context.Context, sp sampler) (usage.Usage, err
 	return u, nil
 }
 
-// usageResult is one beat of the hub: a measurement, or the error of a failed one.
+// usageResult is one beat of the hub: a measurement, or the error of a failed one, and the number of the beat
+// in the current run.
 type usageResult struct {
-	u   usage.Usage
-	err error
+	u    usage.Usage
+	err  error
+	beat int
 }
 
 // usageHub measures the load once per beat for all open streams. It runs only while a stream is subscribed,
@@ -93,13 +95,13 @@ func (h *usageHub) run(ctx context.Context) {
 	sp := h.s.newSampler()
 	ticks, stop := h.s.ticker(measureInterval)
 	defer stop()
-	for {
+	for beat := 1; ; beat++ {
 		u, err := h.s.measureUsage(ctx, sp)
 		if ctx.Err() != nil {
 			return
 		}
 		// A failed measurement goes to the streams like a good one and ends them; the run goes on for the next.
-		h.publish(ctx, usageResult{u, err})
+		h.publish(ctx, usageResult{u, err, beat})
 		select {
 		case <-ctx.Done():
 			return
