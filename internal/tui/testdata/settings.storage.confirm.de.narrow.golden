@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+4 Webhooks Backups Host-Kanäle(Speicher)Bereiche    
+────────────────────────────────────────────────────────
+                                         [ u aufräumen ]
+  DIENST         NAME                GRÖßE  AUFBEWAHRUNG
+  ──────────────────────────────────────────────────────
+> ╔═ Gespeicherte Daten aufräumen ═══════════════════╗i…
+  ║ ⚠ Alles löschen, was in einem Speicher älter ist ║  
+  ║   als seine Aufbewahrung, und den Platz          ║  
+  ║   zurückgeben?                                   ║e 
+  ║                                                  ║  
+  ║ Nur Abgelaufenes wird gelöscht, und es ist       ║  
+  ║ endgültig weg. Ein Speicher ohne Aufbewahrung    ║  
+  ║ behält alles. Backups eines Stacks folgen weiter ║  
+  ║ den Regeln ihres Stacks.                         ║  
+  ║ $ sudo qhost storage clean --yes --output json   ║  
+  ║                                                  ║  
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+? Hilfe  k Aktionen                                  1/4

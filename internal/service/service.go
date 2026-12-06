@@ -285,6 +285,11 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerGrantCommands(registry, grantSvc); err != nil {
 		return err
 	}
+	if cfg.StateDir != "" {
+		if err := registerStorageCommands(registry, &storageService{stateDir: cfg.StateDir, sources: eng, logs: logs, backups: cfg.Backups, now: grantNow}); err != nil {
+			return err
+		}
+	}
 	repo.stopped = func(name string) *control.HoldInfo {
 		if st, ok, err := eng.Stack(name); err == nil && ok && st.Stopped != nil {
 			return &control.HoldInfo{Since: st.Stopped.Since}
@@ -328,29 +333,14 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	defer func() { <-engineDone }()
 	defer background(ctx, mon.run)()
 	defer background(ctx, cfg.Sizes.Run)()
-	windowDone := make(chan struct{})
-	go func() {
-		defer close(windowDone)
-		win.sched.Run(ctx)
-	}()
-	defer func() { <-windowDone }()
+	defer background(ctx, win.sched.Run)()
 	if cfg.pollHook != nil {
 		cfg.pollHook(poll)
 	}
-	pollDone := make(chan struct{})
-	go func() {
-		defer close(pollDone)
-		poll.run(ctx)
-	}()
-	defer func() { <-pollDone }()
+	defer background(ctx, poll.run)()
 	if cfg.HookDir != "" {
 		marks := newMarkerService(cfg.HookDir, cfg.Clock, cfg.HookInterval, poll.CheckStack, log)
-		marksDone := make(chan struct{})
-		go func() {
-			defer close(marksDone)
-			marks.run(ctx)
-		}()
-		defer func() { <-marksDone }()
+		defer background(ctx, marks.run)()
 	}
 	if cfg.registryHook != nil {
 		cfg.registryHook(registry)

@@ -53,7 +53,7 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaStacks), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
 		// The System area reads the invented account files and has no way to run anything as root.
-		accounts: testAccounts(false)})
+		accounts: testAccounts(false), hostStorage: hostStorageOf(b)})
 	if err != nil {
 		t.Fatal(err)
 	}

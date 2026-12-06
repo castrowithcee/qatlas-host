@@ -1,0 +1,112 @@
+package formatnum
+
+import (
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+)
+
+// overview says where the storage overview of a service shows each store of the inventory: the service that
+// reports it, the key it reports it under (a file or folder below its state folder), and the packages whose
+// sources hold the key. A store that no overview shows has a Reason instead.
+var overview = map[string]struct {
+	Service, Key, Reason string
+	Dirs                 []string
+}{
+	"notify.json":         {Service: "deploy", Key: "notify.json", Dirs: []string{"service"}},
+	"notify-updates.json": {Service: "deploy", Key: "notify-updates.json", Dirs: []string{"service"}},
+	"sources.json":        {Service: "deploy", Key: "sources.json", Dirs: []string{"service"}},
+	"window.json":         {Service: "deploy", Key: "window.json", Dirs: []string{"service"}},
+	"sizes.json":          {Service: "deploy", Key: "sizes.json", Dirs: []string{"service"}},
+	"grants.json":         {Service: "deploy", Key: "grants.json", Dirs: []string{"service"}},
+	"deploy/state.json":   {Service: "deploy", Key: "deploy/state.json", Dirs: []string{"service"}},
+
+	"deploy/runs/<run>.log (first line)":               {Service: "deploy", Key: "deploy/runs", Dirs: []string{"service"}},
+	"<stack>/<id>/meta.json":                           {Service: "deploy", Key: "backups", Dirs: []string{"service"}},
+	"<owner>_<repo>.json":                              {Service: "deploy", Key: "changelog-cache", Dirs: []string{"service"}},
+	"service-log/<id>.jsonl (first line)":              {Service: "deploy", Key: "service-log", Dirs: []string{"service"}},
+	"deploylog <state>/audit/<day>.jsonl (every line)": {Service: "deploy", Key: "audit", Dirs: []string{"service"}},
+	"auditlog <state>/audit/<day>.jsonl (every line)":  {Service: "host", Key: "logs", Dirs: []string{"hostservice"}},
+
+	"proposals/<id>.json":                     {Service: "host", Key: "proposals", Dirs: []string{"hostservice"}},
+	"proposal-commands.json":                  {Service: "host", Key: "proposal-commands.json", Dirs: []string{"hostservice"}},
+	"notify-follow.json":                      {Service: "deploy", Key: "notify-follow.json", Dirs: []string{"notifier"}},
+	"notify-follow-allow.json (host service)": {Service: "host", Key: "notify-follow-allow.json", Dirs: []string{"notifier"}},
+	"notify-channels.json (host service)":     {Service: "host", Key: "notify-channels.json", Dirs: []string{"notifier"}},
+	"usage-history.json":                      {Service: "host", Key: "usage-history.json", Dirs: []string{"hostservice", "host/usagehistory"}},
+	"metrics.db (SQLite: application_id, then the migration history)": {Service: "host", Key: "metrics.db", Dirs: []string{"hostservice"}},
+
+	"/etc/qhost-deploy/window.json":                                {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost-deploy/backup.json":                                {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost/areas.json":                                        {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost/schedule.json":                                     {Reason: "a file below /etc, which no service keeps data in"},
+	"/var/spool/qhost-events/<instance>/<time>-<id>.json":          {Reason: "events a deploy instance hands to the host service, removed once read; no state folder"},
+	"notify-import.json (host service, handed over by the update)": {Reason: "handed over once by an update and removed by the host service when it took the channels"},
+	"/etc/qhost-hook/config.json":                                  {Reason: "a file below /etc, which no service keeps data in"},
+	".qatlas/qhost/<stack>.yaml":                                   {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
+	".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)":     {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
+	"journal/<id>.json":                                            {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},
+	"stacks-repo.json (earlier format, read for the transition)":   {Reason: "a format of an earlier release that is only read"},
+}
+
+// stringLiterals returns every string literal of the non-test sources in the packages below internal/.
+func stringLiterals(t *testing.T, dirs []string) map[string]bool {
+	t.Helper()
+	out := map[string]bool{}
+	for _, dir := range dirs {
+		files, err := filepath.Glob(filepath.Join("..", filepath.FromSlash(dir), "*.go"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, path := range files {
+			if strings.HasSuffix(path, "_test.go") {
+				continue
+			}
+			f, err := parser.ParseFile(token.NewFileSet(), path, nil, 0)
+			if err != nil {
+				t.Fatal(err)
+			}
+			ast.Inspect(f, func(n ast.Node) bool {
+				if lit, ok := n.(*ast.BasicLit); ok && lit.Kind == token.STRING {
+					out[strings.Trim(lit.Value, "\"`")] = true
+				}
+				return true
+			})
+		}
+	}
+	return out
+}
+
+// Every store of the inventory shows in the storage overview of the service that keeps it, or is named here
+// with the reason no overview can show it. A new store needs a line in overview.
+func TestEveryStoreOfTheInventoryIsInAnOverviewOrExcused(t *testing.T) {
+	seen := map[string]bool{}
+	for _, s := range stores {
+		// The two action logs share a file name, so they are told apart by their package.
+		name := s.File
+		if _, ok := overview[s.Package+" "+s.File]; ok {
+			name = s.Package + " " + s.File
+		}
+		seen[name] = true
+		o, ok := overview[name]
+		switch {
+		case !ok:
+			t.Errorf("%s is neither in a storage overview nor excused", s.File)
+		case o.Reason != "" && o.Key != "":
+			t.Errorf("%s has a key and a reason", s.File)
+		case o.Reason == "" && !stringLiterals(t, o.Dirs)[o.Key]:
+			t.Errorf("%s: the key %q is not in the sources of %s", s.File, o.Key, strings.Join(o.Dirs, ", "))
+		case o.Reason == "" && !slices.Contains([]string{"host", "deploy"}, o.Service):
+			t.Errorf("%s: unknown service %q", s.File, o.Service)
+		}
+	}
+	for file := range overview {
+		if !seen[file] {
+			t.Errorf("overview names %s, which is not in the inventory", file)
+		}
+	}
+}

@@ -97,6 +97,8 @@ type config struct {
 	rel       releaseState
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
+	// hostStorage reads the stores of the host service; nil when the interface cannot reach it.
+	hostStorage HostStorage
 }
 
 // Model is the state of the interface. An action reaches the service only after the person confirmed it; the
@@ -226,6 +228,8 @@ type Model struct {
 	rel       releaseState
 	// updatedTo is the version this run installed; this interface still runs the old one.
 	updatedTo string
+	// hostStorage reads the stores of the host service, nil when the interface cannot reach it.
+	hostStorage HostStorage
 	// usageSrc reads the load of the host, nil when the interface cannot reach it; send puts a message into the
 	// event loop from a goroutine and stays nil in tests.
 	usageSrc HostUsage
@@ -263,7 +267,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, selfCheck: c.selfCheck, rel: c.rel}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -726,7 +730,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun:
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean:
 			switch m.area {
 			case areaSystem:
 				if cmd, handled := m.systemAction(id); handled {

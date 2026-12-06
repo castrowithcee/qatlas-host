@@ -53,6 +53,7 @@ qhost proposal withdraw <id>
 
 - Host administration (users, groups, folders, files, load and its history, changes with journal and undo): `qhost help host-admin`.
 - Deployment (stacks, sources, runs, updates, backups, settings): `qhost help runs`, `qhost help stack-settings`, `qhost help sources` and `qhost help backups`.
+- Data the services keep (size, oldest entry, retention, cleanup): `qhost help stored-data`.
 - Operation of qhost itself (status, doctor, diagnosis, log, self-update): `qhost help troubleshooting` and `qhost --help`.
 - Grants for stack actions: `qhost help grants`.
 - Proposals: `qhost help proposals`.

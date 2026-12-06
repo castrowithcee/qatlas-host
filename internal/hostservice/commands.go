@@ -57,6 +57,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
+	st := storage{s: s, props: store}
 	for _, c := range []struct {
 		name, action string
 		class        control.Class
@@ -87,6 +88,8 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.VaultModeCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultMode},
 		{control.VaultPassphraseCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultPassphrase},
 		{control.VaultRecoveryCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultRecovery},
+		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
+		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err

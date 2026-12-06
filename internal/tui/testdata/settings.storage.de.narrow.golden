@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+4 Webhooks Backups Host-Kanäle(Speicher)Bereiche    
+────────────────────────────────────────────────────────
+                                         [ u aufräumen ]
+  DIENST         NAME                GRÖßE  AUFBEWAHRUNG
+  ──────────────────────────────────────────────────────
+> Host           Usage history     3.0 MiB  raw 24h, mi…
+  Host           Host change rec…  4.0 KiB  keine       
+  Deploy system  Action log        2.0 KiB  90d         
+  Deploy system  Run history          10 B  50 Einträge 
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

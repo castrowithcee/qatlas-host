@@ -23,6 +23,7 @@ const (
 	pageHooks      settingsPage = "webhooks"
 	pageBackups    settingsPage = "backups"
 	pageHostNotify settingsPage = "hostnotifications"
+	pageStorage    settingsPage = "storage"
 	pageAreas      settingsPage = "areas"
 )
 
@@ -40,6 +41,7 @@ var settingsPages = []settingsEntry{
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
 	{pageHostNotify, textPageHostNotify},
+	{pageStorage, textPageStorage},
 	{pageAreas, textPageAreas},
 }
 
@@ -105,6 +107,11 @@ type settingsState struct {
 	// backups is the read of the backup switch of the host, backupInfo what it answered.
 	backups    part
 	backupInfo HostBackupInfo
+
+	// storage is the read of the Storage page, stores what the services answered and storeList their stores.
+	storage   part
+	stores    storageList
+	storeList *kittui.List
 
 	// vault is the read of the vault of the host service for the Host channels page, vaultInfo what it answered.
 	vault     part
@@ -197,6 +204,9 @@ func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, e
 		return nil, err
 	}
 	s.notifyList.SetFocused(true)
+	if s.storeList, err = newStorageList(keys.Page(onStorage), text); err != nil {
+		return nil, err
+	}
 	return s, nil
 }
 
@@ -207,6 +217,8 @@ func (s *settingsState) activeList() *kittui.List {
 		return s.credList
 	case pageNotify, pageHostNotify:
 		return s.notifyList
+	case pageStorage:
+		return s.storeList
 	}
 	return nil
 }
@@ -302,6 +314,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
 		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
+	case pageStorage:
+		return read(&s.storage, m.storageReader())
 	}
 	return nil
 }
@@ -319,6 +333,8 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.hooks
 	case pageBackups:
 		return &s.backups
+	case pageStorage:
+		return &s.storage
 	}
 	return nil
 }
@@ -339,54 +355,26 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	p.loading = false
 	p.err = msg.err
 	p.loaded = msg.err == nil
+	if msg.err != nil {
+		return
+	}
 	switch res := msg.res.(type) {
 	case control.CredentialListResult:
-		if msg.err == nil {
-			m.setCredentials(res.Credentials)
-		}
+		m.setCredentials(res.Credentials)
 	case windowAnswer:
-		if msg.err == nil {
-			s.windows, s.sched = res.windows, res.sched
-			m.refreshPageForm(formWindowHost)
-		}
+		s.windows, s.sched = res.windows, res.sched
+		m.refreshPageForm(formWindowHost)
 	case notifyPage:
-		if msg.err == nil {
-			m.setChannels(res.list.Channels)
-			s.follow, s.followKnown = res.follow, res.known
-		}
+		m.setChannels(res.list.Channels)
+		s.follow, s.followKnown = res.follow, res.known
 	case HookServiceInfo:
-		if msg.err == nil {
-			s.hookInfo = res
-			m.refreshPageForm(formHookListen)
-		}
+		s.hookInfo = res
+		m.refreshPageForm(formHookListen)
 	case HostBackupInfo:
 		s.backupInfo = res
+	case storageList:
+		m.setStores(res)
 	}
-}
-
-func (m *Model) setCredentials(list []control.CredentialInfo) {
-	s := m.set
-	s.credRead = list
-	s.credData = map[kittui.ItemID]control.CredentialInfo{}
-	items := make([]kittui.ListItem, len(list))
-	for i, c := range list {
-		id := kittui.ItemID(c.Name)
-		s.credData[id] = c
-		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Modified.In(m.loc).Format(modifiedLayout)}}
-	}
-	if err := s.credList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-	}
-}
-
-// modifiedLayout is the time a credential was stored.
-const modifiedLayout = "2006-01-02 15:04"
-
-// selectedCredential is the credential under the cursor.
-func (m *Model) selectedCredential() (control.CredentialInfo, bool) {
-	id, ok := m.set.credList.Selected()
-	c, found := m.set.credData[id]
-	return c, ok && found
 }
 
 // settingsKey acts on the key of an action of the Settings area; handled is false for a key that is none.
@@ -788,6 +776,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.hookHints()...)
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
+	case pageStorage:
+		own = append(own, m.storageHints()...)
 	case pageAreas:
 		own = append(own, m.areaHints()...)
 	}

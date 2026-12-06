@@ -126,6 +126,8 @@ const (
 	actWork kittui.ActionID = "work"
 	// actCancelRun ends the run of a stack that is going.
 	actCancelRun kittui.ActionID = "cancelrun"
+	// actStorageClean applies the retention of every store on Settings > Storage.
+	actStorageClean kittui.ActionID = "storageclean"
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
@@ -228,7 +230,7 @@ func keyTable(areas ...int) []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), vaultKeys()...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), storageKeys()...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.

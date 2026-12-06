@@ -48,7 +48,7 @@ func (m *Model) settingsEngine() string {
 
 // instanceChosen reports whether the page has an instance to act on: always with one deploy service.
 func (m *Model) instanceChosen() bool {
-	return m.instances() == nil || m.settingsEngine() != ""
+	return m.instances() == nil || m.settingsEngine() != "" || !chooses(m.set.page)
 }
 
 // settingsCtx is the context of a call of the page: it names the instance when there are several.
@@ -94,6 +94,9 @@ func (m *Model) nextInstance() tea.Cmd {
 
 // instanceLines are the lines above a page with the settings of one instance: which one it shows.
 func (m *Model) instanceLines(width int) []string {
+	if m.set.page == pageStorage {
+		return m.storageHead(width)
+	}
 	if m.instances() == nil || !chooses(m.set.page) {
 		return nil
 	}

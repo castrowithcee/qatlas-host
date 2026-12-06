@@ -45,6 +45,10 @@ const (
 	OperationVaultRead   = "vault.read"
 	OperationVaultUnlock = "vault.unlock"
 	OperationVaultChange = "vault.change"
+	// OperationStorageRead is a read of the overview of the stored data; OperationStorageCleanup is root's
+	// cleanup of expired data.
+	OperationStorageRead    = "storage.read"
+	OperationStorageCleanup = "storage.cleanup"
 )
 
 // knownOperations is every action Validate accepts, so a new one is added here.
@@ -54,6 +58,7 @@ var knownOperations = map[string]bool{
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
+	OperationStorageRead: true, OperationStorageCleanup: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.
