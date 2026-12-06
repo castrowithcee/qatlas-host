@@ -1839,6 +1839,11 @@ const ProposalKindWindow = "window"
 // arguments of NotifyAddCommand without their secret parts.
 const ProposalKindNotifyChannel = "notify-channel"
 
+// ProposalKindHostNotifyChannel proposes a notification channel of the host; its content is a
+// ProposalNotifyChannel, without secret parts like ProposalKindNotifyChannel. The host service keeps these
+// proposals, and approving one adds the channel to the host, not to a deploy instance.
+const ProposalKindHostNotifyChannel = "host-notify-channel"
+
 // ProposalKindUpdateVersion proposes moving one image version variable of a stack to a version its update check
 // offers, also above the stack's ceiling; its content is a ProposalUpdateVersion. Approving it runs what
 // UpdateRunCommand runs with Version and Variable.

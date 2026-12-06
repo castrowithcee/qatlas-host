@@ -49,14 +49,17 @@ func proposalCommands(add func(name, action string, class control.Class, h contr
 // content strictly, refuses a password by name, and checks the action, its arguments and keys with check, which
 // reads nothing from the host and runs nothing. ProposalKindCommand is accepted only while commandsEnabled
 // says the switch is on.
-func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool, error)) proposals.Normalizer {
+func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool, error), channelKnown func(string) (bool, error)) proposals.Normalizer {
 	return func(_ context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 		if kind == control.ProposalKindCommand {
 			return normalizeCommandProposal(content, commandsEnabled)
 		}
+		if kind == control.ProposalKindHostNotifyChannel {
+			return normalizeNotifyProposal(content, channelKnown)
+		}
 		if kind != control.ProposalKindHostChange {
-			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s and %s only, not %q",
-				control.ProposalKindHostChange, control.ProposalKindCommand, proposals.Printable(kind))
+			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s and %s only, not %q",
+				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel, proposals.Printable(kind))
 		}
 		var members map[string]json.RawMessage
 		if err := json.Unmarshal(content, &members); err != nil {
