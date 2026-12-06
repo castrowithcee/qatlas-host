@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 	"github.com/castrowithcee/qatlas-host/internal/updates"
@@ -40,6 +41,10 @@ type windowService struct {
 	checkFailed func(stack, reason string, inRow int)
 	// results are the notes of the opening that runs, see record; only run touches them.
 	results map[string]engine.WindowResult
+	// line is the host's line of heavy tasks a run takes its turn in, nil for none; waitingFor is the kind of
+	// the task it waits for meanwhile, nil while it does not wait.
+	line       *heavy.Line
+	waitingFor atomic.Pointer[heavy.Kind]
 }
 
 // stackUpdater reports and updates the stacks a scheduled registry check found updates for: the maintenance
@@ -57,11 +62,14 @@ type stackUpdater struct {
 	promoted *promoteSeen
 }
 
-func newWindowService(stateDir, hostFile string, hostPoll time.Duration, upd *updatesService, clock window.Clock, log *slog.Logger, notify func(UpdateNotice)) (*windowService, error) {
+func newWindowService(stateDir, hostFile string, hostPoll time.Duration, heavyLine string, upd *updatesService, clock window.Clock, log *slog.Logger, notify func(UpdateNotice)) (*windowService, error) {
 	if clock == nil {
 		clock = systemClock{}
 	}
 	w := &windowService{stackUpdater: stackUpdater{upd: upd, log: log, label: "maintenance window", notify: notify, promoted: &promoteSeen{}}, clock: clock}
+	if heavyLine != "" {
+		w.line = &heavy.Line{Name: heavyLine, Clock: clock}
+	}
 	w.outcome = w.setResult
 	sched, err := window.New(window.Config{StateDir: stateDir, HostFile: hostFile, HostPoll: hostPoll, Job: w.run, Clock: clock, Logger: log})
 	if err != nil {
@@ -91,7 +99,7 @@ func (w *windowService) handleReset(_ context.Context, raw json.RawMessage) (any
 		w.log.Error("window setting not stored", "error", err)
 		return nil, errWindowUnreadable
 	}
-	return windowResult(st), nil
+	return w.result(st), nil
 }
 
 var errWindowUnreadable = control.NewError(control.CodeInternal,
@@ -106,7 +114,7 @@ func (w *windowService) handleShow(_ context.Context, raw json.RawMessage) (any,
 		w.log.Error("window setting not readable", "error", err)
 		return nil, errWindowUnreadable
 	}
-	return windowResult(st), nil
+	return w.result(st), nil
 }
 
 // handleSet validates every part before anything is stored; the texts of the answers are fixed.
@@ -128,7 +136,7 @@ func (w *windowService) handleSet(_ context.Context, raw json.RawMessage) (any, 
 		w.log.Error("window setting not stored", "error", err)
 		return nil, errWindowUnreadable
 	}
-	return windowResult(st), nil
+	return w.result(st), nil
 }
 
 // windowChange parses the parts a request names.
@@ -142,17 +150,8 @@ func (w *windowService) status() *control.WindowResult {
 	if err != nil {
 		return nil
 	}
-	res := windowResult(st)
+	res := w.result(st)
 	return &res
-}
-
-func windowResult(st window.Status) control.WindowResult {
-	return control.WindowResult{
-		Days: st.Window.Days.Names(), Start: window.FormatStart(st.Window.Start),
-		Duration: window.FormatDuration(st.Window.Duration), Zone: st.Window.Zone,
-		Origin: string(st.Origin), Warning: st.Warning,
-		Open: st.Open, OpenUntil: st.OpenUntil, NextOpening: st.Next, LastRun: st.LastRun, Running: st.Running,
-	}
 }
 
 // run is the work of one opening. Only stacks with the update trigger window are handled; the others are
@@ -166,6 +165,11 @@ func windowResult(st window.Status) control.WindowResult {
 // not be reached is asked again after the others, see retry. When the repeats end, every stack whose check still
 // carries an error is reported, see reportCheckFailed; nothing is reported when ctx has ended.
 func (w *windowService) run(ctx context.Context, open func() bool) {
+	release, ok := w.takeTurn(ctx)
+	if !ok {
+		return
+	}
+	defer release()
 	w.results = nil
 	defer w.storeResults()
 	list, err := w.upd.loadStacks("")
