@@ -160,10 +160,11 @@ func decodeWindow(r sudoRun) (any, bool) {
 		NextOpening time.Time `json:"next_opening"`
 		LastRun     time.Time `json:"last_run"`
 		Running     bool      `json:"running"`
+		WaitingFor  string    `json:"waiting_for"`
 	}
 	if !r.decode(&v) || v.Start == "" {
 		return nil, false
 	}
 	return control.WindowResult{Days: strings.Split(v.Days, ","), Start: v.Start, Duration: v.Duration, Zone: v.Zone, Origin: v.Origin,
-		Open: v.Open, OpenUntil: v.OpenUntil, NextOpening: v.NextOpening, LastRun: v.LastRun, Running: v.Running}, true
+		Open: v.Open, OpenUntil: v.OpenUntil, NextOpening: v.NextOpening, LastRun: v.LastRun, Running: v.Running, WaitingFor: v.WaitingFor}, true
 }

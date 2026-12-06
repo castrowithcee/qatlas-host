@@ -1,7 +1,8 @@
 #!/bin/sh
 # Section window: the maintenance window on a real, short window: a stack in automatic mode is updated without a
 # human, a stack in manual mode is only reported, a paused and a pinned stack stay as they are, and a change with
-# window set takes effect in the running service; outside the window, a stack in automatic mode with the update
+# window set takes effect in the running service; the window of the rootless instance, open at the same time, runs
+# before or after that of the system service, never with it; outside the window, a stack in automatic mode with the update
 # trigger interval is updated within two minutes. The host window and the own window of the rootless instance follow.
 # Then sudo qhost opens the terminal interface in a tmux pane, an update shows its changelog before it is confirmed
 # and then runs, and two ticked stacks are updated one after another with one confirmation.
@@ -12,6 +13,18 @@
 # window_log prints what the service logged about the window and the stacks since it started.
 window_log() {
 	docker exec "$host" journalctl -u qhost-deploy --no-pager -o cat
+}
+
+# window_turns prints the times, in microseconds, at which the deploy service unit $1 began and ended its turn in the
+# line of heavy tasks since $2 (seconds since the epoch), one per line.
+window_turns() {
+	docker exec "$host" journalctl -u "$1" --since "@$2" --no-pager -o json |
+		jq -r 'select((.MESSAGE | type) == "string") | select(.MESSAGE | test("turn in the line of heavy tasks (began|ended)")) | .__REALTIME_TIMESTAMP'
+}
+
+# window_turns_ended succeeds when the system service and the rootless instance each began and ended one turn since $1.
+window_turns_ended() {
+	[ "$(window_turns qhost-deploy "$1" | wc -l)" -eq 2 ] && [ "$(window_turns "qhost-deploy@$rootless_user.service" "$1" | wc -l)" -eq 2 ]
 }
 
 # window_result_updated succeeds when qhost status shows the window result updated for demo-stack.
@@ -90,6 +103,7 @@ scenario_window() {
 	[ "$head_before" = "$setup_commit" ] || fail "the stacks repository moved after the setup commit: $head_before"
 
 	step 'the window opens and updates the automatic stack by itself'
+	turns_since=$(docker exec "$host" date +%s)
 	wait_for 'the window to open' 150 window_open
 	log "scenario: window open: $(qd --output json window show | tr -d '\n ')"
 	wait_for 'the window work to finish' 300 window_done
@@ -105,6 +119,12 @@ scenario_window() {
 	[ "$(stack_field demo-stack deployed)" = "$update_commit" ] || fail "demo-stack is not recorded as deployed at $update_commit"
 	[ "$(stack_run_count demo-stack)" = "$((runs_demo_stack + 1))" ] || fail 'the window did not make exactly one run of demo-stack'
 	log "scenario: window updated demo-stack to 1.1.0 with commit $update_commit"
+
+	step 'the windows of the system service and the rootless instance, open at the same time, ran one after another'
+	wait_for 'both windows to end their turn' 60 window_turns_ended "$turns_since"
+	set -- $(window_turns qhost-deploy "$turns_since") $(window_turns "qhost-deploy@$rootless_user.service" "$turns_since")
+	[ "$2" -le "$3" ] || [ "$4" -le "$1" ] || fail "both windows held the line of heavy tasks at the same time: system $1-$2, rootless $3-$4"
+	log "scenario: window turns in microseconds: system $1-$2, rootless $3-$4"
 
 	step 'the manual stack is only reported'
 	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "the manual stack changed: $(stack_images demo-cache)"

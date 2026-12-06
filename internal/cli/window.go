@@ -53,7 +53,7 @@ func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Long: "show prints one line per deploy service: its engine, the origin of its window (host or own), the weekdays,\n" +
 			"the start time, the duration and the time zone, whether the window is open now (with open_until), when it\n" +
 			"opens next and when the work of an opening last began. The times are given in the window's time zone. A\n" +
-			"warning names a host window file that cannot be used, in which case the default window applies.\n\n" +
+			"warning names a host window file that cannot be used, in which case the default window applies. While the work of an opening waits for its turn among the heavy tasks of the host, waiting_for names what it waits for (see 'qhost help maintenance-window').\n\n" +
 			overviewEngineNote,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -206,13 +206,16 @@ func windowChange(a control.WindowSetArgs) (window.Change, error) {
 }
 
 // windowColumns are the columns of 'window show'.
-var windowColumns = []string{"engine", "origin", "days", "start", "duration", "zone", "open", "open_until", "next_opening", "last_run", "running", "warning"}
+var windowColumns = []string{"engine", "origin", "days", "start", "duration", "zone", "open", "open_until", "next_opening", "last_run", "running", "waiting_for", "warning"}
 
 func windowRow(engine string, w control.WindowResult) output.Row {
 	row := output.Row{"engine": engine, "origin": w.Origin, "days": strings.Join(w.Days, ","), "start": w.Start,
 		"duration": w.Duration, "zone": w.Zone, "open": w.Open, "next_opening": w.NextOpening.Format(time.RFC3339)}
 	if w.Running {
 		row["running"] = true
+	}
+	if w.WaitingFor != "" {
+		row["waiting_for"] = w.WaitingFor
 	}
 	if w.Warning != "" {
 		row["warning"] = w.Warning
@@ -245,6 +248,9 @@ func windowFields(w control.WindowResult) []output.Field {
 	}
 	if w.Running {
 		fields = append(fields, output.Field{Name: "running", Value: true})
+	}
+	if w.WaitingFor != "" {
+		fields = append(fields, output.Field{Name: "waiting_for", Value: w.WaitingFor})
 	}
 	if w.Warning != "" {
 		fields = append(fields, output.Field{Name: "warning", Value: w.Warning})
