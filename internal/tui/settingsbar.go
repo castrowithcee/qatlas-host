@@ -17,7 +17,7 @@ func (m *Model) settingsBarActions() []kittui.BarAction {
 	case pageWindow:
 		bar = m.windowBar(ready)
 	case pageNotify, pageHostNotify:
-		bar = m.notifyBar(ready)
+		bar = append(m.notifyBar(ready), m.followBar()...)
 	case pageHooks:
 		bar = m.hooksBar()
 	}

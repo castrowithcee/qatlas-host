@@ -318,6 +318,8 @@ func (m *Model) notifyAction(id kittui.ActionID) (tea.Cmd, bool) {
 		return m.askNotifyRemove(), true
 	case actTest:
 		return m.askNotifyTest(), true
+	case actFollowHost:
+		return m.askFollowSwitch(), true
 	}
 	return nil, false
 }

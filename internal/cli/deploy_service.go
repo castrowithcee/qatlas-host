@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
+	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/service"
@@ -57,6 +58,8 @@ type runTarget struct {
 	engine string
 	// hookDir is where the webhook receiver leaves the markers for this instance.
 	hookDir string
+	// eventDir is where this instance drops its events for the host service.
+	eventDir string
 }
 
 // instanceTarget derives channel, state and engine of the instance of user from the instance alone. The instance
@@ -78,7 +81,7 @@ func instanceTarget(user string, uid int) (runTarget, error) {
 			NextStep: "Start it through its unit: sudo systemctl start " + inst.Unit()}
 	}
 	return runTarget{endpoint: inst.Endpoint(), stateDir: inst.StateDir(), socket: deploysetup.EngineSocket(want), engine: rootlessPrefix + user,
-		hookDir: filepath.Join(hookservice.DefaultRunDir, user)}, nil
+		hookDir: filepath.Join(hookservice.DefaultRunDir, user), eventDir: eventdrop.Dir(eventdrop.DefaultRoot, user)}, nil
 }
 
 func newDeployRunCommand() *cobra.Command {
@@ -97,7 +100,7 @@ func newDeployRunCommand() *cobra.Command {
 			"answer yet leaves the service running; it reports the engine as unreachable.",
 		RunE: func(c *cobra.Command, _ []string) error {
 			target := runTarget{endpoint: serviceEndpoint(), stateDir: stateDir(), socket: dockerSocket, engine: control.EngineSystem,
-				hookDir: filepath.Join(hookservice.DefaultRunDir, hookservice.SystemInstance)}
+				hookDir: filepath.Join(hookservice.DefaultRunDir, hookservice.SystemInstance), eventDir: eventdrop.Dir(eventdrop.DefaultRoot, eventdrop.SystemInstance)}
 			if c.Flags().Changed("instance") {
 				if c.Flags().Changed("docker-socket") {
 					return &cli.Failure{Code: output.CodeInvalidRequest, Usage: true,
@@ -129,7 +132,7 @@ func newDeployRunCommand() *cobra.Command {
 				return err
 			}
 			cfg.Sizes, deployer.Space = sizes, sizes.Warn
-			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.HeavyLine = target.socket, target.engine, target.hookDir, heavy.DefaultName
+			cfg.DockerSocket, cfg.Engine, cfg.HookDir, cfg.EventDir, cfg.HeavyLine = target.socket, target.engine, target.hookDir, target.eventDir, heavy.DefaultName
 			return service.Run(ctx, log, cfg)
 		},
 	}

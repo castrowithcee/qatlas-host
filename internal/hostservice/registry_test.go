@@ -48,6 +48,8 @@ func TestEveryCommandIsClassifiedWithTheHostScope(t *testing.T) {
 		control.NotifySetCommand:                control.ClassChange,
 		control.NotifyRemoveCommand:             control.ClassChange,
 		control.NotifyTestCommand:               control.ClassChange,
+		control.NotifyFollowAllowedCommand:      control.ClassRead,
+		control.NotifyFollowAllowCommand:        control.ClassChange,
 	}
 	entries := reg.Entries()
 	if len(entries) != len(want) {

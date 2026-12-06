@@ -14,6 +14,7 @@ This tab lists the notification channels with name, type, events, wait and targe
 - {edit} changes the chosen channel: its events, Wait, Immediate events and the settings of its type that are no secret. Untouched fields stay as stored, none ticked leaves the stored list as it is, and the secret parts stay as they are and are not asked for. {save} asks to change the channel, {yes} changes it.
 - {test} asks to send one short test message through the chosen channel, without retries. {yes} sends it.
 - {delete} asks to remove the chosen channel with its stored secrets. {yes} removes it.
+- Above the list the tab says whether this deploy service follows the channels of the host. A service that follows hands its events to the host service and sends none through its own channels, which stay as they are and rest; a new service of the system engine follows, the instance of a rootless engine keeps its own channels. {followhost} asks to switch it, {yes} switches it. Switching needs root, so without it the question shows the `sudo qhost notify follow` command that runs it. Host channels are on their own tab.
 - {instance} chooses the deploy service whose channels the tab shows, where several exist. {reload} reads the list again.
 
 The secret parts of a channel are hidden and never shown again.

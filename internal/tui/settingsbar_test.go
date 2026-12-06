@@ -35,7 +35,7 @@ func TestSettingsBarOffersOnlyTheActionsOfTheRowAndPage(t *testing.T) {
 
 	m = newSettingsModel(t, settingsBackend())
 	send(m, toNotify...)
-	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actEdit, actTest, actRemove}) {
+	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actEdit, actTest, actRemove, actFollowHost}) {
 		t.Fatalf("notifications: %v", got)
 	}
 
