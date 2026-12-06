@@ -20,26 +20,26 @@ const codeAgentAsRoot output.Code = "agent-as-root"
 // agentRootEuid is the effective user of the process; tests replace it.
 var agentRootEuid = os.Geteuid
 
-// proposalKindOf maps the command lines that have a proposal kind to that kind. A changing line that is not
+// proposalKindOf maps the command lines that have a proposal kind to the kinds, the one without --engine first. A changing line that is not
 // listed has no kind and is left to a person. A new kind is entered here with its command.
-var proposalKindOf = map[string]string{
-	"stack settings set":    control.ProposalKindStackSettings,
-	"stack settings remove": control.ProposalKindStackSettings,
-	"source add":            control.ProposalKindSourceAdd,
-	"window set":            control.ProposalKindWindow,
-	"notify add":            control.ProposalKindNotifyChannel,
-	"grant add":             control.ProposalKindGrant,
-	"host apply":            control.ProposalKindHostChange,
-	"source move":           control.ProposalKindSourceMove,
-	"stack pause":           control.ProposalKindStackHold,
-	"stack unpause":         control.ProposalKindStackHold,
-	"stack pin":             control.ProposalKindStackHold,
-	"stack unpin":           control.ProposalKindStackHold,
-	"stack resume":          control.ProposalKindStackHold,
-	"stack update":          control.ProposalKindUpdateVersion,
-	"stack rollback":        control.ProposalKindRollback,
-	"source commit":         control.ProposalKindSourceChanges,
-	"source discard":        control.ProposalKindSourceChanges,
+var proposalKindOf = map[string][]string{
+	"stack settings set":    {control.ProposalKindStackSettings},
+	"stack settings remove": {control.ProposalKindStackSettings},
+	"source add":            {control.ProposalKindSourceAdd},
+	"window set":            {control.ProposalKindWindow},
+	"notify add":            {control.ProposalKindHostNotifyChannel, control.ProposalKindNotifyChannel},
+	"grant add":             {control.ProposalKindGrant},
+	"host apply":            {control.ProposalKindHostChange},
+	"source move":           {control.ProposalKindSourceMove},
+	"stack pause":           {control.ProposalKindStackHold},
+	"stack unpause":         {control.ProposalKindStackHold},
+	"stack pin":             {control.ProposalKindStackHold},
+	"stack unpin":           {control.ProposalKindStackHold},
+	"stack resume":          {control.ProposalKindStackHold},
+	"stack update":          {control.ProposalKindUpdateVersion},
+	"stack rollback":        {control.ProposalKindRollback},
+	"source commit":         {control.ProposalKindSourceChanges},
+	"source discard":        {control.ProposalKindSourceChanges},
 }
 
 // rootGuarded returns the command lines that have a tool entry of the class change or root.
@@ -59,8 +59,11 @@ func rootGuarded() map[string]bool {
 // guard rail of the command line, not a security boundary: the account of the agent is the boundary.
 func agentRootFailure(line string) *cli.Failure {
 	next := "Ask a person to run it."
-	if kind, ok := proposalKindOf[line]; ok {
-		next = "Submit the change as a proposal with 'qhost proposal submit --kind " + kind + "' instead."
+	if kinds, ok := proposalKindOf[line]; ok {
+		next = "Submit the change as a proposal with 'qhost proposal submit --kind " + kinds[0] + "' instead."
+		if len(kinds) > 1 {
+			next += " With --engine the kind is " + kinds[1] + "."
+		}
 	}
 	return &cli.Failure{Code: codeAgentAsRoot, Message: "an agent does not change anything as root; nothing was changed",
 		NextStep: next, AgentNextStep: next}

@@ -446,7 +446,7 @@ scenario_tui_setup() {
 		runs_text="$runs_text
 $(qd stack log "$id")"
 	done
-	listing=$(qd notify list; qd --output json notify list; qd credential list; qd --output json credential list; qd --output json status)
+	listing=$(qd notify list --engine system; qd --output json notify list --engine system; qd credential list; qd --output json credential list; qd --output json status)
 	journal_text=$(journal)
 	# A container name is identity and never redacted; the one of demo-echo carries the value by its compose file.
 	screens_text=$(sed "s/demo-echo-$tui_stack_value//g" "$tui_log")

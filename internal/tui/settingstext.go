@@ -71,6 +71,7 @@ const (
 	textPageCreds             kittui.TextID = "page.creds"
 	textPageWindow            kittui.TextID = "page.window"
 	textPageNotify            kittui.TextID = "page.notify"
+	textPageHostNotify        kittui.TextID = "page.hostnotify"
 	textCredsEmpty            kittui.TextID = "creds.empty"
 	textNotifyEmpty           kittui.TextID = "notify.empty"
 	textEventsAll             kittui.TextID = "events.all"
@@ -343,6 +344,7 @@ func settingsEnglish() map[kittui.TextID]string {
 		textPageCreds:             "Credentials",
 		textPageWindow:            "Maintenance window",
 		textPageNotify:            "Notifications",
+		textPageHostNotify:        "Host channels",
 		textKeyPrevPage:           "previous page",
 		textKeyNextPage:           "next page",
 		textPageGeneral:           "General",
@@ -649,6 +651,7 @@ func settingsGerman() map[kittui.TextID]string {
 		textPageCreds:             "Zugangsdaten",
 		textPageWindow:            "Wartungsfenster",
 		textPageNotify:            "Benachrichtigungen",
+		textPageHostNotify:        "Host-Kanäle",
 		textKeyPrevPage:           "vorherige Seite",
 		textKeyNextPage:           "nächste Seite",
 		textPageGeneral:           "Allgemein",

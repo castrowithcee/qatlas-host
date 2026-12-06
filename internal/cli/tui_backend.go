@@ -88,8 +88,11 @@ func (b *engineBackend) locateBackend(ctx context.Context, items ...engineItem) 
 	return b.channel(t), nil
 }
 
-// instanceBackend finds the service of a call about a whole engine.
+// instanceBackend finds the service of a call about a whole engine, or the host service for a call marked with tui.WithHost.
 func (b *engineBackend) instanceBackend(ctx context.Context) (*tui.ChannelBackend, error) {
+	if tui.HostOf(ctx) {
+		return b.channel(engineTarget{host: true}), nil
+	}
 	t, err := folders.instanceEngine(tui.EngineOf(ctx))
 	if err != nil {
 		return nil, routeFailure(err)

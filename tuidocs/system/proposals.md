@@ -10,7 +10,7 @@ Administrators and agents can propose a change of the host. The list shows each 
 
 - {up} and {down} mark a proposal, {search} filters the list. {back} clears the filter.
 - {enter} shows the proposal with its change and commands.
-- {approve} goes on to the approval of an open proposal.
+- {approve} goes on to the approval of an open proposal. For a notification channel of the host it asks for the secret parts of the channel first; the proposal holds none.
 - {reject} asks to reject an open proposal. {yes} rejects with sudo and {no} drops it.
 - {reload} reads the proposals again.
 

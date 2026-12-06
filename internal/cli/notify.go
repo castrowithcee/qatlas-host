@@ -25,7 +25,9 @@ func newNotifyCommand(program *cobracli.Program, state *notRunning, secrets *red
 		Short: "Manage the notification channels of the host",
 		Long: "A channel receives the events it selected: a webhook, a Slack channel, a Telegram chat or an e-mail\n" +
 			"address. The parts that grant the right to send are stored as credentials by the service and never shown\n" +
-			"again. list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. See 'qhost help notifications'.",
+			"again. list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. Without --engine\n" +
+			"the commands act on the channels of the host, which work without a deployment; --engine names the deploy service whose\n" +
+			"channels are meant instead. See 'qhost help notifications'.",
 	}
 	group.AddCommand(newNotifyList(program, state), newNotifyAdd(program, state, secrets),
 		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state))
@@ -40,7 +42,7 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 		Long:  "list shows each channel with its type, events, digest wait, immediate events and settings, never its secret parts.",
 		Args:  cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if err := routeInstance(c, engine); err != nil {
+			if err := routeNotify(c, engine); err != nil {
 				return err
 			}
 			var res control.NotifyListResult
@@ -57,7 +59,7 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 				output.Collection{Columns: []string{"name", "type", "events", "digest_wait", "immediate_events", "settings"}, Rows: rows})
 		},
 	}
-	addEngineFlag(cmd, &engine, instanceEngineUsage, notifyEngineNote)
+	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	return cmd
 }
 
@@ -93,7 +95,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		},
 		RunE: func(c *cobra.Command, args []string) error {
 			a.Name = args[0]
-			if err := routeInstance(c, engine); err != nil {
+			if err := routeNotify(c, engine); err != nil {
 				return err
 			}
 			prompts := secretPrompts(a)
@@ -121,7 +123,7 @@ func newNotifyAdd(program *cobracli.Program, state *notRunning, secrets *redact.
 		},
 	}
 	addNotifyAddFlags(add, &a)
-	addEngineFlag(add, &engine, instanceEngineUsage, notifyEngineNote)
+	addEngineFlag(add, &engine, notifyEngineUsage, notifyEngineNote)
 	return add
 }
 
@@ -177,7 +179,7 @@ func newNotifyRemove(program *cobracli.Program, state *notRunning) *cobra.Comman
 			"is always needed).",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := routeInstance(c, engine); err != nil {
+			if err := routeNotify(c, engine); err != nil {
 				return err
 			}
 			question := fmt.Sprintf("Remove the channel %s? Its stored credentials are deleted with it and cannot be brought back.", args[0])
@@ -191,7 +193,7 @@ func newNotifyRemove(program *cobracli.Program, state *notRunning) *cobra.Comman
 			})
 		},
 	}
-	addEngineFlag(cmd, &engine, instanceEngineUsage, notifyEngineNote)
+	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	gate = program.AddGate(cmd, cobracli.Gates{Question: true})
 	return cmd
 }
@@ -205,7 +207,7 @@ func newNotifyTest(program *cobracli.Program, state *notRunning) *cobra.Command 
 			"carries the error class of the delivery, for example auth, unreachable, tls or timeout, as its exit code.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := routeInstance(c, engine); err != nil {
+			if err := routeNotify(c, engine); err != nil {
 				return err
 			}
 			var res control.NotifyTestResult
@@ -217,7 +219,7 @@ func newNotifyTest(program *cobracli.Program, state *notRunning) *cobra.Command 
 			}})
 		},
 	}
-	addEngineFlag(cmd, &engine, instanceEngineUsage, notifyEngineNote)
+	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	return cmd
 }
 

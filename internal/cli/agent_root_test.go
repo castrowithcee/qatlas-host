@@ -170,11 +170,11 @@ func proposalKinds(t *testing.T) []string {
 func TestProposalKindMappingCoversEveryKind(t *testing.T) {
 	guarded := rootGuarded()
 	var mapped []string
-	for line, kind := range proposalKindOf {
+	for line, kinds := range proposalKindOf {
 		if !guarded[line] {
-			t.Errorf("%q maps to %s but is no changing line", line, kind)
+			t.Errorf("%q maps to %v but is no changing line", line, kinds)
 		}
-		mapped = append(mapped, kind)
+		mapped = append(mapped, kinds...)
 	}
 	for _, k := range proposalKinds(t) {
 		// The kind command has no changing command line: it only ever runs through proposal run.
