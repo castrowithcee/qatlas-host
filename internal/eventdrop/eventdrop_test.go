@@ -1,0 +1,157 @@
+package eventdrop
+
+import (
+	"crypto/rand"
+	"errors"
+	"os"
+	"path/filepath"
+	"reflect"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/castrowithcee/qatlas-kit/redact"
+
+	"github.com/castrowithcee/qatlas-host/internal/formatnum/formatnumtest"
+	"github.com/castrowithcee/qatlas-host/internal/nofollow"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
+)
+
+// readOnly returns the one event file in dir and its content; nothing else may be there.
+func readOnly(t *testing.T, dir string) (string, []byte) {
+	t.Helper()
+	entries, err := os.ReadDir(dir)
+	if err != nil || len(entries) != 1 {
+		t.Fatalf("drop folder = %v, %v", entries, err)
+	}
+	name := entries[0].Name()
+	if strings.HasPrefix(name, TempPrefix) || !strings.HasSuffix(name, Suffix) {
+		t.Fatalf("the file has the name %q", name)
+	}
+	info, err := os.Lstat(filepath.Join(dir, name))
+	if err != nil || info.Mode() != fileMode {
+		t.Fatalf("the file has the mode %v, %v", info.Mode(), err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, name))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return name, data
+}
+
+func TestAWrittenEventIsReadBackRedactedAndWithoutTheFieldsOfTheDispatcher(t *testing.T) {
+	dir := t.TempDir()
+	secret := "invented-" + rand.Text()
+	secrets := &redact.Redactor{}
+	secrets.Add(secret)
+	since := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	ev := notifier.Event{
+		Type: notifier.EventRolledBack, Stack: "web", Run: "run-1", Commit: "0123456789abcdef", Error: "pull with " + secret + " failed",
+		Items: []notifier.Item{{Variable: "APP_VERSION", Current: "1.0", Available: "1.1"}}, Kind: "exited", Container: "web-1",
+		Since: since, Time: since.Add(time.Minute), Restarted: true, Attempts: 2, Cause: notifier.CauseObservation,
+		Findings:     []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + secret}}},
+		FindingsMore: 3, DuringStack: "db", DuringRun: "run-0", SendLogs: true, Delivered: func(bool) {},
+	}
+	if err := Write(dir, ev, secrets); err != nil {
+		t.Fatal(err)
+	}
+	name, data := readOnly(t, dir)
+	if strings.Contains(string(data), secret) || strings.Contains(string(data), "send_logs") {
+		t.Fatalf("the file holds what the instance would not send: %s", data)
+	}
+	got, err := Decode(name, data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := ev
+	want.SendLogs, want.Delivered = false, nil
+	want.Error = "pull with " + redact.Marker + " failed"
+	want.Findings = []notifier.Finding{{Service: "app", State: "exited", ExitCode: 1, Lines: []string{"token " + redact.Marker}}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("read back\n%+v\nwant\n%+v", got, want)
+	}
+	if ev.Findings[0].Lines[0] == want.Findings[0].Lines[0] {
+		t.Fatal("the redaction changed the event of the caller")
+	}
+}
+
+func TestEventsAreNamedInTheOrderTheyWereDropped(t *testing.T) {
+	dir := t.TempDir()
+	for _, stack := range []string{"first", "second"} {
+		if err := Write(dir, notifier.Event{Type: notifier.EventSucceeded, Stack: stack}, nil); err != nil {
+			t.Fatal(err)
+		}
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil || len(entries) != 2 {
+		t.Fatalf("drop folder = %v, %v", entries, err)
+	}
+	data, err := os.ReadFile(filepath.Join(dir, entries[0].Name()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ev, err := Decode(entries[0].Name(), data); err != nil || ev.Stack != "first" {
+		t.Fatalf("the first name holds %+v, %v", ev, err)
+	}
+}
+
+func TestTheWriterFollowsNoLinkAndRefusesATooLargeEvent(t *testing.T) {
+	base := t.TempDir()
+	real := filepath.Join(base, "real")
+	if err := os.Mkdir(real, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	link := filepath.Join(base, "link")
+	if err := os.Symlink(real, link); err != nil {
+		t.Fatal(err)
+	}
+	if err := Write(link, notifier.Event{Type: notifier.EventFailed}, nil); !errors.Is(err, nofollow.ErrLink) {
+		t.Fatalf("a link as the drop folder: %v", err)
+	}
+	big := notifier.Event{Type: notifier.EventFailed, Error: strings.Repeat("x", MaxFileBytes)}
+	if err := Write(real, big, nil); !errors.Is(err, ErrTooLarge) {
+		t.Fatalf("a too large event: %v", err)
+	}
+	if entries, _ := os.ReadDir(real); len(entries) != 0 {
+		t.Fatalf("the refused events left %v", entries)
+	}
+}
+
+func TestAFileOfAnotherFormatIsRefused(t *testing.T) {
+	for name, doc := range formatnumtest.Cases("schema", fileSchema, `"type":"failed"`) {
+		t.Run(name, func(t *testing.T) {
+			_, err := Decode("event.json", []byte(doc))
+			formatnumtest.Refused(t, err, "event.json")
+		})
+	}
+}
+
+func TestAFileThatIsNotExactlyOneKnownEventIsRefused(t *testing.T) {
+	for name, doc := range map[string]string{
+		"unknown field":  `{"schema":1,"type":"failed","command":"invented"}`,
+		"unknown type":   `{"schema":1,"type":"anything"}`,
+		"no type":        `{"schema":1}`,
+		"two documents":  `{"schema":1,"type":"failed"}{"schema":1,"type":"failed"}`,
+		"no JSON object": `[1]`,
+		"null":           `null`,
+		"too large":      `{"schema":1,"type":"failed","error":"` + strings.Repeat("x", MaxFileBytes) + `"}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			if ev, err := Decode("event.json", []byte(doc)); err == nil {
+				t.Fatalf("accepted as %+v", ev)
+			}
+		})
+	}
+}
+
+func TestOnlyUserNamesAndTheSystemNameAreInstances(t *testing.T) {
+	for name, want := range map[string]bool{SystemInstance: true, "alice": true, "_svc-1": true, "": false, "..": false,
+		"Alice": false, "a/b": false, ".hidden": false, strings.Repeat("a", 33): false} {
+		if got := ValidInstance(name); got != want {
+			t.Errorf("ValidInstance(%q) = %v", name, got)
+		}
+	}
+	if got := Dir("/srv/example-drops", "alice"); got != "/srv/example-drops/alice" {
+		t.Fatalf("Dir = %q", got)
+	}
+}
