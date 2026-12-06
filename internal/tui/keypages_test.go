@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"slices"
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
@@ -9,49 +10,43 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// Every key acts on every screen as it did while the table had no pages: where the page of the screen sees a key,
-// it triggers the action it triggered before, and the key of an action of another page changed nothing on the
-// screen before and changes nothing now, not even the message line.
-func TestKeysActAsWithoutPages(t *testing.T) {
+// A key acts on a screen only through the page of the screen: where the page sees a key, it triggers an action of
+// that page or an action without a page, and the key of an action of another page changes nothing on the screen,
+// not even the message line.
+func TestKeysActOnlyThroughTheirPage(t *testing.T) {
 	saveInto(t)
 	saveDiagnoseTo(t, nil)
 	for _, st := range commandStates() {
-		paged, flat := pagedAndFlat(t, st)
-		page, focus := paged.page(), paged.input()
-		for _, a := range paged.keys.Actions() {
+		m := commandModel(t, i18n.English, st)
+		page, focus := m.page(), m.input()
+		for _, a := range m.keys.Actions() {
 			for _, name := range a.DefaultKeys {
 				msg, _ := parseKey(name)
-				was, before := paged.allKeys.Match(msg, focus)
-				is, now := paged.pageKeys().Match(msg, focus)
-				switch {
-				case now && (!before || is != was):
-					t.Errorf("%s: %s triggers %q on page %s, before %q", st.name, name, is, page, was)
-					continue
-				case now || !before || was != a.ID:
+				if id, ok := m.pageKeys().Match(msg, focus); ok {
+					if pages := actionPages[id]; len(pages) > 0 && !slices.Contains(pages, page) {
+						t.Errorf("%s: %s triggers %q on page %s, which is not one of its pages %v", st.name, name, id, page, pages)
+					}
 					continue
 				}
-				for _, m := range []*Model{flat, paged} {
-					screen := rendered(m)
-					_, cmd := m.Update(msg)
-					drain(m, cmd)
-					if m.render() != screen {
-						t.Errorf("%s: %s of %s acts on page %s, which does not see it:\n%s", st.name, name, a.ID, page, m.render())
-						release(paged, flat)
-						paged, flat = pagedAndFlat(t, st)
-						break
-					}
+				if len(a.Pages) == 0 || slices.Contains(a.Pages, page) {
+					continue
+				}
+				// Under a text field the key types a character: only a key that acts on its own page is of interest.
+				if own, ok := m.keys.Page(a.Pages[0]).Match(msg, focus); !ok || own != a.ID {
+					continue
+				}
+				screen := rendered(m)
+				_, cmd := m.Update(msg)
+				drain(m, cmd)
+				if m.render() != screen {
+					t.Errorf("%s: %s of %s acts on page %s, which does not see it:\n%s", st.name, name, a.ID, page, m.render())
+					release(m)
+					m = commandModel(t, i18n.English, st)
 				}
 			}
 		}
-		release(paged, flat)
+		release(m)
 	}
-}
-
-// pagedAndFlat builds the state twice: with the key table and with the same table without pages, as it was before.
-func pagedAndFlat(t *testing.T, st commandState) (paged, flat *Model) {
-	paged, flat = commandModel(t, i18n.English, st), commandModel(t, i18n.English, st)
-	flat.keys = flat.allKeys
-	return paged, flat
 }
 
 // Only the actions that act on every screen have no page: the moves, the answers of a question, the help keys, the
