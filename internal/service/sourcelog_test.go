@@ -146,7 +146,7 @@ func folderReads(dir string) map[string][]any {
 // moreReads are the read commands TestReadAnswersHoldNoSecretValue covers beyond its own list: promotion,
 // stack folder and the wait, which answers at once for a version no service has.
 func moreReads(id, dir string) map[string][]any {
-	reads := map[string][]any{control.ChangesWaitCommand: {control.ChangesWaitArgs{Since: 1}}, control.StateCheckCommand: {nil}}
+	reads := map[string][]any{control.ChangesWaitCommand: {control.ChangesWaitArgs{Since: 1}}, control.StateCheckCommand: {nil}, control.StorageCommand: {nil}}
 	maps.Copy(reads, promoteReads(id))
 	maps.Copy(reads, folderReads(dir))
 	return reads

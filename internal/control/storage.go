@@ -24,8 +24,8 @@ type StorageRetention struct {
 // None reports that nothing is ever removed by a retention.
 func (r StorageRetention) None() bool { return r == StorageRetention{} }
 
-// StorageInfo is one store. Key is stable and names the file or folder below the state directory of the
-// service; Name is for people. Oldest is absent when the store is empty or has no entry time.
+// StorageInfo is one store. Key is stable and names the file or folder as the inventory of stored formats
+// does, below the state directory of the service or of each of its sources; Name is for people. Oldest is absent when the store is empty or has no entry time.
 type StorageInfo struct {
 	Key       string           `json:"key"`
 	Name      string           `json:"name"`

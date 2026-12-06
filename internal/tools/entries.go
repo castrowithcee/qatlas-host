@@ -178,6 +178,8 @@ var entries = []Entry{
 		object(nil, props{"from": timestamp(), "to": timestamp(), "action": str(), "result": oneOf("success", "failure"),
 			"limit": integer(), "after": str()}), "audit"),
 	deployCmd("log.verify", ClassRead, ScopeDeploy, "Check the hash chain of the action log of the deploy service.", none, "audit verify"),
+	deployCmd("storage", ClassRead, ScopeDeploy, "Show every store of this instance: its size, its oldest entry and how long it keeps its data.", none),
+	deployCmd("storage.cleanup", ClassChange, ScopeDeploy, "Apply the retention of the action log, the service log and the release note cache of this instance at once. Deletes only what the retention would delete anyway.", none),
 	deployCmd("state.check", ClassRead, ScopeDeploy, "Check the stored state of the deploy service against the format numbers this version reads. Answers file names, format numbers and the kind of finding, never file content.", none, "doctor"),
 	deployCmd("proposal.submit", ClassPropose, ScopeDeploy, "Submit a proposal of a change to the setup, with an optional reason in words.",
 		object([]string{"kind", "content"}, props{"kind": str(), "content": anyObject(), "reason": str()}), "proposal submit"),

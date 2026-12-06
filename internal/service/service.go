@@ -279,6 +279,11 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerGrantCommands(registry, grantSvc); err != nil {
 		return err
 	}
+	if cfg.StateDir != "" {
+		if err := registerStorageCommands(registry, &storageService{stateDir: cfg.StateDir, sources: eng, logs: logs, backups: cfg.Backups, now: grantNow}); err != nil {
+			return err
+		}
+	}
 	repo.stopped = func(name string) *control.HoldInfo {
 		if st, ok, err := eng.Stack(name); err == nil && ok && st.Stopped != nil {
 			return &control.HoldInfo{Since: st.Stopped.Since}
