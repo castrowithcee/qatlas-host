@@ -200,3 +200,22 @@ func TestClockText(t *testing.T) {
 		}
 	}
 }
+
+func TestRunningWorkNamesWhatTheWindowWaitsFor(t *testing.T) {
+	for _, c := range []struct {
+		lang    i18n.Lang
+		waiting string
+		want    string
+	}{
+		{i18n.English, "backup", "Maintenance window waits for a backup 5:00"},
+		{i18n.English, "window", "Maintenance window waits for another window 5:00"},
+		{i18n.English, "something-new", "Maintenance window waits for another heavy task 5:00"},
+		{i18n.German, "host-update", "Wartungsfenster wartet auf ein Host-Update 5:00"},
+	} {
+		b := busyBackend()
+		b.status.Window.WaitingFor = c.waiting
+		m := newTestModel(t, c.lang, b, wideWidth, goldenRows)
+		send(m, "f3")
+		contains(t, m, c.want)
+	}
+}
