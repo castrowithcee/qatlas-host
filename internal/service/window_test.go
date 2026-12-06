@@ -134,13 +134,13 @@ func withClock(c *svcClock, n *noticeLog) func(*service.Config) {
 const automaticRules = "version: 1\nupdate:\n  mode: automatic\n"
 
 // windowHarness binds the stacks with the given extra files and deploys the readable ones, on a clock at noon.
-func windowHarness(t *testing.T, dep engine.Deployer, files map[string]string) (*harness, *svcClock, *noticeLog) {
+func windowHarness(t *testing.T, dep engine.Deployer, files map[string]string, opts ...func(*service.Config)) (*harness, *svcClock, *noticeLog) {
 	t.Helper()
 	srv := registrytest.New(t, registrytest.Config{Repos: map[string][]string{"demo/app": {"0.9.1", "0.9.2", "1.2.3", "1.3.0", "2.0.0", "2.1.0-rc.1"}}})
 	clock, notices := &svcClock{now: noon}, &noticeLog{}
 	// The failure monitor shares the clock; a jump would let it start repairs of the fake's missing containers.
 	quietMonitor := func(c *service.Config) { c.MonitorInterval = 24 * time.Hour }
-	h := boundWith(t, dep, files, withRegistry(srv.URL), withClock(clock, notices), quietMonitor)
+	h := boundWith(t, dep, files, append([]func(*service.Config){withRegistry(srv.URL), withClock(clock, notices), quietMonitor}, opts...)...)
 	return h, clock, notices
 }
 
