@@ -21,8 +21,6 @@ const (
 
 	eventsRootMode   = "0751"
 	eventsFolderMode = "2770"
-	// hostUnit is the unit of the host service, which lists EventsDir in ReadWritePaths=.
-	hostUnit = "qhost.service"
 )
 
 // EventsDir is the drop folder of the instance.
@@ -77,14 +75,9 @@ func (h Host) EventsFolders(extra ...string) ([]byte, []string, error) {
 	return b.Bytes(), dirs, nil
 }
 
-// eventsUnit is the unit that lists the folder dir in ReadWritePaths=: the host service for the root folder, the
-// deploy unit of the instance for its own.
-func eventsUnit(dir string) string {
-	if dir == EventsDir {
-		return hostUnit
-	}
-	return folderDeployUnit(dir, EventsDir)
-}
+// eventsUnit is the deploy unit of the instance that lists the folder dir in ReadWritePaths=; empty for the root
+// folder, since the host service lists its parent and needs no restart.
+func eventsUnit(dir string) string { return folderDeployUnit(dir, EventsDir) }
 
 // planFolders adds the folders of the webhook receiver and the drop folders for events of the instance that is
 // being set up, which the deploy service needs before it starts.

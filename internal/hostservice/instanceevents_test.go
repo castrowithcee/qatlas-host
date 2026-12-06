@@ -280,3 +280,23 @@ func TestTheServiceRunsWithoutDropFoldersAndPicksUpAtTheStart(t *testing.T) {
 		t.Fatalf("the foreign file is still there: %v", err)
 	}
 }
+
+func TestTheOriginOfAnEventIsItsFolderAndTheSystemInstanceHasNone(t *testing.T) {
+	e := newPickupEnv(t)
+	drop(t, e.folder(t, aliceDrop), notifier.Event{Type: notifier.EventFailed, Stack: "web"})
+	want := 1
+	// The files of the system instance must belong to root, so only a test run as root can drop one.
+	if os.Getuid() == 0 {
+		drop(t, e.folder(t, eventdrop.SystemInstance), notifier.Event{Type: notifier.EventFailed, Stack: "web"})
+		want = 2
+	}
+	e.p.pickup()
+	if len(e.sent) != want {
+		t.Fatalf("sent = %+v", e.sent)
+	}
+	for _, ev := range e.sent {
+		if ev.Instance != aliceDrop && !(os.Getuid() == 0 && ev.Instance == "") {
+			t.Fatalf("origin = %q", ev.Instance)
+		}
+	}
+}

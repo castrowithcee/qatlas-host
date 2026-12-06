@@ -51,8 +51,8 @@ func TestEventsFoldersWithoutAnyServiceHoldOnlyTheRoot(t *testing.T) {
 	}
 }
 
-// A host set up by an earlier release has no drop folders: the plan makes them and restarts the host service, which
-// lists the root folder as an optional writable path, and the deploy service, which lists its own.
+// A host set up by an earlier release has no drop folders: the plan makes them and restarts the deploy service, which
+// lists its own as an optional writable path; the running host service is left alone, since it lists their parent.
 func TestPlanMakesTheDropFoldersOfAnOlderSetup(t *testing.T) {
 	f := setUpHost(t)
 	if err := os.RemoveAll(f.host.path(EventsDir)); err != nil {
@@ -66,7 +66,6 @@ func TestPlanMakesTheDropFoldersOfAnOlderSetup(t *testing.T) {
 	want := []string{
 		"write " + EventsTmpfilesConf + " (mode 0644): d /var/spool/qhost-events 0751 root qhost -; d /var/spool/qhost-events/system 2770 root qhost -",
 		"systemd-tmpfiles --create " + EventsTmpfilesConf,
-		"systemctl try-restart qhost.service",
 		"systemctl try-restart qhost-deploy",
 	}
 	if !slices.Equal(got, want) {

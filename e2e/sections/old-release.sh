@@ -248,6 +248,13 @@ $hook_signing_value
 " notify add oldupdates --type webhook --events update-available) || fail "notify add oldupdates of $old_release failed: $out"
 	qd notify list | grep -q '^oldupdates ' || fail "notify list of $old_release does not show oldupdates: $(qd notify list)"
 
+	step "$old_release gets a host window at 05:30, which no update may move; it is set while /etc/qhost-deploy still belongs to root"
+	as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m' >/dev/null 2>&1 ||
+		fail "window set of $old_release failed: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m 2>&1' || true)"
+	or_window=$(docker exec "$host" cat /etc/qhost-deploy/window.json) || fail 'cannot read the host window file'
+	or_opening=$(window_field next_opening)
+	[ "$(window_field start)" = 05:30 ] && [ -n "$or_opening" ] || fail "window show of $old_release does not show 05:30: $(qd --output json window show)"
+
 	step 'the numbers of qhost-deploy are put onto /etc/qhost-deploy, secrets.env and a file in the data folder'
 	or_uid=$(docker exec "$host" id -u qhost-deploy) or_gid=$(docker exec "$host" id -g qhost-deploy)
 	[ -n "$or_uid" ] && [ -n "$or_gid" ] || fail 'cannot read the numbers of qhost-deploy'
@@ -371,6 +378,16 @@ $hook_signing_value
 	[ "$(docker exec "$host" cat "$or_base/old-demo/data/kept.txt")" = kept ] || fail 'the file in the data folder changed'
 	out=$(as_admin 'qhost --output json status 2>&1') || fail "qhost status without sudo fails: $out"
 	if printf '%s' "$out" | grep -q pending_transition; then fail "qhost status shows a pending transition: $out"; fi
+	# The schedule of the new release is derived from the host window, which stays as the old release wrote it.
+	[ "$(docker exec "$host" cat /etc/qhost-deploy/window.json)" = "$or_window" ] ||
+		fail "the host window file changed in the updates: $(docker exec "$host" cat /etc/qhost-deploy/window.json)"
+	if docker exec "$host" test -e /etc/qhost/schedule.json; then fail 'the update wrote a schedule file'; fi
+	out=$(as_admin 'sudo qhost --output json schedule show 2>&1') || fail "schedule show fails after the update: $out"
+	printf '%s' "$out" | jq -e '(map(select(.place == "deployment")) | .[0] | .start == "05:30" and .duration == "5m" and .zone == "UTC") and
+		(map(select(.place == "backup")) | .[0] | .start == "03:30") and (map(select(.place == "host-updates")) | .[0] | .start == "07:30")' >/dev/null ||
+		fail "the schedule is not derived from the host window 05:30: $out"
+	[ "$(window_field start)" = 05:30 ] && [ "$(window_field next_opening | sed 's/^[^T]*T//')" = "${or_opening#*T}" ] ||
+		fail "the deploy service reads another window than before ($or_opening): $(qd --output json window show)"
 	as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m' >/dev/null 2>&1 ||
 		fail "window set fails after the update: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 03:00 --duration 5m 2>&1' || true)"
 	# old-demo has no backup section but a data folder, so the default backup of the new release saves it.

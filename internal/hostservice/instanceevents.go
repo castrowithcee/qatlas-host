@@ -200,6 +200,9 @@ func (p *eventPickup) take(dir *nofollow.Dir, inst, name string, owner uint32, k
 		p.log.Warn("an event file of a deploy instance is discarded", "instance", inst, "file", name, "reason", discardReason(readErr))
 		return true
 	}
+	if inst != eventdrop.SystemInstance {
+		ev.Instance = inst
+	}
 	p.submit(ev)
 	return true
 }
