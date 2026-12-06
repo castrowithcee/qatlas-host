@@ -3,21 +3,21 @@
    Allgemein   Zugangsdaten  (Wartungsfenster)  Benachrichtigungen   Webhooks   Backups   Bereiche                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                    [ n eigenes Fenster ]
-    nächste Öffnung: Sa 2026-10-31 03:00                                                                                
-                                                                                                                        
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Tage     │ sun            ╔═ Host-Fenster ändern ════════════════════════════════════════╗                           │
-           ╰────────────────║ ⚠ Das Wartungsfenster des Hosts ändern?                      ║───────────────────────────╯
-           ╔════════════════║                                                              ║═══════════════════════════╗
-> Beginn   ║ 04:30_         ║ Jeder Deploy-Dienst ohne eigenes Fenster folgt innerhalb von ║                           ║
-           ╚════════════════║ Sekunden.                                                    ║═══════════════════════════╝
-           HH:MM im 24-Stund║ Beginn: 03:00 -> 04:30                                       ║                            
-           ╭────────────────║ $ sudo qhost window set --start 04:30 --output json          ║───────────────────────────╮
-  Dauer    │ 2h             ║                                                              ║                           │
-           ╰────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╯
-           ╭────────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╮
-  Zeitzone │ UTC            ╚══════════════════════════════════════════════════════════════╝                           │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h                                                                         
+      Backup: 01:00, so, noch nicht eingerichtet                                                                        
+      Deployment: 03:00, so, Dauer: 2h                                                                                  
+      Updates des Hosts: 05:╔═ Host-Fenster ändern ════════════════════════════════════════╗                            
+    nächste Öffnung: Sa 2026║ ⚠ Das Wartungsfenster des Hosts ändern?                      ║                            
+                            ║                                                              ║                            
+  …                         ║ Jeder Deploy-Dienst ohne eigenes Fenster folgt innerhalb von ║                            
+           ╔════════════════║ Sekunden.                                                    ║═══════════════════════════╗
+> Beginn   ║ 04:30_         ║ Beginn: 03:00 -> 04:30                                       ║                           ║
+           ╚════════════════║ $ sudo qhost window set --start 04:30 --output json          ║═══════════════════════════╝
+           HH:MM im 24-Stund║                                                              ║                            
+           ╭────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╮
+  Dauer    │ 2h             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
+           ╰────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

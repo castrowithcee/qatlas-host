@@ -167,6 +167,9 @@ func Default() Window {
 	return Window{Days: EveryDay, Start: 3 * 60, Duration: 2 * time.Hour, Zone: ZoneLocal}
 }
 
+// Validate checks the form of every part; it does not ask the zone database.
+func (w Window) Validate() error { return w.check() }
+
 // check validates the form of every part; it does not ask the zone database.
 func (w Window) check() error {
 	switch {

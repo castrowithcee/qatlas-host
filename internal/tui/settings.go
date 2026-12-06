@@ -86,6 +86,8 @@ type settingsState struct {
 	// window is the read of the window page: one entry per deploy service in windows.
 	window  part
 	windows []windowRead
+	// sched is the schedule of the host the page read alongside the windows.
+	sched ScheduleInfo
 
 	notify     part
 	notifyList *kittui.List
@@ -274,7 +276,9 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.creds, func() (any, error) { return b.Credentials(ctx) })
 	case pageWindow:
 		engines := m.windowEngines()
-		return read(&s.window, func() (any, error) { return readWindows(m.ctx, b, engines), nil })
+		return read(&s.window, func() (any, error) {
+			return windowAnswer{readWindows(m.ctx, b, engines), readSchedule(m.ctx, b)}, nil
+		})
 	case pageNotify:
 		return read(&s.notify, func() (any, error) { return b.Notifications(ctx) })
 	case pageHooks:
@@ -323,9 +327,9 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 		if msg.err == nil {
 			m.setCredentials(res.Credentials)
 		}
-	case windowList:
+	case windowAnswer:
 		if msg.err == nil {
-			s.windows = res
+			s.windows, s.sched = res.windows, res.sched
 			m.refreshPageForm(formWindowHost)
 		}
 	case control.NotifyListResult:
@@ -579,6 +583,10 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		m.ask(textTitleKey, res.question, res.consequence, res.details, res.exists, res.replace)
 		return nil
 	case control.WindowResult:
+		s.window = part{}
+		done(t.Lookup(textDoneWindow))
+		cmds = append(cmds, m.loadPage(true), m.reloadNow())
+	case scheduleDone:
 		s.window = part{}
 		done(t.Lookup(textDoneWindow))
 		cmds = append(cmds, m.loadPage(true), m.reloadNow())
@@ -844,21 +852,6 @@ func (m *Model) partLines(p part, width int) []string {
 		return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(p.err), width)
 	case p.loading:
 		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textDetailLoading), width)}
-	}
-	return nil
-}
-
-// pageLines are the lines of the pages that are text.
-func (m *Model) pageLines(width, height int) []string {
-	switch m.set.page {
-	case pageWindow:
-		return m.windowLines(width, height)
-	case pageHooks:
-		return m.hookLines(width)
-	case pageBackups:
-		return m.hostBackupLines(width)
-	case pageAreas:
-		return m.areaLines(width)
 	}
 	return nil
 }

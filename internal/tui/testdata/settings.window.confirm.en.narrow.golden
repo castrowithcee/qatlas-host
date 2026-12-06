@@ -3,21 +3,21 @@
   ‹+1 Credentials(Maintenance window)Notifications +3›  
 ────────────────────────────────────────────────────────
                                         [ n own window ]
-    next opening: Sat 2026-10-31 03:00                  
-                                                        
-            ╭──────────────────────────────────────────╮
-  Days      │ sun                                      │
-  ╔═ Change the host window ═════════════════════════╗─╯
-  ║ ⚠ Change the maintenance window of the host?     ║═╗
-> ║                                                  ║ ║
-  ║ Every deploy service without an own window       ║═╝
-  ║ follows within seconds.                          ║  
-  ║ Start: 03:00 -> 04:30                            ║─╮
-  ║                                                  ║ │
-  ║ [ yes, do it ]  [ enter cancel ]                 ║─╯
-  ║ y yes, do it  n/esc/enter cancel                 ║─╮
-  ╚══════════════════════════════════════════════════╝ │
-            ╰──────────────────────────────────────────╯
+    Schedule of the host: anchor 01:00, gap 2h          
+      Backup: 01:00, sun, not set up yet                
+      Deployment: 03:00, sun, duration: 2h              
+      Updates of the host: 05:00, sun, not set up yet   
+  ╔═ Change the host window ═════════════════════════╗  
+  ║ ⚠ Change the maintenance window of the host?     ║  
+  ║                                                  ║  
+  ║ Every deploy service without an own window       ║═╗
+> ║ follows within seconds.                          ║ ║
+  ║ Start: 03:00 -> 04:30                            ║═╝
+  ║                                                  ║  
+  ║ [ yes, do it ]  [ enter cancel ]                 ║─╮
+  ║ y yes, do it  n/esc/enter cancel                 ║ │
+  ╚══════════════════════════════════════════════════╝─╯
+  …                                                     
                                                         
                                                         
 [ F2 save ]  [ esc discard ]                            

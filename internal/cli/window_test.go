@@ -26,10 +26,15 @@ func objectOf(t *testing.T, out string) map[string]any {
 // useHostWindow lets the command act as root on a host window file in a temporary folder and returns its path.
 func useHostWindow(t *testing.T) string {
 	t.Helper()
-	file := filepath.Join(t.TempDir(), "etc", "window.json")
-	oldFile, oldEuid := windowHostFile, windowEuid
+	root := t.TempDir()
+	file := filepath.Join(root, "etc", "window.json")
+	if err := os.Mkdir(filepath.Join(root, "qhost"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	oldFile, oldSched, oldEuid := windowHostFile, scheduleFile, windowEuid
 	windowHostFile, windowEuid = func() string { return file }, func() int { return 0 }
-	t.Cleanup(func() { windowHostFile, windowEuid = oldFile, oldEuid })
+	scheduleFile = func() string { return filepath.Join(root, "qhost", "schedule.json") }
+	t.Cleanup(func() { windowHostFile, scheduleFile, windowEuid = oldFile, oldSched, oldEuid })
 	return file
 }
 
