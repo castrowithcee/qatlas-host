@@ -11,7 +11,7 @@ import (
 )
 
 func (m *Model) openHelp() {
-	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.allKeys, m.text)
+	help, err := kittui.NewHelp(kittui.HelpSpec{Pages: helpPages, Lang: m.lang, Keys: helpKeys(), CloseOutside: true}, m.keys, m.text)
 	if err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return

@@ -19,6 +19,10 @@ type Usage struct {
 	Swap          *Memory      `json:"swap,omitempty"`
 	Filesystems   []Filesystem `json:"filesystems,omitempty"`
 	UptimeSeconds *int64       `json:"uptime_seconds,omitempty"`
+	// Network and GPUs come from the host service's central measurement and are absent in an answer of an older
+	// service, from a platform without the source, and (Network) in a first measurement, which has no rate.
+	Network *Network `json:"network,omitempty"`
+	GPUs    []GPU    `json:"gpus,omitempty"`
 }
 
 // Load is the load average of the last 1, 5 and 15 minutes.
