@@ -2,7 +2,7 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
    General   Credentials   Maintenance window  (Notifications)  Webhooks   Backups   Host channels   Storage   Areas    
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                     [ ~ follow host ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
+                                                     [ F follow host ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
   This instance sends through its own channels below, not through those of the host.                                    
   NAME      TYPE     EVENTS              WAIT  TARGET                                                                   
   ──────────────────────────────────────────────────────────────────────────────────────                                

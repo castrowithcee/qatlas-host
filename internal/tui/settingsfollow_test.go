@@ -35,11 +35,11 @@ func TestFollowIsSwitchedAfterAQuestion(t *testing.T) {
 	b := settingsBackend()
 	m := newSettingsModel(t, b)
 	send(m, toNotify...)
-	send(m, "~", "n")
+	send(m, "F", "n")
 	if len(b.actions()) != 0 {
 		t.Fatalf("calls %v", b.actions())
 	}
-	send(m, "~", "y", "enter")
+	send(m, "F", "y", "enter")
 	contains(t, m, "Its own channels below rest", "own channels")
 	if got := b.actions(); !slices.Equal(got, []string{"notifyfollow:on"}) {
 		t.Fatalf("calls = %v", got)
@@ -51,7 +51,7 @@ func TestFollowIsRefusedWhenTheServiceRefuses(t *testing.T) {
 	b.errs["notifyfollow:on"] = control.NewError(control.CodeNotRoot, "only root may switch")
 	m := newSettingsModel(t, b)
 	send(m, toNotify...)
-	send(m, "~", "y")
+	send(m, "F", "y")
 	if b.followBy[""] {
 		t.Fatal("the refused switch took effect")
 	}
@@ -61,7 +61,7 @@ func TestFollowWithoutRootRunsTheCommandThroughSudoForTheChosenInstance(t *testi
 	b := twoEnginesBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, settingsRows)
 	f.reports = func([]string) string { return `{"follow_host":true}` }
-	send(m, "4", "up", "right", "right", "right", "down", "I", "~")
+	send(m, "4", "up", "right", "right", "right", "down", "I", "F")
 	if !shows(m.render(), "sudo qhost notify follow on --output json --engine rootless:alice") {
 		t.Fatalf("the question lacks the command:\n%s", m.render())
 	}
