@@ -75,6 +75,8 @@ type Config struct {
 	// time.NewTicker. Tests set them.
 	usage  *usage.Source
 	ticker func(time.Duration) (<-chan time.Time, func())
+	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
+	sampler func() sampler
 }
 
 // Run serves the channel until ctx ends.
@@ -100,9 +102,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
-		ticker: cfg.ticker,
-		db:     admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns:  map[net.Conn]bool{},
+		ticker: cfg.ticker, newSampler: cfg.sampler,
+		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns: map[net.Conn]bool{},
 	}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -110,6 +112,10 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if s.ticker == nil {
 		s.ticker = realTicker
 	}
+	if s.newSampler == nil {
+		s.newSampler = newKitSampler
+	}
+	s.hub = usageHub{s: s}
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
@@ -148,6 +154,8 @@ type server struct {
 	historyCfg  *usagehistory.Settings
 	usageSource usage.Source
 	ticker      func(time.Duration) (<-chan time.Time, func())
+	newSampler  func() sampler
+	hub         usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
 	history  *collector
 	now      func() time.Time
