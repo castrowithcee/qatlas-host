@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 
+	tea "charm.land/bubbletea/v2"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
@@ -225,4 +226,131 @@ func hintLabels(m *Model) []string {
 		out = append(out, m.text.Lookup(h.Label))
 	}
 	return out
+}
+
+func hintActions(hints []kittui.Hint) []kittui.ActionID {
+	var out []kittui.ActionID
+	for _, h := range hints {
+		out = append(out, h.Action)
+	}
+	return out
+}
+
+// On a folder row the footer, the help and the command line name what acts there: the tick always, update and
+// deploy with ticked stacks, and without them only the check of all among the stack actions.
+func TestFolderRowHintsNameWhatActs(t *testing.T) {
+	stackOnly := []kittui.ActionID{actPause, actUnpause, actPin, actUnpin, actCheck, actStackStart, actStackStop,
+		actStackRestart, actResume}
+	for _, c := range []struct {
+		state             commandState
+		ticked, stackRow  bool
+		footerUD, helpAll bool
+	}{
+		{commandState{"unticked folder", foldersBackend, []string{"up"}, false}, false, false, false, false},
+		{commandState{"ticked folder", foldersBackend, []string{"up", "space"}, false}, true, false, true, true},
+		{commandState{"stacks", foldersBackend, []string{"down"}, false}, false, true, true, true},
+	} {
+		t.Run(c.state.name, func(t *testing.T) {
+			m := commandModel(t, i18n.English, c.state)
+			_, onFolder := m.selectedFolder()
+			if onFolder == c.stackRow {
+				t.Fatalf("on a folder row: %v", onFolder)
+			}
+			if got := len(m.tickedStacks()) > 0; got != c.ticked && !c.stackRow {
+				t.Fatalf("ticked stacks: %v", got)
+			}
+			footer := hintActions(m.footer())
+			if !slices.Contains(footer, actToggle) {
+				t.Errorf("the footer lacks the tick: %v", footer)
+			}
+			for _, id := range []kittui.ActionID{actUpdate, actDeploy} {
+				if slices.Contains(footer, id) != c.footerUD {
+					t.Errorf("footer %v: %s want %v", footer, id, c.footerUD)
+				}
+			}
+			for name, hints := range map[string][]kittui.Hint{"help": m.helpScreen(), "command line": m.commandHints()} {
+				got := hintActions(hints)
+				if !slices.Contains(got, actCheckAll) {
+					t.Errorf("%s lacks the check of all", name)
+				}
+				for _, id := range stackOnly {
+					if slices.Contains(got, id) != c.helpAll {
+						t.Errorf("%s: %s want %v", name, id, c.helpAll)
+					}
+				}
+			}
+		})
+	}
+}
+
+// folderKeyReaches presses msg on a fresh model of st and reports whether it reaches the stacks: the screen changes or
+// the action answers, even with a refusal of its own (a stack that cannot be resumed), but not with "choose a stack".
+func folderKeyReaches(t *testing.T, st commandState, msg tea.KeyPressMsg) bool {
+	t.Helper()
+	m := commandModel(t, i18n.English, st)
+	defer release(m)
+	before := rendered(m)
+	_, cmd := m.Update(msg)
+	started := ran(m, cmd)
+	none := m.text.Lookup(textActionNoStack)
+	if strings.Contains(m.notice, none) || strings.Contains(m.failure, none) {
+		return false
+	}
+	return started || m.notice != "" || rendered(m) != before
+}
+
+// namedActions are the actions of the hints.
+func namedActions(sets ...[]kittui.Hint) map[kittui.ActionID]bool {
+	out := map[kittui.ActionID]bool{}
+	for _, hints := range sets {
+		for _, id := range hintActions(hints) {
+			out[id] = true
+		}
+	}
+	return out
+}
+
+// folderOwn are the keys of the folder itself: their hints depend on the kind and state of the folder (a remote, an
+// unsafe .git, a followed branch) and they answer, or refuse with a message, on any folder. They are not stack
+// actions, so the folder hints are not the subject of TestFolderRowHintsMatchWhatActs.
+var folderOwn = map[kittui.ActionID]bool{
+	actRemote: true, actSecure: true, actChanges: true, actCommit: true, actFollow: true, actMerge: true,
+}
+
+// On a folder row every stack action the help or the command line names acts when its key is pressed, and every key
+// of the Stacks page that acts there is named by the footer or the help.
+func TestFolderRowHintsMatchWhatActs(t *testing.T) {
+	saveInto(t)
+	saveDiagnoseTo(t, nil)
+	for _, st := range []commandState{
+		{"unticked folder", foldersBackend, []string{"up"}, false},
+		{"ticked folder", foldersBackend, []string{"up", "space"}, false},
+	} {
+		probe := commandModel(t, i18n.English, st)
+		if _, ok := probe.selectedFolder(); !ok {
+			t.Fatalf("%s: not on a folder row", st.name)
+		}
+		helped := namedActions(probe.helpScreen(), probe.commandHints())
+		named := namedActions(probe.footer(), probe.helpScreen(), probe.commandHints())
+		focus, keys, all := probe.input(), probe.pageKeys(), probe.keys.Actions()
+		release(probe)
+		for _, a := range all {
+			if folderOwn[a.ID] || a.ID != actToggle && !slices.Contains(actionPages[a.ID], onStacks) {
+				continue
+			}
+			for _, name := range a.DefaultKeys {
+				msg, _ := parseKey(name)
+				if id, ok := keys.Match(msg, focus); !ok || id != a.ID {
+					continue
+				}
+				acts := folderKeyReaches(t, st, msg)
+				if helped[a.ID] && a.ID != actToggle && !acts {
+					t.Errorf("%s: %s is named by the help, but %q does not act", st.name, a.ID, name)
+				}
+				if acts && !named[a.ID] {
+					t.Errorf("%s: %q of %s acts, but no footer or help names it", st.name, name, a.ID)
+				}
+			}
+		}
+	}
 }
