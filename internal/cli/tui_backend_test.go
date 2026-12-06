@@ -436,3 +436,18 @@ func TestEngineBackendContainerActionOnAnEngineThatIsDownFailsWithoutFallback(t 
 		t.Fatalf("err %v, system restarted %d times", err, restarted)
 	}
 }
+
+func TestEngineBackendStorageIsAskedOfTheNamedInstanceOnly(t *testing.T) {
+	d := useFolderHost(t)
+	eps := engineHost(t, d, "alice")
+	system := startFakeService(t, storageHandlers(control.StorageInfo{Key: "audit/", Name: "Action log"}))
+	alice := serveFake(t, eps["alice"], storageHandlers(control.StorageInfo{Key: "deploy/state.json", Name: "Run history"}))
+	b := newEngineBackend()
+	res, err := b.Storage(tui.WithEngine(context.Background(), "rootless:alice"))
+	if err != nil || len(res.Stores) != 1 || res.Stores[0].Name != "Run history" {
+		t.Fatalf("alice %+v, err %v", res, err)
+	}
+	if alice.count(control.StorageCommand) != 1 || system.count(control.StorageCommand) != 0 {
+		t.Fatal("the read reached the wrong service")
+	}
+}

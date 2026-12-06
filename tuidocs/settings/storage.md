@@ -1,0 +1,18 @@
+---
+title: Storage
+order: 7
+keywords: [storage, stored data, size, oldest entry, retention, clean up, disk space]
+screens: ["settings/storage", "title:title.storageclean"]
+---
+# Storage
+
+This tab lists every store of the host service and of each deploy service: its name, its size, its oldest entry and its retention, which is how long it keeps its data. A store with the retention none keeps everything it has. No raw data is shown.
+
+- {storageclean} asks, then deletes in every store what is older than its retention and hands the space back. {yes} confirms, {no} cancels. It needs root, so a further question with the command follows when you are not root. A result lists what each store gave back.
+- {reload} reads the stores again.
+- {up} and {down} move through the list.
+
+A service that cannot be read, such as one that is not running, is named above the list and the others are still shown.
+Only expired data goes. A file that is too large to compact for lack of free space is still cleaned and marked as not compacted. Backups of a stack keep following the rules of their stack.
+
+Details: `qhost help stored-data`, `man qhost-storage`.

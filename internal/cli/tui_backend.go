@@ -394,6 +394,10 @@ func (b *engineBackend) Window(ctx context.Context) (control.WindowResult, error
 	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.WindowResult, error) { return c.Window(ctx) })
 }
 
+func (b *engineBackend) Storage(ctx context.Context) (control.StorageResult, error) {
+	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.StorageResult, error) { return c.Storage(ctx) })
+}
+
 // Containers merges the groups of every deploy service, each with its engine. As root, without a named
 // engine, it adds the engines that have no deploy service as read-only groups, through the same read as the
 // commands (readUnattended). A service that cannot be asked is a note, so it never hides the others.

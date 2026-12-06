@@ -100,11 +100,11 @@ func contains(t *testing.T, m *Model, want ...string) {
 func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, "4")
-	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups", "Theme")
+	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups", "Storage", "Theme")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
 	}
-	if n := len(settingsPages); n != 6 {
+	if n := len(settingsPages); n != 7 {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its sub-tab is chosen, without enter.
@@ -114,8 +114,8 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		page settingsPage
 		want string
 	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Duration"}, {"right", pageNotify, "ops-hook"},
-		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageGeneral, "Theme"},
-		{"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
+		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageStorage, "No store could be read"}, {"right", pageGeneral, "Theme"},
+		{"left", pageStorage, "No store could be read"}, {"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
 		{"left", pageNotify, "ops-mail"}} {
 		send(m, c.step)
 		if m.set.page != c.page || m.focus() != kittui.ZoneSubtabs {

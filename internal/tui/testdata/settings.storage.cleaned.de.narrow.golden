@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe[4 Einstellungen]5 Container 6 Vorschläge 7 System
+  ‹+1 Zugangsdaten Wartungsfenster Benachrichtigungen Webhooks Backups(Speicher)
+────────────────────────────────────────────────────────────────────────────────
+                                                                 [ ' aufräumen ]
+  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG   
+  ──────────────────────────────────────────────────────────────────────────────
+> Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minut…
+  Host  ╔═ Erledigt ═══════════════════════════════════════════════════╗        
+  Deploy║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║        
+  Deploy║                                                              ║räge    
+        ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║        
+        ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║        
+        ║ 1.0M free, the file needs 3.0M)                              ║        
+        ║ Deploy system, Action log: 1.0 KiB freigegeben               ║        
+        ║                                                              ║        
+        ║ [ enter schließen ]                                          ║        
+        ║ n/esc/enter schließen                                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+? Hilfe  k Aktionen                                                          1/4

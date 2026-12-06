@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   General   Credentials   Maintenance window   Notifications   Webhooks   Backups  (Storage)                           
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                          [ ' clean up ]
+  SERVICE        NAME                    SIZE  OLDEST ENTRY      RETENTION                                              
+  ──────────────────────────────────────────────────────────────────────────────────────────────                        
+> Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minutes 7d, hours 365d                        
+  Host           Host change records  4.0 KiB  -                 none                                                   
+  Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                                                    
+  Deploy system  Run history             10 B  -                 50 entries                                             
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Done ═══════════════════════════════════════════════════════╗                            
+                            ║ Cleaned up. 1.0 KiB given back.                              ║                            
+                            ║                                                              ║                            
+                            ║ Host, Usage history: freed 0 B, the file was not compacted   ║                            
+                            ║ because there is too little free space (the folder has 1.0M  ║                            
+                            ║ free, the file needs 3.0M)                                   ║                            
+                            ║ Deploy system, Action log: freed 1.0 KiB                     ║                            
+                            ║                                                              ║                            
+                            ║ [ enter close ]                                              ║                            
+                            ║ n/esc/enter close                                            ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/4

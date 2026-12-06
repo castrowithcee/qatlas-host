@@ -2,7 +2,6 @@ package tui
 
 import (
 	"errors"
-	"fmt"
 	"slices"
 	"strings"
 
@@ -23,6 +22,7 @@ const (
 	pageNotify  settingsPage = "notifications"
 	pageHooks   settingsPage = "webhooks"
 	pageBackups settingsPage = "backups"
+	pageStorage settingsPage = "storage"
 )
 
 type settingsEntry struct {
@@ -38,6 +38,7 @@ var settingsPages = []settingsEntry{
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
+	{pageStorage, textPageStorage},
 }
 
 // settingsTabs are the sub-tabs of the Settings area.
@@ -97,6 +98,11 @@ type settingsState struct {
 	// backups is the read of the backup switch of the host, backupInfo what it answered.
 	backups    part
 	backupInfo HostBackupInfo
+
+	// storage is the read of the Storage page, stores what the services answered and storeList their stores.
+	storage   part
+	stores    storageList
+	storeList *kittui.List
 }
 
 // settingsLoadMsg carries the answer of a read of one page.
@@ -180,6 +186,9 @@ func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, e
 		return nil, err
 	}
 	s.notifyList.SetFocused(true)
+	if s.storeList, err = newStorageList(keys.Page(onStorage), text); err != nil {
+		return nil, err
+	}
 	return s, nil
 }
 
@@ -190,6 +199,8 @@ func (s *settingsState) activeList() *kittui.List {
 		return s.credList
 	case pageNotify:
 		return s.notifyList
+	case pageStorage:
+		return s.storeList
 	}
 	return nil
 }
@@ -278,6 +289,8 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
 		return read(&s.backups, func() (any, error) { return b.HostBackup(m.ctx) })
+	case pageStorage:
+		return read(&s.storage, m.storageReader())
 	}
 	return nil
 }
@@ -295,6 +308,8 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.hooks
 	case pageBackups:
 		return &s.backups
+	case pageStorage:
+		return &s.storage
 	}
 	return nil
 }
@@ -315,96 +330,25 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	p.loading = false
 	p.err = msg.err
 	p.loaded = msg.err == nil
+	if msg.err != nil {
+		return
+	}
 	switch res := msg.res.(type) {
 	case control.CredentialListResult:
-		if msg.err == nil {
-			m.setCredentials(res.Credentials)
-		}
+		m.setCredentials(res.Credentials)
 	case windowList:
-		if msg.err == nil {
-			s.windows = res
-			m.refreshPageForm(formWindowHost)
-		}
+		s.windows = res
+		m.refreshPageForm(formWindowHost)
 	case control.NotifyListResult:
-		if msg.err == nil {
-			m.setChannels(res.Channels)
-		}
+		m.setChannels(res.Channels)
 	case HookServiceInfo:
-		if msg.err == nil {
-			s.hookInfo = res
-			m.refreshPageForm(formHookListen)
-		}
+		s.hookInfo = res
+		m.refreshPageForm(formHookListen)
 	case HostBackupInfo:
 		s.backupInfo = res
+	case storageList:
+		m.setStores(res)
 	}
-}
-
-func (m *Model) setCredentials(list []control.CredentialInfo) {
-	s := m.set
-	s.credRead = list
-	s.credData = map[kittui.ItemID]control.CredentialInfo{}
-	items := make([]kittui.ListItem, len(list))
-	for i, c := range list {
-		id := kittui.ItemID(c.Name)
-		s.credData[id] = c
-		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Modified.In(m.loc).Format(modifiedLayout)}}
-	}
-	if err := s.credList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-	}
-}
-
-// modifiedLayout is the time a credential was stored.
-const modifiedLayout = "2006-01-02 15:04"
-
-func (m *Model) setChannels(list []control.NotifyChannelInfo) {
-	s := m.set
-	s.notifyRead = list
-	s.notifyData = map[kittui.ItemID]control.NotifyChannelInfo{}
-	items := make([]kittui.ListItem, len(list))
-	for i, c := range list {
-		id := kittui.ItemID(c.Name)
-		s.notifyData[id] = c
-		events := m.text.Lookup(textEventsAll)
-		if len(c.Events) > 0 {
-			events = strings.Join(c.Events, ",")
-		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, m.text.Lookup(textSecondsFormat, c.DigestWait), channelTarget(c, m.text.Lookup(textNoValue))}}
-	}
-	if err := s.notifyList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-	}
-}
-
-// channelTarget is where a channel sends to, without any secret part.
-func channelTarget(c control.NotifyChannelInfo, none string) string {
-	switch c.Type {
-	case control.NotifySMTP:
-		target := c.Host
-		if c.Port > 0 {
-			target = fmt.Sprintf("%s:%d", c.Host, c.Port)
-		}
-		if len(c.To) > 0 {
-			target += " -> " + strings.Join(c.To, ",")
-		}
-		return target
-	case control.NotifyTelegram:
-		return "chat " + c.ChatID
-	}
-	return none
-}
-
-// selectedCredential is the credential under the cursor.
-func (m *Model) selectedCredential() (control.CredentialInfo, bool) {
-	id, ok := m.set.credList.Selected()
-	c, found := m.set.credData[id]
-	return c, ok && found
-}
-
-func (m *Model) selectedChannel() (control.NotifyChannelInfo, bool) {
-	id, ok := m.set.notifyList.Selected()
-	c, found := m.set.notifyData[id]
-	return c, ok && found
 }
 
 // settingsKey acts on the key of an action of the Settings area; handled is false for a key that is none.
@@ -800,6 +744,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.hookHints()...)
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
+	case pageStorage:
+		own = append(own, m.storageHints()...)
 	}
 	hints := append(own, back)
 	if s.activeList() != nil {

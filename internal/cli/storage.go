@@ -148,7 +148,7 @@ func storageRow(service string, s control.StorageInfo) output.Row {
 }
 
 func cleanupRow(service string, s control.StorageCleanupInfo) output.Row {
-	row := output.Row{"service": service, "store": s.Key, "freed": bytesText(uint64(max(s.FreedBytes, 0))), "freed_bytes": s.FreedBytes, "note": ""}
+	row := output.Row{"service": service, "store": s.Key, "freed": bytesText(uint64(max(s.FreedBytes, 0))), "freed_bytes": s.FreedBytes, "note": "", "code": s.Code, "message": s.Message}
 	switch {
 	case s.Code == control.CodeNoSpace:
 		row["note"] = "not compacted, too little free space: " + s.Message
@@ -237,7 +237,7 @@ func newStorageCleanCommand(program *cobracli.Program, state *notRunning) *cobra
 					}
 				}
 				if err := output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-					Columns: []string{"service", "store", "freed", "note", "freed_bytes"}, Rows: rows}); err != nil {
+					Columns: []string{"service", "store", "freed", "note", "freed_bytes", "code", "message"}, Rows: rows}); err != nil {
 					return err
 				}
 				if len(failed) == 0 {

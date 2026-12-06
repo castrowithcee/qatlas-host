@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups  (Speicher)                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                         [ ' aufräumen ]
+  DIENST         NAME                   GRÖßE  ÄLTESTER EINTRAG  AUFBEWAHRUNG                                           
+  ──────────────────────────────────────────────────────────────────────────────────────────────                        
+> Host           Usage history        3.0 MiB  2026-10-02 03:04  raw 24h, minutes 7d, hours 365d                        
+  Host           Host change records  4.0 KiB  -                 keine                                                  
+  Deploy system  Action log           2.0 KiB  2026-10-05 03:04  90d                                                    
+  Deploy system  Run history             10 B  -                 50 Einträge                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Erledigt ═══════════════════════════════════════════════════╗                            
+                            ║ Aufgeräumt. 1.0 KiB zurückgegeben.                           ║                            
+                            ║                                                              ║                            
+                            ║ Host, Usage history: 0 B freigegeben, die Datei wurde nicht  ║                            
+                            ║ verdichtet, weil zu wenig Platz frei ist (the folder has     ║                            
+                            ║ 1.0M free, the file needs 3.0M)                              ║                            
+                            ║ Deploy system, Action log: 1.0 KiB freigegeben               ║                            
+                            ║                                                              ║                            
+                            ║ [ enter schließen ]                                          ║                            
+                            ║ n/esc/enter schließen                                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                  1/4

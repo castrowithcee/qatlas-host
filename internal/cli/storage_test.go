@@ -83,7 +83,7 @@ func TestStorageCleanAsksWithoutYesAndShowsNoSpace(t *testing.T) {
 	}
 	rows := rowsOf(t, stdout)
 	if len(rows) != 2 || rows[0]["service"] != "host" || rows[0]["freed_bytes"] != float64(0) ||
-		!strings.Contains(rows[0]["note"].(string), "too little free space") || rows[1]["freed"] != "1.0K" || rows[1]["note"] != "" {
+		!strings.Contains(rows[0]["note"].(string), "too little free space") || rows[1]["freed"] != "1.0K" || rows[1]["note"] != "" || rows[0]["code"] != control.CodeNoSpace || rows[1]["code"] != "" || rows[0]["message"] != "the folder has 1.0M free, the file needs 3.0M" {
 		t.Fatalf("rows = %v", rows)
 	}
 }

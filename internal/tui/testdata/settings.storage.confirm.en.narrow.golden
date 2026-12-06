@@ -1,0 +1,24 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
+  ‹+3 Notifications Webhooks Backups(Storage)           
+────────────────────────────────────────────────────────
+                                          [ ' clean up ]
+  SERVICE        NAME                 SIZE  RETENTION   
+  ──────────────────────────────────────────────────────
+> ╔═ Clean up stored data ═══════════════════════════╗i…
+  ║ ⚠ Delete everything that is older than its       ║  
+  ║   retention in every store, and give the space   ║  
+  ║   back?                                          ║  
+  ║                                                  ║  
+  ║ Only expired data goes, and it is gone for good. ║  
+  ║ A store with no retention keeps all it has.      ║  
+  ║ Backups of a stack keep following the rules of   ║  
+  ║ their stack.                                     ║  
+  ║ $ sudo qhost storage clean --yes --output json   ║  
+  ║                                                  ║  
+  ║ [ yes, with sudo ]  [ enter cancel ]             ║  
+  ║ y yes, with sudo  n/esc/enter cancel             ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+? help  k actions                                    1/4
