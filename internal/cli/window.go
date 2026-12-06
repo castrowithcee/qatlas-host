@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -36,7 +37,7 @@ const windowLong = "In the maintenance window the service asks the registries fo
 	"once per opening, also across a restart of the service. 'qhost stack update', 'qhost stack updates --refresh' and\n" +
 	"'qhost stack deploy' work at any time.\n\n" +
 	"The window is one for the whole host, shared by every deploy service, unless a service has an own one. 'sudo qhost\n" +
-	"window set' without --engine changes the host window; with --engine it sets the own window of that service, and\n" +
+	"window set' without --engine changes the host window and moves the anchor of the schedule ('qhost schedule show'); with --engine it sets the own window of that service, and\n" +
 	"'sudo qhost window reset --engine <id>' lets it follow the host again. show lists the window of every deploy\n" +
 	"service with its origin, host or own. show needs no sudo for an administrator in the group qhost; set and\n" +
 	"reset need sudo. See 'qhost help window'."
@@ -73,7 +74,8 @@ func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 		Use:   "set [--days <days>] [--start HH:MM] [--duration <d>] [--zone <zone>] [--engine <id>]",
 		Short: "Change the maintenance window of the host, or the own window of one deploy service",
 		Long: "set replaces the parts of the window given as flags and keeps the others. Without --engine it changes the\n" +
-			"host window, which every deploy service without an own window follows; the change is written to " + window.HostFilePath + "\n" +
+			"host window, which every deploy service without an own window follows, and moves the anchor of the schedule so\n" +
+			"that the deployment place lies at the new start (see 'qhost schedule show'); the change is written to " + window.HostFilePath + "\n" +
 			"and applies in each running service within seconds, without a restart. With --engine it sets the own window\n" +
 			"of that deploy service, starting from the window that applies to it now. The running service follows\n" +
 			"at once: a window that opens earlier or later is waited for anew, and a window shortened while open\n" +
@@ -161,10 +163,17 @@ func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 var (
 	windowEuid     = os.Geteuid
 	windowHostFile = func() string { return window.HostFilePath }
+	scheduleFile   = func() string { return schedule.FilePath }
 )
 
-// changeHostWindow changes the host window file; only root writes it. Before the file exists, the window the
-// system deploy service kept before the host window existed becomes its first content.
+// schedulePaths are the files of the schedule, which the host window follows.
+func schedulePaths() schedule.Paths {
+	return schedule.Paths{File: scheduleFile(), Window: windowHostFile(), State: stateDir()}
+}
+
+// changeHostWindow changes the host window file; only root writes it. The schedule moves with it: its anchor
+// shifts so that the deployment place lies at the new start (see package schedule). Before the file exists, the
+// window the system deploy service kept before the host window existed becomes its first content.
 func changeHostWindow(a control.WindowSetArgs) (window.Window, error) {
 	if windowEuid() != 0 {
 		return window.Window{}, &cli.Failure{Code: output.CodePermission, Message: "changing the host window needs root; run with sudo",
@@ -173,7 +182,7 @@ func changeHostWindow(a control.WindowSetArgs) (window.Window, error) {
 	c, err := windowChange(a)
 	var w window.Window
 	if err == nil {
-		w, err = window.SetHost(windowHostFile(), stateDir(), c)
+		w, _, err = schedule.SetWindow(schedulePaths(), c)
 	}
 	var invalid *window.InvalidError
 	switch {

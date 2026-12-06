@@ -2,6 +2,10 @@
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
   Allgemein Zugangsdaten(Wartungsfenster)+3›            
 ────────────────────────────────────────────────────────
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h         
+      Backup: 01:00, so, noch nicht eingerichtet        
+      Deployment: 03:00, so, Dauer: 2h                  
+      Updates des Hosts: 05:00, so, noch nicht eingeric…
     nächste Öffnung: Sa 2026-10-31 03:00                
                                                         
            ╔═══════════════════════════════════════════╗
@@ -14,11 +18,7 @@
            ╭───────────────────────────────────────────╮
   Dauer    │ 2h                                        │
            ╰───────────────────────────────────────────╯
-           ╭───────────────────────────────────────────╮
-  Zeitzone │ UTC                                       │
-           ╰───────────────────────────────────────────╯
-                                                        
-                                                        
+  …                                                     
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen      

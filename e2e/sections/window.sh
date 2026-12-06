@@ -261,6 +261,21 @@ scenario_window_instances() {
 		fail "the rootless instance does not follow the host after the reset: $(qd --output json window show)"
 	qd_fails window reset | grep -q -- '--engine' || fail 'window reset without --engine does not ask for it'
 
+	step 'window set moves the anchor of the schedule, schedule set --anchor moves the window back'
+	wi_place() { qd --output json schedule show | jq -r --arg p "$1" '.[] | select(.place == $p) | .start'; }
+	qd window set --start 04:00 >/dev/null || fail 'host window set to 04:00 failed'
+	[ "$(wi_place backup)" = 02:00 ] && [ "$(wi_place deployment)" = 04:00 ] && [ "$(wi_place host-updates)" = 06:00 ] ||
+		fail "the schedule does not show 02:00, 04:00 and 06:00 after window set --start 04:00: $(qd --output json schedule show)"
+	[ "$(docker exec "$host" stat -c %U:%G:%a /etc/qhost/schedule.json)" = root:qhost:640 ] ||
+		fail "/etc/qhost/schedule.json is $(docker exec "$host" stat -c %U:%G:%a /etc/qhost/schedule.json), want root:qhost:640"
+	qd schedule set --anchor 01:00 >/dev/null || fail 'schedule set --anchor 01:00 failed'
+	for e in system "$wi_engine"; do
+		[ "$(window_field start "$e")" = 03:00 ] && [ "$(window_field origin "$e")" = host ] ||
+			fail "the engine $e does not follow the deployment place 03:00: $(qd --output json window show)"
+	done
+	docker exec "$host" grep -q '"start": "03:00"' "$wi_file" || fail "$wi_file does not follow the schedule: $(docker exec "$host" cat "$wi_file")"
+	qd window set --start "$wi_c" >/dev/null || fail 'host window cannot be put back'
+
 	step 'without sudo the host window stays as it is and window show still works'
 	if out=$(as_admin 'qhost window set --start 04:00 2>&1'); then fail "window set without sudo succeeded: $out"; fi
 	printf '%s' "$out" | grep -q 'needs root' || fail "window set without sudo does not say it needs root: $out"
