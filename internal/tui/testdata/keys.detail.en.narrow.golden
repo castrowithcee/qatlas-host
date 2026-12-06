@@ -10,7 +10,7 @@
   ║ > u          update                              ║  
   ║ >            Moves the stack to the newest       ║  
 ╭─║ >            versions its rules allow.           ║─╮
-│ ║   ^          check registries                    ║ │
+│ ║   G          check registries                    ║ │
 │ ║              Looks for newer images of the stack ║ │
 ╰─║              at the registries.                  ║─╯
 ╭─║   B          back to before up…                  ║─╮
@@ -21,19 +21,19 @@
 │ ║   b          backup                              ║ │
 │ ║              Opens the backup settings of the    ║ │
 │ ║              stack.                              ║ │
-│ ║   I          compose                             ║ │
+│ ║   p          compose                             ║ │
 │ ║              Opens the compose file settings of  ║ │
 │ ║              the stack.                          ║ │
-│ ║   %          checks                              ║ │
+│ ║   H          checks                              ║ │
 │ ║              Opens the checks that decide        ║ │
 │ ║              whether the stack runs well.        ║ │
-╰─║   E          clear settings                      ║─╯
+╰─║   s          clear settings                      ║─╯
 ╭─║              Removes all settings of the stack   ║─╮
 │ ║              after asking.                       ║ │
 │ ║   o          log                                 ║ │
 ╰─║              Shows the output of the container,  ║─╯
 ╭─║              or of the whole stack.              ║─╮
-│ ║   Q          files                               ║ │
+│ ║   I          files                               ║ │
 │ ║              Opens the files of the stack        ║ │
 ╰─║              folder.                             ║─╯
 ╭─║   n          add                                 ║─╮
@@ -44,4 +44,4 @@
 ╭─║                                                  ║─╮
 │ ║ enter run  / search  esc/k close    ↑ up  ↓ down ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-^ check registries  R reload  q quit  ? help  k actions 
+G check registries  R reload  q quit  ? help  k actions 

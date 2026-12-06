@@ -113,10 +113,10 @@ func TestStackActionWithoutRootRunsTheCommandThroughSudo(t *testing.T) {
 		{"pin", "y", "demo-stack", []string{"stack", "pin", "--output", "json", "--", "demo-stack"}, "pinned"},
 		{"unpin", "Y", "demo-stack", []string{"stack", "unpin", "--output", "json", "--", "demo-stack"}, "no longer pinned"},
 		{"resume", "g", "photo-album", []string{"stack", "resume", "--output", "json", "--", "photo-album"}, "pause or repair halt cleared"},
-		{"start", "S", "demo-stack", []string{"stack", "start", "--yes", "--output", "json", "--", "demo-stack"}, "started, the stopped mark is removed"},
-		{"stop", "X", "demo-stack", []string{"stack", "stop", "--yes", "--output", "json", "--", "demo-stack"}, "stopped, it stays stopped"},
-		{"restart", "Z", "demo-stack", []string{"stack", "restart", "--yes", "--output", "json", "--", "demo-stack"}, "restarted"},
-		{"check", "^", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
+		{"start", "s", "demo-stack", []string{"stack", "start", "--yes", "--output", "json", "--", "demo-stack"}, "started, the stopped mark is removed"},
+		{"stop", "S", "demo-stack", []string{"stack", "stop", "--yes", "--output", "json", "--", "demo-stack"}, "stopped, it stays stopped"},
+		{"restart", "ctrl+r", "demo-stack", []string{"stack", "restart", "--yes", "--output", "json", "--", "demo-stack"}, "restarted"},
+		{"check", "G", "demo-stack", []string{"stack", "updates", "--refresh", "--output", "json", "--", "demo-stack"}, "2 stacks: 1 with an update available, 1 could not be checked"},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			b := demoBackend()
@@ -184,7 +184,7 @@ func TestStackActionFailureOfTheCommandIsShownAndEndsTheSequence(t *testing.T) {
 	f.stderr = "qhost: conflict: a run of stack demo-stack is active\n"
 	f.runErr = exitCode(t, "1")
 	f.reports = func([]string) string { return "" }
-	send(m, "home", "space", "down", "space", "X", "y")
+	send(m, "home", "space", "down", "space", "S", "y")
 	screen := flat(m.render())
 	for _, want := range []string{"qhost reported: a run of stack demo-stack is active", "0 ok, 1 failed", "not run"} {
 		if !strings.Contains(screen, want) {
@@ -271,7 +271,7 @@ func TestUpdateWithoutRootReadsARefusalFromTheRows(t *testing.T) {
 // The check says that the registries are asked before the command.
 func TestCheckWithoutRootSaysThatTheRegistriesAreAsked(t *testing.T) {
 	m, _ := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
-	send(m, "^")
+	send(m, "G")
 	if !strings.Contains(flat(m.render()), "This asks the registries of the images, so the requests leave the host.") {
 		t.Fatalf("no sentence on the registries:\n%s", m.render())
 	}
@@ -279,7 +279,7 @@ func TestCheckWithoutRootSaysThatTheRegistriesAreAsked(t *testing.T) {
 
 // Cancelling any of the questions runs nothing.
 func TestStackActionWithoutRootCancelledRunsNothing(t *testing.T) {
-	for _, key := range []string{"a", "p", "S", "^"} {
+	for _, key := range []string{"a", "p", "s", "G"} {
 		for _, no := range []string{"n", "esc", "enter"} {
 			m, f := sudoStackModel(t, i18n.English, demoBackend(), wideWidth, 60)
 			send(m, key)
@@ -372,7 +372,7 @@ func TestOtherSettingsFormsWithoutRootUseTheSameCommand(t *testing.T) {
 	}{
 		{"backup", toKeep, keys("backspace", "4"), "Backup of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Backup != nil && s.Update != nil }},
 		{"compose", toComposeForm, keys("enter", "J", "esc"), "Compose files of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Compose != nil && s.Backup != nil }},
-		{"check", keys("enter", "%"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
+		{"check", keys("enter", "H"), keys("right"), "Check of the stack demo-stack saved.", func(s control.StackSettings) bool { return s.Check != nil && s.Backup != nil }},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			m, f := sudoDetailModel(t, i18n.English, updateBackend(), wideWidth, 40)
@@ -398,7 +398,7 @@ func TestDetailChangesWithoutRootRunTheirCommand(t *testing.T) {
 		args               []string
 	}{
 		{"remove settings", `{"stack":"demo-stack","removed":true,"commit":"0123456789abcdef"}`, "Settings of the stack demo-stack removed.",
-			keys("enter", "E"), []string{"stack", "settings", "remove", "--output", "json", "--", "demo-stack"}},
+			keys("enter", "s"), []string{"stack", "settings", "remove", "--output", "json", "--", "demo-stack"}},
 		{"restore", `{"backup":"` + olderBackup + `","stack":"demo-stack","restored":true}`, "Backup " + olderBackup + " restored for the stack demo-stack.",
 			seq(toRestore, keys("enter")), []string{"stack", "backup", "restore", "--yes", "--output", "json", "--", "demo-stack", olderBackup}},
 		{"secret delete", `{"stack":"demo-stack","key":"API_SIGNING_KEY","deleted":true}`, "Secret API_SIGNING_KEY of the stack demo-stack deleted.",
@@ -441,7 +441,7 @@ func TestDetailChangeWithoutRootShowsTheMessageOfTheCommand(t *testing.T) {
 
 // Cancelling a change of the detail runs nothing.
 func TestDetailChangeWithoutRootCancelledRunsNothing(t *testing.T) {
-	for _, ks := range [][]string{keys("enter", "E"), seq(toRestore, keys("enter")), seq(toSecretPick, keys("enter"))} {
+	for _, ks := range [][]string{keys("enter", "s"), seq(toRestore, keys("enter")), seq(toSecretPick, keys("enter"))} {
 		m, f := sudoDetailModel(t, i18n.English, settingsBackend(), wideWidth, 40)
 		send(m, ks...)
 		send(m, "n")
@@ -477,11 +477,11 @@ func TestGoldenSudoPauseOfSeveralStacksQuestion(t *testing.T) {
 }
 
 func TestGoldenSudoCheckQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.check.sudo", demoBackend, "^")
+	goldenSudo(t, "stacks.check.sudo", demoBackend, "G")
 }
 
 func TestGoldenSudoCheckAllQuestion(t *testing.T) {
-	goldenSudo(t, "stacks.checkall.sudo", demoBackend, "$")
+	goldenSudo(t, "stacks.checkall.sudo", demoBackend, "K")
 }
 
 func TestGoldenSudoDeploySummary(t *testing.T) {

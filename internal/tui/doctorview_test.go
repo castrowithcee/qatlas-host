@@ -104,7 +104,7 @@ func TestDoctorViewLeavesWithBackAndWithAnotherArea(t *testing.T) {
 func TestDoctorViewTakesNoKeyOfTheAreaBelow(t *testing.T) {
 	m, _, f := doctorModel(t, i18n.English, 1000, wideWidth, 30)
 	openDoctorByCommand(m)
-	send(m, "a", "p", "S", "G")
+	send(m, "a", "p", "s", "O")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("a key of Stacks acted under the findings: modal %v, requests %v", m.modal, f.reqs)
 	}
@@ -185,7 +185,7 @@ func TestGOpensTheFindingsOfAnUnreachableDeployService(t *testing.T) {
 	m, _ := downModel(t, i18n.English, newFakeDeploy(), 1000, wideWidth, 30, downCauses["notrunning"])
 	c := &fakeChecks{}
 	m.dv.check = c.run
-	send(m, "G")
+	send(m, "O")
 	if !m.doctorShown() || m.modal != nil {
 		t.Fatalf("G did not open the findings:\n%s", m.render())
 	}
@@ -198,7 +198,7 @@ func TestGOpensTheFindingsOfAnUnreachableDeployService(t *testing.T) {
 func TestGStaysTheSetupWithoutADeployService(t *testing.T) {
 	m, _ := notSetUpModel(t, i18n.English, newFakeDeploy(), 0, wideWidth, 24)
 	m.dv.check = (&fakeChecks{}).run
-	send(m, "G")
+	send(m, "O")
 	if m.doctorShown() || m.modal == nil {
 		t.Fatalf("G did not ask to set the service up:\n%s", m.render())
 	}

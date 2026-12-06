@@ -77,7 +77,6 @@ var keyNotes = []keyNote{
 	{actAbort, "Aborts the open merge or other operation, after asking.", "Bricht den offenen Merge oder eine andere Operation ab, nach Rückfrage."},
 	{actTakeMine, "Settles the marked conflict file of an open merge with the checked-out branch, after asking.", "Löst die markierte Konfliktdatei eines offenen Merge mit dem ausgecheckten Zweig, nach Rückfrage."},
 	{actTakeTheirs, "Settles the marked conflict file of an open merge with the merged branch, after asking.", "Löst die markierte Konfliktdatei eines offenen Merge mit dem gemergten Zweig, nach Rückfrage."},
-	{actEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 	{actCommitMerge, "Commits the open merge once every file is settled and pushes it, after asking.", "Committet den offenen Merge, sobald jede Datei gelöst ist, und pusht ihn, nach Rückfrage."},
 	{actHistory, "Lists the earlier commits of the folder.", "Listet die früheren Commits des Ordners."},
 	{actShowCommit, "Shows what the chosen commit changed.", "Zeigt, was der gewählte Commit geändert hat."},
@@ -126,6 +125,7 @@ var labelNotes = []struct {
 	{actNext, kittui.TextKeyComplete, "Completes the path typed in the field.", "Ergänzt den im Feld getippten Pfad."},
 	{actToggle, textKeyExpand, "Shows the whole content of the proposal instead of its differences.", "Zeigt den ganzen Inhalt des Vorschlags statt seiner Unterschiede."},
 	{actToggle, textKeyCollapse, "Shows the differences of the proposal instead of its whole content.", "Zeigt die Unterschiede des Vorschlags statt seines ganzen Inhalts."},
+	{actEdit, textKeyEditConflict, "Edits the marked conflict file in the editor, then settles it with the result, after asking.", "Bearbeitet die markierte Konfliktdatei im Editor und löst sie dann mit dem Ergebnis, nach Rückfrage."},
 }
 
 // The subsections of "This screen" in the Stacks list, one per element the keys act on, and the sentence of the

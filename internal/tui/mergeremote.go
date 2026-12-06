@@ -11,7 +11,7 @@ import (
 // Merging the remote into the local commits of a diverged stack folder: the same two steps as following it (the
 // preview, then the question bound to the head and remote commit the preview showed), offered on the same folders.
 
-// actMerge merges the remote; a sign, since every letter is the key of an action already.
+// actMerge merges the remote.
 const actMerge kittui.ActionID = "merge"
 
 type mergePreview struct {

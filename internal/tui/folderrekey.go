@@ -21,7 +21,7 @@ const formRekey formKind = formNotifyEdit + 1
 const opRekey = opReturn
 
 func rekeyKeys() []kittui.Action {
-	return []kittui.Action{act(actRekey, kittui.LevelLetter, textKeyRekey, "-")}
+	return []kittui.Action{act(actRekey, kittui.LevelLetter, textKeyRekey, "H")}
 }
 
 // rekeyFlow is the host key read for a folder and what the person confirmed of it.

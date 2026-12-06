@@ -11,7 +11,7 @@
   ║ >            Setzt den Stack auf die neuesten    ║  
 ╭─║ >            Versionen, die seine Regeln         ║─╮
 │ ║ >            erlauben.                           ║ │
-│ ║   ^          Registries prüfen                   ║ │
+│ ║   G          Registries prüfen                   ║ │
 ╰─║              Sucht in den Registries nach        ║─╯
 ╭─║              neueren Images des Stacks.          ║─╮
 │ ║   B          zurück auf Stand …                  ║ │
@@ -22,20 +22,20 @@
 │ ║   b          Backup                              ║ │
 │ ║              Öffnet die Sicherungseinstellungen  ║ │
 │ ║              des Stacks.                         ║ │
-│ ║   I          Compose                             ║ │
+│ ║   p          Compose                             ║ │
 │ ║              Öffnet die Compose-Einstellungen    ║ │
 │ ║              des Stacks.                         ║ │
-│ ║   %          Prüfung                             ║ │
+│ ║   H          Prüfung                             ║ │
 │ ║              Öffnet die Prüfungen, die           ║ │
 ╰─║              entscheiden, ob der Stack gut       ║─╯
 ╭─║              läuft.                              ║─╮
-│ ║   E          Einstellungen ent…                  ║ │
+│ ║   s          Einstellungen ent…                  ║ │
 │ ║              Entfernt alle Einstellungen des     ║ │
 ╰─║              Stacks, nach Rückfrage.             ║─╯
 ╭─║   o          Log                                 ║─╮
 │ ║              Zeigt die Ausgabe des Containers    ║ │
 │ ║              oder des ganzen Stacks.             ║ │
-╰─║   Q          Dateien                             ║─╯
+╰─║   I          Dateien                             ║─╯
 ╭─║              Öffnet die Dateien des              ║─╮
 │ ║              Stack-Ordners.                      ║ │
 │ ║   n          hinzufügen                          ║ │

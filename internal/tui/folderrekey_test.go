@@ -32,7 +32,7 @@ func rekeyRootModel(t *testing.T, probe control.RepoProbeResult) (*Model, *fakeB
 // the last question, and only its yes calls the service with both fingerprints.
 func TestRekeyAsRootShowsBothFingerprintsAndNeedsTheTypedOne(t *testing.T) {
 	m, b := rekeyRootModel(t, changedProbe())
-	send(m, "-", "y")
+	send(m, "H", "y")
 	contains(t, m, "The host key of "+repoURL+" has changed", rekeyOld, rekeyNew)
 	send(m, "y")
 	if m.set.form == nil || m.set.form.kind != formRekey {
@@ -45,7 +45,7 @@ func TestRekeyAsRootShowsBothFingerprintsAndNeedsTheTypedOne(t *testing.T) {
 		t.Fatalf("a wrong fingerprint replaced a key: %v", b.rekeys)
 	}
 	m.set.form = nil
-	send(m, "-", "y", "y")
+	send(m, "H", "y", "y")
 	send(m, typed(rekeyNew)...)
 	send(m, "f2")
 	contains(t, m, "Replace the pinned host key of")
@@ -64,7 +64,7 @@ func TestRekeyOfAnUnchangedKeyOnlySays(t *testing.T) {
 	probe := changedProbe()
 	probe.Changed, probe.PinnedFingerprint = false, ""
 	m, b := rekeyRootModel(t, probe)
-	send(m, "-", "y")
+	send(m, "H", "y")
 	contains(t, m, "has not changed")
 	if m.set.form != nil || len(b.rekeys) != 0 {
 		t.Fatalf("form %v, rekeys %v", m.set.form, b.rekeys)
@@ -74,7 +74,7 @@ func TestRekeyOfAnUnchangedKeyOnlySays(t *testing.T) {
 func TestRekeyOfALocalFolderOnlySays(t *testing.T) {
 	m, b := rekeyRootModel(t, changedProbe())
 	onFolder(t, m, localDir)
-	send(m, "-")
+	send(m, "H")
 	contains(t, m, "no remote")
 	if b.called("probechanged") != 0 {
 		t.Fatal("the server was asked for a local folder")
@@ -89,7 +89,7 @@ func TestRekeyWithoutRootRunsBothCommandsThroughSudo(t *testing.T) {
 	f.report = `{"host":"example.test","port":"22","key_type":"ssh-ed25519","public_key":"ssh-ed25519 AAAAexamplehostkey",` +
 		`"fingerprint":"` + rekeyNew + `","pinned":false,"changed":true,"pinned_fingerprint":"` + rekeyOld + `"}`
 	onFolder(t, m, stackDir)
-	send(m, "-")
+	send(m, "H")
 	says(t, m, "sudo qhost repo probe --output json -- "+repoURL)
 	send(m, "y")
 	wantCommands(t, m, f, []string{"repo", "probe", "--output", "json", "--", repoURL})

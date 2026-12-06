@@ -1,7 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   1 Overview 2 Stacks 3 Runs 4 Settings[5 Containers]6 Proposals 7 System       
 ────────────────────────────────────────────────────────────────────────────────
-                                              [ X stop ] [ Z restart ] [ o log ]
+                                         [ S stop ] [ ctrl+r restart ] [ o log ]
   demo-stack-app-1                                                              
                                                                                 
   group     own stack demo-stack                                                
@@ -21,4 +21,4 @@
 │ bind /srv/example/data:/data                                                 │
 │ volume demo-config:/config (read-only)                                       │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-esc back  S start  , stack detail  m menu  R reload  q quit  ? help  k actions  
+esc back  s start  a stack detail  m menu  R reload  q quit  ? help  k actions  

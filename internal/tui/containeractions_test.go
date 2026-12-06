@@ -34,7 +34,7 @@ func ctModel(t *testing.T, b *fakeBackend) *Model {
 
 func TestContainerActionCallsTheServiceByIDAfterConfirmation(t *testing.T) {
 	for _, tt := range []struct{ key, want string }{
-		{"S", "ctstart:0123456789ab"}, {"X", "ctstop:0123456789ab"}, {"Z", "ctrestart:0123456789ab"},
+		{"s", "ctstart:0123456789ab"}, {"S", "ctstop:0123456789ab"}, {"ctrl+r", "ctrestart:0123456789ab"},
 	} {
 		t.Run(tt.key, func(t *testing.T) {
 			b := containersBackend()
@@ -65,7 +65,7 @@ func TestContainerActionOnAGroupRowDoesNothing(t *testing.T) {
 	if _, ok := m.ctList.Selected(); ok {
 		t.Fatal("the mark is not on a group row")
 	}
-	send(m, "S", "X", "Z", "y")
+	send(m, "s", "S", "ctrl+r", "y")
 	if m.modal != nil || len(b.actions()) != 0 {
 		t.Fatalf("a group row acted: modal=%v calls=%v", m.modal != nil, b.actions())
 	}
@@ -75,7 +75,7 @@ func TestContainerActionFromTheDetailActsOnTheOpenContainer(t *testing.T) {
 	b := containersBackend()
 	m := ctModel(t, b)
 	selectContainer(t, m, "legacy-blog-db-1")
-	send(m, "enter", "S")
+	send(m, "enter", "s")
 	screen := m.render()
 	if !strings.Contains(screen, "Start container legacy-blog-db-1 (foreign project legacy-") {
 		t.Fatalf("question:\n%s", screen)
@@ -89,7 +89,7 @@ func TestContainerActionFromTheDetailActsOnTheOpenContainer(t *testing.T) {
 func TestContainerActionOfAnOwnStackSaysItIsNotMarkedAsStopped(t *testing.T) {
 	m := ctModel(t, containersBackend())
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "X")
+	send(m, "S")
 	screen := m.render()
 	for _, want := range []string{"Stop container demo-stack-app-1 (own stack demo-stack)?", "not marked as stopped", "can start the"} {
 		if !strings.Contains(screen, want) {
@@ -98,7 +98,7 @@ func TestContainerActionOfAnOwnStackSaysItIsNotMarkedAsStopped(t *testing.T) {
 	}
 	send(m, "n")
 	selectContainer(t, m, "example-cache")
-	send(m, "X")
+	send(m, "S")
 	if strings.Contains(m.render(), "not marked as stopped") {
 		t.Errorf("a single container is told about a stack:\n%s", m.render())
 	}
@@ -110,7 +110,7 @@ func TestContainerActionShowsTheStateAfterwardsAndReadsAgain(t *testing.T) {
 	selectContainer(t, m, "demo-stack-app-1")
 	send(m, "enter")
 	lists, details := b.called("containers"), b.called("container")
-	send(m, "X", "y")
+	send(m, "S", "y")
 	screen := m.render()
 	for _, want := range []string{"stopped", "State afterwards: stopped (exited)", "1 ok, 0 failed"} {
 		if !strings.Contains(screen, want) {
@@ -129,7 +129,7 @@ func TestContainerNotReadyCountsAsFailure(t *testing.T) {
 	b.ctNotReady = "unhealthy"
 	m := ctModel(t, b)
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	screen := m.render()
 	for _, want := range []string{"0 ok, 1 failed", "restarted, but the container is not ready: its health check fails"} {
 		if !strings.Contains(screen, want) {
@@ -151,7 +151,7 @@ func TestContainerActionErrorsAreUnderstandable(t *testing.T) {
 			b.errs["ctstart:0123456789ab"] = control.NewError(tt.code, "message of the engine")
 			m := ctModel(t, b)
 			selectContainer(t, m, "demo-stack-app-1")
-			send(m, "S", "y")
+			send(m, "s", "y")
 			screen := m.render()
 			if !strings.Contains(screen, tt.want) || !strings.Contains(screen, "failed") || strings.Contains(screen, "message of the engine") {
 				t.Errorf("result:\n%s", screen)
@@ -165,7 +165,7 @@ func TestContainerGoneBeforeTheQuestionIsAWarning(t *testing.T) {
 	b.errs["container:demo-stack-app-1"] = control.NewError(control.CodeNotFound, "no such container")
 	m := ctModel(t, b)
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "S")
+	send(m, "s")
 	if m.modal != nil || !strings.Contains(m.render(), "this container no longer exists") || len(b.actions()) != 0 {
 		t.Errorf("modal=%v calls=%v:\n%s", m.modal != nil, b.actions(), m.render())
 	}
@@ -176,7 +176,7 @@ func TestContainerActionIsRefusedWhileAnotherRuns(t *testing.T) {
 	m := ctModel(t, b)
 	selectContainer(t, m, "demo-stack-app-1")
 	m.run = &running{gen: 1, plan: plan{kind: kindStart, stacks: []string{"x"}}}
-	send(m, "S")
+	send(m, "s")
 	if m.modal != nil || !strings.Contains(m.render(), "Another action is still running") {
 		t.Errorf("busy:\n%s", m.render())
 	}
@@ -210,19 +210,19 @@ func goldenContainerActionAs(t *testing.T, euid int, prefix string, setup func()
 }
 
 func TestGoldenContainerStartConfirmation(t *testing.T) {
-	goldenContainerAction(t, "containers.start.confirm", containersBackend, "legacy-blog-db-1", "S")
+	goldenContainerAction(t, "containers.start.confirm", containersBackend, "legacy-blog-db-1", "s")
 }
 
 func TestGoldenContainerStopConfirmationOfAnOwnStack(t *testing.T) {
-	goldenContainerAction(t, "containers.stop.confirm", containersBackend, "demo-stack-app-1", "X")
+	goldenContainerAction(t, "containers.stop.confirm", containersBackend, "demo-stack-app-1", "S")
 }
 
 func TestGoldenContainerRestartConfirmation(t *testing.T) {
-	goldenContainerAction(t, "containers.restart.confirm", containersBackend, "example-cache", "Z")
+	goldenContainerAction(t, "containers.restart.confirm", containersBackend, "example-cache", "ctrl+r")
 }
 
 func TestGoldenContainerStopSummary(t *testing.T) {
-	goldenContainerAction(t, "containers.stop.summary", containersBackend, "demo-stack-app-1", "X", "y")
+	goldenContainerAction(t, "containers.stop.summary", containersBackend, "demo-stack-app-1", "S", "y")
 }
 
 func TestGoldenContainerRestartNotReady(t *testing.T) {
@@ -230,7 +230,7 @@ func TestGoldenContainerRestartNotReady(t *testing.T) {
 		b := containersBackend()
 		b.ctNotReady = "unhealthy"
 		return b
-	}, "demo-stack-app-1", "Z", "y")
+	}, "demo-stack-app-1", "ctrl+r", "y")
 }
 
 func TestGoldenContainerActionError(t *testing.T) {
@@ -238,5 +238,5 @@ func TestGoldenContainerActionError(t *testing.T) {
 		b := containersBackend()
 		b.errs["ctstart:0123456789ab"] = control.NewError(control.CodeRunActive, "run active")
 		return b
-	}, "demo-stack-app-1", "S", "y")
+	}, "demo-stack-app-1", "s", "y")
 }
