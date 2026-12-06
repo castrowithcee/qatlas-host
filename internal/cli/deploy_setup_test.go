@@ -65,6 +65,9 @@ func useHostRoot(t *testing.T, euid int) (string, *[]string) {
 			}
 			ran = append(ran, name+" "+strings.Join(args, " "))
 			if name == "systemd-tmpfiles" {
+				if strings.HasSuffix(args[1], "qhost-events.conf") {
+					return makeRuleFolders(root, args[1])
+				}
 				return os.MkdirAll(filepath.Join(root, "run", "qhost-deploy"), 0o755)
 			}
 			return nil
@@ -243,4 +246,20 @@ func startHost(t *testing.T, admin bool) string {
 	t.Cleanup(func() { cancel(); <-done })
 	channeltest.WaitReady(t, ep)
 	return state
+}
+
+// makeRuleFolders makes the folders a tmpfiles file below root names, like systemd-tmpfiles --create.
+func makeRuleFolders(root, conf string) error {
+	data, err := os.ReadFile(filepath.Join(root, conf))
+	if err != nil {
+		return err
+	}
+	for _, l := range strings.Split(string(data), "\n") {
+		if f := strings.Fields(l); len(f) > 1 && f[0] == "d" {
+			if err := os.MkdirAll(filepath.Join(root, f[1]), 0o755); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }

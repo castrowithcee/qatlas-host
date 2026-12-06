@@ -41,6 +41,9 @@ func useOldDeployHost(t *testing.T, euid int) (root string, commands, chowns *[]
 			if strings.HasPrefix(line, "systemd-tmpfiles") && strings.Contains(line, "fail") {
 				return errors.New("failed")
 			}
+			if strings.HasPrefix(line, "systemd-tmpfiles --create ") && strings.HasSuffix(line, "qhost-events.conf") {
+				return makeRuleFolders(root, args[1])
+			}
 			if line == "userdel qhost-deploy" {
 				writeTestFile(t, filepath.Join(root, "etc/passwd"), "root:x:0:0::/root:/bin/bash\n")
 				writeTestFile(t, filepath.Join(root, "etc/group"), "root:x:0:\nqhost:x:997:\n")
@@ -64,6 +67,10 @@ func TestDeployServicePrepareMovesTheOldSetupWithoutTouchingItsOwnUnitAndARepeat
 	}
 	if got, _ := os.ReadFile(filepath.Join(root, "etc/tmpfiles.d/qhost-deploy.conf")); string(got) != "d /run/qhost-deploy 2750 root qhost -\n" {
 		t.Fatalf("rule %q", got)
+	}
+	// The drop folder of the system instance exists before the service starts, without any systemctl call.
+	if info, err := os.Stat(filepath.Join(root, "var/spool/qhost-events/system")); err != nil || !info.IsDir() {
+		t.Fatalf("drop folder: %v %v", info, err)
 	}
 	// The account goes only after the service has started as root, which the start step cannot see.
 	if got, _ := os.ReadFile(filepath.Join(root, "etc/passwd")); slices.Contains(*commands, "userdel qhost-deploy") ||
