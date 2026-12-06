@@ -3,11 +3,11 @@
   ‹+3 Notifications Webhooks Backups(Host channels)     
 ────────────────────────────────────────────────────────
        [ d remove ] [ s send test ] [ e edit ] [ n add ]
+    Vault: open. It encrypts the credentials of the host
+    and opens by itself after a restart.                
   NAME       TYPE     EVENTS  WAIT  TARGET              
   ────────────────────────────────────────              
-> host-hook  webhook  failed  0 s   -                   
-                                                        
-  ╔═ Notifications ══════════════════════════════════╗  
+> ╔═ Notifications ══════════════════════════════════╗  
   ║ ⚠ Send a test message through host-hook?         ║  
   ║                                                  ║  
   ║ One short message is sent to the channel,        ║  

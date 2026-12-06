@@ -34,5 +34,5 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 	case formRekey:
 		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
 	}
-	return nil
+	return m.submitVault(f, v)
 }

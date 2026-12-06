@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/release"
 	"github.com/castrowithcee/qatlas-kit/release/installer"
 	"github.com/castrowithcee/qatlas-kit/release/releasebuild"
@@ -93,6 +94,29 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 		if strings.HasPrefix(l, "SupplementaryGroups=") || strings.Contains(l, "docker.service") {
 			t.Errorf("host unit has the line %q", l)
 		}
+	}
+}
+
+// The machine key reaches the service through a drop-in that exists only while the key does: LoadCredential= on a
+// missing file stops the start of the unit, and a fresh host or one without a vault has no key. The key lies apart
+// from the state, the configuration and the channel of the service, which backups and copies take along, and
+// below the folder of root that neither service reaches.
+func TestHostUnitNamesNoCredentialAndTheKeyLiesApart(t *testing.T) {
+	for l := range unitLines(readFile(t, loadConfig(t).Service.Unit)) {
+		if strings.Contains(l, "Credential") {
+			t.Errorf("host unit names a credential: %q", l)
+		}
+	}
+	if want := "[Service]\nLoadCredential=vault-machine-key:/var/lib/qhost-host/vault/machine-key\n"; hostvault.DropInContent != want {
+		t.Errorf("drop-in content %q", hostvault.DropInContent)
+	}
+	for _, kept := range []string{"/etc/", "/var/lib/qhost/", "/run/qhost/"} {
+		if strings.HasPrefix(hostvault.MachineKeyPath, kept) {
+			t.Errorf("the machine key %s lies below %s", hostvault.MachineKeyPath, kept)
+		}
+	}
+	if !strings.HasPrefix(hostvault.MachineKeyPath, "/var/lib/qhost-host/") {
+		t.Errorf("the machine key %s lies outside the folder of root", hostvault.MachineKeyPath)
 	}
 }
 

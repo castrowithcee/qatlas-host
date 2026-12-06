@@ -58,7 +58,7 @@ func (m *Model) selectedChannel() (control.NotifyChannelInfo, bool) {
 // that neither page shows the other's.
 func (m *Model) swapChannels(page settingsPage) {
 	if page == pageHostNotify || m.set.page == pageHostNotify {
-		m.set.notify = part{}
+		m.set.notify, m.set.vault = part{}, part{}
 		m.setChannels(nil)
 	}
 }

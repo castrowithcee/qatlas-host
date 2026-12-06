@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
 
@@ -255,7 +256,11 @@ func TestEventsReachTheHostChannelsThatSelectedThem(t *testing.T) {
 	secrets := &redact.Redactor{}
 	ops, quiet := inventedWebhook("ops", "failed"), inventedWebhook("quiet", "succeeded")
 	sender := &fakeSender{fail: errors.New("post " + ops.Secret + ": refused")}
-	n, err := newHostNotify(dir, "v9.9.9", secrets, sender, slog.New(redactHandler{next: slog.NewTextHandler(logs, nil), r: secrets}))
+	creds, err := hostvault.Open(dir, secrets.Add, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n, err := newHostNotify(dir, "v9.9.9", creds, secrets, sender, slog.New(redactHandler{next: slog.NewTextHandler(logs, nil), r: secrets}))
 	if err != nil {
 		t.Fatal(err)
 	}

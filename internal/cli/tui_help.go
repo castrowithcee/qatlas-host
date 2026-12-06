@@ -12,6 +12,8 @@ const tuiLongMore = "\n\n" +
 	"window, sets an own window for the chosen instance or lets it follow the host again (see qhost help\n" +
 	"maintenance-window). Webhooks shows the webhook receiver with its state, address and number of hooks; a sets\n" +
 	"it up through sudo qhost hook-service setup and e changes its address (see qhost help hook-setup).\n" +
+	"Host channels also shows the vault that encrypts the credentials of the host service: $ sets it up, opens a\n" +
+	"locked one with a pasted passphrase or recovery key, and changes it (see qhost help host-vault).\n" +
 	"Notifications adds, tests and removes notification channels. With several deploy services Credentials and\n" +
 	"Notifications show one instance, which H chooses, and never touch another; the Maintenance window page uses\n" +
 	"that choice for the own window.\n\n" +

@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   General   Credentials   Maintenance window   Notifications   Webhooks   Backups  (Host channels)                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                           [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
+    Credentials without a vault: 2 credential(s) of the host lie unencrypted. $ sets up a vault that encrypts them.     
+  NAME       TYPE     EVENTS  WAIT  TARGET                                                                              
+  ────────────────────────────────────────                                                                              
+> host-hook  webhook  failed  0 s   -                                                                                   
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Done ═══════════════════════════════════════════════════════╗                            
+                            ║ The vault is set up.                                         ║                            
+                            ║                                                              ║                            
+                            ║ Recovery key: recovery-demo-key-0123456789                   ║                            
+                            ║ It is shown only now. Keep it where the server does not hold ║                            
+                            ║ it.                                                          ║                            
+                            ║                                                              ║                            
+                            ║ [ enter close ]                                              ║                            
+                            ║ n/esc/enter close                                            ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/1

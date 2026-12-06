@@ -244,6 +244,19 @@ var entries = []Entry{
 	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
 	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
 		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
+	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
+		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
+	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+
+		"service into it and answer the recovery key and, unless strict, the machine key once.",
+		object([]string{"passphrase"}, props{"passphrase": str(), "strict": boolean()}), "vault setup"),
+	hostCmd("vault.unlock", ClassChange, "Open the vault of the host service with the passphrase or the recovery key a person typed.",
+		object(nil, props{"passphrase": str(), "recovery_key": str()}), "vault unlock"),
+	hostCmd("vault.mode", ClassChange, "Let the vault of the host service open only by a person (strict) or with a machine key after a restart, "+
+		"which it answers once.", object([]string{"passphrase"}, props{"passphrase": str(), "strict": boolean()}), "vault strict"),
+	hostCmd("vault.passphrase", ClassChange, "Change the passphrase of the vault of the host service with the current passphrase or the recovery key.",
+		object([]string{"new_passphrase"}, props{"passphrase": str(), "recovery_key": str(), "new_passphrase": str()}), "vault passphrase"),
+	hostCmd("vault.recovery", ClassChange, "Replace the recovery key of the vault of the host service and answer the new one once.",
+		object([]string{"passphrase"}, props{"passphrase": str()}), "vault recovery"),
 	hostCmd("proposal.submit", ClassPropose, "Submit a proposal of a change to the host, with an optional reason in words.",
 		object([]string{"kind", "content"}, props{"kind": str(), "content": anyObject(), "reason": str()}), "proposal submit"),
 	hostCmd("proposal.list", ClassRead, "List the proposals of the host service.", none, "proposal list"),

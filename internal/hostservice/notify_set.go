@@ -56,7 +56,7 @@ func (s *server) notifySet(c *call) (any, error) {
 		return nil, err
 	}
 	var a control.NotifySetArgs
-	if err := decodeNotify(c.args, &a); err != nil {
+	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
 	n.mu.Lock()

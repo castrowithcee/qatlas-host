@@ -3,6 +3,8 @@
   ‹+3 Notifications Webhooks Backups(Host channels)     
 ────────────────────────────────────────────────────────
        [ d remove ] [ s send test ] [ e edit ] [ n add ]
+    Vault: open. It encrypts the credentials of the host
+    and opens by itself after a restart.                
   NAME       TYPE     EVENTS  WAIT  TARGET              
   ────────────────────────────────────────              
 > host-hook  webhook  failed  0 s   -                   
@@ -19,6 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
-                                                        
-esc back  m menu  R reload  q quit  ? help  k actions   
+$ vault  esc back  R reload  q quit  ? help  k actions  

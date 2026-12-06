@@ -19,7 +19,7 @@ func (s *server) openFollowAllow() (*notifier.FollowAllow, error) {
 }
 
 func (s *server) notifyFollowAllowed(c *call) (any, error) {
-	if err := decodeNotify(c.args, &struct{}{}); err != nil {
+	if err := decodeArgs(c.args, &struct{}{}); err != nil {
 		return nil, err
 	}
 	a, err := s.openFollowAllow()
@@ -38,7 +38,7 @@ func (s *server) notifyFollowAllowed(c *call) (any, error) {
 // name a drop folder can have; the system instance has no entry.
 func (s *server) notifyFollowAllow(c *call) (any, error) {
 	var args control.NotifyFollowAllowArgs
-	if err := decodeNotify(c.args, &args); err != nil {
+	if err := decodeArgs(c.args, &args); err != nil {
 		return nil, err
 	}
 	if args.Allowed == nil || args.User == "" || args.User == eventdrop.SystemInstance || !eventdrop.ValidInstance(args.User) {
