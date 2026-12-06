@@ -75,6 +75,8 @@ func openNotify(cfg Config, secrets *redact.Redactor, log *slog.Logger) *hostNot
 		log.Error("the notification channels of the host cannot be used, the service goes on without them", "error", err)
 		return nil
 	}
+	// Before the pickup of the instance events starts, so an event of an instance that follows the host waits for them.
+	n.importChannels(cfg.StateDir)
 	return n
 }
 

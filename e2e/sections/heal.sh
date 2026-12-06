@@ -60,6 +60,7 @@ demo_leftovers_clean() {
 # back; the monitor reads every 5 seconds and ends a failure after two clean readings.
 scenario_container_monitor() {
 	step 'a channel for the failure monitor events is added'
+	own_channels
 	out=$(qd_in "$hook_url
 $hook_signing_value
 " notify add --engine system mon --type webhook --events container-failed,recovered) || fail "notify add failed: $out"
@@ -142,6 +143,7 @@ EOF
 	restart_service
 	wait_for 'the first run of repair-demo' 240 stack_settled repair-demo succeeded
 	wait_for 'repair-demo healthy' 60 stack_healthy repair-demo
+	own_channels
 	out=$(qd_in "$hook_url
 $hook_signing_value
 " notify add --engine system rep --type webhook --events recovered,recovery-failed) || fail "notify add rep failed: $out"
@@ -235,6 +237,7 @@ EOF
 	restart_service
 	wait_for 'the first run of observe-demo' 240 stack_settled observe-demo succeeded
 	wait_for 'observe-demo healthy' 60 stack_healthy observe-demo
+	own_channels
 	out=$(qd_in "$hook_url
 $hook_signing_value
 " notify add --engine system obs --type webhook --events rolled-back,rollback-failed) || fail "notify add obs failed: $out"
@@ -380,6 +383,7 @@ scenario_ready_start() {
 	restart_service
 	wait_for 'the first run of ready-demo' 240 stack_settled ready-demo succeeded
 	wait_for 'the first run of never-demo' 240 stack_settled never-demo succeeded
+	own_channels
 	out=$(qd_in "$hook_url
 $hook_signing_value
 " notify add --engine system rdy --type webhook --events ready,not-ready,rolled-back) || fail "notify add rdy failed: $out"

@@ -185,7 +185,7 @@ func TestReadAnswersHoldNoSecretValue(t *testing.T) {
 		control.StackSettingsGetCommand: {control.StackSettingsArgs{Stack: "demo-stack"}},
 		control.UpdatesListCommand:      {control.UpdatesArgs{}},
 		control.ChangelogShowCommand:    {control.ChangelogArgs{Stack: "plain-stack"}, control.ChangelogArgs{Stack: "demo-stack"}},
-		control.WindowShowCommand:       {nil}, control.NotifyListCommand: {nil},
+		control.WindowShowCommand:       {nil}, control.NotifyListCommand: {nil}, control.NotifyFollowShowCommand: {nil},
 		control.ContainerListCommand: {control.ContainerListArgs{}},
 		control.ContainerGetCommand:  {control.ContainerGetArgs{Name: app.Name}},
 		control.ServiceLogCommand:    {control.ServiceLogArgs{}},

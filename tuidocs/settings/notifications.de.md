@@ -12,6 +12,7 @@ Dieser Reiter listet die Benachrichtigungskanäle mit Name, Typ, Ereignissen, Wa
 - {edit} ändert den gewählten Kanal: seine Ereignisse, Wartezeit, Sofortige Ereignisse und die Einstellungen seines Typs, die kein Geheimnis sind. Unberührte Felder bleiben, wie gespeichert, nichts angehakt lässt die gespeicherte Liste, wie sie ist, und die geheimen Teile bleiben, wie sie sind, und werden nicht abgefragt. {save} fragt, ob der Kanal geändert wird, {yes} ändert ihn.
 - {test} fragt, ob eine kurze Testnachricht über den gewählten Kanal gesendet wird, ohne Wiederholung. {yes} sendet sie.
 - {delete} fragt, ob der gewählte Kanal mit seinen gespeicherten Geheimnissen entfernt wird. {yes} entfernt ihn.
+- Über der Liste sagt der Reiter, ob dieser Deploy-Dienst den Kanälen des Hosts folgt. Ein Dienst, der folgt, übergibt seine Ereignisse dem Host-Dienst und sendet nichts über seine eigenen Kanäle, die bleiben, wie sie sind, und ruhen. Ein neuer Dienst der System-Engine folgt, die Instanz einer rootless Engine behält ihre eigenen Kanäle. {followhost} fragt, ob umgeschaltet wird, {yes} schaltet um. Das Umschalten braucht root, ohne root zeigt die Frage den Befehl `sudo qhost notify follow`, der es ausführt. Die Kanäle des Hosts stehen auf ihrem eigenen Reiter.
 - {instance} wählt den Deploy-Dienst, dessen Kanäle der Reiter zeigt, wo mehrere existieren. {reload} liest die Liste neu.
 
 Die geheimen Teile eines Kanals sind verborgen und werden nie wieder angezeigt.

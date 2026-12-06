@@ -3,6 +3,8 @@
   ‹+2 Maintenance window(Notifications)Webhooks +2›     
 ────────────────────────────────────────────────────────
        [ d remove ] [ s send test ] [ e edit ] [ n add ]
+  This instance sends through its own channels below,   
+  not through those of the host.                        
   NAME      TYPE     EVENTS              TARGET         
   ──────────────────────────────────────────────────────
 > ops-hook  webhook  failed,rolled-back  -              
@@ -19,6 +21,4 @@
                                                         
                                                         
                                                         
-                                                        
-                                                        
-esc back  m menu  R reload  q quit  ? help  k actions   
+esc back  R reload  q quit  ? help  k actions           

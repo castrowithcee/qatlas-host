@@ -13,6 +13,9 @@ func StateRefusals(stateDir string) []error {
 	if err := notifier.CheckHostFormat(stateDir); err != nil {
 		errs = append(errs, err)
 	}
+	if err := notifier.CheckFollowAllowFormat(stateDir); err != nil {
+		errs = append(errs, err)
+	}
 	return errs
 }
 
