@@ -423,11 +423,11 @@ $hook_signing_value
 # the status name credentials without a vault. The host service of the new release answers without a terminal; the
 # setup itself asks for a passphrase at a terminal and is not part of the scenario.
 or_vault_none() {
-	step 'the update set up no vault; a channel of the host makes the status name credentials without one'
+	step 'the update set up no vault; the channels taken over from the system instance make the status name credentials without one'
 	wait_for 'the host service of the new release answers the vault status' 30 docker exec "$host" sh -c 'qhost vault status >/dev/null 2>&1'
 	out=$(qd_stdout --output json vault status) || fail "vault status failed after the update: $out"
-	printf '%s' "$out" | jq -e '.state == "none" and (.plain == 0 or .plain == null) and (.notice == null)' >/dev/null ||
-		fail "the status is not none without credentials after the update: $out"
+	printf '%s' "$out" | jq -e '.state == "none" and .plain > 0 and .notice == "credentials without a vault"' >/dev/null ||
+		fail "the status does not name the taken-over credentials without a vault after the update: $out"
 	if docker exec "$host" sh -c 'test -e /var/lib/qhost-host/vault/machine-key || test -e /var/lib/qhost/vault/document'; then
 		fail 'the update set up a vault or stored a machine key'
 	fi
@@ -440,7 +440,7 @@ $hook_signing_value
 		fail "the status does not name credentials without a vault: $out"
 	if printf '%s' "$out" | grep -qF "$hook_signing_value"; then fail 'the vault status shows a secret part'; fi
 	out=$(qd notify remove oldhost --yes) || fail "notify remove oldhost failed: $out"
-	log 'scenario: after the update from the old release no vault is set up, and a channel of the host shows the status credentials without a vault'
+	log 'scenario: after the update from the old release no vault is set up, and the channels of the host show the status credentials without a vault'
 }
 
 # or_state_format checks that the state put into format 1 before the update was read, and that the changes since
