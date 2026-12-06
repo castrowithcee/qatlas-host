@@ -36,10 +36,11 @@ func (h *HostChannel) Usage(ctx context.Context) (res control.HostUsageResult, e
 	return res, err
 }
 
-// ovUsageState is the live reading of the load. The stream runs only while the overview is shown; without it the
-// section reads one measurement per refresh and says why.
+// ovUsageState is the live reading of the load, the one source of the overview and the usage line. The stream
+// runs while either shows, on every page; without it the section reads one measurement per refresh and says why.
 type ovUsageState struct {
-	shown  bool
+	shown  bool               // a display wants the stream
+	live   bool               // the open stream has given a measurement
 	cancel context.CancelFunc // set while a stream is open
 	gen    int                // separates the messages of a stream that was closed
 	cur    *control.HostUsageResult
@@ -57,16 +58,16 @@ type usageMsg struct {
 	done   bool
 }
 
-// syncUsage opens the stream when the overview becomes visible and closes it when it is left.
+// syncUsage opens the stream when the overview or the usage line becomes visible and closes it when neither is.
 func (m *Model) syncUsage() tea.Cmd {
 	u := &m.ov.usage
-	visible := m.area == areaOverview && m.usageSrc != nil
+	want := m.usageSrc != nil && (m.area == areaOverview || m.usageShown())
 	switch {
-	case visible && !u.shown:
+	case want && !u.shown:
 		u.shown, u.err, u.reason = true, nil, ""
 		u.lines = lineState{}
 		return m.openUsage()
-	case !visible && u.shown:
+	case !want && u.shown:
 		u.shown = false
 		m.closeUsage()
 	}
@@ -79,6 +80,7 @@ func (m *Model) closeUsage() {
 		u.cancel()
 		u.cancel = nil
 	}
+	u.live = false
 	u.gen++
 }
 
@@ -106,8 +108,12 @@ func (m *Model) openUsage() tea.Cmd {
 	}
 }
 
+// readUsage reads one measurement for the overview; the line has its own source in that case.
 func (m *Model) readUsage() tea.Cmd {
 	u := &m.ov.usage
+	if m.area != areaOverview {
+		return nil
+	}
 	ctx, src, gen := m.ctx, m.usageSrc, u.gen
 	return func() tea.Msg {
 		res, err := src.Usage(ctx)
@@ -115,23 +121,23 @@ func (m *Model) readUsage() tea.Cmd {
 	}
 }
 
-// usageTick is the part of the periodic refresh that belongs to the load: single reads while the stream is
-// replaced, a new try of the stream after it broke.
+// usageTick is the part of the periodic refresh that belongs to the load: single reads while the service has no
+// stream, a new try of the stream after it broke or was refused, which also brings the line back to the service.
 func (m *Model) usageTick() tea.Cmd {
 	u := &m.ov.usage
 	switch {
 	case !u.shown || u.cancel != nil:
 		return nil
-	case u.reason != "":
+	case u.reason == textUsageNoStream:
 		return m.readUsage()
 	}
 	return m.openUsage()
 }
 
-// step applies the message; the end of the stream hands the line back its own chain.
+// step applies the message; a measurement takes the own chain of the line and the end of the stream hands it back.
 func (msg usageMsg) step(m *Model) tea.Cmd {
 	next := msg.apply(m)
-	return tea.Batch(next, m.usageCmd())
+	return tea.Batch(next, m.ownUsageCmd())
 }
 
 func (msg usageMsg) apply(m *Model) tea.Cmd {
@@ -139,8 +145,8 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 	if msg.gen != u.gen || !u.shown || msg.single && u.cancel != nil {
 		return nil
 	}
-	if msg.err == nil && !msg.done {
-		u.cur, u.err = &msg.res, nil
+	if msg.err == nil && !msg.done && !msg.single {
+		u.cur, u.err, u.reason, u.live = &msg.res, nil, "", true
 		u.lines.record(msg.res)
 		m.feedUsage(msg.res)
 		return nil
@@ -155,7 +161,7 @@ func (msg usageMsg) apply(m *Model) tea.Cmd {
 		return nil
 	}
 	// The stream ended. Only a service that cannot offer it again changes to single reads for good.
-	u.cancel = nil
+	u.cancel, u.live = nil, false
 	var remote *control.Error
 	if errors.As(msg.err, &remote) {
 		switch remote.Code {
