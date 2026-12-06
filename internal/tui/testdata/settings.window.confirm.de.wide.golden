@@ -3,21 +3,21 @@
    Allgemein   Zugangsdaten  (Wartungsfenster)  Benachrichtigungen   Webhooks   Backups   Speicher                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                    [ n eigenes Fenster ]
-    nächste Öffnung: Sa 2026-10-31 03:00                                                                                
-                                                                                                                        
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Tage     │ sun                                                                                                       │
-           ╰────────────────╔═ Host-Fenster ändern ════════════════════════════════════════╗───────────────────────────╯
-           ╔════════════════║ ⚠ Das Wartungsfenster des Hosts ändern?                      ║═══════════════════════════╗
-> Beginn   ║ 04:30_         ║                                                              ║                           ║
-           ╚════════════════║ Jeder Deploy-Dienst ohne eigenes Fenster folgt innerhalb von ║═══════════════════════════╝
-           HH:MM im 24-Stund║ Sekunden.                                                    ║                            
-           ╭────────────────║ Beginn: 03:00 -> 04:30                                       ║───────────────────────────╮
-  Dauer    │ 2h             ║                                                              ║                           │
-           ╰────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
-           ╭────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
-  Zeitzone │ UTC            ╚══════════════════════════════════════════════════════════════╝                           │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h                                                                         
+      Backup: 01:00, so, noch nicht eingerichtet                                                                        
+      Deployment: 03:00, so, Dauer: 2h                                                                                  
+      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                                             
+    nächste Öffnung: Sa 2026╔═ Host-Fenster ändern ════════════════════════════════════════╗                            
+                            ║ ⚠ Das Wartungsfenster des Hosts ändern?                      ║                            
+  …                         ║                                                              ║                            
+           ╔════════════════║ Jeder Deploy-Dienst ohne eigenes Fenster folgt innerhalb von ║═══════════════════════════╗
+> Beginn   ║ 04:30_         ║ Sekunden.                                                    ║                           ║
+           ╚════════════════║ Beginn: 03:00 -> 04:30                                       ║═══════════════════════════╝
+           HH:MM im 24-Stund║                                                              ║                            
+           ╭────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
+  Dauer    │ 2h             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+           ╰────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

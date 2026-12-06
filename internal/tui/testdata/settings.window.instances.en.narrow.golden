@@ -3,6 +3,10 @@
   ‹+1 Credentials(Maintenance window)Notifications +3›  
 ────────────────────────────────────────────────────────
   Instance: system                                      
+    Schedule of the host: anchor 01:00, gap 2h          
+      Backup: 01:00, sun, not set up yet                
+      Deployment: 03:00, sun, duration: 2h              
+      Updates of the host: 05:00, sun, not set up yet   
 ╭─ system ─────────────────────────────── host window ─╮
 │ maintenance window closed                            │
 │ next opening: Sat 2026-10-31 03:00                   │
@@ -21,10 +25,6 @@
 > Days      ║ sun_                                     ║
             ╚══════════════════════════════════════════╝
             daily, or weekdays such as mon,thu          
-            ╭──────────────────────────────────────────╮
-  Start     │ 03:00                                    │
-            ╰──────────────────────────────────────────╯
   …                                                     
                                                         
-[ F2 save ]  [ esc discard ]                            
 F2 save  esc discard  F9 help  F4 actions               

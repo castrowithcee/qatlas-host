@@ -3,21 +3,21 @@
    General   Credentials  (Maintenance window)  Notifications   Webhooks   Backups   Storage                            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                         [ n own window ]
-    next opening: Sat 2026-10-31 03:00                                                                                  
-                                                                                                                        
-            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Days      │ sun                                                                                                      │
-            ╰───────────────╔═ Change the host window ═════════════════════════════════════╗───────────────────────────╯
-            ╔═══════════════║ ⚠ Change the maintenance window of the host?                 ║═══════════════════════════╗
-> Start     ║ 04:30_        ║                                                              ║                           ║
-            ╚═══════════════║ Every deploy service without an own window follows within    ║═══════════════════════════╝
-            HH:MM on the 24-║ seconds.                                                     ║                            
-            ╭───────────────║ Start: 03:00 -> 04:30                                        ║───────────────────────────╮
-  Duration  │ 2h            ║                                                              ║                           │
-            ╰───────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╯
-            ╭───────────────║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
-  Time zone │ UTC           ╚══════════════════════════════════════════════════════════════╝                           │
-            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Schedule of the host: anchor 01:00, gap 2h                                                                          
+      Backup: 01:00, sun, not set up yet                                                                                
+      Deployment: 03:00, sun, duration: 2h                                                                              
+      Updates of the host: 05:00, sun, not set up yet                                                                   
+    next opening: Sat 2026-1╔═ Change the host window ═════════════════════════════════════╗                            
+                            ║ ⚠ Change the maintenance window of the host?                 ║                            
+  …                         ║                                                              ║                            
+            ╔═══════════════║ Every deploy service without an own window follows within    ║═══════════════════════════╗
+> Start     ║ 04:30_        ║ seconds.                                                     ║                           ║
+            ╚═══════════════║ Start: 03:00 -> 04:30                                        ║═══════════════════════════╝
+            HH:MM on the 24-║                                                              ║                            
+            ╭───────────────║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
+  Duration  │ 2h            ║ y yes, do it  n/esc/enter cancel                             ║                           │
+            ╰───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
