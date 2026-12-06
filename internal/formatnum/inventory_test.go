@@ -52,6 +52,7 @@ var stores = []store{
 	{"backup", "backup/store.go", "<stack>/<id>/meta.json", "schema", false, number{Const: "metaSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestReadMetaReadsSchema1WithoutIdentityAndSchema2"}}},
 	{"window", "window/scheduler.go", "window.json", "schema", false, number{Const: "fileSchema", Current: 2, Older: []int{1}, Tests: map[int]string{1: "TestWindowFileInFormat1IsReadAndKept"}}},
 	{"window", "window/hostfile.go", "/etc/qhost-deploy/window.json", "schema", true, number{Const: "hostSchema", Current: 1}},
+	{"schedule", "schedule/file.go", "/etc/qhost/schedule.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"backup", "backup/hostswitch.go", "/etc/qhost-deploy/backup.json", "schema", true, number{Const: "hostSchema", Current: 1}},
 	{"engine", "engine/engine.go", "deploy/state.json", "schema", false, number{Const: "stateSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestStateInFormat1IsReadAndKept", 2: "TestStateInFormat2IsReadAndKept", 3: "TestStateInFormat3IsReadAndKept"}}},
 	{"engine", "engine/runlog.go", "deploy/runs/<run>.log (first line)", "schema", true, number{Const: "runLogSchema", Current: 1}},

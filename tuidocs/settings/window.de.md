@@ -1,12 +1,15 @@
 ---
 title: Wartungsfenster
-keywords: [Wartungsfenster, Tage, Beginn, Dauer, Zeitzone, Host-Fenster, eigenes Fenster]
+keywords: [Wartungsfenster, Zeitplan, Anker, Abstand, Tage, Beginn, Dauer, Zeitzone, Host-Fenster, eigenes Fenster]
 ---
 # Wartungsfenster
 
-Dieser Reiter ist das Formular des Host-Fensters, dem jeder Dienst ohne eigenes Fenster folgt. Darüber stehen die nächste Öffnung, die letzte Arbeit und eine Warnung, dazu jeder Dienst mit eigenem Fenster oder einer, der nicht gelesen werden kann.
+Dieser Reiter ist das Formular des Host-Fensters, dem jeder Dienst ohne eigenes Fenster folgt. Darüber stehen der Zeitplan des Hosts, die nächste Öffnung, die letzte Arbeit und eine Warnung, dazu jeder Dienst mit eigenem Fenster oder einer, der nicht gelesen werden kann.
 
-- Die Felder sind Tage (daily oder Wochentage wie mon,thu), Beginn (HH:MM), Dauer (1m bis 12h) und Zeitzone (local oder ein IANA-Name). Die Eingabe beginnt nach ↓ oder einem Klick ins Formular, oder mit {edit}.
+Der Zeitplan hat drei Plätze im Abstand: Backup am Anker, Deployment (das Host-Fenster) und Updates des Hosts. Ein Platz ohne Aufgabe zeigt noch nicht eingerichtet. Ist der Zeitplan nicht lesbar, etwa ohne die Gruppe qhost, nennt der Reiter den Grund und zeigt das Host-Fenster wie bisher.
+
+- Die Felder sind Tage (daily oder Wochentage wie mon,thu), Beginn (HH:MM, das Deployment), Dauer (1m bis 12h), Zeitzone (local oder ein IANA-Name) und bei lesbarem Zeitplan Anker (HH:MM, das Backup) und Abstand (15m bis 8h). Die Eingabe beginnt nach ↓ oder einem Klick ins Formular, oder mit {edit}.
+- Der Beginn verschiebt den Anker, daher geht eine Änderung des Beginns nicht zugleich mit einer des Ankers oder Abstands.
 - {next} und {prev} wechseln zwischen den Feldern, {save} prüft das Formular und fragt mit altem und neuem Wert nach, {back} verwirft die Änderungen und kehrt zur Reiterzeile zurück. Mit ungespeicherten Änderungen fragt es zuerst. {yes} bestätigt, {no} bricht ab.
 - {new} öffnet Eigenes Fenster der gewählten Instanz mit denselben Feldern. Es fragt zuerst, wenn das Host-Fenster-Formular ungespeicherte Änderungen hält.
 - {delete} fragt, ob die Instanz wieder dem Host-Fenster folgen soll.

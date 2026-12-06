@@ -3,21 +3,21 @@
   Allgemein Zugangsdaten(Wartungsfenster)+4›            
 ────────────────────────────────────────────────────────
                                    [ n eigenes Fenster ]
-    nächste Öffnung: Sa 2026-10-31 03:00                
-                                                        
-           ╭───────────────────────────────────────────╮
-  ╔═ Host-Fenster ändern ════════════════════════════╗ │
-  ║ ⚠ Das Wartungsfenster des Hosts ändern?          ║─╯
-  ║                                                  ║═╗
-> ║ Jeder Deploy-Dienst ohne eigenes Fenster folgt   ║ ║
-  ║ innerhalb von Sekunden.                          ║═╝
-  ║ Beginn: 03:00 -> 04:30                           ║  
-  ║ $ sudo qhost window set --start 04:30 --output   ║─╮
-  ║   json                                           ║ │
-  ║                                                  ║─╯
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
-  ╚══════════════════════════════════════════════════╝─╯
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h         
+      Backup: 01:00, so, noch nicht eingerichtet        
+      Deployment: 03:00, so, Dauer: 2h                  
+  ╔═ Host-Fenster ändern ════════════════════════════╗c…
+  ║ ⚠ Das Wartungsfenster des Hosts ändern?          ║  
+  ║                                                  ║  
+  ║ Jeder Deploy-Dienst ohne eigenes Fenster folgt   ║  
+  ║ innerhalb von Sekunden.                          ║═╗
+> ║ Beginn: 03:00 -> 04:30                           ║ ║
+  ║ $ sudo qhost window set --start 04:30 --output   ║═╝
+  ║   json                                           ║  
+  ║                                                  ║─╮
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║ │
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║─╯
+  ╚══════════════════════════════════════════════════╝  
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     

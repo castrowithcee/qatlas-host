@@ -24,8 +24,14 @@ type windowRead struct {
 	err    error
 }
 
-// windowList is the answer of the read of the window page.
+// windowList is what the services answered to the read of their windows.
 type windowList []windowRead
+
+// windowAnswer is the answer of the read of the window page: the windows and the schedule of the host.
+type windowAnswer struct {
+	windows windowList
+	sched   ScheduleInfo
+}
 
 // readWindows asks each deploy service for its window; an empty engine asks the one service there is.
 func readWindows(ctx context.Context, b Backend, engines []string) windowList {
@@ -115,16 +121,18 @@ func (m *Model) openOwnWindowForm(engine string) tea.Cmd {
 }
 
 // windowFields is a window form holding the values of base.
-func (m *Model) windowFields(kind formKind, title kittui.TextID, base control.WindowResult) *settingsForm {
-	return m.newSettingsForm(kind, title, []kittui.FormField{
+// extra are fields after the window ones.
+func (m *Model) windowFields(kind formKind, title kittui.TextID, base control.WindowResult, extra ...kittui.FormField) *settingsForm {
+	return m.newSettingsForm(kind, title, append([]kittui.FormField{
 		textField("days", textFieldDays, textHintDays, strings.Join(base.Days, ",")),
 		textField("start", textFieldStart, textHintStart, base.Start),
 		textField("duration", textFieldDuration, textHintDuration, base.Duration),
 		textField("zone", textFieldZone, textHintZone, base.Zone),
-	})
+	}, extra...))
 }
 
-func (m *Model) submitWindow(f *settingsForm, days, start, duration, zone string) tea.Cmd {
+func (m *Model) submitWindow(f *settingsForm, text func(string) string) tea.Cmd {
+	days, start, duration, zone := text("days"), text("start"), text("duration"), text("zone")
 	cur := m.hostWindowBase()
 	if f.engine != "" {
 		if w, ok := m.windowOf(f.engine); ok {
@@ -132,6 +140,9 @@ func (m *Model) submitWindow(f *settingsForm, days, start, duration, zone string
 		}
 	}
 	args, details := m.windowChanges(cur, days, start, duration, zone)
+	if f.engine == "" && m.askScheduleChange(f, args, details, text("anchor"), text("gap")) {
+		return nil
+	}
 	if len(details) == 0 {
 		// An own window is also a change when it only repeats the window that applies: it then stops following the host.
 		if f.engine == "" || cur.Origin == control.WindowOriginOwn {
