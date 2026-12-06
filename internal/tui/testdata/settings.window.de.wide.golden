@@ -3,6 +3,10 @@
 >  Allgemein   Zugangsdaten  (Wartungsfenster)  Benachrichtigungen   Webhooks   Backups   Host-Kanäle                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                    [ n eigenes Fenster ]
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h                                                                         
+      Backup: 01:00, so, noch nicht eingerichtet                                                                        
+      Deployment: 03:00, so, Dauer: 2h                                                                                  
+      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                                             
     nächste Öffnung: Sa 2026-10-31 03:00                                                                                
                                                                                                                         
            ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -14,11 +18,7 @@
            ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
   Dauer    │ 2h                                                                                                        │
            ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Zeitzone │ UTC                                                                                                       │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
-                                                                                                                        
+  …                                                                                                                     
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 ← vorherige Seite  → nächste Seite  e Host-Fenster  esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen             

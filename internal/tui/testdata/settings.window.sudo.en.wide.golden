@@ -3,21 +3,21 @@
    General   Credentials  (Maintenance window)  Notifications   Webhooks   Backups   Host channels                      
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                         [ n own window ]
-    next opening: Sat 2026-10-31 03:00                                                                                  
-                                                                                                                        
-            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Days      │ sun           ╔═ Change the host window ═════════════════════════════════════╗                           │
-            ╰───────────────║ ⚠ Change the maintenance window of the host?                 ║───────────────────────────╯
-            ╔═══════════════║                                                              ║═══════════════════════════╗
-> Start     ║ 04:30_        ║ Every deploy service without an own window follows within    ║                           ║
-            ╚═══════════════║ seconds.                                                     ║═══════════════════════════╝
-            HH:MM on the 24-║ Start: 03:00 -> 04:30                                        ║                            
-            ╭───────────────║ $ sudo qhost window set --start 04:30 --output json          ║───────────────────────────╮
-  Duration  │ 2h            ║                                                              ║                           │
-            ╰───────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╯
-            ╭───────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╮
-  Time zone │ UTC           ╚══════════════════════════════════════════════════════════════╝                           │
-            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Schedule of the host: anchor 01:00, gap 2h                                                                          
+      Backup: 01:00, sun, not set up yet                                                                                
+      Deployment: 03:00, sun, duration: 2h                                                                              
+      Updates of the host: 0╔═ Change the host window ═════════════════════════════════════╗                            
+    next opening: Sat 2026-1║ ⚠ Change the maintenance window of the host?                 ║                            
+                            ║                                                              ║                            
+  …                         ║ Every deploy service without an own window follows within    ║                            
+            ╔═══════════════║ seconds.                                                     ║═══════════════════════════╗
+> Start     ║ 04:30_        ║ Start: 03:00 -> 04:30                                        ║                           ║
+            ╚═══════════════║ $ sudo qhost window set --start 04:30 --output json          ║═══════════════════════════╝
+            HH:MM on the 24-║                                                              ║                            
+            ╭───────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╮
+  Duration  │ 2h            ║ y yes, with sudo  n/esc/enter cancel                         ║                           │
+            ╰───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
