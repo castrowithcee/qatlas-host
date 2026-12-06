@@ -59,10 +59,7 @@ func (h *instanceHost) runInstance(_ context.Context, name string, args ...strin
 	case name == "loginctl":
 		h.put(path.Join(lingerDir, args[1]), "")
 	case name == "systemd-tmpfiles":
-		user := strings.TrimSuffix(strings.TrimPrefix(path.Base(args[1]), Service+"-"), ".conf")
-		if err := os.MkdirAll(h.host.path("/run/"+Service+"-"+user), 0o755); err != nil {
-			h.t.Fatal(err)
-		}
+		h.makeFolders(args[1])
 	case name == "systemctl" && args[0] == "enable":
 		h.running[args[2]] = true
 	}
@@ -197,6 +194,7 @@ func TestInstanceSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 		"loginctl enable-linger alice",
 		"systemctl daemon-reload",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy-alice.conf",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl enable --now " + instanceUnit("alice"),
 	}
 	if !slices.Equal(h.calls, wantRun) {
@@ -208,6 +206,9 @@ func TestInstanceSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 		"systemctl daemon-reload",
 		"write /etc/tmpfiles.d/qhost-deploy-alice.conf (mode 0644): d /run/qhost-deploy-alice 2750 alice qhost -",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy-alice.conf",
+		"write /etc/tmpfiles.d/qhost-events.conf (mode 0644): d /var/spool/qhost-events 0751 root qhost -; " +
+			"d /var/spool/qhost-events/alice 2770 alice qhost -",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl enable --now " + instanceUnit("alice"),
 	}
 	if !slices.Equal(plan.Commands(), wantPlan) {
@@ -365,5 +366,18 @@ func TestRootlessUsersListsOwnersOfAnEngine(t *testing.T) {
 	}
 	if want := []string{"alice", "dave", "erin", "frank"}; !slices.Equal(got, want) {
 		t.Fatalf("users %v, want %v", got, want)
+	}
+}
+
+// makeFolders makes the folders the tmpfiles file conf creates: the channel directory of an instance rule or the
+// folders of the events rule.
+func (h *instanceHost) makeFolders(conf string) {
+	if strings.HasSuffix(conf, "qhost-events.conf") {
+		h.makeEventFolders("systemd-tmpfiles --create " + conf)
+		return
+	}
+	user := strings.TrimSuffix(strings.TrimPrefix(path.Base(conf), Service+"-"), ".conf")
+	if err := os.MkdirAll(h.host.path("/run/"+Service+"-"+user), 0o755); err != nil {
+		h.t.Fatal(err)
 	}
 }
