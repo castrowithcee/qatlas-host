@@ -40,7 +40,8 @@ func newRunCommand() *cobra.Command {
 			ctx, stop := signal.NotifyContext(c.Context(), syscall.SIGTERM, syscall.SIGINT)
 			defer stop()
 			return hostservice.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
-				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StateDir: hostStateDir()})
+				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StateDir: hostStateDir(),
+					CredentialsDir: os.Getenv("CREDENTIALS_DIRECTORY")})
 		},
 	}
 }

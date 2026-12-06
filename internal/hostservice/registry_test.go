@@ -48,6 +48,12 @@ func TestEveryCommandIsClassifiedWithTheHostScope(t *testing.T) {
 		control.NotifySetCommand:                control.ClassChange,
 		control.NotifyRemoveCommand:             control.ClassChange,
 		control.NotifyTestCommand:               control.ClassChange,
+		control.VaultStatusCommand:              control.ClassRead,
+		control.VaultSetupCommand:               control.ClassChange,
+		control.VaultUnlockCommand:              control.ClassChange,
+		control.VaultModeCommand:                control.ClassChange,
+		control.VaultPassphraseCommand:          control.ClassChange,
+		control.VaultRecoveryCommand:            control.ClassChange,
 	}
 	entries := reg.Entries()
 	if len(entries) != len(want) {

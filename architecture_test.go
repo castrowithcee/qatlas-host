@@ -123,9 +123,9 @@ func TestArchitecture(t *testing.T) {
 			Name:  "host-service-imports-only-the-protocol-the-admin-check-the-action-log-and-the-proposals",
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
-				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials"),
+				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials", "internal/hostvault"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store " +
-				"and the shared notification channels with their credential store, and nothing else of the deploy part or the command surface; it reaches the actions of the host only through that check, never the runner",
+				"and the shared notification channels with their credential store and its vault, and nothing else of the deploy part or the command surface; it reaches the actions of the host only through that check, never the runner",
 		},
 		{
 			Name:  "host-proposal-check-sees-the-actions-only",

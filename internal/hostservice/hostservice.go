@@ -3,8 +3,8 @@
 // the administrator right in the group database on every request, and keeps the action log as a hash chain in
 // its state directory; it is the only writer of that log. It also keeps the proposals of changes of the host,
 // which it checks without touching the host. It knows no package of the deploy part and never talks to the
-// container engine. It keeps the notification channels of the host with their credentials and delivers to
-// them, without any deploy instance.
+// container engine. It keeps the notification channels of the host with their credentials, in a vault once an
+// administrator set one up, and delivers to them, without any deploy instance.
 package hostservice
 
 import (
@@ -31,6 +31,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
@@ -69,6 +70,8 @@ type Config struct {
 	// History is the configuration of the usage history; nil means the settings file in the state directory,
 	// which falls back to usagehistory.DefaultConfig() when it is missing.
 	History *usagehistory.Config
+	// CredentialsDir is the folder of the credentials systemd passes, $CREDENTIALS_DIRECTORY; empty means none.
+	CredentialsDir string
 
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
@@ -82,6 +85,8 @@ type Config struct {
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
+	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
+	vaultWorkFactor int
 }
 
 // Run serves the channel until ctx ends.
@@ -115,7 +120,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	}
 	// Opening the credential store sweeps the leftovers of an interrupted write, so it waits for the lock of
 	// the channel, which keeps a second service away.
-	if s.notify = openNotify(cfg, secrets, log); s.notify != nil {
+	s.vault = openVault(cfg, secrets, log)
+	if s.notify = openNotify(cfg, s.vault, secrets, log); s.notify != nil {
 		defer s.notify.close()
 	}
 	hist := s.newHistory(log, cfg, now)
@@ -182,8 +188,9 @@ type server struct {
 	db       admins.Database
 	commands *control.Registry
 	actions  map[string]string
-	// notify is nil while the channels of the host cannot be used.
+	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
+	vault  *hostvault.Store
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream.

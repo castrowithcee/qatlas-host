@@ -16,6 +16,8 @@ ConfigurationDirectory=qhost
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict
+LoadCredential=vault-machine-key:/var/lib/qhost-host/vault/machine-key
+SetCredential=vault-machine-key:
 Restart=on-failure
 
 [Install]

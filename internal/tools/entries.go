@@ -238,6 +238,19 @@ var entries = []Entry{
 		notifySetArg),
 	hostCmd("notify.remove", ClassChange, "Remove a notification channel of the host.", nameArg),
 	hostCmd("notify.test", ClassChange, "Send a test message from the host service through a channel of the host.", nameArg),
+	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
+		"whether it opens only by a person, and how many credentials lie unencrypted.", none),
+	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+
+		"service into it and answer the recovery key and, unless strict, the machine key once.",
+		object([]string{"passphrase"}, props{"passphrase": str(), "strict": boolean()})),
+	hostCmd("vault.unlock", ClassChange, "Open the vault of the host service with the passphrase or the recovery key a person typed.",
+		object(nil, props{"passphrase": str(), "recovery_key": str()})),
+	hostCmd("vault.mode", ClassChange, "Let the vault of the host service open only by a person (strict) or with a machine key after a restart, "+
+		"which it answers once.", object([]string{"passphrase"}, props{"passphrase": str(), "strict": boolean()})),
+	hostCmd("vault.passphrase", ClassChange, "Change the passphrase of the vault of the host service with the current passphrase or the recovery key.",
+		object([]string{"new_passphrase"}, props{"passphrase": str(), "recovery_key": str(), "new_passphrase": str()})),
+	hostCmd("vault.recovery", ClassChange, "Replace the recovery key of the vault of the host service and answer the new one once.",
+		object([]string{"passphrase"}, props{"passphrase": str()})),
 	hostCmd("proposal.submit", ClassPropose, "Submit a proposal of a change to the host, with an optional reason in words.",
 		object([]string{"kind", "content"}, props{"kind": str(), "content": anyObject(), "reason": str()}), "proposal submit"),
 	hostCmd("proposal.list", ClassRead, "List the proposals of the host service.", none, "proposal list"),

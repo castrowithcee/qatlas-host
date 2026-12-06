@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/release"
 	"github.com/castrowithcee/qatlas-kit/release/installer"
 	"github.com/castrowithcee/qatlas-kit/release/releasebuild"
@@ -88,6 +89,34 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 		if strings.HasPrefix(l, "SupplementaryGroups=") || strings.HasPrefix(l, "ReadWritePaths=") || strings.Contains(l, "docker.service") {
 			t.Errorf("host unit has the line %q", l)
 		}
+	}
+}
+
+// systemd hands the machine key of the vault to the host service at its start, read as root from a file the service
+// cannot reach; without the file the empty default lets the service start with the vault locked. The file lies
+// apart from the state, the configuration and the channel of the service, which backups and copies take along, and
+// below the folder of root that neither service reaches.
+func TestHostUnitPassesTheMachineKeyOnlyThroughSystemd(t *testing.T) {
+	lines := unitLines(readFile(t, loadConfig(t).Service.Unit))
+	load := "LoadCredential=" + hostvault.MachineKeyCredential + ":" + hostvault.MachineKeyPath
+	fallback := "SetCredential=" + hostvault.MachineKeyCredential + ":"
+	for _, want := range []string{load, fallback} {
+		if !lines[want] {
+			t.Errorf("host unit lacks the line %q", want)
+		}
+	}
+	for l := range lines {
+		if strings.Contains(l, "Credential") && l != load && l != fallback {
+			t.Errorf("host unit passes another credential: %q", l)
+		}
+	}
+	for _, kept := range []string{"/etc/", "/var/lib/qhost/", "/run/qhost/"} {
+		if strings.HasPrefix(hostvault.MachineKeyPath, kept) {
+			t.Errorf("the machine key %s lies below %s", hostvault.MachineKeyPath, kept)
+		}
+	}
+	if !strings.HasPrefix(hostvault.MachineKeyPath, "/var/lib/qhost-host/") {
+		t.Errorf("the machine key %s lies outside the folder of root", hostvault.MachineKeyPath)
 	}
 }
 

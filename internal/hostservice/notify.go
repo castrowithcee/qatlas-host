@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
+	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
@@ -31,7 +32,7 @@ var (
 // bound to no deploy instance.
 type hostNotify struct {
 	settings *notifier.Settings
-	creds    *credentials.Store
+	creds    *hostvault.Store
 	disp     *notifier.Dispatcher
 	test     notifier.Sender
 	secrets  *redact.Redactor
@@ -39,13 +40,9 @@ type hostNotify struct {
 	mu       sync.Mutex // serializes the commands that change channels
 }
 
-// newHostNotify opens the channels of the host in stateDir. Every stored secret goes into secrets before
-// anything is sent. sender replaces the senders of the notification kit when it is set.
-func newHostNotify(stateDir, version string, secrets *redact.Redactor, sender notifier.Sender, log *slog.Logger) (*hostNotify, error) {
-	creds, err := credentials.Open(stateDir, secrets.Add)
-	if err != nil {
-		return nil, err
-	}
+// newHostNotify opens the channels of the host in stateDir with their credentials in creds. sender replaces the
+// senders of the notification kit when it is set.
+func newHostNotify(stateDir, version string, creds *hostvault.Store, secrets *redact.Redactor, sender notifier.Sender, log *slog.Logger) (*hostNotify, error) {
 	settings, err := notifier.OpenHostSettings(stateDir)
 	if err != nil {
 		return nil, err
@@ -67,10 +64,14 @@ func newHostNotify(stateDir, version string, secrets *redact.Redactor, sender no
 	return n, nil
 }
 
-// openNotify opens the channels of the host for Run; a failure leaves them off with the reason in the log, and
-// the service goes on.
-func openNotify(cfg Config, secrets *redact.Redactor, log *slog.Logger) *hostNotify {
-	n, err := newHostNotify(cfg.StateDir, cfg.Version, secrets, cfg.notifySender, log)
+// openNotify opens the channels of the host for Run; a failure, also of the credential store, leaves them off with
+// the reason in the log, and the service goes on.
+func openNotify(cfg Config, creds *hostvault.Store, secrets *redact.Redactor, log *slog.Logger) *hostNotify {
+	var n *hostNotify
+	err := errors.New("the credential store of the host service cannot be used")
+	if creds != nil {
+		n, err = newHostNotify(cfg.StateDir, cfg.Version, creds, secrets, cfg.notifySender, log)
+	}
 	if err != nil {
 		log.Error("the notification channels of the host cannot be used, the service goes on without them", "error", err)
 		return nil
@@ -93,8 +94,8 @@ func (s *server) channels() (*hostNotify, error) {
 	return s.notify, nil
 }
 
-// decodeNotify reads the arguments of a notify command; no arguments are an empty object.
-func decodeNotify(raw json.RawMessage, into any) error {
+// decodeArgs reads the arguments of a command strictly; no arguments are an empty object.
+func decodeArgs(raw json.RawMessage, into any) error {
 	if len(raw) == 0 {
 		raw = json.RawMessage("{}")
 	}
@@ -126,7 +127,7 @@ func (s *server) notifyList(c *call) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := decodeNotify(c.args, &struct{}{}); err != nil {
+	if err := decodeArgs(c.args, &struct{}{}); err != nil {
 		return nil, err
 	}
 	list, err := n.settings.List()
@@ -160,7 +161,7 @@ func (s *server) notifyAdd(c *call) (any, error) {
 		return nil, err
 	}
 	var a control.NotifyAddArgs
-	if err := decodeNotify(c.args, &a); err != nil {
+	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
 	ch, err := notifier.Validate(addedChannel(a), &notifier.Secrets{Secret: a.Secret, Key: a.Key})
@@ -210,6 +211,9 @@ func (n *hostNotify) credentialFailure(err error) error {
 	if errors.Is(err, credentials.ErrInvalidValue) || errors.Is(err, credentials.ErrInvalidName) {
 		return control.NewError(control.CodeInvalid, err.Error())
 	}
+	if errors.Is(err, credentials.ErrLocked) {
+		return errVaultLocked
+	}
 	n.log.Error("notification credential of the host not stored", "error", err)
 	return errNotifyCredentials
 }
@@ -229,7 +233,7 @@ func (s *server) notifyRemove(c *call) (any, error) {
 		return nil, err
 	}
 	var a control.NotifyNameArgs
-	if err := decodeNotify(c.args, &a); err != nil {
+	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
 	n.mu.Lock()
@@ -253,7 +257,7 @@ func (s *server) notifyTest(c *call) (any, error) {
 		return nil, err
 	}
 	var a control.NotifyNameArgs
-	if err := decodeNotify(c.args, &a); err != nil {
+	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
 	ch, err := n.settings.Get(a.Name)
@@ -267,6 +271,9 @@ func (s *server) notifyTest(c *call) (any, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), control.NotifyTestTimeout)
 	defer cancel()
 	if err := notifier.Send(ctx, n.test, n.creds, ch, notifier.TestMessage()); err != nil {
+		if errors.Is(err, credentials.ErrLocked) {
+			return nil, errVaultLocked
+		}
 		if errors.Is(err, notifier.ErrCredentials) {
 			n.log.Error("notification credentials of the host not readable", "channel", ch.Name)
 			return nil, errNotifyCredentials
