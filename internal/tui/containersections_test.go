@@ -181,3 +181,30 @@ func TestGoldenContainersNoSudoOneEngine(t *testing.T) {
 		return b
 	}, "5")
 }
+
+// The sections can come with a later read, when the list of engines arrives after the first read of the
+// containers; the marked container stays marked both ways.
+func TestContainersKeepTheMarkWhenSectionsComeAndGo(t *testing.T) {
+	b := containersBackend()
+	b.engines = []string{control.EngineSystem, ctAlice}
+	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
+	send(m, "5")
+	engines := m.snap.engines
+	m.snap.engines = nil
+	m.fillContainers()
+	if len(m.ct.secs) != 0 {
+		t.Fatalf("sections without a second engine: %+v", m.ct.secs)
+	}
+	selectIn(t, m, "", "wiki-app-1")
+	m.snap.engines = engines
+	m.fillContainers()
+	if id, _ := m.ctList.Selected(); len(m.ct.secs) != 2 || m.ct.engine != control.EngineSystem || m.ctRows[id].name != "wiki-app-1" {
+		t.Fatalf("with sections: %d sections, marked engine %q, row %q", len(m.ct.secs), m.ct.engine, id)
+	}
+	selectIn(t, m, control.EngineSystem, "legacy-blog-web-1")
+	m.snap.engines = nil
+	m.fillContainers()
+	if id, _ := m.ctList.Selected(); len(m.ct.secs) != 0 || m.ctRows[id].name != "legacy-blog-web-1" {
+		t.Fatalf("without sections: %d sections, row %q", len(m.ct.secs), id)
+	}
+}
