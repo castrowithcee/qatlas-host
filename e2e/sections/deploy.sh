@@ -120,8 +120,8 @@ deploy_baseline() {
 	step 'a webhook channel is added from standard input'
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add hook --type webhook --events succeeded,rolled-back) || fail "notify add failed: $out"
-	qd notify list | grep -q 'hook *webhook *succeeded,rolled-back' || fail "notify list does not show the webhook: $(qd notify list)"
+" notify add --engine system hook --type webhook --events succeeded,rolled-back) || fail "notify add failed: $out"
+	qd notify list --engine system | grep -q 'hook *webhook *succeeded,rolled-back' || fail "notify list does not show the webhook: $(qd notify list --engine system)"
 
 	step 'a manual run deploys demo-stack and records the commit'
 	out=$(qd --output json stack deploy demo-stack) || fail "deploy failed: $out"
@@ -452,46 +452,46 @@ HOOK
 # documented errors, and that no secret part of a channel shows in the listing, the run logs or the journal.
 scenario_notify() {
 	step 'notify test delivers through the webhook channel'
-	out=$(qd notify test hook) || fail "notify test hook failed: $out"
+	out=$(qd notify test --engine system hook) || fail "notify test hook failed: $out"
 	hook_seen /notify test || fail 'the webhook receiver did not record the test message'
 
 	step 'notify test delivers through a Slack channel'
 	out=$(qd_in "$slack_url_value
-" notify add chat --type slack) || fail "notify add chat failed: $out"
-	out=$(qd notify test chat) || fail "notify test chat failed: $out"
+" notify add --engine system chat --type slack) || fail "notify add chat failed: $out"
+	out=$(qd notify test --engine system chat) || fail "notify test chat failed: $out"
 	docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -F '"path":"/slack/T000/B000/demo-slack-path-e2e"' | grep -qF 'qhost test message' ||
 		fail 'the receiver did not record the Slack test message'
 
 	step 'notify test delivers through a Telegram channel'
 	out=$(qd_in "$bot_credential
-" notify add bot --type telegram --chat-id 4242 --base-url "https://hooks.$domain/telegram") || fail "notify add bot failed: $out"
-	out=$(qd notify test bot) || fail "notify test bot failed: $out"
+" notify add --engine system bot --type telegram --chat-id 4242 --base-url "https://hooks.$domain/telegram") || fail "notify add bot failed: $out"
+	out=$(qd notify test --engine system bot) || fail "notify test bot failed: $out"
 	docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -F "\"path\":\"/telegram/bot$bot_credential/sendMessage\"" | grep -qF '4242' ||
 		fail 'the receiver did not record the Telegram test message'
 
 	step 'notify test delivers through an SMTP channel with STARTTLS and a login'
 	out=$(qd_in "$mail_login_value
-" notify add mail --type smtp --host "mail.$domain" --user qhost-mailer --from qhost@example.test \
+" notify add --engine system mail --type smtp --host "mail.$domain" --user qhost-mailer --from qhost@example.test \
 		--to ops@example.test) || fail "notify add mail failed: $out"
-	out=$(qd notify test mail) || fail "notify test mail failed: $out"
+	out=$(qd notify test --engine system mail) || fail "notify test mail failed: $out"
 	mail_seen 'Subject: qhost test message' || fail 'the mail server did not record the test message'
 	mail_seen '"to":["TO:\u003cops@example.test\u003e"]' || fail 'the mail server did not record the recipient'
 	mail_seen '"user":"qhost-mailer"' || fail 'the mail server did not record the login name'
 
 	step 'the channel commands report their errors'
 	if out=$(qd_in "$slack_url_value
-" notify add hook --type slack); then fail 'a duplicate channel was added'; fi
+" notify add --engine system hook --type slack); then fail 'a duplicate channel was added'; fi
 	printf '%s' "$out" | grep -q 'exists' || fail "the duplicate was not explained: $out"
-	out=$(qd_fails notify test missing) || fail 'a missing channel was tested'
+	out=$(qd_fails notify test --engine system missing) || fail 'a missing channel was tested'
 	printf '%s' "$out" | grep -q 'no such channel' || fail "the missing channel was not explained: $out"
-	out=$(qd_fails notify remove missing --yes) || fail 'a missing channel was removed'
+	out=$(qd_fails notify remove --engine system missing --yes) || fail 'a missing channel was removed'
 	if out=$(qd_in "$slack_url_value
-" notify add bad --type slack --events exploded); then fail 'an unknown event was accepted'; fi
+" notify add --engine system bad --type slack --events exploded); then fail 'an unknown event was accepted'; fi
 	printf '%s' "$out" | grep -q 'event' || fail "the unknown event was not explained: $out"
-	if qd notify list | grep -q '^bad '; then fail 'a refused channel was stored'; fi
+	if qd notify list --engine system | grep -q '^bad '; then fail 'a refused channel was stored'; fi
 
 	step 'no secret part of a channel shows in the listing, the run logs or the journal'
-	listing=$(qd notify list; qd --output json notify list)
+	listing=$(qd notify list --engine system; qd --output json notify list --engine system)
 	runs=$(qd stack runs)
 	for id in $(qd stack runs | grep -o '^[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-f]\{8\}'); do
 		runs="$runs
@@ -508,12 +508,23 @@ $(qd stack log "$id")"
 
 	step 'removing the channels removes their stored secrets'
 	for name in hook chat bot mail; do
-		out=$(qd notify remove "$name" --yes) || fail "notify remove $name failed: $out"
+		out=$(qd notify remove --engine system "$name" --yes) || fail "notify remove $name failed: $out"
 	done
-	if qd notify list | grep -q 'webhook\|slack\|telegram\|smtp'; then fail "channels remain: $(qd notify list)"; fi
+	if qd notify list --engine system | grep -q 'webhook\|slack\|telegram\|smtp'; then fail "channels remain: $(qd notify list --engine system)"; fi
 	left=$(docker exec "$host" sh -c 'ls /var/lib/qhost-deploy/credentials 2>/dev/null | grep -c "^notify" || true')
 	[ "$left" = 0 ] || fail "$left notification credentials remain after the channels were removed"
-	log 'scenario: all four channel types delivered a test message and no secret part showed anywhere'
+	step 'a channel of the host is added and tested without --engine, and the deploy service does not have it'
+	sent=$(docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -cF '"path":"/notify"' || true)
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add hostmon --type webhook) || fail "notify add hostmon failed: $out"
+	qd notify list | grep -q '^hostmon ' || fail "the channel of the host is not listed: $(qd notify list)"
+	if qd notify list --engine system | grep -q '^hostmon '; then fail 'the deploy service has the channel of the host'; fi
+	out=$(qd notify test hostmon) || fail "notify test hostmon failed: $out"
+	[ "$(docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -cF '"path":"/notify"' || true)" -gt "$sent" ] ||
+		fail 'the receiver did not record the test message of the channel of the host'
+	out=$(qd notify remove hostmon --yes) || fail "notify remove hostmon failed: $out"
+	log 'scenario: all four channel types delivered a test message, no secret part showed anywhere, and a channel of the host delivered one too'
 }
 
 # scenario_containers proves that qhost container list and show tell the three kinds apart on the host: the

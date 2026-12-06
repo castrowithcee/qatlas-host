@@ -62,8 +62,8 @@ scenario_container_monitor() {
 	step 'a channel for the failure monitor events is added'
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add mon --type webhook --events container-failed,recovered) || fail "notify add failed: $out"
-	qd notify list | grep -q 'mon *webhook *container-failed,recovered' || fail "notify list does not show the channel: $(qd notify list)"
+" notify add --engine system mon --type webhook --events container-failed,recovered) || fail "notify add failed: $out"
+	qd notify list --engine system | grep -q 'mon *webhook *container-failed,recovered' || fail "notify list does not show the channel: $(qd notify list --engine system)"
 
 	step 'a container killed outside qhost is reported and shown in status'
 	for stack in demo-cache demo-stack; do
@@ -97,7 +97,7 @@ $hook_signing_value
 	wait_for 'the webhook for the recovered container' 90 hook_has /notify recovered '\"stack\":\"demo-cache\"' '\"kind\":\"exited\"' '\"restarted\":true'
 	wait_for 'the finding to end' 60 no_finding demo-cache container-failed
 	docker exec "$host" docker update --restart=unless-stopped "$victim" >/dev/null || fail 'cannot restore the restart policy'
-	out=$(qd notify remove mon --yes) || fail "notify remove failed: $out"
+	out=$(qd notify remove --engine system mon --yes) || fail "notify remove failed: $out"
 	log 'scenario: qhost restarted the killed container and the finding ended'
 }
 
@@ -144,7 +144,7 @@ EOF
 	wait_for 'repair-demo healthy' 60 stack_healthy repair-demo
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add rep --type webhook --events recovered,recovery-failed) || fail "notify add rep failed: $out"
+" notify add --engine system rep --type webhook --events recovered,recovery-failed) || fail "notify add rep failed: $out"
 	[ -z "$(repair_text repair-demo)" ] || fail "a healthy stack shows a repair: $(repair_text repair-demo)"
 
 	step 'repair-demo turns unhealthy for good; the first attempt shows in status'
@@ -198,7 +198,7 @@ scenario_repair_end() {
 	wait_for 'the webhook for the recovery of repair-demo' 60 hook_has /notify recovered '\"stack\":\"repair-demo\"'
 	[ "$(docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -F '"path":"/notify"' | grep -F '"X-Qhost-Event":"recovery-failed"' | grep -cF '\"stack\":\"repair-demo\"')" = 1 ] ||
 		fail 'recovery-failed was not sent exactly once'
-	out=$(qd notify remove rep --yes) || fail "notify remove rep failed: $out"
+	out=$(qd notify remove --engine system rep --yes) || fail "notify remove rep failed: $out"
 	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q repair-demo &&
 		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the repair-demo stack" && git push -q origin main'
 	log 'scenario: resume released the repair; repair-demo is fixed and removed'
@@ -237,7 +237,7 @@ EOF
 	wait_for 'observe-demo healthy' 60 stack_healthy observe-demo
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add obs --type webhook --events rolled-back,rollback-failed) || fail "notify add obs failed: $out"
+" notify add --engine system obs --type webhook --events rolled-back,rollback-failed) || fail "notify add obs failed: $out"
 	[ -z "$(stack_field observe-demo observe)" ] || fail "a stack that was not updated shows an observation: $(stack_field observe-demo observe)"
 
 	step 'observe-demo is updated to 1.1.0 and shows its observation time; data is marked before and after the update'
@@ -321,7 +321,7 @@ backup:
 	[ "$(stack_field observe-demo failed_versions)" = DEMO_APP_VERSION=1.1.0 ] || fail 'the lock is gone after the check'
 
 	step 'observe-demo leaves the repository'
-	out=$(qd notify remove obs --yes) || fail "notify remove obs failed: $out"
+	out=$(qd notify remove --engine system obs --yes) || fail "notify remove obs failed: $out"
 	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q observe-demo .qatlas/qhost/observe-demo.yaml &&
 		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the observe-demo stack" && git push -q origin main'
 	log 'scenario: the update of observe-demo was rolled back by qhost; observe-demo is removed'
@@ -382,7 +382,7 @@ scenario_ready_start() {
 	wait_for 'the first run of never-demo' 240 stack_settled never-demo succeeded
 	out=$(qd_in "$hook_url
 $hook_signing_value
-" notify add rdy --type webhook --events ready,not-ready,rolled-back) || fail "notify add rdy failed: $out"
+" notify add --engine system rdy --type webhook --events ready,not-ready,rolled-back) || fail "notify add rdy failed: $out"
 	docker exec "$host" sh -c 'echo before >/opt/stacks/never-demo/data/marker.txt' || fail 'cannot write the marker before the update'
 
 	step 'both stacks are updated and end not-ready, without a rollback'
@@ -426,7 +426,7 @@ scenario_ready_end() {
 	[ "$(docker exec "$host" cat /opt/stacks/never-demo/data/marker.txt)" = before ] || fail 'the marker from before the update is not back'
 
 	step 'ready-demo and never-demo leave the repository'
-	out=$(qd notify remove rdy --yes) || fail "notify remove rdy failed: $out"
+	out=$(qd notify remove --engine system rdy --yes) || fail "notify remove rdy failed: $out"
 	as_admin 'cd ~/stacks && git pull -q --ff-only && git rm -r -q ready-demo never-demo .qatlas/qhost/ready-demo.yaml .qatlas/qhost/never-demo.yaml &&
 		git -c user.name="E2E Admin" -c user.email=admin.qhoste2e.test commit -q -m "Remove the ready-demo and never-demo stacks" && git push -q origin main'
 	log 'scenario: ready-demo became ready, never-demo was rolled back for not being ready'

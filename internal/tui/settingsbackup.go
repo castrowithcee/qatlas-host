@@ -90,7 +90,7 @@ func (m *Model) pageHandler() func(kittui.ActionID) (tea.Cmd, bool) {
 		return m.hostBackupAction
 	case pageAreas:
 		return m.areaAction
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return m.notifyAction
 	}
 	return nil

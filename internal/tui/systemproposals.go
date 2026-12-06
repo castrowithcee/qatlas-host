@@ -83,6 +83,8 @@ type hostProposalMsg struct {
 	approve bool
 	res     control.ProposalShowResult
 	err     error
+	// channel is the read of a proposal of a channel of the host with its effect, set instead of res.
+	channel *proposalMsg
 }
 
 func newHostProposalList(keys *kittui.Keymap, text kittui.Translator, tones map[string]kittui.TextStyle) (*kittui.List, error) {
@@ -150,6 +152,9 @@ func (m *Model) fillHostProposals() {
 		word, tone := m.proposalStateWord(it.State)
 		p.tones[word] = tone
 		kind := m.text.Lookup(textPropKindHostChange)
+		if it.Kind == control.ProposalKindHostNotifyChannel {
+			kind = m.proposalKindWord(it.Kind)
+		}
 		if it.Kind == control.ProposalKindCommand {
 			// Free commands carry their own mark in the warning colour, wherever the list is read.
 			kind = m.text.Lookup(textPropKindFree)
@@ -280,9 +285,15 @@ func (m *Model) applyHostProposal(msg hostProposalMsg) tea.Cmd {
 	if msg.gen != m.sys.prop.viewGen {
 		return nil
 	}
+	if msg.channel != nil {
+		return m.applyHostChannel(msg)
+	}
 	if msg.err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(msg.err, textHostPropFailed))
 		return nil
+	}
+	if msg.res.Kind == control.ProposalKindHostNotifyChannel {
+		return m.readHostChannel(msg.id, msg.gen, msg.approve)
 	}
 	d := m.hostProposalDetail(msg.res)
 	if msg.approve {

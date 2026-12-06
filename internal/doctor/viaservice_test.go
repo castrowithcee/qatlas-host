@@ -43,7 +43,7 @@ func TestAdminChecksTheActionLogThroughTheHostService(t *testing.T) {
 		return nil
 	}
 	f.want("host-audit", kit.SeverityOK)
-	if len(a.sent) != 1 || a.sent[0] != "host log.verify" {
+	if !slices.Contains(a.sent, "host log.verify") {
 		t.Fatalf("sent %v", a.sent)
 	}
 	a.answers["host log.verify"] = func(result any) error {

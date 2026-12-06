@@ -30,6 +30,7 @@ const (
 	textDonePropSettings         kittui.TextID = "done.propsettings"
 	textDonePropSettingsSame     kittui.TextID = "done.propsettingssame"
 	textPropKindChannel          kittui.TextID = "prop.kind.channel"
+	textPropKindHostChannel      kittui.TextID = "prop.kind.hostchannel"
 	textPropChannelNew           kittui.TextID = "prop.channel.new"
 	textPropChannelTaken         kittui.TextID = "prop.channel.taken"
 	textAskProposalChannel       kittui.TextID = "ask.propchannel"
@@ -70,10 +71,11 @@ func proposalKindEnglish() map[kittui.TextID]string {
 		textWhatProposalWindow: "Yes marks the proposal as approved and then sets the window shown, the way the window form and qhost window set it. " +
 			"Right before that the proposal and the window in force are read again, and nothing is applied if either differs from what you saw. " +
 			"The result is kept on the proposal.",
-		textPropKindChannel:    "notification channel",
-		textPropChannelNew:     "The channel would be added; no channel of this name exists now. The proposal holds no secret parts: you enter them on approving.",
-		textPropChannelTaken:   "A channel named %s exists now. The proposal cannot be approved; reject it, or remove the channel first.",
-		textAskProposalChannel: "Approve proposal %s and add the channel %s (%s)?",
+		textPropKindChannel:     "notification channel",
+		textPropKindHostChannel: "host notification channel",
+		textPropChannelNew:      "The channel would be added; no channel of this name exists now. The proposal holds no secret parts: you enter them on approving.",
+		textPropChannelTaken:    "A channel named %s exists now. The proposal cannot be approved; reject it, or remove the channel first.",
+		textAskProposalChannel:  "Approve proposal %s and add the channel %s (%s)?",
 		textWhatProposalChannel: "Yes marks the proposal as approved and then adds the channel with the secret parts you entered, the way the channel form and qhost notify add add it. " +
 			"Right before that the proposal and the channels are read again, and nothing is applied if either differs from what you saw. " +
 			"The secret parts are never kept on the proposal.",
@@ -119,10 +121,11 @@ func proposalKindGerman() map[kittui.TextID]string {
 		textWhatProposalWindow: "Ja markiert den Vorschlag als freigegeben und setzt dann das gezeigte Fenster, so wie das Fensterformular und qhost window es setzen. " +
 			"Direkt davor werden der Vorschlag und das geltende Fenster neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten abweicht. " +
 			"Das Ergebnis bleibt am Vorschlag.",
-		textPropKindChannel:    "Benachrichtigungskanal",
-		textPropChannelNew:     "Der Kanal würde angelegt, einen Kanal dieses Namens gibt es jetzt nicht. Der Vorschlag enthält keine geheimen Teile: Du gibst sie bei der Freigabe ein.",
-		textPropChannelTaken:   "Einen Kanal namens %s gibt es jetzt. Der Vorschlag kann nicht freigegeben werden, lehne ihn ab oder entferne zuerst den Kanal.",
-		textAskProposalChannel: "Vorschlag %s freigeben und den Kanal %s (%s) anlegen?",
+		textPropKindChannel:     "Benachrichtigungskanal",
+		textPropKindHostChannel: "Benachrichtigungskanal des Hosts",
+		textPropChannelNew:      "Der Kanal würde angelegt, einen Kanal dieses Namens gibt es jetzt nicht. Der Vorschlag enthält keine geheimen Teile: Du gibst sie bei der Freigabe ein.",
+		textPropChannelTaken:    "Einen Kanal namens %s gibt es jetzt. Der Vorschlag kann nicht freigegeben werden, lehne ihn ab oder entferne zuerst den Kanal.",
+		textAskProposalChannel:  "Vorschlag %s freigeben und den Kanal %s (%s) anlegen?",
 		textWhatProposalChannel: "Ja markiert den Vorschlag als freigegeben und legt dann den Kanal mit den eingegebenen geheimen Teilen an, so wie das Kanalformular und qhost notify add ihn anlegen. " +
 			"Direkt davor werden der Vorschlag und die Kanäle neu gelesen, und nichts wird angewendet, wenn eines von beiden vom Gezeigten abweicht. " +
 			"Die geheimen Teile bleiben nie am Vorschlag.",

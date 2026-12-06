@@ -57,9 +57,10 @@ const (
 		"--dir it fetches the folders of one deploy service: " + instanceRule
 	credentialEngineNote = "Every deploy service keeps its own credentials: the one of the system engine and the instance of each " +
 		"rootless engine. The command reaches " + instanceRule + " A credential never reaches another engine."
-	notifyEngineNote = "Every deploy service keeps its own notification channels: the one of the system engine and the instance " +
-		"of each rootless engine. The command reaches " + instanceRule + " A channel and its secret parts never reach " +
-		"another engine."
+	notifyEngineUsage = "Docker engine whose deploy service keeps the channels: " + engineIDs + "; without it the command acts on the channels of the host"
+	notifyEngineNote  = "Without --engine the command acts on the notification channels of the host, which the host service keeps, " +
+		"with or without a deployment. With --engine it acts on the channels of the deploy service of that engine: the one of the " +
+		"system engine or the instance of a rootless engine. A channel and its secret parts never reach another engine or the host."
 	runEngineNote = "The command reaches the deploy service that recorded the run: on a host with several deploy services it asks " +
 		"all of them and takes the one that knows the run. When several know it, it stops and names them; " + engineChoice +
 		" chooses one. A deploy service that cannot be asked is named in a warning, or in the error when none knows the run."
@@ -348,6 +349,16 @@ func route(c *cobra.Command, state *notRunning, engine string, items ...engineIt
 	}
 	c.SetContext(withEngine(c.Context(), t))
 	return nil
+}
+
+// routeNotify makes the host service the target of the channel commands, or with an engine the deploy service
+// of that engine.
+func routeNotify(c *cobra.Command, engine string) error {
+	if engine == "" {
+		c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
+		return nil
+	}
+	return routeInstance(c, engine)
 }
 
 // routeInstance makes the deploy service of a setting of a whole engine the target of every later call.

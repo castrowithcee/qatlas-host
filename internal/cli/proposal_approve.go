@@ -154,16 +154,17 @@ func requirePerson(program *cobracli.Program, what string, controlling bool) err
 // proposalApprovers has one function per kind of proposal that can be approved. It gets the proposal as it was
 // first read, open and of its kind, and does the review and the change of that kind.
 var proposalApprovers = map[string]func(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, shown control.ProposalShowResult, o approveOptions) error{
-	control.ProposalKindSourceAdd:     approveSourceAdd,
-	control.ProposalKindStackSettings: approveStackSettings,
-	control.ProposalKindWindow:        approveWindow,
-	control.ProposalKindNotifyChannel: approveNotifyChannel,
-	control.ProposalKindGrant:         approveGrant,
-	control.ProposalKindStackHold:     approveStackHold,
-	control.ProposalKindSourceMove:    approveSourceMove,
-	control.ProposalKindUpdateVersion: approveUpdateVersion,
-	control.ProposalKindRollback:      approveRollback,
-	control.ProposalKindSourceChanges: approveSourceChanges,
+	control.ProposalKindSourceAdd:         approveSourceAdd,
+	control.ProposalKindStackSettings:     approveStackSettings,
+	control.ProposalKindWindow:            approveWindow,
+	control.ProposalKindNotifyChannel:     approveNotifyChannel,
+	control.ProposalKindHostNotifyChannel: approveNotifyChannel,
+	control.ProposalKindGrant:             approveGrant,
+	control.ProposalKindStackHold:         approveStackHold,
+	control.ProposalKindSourceMove:        approveSourceMove,
+	control.ProposalKindUpdateVersion:     approveUpdateVersion,
+	control.ProposalKindRollback:          approveRollback,
+	control.ProposalKindSourceChanges:     approveSourceChanges,
 }
 
 func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, id string, o approveOptions) error {
@@ -175,9 +176,14 @@ func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notR
 	}
 	if hostProposalID(id) {
 		var shown control.ProposalShowResult
-		if err := proposalCallTo(c, state, true, control.ProposalShowCommand, control.ProposalIDArgs{ID: id}, &shown); err == nil &&
-			shown.Kind == control.ProposalKindCommand {
+		err := proposalCallTo(c, state, true, control.ProposalShowCommand, control.ProposalIDArgs{ID: id}, &shown)
+		switch {
+		case err == nil && shown.Kind == control.ProposalKindCommand:
 			return runInstead(id)
+		case err == nil && shown.Kind == control.ProposalKindHostNotifyChannel:
+			// The channel commands of this approval go to the host service, which also keeps the proposal.
+			c.SetContext(withEngine(c.Context(), engineTarget{host: true}))
+			return applyOpenProposal(c, program, state, secrets, id, o)
 		}
 		return usageFailure("a proposal of the host is applied with 'sudo qhost host apply --proposal "+plainText(id)+"'",
 			"Review it with 'qhost proposal show "+plainText(id)+"', then run 'sudo qhost host apply --proposal "+plainText(id)+" --confirm'.")
@@ -186,6 +192,11 @@ func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notR
 		return err
 	}
 	_, _ = fmt.Fprintf(c.ErrOrStderr(), "Engine: %s\n", targetOf(c.Context()).id())
+	return applyOpenProposal(c, program, state, secrets, id, o)
+}
+
+// applyOpenProposal reads the open proposal at the routed service and runs the approval of its kind.
+func applyOpenProposal(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, id string, o approveOptions) error {
 	shown, err := loadOpenProposal(c, state, id)
 	if err != nil {
 		return err

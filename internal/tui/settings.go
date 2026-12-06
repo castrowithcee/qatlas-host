@@ -2,7 +2,6 @@ package tui
 
 import (
 	"errors"
-	"fmt"
 	"slices"
 	"strings"
 
@@ -17,13 +16,14 @@ import (
 type settingsPage string
 
 const (
-	pageGeneral settingsPage = "general"
-	pageCreds   settingsPage = "credentials"
-	pageWindow  settingsPage = "window"
-	pageNotify  settingsPage = "notifications"
-	pageHooks   settingsPage = "webhooks"
-	pageBackups settingsPage = "backups"
-	pageAreas   settingsPage = "areas"
+	pageGeneral    settingsPage = "general"
+	pageCreds      settingsPage = "credentials"
+	pageWindow     settingsPage = "window"
+	pageNotify     settingsPage = "notifications"
+	pageHooks      settingsPage = "webhooks"
+	pageBackups    settingsPage = "backups"
+	pageHostNotify settingsPage = "hostnotifications"
+	pageAreas      settingsPage = "areas"
 )
 
 type settingsEntry struct {
@@ -39,6 +39,7 @@ var settingsPages = []settingsEntry{
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
+	{pageHostNotify, textPageHostNotify},
 	{pageAreas, textPageAreas},
 }
 
@@ -193,7 +194,7 @@ func (s *settingsState) activeList() *kittui.List {
 	switch s.page {
 	case pageCreds:
 		return s.credList
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return s.notifyList
 	}
 	return nil
@@ -230,6 +231,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		if page == m.set.page {
 			return nil
 		}
+		m.swapChannels(page)
 		m.set.page, m.set.form = page, nil
 		return m.showPage(true)
 	})
@@ -258,7 +260,7 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return nil
 	}
 	engine := m.settingsEngine()
-	ctx, b, page := m.engineCtx(engine), m.backend, s.page
+	ctx, b, page := m.settingsCtx(), m.backend, s.page
 	read := func(p *part, fn func() (any, error)) tea.Cmd {
 		if p.loading || p.loaded && !force {
 			return nil
@@ -279,7 +281,7 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.window, func() (any, error) {
 			return windowAnswer{readWindows(m.ctx, b, engines), readSchedule(m.ctx, b)}, nil
 		})
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return read(&s.notify, func() (any, error) { return b.Notifications(ctx) })
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
@@ -296,7 +298,7 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.creds
 	case pageWindow:
 		return &s.window
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return &s.notify
 	case pageHooks:
 		return &s.hooks
@@ -364,53 +366,10 @@ func (m *Model) setCredentials(list []control.CredentialInfo) {
 // modifiedLayout is the time a credential was stored.
 const modifiedLayout = "2006-01-02 15:04"
 
-func (m *Model) setChannels(list []control.NotifyChannelInfo) {
-	s := m.set
-	s.notifyRead = list
-	s.notifyData = map[kittui.ItemID]control.NotifyChannelInfo{}
-	items := make([]kittui.ListItem, len(list))
-	for i, c := range list {
-		id := kittui.ItemID(c.Name)
-		s.notifyData[id] = c
-		events := m.text.Lookup(textEventsAll)
-		if len(c.Events) > 0 {
-			events = strings.Join(c.Events, ",")
-		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, m.text.Lookup(textSecondsFormat, c.DigestWait), channelTarget(c, m.text.Lookup(textNoValue))}}
-	}
-	if err := s.notifyList.SetItems(items); err != nil {
-		m.failure = m.text.Lookup(kittui.TextError, err.Error())
-	}
-}
-
-// channelTarget is where a channel sends to, without any secret part.
-func channelTarget(c control.NotifyChannelInfo, none string) string {
-	switch c.Type {
-	case control.NotifySMTP:
-		target := c.Host
-		if c.Port > 0 {
-			target = fmt.Sprintf("%s:%d", c.Host, c.Port)
-		}
-		if len(c.To) > 0 {
-			target += " -> " + strings.Join(c.To, ",")
-		}
-		return target
-	case control.NotifyTelegram:
-		return "chat " + c.ChatID
-	}
-	return none
-}
-
 // selectedCredential is the credential under the cursor.
 func (m *Model) selectedCredential() (control.CredentialInfo, bool) {
 	id, ok := m.set.credList.Selected()
 	c, found := m.set.credData[id]
-	return c, ok && found
-}
-
-func (m *Model) selectedChannel() (control.NotifyChannelInfo, bool) {
-	id, ok := m.set.notifyList.Selected()
-	c, found := m.set.notifyData[id]
 	return c, ok && found
 }
 
@@ -802,7 +761,7 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyWindowHost, Priority: 3},
 			kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3},
 			kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
@@ -831,7 +790,7 @@ func (m *Model) settingsView(width, height int) string {
 	if list := s.activeList(); list != nil {
 		head := m.instanceLines(width)
 		height -= len(head)
-		if !m.instanceChosen() {
+		if perInstance(s.page) && !m.instanceChosen() {
 			return strings.Join(head[:min(len(head), height+len(head))], "\n")
 		}
 		if p := s.pagePart(s.page); p != nil && (!p.loaded || p.err != nil) {

@@ -8,7 +8,7 @@ Administratoren und Agenten können eine Änderung des Hosts vorschlagen. Die Li
 
 - {up} und {down} markieren einen Vorschlag, {search} filtert die Liste. {back} hebt den Filter auf.
 - {enter} zeigt den Vorschlag mit seiner Änderung und den Befehlen.
-- {approve} geht zur Freigabe eines offenen Vorschlags weiter.
+- {approve} geht zur Freigabe eines offenen Vorschlags weiter. Bei einem Benachrichtigungskanal des Hosts fragt es zuerst nach den geheimen Teilen des Kanals, der Vorschlag enthält keine.
 - {reject} fragt, ob ein offener Vorschlag abgelehnt wird. {yes} lehnt mit sudo ab, {no} verwirft.
 - {reload} liest die Vorschläge neu.
 

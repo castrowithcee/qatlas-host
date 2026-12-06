@@ -154,7 +154,7 @@ func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
 		return m.moveEffectLines(eff, width), true
 	case control.ProposalKindUpdateVersion:
 		return m.updateEffectLines(eff, width), true
-	case control.ProposalKindNotifyChannel:
+	case control.ProposalKindNotifyChannel, control.ProposalKindHostNotifyChannel:
 		return m.wrapped(detailIndent, kittui.StyleText, m.text.Lookup(textPropChannelNew), width), true
 	}
 	return nil, false
