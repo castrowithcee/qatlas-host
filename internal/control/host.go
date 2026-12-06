@@ -36,10 +36,11 @@ const (
 	HostCommandsSetCommand = "proposal.commands.set"
 	// HostCommandsStatusCommand reads that switch.
 	HostCommandsStatusCommand = "proposal.commands.status"
-	// HostUsageCommand reads the current load of the host: CPU, load average, memory, swap and file systems.
+	// HostUsageCommand reads the current load of the host: CPU, load average, memory, swap, file systems, network and GPUs.
 	HostUsageCommand = "usage"
 	// HostUsageStreamCommand answers with a stream of HostUsageResult: one answer right away and one per interval
-	// after it, until the client closes the connection, the service stops or the peer loses its access. Any
+	// after it, taken from the central measurement of the service, which beats every 2 seconds, so an interval is
+	// served as the next multiple of 2 seconds, until the client closes the connection, the service stops or the peer loses its access. Any
 	// byte the client sends after the request ends the stream too. One stream leaves one log entry.
 	HostUsageStreamCommand = "usage.stream"
 )

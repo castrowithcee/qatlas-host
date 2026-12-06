@@ -49,6 +49,7 @@ Example:
 	"host usage": `usage asks the host service for the current load and changes nothing.
 
 - It shows cpu_percent, load_* (average of 1, 5 and 15 minutes), memory_* and swap_* in bytes, and each real file system once as filesystem.<n>.
+- network_* is the traffic of the real network interfaces in bytes per second, a short sample taken during the CPU measurement. Each GPU is listed once as gpu.<n> with its name, utilization_percent and memory_* in bytes where it reports them.
 - Pseudo and overlay file systems, one that does not answer within a second and a value the host does not provide are left out.
 - Root and administrators in the group qhost may read; run it without sudo.
 
