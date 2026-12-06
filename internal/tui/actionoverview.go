@@ -51,7 +51,7 @@ func (m *Model) helpAnswer(act kittui.ActionID, msg *tea.KeyPressMsg) tea.Cmd {
 	case !overview && act == kittui.ActionActions:
 		m.openActionOverview()
 	case overview && act != actBack && act != kittui.ActionActions:
-		if msg != nil && m.allKeys.Is(*msg, act, kittui.InputNavigation) {
+		if msg != nil && m.pageKeys().Is(*msg, act, kittui.InputNavigation) {
 			return m.press(*msg)
 		}
 		return m.actionClick(act)
