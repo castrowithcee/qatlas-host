@@ -87,7 +87,12 @@ func (m *Model) stacksFooter(common, nav []kittui.Hint) []kittui.Hint {
 	f, onFolder := m.selectedFolder()
 	switch {
 	case onFolder:
-		var own []kittui.Hint
+		// Space ticks every stack of the folder, update and deploy act on the ticked stacks.
+		own := []kittui.Hint{{Action: actToggle, Label: textKeyTick, Priority: 1}}
+		if len(m.tickedStacks()) > 0 {
+			own = append(own, kittui.Hint{Action: actUpdate, Label: textKeyUpdate, Priority: 2},
+				kittui.Hint{Action: actDeploy, Label: textKeyDeploy, Priority: 2})
+		}
 		// Fetch and the deploy key exist only for a folder with a remote.
 		if f.Kind == control.SourceKindRemote {
 			own = append(own, kittui.Hint{Action: actFetch, Label: textKeyFetch, Priority: 3},

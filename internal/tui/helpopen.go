@@ -76,7 +76,12 @@ func (m *Model) helpScreen() []kittui.Hint {
 		hints = append(hints, kittui.Hint{Action: actNext, Label: textKeyZone, Priority: 3})
 	}
 	if m.stackRowsShown() && len(m.rows) > 0 {
+		_, onFolder := m.selectedFolder()
 		for _, h := range m.moreActionHints() {
+			// Without ticked stacks only the check of all acts on a folder row: the other actions need a stack.
+			if onFolder && len(m.tickedStacks()) == 0 && h.Action != actCheckAll {
+				continue
+			}
 			if !slices.ContainsFunc(hints, func(have kittui.Hint) bool { return have.Action == h.Action }) {
 				hints = append(hints, h)
 			}
