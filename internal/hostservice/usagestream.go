@@ -18,8 +18,10 @@ const maxStreams = 4
 
 // usageStream is a started stream of the load of the host; it holds one of the maxStreams slots.
 type usageStream struct {
-	// every is the n of "every n-th measurement"; values and leave belong to the subscription at the hub.
+	// every is the n of "every n-th beat", next the beat due next; values and leave belong to the subscription
+	// at the hub.
 	every  int
+	next   int
 	values <-chan usageResult
 	leave  func()
 }
@@ -68,15 +70,16 @@ func (s *server) startUsageStream(c *call) (any, error) {
 	c.stream = &usageStream{every: (seconds*int(time.Second) + int(measureInterval) - 1) / int(measureInterval), values: values, leave: leave}
 	select {
 	case r := <-values:
+		c.stream.next = r.beat + c.stream.every
 		return r.u, r.err
 	case <-time.After(firstWait):
 		return nil, control.NewError(control.CodeInternal, "the first measurement did not arrive")
 	}
 }
 
-// streamUsage sends first and then every every-th measurement of the hub. It ends silently when the peer closes the
-// connection or a write fails, and with an error when the service stops or the peer is no administrator any
-// more. The one log entry of the stream is written already; it frees the slot of the stream.
+// streamUsage sends first and then the measurement of every every-th beat of the hub. It ends silently when the
+// peer closes the connection or a write fails, and with an error when the service stops or the peer is no
+// administrator any more. The one log entry of the stream is written already; it frees the slot of the stream.
 func (s *server) streamUsage(ctx context.Context, conn net.Conn, br *bufio.Reader, uid uint32, st *usageStream, first control.Response) {
 	s.mu.Lock()
 	s.conns[conn] = true
@@ -99,15 +102,18 @@ func (s *server) streamUsage(ctx context.Context, conn net.Conn, br *bufio.Reade
 		defer close(gone)
 		_, _ = br.ReadByte()
 	}()
-	for n := 1; ; n++ {
+	for {
 		var r usageResult
 		select {
 		case <-ctx.Done():
 		case <-gone:
 		case r = <-st.values:
-			if r.err == nil && n%st.every != 0 {
+			// Counted in beats, not in values taken: the hub replaces a value the stream did not take in time, and a
+			// count of values would then skip the due send.
+			if r.err == nil && r.beat < st.next {
 				continue
 			}
+			st.next = r.beat + st.every
 		}
 		var resp control.Response
 		select {

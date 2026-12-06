@@ -42,7 +42,7 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 			if !settingGiven(c) {
 				return usageFailure("notify set changes nothing without a setting", "Give at least one flag, for example --digest-wait 120.")
 			}
-			if err := routeInstance(c, engine); err != nil {
+			if err := routeNotify(c, engine); err != nil {
 				return err
 			}
 			if a.SendLogs != nil && *a.SendLogs {
@@ -68,7 +68,7 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 	f.Var(&optionalInt{&a.DigestWait}, "digest-wait", "seconds without a new event before the channel sends what it collected, 0 to 600, 0 sends at once; a webhook takes only 0")
 	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events that never wait, comma separated, among the events of the channel; replaces the list")
 	f.BoolVar(&sendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed; --send-logs=false turns it off")
-	addEngineFlag(cmd, &engine, instanceEngineUsage, notifyEngineNote)
+	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	return cmd
 }
 

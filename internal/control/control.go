@@ -1536,7 +1536,8 @@ type WindowResult struct {
 
 // The commands of the notification channels. A channel receives the events it selected; its secret parts live
 // in the credential store and never travel back over the channel. NotifyTestCommand sends one test message
-// and answers with the error code of the notification kit when the delivery fails.
+// and answers with the error code of the notification kit when the delivery fails. A deploy service serves
+// them for the channels of its instance, the host service for the channels of the host.
 const (
 	NotifyListCommand   = "notify.list"
 	NotifyAddCommand    = "notify.add"
@@ -1840,6 +1841,11 @@ const ProposalKindWindow = "window"
 // ProposalKindNotifyChannel proposes a notification channel; its content is a ProposalNotifyChannel, the
 // arguments of NotifyAddCommand without their secret parts.
 const ProposalKindNotifyChannel = "notify-channel"
+
+// ProposalKindHostNotifyChannel proposes a notification channel of the host; its content is a
+// ProposalNotifyChannel, without secret parts like ProposalKindNotifyChannel. The host service keeps these
+// proposals, and approving one adds the channel to the host, not to a deploy instance.
+const ProposalKindHostNotifyChannel = "host-notify-channel"
 
 // ProposalKindUpdateVersion proposes moving one image version variable of a stack to a version its update check
 // offers, also above the stack's ceiling; its content is a ProposalUpdateVersion. Approving it runs what

@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+3 Benachrichtigungen Webhooks Backups(Host-Kanäle)  
+────────────────────────────────────────────────────────
+         [ s Test senden ] [ e ändern ] [ n hinzufügen ]
+  NAME       TYP      EREIGNISSE  WARTEZEIT  ZIEL       
+  ───────────────────────────────────────────────       
+> host-hook  webhook  failed      0 s        -          
+                                                        
+  ╔═ Benachrichtigungen ═════════════════════════════╗  
+  ║ ⚠ Eine Testnachricht über host-hook senden?      ║  
+  ║                                                  ║  
+  ║ Eine kurze Nachricht geht einmal an den Kanal,   ║  
+  ║ ohne Wiederholung.                               ║  
+  ║                                                  ║  
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
+  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+? Hilfe  k Aktionen                                  1/1

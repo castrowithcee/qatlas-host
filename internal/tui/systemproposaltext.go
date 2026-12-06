@@ -31,6 +31,7 @@ const (
 	textWhatHostPropReject    kittui.TextID = "what.hostpropreject"
 	textHostPropRejected      kittui.TextID = "hostprop.rejected"
 	textHostPropWhat          kittui.TextID = "hostprop.what"
+	textHostChannelWhat       kittui.TextID = "hostprop.channelwhat"
 	textHostPropNotApprovable kittui.TextID = "hostprop.notapprovable"
 )
 
@@ -62,6 +63,7 @@ func proposalHostEnglish() map[kittui.TextID]string {
 		textWhatHostPropReject:    "The proposal is closed as rejected and nothing on the host changes. This runs with sudo.",
 		textHostPropRejected:      "Proposal %s is rejected.",
 		textHostPropWhat:          "Yes goes on to the question that shows the commands. Nothing is applied before you answer that one.",
+		textHostChannelWhat:       "Yes asks for the secret parts of the channel. The channel is added to this host only after you confirm that.",
 		textHostPropNotApprovable: "This proposal cannot be approved: it is not open or does not pass the check.",
 	}
 }
@@ -94,6 +96,7 @@ func proposalHostGerman() map[kittui.TextID]string {
 		textWhatHostPropReject:    "Der Vorschlag wird als abgelehnt geschlossen und auf dem Host ändert sich nichts. Das läuft mit sudo.",
 		textHostPropRejected:      "Vorschlag %s ist abgelehnt.",
 		textHostPropWhat:          "Ja führt zur Rückfrage mit den Befehlen. Vorher wird nichts angewendet.",
+		textHostChannelWhat:       "Ja fragt nach den geheimen Teilen des Kanals. Der Kanal wird erst nach deiner Bestätigung auf diesem Host angelegt.",
 		textHostPropNotApprovable: "Dieser Vorschlag lässt sich nicht freigeben: Er ist nicht offen oder besteht die Prüfung nicht.",
 	}
 }

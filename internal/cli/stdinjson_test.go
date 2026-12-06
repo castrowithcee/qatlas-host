@@ -24,7 +24,7 @@ func TestSetCommandsTakeTheValueFromStdinAndPrintJSON(t *testing.T) {
 			map[string]any{"stack": "plain-stack", "key": "DB_PASSWORD", "stored": true}},
 		{"credential", "alice:" + demoToken, []string{"credential", "set", "--output", "json", "--", "registry.example"},
 			map[string]any{"name": "registry.example", "stored": true}},
-		{"notify", url + "\n" + demoHookKey, []string{"notify", "add", "--type", "webhook", "--events", "succeeded,failed", "--output", "json", "--", "ops-hook"},
+		{"notify", url + "\n" + demoHookKey, []string{"notify", "add", "--engine", "system", "--type", "webhook", "--events", "succeeded,failed", "--output", "json", "--", "ops-hook"},
 			map[string]any{"name": "ops-hook", "type": "webhook", "events": "succeeded,failed"}},
 		{"key", pem, []string{"key", "set", "--dir", keyDir, "--output", "json"}, map[string]any{}},
 	} {

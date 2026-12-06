@@ -143,6 +143,9 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	write("/etc/qhost-hook/config.json", "{}")
 	write("/etc/qhost-deploy/window.json", "{}")
 	write("/var/lib/qhost/state.json", "invented")
+	write("/var/lib/qhost/notify-channels.json", "invented")
+	write("/var/lib/qhost/credentials/notify.ops", "invented")
+	write("/var/lib/qhost/credentials/notify.ops.key", "invented")
 	write("/var/lib/qhost-deploy/secrets", "invented")
 	write("/var/lib/qhost-host/journal/1.json", "invented")
 	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\n")
@@ -232,7 +235,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 	if exists(f.root, dropInDir) {
 		t.Error("the empty drop-in directory stays")
 	}
-	for _, p := range append(bystanders, "/var/lib/qhost/state.json", "/var/lib/qhost-deploy/secrets",
+	for _, p := range append(bystanders, "/var/lib/qhost/state.json", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops", "/var/lib/qhost-deploy/secrets",
 		"/var/lib/qhost-host/journal/1.json", "/etc/passwd", "/etc/group") {
 		if !exists(f.root, p) {
 			t.Errorf("%s was removed", p)
@@ -265,7 +268,9 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	before := tree(t, f.root)
 	apply(t, f, true)
 	assertOnlyTargetsVanished(t, before, tree(t, f.root), true)
-	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy"} {
+	// The channels of the host, their settings and credentials, lie in the state directory, which goes whole.
+	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops",
+		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy"} {
 		if exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}

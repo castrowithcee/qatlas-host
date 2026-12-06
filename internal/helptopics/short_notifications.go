@@ -3,7 +3,7 @@ package helptopics
 // The short form of the topic on notifications. The complete text is the topic's own constant, shown in the
 // manpage and with --agent.
 
-const notificationsShort = `A notification channel receives the events it selected. Channels belong to a deploy service, not to a stack, and the commands take --engine as qhost credential does.
+const notificationsShort = `A notification channel receives the events it selected. Without --engine the commands act on the channels of the host, which the host service keeps and which work without a deployment. --engine <id> names the deploy service whose channels are meant instead, as qhost credential does. A proposal of the kind host-notify-channel adds a channel of the host.
 
 - Types: webhook (signed JSON), slack, telegram and smtp. Secrets are never an argument: they are asked for without echo or piped on standard input, stored as credentials and shown nowhere.
 - Events: succeeded, failed, rolled-back, rollback-failed, not-ready, ready, container-failed, recovered, recovery-failed, update-available, patch-available and check-failed.
