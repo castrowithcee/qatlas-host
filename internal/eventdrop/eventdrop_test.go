@@ -129,6 +129,7 @@ func TestAFileOfAnotherFormatIsRefused(t *testing.T) {
 func TestAFileThatIsNotExactlyOneKnownEventIsRefused(t *testing.T) {
 	for name, doc := range map[string]string{
 		"unknown field":  `{"schema":1,"type":"failed","command":"invented"}`,
+		"instance field": `{"schema":1,"type":"failed","instance":"example-bob"}`,
 		"unknown type":   `{"schema":1,"type":"anything"}`,
 		"no type":        `{"schema":1}`,
 		"two documents":  `{"schema":1,"type":"failed"}{"schema":1,"type":"failed"}`,
