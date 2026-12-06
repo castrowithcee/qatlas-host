@@ -217,7 +217,7 @@ func (m *Model) submitForm() tea.Cmd {
 	case formCred:
 		return m.submitCredential(f, string(v["kind"].Choice), text("host"), text("user"), v["token"].Text)
 	case formWindow, formWindowHost:
-		return m.submitWindow(f, text("days"), text("start"), text("duration"), text("zone"))
+		return m.submitWindow(f, text)
 	case formNotifyBasics:
 		return m.submitNotifyBasics(f, text("name"), string(v["type"].Choice), v["events"].Selected)
 	case formNotifyDetail:
