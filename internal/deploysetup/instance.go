@@ -375,7 +375,7 @@ func (h Host) PlanInstance(ctx context.Context, user string) (Plan, error) {
 	if ruleChanged || !h.exists(inst.ChannelDir()) {
 		command("systemd-tmpfiles", "--create", inst.TmpfilesConf())
 	}
-	if err := h.planHookInstances(ctx, &plan, user); err != nil {
+	if err := h.planFolders(ctx, &plan, user); err != nil {
 		return Plan{}, err
 	}
 	if templateChanged || h.run(ctx, "systemctl", "is-enabled", "--quiet", inst.Unit()) != nil ||

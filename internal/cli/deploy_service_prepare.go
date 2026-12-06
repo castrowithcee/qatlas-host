@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io"
@@ -41,7 +42,8 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 			"names the cause and the next step, and a new start runs the transitions again. If a part cannot be taken back,\n" +
 			"the message names what is left. Afterwards it removes the socket and the lock of the service channel that an\n" +
 			"earlier release left to another user, where no process holds the lock, because the service refuses a lock it\n" +
-			"does not own. Then it renews the installed manpages that differ from those of this program, because the\n" +
+			"does not own. Then it makes the drop folders for events in /var/spool/qhost-events and their tmpfiles rule\n" +
+			"/etc/tmpfiles.d/qhost-events.conf where they are missing or differ (a failure is a warning). Then it renews the installed manpages that differ from those of this program, because the\n" +
 			"self-update of an older release replaces only the main page and the host service runs without root; a\n" +
 			"failure there is a warning on standard error and does not stop the start. Needs root.",
 		Args: cobra.NoArgs,
@@ -67,8 +69,7 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 				f.NextStep = "Run 'sudo qhost doctor' for the cause and the next step; a new start of the service runs the transitions again."
 				return f
 			}
-			removeStaleChannel(c.ErrOrStderr())
-			reportManpages(program, deploySetup.host.Root, c.ErrOrStderr())
+			finishPrepare(c, program)
 			return nil
 		},
 	}
@@ -76,6 +77,22 @@ func newDeployPrepareCommand(program *cobracli.Program) *cobra.Command {
 
 // removeStaleChannel runs at every start, not as a transition: the old service leaves its socket and lock whenever
 // it ends without cleaning up. A failure is a warning, since the service then names the file it refuses.
+// finishPrepare does what follows the transitions and never stops the start: the stale channel files, the drop
+// folders for events and the manpages.
+func finishPrepare(c *cobra.Command, program *cobracli.Program) {
+	removeStaleChannel(c.ErrOrStderr())
+	reportEvents(c.Context(), deploySetup.host.Root, c.ErrOrStderr())
+	reportManpages(program, deploySetup.host.Root, c.ErrOrStderr())
+}
+
+// reportEvents makes the drop folders for events and warns when that fails: without its folder the service runs, and
+// an event it cannot drop is reported where it happens.
+func reportEvents(ctx context.Context, root string, w io.Writer) {
+	if err := deployHost(root).RefreshEvents(ctx); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: make the drop folders for events: %v\n", err)
+	}
+}
+
 func removeStaleChannel(w io.Writer) {
 	if err := deployHost(deploySetup.host.Root).RemoveStaleChannel(); err != nil {
 		_, _ = fmt.Fprintf(w, "warning: remove the channel files of an earlier release: %v\n", err)
