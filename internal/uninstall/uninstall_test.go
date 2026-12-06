@@ -42,7 +42,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 	if got := Targets(false, testPages); !slices.Equal(got, want) {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
-	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook")
+	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/etc/qhost/areas.json")
 	if got := Targets(true, testPages); !slices.Equal(got, purge) {
 		t.Errorf("purge targets = %q, want %q", got, purge)
 	}
@@ -233,7 +233,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 		t.Error("the empty drop-in directory stays")
 	}
 	for _, p := range append(bystanders, "/var/lib/qhost/state.json", "/var/lib/qhost-deploy/secrets",
-		"/var/lib/qhost-host/journal/1.json", "/etc/passwd", "/etc/group") {
+		"/var/lib/qhost-host/journal/1.json", "/etc/qhost/areas.json", "/etc/passwd", "/etc/group") {
 		if !exists(f.root, p) {
 			t.Errorf("%s was removed", p)
 		}
@@ -265,7 +265,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	before := tree(t, f.root)
 	apply(t, f, true)
 	assertOnlyTargetsVanished(t, before, tree(t, f.root), true)
-	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy"} {
+	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy", "/etc/qhost/areas.json"} {
 		if exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}

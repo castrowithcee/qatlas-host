@@ -54,7 +54,8 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"channel directory and the manpages. The state of both services, the configuration of the deploy services, the\n" +
 			"journal of the host changes, the system user qhost and the group qhost stay.\n" +
 			"With --purge it also deletes /var/lib/qhost, /var/lib/qhost-deploy (credentials and backups included),\n" +
-			"/etc/qhost-deploy (the host window), /var/lib/qhost-host (the journal) and the users and groups; that cannot\n" +
+			"/etc/qhost-deploy (the host window), /etc/qhost/areas.json (the purpose areas), /var/lib/qhost-host (the\n" +
+			"journal) and the users and groups; that cannot\n" +
 			"be undone.\n" +
 			"The stack folders, their data and the containers are never touched, and containers keep running. If a\n" +
 			"deletion would reach a bound stack folder, nothing is changed.\n" +
