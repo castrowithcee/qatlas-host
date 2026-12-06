@@ -827,7 +827,7 @@ scenario_tui_check() {
 	tui_wait 'Deployment is shown' 10
 	tui_send e
 	tui_wait 'Hide Deployment?' 10
-	tui_has 'keeps running and keeps deploying on its schedule' || fail "the question does not say that the service keeps running: $(tui_screen)"
+	tui_has 'The deploy service keeps running' || fail "the question does not say that the service keeps running: $(tui_screen)"
 	tui_send y
 	tui_wait 'Deployment is hidden.' 20
 	tui_send Enter
