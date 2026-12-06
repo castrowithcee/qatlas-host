@@ -215,6 +215,10 @@ func (m *Model) applyContainers(msg containersMsg) {
 // fillContainers sets the rows of the containers list, or of the lists of the sections, from the groups read
 // last. With several engines, or any engine without a deploy service, each engine is a section.
 func (m *Model) fillContainers() {
+	// The rows keep their IDs between the one list and the sections, so the marked container stays marked
+	// when the sections come or go with a later read.
+	marked, _ := m.ctList.Selected()
+	wasSectioned := len(m.ct.secs) > 0
 	clear(m.ctTones)
 	clear(m.ctRows)
 	engines := m.ctEngines()
@@ -241,6 +245,9 @@ func (m *Model) fillContainers() {
 	}
 	if sectioned {
 		m.fillCtSections(engines, entries)
+		if !wasSectioned {
+			m.markCtEntry(marked)
+		}
 		return
 	}
 	m.leaveCtSections()
@@ -253,6 +260,9 @@ func (m *Model) fillContainers() {
 	}
 	if err := m.ctList.SetItems(items); err != nil {
 		m.ct.err = err
+	}
+	if wasSectioned {
+		m.ctList.Select(marked)
 	}
 }
 

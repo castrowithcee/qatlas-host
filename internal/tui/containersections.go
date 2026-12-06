@@ -133,6 +133,20 @@ func (m *Model) fillCtSections(engines []string, entries []ctEntry) {
 	m.markCtSection(ct.engine)
 }
 
+// markCtEntry marks the entry id in the list of its section and marks that section; an id no section shows
+// changes nothing.
+func (m *Model) markCtEntry(id kittui.ItemID) {
+	if id == "" {
+		return
+	}
+	for _, s := range m.ct.secs {
+		if s.list != nil && s.list.Select(id) {
+			m.markCtSection(s.engine)
+			return
+		}
+	}
+}
+
 // markCtSection makes the section of engine the marked one; when it has no rows to stand on, the first section
 // that has.
 func (m *Model) markCtSection(engine string) {
