@@ -235,6 +235,13 @@ $hook_signing_value
 " notify add oldupdates --type webhook --events update-available) || fail "notify add oldupdates of $old_release failed: $out"
 	qd notify list | grep -q '^oldupdates ' || fail "notify list of $old_release does not show oldupdates: $(qd notify list)"
 
+	step "$old_release gets a host window at 05:30, which no update may move; it is set while /etc/qhost-deploy still belongs to root"
+	as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m' >/dev/null 2>&1 ||
+		fail "window set of $old_release failed: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m 2>&1' || true)"
+	or_window=$(docker exec "$host" cat /etc/qhost-deploy/window.json) || fail 'cannot read the host window file'
+	or_opening=$(window_field next_opening)
+	[ "$(window_field start)" = 05:30 ] && [ -n "$or_opening" ] || fail "window show of $old_release does not show 05:30: $(qd --output json window show)"
+
 	step 'the numbers of qhost-deploy are put onto /etc/qhost-deploy, secrets.env and a file in the data folder'
 	or_uid=$(docker exec "$host" id -u qhost-deploy) or_gid=$(docker exec "$host" id -g qhost-deploy)
 	[ -n "$or_uid" ] && [ -n "$or_gid" ] || fail 'cannot read the numbers of qhost-deploy'
@@ -253,13 +260,6 @@ $hook_signing_value
 	[ "$(or_owner /etc/qhost-deploy)" = qhost-deploy:qhost-deploy:755 ] ||
 		fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want qhost-deploy:qhost-deploy:755"
 	[ -n "$(or_orphans)" ] || fail 'nothing carries the numbers of qhost-deploy'
-
-	step "$old_release gets a host window at 05:30, which no update may move"
-	as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m' >/dev/null 2>&1 ||
-		fail "window set of $old_release failed: $(as_admin 'sudo qhost window set --days daily --zone UTC --start 05:30 --duration 5m 2>&1' || true)"
-	or_window=$(docker exec "$host" cat /etc/qhost-deploy/window.json) || fail 'cannot read the host window file'
-	or_opening=$(window_field next_opening)
-	[ "$(window_field start)" = 05:30 ] && [ -n "$or_opening" ] || fail "window show of $old_release does not show 05:30: $(qd --output json window show)"
 
 	step "sudo qhost update of $old_release installs $mid_release, which moves the deploy service to root without any other command"
 	release_publish "$mid_release"
