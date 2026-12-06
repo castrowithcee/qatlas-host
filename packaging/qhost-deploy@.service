@@ -9,6 +9,7 @@ ExecStart=/usr/local/bin/qhost deploy-service run --instance %i
 User=%i
 ReadWritePaths=/run/qhost-deploy-%i
 ReadWritePaths=-/run/qhost-hook/%i
+ReadWritePaths=-/var/spool/qhost-events/%i
 StateDirectory=qhost-deploy-%i
 StateDirectoryMode=0700
 ConfigurationDirectory=qhost-deploy-%i

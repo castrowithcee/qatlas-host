@@ -120,7 +120,7 @@ scenario_uninstall() {
 	for p in /usr/local/bin/qhost /usr/local/lib/systemd/system/qhost.service /usr/local/lib/systemd/system/qhost-deploy.service \
 		/etc/tmpfiles.d/qhost-deploy.conf /run/qhost-deploy /usr/local/share/man/man1/qhost.1 \
 		/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf /usr/local/lib/systemd/system/qhost-hook.service \
-		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook; do
+		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/tmpfiles.d/qhost-events.conf /var/spool/qhost-events/system; do
 		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then fail "uninstall left $p: $out"; fi
 	done
 	docker exec "$host" test -f /etc/systemd/system/qhost-deploy.service.d/e2e.conf || fail 'uninstall removed a drop-in it does not own'
@@ -131,7 +131,7 @@ scenario_uninstall() {
 	done
 	[ "$(all_running_containers)" = "$containers" ] || fail "the containers changed: $(all_running_containers)"
 	[ "$(stack_folder_listing)" = "$folders" ] || fail 'a stack folder changed'
-	for p in /var/lib/qhost /var/lib/qhost-deploy /var/lib/qhost-host /etc/qhost-hook; do
+	for p in /var/lib/qhost /var/lib/qhost-deploy /var/lib/qhost-host /etc/qhost-hook /var/spool/qhost-events; do
 		docker exec "$host" test -d "$p" || fail "uninstall without --purge removed $p"
 	done
 	docker exec "$host" test -f /etc/qhost-deploy/window.json || fail 'uninstall without --purge removed the host window file'
@@ -145,7 +145,7 @@ scenario_uninstall() {
 
 	step 'sudo qhost uninstall --purge removes the three state folders, the configuration of the deploy services and of the receiver, the state and configuration of the instance, the users and the group'
 	out=$(as_admin 'sudo /root/qhost.copy uninstall --purge --yes --confirm 2>&1') || fail "uninstall --purge failed: $out"
-	for p in /var/lib/qhost /var/lib/qhost-deploy /etc/qhost-deploy /var/lib/qhost-host /etc/qhost-hook /etc/qhost/areas.json "$un_state" "$un_config"; do
+	for p in /var/lib/qhost /var/lib/qhost-deploy /etc/qhost-deploy /var/lib/qhost-host /etc/qhost-hook /var/spool/qhost-events /etc/qhost/areas.json "$un_state" "$un_config"; do
 		if docker exec "$host" test -e "$p"; then fail "uninstall --purge left $p: $out"; fi
 	done
 	for u in qhost qhost-deploy qhost-hook; do

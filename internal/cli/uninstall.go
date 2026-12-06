@@ -61,10 +61,11 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"deletion would reach a bound stack folder, nothing is changed.\n" +
 			"Uninstalling needs root. It first shows what it will do and the exact commands; without --confirm it\n" +
 			"stops there and changes nothing. With --confirm it asks for confirmation on a terminal, and --yes answers\n" +
-			"the question. A removal that stopped at a step continues from there when run again.\n" +
+			"the question. The system instance's drop folder /var/spool/qhost-events/system and the rule\n" +
+			"/etc/tmpfiles.d/qhost-events.conf are deleted; the spool folder /var/spool/qhost-events goes with --purge only. A removal that stopped at a step continues from there when run again.\n" +
 			"Every deploy service instance for a rootless engine that is set up (see 'qhost help deploy-setup') is stopped and\n" +
 			"disabled with systemctl disable --now, and its /etc/tmpfiles.d/qhost-deploy-<user>.conf, channel directory\n" +
-			"/run/qhost-deploy-<user> and drop-in directory (only if empty) are deleted, and last the template unit\n" +
+			"/run/qhost-deploy-<user>, drop folder /var/spool/qhost-events/<user> and drop-in directory (only if empty) are deleted, and last the template unit\n" +
 			"qhost-deploy@.service; with --purge also /var/lib/qhost-deploy-<user> and /etc/qhost-deploy-<user>. The users,\n" +
 			"their homes, their rootless engines and containers always stay.\n" +
 			"Where the webhook receiver is set up, it is stopped and disabled too, and its unit, /etc/tmpfiles.d/qhost-hook.conf and\n" +

@@ -225,8 +225,8 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	if code != 0 || !strings.Contains(stderr, "transition deploy-service-as-root: applied\n") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload",
-		"systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
+	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
+		"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
 	if !slices.Equal(*commands, want) {
 		t.Fatalf("commands:\n%v\nwant\n%v", *commands, want)
 	}

@@ -49,6 +49,7 @@ func (f *fixture) setUpInstance() *calls {
 	f.dir(aliceChannel, fs.ModeSetgid|0o750)
 	f.dir(aliceState, 0o700)
 	f.env.Dial = func(context.Context, string) error { return nil }
+	f.setUpEvents()
 	var c calls
 	f.env.Deploy.Run = c.run
 	return &c

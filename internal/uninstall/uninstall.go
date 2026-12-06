@@ -113,20 +113,20 @@ func (p Plan) Commands() []string {
 // Sentence says in plain words what the removal does and what stays.
 func (p Plan) Sentence() string {
 	s := "Remove qhost and the deploy service from this host: both services are stopped and disabled, and the program, " +
-		"the units, the drop-in of the deploy unit, the rule of its channel and the manpages are deleted."
+		"the units, the drop-in of the deploy unit, the rule of its channel, its drop folder for events and the manpages are deleted."
 	deploy := p.removesDeployAccount()
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
 	}
-	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes, the user qhost and the group qhost stay."
+	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes, the empty spool folder /var/spool/qhost-events, the user qhost and the group qhost stay."
 	if p.Purge {
 		s += " The state and the log of both services, including credentials and backups, the configuration of the deploy " +
-			"services with the host window, the journal of the host changes, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
+			"services with the host window, the journal of the host changes, the spool folder /var/spool/qhost-events, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}
 	if len(p.Instances) > 0 {
 		s += " The deploy service instances " + strings.Join(p.Instances, ", ") + " for rootless engines are stopped and " +
-			"disabled too, and their drop-in folders, channel rules and channels and the template unit are deleted."
+			"disabled too, and their drop-in folders, channel rules, channels and drop folders for events and the template unit are deleted."
 		if p.Purge {
 			s += " Their state and configuration are deleted as well."
 		} else {
@@ -163,9 +163,10 @@ func (p Plan) Apply(ctx context.Context) error {
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, tmpfilesPath, channelDir,
-		deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir}
+		deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
+		deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir()}
 	for _, i := range instances {
-		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir())
+		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
 	}
 	if len(instances) > 0 {
 		out = append(out, deploysetup.TemplatePath())
@@ -175,7 +176,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	}
 	out = append(out, binaryPath)
 	if purge {
-		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, areas.FilePath)
+		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath)
 		for _, i := range instances {
 			out = append(out, i.StateDir(), i.ConfigDir())
 		}
@@ -214,12 +215,13 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		purged = append(slices.Clone(instances), leftover...)
 	}
 	// Only the directories go with everything in them, so only they can reach a stack folder.
-	recursive := []string{channelDir, deploysetup.HookRunDir}
+	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
 	for _, i := range instances {
-		recursive = append(recursive, i.ChannelDir())
+		recursive = append(recursive, i.ChannelDir(), i.EventsDir())
 	}
 	if purge {
-		recursive = append(recursive, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir)
+		recursive = append(recursive, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir,
+			deploysetup.EventsDir)
 		for _, i := range purged {
 			recursive = append(recursive, i.StateDir(), i.ConfigDir())
 		}
@@ -301,10 +303,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.dir(&plan, channelDir, "rm -r "+channelDir, exists); err != nil {
 		return Plan{}, err
 	}
-	if err := file(deploysetup.HookTmpfilesConf); err != nil {
-		return Plan{}, err
-	}
-	if err := h.dir(&plan, deploysetup.HookRunDir, "rm -r "+deploysetup.HookRunDir, exists); err != nil {
+	if err := h.planFolders(&plan, instances, exists, file); err != nil {
 		return Plan{}, err
 	}
 	if len(instances) > 0 {
@@ -369,7 +368,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		if err := file(areas.FilePath); err != nil {
 			return Plan{}, err
 		}
-		for _, d := range []string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir} {
+		for _, d := range []string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir} {
 			if err := h.dir(&plan, d, "rm -r "+d, exists); err != nil {
 				return Plan{}, err
 			}
