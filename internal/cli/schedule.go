@@ -97,8 +97,7 @@ func newScheduleSet(program *cobracli.Program) *cobra.Command {
 					"Run 'sudo qhost schedule set --anchor 01:30', for example; 'qhost schedule show' prints the schedule.")
 			}
 			if windowEuid() != 0 {
-				return &cli.Failure{Code: output.CodePermission, Message: "changing the schedule needs root; run with sudo",
-					NextStep: "Run the same command with sudo."}
+				return scheduleRootFailure()
 			}
 			if err := parseScheduleChange(&ch, flags.Changed("days"), days, anchor, gap, duration, zone); err != nil {
 				return scheduleFailure(err, "")
@@ -176,6 +175,11 @@ func parseScheduleChange(ch *schedule.Change, hasDays bool, days, anchor, gap, d
 		ch.Zone = &z
 	}
 	return nil
+}
+
+func scheduleRootFailure() error {
+	return &cli.Failure{Code: output.CodePermission, Message: "changing the schedule needs root; run with sudo",
+		NextStep: "Run the same command with sudo."}
 }
 
 // scheduleFailure turns an error of the schedule into the failure the command reports.

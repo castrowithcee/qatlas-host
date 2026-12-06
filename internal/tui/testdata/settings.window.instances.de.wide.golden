@@ -3,6 +3,10 @@
    Allgemein   Zugangsdaten  (Wartungsfenster)  Benachrichtigungen   Webhooks   Backups                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Instanz: system                                                                                                       
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h                                                                         
+      Backup: 01:00, so, noch nicht eingerichtet                                                                        
+      Deployment: 03:00, so, Dauer: 2h                                                                                  
+      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                                             
 ╭─ system ────────────────────────────────────────────────────────────────────────────────────────────── Host-Fenster ─╮
 │ Wartungsfenster zu                                                                                                   │
 │ nächste Öffnung: Sa 2026-10-31 03:00                                                                                 │
@@ -20,11 +24,7 @@
 > Tage     ║ sun_                                                                                                      ║
            ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
            daily oder Wochentage wie mon,thu                                                                            
-           ╭───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Beginn   │ 03:00                                                                                                     │
-           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen                             tab Nächstes Feld  shift+tab Voriges Feld

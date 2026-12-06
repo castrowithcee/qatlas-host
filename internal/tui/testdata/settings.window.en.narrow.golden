@@ -3,6 +3,10 @@
 > ‹+1 Credentials(Maintenance window)Notifications +2›  
 ────────────────────────────────────────────────────────
                                         [ n own window ]
+    Schedule of the host: anchor 01:00, gap 2h          
+      Backup: 01:00, sun, not set up yet                
+      Deployment: 03:00, sun, duration: 2h              
+      Updates of the host: 05:00, sun, not set up yet   
     next opening: Sat 2026-10-31 03:00                  
                                                         
             ╭──────────────────────────────────────────╮
@@ -14,11 +18,7 @@
             ╭──────────────────────────────────────────╮
   Duration  │ 2h                                       │
             ╰──────────────────────────────────────────╯
-            ╭──────────────────────────────────────────╮
-  Time zone │ UTC                                      │
-            ╰──────────────────────────────────────────╯
-                                                        
-                                                        
+  …                                                     
                                                         
 [ F2 save ]  [ esc discard ]                            
 esc back  R reload  q quit  ? help  k actions           

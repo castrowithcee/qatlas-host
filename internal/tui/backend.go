@@ -108,9 +108,8 @@ type Backend interface {
 	Credentials(ctx context.Context) (control.CredentialListResult, error)
 	CredentialSet(ctx context.Context, name, value string) error
 	CredentialDelete(ctx context.Context, name string) error
-	// WindowSet makes the result the own window of the deploy service the context names, WindowReset removes it, so
-	// the service follows the host window again; HostWindowSet changes the host window, a file only root writes,
-	// and reaches no deploy service.
+	// WindowSet makes the result the own window of the deploy service the context names, WindowReset removes it;
+	// HostWindowSet changes the host window (a file only root writes), moves the schedule anchor, reaches no service.
 	WindowSet(ctx context.Context, args control.WindowSetArgs) (control.WindowResult, error)
 	WindowReset(ctx context.Context) (control.WindowResult, error)
 	HostWindowSet(ctx context.Context, args control.WindowSetArgs) (control.WindowResult, error)
@@ -122,6 +121,7 @@ type Backend interface {
 	NotifyRemove(ctx context.Context, name string) error
 	NotifyTest(ctx context.Context, name string) (control.NotifyTestResult, error)
 	HostBackupBackend
+	ScheduleBackend
 	// HookService reads the state of the webhook receiver from systemd and its configuration, which everybody
 	// may read; it reaches no deploy service and needs no root. It never carries a secret or a hash.
 	HookService(ctx context.Context) (HookServiceInfo, error)
