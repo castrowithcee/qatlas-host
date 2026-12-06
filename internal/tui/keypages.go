@@ -65,6 +65,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actRollback:       {onDetail, onRuns},
 	actStackDetail:    {onContainers, onRuns},
 	actRestore:        {onDetail},
+	actVault:          {onHostNotify},
 	actHookAdd:        {onDetail},
 	actHookRemove:     {onDetail},
 	actGrantAdd:       {onDetail},

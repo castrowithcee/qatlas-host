@@ -1,8 +1,8 @@
 ---
 title: Host channels
 order: 7
-keywords: [host, channels, notifications, webhook, slack, telegram, smtp, events, test]
-screens: ["settings/hostnotifications"]
+keywords: [host, channels, vault, passphrase, recovery key, locked, notifications, webhook, slack, telegram, smtp, events, test]
+screens: ["settings/hostnotifications", "title:title.vaultsetup", "title:title.vaultunlock", "title:title.vaultchange"]
 ---
 # Host channels
 
@@ -14,5 +14,16 @@ This tab lists the notification channels of the host itself. They belong to the 
 - {reload} reads the list again.
 
 The secret parts of a channel are hidden and never shown again.
+
+## Vault
+
+The line above the list shows the vault that encrypts the credentials of the host service, such as the secret parts of these channels.
+
+- Without a vault, and with credentials stored unencrypted, the line says so. {vault} sets the vault up: you choose a passphrase twice and whether the host service opens the vault itself after a restart with a machine key that only root reads, or only a person does (strict). The recovery key appears once in the result. Keep it where the server does not hold it.
+- A locked vault means the host's channels cannot send. {vault} opens it with the passphrase or the recovery key, pasted into a hidden field and handed on directly, never stored on the server.
+- With an open vault, {vault} switches between the machine key and the strict way, changes the passphrase or replaces the recovery key. Each asks for the passphrase.
+- Without root, the question shows the `sudo qhost vault` command that runs.
+
+Details: `qhost help host-vault`, `man qhost-vault`.
 
 Details: `qhost help notifications`, `man qhost-notify`.

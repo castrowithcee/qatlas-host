@@ -2,11 +2,11 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
    General   Credentials   Maintenance window   Notifications   Webhooks   Backups  (Host channels)  Storage            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                       [ d remove ] [ s send test ] [ e edit ] [ n add ]
+                                                           [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
+    Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           
   NAME       TYPE     EVENTS  WAIT  TARGET                                                                              
   ────────────────────────────────────────                                                                              
 > host-hook  webhook  failed  0 s   -                                                                                   
-                                                                                                                        
                                                                                                                         
                             ╔═ Notifications ══════════════════════════════════════════════╗                            
                             ║ ⚠ Send a test message through host-hook?                     ║                            

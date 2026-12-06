@@ -110,6 +110,10 @@ type settingsState struct {
 	storage   part
 	stores    storageList
 	storeList *kittui.List
+
+	// vault is the read of the vault of the host service for the Host channels page, vaultInfo what it answered.
+	vault     part
+	vaultInfo control.VaultStatusResult
 }
 
 // settingsLoadMsg carries the answer of a read of one page.
@@ -120,6 +124,8 @@ type settingsLoadMsg struct {
 	engine string
 	res    any
 	err    error
+	// vault says the answer is the status of the vault, which the Host channels page reads beside its channels.
+	vault bool
 }
 
 // settingOp tells which write an answer belongs to.
@@ -166,6 +172,7 @@ const (
 	opMovePreview
 	opMove
 	opHostBackups
+	opVault
 	opNotifyFollow
 )
 
@@ -295,7 +302,11 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 			return windowAnswer{readWindows(m.ctx, b, engines), readSchedule(m.ctx, b)}, nil
 		})
 	case pageNotify, pageHostNotify:
-		return read(&s.notify, func() (any, error) { return readNotifyPage(ctx, b, page == pageNotify) })
+		channels := read(&s.notify, func() (any, error) { return readNotifyPage(ctx, b, page == pageNotify) })
+		if page == pageHostNotify {
+			return tea.Batch(channels, m.readVault(force))
+		}
+		return channels
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
 	case pageBackups:
@@ -757,6 +768,7 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3},
 			kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
 			kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
+		own = append(own, m.vaultHints()...)
 	case pageHooks:
 		own = append(own, m.hookHints()...)
 	case pageBackups:
@@ -779,7 +791,7 @@ func (m *Model) settingsView(width, height int) string {
 		return m.formView(width, height)
 	}
 	if list := s.activeList(); list != nil {
-		head := append(m.instanceLines(width), m.followLines(width)...)
+		head := append(append(m.instanceLines(width), m.followLines(width)...), m.vaultLines(width)...)
 		height -= len(head)
 		if perInstance(s.page) && !m.instanceChosen() {
 			return strings.Join(head[:min(len(head), height+len(head))], "\n")
@@ -821,6 +833,9 @@ func (m *Model) pageLines(width, height int) []string {
 
 // settingsTyped gives a key to the list of the page that has the text focus.
 func (m *Model) settingsTyped(msg tea.KeyPressMsg) (cmd tea.Cmd, handled bool) {
+	if cmd, ok := m.vaultKey(msg); ok {
+		return cmd, true
+	}
 	if l := m.set.activeList(); l != nil && m.set.form == nil {
 		// The lists of the pages open nothing.
 		_, handled := l.Update(msg)

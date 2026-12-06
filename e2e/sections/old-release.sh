@@ -413,8 +413,34 @@ $hook_signing_value
 	or_notify_extended
 	or_notify_logs_off
 	or_notify_host
+	or_vault_none
 	or_not_ready
 	or_state_format
+}
+
+# or_vault_none checks that the update set up no vault, although the channels of $old_release carry credentials (those
+# of a deploy service, which the vault of the host service does not hold), and that a channel of the host then makes
+# the status name credentials without a vault. The host service of the new release answers without a terminal; the
+# setup itself asks for a passphrase at a terminal and is not part of the scenario.
+or_vault_none() {
+	step 'the update set up no vault; the channels taken over from the system instance make the status name credentials without one'
+	wait_for 'the host service of the new release answers the vault status' 30 docker exec "$host" sh -c 'qhost vault status >/dev/null 2>&1'
+	out=$(qd_stdout --output json vault status) || fail "vault status failed after the update: $out"
+	printf '%s' "$out" | jq -e '.state == "none" and .plain > 0 and .notice == "credentials without a vault"' >/dev/null ||
+		fail "the status does not name the taken-over credentials without a vault after the update: $out"
+	if docker exec "$host" sh -c 'test -e /var/lib/qhost-host/vault/machine-key || test -e /var/lib/qhost/vault/document'; then
+		fail 'the update set up a vault or stored a machine key'
+	fi
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add oldhost --type webhook) || fail "notify add oldhost failed after the update: $out"
+	printf '%s' "$out" | grep -q 'sudo qhost vault setup' || fail "notify add without a terminal does not point to the vault setup: $out"
+	out=$(qd_stdout --output json vault status) || fail "vault status failed with a channel of the host: $out"
+	printf '%s' "$out" | jq -e '.state == "none" and .plain > 0 and .notice == "credentials without a vault"' >/dev/null ||
+		fail "the status does not name credentials without a vault: $out"
+	if printf '%s' "$out" | grep -qF "$hook_signing_value"; then fail 'the vault status shows a secret part'; fi
+	out=$(qd notify remove oldhost --yes) || fail "notify remove oldhost failed: $out"
+	log 'scenario: after the update from the old release no vault is set up, and the channels of the host show the status credentials without a vault'
 }
 
 # or_state_format checks that the state put into format 1 before the update was read, and that the changes since

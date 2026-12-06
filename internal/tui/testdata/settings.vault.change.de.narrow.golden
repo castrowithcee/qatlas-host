@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  ‹+4 Webhooks Backups(Host-Kanäle)Speicher             
+────────────────────────────────────────────────────────
+  Tresor ändern                                         
+                                                        
+                     ╔═════════════════════════════════╗
+> Ändern             ║ streng an: nur ein Mensch öf… ▾ ║
+                     ╚═════════════════════════════════╝
+                     jede Änderung fragt die Passphrase 
+                     ab; Passphrase und                 
+                     Wiederherstellungsschlüssel werden 
+                     nicht auf dem Server gespeichert   
+                     ╭─────────────────────────────────╮
+  Passphrase         │ leer                            │
+                     ╰─────────────────────────────────╯
+                     ╭─────────────────────────────────╮
+  Neue Passphrase    │ leer                            │
+                     ╰─────────────────────────────────╯
+  …                                                     
+                                                        
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+enter Auswählen  F2 Speichern  ? Hilfe  k Aktionen      

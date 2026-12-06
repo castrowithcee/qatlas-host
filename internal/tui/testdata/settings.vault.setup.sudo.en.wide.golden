@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+   General   Credentials   Maintenance window   Notifications   Webhooks   Backups  (Host channels)  Storage            
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Set up the vault                                                                                                      
+                                                                                                                        
+                        ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
+  Passphrase            │ (entered, hidden)                                                                            │
+                        ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+                        ╔══════════════════════════════════════════════════════════════════════════════════════════════╗
+> Repeat the passphrase ║ ••••••••••••••••••••••••_                                                                    ║
+                        ╚══════════════════════════════════════════════════════════════════════════════════════════════╝
+                        hidden; needed to change the vault later. The recovery key opens it if you forget it            
+                        ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
+  Opens after a restart │ machine key                                                                                ▾ │
+                        ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
+                            ╔═ Change the vault ═══════════════════════════════════════════╗                            
+                            ║ ⚠ Set up the vault with this passphrase?                     ║                            
+                            ║                                                              ║                            
+                            ║ The credentials of the host move into the vault and are      ║                            
+                            ║ removed unencrypted. The recovery key is shown once; keep it ║                            
+                            ║ where the server does not hold it.                           ║                            
+                            ║ $ sudo qhost vault setup --stdin --output json               ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+[ F2 save ]  [ esc discard ]                                                                                            
+? help  k actions                                                                                                       

@@ -57,6 +57,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		actions[name] = action
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
+	st := storage{s: s, props: store}
 	for _, c := range []struct {
 		name, action string
 		class        control.Class
@@ -81,6 +82,14 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.NotifyTestCommand, auditlog.OperationNotifyTest, control.ClassChange, s.notifyTest},
 		{control.NotifyFollowAllowedCommand, auditlog.OperationNotifyRead, control.ClassRead, s.notifyFollowAllowed},
 		{control.NotifyFollowAllowCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifyFollowAllow},
+		{control.VaultStatusCommand, auditlog.OperationVaultRead, control.ClassRead, s.vaultStatus},
+		{control.VaultSetupCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultSetup},
+		{control.VaultUnlockCommand, auditlog.OperationVaultUnlock, control.ClassChange, s.vaultUnlock},
+		{control.VaultModeCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultMode},
+		{control.VaultPassphraseCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultPassphrase},
+		{control.VaultRecoveryCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultRecovery},
+		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
+		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
 			return nil, nil, err
@@ -91,13 +100,6 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		return nil, nil, err
 	}
 	if err := add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory); err != nil {
-		return nil, nil, err
-	}
-	st := storage{s: s, props: store}
-	if err := add(control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, handler(st.overview)); err != nil {
-		return nil, nil, err
-	}
-	if err := add(control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, handler(st.cleanup)); err != nil {
 		return nil, nil, err
 	}
 	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {

@@ -5,6 +5,7 @@ package notifier
 
 import (
 	"errors"
+	"fmt"
 	"net"
 	"net/mail"
 	"net/url"
@@ -338,6 +339,9 @@ var ErrCredentials = errors.New("the credentials of the channel cannot be read")
 func Kit(c Channel, creds CredentialReader) (kitnotify.Channel, error) {
 	read := func(name string) (string, error) {
 		v, err := creds.Value(name)
+		if errors.Is(err, credentials.ErrLocked) {
+			return "", fmt.Errorf("%w: %w", ErrCredentials, credentials.ErrLocked)
+		}
 		if err != nil {
 			return "", ErrCredentials
 		}

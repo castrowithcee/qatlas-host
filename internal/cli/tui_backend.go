@@ -654,6 +654,10 @@ func (b *engineBackend) Notifications(ctx context.Context) (control.NotifyListRe
 	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.NotifyListResult, error) { return c.Notifications(ctx) })
 }
 
+func (b *engineBackend) VaultStatus(ctx context.Context) (control.VaultStatusResult, error) {
+	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.VaultStatusResult, error) { return c.VaultStatus(ctx) })
+}
+
 func (b *engineBackend) NotifyAdd(ctx context.Context, args control.NotifyAddArgs) (control.NotifyChannelInfo, error) {
 	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.NotifyChannelInfo, error) { return c.NotifyAdd(ctx, args) })
 }

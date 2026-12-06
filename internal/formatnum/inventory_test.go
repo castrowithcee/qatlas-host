@@ -82,6 +82,8 @@ var exceptions = []struct{ Source, Reason string }{
 	{"backup/backup.go", "the data files of a backup and its command file; meta.json, which is numbered, names them"},
 	{"cli/agent_guide.go", "the guide for agents, a SKILL.md in the open skill format that qhost never reads back"},
 	{"cli/folders.go", "a sudoers drop-in, whose format is sudo's"},
+	{"cli/vault_dropin.go", "a systemd drop-in that hands the machine key to the host service, whose format is systemd's"},
+	{"cli/vault_key.go", "the machine key of the vault, a key in the format of the kit that systemd hands over"},
 	{"cli/manpage_refresh.go", "the installed manpages, in roff format"},
 	{"cli/selfmigrate_reverted.go", "an empty mark beside the log of the transitions, which holds no content"},
 	{"cli/selfmigrate_stackgit.go", "puts back the git configuration of a stack folder as it was, a file in git's format"},

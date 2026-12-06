@@ -2,10 +2,10 @@
   ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
   ‹+4 Webhooks Backups(Host-Kanäle)Speicher             
 ────────────────────────────────────────────────────────
-                                        [ n hinzufügen ]
+                           [ $ Tresor ] [ n hinzufügen ]
+    Tresor: offen. Er verschlüsselt die Zugangsdaten des
+    Hosts und öffnet sich nach einem Neustart selbst.   
   Keine Benachrichtigungskanäle. n legt einen an.       
-                                                        
-                                                        
                                                         
                                                         
                                                         

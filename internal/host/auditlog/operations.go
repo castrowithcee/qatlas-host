@@ -40,6 +40,11 @@ const (
 	OperationNotifyRead   = "notify.read"
 	OperationNotifyChange = "notify.change"
 	OperationNotifyTest   = "notify.test"
+	// OperationVaultRead is a read of the status of the vault of the host service, OperationVaultUnlock an
+	// opening of it by a person and OperationVaultChange its setup or a change of its keys or of its way.
+	OperationVaultRead   = "vault.read"
+	OperationVaultUnlock = "vault.unlock"
+	OperationVaultChange = "vault.change"
 	// OperationStorageRead is a read of the overview of the stored data; OperationStorageCleanup is root's
 	// cleanup of expired data.
 	OperationStorageRead    = "storage.read"
@@ -52,6 +57,7 @@ var knownOperations = map[string]bool{
 	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
+	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true,
 }
 

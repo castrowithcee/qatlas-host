@@ -2,10 +2,10 @@
   1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
   ‹+4 Webhooks Backups(Host channels)Storage            
 ────────────────────────────────────────────────────────
-                                               [ n add ]
+                                   [ $ vault ] [ n add ]
+    Vault: open. It encrypts the credentials of the host
+    and opens by itself after a restart.                
   No notification channels. n adds one.                 
-                                                        
-                                                        
                                                         
                                                         
                                                         

@@ -62,7 +62,7 @@ type eventQuota struct {
 // cfg.InstanceEvents, if set. The returned function waits for the pickup to end with ctx and then sends the
 // open digests.
 func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Redactor, now func() time.Time) func() {
-	if s.notify = openNotify(cfg, secrets, s.log); s.notify == nil {
+	if s.notify = openNotify(cfg, s.vault, secrets, s.log); s.notify == nil {
 		return func() {}
 	}
 	done := make(chan struct{})

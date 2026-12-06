@@ -183,6 +183,11 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 unit under /etc/systemd/system; systemd reports the service active; /run/qhost belongs to\n" +
 	"                 qhost:qhost with mode 0750; /var/lib/qhost belongs to qhost with mode 0700; the hash chain\n" +
 	"                 of the action log is intact, as 'qhost audit verify' checks it\n" +
+	"                 the vault of the host service: a locked vault is a warning that names why and the way to open it\n" +
+	"                 ('qhost vault unlock', or the terminal interface); credentials that lie without a vault are an info\n" +
+	"                 finding that points to 'sudo qhost vault setup'; the status is read through the service, so it needs\n" +
+	"                 no root. Where /var/lib/qhost-host/vault exists, the folder of the machine key belongs to root with\n" +
+	"                 mode 0700 and the key file to root with mode 0600 (unchecked without root). No finding has a repair\n" +
 	"  host changes   only where /var/lib/qhost-host exists, else no finding: the folder is root-owned and closed to\n" +
 	"                 writes by others; journal and transitions belong to root with mode 0700; the latest 50 journal\n" +
 	"                 entries to root with mode 0600. The repair sets owner and mode and follows no link; a link or\n" +

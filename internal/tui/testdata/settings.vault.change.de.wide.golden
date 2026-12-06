@@ -1,0 +1,24 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   Allgemein   Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups  (Host-Kanäle)  Speicher        
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Tresor ändern                                                                                                         
+                                                                                                                        
+                         ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
+> Ändern                 ║ streng an: nur ein Mensch öffnet ihn                                                      ▾ ║
+                         ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+                         jede Änderung fragt die Passphrase ab; Passphrase und Wiederherstellungsschlüssel werden nicht 
+                         auf dem Server gespeichert                                                                     
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Passphrase             │ leer                                                                                        │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Neue Passphrase        │ leer                                                                                        │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Passphrase wiederholen │ leer                                                                                        │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen              tab Nächstes Feld  shift+tab Voriges Feld
