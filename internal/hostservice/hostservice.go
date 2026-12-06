@@ -103,27 +103,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if now == nil {
 		now = time.Now
 	}
-	peer := cfg.peerUID
-	if peer == nil {
-		peer = localipc.PeerUID
-	}
-	s := &server{
-		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
-		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
-		ticker: cfg.ticker, newSampler: cfg.sampler,
-		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns: map[net.Conn]bool{},
-	}
-	if cfg.usage != nil {
-		s.usageSource = *cfg.usage
-	}
-	if s.ticker == nil {
-		s.ticker = realTicker
-	}
-	if s.newSampler == nil {
-		s.newSampler = newKitSampler
-	}
-	s.hub = usageHub{s: s}
+	s := newServer(cfg, log, audit, now)
 	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
@@ -147,6 +127,32 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	<-histDone
 	log.Info("host service stopped")
 	return nil
+}
+
+// newServer builds the server of Run with the defaults of what cfg leaves out.
+func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.Time) *server {
+	peer := cfg.peerUID
+	if peer == nil {
+		peer = localipc.PeerUID
+	}
+	s := &server{
+		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
+		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
+		ticker: cfg.ticker, newSampler: cfg.sampler,
+		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns: map[net.Conn]bool{},
+	}
+	if cfg.usage != nil {
+		s.usageSource = *cfg.usage
+	}
+	if s.ticker == nil {
+		s.ticker = realTicker
+	}
+	if s.newSampler == nil {
+		s.newSampler = newKitSampler
+	}
+	s.hub = usageHub{s: s}
+	return s
 }
 
 // auditLogger is where the server records requests; *auditlog.Logger satisfies it.
