@@ -11,8 +11,9 @@ import (
 )
 
 // runOutOfTime lets the given step wait until the run's own time limit ends it once; the others pass at once.
+// The limit also bounds the rollback that follows, so it must stay long enough for a loaded machine.
 func runOutOfTime(r *rig, at string, then error) {
-	r.cfg.RunTimeout = 150 * time.Millisecond
+	r.cfg.RunTimeout = time.Second
 	var once sync.Once
 	r.dep.hook = func(ctx context.Context, step string, _ stacks.Stack) error {
 		first := false
@@ -38,7 +39,7 @@ func TestRunOutOfTimeRollsBackWithTheReasonTimeout(t *testing.T) {
 
 	st := r.stack("web")
 	if st.LastRun.Result != ResultRolledBack || st.Deployed != commit(1001) || st.LastRun.RolledBackTo != commit(1001) ||
-		!strings.HasPrefix(st.LastRun.Error, "timeout: the run exceeded its time limit of 150ms") || !strings.Contains(st.LastRun.Error, "backup:") {
+		!strings.HasPrefix(st.LastRun.Error, "timeout: the run exceeded its time limit of 1s") || !strings.Contains(st.LastRun.Error, "backup:") {
 		t.Fatalf("web = %+v / %+v", st, st.LastRun)
 	}
 	if text := r.runLog(st); !strings.Contains(text, "timeout: the run exceeded") {
