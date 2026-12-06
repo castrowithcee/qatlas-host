@@ -114,9 +114,23 @@ func (m *Model) hostItems() []workItem {
 		items = append(items, workItem{label: m.text.Lookup(textWorkRun, st.Name), start: started, ref: ref, run: st.ActiveRun})
 	}
 	if w := m.snap.status.Window; w != nil && w.Running {
-		items = append(items, workItem{label: m.text.Lookup(textWorkWindow), start: w.LastRun, ref: windowRef})
+		items = append(items, workItem{label: m.windowWorkLabel(w.WaitingFor), start: w.LastRun, ref: windowRef})
 	}
 	return items
+}
+
+// windowWorkLabel names the work of the maintenance window and, while it waits for its turn among the heavy tasks of
+// the host, what it waits for. An unknown kind counts as other.
+func (m *Model) windowWorkLabel(waiting string) string {
+	kinds := map[string]kittui.TextID{"window": textHeavyWindow, "backup": textHeavyBackup, "host-update": textHeavyUpdate}
+	switch kind, ok := kinds[waiting]; {
+	case waiting == "":
+		return m.text.Lookup(textWorkWindow)
+	case ok:
+		return m.text.Lookup(textWorkWindowWait, m.text.Lookup(kind))
+	default:
+		return m.text.Lookup(textWorkWindowWait, m.text.Lookup(textHeavyOther))
+	}
 }
 
 func upperFirst(s string) string {

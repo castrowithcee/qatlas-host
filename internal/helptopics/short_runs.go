@@ -12,6 +12,7 @@ const maintenanceWindowShort = `In the maintenance window every deploy service a
 - A running service follows a change within seconds. A missing or damaged file means the default window and a warning in window show.
 - A stack whose check failed for a transient reason (the registry limits requests, cannot be reached, does not answer in time or reports a server error) is asked again after the others, with a wait from one minute up to 15 minutes, while the window is open; if it still fails, the notification check-failed is sent.
 - Once a run of the window ends not-ready, no further stack begins until it opens again; once it has closed, nothing new begins.
+- The windows of all deploy services of a host run one after another; a window waits for the one before at most until it closes, and window show names what it waits for in waiting_for.
 
 Examples:
 - sudo qhost window set --days mon,thu --start 02:30 --duration 3h
