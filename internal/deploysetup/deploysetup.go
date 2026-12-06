@@ -175,6 +175,7 @@ func (h Host) Plan(ctx context.Context) (Plan, error) {
 		})
 	}
 
+	h.planFollow(&plan)
 	unitChanged := h.differs(UnitPath(), packaging.DeployUnit)
 	if unitChanged {
 		add("write "+UnitPath()+" (mode 0644)", func(context.Context) error { return h.write(UnitPath(), packaging.DeployUnit) })
