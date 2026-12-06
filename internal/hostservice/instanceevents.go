@@ -40,6 +40,8 @@ type eventPickup struct {
 	root   string
 	db     admins.Database
 	submit func(notifier.Event) bool
+	// follow is the list of the rootless instances whose folder is read; the folder of any other is emptied unread.
+	follow *notifier.FollowAllow
 	now    func() time.Time
 	log    *slog.Logger
 	quota  map[string]eventQuota
@@ -67,7 +69,11 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 	go func() {
 		defer close(done)
 		if cfg.InstanceEvents != "" {
-			p := &eventPickup{root: cfg.InstanceEvents, db: s.db, submit: s.notify.submit, now: now, log: s.log,
+			follow, err := notifier.OpenFollowAllow(cfg.StateDir)
+			if err != nil {
+				s.log.Error("the list of the instances that may follow the host cannot be opened, the events of rootless instances are not read", "error", err)
+			}
+			p := &eventPickup{root: cfg.InstanceEvents, db: s.db, submit: s.notify.submit, follow: follow, now: now, log: s.log,
 				quota: map[string]eventQuota{}, stuck: map[string]map[string]bool{}, warned: map[string]bool{}}
 			p.run(ctx)
 		}
@@ -131,6 +137,9 @@ func (p *eventPickup) instance(root *nofollow.Dir, inst string) {
 		p.warnOnce(key, "the drop folder of a deploy instance cannot be read", "instance", inst, "error", err)
 		return
 	}
+	if inst != eventdrop.SystemInstance && !p.listed(dir, inst, names) {
+		return
+	}
 	owner, known, err := p.owner(inst)
 	if err != nil {
 		p.warnOnce(key, "the user of a deploy instance cannot be looked up, its events wait", "instance", inst, "error", err)
@@ -157,6 +166,38 @@ func (p *eventPickup) instance(root *nofollow.Dir, inst string) {
 		}
 	}
 	p.stuck[inst] = cur
+}
+
+// listed reports whether the folder of a rootless instance is read. Only the system instance, whose folder only
+// root writes, is read without an entry. For any other the files are removed unread, with one log line for the
+// instance until it is listed; when the list cannot be read they stay and wait.
+func (p *eventPickup) listed(dir *nofollow.Dir, inst string, names []string) bool {
+	var ok bool
+	var err error
+	if p.follow != nil {
+		ok, err = p.follow.Allows(inst)
+	}
+	key := "unlisted " + inst
+	switch {
+	case err != nil || p.follow == nil:
+		p.warnOnce("list", "the list of the instances that may follow the host cannot be read, the events of rootless instances wait", "error", err)
+		return false
+	case ok:
+		p.clearWarning(key)
+		p.clearWarning("list")
+		return true
+	}
+	p.clearWarning("list")
+	removed := false
+	for _, name := range names {
+		if !strings.HasPrefix(name, eventdrop.TempPrefix) && dir.Remove(name) == nil {
+			removed = true
+		}
+	}
+	if removed {
+		p.warnOnce(key, "a rootless instance that is not allowed to follow the host dropped events, they are discarded unread", "instance", inst)
+	}
+	return false
 }
 
 // owner returns the user an instance's files must belong to: root for the system instance, else the user the

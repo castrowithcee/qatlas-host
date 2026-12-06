@@ -162,6 +162,9 @@ var entries = []Entry{
 		notifySetArg, "notify set"),
 	deployCmd("notify.remove", ClassChange, ScopeDeploy, "Remove a notification channel.", nameArg, "notify remove"),
 	deployCmd("notify.test", ClassChange, ScopeDeploy, "Send a test message through a channel.", nameArg, "notify test"),
+	deployCmd("notify.follow.show", ClassRead, ScopeDeploy, "Show whether this service follows the notification channels of the host instead of its own.", none, "notify follow"),
+	deployCmd("notify.follow.set", ClassChange, ScopeDeploy, "Switch whether this service follows the notification channels of the host: it then hands its events to the host service and sends none through its own channels, which stay.",
+		object([]string{"follow_host"}, props{"follow_host": boolean()}), "notify follow"),
 	deployCmd("container.list", ClassRead, ScopeDeploy, "List the containers of the host. A container state is ok with a passing health check and running without one.",
 		object(nil, props{"metrics": boolean()}), "container list"),
 	deployCmd("container.get", ClassRead, ScopeDeploy, "Show the details of one container, with its health check; command and output are masked, and left out for a foreign or single container.", nameArg, "container show"),
@@ -238,6 +241,9 @@ var entries = []Entry{
 		notifySetArg),
 	hostCmd("notify.remove", ClassChange, "Remove a notification channel of the host.", nameArg),
 	hostCmd("notify.test", ClassChange, "Send a test message from the host service through a channel of the host.", nameArg),
+	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
+	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
+		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
 	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
 		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
 	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+

@@ -25,12 +25,12 @@ func newNotifyCommand(program *cobracli.Program, state *notRunning, secrets *red
 		Short: "Manage the notification channels of the host",
 		Long: "A channel receives the events it selected: a webhook, a Slack channel, a Telegram chat or an e-mail\n" +
 			"address. The parts that grant the right to send are stored as credentials by the service and never shown\n" +
-			"again. list needs no sudo for an administrator in the group qhost; add, set, remove and test need sudo. Without --engine\n" +
+			"again. list needs no sudo for an administrator in the group qhost; add, set, remove, test and follow on or off need sudo. Without --engine\n" +
 			"the commands act on the channels of the host, which work without a deployment; --engine names the deploy service whose\n" +
 			"channels are meant instead. See 'qhost help notifications'.",
 	}
 	group.AddCommand(newNotifyList(program, state), withVaultOffer(newNotifyAdd(program, state, secrets), program, state, secrets),
-		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state))
+		newNotifySet(program, state), newNotifyRemove(program, state), newNotifyTest(program, state), newNotifyFollow(program, state))
 	return group
 }
 
@@ -48,6 +48,9 @@ func newNotifyList(program *cobracli.Program, state *notRunning) *cobra.Command 
 			var res control.NotifyListResult
 			if err := notifyCall(c, state, control.NotifyListCommand, nil, &res); err != nil {
 				return err
+			}
+			if engine != "" {
+				followNote(c, state)
 			}
 			rows := make([]output.Row, 0, len(res.Channels))
 			for _, ch := range res.Channels {

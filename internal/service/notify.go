@@ -36,6 +36,9 @@ type notifyService struct {
 	secrets  *redact.Redactor
 	log      *slog.Logger
 	mu       sync.Mutex // serializes the commands that change channels
+	// follow tells whether the instance hands its events to the host service through eventDir instead.
+	follow   *notifier.Follow
+	eventDir string
 	// sending holds the update notices on their way, by stack and variable, with their version.
 	sendingMu sync.Mutex
 	sending   map[[2]string]string
@@ -43,9 +46,13 @@ type notifyService struct {
 	appendLog atomic.Pointer[func(run, text string) error]
 }
 
-func newNotifyService(stateDir string, creds *credentials.Store, opts notify.Options, secrets *redact.Redactor,
+func newNotifyService(stateDir, eventDir string, creds *credentials.Store, opts notify.Options, secrets *redact.Redactor,
 	version string, clock notifier.Clock, log *slog.Logger) (*notifyService, error) {
 	settings, err := notifier.OpenSettings(stateDir)
+	if err != nil {
+		return nil, err
+	}
+	follow, err := notifier.OpenFollow(stateDir)
 	if err != nil {
 		return nil, err
 	}
@@ -68,7 +75,7 @@ func newNotifyService(stateDir string, creds *credentials.Store, opts notify.Opt
 		return nil, err
 	}
 	n := &notifyService{settings: settings, seen: seen, creds: creds, test: test, secrets: secrets, log: log,
-		sending: map[[2]string]string{}}
+		follow: follow, eventDir: eventDir, sending: map[[2]string]string{}}
 	n.disp = notifier.NewDispatcher(notifier.DispatchConfig{
 		Sender: sender, Channels: settings.List, Creds: creds, Log: log, Clock: clock, RunLog: n.runLog,
 	})
@@ -101,7 +108,7 @@ func (n *notifyService) runEvent(ev engine.Event) {
 		out.Findings = append(out.Findings, notifier.Finding{Service: f.Service, State: f.State, Health: f.Health,
 			ExitCode: f.ExitCode, OOMKilled: f.OOMKilled, Restarts: f.Restarts, Lines: f.Lines})
 	}
-	n.disp.Submit(out)
+	n.submit(out)
 }
 
 // monitorEvent queues the notice of a failed or recovered container, of a halted repair or of a change of the
@@ -118,7 +125,7 @@ func (n *notifyService) monitorEvent(ev MonitorEvent) {
 	case ev.Halted:
 		typ = notifier.EventRecoveryFailed
 	}
-	n.disp.Submit(notifier.Event{Type: typ, Stack: ev.Stack, Kind: ev.Kind, Container: ev.Container, Since: ev.Since,
+	n.submit(notifier.Event{Type: typ, Stack: ev.Stack, Kind: ev.Kind, Container: ev.Container, Since: ev.Since,
 		Time: ev.Time, Restarted: ev.Restarted, Attempts: ev.Attempts, Cause: ev.Cause, Error: ev.Error,
 		DuringStack: ev.During.Stack, DuringRun: ev.During.Run, DuringAction: ev.During.Action})
 }
@@ -193,7 +200,7 @@ func (n *notifyService) submitFresh(stack string, items []notifier.Item, build f
 	}
 	ev := build(fresh)
 	ev.Delivered = func(ok bool) { n.delivered(stack, fresh, ok) }
-	if !n.disp.Submit(ev) {
+	if !n.submit(ev) {
 		n.release(stack, fresh)
 	}
 }
@@ -236,16 +243,18 @@ func (n *notifyService) delivered(stack string, items []notifier.Item, ok bool) 
 
 // checkFailed queues the notice of a stack whose registry check failed until the end of the maintenance window.
 func (n *notifyService) checkFailed(stack, reason string, inRow int) {
-	n.disp.Submit(notifier.Event{Type: notifier.EventCheckFailed, Stack: stack, Error: n.secrets.Apply(reason), SkippedInRow: inRow})
+	n.submit(notifier.Event{Type: notifier.EventCheckFailed, Stack: stack, Error: n.secrets.Apply(reason), SkippedInRow: inRow})
 }
 
 func registerNotifyCommands(r *control.Registry, n *notifyService) error {
 	for name, h := range map[string]control.Command{
-		control.NotifyListCommand:   reading(n.handleList),
-		control.NotifyAddCommand:    changing(n.handleAdd),
-		control.NotifySetCommand:    changing(n.handleSet),
-		control.NotifyRemoveCommand: changing(n.handleRemove),
-		control.NotifyTestCommand:   changing(n.handleTest),
+		control.NotifyListCommand:       reading(n.handleList),
+		control.NotifyAddCommand:        changing(n.handleAdd),
+		control.NotifySetCommand:        changing(n.handleSet),
+		control.NotifyRemoveCommand:     changing(n.handleRemove),
+		control.NotifyTestCommand:       changing(n.handleTest),
+		control.NotifyFollowShowCommand: reading(n.handleFollowShow),
+		control.NotifyFollowSetCommand:  changing(n.handleFollowSet),
 	} {
 		if err := r.Register(name, h); err != nil {
 			return err

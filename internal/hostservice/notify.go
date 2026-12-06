@@ -76,6 +76,8 @@ func openNotify(cfg Config, creds *hostvault.Store, secrets *redact.Redactor, lo
 		log.Error("the notification channels of the host cannot be used, the service goes on without them", "error", err)
 		return nil
 	}
+	// Before the pickup of the instance events starts, so an event of an instance that follows the host waits for them.
+	n.importChannels(cfg.StateDir)
 	return n
 }
 

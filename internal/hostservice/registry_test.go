@@ -48,6 +48,8 @@ func TestEveryCommandIsClassifiedWithTheHostScope(t *testing.T) {
 		control.NotifySetCommand:                control.ClassChange,
 		control.NotifyRemoveCommand:             control.ClassChange,
 		control.NotifyTestCommand:               control.ClassChange,
+		control.NotifyFollowAllowedCommand:      control.ClassRead,
+		control.NotifyFollowAllowCommand:        control.ClassChange,
 		control.VaultStatusCommand:              control.ClassRead,
 		control.VaultSetupCommand:               control.ClassChange,
 		control.VaultUnlockCommand:              control.ClassChange,

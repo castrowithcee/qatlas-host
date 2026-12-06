@@ -147,8 +147,8 @@ func TestSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 	if !slices.Equal(f.calls, want) {
 		t.Fatalf("commands run:\n%v\nwant\n%v", f.calls, want)
 	}
-	if got := len(plan.Commands()); got != len(want)+4 {
-		t.Fatalf("the plan lists %d steps, want %d: %v", got, len(want)+4, plan.Commands())
+	if got := len(plan.Commands()); got != len(want)+5 {
+		t.Fatalf("the plan lists %d steps, want %d: %v", got, len(want)+5, plan.Commands())
 	}
 
 	if i, j := slices.Index(plan.Commands(), "mkdir /etc/qhost-deploy (root, mode 0755)"), slices.Index(plan.Commands(), "systemctl enable --now qhost-deploy"); i < 0 || i > j {

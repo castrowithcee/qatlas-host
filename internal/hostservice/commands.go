@@ -79,6 +79,8 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.NotifySetCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifySet},
 		{control.NotifyRemoveCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifyRemove},
 		{control.NotifyTestCommand, auditlog.OperationNotifyTest, control.ClassChange, s.notifyTest},
+		{control.NotifyFollowAllowedCommand, auditlog.OperationNotifyRead, control.ClassRead, s.notifyFollowAllowed},
+		{control.NotifyFollowAllowCommand, auditlog.OperationNotifyChange, control.ClassChange, s.notifyFollowAllow},
 		{control.VaultStatusCommand, auditlog.OperationVaultRead, control.ClassRead, s.vaultStatus},
 		{control.VaultSetupCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultSetup},
 		{control.VaultUnlockCommand, auditlog.OperationVaultUnlock, control.ClassChange, s.vaultUnlock},
