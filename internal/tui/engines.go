@@ -80,11 +80,18 @@ func (m *Model) notChecked() []control.EngineNotChecked {
 	return out
 }
 
+// engineHost stands where an engine id goes for what belongs to the host service itself: its calls carry WithHost
+// and its commands no --engine, which without one act on the host.
+const engineHost = "host"
+
 // engineCtx is the context of a call about an entry of engine: a routing backend sends it to that engine's
 // service and nowhere else.
 func (m *Model) engineCtx(engine string) context.Context {
-	if engine == "" {
+	switch engine {
+	case "":
 		return m.ctx
+	case engineHost:
+		return WithHost(m.ctx)
 	}
 	return WithEngine(m.ctx, engine)
 }
@@ -101,7 +108,7 @@ func (m *Model) engineArgs(engine string, args []string) []string {
 // withEngineFlag puts --engine <engine> before the end of the flags, which "--" marks, or at the end. Without an
 // engine the arguments stay as they are.
 func withEngineFlag(args []string, engine string) []string {
-	if engine == "" {
+	if engine == "" || engine == engineHost {
 		return args
 	}
 	at := slices.Index(args, "--")

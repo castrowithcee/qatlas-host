@@ -109,3 +109,19 @@ func TestGoldenSettingsNotifyRemoveQuestion(t *testing.T) {
 func TestGoldenDetailDiscardQuestion(t *testing.T) {
 	goldenScreens(t, "detail.discard", detailRows, settingsBackend, seq(toSecretForm, typed("SERVICE_TOKEN"), keys("down"), typed(hiddenA), keys("esc"))...)
 }
+
+func TestGoldenSettingsHostChannels(t *testing.T) {
+	goldenScreens(t, "settings.hostnotify", settingsRows, hostChannelBackend, toHostNotify...)
+}
+
+func TestGoldenSettingsHostChannelsEmpty(t *testing.T) {
+	goldenScreens(t, "settings.hostnotify.empty", settingsRows, func() *fakeBackend {
+		b := settingsBackend()
+		b.notify = nil
+		return b
+	}, toHostNotify...)
+}
+
+func TestGoldenSettingsHostChannelTestQuestion(t *testing.T) {
+	goldenScreens(t, "settings.hostnotify.test", settingsRows, hostChannelBackend, seq(toHostNotify, keys("s"))...)
+}

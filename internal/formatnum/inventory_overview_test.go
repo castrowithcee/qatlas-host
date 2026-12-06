@@ -32,13 +32,15 @@ var overview = map[string]struct {
 	"deploylog <state>/audit/<day>.jsonl (every line)": {Service: "deploy", Key: "audit", Dirs: []string{"service"}},
 	"auditlog <state>/audit/<day>.jsonl (every line)":  {Service: "host", Key: "logs", Dirs: []string{"hostservice"}},
 
-	"proposals/<id>.json":    {Service: "host", Key: "proposals", Dirs: []string{"hostservice"}},
-	"proposal-commands.json": {Service: "host", Key: "proposal-commands.json", Dirs: []string{"hostservice"}},
-	"usage-history.json":     {Service: "host", Key: "usage-history.json", Dirs: []string{"hostservice", "host/usagehistory"}},
+	"proposals/<id>.json":                 {Service: "host", Key: "proposals", Dirs: []string{"hostservice"}},
+	"proposal-commands.json":              {Service: "host", Key: "proposal-commands.json", Dirs: []string{"hostservice"}},
+	"notify-channels.json (host service)": {Service: "host", Key: "notify-channels.json", Dirs: []string{"notifier"}},
+	"usage-history.json":                  {Service: "host", Key: "usage-history.json", Dirs: []string{"hostservice", "host/usagehistory"}},
 	"metrics.db (SQLite: application_id, then the migration history)": {Service: "host", Key: "metrics.db", Dirs: []string{"hostservice"}},
 
 	"/etc/qhost-deploy/window.json":                              {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-deploy/backup.json":                              {Reason: "a file below /etc, which no service keeps data in"},
+	"/etc/qhost/schedule.json":                                   {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-hook/config.json":                                {Reason: "a file below /etc, which no service keeps data in"},
 	".qatlas/qhost/<stack>.yaml":                                 {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
 	".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)":   {Reason: "the settings of a stack live in its stack folder, not in a state folder"},

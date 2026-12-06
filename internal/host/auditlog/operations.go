@@ -35,6 +35,11 @@ const (
 	OperationProposalCommands = "proposal.commands"
 	// OperationUsageHistorySettings is a change of the settings of the usage history.
 	OperationUsageHistorySettings = "usage.history.settings"
+	// OperationNotifyRead is a read of the notification channels of the host, OperationNotifyChange a change of
+	// one and OperationNotifyTest a test message over one.
+	OperationNotifyRead   = "notify.read"
+	OperationNotifyChange = "notify.change"
+	OperationNotifyTest   = "notify.test"
 	// OperationStorageRead is a read of the overview of the stored data; OperationStorageCleanup is root's
 	// cleanup of expired data.
 	OperationStorageRead    = "storage.read"
@@ -46,7 +51,8 @@ var knownOperations = map[string]bool{
 	OperationLogRead: true, OperationControlRequest: true, OperationControlRefuse: true, OperationControlStatus: true,
 	OperationHostChange: true, OperationHostLocal: true, OperationProposalSubmit: true, OperationProposalWithdraw: true, OperationProposalRead: true,
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
-	OperationUsageHistorySettings: true, OperationStorageRead: true, OperationStorageCleanup: true,
+	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
+	OperationStorageRead: true, OperationStorageCleanup: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.

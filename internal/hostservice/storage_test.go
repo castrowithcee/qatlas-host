@@ -50,6 +50,7 @@ func TestStorageOverviewNamesEveryStoreWithSizeOldestAndRetention(t *testing.T) 
 	r := newStorageRig(t, cfg)
 	r.writeFile(t, "logs/2025-12-01.jsonl", "{}\n")
 	r.writeFile(t, "logs/2025-12-05.jsonl", "{}\n")
+	r.writeFile(t, "notify-channels.json", "{\"schema\":1}\n")
 	if _, err := r.s.historyCfg.Update(func(*usagehistory.Config) {}); err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +68,7 @@ func TestStorageOverviewNamesEveryStoreWithSizeOldestAndRetention(t *testing.T) 
 		}
 		got[info.Key] = info
 	}
-	for _, key := range []string{"metrics.db", "usage-history.json", "logs", "proposals", "proposal-commands.json"} {
+	for _, key := range []string{"metrics.db", "usage-history.json", "logs", "proposals", "proposal-commands.json", "notify-channels.json"} {
 		if _, ok := got[key]; !ok {
 			t.Errorf("the overview lacks %s", key)
 		}
@@ -88,7 +89,7 @@ func checkOverview(t *testing.T, got map[string]control.StorageInfo, cfg usagehi
 	if p := got["proposals"]; p.Oldest != nil || p.Retention.None() {
 		t.Errorf("proposals = %+v", p)
 	}
-	for _, key := range []string{"usage-history.json", "proposal-commands.json"} {
+	for _, key := range []string{"usage-history.json", "proposal-commands.json", "notify-channels.json"} {
 		if g := got[key]; g.SizeBytes == 0 || !g.Retention.None() || g.Oldest != nil {
 			t.Errorf("%s = %+v", key, g)
 		}

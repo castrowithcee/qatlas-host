@@ -13,6 +13,7 @@ const (
 	onCreds         = string(areaSettings) + "/" + string(pageCreds)
 	onWindow        = string(areaSettings) + "/" + string(pageWindow)
 	onNotify        = string(areaSettings) + "/" + string(pageNotify)
+	onHostNotify    = string(areaSettings) + "/" + string(pageHostNotify)
 	onStorage       = string(areaSettings) + "/" + string(pageStorage)
 	onUsers         = string(areaSystem) + "/" + string(pageUsers)
 	onGroups        = string(areaSystem) + "/" + string(pageGroups)
@@ -82,7 +83,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actReject:         {onProposals, onHostProposals},
 	// The pages that choose an instance ask for it before a test as well.
 	actInstance: {onCreds, onWindow, onNotify, onHostLog},
-	actTest:     {onCreds, onWindow, onNotify},
+	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
 }

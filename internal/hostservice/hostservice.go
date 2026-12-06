@@ -3,7 +3,8 @@
 // the administrator right in the group database on every request, and keeps the action log as a hash chain in
 // its state directory; it is the only writer of that log. It also keeps the proposals of changes of the host,
 // which it checks without touching the host. It knows no package of the deploy part and never talks to the
-// container engine.
+// container engine. It keeps the notification channels of the host with their credentials and delivers to
+// them, without any deploy instance.
 package hostservice
 
 import (
@@ -22,6 +23,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
+	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -29,6 +31,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -77,6 +80,8 @@ type Config struct {
 	ticker func(time.Duration) (<-chan time.Time, func())
 	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
 	sampler func() sampler
+	// notifySender replaces the senders of the notification kit. Tests set it.
+	notifySender notifier.Sender
 }
 
 // Run serves the channel until ctx ends.
@@ -87,6 +92,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if err := os.MkdirAll(cfg.StateDir, 0o700); err != nil {
 		return fmt.Errorf("prepare the state directory: %w", err)
 	}
+	// secrets collects every credential of the store, so no line of the service log carries one.
+	secrets := &redact.Redactor{}
+	log = slog.New(redactHandler{next: log.Handler(), r: secrets})
 	audit, err := auditlog.Open(LogDir(cfg.StateDir))
 	if err != nil {
 		return err
@@ -95,13 +103,41 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	if now == nil {
 		now = time.Now
 	}
+	s := newServer(cfg, log, audit, now)
+	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown),
+		proposals.IDPrefix(control.HostProposalIDPrefix))
+	if s.commands, s.actions, err = s.registry(store); err != nil {
+		return err
+	}
+	l, err := cfg.Endpoint.ListenWith(localipc.ListenOptions{Refused: s.refused})
+	if err != nil {
+		return fmt.Errorf("listen: %w", err)
+	}
+	// Opening the credential store sweeps the leftovers of an interrupted write, so it waits for the lock of
+	// the channel, which keeps a second service away.
+	if s.notify = openNotify(cfg, secrets, log); s.notify != nil {
+		defer s.notify.close()
+	}
+	hist := s.newHistory(log, cfg, now)
+	s.history, s.now = hist, now
+	histDone := make(chan struct{})
+	go func() { defer close(histDone); hist.run(ctx) }()
+	log.Info("host service started")
+	s.serve(ctx, l)
+	<-histDone
+	log.Info("host service stopped")
+	return nil
+}
+
+// newServer builds the server of Run with the defaults of what cfg leaves out.
+func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.Time) *server {
 	peer := cfg.peerUID
 	if peer == nil {
 		peer = localipc.PeerUID
 	}
 	s := &server{
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
-		logDir: LogDir(cfg.StateDir), commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
+		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, newSampler: cfg.sampler,
 		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
 		conns: map[net.Conn]bool{},
@@ -116,24 +152,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		s.newSampler = newKitSampler
 	}
 	s.hub = usageHub{s: s}
-	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled),
-		proposals.IDPrefix(control.HostProposalIDPrefix))
-	if s.commands, s.actions, err = s.registry(store); err != nil {
-		return err
-	}
-	l, err := cfg.Endpoint.ListenWith(localipc.ListenOptions{Refused: s.refused})
-	if err != nil {
-		return fmt.Errorf("listen: %w", err)
-	}
-	hist := s.newHistory(log, cfg, now)
-	s.history, s.now = hist, now
-	histDone := make(chan struct{})
-	go func() { defer close(histDone); hist.run(ctx) }()
-	log.Info("host service started")
-	s.serve(ctx, l)
-	<-histDone
-	log.Info("host service stopped")
-	return nil
+	return s
 }
 
 // auditLogger is where the server records requests; *auditlog.Logger satisfies it.
@@ -142,12 +161,13 @@ type auditLogger interface {
 }
 
 type server struct {
-	version string
-	started time.Time
-	log     *slog.Logger
-	peer    func(net.Conn) (uint32, error)
-	audit   auditLogger
-	logDir  string
+	version  string
+	started  time.Time
+	log      *slog.Logger
+	peer     func(net.Conn) (uint32, error)
+	audit    auditLogger
+	logDir   string
+	stateDir string
 	// commandSwitch is nil only in tests that never call a command.
 	commandSwitch *proposals.CommandSwitch
 	// historyCfg is the settings file of the usage history.
@@ -164,6 +184,8 @@ type server struct {
 	db       admins.Database
 	commands *control.Registry
 	actions  map[string]string
+	// notify is nil while the channels of the host cannot be used.
+	notify *hostNotify
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream.

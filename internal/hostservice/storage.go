@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -22,6 +23,7 @@ const (
 	storeActionLog       = "logs"
 	storeProposals       = "proposals"
 	storeProposalCommand = "proposal-commands.json"
+	storeHostChannels    = notifier.HostSettingsFile
 )
 
 // storageStore is the part of *usagehistory.Store the storage commands use; a store without it is not shown.
@@ -97,6 +99,7 @@ func (st storage) overview(c *call) (any, error) {
 	}
 	for _, f := range []struct{ key, name string }{
 		{storeUsageSettings, "Usage history settings"}, {storeProposalCommand, "Switch for proposals of free commands"},
+		{storeHostChannels, "Notification channels of the host"},
 	} {
 		if size, ok := fileSize(filepath.Join(st.stateDir(), f.key)); ok {
 			out.Stores = append(out.Stores, control.StorageInfo{Key: f.key, Name: f.name, SizeBytes: size})

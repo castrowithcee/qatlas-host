@@ -49,6 +49,8 @@ type settingsDoc struct {
 // service (mode 0600) and holds no secret.
 type Settings struct {
 	store *configfile.Store[settingsDoc]
+	// schema is the format number a change writes.
+	schema int
 }
 
 func strictDecode(b []byte, into any) error {
@@ -65,20 +67,7 @@ func OpenSettings(stateDir string) (*Settings, error) {
 			if err := formatnum.Check(path, "schema", d.Schema, settingsSchema, fileOlder...); err != nil {
 				return err
 			}
-			if len(d.Channels) > MaxChannels {
-				return errors.New("unsupported settings")
-			}
-			seen := map[string]bool{}
-			for _, c := range d.Channels {
-				if seen[c.Name] {
-					return errors.New("channel named twice")
-				}
-				seen[c.Name] = true
-				if _, err := Validate(c, nil); err != nil {
-					return errors.New("invalid channel")
-				}
-			}
-			return nil
+			return validChannels(d.Channels)
 		},
 		Encode: func(d settingsDoc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (settingsDoc, error) {
@@ -95,7 +84,25 @@ func OpenSettings(stateDir string) (*Settings, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Settings{store: st}, nil
+	return &Settings{store: st, schema: settingsSchema}, nil
+}
+
+// validChannels checks the channels of a settings document.
+func validChannels(list []Channel) error {
+	if len(list) > MaxChannels {
+		return errors.New("unsupported settings")
+	}
+	seen := map[string]bool{}
+	for _, c := range list {
+		if seen[c.Name] {
+			return errors.New("channel named twice")
+		}
+		seen[c.Name] = true
+		if _, err := Validate(c, nil); err != nil {
+			return errors.New("invalid channel")
+		}
+	}
+	return nil
 }
 
 // List returns the channels in name order; no file means no channels.
@@ -127,7 +134,7 @@ func (s *Settings) Get(name string) (Channel, error) {
 // Add stores a validated channel; ErrExists when the name is taken.
 func (s *Settings) Add(c Channel) error {
 	_, err := s.store.Update(func(d settingsDoc) (settingsDoc, error) {
-		d.Schema = settingsSchema
+		d.Schema = s.schema
 		if slices.ContainsFunc(d.Channels, func(x Channel) bool { return x.Name == c.Name }) {
 			return d, ErrExists
 		}
@@ -148,7 +155,7 @@ func (s *Settings) Replace(c Channel) error {
 		if i < 0 {
 			return d, ErrNotFound
 		}
-		d.Schema = settingsSchema
+		d.Schema = s.schema
 		d.Channels[i] = c
 		return d, nil
 	})
@@ -162,7 +169,7 @@ func (s *Settings) Remove(name string) error {
 		if i < 0 {
 			return d, ErrNotFound
 		}
-		d.Schema = settingsSchema
+		d.Schema = s.schema
 		d.Channels = slices.Delete(d.Channels, i, i+1)
 		return d, nil
 	})

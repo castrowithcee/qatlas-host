@@ -1,6 +1,6 @@
 ◆ qhost                                                                                               v1.2.3  [esc] back
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
-   General  (Credentials)  Maintenance window   Notifications   Webhooks   Backups   Storage                            
+   General  (Credentials)  Maintenance window   Notifications   Webhooks   Backups   Host channels   Storage            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                           [ H instance ]
   Several deploy services exist and none is the default. H chooses the instance whose settings this page shows.         

@@ -16,13 +16,14 @@ import (
 type settingsPage string
 
 const (
-	pageGeneral settingsPage = "general"
-	pageCreds   settingsPage = "credentials"
-	pageWindow  settingsPage = "window"
-	pageNotify  settingsPage = "notifications"
-	pageHooks   settingsPage = "webhooks"
-	pageBackups settingsPage = "backups"
-	pageStorage settingsPage = "storage"
+	pageGeneral    settingsPage = "general"
+	pageCreds      settingsPage = "credentials"
+	pageWindow     settingsPage = "window"
+	pageNotify     settingsPage = "notifications"
+	pageHooks      settingsPage = "webhooks"
+	pageBackups    settingsPage = "backups"
+	pageHostNotify settingsPage = "hostnotifications"
+	pageStorage    settingsPage = "storage"
 )
 
 type settingsEntry struct {
@@ -38,6 +39,7 @@ var settingsPages = []settingsEntry{
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
+	{pageHostNotify, textPageHostNotify},
 	{pageStorage, textPageStorage},
 }
 
@@ -199,7 +201,7 @@ func (s *settingsState) activeList() *kittui.List {
 	switch s.page {
 	case pageCreds:
 		return s.credList
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return s.notifyList
 	case pageStorage:
 		return s.storeList
@@ -238,6 +240,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		if page == m.set.page {
 			return nil
 		}
+		m.swapChannels(page)
 		m.set.page, m.set.form = page, nil
 		return m.showPage(true)
 	})
@@ -266,7 +269,7 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return nil
 	}
 	engine := m.settingsEngine()
-	ctx, b, page := m.engineCtx(engine), m.backend, s.page
+	ctx, b, page := m.settingsCtx(), m.backend, s.page
 	read := func(p *part, fn func() (any, error)) tea.Cmd {
 		if p.loading || p.loaded && !force {
 			return nil
@@ -287,7 +290,7 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 		return read(&s.window, func() (any, error) {
 			return windowAnswer{readWindows(m.ctx, b, engines), readSchedule(m.ctx, b)}, nil
 		})
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return read(&s.notify, func() (any, error) { return b.Notifications(ctx) })
 	case pageHooks:
 		return read(&s.hooks, func() (any, error) { return b.HookService(m.ctx) })
@@ -306,7 +309,7 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 		return &s.creds
 	case pageWindow:
 		return &s.window
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		return &s.notify
 	case pageHooks:
 		return &s.hooks
@@ -743,7 +746,7 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyWindowHost, Priority: 3},
 			kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
-	case pageNotify:
+	case pageNotify, pageHostNotify:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3},
 			kittui.Hint{Action: actTest, Label: textKeyTest, Priority: 3},
@@ -772,7 +775,7 @@ func (m *Model) settingsView(width, height int) string {
 	if list := s.activeList(); list != nil {
 		head := m.instanceLines(width)
 		height -= len(head)
-		if !m.instanceChosen() {
+		if perInstance(s.page) && !m.instanceChosen() {
 			return strings.Join(head[:min(len(head), height+len(head))], "\n")
 		}
 		if p := s.pagePart(s.page); p != nil && (!p.loaded || p.err != nil) {

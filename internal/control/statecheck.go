@@ -1,5 +1,12 @@
 package control
 
+import (
+	"errors"
+	"io/fs"
+
+	"github.com/castrowithcee/qatlas-host/internal/formatnum"
+)
+
 // StateCheckCommand reads the stored state of the service that answers and returns what this version refuses of it.
 // It returns only file names, format numbers and the kind of finding, never file content.
 const StateCheckCommand = "state.check"
@@ -31,4 +38,21 @@ type StateRefusal struct {
 // StateCheckResult answers StateCheckCommand; Refusals is empty when the state is fine.
 type StateCheckResult struct {
 	Refusals []StateRefusal `json:"refusals"`
+}
+
+// RefusalOf describes a refusal of a state check for the wire: file, format numbers and kind, no content.
+func RefusalOf(err error) StateRefusal {
+	var fe *formatnum.Error
+	var de *formatnum.DamagedError
+	var pe *fs.PathError
+	switch {
+	case errors.As(err, &fe):
+		return StateRefusal{File: fe.File, Kind: StateRefusalFormat, Field: fe.Field, Found: fe.Found,
+			Present: fe.Present, Expected: fe.Expected}
+	case errors.As(err, &de):
+		return StateRefusal{File: de.File, Kind: StateRefusalDamaged}
+	case errors.As(err, &pe):
+		return StateRefusal{File: pe.Path, Kind: StateRefusalUnreadable, Reason: pe.Err.Error()}
+	}
+	return StateRefusal{Kind: StateRefusalOther, Reason: err.Error()}
 }
