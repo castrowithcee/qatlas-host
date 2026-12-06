@@ -80,13 +80,18 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 		"StateDirectoryMode=0700",
 		"NoNewPrivileges=yes",
 		"ProtectSystem=strict",
+		// The parent of the drop folders of the instances: the host service removes the events it picked up.
+		"ReadWritePaths=-/var/spool",
 	} {
 		if !lines[want] {
 			t.Errorf("host unit lacks the line %q", want)
 		}
 	}
 	for l := range lines {
-		if strings.HasPrefix(l, "SupplementaryGroups=") || strings.HasPrefix(l, "ReadWritePaths=") || strings.Contains(l, "docker.service") {
+		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=-/var/spool" {
+			t.Errorf("host unit names a writable path: %q", l)
+		}
+		if strings.HasPrefix(l, "SupplementaryGroups=") || strings.Contains(l, "docker.service") {
 			t.Errorf("host unit has the line %q", l)
 		}
 	}
@@ -130,6 +135,9 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 		"ExecStartPost=-+/usr/local/bin/qhost deploy-service started",
 		"ReadWritePaths=/run/qhost-deploy",
 		"ReadWritePaths=-/run/qhost-hook/system",
+		"ReadWritePaths=-/var/spool/qhost-events/system",
+		"InaccessiblePaths=-/run/qhost",
+		"InaccessiblePaths=-/var/lib/qhost",
 		"StateDirectory=qhost-deploy",
 		"StateDirectoryMode=0700",
 		"NoNewPrivileges=yes",
@@ -154,7 +162,8 @@ func TestDeployUnitMeetsChannelContract(t *testing.T) {
 		if strings.HasPrefix(l, "RuntimeDirectory") {
 			t.Errorf("deploy unit lets systemd create its runtime directory: %q", l)
 		}
-		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=/run/qhost-deploy" && l != "ReadWritePaths=-/run/qhost-hook/system" {
+		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=/run/qhost-deploy" && l != "ReadWritePaths=-/run/qhost-hook/system" &&
+			l != "ReadWritePaths=-/var/spool/qhost-events/system" {
 			t.Errorf("deploy unit names a writable path: %q", l)
 		}
 	}
@@ -231,6 +240,11 @@ func TestInstallerRendersTheSystemVariant(t *testing.T) {
 	}
 }
 
+// instanceWritable are the only writable paths of the template: the channel, the markers and the drop folder of the
+// instance.
+var instanceWritable = map[string]bool{"ReadWritePaths=/run/qhost-deploy-%i": true, "ReadWritePaths=-/run/qhost-hook/%i": true,
+	"ReadWritePaths=-/var/spool/qhost-events/%i": true}
+
 const instanceTemplate = "packaging/qhost-deploy@.service"
 
 func TestEmbeddedInstanceTemplateIsTheFile(t *testing.T) {
@@ -249,6 +263,7 @@ func TestInstanceTemplateMeetsItsContract(t *testing.T) {
 		"User=%i",
 		"ReadWritePaths=/run/qhost-deploy-%i",
 		"ReadWritePaths=-/run/qhost-hook/%i",
+		"ReadWritePaths=-/var/spool/qhost-events/%i",
 		"StateDirectory=qhost-deploy-%i",
 		"StateDirectoryMode=0700",
 		"ConfigurationDirectory=qhost-deploy-%i",
@@ -272,7 +287,7 @@ func TestInstanceTemplateMeetsItsContract(t *testing.T) {
 		if strings.Contains(l, "docker.service") || strings.Contains(l, "%I") {
 			t.Errorf("instance template has the line %q", l)
 		}
-		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=/run/qhost-deploy-%i" && l != "ReadWritePaths=-/run/qhost-hook/%i" {
+		if strings.HasPrefix(l, "ReadWritePaths=") && !instanceWritable[l] {
 			t.Errorf("instance template names a writable path: %q", l)
 		}
 		if key, value, ok := strings.Cut(l, "="); ok && strings.HasPrefix(key, "Exec") {

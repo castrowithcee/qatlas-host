@@ -34,6 +34,8 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/usr/local/lib/systemd/system/qhost-hook.service",
 		"/etc/tmpfiles.d/qhost-hook.conf",
 		"/run/qhost-hook",
+		"/etc/tmpfiles.d/qhost-events.conf",
+		"/var/spool/qhost-events/system",
 		"/usr/local/share/man/man1/qhost.1",
 		"/usr/local/share/man/man1/qhost-stack.1",
 		"/usr/local/share/man/man1/qhost-stack-list.1",
@@ -42,7 +44,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 	if got := Targets(false, testPages); !slices.Equal(got, want) {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
-	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook")
+	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events")
 	if got := Targets(true, testPages); !slices.Equal(got, purge) {
 		t.Errorf("purge targets = %q, want %q", got, purge)
 	}
@@ -50,7 +52,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 11 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 13 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -133,13 +135,14 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 		}
 	}
 	for _, p := range Targets(true, testPages) {
-		if filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || p == channelDir || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir {
+		if filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || p == channelDir || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == "" {
 			continue
 		}
 		write(p, "invented")
 	}
 	write("/run/qhost-deploy/control.sock", "invented")
 	write("/run/qhost-hook/system/marker", "invented")
+	write("/var/spool/qhost-events/system/1.json", "invented")
 	write("/etc/qhost-hook/config.json", "{}")
 	write("/etc/qhost-deploy/window.json", "{}")
 	write("/var/lib/qhost/state.json", "invented")
@@ -199,9 +202,9 @@ func apply(t *testing.T, f *fakeHost, purge bool, keep ...string) Plan {
 func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool) {
 	t.Helper()
 	targets := Targets(purge, testPages)
-	dirs := []string{channelDir, deploysetup.HookRunDir}
+	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
 	if purge {
-		dirs = append(dirs, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir)
+		dirs = append(dirs, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir)
 	}
 	kept := map[string]bool{}
 	for _, p := range after {
@@ -272,7 +275,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	assertOnlyTargetsVanished(t, before, tree(t, f.root), true)
 	// The channels of the host, their settings and credentials, lie in the state directory, which goes whole.
 	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops",
-		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost/vault/document", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/var/lib/qhost-host/vault/machine-key", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy"} {
+		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost/vault/document", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/var/lib/qhost-host/vault/machine-key", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy", "/var/spool/qhost-events"} {
 		if exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}
@@ -509,5 +512,62 @@ func assertOnlyDeployAccountRemoved(t *testing.T, plan Plan) {
 	}
 	if strings.Contains(plan.Sentence(), "cannot be restored") {
 		t.Errorf("plan without purge: %q", plan.Sentence())
+	}
+}
+
+// The drop folder of the system instance goes with it, the root folder stays unless the removal purges, and the
+// rule that would make them again goes in both cases.
+func TestRemovalDeletesTheSystemDropFolderAndKeepsTheRootWithoutPurge(t *testing.T) {
+	f, _, _ := newHost(t)
+	apply(t, f, false)
+	for _, p := range []string{"/var/spool/qhost-events/system", "/etc/tmpfiles.d/qhost-events.conf"} {
+		if exists(f.root, p) {
+			t.Errorf("%s was not removed", p)
+		}
+	}
+	if !exists(f.root, "/var/spool/qhost-events") {
+		t.Error("the root folder was removed without --purge")
+	}
+}
+
+func TestPurgeDeletesTheRootDropFolderWithWhatIsLeftInIt(t *testing.T) {
+	f, _, _ := newHost(t)
+	if err := os.MkdirAll(filepath.Join(f.root, "var/spool/qhost-events/gone-user"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	apply(t, f, true)
+	if exists(f.root, "/var/spool/qhost-events") {
+		t.Error("the root folder stays after --purge")
+	}
+}
+
+func TestRemovalDeletesTheDropFolderOfAnInstance(t *testing.T) {
+	f, _, _ := newHost(t)
+	inst, err := deploysetup.NewInstance("alice")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range []string{inst.TmpfilesConf(), inst.EventsDir() + "/1.json"} {
+		full := filepath.Join(f.root, p)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte("invented"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	apply(t, f, false)
+	if exists(f.root, inst.EventsDir()) {
+		t.Error("the drop folder of the instance stays")
+	}
+	if !slices.Contains(Targets(false, nil, inst), inst.EventsDir()) {
+		t.Error("the drop folder of the instance is not a target")
+	}
+}
+
+func TestPlanRefusesADropFolderThatIsAStackFolder(t *testing.T) {
+	f, _, _ := newHost(t)
+	if _, err := f.host().Plan(false, testPages, []string{"/var/spool/qhost-events/system"}); err == nil {
+		t.Fatal("the plan deletes a bound folder")
 	}
 }

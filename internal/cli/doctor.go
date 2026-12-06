@@ -213,6 +213,10 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 /etc/qhost-hook is root:qhost-hook with mode 0755; its config.json is a regular file, not a link,\n" +
 	"                 root:qhost-hook with mode 0644, within the size the receiver reads, valid and without a hash twice\n" +
 	"                 (a link is only reported, never followed, and no content of the file is shown)\n" +
+	"  drop folders  where a deploy service or an instance is set up: the tmpfiles rule\n" +
+	"                 /etc/tmpfiles.d/qhost-events.conf and the folders /var/spool/qhost-events (root:qhost, 0751),\n" +
+	"                 /var/spool/qhost-events/system (root:qhost, 2770) and /var/spool/qhost-events/<user> of each\n" +
+	"                 instance (<user>:qhost, 2770) are as the setup makes them\n" +
 	"  docker engines the group docker exists, else one info finding says there is no system engine; docker is\n" +
 	"                 active; /var/run/docker.sock accepts a connection (checked as root, nothing is sent); a\n" +
 	"                 rootless engine without a deploy service that is set up but cannot be asked is a warning\n" +
@@ -270,6 +274,7 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   or does not validate is set aside as under 'stored state' and 'hook-service setup' writes a new\n" +
 	"                   one with the default address, the plan naming the hooks to issue again, and the hooks that share\n" +
 	"                   a hash are all removed from the file and named to issue again; the receiver then restarts\n" +
+	"  drop folders     the steps of the setup that plan the tmpfiles rule and the folders of all instances\n" +
 	"  stack folders    the write grant of the bound folders of the system engine, as every command as root gives it;\n" +
 	"                   'qhost source secure' for .git; 'qhost stack datadir <stack>' for missing data directories,\n" +
 	"                   with the owner the finding proposes, which also deploys the stack; an owner or group\n" +

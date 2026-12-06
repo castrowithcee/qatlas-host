@@ -41,7 +41,7 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 			"and start time; for a user of the group qhost who is no administrator it shows that it runs and is reserved for administrators. The deploy\n" +
 			"service is shown as not set up until 'sudo qhost deploy-service setup'; then status asks it for its version and start time, the state of the last poll of each stack folder\n" +
 			"and, per stack, what is deployed, pending or running, the last run result, a pause after a failed rollback, the operator's pause and pin, the observation time after an update, not_ready since when its HTTP check fails, window, the result of its last maintenance window (result, time, for a skip the reason and the windows skipped in a row; absent until a window gave one), and the findings,\n" +
-			"whether the maintenance window is open and when it opens next (see 'qhost window'), and backups: on or off, the host's switch for all stacks\n" +
+			"whether the maintenance window is open and when it opens next (see 'qhost window'), while its run waits for its turn among the heavy tasks of the host what it waits for in window_waiting_for (window, backup, host-update or other; see 'qhost help maintenance-window'), and backups: on or off, the host's switch for all stacks\n" +
 			"(see 'qhost stack backup host'); where a stack's backup comes from is in 'qhost stack settings'. A stack is listed as\n" +
 			"stack.<name>; when another stack folder holds its name, as source.<id>.stack.<name> (see 'qhost help sources').\n" +
 			"A stack with a run in progress shows its number in active_run. A stack held by work that is no run shows what holds it in busy,\n" +
@@ -86,11 +86,20 @@ func newStatusCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 				fields = append(fields, output.Field{Name: "window_open", Value: w.Open},
 					output.Field{Name: "window_next_opening", Value: w.NextOpening.Format(time.RFC3339)})
 			}
+			fields = append(fields, windowWaitFields("", st.Window)...)
 			fields = append(fields, backupsFields("", st.Backups)...)
 			fields = append(fields, output.Field{Name: "deploy_service", Value: "running"})
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: append(fields, host...)})
 		},
 	}
+}
+
+// windowWaitFields names what the run of the maintenance window waits for, nothing while it does not wait.
+func windowWaitFields(prefix string, w *control.WindowResult) []output.Field {
+	if w == nil || w.WaitingFor == "" {
+		return nil
+	}
+	return []output.Field{{Name: prefix + "window_waiting_for", Value: w.WaitingFor}}
 }
 
 // doctorHint is the next step shown for a service that does not run; the doctor finds the cause, such as a stored
@@ -174,6 +183,7 @@ func instanceFields(ctx context.Context) []output.Field {
 				output.Field{Name: p + "version", Value: st.Version},
 				output.Field{Name: p + "started_at", Value: st.StartedAt.UTC().Format(time.RFC3339)})
 			out = append(out, backupsFields(p, st.Backups)...)
+			out = append(out, windowWaitFields(p, st.Window)...)
 			out = append(out, entryFields(p, rootlessPrefix+inst.User(), st.Engine)...)
 			continue
 		case errors.Is(err, client.ErrNotRunning):

@@ -171,6 +171,13 @@ func TestRefreshInstancesCommand(t *testing.T) {
 	if !slices.Contains(*ran, "systemctl restart "+instanceOf(t, "alice").Unit()) {
 		t.Errorf("ran %q", *ran)
 	}
+	// An instance of an earlier release gets its drop folder rule, before its restart and without a restart of its own.
+	if !slices.Contains(*ran, "systemd-tmpfiles --create "+deploysetup.EventsTmpfilesConf) {
+		t.Errorf("the drop folders were not made: %q", *ran)
+	}
+	if _, err := os.Stat(filepath.Join(root, deploysetup.EventsTmpfilesConf)); err != nil {
+		t.Errorf("the drop folder rule is missing: %v", err)
+	}
 	// The update runs the command without --output.
 	if code, stdout, stderr := run(t, "deploy-service", "refresh-instances"); code != 0 || !strings.Contains(stdout, instanceOf(t, "alice").Unit()) {
 		t.Fatalf("default format: code %d, stdout %q, stderr %q", code, stdout, stderr)

@@ -20,7 +20,8 @@
 # /etc/qhost-deploy, the stack folder and the tmpfiles rules are as before that update, and the transitions have no
 # log. The self-update of $or_fail, which runs the transition step of the kit, then installs $or_new, a test release of
 # the sources: the numbers of the removed account are still on /etc/qhost-deploy and the stack folder, and the
-# transition deploy-orphan-ids, which the output of the update shows, gives them to root, the start step removes the
+# transition deploy-orphan-ids, which the output of the update shows, gives them to root, the drop folders for events
+# /var/spool/qhost-events (root:qhost 751) and its system (root:qhost 2770) exist, the start step removes the
 # socket and lock left to them: /etc/qhost-deploy is root:root 755, nothing outside the data folder carries the
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
@@ -134,6 +135,18 @@ or_moved() {
 	out=$(as_admin 'qhost --output json status 2>&1') || fail "qhost status without sudo fails: $out"
 	printf '%s' "$out" | grep -q '"deploy_service": *"running"' || fail "qhost status does not show the deploy service running: $out"
 	if printf '%s' "$out" | grep -q 'format number'; then fail "qhost status refuses a format number: $out"; fi
+}
+
+# or_events checks the drop folders for events that the update of an older release makes without any other command:
+# the root folder everybody may enter and the folder of the system instance, which only the group of the host service
+# and root reach.
+or_events() {
+	[ "$(or_owner /var/spool/qhost-events)" = root:qhost:751 ] ||
+		fail "/var/spool/qhost-events is $(or_owner /var/spool/qhost-events 2>&1), want root:qhost:751"
+	[ "$(or_owner /var/spool/qhost-events/system)" = root:qhost:2770 ] ||
+		fail "/var/spool/qhost-events/system is $(or_owner /var/spool/qhost-events/system 2>&1), want root:qhost:2770"
+	docker exec "$host" grep -q '^d /var/spool/qhost-events/system 2770 root qhost -$' /etc/tmpfiles.d/qhost-events.conf ||
+		fail "the tmpfiles rule of the drop folders is missing: $(docker exec "$host" cat /etc/tmpfiles.d/qhost-events.conf 2>&1)"
 }
 
 # scenario_old_update installs $old_release, sets up its deploy service as the user qhost-deploy with a run history,
@@ -355,6 +368,7 @@ $hook_signing_value
 	printf '%s\n%s\n' "$out" "$(or_journal "$since")" | grep -q 'transition deploy-orphan-ids: applied' ||
 		fail "neither the update nor the journal shows the transition deploy-orphan-ids: $out $(or_journal "$since")"
 	or_moved
+	or_events
 	[ "$(or_owner /etc/qhost-deploy)" = root:root:755 ] || fail "/etc/qhost-deploy is $(or_owner /etc/qhost-deploy), want root:root:755"
 	[ -z "$(or_orphans)" ] || fail "entries still carry the numbers of qhost-deploy: $(or_orphans)"
 	[ "$(or_owner "$or_base/old-demo/secrets.env")" = root:root:640 ] ||
@@ -525,6 +539,7 @@ scenario_old_reboot() {
 	wait_for 'the services after the restart' 90 service_serving
 	wait_for 'the webhook receiver after the restart' 30 hook_listening
 	or_moved
+	or_events
 	for t in deploy-service-as-root stack-git-root-only deploy-orphan-ids; do
 		or_journal "$since" | grep -q "transition $t: already recorded" ||
 			fail "the start step after the restart does not report the done transition $t: $(or_journal "$since")"

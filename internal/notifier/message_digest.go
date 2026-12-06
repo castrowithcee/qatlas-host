@@ -14,6 +14,10 @@ import (
 // count as one event. A text over the limit of the chat services ends
 // after the events that fit with "… and N more". A digest never goes to a webhook, so it has no JSON.
 func digestMessage(ps []pending) kitnotify.Message {
+	ps = slices.Clone(ps)
+	for i := range ps {
+		ps[i].ev.Stack = originStack(ps[i].ev)
+	}
 	ps = pairOutages(ps)
 	order := groupOrder(ps)
 	stacks := 1

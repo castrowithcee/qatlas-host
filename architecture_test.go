@@ -8,7 +8,7 @@ import (
 )
 
 func TestArchitecture(t *testing.T) {
-	archtest.Check(t, os.DirFS("."), []archtest.Rule{
+	archtest.Check(t, os.DirFS("."), append(hostRules(), []archtest.Rule{
 		{
 			Name:  "service-stays-below-the-command-surface",
 			Files: archtest.Files{Under: []string{"internal/service"}, Tests: archtest.WithTests},
@@ -108,26 +108,6 @@ func TestArchitecture(t *testing.T) {
 			Hint:  "the engine sits below the service and the command surface and knows neither",
 		},
 		{
-			Name:  "host-part-imports-only-its-own-packages",
-			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part",
-		},
-		{
-			Name:  "host-part-does-not-touch-the-container-engine",
-			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.ForbidImportPaths(archtest.Exact("github.com/castrowithcee/qatlas-kit/docker")),
-			Hint:  "containers belong to the deploy part; the host administration never talks to the container engine",
-		},
-		{
-			Name:  "host-service-imports-only-the-protocol-the-admin-check-the-action-log-and-the-proposals",
-			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
-				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials", "internal/hostvault"),
-			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store " +
-				"and the shared notification channels with their credential store and its vault, and nothing else of the deploy part or the command surface; it reaches the actions of the host only through that check, never the runner",
-		},
-		{
 			Name:  "host-proposal-check-sees-the-actions-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostproposal"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin"),
@@ -205,5 +185,39 @@ func TestArchitecture(t *testing.T) {
 			Check: archtest.ForbidImports("internal/tools"),
 			Hint:  "the table describes what the services serve; a service never reads it, and only the tests that hold it to the registries do",
 		},
-	}, nil)
+	}...), nil)
+}
+
+// hostRules keep the host part and the host service, with what it may read, apart from the deploy part.
+func hostRules() []archtest.Rule {
+	return []archtest.Rule{
+		{
+			Name:  "host-part-imports-only-its-own-packages",
+			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/host/...", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part",
+		},
+		{
+			Name:  "host-part-does-not-touch-the-container-engine",
+			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
+			Check: archtest.ForbidImportPaths(archtest.Exact("github.com/castrowithcee/qatlas-kit/docker")),
+			Hint:  "containers belong to the deploy part; the host administration never talks to the container engine",
+		},
+		{
+			Name:  "host-service-imports-only-the-protocol-the-admin-check-the-action-log-and-the-proposals",
+			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
+				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials",
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault"),
+			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, and nothing else of the deploy part or the command surface; " +
+				"it reaches the actions of the host only through that check, never the runner",
+		},
+		{
+			Name:  "eventdrop-knows-the-notifications-only",
+			Files: archtest.Files{Under: []string{"internal/eventdrop"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/notifier", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/nofollow"),
+			Hint:  "the drop folder is shared by a deploy instance and the host service and knows neither, so the host service can read it without the deploy part",
+		},
+	}
 }

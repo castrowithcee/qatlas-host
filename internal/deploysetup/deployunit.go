@@ -6,6 +6,8 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-kit/sysservice"
+
+	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 )
 
 // deployUnitLines are the lines the deploy unit of the system engine must have. The service runs as root, which
@@ -18,6 +20,8 @@ func deployUnitLines() []string {
 		"ExecStart=" + sysservice.ServicePaths(Program, "").Program + " deploy-service run",
 		"ReadWritePaths=/run/qhost-deploy",
 		"ReadWritePaths=-/run/qhost-hook/system",
+		// Its own drop folder for events, nothing else of the host service's tree: the lock below stays.
+		"ReadWritePaths=-" + eventdrop.Dir(eventdrop.DefaultRoot, eventdrop.SystemInstance),
 		"InaccessiblePaths=-/var/lib/qhost",
 		"InaccessiblePaths=-/etc/qhost",
 		"InaccessiblePaths=-/var/lib/qhost-host",
@@ -68,7 +72,7 @@ func ValidateDeployUnit(unit []byte) error {
 				return fmt.Errorf("the line %q is not allowed", l)
 			}
 		}
-		for _, only := range []string{"ExecStartPre=", "ExecStartPost=", "CapabilityBoundingSet=", "ReadWritePaths=", "ProtectHome=", "ProtectSystem="} {
+		for _, only := range []string{"ExecStartPre=", "ExecStartPost=", "CapabilityBoundingSet=", "ReadWritePaths=", "ProtectHome=", "ProtectSystem=", "InaccessiblePaths=", "ReadOnlyPaths=", "BindPaths=", "TemporaryFileSystem="} {
 			if strings.HasPrefix(l, only) && !slices.Contains(allowed, l) {
 				return fmt.Errorf("the line %q is not allowed", l)
 			}

@@ -180,7 +180,7 @@ func (h Host) Plan(ctx context.Context) (Plan, error) {
 		add("write "+UnitPath()+" (mode 0644)", func(context.Context) error { return h.write(UnitPath(), packaging.DeployUnit) })
 		command("systemctl", "daemon-reload")
 	}
-	if err := h.planHookInstances(ctx, &plan, hookservice.SystemInstance); err != nil {
+	if err := h.planFolders(ctx, &plan, hookservice.SystemInstance); err != nil {
 		return Plan{}, err
 	}
 	if unitChanged || h.run(ctx, "systemctl", "is-enabled", "--quiet", Service) != nil ||

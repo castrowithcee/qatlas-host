@@ -11,11 +11,14 @@ import (
 
 // Event is one thing to report. Type is one of the Event constants; Error is already redacted.
 type Event struct {
-	Type   string
-	Stack  string
-	Run    string
-	Commit string
-	Error  string
+	Type  string
+	Stack string
+	// Instance names the rootless engine the event came from, empty for the event of the engine the sender runs
+	// on. The sender sets it from where it got the event, never from the event's content.
+	Instance string
+	Run      string
+	Commit   string
+	Error    string
 	// SkippedInRow, for EventCheckFailed, is the number of maintenance windows in a row, this one included, that
 	// skipped the stack.
 	SkippedInRow int
@@ -68,11 +71,13 @@ type PatchItem struct {
 
 // body is the JSON a webhook receives. The field names are stable.
 type body struct {
-	Event  string `json:"event"`
-	Stack  string `json:"stack,omitempty"`
-	Run    string `json:"run,omitempty"`
-	Commit string `json:"commit,omitempty"`
-	Error  string `json:"error,omitempty"`
+	Event string `json:"event"`
+	Stack string `json:"stack,omitempty"`
+	// Instance is set on an event from a rootless engine: the user it belongs to.
+	Instance string `json:"instance,omitempty"`
+	Run      string `json:"run,omitempty"`
+	Commit   string `json:"commit,omitempty"`
+	Error    string `json:"error,omitempty"`
 	// SkippedInRow is set on check-failed: the windows in a row, this one included, that skipped the stack.
 	SkippedInRow int    `json:"skipped_in_row,omitempty"`
 	Items        []Item `json:"items,omitempty"`
@@ -163,6 +168,8 @@ func failedRun(ev Event) string {
 
 // Message writes the notification of an event: a subject, a short text and the JSON body of a webhook.
 func Message(ev Event) kitnotify.Message {
+	raw, _ := json.Marshal(webhookBody(ev))
+	ev.Stack = originStack(ev)
 	var subject string
 	var text []string
 	switch ev.Type {
@@ -227,8 +234,16 @@ func Message(ev Event) kitnotify.Message {
 	}
 	text = append(text, duringText(ev)...)
 	text = append(text, findingsText(ev)...)
-	raw, _ := json.Marshal(webhookBody(ev))
 	return kitnotify.Message{Event: ev.Type, Subject: subject, Text: strings.Join(text, "\n"), JSON: raw}
+}
+
+// originStack is the stack name as the text shows it: with the rootless engine the event came from, so it is
+// told apart from a stack of the same name elsewhere.
+func originStack(ev Event) string {
+	if ev.Instance == "" {
+		return ev.Stack
+	}
+	return ev.Stack + " (rootless engine of " + ev.Instance + ")"
 }
 
 // TestMessage is what a test sends.
@@ -243,7 +258,7 @@ func TestMessage() kitnotify.Message {
 
 // webhookBody is the JSON body of an event.
 func webhookBody(ev Event) body {
-	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Items: ev.Items, Patches: ev.Patches, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
+	b := body{Event: ev.Type, Stack: ev.Stack, Run: ev.Run, Commit: ev.Commit, Error: ev.Error, Instance: ev.Instance, Items: ev.Items, Patches: ev.Patches, Cause: ev.Cause, SkippedInRow: ev.SkippedInRow,
 		DuringStack: ev.DuringStack, DuringRun: ev.DuringRun, DuringAction: ev.DuringAction}
 	switch ev.Type {
 	case EventRolledBack, EventRollbackFailed:

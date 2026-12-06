@@ -4,7 +4,8 @@
 // its state directory; it is the only writer of that log. It also keeps the proposals of changes of the host,
 // which it checks without touching the host. It knows no package of the deploy part and never talks to the
 // container engine. It keeps the notification channels of the host with their credentials, in a vault once an
-// administrator set one up, and delivers to them, without any deploy instance.
+// administrator set one up, and delivers to them, without any deploy instance, also the events the deploy
+// instances drop for it.
 package hostservice
 
 import (
@@ -72,6 +73,9 @@ type Config struct {
 	History *usagehistory.Config
 	// CredentialsDir is the folder of the credentials systemd passes, $CREDENTIALS_DIRECTORY; empty means none.
 	CredentialsDir string
+	// InstanceEvents holds the drop folders of the deploy instances, whose events go to the channels of the host;
+	// empty turns the pickup off. eventdrop.DefaultRoot in production.
+	InstanceEvents string
 
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
@@ -121,9 +125,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	// Opening the credential store sweeps the leftovers of an interrupted write, so it waits for the lock of
 	// the channel, which keeps a second service away.
 	s.vault = openVault(cfg, secrets, log)
-	if s.notify = openNotify(cfg, s.vault, secrets, log); s.notify != nil {
-		defer s.notify.close()
-	}
+	defer s.startNotify(ctx, cfg, secrets, now)()
 	hist := s.newHistory(log, cfg, now)
 	s.history, s.now = hist, now
 	histDone := make(chan struct{})

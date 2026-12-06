@@ -41,12 +41,13 @@ func TestRunEndsCleanlyOnSignal(t *testing.T) {
 		use  func(*testing.T)
 	}{
 		{"host", []string{"run"}, func(t *testing.T) {
-			old, oldDir, oldProtect := hostEndpoint, hostStateDir, protectMemory
+			old, oldDir, oldDrops, oldProtect := hostEndpoint, hostStateDir, hostEventDrops, protectMemory
 			ep, dir := channeltest.Endpoint(t), filepath.Join(t.TempDir(), "state")
 			hostEndpoint = func() localipc.ServiceEndpoint { return ep }
 			hostStateDir = func() string { return dir }
+			hostEventDrops = func() string { return filepath.Join(dir, "no-drops") }
 			protectMemory = func() error { return nil }
-			t.Cleanup(func() { hostEndpoint, hostStateDir, protectMemory = old, oldDir, oldProtect })
+			t.Cleanup(func() { hostEndpoint, hostStateDir, hostEventDrops, protectMemory = old, oldDir, oldDrops, oldProtect })
 		}},
 		{"deploy", []string{"deploy-service", "run"}, func(t *testing.T) {
 			useEndpoint(t, channeltest.Endpoint(t))

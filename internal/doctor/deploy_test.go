@@ -46,6 +46,7 @@ func (f *fixture) setUpDeploy() {
 	f.dir(DeployStateDir, 0o700)
 	f.channel = channelInfo{mode: fs.ModeDir | fs.ModeSetgid | 0o750, uid: 0, gid: qhostGID}
 	f.env.Deploy = deploysetup.Host{Lstat: func(string) (os.FileInfo, error) { return f.channel, nil }}
+	f.setUpEvents()
 }
 
 func (f *fixture) stored(name, content string) {
@@ -62,7 +63,7 @@ func TestHealthyDeployService(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 32 {
+	if _, ok := r.Find("deploy-setup"); ok || len(r.Findings) != 34 {
 		t.Fatalf("findings %v", severities(r))
 	}
 }
