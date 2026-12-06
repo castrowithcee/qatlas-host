@@ -47,7 +47,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 	if got := Targets(false, testPages); !slices.Equal(got, want) {
 		t.Errorf("targets = %q, want %q", got, want)
 	}
-	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events")
+	purge := append(slices.Clone(want), "/var/lib/qhost", "/var/lib/qhost-deploy", "/etc/qhost-deploy", "/var/lib/qhost-host", "/etc/qhost-hook", "/var/spool/qhost-events", "/etc/qhost/areas.json")
 	if got := Targets(true, testPages); !slices.Equal(got, purge) {
 		t.Errorf("purge targets = %q, want %q", got, purge)
 	}
@@ -252,7 +252,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 	}
 	assertDropInDirsGone(t, f)
 	for _, p := range append(bystanders, "/var/lib/qhost/state.json", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops", "/var/lib/qhost-deploy/secrets",
-		"/var/lib/qhost-host/journal/1.json", "/var/lib/qhost-host/vault/machine-key", "/var/lib/qhost/vault/document", "/etc/passwd", "/etc/group") {
+		"/var/lib/qhost-host/journal/1.json", "/var/lib/qhost-host/vault/machine-key", "/var/lib/qhost/vault/document", "/etc/qhost/areas.json", "/etc/passwd", "/etc/group") {
 		if !exists(f.root, p) {
 			t.Errorf("%s was removed", p)
 		}
@@ -286,7 +286,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 	assertOnlyTargetsVanished(t, before, tree(t, f.root), true)
 	// The channels of the host, their settings and credentials, lie in the state directory, which goes whole.
 	for _, p := range []string{"/var/lib/qhost", "/var/lib/qhost/notify-channels.json", "/var/lib/qhost/credentials/notify.ops",
-		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost/vault/document", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/var/lib/qhost-host/vault/machine-key", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy", "/var/spool/qhost-events"} {
+		"/var/lib/qhost/credentials/notify.ops.key", "/var/lib/qhost/vault/document", "/var/lib/qhost-deploy", "/var/lib/qhost-host", "/var/lib/qhost-host/vault/machine-key", "/etc/qhost-hook", "/run/qhost-hook", "/etc/qhost-deploy", "/var/spool/qhost-events", "/etc/qhost/areas.json"} {
 		if exists(f.root, p) {
 			t.Errorf("%s was not removed", p)
 		}

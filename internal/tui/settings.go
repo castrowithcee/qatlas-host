@@ -23,6 +23,7 @@ const (
 	pageHooks      settingsPage = "webhooks"
 	pageBackups    settingsPage = "backups"
 	pageHostNotify settingsPage = "hostnotifications"
+	pageAreas      settingsPage = "areas"
 )
 
 type settingsEntry struct {
@@ -39,6 +40,7 @@ var settingsPages = []settingsEntry{
 	{pageHooks, textPageHooks},
 	{pageBackups, textPageBackups},
 	{pageHostNotify, textPageHostNotify},
+	{pageAreas, textPageAreas},
 }
 
 // settingsTabs are the sub-tabs of the Settings area.
@@ -167,6 +169,7 @@ const (
 	opHostBackups
 	opVault
 	opNotifyFollow
+	opAreas
 )
 
 // settingMsg carries the answer of a write. A write answers with the name it concerned, never with a value.
@@ -231,7 +234,7 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		return m.selectDetailTab(id)
 	}
 	page := settingsPage(id)
-	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) {
+	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) || m.pageHidden(page) {
 		return nil
 	}
 	return m.leaveForm(func() tea.Cmd {
@@ -253,7 +256,7 @@ func (m *Model) stepTab(step int) tea.Cmd {
 	case areaDetail:
 		return m.stepDetailTab(step)
 	}
-	for _, a := range areas() {
+	for _, a := range m.shownAreas() {
 		if a.ID == areaSettings {
 			return m.selectTab(kittui.StepTab(a, kittui.TabID(m.set.page), step))
 		}
@@ -785,6 +788,8 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 		own = append(own, m.hookHints()...)
 	case pageBackups:
 		own = append(own, m.hostBackupHints()...)
+	case pageAreas:
+		own = append(own, m.areaHints()...)
 	}
 	hints := append(own, back)
 	if s.activeList() != nil {
@@ -824,19 +829,6 @@ func (m *Model) partLines(p part, width int) []string {
 		return m.wrapped(detailIndent, kittui.StyleFail, m.errorText(p.err), width)
 	case p.loading:
 		return []string{m.line(detailIndent, kittui.StyleHint, m.text.Lookup(textDetailLoading), width)}
-	}
-	return nil
-}
-
-// pageLines are the lines of the pages that are text.
-func (m *Model) pageLines(width, height int) []string {
-	switch m.set.page {
-	case pageWindow:
-		return m.windowLines(width, height)
-	case pageHooks:
-		return m.hookLines(width)
-	case pageBackups:
-		return m.hostBackupLines(width)
 	}
 	return nil
 }

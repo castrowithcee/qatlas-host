@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/localipc"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
@@ -207,6 +208,18 @@ type tuiDeploySetup struct{}
 var _ tui.DeploySetup = tuiDeploySetup{}
 
 func (tuiDeploySetup) Installed() bool { return deployPresent() }
+
+func (tuiDeploySetup) Area() tui.AreaInfo {
+	s := readAreaState(areas.Deploy)
+	return tui.AreaInfo{On: s.On, Chosen: s.Chosen, Problem: s.Warning}
+}
+
+// SetArea writes the choice as 'sudo qhost area on|off deploy' does.
+func (tuiDeploySetup) SetArea(ctx context.Context, on bool) error {
+	err := areas.Write(areaFile(), areas.Deploy, on)
+	_ = recordLocalCtx(ctx, control.LocalAreaSwitch, err)
+	return err
+}
 
 func (tuiDeploySetup) Users() []string {
 	users, err := deploySetup.host.RootlessUsers()

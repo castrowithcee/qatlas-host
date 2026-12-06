@@ -18,6 +18,7 @@ import (
 	"strings"
 	"syscall"
 
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
@@ -123,7 +124,7 @@ func (p Plan) Sentence() string {
 	keep := " The state of both services, the configuration of the deploy services with the host window, the journal of the host changes with the machine key of the vault, the empty spool folder /var/spool/qhost-events, the user qhost and the group qhost stay."
 	if p.Purge {
 		s += " The state and the log of both services, including credentials and backups, the configuration of the deploy " +
-			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
+			"services with the host window, the journal of the host changes with the machine key of the vault, the spool folder /var/spool/qhost-events, the choice of the purpose areas, " + purgedAccounts(deploy) + " are deleted too, and they cannot be restored."
 		keep = ""
 	}
 	if len(p.Instances) > 0 {
@@ -178,7 +179,7 @@ func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []st
 	}
 	out = append(out, binaryPath)
 	if purge {
-		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir)
+		out = append(out, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir, areas.FilePath)
 		for _, i := range instances {
 			out = append(out, i.StateDir(), i.ConfigDir())
 		}
@@ -235,17 +236,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			}
 		}
 	}
-	plan := Plan{Purge: purge}
-	for _, p := range []string{deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir} {
-		if _, err := os.Lstat(h.path(p)); err == nil {
-			plan.Hook = true
-		}
-	}
-	if purge {
-		if _, err := os.Lstat(h.path(deploysetup.HookConfigDir)); err == nil {
-			plan.Hook = true
-		}
-	}
+	plan := Plan{Purge: purge, Hook: h.hookPresent(purge)}
 	for _, i := range instances {
 		plan.Instances = append(plan.Instances, i.Unit())
 	}
@@ -375,6 +366,10 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	}
 
 	if purge {
+		// The folder /etc/qhost belongs to the host service's unit; only the choice of the areas is removed.
+		if err := file(areas.FilePath); err != nil {
+			return Plan{}, err
+		}
 		for _, d := range []string{hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir} {
 			if err := h.dir(&plan, d, "rm -r "+d, exists); err != nil {
 				return Plan{}, err
@@ -392,37 +387,6 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		return Plan{}, err
 	}
 	return plan, nil
-}
-
-// leftover finds the instances other than known whose state or configuration directory is still there, as after a
-// removal without --purge. Only plain directories named like those of an instance count.
-func (h Host) leftover(known []deploysetup.Instance) ([]deploysetup.Instance, error) {
-	seen := map[string]bool{}
-	for _, i := range known {
-		seen[i.User()] = true
-	}
-	var out []deploysetup.Instance
-	for _, parent := range []string{"/var/lib", "/etc"} {
-		entries, err := os.ReadDir(h.path(parent))
-		if errors.Is(err, fs.ErrNotExist) {
-			continue
-		}
-		if err != nil {
-			return nil, err
-		}
-		for _, e := range entries {
-			user, ok := strings.CutPrefix(e.Name(), deploysetup.Service+"-")
-			if !ok || !e.IsDir() || seen[user] {
-				continue
-			}
-			if i, err := deploysetup.NewInstance(user); err == nil {
-				seen[user] = true
-				out = append(out, i)
-			}
-		}
-	}
-	slices.SortFunc(out, func(a, b deploysetup.Instance) int { return strings.Compare(a.User(), b.User()) })
-	return out, nil
 }
 
 // dir adds the removal of the directory p if it exists as a plain directory.

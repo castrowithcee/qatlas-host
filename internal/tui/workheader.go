@@ -82,7 +82,7 @@ func (m *Model) pulseCmd() tea.Cmd {
 // workItems is the work under way: the action of the interface first, then the runs and the window.
 func (m *Model) workItems() []workItem {
 	var items []workItem
-	if r := m.run; r != nil {
+	if r := m.run; r != nil && m.deployShown() {
 		items = append(items, workItem{label: m.runLabel(r, true), start: r.started, update: r.plan.kind == kindUpdate && !r.container})
 	}
 	if w := m.set.work; w.on {
@@ -97,6 +97,10 @@ func (m *Model) workItems() []workItem {
 // run shows as a run; work without a run shows by its word. The kind comes from the field alone.
 func (m *Model) hostItems() []workItem {
 	var items []workItem
+	if !m.deployShown() {
+		// The runs of stacks and the window belong to Deployment and lead into areas that are hidden.
+		return nil
+	}
 	for _, st := range m.snap.status.Engine.Stacks {
 		ref := stackRef{st.Engine, st.Name}
 		if st.ActiveRun == "" && st.Busy == "" || m.hw.own[ref] || m.ownStack(st.Engine, st.Name) {

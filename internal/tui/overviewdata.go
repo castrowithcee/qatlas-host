@@ -157,6 +157,9 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 	if hp := &m.sys.prop; openProposals(m.prop.list) == 0 && hp.read && hp.err == nil && openProposals(hp.items) > 0 {
 		propArea = areaSystem
 	}
+	if !m.deployShown() {
+		return []ovCard{{"proposals", textOvCardProposals, count(propsRead, proposals), propArea}}
+	}
 	return []ovCard{
 		{"running", textOvCardRunning, count(read, running), areaStacks},
 		{"stopped", textOvCardStopped, count(read, stopped), areaStacks},
@@ -204,6 +207,11 @@ func (m *Model) overviewServices() []ovLine {
 	t := m.text
 	word, tone := m.hostServiceWord()
 	out := []ovLine{{key: "svc:host", label: t.Lookup(textOvServiceHost), word: t.Lookup(word), tone: tone, area: areaSystem}}
+	if !m.deployShown() {
+		// The line is the way back: it opens Settings, where the switch is.
+		return append(out, ovLine{key: "svc:deploy:", label: t.Lookup(textOvServiceDeploy), word: t.Lookup(textOvDeploymentOff),
+			tone: kittui.StyleHint, area: areaSettings})
+	}
 	engines := m.engines()
 	if len(engines) == 0 {
 		engines = []string{""}
@@ -223,6 +231,9 @@ func (m *Model) overviewServices() []ovLine {
 func (m *Model) overviewHints(rows []stackRow) []ovLine {
 	t := m.text
 	var out []ovLine
+	if !m.deployShown() {
+		return nil
+	}
 	if m.notSetUp || m.down != downNone {
 		word := textOvStateMissing
 		if m.down != downNone {
@@ -260,6 +271,9 @@ func (m *Model) stackLabel(engine, name string) string {
 
 // overviewRunLines are the newest runs, the running ones first.
 func (m *Model) overviewRunLines() []ovLine {
+	if !m.deployShown() {
+		return nil
+	}
 	runs := slices.Clone(m.runData)
 	slices.SortStableFunc(runs, func(a, b runRow) int {
 		switch {

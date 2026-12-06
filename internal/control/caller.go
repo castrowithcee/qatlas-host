@@ -40,7 +40,9 @@ const (
 	LocalHookServiceSetup   = "hook-service.setup"
 	LocalDeployServiceSetup = "deploy-service.setup"
 	LocalBackupHost         = "backup.host"
-	LocalUpdateInstall      = "update.install"
+	// LocalAreaSwitch shows or hides a purpose area of the host.
+	LocalAreaSwitch    = "area.switch"
+	LocalUpdateInstall = "update.install"
 	// LocalFolderGrant creates a stack folder and lets the deploy service write to it.
 	LocalFolderGrant = "folder.grant"
 	// LocalFolderPermissions changes group and mode of the paths of a stack folder, as source add, source secure,
@@ -53,7 +55,7 @@ const (
 // ValidLocalAction reports whether action is one of the Local constants.
 func ValidLocalAction(action string) bool {
 	switch action {
-	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost,
+	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost, LocalAreaSwitch,
 		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove:
 		return true
 	}

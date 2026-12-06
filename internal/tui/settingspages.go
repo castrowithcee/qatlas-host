@@ -1,0 +1,16 @@
+package tui
+
+// pageLines are the lines of the pages that are text.
+func (m *Model) pageLines(width, height int) []string {
+	switch m.set.page {
+	case pageWindow:
+		return m.windowLines(width, height)
+	case pageHooks:
+		return m.hookLines(width)
+	case pageBackups:
+		return m.hostBackupLines(width)
+	case pageAreas:
+		return m.areaLines(width)
+	}
+	return nil
+}
