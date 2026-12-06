@@ -436,3 +436,22 @@ func TestEngineBackendContainerActionOnAnEngineThatIsDownFailsWithoutFallback(t 
 		t.Fatalf("err %v, system restarted %d times", err, restarted)
 	}
 }
+
+func TestEngineBackendSendsAHostCallToTheHostServiceOnly(t *testing.T) {
+	useFolderHost(t)
+	system := startFakeService(t, tuiHandlers("system", "web"))
+	h := &hostChannelsFake{channels: []control.NotifyChannelInfo{{Name: "host-chan", Type: control.NotifySlack}}}
+	startFakeHostService(t, h.handlers())
+	b := newEngineBackend()
+
+	notes, err := b.Notifications(tui.WithHost(context.Background()))
+	if err != nil || len(notes.Channels) != 1 || notes.Channels[0].Name != "host-chan" {
+		t.Fatalf("host notifications %+v, err %v", notes, err)
+	}
+	if _, err := b.NotifyAdd(tui.WithHost(context.Background()), control.NotifyAddArgs{Name: "more", Type: control.NotifySlack}); err != nil {
+		t.Fatal(err)
+	}
+	if system.count(control.NotifyListCommand) != 0 || system.count(control.NotifyAddCommand) != 0 || h.history() != "add" {
+		t.Fatalf("a host call reached a deploy service or missed the host: %v", h.history())
+	}
+}

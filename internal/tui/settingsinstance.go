@@ -52,10 +52,18 @@ func (m *Model) instanceChosen() bool {
 }
 
 // settingsCtx is the context of a call of the page: it names the instance when there are several.
-func (m *Model) settingsCtx() context.Context { return m.engineCtx(m.settingsEngine()) }
+func (m *Model) settingsCtx() context.Context { return m.engineCtx(m.settingsTarget()) }
+
+// settingsTarget is the engine the calls of the page go to: the host for the page of its channels.
+func (m *Model) settingsTarget() string {
+	if m.set.page == pageHostNotify {
+		return engineHost
+	}
+	return m.settingsEngine()
+}
 
 // settingsArgs adds the instance to the command the page hands to sudo.
-func (m *Model) settingsArgs(args []string) []string { return m.engineArgs(m.settingsEngine(), args) }
+func (m *Model) settingsArgs(args []string) []string { return m.engineArgs(m.settingsTarget(), args) }
 
 // needInstance warns that the instance must be chosen first and reports whether it must.
 func (m *Model) needInstance() bool {
@@ -99,7 +107,7 @@ func (m *Model) instanceLines(width int) []string {
 
 // instanceHints is the key that chooses the instance, only where there is a choice.
 func (m *Model) instanceHints() []kittui.Hint {
-	if m.instances() == nil {
+	if m.instances() == nil || m.set.page == pageHostNotify {
 		return nil
 	}
 	return []kittui.Hint{{Action: actInstance, Label: textKeyInstance, Priority: 3}}
