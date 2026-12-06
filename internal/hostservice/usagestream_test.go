@@ -6,9 +6,13 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-kit/hostmetrics"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -21,31 +25,52 @@ const testMemTotal = 4000 * 1024
 // fakeTicker is the clock of every stream of a test service: a tick reaches the stream that takes it first,
 // and asked holds the intervals the streams asked for.
 type fakeTicker struct {
-	ticks chan time.Time
-	asked chan time.Duration
+	ticks   chan time.Time
+	asked   chan time.Duration
+	stopped chan struct{}
+	// failRead makes the measurement of the host fail while set.
+	failRead atomic.Bool
+}
+
+// countSampler is the network measurement of a test service: the n-th call reports n bytes per second.
+type countSampler struct{ calls atomic.Int64 }
+
+func (c *countSampler) Sample(context.Context) (hostmetrics.Snapshot, error) {
+	n := float64(c.calls.Add(1))
+	return hostmetrics.Snapshot{Network: hostmetrics.Network{ReceivedPerSecond: n, SentPerSecond: 2 * n, Available: true}}, nil
 }
 
 // startStreams starts a host service for the peer uid that measures an invented host and ticks only when the
 // test says so.
-func startStreams(t *testing.T, uid uint32) (env, *fakeTicker) {
+func startStreams(t *testing.T, uid uint32) (env, *fakeTicker, *countSampler) {
 	t.Helper()
 	root := t.TempDir()
 	meminfo := "MemTotal: 4000 kB\nMemFree: 1000 kB\nMemAvailable: 3000 kB\nSwapTotal: 0 kB\nSwapFree: 0 kB\n"
+	if err := os.WriteFile(filepath.Join(root, "stat"), []byte("cpu  1 0 1 1 0 0 0 0 0 0\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(filepath.Join(root, "meminfo"), []byte(meminfo), 0o600); err != nil {
 		t.Fatal(err)
 	}
+	ft := &fakeTicker{ticks: make(chan time.Time), asked: make(chan time.Duration, 16), stopped: make(chan struct{}, 16)}
 	src := &usage.Source{ProcRoot: root, Mounts: filepath.Join(root, "no-mounts"),
 		Statfs: func(string) (usage.FSStat, error) { return usage.FSStat{}, errors.New("no file systems") },
-		Pause:  func(context.Context) error { return nil }}
-	ft := &fakeTicker{ticks: make(chan time.Time), asked: make(chan time.Duration, 16)}
+		Pause: func(context.Context) error {
+			if ft.failRead.Load() {
+				return errors.New("the measurement fails")
+			}
+			return nil
+		}}
+	cs := &countSampler{}
 	e := startWith(t, func(net.Conn) (uint32, error) { return uid, nil }, func(c *Config) {
 		c.usage = src
 		c.ticker = func(d time.Duration) (<-chan time.Time, func()) {
 			ft.asked <- d
-			return ft.ticks, func() {}
+			return ft.ticks, func() { ft.stopped <- struct{}{} }
 		}
+		c.sampler = func() sampler { return cs }
 	})
-	return e, ft
+	return e, ft, cs
 }
 
 func (ft *fakeTicker) tick(t *testing.T) {
@@ -135,17 +160,20 @@ func wantQuietLog(t *testing.T, e env) {
 	}
 }
 
-func TestAUsageStreamAnswersRightAwayAndPerTickWithOneLogEntry(t *testing.T) {
-	e, ft := startStreams(t, 4100)
+func TestAUsageStreamAnswersRightAwayAndEveryNthBeatWithOneLogEntry(t *testing.T) {
+	e, ft, _ := startStreams(t, 4100)
 	o := e.stream(t, 3)
-	if u := o.next(t); u.Memory == nil || u.Memory.TotalBytes != testMemTotal {
-		t.Fatalf("first measurement = %+v", u.Memory)
+	first := o.next(t)
+	if first.Memory == nil || first.Memory.TotalBytes != testMemTotal || first.Network == nil {
+		t.Fatalf("first measurement = %+v", first)
 	}
-	ft.wantInterval(t, 3*time.Second)
-	for range 3 {
+	ft.wantInterval(t, measureInterval)
+	// 3 seconds are served as every second beat: measurements 3, 5 and 7 of the hub, and no answer between.
+	for _, want := range []float64{3, 5, 7} {
 		ft.tick(t)
-		if u := o.next(t); u.Memory == nil || u.Memory.TotalBytes != testMemTotal {
-			t.Fatalf("measurement = %+v", u.Memory)
+		ft.tick(t)
+		if u := o.next(t); u.Network == nil || u.Network.ReceivedBytesPerSecond != want {
+			t.Fatalf("measurement = %+v, want %v", u.Network, want)
 		}
 	}
 	if all, _ := e.usageEntries(t, ""); all != 1 {
@@ -158,14 +186,68 @@ func TestAUsageStreamAnswersRightAwayAndPerTickWithOneLogEntry(t *testing.T) {
 	if err := o.result(t); !errors.Is(err, context.Canceled) {
 		t.Fatalf("end = %v", err)
 	}
+}
 
-	def := e.stream(t, 0)
-	def.next(t)
-	ft.wantInterval(t, control.HostUsageStreamDefaultSeconds*time.Second)
+func TestTwoStreamsGetTheSameMeasurementPerBeat(t *testing.T) {
+	e, ft, cs := startStreams(t, 4100)
+	a, b := e.stream(t, 2), e.stream(t, 2)
+	ua, ub := a.next(t), b.next(t)
+	if !reflect.DeepEqual(ua, ub) {
+		t.Fatalf("first: %+v and %+v", ua.Network, ub.Network)
+	}
+	for range 3 {
+		ft.tick(t)
+		ua, ub = a.next(t), b.next(t)
+		if !reflect.DeepEqual(ua, ub) {
+			t.Fatalf("%+v and %+v", ua.Network, ub.Network)
+		}
+	}
+	if got := cs.calls.Load(); got != 4 {
+		t.Fatalf("%d measurements for two streams over four beats", got)
+	}
+}
+
+func TestTheMeasurementStopsWithoutAStreamAndStartsAgain(t *testing.T) {
+	e, ft, cs := startStreams(t, 4100)
+	o := e.stream(t, 2)
+	o.next(t)
+	ft.wantInterval(t, measureInterval)
+	o.cancel()
+	o.result(t)
+	select {
+	case <-ft.stopped:
+	case <-time.After(5 * time.Second):
+		t.Fatal("the measurement runs without a stream")
+	}
+	if got := cs.calls.Load(); got != 1 {
+		t.Fatalf("%d measurements", got)
+	}
+	again := e.stream(t, 2)
+	if u := again.next(t); u.Network == nil || u.Network.ReceivedBytesPerSecond != 2 {
+		t.Fatalf("after the restart: %+v", u.Network)
+	}
+	ft.wantInterval(t, measureInterval)
+}
+
+// A plain request measures on its own, with a sampler of its own, and starts no central measurement.
+func TestAPlainUsageRequestCarriesNetwork(t *testing.T) {
+	e, ft, _ := startStreams(t, 4100)
+	var res control.HostUsageResult
+	if err := e.do(control.HostUsageCommand, nil, &res); err != nil {
+		t.Fatal(err)
+	}
+	if res.Network == nil || res.Network.SentBytesPerSecond != 2*res.Network.ReceivedBytesPerSecond {
+		t.Fatalf("network = %+v", res.Network)
+	}
+	select {
+	case <-ft.asked:
+		t.Fatal("a plain request started the central measurement")
+	default:
+	}
 }
 
 func TestAUsageStreamRefusesAnIntervalOutOfBounds(t *testing.T) {
-	e, _ := startStreams(t, 0)
+	e, _, _ := startStreams(t, 0)
 	for _, seconds := range []int{-1, 1, 61} {
 		wantCode(t, e.stream(t, seconds).result(t), control.CodeInvalid)
 	}
@@ -175,8 +257,8 @@ func TestAUsageStreamRefusesAnIntervalOutOfBounds(t *testing.T) {
 }
 
 func TestARevokedAdministratorLosesTheOpenStream(t *testing.T) {
-	e, ft := startStreams(t, 4100)
-	o := e.stream(t, 0)
+	e, ft, _ := startStreams(t, 4100)
+	o := e.stream(t, 2)
 	o.next(t)
 	revoked := strings.Replace(inventedGroups, "qhost:x:990:example-admin,", "qhost:x:990:", 1)
 	if err := os.WriteFile(e.group, []byte(revoked), 0o600); err != nil {
@@ -192,7 +274,7 @@ func TestARevokedAdministratorLosesTheOpenStream(t *testing.T) {
 // The fifth stream is refused while four are open, a plain request still gets through, and a stream the
 // client closes frees its slot without a tick and without a word in the service log.
 func TestAtMostFourStreamsAreOpenAndAClosedOneFreesItsSlot(t *testing.T) {
-	e, _ := startStreams(t, 0)
+	e, _, _ := startStreams(t, 0)
 	open := make([]*openStream, maxStreams)
 	for i := range open {
 		open[i] = e.stream(t, 0)
@@ -230,7 +312,7 @@ func TestAtMostFourStreamsAreOpenAndAClosedOneFreesItsSlot(t *testing.T) {
 // now and then, so the test repeats it.
 func TestAStopEndsOpenStreamsWithAnError(t *testing.T) {
 	for range 10 {
-		e, _ := startStreams(t, 0)
+		e, _, _ := startStreams(t, 0)
 		streams := []*openStream{e.stream(t, 0), e.stream(t, 0)}
 		for _, o := range streams {
 			o.next(t)
@@ -240,5 +322,28 @@ func TestAStopEndsOpenStreamsWithAnError(t *testing.T) {
 			wantCode(t, o.result(t), control.CodeStopping)
 		}
 		wantQuietLog(t, e)
+	}
+}
+
+// A failed measurement ends the streams that wait for it with an error, in the first and in a later beat, and
+// leaves the hub able to serve the next stream.
+func TestAFailedMeasurementEndsTheStreamsWithAnError(t *testing.T) {
+	e, ft, _ := startStreams(t, 4100)
+	ft.failRead.Store(true)
+	wantCode(t, e.stream(t, 2).result(t), control.CodeInternal)
+	ft.failRead.Store(false)
+
+	a, b := e.stream(t, 2), e.stream(t, 2)
+	a.next(t)
+	b.next(t)
+	ft.failRead.Store(true)
+	ft.tick(t)
+	wantCode(t, a.result(t), control.CodeInternal)
+	wantCode(t, b.result(t), control.CodeInternal)
+	ft.failRead.Store(false)
+
+	c := e.stream(t, 2)
+	if u := c.next(t); u.Memory == nil || u.Memory.TotalBytes != testMemTotal {
+		t.Fatalf("measurement after the failure = %+v", u)
 	}
 }

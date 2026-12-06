@@ -9,7 +9,7 @@ import (
 )
 
 // syncOverview starts what the overview reads when it becomes the area shown, and keeps the stream of the load
-// open only while it is.
+// in line with what shows.
 func (m *Model) syncOverview() tea.Cmd {
 	var cmds []tea.Cmd
 	if show := m.area == areaOverview; show && !m.ov.visible {
@@ -18,7 +18,7 @@ func (m *Model) syncOverview() tea.Cmd {
 	} else if !show {
 		m.ov.visible = false
 	}
-	return tea.Batch(append(cmds, m.syncUsage(), m.usageCmd())...)
+	return tea.Batch(append(cmds, m.usageCmd())...)
 }
 
 // readHostProposalsOnce reads the proposals of the host service unless a read is under way.

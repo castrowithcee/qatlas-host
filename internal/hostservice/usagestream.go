@@ -18,7 +18,10 @@ const maxStreams = 4
 
 // usageStream is a started stream of the load of the host; it holds one of the maxStreams slots.
 type usageStream struct {
-	interval time.Duration
+	// every is the n of "every n-th measurement"; values and leave belong to the subscription at the hub.
+	every  int
+	values <-chan usageResult
+	leave  func()
 }
 
 func realTicker(d time.Duration) (<-chan time.Time, func()) {
@@ -26,11 +29,21 @@ func realTicker(d time.Duration) (<-chan time.Time, func()) {
 	return t.C, t.Stop
 }
 
+// readUsage measures on its own, without the hub: a fresh sampler is primed, so the network rate of an
+// answer is the traffic during the CPU measurement of about 200 ms.
 func (s *server) readUsage(ctx context.Context, _ json.RawMessage) (any, error) {
-	return s.usageSource.Read(ctx)
+	sp := s.newSampler()
+	if sp != nil {
+		_, _ = sp.Sample(ctx)
+	}
+	return s.measureUsage(ctx, sp)
 }
 
-// startUsageStream takes a slot for a stream and measures its first answer. The caller serves the rest of the
+// firstWait bounds the wait for the first measurement of a stream.
+const firstWait = 10 * time.Second
+
+// startUsageStream takes a slot for a stream, subscribes it to the central measurement and returns the first
+// measurement as its answer. A stream with an interval that is no multiple of the beat gets the next longer one. The caller serves the rest of the
 // stream and frees the slot.
 func (s *server) startUsageStream(c *call) (any, error) {
 	var a control.HostUsageStreamArgs
@@ -51,11 +64,17 @@ func (s *server) startUsageStream(c *call) (any, error) {
 	if full {
 		return nil, control.NewError(control.CodeBusy, fmt.Sprintf("%d usage streams are open, the most the service serves at once", maxStreams))
 	}
-	c.stream = &usageStream{interval: time.Duration(seconds) * time.Second}
-	return s.usageSource.Read(context.Background())
+	values, leave := s.hub.subscribe()
+	c.stream = &usageStream{every: (seconds*int(time.Second) + int(measureInterval) - 1) / int(measureInterval), values: values, leave: leave}
+	select {
+	case r := <-values:
+		return r.u, r.err
+	case <-time.After(firstWait):
+		return nil, control.NewError(control.CodeInternal, "the first measurement did not arrive")
+	}
 }
 
-// streamUsage sends first and then one measurement per tick. It ends silently when the peer closes the
+// streamUsage sends first and then every every-th measurement of the hub. It ends silently when the peer closes the
 // connection or a write fails, and with an error when the service stops or the peer is no administrator any
 // more. The one log entry of the stream is written already; it frees the slot of the stream.
 func (s *server) streamUsage(ctx context.Context, conn net.Conn, br *bufio.Reader, uid uint32, st *usageStream, first control.Response) {
@@ -63,6 +82,7 @@ func (s *server) streamUsage(ctx context.Context, conn net.Conn, br *bufio.Reade
 	s.conns[conn] = true
 	s.mu.Unlock()
 	defer func() {
+		st.leave()
 		s.mu.Lock()
 		s.streams--
 		s.mu.Unlock()
@@ -79,14 +99,15 @@ func (s *server) streamUsage(ctx context.Context, conn net.Conn, br *bufio.Reade
 		defer close(gone)
 		_, _ = br.ReadByte()
 	}()
-	ticks, stop := s.ticker(st.interval)
-	defer stop()
-	measure := control.Command{Handle: s.readUsage}
-	for {
+	for n := 1; ; n++ {
+		var r usageResult
 		select {
 		case <-ctx.Done():
 		case <-gone:
-		case <-ticks:
+		case r = <-st.values:
+			if r.err == nil && n%st.every != 0 {
+				continue
+			}
 		}
 		var resp control.Response
 		select {
@@ -98,7 +119,7 @@ func (s *server) streamUsage(ctx context.Context, conn net.Conn, br *bufio.Reade
 			if !s.admitted(uid) {
 				resp = failure(control.ErrNotAdmin())
 			} else {
-				resp = s.run(measure, &call{uid: uid})
+				resp = s.run(control.Command{Handle: func(context.Context, json.RawMessage) (any, error) { return r.u, r.err }}, &call{uid: uid})
 			}
 		}
 		if !s.respond(conn, resp) || !resp.OK {
