@@ -108,10 +108,10 @@ type Model struct {
 	deploy  DeploySetup
 	// notSetUp is set while the deploy service does not exist; the areas that need it show how to set it up.
 	notSetUp bool
-	// keys is the key table with the pages of its actions; allKeys is the same table without pages.
-	keys, allKeys *kittui.Keymap
-	text          kittui.Translator
-	lang          i18n.Lang
+	// keys is the key table with the pages of its actions.
+	keys *kittui.Keymap
+	text kittui.Translator
+	lang i18n.Lang
 	// outage is the state of a deploy service that is set up but does not answer.
 	outage
 	// diagnosing is set while a diagnostic package is being collected.
@@ -240,11 +240,11 @@ type Model struct {
 }
 
 func newModel(c config) (*Model, error) {
-	keys, all, err := newKeymaps(c.charset)
+	keys, err := newKeymaps(c.charset)
 	if err != nil {
 		return nil, err
 	}
-	text, err := kittui.NewTranslator(c.lang, catalog(), all)
+	text, err := kittui.NewTranslator(c.lang, catalog(), keys)
 	if err != nil {
 		return nil, err
 	}
@@ -252,7 +252,7 @@ func newModel(c config) (*Model, error) {
 	if err != nil {
 		return nil, err
 	}
-	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, allKeys: all, text: text, lang: c.lang,
+	m := &Model{ctx: c.ctx, backend: c.backend, folders: c.folders, deploy: c.deploy, keys: keys, text: text, lang: c.lang,
 		prefs: c.prefs, savePrefs: c.savePrefs,
 		loc: c.loc, themes: themes, theme: c.theme, profile: c.profile, charset: c.charset, area: areaOverview,
 		tones: map[string]kittui.TextStyle{}, rows: map[kittui.ItemID]stackRow{},
