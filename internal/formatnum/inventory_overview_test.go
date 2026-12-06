@@ -41,6 +41,7 @@ var overview = map[string]struct {
 	"/etc/qhost-deploy/window.json":                              {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost-deploy/backup.json":                              {Reason: "a file below /etc, which no service keeps data in"},
 	"/etc/qhost/schedule.json":                                   {Reason: "a file below /etc, which no service keeps data in"},
+	"/var/spool/qhost-events/<instance>/<time>-<id>.json":        {Reason: "events a deploy instance hands to the host service, removed once read; no state folder"},
 	"/etc/qhost-hook/config.json":                                {Reason: "a file below /etc, which no service keeps data in"},
 	".qatlas/qhost/<stack>.yaml":                                 {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
 	".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)":   {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
