@@ -27,13 +27,15 @@ import (
 const noticeToken = "notice-token-not-real"
 
 type noticeEnv struct {
-	dir    string
-	srv    *httptest.Server
-	opts   notify.Options
-	logs   *bytes.Buffer
-	mu     sync.Mutex
-	bodies []string
-	status int
+	dir string
+	// eventDir is the drop folder for the host service; empty means none.
+	eventDir string
+	srv      *httptest.Server
+	opts     notify.Options
+	logs     *bytes.Buffer
+	mu       sync.Mutex
+	bodies   []string
+	status   int
 }
 
 func newNoticeEnv(t *testing.T) *noticeEnv {
@@ -66,7 +68,7 @@ func (e *noticeEnv) start(t *testing.T) *notifyService {
 		t.Fatal(err)
 	}
 	log := slog.New(redactHandler{next: slog.NewTextHandler(&lockedWriter{mu: &e.mu, w: e.logs}, nil), r: &secrets})
-	n, err := newNotifyService(e.dir, store, e.opts, &secrets, "test", nil, log)
+	n, err := newNotifyService(e.dir, e.eventDir, store, e.opts, &secrets, "test", nil, log)
 	if err != nil {
 		t.Fatal(err)
 	}

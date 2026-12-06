@@ -31,3 +31,25 @@ func (f *fakeBackend) NotifySet(ctx context.Context, args control.NotifySetArgs)
 	}
 	return control.NotifyChannelInfo{}, control.NewError(control.CodeNotFound, "no such channel")
 }
+
+func (f *fakeBackend) NotifyFollow(ctx context.Context) (control.NotifyFollowInfo, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.followErr != nil {
+		return control.NotifyFollowInfo{}, f.followErr
+	}
+	return control.NotifyFollowInfo{FollowHost: f.followBy[callTarget(ctx)]}, nil
+}
+
+func (f *fakeBackend) NotifyFollowSet(ctx context.Context, follow bool) (control.NotifyFollowInfo, error) {
+	if err := f.actCtx(ctx, "notifyfollow", map[bool]string{true: "on", false: "off"}[follow]); err != nil {
+		return control.NotifyFollowInfo{}, err
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.followBy == nil {
+		f.followBy = map[string]bool{}
+	}
+	f.followBy[callTarget(ctx)] = follow
+	return control.NotifyFollowInfo{FollowHost: follow}, nil
+}

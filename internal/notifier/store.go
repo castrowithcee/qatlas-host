@@ -312,5 +312,8 @@ func CheckFormats(stateDir string) []error {
 	if err := formatnum.CheckFile(filepath.Join(stateDir, seenFile), "schema", fileSchema, seenOlder...); err != nil {
 		errs = append(errs, err)
 	}
+	if err := formatnum.CheckFile(filepath.Join(stateDir, FollowFile), "schema", followSchema); err != nil {
+		errs = append(errs, err)
+	}
 	return errs
 }
