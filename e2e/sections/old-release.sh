@@ -398,18 +398,18 @@ or_state_format() {
 # and that the one that chose update-available has check-failed and patch-available while the first has neither.
 or_notify_extended() {
 	step 'the channel added by the old release for failed has not-ready and ready after the update'
-	line=$(qd notify list | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list)"
+	line=$(qd notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list --engine system)"
 	printf '%s' "$line" | grep -q 'failed' || fail "the channel oldhook lost failed: $line"
 	printf '%s' "$line" | grep -q 'not-ready' || fail "the channel oldhook has no not-ready after the update: $line"
 	printf '%s' "$line" | grep -Eq '(^|[ ,])ready($|[ ,])' || fail "the channel oldhook has no ready after the update: $line"
 	if printf '%s' "$line" | grep -q 'check-failed'; then fail "the channel oldhook, which has no update-available, got check-failed: $line"; fi
 	step 'the channel added by the old release for update-available has check-failed after the update'
-	line=$(qd notify list | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd notify list)"
+	line=$(qd notify list --engine system | grep '^oldupdates ') || fail "the channel oldupdates is gone after the update: $(qd notify list --engine system)"
 	printf '%s' "$line" | grep -q 'update-available' || fail "the channel oldupdates lost update-available: $line"
 	printf '%s' "$line" | grep -q 'check-failed' || fail "the channel oldupdates has no check-failed after the update: $line"
 	step 'the channel added by the old release for update-available has patch-available after the update, the one for failed alone has not'
 	printf '%s' "$line" | grep -q 'patch-available' || fail "the channel oldupdates has no patch-available after the update: $line"
-	line=$(qd notify list | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list)"
+	line=$(qd notify list --engine system | grep '^oldhook ') || fail "the channel oldhook is gone after the update: $(qd notify list --engine system)"
 	if printf '%s' "$line" | grep -q 'patch-available'; then fail "the channel oldhook, which has no update-available, got patch-available: $line"; fi
 }
 
@@ -417,7 +417,7 @@ or_notify_extended() {
 # shows send_logs=on only for a channel that has it on.
 or_notify_logs_off() {
 	step 'the channels added by the old release have the container log lines off after the update'
-	out=$(qd notify list) || fail "notify list failed after the update: $out"
+	out=$(qd notify list --engine system) || fail "notify list failed after the update: $out"
 	printf '%s\n' "$out" | grep -q '^oldhook ' || fail "the channel oldhook is gone after the update: $out"
 	if printf '%s\n' "$out" | grep -q 'send_logs'; then fail "a channel of $old_release has send_logs on after the update: $out"; fi
 }
