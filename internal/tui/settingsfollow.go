@@ -14,12 +14,11 @@ import (
 // Whether a deploy service follows the channels of the host is shown on its Notifications page and switched there.
 // The service keeps the setting; only root switches it, so without root the change runs `notify follow` through sudo.
 
-// actFollowHost switches the following; a sign, since every letter is the key of an action already. Its key is the
-// one of actFollow, which acts on other pages only.
+// actFollowHost switches the following.
 const actFollowHost kittui.ActionID = "followhost"
 
 func followHostKeys() []kittui.Action {
-	return []kittui.Action{act(actFollowHost, kittui.LevelLetter, textKeyFollowHost, "~")}
+	return []kittui.Action{act(actFollowHost, kittui.LevelLetter, textKeyFollowHost, "F")}
 }
 
 // notifyPage is the read of the page: the channels and, when the service knows the setting, whether it follows.
