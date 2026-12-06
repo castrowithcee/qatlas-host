@@ -14,7 +14,7 @@ const formWindowHost formKind = formFileCopy + 1
 
 // windowHostForm is the form of the host window, filled from what the page read.
 func (m *Model) windowHostForm() *settingsForm {
-	return m.windowFields(formWindowHost, textTitleWindowHost, m.hostWindowBase())
+	return m.windowFields(formWindowHost, textTitleWindowHost, m.hostWindowBase(), m.scheduleFields()...)
 }
 
 // showWindowPage makes the window page its form again once a form that covered it is closed. Until the read is
@@ -29,7 +29,7 @@ func (m *Model) showWindowPage() {
 // windowHead are the lines above the host window form: the instance, what the host window says besides its
 // values, and with several services each of them with the window that applies to it.
 func (m *Model) windowHead(width int) []string {
-	lines := m.instanceLines(width)
+	lines := append(m.instanceLines(width), m.scheduleLines(width)...)
 	multi := len(m.set.windows) > 1
 	for _, w := range m.set.windows {
 		host := w.err == nil && w.res.Origin == control.WindowOriginHost
