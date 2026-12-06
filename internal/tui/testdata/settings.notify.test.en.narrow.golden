@@ -3,12 +3,12 @@
   ‹+2 Maintenance window(Notifications)Webhooks +3›     
 ────────────────────────────────────────────────────────
        [ d remove ] [ s send test ] [ e edit ] [ n add ]
+  This instance sends through its own channels below,   
+  not through those of the host.                        
   NAME      TYPE     EVENTS              TARGET         
   ──────────────────────────────────────────────────────
-> ops-hook  webhook  failed,rolled-back  -              
-  ops-mail  smtp     all                 mail.example.t…
-  ╔═ Notifications ══════════════════════════════════╗  
-  ║ ⚠ Send a test message through ops-hook?          ║  
+> ╔═ Notifications ══════════════════════════════════╗  
+  ║ ⚠ Send a test message through ops-hook?          ║t…
   ║                                                  ║  
   ║ One short message is sent to the channel,        ║  
   ║ without retries.                                 ║  

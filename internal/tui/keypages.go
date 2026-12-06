@@ -44,6 +44,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actFetch:        {onStacks},
 	actRemote:       {onStacks},
 	actFollow:       {onStacks},
+	actFollowHost:   {onNotify},
 	actMerge:        {onStacks},
 	actRekey:        {onStacks},
 	actSecure:       {onStacks},

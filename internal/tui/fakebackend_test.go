@@ -33,13 +33,16 @@ type fakeBackend struct {
 	deployLogs    map[string][]control.DeployLogEntry
 	deployLogArgs []string
 	notifyBy      map[string][]control.NotifyChannelInfo
-	status        control.StatusResult
-	stacks        control.StacksResult
-	check         control.StacksCheckResult
-	updates       control.UpdatesResult
-	runs          control.RunsResult
-	statusErr     error
-	stacksErr     error
+	// followBy is whether the instance of an engine follows the host, "" for the only instance; followErr fails the read.
+	followBy  map[string]bool
+	followErr error
+	status    control.StatusResult
+	stacks    control.StacksResult
+	check     control.StacksCheckResult
+	updates   control.UpdatesResult
+	runs      control.RunsResult
+	statusErr error
+	stacksErr error
 	// logs, changelogs and backups answer by run ID or stack name; an error set for the key fails that call.
 	logs       map[string]string
 	changelogs map[string]control.ChangelogResult

@@ -2,12 +2,12 @@
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
    Allgemein   Zugangsdaten   Wartungsfenster  (Benachrichtigungen)  Webhooks   Backups   Host-Kanäle   Speicher        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                         [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
+                                       [ ~ Host folgen ] [ d entfernen ] [ s Test senden ] [ e ändern ] [ n hinzufügen ]
+  Diese Instanz sendet über ihre eigenen Kanäle unten, nicht über die des Hosts.                                        
   NAME      TYP      EREIGNISSE          WARTEZEIT  ZIEL                                                                
   ───────────────────────────────────────────────────────────────────────────────────────────                           
 > ops-hook  webhook  failed,rolled-back  0 s        -                                                                   
   ops-mail  smtp     alle                60 s       mail.example.test:587 -> ops@example.test                           
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

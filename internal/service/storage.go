@@ -17,6 +17,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploylog"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
 
 // The keys of the stores of an instance, as the inventory of stored formats names them below the state
@@ -39,6 +40,7 @@ var storagePlainFiles = []struct{ key, name string }{
 	{"sources.json", "Stack sources"},
 	{"window.json", "Maintenance window"},
 	{"sizes.json", "Stack sizes"},
+	{notifier.FollowFile, "Following the host channels"},
 }
 
 // storageService answers the storage commands for the stores of one instance.
