@@ -21,9 +21,11 @@ type fakeHost struct {
 	calls   []string
 	enabled bool
 	active  bool
-	failOn  string
-	host    Host
-	channel channelState
+	// hostActive is whether the host service runs.
+	hostActive bool
+	failOn     string
+	host       Host
+	channel    channelState
 }
 
 // channelState is the owner and mode the fake host reports for /run/qhost-deploy, where the test user owns the
@@ -96,6 +98,11 @@ func (f *fakeHost) run(_ context.Context, name string, args ...string) error {
 			return errors.New("disabled")
 		}
 		return nil
+	case line == "systemctl is-active --quiet qhost.service":
+		if !f.hostActive {
+			return errors.New("inactive")
+		}
+		return nil
 	case line == "systemctl is-active --quiet qhost-deploy":
 		if !f.active {
 			return errors.New("inactive")
@@ -109,6 +116,7 @@ func (f *fakeHost) run(_ context.Context, name string, args ...string) error {
 		if err := os.MkdirAll(filepath.Join(f.root, "run/qhost-deploy"), 0o755); err != nil {
 			f.t.Fatal(err)
 		}
+		f.makeEventFolders(line)
 	case line == "systemctl enable --now qhost-deploy":
 		f.enabled, f.active = true, true
 	}
@@ -133,14 +141,16 @@ func TestSetupCreatesEverythingAndRepeatsWithoutChange(t *testing.T) {
 	want := []string{
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf",
 		"systemctl daemon-reload",
+		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl enable --now qhost-deploy",
 	}
 	if !slices.Equal(f.calls, want) {
 		t.Fatalf("commands run:\n%v\nwant\n%v", f.calls, want)
 	}
-	if got := len(plan.Commands()); got != len(want)+3 {
-		t.Fatalf("the plan lists %d steps, want %d: %v", got, len(want)+3, plan.Commands())
+	if got := len(plan.Commands()); got != len(want)+4 {
+		t.Fatalf("the plan lists %d steps, want %d: %v", got, len(want)+4, plan.Commands())
 	}
+
 	if i, j := slices.Index(plan.Commands(), "mkdir /etc/qhost-deploy (root, mode 0755)"), slices.Index(plan.Commands(), "systemctl enable --now qhost-deploy"); i < 0 || i > j {
 		t.Fatalf("the plan does not create the configuration folder before the start: %v", plan.Commands())
 	}
@@ -281,6 +291,21 @@ func TestPlanNeverAddsTheServiceUserToQhost(t *testing.T) {
 	for _, c := range p.Commands() {
 		if strings.Contains(c, "groups qhost") || strings.Contains(c, "-G qhost") {
 			t.Errorf("command %q touches the group qhost", c)
+		}
+	}
+}
+
+// makeEventFolders makes the folders of the events rule when line creates it, like the real systemd-tmpfiles.
+func (f *fakeHost) makeEventFolders(line string) {
+	conf, ok := strings.CutPrefix(line, "systemd-tmpfiles --create ")
+	if !ok || !strings.HasSuffix(conf, "qhost-events.conf") {
+		return
+	}
+	for _, l := range strings.Split(f.read(conf), "\n") {
+		if fields := strings.Fields(l); len(fields) > 1 && fields[0] == "d" {
+			if err := os.MkdirAll(filepath.Join(f.root, fields[1]), 0o755); err != nil {
+				f.t.Fatal(err)
+			}
 		}
 	}
 }

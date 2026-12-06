@@ -12,6 +12,7 @@ import (
 	"os"
 	"path"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -394,11 +395,17 @@ func (h Host) hookRule(groups map[string]group, accounts map[string]account, ext
 // ReadWritePaths= as optional, so under ProtectSystem=strict a folder made after its start stays read-only to it.
 // try-restart leaves a stopped service stopped.
 func (h Host) addHookRule(ctx context.Context, plan *Plan, rule []byte, dirs []string) {
-	changed := h.differs(HookTmpfilesConf, rule)
+	h.addFolderRule(ctx, plan, HookTmpfilesConf, rule, dirs, hookDeployUnit)
+}
+
+// addFolderRule is addHookRule for any tmpfiles file: unitOf names the unit that lists a folder in
+// ReadWritePaths=, empty for a folder no unit lists, and nil restarts no unit.
+func (h Host) addFolderRule(ctx context.Context, plan *Plan, conf string, rule []byte, dirs []string, unitOf func(dir string) string) {
+	changed := h.differs(conf, rule)
 	if changed {
 		plan.Steps = append(plan.Steps, Step{
-			Command: "write " + HookTmpfilesConf + " (mode 0644): " + strings.ReplaceAll(strings.TrimSpace(string(rule)), "\n", "; "),
-			do:      func(context.Context) error { return h.write(HookTmpfilesConf, rule) }})
+			Command: "write " + conf + " (mode 0644): " + strings.ReplaceAll(strings.TrimSpace(string(rule)), "\n", "; "),
+			do:      func(context.Context) error { return h.write(conf, rule) }})
 	}
 	missing := false
 	var restart []string
@@ -407,12 +414,15 @@ func (h Host) addHookRule(ctx context.Context, plan *Plan, rule []byte, dirs []s
 			continue
 		}
 		missing = true
-		if unit := hookDeployUnit(d); unit != "" && h.run(ctx, "systemctl", "is-active", "--quiet", unit) == nil {
+		if unitOf == nil {
+			continue
+		}
+		if unit := unitOf(d); unit != "" && h.run(ctx, "systemctl", "is-active", "--quiet", unit) == nil && !slices.Contains(restart, unit) {
 			restart = append(restart, unit)
 		}
 	}
 	if changed || missing {
-		args := []string{"--create", HookTmpfilesConf}
+		args := []string{"--create", conf}
 		plan.Steps = append(plan.Steps, Step{Command: "systemd-tmpfiles " + strings.Join(args, " "),
 			do: func(ctx context.Context) error { return h.run(ctx, "systemd-tmpfiles", args...) }})
 	}
@@ -423,8 +433,11 @@ func (h Host) addHookRule(ctx context.Context, plan *Plan, rule []byte, dirs []s
 }
 
 // hookDeployUnit is the deploy unit that reads the marker folder dir; empty for /run/qhost-hook itself.
-func hookDeployUnit(dir string) string {
-	name, ok := strings.CutPrefix(dir, HookRunDir+"/")
+func hookDeployUnit(dir string) string { return folderDeployUnit(dir, HookRunDir) }
+
+// folderDeployUnit is the deploy unit of the instance whose folder dir is below parent; empty for parent itself.
+func folderDeployUnit(dir, parent string) string {
+	name, ok := strings.CutPrefix(dir, parent+"/")
 	if !ok {
 		return ""
 	}
