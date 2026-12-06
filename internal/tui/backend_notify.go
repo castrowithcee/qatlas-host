@@ -26,3 +26,10 @@ func (b *ChannelBackend) NotifyFollowSet(ctx context.Context, follow bool) (res 
 	err = b.call(ctx, control.NotifyFollowSetCommand, control.NotifyFollowArgs{FollowHost: &follow}, &res)
 	return res, err
 }
+
+// NotifyFollowAllow lists a rootless instance, by user, at the host service as one that may follow the channels of
+// the host, or takes it off the list.
+func (b *ChannelBackend) NotifyFollowAllow(ctx context.Context, user string, allowed bool) error {
+	return b.call(ctx, control.NotifyFollowAllowCommand, control.NotifyFollowAllowArgs{User: user, Allowed: &allowed},
+		&control.NotifyFollowAllowedResult{})
+}

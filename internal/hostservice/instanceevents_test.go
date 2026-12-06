@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 	"syscall"
 	"testing"
 	"time"
@@ -44,17 +45,29 @@ func dropPasswd(t *testing.T) string {
 
 // pickupEnv is a pickup over a fresh root whose events are recorded instead of sent.
 type pickupEnv struct {
-	root string
-	p    *eventPickup
-	logs *lockedBuffer
-	sent []notifier.Event
-	now  time.Time
+	root   string
+	follow *notifier.FollowAllow
+	p      *eventPickup
+	logs   *lockedBuffer
+	sent   []notifier.Event
+	now    time.Time
 }
 
 func newPickupEnv(t *testing.T) *pickupEnv {
 	t.Helper()
 	e := &pickupEnv{root: filepath.Join(t.TempDir(), "drops"), logs: &lockedBuffer{}, now: time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)}
-	e.p = &eventPickup{root: e.root, db: admins.Database{Passwd: dropPasswd(t)},
+	follow, err := notifier.OpenFollowAllow(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The invented instances may follow the host unless a test says otherwise.
+	for _, u := range []string{aliceDrop, malloryDrop, ghostDrop} {
+		if _, err := follow.Set(u, true); err != nil {
+			t.Fatal(err)
+		}
+	}
+	e.follow = follow
+	e.p = &eventPickup{root: e.root, db: admins.Database{Passwd: dropPasswd(t)}, follow: follow,
 		submit: func(ev notifier.Event) bool { e.sent = append(e.sent, ev); return true },
 		now:    func() time.Time { return e.now }, log: slog.New(slog.NewTextHandler(e.logs, nil)),
 		quota: map[string]eventQuota{}, stuck: map[string]map[string]bool{}, warned: map[string]bool{}}
@@ -266,7 +279,14 @@ func TestTheServiceRunsWithoutDropFoldersAndPicksUpAtTheStart(t *testing.T) {
 		t.Fatal(err)
 	}
 	writeFile(t, foreign, eventBytes(t, "web"))
-	e := startCfg(t, func(net.Conn) (uint32, error) { return 0, nil }, func(_ string, c *Config) {
+	e := startCfg(t, func(net.Conn) (uint32, error) { return 0, nil }, func(stateDir string, c *Config) {
+		follow, err := notifier.OpenFollowAllow(stateDir)
+		if err == nil {
+			_, err = follow.Set(malloryDrop, true)
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
 		c.notifySender, c.InstanceEvents, c.PasswdFile = &fakeSender{}, root, dropPasswd(t)
 	})
 	deadline := time.Now().Add(10 * time.Second)
@@ -298,5 +318,73 @@ func TestTheOriginOfAnEventIsItsFolderAndTheSystemInstanceHasNone(t *testing.T) 
 		if ev.Instance != aliceDrop && !(os.Getuid() == 0 && ev.Instance == "") {
 			t.Fatalf("origin = %q", ev.Instance)
 		}
+	}
+}
+
+func TestTheFolderOfAnInstanceThatMayNotFollowIsEmptiedUnreadWithOneReport(t *testing.T) {
+	const erin = "example-erin"
+	e := newPickupEnv(t)
+	dir := e.folder(t, erin)
+	drop(t, dir, notifier.Event{Type: notifier.EventFailed, Stack: "web"})
+	drop(t, dir, notifier.Event{Type: notifier.EventFailed, Stack: "api"})
+	e.p.pickup()
+	if len(e.sent) != 0 || len(dropNames(t, dir)) != 0 {
+		t.Fatalf("sent = %+v, left = %v", e.sent, dropNames(t, dir))
+	}
+	drop(t, dir, notifier.Event{Type: notifier.EventFailed, Stack: "web"})
+	e.p.pickup()
+	if n := strings.Count(e.logs.String(), "not allowed to follow"); n != 1 || strings.Contains(e.logs.String(), "web") {
+		t.Fatalf("report count %d, log %s", n, e.logs.String())
+	}
+	if len(e.sent) != 0 || len(dropNames(t, dir)) != 0 {
+		t.Fatalf("sent = %+v, left = %v", e.sent, dropNames(t, dir))
+	}
+	// Once listed, the files are read and sent with their origin.
+	if _, err := e.follow.Set(erin, true); err != nil {
+		t.Fatal(err)
+	}
+	drop(t, dir, notifier.Event{Type: notifier.EventFailed, Stack: "web"})
+	e.p.pickup()
+	// erin has no account in the invented passwd file, so the file is discarded after the owner check, not sent.
+	if len(dropNames(t, dir)) != 0 || len(e.sent) != 0 {
+		t.Fatalf("sent = %+v, left = %v", e.sent, dropNames(t, dir))
+	}
+	if !strings.Contains(e.logs.String(), "is discarded") {
+		t.Fatalf("a listed instance was not read: %s", e.logs.String())
+	}
+	// Taken off again, a new report is made for it.
+	if _, err := e.follow.Set(erin, false); err != nil {
+		t.Fatal(err)
+	}
+	drop(t, dir, notifier.Event{Type: notifier.EventFailed, Stack: "web"})
+	e.p.pickup()
+	if n := strings.Count(e.logs.String(), "not allowed to follow"); n != 2 {
+		t.Fatalf("report count %d", n)
+	}
+}
+
+func TestEventsOfAListedInstanceAreSentAndTheListNeedsRootToChange(t *testing.T) {
+	var peer atomic.Uint32
+	e := startNotify(t, &peer, &fakeSender{})
+	allow := true
+	for _, uid := range []uint32{4100, 4102} {
+		peer.Store(uid)
+		code := control.CodeNotRoot
+		if uid == 4102 {
+			code = control.CodeNotAdmin
+		}
+		wantCode(t, e.do(control.NotifyFollowAllowCommand, control.NotifyFollowAllowArgs{User: "example-admin", Allowed: &allow}, nil), code)
+	}
+	peer.Store(0)
+	for _, bad := range []control.NotifyFollowAllowArgs{{User: "system", Allowed: &allow}, {User: "../x", Allowed: &allow}, {User: "example-admin"}, {Allowed: &allow}} {
+		wantCode(t, e.do(control.NotifyFollowAllowCommand, bad, nil), control.CodeBadRequest)
+	}
+	var res control.NotifyFollowAllowedResult
+	if err := e.do(control.NotifyFollowAllowCommand, control.NotifyFollowAllowArgs{User: "example-admin", Allowed: &allow}, &res); err != nil || len(res.Users) != 1 {
+		t.Fatalf("allow = %+v, %v", res, err)
+	}
+	peer.Store(4100)
+	if err := e.do(control.NotifyFollowAllowedCommand, nil, &res); err != nil || len(res.Users) != 1 || res.Users[0] != "example-admin" {
+		t.Fatalf("allowed = %+v, %v", res, err)
 	}
 }

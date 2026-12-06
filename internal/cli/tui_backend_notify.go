@@ -16,5 +16,17 @@ func (b *engineBackend) NotifyFollow(ctx context.Context) (control.NotifyFollowI
 }
 
 func (b *engineBackend) NotifyFollowSet(ctx context.Context, follow bool) (control.NotifyFollowInfo, error) {
-	return onInstance(b, ctx, func(c *tui.ChannelBackend) (control.NotifyFollowInfo, error) { return c.NotifyFollowSet(ctx, follow) })
+	t, err := folders.instanceEngine(tui.EngineOf(ctx))
+	if err != nil {
+		return control.NotifyFollowInfo{}, routeFailure(err)
+	}
+	user := ""
+	if t.inst != nil {
+		user = t.inst.User()
+	}
+	return switchFollow(user, follow,
+		func(allowed bool) error {
+			return b.channel(engineTarget{host: true}).NotifyFollowAllow(ctx, user, allowed)
+		},
+		func(on bool) (control.NotifyFollowInfo, error) { return b.channel(t).NotifyFollowSet(ctx, on) })
 }

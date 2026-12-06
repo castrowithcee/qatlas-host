@@ -63,7 +63,7 @@ Example:
 - A service that follows hands its events to the host service and sends none through its own channels, which stay and rest. 'on' needs the drop folder of the host service.
 - Without an argument it shows the setting; on and off switch it and need sudo.
 - --engine names the service. Without it the command reaches the service of the system engine, else the only one.
-- A new service of the system engine follows the host; the instance of a rootless engine keeps its own channels.
+- A new service of the system engine follows the host; the instance of a rootless engine keeps its own channels. The following of a rootless instance takes effect only after an administrator switches it on with sudo: 'on' first lists the instance at the host service, then sets it; 'off' resets it first, then removes the entry. If the second step fails the message names the state and the command that repeats it.
 
 Example:
   sudo qhost notify follow off --engine system`,
