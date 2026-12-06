@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -183,6 +184,7 @@ func TestWindowApproveWithoutAnEngineSetsTheHostWindowFile(t *testing.T) {
 	if err != nil || !ok || w.Start != 90 || w.Zone != "UTC" || w.Days.Names()[0] != "sat" || !env.result.Applied {
 		t.Fatalf("host window = %+v, %v, %v; result %+v", w, ok, err, env.result)
 	}
+	requireAnchor(t, 23*60+30, "fri")
 	for _, want := range []string{"the host window would change", `"03:00"`, `"01:30"`} {
 		if !strings.Contains(stderr, want) {
 			t.Errorf("stderr lacks %q:\n%s", want, stderr)
@@ -190,6 +192,15 @@ func TestWindowApproveWithoutAnEngineSetsTheHostWindowFile(t *testing.T) {
 	}
 	if got := decodeObject(t, stdout); got["origin"] != "host" || got["start"] != "01:30" {
 		t.Errorf("output = %s", stdout)
+	}
+}
+
+// requireAnchor checks that the approval moved the anchor one gap before the new start of the deployment place.
+func requireAnchor(t *testing.T, minutes int, firstDay string) {
+	t.Helper()
+	sc, _, err := schedule.Read(schedulePaths())
+	if err != nil || sc.Anchor != minutes || sc.Days.Names()[0] != firstDay {
+		t.Errorf("schedule = %+v, %v", sc, err)
 	}
 }
 

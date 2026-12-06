@@ -48,6 +48,8 @@ func TestEveryLocalReadEntryHasACallAndNoOtherDoes(t *testing.T) {
 func TestCallsAnswerWhatTheCommandsPrint(t *testing.T) {
 	useHostFixture(t, 0)
 	dir := hostFileTree(t)
+	useHostWindow(t)
+	sameAsCommand(t, "host.schedule.show", `{}`, "schedule", "show")
 	sameAsCommand(t, "host.users.list", `{}`, "host", "users")
 	sameAsCommand(t, "host.users.show", `{"name":"demo-admin"}`, "host", "user", "demo-admin")
 	sameAsCommand(t, "host.groups.list", `{}`, "host", "groups")
