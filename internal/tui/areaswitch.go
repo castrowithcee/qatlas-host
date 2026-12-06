@@ -67,11 +67,11 @@ func (m *Model) rekey() tea.Cmd {
 	if n == m.keyAreas || m.set == nil {
 		return nil
 	}
-	keys, all, err := newKeymaps(m.charset, n)
+	keys, err := newKeymaps(m.charset, n)
 	if err != nil {
 		return nil
 	}
-	m.keys, m.allKeys, m.keyAreas = keys, all, n
+	m.keys, m.keyAreas = keys, n
 	return m.relocalize(m.lang)
 }
 
