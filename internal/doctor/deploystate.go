@@ -70,7 +70,7 @@ func (e Env) storedState(title, target string, sc stateScope, extra func() []err
 func refusalsOf(errs []error) []control.StateRefusal {
 	out := make([]control.StateRefusal, len(errs))
 	for i, err := range errs {
-		out[i] = service.RefusalOf(err)
+		out[i] = control.RefusalOf(err)
 	}
 	return out
 }
