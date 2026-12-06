@@ -15,11 +15,15 @@ window_log() {
 	docker exec "$host" journalctl -u qhost-deploy --no-pager -o cat
 }
 
-# window_turns prints the times, in microseconds, at which the deploy service unit $1 began and ended its turn in the
-# line of heavy tasks since $2 (seconds since the epoch), one per line.
+# window_turns prints the times, in milliseconds since the epoch, at which the deploy service unit $1 began and ended
+# its turn in the line of heavy tasks since $2 (seconds since the epoch), one per line. It takes the time the service
+# logged: journald stamps a line when it reads it, and it may read the output of two services in either order.
 window_turns() {
 	docker exec "$host" journalctl -u "$1" --since "@$2" --no-pager -o json |
-		jq -r 'select((.MESSAGE | type) == "string") | select(.MESSAGE | test("turn in the line of heavy tasks (began|ended)")) | .__REALTIME_TIMESTAMP'
+		jq -r 'select((.MESSAGE | type) == "string") | .MESSAGE |
+			capture("^time=(?<s>[^ .]+)\\.(?<ms>[0-9]{3})(?<z>Z|[+-][0-9]{2}:[0-9]{2}) .*turn in the line of heavy tasks (began|ended)") |
+			(if .z == "Z" then 0 else ((.z[1:3] | tonumber) * 3600 + (.z[4:6] | tonumber) * 60) * (if .z[0:1] == "-" then -1 else 1 end) end) as $off |
+			((.s + "Z" | fromdateiso8601) - $off) * 1000 + (.ms | tonumber)'
 }
 
 # window_turns_ended succeeds when the system service and the rootless instance each began and ended one turn since $1.
@@ -124,7 +128,7 @@ scenario_window() {
 	wait_for 'both windows to end their turn' 60 window_turns_ended "$turns_since"
 	set -- $(window_turns qhost-deploy "$turns_since") $(window_turns "qhost-deploy@$rootless_user.service" "$turns_since")
 	[ "$2" -le "$3" ] || [ "$4" -le "$1" ] || fail "both windows held the line of heavy tasks at the same time: system $1-$2, rootless $3-$4"
-	log "scenario: window turns in microseconds: system $1-$2, rootless $3-$4"
+	log "scenario: window turns in milliseconds: system $1-$2, rootless $3-$4"
 
 	step 'the manual stack is only reported'
 	[ "$(stack_images demo-cache)" = "$image:1.0.1" ] || fail "the manual stack changed: $(stack_images demo-cache)"
