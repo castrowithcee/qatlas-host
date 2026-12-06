@@ -2,9 +2,14 @@ package tui
 
 import (
 	"context"
+	"errors"
+	"strings"
 	"testing"
 
+	tea "charm.land/bubbletea/v2"
+
 	"github.com/castrowithcee/qatlas-kit/hostmetrics"
+	"github.com/castrowithcee/qatlas-kit/i18n"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
@@ -26,117 +31,171 @@ func feedSample() control.HostUsageResult {
 	return r
 }
 
-func TestTheStreamFeedsLineAndOverviewAndTheLineRests(t *testing.T) {
-	f := newFakeUsage()
-	m, sent := ovUsageModel(t, f)
-	calls := 0
+// feedModel is a model on Stacks with the line on, the fake host service and an own source that counts its
+// measurements. The line asks for the stream and measures once itself until the first measurement of the stream.
+func feedModel(t *testing.T, f *fakeUsage) (m *Model, sent chan tea.Msg, calls *int) {
+	t.Helper()
+	m, sent = ovUsageModel(t, f)
+	calls = new(int)
 	m.usage.sample = func(ctx context.Context) (hostmetrics.Snapshot, error) {
-		calls++
+		*calls++
 		return fixedSample(7, 7, 7)(ctx)
 	}
 	m.prefs.UsageLine = true
 	drain(m, m.usageCmd())
-	if calls != 1 || !m.usage.on {
-		t.Fatalf("own chain: %d measurements, on %v", calls, m.usage.on)
-	}
-	r := timersOf[m]
-	send(m, "1")
+	return m, sent, calls
+}
+
+func gpuSample() control.HostUsageResult {
+	r := feedSample()
+	r.Network = &usage.Network{ReceivedBytesPerSecond: 2048, SentBytesPerSecond: 100}
+	r.GPUs = []usage.GPU{{Name: "Example GPU", UtilizationPercent: cpu(61)}}
+	return r
+}
+
+func TestOneStreamFeedsLineAndOverviewOnEveryPage(t *testing.T) {
+	f := newFakeUsage()
+	m, sent, calls := feedModel(t, f)
 	waitFor(t, f.started, "the stream to open")
+	if m.area == areaOverview || *calls != 1 || !m.usage.on {
+		t.Fatalf("start: area %s, %d own measurements, on %v", m.area, *calls, m.usage.on)
+	}
+	f.emit <- gpuSample()
+	take(t, m, sent)
 	if m.usage.on {
 		t.Fatal("the own chain runs next to the stream")
 	}
-	f.emit <- feedSample()
-	take(t, m, sent)
-	for id, want := range map[string]string{"cpu": "42%", "memory": "25%", "swap": "50%", "disk": "30%"} {
+	// The line off the overview shows every value of the stream, with network and GPU.
+	for id, want := range map[string]string{"cpu": "42%", "memory": "25%", "swap": "50%", "disk": "30%", "gpu": "61%", "network": "↓2.0K ↑100B"} {
 		if got := lineText(m, id); got != want {
 			t.Errorf("line %s %q, want %q", id, got, want)
 		}
 	}
-	if lineText(m, "network") != "" {
-		t.Error("the line keeps a network value the stream does not give")
-	}
-	// The tick of the earlier own chain is dropped.
-	r.fire(t, m)
-	if calls != 1 || len(r.waits) != 0 {
-		t.Fatalf("%d measurements, %d timers while the stream feeds", calls, len(r.waits))
-	}
-	// Leaving the overview resumes the own chain.
-	send(m, "2")
-	waitFor(t, f.stopped, "the stream to close")
-	if !m.usage.on || calls != 2 || lineText(m, "network") == "" {
-		t.Fatalf("after leaving: on %v, %d measurements", m.usage.on, calls)
-	}
 }
 
-func TestABrokenStreamHandsTheLineBackItsOwnChain(t *testing.T) {
+func TestLineAndOverviewShowTheSameValuesAfterEveryMeasurement(t *testing.T) {
 	f := newFakeUsage()
-	m, sent := ovUsageModel(t, f)
-	calls := 0
-	m.usage.sample = func(ctx context.Context) (hostmetrics.Snapshot, error) {
-		calls++
-		return fixedSample(7, 7, 7)(ctx)
-	}
-	m.prefs.UsageLine = true
-	drain(m, m.usageCmd())
-	f.streamErr = control.NewError(control.CodeBusy, "refused")
-	f.read = sample()
-	send(m, "1")
-	take(t, m, sent) // the end of the stream
-	if !m.usage.on || calls != 2 {
-		t.Fatalf("after the break: on %v, %d measurements", m.usage.on, calls)
-	}
-	// A new try of the stream at the refresh is not the case in single mode, so the line keeps measuring.
-	r := timersOf[m]
-	r.fire(t, m) // the tick of the first run is stale
-	r.fire(t, m)
-	if calls != 3 {
-		t.Fatalf("%d measurements after a tick", calls)
-	}
-}
-
-func TestAStreamThatEndsLaterResumesTheLineAndTheRetryStopsItAgain(t *testing.T) {
-	f := newFakeUsage()
-	m, sent := ovUsageModel(t, f)
-	calls := 0
-	m.usage.sample = func(ctx context.Context) (hostmetrics.Snapshot, error) {
-		calls++
-		return fixedSample(7, 7, 7)(ctx)
-	}
-	m.prefs.UsageLine = true
-	send(m, "1")
+	m, sent, calls := feedModel(t, f)
 	waitFor(t, f.started, "the stream to open")
-	f.mu.Lock()
-	f.streamErr = control.NewError("other", "gone")
-	f.mu.Unlock()
-	// End the open stream: close it from the service side by cancelling nothing, so deliver the end by hand.
-	_, cmd := m.Update(usageMsg{gen: m.ov.usage.gen, err: control.NewError("other", "gone"), done: true})
-	drain(m, cmd)
-	if !m.usage.on || calls != 1 {
-		t.Fatalf("after the end: on %v, %d measurements", m.usage.on, calls)
+	f.emit <- gpuSample()
+	take(t, m, sent)
+	// The overview reads the same measurement, on the page where the stream is already open.
+	send(m, "1")
+	if n, _ := f.counts(); n != 1 || m.ov.usage.cur == nil || *m.ov.usage.cur.CPUPercent != 42 {
+		t.Fatalf("overview: %d streams, cur %v", n, m.ov.usage.cur)
 	}
-	drain(m, m.usageTick())
-	drain(m, m.usageCmd()) // onTick runs it right after usageTick
-	waitFor(t, f.started, "the retry")
-	if m.usage.on {
-		t.Fatal("the line measures next to the retried stream")
+	if !strings.Contains(m.render(), "42 %") || lineText(m, "cpu") != "42%" {
+		t.Fatal("overview and line differ")
 	}
-	_ = sent
+	next := gpuSample()
+	next.CPUPercent = cpu(55)
+	f.emit <- next
+	take(t, m, sent)
+	if lineText(m, "cpu") != "55%" || *m.ov.usage.cur.CPUPercent != 55 {
+		t.Fatalf("after the next measurement: line %q, overview %v", lineText(m, "cpu"), *m.ov.usage.cur.CPUPercent)
+	}
+	// The stream does not follow the page, and the own chain stays off.
+	send(m, "2")
+	if n, _ := f.counts(); n != 1 || m.usage.on || *calls != 1 {
+		t.Fatalf("on a page: %d streams, on %v, %d own measurements", n, m.usage.on, *calls)
+	}
 }
 
-func TestNoLineNoMeasurementWhileTheOverviewShows(t *testing.T) {
+func TestAServiceWithoutNetworkAndGPUGivesALineWithout(t *testing.T) {
 	f := newFakeUsage()
-	m, sent := ovUsageModel(t, f)
-	calls := 0
-	m.usage.sample = func(context.Context) (hostmetrics.Snapshot, error) { calls++; return hostmetrics.Snapshot{}, nil }
-	m.prefs.UsageLine = false
-	send(m, "1")
+	m, sent, _ := feedModel(t, f)
 	waitFor(t, f.started, "the stream to open")
 	f.emit <- feedSample()
 	take(t, m, sent)
+	if lineText(m, "cpu") != "42%" || lineText(m, "network") != "" || lineText(m, "gpu") != "" {
+		t.Fatalf("line %+v", m.usage.values)
+	}
+}
+
+func TestWithoutAServiceTheLineMeasuresItself(t *testing.T) {
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	calls := 0
+	m.usage.sample = func(ctx context.Context) (hostmetrics.Snapshot, error) { calls++; return fixedSample(7, 7, 7)(ctx) }
+	m.prefs.UsageLine = true
+	drain(m, m.usageCmd())
+	send(m, "1")
+	timersOf[m].fire(t, m)
+	if calls < 2 || !m.usage.on || lineText(m, "network") == "" || m.ov.usage.shown {
+		t.Fatalf("%d own measurements, on %v, network %q, stream wanted %v", calls, m.usage.on, lineText(m, "network"), m.ov.usage.shown)
+	}
+}
+
+// A refused or broken stream hands the line its own chain; the next refresh tries the stream again and the first
+// measurement of that stream takes the chain away.
+func TestARefusedOrBrokenStreamHandsTheLineItsOwnChainAndTheReturnTakesItBack(t *testing.T) {
+	for name, err := range map[string]error{
+		"refused":      control.NewError(control.CodeBusy, "refused"),
+		"not admitted": control.NewError("forbidden", "administrators only"),
+		"unreachable":  errors.New("connection refused"),
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newFakeUsage()
+			f.streamErr, f.read = err, sample()
+			m, sent, calls := feedModel(t, f)
+			take(t, m, sent) // the end of the stream
+			if !m.usage.on || *calls != 1 || lineText(m, "network") == "" {
+				t.Fatalf("after the end: on %v, %d own measurements", m.usage.on, *calls)
+			}
+			// The service comes back: the refresh opens the stream again and its first measurement ends the chain.
+			f.mu.Lock()
+			f.streamErr = nil
+			f.mu.Unlock()
+			drain(m, m.usageCmd())
+			drain(m, m.usageTick())
+			waitFor(t, f.started, "the second try")
+			f.emit <- gpuSample()
+			take(t, m, sent)
+			if m.usage.on || lineText(m, "gpu") != "61%" {
+				t.Fatalf("after the return: on %v, gpu %q", m.usage.on, lineText(m, "gpu"))
+			}
+			before := *calls
+			timersOf[m].fire(t, m) // a tick of the own chain is stale now
+			if *calls != before {
+				t.Fatalf("the own chain measured next to the stream: %d, was %d", *calls, before)
+			}
+		})
+	}
+}
+
+func TestAStreamThatBreaksLaterHandsTheLineItsOwnChain(t *testing.T) {
+	f := newFakeUsage()
+	m, sent, calls := feedModel(t, f)
+	waitFor(t, f.started, "the stream to open")
+	f.emit <- gpuSample()
+	take(t, m, sent)
+	_, cmd := m.Update(usageMsg{gen: m.ov.usage.gen, err: errors.New("gone"), done: true})
+	drain(m, cmd)
+	if !m.usage.on || *calls != 2 {
+		t.Fatalf("after the break: on %v, %d own measurements", m.usage.on, *calls)
+	}
+}
+
+func TestNoLineAndNoOverviewMeasureNothingAndOpenNoStream(t *testing.T) {
+	f := newFakeUsage()
+	m, _, calls := feedModel(t, f)
+	waitFor(t, f.started, "the stream to open")
+	m.prefs.UsageLine = false
+	drain(m, m.usageCmd())
+	waitFor(t, f.stopped, "the stream to close")
+	drain(m, m.usageCmd())
+	drain(m, m.usageTick())
+	before := *calls
+	timersOf[m].fire(t, m)
+	if n, _ := f.counts(); n != 1 || *calls != before || m.usage.on || m.usage.values != nil || m.ov.usage.cancel != nil {
+		t.Fatalf("%d streams, %d own measurements, on %v, values %v", n, *calls, m.usage.on, m.usage.values)
+	}
+	// The overview alone opens the stream and leaving it closes the stream again.
+	send(m, "1")
+	waitFor(t, f.started, "the stream for the overview")
 	send(m, "2")
 	waitFor(t, f.stopped, "the stream to close")
-	if calls != 0 || m.usage.on || m.usage.values != nil || len(timersOf[m].waits) != 0 {
-		t.Fatalf("%d measurements, on %v, values %v", calls, m.usage.on, m.usage.values)
+	if *calls != before || m.usage.on {
+		t.Fatal("the own source measured without a line")
 	}
 }
 
