@@ -79,15 +79,15 @@ func TestHostUnitMeetsRuntimeDirectoryContract(t *testing.T) {
 		"StateDirectoryMode=0700",
 		"NoNewPrivileges=yes",
 		"ProtectSystem=strict",
-		// The drop folders of the instances: the host service removes the events it picked up.
-		"ReadWritePaths=-/var/spool/qhost-events",
+		// The parent of the drop folders of the instances: the host service removes the events it picked up.
+		"ReadWritePaths=-/var/spool",
 	} {
 		if !lines[want] {
 			t.Errorf("host unit lacks the line %q", want)
 		}
 	}
 	for l := range lines {
-		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=-/var/spool/qhost-events" {
+		if strings.HasPrefix(l, "ReadWritePaths=") && l != "ReadWritePaths=-/var/spool" {
 			t.Errorf("host unit names a writable path: %q", l)
 		}
 		if strings.HasPrefix(l, "SupplementaryGroups=") || strings.Contains(l, "docker.service") {

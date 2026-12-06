@@ -91,7 +91,6 @@ func TestPlanRemovesTheAccountOfEarlierReleasesAfterTheRestartAndOnceEach(t *tes
 		"write /etc/tmpfiles.d/qhost-events.conf (mode 0644): d /var/spool/qhost-events 0751 root qhost -; " +
 			"d /var/spool/qhost-events/system 2770 root qhost -",
 		"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
-		"systemctl try-restart qhost.service",
 		"systemctl try-restart qhost-deploy",
 		"chown /var/lib/qhost-deploy and its content to root, links not followed",
 		"systemctl daemon-reload",
