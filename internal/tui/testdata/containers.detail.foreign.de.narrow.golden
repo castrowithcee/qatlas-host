@@ -1,7 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
   1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen[5 Container]6 Vorschläge 7 System
 ────────────────────────────────────────────────────────────────────────────────
-                                          [ n übernehmen ] [ S start ] [ o Log ]
+                                          [ n übernehmen ] [ s start ] [ o Log ]
   legacy-blog-db-1                                                              
                                                                                 
   Gruppe     fremdes Projekt legacy-blog                                        
@@ -21,4 +21,4 @@
 │ kein Healthcheck                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Ports ──────────────────────────────────────────────────────────────────────╮
-esc Zurück  X stop  Z restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen      
+esc Zurück  S stop  ctrl+r restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

@@ -1,10 +1,10 @@
 ◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
    1 ◉ Übersicht  [2 ▤ Stack║ : res_                                                       ║ge   7 ◎ System             
 ────────────────────────────║                                                              ║────────────────────────────
-                            ║ > do wiederaufnehmen    Die markierten oder angehakten St… g ║ ] [ u update ] [ a deploy ]
-      STACK        VERSION  ║   do stack neu starten  Die Container der markierten oder… Z ║                BEFUNDE     
-      ──────────────────────║   do backup einspielen  Ein Backup des Stacks zum Einspie… l ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║   do ihres nehmen       Die markierte Konfliktdatei des o… ) ║02              1 Warnung   
+                            ║ > do wiederaufnehmen    Die markierten oder angehakt…      g ║ ] [ u update ] [ a deploy ]
+      STACK        VERSION  ║   do stack neu starten  Die Container der markierten… ctrl+r ║                BEFUNDE     
+      ──────────────────────║   do backup einspielen  Ein Backup des Stacks zum Ei…      l ║─────────────────────────── 
+> [ ] demo-stack   1.4.2    ║   do ihres nehmen       Die markierte Konfliktdatei …      > ║02              1 Warnung   
   [ ] mail-relay   3.1      ║                                                              ║10              keine       
   [ ] old-tool     -        ║ enter Öffnen oder bestätigen  esc Zurück                     ║                keine       
   [ ] photo-album  2.0.1    ╚══════════════════════════════════════════════════════════════╝en 10-29 03:10  1 Fehler    

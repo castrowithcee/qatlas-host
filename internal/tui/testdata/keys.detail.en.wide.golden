@@ -2,28 +2,28 @@
    1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
   (Overview)  Update rules   Backup   Compose   Check                                                                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                          [ ^ check registries ] [ E clear settings ] [ B back to before update ] [ u update ] [ o log ]
+                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
                     ║ / search…                                                                    ║                    
   mode      automati║                                                                              ║                    
   state     deployed║ This screen                                                                  ║                    
   findings  1 warnin║ > u          update              Moves the stack to the newest versions its  ║                    
                     ║ >                                rules allow.                                ║                    
-╭─ Image versions ──║   ^          check registries    Looks for newer images of the stack at the  ║───────────────────╮
+╭─ Image versions ──║   G          check registries    Looks for newer images of the stack at the  ║───────────────────╮
 │ APP_VERSION  examp║                                  registries.                                 ║                   │
 │   1.4.2 -> 1.5.0  ║   B          back to before up…  Returns the stack to the state before its   ║                   │
 ╰───────────────────║                                  last update.                                ║───────────────────╯
 ╭─ Containers ──────║   e          edit                Edits the selected item.                    ║───────────────────╮
 │ No containers of t║   b          backup              Opens the backup settings of the stack.     ║                   │
-╰───────────────────║   I          compose             Opens the compose file settings of the      ║───────────────────╯
+╰───────────────────║   p          compose             Opens the compose file settings of the      ║───────────────────╯
 ╭─ Changelog ───────║                                  stack.                                      ║───────────────────╮
-│ APP_VERSION  1.4.2║   %          checks              Opens the checks that decide whether the    ║                   │
+│ APP_VERSION  1.4.2║   H          checks              Opens the checks that decide whether the    ║                   │
 │   source example/a║                                  stack runs well.                            ║                   │
-│   1.5.0  Spring re║   E          clear settings      Removes all settings of the stack after     ║                   │
+│   1.5.0  Spring re║   s          clear settings      Removes all settings of the stack after     ║                   │
 │     Adds a dark th║                                  asking.                                     ║                   │
 │                   ║   o          log                 Shows the output of the container, or of    ║                   │
 │     - faster start║                                  the whole stack.                            ║                   │
-│     - fixes the up║   Q          files               Opens the files of the stack folder.        ║                   │
+│     - fixes the up║   I          files               Opens the files of the stack folder.        ║                   │
 │   1.4.3  2026-10-2║   n          add                 Creates a new item.                         ║                   │
 │     Fixes a crash ║   d          remove              Deletes the selected item, after asking.    ║                   │
 │   more at https://║   l          restore backup      Brings back the data of a backup of the     ║                   │
@@ -44,4 +44,4 @@
 │   10-30 14:01  12.║                                                                              ║                   │
 │ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
 │   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │
-e update rules  b backup  I compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 
+e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

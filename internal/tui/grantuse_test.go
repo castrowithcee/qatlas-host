@@ -30,7 +30,7 @@ func TestCoveredStackActionCallsTheServiceWithoutSudo(t *testing.T) {
 		name, action, keys, call, done string
 		taps                           int
 	}{
-		{"restart", control.GrantActionStackRestart, "Z", "restart:demo-stack", "restarted", 1},
+		{"restart", control.GrantActionStackRestart, "ctrl+r", "restart:demo-stack", "restarted", 1},
 		{"update", control.GrantActionUpdateRun, "u", "update:demo-stack", "APP_VERSION: 1.4.2 -> 1.5.0", 1},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
@@ -70,7 +70,7 @@ func TestStackActionWithoutCoveringGrantKeepsSudo(t *testing.T) {
 			b := demoBackend()
 			b.grants = map[string][]control.GrantInfo{"demo-stack": grants}
 			m, f := grantStackModel(t, b)
-			send(m, "Z")
+			send(m, "ctrl+r")
 			if !shows(m.render(), "sudo qhost stack restart --yes --output json -- demo-stack") {
 				t.Fatalf("no sudo question:\n%s", m.render())
 			}
@@ -88,7 +88,7 @@ func TestGrantDoesNotCoverTickedStacksAndShowsRefusal(t *testing.T) {
 	b.grants = map[string][]control.GrantInfo{"demo-stack": {grantFor("demo-stack", control.GrantActionStackRestart)},
 		"mail-relay": {grantFor("mail-relay", control.GrantActionStackRestart)}}
 	m, f := grantStackModel(t, b)
-	send(m, "space", "down", "space", "Z")
+	send(m, "space", "down", "space", "ctrl+r")
 	if !strings.Contains(flat(m.render()), "sudo qhost stack restart") || len(f.reqs) != 0 || b.called("grantlist") != 0 {
 		t.Fatalf("ticked stacks did not use sudo:\n%s", m.render())
 	}
@@ -96,7 +96,7 @@ func TestGrantDoesNotCoverTickedStacksAndShowsRefusal(t *testing.T) {
 
 	b.errs = map[string]error{"restart:demo-stack": &control.Error{Code: control.CodeStackAction, Message: "refused"}}
 	m, f = grantStackModel(t, b)
-	send(m, "Z", "y")
+	send(m, "ctrl+r", "y")
 	if len(f.reqs) != 0 || !strings.Contains(flat(m.render()), "0 ok, 1 failed") {
 		t.Fatalf("the refusal is not the result:\n%s", m.render())
 	}
@@ -110,7 +110,7 @@ func TestCoveredCheckOfTheOnlyStack(t *testing.T) {
 	b.updates.Stacks, b.check.Stacks = b.updates.Stacks[:1], nil
 	b.grants = map[string][]control.GrantInfo{"demo-stack": {grantFor("demo-stack", control.GrantActionUpdateCheck)}}
 	m, f := grantStackModel(t, b)
-	send(m, "$")
+	send(m, "K")
 	if strings.Contains(m.render(), "sudo") {
 		t.Fatalf("the covered check names sudo:\n%s", m.render())
 	}
@@ -123,7 +123,7 @@ func TestCoveredCheckOfTheOnlyStack(t *testing.T) {
 	b = demoBackend()
 	b.grants = map[string][]control.GrantInfo{"demo-stack": {grantFor("demo-stack", control.GrantActionUpdateCheck)}}
 	m, _ = grantStackModel(t, b)
-	send(m, "$")
+	send(m, "K")
 	if !strings.Contains(flat(m.render()), "sudo qhost stack updates --refresh") {
 		t.Fatalf("no sudo question:\n%s", m.render())
 	}
@@ -136,7 +136,7 @@ func TestCoveredContainerRestart(t *testing.T) {
 	m, f := sudoCtModel(t, b, ctReport("demo-stack-app-1"))
 	m.human = func() int { return 1000 }
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z")
+	send(m, "ctrl+r")
 	if strings.Contains(m.render(), "sudo") || m.modal == nil {
 		t.Fatalf("the covered question names sudo:\n%s", m.render())
 	}
@@ -149,7 +149,7 @@ func TestCoveredContainerRestart(t *testing.T) {
 		b.acts = nil
 		send(m, "esc")
 		selectContainer(t, m, name)
-		send(m, "Z")
+		send(m, "ctrl+r")
 		if !strings.Contains(flat(m.render()), "sudo qhost container restart") {
 			t.Fatalf("%s: no sudo question:\n%s", name, m.render())
 		}
@@ -160,7 +160,7 @@ func TestCoveredContainerRestart(t *testing.T) {
 	b.grants = nil
 	send(m, "esc")
 	selectContainer(t, m, "demo-stack-app-1")
-	send(m, "Z")
+	send(m, "ctrl+r")
 	if !strings.Contains(flat(m.render()), "sudo qhost container restart") {
 		t.Fatalf("no sudo question without a grant:\n%s", m.render())
 	}

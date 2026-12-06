@@ -29,11 +29,11 @@ func goldenStackFiles(t *testing.T, prefix string, setup func() *fakeBackend, re
 }
 
 // toStackSecrets opens the files of the first folder and there demo-stack/secrets.env.
-var toStackSecrets = seq(keys("up", "Q", "/"), typed("demo-stack"), keys("enter", "enter", "/"), typed("secrets.env"),
+var toStackSecrets = seq(keys("up", "I", "/"), typed("demo-stack"), keys("enter", "enter", "/"), typed("secrets.env"),
 	keys("enter", "enter"))
 
 func TestGoldenStackFiles(t *testing.T) {
-	goldenStackFiles(t, "stackfiles.browser", stackFilesBackend, false, "up", "Q")
+	goldenStackFiles(t, "stackfiles.browser", stackFilesBackend, false, "up", "I")
 }
 
 func TestGoldenStackFilesSecretsMasked(t *testing.T) {

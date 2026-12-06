@@ -15,15 +15,14 @@ import (
 // the browser over it, and esc leaves it for where it was opened. The list is what the service names, so
 // secrets.env, data folders and new files below a bind mount never appear in it.
 
-// actChanges opens the view; actCommit commits every file it lists. Every letter is the key of an action already,
-// so both take a sign: = as "compared with the commit", > as "passed on".
+// actChanges opens the view; actCommit commits every file it lists.
 const (
 	actChanges kittui.ActionID = "changes"
 	actCommit  kittui.ActionID = "commit"
 )
 
 func changesKeys() []kittui.Action {
-	return append([]kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "="), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}, append(abortKeys(), resolveKeys()...)...)
+	return append([]kittui.Action{act(actChanges, kittui.LevelLetter, textKeyChanges, "N"), act(actCommit, kittui.LevelLetter, textKeyCommit, commitKey)}, append(abortKeys(), resolveKeys()...)...)
 }
 
 // opChanges labels the writes of the view; no branch reads it, so it shares the one of the return.

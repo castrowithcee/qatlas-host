@@ -760,7 +760,7 @@ scenario_tui_check() {
 	tui_click_row "$check_stack"
 	tui_send Enter
 	tui_wait 'Image versions' 15
-	tui_send -l %
+	tui_send H
 	tui_wait 'Check of a stack' 10
 	# A stack without settings starts on the container check on and the HTTP check off. Tab leads to the HTTP
 	# check; Right steps through its choices; the next fields are the address, the service with its port, path and scheme, the status and the wait for readiness.
@@ -809,7 +809,7 @@ scenario_tui_check() {
 	tui_send Enter
 	tui_detail_tab Overview
 	tui_wait 'Image versions' 15
-	tui_send E
+	tui_send s
 	tui_wait "Remove all settings of the stack $check_stack?" 10
 	tui_has 'deletes the settings file' || fail "the question does not name the deletion: $(tui_screen)"
 	[ "$(as_admin 'cd ~/stacks && git pull -q --ff-only && git rev-parse HEAD')" = "$check_commit" ] || fail 'the question already made a commit'

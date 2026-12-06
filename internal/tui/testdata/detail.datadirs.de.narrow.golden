@@ -12,7 +12,7 @@
 ╭─ Fehlende Datenordner ───────────────────────────────╮
 │ data/db  Besitzer 1000:1000                          │
 │ data/files  Besitzer 1000:1000                       │
-│ Der Stack wartet, bis diese Ordner existieren. +     │
+│ Der Stack wartet, bis diese Ordner existieren. D     │
 │ legt sie mit dem bestätigten Besitzer und Modus an   │
 │ und rollt den Stack danach aus.                      │
 ╰──────────────────────────────────────────────────────╯
@@ -21,4 +21,4 @@
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
-+ Datenordner anlegen  q Beenden  ? Hilfe  k Aktionen   
+D Datenordner anlegen  q Beenden  ? Hilfe  k Aktionen   

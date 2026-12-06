@@ -32,7 +32,7 @@ func TestSecureWithoutRootRunsTheCommandAndReadsTheStatusAgain(t *testing.T) {
 	f.report = `{"path":"` + stackDir + `","changed":4}`
 	onFolder(t, m, stackDir)
 	before := b.called("status")
-	send(m, "&")
+	send(m, "E")
 	says(t, m, "Make the .git of "+stackDir+" root-only?", "sudo qhost source secure --yes --output json -- "+stackDir)
 	if len(f.reqs) != 0 {
 		t.Fatalf("sudo ran before the answer: %+v", f.reqs)
@@ -55,7 +55,7 @@ func TestSecureAsRootCallsTheHostSideAndReadsTheStatusAgain(t *testing.T) {
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
 	before := b.called("status")
-	send(m, "&", "y")
+	send(m, "E", "y")
 	if !slices.Equal(b.host.calls, []string{"secure:" + stackDir}) {
 		t.Fatalf("host calls %v", b.host.calls)
 	}
@@ -71,7 +71,7 @@ func TestSecureOnAFolderWithoutTheFindingOnlySays(t *testing.T) {
 	m := newTestModel(t, i18n.English, b, wideWidth, 40)
 	m.euid = func() int { return 0 }
 	onFolder(t, m, stackDir)
-	send(m, "&")
+	send(m, "E")
 	contains(t, m, "needs no securing")
 	if len(b.host.calls) != 0 {
 		t.Fatalf("host calls %v", b.host.calls)

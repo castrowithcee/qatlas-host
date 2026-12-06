@@ -21,4 +21,4 @@
                                                                                                                         
   A commit takes all files of the list. secrets.env, data folders and new files below a bind mount that holds data      
   belong to the host and are never part of it. New files in a read-only mounted configuration folder are part of it.    
-enter diff  / search  d discard  > commit  esc back  m menu  R reload  1-7 area  q quit  ? help  k actions              
+enter diff  / search  d discard  + commit  esc back  m menu  R reload  1-7 area  q quit  ? help  k actions              

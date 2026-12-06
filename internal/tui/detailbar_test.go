@@ -45,14 +45,14 @@ func TestTheDetailBarIsNotRepeatedInTheFooterAndAClickRunsTheAction(t *testing.T
 	send(m, "enter")
 	m.mouseOn = true
 	screen := m.render()
-	if !strings.Contains(screen, "[ E clear settings ]") {
+	if !strings.Contains(screen, "[ s clear settings ]") {
 		t.Fatalf("the bar lacks the removal of the settings\n%s", screen)
 	}
 	lines := strings.Split(screen, "\n")
 	if strings.Contains(strings.Join(lines[len(lines)-3:], "\n"), "clear settings") {
 		t.Fatalf("the footer repeats an action of the bar\n%s", screen)
 	}
-	clickOn(t, m, "[ E clear settings ]")
+	clickOn(t, m, "[ s clear settings ]")
 	if m.modal == nil {
 		t.Fatal("a click on the removal did not ask")
 	}

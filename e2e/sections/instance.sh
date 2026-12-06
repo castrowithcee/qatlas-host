@@ -87,7 +87,7 @@ scenario_rootless_instance() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "1 $tui_icon_overview Overview" 30
 	tui_send Right
-	tui_send G
+	tui_send O
 	tui_wait 'Which deploy service do you want to set up?' 10
 	tui_send r
 	tui_wait 'User of the rootless engine (with an engine:' 10
@@ -104,7 +104,7 @@ scenario_rootless_instance() {
 	log "scenario: the command line refuses the user in the group docker: $out"
 
 	step "the terminal interface sets up the instance for $rootless_user, and a repeated setup has nothing to do"
-	tui_send G
+	tui_send O
 	tui_wait 'Which deploy service do you want to set up?' 10
 	tui_send r
 	tui_wait 'User of the rootless engine (with an engine:' 10
@@ -117,7 +117,7 @@ scenario_rootless_instance() {
 	tui_excerpt "Set up the deploy service for the rootless engine" 16
 	tui_send y
 	tui_wait "the deploy service for the rootless engine of $rootless_user is set up and started" 90
-	tui_send G
+	tui_send O
 	tui_wait 'Which deploy service do you want to set up?' 10
 	tui_send r
 	tui_wait 'User of the rootless engine (with an engine:' 10

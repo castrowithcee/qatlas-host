@@ -25,4 +25,4 @@ func TestGoldenStackHistoryList(t *testing.T) { goldenStackHistory(t, "stackhist
 func TestGoldenStackHistoryFiles(t *testing.T) {
 	goldenStackHistory(t, "stackhistory.files", "down", "enter")
 }
-func TestGoldenStackHistoryDiff(t *testing.T) { goldenStackHistory(t, "stackhistory.diff", "<") }
+func TestGoldenStackHistoryDiff(t *testing.T) { goldenStackHistory(t, "stackhistory.diff", "D") }

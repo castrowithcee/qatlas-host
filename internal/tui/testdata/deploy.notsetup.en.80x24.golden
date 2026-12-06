@@ -3,7 +3,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   The deploy service is not set up yet. It rolls out and updates your stacks and
   runs as its own system user, apart from the host service, with access to      
-  Docker. G sets it up; on the command line: sudo qhost deploy-service setup    
+  Docker. O sets it up; on the command line: sudo qhost deploy-service setup    
                                                                                 
                                                                                 
                                                                                 
@@ -21,4 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-G set up deploy service  m menu  R reload  1-7 area  q quit  ? help  k actions  
+O set up deploy service  m menu  R reload  1-7 area  q quit  ? help  k actions  

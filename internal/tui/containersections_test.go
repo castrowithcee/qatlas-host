@@ -109,7 +109,7 @@ func TestContainersReadOnlySectionHasNoActions(t *testing.T) {
 	send(m, "5")
 	contains(t, m, "Engine rootless:carol, read-only", "no deploy service", "old-shop-web-1", "ghost")
 	selectIn(t, m, ctCarol, "ghost")
-	send(m, "S", "X", "Z", "o", "enter", "A")
+	send(m, "s", "S", "ctrl+r", "o", "enter", "A")
 	if m.modal != nil || m.ctv.open || m.clog.open || len(b.actions()) != 0 || b.called("container") != 0 || b.called("containerlogs") != 0 {
 		t.Fatalf("a key acted on a read-only row: modal %v, detail %v, log %v, actions %v, reads %d, logs %d", m.modal != nil, m.ctv.open, m.clog.open, b.actions(), b.called("container"), b.called("containerlogs"))
 	}
@@ -117,7 +117,7 @@ func TestContainersReadOnlySectionHasNoActions(t *testing.T) {
 	selectIn(t, m, ctAlice, "photo-album-web-1")
 	b.containerDetails["photo-album-web-1"] = control.ContainerDetail{ContainerSummary: summary("photo-album-web-1", "x", control.ContainerOK, "running", 1, 0),
 		ID: "a11ce0000002", Kind: control.ContainerKindOwn}
-	send(m, "X")
+	send(m, "S")
 	if m.modal == nil {
 		t.Fatal("stop opened no question for a container with a deploy service")
 	}

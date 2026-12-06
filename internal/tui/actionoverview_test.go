@@ -95,7 +95,7 @@ func TestTheCheckFormIsOnPercentAndKIsTheActionOverview(t *testing.T) {
 	if m.set.form != nil || m.actionOv == nil {
 		t.Fatalf("k: form %v, overview %v", m.set.form != nil, m.actionOv != nil)
 	}
-	send(m, "esc", "%")
+	send(m, "esc", "H")
 	if m.set.form == nil || m.set.form.kind != formCheck {
 		t.Fatal("the percent key did not open the check form")
 	}

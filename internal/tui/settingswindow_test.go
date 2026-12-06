@@ -90,7 +90,7 @@ func TestWindowChangesAsRootGoToTheHostFileOrTheChosenInstance(t *testing.T) {
 	if b.windowBy[control.EngineSystem].Start != "05:00" || b.windowBy["rootless:alice"].Start != "04:30" {
 		t.Fatalf("windows %+v", b.windowBy)
 	}
-	send(m, "enter", "esc", "H", "n")
+	send(m, "enter", "esc", "I", "n")
 	contains(t, m, "Own window of rootless:alice")
 	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
 	send(m, typed("06:15")...)
@@ -124,7 +124,7 @@ func TestWindowResetOnlyForAnInstanceWithAnOwnWindow(t *testing.T) {
 	if m.modal != nil {
 		t.Fatal("a reset was asked for an instance without an own window")
 	}
-	send(m, "H", "d")
+	send(m, "I", "d")
 	contains(t, m, "Let rootless:alice follow the host window again?")
 	send(m, "y")
 	if !slices.Contains(b.engineLog, "windowreset:@rootless:alice") {
@@ -163,9 +163,9 @@ func TestWindowChangesWithoutRootRunTheCommands(t *testing.T) {
 	}{
 		{"host", twoWindowsBackend, seq(toWindowPage, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json"}},
-		{"own", twoWindowsBackend, seq(toWindowPage[:4], keys("H", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
+		{"own", twoWindowsBackend, seq(toWindowPage[:4], keys("I", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "rootless:alice"}},
-		{"reset", twoWindowsBackend, seq(toWindowPage[:4], keys("H", "d")),
+		{"reset", twoWindowsBackend, seq(toWindowPage[:4], keys("I", "d")),
 			[]string{"window", "reset", "--output", "json", "--engine", "rootless:alice"}},
 		{"own of the only instance", settingsBackend, seq(toWindow[:4], keys("n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
 			typed("05:00"), keys("f2")), []string{"window", "set", "--start", "05:00", "--output", "json", "--engine", "system"}},
@@ -191,5 +191,5 @@ func TestWindowChangesWithoutRootRunTheCommands(t *testing.T) {
 
 func TestGoldenSudoWindowOfTwoInstancesQuestion(t *testing.T) {
 	goldenSudoSettings(t, "settings.window.instances.sudo", twoWindowsBackend,
-		seq(toWindowPage[:4], keys("H", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:45"), keys("f2"))...)
+		seq(toWindowPage[:4], keys("I", "n", "tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:45"), keys("f2"))...)
 }

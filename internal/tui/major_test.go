@@ -57,7 +57,7 @@ func TestTheMajorActionStandsInTheBarOnlyWithAMajor(t *testing.T) {
 func TestTheMajorJumpAsksWithNotesAndLeavesTheCeiling(t *testing.T) {
 	b := majorBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, 60)
-	send(m, "enter", "*")
+	send(m, "enter", "N")
 	screen := flat(m.render())
 	for _, want := range []string{"Update demo-stack to version 2.0.0?", "APP_VERSION -> 2.0.0", "every major version on the way",
 		"Big release", "Breaking: the old API is gone.", "observation time", "ceiling",
@@ -90,7 +90,7 @@ func TestTheMajorJumpAsksWithNotesAndLeavesTheCeiling(t *testing.T) {
 func TestTheMajorJumpWithoutRootReadsTheNotesThenRunsTheVersionCommandThroughSudo(t *testing.T) {
 	b := majorBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, 60)
-	send(m, "enter", "*")
+	send(m, "enter", "N")
 	if screen := flat(m.render()); !strings.Contains(screen, "Update demo-stack to version 2.0.0?") || !strings.Contains(screen, "Big release") {
 		t.Fatalf("no preview with the notes:\n%s", m.render())
 	}
@@ -132,4 +132,4 @@ func TestGoldenStacksUpdateAndMajor(t *testing.T) { goldenMajor(t, "stacks.updat
 
 func TestGoldenDetailMajorAction(t *testing.T) { goldenMajor(t, "detail.major.bar", "enter") }
 
-func TestGoldenMajorConfirm(t *testing.T) { goldenMajor(t, "detail.major.confirm", "enter", "*") }
+func TestGoldenMajorConfirm(t *testing.T) { goldenMajor(t, "detail.major.confirm", "enter", "N") }

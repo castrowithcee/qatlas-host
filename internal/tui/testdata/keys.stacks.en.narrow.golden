@@ -6,7 +6,7 @@
   ║ / search…                                        ║──
 > ║                                                  ║g 
   ║ This screen                                      ║  
-  ║ > $          check all                           ║  
+  ║ > K          check all                           ║  
   ║ >            Looks for newer images of all       ║  
   ║ >            stacks of every engine at the       ║  
   ║ >            registries.                         ║gs
@@ -28,7 +28,7 @@
   ║   a          deploy                              ║  
   ║              Rolls out the stack from its        ║  
   ║              repository right away.              ║  
-  ║   ^          check registries                    ║  
+  ║   G          check registries                    ║  
   ║              Looks for newer images of the stack ║  
   ║              at the registries.                  ║  
   ║   p          pause                               ║  

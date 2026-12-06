@@ -38,15 +38,15 @@ func stoppedBackend() *fakeBackend {
 }
 
 func TestGoldenStopConfirmation(t *testing.T) {
-	goldenScreens(t, "stop.confirm", 20, stoppedBackend, "X")
+	goldenScreens(t, "stop.confirm", 20, stoppedBackend, "S")
 }
 
 func TestGoldenStartConfirmation(t *testing.T) {
-	goldenScreens(t, "start.confirm", 20, stoppedBackend, "down", "S")
+	goldenScreens(t, "start.confirm", 20, stoppedBackend, "down", "s")
 }
 
 func TestGoldenRestartConfirmation(t *testing.T) {
-	goldenScreens(t, "restart.confirm", 20, stoppedBackend, "Z")
+	goldenScreens(t, "restart.confirm", 20, stoppedBackend, "ctrl+r")
 }
 
 func TestGoldenStoppedStack(t *testing.T) {
@@ -62,7 +62,7 @@ func TestGoldenStopSummaryEndsAtTheFirstFailure(t *testing.T) {
 		b := demoBackend()
 		b.errs["stop:mail-relay"] = control.NewError(control.CodeStackAction, "compose stop failed")
 		return b
-	}, "space", "down", "space", "end", "space", "X", "y")
+	}, "space", "down", "space", "end", "space", "S", "y")
 }
 
 // failedContainerBackend is the demo host with a container of mail-relay failed.

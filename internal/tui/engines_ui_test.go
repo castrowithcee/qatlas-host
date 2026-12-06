@@ -109,7 +109,7 @@ func TestGoldenSettingsCredentialsChooseTheInstance(t *testing.T) {
 }
 
 func TestGoldenSettingsNotificationsOfTwoInstances(t *testing.T) {
-	goldenScreens(t, "settings.notify.instance", settingsRows, twoEnginesBackend, seq(toInstanceCreds, keys("H"))...)
+	goldenScreens(t, "settings.notify.instance", settingsRows, twoEnginesBackend, seq(toInstanceCreds, keys("I"))...)
 }
 
 // A host that shows one engine is drawn as before, whatever the engine of its entries is called.
@@ -354,7 +354,7 @@ func TestCredentialsFollowTheChosenInstance(t *testing.T) {
 		strings.Contains(screen, "ghcr.io") {
 		t.Fatalf("not the system instance:\n%s", screen)
 	}
-	send(m, "H")
+	send(m, "I")
 	if screen := m.render(); !strings.Contains(screen, "Instance: rootless:alice") || !strings.Contains(screen, "ghcr.io") ||
 		strings.Contains(screen, "registry.docker.io") {
 		t.Fatalf("not the instance of alice:\n%s", screen)
@@ -374,7 +374,7 @@ func TestNotificationsFollowTheChosenInstance(t *testing.T) {
 	b := twoEnginesBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, settingsRows)
 	m.euid = func() int { return 0 }
-	send(m, "4", "up", "right", "right", "right", "down", "H")
+	send(m, "4", "up", "right", "right", "right", "down", "I")
 	if screen := m.render(); !strings.Contains(screen, "alice-hook") || strings.Contains(screen, "ops-hook") {
 		t.Fatalf("not the instance of alice:\n%s", screen)
 	}
@@ -388,7 +388,7 @@ func TestSettingsSudoCommandsNameTheInstance(t *testing.T) {
 	b := twoEnginesBackend()
 	m, f := sudoStackModel(t, i18n.English, b, wideWidth, settingsRows)
 	send(m, toInstanceCreds...)
-	send(m, "H", "d")
+	send(m, "I", "d")
 	if !shows(m.render(), "sudo qhost credential delete --yes --output json --engine rootless:alice -- ghcr.io") {
 		t.Fatalf("the question lacks the instance:\n%s", m.render())
 	}
@@ -412,11 +412,11 @@ func TestNoInstanceIsGuessed(t *testing.T) {
 	if m.set.form != nil || !strings.Contains(flat(m.render()), "Choose the instance first.") {
 		t.Fatalf("a form opened without an instance:\n%s", m.render())
 	}
-	send(m, "H")
+	send(m, "I")
 	if m.settingsEngine() != "rootless:alice" || !slices.Contains(b.engineLog, "credentials:@rootless:alice") {
 		t.Fatalf("engine %q, log %v", m.settingsEngine(), b.engineLog)
 	}
-	send(m, "H")
+	send(m, "I")
 	if m.settingsEngine() != "rootless:bob" || !strings.Contains(m.render(), "quay.io") {
 		t.Fatalf("engine %q:\n%s", m.settingsEngine(), m.render())
 	}
@@ -430,7 +430,7 @@ func TestOneInstanceHasNoChoice(t *testing.T) {
 	if screen := m.render(); strings.Contains(screen, "Instance") || strings.Contains(screen, "instance") {
 		t.Fatalf("a choice on a host with one instance:\n%s", screen)
 	}
-	send(m, "H")
+	send(m, "I")
 	if !slices.Contains(b.engineLog, "credentials:@") {
 		t.Fatalf("log %v", b.engineLog)
 	}
