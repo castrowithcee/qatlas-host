@@ -74,6 +74,7 @@ var stores = []store{
 	{"stacksize", "stacksize/store.go", "sizes.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
 	{"usagehistory", "host/usagehistory/settings.go", "usage-history.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
+	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 }
 
