@@ -16,12 +16,9 @@ const (
 
 const suffix = ".service"
 
-// Is reports whether the unit, with or without its .service suffix, is one of qhost.
+// Is reports whether the unit, with or without its .service suffix, is one of qhost: qhost itself and every unit
+// in its name space, qhost-*, including the instances of a template.
 func Is(unit string) bool {
 	name := strings.TrimSuffix(unit, suffix)
-	switch name {
-	case Host, Deploy, Hook:
-		return true
-	}
-	return strings.HasPrefix(name, Deploy+"@")
+	return name == Host || strings.HasPrefix(name, Host+"-")
 }
