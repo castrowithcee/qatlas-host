@@ -267,7 +267,7 @@ func channelInfo(c notifier.Channel) control.NotifyChannelInfo {
 	return control.NotifyChannelInfo{
 		Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host, Port: c.Port, Security: c.Security,
 		User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL, SendLogs: c.SendLogs,
-		DigestWait: c.DigestWait, ImmediateEvents: c.ImmediateEvents,
+		ImmediateEvents: c.ImmediateEvents,
 	}
 }
 
@@ -287,17 +287,18 @@ func (n *notifyService) handleList(_ context.Context, raw json.RawMessage) (any,
 	return res, nil
 }
 
-// addedChannel is the channel the arguments of notify.add describe, with the digest defaults of what they leave out.
+// addedChannel is the channel the arguments of notify.add describe.
 func addedChannel(a control.NotifyAddArgs) notifier.Channel {
 	c := notifier.Channel{
 		Name: a.Name, Type: a.Type, Events: a.Events, Host: a.Host, Port: a.Port, Security: a.Security,
 		User: a.User, From: a.From, To: a.To, ChatID: a.ChatID, BaseURL: a.BaseURL, SendLogs: a.SendLogs,
+		ImmediateEvents: a.ImmediateEvents,
 	}
 	// An event list that is not valid is left for Validate to refuse.
 	if ev, err := notifier.NormalizeEvents(c.Events); err == nil {
 		c.Events = ev
 	}
-	return notifier.WithDigestDefaults(c, a.DigestWait, a.ImmediateEvents)
+	return c
 }
 
 func (n *notifyService) handleAdd(_ context.Context, raw json.RawMessage) (any, error) {
