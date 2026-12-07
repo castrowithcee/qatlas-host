@@ -1,22 +1,22 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   1 Overview 2 Stacks 3 Runs[4 Settings]5 Containers +2›
-  ‹+1 Credentials(Maintenance window)Notifications +5›  
+  General Credentials(Schedule)Maintenance window +6›   
 ────────────────────────────────────────────────────────
-    Schedule of the host: anchor 01:00, gap 2h          
+    Schedule of the host: anchor 01:00, gap 2h, time zo…
       Backup: 01:00, sun, not set up yet                
       Deployment: 03:00, sun, duration: 2h              
       Updates of the host: 05:00, sun, not set up yet   
-    next opening: Sat 2026-10-31 03:00                  
                                                         
             ╔══════════════════════════════════════════╗
-> Days      ║ sun_                                     ║
+> Anchor    ║ 01:00_                                   ║
             ╚══════════════════════════════════════════╝
-            daily, or weekdays such as mon,thu          
+            HH:MM, the start of the backup; deployment  
+            and updates follow                          
             ╭──────────────────────────────────────────╮
-  Start     │ 03:00                                    │
+  Gap       │ 2h                                       │
             ╰──────────────────────────────────────────╯
             ╭──────────────────────────────────────────╮
-  Duration  │ 2h                                       │
+  Days      │ sun                                      │
             ╰──────────────────────────────────────────╯
   …                                                     
                                                         
