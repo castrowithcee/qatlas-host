@@ -109,6 +109,8 @@ type HostLogEntry struct {
 	Change     *HostLogChange `json:"change,omitempty"`
 	// Local names the local function of the class root an entry of host.local records.
 	Local string `json:"local,omitempty"`
+	// Station is the id of the control station behind a request of StationUser; display only.
+	Station string `json:"station,omitempty"`
 	// Caller is what the client claimed about itself; display only.
 	Caller
 }

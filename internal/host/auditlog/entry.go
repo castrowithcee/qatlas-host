@@ -31,7 +31,12 @@ var (
 	hostJournalPattern  = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)
 	localPattern        = regexp.MustCompile(`^[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)?$`)
 	hostProposalPattern = regexp.MustCompile(`^h-[0-9a-f]{16}$`)
+	stationPattern      = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,31}$`)
 )
+
+// ValidStation reports whether id has the form of the id of a control station: 1 to 32 lowercase letters, digits
+// and dashes, not starting with a dash.
+func ValidStation(id string) bool { return stationPattern.MatchString(id) }
 
 // maxHostActionLength bounds an action id.
 const maxHostActionLength = 64
@@ -75,6 +80,9 @@ type Entry struct {
 	Host *Host `json:"host,omitempty"`
 	// LocalAction names the local function of the class root that an entry of OperationHostLocal records.
 	LocalAction string `json:"local_action,omitempty"`
+	// Station is the id of the control station behind a request of the control station account. The account
+	// decides what the request may do; the id is its claim and serves display and attribution only.
+	Station string `json:"station,omitempty"`
 	Caller
 }
 
@@ -93,14 +101,16 @@ type Fields struct {
 	Host *Host
 	// LocalAction is required for OperationHostLocal and allowed for no other action.
 	LocalAction string
-	Caller      Caller
+	// Station is the id of the control station behind the request; see Entry.Station.
+	Station string
+	Caller  Caller
 }
 
 func (f Fields) entry() Entry {
 	uid := f.ClientUID
 	return Entry{
 		Format: EntryFormat, ClientUID: &uid, Action: f.Action, Result: f.Result, ErrorCode: f.ErrorCode,
-		DurationMS: f.Duration.Milliseconds(), Host: f.Host, LocalAction: f.LocalAction, Caller: f.Caller,
+		DurationMS: f.Duration.Milliseconds(), Host: f.Host, LocalAction: f.LocalAction, Station: f.Station, Caller: f.Caller,
 	}
 }
 
@@ -149,7 +159,7 @@ func (e Entry) Validate() error {
 	return e.validateTail()
 }
 
-// validateTail checks the duration and the local action.
+// validateTail checks the duration, the local action and the control station.
 func (e Entry) validateTail() error {
 	switch {
 	case e.DurationMS < 0 || e.DurationMS > MaxDuration.Milliseconds():
@@ -160,6 +170,8 @@ func (e Entry) validateTail() error {
 		return errors.New("a successful local change names its action")
 	case e.LocalAction != "" && !localPattern.MatchString(e.LocalAction):
 		return errors.New("local action has an invalid form")
+	case e.Station != "" && !ValidStation(e.Station):
+		return errors.New("control station id has an invalid form")
 	}
 	return nil
 }

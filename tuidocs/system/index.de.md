@@ -6,7 +6,7 @@ keywords: [System, Host, Benutzer, Gruppen, Ordner, Rechte, Journal, Updates]
 
 System verwaltet den Host selbst: seine Benutzer und Gruppen, die Rechte von Ordnern und die Dateien darunter. Es arbeitet auch, solange der Deploy-Dienst nicht eingerichtet ist.
 
-Die Reiter sind Benutzer, Gruppen, Ordner, Vorschläge, Änderungen, Protokoll und Updates.
+Die Reiter sind Benutzer, Gruppen, Ordner, Vorschläge, Änderungen, Protokoll, Updates und Leitstellen.
 
 - {left} und {right} wechseln auf der Reiterzeile zwischen den Reitern, und {down} geht in die Seite.
 - {reload} liest neu, wenn das Lesen scheiterte. Der Grund steht im Bereich.
