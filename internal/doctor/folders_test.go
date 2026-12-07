@@ -213,6 +213,19 @@ func TestStackCheckFindingsAreTakenOverWithoutRepair(t *testing.T) {
 	}
 }
 
+func TestProxyNetworkWarningOfStackCheckReachesTheDoctor(t *testing.T) {
+	f := newFoldersFixture(t)
+	f.env.Folders.StackCheck = func(context.Context, string) (control.StacksCheckResult, error) {
+		return control.StacksCheckResult{Stacks: []control.StackReport{{Stack: "web", Findings: []control.CheckFinding{
+			{Rule: "proxy-network-not-connected", Severity: "warning", Cause: "container web-app-1 is not in the network", Fix: "Run 'qhost stack deploy web'."},
+		}}}}, nil
+	}
+	got := f.want("folders-system-check.web-proxy-network-not-connected", kit.SeverityWarning)
+	if !strings.Contains(got.Cause, "web-app-1") || !strings.Contains(got.NextStep, "qhost stack deploy web") {
+		t.Errorf("%+v", got)
+	}
+}
+
 func TestOwnersWithoutAccountInTheFolderAreFoundOutsideDataAndTransferredToRoot(t *testing.T) {
 	f := newFoldersFixture(t)
 	f.want("folders-system-owners", kit.SeverityOK)

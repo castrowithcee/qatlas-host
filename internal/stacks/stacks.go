@@ -66,6 +66,9 @@ type Stack struct {
 	Dir string
 	// ComposeFiles are the compose files in merge order, relative to Dir.
 	ComposeFiles []string
+	// ExtraComposeFiles are absolute paths of compose files qhost keeps outside the stack folder. Every call
+	// passes them after ComposeFiles, last in merge order.
+	ExtraComposeFiles []string
 	// BindMounts are the sorted host paths, relative to Dir, that a service of the compose files mounts as a bind
 	// mount and that lie below Dir. A source with a variable that has no value in .env, one outside Dir and Dir itself
 	// are left out.

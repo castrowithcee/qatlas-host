@@ -119,6 +119,7 @@ type options struct {
 	slowProbes    map[string][]SlowProbe
 	patches       map[string][]PatchHint
 	windowSkips   map[string]SkippedWindows
+	joins         map[string]NetworkJoin
 }
 
 // HostBackupOff tells Check that the host switched backups off for all stacks.
@@ -160,6 +161,7 @@ func checkStack(ctx context.Context, s stacks.Stack, git Git, remote bool, o opt
 	}
 	out = append(out, slowProbeFindings(s.Name, o.slowProbes[s.Name])...)
 	out = append(out, windowSkipFindings(s.Name, o.windowSkips[s.Name])...)
+	out = append(out, joinFindings(s.Name, o.joins[s.Name])...)
 
 	keys, secretsExist, secretsErr := stacks.SecretKeys(s.Dir)
 	out = append(out, secretsFileFindings(s, secretsErr)...)

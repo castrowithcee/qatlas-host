@@ -7,6 +7,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/docker"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -47,7 +48,7 @@ var (
 // New returns the production deployer: docker through os/exec with ProductionEnv for the state directory and
 // the engine at socket (DefaultDockerSocket when empty), real clock.
 func New(backups Backups, stateDir, socket string) *Deployer {
-	x := &Executor{Runner: &ExecRunner{}, Env: ProductionEnv(os.Getenv, stateDir, socket)}
+	x := &Executor{Runner: &ExecRunner{}, Env: ProductionEnv(os.Getenv, stateDir, socket), Joins: appnet.Open(stateDir)}
 	k := &Checker{Exec: x}
 	if socket == "" {
 		socket = DefaultDockerSocket
@@ -149,4 +150,14 @@ func (d *Deployer) HasBackup(_ context.Context, st stacks.Stack, id string) (boo
 		return false, nil
 	}
 	return d.Backups.Exists(st, id)
+}
+
+// ProxyNetworkExists tells whether the engine has the proxy network of st; see Executor.ProxyNetworkExists.
+func (d *Deployer) ProxyNetworkExists(ctx context.Context, st stacks.Stack, log Logger) (bool, error) {
+	return d.Exec.ProxyNetworkExists(ctx, st, log)
+}
+
+// RemoveProxyNetwork removes the proxy network of st when the engine has it; see Executor.RemoveProxyNetwork.
+func (d *Deployer) RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) (bool, string, error) {
+	return d.Exec.RemoveProxyNetwork(ctx, st, log)
 }

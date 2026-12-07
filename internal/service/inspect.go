@@ -19,6 +19,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/docker"
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
@@ -736,7 +737,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		res.StacksError = "the stacks of the folder cannot be read: " + printable(v.loadErr.Error())
 		return nil
 	}
-	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.checkOptions(ctx)...)
+	reports, err := stackcheck.Check(ctx, list, v.view, v.remote, s.repo.checkOptions(ctx, list)...)
 	if err != nil {
 		return gitFailure(err)
 	}
@@ -758,7 +759,7 @@ func (s *inspectService) addStacks(ctx context.Context, res *control.SourceInspe
 		if list[i].Err == nil {
 			out.Unresolved = mapAll(list[i].Refs.Unresolved, text)
 		}
-		if in, err := compose.InputsOf(list[i]); err == nil {
+		if in, err := compose.InputsOf(withJoin(s.repo.stateDir, list[i])); err == nil {
 			out.Project = printable(in.Project)
 			out.ComposeFiles, out.EnvFiles = mapAll(in.ComposeFiles, printable), mapAll(in.EnvFiles, printable)
 		}
@@ -817,4 +818,13 @@ func (s *inspectService) conflicts(ctx context.Context, list []stacks.Stack) (ma
 		}
 	}
 	return out, nil
+}
+
+// withJoin is st as a deploy passes it to docker compose: with the join file qhost keeps for the stack, if any.
+// A join that cannot be read leaves st as it is; the deploy itself reports it.
+func withJoin(stateDir string, st stacks.Stack) stacks.Stack {
+	if joined, err := appnet.Open(stateDir).With(st); err == nil {
+		return joined
+	}
+	return st
 }
