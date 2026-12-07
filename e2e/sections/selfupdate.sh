@@ -188,7 +188,7 @@ service_entered() {
 
 # unit_is_release succeeds when the installed unit $1 equals the one in the archive of the release $2.
 unit_is_release() {
-	arch=$(docker exec "$host" dpkg --print-architecture)
+	arch=$(host_arch)
 	tar -xzOf "$work/releases/$2/qhost_${2}_linux_$arch.tar.gz" "lib/systemd/system/$1.service" |
 		docker exec -i "$host" cmp -s - "/usr/local/lib/systemd/system/$1.service"
 }
@@ -321,7 +321,7 @@ scenario_selfupdate() {
 	step 'a release with a tampered archive is refused and changes nothing'
 	rm -rf "$bad"
 	cp -r "$good" "$bad"
-	printf 'x' >>"$bad/qhost_v0.3.0_linux_$(docker exec "$host" dpkg --print-architecture).tar.gz"
+	printf 'x' >>"$bad/qhost_v0.3.0_linux_$(host_arch).tar.gz"
 	release_publish v0.3.0 "$bad"
 	refuse_update v0.3.0
 

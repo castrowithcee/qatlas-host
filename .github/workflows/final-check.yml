@@ -30,7 +30,9 @@ jobs:
       fail-fast: false
       matrix:
         # Every section of scenario_register in e2e/sections.sh must be in a part; TestFinalCheckCoverage
-        # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9.
+        # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9. A part with
+        # host runs on the simulated Rocky Linux host of that release and only sections of scenario_rhel; the test
+        # needs every one of them on both releases.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -47,6 +49,12 @@ jobs:
             sections: selfupdate uninstall
           - part: e2e-old-release
             sections: old-release
+          - part: e2e-rocky9
+            host: rocky9
+            sections: install
+          - part: e2e-rocky10
+            host: rocky10
+            sections: install
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.
@@ -73,6 +81,8 @@ jobs:
         if: matrix.sections != ''
         env:
           SECTIONS: ${{ matrix.sections }}
+          # Empty for the Debian host; deps then builds only the host image this part runs on.
+          E2E_HOST: ${{ matrix.host }}
         run: |
           just deps
           just test-e2e $SECTIONS

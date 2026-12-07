@@ -1,6 +1,9 @@
 # Base images of the e2e environment: everything that needs the internet to build. e2e/run.sh deps builds one
 # image per target, tagged by the hash of this file; up builds on them without network.
 
+# Release of the Rocky Linux host target; a global argument must precede the first FROM.
+ARG ROCKY=9
+
 # Simulated Linux host: systemd as init, Docker CE, and the tools an administrator expects.
 FROM debian:12 AS host
 
@@ -40,6 +43,36 @@ RUN useradd --create-home --uid 1001 --shell /bin/bash e2e-rootless \
 
 # systemd leaves mount propagation to the container manager, and Docker makes every mount private. A real host
 # has shared mounts, which systemd needs to pass credentials to a service (LoadCredentialEncrypted).
+STOPSIGNAL SIGRTMIN+3
+CMD ["/bin/sh", "-c", "mount --make-rshared / && exec /sbin/init"]
+
+# Simulated host of the RHEL family, built per release with --build-arg ROCKY=9 or 10: the same as the target host
+# on Rocky Linux. The administrator is in the group wheel, which RHEL grants sudo.
+FROM rockylinux/rockylinux:${ROCKY} AS host-rocky
+
+ENV container=docker
+
+# curl-minimal of the image already serves curl; the Docker repository of RHEL serves Rocky as well.
+RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients openssh-server sudo dnf-plugins-core \
+	&& dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo \
+	&& dnf install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin docker-ce-rootless-extras \
+		shadow-utils iproute iptables-nft procps-ng slirp4netns which \
+	&& dnf clean all \
+	&& systemctl enable docker containerd sshd
+
+RUN mkdir -p /etc/docker \
+	&& echo '{"registry-mirrors": ["https://registry.qhoste2e.test"]}' >/etc/docker/daemon.json
+
+RUN useradd --create-home --shell /bin/bash --groups wheel e2e-admin \
+	&& echo 'e2e-admin ALL=(ALL) NOPASSWD:ALL' >/etc/sudoers.d/e2e-admin \
+	&& chmod 0440 /etc/sudoers.d/e2e-admin
+
+RUN useradd --create-home --uid 1001 --shell /bin/bash e2e-rootless \
+	&& touch /etc/subuid /etc/subgid && sed -i '/^e2e-rootless:/d' /etc/subuid /etc/subgid \
+	&& echo 'e2e-rootless:10000:55000' | tee -a /etc/subuid >>/etc/subgid \
+	&& install -d -o e2e-rootless -g e2e-rootless /home/e2e-rootless/.local /home/e2e-rootless/.local/share \
+		/home/e2e-rootless/.local/share/docker
+
 STOPSIGNAL SIGRTMIN+3
 CMD ["/bin/sh", "-c", "mount --make-rshared / && exec /sbin/init"]
 

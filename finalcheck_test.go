@@ -76,6 +76,7 @@ func finalCheckGaps(workflow, sectionsScript []byte) []string {
 	}
 	gaps := sectionGaps(wf, needs, registered)
 	gaps = append(gaps, commandGaps(wf)...)
+	gaps = append(gaps, rhelGaps(wf, needs, shellBlock(script, "scenario_rhel"))...)
 	return append(gaps, scenarioStepGaps(wf)...)
 }
 
@@ -114,6 +115,44 @@ func sectionGaps(wf finalCheckFile, needs map[string][]string, registered []stri
 	return gaps
 }
 
+// rhelGaps checks that every release of the Rocky host runs all sections of scenario_rhel, and nothing else.
+func rhelGaps(wf finalCheckFile, needs map[string][]string, rhel []string) []string {
+	if len(rhel) == 0 {
+		return []string{"scenario_rhel not found in e2e/sections.sh"}
+	}
+	var gaps []string
+	for _, s := range rhel {
+		if _, ok := needs[s]; !ok {
+			gaps = append(gaps, fmt.Sprintf("scenario_rhel names the unknown section %q", s))
+		}
+	}
+	ran := map[string]map[string]bool{"rocky9": {}, "rocky10": {}}
+	for _, p := range wf.Jobs.Part.Strategy.Matrix.Include {
+		host := p["host"]
+		if host == "" {
+			continue
+		}
+		if _, ok := ran[host]; !ok {
+			gaps = append(gaps, fmt.Sprintf("part %q names the unknown host %q", p["part"], host))
+			continue
+		}
+		for _, s := range strings.Fields(p["sections"]) {
+			ran[host][s] = true
+			if !slices.Contains(rhel, s) {
+				gaps = append(gaps, fmt.Sprintf("part %q runs %q on %s, which is not in scenario_rhel", p["part"], s, host))
+			}
+		}
+	}
+	for host, sections := range ran {
+		for _, s := range rhel {
+			if !sections[s] {
+				gaps = append(gaps, fmt.Sprintf("no part runs the section %q on %s", s, host))
+			}
+		}
+	}
+	return gaps
+}
+
 // commandGaps checks that an existing part runs `just test` and one runs `just test-ext`.
 func commandGaps(wf finalCheckFile) []string {
 	parts := map[string]bool{}
@@ -139,11 +178,15 @@ func commandGaps(wf finalCheckFile) []string {
 	return gaps
 }
 
-// scenarioStepGaps checks that a step hands matrix.sections to `just test-e2e` through an env variable.
+// scenarioStepGaps checks that a step hands matrix.sections to `just test-e2e` through an env variable, and
+// matrix.host as E2E_HOST to it and to `just deps`.
 func scenarioStepGaps(wf finalCheckFile) []string {
 	for _, st := range wf.Jobs.Part.Steps {
 		for k, v := range st.Env {
 			if strings.Contains(v, "matrix.sections") && regexp.MustCompile(`just test-e2e \$`+k+`\b`).MatchString(st.Run) {
+				if !strings.Contains(st.Env["E2E_HOST"], "matrix.host") {
+					return []string{"the step of `just test-e2e $" + k + "` does not set E2E_HOST from matrix.host"}
+				}
 				return nil
 			}
 		}
@@ -164,6 +207,10 @@ func TestFinalCheckGapsDetected(t *testing.T) {
 		"part removed":    func(s string) string { return strings.Replace(s, "sections: source-git", "sections: source-local", 1) },
 		"unknown section": func(s string) string { return strings.Replace(s, "sections: heal", "sections: no-such-section", 1) },
 		"test-ext gone":   func(s string) string { return strings.Replace(s, "just test-ext", "true", 1) },
+		"rocky10 gone":    func(s string) string { return strings.Replace(s, "host: rocky10", "host: rocky9", 1) },
+		"host unused": func(s string) string {
+			return strings.Replace(s, "E2E_HOST: ${{ matrix.host }}", "E2E_HOST: debian", 1)
+		},
 		"sections unused": func(s string) string { return strings.Replace(s, "just test-e2e $SECTIONS", "just test-e2e", 1) },
 	} {
 		mutated := mutate(string(workflow))

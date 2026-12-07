@@ -28,7 +28,7 @@ release_build() {
 	if [ ! -f "$overlay" ]; then
 		mkdir -p "$dir"
 		release_trust "$root" "$dir"
-		sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" "$root/release.json" >"$dir/release.json"
+		sed "s|\"targets\": .*|\"targets\": [\"linux/$(host_arch)\"],|" "$root/release.json" >"$dir/release.json"
 	fi
 	if [ "${2:-}" = changed-template ]; then
 		overlay=$dir/overlay-template.json

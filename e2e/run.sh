@@ -3,7 +3,9 @@
 # OCI registry with demo image tags, a GitHub releases fake, a webhook receiver and a mail server (STARTTLS on port 587).
 #
 #   e2e/run.sh deps               pull and build the base images and load the Go modules of the old releases;
-#                                 the only command that needs the internet
+#                                 the only command that needs the internet. It builds the host selected by
+#                                 E2E_HOST: debian (default), rocky9 or rocky10, a simulated Rocky Linux host
+#                                 that runs the sections of scenario_rhel only; set E2E_HOST for every command
 #   e2e/run.sh up                 build everything and start the environment, without the internet
 #   e2e/run.sh down               remove every container, network, volume, image and temp directory it made
 #   e2e/run.sh status             show the environment and the registry tags
@@ -83,6 +85,15 @@ tmp_base=${TMPDIR:-/tmp}
 # Base images of deps, tagged by the content of their Dockerfile, so a change there needs deps again.
 base_tag=$(sha256sum "$here/base.Dockerfile" | cut -c 1-12)
 base_from='debian:12 debian:12-slim registry:2'
+# The simulated host: debian (default), rocky9 or rocky10. Only the sections of scenario_rhel in sections.sh run on
+# the Rocky hosts, which need their own deps run.
+host_os=${E2E_HOST:-debian}
+case $host_os in
+debian) host_target=host host_target_args= ca_dir=/usr/local/share/ca-certificates ca_update=update-ca-certificates ;;
+rocky9 | rocky10) host_target=host-rocky host_target_args="--build-arg ROCKY=${host_os#rocky}" ca_dir=/etc/pki/ca-trust/source/anchors ca_update=update-ca-trust ;;
+*) printf 'e2e: unknown E2E_HOST %s; use debian, rocky9 or rocky10\n' "$host_os" >&2; exit 1 ;;
+esac
+case $host_os in rocky*) base_from="$base_from rockylinux/rockylinux:${host_os#rocky}" ;; esac
 # Fixed, not under TMPDIR: every caller of the same Docker daemon must see the same claims.
 claims=/tmp/$base-instances
 
@@ -220,16 +231,24 @@ base_image() {
 	printf '%s-base-%s:%s\n' "$base" "$1" "$base_tag"
 }
 
+# host_image is the base image of the simulated host; the Rocky releases differ by a build argument, so by tag.
+host_image() {
+	base_image "$host_os"
+}
+
 deps() {
 	log 'pulling and building the base images (needs the internet)'
 	for image in $base_from; do
 		docker pull -q "$image" >/dev/null || fail "pulling $image failed"
 	done
-	for target in host git skopeo; do
+	# deps builds the host of E2E_HOST only, so a part of the final check pays for the host it runs on.
+	docker build -q --target "$host_target" $host_target_args -t "$(host_image)" - <"$here/base.Dockerfile" >/dev/null ||
+		fail "building the base image of the host $host_os failed"
+	for target in git skopeo; do
 		docker build -q --target "$target" -t "$(base_image "$target")" - <"$here/base.Dockerfile" >/dev/null ||
 			fail "building the base image $target failed"
 	done
-	log "base images ready: $(for t in host git skopeo; do base_image "$t"; done | tr '\n' ' ')"
+	log "base images ready: $(host_image) $(base_image git) $(base_image skopeo)"
 	old_modules "$old_release"
 	old_modules "$mid_release"
 }
@@ -247,7 +266,7 @@ old_modules() {
 }
 
 require_base() {
-	for image in $base_from $(base_image host) $(base_image git) $(base_image skopeo); do
+	for image in $base_from $(host_image) $(base_image git) $(base_image skopeo); do
 		docker image inspect "$image" >/dev/null 2>&1 || fail "the base image $image is missing; run: e2e/run.sh deps"
 	done
 }
@@ -356,7 +375,7 @@ start_services() {
 		--privileged --cgroupns=private --tmpfs /run --tmpfs /run/lock $(host_limits) \
 		-v "$prefix-docker:/var/lib/docker" -v "$prefix-containerd:/var/lib/containerd" \
 		-v "$prefix-rootless:/home/$rootless_user/.local/share/docker" \
-		"$(base_image host)" >/dev/null
+		"$(host_image)" >/dev/null
 }
 
 # wait_for polls every quarter second. The limit $2 counts seconds of pause between tries, so a slow probe stretches
@@ -383,8 +402,8 @@ git_host_key() {
 
 prepare_host() {
 	wait_for 'the host to boot' 90 host_booted
-	docker cp "$work/ctx/certs/ca.crt" "$host:/usr/local/share/ca-certificates/$prefix-ca.crt"
-	docker exec "$host" update-ca-certificates >/dev/null
+	docker cp "$work/ctx/certs/ca.crt" "$host:$ca_dir/$prefix-ca.crt"
+	docker exec "$host" $ca_update >/dev/null
 	# The inner Docker daemon reads per-registry CAs without a restart.
 	docker exec "$host" mkdir -p "/etc/docker/certs.d/registry.$domain"
 	docker cp "$work/ctx/certs/ca.crt" "$host:/etc/docker/certs.d/registry.$domain/ca.crt"
@@ -652,7 +671,10 @@ check() {
 		. "$here/sections.sh"
 		scenario_select "$@"
 		;;
-	acceptance) [ $# -eq 0 ] || fail 'check acceptance takes no sections' ;;
+	acceptance)
+		[ $# -eq 0 ] || fail 'check acceptance takes no sections'
+		[ "$host_os" = debian ] || fail 'the acceptance scenario runs on the debian host only'
+		;;
 	*) fail 'check needs scenario or acceptance' ;;
 	esac
 	"$0" up || exit 1
