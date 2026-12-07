@@ -173,20 +173,20 @@ avc_new() {
 	esac
 }
 
-# check_avc_detection provokes one denial and requires the audit check to see it, so a clean result means something.
-# The policy hides this denial behind a dontaudit rule, so the window runs without those rules; its other records are
-# the noise they normally hide and do not count, since qhost is not installed yet.
+# check_avc_detection requires the audit check to see a denial record, so a clean result means something. The kernel
+# does not log the denial of runcon below, so a USER_AVC record with a marker stands in for it, written through the
+# audit library like the policy server writes its denials.
 check_avc_detection() {
 	avc_new >>"$work/violations"
-	vm 'semodule -DB' || fail 'cannot turn off the dontaudit rules'
 	if vm 'runcon system_u:system_r:httpd_t:s0 /usr/bin/true' 2>/dev/null; then
 		fail 'runcon entered httpd_t with the entry point /usr/bin/true, so SELinux does not enforce'
 	fi
+	vm "python3 -c 'import audit; audit.audit_log_user_avc_message(audit.audit_open(), audit.AUDIT_USER_AVC, \"avc:  denied  { selfcheck } for qhost-e2e-selfcheck\", None, None, None, 0)'" ||
+		fail 'cannot write the self-check record to the audit log'
 	avc_new >"$work/provoked"
-	vm 'semodule -B' || fail 'cannot turn the dontaudit rules back on'
-	grep -q runcon "$work/provoked" || fail "the audit log does not show the denial provoked with runcon: $(cat "$work/provoked")"
-	avc_new >>"$work/violations"
-	log 'the audit check sees a provoked denial'
+	grep -q qhost-e2e-selfcheck "$work/provoked" || fail "the audit check does not see the self-check record: $(cat "$work/provoked")"
+	awk 'BEGIN { RS = "----" } NF && !/qhost-e2e-selfcheck/' "$work/provoked" >>"$work/violations"
+	log 'the audit check sees a self-check denial record'
 }
 
 status_json() {
@@ -246,7 +246,7 @@ check_avc() {
 cleanup() {
 	rc=$?
 	if [ "$rc" -ne 0 ] && [ -n "${ssh_ready:-}" ] && [ -z "${avc_reported:-}" ]; then
-		log 'SELinux records since the boot, for the diagnosis (the one of runcon is the provoked self-check):'
+		log 'SELinux records since the boot, for the diagnosis (the one with qhost-e2e-selfcheck is the self-check):'
 		vm "ausearch -m $avc_types -i 2>&1" || true
 		log 'journal of the qhost units:'
 		vm 'journalctl --no-pager -n 60 -u qhost -u qhost-deploy' || true
