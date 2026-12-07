@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // localRepo is a committed repository without a remote.
@@ -134,7 +135,7 @@ func TestSourceAddBindsAndRunsALocalFolder(t *testing.T) {
 	gitIn(t, dir, "commit", "-q", "-am", "second")
 	next := headOf(t, dir)
 	// The poll loop runs on a manual clock: let time pass until it has polled again.
-	for deadline := time.Now().Add(5 * time.Second); h.sourceList().Sources[0].Head != next; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); h.sourceList().Sources[0].Head != next; time.Sleep(10 * time.Millisecond) {
 		clock.Advance(time.Minute)
 		if time.Now().After(deadline) {
 			t.Fatalf("the engine did not see the new commit: %+v", h.sourceList())

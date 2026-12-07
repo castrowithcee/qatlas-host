@@ -10,6 +10,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // testLine is a line of its own per test, so tests and parallel runs on one host never meet.
@@ -30,7 +32,7 @@ func take(t *testing.T, l Line, kind Kind, until time.Time) *Turn {
 
 func TestFreeLineIsTakenAtOnce(t *testing.T) {
 	l := testLine(t)
-	turn := take(t, l, Window, time.Now().Add(time.Minute))
+	turn := take(t, l, Window, testwait.Deadline(time.Minute))
 	if !turn.Held() || turn.Late || turn.Waited != 0 || len(turn.For) != 0 || turn.Note() != "" {
 		t.Fatalf("turn = %+v, note %q; want held at once", turn, turn.Note())
 	}
@@ -44,7 +46,7 @@ func TestFreeLineIsTakenAtOnce(t *testing.T) {
 
 func TestTasksRunOneAfterAnother(t *testing.T) {
 	l := testLine(t)
-	first := take(t, l, Window, time.Now().Add(time.Minute))
+	first := take(t, l, Window, testwait.Deadline(time.Minute))
 	var released atomic.Bool
 	go func() {
 		time.Sleep(50 * time.Millisecond)
@@ -52,7 +54,7 @@ func TestTasksRunOneAfterAnother(t *testing.T) {
 		first.Release()
 	}()
 	var seen []Kind
-	second, err := l.Take(context.Background(), Window, time.Now().Add(time.Minute), func(k Kind) { seen = append(seen, k) })
+	second, err := l.Take(context.Background(), Window, testwait.Deadline(time.Minute), func(k Kind) { seen = append(seen, k) })
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -74,14 +76,14 @@ func TestTasksRunOneAfterAnother(t *testing.T) {
 
 func TestReleaseBeforeTheLookIsNotAnUnknownHolder(t *testing.T) {
 	l := testLine(t)
-	first := take(t, l, Window, time.Now().Add(time.Minute))
+	first := take(t, l, Window, testwait.Deadline(time.Minute))
 	// The holder releases the line after the failed bind and before the look at it.
 	l.ask = func(name string, by time.Time) Kind {
 		first.Release()
 		return holder(name, by)
 	}
 	var seen []Kind
-	second, err := l.Take(context.Background(), Window, time.Now().Add(time.Minute), func(k Kind) { seen = append(seen, k) })
+	second, err := l.Take(context.Background(), Window, testwait.Deadline(time.Minute), func(k Kind) { seen = append(seen, k) })
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -93,7 +95,7 @@ func TestReleaseBeforeTheLookIsNotAnUnknownHolder(t *testing.T) {
 
 func TestDeadlineEndsTheWait(t *testing.T) {
 	l := testLine(t)
-	take(t, l, Backup, time.Now().Add(time.Minute))
+	take(t, l, Backup, testwait.Deadline(time.Minute))
 	until := time.Now().Add(100 * time.Millisecond)
 	late := take(t, l, Window, until)
 	if since := time.Since(until); since > answerLeast+time.Second/2 {
@@ -109,7 +111,7 @@ func TestDeadlineEndsTheWait(t *testing.T) {
 
 func TestPastDeadlineDoesNotWait(t *testing.T) {
 	l := testLine(t)
-	take(t, l, HostUpdate, time.Now().Add(time.Minute))
+	take(t, l, HostUpdate, testwait.Deadline(time.Minute))
 	start := time.Now()
 	late := take(t, l, Window, start.Add(-time.Hour))
 	if !late.Late || late.For[0] != HostUpdate || time.Since(start) > answerLeast+time.Second/2 {
@@ -175,10 +177,10 @@ func TestSquatterHoldsAtMostToTheDeadline(t *testing.T) {
 
 func TestContextEndsTheWait(t *testing.T) {
 	l := testLine(t)
-	take(t, l, Window, time.Now().Add(time.Minute))
+	take(t, l, Window, testwait.Deadline(time.Minute))
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
-	turn, err := l.Take(ctx, Window, time.Now().Add(time.Minute), nil)
+	turn, err := l.Take(ctx, Window, testwait.Deadline(time.Minute), nil)
 	if err == nil || turn != nil {
 		t.Fatalf("turn %+v, error %v; want the context error", turn, err)
 	}
@@ -186,7 +188,7 @@ func TestContextEndsTheWait(t *testing.T) {
 
 func TestUnusableLineRunsUnordered(t *testing.T) {
 	l := Line{Name: strings.Repeat("x", 200)}
-	turn := take(t, l, Window, time.Now().Add(time.Minute))
+	turn := take(t, l, Window, testwait.Deadline(time.Minute))
 	if turn.Held() || turn.Late || turn.Unordered == nil || len(turn.For) != 0 {
 		t.Fatalf("turn = %+v; want unordered without a wait", turn)
 	}

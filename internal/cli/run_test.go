@@ -14,6 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // syncBuffer lets the test read the log while the service still writes it.
@@ -67,7 +68,7 @@ func runEndsOnSignal(t *testing.T, use func(*testing.T), args []string, sig sysc
 	go func() { done <- Run(args, io.Discard, &stderr) }()
 
 	// The handler is installed before the service logs its start, so the signal is safe afterwards.
-	deadline := time.Now().Add(10 * time.Second)
+	deadline := testwait.Deadline(10 * time.Second)
 	for !strings.Contains(stderr.String(), "service started") {
 		select {
 		case code := <-done:
