@@ -62,13 +62,16 @@ func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool,
 		if kind == control.ProposalKindHostNotifyTest {
 			return proposals.NormalizeNotifyTest(kind, content, notifier.ValidName, channelKnown)
 		}
+		if kind == control.ProposalKindHostNotifyRemove {
+			return proposals.NormalizeNotifyRemove(kind, content, notifier.ValidName, channelKnown)
+		}
 		if kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh {
 			return normalizeHostServiceCmd(kind, content, hookSetUp)
 		}
 		if kind != control.ProposalKindHostChange {
-			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s, %s, %s, %s and %s only, not %q",
+			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s, %s, %s, %s, %s and %s only, not %q",
 				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel,
-				control.ProposalKindHostNotifyTest, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh,
+				control.ProposalKindHostNotifyTest, control.ProposalKindHostNotifyRemove, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh,
 				proposals.Printable(kind))
 		}
 		var members map[string]json.RawMessage

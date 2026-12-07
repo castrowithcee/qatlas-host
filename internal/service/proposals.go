@@ -43,6 +43,8 @@ type proposalHooks struct {
 	bindChanges func(ctx context.Context, source string, commit bool, files []string) (engine.ChangeBinding, error)
 	// ownWindow tells whether this service has a window of its own.
 	ownWindow func() (bool, error)
+	// credentialKnown tells whether a credential of that name is stored; it reads names, never values.
+	credentialKnown func(name string) (bool, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -58,19 +60,22 @@ var invalid = proposals.Invalid
 // decodes strictly: a field the schema does not name is refused. It never runs, evaluates or expands the
 // content, and looks at nothing but the content and, where the kind names a stack, whether the stack exists.
 var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMessage) (any, *control.Error){
-	control.ProposalKindSourceAdd:     (*proposalHooks).normalizeSourceAdd,
-	control.ProposalKindStackSettings: (*proposalHooks).normalizeStackSettings,
-	control.ProposalKindWindow:        (*proposalHooks).normalizeWindow,
-	control.ProposalKindNotifyChannel: (*proposalHooks).normalizeNotifyChannel,
-	control.ProposalKindStackHold:     (*proposalHooks).normalizeStackHold,
-	control.ProposalKindStackAction:   (*proposalHooks).normalizeStackAction,
-	control.ProposalKindStackPromote:  (*proposalHooks).normalizeStackPromote,
-	control.ProposalKindStackDatadir:  (*proposalHooks).normalizeStackDatadir,
-	control.ProposalKindUpdateVersion: (*proposalHooks).normalizeUpdateVersion,
-	control.ProposalKindStackBackup:   (*proposalHooks).normalizeStackBackup,
-	control.ProposalKindNotifyTest:    (*proposalHooks).normalizeNotifyTest,
-	control.ProposalKindWindowReset:   (*proposalHooks).normalizeWindowReset,
-	control.ProposalKindStorageClean:  (*proposalHooks).normalizeStorageClean,
+	control.ProposalKindSourceAdd:        (*proposalHooks).normalizeSourceAdd,
+	control.ProposalKindStackSettings:    (*proposalHooks).normalizeStackSettings,
+	control.ProposalKindWindow:           (*proposalHooks).normalizeWindow,
+	control.ProposalKindNotifyChannel:    (*proposalHooks).normalizeNotifyChannel,
+	control.ProposalKindStackHold:        (*proposalHooks).normalizeStackHold,
+	control.ProposalKindStackAction:      (*proposalHooks).normalizeStackAction,
+	control.ProposalKindStackPromote:     (*proposalHooks).normalizeStackPromote,
+	control.ProposalKindStackDatadir:     (*proposalHooks).normalizeStackDatadir,
+	control.ProposalKindUpdateVersion:    (*proposalHooks).normalizeUpdateVersion,
+	control.ProposalKindStackBackup:      (*proposalHooks).normalizeStackBackup,
+	control.ProposalKindNotifyTest:       (*proposalHooks).normalizeNotifyTest,
+	control.ProposalKindWindowReset:      (*proposalHooks).normalizeWindowReset,
+	control.ProposalKindStorageClean:     (*proposalHooks).normalizeStorageClean,
+	control.ProposalKindNotifyRemove:     (*proposalHooks).normalizeNotifyRemove,
+	control.ProposalKindGrantRemove:      (*proposalHooks).normalizeGrantRemove,
+	control.ProposalKindCredentialDelete: (*proposalHooks).normalizeCredentialDelete,
 }
 
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {

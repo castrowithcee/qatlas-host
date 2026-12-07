@@ -145,6 +145,9 @@ func (m *Model) effectSection(lines []string, width int) []string {
 
 // ownEffectLines renders the effect of a kind that does not show a list of changed settings; false for the others.
 func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
+	if isRemoveKind(eff.kind) {
+		return m.serviceCmdEffectLines(eff, width), true
+	}
 	switch eff.kind {
 	case control.ProposalKindGrant:
 		return m.grantEffectLines(eff, width), true

@@ -44,7 +44,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var kind, file, engine, reason string
 	c := &cobra.Command{
-		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|stack-action|stack-promote|stack-datadir|update-version|rollback|source-changes|stack-backup|notify-test|host-notify-test|window-reset|storage-clean|host-storage-clean|hook-service-refresh|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
+		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|stack-action|stack-promote|stack-datadir|update-version|rollback|source-changes|stack-backup|notify-test|host-notify-test|window-reset|storage-clean|host-storage-clean|hook-service-refresh|notify-remove|host-notify-remove|grant-remove|credential-delete|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
 		Short: "Submit a proposal read as JSON from a file or standard input",
 		Long: "submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. The\n" +
 			"content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from\n" +
@@ -93,12 +93,12 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: withProposalEngine(c, res.ID, proposalFields(program.Format(), res))})
 		},
 	}
-	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, stack-promote, stack-datadir, update-version, rollback, source-changes, stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean, hook-service-refresh, host-change or command")
+	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, stack-promote, stack-datadir, update-version, rollback, source-changes, stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean, hook-service-refresh, notify-remove, host-notify-remove, grant-remove, credential-delete, host-change or command")
 	c.Flags().StringVar(&reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
 	c.Flags().StringVar(&file, "file", "", "file with the content as JSON, or - for standard input (default)")
 	addEngineFlag(c, &engine, "Docker engine whose deploy service stores the proposal: "+engineIDs+" "+instanceDefault,
 		"The proposal goes to "+instanceRule+" The proposal itself carries no engine: the deploy service that stored it is "+
-			"the one that applies it. The kinds host-change, command, host-notify-channel, host-notify-test, host-storage-clean and hook-service-refresh go to the host service and take no --engine.")
+			"the one that applies it. The kinds host-change, command, host-notify-channel, host-notify-test, host-notify-remove, host-storage-clean and hook-service-refresh go to the host service and take no --engine.")
 	return c
 }
 
@@ -322,7 +322,7 @@ func hostProposalID(id string) bool { return strings.HasPrefix(id, control.HostP
 // hostKind reports whether the host service keeps proposals of kind.
 func hostKind(kind string) bool {
 	return kind == control.ProposalKindHostChange || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel ||
-		kind == control.ProposalKindHostNotifyTest || hostServiceCmdKind(kind)
+		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindHostNotifyRemove || hostServiceCmdKind(kind)
 }
 
 // hostServiceCmdKind reports whether kind proposes one command of the host service that takes sudo.

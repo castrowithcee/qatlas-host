@@ -4,7 +4,7 @@ package cli
 var proposalShortHelp = map[string]string{
 	"proposal": `A proposal asks for a change of the setup, for example a stack folder, or of the host, for example a user. The service that owns its kind checks and stores it and changes nothing.
 
-- The host service keeps the kinds host-change, command, host-notify-channel, host-notify-test, host-storage-clean and hook-service-refresh, a deploy service every other kind; list shows the proposals of all services with their engine.
+- The host service keeps the kinds host-change, command, host-notify-channel, host-notify-test, host-notify-remove, host-storage-clean and hook-service-refresh, a deploy service every other kind; list shows the proposals of all services with their engine.
 - Every command runs without sudo for an administrator in the group qhost. The submitter or root may withdraw a proposal.
 - approve and reject are for root at a terminal; a proposal of the host is approved with 'sudo qhost host apply --proposal <id>'.
 - See 'qhost help proposals'.

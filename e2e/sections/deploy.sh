@@ -527,8 +527,18 @@ $(qd stack log "$id")"
 	done
 	[ -n "$journal_text" ] || fail 'the journal of the service is empty'
 
+	step 'a removal proposed by an administrator without sudo removes the channel and its stored secrets when root approves it'
+	nr_id=$(prop_submit notify-remove '{"name":"mail"}' --engine system) || fail "proposal submit --kind notify-remove failed: $nr_id"
+	[ -n "$nr_id" ] || fail 'proposal submit printed no id for the channel removal'
+	qd notify list --engine system | grep -q '^mail ' || fail 'submitting the proposal removed the channel'
+	out=$(prop_approve "$nr_id") || fail "proposal approve of the channel removal failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$nr_id" '.proposal == $p and .name == "mail" and .removed == true' >/dev/null ||
+		fail "the result of proposal approve is not the removal of mail: $out"
+	if qd notify list --engine system | grep -q '^mail '; then fail 'the channel is listed after the approved removal'; fi
+	out=$(qd_fails --agent notify remove --engine system hook --yes) || fail "notify remove with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- 'the kind is notify-remove' || fail "the refusal does not name the kind notify-remove: $out"
 	step 'removing the channels removes their stored secrets'
-	for name in hook chat bot mail; do
+	for name in hook chat bot; do
 		out=$(qd notify remove --engine system "$name" --yes) || fail "notify remove $name failed: $out"
 	done
 	if qd notify list --engine system | grep -q 'webhook\|slack\|telegram\|smtp'; then fail "channels remain: $(qd notify list --engine system)"; fi
@@ -555,7 +565,15 @@ $hook_signing_value
 	wait_for 'the webhook for the dropped event' 60 hook_seen /notify succeeded drop-demo
 	wait_for 'the pickup to remove the dropped file' 30 drop_empty "$drop"
 
-	out=$(qd notify remove hostmon --yes) || fail "notify remove hostmon failed: $out"
+	step 'the removal of the channel of the host is proposed without --engine and root approves it'
+	hr_id=$(prop_submit host-notify-remove '{"name":"hostmon"}') || fail "proposal submit --kind host-notify-remove failed: $hr_id"
+	[ -n "$hr_id" ] || fail 'proposal submit printed no id for the removal of the channel of the host'
+	out=$(prop_approve "$hr_id") || fail "proposal approve of the removal of hostmon failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$hr_id" '.proposal == $p and .name == "hostmon" and .removed == true' >/dev/null ||
+		fail "the result of proposal approve is not the removal of hostmon: $out"
+	if qd notify list | grep -q '^hostmon '; then fail 'the channel of the host is listed after the approved removal'; fi
+	out=$(qd_fails --agent notify remove hostmon --yes) || fail "notify remove of the host with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind host-notify-remove' || fail "the refusal does not name the kind host-notify-remove: $out"
 	log 'scenario: all four channel types delivered a test message, no secret part showed anywhere, a channel of the host delivered one too and heard an event dropped by the system instance'
 }
 

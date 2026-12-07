@@ -416,7 +416,15 @@ EOF2
 	docker exec "$host" docker compose -p demo-private down >/dev/null 2>&1 || fail 'cannot stop demo-private'
 	docker exec "$host" docker rmi "$image:1.0.0" >/dev/null 2>&1 || true
 	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
-	out=$(qd credential delete "$cred" --yes) || fail "credential delete failed: $out"
+	cd_id=$(prop_submit credential-delete "{\"name\":\"$cred\"}") || fail "proposal submit --kind credential-delete failed: $cd_id"
+	[ -n "$cd_id" ] || fail 'proposal submit printed no id for the credential deletion'
+	qd credential list | grep -qF "$cred" || fail 'submitting the deletion removed the credential'
+	out=$(prop_approve "$cd_id") || fail "proposal approve of the credential deletion failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$cd_id" --arg n "$cred" '.proposal == $p and .name == $n and .deleted == true' >/dev/null ||
+		fail "the result of proposal approve is not the deletion of $cred: $out"
+	if qd credential list | grep -qF "$cred"; then fail 'the credential is listed after the approved deletion'; fi
+	out=$(qd_fails --agent credential delete "$cred" --yes) || fail "credential delete with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind credential-delete' || fail "the refusal does not name the kind credential-delete: $out"
 	docker exec "$host" rm -rf "$base" || fail "cannot remove $base"
 }
 
