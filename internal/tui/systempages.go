@@ -14,11 +14,10 @@ func (s *systemState) readList() (l *kittui.List, ok bool) {
 		l, read = s.prop.list, s.prop.read
 	case s.page == pageChanges:
 		l, read = s.jrnl.list, s.jrnl.read
-	case s.page == pageLog && s.hlog.svc != "":
-		d := s.hlog.dep[s.hlog.svc]
-		l, read = s.hlog.dlist, d != nil && d.read && d.err == nil
 	case s.page == pageLog:
-		l, read = s.hlog.list, s.hlog.read
+		return s.hlog.readList(), true
+	case s.page == pageUpdates:
+		return s.updatesList(), true
 	case s.page == pageServices:
 		return s.svc.activeList(), true
 	default:
@@ -61,12 +60,22 @@ func (m *Model) showSystemPage() tea.Cmd {
 		if !s.prop.read || s.prop.stale {
 			return m.readHostProposals()
 		}
-	case pageServices:
-		if !s.svc.read || s.svc.stale {
-			return m.readServices()
+	case pageUpdates:
+		if !s.upd.read && !s.upd.reading {
+			return m.readUpdates()
 		}
+	case pageServices:
+		return m.showServices()
 	case pageFolders:
 		return m.showFolders()
+	}
+	return nil
+}
+
+// showServices reads the services when their page opens and they are not read yet or older than the host.
+func (m *Model) showServices() tea.Cmd {
+	if !m.sys.svc.read || m.sys.svc.stale {
+		return m.readServices()
 	}
 	return nil
 }
@@ -99,6 +108,8 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 		return m.readHostLog()
 	case pageProposals:
 		return m.readHostProposals()
+	case pageUpdates:
+		return m.readUpdates()
 	case pageServices:
 		return m.reloadServices()
 	case pageFolders:

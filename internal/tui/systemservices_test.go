@@ -57,7 +57,7 @@ func toServicesPage(t *testing.T, m *Model, f *fakeServices) {
 	t.Helper()
 	m.sys.svc.reader = hostservices.Reader{Exec: f.exec}
 	m.setZone(kittui.ZoneSubtabs)
-	send(m, "right", "right", "right", "right", "right", "right", "down")
+	send(m, "left", "down") // the first page wraps round to the last, services
 	if m.sys.page != pageServices || !m.sys.svc.read {
 		t.Fatalf("page %s, read %v: %v", m.sys.page, m.sys.svc.read, m.sys.svc.err)
 	}

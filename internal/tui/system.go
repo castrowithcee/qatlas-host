@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -31,6 +30,7 @@ const (
 	pageProposals systemPage = "proposals"
 	pageChanges   systemPage = "changes"
 	pageLog       systemPage = "log"
+	pageUpdates   systemPage = "updates"
 	pageServices  systemPage = "services"
 )
 
@@ -47,6 +47,7 @@ var systemPages = []systemEntry{
 	{pageProposals, textPageProposals},
 	{pageChanges, textPageChanges},
 	{pageLog, textPageLog},
+	{pageUpdates, textPageUpdates},
 	{pageServices, textPageServices},
 }
 
@@ -87,6 +88,8 @@ type systemState struct {
 	// prop is the proposals page, svc the services page.
 	prop hostProposalPage
 	svc  servicePage
+	// upd is the updates page.
+	upd updatesPage
 }
 
 // systemMsg carries a read of the account files.
@@ -133,6 +136,10 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 	s.svc.byID = map[kittui.ItemID]hostservices.Service{}
 	s.prop.tones, s.prop.byID = map[string]kittui.TextStyle{}, map[kittui.ItemID]control.ProposalInfo{}
 	if s.prop.list, err = newHostProposalList(keys, text, s.prop.tones); err != nil {
+		return nil, err
+	}
+	s.upd.tones = map[string]kittui.TextStyle{}
+	if s.upd.list, err = newUpdatesList(keys.Page(onUpdates), text, s.upd.tones); err != nil {
 		return nil, err
 	}
 	return s, nil
@@ -243,30 +250,6 @@ func (m *Model) fillSystem() {
 			return
 		}
 	}
-}
-
-func accountGroup(system bool) string {
-	if system {
-		return ""
-	}
-	return groupRegular
-}
-
-// fixedGroup is a group with a switch of its own, never one of the further groups.
-func fixedGroup(name string) bool {
-	return name == hostadmin.GroupAdmin || name == hostadmin.GroupDocker || name == hostadmin.GroupQhost
-}
-
-// furtherGroupsOf are the groups of a user besides its primary group and the groups of the switches.
-func furtherGroupsOf(u hostadmin.User) []string {
-	var gs []string
-	for _, g := range u.Groups {
-		if g != u.PrimaryGroup && !fixedGroup(g) {
-			gs = append(gs, g)
-		}
-	}
-	slices.Sort(gs)
-	return gs
 }
 
 // adminText is the Admin cell: an administrator without the group qhost has no access to qhost yet.
@@ -467,6 +450,8 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return m.hostLogFooter(own, common, nav)
 	case s.page == pageProposals:
 		return m.hostProposalFooter(own, common, nav)
+	case s.page == pageUpdates:
+		return m.updatesFooter(own, common, nav)
 	case s.page == pageServices:
 		return m.servicesFooter(own, common, nav)
 	case s.page == pageUsers:
@@ -523,6 +508,8 @@ func (m *Model) systemView(width, height int) string {
 		return m.hostLogView(width, height)
 	case pageProposals:
 		return m.hostProposalsView(width, height)
+	case pageUpdates:
+		return m.updatesView(width, height)
 	case pageServices:
 		return m.servicesView(width, height)
 	}
@@ -534,20 +521,4 @@ func (m *Model) systemView(width, height int) string {
 	}
 	view := m.listView(s.userList, width, height-len(detail), 0)
 	return strings.Join(append([]string{view}, detail...), "\n")
-}
-
-// humanUID is the person behind the interface: under sudo the user that called it, else the user it runs as.
-// It is 0 where that is root itself or unknown.
-func (m *Model) humanUID() int {
-	if m.human != nil {
-		return m.human()
-	}
-	if m.euid() != 0 {
-		return os.Getuid()
-	}
-	uid, err := strconv.Atoi(os.Getenv("SUDO_UID"))
-	if err != nil || uid < 0 {
-		return 0
-	}
-	return uid
 }
