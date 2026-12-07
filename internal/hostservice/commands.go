@@ -142,7 +142,7 @@ func (s *server) logList(c *call) (any, error) {
 		e := r.Entry
 		out.Entries[i] = control.HostLogEntry{
 			Seq: r.Seq, Time: r.Time, ClientUID: e.ClientUID, Action: e.Action,
-			Result: e.Result, ErrorCode: e.ErrorCode, DurationMS: e.DurationMS, Local: e.LocalAction,
+			Result: e.Result, ErrorCode: e.ErrorCode, DurationMS: e.DurationMS, Local: e.LocalAction, Station: e.Station,
 			Caller: control.Caller{SudoUID: e.SudoUID, Terminal: e.Terminal, Agent: e.Agent},
 		}
 		if h := e.Host; h != nil {

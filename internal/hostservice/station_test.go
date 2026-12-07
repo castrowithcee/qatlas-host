@@ -1,0 +1,192 @@
+package hostservice
+
+import (
+	"context"
+	"encoding/json"
+	"net"
+	"os"
+	"slices"
+	"strings"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/castrowithcee/qatlas-kit/localipc"
+
+	"github.com/castrowithcee/qatlas-host/internal/channeltest"
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+)
+
+// stationUID is the user ID of control.StationUser in the invented passwd file.
+const stationUID = 4300
+
+const testStation = "example-station"
+
+// ask sends command as the control station id on ep.
+func ask(ctx context.Context, ep localipc.ServiceEndpoint, id, command string, args, result any) error {
+	return client.Do(client.WithStation(ctx, id), ep, 5*time.Second, command, args, result)
+}
+
+func TestEveryQuestionOfAControlStationIsAReadOfTheHostService(t *testing.T) {
+	reg, _ := testRegistry(t)
+	for _, q := range control.StationQuestions() {
+		cmd, ok := reg.Lookup(q)
+		if !ok || cmd.AccessFor(nil).Class != control.ClassRead {
+			t.Errorf("question %s: registered %v, access %+v", q, ok, cmd.AccessFor(nil))
+		}
+	}
+}
+
+func TestAControlStationGetsTheQuestionsOfTheListWithItsIDInTheLog(t *testing.T) {
+	e := start(t, stationUID)
+	for _, q := range control.StationQuestions() {
+		var out json.RawMessage
+		if err := ask(context.Background(), e.endpoint, testStation, q, nil, &out); err != nil || len(out) == 0 {
+			t.Fatalf("%s: %s, %v", q, out, err)
+		}
+	}
+	got := e.entries(t)
+	if len(got) != len(control.StationQuestions()) {
+		t.Fatalf("log = %+v", got)
+	}
+	for _, r := range got {
+		en := r.Entry
+		if en.Station != testStation || en.Result != auditlog.ResultSuccess || en.ClientUID == nil || *en.ClientUID != stationUID ||
+			en.Action == auditlog.OperationControlRequest || en.Action == auditlog.OperationControlRefuse {
+			t.Fatalf("entry = %+v", en)
+		}
+	}
+}
+
+func TestAControlStationIsRefusedEveryOtherCommandAndLearnsNothing(t *testing.T) {
+	e := start(t, stationUID)
+	reg, _ := testRegistry(t)
+	others := []string{"no.such-command", "", control.DeployCommand, control.StackRestartCommand}
+	for _, name := range reg.Names() {
+		if !control.StationQuestion(name) {
+			others = append(others, name)
+		}
+	}
+	for _, command := range others {
+		var out json.RawMessage
+		err := ask(context.Background(), e.endpoint, testStation, command, nil, &out)
+		wantCode(t, err, control.CodeNotAllowed)
+		if out != nil || err.Error() != control.ErrNotAllowed().Message {
+			t.Fatalf("%q: result %s, message %q", command, out, err)
+		}
+	}
+	got := e.entries(t)
+	if len(got) != len(others) {
+		t.Fatalf("log has %d entries for %d requests", len(got), len(others))
+	}
+	for _, r := range got {
+		en := r.Entry
+		if en.Action != auditlog.OperationControlRefuse || en.ErrorCode != control.CodeNotAllowed || en.Station != testStation ||
+			en.ClientUID == nil || *en.ClientUID != stationUID {
+			t.Fatalf("entry = %+v", en)
+		}
+	}
+}
+
+func TestARequestOfAControlStationIsDecodedStrictly(t *testing.T) {
+	e := start(t, stationUID)
+	bad := map[string]func() error{
+		"no id": func() error { return ask(context.Background(), e.endpoint, "", control.StatusCommand, nil, nil) },
+		"bad id": func() error {
+			return ask(context.Background(), e.endpoint, "Other Station", control.StatusCommand, nil, nil)
+		},
+		"long id": func() error {
+			return ask(context.Background(), e.endpoint, strings.Repeat("a", 33), control.StatusCommand, nil, nil)
+		},
+		"args": func() error {
+			return ask(context.Background(), e.endpoint, testStation, control.StatusCommand, map[string]int{"limit": 1}, nil)
+		},
+		"caller": func() error {
+			return ask(client.WithCaller(context.Background(), true, true), e.endpoint, testStation, control.StatusCommand, nil, nil)
+		},
+		"origin": func() error {
+			return ask(client.WithOrigin(context.Background(), control.OriginCLI), e.endpoint, testStation, control.StatusCommand, nil, nil)
+		},
+	}
+	for name, do := range bad {
+		if err := do(); err == nil {
+			t.Fatalf("%s: answered", name)
+		} else {
+			wantCode(t, err, control.CodeBadRequest)
+		}
+	}
+	for _, r := range e.entries(t) {
+		if en := r.Entry; en.ErrorCode != control.CodeBadRequest || en.Station != "" {
+			t.Fatalf("entry = %+v", en)
+		}
+	}
+}
+
+func TestAControlStationInTheAdministratorGroupsStaysAControlStation(t *testing.T) {
+	e := startCfg(t, func(net.Conn) (uint32, error) { return stationUID, nil }, func(_ string, c *Config) {
+		groups := "sudo:x:27:example-admin,qhost-control\nqhost:x:990:example-admin,qhost-control\n"
+		if err := os.WriteFile(c.GroupFile, []byte(groups), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	})
+	wantCode(t, ask(context.Background(), e.endpoint, testStation, control.HostLogListCommand, nil, nil), control.CodeNotAllowed)
+	wantCode(t, e.do(control.StatusCommand, nil, nil), control.CodeBadRequest)
+}
+
+func TestTheChannelOfTheControlStationsServesTheirAccountOnly(t *testing.T) {
+	var peer atomic.Uint32
+	peer.Store(stationUID)
+	stations := channeltest.Endpoint(t)
+	e := startWith(t, func(net.Conn) (uint32, error) { return peer.Load(), nil }, func(c *Config) { c.StationEndpoint = &stations })
+	channeltest.WaitReady(t, stations)
+	if err := ask(context.Background(), stations, testStation, control.StatusCommand, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, uid := range []uint32{0, 4100, 4999} {
+		peer.Store(uid)
+		wantCode(t, ask(context.Background(), stations, testStation, control.StatusCommand, nil, nil), control.CodeNoAccess)
+	}
+	peer.Store(0)
+	if err := e.status(); err != nil {
+		t.Fatalf("root on the channel of the administrators: %v", err)
+	}
+	refusals := 0
+	for _, r := range e.entries(t) {
+		if r.Entry.Action == auditlog.OperationControlRefuse {
+			refusals++
+		}
+	}
+	if refusals != 3 {
+		t.Fatalf("refusals = %d", refusals)
+	}
+}
+
+func TestWithoutTheDirectoryOfTheirChannelTheServiceRunsWithoutControlStations(t *testing.T) {
+	absent := channeltest.Absent(t)
+	e := startWith(t, func(net.Conn) (uint32, error) { return 0, nil }, func(c *Config) { c.StationEndpoint = &absent })
+	if err := e.status(); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(e.logs.String(), "no channel for control stations") {
+		t.Fatalf("service log = %s", e.logs.String())
+	}
+}
+
+func TestTheLogListShowsTheControlStation(t *testing.T) {
+	var peer atomic.Uint32
+	peer.Store(stationUID)
+	e := startWith(t, func(net.Conn) (uint32, error) { return peer.Load(), nil })
+	if err := ask(context.Background(), e.endpoint, testStation, control.StatusCommand, nil, nil); err != nil {
+		t.Fatal(err)
+	}
+	peer.Store(0)
+	var out control.HostLogListResult
+	if err := e.do(control.HostLogListCommand, nil, &out); err != nil {
+		t.Fatal(err)
+	}
+	if !slices.ContainsFunc(out.Entries, func(en control.HostLogEntry) bool { return en.Station == testStation }) {
+		t.Fatalf("log.list = %+v", out.Entries)
+	}
+}

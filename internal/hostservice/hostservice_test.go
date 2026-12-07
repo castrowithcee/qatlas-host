@@ -34,7 +34,8 @@ const (
 		"example-admin:x:4100:4100::/nonexistent:/usr/sbin/nologin\n" +
 		"example-reader:x:4102:4102::/nonexistent:/usr/sbin/nologin\n" +
 		"example-sudoer:x:4103:4103::/nonexistent:/usr/sbin/nologin\n" +
-		"qhost-deploy:x:4200:4200::/nonexistent:/usr/sbin/nologin\n"
+		"qhost-deploy:x:4200:4200::/nonexistent:/usr/sbin/nologin\n" +
+		"qhost-control:x:4300:4300::/nonexistent:/usr/sbin/nologin\n"
 )
 
 const (
