@@ -528,7 +528,7 @@ $(qd stack log "$id")"
 	[ -n "$journal_text" ] || fail 'the journal of the service is empty'
 
 	step 'a removal proposed by an administrator without sudo removes the channel and its stored secrets when root approves it'
-	nr_id=$(prop_submit notify-remove '{"name":"mail"}' --engine system) || fail "proposal submit --kind notify-remove failed: $nr_id"
+	nr_id=$(prop_admin_submit notify-remove '{"name":"mail"}' --engine system) || fail "proposal submit --kind notify-remove failed: $nr_id"
 	[ -n "$nr_id" ] || fail 'proposal submit printed no id for the channel removal'
 	qd notify list --engine system | grep -q '^mail ' || fail 'submitting the proposal removed the channel'
 	out=$(prop_approve "$nr_id") || fail "proposal approve of the channel removal failed: $out"
@@ -566,7 +566,7 @@ $hook_signing_value
 	wait_for 'the pickup to remove the dropped file' 30 drop_empty "$drop"
 
 	step 'the removal of the channel of the host is proposed without --engine and root approves it'
-	hr_id=$(prop_submit host-notify-remove '{"name":"hostmon"}') || fail "proposal submit --kind host-notify-remove failed: $hr_id"
+	hr_id=$(prop_admin_submit host-notify-remove '{"name":"hostmon"}') || fail "proposal submit --kind host-notify-remove failed: $hr_id"
 	[ -n "$hr_id" ] || fail 'proposal submit printed no id for the removal of the channel of the host'
 	out=$(prop_approve "$hr_id") || fail "proposal approve of the removal of hostmon failed: $out"
 	printf '%s' "$out" | jq -e --arg p "$hr_id" '.proposal == $p and .name == "hostmon" and .removed == true' >/dev/null ||

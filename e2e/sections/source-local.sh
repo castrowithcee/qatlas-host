@@ -416,7 +416,7 @@ EOF2
 	docker exec "$host" docker compose -p demo-private down >/dev/null 2>&1 || fail 'cannot stop demo-private'
 	docker exec "$host" docker rmi "$image:1.0.0" >/dev/null 2>&1 || true
 	out=$(qd --output json source remove "$base" --yes) || fail "source remove failed: $out"
-	cd_id=$(prop_submit credential-delete "{\"name\":\"$cred\"}") || fail "proposal submit --kind credential-delete failed: $cd_id"
+	cd_id=$(prop_admin_submit credential-delete "{\"name\":\"$cred\"}") || fail "proposal submit --kind credential-delete failed: $cd_id"
 	[ -n "$cd_id" ] || fail 'proposal submit printed no id for the credential deletion'
 	qd credential list | grep -qF "$cred" || fail 'submitting the deletion removed the credential'
 	out=$(prop_approve "$cd_id") || fail "proposal approve of the credential deletion failed: $out"

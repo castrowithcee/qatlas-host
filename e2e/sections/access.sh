@@ -139,7 +139,7 @@ scenario_grant_proposal() {
 	stack_healthy demo-stack || fail 'demo-stack is not healthy after the restart under the approved grant'
 
 	step 'a removal of the grant is proposed, root approves it, and e2e-grantee needs sudo again'
-	gr_id=$(prop_submit grant-remove "{\"id\":\"$grant_id\"}") || fail "proposal submit --kind grant-remove failed: $gr_id"
+	gr_id=$(prop_admin_submit grant-remove "{\"id\":\"$grant_id\"}") || fail "proposal submit --kind grant-remove failed: $gr_id"
 	[ -n "$gr_id" ] || fail 'proposal submit printed no id for the grant removal'
 	as_user e2e-grantee 'qhost --output json grant list 2>&1' | jq -e --arg id "$grant_id" 'any(.[]; .id == $id)' >/dev/null || fail 'submitting the removal removed the grant'
 	out=$(prop_approve "$gr_id") || fail "proposal approve of the grant removal failed: $out"
