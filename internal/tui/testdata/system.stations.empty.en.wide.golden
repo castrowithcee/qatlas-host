@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
-   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)                                   
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   No control station is set up. A control station may ask this host read-only questions over SSH. Pairing is not built  
   yet: for now a line for the station goes by hand into /var/lib/qhost-control/.ssh/authorized_keys, which only root can

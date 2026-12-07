@@ -11,10 +11,11 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 )
 
 // hookService is the unit of the webhook receiver.
-const hookService = "qhost-hook"
+const hookService = ownunits.Hook
 
 // asideName is the free name next to file that the file gets when it is set aside. It is chosen once, so the plan
 // shows the name the repair uses; a name taken in the meantime makes the repair fail, never replace.

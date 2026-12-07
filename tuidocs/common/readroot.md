@@ -6,7 +6,7 @@ screens: [title:title.readroot]
 ---
 # Read as root
 
-Only root may read the file or folder named in the question. The question shows the exact command that would read it, because the interface never runs a command you have not seen.
+Only root may read the file, folder or service log named in the question. The question shows the exact command that would read it, because the interface never runs a command you have not seen.
 
 - {yes} runs the command. sudo asks for your password on the terminal itself, the interface never sees it.
 - {no} cancels and nothing is read.

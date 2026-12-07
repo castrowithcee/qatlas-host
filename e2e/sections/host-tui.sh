@@ -7,7 +7,9 @@
 # file only root may read after the password prompt of the real sudo. A script as the editor changes a file of /etc,
 # Changes undoes it, and a file is created, renamed and removed in the browser. A user with a running process is deleted
 # from the interface without sudo through the chain lock, end the processes, delete, which the journal holds as
-# three changes.
+# three changes. System > Services stops, starts and switches off and on at boot a test service of systemd through
+# sudo qhost host apply, shows its view with the log, refuses a service of qhost, and Changes undoes the last switch;
+# qhost host services lists the service.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -348,6 +350,118 @@ scenario_tui_files() {
 	docker exec "$host" rm -f "$tf_root"
 	as_admin "rm -rf '$tf_dir'"
 	log "scenario: the interface without sudo showed a readable file directly and $tf_root after the password prompt of sudo"
+}
+
+# scenario_tui_services proves System > Services of the interface started without sudo with a test service the
+# scenario makes itself and removes at the end. qhost host services lists it as running. The interface opens its view
+# with the log (read through sudo after a question if the administrator may not read the journal), stops it, starts it,
+# switches it off and on at boot, each after a question with the exact systemctl command and through sudo, as
+# systemctl shows; a service of qhost is refused with a note and no question. Changes undoes the last switch, which
+# the state at boot shows. The rule of $admin lets sudo run a command without the password, so none is asked here.
+scenario_tui_services() {
+	tui_log=$work/tui-services-screens.log
+	: >"$tui_log"
+	tv_unit=e2e-tui-svc.service
+	docker exec "$host" sh -ec "{ systemctl disable --now '$tv_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$tv_unit'
+		printf '[Unit]\nDescription=E2e test service\n[Service]\nExecStart=/bin/sleep 3600\n[Install]\nWantedBy=multi-user.target\n' >'/etc/systemd/system/$tv_unit'
+		systemctl daemon-reload && systemctl enable --now '$tv_unit'" || fail "cannot make the test service $tv_unit"
+	[ "$(docker exec "$host" systemctl is-active "$tv_unit")" = active ] || fail "the test service $tv_unit does not run"
+
+	step 'qhost host services lists the test service as running and starting at boot'
+	tv_list=$(as_admin 'qhost --output json host services 2>&1') || fail "qhost host services failed: $tv_list"
+	printf '%s' "$tv_list" | jq -e --arg u "$tv_unit" '[.. | objects | select(.unit? == $u and .state? == "running" and .at_boot? == true)] | length == 1' >/dev/null ||
+		fail "qhost host services does not list $tv_unit as running at boot: $tv_list"
+
+	step 'the interface without sudo shows the service with its description and a log that is read or says why not'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Services
+	tui_wait 'AT BOOT' 15
+	tui_services_mark "$tv_unit"
+	tui_send Enter
+	tui_wait 'Description: E2e test service' 15
+	if tui_has 'Only root may read the log'; then
+		tui_has "sudo qhost host service --output json --lines 20 --" || fail "the question does not show the command: $(tui_screen)"
+		tui_send y
+	fi
+	tui_wait 'Last log lines' 15
+	tui_send Escape
+	tui_wait 'AT BOOT' 10
+
+	step 'S stops the service after a question with the command, through sudo'
+	tui_send S
+	tui_wait "Stop $tv_unit now?" 10
+	tui_has "systemctl stop -- $tv_unit" || fail "the question does not show the command: $(tui_screen)"
+	tui_send y
+	tui_wait "Done: Stop $tv_unit now?" 60
+	tui_send Enter
+	[ "$(docker exec "$host" systemctl is-active "$tv_unit")" != active ] || fail "$tv_unit still runs after the stop"
+	tui_wait 'stopped' 15
+
+	step 's starts it again'
+	tui_send s
+	tui_wait "Start $tv_unit now?" 10
+	tui_send y
+	tui_wait "Done: Start $tv_unit now?" 60
+	tui_send Enter
+	[ "$(docker exec "$host" systemctl is-active "$tv_unit")" = active ] || fail "$tv_unit does not run after the start"
+
+	step 'D switches it off at boot and E on again'
+	tui_send D
+	tui_wait "Stop starting $tv_unit at boot?" 10
+	tui_send y
+	tui_wait "Done: Stop starting $tv_unit at boot?" 60
+	tui_send Enter
+	[ "$(docker exec "$host" systemctl is-enabled "$tv_unit")" = disabled ] || fail "$tv_unit starts at boot after D"
+	tui_send E
+	tui_wait "Start $tv_unit at every boot?" 10
+	tui_send y
+	tui_wait "Done: Start $tv_unit at every boot?" 60
+	tui_send Enter
+	[ "$(docker exec "$host" systemctl is-enabled "$tv_unit")" = enabled ] || fail "$tv_unit does not start at boot after E"
+
+	step 'a service of qhost is refused with a note and no question'
+	tui_services_mark qhost.service
+	tui_send S
+	tui_wait 'qhost manages it itself' 10
+	if tui_has "Stop qhost.service"; then fail "a service of qhost was offered a stop: $(tui_screen)"; fi
+
+	step 'System > Changes undoes the last switch: the service does not start at boot any more'
+	tui_system_tab Changes
+	tui_wait 'only root can read' 10
+	tui_send R
+	tui_wait "Start $tv_unit at every boot" 60
+	tui_send Enter
+	tui_wait 'Undo the change:' 10
+	tui_send y
+	tui_wait 'Done: Undo the change' 60
+	tui_send Enter
+	[ "$(docker exec "$host" systemctl is-enabled "$tv_unit")" = disabled ] || fail "the undo left $tv_unit as $(docker exec "$host" systemctl is-enabled "$tv_unit")"
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" sh -ec "{ systemctl disable --now '$tv_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$tv_unit'; systemctl daemon-reload"
+	log "scenario: the interface without sudo stopped, started and switched $tv_unit at boot through sudo and undid the last switch"
+}
+
+# tui_services_mark marks the service $1 on System > Services: / filters by the name, enter keeps the filter, and the
+# marked row must then be the service.
+tui_services_mark() {
+	tui_send /
+	tui_clear
+	tui_type "$1"
+	tui_send Enter
+	i=0
+	until tui_screen | grep -qE "^> $1 "; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "the services page does not mark $1: $(tui_screen)"
+		sleep 0.25
+	done
 }
 
 # tui_sudo_password answers the password prompt of the real sudo for $admin with $1 and keeps it off the screen log.

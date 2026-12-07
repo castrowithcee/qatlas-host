@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
 
 // areaSystem holds the users, groups, files and folder permissions of the host. It reads them from the account files
@@ -31,6 +32,7 @@ const (
 	pageLog       systemPage = "log"
 	pageUpdates   systemPage = "updates"
 	pageStations  systemPage = "stations"
+	pageServices  systemPage = "services"
 )
 
 type systemEntry struct {
@@ -48,6 +50,7 @@ var systemPages = []systemEntry{
 	{pageLog, textPageLog},
 	{pageUpdates, textPageUpdates},
 	{pageStations, textPageStations},
+	{pageServices, textPageServices},
 }
 
 // systemTabs are the sub-tabs of the System area.
@@ -84,8 +87,9 @@ type systemState struct {
 	fold folderPage
 	jrnl journalPage
 	hlog hostLogPage
-	// prop is the proposals page.
+	// prop is the proposals page, svc the services page.
 	prop hostProposalPage
+	svc  servicePage
 	// upd is the updates page.
 	upd updatesPage
 	// stn is the control stations page.
@@ -133,6 +137,10 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 	if s.stn.list, err = newStationList(keys.Page(onStations), text); err != nil {
 		return nil, err
 	}
+	if s.svc.list, err = newServiceList(keys.Page(onServices), text); err != nil {
+		return nil, err
+	}
+	s.svc.byID = map[kittui.ItemID]hostservices.Service{}
 	s.prop.tones, s.prop.byID = map[string]kittui.TextStyle{}, map[kittui.ItemID]control.ProposalInfo{}
 	if s.prop.list, err = newHostProposalList(keys, text, s.prop.tones); err != nil {
 		return nil, err
@@ -145,7 +153,7 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 }
 
 // activeList is the list the System area shows: the choice of a change while it is open, else the list of the
-// page; nil on the folders page, which has none, and on the changes and log pages before they were read.
+// page; nil on the folders page, which has none, and on the pages that read their list before it exists.
 func (s *systemState) activeList() *kittui.List {
 	switch {
 	case s.changes != nil:
@@ -154,16 +162,9 @@ func (s *systemState) activeList() *kittui.List {
 		return s.groupList
 	case s.page == pageFolders:
 		return nil
-	case s.page == pageProposals:
-		return s.prop.shown()
-	case s.page == pageStations:
-		return s.stn.list
-	case s.page == pageChanges:
-		return s.jrnl.shown()
-	case s.page == pageUpdates:
-		return s.updatesList()
-	case s.page == pageLog:
-		return s.hlog.readList()
+	}
+	if l, ok := s.readList(); ok {
+		return l
 	}
 	return s.userList
 }
@@ -289,69 +290,6 @@ func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 	})
 }
 
-// showSystemPage starts what the page shown reads on its own. The action log is read when its page opens for the
-// first time and when the host was changed from here since. The journal is read on its own only by an interface
-// that runs as root, where no password is asked; otherwise r reads it.
-func (m *Model) showSystemPage() tea.Cmd {
-	s := m.sys
-	switch s.page {
-	case pageChanges:
-		if m.euid() == 0 && (!s.jrnl.read || s.jrnl.stale) {
-			return m.readJournal()
-		}
-	case pageLog:
-		return m.showLogPage()
-	case pageProposals:
-		return m.showHostProposals()
-	case pageUpdates:
-		if !s.upd.read && !s.upd.reading {
-			return m.readUpdates()
-		}
-	case pageStations:
-		return m.showStations()
-	case pageFolders:
-		return m.showFolders()
-	}
-	return nil
-}
-
-// showLogPage reads the action log of the host service, or the one of the deploy service chosen, if not yet read.
-func (m *Model) showLogPage() tea.Cmd {
-	h := &m.sys.hlog
-	if h.svc != "" {
-		if d := h.dep[h.svc]; d == nil || !d.read {
-			return m.readDeployLog(h.svc)
-		}
-		return nil
-	}
-	if !h.read || h.stale {
-		return m.readHostLog()
-	}
-	return nil
-}
-
-// reloadSystemPage reads what the page shown holds beyond the accounts, as on r.
-func (m *Model) reloadSystemPage() tea.Cmd {
-	switch m.sys.page {
-	case pageChanges:
-		return m.readJournal()
-	case pageLog:
-		if m.sys.hlog.svc != "" {
-			return m.readDeployLog(m.sys.hlog.svc)
-		}
-		return m.readHostLog()
-	case pageProposals:
-		return m.readHostProposals()
-	case pageUpdates:
-		return m.readUpdates()
-	case pageStations:
-		return m.readStations()
-	case pageFolders:
-		return m.reloadFolders()
-	}
-	return nil
-}
-
 // stepSystemTab shows the sub-tab step places after the one shown, with wrap-around.
 func (m *Model) stepSystemTab(step int) tea.Cmd {
 	for _, a := range areas() {
@@ -399,6 +337,8 @@ func (m *Model) systemTyped(msg tea.KeyPressMsg) (tea.Cmd, bool) {
 		return m.askUndo(), true
 	case s.page == pageProposals:
 		return m.askHostProposal(false), true
+	case s.page == pageServices:
+		return m.openService(), true
 	}
 	return nil, handled
 }
@@ -417,18 +357,14 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		act = m.openChanges
 	case s.page == pageUsers && id == actRemove:
 		act = m.openUserDelete
-	case s.page == pageGroups && id == actAdd:
-		act = func() tea.Cmd { return m.openForm(m.groupCreateForm()) }
-	case s.page == pageGroups && id == actEdit:
-		act = m.openGroupMembers
-	case s.page == pageGroups && id == actRename:
-		act = m.openGroupRename
-	case s.page == pageGroups && id == actRemove:
-		act = m.askGroupDelete
+	case s.page == pageGroups:
+		act = m.groupAction(id)
 	case s.page == pageFolders:
 		return m.pageFolderAction(id)
 	case s.page == pageProposals || s.page == pageStations:
 		act = m.hostPageAction(id)
+	case s.page == pageServices:
+		act = m.serviceAction(id)
 	default:
 		return nil, false
 	}
@@ -455,6 +391,10 @@ func (m *Model) systemBack(msg tea.KeyPressMsg) tea.Cmd {
 			if _, handled := s.changes.Update(msg); !handled {
 				s.changes = nil
 			}
+			return nil
+		}
+		if s.page == pageServices && s.svc.open != nil {
+			s.svc.open = nil
 			return nil
 		}
 		if l := s.activeList(); l != nil {
@@ -497,6 +437,8 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return m.updatesFooter(own, common, nav)
 	case s.page == pageStations:
 		return m.stationFooter(own, common, nav)
+	case s.page == pageServices:
+		return m.servicesFooter(own, common, nav)
 	case s.page == pageUsers:
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyNewUser, Priority: 3})
 		if _, ok := m.selectedUser(); ok {
@@ -555,6 +497,8 @@ func (m *Model) systemView(width, height int) string {
 		return m.updatesView(width, height)
 	case pageStations:
 		return m.stationsView(width, height)
+	case pageServices:
+		return m.servicesView(width, height)
 	}
 	var detail []string
 	if u, ok := m.selectedUser(); ok {
