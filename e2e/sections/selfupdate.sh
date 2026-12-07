@@ -8,6 +8,7 @@
 # restarts the instance with the new program and warns about an instance unit an administrator overrides, refuses
 # tampered ones, and updates once more with the deploy service put aside, which leaves its unit uninstalled. The
 # move of a deploy service of earlier releases to root is proved by old-release with the real self-update of one.
+# After the repeated transitions the account of the control stations is proved (scenario_control_station).
 # Needs deploy: the running rootless instance and the bound /opt/stacks with demo-stack for the webhook.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -307,6 +308,8 @@ scenario_selfupdate() {
 	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the repeat does not report the moved deploy service: $out"
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] || fail 'the repeated transitions ran the transition again'
 
+	scenario_control_station
+
 	step 'a release with a tampered checksums.txt is refused and changes nothing'
 	release_build v0.3.0
 	good=$work/releases/v0.3.0
@@ -375,6 +378,97 @@ scenario_selfupdate() {
 	log "scenario: updated to v0.3.0 without a deploy service: host service pid $hpid -> $(service_pid qhost), no deploy unit: $out"
 
 	docker exec "$host" systemctl stop qhost
+}
+
+# control_ssh runs ssh as the test admin with the key of the invented control station, to the host itself; the
+# options come first and the destination $cs_target and a command are the caller's. A pseudo terminal is never
+# allowed for the account, so -tt only makes the attempt.
+control_ssh() {
+	docker exec -i -u "$admin" "$host" ssh -i "$cs_key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "$@"
+}
+
+# control_asks sends one question $1 of the invented station over SSH and prints what comes back.
+control_asks() {
+	printf '{"v":1,"question":"%s"}\n' "$1" | control_ssh "$cs_target" 2>&1
+}
+
+# control_answers succeeds when the question $1 is answered with ok and the text $2.
+control_answers() {
+	control_asks "$1" | tr -d ' \n' | grep -q "\"ok\":true.*$2"
+}
+
+# scenario_control_station proves the access of control stations over SSH on the host that scenario_selfupdate has
+# just updated: the account made by the transition has no shell and no group of qhost, a station added by hand to
+# its key file reads status and usage and is refused every other question and every shell, the list shows it with
+# the fingerprint and the latest access, never the key, the log names it, and sudo qhost control remove locks it
+# out at once and keeps the other lines of the file. scenario_uninstall proves that the uninstall removes the
+# account. The host service was restarted after the transition, so it serves the channel of the stations.
+scenario_control_station() {
+	cs_key=/tmp/e2e-station-key cs_target=qhost-control@127.0.0.1 cs_file=/var/lib/qhost-control/.ssh/authorized_keys
+	step 'the account of the control stations has the entry as its shell, no group of qhost and a key file of root'
+	[ "$(docker exec "$host" getent passwd qhost-control | cut -d: -f7)" = /usr/local/bin/qhost-control-shell ] ||
+		fail "the shell of qhost-control: $(docker exec "$host" getent passwd qhost-control 2>&1)"
+	[ "$(docker exec "$host" readlink -f /usr/local/bin/qhost-control-shell)" = "$(docker exec "$host" readlink -f /usr/local/bin/qhost)" ] ||
+		fail 'the login shell of qhost-control is not a link to qhost'
+	if docker exec "$host" id -nG qhost-control | tr ' ' '\n' | grep -qx qhost; then fail 'qhost-control is in the group qhost'; fi
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$cs_file")" = 'root:root 644' ] || fail "the key file: $(docker exec "$host" stat -c '%U:%G %a' "$cs_file" 2>&1)"
+	docker exec "$host" test -f /etc/tmpfiles.d/qhost-control.conf || fail 'the rule of the channel of the control stations is missing'
+	wait_for 'the channel of the control stations' 20 docker exec "$host" sh -c 'ls /run/qhost-control | grep -q sock'
+	docker exec "$host" systemctl start ssh || fail 'cannot start sshd'
+
+	step 'a station added by hand reads status and usage over SSH'
+	docker exec -u "$admin" "$host" sh -ec "rm -f $cs_key $cs_key.pub && ssh-keygen -q -t ed25519 -N '' -C e2e-station -f $cs_key" || fail 'cannot make the key of the station'
+	cs_pub=$(docker exec "$host" cut -d' ' -f1,2 "$cs_key.pub")
+	cs_body=${cs_pub#* }
+	printf '%s\n%s\n' '# kept by the administrator' \
+		"restrict,command=\"/usr/local/bin/qhost control serve e2e-station\" $cs_pub e2e probe" |
+		docker exec -i "$host" sh -c "cat >>$cs_file" || fail 'cannot add the line of the station'
+	wait_for 'the station to read the status over SSH' 20 control_answers status '"version":"[^"]*0.2.0'
+	control_answers usage '"result"' || fail "usage over SSH: $(control_asks usage)"
+
+	step 'a question that changes something or lies outside the list is refused as not-allowed'
+	for q in notify.add log.list host.record; do
+		control_asks "$q" | tr -d ' \n' | grep -q '"ok":false.*"code":"not-allowed"' || fail "the question $q was not refused: $(control_asks "$q")"
+	done
+
+	step 'no shell opens, with or without a command'
+	for cmd in '' id sh; do
+		out=$(printf 'echo SHELL-REACHED\nid\n' | control_ssh -tt "$cs_target" $cmd 2>&1) || true
+		if printf '%s' "$out" | grep -q -e 'uid=' -e 'SHELL-REACHED'; then fail "a command ran for the station with '$cmd': $out"; fi
+	done
+
+	step 'qhost control list shows the station with fingerprint and latest access without sudo and never the key'
+	out=$(as_admin 'qhost --output json control list' | tr -d ' \n') || fail 'qhost control list failed'
+	fp=$(docker exec "$host" ssh-keygen -lf "$cs_key.pub" | cut -d' ' -f2)
+	printf '%s' "$out" | grep -q '"id":"e2e-station"' || fail "the list lacks the station: $out"
+	printf '%s' "$out" | grep -qF "\"fingerprint\":\"$fp\"" || fail "the list lacks the fingerprint $fp: $out"
+	printf '%s' "$out" | grep -q '"last_access":"20' || fail "the list lacks the latest access: $out"
+	if printf '%s' "$out" | grep -qF "$cs_body"; then fail "the list shows the key: $out"; fi
+	as_admin 'qhost --output json audit --action control.status --limit 100' | tr -d ' \n' | grep -q '"station":"e2e-station"' ||
+		fail 'the action log does not name the station'
+
+	step 'sudo qhost control remove needs root and --confirm, ignores an unknown id and locks the station out at once'
+	sum=$(docker exec "$host" sha256sum "$cs_file")
+	if out=$(as_admin 'qhost control remove e2e-station --confirm 2>&1'); then fail "remove without root succeeded: $out"; fi
+	if out=$(as_admin 'sudo qhost control remove e2e-station 2>&1'); then fail "remove without --confirm succeeded: $out"; else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "remove without --confirm ended with the code $rc, want 2: $out"
+	fi
+	printf '%s' "$out" | grep -qF 'station-remove e2e-station' || fail "remove without --confirm does not show its command: $out"
+	if out=$(as_admin 'sudo qhost control remove no-such-station --confirm 2>&1'); then fail "an unknown id was removed: $out"; fi
+	[ "$(docker exec "$host" sha256sum "$cs_file")" = "$sum" ] || fail 'a refused or empty removal changed the key file'
+	control_answers status '"version"' || fail 'the station lost access before the removal'
+	out=$(as_admin 'sudo qhost control remove e2e-station --confirm 2>&1') || fail "remove failed: $out"
+	if control_asks status | grep -q '"ok":true'; then fail 'the removed station still reads the status'; fi
+	if control_ssh "$cs_target" </dev/null >/dev/null 2>&1; then fail 'the key of the removed station is still accepted'; fi
+	docker exec "$host" grep -qx '# kept by the administrator' "$cs_file" || fail 'the removal changed a line of the administrator'
+	if docker exec "$host" grep -q 'e2e-station' "$cs_file"; then fail 'a line of the station is left'; fi
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$cs_file")" = 'root:root 644' ] || fail 'the removal changed owner or mode of the key file'
+	if as_admin 'qhost --output json control list' | grep -q e2e-station; then fail 'the list still shows the removed station'; fi
+	host_audit_rows | grep -q 'control.remove' || fail 'the action log lacks the removal'
+	docker exec "$host" rm -f "$cs_key" "$cs_key.pub"
+	log "scenario: the control station read over SSH, was refused the rest and shells, and was locked out by remove: $out"
 }
 
 # refuse_update requires that sudo qhost update fails for the release $1 and that program, units, version and

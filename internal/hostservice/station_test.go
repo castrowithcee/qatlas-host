@@ -2,6 +2,9 @@ package hostservice
 
 import (
 	"context"
+	"crypto/ed25519"
+	"crypto/rand"
+	"encoding/base64"
 	"encoding/json"
 	"net"
 	"os"
@@ -11,6 +14,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
@@ -269,4 +274,60 @@ func TestAKeyFileOfAnotherOwnerMeansNoControlStation(t *testing.T) {
 		c.stationOwner = uint32(os.Getuid()) + 1
 	})
 	wantCode(t, ask(context.Background(), e.endpoint, testStation, control.StatusCommand, nil, nil), control.CodeNotAllowed)
+}
+
+// demoKeyLine is the line of a station with a real public key, made for the test.
+func demoKeyLine(t *testing.T, id string) (line, fingerprint string) {
+	t.Helper()
+	pub, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sshKey, err := ssh.NewPublicKey(pub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	k := stationkeys.Key{ID: id, Type: sshKey.Type(), Key: base64.StdEncoding.EncodeToString(sshKey.Marshal()), Comment: "demo"}
+	return k.Line() + "\n", ssh.FingerprintSHA256(sshKey)
+}
+
+func TestTheListOfStationsShowsIDRoleFingerprintAndLastAccessNeverTheKey(t *testing.T) {
+	var peer atomic.Uint32
+	peer.Store(stationUID)
+	e := startWith(t, func(net.Conn) (uint32, error) { return peer.Load(), nil })
+	lineA, fpA := demoKeyLine(t, testStation)
+	lineB, _ := demoKeyLine(t, "quiet-station")
+	if err := os.WriteFile(e.keysFile, []byte("# by hand\n"+lineA+lineB), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	// A control station may not ask for the list, and the refusal counts as its access.
+	wantCode(t, ask(context.Background(), e.endpoint, testStation, control.StationListCommand, nil, nil), control.CodeNotAllowed)
+	peer.Store(0)
+	var out json.RawMessage
+	if err := e.do(control.StationListCommand, nil, &out); err != nil {
+		t.Fatal(err)
+	}
+	var res control.StationListResult
+	if err := json.Unmarshal(out, &res); err != nil || len(res.Stations) != 2 {
+		t.Fatalf("list = %s, %v", out, err)
+	}
+	checkStationList(t, res, fpA)
+	if strings.Contains(string(out), "AAAA") || strings.Contains(string(out), "ssh-ed25519") {
+		t.Fatalf("the list holds key text: %s", out)
+	}
+	_ = os.Remove(e.keysFile)
+	if err := e.do(control.StationListCommand, nil, &res); err != nil || len(res.Stations) != 0 {
+		t.Fatalf("without the key file: %+v, %v", res, err)
+	}
+}
+
+func checkStationList(t *testing.T, res control.StationListResult, fingerprint string) {
+	t.Helper()
+	a, b := res.Stations[0], res.Stations[1]
+	if a.ID != testStation || a.Role != "read" || a.Fingerprint != fingerprint || a.LastAccess == nil || time.Since(*a.LastAccess) > time.Minute {
+		t.Fatalf("first = %+v", a)
+	}
+	if b.ID != "quiet-station" || b.LastAccess != nil {
+		t.Fatalf("second = %+v", b)
+	}
 }

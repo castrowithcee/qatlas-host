@@ -30,6 +30,7 @@ var notProposable = map[string]string{
 	hostchange.ActionFileReplace:      "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionFileRemove:       "files and folders are changed by a person; agents get no access to files",
 	hostchange.ActionStateAside:       "a stored state file is set aside by a person, through qhost doctor --fix",
+	hostchange.ActionControlRemove:    "the access of a control station is ended by a person; a proposal never touches who may reach the host",
 }
 
 // accessGroups are the groups whose members a proposal may not change: being in both is administrator access to

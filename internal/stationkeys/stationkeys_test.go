@@ -1,10 +1,15 @@
 package stationkeys
 
 import (
+	"crypto/ed25519"
+	"crypto/rand"
+	"encoding/base64"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"golang.org/x/crypto/ssh"
 )
 
 const exampleKey = "AAAAC3NzaC1lZDI1NTE5AAAAIExampleExampleExampleExampleExampleExample00"
@@ -125,6 +130,26 @@ func TestReadDoubtMeansAnError(t *testing.T) {
 		home, owner := f(t)
 		if keys, err := Read(home, owner); err == nil {
 			t.Errorf("%s: read %+v", name, keys)
+		}
+	}
+}
+
+func TestFingerprintIsTheSHA256OfTheKeyAndEmptyForAnUnusableKey(t *testing.T) {
+	pub, _, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sshKey, err := ssh.NewPublicKey(pub)
+	if err != nil {
+		t.Fatal(err)
+	}
+	k := Key{ID: "office", Type: sshKey.Type(), Key: base64.StdEncoding.EncodeToString(sshKey.Marshal())}
+	if got, want := k.Fingerprint(), ssh.FingerprintSHA256(sshKey); got != want {
+		t.Fatalf("fingerprint %q, want %q", got, want)
+	}
+	for _, bad := range []string{"AAAA", "not base64!", ""} {
+		if got := (Key{ID: "office", Type: "ssh-ed25519", Key: bad}).Fingerprint(); got != "" {
+			t.Errorf("key %q has the fingerprint %q", bad, got)
 		}
 	}
 }

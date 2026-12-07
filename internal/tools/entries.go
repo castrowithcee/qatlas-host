@@ -232,6 +232,7 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+
@@ -323,6 +324,8 @@ var entries = []Entry{
 	local("host.update.install", ClassRoot, ScopeHost, "Update qhost to the latest stable release or to a given newer one.",
 		object(nil, props{"version": str()}), "update"),
 	local("host.update.migrate", ClassRoot, ScopeHost, "Run the transitions of this release for a host that ran an earlier one.", none, "update migrate"),
+	local("host.control.remove", ClassRoot, ScopeHost, "Remove a control station from the key file of the control station account, so that its SSH key is not accepted any more; as the action control.remove of host.apply.",
+		idArg, "control remove"),
 	local("source.grant", ClassRoot, ScopeDeploy, "Create a stack folder and give the deploy service the access it needs.",
 		object([]string{"path"}, props{"path": str(), "create": boolean()}), "source add", "repo set"),
 	local("source.secure", ClassRoot, ScopeDeploy, "Make the .git of a stack folder of the system engine root-only, so that git runs in it again.",

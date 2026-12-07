@@ -7,6 +7,7 @@ import (
 	"io"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
@@ -78,6 +79,28 @@ func StationQuestions() []string { return slices.Clone(stationQuestions) }
 
 // ValidStationID reports whether id has the form of the id of a control station, the one the action log takes.
 func ValidStationID(id string) bool { return auditlog.ValidStation(id) }
+
+// StationListCommand lists the control stations that have a line in the key file of StationUser, for an
+// administrator; the control stations may not ask it.
+const StationListCommand = "station.list"
+
+// StationRoleRead is the only role of a control station: it may ask the read questions of StationQuestion.
+const StationRoleRead = "read"
+
+// StationInfo is one control station of StationListResult. Fingerprint is the SHA256 fingerprint of its key,
+// empty if the key has no form the host knows; the key itself never leaves the key file. LastAccess is the time
+// of the newest entry of the action log that names the station, and nil when the retention holds none.
+type StationInfo struct {
+	ID          string     `json:"id"`
+	Role        string     `json:"role"`
+	Fingerprint string     `json:"fingerprint,omitempty"`
+	LastAccess  *time.Time `json:"last_access,omitempty"`
+}
+
+// StationListResult answers StationListCommand in the order of the key file.
+type StationListResult struct {
+	Stations []StationInfo `json:"stations"`
+}
 
 // CodeNotAllowed answers a control station that asks a question outside StationQuestion. The answer names no
 // other question, station or host.

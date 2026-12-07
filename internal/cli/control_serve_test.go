@@ -14,9 +14,9 @@ func TestControlServeRefusesAnIDOfAnotherForm(t *testing.T) {
 	}
 }
 
-func TestControlServeIsHidden(t *testing.T) {
-	_, out, _ := run(t, "--help")
-	if strings.Contains(out, "control") {
-		t.Fatalf("help lists control: %s", out)
+func TestControlListsAndRemovesButServeIsHidden(t *testing.T) {
+	_, out, _ := run(t, "control", "--help")
+	if !strings.Contains(out, "list") || !strings.Contains(out, "remove") || strings.Contains(out, "serve") {
+		t.Fatalf("help of control: %s", out)
 	}
 }

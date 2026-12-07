@@ -47,6 +47,39 @@ func (s *server) stationListed(id string) bool {
 	return err == nil && slices.ContainsFunc(keys, func(k stationkeys.Key) bool { return k.ID == id })
 }
 
+// stationList lists the control stations of the key file with the time of their latest access, which the action
+// log holds. A host without the key file has none. It names no key and no path.
+func (s *server) stationList(c *call) (any, error) {
+	if err := decodeArgs(c.args, &struct{}{}); err != nil {
+		return nil, err
+	}
+	keys, err := stationkeys.Read(s.stationHome, s.stationOwner)
+	if errors.Is(err, fs.ErrNotExist) {
+		keys, err = nil, nil
+	}
+	if err != nil {
+		s.log.Warn("the key file of the control stations cannot be read", "error", err.Error())
+		return nil, errors.New("the key file of the control stations cannot be read")
+	}
+	ids := make([]string, len(keys))
+	for i, k := range keys {
+		ids[i] = k.ID
+	}
+	last, err := auditlog.LastByStation(s.logDir, ids)
+	if err != nil {
+		return nil, fmt.Errorf("read the action log: %w", err)
+	}
+	res := control.StationListResult{Stations: make([]control.StationInfo, 0, len(keys))}
+	for _, k := range keys {
+		info := control.StationInfo{ID: k.ID, Role: control.StationRoleRead, Fingerprint: k.Fingerprint()}
+		if t, ok := last[k.ID]; ok {
+			info.LastAccess = &t
+		}
+		res.Stations = append(res.Stations, info)
+	}
+	return res, nil
+}
+
 // serveStations opens the channel of the control stations and serves it until ctx ends; the returned function
 // waits for that. Without its directory, which belongs to the setup of control stations, and on any failure to
 // open it, the service goes on without the channel.

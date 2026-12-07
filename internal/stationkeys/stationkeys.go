@@ -10,12 +10,14 @@
 package stationkeys
 
 import (
+	"encoding/base64"
 	"errors"
 	"io"
 	"regexp"
 	"strings"
 	"syscall"
 
+	"golang.org/x/crypto/ssh"
 	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -47,6 +49,20 @@ func (k Key) Line() string {
 		line += " " + k.Comment
 	}
 	return line
+}
+
+// Fingerprint returns the SHA256 fingerprint of the key as ssh-keygen shows it, or "" when the key is no public
+// key of a known type. It is all of the key that a list may show.
+func (k Key) Fingerprint() string {
+	blob, err := base64.StdEncoding.DecodeString(k.Key)
+	if err != nil {
+		return ""
+	}
+	pub, err := ssh.ParsePublicKey(blob)
+	if err != nil {
+		return ""
+	}
+	return ssh.FingerprintSHA256(pub)
 }
 
 // Parse reads one line of exactly the form of Key.Line. It reports false for a comment, an empty line and every
