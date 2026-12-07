@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
+────────────────────────────────────────────────────────────────────────────────
+                                                      [ N reject ] [ A approve ]
+  window reset                                                            p-0032
+                                                                                
+  from       ana (1001)                                                         
+  submitted  10-30 13:00                                                        
+  expires    11-13 13:00                                                        
+  state      open                                                               
+                                                                                
+  Proposed                                                                      
+    No further content: the proposal asks to remove the own maintenance window  
+    of this engine.                                                             
+                                                                                
+  Effect if applied now                                                         
+    The own maintenance window of this engine (mon,thu 02:30 / 2h / UTC) is     
+    removed. Its maintenance runs then follow the host window, or the default   
+    window while the host has none. The host window is not touched.             
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions       ↑/↓ scroll

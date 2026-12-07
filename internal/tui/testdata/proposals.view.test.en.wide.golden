@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  channel test                                                                                                    p-0031
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 14:00                                                                                                
+  expires    11-13 14:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    channel: ops                                                                                                        
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    One short test message is sent through the channel ops (smtp), once and without retries. Target: mail to            
+    ops@example.test through mail.example.test. The message leaves this host. Nothing else changes.                     
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions                                               ↑/↓ scroll

@@ -201,6 +201,30 @@ prop_state() {
 	as_admin "qhost --output json proposal show $1" | sed -n 's/.*"state": *"\([a-z]*\)".*/\1/p' | head -n 1
 }
 
+# prop_submit prints the id of the proposal of kind $1 with the content $2 that the administrator without sudo submits;
+# further arguments, such as --engine <id>, go to proposal submit.
+prop_submit() {
+	ps_kind=$1 ps_content=$2
+	shift 2
+	ps_out=$(printf '%s' "$ps_content" | as_admin "qhost --output json proposal submit --kind $ps_kind $*" 2>&1) || {
+		printf '%s\n' "$ps_out"
+		return 1
+	}
+	printf '%s' "$ps_out" | sed -n 's/.*"id": *"\([ph]-[0-9a-f]*\)".*/\1/p' | head -n 1
+}
+
+# prop_approve approves the open proposal $1 as root at a pseudo terminal for the fingerprint the administrator reads
+# with proposal show, and prints the result as JSON. The command must not hold a single quote.
+prop_approve() {
+	pa_fp=$(as_admin "qhost --output json proposal show $1" | jq -er .fingerprint) || return 1
+	pa_dir=$(as_admin 'mktemp -d') || return 1
+	as_admin "script -qec 'sudo qhost --output json proposal approve $1 --fingerprint $pa_fp --confirm >$pa_dir/out 2>/dev/null' /dev/null" >/dev/null || {
+		as_admin "rm -rf $pa_dir"
+		return 1
+	}
+	as_admin "cat $pa_dir/out; rm -rf $pa_dir"
+}
+
 # prop_is succeeds when the proposal $1 is in the state $2.
 prop_is() {
 	[ "$(prop_state "$1")" = "$2" ]

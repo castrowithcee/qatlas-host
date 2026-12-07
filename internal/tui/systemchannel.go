@@ -40,7 +40,7 @@ func (m *Model) applyHostChannel(msg hostProposalMsg) tea.Cmd {
 			m.warn(t.Lookup(textPropNotOpen))
 			return nil
 		}
-		return m.openForm(m.proposalSecretsForm(eff, shown))
+		return m.approveHostChannel(eff, shown)
 	}
 	question := m.askedWithReason(info.Reason, t.Lookup(textHostPropQuestion, proposalShort(info.ID), proposalShort(info.SubmitterName)))
 	body := func(width int) []string { return m.hostChannelLines(info, eff, width) }
@@ -48,7 +48,7 @@ func (m *Model) applyHostChannel(msg hostProposalMsg) tea.Cmd {
 	consequence := t.Lookup(textHostPropNotApprovable)
 	if approvable {
 		consequence = t.Lookup(textHostChannelWhat)
-		yes = func() tea.Cmd { return m.openForm(m.proposalSecretsForm(eff, shown)) }
+		yes = func() tea.Cmd { return m.approveHostChannel(eff, shown) }
 	}
 	m.askSheet(textTitleHostProposal, question, consequence, body,
 		[]kittui.Answer{{Action: actYes, Label: textKeyApprove}, {Action: actNo, Label: textAnswerClose}}, yes)
@@ -66,6 +66,9 @@ func (m *Model) hostChannelLines(info control.ProposalInfo, eff *kindEffect, wid
 		return lines
 	}
 	lines = append(lines, "", m.heading(textPropHeadEffect, width))
+	if eff.changed != "" {
+		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(eff.changed), width)...)
+	}
 	if eff.taken {
 		return append(lines, m.wrapped(detailIndent, kittui.StyleFail, t.Lookup(textPropChannelTaken, eff.channel.Name), width)...)
 	}

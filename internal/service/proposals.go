@@ -41,6 +41,8 @@ type proposalHooks struct {
 	// bindChanges checks the files of a source-changes proposal and returns their binding; the kind is refused
 	// without it.
 	bindChanges func(ctx context.Context, source string, commit bool, files []string) (engine.ChangeBinding, error)
+	// ownWindow tells whether this service has a window of its own.
+	ownWindow func() (bool, error)
 }
 
 // registerProposalCommands keeps the proposals of the service in a store below stateDir and registers its
@@ -65,6 +67,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 	control.ProposalKindStackPromote:  (*proposalHooks).normalizeStackPromote,
 	control.ProposalKindStackDatadir:  (*proposalHooks).normalizeStackDatadir,
 	control.ProposalKindUpdateVersion: (*proposalHooks).normalizeUpdateVersion,
+	control.ProposalKindStackBackup:   (*proposalHooks).normalizeStackBackup,
+	control.ProposalKindNotifyTest:    (*proposalHooks).normalizeNotifyTest,
+	control.ProposalKindWindowReset:   (*proposalHooks).normalizeWindowReset,
 }
 
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {

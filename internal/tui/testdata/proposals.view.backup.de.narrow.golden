@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
+────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
+  Stack sichern                                                           p-0030
+                                                                                
+  Begründung: before the release                                                
+                                                                                
+  von          ana (1001)                                                       
+  eingereicht  10-30 15:00                                                      
+  läuft ab     11-13 15:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Vorgeschlagen                                                                 
+    Stack: demo                                                                 
+                                                                                
+  Wirkung bei Anwendung jetzt                                                   
+    Der Stack demo wird angehalten, seine Datenordner und Volumes werden        
+    gesichert, dann wird er wieder gestartet. Während der Sicherung steht er    
+    still, das kann lange dauern. An seinen Dateien ändert sich nichts.         
+    Der Stack hat jetzt 2 Backups. Danach werden die Backups über seine         
+    Aufbewahrungsgrenzen hinaus endgültig gelöscht, die ältesten zuerst.        
+                                                                                
+esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen    

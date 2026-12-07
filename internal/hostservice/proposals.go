@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -57,9 +58,13 @@ func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool,
 		if kind == control.ProposalKindHostNotifyChannel {
 			return normalizeNotifyProposal(content, channelKnown)
 		}
+		if kind == control.ProposalKindHostNotifyTest {
+			return proposals.NormalizeNotifyTest(kind, content, notifier.ValidName, channelKnown)
+		}
 		if kind != control.ProposalKindHostChange {
-			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s and %s only, not %q",
-				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel, proposals.Printable(kind))
+			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s, %s and %s only, not %q",
+				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel,
+				control.ProposalKindHostNotifyTest, proposals.Printable(kind))
 		}
 		var members map[string]json.RawMessage
 		if err := json.Unmarshal(content, &members); err != nil {
