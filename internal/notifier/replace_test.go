@@ -19,7 +19,7 @@ func TestReplaceChangesOneChannelOfAFormat4FileAndWritesFormat5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c.DigestWait = 120
+	c.ImmediateEvents = []string{"succeeded"}
 	if err := s.Replace(c); err != nil {
 		t.Fatal(err)
 	}
@@ -28,12 +28,8 @@ func TestReplaceChangesOneChannelOfAFormat4FileAndWritesFormat5(t *testing.T) {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
 	for _, got := range list {
-		want := format4Want[got.Name].wait
-		if got.Name == "mail" {
-			want = 120
-		}
-		if got.DigestWait != want {
-			t.Errorf("%s: wait %d, want %d", got.Name, got.DigestWait, want)
+		if want := got.Name == "mail"; (len(got.ImmediateEvents) > 0) != want {
+			t.Errorf("%s: immediate %v", got.Name, got.ImmediateEvents)
 		}
 	}
 	raw, _ := os.ReadFile(path)

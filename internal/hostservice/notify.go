@@ -81,8 +81,8 @@ func openNotify(cfg Config, creds *hostvault.Store, secrets *redact.Redactor, lo
 	return n
 }
 
-// submit hands an event to the channels of the host that selected it, each one at once or collected after its
-// digest wait, and tells whether a channel took it.
+// submit hands an event to the channels of the host that selected it, each one at once or collected, and tells
+// whether a channel took it.
 func (n *hostNotify) submit(ev notifier.Event) bool { return n.disp.Submit(ev) }
 
 // close sends the open digests and drains the dispatcher.
@@ -111,7 +111,7 @@ func channelInfo(c notifier.Channel) control.NotifyChannelInfo {
 	return control.NotifyChannelInfo{
 		Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host, Port: c.Port, Security: c.Security,
 		User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL, SendLogs: c.SendLogs,
-		DigestWait: c.DigestWait, ImmediateEvents: c.ImmediateEvents,
+		ImmediateEvents: c.ImmediateEvents,
 	}
 }
 
@@ -144,17 +144,18 @@ func (s *server) notifyList(c *call) (any, error) {
 	return res, nil
 }
 
-// addedChannel is the channel the arguments of notify.add describe, with the digest defaults of what they leave out.
+// addedChannel is the channel the arguments of notify.add describe.
 func addedChannel(a control.NotifyAddArgs) notifier.Channel {
 	c := notifier.Channel{
 		Name: a.Name, Type: a.Type, Events: a.Events, Host: a.Host, Port: a.Port, Security: a.Security,
 		User: a.User, From: a.From, To: a.To, ChatID: a.ChatID, BaseURL: a.BaseURL, SendLogs: a.SendLogs,
+		ImmediateEvents: a.ImmediateEvents,
 	}
 	// An event list that is not valid is left for Validate to refuse.
 	if ev, err := notifier.NormalizeEvents(c.Events); err == nil {
 		c.Events = ev
 	}
-	return notifier.WithDigestDefaults(c, a.DigestWait, a.ImmediateEvents)
+	return c
 }
 
 func (s *server) notifyAdd(c *call) (any, error) {
