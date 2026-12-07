@@ -4,9 +4,6 @@
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
                          ╭─────────────────────────────────────────────────────╮
-  Footer                 │ one line                                          ▾ │
-                         ╰─────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────╮
   Usage history          │ the settings file /var/lib/qhost/usage-history.json │
                          │ of the usage history cannot be used (invalid). Fix  │
                          │ or remove the file; until then the host service     │
@@ -19,6 +16,9 @@
                          Asks GitHub for a newer stable release at start and at 
                          most once a day, and shows it in the header;           
                          QHOST_NO_UPDATE_CHECK=1 turns it off                   
+                         ╭─────────────────────────────────────────────────────╮
+  Forget sudo after      │ 5 min                                             ▾ │
+                         ╰─────────────────────────────────────────────────────╯
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 enter choose  F2 save  esc discard  ? help  k actions             tab next field

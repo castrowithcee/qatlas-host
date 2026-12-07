@@ -168,6 +168,26 @@ scenario_tui_sudo() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	log 'scenario: a Ctrl-C at the password prompt of a change in the System area changed nothing and the interface said so'
 
+	step 'quitting the interface makes sudo forget the password it remembered'
+	# Here sudo remembers a password for 30 minutes. The pane shell asks for it, starts the interface and, once the
+	# interface ended, asks sudo -n whether it still remembers: sudo ties the memory to the terminal of the pane.
+	docker exec "$host" sh -ec "printf 'Defaults:%s timestamp_timeout=30\n' '$admin' >/etc/sudoers.d/e2e-ask && visudo -c >/dev/null" ||
+		fail 'cannot let sudo remember the password'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo -v && sudo -n true && echo sudo-remembers; qhost tui; echo qhost-exit=\$?; if sudo -n true 2>/dev/null; then echo sudo-still-remembers; else echo sudo-forgot; fi; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "[sudo] password for $admin" 30
+	tui_wait_noecho 30
+	tui_type "$sa_login"
+	tui_send Enter
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send q
+	tui_wait 'sudo-forgot' 15
+	tui_has 'sudo-still-remembers' && fail "sudo remembers the password after the interface ended: $(tui_screen)"
+	tui_has 'sudo-remembers' || fail "sudo did not remember the password before the interface started: $(tui_screen)"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	log 'scenario: sudo forgot the password when the interface ended'
+
 	step 'the password shows on no captured screen; the rule of the administrator is put back'
 	[ "$(wc -l <"$tui_log")" -gt 40 ] || fail 'too few screens were captured to check'
 	if grep -qF -- "$sa_login" "$tui_log"; then fail 'the password typed for sudo shows on a captured screen'; fi

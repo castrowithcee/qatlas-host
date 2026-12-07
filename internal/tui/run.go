@@ -33,6 +33,9 @@ type Options struct {
 	PrefsWarnings []string
 	// SavePrefs writes the preferences to the device; nil when this device has no place for them.
 	SavePrefs func(uiprefs.Prefs) error
+	// Sudo makes sudo forget its password when the interface ends and after the idle time; the zero value leaves sudo
+	// alone.
+	Sudo SudoForget
 	// HostRun builds the qhost commands the interface runs as root, as the changes of the System area and, without
 	// root, the changes the deploy service would refuse; nil offers no such change.
 	HostRun HostRunner
@@ -86,7 +89,7 @@ func Run(opts Options) error {
 	m, err := newModel(config{ctx: ctx, backend: opts.Backend, folders: opts.Folders, deploy: opts.Deploy, lang: uiprefs.Language(opts.Prefs.Language),
 		theme: opts.Prefs.Theme, profile: profile, charset: kittui.DetectCharsetMode(env),
 		start: kittui.AreaID(opts.Prefs.Start), loc: time.Local, warnings: opts.PrefsWarnings, mouse: opts.Prefs.MouseEnabled,
-		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage})
+		prefs: opts.Prefs, savePrefs: opts.SavePrefs, root: hostRoot{run: opts.HostRun}, hostLog: opts.HostLog, hostStations: opts.HostStations, hostProps: opts.HostProposals, doctor: opts.Doctor, selfCheck: opts.SelfUpdate, rel: releaseState{version: opts.Version, off: opts.NoReleaseCheck}, hostUsage: opts.HostUsage, hostStorage: opts.HostStorage, sudo: opts.Sudo})
 	if err != nil {
 		return err
 	}
@@ -100,13 +103,14 @@ func Run(opts Options) error {
 	}
 	input := kittui.NewInputFilter(nil)
 	sigs := make(chan os.Signal, 1)
-	signal.Notify(sigs, syscall.SIGINT, syscall.SIGTERM)
+	signal.Notify(sigs, syscall.SIGINT, syscall.SIGTERM, syscall.SIGHUP)
 	defer signal.Stop(sigs)
 	program := newProgram(ctx, m, sigs, tea.WithInput(opts.In), tea.WithOutput(opts.Out),
 		tea.WithFilter(input.Filter), tea.WithColorProfile(colorProfile(profile)))
 	input.Attach(program.Send)
 	m.send = program.Send
 	final, err := program.Run()
+	m.forgetSudoOnQuit()
 	if done, ok := final.(*Model); ok && opts.Out != nil {
 		for _, line := range done.quitNotes {
 			_, _ = fmt.Fprintln(opts.Out, line)
