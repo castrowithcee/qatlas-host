@@ -110,7 +110,7 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "host-proposal-check-sees-the-actions-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostproposal"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin"),
+			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices"),
 			Hint:  "the check of host proposals builds plans of the actions and imports no other package of the module, so the host service can use it without the runner",
 		},
 		{
@@ -162,10 +162,16 @@ func TestArchitecture(t *testing.T) {
 			Hint:  "the read model of the host sits below the changes and imports nothing of the module",
 		},
 		{
+			Name:  "hostservices-imports-only-the-names-of-the-own-units",
+			Files: archtest.Files{Under: []string{"internal/host/hostservices"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/host/ownunits"),
+			Hint:  "the read model of the services sits below the changes and knows only which units are qhost's own",
+		},
+		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin and hostservices and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",

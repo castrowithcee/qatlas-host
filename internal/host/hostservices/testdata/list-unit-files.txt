@@ -1,0 +1,9 @@
+cron.service                       enabled         enabled
+demo-batch.service                 disabled        enabled
+demo-idle.service                  static          -
+demo-masked.service                masked          enabled
+demo-web.service                   enabled         enabled
+dbus-org.demo.service              alias           -
+getty@.service                     enabled         enabled
+getty{at}tty1.service                 enabled         enabled
+ssh.service                        enabled         enabled

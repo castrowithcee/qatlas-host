@@ -6,6 +6,7 @@ var hostAdminShortHelp = map[string]string{
 
 - users, user, groups, group and folder change nothing; only root and the administrators of the group qhost may use them. Whether an account is locked or expired and its SSH keys are shown only to root.
 - file reads a folder or file as root. apply, undo and journal change the host or read its journal and need root; apply --proposal applies a proposal after a person reviewed it.
+- services lists the services of the host and service shows one with its log; both change nothing.
 - usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
 - Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.
 
@@ -45,6 +46,23 @@ Example:
 
 Example:
   sudo qhost host file /etc/hostname`,
+
+	"host services": `services lists every service of the host and changes nothing.
+
+- Each row has the state (running, stopped or failed) and whether the service starts at boot. Failed services come first, then running, then stopped.
+- own marks the services of qhost, which this host page lists but does not control.
+- Reading needs no root. Starting, stopping, restarting, enabling and disabling run through 'qhost host apply' (service.start and the others).
+
+Example:
+  qhost host services`,
+
+	"host service": `service shows one service by its full unit name, such as nginx.service, and changes nothing.
+
+- It shows the description, the state and since when the service is in it, whether it starts at boot, and the last log lines (--lines, 1 to 200).
+- The journal needs root or the group adm or systemd-journal. Without it log_available is false and no lines are shown; run the same command with sudo to read them.
+
+Example:
+  sudo qhost host service nginx.service --lines 50`,
 
 	"host usage": `usage asks the host service for the current load and changes nothing.
 

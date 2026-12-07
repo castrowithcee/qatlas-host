@@ -15,6 +15,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
 
 // hostEnv is the caller and the databases the host commands work on. Production code never changes it; tests
@@ -30,6 +31,8 @@ type hostEnvironment struct {
 	admin func(uid int) (bool, error)
 	// accounts reads the databases; nil reads the real ones, privileged for root.
 	accounts func(privileged bool) *hostadmin.Host
+	// services reads the services of the host; the zero value reads the real ones.
+	services hostservices.Reader
 }
 
 func (e hostEnvironment) reader() *hostadmin.Host {
@@ -59,7 +62,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 		Use:   "host",
 		Short: "Read and change the users, groups and folder permissions of this host",
 		Long: "The commands users, user, groups, group and folder read the local users, groups and folder permissions\n" +
-			"and change nothing. Only root and the administrators of the group qhost may use them. Whether an account\n" +
+			"and services and service read the services of the host with their last log lines; all change nothing. Only root and the administrators of the group qhost may use them. Whether an account\n" +
 			"is locked or expired and which SSH keys it has are shown only to root; otherwise they are unknown.\n" +
 			"The command file reads a folder or file as root. The commands apply, undo and journal change the host or\n" +
 			"read its journal and need root; apply --proposal applies a proposal of the host after a person reviewed\n" +
@@ -70,6 +73,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 	}
 	cmd.AddCommand(newHostUsersCommand(program), newHostUserCommand(program), newHostGroupsCommand(program),
 		newHostGroupCommand(program), newHostFolderCommand(program), newHostFileCommand(program),
+		newHostServicesCommand(program), newHostServiceCommand(program),
 		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program),
 		newHostUsageCommand(program, state), newHostUsageHistoryCommand(program, state),
 		newHostUsageHistorySettingsCommand(program, state))
