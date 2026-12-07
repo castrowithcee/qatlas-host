@@ -209,3 +209,27 @@ func TestSetRefusesAHostWithoutTheFolder(t *testing.T) {
 		t.Fatal("the window was written")
 	}
 }
+
+func TestSlotEnd(t *testing.T) {
+	s := Schedule{Days: window.EveryDay, Anchor: 2 * 60, Gap: 2 * time.Hour, Duration: 30 * time.Minute, Zone: "UTC"}
+	at := func(h, m int) time.Time { return time.Date(2030, 1, 2, h, m, 0, 0, time.UTC) }
+	for _, tc := range []struct {
+		place string
+		now   time.Time
+		want  time.Time
+	}{
+		{PlaceBackup, at(2, 10), at(4, 0)},      // no duration: until the deployment place opens
+		{PlaceDeployment, at(4, 10), at(4, 30)}, // own duration
+		{PlaceHostUpdates, at(6, 5), at(26, 0)}, // next place is the backup of the next day
+		{PlaceHostUpdates, at(5, 0), at(5, 0)},  // outside its slot: no time to wait
+		{PlaceDeployment, at(12, 0), at(12, 0)},
+	} {
+		got, err := s.SlotEnd(tc.place, tc.now)
+		if err != nil || !got.Equal(tc.want) {
+			t.Errorf("SlotEnd(%s, %s) = %s, %v; want %s", tc.place, tc.now, got, err, tc.want)
+		}
+	}
+	if _, err := s.SlotEnd("nope", at(1, 0)); err == nil {
+		t.Error("an unknown place gave no error")
+	}
+}

@@ -5,4 +5,4 @@ package cli
 // runs only deployServiceTransitions. stackGitTransition stays out of this list: migrate runs while the service of
 // the earlier release still runs, which may write the .git it would secure. notifyHostTransition stays out of the
 // start step: it relies on the restart of the host service that follows migrate.
-var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition}
+var transitions = []transition{deployRootTransition, orphanIDsTransition, notifyHostTransition, heavyTurnTransition}
