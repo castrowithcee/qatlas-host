@@ -11,6 +11,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 type markClock struct {
@@ -386,7 +388,7 @@ func TestRunEndsWithContextAndWaitsForChecks(t *testing.T) {
 		defer close(done)
 		r.m.run(ctx)
 	}()
-	for deadline := time.Now().Add(5 * time.Second); len(r.entries(t)) != 0; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); len(r.entries(t)) != 0; time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatal("the marker was not taken")
 		}

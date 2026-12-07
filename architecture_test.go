@@ -194,7 +194,7 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Check: archtest.AllowImports("internal/host/...", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
 			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part",
 		},
 		{
@@ -208,7 +208,7 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
 				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault"),
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/testwait"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
 				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",

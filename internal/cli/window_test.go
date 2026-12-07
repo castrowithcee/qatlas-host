@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -96,7 +97,7 @@ func TestWindowSetWithoutAnEngineWritesTheHostFileAndItsInstancesFollow(t *testi
 	}
 	// the service follows the file without a restart
 	var shown map[string]any
-	for deadline := time.Now().Add(30 * time.Second); ; time.Sleep(100 * time.Millisecond) {
+	for deadline := testwait.Deadline(30 * time.Second); ; time.Sleep(100 * time.Millisecond) {
 		_, out, _ := run(t, "window", "show", "--output", "json")
 		if rows := windowRowsOf(t, out); len(rows) == 1 && rows[0]["days"] == "sat,sun" {
 			shown = rows[0]

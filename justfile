@@ -16,6 +16,11 @@ test-fast *args:
 test *args:
     @if [ $# -eq 0 ]; then set -- ./...; fi; {{run}} sh -ec 'f=$(gofmt -l .); [ -z "$f" ] || { echo "gofmt: $f" >&2; exit 1; }; go vet "$@"; go test -count=1 "$@"' sh "$@"
 
+# Runs the test functions that differ from a base (commit or branch) several times each, at most 40 functions
+# with a 3 min limit per package, to catch unstable new tests. Nothing changed: success.
+test-repeat base count="5":
+    @{{run}} sh -ec 'l=$(go run ./scripts/changedtests "$1"); [ -n "$l" ] || { echo "test-repeat: no changed test functions"; exit 0; }; printf "%s\n" "$l" | while IFS="$(printf "\t")" read -r pkg names; do go test -count="$2" -timeout 3m -run "^($names)\$" "$pkg"; done' sh "$@"
+
 # The e2e scenario on a fresh simulated host, without the internet. Optional section filter; a section brings the
 # sections it needs.
 test-e2e *args:

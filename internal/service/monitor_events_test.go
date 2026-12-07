@@ -14,6 +14,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // evClock is a monitor clock whose timers fire only when the test fires them; it counts the timers by duration.
@@ -168,7 +169,7 @@ func startEvRig(t *testing.T, dock Docker) *evRig {
 
 func (r *evRig) waitFor(what string, cond func() bool) {
 	r.t.Helper()
-	deadline := time.Now().Add(5 * time.Second)
+	deadline := testwait.Deadline(5 * time.Second)
 	for !cond() {
 		if time.Now().After(deadline) {
 			r.t.Fatalf("timed out waiting for %s; log: %s", what, r.logs.String())
