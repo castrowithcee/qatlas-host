@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/diagnose"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
 
@@ -170,7 +171,7 @@ func TestDiagnosePackageHoldsNoSecretValue(t *testing.T) {
 		t.Fatalf("deploy: %s", stderr)
 	}
 	var failed string
-	for deadline := time.Now().Add(10 * time.Second); failed == ""; time.Sleep(20 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); failed == ""; time.Sleep(20 * time.Millisecond) {
 		_, stdout, _ := run(t, "stack", "runs", "--output", "json")
 		var rows []map[string]any
 		_ = json.Unmarshal([]byte(stdout), &rows)
