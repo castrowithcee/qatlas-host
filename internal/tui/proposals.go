@@ -154,6 +154,9 @@ func (m *Model) proposalKindWord(kind string) string {
 	case control.ProposalKindSourceChanges:
 		return m.text.Lookup(textPropKindSourceChanges)
 	}
+	if id, ok := stackKindWords[kind]; ok {
+		return m.text.Lookup(id)
+	}
 	return proposalShort(kind)
 }
 

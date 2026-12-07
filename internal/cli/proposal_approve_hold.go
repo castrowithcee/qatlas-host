@@ -74,25 +74,35 @@ func approveStackHold(c *cobra.Command, program *cobracli.Program, state *notRun
 	return applyStackHold(c, program, state, first, content, command)
 }
 
-// applyStackHold takes the approval at the service, only for the fingerprint that was shown, runs the command of
-// the action and keeps the result on the proposal.
+// applyStackHold runs the command of the action as the apply step of an approval.
 func applyStackHold(c *cobra.Command, program *cobracli.Program, state *notRunning, first control.ProposalShowResult,
 	content control.ProposalStackHold, command string) error {
+	return completeApproval(c, program, state, first, func() ([]output.Field, error) {
+		changed := true
+		var err error
+		if content.Action == control.HoldActionResume {
+			err = credentialCall(c, state, command, control.ResumeArgs{Stack: content.Stack}, &control.ResumeResult{})
+		} else {
+			var res control.HoldResult
+			if err = credentialCall(c, state, command, control.HoldArgs{Stack: content.Stack}, &res); err == nil {
+				changed = res.Changed
+			}
+		}
+		return []output.Field{{Name: "proposal", Value: plainText(first.ID)}, {Name: "stack", Value: content.Stack},
+			{Name: "action", Value: content.Action}, {Name: "changed", Value: changed}}, err
+	})
+}
+
+// completeApproval takes the approval at the service, only for the fingerprint that was shown, runs apply and
+// keeps its result on the proposal. It prints the fields apply returns when it succeeded.
+func completeApproval(c *cobra.Command, program *cobracli.Program, state *notRunning, first control.ProposalShowResult,
+	apply func() ([]output.Field, error)) error {
 	id := first.ID
 	if err := proposalCall(c, state, control.ProposalApproveCommand,
 		control.ProposalApproveArgs{ID: id, Fingerprint: first.Fingerprint}, &control.ProposalInfo{}); err != nil {
 		return err
 	}
-	changed := true
-	var applyErr error
-	if content.Action == control.HoldActionResume {
-		applyErr = credentialCall(c, state, command, control.ResumeArgs{Stack: content.Stack}, &control.ResumeResult{})
-	} else {
-		var res control.HoldResult
-		if applyErr = credentialCall(c, state, command, control.HoldArgs{Stack: content.Stack}, &res); applyErr == nil {
-			changed = res.Changed
-		}
-	}
+	fields, applyErr := apply()
 	result := control.ProposalResultArgs{ID: id, Fingerprint: first.Fingerprint, Applied: applyErr == nil}
 	if applyErr != nil {
 		result.Message = failureText(applyErr)
@@ -107,10 +117,7 @@ func applyStackHold(c *cobra.Command, program *cobracli.Program, state *notRunni
 	if applyErr != nil {
 		return applyErr
 	}
-	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-		{Name: "proposal", Value: plainText(id)}, {Name: "stack", Value: content.Stack},
-		{Name: "action", Value: content.Action}, {Name: "changed", Value: changed},
-	}})
+	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 }
 
 // readHoldContent reads the content of a stack-hold proposal and the command of its action.

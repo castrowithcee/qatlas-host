@@ -728,4 +728,26 @@ scenario_stack_actions() {
 	out=$(qd stack stop nope --yes) && fail "stack stop of an unknown stack succeeded: $out"
 	printf '%s' "$out" | grep -q 'no such stack' || fail "the refusal of an unknown stack is unclear: $out"
 	log 'scenario: stack stop, start and restart passed'
+
+	step 'an administrator proposes a restart of demo-stack, root approves it and an agent as root is pointed to the proposal'
+	out=$(qd --agent stack restart demo-stack --yes) && fail "stack restart as an agent of root succeeded: $out"
+	printf '%s' "$out" | grep -q 'agent-as-root' || fail "the refusal of an agent as root is unclear: $out"
+	printf '%s' "$out" | grep -q -- '--kind stack-action' || fail "the refusal does not name the proposal kind stack-action: $out"
+	out=$(printf '%s' '{"stack":"demo-stack","action":"restart","reason":"e2e: pick up the new certificate"}' |
+		as_admin 'qhost --output json proposal submit --kind stack-action' 2>&1) || fail "submit --kind stack-action failed: $out"
+	sa_id=$(printf '%s' "$out" | jq -er '.id') || fail "proposal submit printed no id: $out"
+	sa_fp=$(as_admin "qhost --output json proposal show $sa_id" | jq -r .fingerprint)
+	[ -n "$sa_fp" ] && [ "$sa_fp" != null ] || fail 'proposal show gave no fingerprint'
+	started_before=$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' $ids)
+	sa_dir=$(as_admin 'mktemp -d') || fail 'cannot make the folder for the approval output'
+	as_admin "script -qec 'sudo qhost --output json proposal approve $sa_id --fingerprint $sa_fp --confirm >$sa_dir/out 2>/dev/null' /dev/null" >/dev/null ||
+		fail 'proposal approve failed'
+	as_admin "cat $sa_dir/out" | jq -e --arg p "$sa_id" '.proposal == $p and .stack == "demo-stack" and .action == "restart"' >/dev/null ||
+		fail "the result of proposal approve is not the restart of demo-stack: $(as_admin "cat $sa_dir/out")"
+	as_admin "rm -rf $sa_dir"
+	[ "$(prop_state "$sa_id")" = applied ] || fail "the proposal is $(prop_state "$sa_id"), want applied"
+	started_after=$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' $ids)
+	[ "$started_before" != "$started_after" ] || fail 'the approved restart did not restart demo-stack'
+	stack_healthy demo-stack || fail 'demo-stack is not healthy after the approved restart'
+	log "scenario: $sa_id was approved by root and restarted demo-stack; an agent as root was pointed to stack-action"
 }
