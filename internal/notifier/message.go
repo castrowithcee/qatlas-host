@@ -16,9 +16,12 @@ type Event struct {
 	// Instance names the rootless engine the event came from, empty for the event of the engine the sender runs
 	// on. The sender sets it from where it got the event, never from the event's content.
 	Instance string
-	Run      string
-	Commit   string
-	Error    string
+	// Subject names what the event is about when that is not its stack or container (see subjectOf). A
+	// collection settles events by it and shows it.
+	Subject Subject
+	Run     string
+	Commit  string
+	Error   string
 	// SkippedInRow, for EventCheckFailed, is the number of maintenance windows in a row, this one included, that
 	// skipped the stack.
 	SkippedInRow int
