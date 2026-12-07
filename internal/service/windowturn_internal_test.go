@@ -10,6 +10,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // movingClock runs in real time from a chosen start, so the window and the line see the same time.
@@ -73,7 +75,7 @@ func TestWindowsOfTwoServicesRunOneAfterAnother(t *testing.T) {
 		releaseSecond, ok = second.takeTurn(context.Background())
 		done <- ok
 	}()
-	for deadline := time.Now().Add(5 * time.Second); second.status().WaitingFor != "window"; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); second.status().WaitingFor != "window"; time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatalf("the second window does not name the first as what it waits for: %+v", second.status())
 		}
