@@ -52,16 +52,15 @@ func TestGoldenSettingsCredentialDeleteQuestion(t *testing.T) {
 }
 
 func TestGoldenSettingsWindow(t *testing.T) {
-	goldenScreens(t, "settings.window", settingsRows, settingsBackend, toWindow[:4]...)
+	goldenScreens(t, "settings.window", settingsRows, settingsBackend, toWindow...)
 }
 
-func TestGoldenSettingsWindowForm(t *testing.T) {
-	goldenScreens(t, "settings.window.form", settingsRows, settingsBackend, toWindow...)
+func TestGoldenSettingsSchedule(t *testing.T) {
+	goldenScreens(t, "settings.schedule", settingsRows, settingsBackend, toSchedule...)
 }
 
-func TestGoldenSettingsWindowQuestion(t *testing.T) {
-	goldenScreens(t, "settings.window.confirm", settingsRows, settingsBackend,
-		seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:30"), keys("f2"))...)
+func TestGoldenSettingsScheduleQuestion(t *testing.T) {
+	goldenScreens(t, "settings.schedule.confirm", settingsRows, settingsBackend, seq(toSchedule, retype("02:30"), keys("f2"))...)
 }
 
 func TestGoldenSettingsNotifications(t *testing.T) {

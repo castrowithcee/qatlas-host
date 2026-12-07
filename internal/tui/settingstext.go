@@ -19,7 +19,6 @@ const (
 	textWhatWindowOwn         kittui.TextID = "what.window.own"
 	textAskWindowReset        kittui.TextID = "ask.window.reset"
 	textWhatWindowReset       kittui.TextID = "what.window.reset"
-	textKeyWindowHost         kittui.TextID = "key.window.host"
 	textKeyWindowOwn          kittui.TextID = "key.window.own"
 	textKeyWindowReset        kittui.TextID = "key.window.reset"
 	textWindowOriginHost      kittui.TextID = "window.origin.host"
@@ -124,7 +123,6 @@ const (
 	textDetailNext            kittui.TextID = "detail.next"
 	textDetailLastRun         kittui.TextID = "detail.lastrunat"
 	textTitleCred             kittui.TextID = "title.cred"
-	textTitleWindowHost       kittui.TextID = "title.window"
 	textTitleNotify           kittui.TextID = "title.notify"
 	textTitleNotifyDetail     kittui.TextID = "title.notifydetail"
 	textFieldURL              kittui.TextID = "field.url"
@@ -210,8 +208,6 @@ const (
 	textProblemPasswordNoUser kittui.TextID = "problem.passwordnouser"
 	textAskCredSet            kittui.TextID = "ask.credset"
 	textWhatCredSet           kittui.TextID = "what.credset"
-	textAskWindowHost         kittui.TextID = "ask.window"
-	textWhatWindowHost        kittui.TextID = "what.window"
 	textAskNotifyAdd          kittui.TextID = "ask.notifyadd"
 	textWhatNotifyAdd         kittui.TextID = "what.notifyadd"
 	textTitleDiscard          kittui.TextID = "title.discard"
@@ -325,7 +321,6 @@ func settingsEnglish() map[kittui.TextID]string {
 		textWhatWindowOwn:         "Only this instance changes. It follows the host window again only after it is reset.",
 		textAskWindowReset:        "Let %s follow the host window again?",
 		textWhatWindowReset:       "The own window of the instance is removed. The host window is not touched.",
-		textKeyWindowHost:         "host window",
 		textKeyWindowOwn:          "own window",
 		textKeyWindowReset:        "follow host",
 		textWindowOriginHost:      "host window",
@@ -430,7 +425,6 @@ func settingsEnglish() map[kittui.TextID]string {
 		textDetailNext:            "next opening: %s",
 		textDetailLastRun:         "last work began: %s",
 		textTitleCred:             "Set a credential",
-		textTitleWindowHost:       "Change the host window",
 		textTitleNotify:           "Add a notification channel",
 		textTitleNotifyDetail:     "Settings of the channel",
 		textFieldURL:              "SSH URL",
@@ -516,8 +510,6 @@ func settingsEnglish() map[kittui.TextID]string {
 		textProblemPasswordNoUser: "A password needs a user.",
 		textAskCredSet:            "Store the credential %s?",
 		textWhatCredSet:           "The service stores the value and never shows it again. A credential of that name is replaced.",
-		textAskWindowHost:         "Change the maintenance window of the host?",
-		textWhatWindowHost:        "Every deploy service without an own window follows within seconds.",
 		textAskNotifyAdd:          "Add the channel %s (%s)?",
 		textWhatNotifyAdd:         "The service stores the secret parts and never shows them again.",
 		textTitleDiscard:          "Discard the changes",
@@ -632,7 +624,6 @@ func settingsGerman() map[kittui.TextID]string {
 		textWhatWindowOwn:         "Nur diese Instanz ändert sich. Sie folgt dem Host-Fenster erst nach dem Zurücksetzen wieder.",
 		textAskWindowReset:        "%s wieder dem Host-Fenster folgen lassen?",
 		textWhatWindowReset:       "Das eigene Fenster der Instanz wird entfernt. Das Host-Fenster bleibt unberührt.",
-		textKeyWindowHost:         "Host-Fenster",
 		textKeyWindowOwn:          "eigenes Fenster",
 		textKeyWindowReset:        "Host folgen",
 		textWindowOriginHost:      "Host-Fenster",
@@ -737,7 +728,6 @@ func settingsGerman() map[kittui.TextID]string {
 		textDetailNext:            "nächste Öffnung: %s",
 		textDetailLastRun:         "letzte Arbeit begann: %s",
 		textTitleCred:             "Zugangsdaten setzen",
-		textTitleWindowHost:       "Host-Fenster ändern",
 		textTitleNotify:           "Benachrichtigungskanal anlegen",
 		textTitleNotifyDetail:     "Einstellungen des Kanals",
 		textFieldURL:              "SSH-URL",
@@ -823,8 +813,6 @@ func settingsGerman() map[kittui.TextID]string {
 		textProblemPasswordNoUser: "Ein Passwort braucht einen Benutzer.",
 		textAskCredSet:            "Die Zugangsdaten %s speichern?",
 		textWhatCredSet:           "Der Dienst speichert den Wert und zeigt ihn nie wieder. Zugangsdaten gleichen Namens werden ersetzt.",
-		textAskWindowHost:         "Das Wartungsfenster des Hosts ändern?",
-		textWhatWindowHost:        "Jeder Deploy-Dienst ohne eigenes Fenster folgt innerhalb von Sekunden.",
 		textAskNotifyAdd:          "Den Kanal %s (%s) anlegen?",
 		textWhatNotifyAdd:         "Der Dienst speichert die geheimen Teile und zeigt sie nie wieder.",
 		textTitleDiscard:          "Änderungen verwerfen",
