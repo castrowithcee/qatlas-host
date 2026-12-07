@@ -50,7 +50,7 @@ func (h *hostChannelsFake) handlers() fakeHandlers {
 			h.mu.Lock()
 			defer h.mu.Unlock()
 			h.added = append(h.added, a)
-			info := control.NotifyChannelInfo{Name: a.Name, Type: a.Type, Events: a.Events, DigestWait: 60}
+			info := control.NotifyChannelInfo{Name: a.Name, Type: a.Type, Events: a.Events}
 			h.channels = append(h.channels, info)
 			return info
 		},
@@ -62,9 +62,6 @@ func (h *hostChannelsFake) handlers() fakeHandlers {
 			h.set = append(h.set, a)
 			for i := range h.channels {
 				if h.channels[i].Name == a.Name {
-					if a.DigestWait != nil {
-						h.channels[i].DigestWait = *a.DigestWait
-					}
 					return h.channels[i]
 				}
 			}
@@ -111,7 +108,7 @@ func TestNotifyWithoutEngineActsOnTheChannelsOfTheHostWithoutADeployment(t *test
 	}
 	step(url+"\n"+key+"\n", []string{"ops-hook"}, "notify", "add", "ops-hook", "--type", "webhook", "--events", "failed")
 	step("", []string{"ops-hook"}, "notify", "list")
-	step("", []string{"90"}, "notify", "set", "ops-hook", "--digest-wait", "90")
+	step("", []string{"ops-hook"}, "notify", "set", "ops-hook", "--immediate-events", "failed")
 	step("", []string{"SENT"}, "notify", "test", "ops-hook")
 	step("", nil, "notify", "remove", "ops-hook", "--yes")
 	if len(h.added) != 1 || h.added[0].Secret != url || h.added[0].Key != key || len(h.set) != 1 || len(h.tested) != 1 || len(h.channels) != 0 {

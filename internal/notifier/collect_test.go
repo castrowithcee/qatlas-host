@@ -142,7 +142,7 @@ func (r *collectRig) remove(name string) {
 	r.list = slices.DeleteFunc(r.list, func(c notifier.Channel) bool { return c.Name == name })
 }
 
-// collect submits an event a channel collects and waits until the digest goroutine waits with it, so the
+// collect submits an event a channel collects and waits until the collecting goroutine waits with it, so the
 // next advance of the clock reaches its timer.
 func (r *collectRig) collect(ev notifier.Event) {
 	r.t.Helper()
@@ -169,104 +169,170 @@ func (r *collectRig) awaitMessages(channel string, n int) []kitnotify.Message {
 	return r.send.messages(channel)
 }
 
-func slack(name string, wait int, immediate ...string) notifier.Channel {
-	return notifier.Channel{Name: name, Type: notifier.TypeSlack, Events: notifier.AllEvents, DigestWait: wait, ImmediateEvents: immediate}
+func slack(name string, immediate ...string) notifier.Channel {
+	return notifier.Channel{Name: name, Type: notifier.TypeSlack, Events: notifier.AllEvents, ImmediateEvents: immediate}
 }
 
-func TestABurstOfEventsIsSentAsOneMessageAfterTheQuietTime(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 60))
-	for i := range 27 {
-		if i > 0 {
-			r.clock.Advance(time.Second)
+func TestUrgentEventsGoAtOnceAndTheRestExactlyFiveMinutesAfterTheFirst(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
+	r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1"})
+	r.clock.Advance(time.Minute)
+	for _, typ := range []string{notifier.EventRollbackFailed, notifier.EventRecoveryFailed} {
+		if !r.d.Submit(notifier.Event{Type: typ, Stack: "db", Run: "r2"}) {
+			t.Fatalf("%s not taken", typ)
 		}
-		stack := fmt.Sprintf("app%02d", i%13+1)
-		typ := notifier.EventNotReady
-		switch {
-		case i == 26:
-			typ = notifier.EventSucceeded
-		case i >= 13:
-			typ = notifier.EventReady
-		}
-		r.collect(notifier.Event{Type: typ, Stack: stack, Run: "r1"})
 	}
-	r.clock.Advance(59 * time.Second)
-	if got := r.send.messages("chat"); len(got) != 0 {
-		t.Fatalf("sent before the quiet time ended: %v", got)
+	if got := r.awaitMessages("chat", 2); got[0].Event != notifier.EventRollbackFailed || got[1].Event != notifier.EventRecoveryFailed {
+		t.Fatalf("urgent messages = %+v", got)
+	}
+	r.clock.Advance(time.Minute)
+	r.collect(notifier.Event{Type: notifier.EventSucceeded, Stack: "web", Run: "r3"})
+	r.clock.Advance(2*time.Minute + 59*time.Second)
+	if got := r.send.messages("chat"); len(got) != 2 {
+		t.Fatalf("sent before the five minutes ended: %+v", got[2:])
 	}
 	r.clock.Advance(time.Second)
-	m := r.awaitMessages("chat", 1)[0]
-	r.d.Close()
-	if got := r.send.messages("chat"); len(got) != 1 {
-		t.Fatalf("%d messages, want one", len(got))
-	}
-	if m.Subject != "27 events for 13 stacks" || m.JSON != nil {
-		t.Fatalf("subject = %q, json = %s", m.Subject, m.JSON)
-	}
-	want := "Stack app01:\n- not-ready: 2026-03-01T10:00:00Z\n- ready: 2026-03-01T10:00:13Z\n- succeeded: 2026-03-01T10:00:26Z\n\nStack app02:\n"
-	if !strings.HasPrefix(m.Text, want) || strings.Count(m.Text, "2026-03-01T") != 27 {
-		t.Fatalf("text = %q", m.Text)
+	m := r.awaitMessages("chat", 3)[2]
+	want := "Subject | State | Time\n" +
+		"container web-app-1 of stack web | has exited | 2026-03-01T10:00:00Z\n" +
+		"stack web | deployed, run r3 | 2026-03-01T10:02:00Z"
+	if m.Subject != "Summary of 2 events" || m.Text != want || m.JSON != nil {
+		t.Fatalf("digest = %q / %q / %s", m.Subject, m.Text, m.JSON)
 	}
 }
 
-func TestEventsThatKeepComingAreSentAfterFiveMinutes(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 60))
+func TestEventsThatKeepComingDoNotDelayTheCollection(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
 	for i := range 10 {
 		if i > 0 {
 			r.clock.Advance(30 * time.Second)
 		}
-		r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1"})
+		r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: fmt.Sprintf("web-app-%d", i)})
 	}
 	r.clock.Advance(30 * time.Second)
 	m := r.awaitMessages("chat", 1)[0]
-	if m.Subject != "10 events for stack web" || strings.Count(m.Text, "2026-03-01T") != 10 {
+	if m.Subject != "Summary of 10 events" || strings.Count(m.Text, "2026-03-01T") != 10 {
 		t.Fatalf("message = %q / %q", m.Subject, m.Text)
 	}
+	// A new collection starts; the failure it would settle was in the last one, so the recovery stays.
 	r.collect(notifier.Event{Type: notifier.EventRecovered, Stack: "web", Kind: "exited", Container: "web-app-1"})
-	r.clock.Advance(time.Minute)
+	r.clock.Advance(notifier.CollectWindow)
 	if got := r.awaitMessages("chat", 2); got[1].Subject != "Stack web: Container web-app-1 recovered" {
 		t.Fatalf("second message = %q", got[1].Subject)
 	}
 }
 
+func TestEventsThatSettleEachOtherDropOut(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
+	for _, ev := range []notifier.Event{
+		{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1"},
+		{Type: notifier.EventNotReady, Stack: "db"},
+		{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-2"},
+		{Type: notifier.EventRecovered, Stack: "web", Kind: "exited", Container: "web-app-1"},
+		{Type: notifier.EventReady, Stack: "db"},
+	} {
+		r.collect(ev)
+		r.clock.Advance(10 * time.Second)
+	}
+	r.clock.Advance(notifier.CollectWindow)
+	m := r.awaitMessages("chat", 1)[0]
+	want := "Subject | State | Time\n" +
+		"container web-app-2 of stack web | has exited | 2026-03-01T10:00:20Z\n\n" +
+		"Left out: 4 events that settled within the collection time, such as a container that failed and runs again."
+	if m.Subject != "Summary of 1 event" || m.Text != want {
+		t.Fatalf("digest = %q / %q", m.Subject, m.Text)
+	}
+}
+
+func TestACollectionThatSettlesCompletelySendsNothing(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
+	var calls atomic.Int32
+	r.collect(notifier.Event{Type: notifier.EventNotReady, Stack: "web", Delivered: func(ok bool) {
+		if ok {
+			calls.Add(1)
+		}
+	}})
+	r.collect(notifier.Event{Type: notifier.EventReady, Stack: "web"})
+	r.clock.Advance(notifier.CollectWindow)
+	waitFor(t, func() bool { return strings.Contains(r.logs.String(), "they settled each other") }, "the collection to end")
+	r.d.Close()
+	if got := r.send.messages("chat"); len(got) != 0 {
+		t.Fatalf("sent %+v", got)
+	}
+	if calls.Load() != 1 {
+		t.Fatalf("a settled event counts as delivered: %d calls", calls.Load())
+	}
+}
+
+func TestAnEventNoChannelCollectsStillSettlesOne(t *testing.T) {
+	hook := notifier.Channel{Name: "hook", Type: notifier.TypeWebhook, Events: notifier.AllEvents}
+	chat := notifier.Channel{Name: "chat", Type: notifier.TypeSlack, Events: []string{notifier.EventContainerFailed}}
+	r := newCollectRig(t, &chatSender{}, hook, chat)
+	r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1"})
+	if !r.d.Submit(notifier.Event{Type: notifier.EventRecovered, Stack: "web", Kind: "exited", Container: "web-app-1"}) {
+		t.Fatal("recovery not taken")
+	}
+	r.awaitMessages("hook", 2)
+	r.d.Close()
+	if got := r.send.messages("chat"); len(got) != 0 {
+		t.Fatalf("chat got %+v", got)
+	}
+}
+
+func TestAnEventAChannelGotAtOnceSettlesNothingThere(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat", notifier.EventContainerFailed))
+	r.collect(notifier.Event{Type: notifier.EventSucceeded, Stack: "db", Run: "r1"})
+	if !r.d.Submit(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web", Kind: "exited", Container: "web-app-1"}) {
+		t.Fatal("failure not taken")
+	}
+	r.collect(notifier.Event{Type: notifier.EventRecovered, Stack: "web", Kind: "exited", Container: "web-app-1"})
+	r.d.Close()
+	got := r.send.messages("chat")
+	if len(got) != 2 || got[0].Event != notifier.EventContainerFailed || got[1].Subject != "Summary of 2 events" ||
+		!strings.Contains(got[1].Text, "| fine again |") {
+		t.Fatalf("messages = %+v", got)
+	}
+}
+
 func TestASingleCollectedEventIsSentAsItsOwnMessage(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 30))
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
 	ev := notifier.Event{Type: notifier.EventFailed, Stack: "web", Run: "r9", Commit: "0123456789abcdef", Error: "boom"}
 	r.collect(ev)
-	r.clock.Advance(30 * time.Second)
+	r.clock.Advance(notifier.CollectWindow)
 	got := r.awaitMessages("chat", 1)[0]
 	if want := notifier.Message(ev); got.Subject != want.Subject || got.Text != want.Text {
 		t.Fatalf("message = %q / %q, want %q / %q", got.Subject, got.Text, want.Subject, want.Text)
 	}
 }
 
-func TestAnImmediateEventGoesAtOnceAndLeavesTheCollectionRunning(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 60, notifier.EventRollbackFailed))
+func TestAChannelSendsItsOwnImmediateEventsAtOnce(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat", notifier.EventSucceeded))
 	r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: "web"})
-	r.clock.Advance(30 * time.Second)
-	r.collect(notifier.Event{Type: notifier.EventSucceeded, Stack: "web"})
-	r.clock.Advance(20 * time.Second)
-	if !r.d.Submit(notifier.Event{Type: notifier.EventRollbackFailed, Stack: "db", Run: "r2"}) {
+	if !r.d.Submit(notifier.Event{Type: notifier.EventSucceeded, Stack: "db", Run: "r2"}) {
 		t.Fatal("immediate event not taken")
 	}
-	if got := r.awaitMessages("chat", 1); got[0].Event != notifier.EventRollbackFailed {
+	if got := r.awaitMessages("chat", 1); got[0].Event != notifier.EventSucceeded {
 		t.Fatalf("first message = %+v", got[0])
 	}
-	// The quiet time counts from the last collected event, not from the immediate one.
-	r.clock.Advance(40 * time.Second)
-	got := r.awaitMessages("chat", 2)
-	if got[1].Subject != "2 events for stack web" {
-		t.Fatalf("digest = %q / %q", got[1].Subject, got[1].Text)
+	r.clock.Advance(notifier.CollectWindow)
+	if got := r.awaitMessages("chat", 2); got[1].Event != notifier.EventContainerFailed {
+		t.Fatalf("collected message = %+v", got[1])
 	}
 }
 
 func TestAWebhookSendsEveryEventAtOnce(t *testing.T) {
 	r := newCollectRig(t, &chatSender{}, notifier.Channel{Name: "hook", Type: notifier.TypeWebhook, Events: notifier.AllEvents},
-		slack("chat", 60))
-	for _, typ := range []string{notifier.EventNotReady, notifier.EventReady, notifier.EventSucceeded} {
-		r.collect(notifier.Event{Type: typ, Stack: "web", Run: "r1"})
+		slack("chat"))
+	types := []string{notifier.EventNotReady, notifier.EventReady, notifier.EventSucceeded}
+	for _, typ := range types {
+		ev := notifier.Event{Type: typ, Stack: "web"}
+		if typ == notifier.EventSucceeded {
+			ev.Run = "r1"
+		}
+		r.collect(ev)
 	}
 	got := r.awaitMessages("hook", 3)
-	for i, typ := range []string{notifier.EventNotReady, notifier.EventReady, notifier.EventSucceeded} {
+	for i, typ := range types {
 		if got[i].Event != typ || got[i].JSON == nil {
 			t.Fatalf("webhook message %d = %+v", i, got[i])
 		}
@@ -274,14 +340,18 @@ func TestAWebhookSendsEveryEventAtOnce(t *testing.T) {
 	if n := len(r.send.messages("chat")); n != 0 {
 		t.Fatalf("the collecting channel sent %d messages at once", n)
 	}
+	r.d.Close()
+	if m := r.send.messages("chat"); len(m) != 1 || m[0].Subject != "Summary of 1 event" || !strings.Contains(m[0].Text, "Left out: 2 events") {
+		t.Fatalf("chat got %+v", m)
+	}
 }
 
 func TestARemovedChannelDropsWhatItCollected(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 60))
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
 	r.collect(notifier.Event{Type: notifier.EventNotReady, Stack: "web"})
-	r.collect(notifier.Event{Type: notifier.EventReady, Stack: "web"})
+	r.collect(notifier.Event{Type: notifier.EventNotReady, Stack: "db"})
 	r.remove("chat")
-	r.clock.Advance(time.Minute)
+	r.clock.Advance(notifier.CollectWindow)
 	r.d.Close()
 	if got := r.send.messages("chat"); len(got) != 0 {
 		t.Fatalf("a removed channel sent %v", got)
@@ -291,21 +361,21 @@ func TestARemovedChannelDropsWhatItCollected(t *testing.T) {
 	}
 }
 
-func TestCloseSendsTheOpenDigests(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 600), slack("other", 60))
+func TestCloseSendsTheOpenCollection(t *testing.T) {
+	r := newCollectRig(t, &chatSender{}, slack("chat"), slack("other"))
 	for _, stack := range []string{"web", "db", "web"} {
 		r.collect(notifier.Event{Type: notifier.EventNotReady, Stack: stack})
 	}
 	r.d.Close()
 	for _, name := range []string{"chat", "other"} {
-		if got := r.send.messages(name); len(got) != 1 || got[0].Subject != "3 events for 2 stacks" {
+		if got := r.send.messages(name); len(got) != 1 || got[0].Subject != "Summary of 3 events" {
 			t.Fatalf("%s got %+v", name, got)
 		}
 	}
 }
 
 func TestALongDigestIsCutWithTheNumberLeftOut(t *testing.T) {
-	r := newCollectRig(t, &chatSender{}, slack("chat", 60))
+	r := newCollectRig(t, &chatSender{}, slack("chat"))
 	const total = 400
 	for i := range total {
 		r.collect(notifier.Event{Type: notifier.EventContainerFailed, Stack: fmt.Sprintf("a-stack-with-a-long-name-%03d", i)})
@@ -325,7 +395,7 @@ func TestALongDigestIsCutWithTheNumberLeftOut(t *testing.T) {
 	if _, err := fmt.Sscanf(last, "… and %d more", &more); err != nil || shown == 0 || shown+more != total {
 		t.Fatalf("shown %d, last line %q (%v)", shown, last, err)
 	}
-	if m.Subject != "400 events for 400 stacks" {
+	if m.Subject != "Summary of 400 events" {
 		t.Fatalf("subject = %q", m.Subject)
 	}
 }
@@ -341,7 +411,7 @@ func TestDeliveredTellsWhetherAChannelReceivedTheEvent(t *testing.T) {
 		{"cancelled at close", &chatSender{block: make(chan struct{})}, false},
 	} {
 		t.Run(c.name, func(t *testing.T) {
-			r := newCollectRig(t, c.send, slack("chat", 60), slack("chat2", 60))
+			r := newCollectRig(t, c.send, slack("chat"), slack("chat2"))
 			var calls atomic.Int32
 			var got atomic.Bool
 			r.collect(notifier.Event{Type: notifier.EventUpdateAvailable, Stack: "web", Delivered: func(ok bool) {

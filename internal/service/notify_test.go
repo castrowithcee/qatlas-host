@@ -530,42 +530,39 @@ func TestNotifyAddAcceptsTheMonitorEvents(t *testing.T) {
 	}
 }
 
-func TestNotifyAddSetsAndListShowsDigestSettings(t *testing.T) {
+func TestNotifyAddSetsAndListShowsImmediateEvents(t *testing.T) {
 	rcv := newReceiver(t)
 	h := startWith(t, nil, withNotify(rcv))
 	var added control.NotifyChannelInfo
-	if err := h.call(control.NotifyAddCommand, control.NotifyAddArgs{Name: "chat", Type: control.NotifySlack, Secret: rcv.url("/ok")}, &added); err != nil ||
-		added.DigestWait != 60 || !slices.Equal(added.ImmediateEvents, []string{"rollback-failed", "recovery-failed"}) {
+	if err := h.call(control.NotifyAddCommand, control.NotifyAddArgs{Name: "chat", Type: control.NotifySlack, Secret: rcv.url("/ok")}, &added); err != nil || len(added.ImmediateEvents) != 0 {
 		t.Fatalf("defaults = %+v, %v", added, err)
 	}
 	added = control.NotifyChannelInfo{} // the answer omits empty immediate events
 	if err := h.call(control.NotifyAddCommand, control.NotifyAddArgs{
 		Name: "hook", Type: control.NotifyWebhook, Secret: rcv.url("/ok"), Key: hookKey,
-	}, &added); err != nil || added.DigestWait != 0 || len(added.ImmediateEvents) != 0 {
+	}, &added); err != nil || len(added.ImmediateEvents) != 0 {
 		t.Fatalf("webhook defaults = %+v, %v", added, err)
 	}
-	wait := 0
+	wait := 0 // an older client still sends it: it is accepted and ignored
 	if err := h.call(control.NotifyAddCommand, control.NotifyAddArgs{
 		Name: "now", Type: control.NotifySlack, Secret: rcv.url("/ok"), DigestWait: &wait, Events: []string{"failed", "succeeded"},
 		ImmediateEvents: []string{"succeeded"},
-	}, &added); err != nil || added.DigestWait != 0 || !slices.Equal(added.ImmediateEvents, []string{"succeeded"}) {
+	}, &added); err != nil || !slices.Equal(added.ImmediateEvents, []string{"succeeded"}) {
 		t.Fatalf("given values = %+v, %v", added, err)
 	}
 	var list control.NotifyListResult
 	if err := h.call(control.NotifyListCommand, struct{}{}, &list); err != nil || len(list.Channels) != 3 {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
-	if c := list.Channels[0]; c.Name != "chat" || c.DigestWait != 60 || len(c.ImmediateEvents) != 2 {
+	if c := list.Channels[0]; c.Name != "chat" || len(c.ImmediateEvents) != 0 {
 		t.Fatalf("listed = %+v", c)
 	}
 }
 
-func TestNotifyAddRefusesBadDigestSettings(t *testing.T) {
+func TestNotifyAddRefusesBadImmediateEvents(t *testing.T) {
 	rcv := newReceiver(t)
 	h := startWith(t, nil, withNotify(rcv))
-	wait := 30
 	for name, a := range map[string]control.NotifyAddArgs{
-		"webhook wait":   {Name: "w", Type: control.NotifyWebhook, Secret: rcv.url("/ok"), Key: hookKey, DigestWait: &wait},
 		"unknown event":  {Name: "u", Type: control.NotifySlack, Secret: rcv.url("/ok"), ImmediateEvents: []string{"exploded"}},
 		"unselected one": {Name: "s", Type: control.NotifySlack, Secret: rcv.url("/ok"), Events: []string{"failed"}, ImmediateEvents: []string{"succeeded"}},
 	} {
