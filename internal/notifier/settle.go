@@ -35,8 +35,8 @@ var settles = map[string][]string{
 }
 
 // settled marks the events of a collection that drop out: an event that settles at least one earlier event
-// drops out with all of them, so only what still stands at the end is reported. An event of a run or with a
-// cause says more than a state and never drops out.
+// drops out with all of them, so only what still stands at the end is reported. An event of a run reports a
+// result rather than a state change and never drops out.
 func settled(evs []Event) []bool {
 	out := make([]bool, len(evs))
 	subjects := make([]Subject, len(evs))
@@ -47,7 +47,7 @@ func settled(evs []Event) []bool {
 			continue
 		}
 		for j, e := range evs[:i] {
-			if !out[j] && e.Run == "" && e.Cause == "" && slices.Contains(types, e.Type) && subjects[j] == subjects[i] {
+			if !out[j] && e.Run == "" && slices.Contains(types, e.Type) && subjects[j] == subjects[i] {
 				out[i], out[j] = true, true
 			}
 		}

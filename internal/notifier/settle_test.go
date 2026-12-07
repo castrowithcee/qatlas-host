@@ -29,18 +29,18 @@ func TestTheTableOfResolutionSettlesPairsOfTheSameSubject(t *testing.T) {
 		evs  []notifier.Event
 		want []bool
 	}{
-		"failed and recovered":         {[]notifier.Event{failed("a"), recovered("a")}, []bool{true, true}},
-		"not ready and ready":          {[]notifier.Event{notReady, failed("a"), ready}, []bool{true, false, true}},
-		"back and forth":               {[]notifier.Event{failed("a"), recovered("a"), failed("a"), recovered("a")}, []bool{true, true, true, true}},
-		"failed again at the end":      {[]notifier.Event{failed("a"), recovered("a"), failed("a")}, []bool{true, true, false}},
-		"two failures, one recovery":   {[]notifier.Event{failed("a"), failed("a"), recovered("a")}, []bool{true, true, true}},
-		"another container":            {[]notifier.Event{failed("a"), recovered("b")}, []bool{false, false}},
-		"recovery first":               {[]notifier.Event{recovered("a"), failed("a")}, []bool{false, false}},
-		"another engine":               {[]notifier.Event{notReady, elsewhere}, []bool{false, false}},
-		"a run's not-ready stays":      {[]notifier.Event{ofRun, ready}, []bool{false, false}},
-		"a failure with a cause stays": {[]notifier.Event{withCause, recovered("a")}, []bool{false, false}},
-		"a subject of another area":    {[]notifier.Event{host, notReady, hostBack}, []bool{true, false, true}},
-		"other events never settle":    {[]notifier.Event{{Type: notifier.EventFailed, Stack: "web"}, {Type: notifier.EventSucceeded, Stack: "web"}}, []bool{false, false}},
+		"failed and recovered":           {[]notifier.Event{failed("a"), recovered("a")}, []bool{true, true}},
+		"not ready and ready":            {[]notifier.Event{notReady, failed("a"), ready}, []bool{true, false, true}},
+		"back and forth":                 {[]notifier.Event{failed("a"), recovered("a"), failed("a"), recovered("a")}, []bool{true, true, true, true}},
+		"failed again at the end":        {[]notifier.Event{failed("a"), recovered("a"), failed("a")}, []bool{true, true, false}},
+		"two failures, one recovery":     {[]notifier.Event{failed("a"), failed("a"), recovered("a")}, []bool{true, true, true}},
+		"another container":              {[]notifier.Event{failed("a"), recovered("b")}, []bool{false, false}},
+		"recovery first":                 {[]notifier.Event{recovered("a"), failed("a")}, []bool{false, false}},
+		"another engine":                 {[]notifier.Event{notReady, elsewhere}, []bool{false, false}},
+		"a run's not-ready stays":        {[]notifier.Event{ofRun, ready}, []bool{false, false}},
+		"a failure with a cause settles": {[]notifier.Event{withCause, recovered("a")}, []bool{true, true}},
+		"a subject of another area":      {[]notifier.Event{host, notReady, hostBack}, []bool{true, false, true}},
+		"other events never settle":      {[]notifier.Event{{Type: notifier.EventFailed, Stack: "web"}, {Type: notifier.EventSucceeded, Stack: "web"}}, []bool{false, false}},
 	} {
 		if got := notifier.Settled(c.evs); !slices.Equal(got, c.want) {
 			t.Errorf("%s: %v, want %v", name, got, c.want)
