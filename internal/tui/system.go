@@ -29,6 +29,7 @@ const (
 	pageProposals systemPage = "proposals"
 	pageChanges   systemPage = "changes"
 	pageLog       systemPage = "log"
+	pageUpdates   systemPage = "updates"
 )
 
 type systemEntry struct {
@@ -44,6 +45,7 @@ var systemPages = []systemEntry{
 	{pageProposals, textPageProposals},
 	{pageChanges, textPageChanges},
 	{pageLog, textPageLog},
+	{pageUpdates, textPageUpdates},
 }
 
 // systemTabs are the sub-tabs of the System area.
@@ -82,6 +84,8 @@ type systemState struct {
 	hlog hostLogPage
 	// prop is the proposals page.
 	prop hostProposalPage
+	// upd is the updates page.
+	upd updatesPage
 }
 
 // systemMsg carries a read of the account files.
@@ -126,6 +130,10 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 	if s.prop.list, err = newHostProposalList(keys, text, s.prop.tones); err != nil {
 		return nil, err
 	}
+	s.upd.tones = map[string]kittui.TextStyle{}
+	if s.upd.list, err = newUpdatesList(keys.Page(onUpdates), text, s.upd.tones); err != nil {
+		return nil, err
+	}
 	return s, nil
 }
 
@@ -149,6 +157,8 @@ func (s *systemState) activeList() *kittui.List {
 			return nil
 		}
 		return s.jrnl.list
+	case s.page == pageUpdates:
+		return s.updatesList()
 	case s.page == pageLog:
 		return s.hlog.readList()
 	}
@@ -316,6 +326,10 @@ func (m *Model) showSystemPage() tea.Cmd {
 		if !s.prop.read || s.prop.stale {
 			return m.readHostProposals()
 		}
+	case pageUpdates:
+		if !s.upd.read && !s.upd.reading {
+			return m.readUpdates()
+		}
 	case pageFolders:
 		return m.showFolders()
 	}
@@ -349,6 +363,8 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 		return m.readHostLog()
 	case pageProposals:
 		return m.readHostProposals()
+	case pageUpdates:
+		return m.readUpdates()
 	case pageFolders:
 		return m.reloadFolders()
 	}
@@ -495,6 +511,8 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return m.hostLogFooter(own, common, nav)
 	case s.page == pageProposals:
 		return m.hostProposalFooter(own, common, nav)
+	case s.page == pageUpdates:
+		return m.updatesFooter(own, common, nav)
 	case s.page == pageUsers:
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyNewUser, Priority: 3})
 		if _, ok := m.selectedUser(); ok {
@@ -549,6 +567,8 @@ func (m *Model) systemView(width, height int) string {
 		return m.hostLogView(width, height)
 	case pageProposals:
 		return m.hostProposalsView(width, height)
+	case pageUpdates:
+		return m.updatesView(width, height)
 	}
 	var detail []string
 	if u, ok := m.selectedUser(); ok {
