@@ -10,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // windowStart is when the retry tests' window opens; it lasts an hour.
@@ -43,7 +44,7 @@ func startWindow(t *testing.T, h *harness, clock *svcClock) {
 // awaitWindowDone waits until the window's work has ended.
 func awaitWindowDone(t *testing.T, h *harness) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		var res control.WindowResult
 		if err := h.call(control.WindowShowCommand, nil, &res); err != nil {
 			t.Fatal(err)

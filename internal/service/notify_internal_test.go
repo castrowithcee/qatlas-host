@@ -22,6 +22,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 const noticeToken = "notice-token-not-real"
@@ -94,7 +95,7 @@ func (e *noticeEnv) count() int {
 
 func (e *noticeEnv) await(t *testing.T, n int) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		if e.count() >= n {
 			return
 		}

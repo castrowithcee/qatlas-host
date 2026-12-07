@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -64,7 +65,7 @@ func (c *svcClock) Advance(d time.Duration) {
 // its wait would leave that wait computed from the old time, so it would never fire.
 func (c *svcClock) awaitTimer(t *testing.T, at time.Time) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(time.Millisecond) {
 		c.mu.Lock()
 		found := slices.ContainsFunc(c.timers, func(tm svcTimer) bool { return tm.at.Equal(at) })
 		c.mu.Unlock()
@@ -83,7 +84,7 @@ func (c *svcClock) awaitTimer(t *testing.T, at time.Time) {
 func (h *harness) advanceUntil(clock *svcClock, d time.Duration, what string, ok func(control.StatusResult) bool) control.StatusResult {
 	h.t.Helper()
 	var again time.Time
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		if time.Now().After(again) {
 			clock.Advance(d)
 			again = time.Now().Add(500 * time.Millisecond)
@@ -153,7 +154,7 @@ func openWindow(t *testing.T, h *harness, clock *svcClock) control.WindowResult 
 	}
 	clock.awaitTimer(t, noon.Add(30*time.Minute))
 	clock.Advance(30 * time.Minute)
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var res control.WindowResult
 		if err := h.call(control.WindowShowCommand, nil, &res); err != nil {
 			t.Fatal(err)
@@ -485,7 +486,7 @@ func windowOf(t *testing.T, h *harness) control.WindowResult {
 // awaitWindow waits until the window the service reports satisfies ok; the service looks at the host file by itself.
 func awaitWindow(t *testing.T, h *harness, what string, ok func(control.WindowResult) bool) control.WindowResult {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		if res := windowOf(t, h); ok(res) {
 			return res
 		}

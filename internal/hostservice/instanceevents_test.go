@@ -21,6 +21,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // Invented instances: example-alice is the user running the test, so her files pass the owner check;
@@ -295,7 +296,7 @@ func TestTheServiceRunsWithoutDropFoldersAndPicksUpAtTheStart(t *testing.T) {
 		}
 		c.notifySender, c.InstanceEvents, c.PasswdFile = &fakeSender{}, root, dropPasswd(t)
 	})
-	deadline := time.Now().Add(10 * time.Second)
+	deadline := testwait.Deadline(10 * time.Second)
 	for !strings.Contains(e.logs.String(), "is discarded") {
 		if time.Now().After(deadline) {
 			t.Fatalf("the pickup did not run at the start: %s", e.logs)

@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // listDocker lists the single container held in details, as the engine would show it after the actions.
@@ -60,7 +61,7 @@ func TestMonitorInServiceQhostStopIsNoFailureButAnExitIs(t *testing.T) {
 	}
 	time.Sleep(100 * time.Millisecond)
 	fd.setStateLocked("exited")
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var st control.StatusResult
 		if err := h.call(control.StatusCommand, nil, &st); err != nil {
 			t.Fatal(err)
