@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 )
@@ -33,55 +34,24 @@ func writeFormat4(t *testing.T) (dir, path string) {
 	return dir, path
 }
 
-var format4Want = map[string]struct {
-	wait      int
-	immediate []string
-}{
-	"chat": {60, []string{"rollback-failed", "recovery-failed"}},
-	"hook": {0, nil},
-	"mail": {60, nil},
-	"tg":   {60, []string{"recovery-failed"}},
-}
-
-func TestSettingsInFormat4GetDigestDefaultsByType(t *testing.T) {
+func TestSettingsInFormat4LoadWithoutImmediateEvents(t *testing.T) {
 	dir, path := writeFormat4(t)
 	s, err := notifier.OpenSettings(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
 	list, err := s.List()
-	if err != nil || len(list) != len(format4Want) {
+	if err != nil || len(list) != 4 {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
 	for _, c := range list {
-		w := format4Want[c.Name]
-		if c.DigestWait != w.wait || !slices.Equal(c.ImmediateEvents, w.immediate) {
-			t.Errorf("%s: wait %d, immediate %v; want %d, %v", c.Name, c.DigestWait, c.ImmediateEvents, w.wait, w.immediate)
+		if len(c.ImmediateEvents) != 0 {
+			t.Errorf("%s: immediate %v", c.Name, c.ImmediateEvents)
 		}
 	}
 	// The file is read as it is and written in format 5 only by the next change.
 	if b, _ := os.ReadFile(path); string(b) != settingsFormat4 {
 		t.Fatalf("reading changed the file:\n%s", b)
-	}
-}
-
-func TestFormat4IsWrittenInFormat5ByTheNextChange(t *testing.T) {
-	dir, path := writeFormat4(t)
-	s, err := notifier.OpenSettings(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := s.Remove("hook"); err != nil {
-		t.Fatal(err)
-	}
-	b, _ := os.ReadFile(path)
-	if !strings.Contains(strings.ReplaceAll(string(b), " ", ""), `"schema":5`) || strings.Count(string(b), `"digest_wait": 60`) != 3 {
-		t.Fatalf("written file:\n%s", b)
-	}
-	s2, _ := notifier.OpenSettings(dir)
-	again, err := s2.List()
-	if err != nil || len(again) != 3 || again[0].DigestWait != 60 || !slices.Equal(again[0].ImmediateEvents, format4Want["chat"].immediate) {
-		t.Fatalf("after a round trip: %+v, %v", again, err)
 	}
 }
 
@@ -96,86 +66,89 @@ func TestEveryOlderSettingsFormatIsRead(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		list, err := s.List()
-		if err != nil || len(list) != 1 || list[0].DigestWait != 60 || !slices.Equal(list[0].ImmediateEvents, []string{"rollback-failed"}) {
+		if list, err := s.List(); err != nil || len(list) != 1 {
 			t.Fatalf("format %d: %+v, %v", schema, list, err)
 		}
 	}
 }
 
-func TestFormat5StoresZeroWaitAndRefusesUnknownFields(t *testing.T) {
+const settingsWithWait = `{"schema": 5, "channels": [
+  {"name": "chat", "type": "slack", "events": ["succeeded", "ready"], "digest_wait": 120, "immediate_events": ["succeeded"]},
+  {"name": "hook", "type": "webhook", "events": ["succeeded"], "digest_wait": 0}
+]}`
+
+func TestSettingsWithAQuietTimeLoadAndCollectByTheNewRule(t *testing.T) {
+	for name, open := range map[string]func(dir string) (*notifier.Settings, error){
+		"instance": notifier.OpenSettings,
+		"host":     notifier.OpenHostSettings,
+	} {
+		dir := t.TempDir()
+		file, doc := "notify.json", settingsWithWait
+		if name == "host" {
+			file, doc = notifier.HostSettingsFile, strings.Replace(settingsWithWait, `"schema": 5`, `"schema": 1`, 1)
+		}
+		path := filepath.Join(dir, file)
+		if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		s, err := open(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		list, err := s.List()
+		if err != nil || len(list) != 2 {
+			t.Fatalf("%s: list = %+v, %v", name, list, err)
+		}
+		// The quiet time is gone: the channel collects for the fixed window, and its own immediate event stays.
+		r := newCollectRig(t, &chatSender{}, list[0])
+		r.collect(notifier.Event{Type: notifier.EventReady, Stack: "web"})
+		r.d.Submit(notifier.Event{Type: notifier.EventSucceeded, Stack: "web", Run: "r1"})
+		r.awaitMessages("chat", 1)
+		r.clock.Advance(notifier.CollectWindow - time.Second)
+		if got := r.send.messages("chat"); len(got) != 1 {
+			t.Fatalf("%s: sent before the window ended: %+v", name, got)
+		}
+		r.clock.Advance(time.Second)
+		r.awaitMessages("chat", 2)
+		// The next change writes the channel without the quiet time.
+		if err := s.Remove("hook"); err != nil {
+			t.Fatal(err)
+		}
+		if b, _ := os.ReadFile(path); strings.Contains(string(b), "digest_wait") {
+			t.Fatalf("%s: the quiet time is written again:\n%s", name, b)
+		}
+	}
+}
+
+func TestSettingsRefuseUnknownFieldsOfAChannel(t *testing.T) {
 	dir := t.TempDir()
-	path := filepath.Join(dir, "notify.json")
-	doc := `{"schema": 5, "channels": [{"name": "chat", "type": "slack", "events": ["failed"], "digest_wait": 0}]}`
-	if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
+	doc := `{"schema": 5, "channels": [{"name": "chat", "type": "slack", "events": ["failed"], "digest_wait": 0, "digest": 1}]}`
+	if err := os.WriteFile(filepath.Join(dir, "notify.json"), []byte(doc), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	s, _ := notifier.OpenSettings(dir)
-	if list, err := s.List(); err != nil || len(list) != 1 || list[0].DigestWait != 0 || len(list[0].ImmediateEvents) != 0 {
-		t.Fatalf("an explicit 0 must stay 0: %+v, %v", list, err)
-	}
-	doc = `{"schema": 5, "channels": [{"name": "chat", "type": "slack", "events": ["failed"], "digest_wait": 0, "digest": 1}]}`
-	if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
-		t.Fatal(err)
-	}
 	if _, err := s.List(); err == nil {
 		t.Fatal("an unknown field is read")
 	}
 }
 
-func TestValidateDigestSettings(t *testing.T) {
-	slack := func(wait int, events, immediate []string) notifier.Channel {
-		return notifier.Channel{Name: "chat", Type: notifier.TypeSlack, Events: events, DigestWait: wait, ImmediateEvents: immediate}
+func TestValidateImmediateEvents(t *testing.T) {
+	slack := func(events, immediate []string) notifier.Channel {
+		return notifier.Channel{Name: "chat", Type: notifier.TypeSlack, Events: events, ImmediateEvents: immediate}
 	}
 	secrets := notifier.Secrets{Secret: demoURL}
-	hook := webhook("ops")
-	hookSecrets := notifier.Secrets{Secret: demoURL, Key: demoKey}
-
-	got, err := notifier.Validate(slack(600, nil, []string{"recovery-failed", "failed", "failed"}), &secrets)
-	if err != nil || got.DigestWait != 600 || !slices.Equal(got.ImmediateEvents, []string{"failed", "recovery-failed"}) {
+	got, err := notifier.Validate(slack(nil, []string{"recovery-failed", "failed", "failed"}), &secrets)
+	if err != nil || !slices.Equal(got.ImmediateEvents, []string{"failed", "recovery-failed"}) {
 		t.Fatalf("valid: %+v, %v", got, err)
 	}
-	if _, err := notifier.Validate(slack(0, nil, nil), &secrets); err != nil {
-		t.Fatalf("wait 0: %v", err)
-	}
-	hook.DigestWait = 0
-	if _, err := notifier.Validate(hook, &hookSecrets); err != nil {
-		t.Fatalf("webhook wait 0: %v", err)
-	}
-	bad := map[string]notifier.Channel{
-		"webhook with a wait": func() notifier.Channel { h := webhook("ops"); h.DigestWait = 1; return h }(),
-		"negative wait":       slack(-1, nil, nil),
-		"wait too long":       slack(601, nil, nil),
-		"unknown event":       slack(60, nil, []string{"exploded"}),
-		"unselected event":    slack(60, []string{"failed"}, []string{"rollback-failed"}),
-	}
-	for name, c := range bad {
-		s := &secrets
-		if c.Type == notifier.TypeWebhook {
-			s = &hookSecrets
-		}
-		_, err := notifier.Validate(c, s)
+	for name, c := range map[string]notifier.Channel{
+		"unknown event":    slack(nil, []string{"exploded"}),
+		"unselected event": slack([]string{"failed"}, []string{"rollback-failed"}),
+	} {
+		_, err := notifier.Validate(c, &secrets)
 		var ie *notifier.InvalidError
 		if err == nil || !errors.As(err, &ie) {
 			t.Errorf("%s: err = %v", name, err)
 		}
-	}
-}
-
-func TestWithDigestDefaults(t *testing.T) {
-	ev := []string{"succeeded", "rollback-failed"}
-	three := 3
-	for _, typ := range []string{notifier.TypeSMTP, notifier.TypeTelegram, notifier.TypeSlack} {
-		c := notifier.WithDigestDefaults(notifier.Channel{Type: typ, Events: ev}, nil, nil)
-		if c.DigestWait != 60 || !slices.Equal(c.ImmediateEvents, []string{"rollback-failed"}) {
-			t.Errorf("%s: %+v", typ, c)
-		}
-	}
-	if c := notifier.WithDigestDefaults(notifier.Channel{Type: notifier.TypeWebhook, Events: ev}, nil, nil); c.DigestWait != 0 || len(c.ImmediateEvents) != 0 {
-		t.Errorf("webhook: %+v", c)
-	}
-	c := notifier.WithDigestDefaults(notifier.Channel{Type: notifier.TypeSlack, Events: ev}, &three, []string{"succeeded"})
-	if c.DigestWait != 3 || !slices.Equal(c.ImmediateEvents, []string{"succeeded"}) {
-		t.Errorf("given values: %+v", c)
 	}
 }
