@@ -45,7 +45,8 @@ jobs:
 
   # Targeted scenarios: each entry runs its sections only when a pull request changes a path matching its
   # pattern. The sections of the update path run on changes to that path, the sections of the TUI on changes to
-  # internal/tui/, e2e/ or go.mod. The full scenario runs only in the final check.
+  # internal/tui/, e2e/ or go.mod, source-git on changes to the code of the sources and of the git access. The full
+  # scenario runs only in the final check.
   scenarios:
     name: scenarios (${{ matrix.part }})
     runs-on: ubuntu-latest
@@ -76,6 +77,9 @@ jobs:
           - part: tui-proposals
             sections: tui-proposals
             paths: '^(internal/tui/|e2e/|go\.mod$)'
+          - part: source-git
+            sections: source-git
+            paths: '^(internal/(gitrepo|hostkey)/|internal/control/source|internal/service/(source|emptysource|proposals_(sourcechanges|move)|poll)|internal/cli/(source|proposal_approve_source)|internal/tui/(adoptmove|folderremote|followremote|mergeremote|proposalmove|proposalsource|sourcechanges|stackchangesresolve)|e2e/sections/source-(local|git)\.sh$)'
     steps:
       # Full history: the changed paths are read against the base, and old-release builds old releases from tags.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
