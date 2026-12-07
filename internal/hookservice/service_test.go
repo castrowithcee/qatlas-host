@@ -12,6 +12,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 type fixture struct {
@@ -309,7 +311,7 @@ func TestReloadLoopPicksUpAChange(t *testing.T) {
 	f.svc.opts.ReloadEvery = 5 * time.Millisecond
 	go f.svc.reloadLoop(t.Context())
 	writeConfig(t, f.cfg, cfgOf(hookFor("h-00000002", "blog", "alice", secret)), 0o644)
-	deadline := time.Now().Add(5 * time.Second)
+	deadline := testwait.Deadline(5 * time.Second)
 	for {
 		rec := httptest.NewRecorder()
 		f.svc.Handler().ServeHTTP(rec, httptest.NewRequest("POST", "/hook/"+secret, nil))

@@ -15,6 +15,7 @@ import (
 	kitnotify "github.com/castrowithcee/qatlas-kit/notify"
 
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // stepClock is a clock that moves only when the test advances it.
@@ -155,7 +156,7 @@ func (r *collectRig) collect(ev notifier.Event) {
 
 func waitFor(t *testing.T, ok func() bool, what string) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); !ok(); time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); !ok(); time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatalf("waited in vain for %s", what)
 		}

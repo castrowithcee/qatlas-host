@@ -19,6 +19,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/gitrepo"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 func commit(n int) string { return fmt.Sprintf("%040x", n) }
@@ -1053,13 +1054,7 @@ func TestNoBinding(t *testing.T) {
 
 func eventually(t *testing.T, what string, cond func() bool) {
 	t.Helper()
-	deadline := time.Now().Add(5 * time.Second)
-	for !cond() {
-		if time.Now().After(deadline) {
-			t.Fatalf("timeout: %s", what)
-		}
-		time.Sleep(time.Millisecond)
-	}
+	testwait.Until(t, 5*time.Second, what, cond)
 }
 
 func TestLoopPollsOnIntervalAndWakesOnBinding(t *testing.T) {
