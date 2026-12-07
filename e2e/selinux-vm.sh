@@ -146,13 +146,32 @@ EOF
 
 # prepare_vm checks that SELinux enforces and the audit daemon records, then starts the releases fake and points
 # github.com and api.github.com at it.
+# reboot_vm restarts the VM and waits until SSH answers from the new boot.
+reboot_vm() {
+	boot_id=$(vm 'cat /proc/sys/kernel/random/boot_id')
+	vm 'systemctl reboot' 2>/dev/null || true
+	deadline=$(($(date +%s) + 300))
+	until [ "$(timeout 15 ssh -n -F "$work/ssh_config" vm 'cat /proc/sys/kernel/random/boot_id' 2>/dev/null)" != "$boot_id" ] &&
+		timeout 120 ssh -n -F "$work/ssh_config" vm 'systemctl is-system-running --wait >/dev/null; true' 2>/dev/null; do
+		[ "$(date +%s)" -lt "$deadline" ] || fail 'timeout waiting for the VM after the reboot'
+		sleep 2
+	done
+	log "VM rebooted: $(vm 'uname -r')"
+}
+
 prepare_vm() {
 	[ "$(vm getenforce)" = Enforcing ] || fail "SELinux is not enforcing in the VM: $(vm getenforce)"
 	[ "$(vm systemctl is-active auditd)" = active ] || fail 'the audit daemon does not run in the VM'
 	log 'installing Docker CE in the VM'
 	vm 'curl -fsSL -o /etc/yum.repos.d/docker-ce.repo https://download.docker.com/linux/rhel/docker-ce.repo &&
-		dnf -y -q install docker-ce docker-ce-cli containerd.io && systemctl enable --now docker' ||
+		dnf -y -q install docker-ce docker-ce-cli containerd.io && systemctl enable docker' ||
 		fail 'cannot install Docker CE in the VM'
+	if ! vm 'systemctl start docker' 2>/dev/null; then
+		# Docker CE can pull in a newer kernel with the modules it needs, which the running kernel then lacks.
+		log 'Docker does not start on the running kernel; rebooting into the installed one'
+		reboot_vm
+		vm 'systemctl start docker' || fail "Docker does not start in the VM: $(vm 'journalctl --no-pager -n 30 -u docker' 2>&1)"
+	fi
 	vm 'mkdir -p /certs /srv/releases' || fail 'cannot prepare the releases fake'
 	scp -q -F "$work/ssh_config" "$work/certs/server.crt" "$work/certs/server.key" vm:/certs/ &&
 		scp -q -F "$work/ssh_config" "$work/certs/ca.crt" vm:/etc/pki/ca-trust/source/anchors/qhost-e2e-ca.crt &&
