@@ -120,7 +120,7 @@ scenario_rootless_engine() {
 # binary is built here and refuses to run without the marker of the simulated host.
 scenario_compose_integration() {
 	step 'Docker integration tests of the deployer run on the host'
-	(cd "$root" && GOOS=linux GOARCH="$(docker exec "$host" dpkg --print-architecture)" CGO_ENABLED=0 \
+	(cd "$root" && GOOS=linux GOARCH="$(host_arch)" CGO_ENABLED=0 \
 		go test -c -tags dockerintegration -o "$work/compose.test" ./internal/compose) || fail 'cannot build the integration tests'
 	docker cp "$work/compose.test" "$host:/tmp/compose.test"
 	out=$(docker exec -e QHOST_E2E_HOST=1 -e "QHOST_E2E_IMAGE=registry.$domain/demo/app:1.0.0" "$host" \
