@@ -96,6 +96,8 @@ type config struct {
 	// selfCheck asks for a newer release of qhost; nil when the interface cannot.
 	selfCheck SelfUpdateCheck
 	rel       releaseState
+	// sudo makes sudo forget its password; zero value leaves sudo alone.
+	sudo SudoForget
 	// hostUsage reads the load of the host for the Overview; nil when the interface cannot reach it.
 	hostUsage HostUsage
 	// hostStorage reads the stores of the host service; nil when the interface cannot reach it.
@@ -229,6 +231,8 @@ type Model struct {
 	// selfCheck asks for a newer release of qhost; nil when the interface cannot; rel is its background check.
 	selfCheck SelfUpdateCheck
 	rel       releaseState
+	// sudo is the idle timer that makes sudo forget the password.
+	sudo sudoState
 	// updatedTo is the version this run installed; this interface still runs the old one.
 	updatedTo string
 	// hostStorage reads the stores of the host service, nil when the interface cannot reach it.
@@ -270,7 +274,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}
@@ -342,7 +346,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.releaseCmd(), m.releaseTick()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.releaseCmd(), m.releaseTick(), m.sudoArm()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
