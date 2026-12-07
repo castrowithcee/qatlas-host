@@ -201,9 +201,9 @@ prop_state() {
 	as_admin "qhost --output json proposal show $1" | sed -n 's/.*"state": *"\([a-z]*\)".*/\1/p' | head -n 1
 }
 
-# prop_submit prints the id of the proposal of kind $1 with the content $2 that the administrator without sudo submits;
+# prop_admin_submit prints the id of the proposal of kind $1 with the content $2 that the administrator without sudo submits;
 # further arguments, such as --engine <id>, go to proposal submit.
-prop_submit() {
+prop_admin_submit() {
 	ps_kind=$1 ps_content=$2
 	shift 2
 	ps_out=$(printf '%s' "$ps_content" | as_admin "qhost --output json proposal submit --kind $ps_kind $*" 2>&1) || {
