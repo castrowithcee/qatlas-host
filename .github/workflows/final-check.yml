@@ -30,7 +30,8 @@ jobs:
       fail-fast: false
       matrix:
         # Every section of scenario_register in e2e/sections.sh must be in a part; TestFinalCheckCoverage
-        # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9.
+        # enforces it. Cut by local run time: first-setup ~15 min, heal ~12, the others up to 9; proxy-network
+        # has a part of its own so that no other part grows.
         include:
           - part: unit
           - part: e2e-first-setup
@@ -43,6 +44,8 @@ jobs:
             sections: rootless tui-proposals
           - part: e2e-sources
             sections: source-git
+          - part: e2e-proxy-network
+            sections: proxy-network
           - part: e2e-selfupdate
             sections: selfupdate uninstall
           - part: e2e-old-release
