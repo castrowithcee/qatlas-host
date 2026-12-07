@@ -150,6 +150,8 @@ func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
 		return m.grantEffectLines(eff, width), true
 	case control.ProposalKindStackHold:
 		return m.holdEffectLines(eff, width), true
+	case control.ProposalKindStackAction:
+		return m.actionEffectLines(eff, width), true
 	case control.ProposalKindSourceMove:
 		return m.moveEffectLines(eff, width), true
 	case control.ProposalKindUpdateVersion:

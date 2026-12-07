@@ -55,6 +55,8 @@ type kindEffect struct {
 	stackHold control.ProposalStackHold
 	pause     *control.PauseInfo
 	moved     bool
+	// stackAction is the content of a stack-action proposal.
+	stackAction control.ProposalStackAction
 	// noStack is set when the stack of the proposal does not exist.
 	noStack bool
 	// taken is set when a channel of the name of the proposal exists, which refuses the approval.
@@ -86,7 +88,7 @@ func isChannelKind(kind string) bool {
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
 		isChannelKind(kind) || kind == control.ProposalKindGrant ||
-		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback || kind == control.ProposalKindSourceChanges
+		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindStackAction || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback || kind == control.ProposalKindSourceChanges
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
@@ -166,6 +168,7 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 var kindParsers = map[string]func(eff *kindEffect, content json.RawMessage) ([]byte, bool){
 	control.ProposalKindGrant:         grantKindContent,
 	control.ProposalKindStackHold:     (*kindEffect).loadHold,
+	control.ProposalKindStackAction:   (*kindEffect).loadAction,
 	control.ProposalKindSourceMove:    moveKindContent,
 	control.ProposalKindUpdateVersion: updateKindContent,
 	control.ProposalKindRollback:      parseRollback,
@@ -203,6 +206,8 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return notifyKindEffect(ctx, b, eff)
 	case control.ProposalKindStackHold:
 		return holdKindEffect(ctx, b, eff)
+	case control.ProposalKindStackAction:
+		return actionKindEffect(ctx, b, eff)
 	case control.ProposalKindSourceMove:
 		// The preview of the move needs the host side: the approval works it out again and binds it to the proposal.
 		return nil
@@ -293,6 +298,9 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindStackHold {
 		return m.holdContentLines(eff, width)
 	}
+	if eff.kind == control.ProposalKindStackAction {
+		return m.actionContentLines(eff, width)
+	}
 	if eff.kind == control.ProposalKindSourceMove {
 		return m.moveContentLines(eff, width)
 	}
@@ -348,6 +356,10 @@ func (m *Model) approveKind() tea.Cmd {
 	}
 	if eff.kind == control.ProposalKindStackHold {
 		m.approveHold(eff, shown)
+		return nil
+	}
+	if eff.kind == control.ProposalKindStackAction {
+		m.approveAction(eff, shown)
 		return nil
 	}
 	if eff.kind == control.ProposalKindUpdateVersion {
@@ -416,6 +428,8 @@ func approveKindAndApply(ctx context.Context, b Backend, p *proposalCtx, eff *ki
 		applied.settings, err = applySettingsProposal(ctx, b, eff.content)
 	case eff.kind == control.ProposalKindStackHold:
 		err = applyHold(ctx, b, eff.stackHold)
+	case eff.kind == control.ProposalKindStackAction:
+		err = applyAction(ctx, b, eff.stackAction)
 	case hostWindowEngine(p.engine):
 		applied.window, err = b.HostWindowSet(ctx, eff.window)
 	default:
@@ -438,6 +452,10 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 	}
 	if res.eff.kind == control.ProposalKindStackHold {
 		done(t.Lookup(textDonePropHold, res.eff.stackHold.Action, res.eff.stackHold.Stack))
+		return []tea.Cmd{m.reloadNow()}
+	}
+	if res.eff.kind == control.ProposalKindStackAction {
+		done(t.Lookup(textDonePropAction, res.eff.stackAction.Action, res.eff.stackAction.Stack))
 		return []tea.Cmd{m.reloadNow()}
 	}
 	if res.eff.kind == control.ProposalKindSourceMove {

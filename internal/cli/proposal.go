@@ -44,7 +44,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var kind, file, engine, reason string
 	c := &cobra.Command{
-		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|update-version|rollback|source-changes|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
+		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|stack-action|update-version|rollback|source-changes|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
 		Short: "Submit a proposal read as JSON from a file or standard input",
 		Long: "submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. The\n" +
 			"content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from\n" +
@@ -56,7 +56,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"proposal may not name: {\"name\": \"ops\", \"type\": \"webhook\", \"events\": [\"failed\"]}. The kind host-notify-channel takes the same fields for a channel of the host and goes to the host service. The kind grant asks for a\n" +
 			"standing grant for yourself, never for another user: {\"action\": \"stack.restart\", \"stack\": \"name\",\n" +
 			"\"expires\": \"2030-01-31\", \"reason\": \"why\"}, expires optional, reason required, at most 500 characters;\n" +
-			"the action is one 'qhost grant' lists, and a valid equal grant refuses the proposal. " + updateVersionSubmitHelp + " " + rollbackSubmitHelp + " The kind stack-hold takes {\"stack\": \"name\", \"action\": \"pause\", \"reason\": \"why\"}, the action pause, unpause, pin, unpin or resume, and is refused when the action would change nothing. The kind host-change goes to the\n" +
+			"the action is one 'qhost grant' lists, and a valid equal grant refuses the proposal. " + updateVersionSubmitHelp + " " + rollbackSubmitHelp + " The kind stack-hold takes {\"stack\": \"name\", \"action\": \"pause\", \"reason\": \"why\"}, the action pause, unpause, pin, unpin or resume, and is refused when the action would change nothing. The kind stack-action takes {\"stack\": \"name\", \"action\": \"restart\", \"reason\": \"why\"}, the action start, stop, restart, deploy or cancel; cancel can roll a run back. The kind host-change goes to the\n" +
 			"host service and takes one action of 'qhost help host-admin' with its arguments and, for user.create and\n" +
 			"user.add-key, public SSH keys: {\"action\": \"user.create\", \"args\": [\"anna\", \"group=dev\"], \"keys\": [\"ssh-ed25519 ...\"]}.\n" +
 			"It never holds a password; user.set-password, user.set-admin, user.end-processes, user.create with admin and\n" +
@@ -93,7 +93,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: withProposalEngine(c, res.ID, proposalFields(program.Format(), res))})
 		},
 	}
-	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, update-version, rollback, source-changes, host-change or command")
+	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, update-version, rollback, source-changes, host-change or command")
 	c.Flags().StringVar(&reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
 	c.Flags().StringVar(&file, "file", "", "file with the content as JSON, or - for standard input (default)")
 	addEngineFlag(c, &engine, "Docker engine whose deploy service stores the proposal: "+engineIDs+" "+instanceDefault,
