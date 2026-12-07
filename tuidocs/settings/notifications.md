@@ -6,16 +6,24 @@ screens: ["settings/notifications", "title:title.notify", "title:title.notifydet
 ---
 # Notifications
 
-This tab lists the notification channels with name, type, events, wait and target. A channel reports events of a deploy service.
+This tab lists the notification channels with name, type, events and target. A channel reports events of a deploy service.
 
 - {up} and {down} choose a channel.
-- {new} adds a channel in two steps. The first form asks for Name, Type (webhook, slack, telegram or smtp) and Events. {left} and {right} choose the type, {toggle} ticks an event, and none ticked means all. {save} moves on to Settings of the channel, which asks for what the type needs, for the Wait in seconds (60 for smtp, telegram and slack; a webhook is fixed at 0 and sends every event at once), for the Immediate events (rollback-failed and recovery-failed unless ticked otherwise; they never wait) and for Send logs (off by default; on adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed, which can contain secrets of the applications and leave the host). {next} and {prev} move between the fields, {save} checks the form, {back} discards it.
+- {new} adds a channel in two steps. The first form asks for Name, Type (webhook, slack, telegram or smtp) and Events. {left} and {right} choose the type, {toggle} ticks an event, and none ticked means all. {save} moves on to Settings of the channel, which asks for what the type needs, for the Immediate events (events this channel gets at once, in addition to rollback-failed and recovery-failed, which always go at once; a webhook has none, as it gets every event at once) and for Send logs (off by default; on adds the last 10 log lines of each container that was not ready to rolled-back and rollback-failed, which can contain secrets of the applications and leave the host). {next} and {prev} move between the fields, {save} checks the form, {back} discards it.
 - The last {save} asks to add the channel. {yes} adds it, {no} cancels.
-- {edit} changes the chosen channel: its events, Wait, Immediate events and the settings of its type that are no secret. Untouched fields stay as stored, none ticked leaves the stored list as it is, and the secret parts stay as they are and are not asked for. {save} asks to change the channel, {yes} changes it.
+- {edit} changes the chosen channel: its events, Immediate events and the settings of its type that are no secret. Untouched fields stay as stored, none ticked leaves the stored list as it is, and the secret parts stay as they are and are not asked for. {save} asks to change the channel, {yes} changes it.
 - {test} asks to send one short test message through the chosen channel, without retries. {yes} sends it.
 - {delete} asks to remove the chosen channel with its stored secrets. {yes} removes it.
 - Above the list the tab says whether this deploy service follows the channels of the host. A service that follows hands its events to the host service and sends none through its own channels, which stay as they are and rest; a new service of the system engine follows, the instance of a rootless engine keeps its own channels. {followhost} asks to switch it, {yes} switches it. Switching needs root, so without it the question shows the `sudo qhost notify follow` command that runs it. Host channels are on their own tab.
 - {instance} chooses the deploy service whose channels the tab shows, where several exist. {reload} reads the list again.
+
+## When a message is sent
+
+- Important events go out at once: a rollback or a repair that failed. A webhook gets every event at once, one message each.
+- A slack, telegram or smtp channel collects all other events. From the first one on it waits 5 minutes, the same for every channel, then sends what came in as one message with a table of subject, state and time (UTC).
+- What settles in those 5 minutes drops out of the table. A container that failed and runs again, or a stack that was not ready and is ready again, is no news after all, and the message only counts how many events were left out. If nothing is left, no message is sent.
+- The events of a run, such as deployed or run failed, always stay in the table.
+- Immediate events add events this channel gets at once, so you do not wait 5 minutes for them. Collected events are kept in memory only: when the deploy service stops it sends them first.
 
 The secret parts of a channel are hidden and never shown again.
 

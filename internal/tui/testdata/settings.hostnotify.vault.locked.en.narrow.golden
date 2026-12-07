@@ -7,9 +7,9 @@
     credentials of the host cannot be used, so its      
     channels cannot send. $ opens it with the passphrase
     or the recovery key.                                
-  NAME       TYPE     EVENTS  WAIT  TARGET              
-  ────────────────────────────────────────              
-> host-hook  webhook  failed  0 s   -                   
+  NAME       TYPE     EVENTS  TARGET                    
+  ──────────────────────────────────                    
+> host-hook  webhook  failed  -                         
                                                         
                                                         
                                                         

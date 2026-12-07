@@ -4,9 +4,9 @@
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                            [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Credentials without a vault: 2 credential(s) of the host lie unencrypted. $ sets up a vault that encrypts them.     
-  NAME       TYPE     EVENTS  WAIT  TARGET                                                                              
-  ────────────────────────────────────────                                                                              
-> host-hook  webhook  failed  0 s   -                                                                                   
+  NAME       TYPE     EVENTS  TARGET                                                                                    
+  ──────────────────────────────────                                                                                    
+> host-hook  webhook  failed  -                                                                                         
                                                                                                                         
                                                                                                                         
                                                                                                                         

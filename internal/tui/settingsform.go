@@ -179,7 +179,7 @@ func (m *Model) notifyDetailForm(basics control.NotifyAddArgs) *settingsForm {
 			textField("user", textFieldUser, textHintUser, ""), notifySecretFields(basics.Type)[0],
 			textField("from", textFieldFrom, textHintFrom, ""), textField("to", textFieldTo, textHintTo, "")}
 	}
-	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(append(fields, addDigestFields(basics)...), notifyLogsField()))
+	f := m.newSettingsForm(formNotifyDetail, textTitleNotifyDetail, append(append(fields, immediateFields(basics.Type, nil, textHintImmediateAdd)...), notifyLogsField()))
 	if f != nil {
 		f.notify = basics
 	}
@@ -396,7 +396,7 @@ func (m *Model) submitNotifyDetail(f *settingsForm, v map[kittui.FieldID]kittui.
 			ps = append(ps, m.bad("secret", textProblemPasswordNoUser))
 		}
 	}
-	if ps = append(ps, m.addDigestInto(&args, v)...); len(ps) > 0 {
+	if args.ImmediateEvents = immediateValues(v, args.Type); len(ps) > 0 {
 		f.problems(ps...)
 		return nil
 	}

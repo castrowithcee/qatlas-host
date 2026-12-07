@@ -5,8 +5,8 @@
          [ s Test senden ] [ e ändern ] [ n hinzufügen ]
     Tresor: offen. Er verschlüsselt die Zugangsdaten des
     Hosts und öffnet sich nach einem Neustart selbst.   
-  NAME       TYP      EREIGNISSE  WARTEZEIT  ZIEL       
-  ───────────────────────────────────────────────       
+  NAME       TYP      EREIGNISSE  ZIEL                  
+  ────────────────────────────────────                  
 > ╔═ Benachrichtigungen ═════════════════════════════╗  
   ║ ⚠ Eine Testnachricht über host-hook senden?      ║  
   ║                                                  ║  

@@ -23,7 +23,7 @@ func (m *Model) setChannels(list []control.NotifyChannelInfo) {
 		if len(c.Events) > 0 {
 			events = strings.Join(c.Events, ",")
 		}
-		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, m.text.Lookup(textSecondsFormat, c.DigestWait), channelTarget(c, m.text.Lookup(textNoValue))}}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{c.Name, c.Type, events, channelTarget(c, m.text.Lookup(textNoValue))}}
 	}
 	if err := s.notifyList.SetItems(items); err != nil {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())

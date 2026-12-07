@@ -4,19 +4,19 @@
 ────────────────────────────────────────────────────────────────────────────────
   Einstellungen des Kanals                                                      
                                                                                 
-                       ╭───────────────────────────────────────────────────────╮
-  Webhook-URL          │ (eingegeben, verborgen)                               │
+                    ╭──────────────────────────────────────────────────────────╮
+  Webhook-URL       │ (eingegeben, verborgen)                                  │
         ╔═ Benachrichtigungskanal anlegen ═════════════════════════════╗───────╯
         ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?                   ║═══════╗
 > Signat║                                                              ║       ║
         ║ Der Dienst speichert die geheimen Teile und zeigt sie nie    ║═══════╝
         ║ wieder.                                                      ║        
         ║ $ sudo qhost notify add --type webhook --events succeeded    ║───────╮
-  Wartez║   --output json -- deploy-hook                               ║       │
+  Logs m║   --output json -- deploy-hook                               ║     ▾ │
         ║                                                              ║───────╯
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╮
-  Logs m║ y ja, mit sudo  n/esc/enter abbrechen                        ║     ▾ │
-        ╚══════════════════════════════════════════════════════════════╝───────╯
+        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
                                                                                 
                                                                                 
                                                                                 

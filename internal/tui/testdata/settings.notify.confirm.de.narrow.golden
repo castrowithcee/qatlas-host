@@ -4,20 +4,20 @@
 ────────────────────────────────────────────────────────
   Einstellungen des Kanals                              
                                                         
-                     ╭─────────────────────────────────╮
-  Webhook-URL        │ (eingegeben, verborgen)         │
-                     ╰─────────────────────────────────╯
+                    ╭──────────────────────────────────╮
+  Webhook-URL       │ (eingegeben, verborgen)          │
+                    ╰──────────────────────────────────╯
   ╔═ Benachrichtigungskanal anlegen ═════════════════╗═╗
 > ║ ⚠ Den Kanal deploy-hook (webhook) anlegen?       ║ ║
   ║                                                  ║═╝
-  ║ Der Dienst speichert die geheimen Teile und      ║t 
+  ║ Der Dienst speichert die geheimen Teile und      ║  
   ║ zeigt sie nie wieder.                            ║─╮
   ║                                                  ║ │
-  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
-  ║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
-  ╚══════════════════════════════════════════════════╝─╮
-  Logs mitsenden     │ aus                           ▾ │
-                     ╰─────────────────────────────────╯
+  ║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
+  ║ y ja, ausführen  n/esc/enter abbrechen           ║  
+  ╚══════════════════════════════════════════════════╝  
+                                                        
+                                                        
                                                         
                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                     
