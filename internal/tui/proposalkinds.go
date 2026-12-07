@@ -458,7 +458,7 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 		return []tea.Cmd{m.reloadNow()}
 	}
 	if res.eff.kind == control.ProposalKindWindow {
-		m.set.window = part{}
+		m.set.window, m.set.schedPart = part{}, part{}
 		done(t.Lookup(textDoneWindow))
 		return []tea.Cmd{m.reloadNow()}
 	}

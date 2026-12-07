@@ -53,6 +53,17 @@ func (f *fakeBackend) ScheduleSet(ctx context.Context, a ScheduleSetArgs) (Sched
 	if a.Gap != "" {
 		info.Gap = a.Gap
 	}
+	if a.Zone != "" {
+		info.Zone = a.Zone
+	}
+	for i := range info.Places {
+		if len(a.Days) > 0 {
+			info.Places[i].Days = a.Days
+		}
+		if a.Duration != "" && info.Places[i].Name == placeDeployment {
+			info.Places[i].Duration = a.Duration
+		}
+	}
 	anchor := info.Places[0].Start
 	if a.Anchor != "" {
 		anchor = a.Anchor
