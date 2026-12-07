@@ -69,7 +69,7 @@ func (m *Model) generalForm() *settingsForm {
 	}
 	fields = append(fields, m.usageFields()...)
 	fields = append(fields, m.historyFields()...)
-	fields = append(fields, m.releaseField())
+	fields = append(fields, m.releaseField(), m.sudoField())
 	return m.newSettingsForm(formGeneral, textPageGeneral, fields)
 }
 
@@ -95,7 +95,10 @@ func (m *Model) submitGeneral(f *settingsForm) tea.Cmd {
 	next.Language, next.MouseEnabled = string(v["language"].Choice), v["mouse"].Choice == mouseChoiceOn
 	takeUsageFields(&next, v)
 	next.ReleaseCheck = v[fieldRelease].Choice == mouseChoiceOn
+	oldMinutes := m.sudo.Minutes
+	m.setSudoMinutes(m.takeSudoField(v))
 	if err := m.savePrefs(next); err != nil {
+		m.setSudoMinutes(oldMinutes)
 		f.problem(t.Lookup(textGeneralSaveFailed, err.Error()), t.Lookup(textFormRetry))
 		return nil
 	}
