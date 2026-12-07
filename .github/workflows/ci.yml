@@ -77,10 +77,10 @@ jobs:
         include:
           - part: selfupdate
             sections: selfupdate uninstall
-            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate)/|internal/cli/self(update|migrate)|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
+            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate|heavy|schedule)/|internal/cli/(self(update|migrate)|heavy)|e2e/lib/host\.sh$|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
           - part: old-release
             sections: old-release
-            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate)/|internal/cli/self(update|migrate)|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
+            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate|heavy|schedule)/|internal/cli/(self(update|migrate)|heavy)|e2e/lib/host\.sh$|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
           - part: tui
             sections: tui-sudo access host-key host-tui
             paths: '^(internal/tui/|e2e/|go\.mod$)'
