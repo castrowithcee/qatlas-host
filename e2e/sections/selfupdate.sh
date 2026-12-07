@@ -178,7 +178,7 @@ scenario_hook() {
 	out=$(qd --output json hook add demo-stack) || fail "the second hook add failed: $out"
 	hook2_id=$(printf '%s' "$out" | sed -n 's/.*"id": *"\(h-[0-9a-f]\{8\}\)".*/\1/p')
 	[ -n "$hook2_id" ] || fail "the second hook add printed no id: $out"
-	hr_id=$(prop_admin_submit hook-remove "{\"id\":\"$hook2_id\"}" --reason 'e2e: drop the second hook') || fail "proposal submit --kind hook-remove failed: $hr_id"
+	hr_id=$(prop_admin_submit hook-remove "{\"id\":\"$hook2_id\"}") || fail "proposal submit --kind hook-remove failed: $hr_id"
 	[ -n "$hr_id" ] || fail 'proposal submit printed no id for the hook removal'
 	qd hook list | grep -q "$hook2_id" || fail 'submitting the removal removed the hook'
 	out=$(prop_approve "$hr_id") || fail "proposal approve of the hook removal failed: $out"
