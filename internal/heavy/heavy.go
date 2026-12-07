@@ -72,6 +72,9 @@ type Line struct {
 	Poll time.Duration
 	// Clock is nil for the system clock.
 	Clock Clock
+
+	// ask looks at the holder; nil means holder. A seam for tests.
+	ask func(name string, by time.Time) Kind
 }
 
 // Turn is the outcome of Take. A task runs after Take in every case and calls Release when it is done.
@@ -135,16 +138,7 @@ func (k Kind) Text() string {
 // when set, learns the kind of the holder whenever it changes. A process that holds a turn waits for itself when
 // it takes another, so heavy tasks of one process must not nest.
 func (l Line) Take(ctx context.Context, kind Kind, until time.Time, waiting func(Kind)) (*Turn, error) {
-	clock, name, poll := l.Clock, "@"+l.Name, l.Poll
-	if clock == nil {
-		clock = realClock{}
-	}
-	if l.Name == "" {
-		name = "@" + DefaultName
-	}
-	if poll <= 0 {
-		poll = DefaultPoll
-	}
+	clock, name, poll := l.settings()
 	t, start := &Turn{}, clock.Now()
 	var last Kind
 	for {
@@ -159,7 +153,11 @@ func (l Line) Take(ctx context.Context, kind Kind, until time.Time, waiting func
 			return t, nil
 		}
 		left := until.Sub(clock.Now())
-		k := holder(name, time.Now().Add(min(answerWait, max(left, answerLeast))))
+		k, ln := l.look(name, kind, time.Now().Add(min(answerWait, max(left, answerLeast))))
+		if ln != nil {
+			t.ln = ln
+			break
+		}
 		if waiting != nil && (len(t.For) == 0 || k != last) {
 			waiting(k)
 		}
@@ -182,6 +180,40 @@ func (l Line) Take(ctx context.Context, kind Kind, until time.Time, waiting func
 		t.Waited = clock.Now().Sub(start)
 	}
 	return t, nil
+}
+
+// settings returns the clock, the socket name with its '@' and the poll time of the line, defaults filled in.
+func (l Line) settings() (Clock, string, time.Duration) {
+	clock, name, poll := l.Clock, "@"+l.Name, l.Poll
+	if clock == nil {
+		clock = realClock{}
+	}
+	if l.Name == "" {
+		name = "@" + DefaultName
+	}
+	if poll <= 0 {
+		poll = DefaultPoll
+	}
+	return clock, name, poll
+}
+
+// look asks the holder for its kind. When there is no known kind, it binds once more and returns the listener on
+// success: the holder may have released the line between the failed bind and the look, and that is no unknown task.
+func (l Line) look(name string, kind Kind, by time.Time) (Kind, net.Listener) {
+	ask := l.ask
+	if ask == nil {
+		ask = holder
+	}
+	k := ask(name, by)
+	if k != Unknown {
+		return k, nil
+	}
+	ln, err := net.Listen("unix", name)
+	if err != nil {
+		return k, nil
+	}
+	go serve(ln, kind)
+	return k, ln
 }
 
 // serve tells everyone who looks the kind of the task that holds the turn, until the turn is released.
