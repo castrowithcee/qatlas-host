@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 type okDeployer struct{}
@@ -77,7 +78,7 @@ func settled(stdout string) bool {
 // settle waits until the poll that follows the binding has deployed both readable stacks.
 func settle(t *testing.T) {
 	t.Helper()
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		_, stdout, _ := run(t, "status", "--output", "json")
 		if settled(stdout) {
 			return
@@ -100,7 +101,7 @@ func TestDeployRunsLogAndStatus(t *testing.T) {
 		t.Fatalf("deploy = %q, %v", stdout, err)
 	}
 	id := dep["run"].(string)
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		_, out, _ := run(t, "stack", "runs", "plain-stack", "--output", "json")
 		var rows []map[string]any
 		if err := json.Unmarshal([]byte(out), &rows); err != nil {
@@ -181,7 +182,7 @@ func TestPausedStackAndResume(t *testing.T) {
 		t.Fatal(err)
 	}
 	id := dep["run"].(string)
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		_, out, _ := run(t, "status", "--output", "json")
 		if strings.Contains(out, "stack.plain-stack.paused") && strings.Contains(out, engine.ResultRollbackFailed) {
 			break
