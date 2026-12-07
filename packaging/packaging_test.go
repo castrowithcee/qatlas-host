@@ -395,3 +395,20 @@ func TestShippedUpdateRequirementsNameTheOldestInstallableVersion(t *testing.T) 
 		t.Fatalf("requirements %+v, want updatesFrom v0.1.0 and no reinstall", req)
 	}
 }
+
+func TestEmbeddedHeavyTurnUnitIsTheShippedFileAndRunsWithoutRootAndWithTheHostNetwork(t *testing.T) {
+	if string(HeavyTurnUnit) != string(readFile(t, "packaging/qhost-heavy-turn@.service")) {
+		t.Fatal("the embedded unit differs from packaging/qhost-heavy-turn@.service")
+	}
+	unit := string(HeavyTurnUnit)
+	for _, want := range []string{"User=qhost\n", "Type=notify\n", "StopWhenUnneeded=yes\n", "ExecStart=/usr/local/bin/qhost heavy hold %i\n"} {
+		if !strings.Contains(unit, want) {
+			t.Errorf("the unit lacks %q", want)
+		}
+	}
+	for _, no := range []string{"\nPrivateNetwork=yes", "\nUser=root", "\nIPAddressDeny"} {
+		if strings.Contains(unit, no) {
+			t.Errorf("the unit has %q, which would cut it off from the line or run it as root", no)
+		}
+	}
+}

@@ -145,3 +145,16 @@ func TestReceiverChecksNeedNoRoot(t *testing.T) {
 	f.want("hook-unit", kit.SeverityOK)
 	f.want("hook-folders", kit.SeverityOK)
 }
+
+func TestHelperUnitsAreCheckedAndRepairedByThePlanOfTheUpdate(t *testing.T) {
+	f := newFixture(t)
+	f.want("helper-unit", kit.SeverityOK)
+	f.write(deploysetup.HelperSocketPath(), []byte("[Socket]\nSocketMode=0666\n"), 0o644)
+	_ = os.Remove(filepath.Join(f.root, deploysetup.HelperTemplatePath()))
+	f.want("helper-unit.content", kit.SeverityError)
+	_, rep := f.repair("helper-unit.content")
+	if len(rep.Display) < 3 || !strings.HasPrefix(rep.Display[0], "write "+deploysetup.HelperTemplatePath()) ||
+		!strings.HasPrefix(rep.Display[1], "write "+deploysetup.HelperSocketPath()) || rep.Display[2] != "systemctl daemon-reload" {
+		t.Fatalf("display %v", rep.Display)
+	}
+}

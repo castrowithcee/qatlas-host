@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"os"
 	"slices"
 	"strconv"
 	"strings"
@@ -30,6 +29,7 @@ const (
 	pageProposals systemPage = "proposals"
 	pageChanges   systemPage = "changes"
 	pageLog       systemPage = "log"
+	pageUpdates   systemPage = "updates"
 	pageStations  systemPage = "stations"
 )
 
@@ -46,6 +46,7 @@ var systemPages = []systemEntry{
 	{pageProposals, textPageProposals},
 	{pageChanges, textPageChanges},
 	{pageLog, textPageLog},
+	{pageUpdates, textPageUpdates},
 	{pageStations, textPageStations},
 }
 
@@ -85,6 +86,8 @@ type systemState struct {
 	hlog hostLogPage
 	// prop is the proposals page.
 	prop hostProposalPage
+	// upd is the updates page.
+	upd updatesPage
 	// stn is the control stations page.
 	stn stationPage
 }
@@ -134,6 +137,10 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 	if s.prop.list, err = newHostProposalList(keys, text, s.prop.tones); err != nil {
 		return nil, err
 	}
+	s.upd.tones = map[string]kittui.TextStyle{}
+	if s.upd.list, err = newUpdatesList(keys.Page(onUpdates), text, s.upd.tones); err != nil {
+		return nil, err
+	}
 	return s, nil
 }
 
@@ -153,16 +160,10 @@ func (s *systemState) activeList() *kittui.List {
 		return s.stn.list
 	case s.page == pageChanges:
 		return s.jrnl.shown()
-	case s.page == pageLog && s.hlog.svc != "":
-		if d := s.hlog.dep[s.hlog.svc]; d == nil || !d.read || d.err != nil {
-			return nil
-		}
-		return s.hlog.dlist
+	case s.page == pageUpdates:
+		return s.updatesList()
 	case s.page == pageLog:
-		if !s.hlog.read {
-			return nil
-		}
-		return s.hlog.list
+		return s.hlog.readList()
 	}
 	return s.userList
 }
@@ -257,13 +258,6 @@ func (m *Model) fillSystem() {
 	}
 }
 
-func accountGroup(system bool) string {
-	if system {
-		return ""
-	}
-	return groupRegular
-}
-
 // selectedUser is the user under the cursor of the users page.
 func (m *Model) selectedUser() (hostadmin.User, bool) {
 	id, ok := m.sys.userList.Selected()
@@ -306,21 +300,32 @@ func (m *Model) showSystemPage() tea.Cmd {
 			return m.readJournal()
 		}
 	case pageLog:
-		if s.hlog.svc != "" {
-			if d := s.hlog.dep[s.hlog.svc]; d == nil || !d.read {
-				return m.readDeployLog(s.hlog.svc)
-			}
-			return nil
-		}
-		if !s.hlog.read || s.hlog.stale {
-			return m.readHostLog()
-		}
+		return m.showLogPage()
 	case pageProposals:
 		return m.showHostProposals()
+	case pageUpdates:
+		if !s.upd.read && !s.upd.reading {
+			return m.readUpdates()
+		}
 	case pageStations:
 		return m.showStations()
 	case pageFolders:
 		return m.showFolders()
+	}
+	return nil
+}
+
+// showLogPage reads the action log of the host service, or the one of the deploy service chosen, if not yet read.
+func (m *Model) showLogPage() tea.Cmd {
+	h := &m.sys.hlog
+	if h.svc != "" {
+		if d := h.dep[h.svc]; d == nil || !d.read {
+			return m.readDeployLog(h.svc)
+		}
+		return nil
+	}
+	if !h.read || h.stale {
+		return m.readHostLog()
 	}
 	return nil
 }
@@ -337,6 +342,8 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 		return m.readHostLog()
 	case pageProposals:
 		return m.readHostProposals()
+	case pageUpdates:
+		return m.readUpdates()
 	case pageStations:
 		return m.readStations()
 	case pageFolders:
@@ -486,6 +493,8 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return m.hostLogFooter(own, common, nav)
 	case s.page == pageProposals:
 		return m.hostProposalFooter(own, common, nav)
+	case s.page == pageUpdates:
+		return m.updatesFooter(own, common, nav)
 	case s.page == pageStations:
 		return m.stationFooter(own, common, nav)
 	case s.page == pageUsers:
@@ -542,6 +551,8 @@ func (m *Model) systemView(width, height int) string {
 		return m.hostLogView(width, height)
 	case pageProposals:
 		return m.hostProposalsView(width, height)
+	case pageUpdates:
+		return m.updatesView(width, height)
 	case pageStations:
 		return m.stationsView(width, height)
 	}
@@ -553,20 +564,4 @@ func (m *Model) systemView(width, height int) string {
 	}
 	view := m.listView(s.userList, width, height-len(detail), 0)
 	return strings.Join(append([]string{view}, detail...), "\n")
-}
-
-// humanUID is the person behind the interface: under sudo the user that called it, else the user it runs as.
-// It is 0 where that is root itself or unknown.
-func (m *Model) humanUID() int {
-	if m.human != nil {
-		return m.human()
-	}
-	if m.euid() != 0 {
-		return os.Getuid()
-	}
-	uid, err := strconv.Atoi(os.Getenv("SUDO_UID"))
-	if err != nil || uid < 0 {
-		return 0
-	}
-	return uid
 }

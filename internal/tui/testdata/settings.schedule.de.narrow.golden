@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  Allgemein Zugangsdaten(Zeitplan)Wartungsfenster +6›   
+────────────────────────────────────────────────────────
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzo…
+      Backup: 01:00, so, noch nicht eingerichtet        
+      Deployment: 03:00, so, Dauer: 2h                  
+      Updates des Hosts: 05:00, so, noch nicht eingeric…
+                                                        
+           ╔═══════════════════════════════════════════╗
+> Anker    ║ 01:00_                                    ║
+           ╚═══════════════════════════════════════════╝
+           HH:MM, Beginn des Backups; Deployment und    
+           Updates folgen                               
+           ╭───────────────────────────────────────────╮
+  Abstand  │ 2h                                        │
+           ╰───────────────────────────────────────────╯
+           ╭───────────────────────────────────────────╮
+  Tage     │ sun                                       │
+           ╰───────────────────────────────────────────╯
+  …                                                     
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen      

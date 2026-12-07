@@ -107,17 +107,20 @@ scenario_tui_sudo() {
 	step 'Settings changes the maintenance window after the password is typed in the terminal'
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
-	tui_subtab 'Maintenance window'
-	# The page is the form of the host window; a click takes the focus of its first field, wherever the focus
-	# stood before.
+	tui_subtab 'Schedule'
+	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
+	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
-	tui_click Days
+	tui_click Anchor
 	sleep 0.3
 	tui_clear
-	tui_type daily
+	tui_type "$(date -u -d "$sa_start 2 hours ago" +%H:%M)"
 	tui_send Tab
 	tui_clear
-	tui_type "$sa_start"
+	tui_type 2h
+	tui_send Tab
+	tui_clear
+	tui_type daily
 	tui_send Tab
 	tui_clear
 	tui_type 1m
@@ -125,8 +128,8 @@ scenario_tui_sudo() {
 	tui_clear
 	tui_type UTC
 	tui_send F2
-	tui_wait 'Change the maintenance window of the host?' 10
-	tui_has 'sudo qhost window set' || fail "the question does not show the command: $(tui_screen)"
+	tui_wait 'Change the schedule of the host?' 10
+	tui_has 'sudo qhost schedule set' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
 	tui_wait "[sudo] password for $admin" 30
 	tui_wait_noecho 30
@@ -381,7 +384,8 @@ EOF2
 }
 
 # scenario_datadir_nested proves a nested data directory in the system engine: the stack demo-nested mounts
-# ./data/db for the user 1000:1000, so qhost stack datadir has to create the parent data as well. The parent keeps
+# ./data/db for the user 1000:1000, so qhost stack datadir has to create the parent data as well. Root approves a
+# proposal of the kind stack-datadir for it, which runs that command; an agent as root is pointed to the proposal. The parent keeps
 # the owner of the stack folder and stays searchable for the deploy service, the directory itself gets 1000:1000, and
 # the run that follows finds the directory and deploys the stack. The stack is removed again.
 scenario_datadir_nested() {
@@ -407,9 +411,24 @@ EOF2
 	wait_for 'the finding data-dir-missing of demo-nested' 240 has_finding "$dn_stack" data-dir-missing
 	docker exec "$host" test ! -e "$dn_dir/data" || fail 'the data directory of demo-nested exists before it was created'
 
-	step 'qhost stack datadir creates the nested directory and the stack finds it'
+	step 'an administrator proposes the creation, root approves it, and the stack finds the nested directory'
+	out=$(qd --agent stack datadir "$dn_stack" --yes) && fail "stack datadir as an agent of root succeeded: $out"
+	printf '%s' "$out" | grep -q 'agent-as-root' || fail "the refusal of an agent as root is unclear: $out"
+	printf '%s' "$out" | grep -q -- '--kind stack-datadir' || fail "the refusal does not name the proposal kind stack-datadir: $out"
+	out=$(printf '%s' '{"stack":"demo-nested","owner":"1000:1000","mode":"0750","reason":"e2e: the volume of the database"}' |
+		as_admin 'qhost --output json proposal submit --kind stack-datadir' 2>&1) || fail "submit --kind stack-datadir failed: $out"
+	dn_id=$(printf '%s' "$out" | jq -er '.id') || fail "proposal submit printed no id: $out"
+	dn_fp=$(as_admin "qhost --output json proposal show $dn_id" | jq -r .fingerprint)
+	[ -n "$dn_fp" ] && [ "$dn_fp" != null ] || fail 'proposal show gave no fingerprint'
+	docker exec "$host" test ! -e "$dn_dir/data" || fail 'the proposal created the directory before it was approved'
 	dn_prev=$(newest_run "$dn_stack")
-	out=$(qd stack datadir "$dn_stack" --yes) || fail "datadir of demo-nested failed: $out"
+	dn_out=$(as_admin 'mktemp -d') || fail 'cannot make the folder for the approval output'
+	as_admin "script -qec 'sudo qhost --output json proposal approve $dn_id --fingerprint $dn_fp --confirm >$dn_out/out 2>/dev/null' /dev/null" >/dev/null ||
+		fail 'proposal approve failed'
+	as_admin "cat $dn_out/out" | jq -e --arg p "$dn_id" '.proposal == $p and .stack == "demo-nested" and .owner == "1000:1000" and .mode == "0750"' >/dev/null ||
+		fail "the result of proposal approve is not the creation for demo-nested: $(as_admin "cat $dn_out/out")"
+	as_admin "rm -rf $dn_out"
+	[ "$(prop_state "$dn_id")" = applied ] || fail "the proposal is $(prop_state "$dn_id"), want applied"
 	[ "$(docker exec "$host" stat -c %u:%g "$dn_dir/data/db")" = 1000:1000 ] ||
 		fail "data/db has the owner $(docker exec "$host" stat -c %u:%g "$dn_dir/data/db"), want 1000:1000"
 	[ "$(docker exec "$host" stat -c %u:%g "$dn_dir/data")" = "$(docker exec "$host" stat -c %u:%g "$dn_dir")" ] ||

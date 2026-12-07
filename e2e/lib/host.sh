@@ -28,7 +28,7 @@ release_build() {
 	if [ ! -f "$overlay" ]; then
 		mkdir -p "$dir"
 		release_trust "$root" "$dir"
-		sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" "$root/release.json" >"$dir/release.json"
+		sed "s|\"targets\": .*|\"targets\": [\"linux/$(host_arch)\"],|" "$root/release.json" >"$dir/release.json"
 	fi
 	if [ "${2:-}" = changed-template ]; then
 		overlay=$dir/overlay-template.json
@@ -73,8 +73,9 @@ release_make() {
 transition_marker=/var/lib/qhost-e2e-transition
 
 # transition_source prints the register of transitions for the release built with changed-template: the transitions
-# of the sources that move the deploy service to root and set up the account of the control stations, then one that
-# is done once $transition_marker exists and otherwise appends a line to it, so a second run would show.
+# of the sources that move the deploy service to root, install the unit of the heavy turn and set up the account of the
+# control stations, then one that is done once $transition_marker exists and otherwise appends a line to it, so a
+# second run would show.
 transition_source() {
 	cat <<EOF
 package cli
@@ -86,7 +87,7 @@ import (
 	"path/filepath"
 )
 
-var transitions = []transition{deployRootTransition, controlAccountTransition, {
+var transitions = []transition{deployRootTransition, heavyTurnTransition, controlAccountTransition, {
 	name: "e2e-marker",
 	done: func(_ context.Context, root string) (bool, error) {
 		_, err := os.Lstat(filepath.Join(root, "$transition_marker"))

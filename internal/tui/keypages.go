@@ -21,6 +21,7 @@ const (
 	onHostProposals = string(areaSystem) + "/" + string(pageProposals)
 	onHostLog       = string(areaSystem) + "/" + string(pageLog)
 	onStations      = string(areaSystem) + "/" + string(pageStations)
+	onUpdates       = string(areaSystem) + "/" + string(pageUpdates)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a

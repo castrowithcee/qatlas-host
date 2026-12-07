@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/datadir"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // defaultEuid and defaultMakeDirs are what a new model uses; tests replace them for the models they cannot reach.
@@ -222,7 +223,9 @@ type Model struct {
 	root     hostRoot
 	accounts *hostadmin.Host
 	hostReg  *hostchange.Registry
-	human    func() int
+	// updatesSrc reads the updates of the host; nil reads the real package manager.
+	updatesSrc func(context.Context) (pkgmgr.Overview, error)
+	human      func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
@@ -1018,7 +1021,7 @@ func (m *Model) setZone(z kittui.FocusZone) {
 		lists = append(lists, m.set.credList, m.set.notifyList)
 	}
 	if m.sys != nil {
-		lists = append(lists, m.sys.userList, m.sys.groupList, m.sys.changes, m.sys.jrnl.list, m.sys.hlog.list, m.sys.hlog.dlist)
+		lists = append(lists, m.sys.userList, m.sys.groupList, m.sys.changes, m.sys.jrnl.list, m.sys.hlog.list, m.sys.hlog.dlist, m.sys.upd.list)
 	}
 	if m.pick != nil {
 		lists = append(lists, m.pick.list)

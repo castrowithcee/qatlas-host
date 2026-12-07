@@ -25,6 +25,8 @@
 # socket and lock left to them: /etc/qhost-deploy is root:root 755, nothing outside the data folder carries the
 # numbers any more, the file in the data folder keeps them, the deploy service runs, status shows no pending
 # transition, the terminal interface answers, window set succeeds, and stack check reports the default backup of old-demo, which has no backup section but a data folder.
+# The unit qhost-heavy-turn@.service of the sources is installed by that update, which no earlier self-update
+# knows, and runs as qhost.
 # A channel added by $old_release for the event failed has the events not-ready and ready after the update
 # (notification format 3 reads format 1), a channel for update-available has check-failed and patch-available and one for failed alone
 # has neither, and a stack of a local source whose HTTP check stays red after the start
@@ -57,7 +59,7 @@ old_release_build() {
 	mkdir -p "$src"
 	git -C "$root" archive "$1" | tar -x -C "$src" || fail "cannot unpack the tag $1"
 	release_trust "$src" "$dir"
-	sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" \
+	sed "s|\"targets\": .*|\"targets\": [\"linux/$(host_arch)\"],|" \
 		"$src/release.json" >"$dir/release.json"
 	release_make "$src" "$dir/release.json" "$dir/overlay.json" "$1"
 }
@@ -410,12 +412,24 @@ $hook_signing_value
 	if tui_has 'qhost-exit='; then fail "the interface ended: $(tui_screen)"; fi
 	tui_tmux kill-server >/dev/null 2>&1 || true
 
+	or_heavy_turn
 	or_notify_extended
 	or_notify_logs_off
 	or_notify_host
 	or_vault_none
 	or_not_ready
 	or_state_format
+}
+
+# or_heavy_turn checks that the update installed the unit of the heavy turn, equal to the one of the sources, which
+# the service manager knows and which runs as the user qhost.
+or_heavy_turn() {
+	heavy_kind=host-update
+	step 'the update installed the unit of the heavy turn, which runs as qhost'
+	docker exec -i "$host" cmp -s - /usr/local/lib/systemd/system/qhost-heavy-turn@.service <"$root/packaging/qhost-heavy-turn@.service" ||
+		fail 'the unit of the heavy turn is missing or differs from the sources'
+	heavy_user=$(docker exec "$host" systemctl show -p User --value "qhost-heavy-turn@$heavy_kind.service")
+	[ "$heavy_user" = qhost ] || fail "the unit of the heavy turn does not run as qhost: $heavy_user"
 }
 
 # or_vault_none checks that the update set up no vault, although the channels of $old_release carry credentials (those

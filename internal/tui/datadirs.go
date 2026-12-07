@@ -82,19 +82,24 @@ func (m *Model) dataDirSection(stack string, width int) []string {
 	return m.framed(t.Lookup(textDetailDataDirs), "", width, 0, func(width int) []string {
 		var lines []string
 		for _, d := range f.Dirs {
-			text := t.Lookup(textDataDirLineNoOwner, d.Path)
-			switch {
-			case d.Container != "" && d.Owner != "":
-				text = t.Lookup(textDataDirLineMapped, d.Path, d.Container, d.Owner)
-			case d.Container != "" && d.Warning != "":
-				text = t.Lookup(textDataDirLineUnmapped, d.Path, d.Container, d.Warning)
-			case d.Owner != "":
-				text = t.Lookup(textDataDirLine, d.Path, d.Owner)
-			}
+			text := dirText(t, d)
 			lines = append(lines, m.line(detailIndent, kittui.StyleWarn, text, width))
 		}
 		return append(lines, m.wrapped(detailIndent, kittui.StyleHint, t.Lookup(textDataDirsHint), width)...)
 	})
+}
+
+// dirText is a missing directory with the owner it proposes, or why there is none.
+func dirText(t kittui.Translator, d control.DirInfo) string {
+	switch {
+	case d.Container != "" && d.Owner != "":
+		return t.Lookup(textDataDirLineMapped, d.Path, d.Container, d.Owner)
+	case d.Container != "" && d.Warning != "":
+		return t.Lookup(textDataDirLineUnmapped, d.Path, d.Container, d.Warning)
+	case d.Owner != "":
+		return t.Lookup(textDataDirLine, d.Path, d.Owner)
+	}
+	return t.Lookup(textDataDirLineNoOwner, d.Path)
 }
 
 // formDataDirLines are the paths a data directory form is about, shown above its fields.

@@ -1,0 +1,5 @@
+Listing...
+bash/jammy-updates,jammy-security 5.1-6ubuntu1.1 amd64 [upgradable from: 5.1-6ubuntu1]
+zlibexample/jammy-updates 1:1.2.11-1ubuntu3 amd64 [upgradable from: 1:1.2.11-1ubuntu2]
+libphased1/jammy-updates 2.4-1ubuntu1.2 amd64 [upgradable from: 2.4-1ubuntu1]
+libheld2/jammy-updates 3.0-2 amd64 [upgradable from: 3.0-1]

@@ -27,6 +27,8 @@ func TestMain(m *testing.M) {
 	stationEndpoint = func() localipc.ServiceEndpoint { return station }
 	// No test makes a real account; one that needs the setup sets its own host.
 	controlSetup.Run = func(context.Context, string, ...string) error { return errors.New("no account tools in tests") }
+	// No test reaches the real systemd; a test that checks the commands sets its own runner.
+	deploySetup.host.Run = func(context.Context, string, ...string) error { return nil }
 	code := m.Run()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)

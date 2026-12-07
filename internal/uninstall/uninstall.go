@@ -176,8 +176,8 @@ func (p Plan) Apply(ctx context.Context) error {
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir, tmpfilesPath, channelDir,
-		deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
-		deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
+		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
+		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
 		control.StationTmpfilesConf, control.StationEndpoint().Dir, control.StationHome, control.StationShell}
 	for _, i := range instances {
 		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
@@ -210,6 +210,31 @@ func validPages(pages []string) []string {
 	return out
 }
 
+// guardKept refuses a removal whose directories, which go with everything in them, would reach a stack folder of
+// keep.
+func guardKept(instances, purged []deploysetup.Instance, purge bool, keep []string) error {
+	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(),
+		control.StationEndpoint().Dir, control.StationHome}
+	for _, i := range instances {
+		recursive = append(recursive, i.ChannelDir(), i.EventsDir())
+	}
+	if purge {
+		recursive = append(recursive, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir,
+			deploysetup.EventsDir)
+		for _, i := range purged {
+			recursive = append(recursive, i.StateDir(), i.ConfigDir())
+		}
+	}
+	for _, target := range recursive {
+		for _, k := range keep {
+			if overlaps(target, k) {
+				return fmt.Errorf("%s would delete the stack folder %s or a part of it; nothing was changed", target, k)
+			}
+		}
+	}
+	return nil
+}
+
 // Plan checks the host and returns the steps still needed. It changes nothing; an error means the removal
 // cannot start, with nothing changed. pages are the file names of the manpages of the program. keep are paths
 // that must stay, the bound stack folders: a plan whose deletions would reach one, or lie in one, is refused.
@@ -228,25 +253,8 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		}
 		purged = append(slices.Clone(instances), leftover...)
 	}
-	// Only the directories go with everything in them, so only they can reach a stack folder.
-	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(),
-		control.StationEndpoint().Dir, control.StationHome}
-	for _, i := range instances {
-		recursive = append(recursive, i.ChannelDir(), i.EventsDir())
-	}
-	if purge {
-		recursive = append(recursive, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir,
-			deploysetup.EventsDir)
-		for _, i := range purged {
-			recursive = append(recursive, i.StateDir(), i.ConfigDir())
-		}
-	}
-	for _, target := range recursive {
-		for _, k := range keep {
-			if overlaps(target, k) {
-				return Plan{}, fmt.Errorf("%s would delete the stack folder %s or a part of it; nothing was changed", target, k)
-			}
-		}
+	if err := guardKept(instances, purged, purge, keep); err != nil {
+		return Plan{}, err
 	}
 	plan := Plan{Purge: purge, Hook: h.hookPresent(purge)}
 	for _, i := range instances {
@@ -289,9 +297,18 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		return nil
 	}
 
-	units := map[string]string{hostService: hostUnitPath, deployService: deployUnitPath, hookService: deploysetup.HookUnitPath()}
+	// The socket of the root helper stops first, so that no new helper process starts while the rest goes.
+	units := map[string]string{hostService: hostUnitPath, deployService: deployUnitPath, hookService: deploysetup.HookUnitPath(),
+		deploysetup.HelperSocket: deploysetup.HelperSocketPath()}
 	var reload bool
-	for _, name := range []string{hookService, deployService, hostService} {
+	// The turn units are started by a service of the system and stopped with it; stop what runs before the file goes.
+	if ok, err := exists(deploysetup.HeavyTurnUnitPath()); err != nil {
+		return Plan{}, err
+	} else if ok {
+		command("systemctl", "stop", "qhost-heavy-turn@*.service")
+		reload = true
+	}
+	for _, name := range []string{deploysetup.HelperSocket, hookService, deployService, hostService} {
 		ok, err := exists(units[name])
 		if err != nil {
 			return Plan{}, err
@@ -301,7 +318,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			reload = true
 		}
 	}
-	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath()} {
+	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()} {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}

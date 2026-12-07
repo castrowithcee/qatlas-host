@@ -30,6 +30,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
+	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
@@ -96,6 +97,8 @@ type Config struct {
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
+	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
+	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
 	vaultWorkFactor int
 }
@@ -160,6 +163,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		conns:       map[net.Conn]bool{},
 		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
+	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
 	}
@@ -191,6 +195,8 @@ type server struct {
 	// historyCfg is the settings file of the usage history.
 	historyCfg  *usagehistory.Settings
 	usageSource usage.Source
+	// helper asks the root helper for what only root can read.
+	helper roothelper.Client
 	// storageFree is the free-space check before the history database is compacted; nil means the real one.
 	storageFree usagehistory.FreeFunc
 	ticker      func(time.Duration) (<-chan time.Time, func())

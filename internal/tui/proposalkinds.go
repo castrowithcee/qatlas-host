@@ -55,6 +55,10 @@ type kindEffect struct {
 	stackHold control.ProposalStackHold
 	pause     *control.PauseInfo
 	moved     bool
+	// stackAction is the content of a stack-action proposal.
+	stackAction control.ProposalStackAction
+	// stackKind is the content and preview of a stack-promote or stack-datadir proposal.
+	stackKind stackKindEffect
 	// noStack is set when the stack of the proposal does not exist.
 	noStack bool
 	// taken is set when a channel of the name of the proposal exists, which refuses the approval.
@@ -86,7 +90,8 @@ func isChannelKind(kind string) bool {
 func isKindProposal(kind string) bool {
 	return kind == control.ProposalKindStackSettings || kind == control.ProposalKindWindow ||
 		isChannelKind(kind) || kind == control.ProposalKindGrant ||
-		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback || kind == control.ProposalKindSourceChanges
+		kind == control.ProposalKindSourceMove || kind == control.ProposalKindStackHold || kind == control.ProposalKindStackAction || kind == control.ProposalKindStackPromote || kind == control.ProposalKindStackDatadir ||
+		kind == control.ProposalKindUpdateVersion || kind == control.ProposalKindRollback || kind == control.ProposalKindSourceChanges
 }
 
 // loadKind reads the content of a proposal of a settings kind into msg and, while the proposal is open, the
@@ -166,6 +171,9 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 var kindParsers = map[string]func(eff *kindEffect, content json.RawMessage) ([]byte, bool){
 	control.ProposalKindGrant:         grantKindContent,
 	control.ProposalKindStackHold:     (*kindEffect).loadHold,
+	control.ProposalKindStackAction:   (*kindEffect).loadAction,
+	control.ProposalKindStackPromote:  (*kindEffect).loadPromote,
+	control.ProposalKindStackDatadir:  (*kindEffect).loadDatadir,
 	control.ProposalKindSourceMove:    moveKindContent,
 	control.ProposalKindUpdateVersion: updateKindContent,
 	control.ProposalKindRollback:      parseRollback,
@@ -203,6 +211,12 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return notifyKindEffect(ctx, b, eff)
 	case control.ProposalKindStackHold:
 		return holdKindEffect(ctx, b, eff)
+	case control.ProposalKindStackAction:
+		return actionKindEffect(ctx, b, eff)
+	case control.ProposalKindStackPromote:
+		return promoteKindEffect(ctx, b, eff)
+	case control.ProposalKindStackDatadir:
+		return datadirKindEffect(ctx, b, eff)
 	case control.ProposalKindSourceMove:
 		// The preview of the move needs the host side: the approval works it out again and binds it to the proposal.
 		return nil
@@ -293,6 +307,15 @@ func (m *Model) kindContentLines(eff *kindEffect, width int) []string {
 	if eff.kind == control.ProposalKindStackHold {
 		return m.holdContentLines(eff, width)
 	}
+	if eff.kind == control.ProposalKindStackAction {
+		return m.actionContentLines(eff, width)
+	}
+	if eff.kind == control.ProposalKindStackPromote {
+		return m.promoteContentLines(eff, width)
+	}
+	if eff.kind == control.ProposalKindStackDatadir {
+		return m.datadirContentLines(eff, width)
+	}
 	if eff.kind == control.ProposalKindSourceMove {
 		return m.moveContentLines(eff, width)
 	}
@@ -348,6 +371,9 @@ func (m *Model) approveKind() tea.Cmd {
 	}
 	if eff.kind == control.ProposalKindStackHold {
 		m.approveHold(eff, shown)
+		return nil
+	}
+	if m.approveStackKind(eff, shown) {
 		return nil
 	}
 	if eff.kind == control.ProposalKindUpdateVersion {
@@ -416,6 +442,8 @@ func approveKindAndApply(ctx context.Context, b Backend, p *proposalCtx, eff *ki
 		applied.settings, err = applySettingsProposal(ctx, b, eff.content)
 	case eff.kind == control.ProposalKindStackHold:
 		err = applyHold(ctx, b, eff.stackHold)
+	case eff.kind == control.ProposalKindStackAction:
+		err = applyAction(ctx, b, eff.stackAction)
 	case hostWindowEngine(p.engine):
 		applied.window, err = b.HostWindowSet(ctx, eff.window)
 	default:
@@ -428,66 +456,4 @@ func approveKindAndApply(ctx context.Context, b Backend, p *proposalCtx, eff *ki
 	}
 	_, resultErr := b.ProposalResult(ctx, result)
 	return proposalDone{res: res, err: err, resultErr: resultErr}, nil
-}
-
-// kindDone says what an applied proposal of a settings kind came to.
-func (m *Model) kindDone(res kindApplied, done func(text string, details ...string)) []tea.Cmd {
-	t := m.text
-	if res.eff.kind == control.ProposalKindGrant {
-		return m.grantDone(res, done)
-	}
-	if res.eff.kind == control.ProposalKindStackHold {
-		done(t.Lookup(textDonePropHold, res.eff.stackHold.Action, res.eff.stackHold.Stack))
-		return []tea.Cmd{m.reloadNow()}
-	}
-	if res.eff.kind == control.ProposalKindSourceMove {
-		done(t.Lookup(textDonePropMove, res.eff.move.Stack))
-		return []tea.Cmd{m.reloadNow()}
-	}
-	if res.eff.kind == control.ProposalKindUpdateVersion {
-		return m.updateDone(res, done)
-	}
-	if res.eff.kind == control.ProposalKindRollback {
-		return []tea.Cmd{m.returnDone(res.rollback, done)}
-	}
-	if res.eff.src != nil {
-		return m.sourceChangesDone(res, done)
-	}
-	if isChannelKind(res.eff.kind) {
-		done(t.Lookup(textDonePropChannel, res.channel.Name))
-		return []tea.Cmd{m.reloadNow()}
-	}
-	if res.eff.kind == control.ProposalKindWindow {
-		m.set.window = part{}
-		done(t.Lookup(textDoneWindow))
-		return []tea.Cmd{m.reloadNow()}
-	}
-	if !res.settings.Changed {
-		done(t.Lookup(textDonePropSettingsSame, res.settings.Stack))
-		return nil
-	}
-	done(t.Lookup(textDonePropSettings, res.settings.Stack), t.Lookup(textDetailHead, short(res.settings.Commit)))
-	return []tea.Cmd{m.reloadNow()}
-}
-
-// applySettingsProposal writes what the approved proposal changes: the settings are read again, a section the
-// proposal names that changed since it was submitted refuses for good, and the current settings with the named
-// sections replaced are written through the call the forms use.
-func applySettingsProposal(ctx context.Context, b Backend, c control.ProposalStackSettings) (control.StackSettingsSetResult, error) {
-	cur, err := b.StackSettings(ctx, c.Stack)
-	if err != nil {
-		return control.StackSettingsSetResult{}, err
-	}
-	stale, err := c.Stale(cur.Settings)
-	if err != nil {
-		return control.StackSettingsSetResult{}, err
-	}
-	if stale != "" {
-		return control.StackSettingsSetResult{}, &control.StaleSectionError{Section: stale}
-	}
-	merged, err := c.Merge(cur.Settings)
-	if err != nil {
-		return control.StackSettingsSetResult{}, err
-	}
-	return b.StackSettingsSet(ctx, c.Stack, merged)
 }
