@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"regexp"
 	"slices"
@@ -77,7 +78,36 @@ func finalCheckGaps(workflow, sectionsScript []byte) []string {
 	gaps := sectionGaps(wf, needs, registered)
 	gaps = append(gaps, commandGaps(wf)...)
 	gaps = append(gaps, rhelGaps(wf, needs, shellBlock(script, "scenario_rhel"))...)
+	gaps = append(gaps, needsGaps(workflow)...)
 	return append(gaps, scenarioStepGaps(wf)...)
+}
+
+// needsGaps checks that the job final-check waits for every job but the report, so each one counts in its result.
+func needsGaps(workflow []byte) []string {
+	var wf struct {
+		Jobs map[string]struct {
+			Needs any `yaml:"needs"`
+		} `yaml:"jobs"`
+	}
+	if err := yaml.Unmarshal(workflow, &wf); err != nil {
+		return []string{"final-check.yml does not parse: " + err.Error()}
+	}
+	waits := map[string]bool{}
+	switch n := wf.Jobs["final-check"].Needs.(type) {
+	case string:
+		waits[n] = true
+	case []any:
+		for _, j := range n {
+			waits[fmt.Sprint(j)] = true
+		}
+	}
+	var gaps []string
+	for _, job := range slices.Sorted(maps.Keys(wf.Jobs)) {
+		if job != "final-check" && job != "report" && !waits[job] {
+			gaps = append(gaps, fmt.Sprintf("the job final-check does not wait for the job %q", job))
+		}
+	}
+	return gaps
 }
 
 // sectionGaps checks that the parts together run every registered section, with the sections they need.
@@ -212,6 +242,7 @@ func TestFinalCheckGapsDetected(t *testing.T) {
 			return strings.Replace(s, "E2E_HOST: ${{ matrix.host }}", "E2E_HOST: debian", 1)
 		},
 		"sections unused": func(s string) string { return strings.Replace(s, "just test-e2e $SECTIONS", "just test-e2e", 1) },
+		"job not awaited": func(s string) string { return strings.Replace(s, "needs: [part, selinux-vm]", "needs: part", 1) },
 	} {
 		mutated := mutate(string(workflow))
 		if mutated == string(workflow) {

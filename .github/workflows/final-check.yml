@@ -93,20 +93,63 @@ jobs:
           just deps
           just test-ext
 
+  # SELinux cannot enforce in a container, so a virtual machine of the official Rocky Linux cloud image proves the
+  # installation, the start of the services and the self-update under SELinux in enforcing mode.
+  selinux-vm:
+    name: selinux-vm (rocky ${{ matrix.rocky }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEST_SLOTS: "1"
+      TEST_JOBS: "4"
+      TEST_CPU: "400%"
+      TEST_MEM: "8G"
+      TEST_TIMEOUT: "15m"
+      TEST_TIMEOUT_E2E: "25m"
+    strategy:
+      fail-fast: false
+      matrix:
+        rocky: ["9", "10"]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Install just and QEMU
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends just qemu-system-x86 qemu-utils genisoimage
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: SELinux in a virtual machine
+        env:
+          ROCKY: ${{ matrix.rocky }}
+        run: |
+          go mod download
+          just test-selinux "$ROCKY"
+
   final-check:
     name: final-check
-    needs: part
+    needs: [part, selinux-vm]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: All parts green
+      - name: All jobs green
         env:
-          RESULT: ${{ needs.part.result }}
+          RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          if [ "$RESULT" != success ]; then
-            echo "::error::full check result: $RESULT"
-            exit 1
-          fi
+          for result in $RESULTS; do
+            if [ "$result" != success ]; then
+              echo "::error::full check results: $RESULTS"
+              exit 1
+            fi
+          done
 
   report:
     needs: final-check
