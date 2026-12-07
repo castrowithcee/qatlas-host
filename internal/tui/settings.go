@@ -198,7 +198,7 @@ func newSettings(keys *kittui.Keymap, text kittui.Translator) (*settingsState, e
 	}
 	s.credList.SetFocused(true)
 	s.notifyList, err = kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{{Title: textColName}, {Title: textColType},
-		{Title: textColEvents, Optional: true}, {Title: textColWait, Optional: true}, {Title: textColTarget, Flex: true}},
+		{Title: textColEvents, Optional: true}, {Title: textColTarget, Flex: true}},
 		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textNotifyEmpty}, keys.Page(onNotify), text)
 	if err != nil {
 		return nil, err
