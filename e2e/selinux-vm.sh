@@ -3,14 +3,14 @@
 # $1 (9 or 10) with SELinux enforcing under KVM, installs qhost from a signed test release with its installer, checks
 # that the host service and the deploy service start, updates both with the self-update to a second signed test release,
 # and fails on every SELinux denial of the audit log since the boot. The VM runs the GitHub releases fake of e2e/fakes
-# itself and resolves github.com and api.github.com to it; Docker is not installed, so the deploy service runs without
-# an engine. Everything runs as root over SSH, so no check depends on the admin group of the distribution.
+# itself and resolves github.com and api.github.com to it; Docker CE comes from its RHEL repository, as on a real host.
+# Everything runs as root over SSH, so no check depends on the admin group of the distribution.
 #
 #   e2e/selinux-vm.sh 9|10
 #
-# Needs the internet for the cloud image and its checksum only, a usable /dev/kvm, qemu-system-x86_64, qemu-img,
-# genisoimage, go with the module cache filled (go mod download), ssh, scp, ssh-keygen, openssl, curl, sha256sum,
-# python3.
+# Needs the internet for the cloud image with its checksum and for Docker CE in the VM, a usable /dev/kvm,
+# qemu-system-x86_64, qemu-img, genisoimage, go with the module cache filled (go mod download), ssh, scp, ssh-keygen,
+# openssl, curl, sha256sum, python3.
 set -eu
 
 here=$(cd "$(dirname "$0")" && pwd)
@@ -149,6 +149,10 @@ EOF
 prepare_vm() {
 	[ "$(vm getenforce)" = Enforcing ] || fail "SELinux is not enforcing in the VM: $(vm getenforce)"
 	[ "$(vm systemctl is-active auditd)" = active ] || fail 'the audit daemon does not run in the VM'
+	log 'installing Docker CE in the VM'
+	vm 'curl -fsSL -o /etc/yum.repos.d/docker-ce.repo https://download.docker.com/linux/rhel/docker-ce.repo &&
+		dnf -y -q install docker-ce docker-ce-cli containerd.io && systemctl enable --now docker' ||
+		fail 'cannot install Docker CE in the VM'
 	vm 'mkdir -p /certs /srv/releases' || fail 'cannot prepare the releases fake'
 	scp -q -F "$work/ssh_config" "$work/certs/server.crt" "$work/certs/server.key" vm:/certs/ &&
 		scp -q -F "$work/ssh_config" "$work/certs/ca.crt" vm:/etc/pki/ca-trust/source/anchors/qhost-e2e-ca.crt &&
@@ -174,20 +178,24 @@ avc_new() {
 	esac
 }
 
-# check_avc_detection requires the audit check to see a denial record, so a clean result means something. A USER_AVC
-# record with a marker, written through the audit library like the policy server writes its denials, is a known record
-# that does not depend on what the policy audits.
+# check_avc_detection provokes one denial and requires the audit check to see it, so a clean result means something.
+# The record can reach the log a moment later, so the check reads until it is there. Records of the window that runcon
+# did not cause are violations as well.
 check_avc_detection() {
 	avc_new >>"$work/violations"
 	if vm 'runcon system_u:system_r:httpd_t:s0 /usr/bin/true' 2>/dev/null; then
 		fail 'runcon entered httpd_t with the entry point /usr/bin/true, so SELinux does not enforce'
 	fi
-	vm "python3 -c 'import audit; audit.audit_log_user_avc_message(audit.audit_open(), audit.AUDIT_USER_AVC, \"avc:  denied  { selfcheck } for qhost-e2e-selfcheck\", None, None, None, 0)'" ||
-		fail 'cannot write the self-check record to the audit log'
-	avc_new >"$work/provoked"
-	grep -q qhost-e2e-selfcheck "$work/provoked" || fail "the audit check does not see the self-check record: $(cat "$work/provoked")"
-	awk 'BEGIN { RS = "----" } NF && !/qhost-e2e-selfcheck/' "$work/provoked" >>"$work/violations"
-	log 'the audit check sees a self-check denial record'
+	: >"$work/provoked"
+	i=0
+	until grep -q 'proctitle=runcon system_u:system_r:httpd_t:s0' "$work/provoked"; do
+		i=$((i + 1))
+		[ "$i" -le 10 ] || fail "the audit log does not show the denial provoked with runcon: $(cat "$work/provoked")"
+		[ "$i" -eq 1 ] || sleep 1
+		avc_new >>"$work/provoked"
+	done
+	awk 'BEGIN { RS = "----" } NF && !/proctitle=runcon system_u:system_r:httpd_t:s0/' "$work/provoked" >>"$work/violations"
+	log 'the audit check sees a provoked denial'
 }
 
 status_json() {
@@ -247,7 +255,7 @@ check_avc() {
 cleanup() {
 	rc=$?
 	if [ "$rc" -ne 0 ] && [ -n "${ssh_ready:-}" ] && [ -z "${avc_reported:-}" ]; then
-		log 'SELinux records since the boot, for the diagnosis (the one with qhost-e2e-selfcheck is the self-check):'
+		log 'SELinux records since the boot, for the diagnosis (the one of runcon is the provoked self-check):'
 		vm "ausearch --input-logs -m $avc_types -i 2>&1" || true
 		log 'journal of the qhost units:'
 		vm 'journalctl --no-pager -n 60 -u qhost -u qhost-deploy' || true
