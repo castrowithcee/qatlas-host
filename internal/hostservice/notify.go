@@ -81,8 +81,8 @@ func openNotify(cfg Config, creds *hostvault.Store, secrets *redact.Redactor, lo
 	return n
 }
 
-// submit hands an event to the channels of the host that selected it, each one at once or collected after its
-// digest wait, and tells whether a channel took it.
+// submit hands an event to the channels of the host that selected it, each one at once or collected, and tells
+// whether a channel took it.
 func (n *hostNotify) submit(ev notifier.Event) bool { return n.disp.Submit(ev) }
 
 // close sends the open digests and drains the dispatcher.

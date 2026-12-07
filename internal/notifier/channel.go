@@ -110,8 +110,8 @@ type Channel struct {
 	// rollback-failed. Off unless the operator turns it on: container logs are foreign text and the message
 	// leaves the host.
 	SendLogs bool `json:"send_logs,omitempty"`
-	// DigestWait is the time in seconds without a new event after which the channel sends what it collected;
-	// 0 sends at once. ImmediateEvents are the events that never wait.
+	// DigestWait is still stored but no longer used: every channel that can collects for CollectWindow.
+	// ImmediateEvents are the events the channel sends at once in addition to the urgent ones.
 	DigestWait      int      `json:"digest_wait"`
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
