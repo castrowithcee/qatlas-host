@@ -61,6 +61,9 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 	control.ProposalKindWindow:        (*proposalHooks).normalizeWindow,
 	control.ProposalKindNotifyChannel: (*proposalHooks).normalizeNotifyChannel,
 	control.ProposalKindStackHold:     (*proposalHooks).normalizeStackHold,
+	control.ProposalKindStackAction:   (*proposalHooks).normalizeStackAction,
+	control.ProposalKindStackPromote:  (*proposalHooks).normalizeStackPromote,
+	control.ProposalKindStackDatadir:  (*proposalHooks).normalizeStackDatadir,
 	control.ProposalKindUpdateVersion: (*proposalHooks).normalizeUpdateVersion,
 }
 
