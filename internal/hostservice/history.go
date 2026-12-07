@@ -215,3 +215,22 @@ func (c *collector) warn(kind, what string, err error) error {
 	c.missed[kind]++
 	return err
 }
+
+// newHistory returns the collector for the configuration of the caller or the settings file. A file that
+// cannot be read leaves the history off with the reason, and the service goes on.
+func (s *server) newHistory(log *slog.Logger, cfg Config, now func() time.Time) *collector {
+	var histCfg usagehistory.Config
+	var settingsErr error
+	if cfg.History != nil {
+		histCfg = *cfg.History
+	} else if histCfg, settingsErr = s.historyCfg.Read(); settingsErr != nil {
+		log.Error("the settings file of the usage history cannot be used, the service goes on without a history",
+			"file", s.historyCfg.Path(), "error", settingsErr)
+		histCfg = usagehistory.Config{}
+	}
+	hist := newCollector(log, cfg.StateDir, now, histCfg, cfg.history)
+	if settingsErr != nil {
+		hist.offErr = historySettingsError(s.historyCfg.Path(), settingsErr)
+	}
+	return hist
+}
