@@ -56,6 +56,7 @@ func TestChangingTheScheduleGoesThroughTheBackendWithTheChangedPartsOnly(t *test
 	if got := scheduleCalls[b]; len(got) != 1 || !reflect.DeepEqual(got[0], want) || len(b.hostWindows) != 0 {
 		t.Fatalf("schedule calls %+v, window calls %+v", got, b.hostWindows)
 	}
+	contains(t, m, "The maintenance window is changed")
 	send(m, "enter")
 	contains(t, m, "Schedule of the host: anchor 02:30, gap 90m", "Deployment: 04:00")
 }

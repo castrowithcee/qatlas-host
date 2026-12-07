@@ -79,7 +79,10 @@ func (m *Model) submitSchedule(f *settingsForm, text func(string) string) tea.Cm
 	}
 	m.askSetting(settingChange{title: textTitleSchedule, question: m.text.Lookup(textAskSchedule),
 		consequence: m.text.Lookup(textWhatSchedule), details: details, op: opWindowSet,
-		direct: func(b Backend) (any, error) { return b.ScheduleSet(m.ctx, args) },
-		args:   scheduleSetArgv(args), decode: decodeSchedule})
+		direct: func(b Backend) (any, error) {
+			info, err := b.ScheduleSet(m.ctx, args)
+			return scheduleDone{info}, err
+		},
+		args: scheduleSetArgv(args), decode: decodeSchedule})
 	return nil
 }
