@@ -20,6 +20,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 var quiet = slog.New(slog.NewTextHandler(io.Discard, nil))
@@ -71,7 +72,7 @@ func rawExchange(t *testing.T, ep localipc.ServiceEndpoint, payload string) cont
 		t.Fatal(err)
 	}
 	defer conn.Close()
-	_ = conn.SetDeadline(time.Now().Add(5 * time.Second))
+	_ = conn.SetDeadline(testwait.Deadline(5 * time.Second))
 	go func() { _, _ = io.WriteString(conn, payload) }()
 	raw, err := control.ReadFrame(bufio.NewReader(conn), control.MaxResponseBytes)
 	if err != nil {

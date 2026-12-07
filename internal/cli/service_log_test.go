@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/channeltest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // lockedBuffer is an output a test reads while a command still writes to it.
@@ -121,7 +122,7 @@ func TestServiceLogFollowContinuesAtCursorAndEndsOnInterrupt(t *testing.T) {
 
 func waitFor(t *testing.T, cond func() bool) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); time.Now().Before(deadline); time.Sleep(5 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); time.Now().Before(deadline); time.Sleep(5 * time.Millisecond) {
 		if cond() {
 			return
 		}
