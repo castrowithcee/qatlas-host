@@ -59,7 +59,7 @@ old_release_build() {
 	mkdir -p "$src"
 	git -C "$root" archive "$1" | tar -x -C "$src" || fail "cannot unpack the tag $1"
 	release_trust "$src" "$dir"
-	sed "s|\"targets\": .*|\"targets\": [\"linux/$(docker exec "$host" dpkg --print-architecture)\"],|" \
+	sed "s|\"targets\": .*|\"targets\": [\"linux/$(host_arch)\"],|" \
 		"$src/release.json" >"$dir/release.json"
 	release_make "$src" "$dir/release.json" "$dir/overlay.json" "$1"
 }

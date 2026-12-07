@@ -1,0 +1,24 @@
+◆ qhost                                                     v1.2.3  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
+────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
+  Stack-Versionen übernehmen                                              p-0020
+                                                                                
+  von          ana (1001)                                                       
+  eingereicht  10-30 15:00                                                      
+  läuft ab     11-13 15:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Vorgeschlagen                                                                 
+    Stack: demo                                                                 
+    Quelle: mail-relay                                                          
+    Grund: release the tested version                                           
+                                                                                
+  Wirkung bei Anwendung jetzt                                                   
+    Die Versionen werden aus dem Commit 89abcdef0123456789abcdef0123456789abcdef
+    gelesen, den die Quelle mail-relay zuletzt ausgerollt hat, nicht aus ihrer  
+    Arbeitskopie. Rollt sie vorher einen anderen Commit aus, wird nichts        
+    angewendet.                                                                 
+    APP_VERSION: 1.4.2 -> 1.5.0                                                 
+    Die Fingerabdrücke der Images werden nicht verglichen (Einstellung          
+esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen    

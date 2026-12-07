@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"fmt"
+	"io/fs"
 	"os"
 	"strings"
 
@@ -165,23 +166,33 @@ func runDatadir(c *cobra.Command, program *cobracli.Program, gate *cobracli.Gate
 	question := fmt.Sprintf("Create %d data director%s of stack %s as %s with mode %04o and deploy it?",
 		len(paths), map[bool]string{true: "y", false: "ies"}[len(paths) == 1], stack, chosen, mode)
 	return gate.Run(cobracli.Request{Question: question}, func() error {
-		res, err := datadir.Create(datadir.Request{StackDir: dir, Paths: paths, Owner: *chosen, Mode: mode})
+		fields, err := createDatadirs(c, api, stack, dir, paths, *chosen, mode)
 		if err != nil {
-			return &cli.Failure{Code: output.CodeRuntime, Message: "cannot create the data directories: " + err.Error(),
-				NextStep: "Fix the cause and run the command again; directories already made stay.", Cause: err}
-		}
-		dep, err := api.Deploy(ctx, stack)
-		if err != nil {
-			_, _ = fmt.Fprintf(c.ErrOrStderr(), "Created: %s\n", strings.Join(res.Created, ", "))
 			return err
 		}
-		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
-			{Name: "stack", Value: stack}, {Name: "owner", Value: chosen.String()}, {Name: "mode", Value: fmt.Sprintf("%04o", mode)},
-			{Name: "created", Value: strings.Join(res.Created, ", ")}, {Name: "parents", Value: strings.Join(res.Parents, ", ")},
-			{Name: "existing", Value: strings.Join(res.Existing, ", ")},
-			{Name: "run", Value: dep.ID}, {Name: "commit", Value: dep.Commit},
-		}})
+		return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: fields})
 	})
+}
+
+// createDatadirs creates the directories below the stack folder and starts a run of the stack, and returns the
+// fields that tell what was done. Both 'qhost stack datadir' and the approval of a stack-datadir proposal run it.
+func createDatadirs(c *cobra.Command, api datadirAPI, stack, dir string, paths []string, owner datadir.Owner, mode fs.FileMode) ([]output.Field, error) {
+	res, err := datadir.Create(datadir.Request{StackDir: dir, Paths: paths, Owner: owner, Mode: mode})
+	if err != nil {
+		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "cannot create the data directories: " + err.Error(),
+			NextStep: "Fix the cause and run the command again; directories already made stay.", Cause: err}
+	}
+	dep, err := api.Deploy(c.Context(), stack)
+	if err != nil {
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "Created: %s\n", strings.Join(res.Created, ", "))
+		return nil, err
+	}
+	return []output.Field{
+		{Name: "stack", Value: stack}, {Name: "owner", Value: owner.String()}, {Name: "mode", Value: fmt.Sprintf("%04o", mode)},
+		{Name: "created", Value: strings.Join(res.Created, ", ")}, {Name: "parents", Value: strings.Join(res.Parents, ", ")},
+		{Name: "existing", Value: strings.Join(res.Existing, ", ")},
+		{Name: "run", Value: dep.ID}, {Name: "commit", Value: dep.Commit},
+	}, nil
 }
 
 // dirLine is a listed directory with the container user it is for, the host owner that user maps to and the

@@ -1,0 +1,55 @@
+package tui
+
+import kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+// The texts of the proposal kind stack-action. The question, the consequence and the labels of the content are
+// those of stack-hold.
+const (
+	textPropKindAction    kittui.TextID = "prop.kind.action"
+	textPropActionStart   kittui.TextID = "prop.action.start"
+	textPropActionStop    kittui.TextID = "prop.action.stop"
+	textPropActionRestart kittui.TextID = "prop.action.restart"
+	textPropActionDeploy  kittui.TextID = "prop.action.deploy"
+	textPropActionCancel  kittui.TextID = "prop.action.cancel"
+	textDonePropAction    kittui.TextID = "done.propaction"
+)
+
+func proposalActionEnglish() map[kittui.TextID]string {
+	return map[kittui.TextID]string{
+		textPropKindAction: "stack action",
+		textPropActionStart: "Stack %s: its existing, stopped containers are started, the stopped mark is cleared and the check of the stack runs. " +
+			"No container is created, so a stack that was never deployed fails.",
+		textPropActionStop: "Stack %s: its containers are stopped but not removed, and it is marked stopped. " +
+			"It is offline until someone starts it, and new commits, the maintenance window and updates leave it stopped.",
+		textPropActionRestart: "Stack %s: its containers are restarted, so it is briefly unavailable, and the check of the stack runs. " +
+			"A stack stopped through qhost is refused; it needs a start.",
+		textPropActionDeploy: "Stack %s: a run starts at the commit of the working copy. The images are pulled while the stack keeps running. " +
+			"A deployed stack with backup rules is then stopped and its data backed up, which takes it offline for that time. " +
+			"The new version is started and checked. If a step fails, the run is rolled back and the data restored from the backup of the run.",
+		textPropActionCancel: "Warning, stack %s: the run in progress ends. A run still waiting or pulling images ends failed and the stack runs unchanged. " +
+			"A run that already stopped the stack or went further is ROLLED BACK: its data is restored from the backup of the run, " +
+			"and a commit that puts the stack folder back is pushed to the branch. That commit counts as failed, " +
+			"so no automatic run starts for it until someone deploys. Without a run in progress the command is refused.",
+		textDonePropAction: "Ran %s on the stack %s.",
+	}
+}
+
+func proposalActionGerman() map[kittui.TextID]string {
+	return map[kittui.TextID]string{
+		textPropKindAction: "Stack-Aktion",
+		textPropActionStart: "Stack %s: Seine vorhandenen, gestoppten Container werden gestartet, die Stopp-Markierung wird gelöscht und die Prüfung des Stacks läuft. " +
+			"Es wird kein Container angelegt, ein Stack, der nie ausgerollt wurde, schlägt also fehl.",
+		textPropActionStop: "Stack %s: Seine Container werden gestoppt, aber nicht entfernt, und er wird als gestoppt markiert. " +
+			"Er ist offline, bis jemand ihn startet, und neue Commits, das Wartungsfenster und Updates lassen ihn gestoppt.",
+		textPropActionRestart: "Stack %s: Seine Container werden neu gestartet, er ist also kurz nicht erreichbar, und die Prüfung des Stacks läuft. " +
+			"Ein über qhost gestoppter Stack wird abgelehnt, er braucht einen Start.",
+		textPropActionDeploy: "Stack %s: Ein Lauf startet beim Commit der Arbeitskopie. Die Images werden geladen, während der Stack weiterläuft. " +
+			"Ein ausgerollter Stack mit Backup-Regeln wird danach gestoppt und seine Daten werden gesichert, dadurch ist er in dieser Zeit offline. " +
+			"Die neue Version wird gestartet und geprüft. Scheitert ein Schritt, wird der Lauf zurückgerollt und die Daten aus dem Backup des Laufs wiederhergestellt.",
+		textPropActionCancel: "Achtung, Stack %s: Der laufende Lauf wird beendet. Ein Lauf, der noch wartet oder Images lädt, endet als gescheitert und der Stack läuft unverändert weiter. " +
+			"Ein Lauf, der den Stack schon gestoppt hat oder weiter ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs wiederhergestellt, " +
+			"und ein Commit, der den Stack-Ordner zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt als gescheitert, " +
+			"darum startet dafür kein automatischer Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der Befehl abgelehnt.",
+		textDonePropAction: "%s auf dem Stack %s ausgeführt.",
+	}
+}

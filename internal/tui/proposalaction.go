@@ -1,0 +1,113 @@
+package tui
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/control"
+)
+
+// actionEffectText is the sentence of the effect of each action; %s is the stack.
+var actionEffectText = map[string]kittui.TextID{
+	control.StackActionStart:   textPropActionStart,
+	control.StackActionStop:    textPropActionStop,
+	control.StackActionRestart: textPropActionRestart,
+	control.StackActionDeploy:  textPropActionDeploy,
+	control.StackActionCancel:  textPropActionCancel,
+}
+
+// loadAction reads the content of a stack-action proposal into eff and returns it as JSON for the list of values;
+// ok is false for content this version does not show: another shape, a stack name or an action the service would
+// not accept.
+func (eff *kindEffect) loadAction(content json.RawMessage) ([]byte, bool) {
+	var c control.ProposalStackAction
+	if json.Unmarshal(content, &c) != nil || !stackNameRe.MatchString(c.Stack) || actionEffectText[c.Action] == "" {
+		return nil, false
+	}
+	eff.stackAction, eff.stack = c, c.Stack
+	raw, _ := json.Marshal(c)
+	return raw, true
+}
+
+// actionKindEffect checks that the stack of the proposal still exists. It only reads.
+func actionKindEffect(ctx context.Context, b Backend, eff *kindEffect) error {
+	st, err := b.Status(ctx)
+	if err != nil {
+		return err
+	}
+	engine := EngineOf(ctx)
+	for _, s := range st.Engine.Stacks {
+		if s.Name == eff.stack && (engine == "" || s.Engine == "" || s.Engine == engine) {
+			return nil
+		}
+	}
+	eff.noStack = true
+	return errors.New("the stack does not exist")
+}
+
+// actionContentLines is what the proposal holds, every value in full.
+func (m *Model) actionContentLines(eff *kindEffect, width int) []string {
+	t, a := m.text, eff.stackAction
+	lines := m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
+	lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropHoldAction, a.Action), width)...)
+	if a.Reason != "" {
+		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropHoldReason, a.Reason), width)...)
+	}
+	return lines
+}
+
+// actionEffectLines is what approving does, in plain words; a cancel, which can roll a run back, is a warning.
+func (m *Model) actionEffectLines(eff *kindEffect, width int) []string {
+	style := kittui.StyleText
+	if eff.stackAction.Action == control.StackActionCancel {
+		style = kittui.StyleWarn
+	}
+	return m.wrapped(detailIndent, style, m.text.Lookup(actionEffectText[eff.stackAction.Action], eff.stack), width)
+}
+
+// approveAction asks for the approval of an open stack-action proposal with its effect shown. Nothing changes
+// until the person says yes; without root the command runs through sudo.
+func (m *Model) approveAction(eff *kindEffect, shown *proposalCtx) {
+	t := m.text
+	question := m.askedWithReason(m.openReason(shown.id),
+		t.Lookup(textAskProposalHold, kittui.Escape(proposalShort(shown.id)), eff.stackAction.Action, kittui.Escape(eff.stack)))
+	if m.euid() != 0 {
+		m.askKindSudo(eff, shown, question, textWhatProposalHoldSudo, nil)
+		return
+	}
+	body := func(width int) []string { return m.kindEffectLines(eff, width) }
+	m.askSheet(textTitleProposalApprove, question, t.Lookup(textWhatProposalHold), body,
+		[]kittui.Answer{{Action: actYes, Label: textAnswerYes}, {Action: actNo, Label: textAnswerCancel}},
+		func() tea.Cmd {
+			ctx := m.engineCtx(shown.engine)
+			return m.writeCall(opProposalApply, shown.id, func(b Backend) (any, error) {
+				return approveKindAndApply(ctx, b, shown, eff)
+			})
+		})
+}
+
+// applyAction runs the call the hand-typed command of the action makes.
+func applyAction(ctx context.Context, b Backend, c control.ProposalStackAction) error {
+	var err error
+	switch c.Action {
+	case control.StackActionStart:
+		_, err = b.StackStart(ctx, c.Stack)
+	case control.StackActionStop:
+		_, err = b.StackStop(ctx, c.Stack)
+	case control.StackActionRestart:
+		_, err = b.StackRestart(ctx, c.Stack)
+	case control.StackActionDeploy:
+		_, err = b.Deploy(ctx, c.Stack)
+	default:
+		_, err = b.(CancelBackend).Cancel(ctx, c.Stack)
+	}
+	return err
+}
+
+// decodeActionApplied reads what `proposal approve` prints for a stack-action proposal.
+func decodeActionApplied(r sudoRun) bool { return decodeHoldApplied(r) }

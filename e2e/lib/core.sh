@@ -13,6 +13,15 @@ as_user() {
 	docker exec -i -u "$user" "$host" sh -c "$*" </dev/null
 }
 
+# host_arch prints the architecture of the host as Go and the release targets name it.
+host_arch() {
+	case $(docker exec "$host" uname -m) in
+	x86_64) echo amd64 ;;
+	aarch64) echo arm64 ;;
+	*) fail 'unknown architecture of the host' ;;
+	esac
+}
+
 # ensure_user creates the test user $1 without sudo rights and without the group qhost, if it is missing.
 ensure_user() {
 	docker exec "$host" id "$1" >/dev/null 2>&1 || docker exec "$host" useradd --create-home --shell /bin/bash "$1" ||
