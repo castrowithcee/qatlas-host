@@ -1,0 +1,15 @@
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Calculating upgrade...
+The following upgrades have been deferred due to phasing:
+  libphased1
+The following packages have been kept back:
+  libheld2
+The following packages will be upgraded:
+  bash zlibexample
+2 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+Inst bash [5.1-6ubuntu1] (5.1-6ubuntu1.1 Ubuntu:22.04/jammy-updates, Ubuntu:22.04/jammy-security [amd64])
+Inst zlibexample [1:1.2.11-1ubuntu2] (1:1.2.11-1ubuntu3 Ubuntu:22.04/jammy-updates [amd64])

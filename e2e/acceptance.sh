@@ -200,19 +200,22 @@ acc_first_setup() {
 	tui_wait 'No stack folders yet' 10
 	acc 'deploy key generated through the interface and registered on the git server'
 
-	step 'Settings: the maintenance window is moved away from now'
+	step 'Settings: the maintenance window is moved away from now through the schedule'
 	win_start=$(date -u -d '+12 hours' +%H:%M)
-	tui_subtab 'Maintenance window'
-	# The page is the form of the host window; a click takes the focus of its first field, wherever the focus
-	# stood before.
+	tui_subtab 'Schedule'
+	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
+	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
-	tui_click Days
+	tui_click Anchor
 	sleep 0.3
 	tui_clear
-	tui_type daily
+	tui_type "$(date -u -d "$win_start 2 hours ago" +%H:%M)"
 	tui_send Tab
 	tui_clear
-	tui_type "$win_start"
+	tui_type 2h
+	tui_send Tab
+	tui_clear
+	tui_type daily
 	tui_send Tab
 	tui_clear
 	tui_type 1m
@@ -220,7 +223,7 @@ acc_first_setup() {
 	tui_clear
 	tui_type UTC
 	tui_send F2
-	tui_wait 'Change the maintenance window of the host?' 10
+	tui_wait 'Change the schedule of the host?' 10
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
 	tui_send Enter

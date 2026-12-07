@@ -304,3 +304,11 @@ func (m *Model) hostLogFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	}
 	return append(append(own, common...), nav...)
 }
+
+// readList is the list of the log page once it was read without failure; nil before.
+func (p *hostLogPage) readList() *kittui.List {
+	if d := p.dep[p.svc]; p.svc != "" && (d == nil || !d.read || d.err != nil) || p.svc == "" && !p.read {
+		return nil
+	}
+	return p.shownList()
+}

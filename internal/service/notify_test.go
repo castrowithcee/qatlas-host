@@ -24,6 +24,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/registry/registrytest"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 const (
@@ -127,7 +128,7 @@ func (r *receiver) events(pathPrefix string) []string {
 
 func (r *receiver) await(t *testing.T, pathPrefix string, n int) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		if len(r.seen(pathPrefix)) >= n {
 			return
 		}
@@ -381,7 +382,7 @@ func TestAHangingChannelDoesNotHoldARun(t *testing.T) {
 	rcv.await(t, "/hang", 1)
 	rcv.await(t, "/down", 3)
 	// The failed delivery is in the service log, without the credential the receiver echoed.
-	for deadline := time.Now().Add(10 * time.Second); !strings.Contains(h.logs.String(), "notification not delivered"); time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); !strings.Contains(h.logs.String(), "notification not delivered"); time.Sleep(10 * time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatalf("no failed delivery in the log: %s", h.logs.String())
 		}
@@ -399,7 +400,7 @@ func reopenWindow(t *testing.T, h *harness, clock *svcClock, prev control.Window
 	}
 	clock.awaitTimer(t, at)
 	clock.Advance(at.Sub(clock.Now()))
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var res control.WindowResult
 		if err := h.call(control.WindowShowCommand, nil, &res); err != nil {
 			t.Fatal(err)
@@ -457,7 +458,7 @@ func TestFailedDeliveryIsRecordedInTheRunLog(t *testing.T) {
 	rcv.await(t, "/down", 1)
 
 	var text string
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var log control.LogResult
 		if err := h.call(control.LogCommand, control.LogArgs{ID: d.ID}, &log); err != nil {
 			t.Fatal(err)
@@ -500,7 +501,7 @@ func TestSuccessfulDeliveryAddsNothingToTheRunLog(t *testing.T) {
 	waitRun(t, h, d.ID)
 	rcv.await(t, "/ok", 1)
 	// The delivery is logged by the service after the request; give it time to land before reading.
-	for deadline := time.Now().Add(10 * time.Second); !strings.Contains(h.logs.String(), "notification delivered"); time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); !strings.Contains(h.logs.String(), "notification delivered"); time.Sleep(10 * time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatal("delivery not logged")
 		}

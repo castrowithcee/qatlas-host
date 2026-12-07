@@ -62,7 +62,7 @@ func TestSettingsBarOfTheHooksPageFollowsTheSetup(t *testing.T) {
 func TestSettingsBarWithSeveralInstancesEndsWithTheChoiceAndWaitsForOne(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoWindowsBackend(), wideWidth, 30)
 	m.euid = func() int { return 0 }
-	send(m, toWindowPage[:4]...)
+	send(m, toWindowPage...)
 	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actInstance}) {
 		t.Fatalf("window of the system instance: %v", got)
 	}
@@ -102,7 +102,7 @@ func TestSettingsBarShowsAndRunsItsActionsWithoutRepeatingThemInTheFooter(t *tes
 func TestSettingsBarCutsTheLastActionsAtANarrowWidth(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoWindowsBackend(), 40, 30)
 	m.euid = func() int { return 0 }
-	send(m, toWindowPage[:4]...)
+	send(m, toWindowPage...)
 	send(m, "I")
 	screen := m.render()
 	if !strings.Contains(screen, "[ n own window ]") || !strings.Contains(screen, "[ d follow host ]") || strings.Contains(screen, "[ H ") {

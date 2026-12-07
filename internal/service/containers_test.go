@@ -20,6 +20,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 const (
@@ -567,7 +568,7 @@ func TestContainerActionOfOwnStackHonorsTheRunSlot(t *testing.T) {
 	}
 	release()
 	var res control.ContainerActionResult
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		err := h.call(control.ContainerStopCommand, control.ContainerActionArgs{Name: "plain-stack-app-1"}, &res)
 		if err == nil {
 			break
