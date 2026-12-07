@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 	"github.com/castrowithcee/qatlas-kit/cli"
@@ -53,6 +54,8 @@ func TestCallsAnswerWhatTheCommandsPrint(t *testing.T) {
 	sameAsCommand(t, "host.users.list", `{}`, "host", "users")
 	sameAsCommand(t, "host.users.show", `{"name":"demo-admin"}`, "host", "user", "demo-admin")
 	sameAsCommand(t, "host.groups.list", `{}`, "host", "groups")
+	useUpdatesEnv(t, "ID=debian\n", fstest.MapFS{})
+	sameAsCommand(t, "host.updates.list", `{}`, "host", "updates")
 	sameAsCommand(t, "host.groups.show", `{"name":"demo-user"}`, "host", "group", "demo-user")
 	sameAsCommand(t, "host.folder.show", `{"path":`+quote(dir)+`}`, "host", "folder", dir)
 	sameAsCommand(t, "host.file.read", `{"path":`+quote(dir)+`}`, "host", "file", dir)
@@ -112,7 +115,7 @@ func TestCallUpdateStatusAnswersWhatTheCommandPrints(t *testing.T) {
 
 func TestCallsKeepTheRequirementsOfTheCommands(t *testing.T) {
 	calls := map[string]string{
-		"host.users.list": `{}`, "host.users.show": `{"name":"demo-user"}`, "host.groups.list": `{}`,
+		"host.users.list": `{}`, "host.users.show": `{"name":"demo-user"}`, "host.groups.list": `{}`, "host.updates.list": `{}`,
 		"host.groups.show": `{"name":"sudo"}`, "host.folder.show": `{"path":"/"}`, "host.file.read": `{"path":"/"}`,
 	}
 	// Not an administrator: nothing is answered.
