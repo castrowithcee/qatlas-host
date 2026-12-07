@@ -61,6 +61,11 @@ func (x *Executor) EnsureProxyNetwork(ctx context.Context, st stacks.Stack, log 
 	return err
 }
 
+// ProxyNetworkExists tells whether the engine has the proxy network of st.
+func (x *Executor) ProxyNetworkExists(ctx context.Context, st stacks.Stack, log Logger) (bool, error) {
+	return x.networkExists(ctx, st, log, appnet.NetworkName(st.Name))
+}
+
 // lines runs a docker call whose answer is one name per line and returns the names.
 func (x *Executor) lines(ctx context.Context, log Logger, c Command, name string) ([]string, error) {
 	res, err := x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), name)

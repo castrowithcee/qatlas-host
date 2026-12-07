@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/changelog"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
@@ -226,6 +227,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	}
 	repo := newRepoService(cfg.StateDir, store, eng, cfg.HostBackupOff)
 	repo.rootless = rootlessEngine(cfg.Engine)
+	repo.joins = appnet.Open(cfg.StateDir)
+	repo.netProbe, _ = cfg.Deployer.(networkProber)
 	repo.snapshot = eng.Snapshot
 	if err := registerRepoCommands(registry, repo); err != nil {
 		return err

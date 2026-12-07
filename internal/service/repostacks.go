@@ -109,7 +109,7 @@ func (s *repoService) checkReports(ctx context.Context, name string) ([]sourcedR
 			return nil, gitFailure(err)
 		}
 		// Only the local mode has no remote a versioned secret could reach.
-		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.checkOptions(ctx)...)
+		reps, err := stackcheck.Check(ctx, bySource[src], wc, !cfg.Local, s.checkOptions(ctx, bySource[src])...)
 		if err != nil {
 			return nil, gitFailure(err)
 		}

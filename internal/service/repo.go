@@ -15,6 +15,7 @@ import (
 	"sync"
 	"syscall"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/credentials"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
@@ -111,6 +112,9 @@ type repoService struct {
 	set      *sourceSet
 	// stopped tells whether the engine holds the stopped mark of a stack.
 	stopped func(name string) *control.HoldInfo
+	// joins reads the join of a stack to its proxy network; netProbe asks the engine for that network. Nil: none.
+	joins    *appnet.Store
+	netProbe networkProber
 	// probe reads the host key of a server; tests replace it.
 	probe func(ctx context.Context, host, port string) (hostkey.Key, error)
 	hostFacts

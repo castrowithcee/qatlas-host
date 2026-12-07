@@ -152,6 +152,11 @@ func (d *Deployer) HasBackup(_ context.Context, st stacks.Stack, id string) (boo
 	return d.Backups.Exists(st, id)
 }
 
+// ProxyNetworkExists tells whether the engine has the proxy network of st; see Executor.ProxyNetworkExists.
+func (d *Deployer) ProxyNetworkExists(ctx context.Context, st stacks.Stack, log Logger) (bool, error) {
+	return d.Exec.ProxyNetworkExists(ctx, st, log)
+}
+
 // RemoveProxyNetwork removes the proxy network of st when the engine has it; see Executor.RemoveProxyNetwork.
 func (d *Deployer) RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) (bool, string, error) {
 	return d.Exec.RemoveProxyNetwork(ctx, st, log)
