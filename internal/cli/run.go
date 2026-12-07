@@ -11,6 +11,7 @@ import (
 	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/eventdrop"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 )
@@ -44,7 +45,8 @@ func newRunCommand() *cobra.Command {
 			defer stop()
 			return hostservice.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
 				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StateDir: hostStateDir(), InstanceEvents: hostEventDrops(),
-					CredentialsDir: os.Getenv("CREDENTIALS_DIRECTORY")})
+					CredentialsDir: os.Getenv("CREDENTIALS_DIRECTORY"),
+					HookSetUp:      func() bool { return deploysetup.HookInstalled("") }})
 		},
 	}
 }

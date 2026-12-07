@@ -68,6 +68,15 @@ scenario_hook_setup() {
 	done
 	out=$(docker exec "$host" curl -sS -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8480/hook/invented-unknown-secret) || fail 'the receiver does not answer a POST'
 	[ "$out" = 404 ] || fail "an unknown secret got the status $out, want 404"
+	step 'a refresh proposed without sudo restarts the receiver when root approves it'
+	hr_id=$(prop_submit hook-service-refresh '{}' --reason 'e2e: bring the receiver to this program') || fail "proposal submit --kind hook-service-refresh failed: $hr_id"
+	[ "$(service_pid qhost-hook)" = "$hkpid" ] || fail 'submitting the proposal restarted the receiver'
+	out=$(prop_approve "$hr_id") || fail "proposal approve of the refresh failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$hr_id" '.proposal == $p and .restarted == true' >/dev/null || fail "the result of the refresh is not a restart: $out"
+	[ "$(service_pid qhost-hook)" != "$hkpid" ] || fail 'the approved refresh did not restart the receiver'
+	prop_is "$hr_id" applied || fail "the proposal is $(prop_state "$hr_id"), want applied"
+	out=$(qd_fails --agent hook-service refresh) || fail "hook-service refresh with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind hook-service-refresh' || fail "the refusal does not name the kind hook-service-refresh: $out"
 	log "scenario: webhook receiver set up on 127.0.0.1:8480, status shows it, an unknown secret gets 404"
 }
 

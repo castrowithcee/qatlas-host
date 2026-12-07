@@ -48,6 +48,9 @@ func (m *Model) applyHostChannel(msg hostProposalMsg) tea.Cmd {
 	consequence := t.Lookup(textHostPropNotApprovable)
 	if approvable {
 		consequence = t.Lookup(textHostChannelWhat)
+		if isServiceCmdKind(eff.kind) {
+			consequence = t.Lookup(textWhatPropAction)
+		}
 		yes = func() tea.Cmd { return m.approveHostChannel(eff, shown) }
 	}
 	m.askSheet(textTitleHostProposal, question, consequence, body,

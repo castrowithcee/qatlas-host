@@ -70,6 +70,7 @@ var proposalNormalizers = map[string]func(p *proposalHooks, content json.RawMess
 	control.ProposalKindStackBackup:   (*proposalHooks).normalizeStackBackup,
 	control.ProposalKindNotifyTest:    (*proposalHooks).normalizeNotifyTest,
 	control.ProposalKindWindowReset:   (*proposalHooks).normalizeWindowReset,
+	control.ProposalKindStorageClean:  (*proposalHooks).normalizeStorageClean,
 }
 
 func (p *proposalHooks) normalize(ctx context.Context, kind string, content json.RawMessage) (any, *control.Error) {

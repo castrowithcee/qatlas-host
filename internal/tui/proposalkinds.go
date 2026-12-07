@@ -69,7 +69,7 @@ type kindEffect struct {
 	plan       control.ReturnCheckResult
 	dataBackup string
 	noRestore  bool
-	// act is what a stack-backup, notify-test or window-reset proposal finds now.
+	// act is what a stack-backup, notify-test, window-reset or hook-service-refresh proposal finds now.
 	act serviceCmdEffect
 	// sig is what the person is shown of the difference; two reads with the same sig show the same.
 	sig string
@@ -171,18 +171,21 @@ func kindContent(ctx context.Context, res control.ProposalShowResult, eff *kindE
 // kindParsers read the content of the kinds that need no context into eff and return it as JSON; ok is false for
 // content this version does not show.
 var kindParsers = map[string]func(eff *kindEffect, content json.RawMessage) ([]byte, bool){
-	control.ProposalKindGrant:          grantKindContent,
-	control.ProposalKindStackHold:      (*kindEffect).loadHold,
-	control.ProposalKindStackAction:    (*kindEffect).loadAction,
-	control.ProposalKindStackPromote:   (*kindEffect).loadPromote,
-	control.ProposalKindStackDatadir:   (*kindEffect).loadDatadir,
-	control.ProposalKindSourceMove:     moveKindContent,
-	control.ProposalKindUpdateVersion:  updateKindContent,
-	control.ProposalKindRollback:       parseRollback,
-	control.ProposalKindStackBackup:    serviceCmdKindContent,
-	control.ProposalKindNotifyTest:     serviceCmdKindContent,
-	control.ProposalKindHostNotifyTest: serviceCmdKindContent,
-	control.ProposalKindWindowReset:    serviceCmdKindContent,
+	control.ProposalKindGrant:            grantKindContent,
+	control.ProposalKindStackHold:        (*kindEffect).loadHold,
+	control.ProposalKindStackAction:      (*kindEffect).loadAction,
+	control.ProposalKindStackPromote:     (*kindEffect).loadPromote,
+	control.ProposalKindStackDatadir:     (*kindEffect).loadDatadir,
+	control.ProposalKindSourceMove:       moveKindContent,
+	control.ProposalKindUpdateVersion:    updateKindContent,
+	control.ProposalKindRollback:         parseRollback,
+	control.ProposalKindStackBackup:      serviceCmdKindContent,
+	control.ProposalKindNotifyTest:       serviceCmdKindContent,
+	control.ProposalKindHostNotifyTest:   serviceCmdKindContent,
+	control.ProposalKindWindowReset:      serviceCmdKindContent,
+	control.ProposalKindStorageClean:     serviceCmdKindContent,
+	control.ProposalKindHostStorageClean: serviceCmdKindContent,
+	control.ProposalKindHookRefresh:      serviceCmdKindContent,
 }
 
 // grantKindContent reads the content of a grant proposal.
@@ -223,7 +226,8 @@ func kindEffectOf(ctx context.Context, b Backend, eff *kindEffect) error {
 		return promoteKindEffect(ctx, b, eff)
 	case control.ProposalKindStackDatadir:
 		return datadirKindEffect(ctx, b, eff)
-	case control.ProposalKindStackBackup, control.ProposalKindNotifyTest, control.ProposalKindHostNotifyTest, control.ProposalKindWindowReset:
+	case control.ProposalKindStackBackup, control.ProposalKindNotifyTest, control.ProposalKindHostNotifyTest, control.ProposalKindWindowReset,
+		control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
 		return serviceCmdKindEffect(ctx, b, eff)
 	case control.ProposalKindSourceMove:
 		// The preview of the move needs the host side: the approval works it out again and binds it to the proposal.

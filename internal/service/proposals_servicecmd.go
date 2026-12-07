@@ -55,6 +55,15 @@ func (p *proposalHooks) normalizeWindowReset(content json.RawMessage) (any, *con
 	return control.ProposalWindowReset{}, nil
 }
 
+// normalizeStorageClean checks a proposal of kind storage-clean: it has no member. The cleanup removes only what
+// the retention of each store removes anyway, so nothing else is checked.
+func (p *proposalHooks) normalizeStorageClean(content json.RawMessage) (any, *control.Error) {
+	if err := proposals.NormalizeNoMembers(control.ProposalKindStorageClean, content); err != nil {
+		return nil, err
+	}
+	return control.ProposalStorageClean{}, nil
+}
+
 // ownWindow tells whether this service has a window of its own, which a reset removes.
 func (w *windowService) ownWindow() (bool, error) {
 	st, err := w.sched.Status()

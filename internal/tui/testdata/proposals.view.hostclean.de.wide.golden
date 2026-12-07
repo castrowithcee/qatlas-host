@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
+   Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll                                                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⚠ Begründung: „disk is filling up“ Vorschlag h-0010 von ana                                                           
+                                                                                                                        
+  Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag als freigegeben, liest den Vorschlag und das, worauf er  
+  wirkt, noch einmal und führt dann denselben Befehl aus wie qhost von Hand. Weicht eines von beiden vom Gezeigten ab,  
+  geschieht nichts. Das Ergebnis bleibt am Vorschlag.                                                                   
+  Begründung: disk is filling up                                                                                        
+                                                                                                                        
+  von          ana (1001)                                                                                               
+  eingereicht  10-30 15:00                                                                                              
+  läuft ab     11-13 15:00                                                                                              
+  Zustand      offen                                                                                                    
+                                                                                                                        
+  Vorgeschlagen                                                                                                         
+    Kein weiterer Inhalt: Der Vorschlag bittet darum, die abgelaufenen Daten des Host-Dienstes zu löschen.              
+                                                                                                                        
+  Wirkung bei Anwendung jetzt                                                                                           
+    Abgelaufene Protokolle und Verlaufseinträge des Host-Dienstes (Lastverlauf, Aktionsprotokoll, abgeschlossene        
+    Vorschläge) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem nächsten Schreiben selbst löschen würde.
+    Einträge innerhalb ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich nicht wiederherstellen. Der        
+    Lastverlauf wird danach verdichtet, das braucht freien Platz so groß wie seine Datei. Backups, Kanäle und           
+    Einstellungen bleiben unberührt.                                                                                    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+y freigeben  n/esc/enter schließen  ? Hilfe  k Aktionen                                                     ↑/↓ Scrollen

@@ -185,6 +185,19 @@ scenario_backup() {
 	stack_running demo-stack || fail 'demo-stack is not running after the approved backup'
 	out=$(qd_fails --agent stack backup create demo-stack) || fail "stack backup create with --agent as root succeeded: $out"
 	printf '%s' "$out" | grep -q -- '--kind stack-backup' || fail "the refusal does not name the kind stack-backup: $out"
+	step 'a cleanup of the expired data proposed without sudo runs for one service only and leaves the backups'
+	sc_before=$(backup_ids demo-stack | tr '\n' ' ')
+	sc_id=$(prop_submit storage-clean '{}' --engine system --reason 'e2e: free the expired logs') || fail "proposal submit --kind storage-clean failed: $sc_id"
+	sh_id=$(prop_submit host-storage-clean '{}') || fail "proposal submit --kind host-storage-clean failed: $sh_id"
+	out=$(prop_approve "$sc_id") || fail "proposal approve of the cleanup failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$sc_id" '.proposal == $p and .service == "system"' >/dev/null || fail "the result of the cleanup is not the one of the system engine: $out"
+	prop_is "$sh_id" open || fail "the cleanup of the deploy service closed the proposal of the host: $(prop_state "$sh_id")"
+	out=$(prop_approve "$sh_id") || fail "proposal approve of the host cleanup failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$sh_id" '.proposal == $p and .service == "host"' >/dev/null || fail "the result of the cleanup is not the one of the host: $out"
+	prop_is "$sc_id" applied && prop_is "$sh_id" applied || fail 'a cleanup proposal is not applied'
+	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$sc_before" ] || fail "a cleanup changed the backups: $(qd stack backup list demo-stack)"
+	out=$(qd_fails --agent storage clean --yes) || fail "storage clean with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind host-storage-clean' || fail "the refusal does not name the kind host-storage-clean: $out"
 	log "scenario: backup $b4 was proposed without sudo and made after the approval of $pa_id"
 }
 

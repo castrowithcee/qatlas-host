@@ -15,19 +15,21 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The kinds stack-backup, notify-test, host-notify-test and window-reset each propose one command that otherwise
+// The kinds stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean and
+// hook-service-refresh each propose one command that otherwise
 // takes sudo. They are approved through `sudo qhost proposal approve` like a move: the question shows what the
 // command does now, and the command reads the proposal and the effect again before it acts.
 
 // isServiceCmdKind says the kind proposes one command of a service.
 func isServiceCmdKind(kind string) bool {
 	return kind == control.ProposalKindStackBackup || kind == control.ProposalKindNotifyTest ||
-		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindWindowReset
+		kind == control.ProposalKindHostNotifyTest || kind == control.ProposalKindWindowReset || isCleanKind(kind)
 }
 
 // isHostChannelKind says the host service keeps the proposal and it is shown with the channels of the host.
 func isHostChannelKind(kind string) bool {
-	return kind == control.ProposalKindHostNotifyChannel || kind == control.ProposalKindHostNotifyTest
+	return kind == control.ProposalKindHostNotifyChannel || kind == control.ProposalKindHostNotifyTest ||
+		kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh
 }
 
 // serviceCmdEffect is what an action kind finds now: the backups of the stack, the channel to test or the own window.
@@ -36,6 +38,7 @@ type serviceCmdEffect struct {
 	backups int
 	channel control.NotifyChannelInfo
 	window  control.WindowResult
+	hook    HookServiceInfo
 }
 
 // errServiceCmdGone says what the proposal names does not exist any more or has nothing to change.
@@ -53,9 +56,8 @@ func serviceCmdKindContent(eff *kindEffect, content json.RawMessage) ([]byte, bo
 		eff.stack = c.Stack
 		raw, _ := json.Marshal(c)
 		return raw, true
-	case control.ProposalKindWindowReset:
-		var c control.ProposalWindowReset
-		if json.Unmarshal(content, &c) != nil || !strings.HasPrefix(strings.TrimSpace(string(content)), "{") {
+	case control.ProposalKindWindowReset, control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
+		if strings.TrimSpace(string(content)) != "{}" {
 			return nil, false
 		}
 		return []byte("{}"), true
@@ -94,6 +96,10 @@ func serviceCmdKindEffect(ctx context.Context, b Backend, eff *kindEffect) error
 		}
 		eff.act.window = w
 		eff.changes = []approval.Change{{Path: "window", After: windowText(w)}}
+	case control.ProposalKindStorageClean, control.ProposalKindHostStorageClean:
+		// It acts on what the retention says at the moment it runs, which no read now can fix, so the effect has no value.
+	case control.ProposalKindHookRefresh:
+		return hookRefreshKindEffect(ctx, b, eff)
 	default:
 		list, err := b.Notifications(ctx)
 		if err != nil {
@@ -126,6 +132,8 @@ func (m *Model) serviceCmdContentLines(eff *kindEffect, width int) []string {
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropStack, eff.stack), width)
 	case control.ProposalKindWindowReset:
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropActNoContent), width)
+	case control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
+		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(cleanTexts[eff.kind].content), width)
 	}
 	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropActChannel, eff.act.name), width)
 }
@@ -139,6 +147,8 @@ func (m *Model) serviceCmdEffectLines(eff *kindEffect, width int) []string {
 		return append(lines, m.wrapped(detailIndent, kittui.StyleWarn, t.Lookup(textPropActBackupKeep, a.backups), width)...)
 	case control.ProposalKindWindowReset:
 		return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropActWindow, windowText(a.window)), width)
+	case control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
+		return m.cleanEffectLines(eff, width)
 	}
 	return m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropActTest, a.channel.Name, a.channel.Type, m.channelTarget(a.channel)), width)
 }
@@ -161,6 +171,9 @@ func (m *Model) serviceCmdKindWord(kind string) (string, bool) {
 	id, ok := map[string]kittui.TextID{control.ProposalKindStackBackup: textPropKindBackup,
 		control.ProposalKindNotifyTest: textPropKindTest, control.ProposalKindHostNotifyTest: textPropKindHostTest,
 		control.ProposalKindWindowReset: textPropKindReset}[kind]
+	if c, found := cleanTexts[kind]; found {
+		return m.text.Lookup(c.word), true
+	}
 	return m.text.Lookup(id), ok
 }
 
@@ -168,6 +181,9 @@ func (m *Model) serviceCmdKindWord(kind string) (string, bool) {
 func (m *Model) askServiceCmdSudo(eff *kindEffect, shown *proposalCtx) {
 	t, id := m.text, kittui.Escape(proposalShort(shown.id))
 	question := t.Lookup(textAskPropReset, id)
+	if c, ok := cleanTexts[eff.kind]; ok {
+		question = t.Lookup(c.ask, id)
+	}
 	switch eff.kind {
 	case control.ProposalKindStackBackup:
 		question = t.Lookup(textAskPropBackup, id, kittui.Escape(eff.stack))
@@ -196,6 +212,8 @@ func (m *Model) serviceCmdDone(res kindApplied, done func(text string, details .
 	case control.ProposalKindWindowReset:
 		m.set.window = part{}
 		done(t.Lookup(textDonePropReset))
+	case control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
+		done(t.Lookup(cleanTexts[eff.kind].done))
 	default:
 		done(t.Lookup(textDonePropTest, eff.act.name))
 	}

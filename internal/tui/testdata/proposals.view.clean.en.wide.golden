@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ N reject ] [ A approve ]
+  storage cleanup                                                                                                 p-0040
+                                                                                                                        
+  why proposed: disk is filling up                                                                                      
+                                                                                                                        
+  from       ana (1001)                                                                                                 
+  submitted  10-30 15:00                                                                                                
+  expires    11-13 15:00                                                                                                
+  state      open                                                                                                       
+                                                                                                                        
+  Proposed                                                                                                              
+    No further content: the proposal asks to delete the expired data of the deploy service of this engine.              
+                                                                                                                        
+  Effect if applied now                                                                                                 
+    Expired logs and history entries of the deploy service of this engine (action log, service log, release note cache) 
+    are deleted for good, as each store would delete them itself at its next write. Entries inside their retention are  
+    kept. A deleted entry cannot be restored. Backups, run history, channels and settings are not touched.              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions                                               ↑/↓ scroll

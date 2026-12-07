@@ -1,7 +1,8 @@
 package control
 
 // The kinds that propose one command of an existing service that otherwise takes sudo: a backup of a stack, a
-// test message through a channel and the removal of the own maintenance window. Each content names only what
+// test message through a channel, the removal of the own maintenance window, the cleanup of the expired data of
+// a service and the refresh of the webhook receiver. Each content names only what
 // the command takes; the reason of the proposal is the Reason of ProposalSubmitArgs. Approving runs the command
 // of the same name by hand.
 const (
@@ -16,6 +17,15 @@ const (
 	// ProposalKindWindowReset proposes WindowResetCommand for the deploy service that stores it; its content is a
 	// ProposalWindowReset.
 	ProposalKindWindowReset = "window-reset"
+	// ProposalKindStorageClean proposes StorageCleanupCommand for the deploy service that stores it; its content is a
+	// ProposalStorageClean.
+	ProposalKindStorageClean = "storage-clean"
+	// ProposalKindHostStorageClean proposes StorageCleanupCommand for the host service; its content is a
+	// ProposalStorageClean. The host service keeps these proposals.
+	ProposalKindHostStorageClean = "host-storage-clean"
+	// ProposalKindHookRefresh proposes the refresh of the webhook receiver to the unit of the program; its content is
+	// a ProposalHookRefresh. The host service keeps these proposals.
+	ProposalKindHookRefresh = "hook-service-refresh"
 )
 
 // ProposalStackBackup is the content of a proposal of kind ProposalKindStackBackup: a stack the service deploys.
@@ -31,3 +41,10 @@ type ProposalNotifyTest struct {
 
 // ProposalWindowReset is the content of a proposal of kind ProposalKindWindowReset. It has no member.
 type ProposalWindowReset struct{}
+
+// ProposalStorageClean is the content of a proposal of kind ProposalKindStorageClean or
+// ProposalKindHostStorageClean. It has no member: the service applies the retention of its own stores.
+type ProposalStorageClean struct{}
+
+// ProposalHookRefresh is the content of a proposal of kind ProposalKindHookRefresh. It has no member.
+type ProposalHookRefresh struct{}

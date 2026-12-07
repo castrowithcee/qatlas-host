@@ -50,6 +50,8 @@ var proposalKindOf = map[string][]string{
 	"stack backup create":   {control.ProposalKindStackBackup},
 	"notify test":           {control.ProposalKindHostNotifyTest, control.ProposalKindNotifyTest},
 	"window reset":          {control.ProposalKindWindowReset},
+	"storage clean":         {control.ProposalKindHostStorageClean, control.ProposalKindStorageClean},
+	"hook-service refresh":  {control.ProposalKindHookRefresh},
 }
 
 // rootGuarded returns the command lines that have a tool entry of the class change or root.
