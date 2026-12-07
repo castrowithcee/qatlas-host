@@ -731,6 +731,34 @@ func TestInputsOfMatchesTheDeployCall(t *testing.T) {
 	}
 }
 
+func TestExtraComposeFilesComeLast(t *testing.T) {
+	st := newStack(t, true)
+	extra := filepath.Join(t.TempDir(), "net.yml")
+	st.ExtraComposeFiles = []string{extra}
+	x := &Executor{}
+	c, err := x.command(st, st.Name, 0, "ps")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := append(globalArgs(st), "-f", extra, "ps")
+	if strings.Join(c.Args, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("args = %q, want %q", c.Args, want)
+	}
+	in, err := InputsOf(st)
+	if err != nil || in.ComposeFiles[len(in.ComposeFiles)-1] != extra {
+		t.Fatalf("inputs = %+v, %v", in, err)
+	}
+	for _, bad := range []string{"", "net.yml", "/a/../net.yml", "/a//net.yml", "-/net.yml", "/a/n\x00.yml", "/a/n\n.yml", "/a/n\x7f.yml"} {
+		st.ExtraComposeFiles = []string{bad}
+		if _, err := x.command(st, st.Name, 0, "ps"); err == nil {
+			t.Errorf("extra file %q accepted", bad)
+		}
+		if _, err := InputsOf(st); err == nil {
+			t.Errorf("InputsOf accepted %q", bad)
+		}
+	}
+}
+
 func TestHTTPCheckJudgesBodyText(t *testing.T) {
 	const secret = "tok-ZZ-demo-secret"
 	long := strings.Repeat("a", 64<<10) + "late-marker"

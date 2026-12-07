@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/credhelper"
 	"github.com/castrowithcee/qatlas-host/internal/idmap"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -83,6 +84,9 @@ type Executor struct {
 	// IDMaps, when set, returns the UID and GID mapping of the engine's containers instead of reading it
 	// through a helper container; tests replace it.
 	IDMaps func(ctx context.Context, log Logger) (uid, gid idmap.Map, err error)
+	// Joins, when set, adds the file that joins a stack to its proxy network as the last compose file of every
+	// call of a stack that has one. A nil Joins leaves every call as it is.
+	Joins *appnet.Store
 }
 
 func orDefault(d, def time.Duration) time.Duration {
@@ -99,6 +103,9 @@ func (x *Executor) Pull(ctx context.Context, st stacks.Stack, log Logger) error 
 
 // Up starts the stack detached and removes containers of services that are gone.
 func (x *Executor) Up(ctx context.Context, st stacks.Stack, log Logger) error {
+	if err := x.EnsureProxyNetwork(ctx, st, log); err != nil {
+		return err
+	}
 	return x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--remove-orphans")
 }
 
@@ -205,6 +212,10 @@ func (x *Executor) command(st stacks.Stack, project string, maxOutput int, words
 	if !projectName.MatchString(project) {
 		return Command{}, fmt.Errorf("stack name %q is not a valid Compose project name (lowercase letters, digits, - and _)", project)
 	}
+	st, err := x.Joins.With(st)
+	if err != nil {
+		return Command{}, fmt.Errorf("stack %s: %w", st.Name, err)
+	}
 	dir, envFiles, secretsSetName, err := inputsOf(st)
 	if err != nil {
 		return Command{}, err
@@ -218,6 +229,9 @@ func (x *Executor) command(st stacks.Stack, project string, maxOutput int, words
 		args = append(args, "--env-file", f)
 	}
 	for _, f := range st.ComposeFiles {
+		args = append(args, "-f", f)
+	}
+	for _, f := range st.ExtraComposeFiles {
 		args = append(args, "-f", f)
 	}
 	args = append(args, words...)
@@ -244,6 +258,11 @@ func inputsOf(st stacks.Stack) (dir string, envFiles []string, secretsSetName bo
 	for _, f := range st.ComposeFiles {
 		if err := composeFileName(f); err != nil {
 			return "", nil, false, fmt.Errorf("compose file %q: %w", f, err)
+		}
+	}
+	for _, f := range st.ExtraComposeFiles {
+		if err := extraComposeFileName(f); err != nil {
+			return "", nil, false, fmt.Errorf("extra compose file %q: %w", f, err)
 		}
 	}
 	return dir, envFiles, secretsSetName, nil
@@ -277,6 +296,7 @@ func InputsOf(st stacks.Stack) (DeployInputs, error) {
 	for _, f := range st.ComposeFiles {
 		in.ComposeFiles = append(in.ComposeFiles, filepath.Join(dir, f))
 	}
+	in.ComposeFiles = append(in.ComposeFiles, st.ExtraComposeFiles...)
 	return in, nil
 }
 
@@ -289,6 +309,19 @@ func composeFileName(f string) error {
 		return errors.New("not a relative path inside the stack folder")
 	case filepath.Clean(f) != f || f == ".." || strings.HasPrefix(f, "../"):
 		return errors.New("path must be clean and stay inside the stack folder")
+	}
+	return nil
+}
+
+// extraComposeFileName accepts only a clean absolute path without control characters.
+func extraComposeFileName(f string) error {
+	if !filepath.IsAbs(f) || filepath.Clean(f) != f || strings.HasPrefix(f, "-") {
+		return errors.New("not a clean absolute path")
+	}
+	for _, r := range f {
+		if r < 0x20 || r == 0x7f {
+			return errors.New("path contains a control character")
+		}
 	}
 	return nil
 }
