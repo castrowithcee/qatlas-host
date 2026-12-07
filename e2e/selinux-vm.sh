@@ -161,8 +161,9 @@ prepare_vm() {
 
 # avc_new prints the SELinux records of the audit log after the last one it printed, on its first call all since the
 # boot.
+# ausearch reads standard input instead of the log when that is not a terminal, as over ssh -n; --input-logs prevents it.
 avc_new() {
-	out=$(vm "ausearch -m $avc_types -i --checkpoint /root/qhost-e2e-avc.checkpoint 2>&1; echo rc=\$?") ||
+	out=$(vm "ausearch --input-logs -m $avc_types -i --checkpoint /root/qhost-e2e-avc.checkpoint 2>&1; echo rc=\$?") ||
 		fail 'cannot read the audit log'
 	rc=${out##*rc=}
 	out=${out%rc=*}
@@ -173,9 +174,9 @@ avc_new() {
 	esac
 }
 
-# check_avc_detection requires the audit check to see a denial record, so a clean result means something. The kernel
-# does not log the denial of runcon below, so a USER_AVC record with a marker stands in for it, written through the
-# audit library like the policy server writes its denials.
+# check_avc_detection requires the audit check to see a denial record, so a clean result means something. A USER_AVC
+# record with a marker, written through the audit library like the policy server writes its denials, is a known record
+# that does not depend on what the policy audits.
 check_avc_detection() {
 	avc_new >>"$work/violations"
 	if vm 'runcon system_u:system_r:httpd_t:s0 /usr/bin/true' 2>/dev/null; then
@@ -247,7 +248,7 @@ cleanup() {
 	rc=$?
 	if [ "$rc" -ne 0 ] && [ -n "${ssh_ready:-}" ] && [ -z "${avc_reported:-}" ]; then
 		log 'SELinux records since the boot, for the diagnosis (the one with qhost-e2e-selfcheck is the self-check):'
-		vm "ausearch -m $avc_types -i 2>&1" || true
+		vm "ausearch --input-logs -m $avc_types -i 2>&1" || true
 		log 'journal of the qhost units:'
 		vm 'journalctl --no-pager -n 60 -u qhost -u qhost-deploy' || true
 	fi
