@@ -72,6 +72,25 @@ func TestTasksRunOneAfterAnother(t *testing.T) {
 	}
 }
 
+func TestReleaseBeforeTheLookIsNotAnUnknownHolder(t *testing.T) {
+	l := testLine(t)
+	first := take(t, l, Window, time.Now().Add(time.Minute))
+	// The holder releases the line after the failed bind and before the look at it.
+	l.ask = func(name string, by time.Time) Kind {
+		first.Release()
+		return holder(name, by)
+	}
+	var seen []Kind
+	second, err := l.Take(context.Background(), Window, time.Now().Add(time.Minute), func(k Kind) { seen = append(seen, k) })
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer second.Release()
+	if !second.Held() || second.Late || len(second.For) != 0 || len(seen) != 0 {
+		t.Fatalf("second = %+v, seen %v; want held without waiting for anyone", second, seen)
+	}
+}
+
 func TestDeadlineEndsTheWait(t *testing.T) {
 	l := testLine(t)
 	take(t, l, Backup, time.Now().Add(time.Minute))
