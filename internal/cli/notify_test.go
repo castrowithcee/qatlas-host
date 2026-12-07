@@ -167,14 +167,19 @@ func TestNotifyAddDigestSettings(t *testing.T) {
 		}
 		return stdout
 	}
-	// The flags set both settings; without them the channel has the defaults; list shows them.
-	mustContain(t, add("digest", "--digest-wait", "90", "--immediate-events", "recovery-failed,failed"), "90", "failed,recovery-failed")
-	mustContain(t, add("plain"), "DIGEST_WAIT", "60", "rollback-failed,recovery-failed")
+	// The flag sets the immediate events; list shows them and no wait.
+	mustContain(t, add("immediate", "--immediate-events", "recovery-failed,failed"), "failed,recovery-failed")
+	if strings.Contains(add("plain"), "DIGEST_WAIT") {
+		t.Fatal("the add shows a wait")
+	}
 	_, listed, _ := run(t, "notify", "list", "--engine", "system")
-	mustContain(t, listed, "DIGEST_WAIT", "IMMEDIATE_EVENTS", "90")
-	// A webhook refuses a wait.
-	if code, _, _ := runWithStdin(t, hook.URL+"/h\nsigning-key-demo\n", "notify", "add", "--engine", "system", "hook", "--type", "webhook", "--digest-wait", "5"); code == 0 {
-		t.Fatal("a webhook with a wait is added")
+	mustContain(t, listed, "IMMEDIATE_EVENTS", "failed,recovery-failed")
+	if strings.Contains(listed, "DIGEST_WAIT") {
+		t.Fatalf("the list shows a wait: %q", listed)
+	}
+	// The wait of earlier releases is still a flag: it is accepted and has no effect.
+	if code, stdout, stderr := runWithStdin(t, hook.URL+"/h\n", "notify", "add", "--engine", "system", "old", "--type", "slack", "--digest-wait", "5"); code != 0 || !strings.Contains(stdout+stderr, "no effect") {
+		t.Fatalf("a script with the old flag: code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 }
 

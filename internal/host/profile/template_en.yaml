@@ -1,0 +1,48 @@
+# qhost profile, format version 1.
+#
+# A profile says what a host should look like. Fill it in, then check it:
+#   qhost profile check <file>
+# Checking only reads this text. It changes nothing on the host and needs no root.
+# Delete the entries you do not want. Today qhost checks every entry but cannot
+# apply them yet, so check reports each valid entry as "not-supported-yet".
+
+# The version of this file format. Keep it as the first line.
+format: 1
+
+# The administrator who logs in with an SSH key and may use sudo.
+admin:
+  user: admin
+  # At least one public key (one line each, as in authorized_keys). Never a private key.
+  keys:
+    - "<paste your public SSH key here>"
+  # Only for a one-time setup file, checked with: qhost profile check --setup <file>
+  # qhost sets the password, stores it nowhere and never prints it. It serves sudo only,
+  # you log in with the key. Leave it out of every profile you share or keep.
+  # password: "<one-time password>"
+
+# How SSH is secured.
+ssh:
+  # true: log in with a key only, no password, no root login.
+  harden: true
+  # A number from 1 to 65535, or "random" for a random port from a sensible range
+  # instead of the well-known 22.
+  port: random
+
+# Which ports stay open. Everything else is closed.
+firewall:
+  ports:
+    - port: 443
+      proto: tcp          # tcp (default) or udp
+      reason: "web traffic"   # say why it is open
+
+# Install security updates automatically.
+updates:
+  automatic: true
+
+# Recipes to install, by name.
+# recipes:
+#   - example-recipe
+
+# Purpose areas to show: only "deploy" exists today.
+# areas:
+#   - deploy

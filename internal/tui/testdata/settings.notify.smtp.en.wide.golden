@@ -22,11 +22,11 @@
   To               │ empty                                                                                             │
                    ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
                    ╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
-  Wait (seconds)   │ 60                                                                                                │
+  Immediate events │  [ ] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed            │
+                   │  [ ] recovered  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready     │
+                   │  [ ] ready  [ ] check-failed                                                                      │
                    ╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 F2 save  esc discard  F9 help  F4 actions                                       tab next field  shift+tab previous field

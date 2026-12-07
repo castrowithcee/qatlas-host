@@ -40,9 +40,6 @@ func changedChannel(c notifier.Channel, a control.NotifySetArgs) notifier.Channe
 	if a.SendLogs != nil {
 		c.SendLogs = *a.SendLogs
 	}
-	if a.DigestWait != nil {
-		c.DigestWait = *a.DigestWait
-	}
 	if len(a.ImmediateEvents) > 0 {
 		c.ImmediateEvents = a.ImmediateEvents
 	}
