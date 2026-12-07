@@ -22,11 +22,11 @@
   Empfänger            │ leer                                                                                          │
                        ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
                        ╭───────────────────────────────────────────────────────────────────────────────────────────────╮
-  Wartezeit (Sekunden) │ 60                                                                                            │
+  Sofortige Ereignisse │  [ ] succeeded  [ ] failed  [ ] rolled-back  [ ] rollback-failed  [ ] container-failed        │
+                       │  [ ] recovered  [ ] recovery-failed  [ ] update-available  [ ] patch-available  [ ] not-ready │
+                       │  [ ] ready  [ ] check-failed                                                                  │
                        ╰───────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen                             tab Nächstes Feld  shift+tab Voriges Feld

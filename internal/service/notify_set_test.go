@@ -61,14 +61,15 @@ func TestNotifySetChangesSettingsAndKeepsSecretsAndTheRest(t *testing.T) {
 	}
 	before := credentialNames(t, h)
 
-	res := notifySet(t, h, control.NotifySetArgs{Name: "chat", DigestWait: intPtr(0)})
-	if res.DigestWait != 0 || !res.SendLogs || !slices.Equal(res.Events, []string{"failed", "rollback-failed"}) ||
-		!slices.Equal(res.ImmediateEvents, []string{"rollback-failed"}) {
-		t.Fatalf("only the wait may change: %+v", res)
+	// An older client may still send the wait: it is accepted and changes nothing.
+	res := notifySet(t, h, control.NotifySetArgs{Name: "chat", DigestWait: intPtr(0), ImmediateEvents: []string{"failed"}})
+	if !res.SendLogs || !slices.Equal(res.Events, []string{"failed", "rollback-failed"}) ||
+		!slices.Equal(res.ImmediateEvents, []string{"failed"}) {
+		t.Fatalf("only the immediate events may change: %+v", res)
 	}
 	// Narrowing the events drops the immediate event the channel no longer receives.
 	res = notifySet(t, h, control.NotifySetArgs{Name: "chat", Events: []string{"succeeded"}})
-	if !slices.Equal(res.Events, []string{"succeeded"}) || len(res.ImmediateEvents) != 0 || res.DigestWait != 0 {
+	if !slices.Equal(res.Events, []string{"succeeded"}) || len(res.ImmediateEvents) != 0 {
 		t.Fatalf("events: %+v", res)
 	}
 	off := false
@@ -101,7 +102,7 @@ func TestNotifySetChangesTheTargetOfAnSMTPChannel(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !slices.Equal(res.To, set.To) || res.Port != 2525 || res.Security != "tls" || res.Host != "mail.example.test" ||
-		res.From != "qhost@example.test" || res.User != "qhost" || res.DigestWait != 60 {
+		res.From != "qhost@example.test" || res.User != "qhost" {
 		t.Fatalf("result = %+v", res)
 	}
 	if !slices.Contains(credentialNames(t, h), "notify.mail") {
@@ -117,8 +118,6 @@ func TestNotifySetRefusesWhatAddRefusesAndWhatCannotChange(t *testing.T) {
 		t.Fatal(err)
 	}
 	for name, args := range map[string]control.NotifySetArgs{
-		"webhook with a wait":          {Name: "hook", DigestWait: intPtr(5)},
-		"wait too long":                {Name: "chat", DigestWait: intPtr(601)},
 		"unknown event":                {Name: "chat", Events: []string{"nonsense"}},
 		"immediate event not received": {Name: "chat", Events: []string{"failed"}, ImmediateEvents: []string{"succeeded"}},
 		"setting of another type":      {Name: "chat", Host: "mail.example.test"},
@@ -126,11 +125,11 @@ func TestNotifySetRefusesWhatAddRefusesAndWhatCannotChange(t *testing.T) {
 	} {
 		before := listChannel(t, h, args.Name)
 		wantCode(t, h.call(control.NotifySetCommand, args, nil), control.CodeInvalid)
-		if after := listChannel(t, h, args.Name); !slices.Equal(before.Events, after.Events) || before.DigestWait != after.DigestWait {
+		if after := listChannel(t, h, args.Name); !slices.Equal(before.Events, after.Events) || !slices.Equal(before.ImmediateEvents, after.ImmediateEvents) {
 			t.Errorf("%s: a refused change was stored: %+v became %+v", name, before, after)
 		}
 	}
-	wantCode(t, h.call(control.NotifySetCommand, control.NotifySetArgs{Name: "missing", DigestWait: intPtr(1)}, nil), control.CodeNoSuchChannel)
+	wantCode(t, h.call(control.NotifySetCommand, control.NotifySetArgs{Name: "missing", ImmediateEvents: []string{"failed"}}, nil), control.CodeNoSuchChannel)
 	// Name and type are not arguments, and neither is a secret.
 	wantCode(t, h.call(control.NotifySetCommand, map[string]any{"name": "chat", "type": "webhook"}, nil), control.CodeBadRequest)
 	wantCode(t, h.call(control.NotifySetCommand, map[string]any{"name": "chat", "secret": hookToken}, nil), control.CodeBadRequest)
@@ -146,14 +145,14 @@ func TestNotifySetChangesAChannelTakenOverFromFormat4(t *testing.T) {
 		t.Fatal(err)
 	}
 	h.run(nil)
-	if got := listChannel(t, h, "chat"); got.DigestWait != 60 {
+	if got := listChannel(t, h, "chat"); got.Name != "chat" || len(got.ImmediateEvents) != 0 {
 		t.Fatalf("taken over: %+v", got)
 	}
 	var res control.NotifyChannelInfo
-	if err := h.call(control.NotifySetCommand, control.NotifySetArgs{Name: "chat", DigestWait: intPtr(300)}, &res); err != nil {
+	if err := h.call(control.NotifySetCommand, control.NotifySetArgs{Name: "chat", ImmediateEvents: []string{"recovery-failed"}}, &res); err != nil {
 		t.Fatal(err)
 	}
-	if res.DigestWait != 300 || !slices.Equal(res.ImmediateEvents, []string{"recovery-failed"}) {
+	if !slices.Equal(res.ImmediateEvents, []string{"recovery-failed"}) {
 		t.Fatalf("result = %+v", res)
 	}
 	raw, _ := os.ReadFile(filepath.Join(h.state, "notify.json"))

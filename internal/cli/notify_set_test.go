@@ -39,10 +39,10 @@ func TestNotifySetErrors(t *testing.T) {
 		args []string
 		want string
 	}{
-		"webhook wait":   {[]string{"notify", "set", "--engine", "system", "one", "--digest-wait", "5"}, "webhook"},
-		"unknown":        {[]string{"notify", "set", "--engine", "system", "missing", "--digest-wait", "5"}, "no such channel"},
+		"not received":   {[]string{"notify", "set", "--engine", "system", "one", "--events", "failed", "--immediate-events", "succeeded"}, "receive"},
+		"unknown":        {[]string{"notify", "set", "--engine", "system", "missing", "--immediate-events", "failed"}, "no such channel"},
 		"nothing":        {[]string{"notify", "set", "--engine", "system", "one"}, "without a setting"},
-		"no name":        {[]string{"notify", "set", "--engine", "system", "--digest-wait", "5"}, "channel name"},
+		"no name":        {[]string{"notify", "set", "--engine", "system", "--immediate-events", "failed"}, "channel name"},
 		"secret as flag": {[]string{"notify", "set", "--engine", "system", "one", "--secret", "x"}, "unknown flag"},
 	} {
 		code, _, stderr := run(t, c.args...)

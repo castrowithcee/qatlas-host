@@ -486,12 +486,15 @@ or_notify_extended() {
 }
 
 # or_notify_logs_off checks that the channels of $old_release have the log-lines setting off after the update: list
-# shows send_logs=on only for a channel that has it on.
+# shows send_logs=on only for a channel that has it on, and that it shows no quiet time. $old_release cannot add a
+# channel with one (no release has had it), so the unit tests cover the load of such a file.
 or_notify_logs_off() {
 	step 'the channels added by the old release have the container log lines off after the update'
 	out=$(qd_stdout notify list --engine system) || fail "notify list failed after the update: $out"
 	printf '%s\n' "$out" | grep -q '^oldhook ' || fail "the channel oldhook is gone after the update: $out"
 	if printf '%s\n' "$out" | grep -q 'send_logs'; then fail "a channel of $old_release has send_logs on after the update: $out"; fi
+	# The quiet time per channel is gone from the program; no channel shows one, whatever an earlier file held.
+	if printf '%s\n' "$out" | grep -qi 'digest'; then fail "a channel shows a digest wait after the update: $out"; fi
 }
 
 # or_test_count prints how many test messages the webhook receiver recorded; or_test_more succeeds when it recorded
