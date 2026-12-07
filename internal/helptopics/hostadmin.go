@@ -16,6 +16,8 @@ Reading:
   qhost host updates
   qhost host folder <path>
   sudo qhost host file <path>
+  qhost host auth-events [--since <duration or time>]
+  qhost host ssh-keys
 
 host updates lists the packages with a newer version, security updates first, and the packages the system holds back with the reason. It also shows how old the package list is and whether a restart is needed. It only reads, and on a system without a supported package manager it says so.
 
@@ -26,6 +28,8 @@ Whether an account is locked or expired and which SSH keys it has are only reada
 host file reads as root and changes nothing: a folder is listed with name, kind (file, folder, link or other), size, owner, group, permissions and modification time of each entry, a link with its target as text. A file shows the same and its content; a file over 1 MiB or with binary content (a NUL byte or no valid UTF-8) shows only that, with too_large or binary set and an empty content. A link is never followed, neither on the way nor as the path itself.
 
 A folder or file shows owner, group and the level of owner, group and others: nothing, read, or read and write. For a directory read and write both need the right to enter it; write without read counts as nothing. It also shows whether ACLs are set, the special bits setuid, setgid and sticky, and whether the path is protected: /, /etc, /usr, /boot, /proc, /sys and everything below the last five. Links and .. are resolved before that check.
+
+auth-events and ssh-keys read what only root can read, without sudo: the host service asks the root helper, a locked-down process that systemd starts as root for each request through the socket /run/qhost-helper.sock (only root and the user qhost may connect). auth-events lists the finished SSH login attempts since a time (default 24h, at most 31 days) with time, user, address, key fingerprint, success and whether the login was for root, never a log line. ssh-keys lists the user and fingerprint of each key in the authorized_keys files of the local users, never the key. Each run is an entry in the action log (qhost audit) with the task and the result, never the answer. The helper is set up by sudo qhost update migrate, which every update runs; sudo qhost doctor checks its units.
 
 Changing:
   sudo qhost host apply <action> [args...] --confirm

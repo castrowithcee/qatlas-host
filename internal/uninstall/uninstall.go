@@ -167,7 +167,7 @@ func (p Plan) Apply(ctx context.Context) error {
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
-		deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir()}
+		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir()}
 	for _, i := range instances {
 		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
 	}
@@ -277,7 +277,9 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		return nil
 	}
 
-	units := map[string]string{hostService: hostUnitPath, deployService: deployUnitPath, hookService: deploysetup.HookUnitPath()}
+	// The socket of the root helper stops first, so that no new helper process starts while the rest goes.
+	units := map[string]string{hostService: hostUnitPath, deployService: deployUnitPath, hookService: deploysetup.HookUnitPath(),
+		deploysetup.HelperSocket: deploysetup.HelperSocketPath()}
 	var reload bool
 	// The turn units are started by a service of the system and stopped with it; stop what runs before the file goes.
 	if ok, err := exists(deploysetup.HeavyTurnUnitPath()); err != nil {
@@ -286,7 +288,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		command("systemctl", "stop", "qhost-heavy-turn@*.service")
 		reload = true
 	}
-	for _, name := range []string{hookService, deployService, hostService} {
+	for _, name := range []string{deploysetup.HelperSocket, hookService, deployService, hostService} {
 		ok, err := exists(units[name])
 		if err != nil {
 			return Plan{}, err
@@ -296,7 +298,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			reload = true
 		}
 	}
-	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath()} {
+	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()} {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}

@@ -162,6 +162,12 @@ func TestArchitecture(t *testing.T) {
 			Hint:  "the read model of the host sits below the changes and imports nothing of the module",
 		},
 		{
+			Name:  "root-helper-sees-hostadmin-only",
+			Files: archtest.Files{Under: []string{"internal/host/roothelper"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/host/hostadmin"),
+			Hint:  "the root helper runs as root and reaches the host only through the read model, so its reach stays the fixed task list",
+		},
+		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/host/hostadmin", "internal/formatnum", "internal/formatnum/formatnumtest"),
@@ -208,9 +214,9 @@ func hostRules() []archtest.Rule {
 			Files: archtest.Files{Under: []string{"internal/hostservice"}, Tests: archtest.WithTests},
 			Check: archtest.AllowImports("internal/control", "internal/client", "internal/channeltest", "internal/admins", "internal/host/auditlog",
 				"internal/logview", "internal/proposals", "internal/host/hostproposal", "internal/host/usage", "internal/host/usagehistory", "internal/tools", "internal/notifier", "internal/credentials",
-				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/testwait"),
+				"internal/eventdrop", "internal/nofollow", "internal/formatnum", "internal/hostvault", "internal/host/roothelper", "internal/testwait"),
 			Hint: "the host service knows the wire protocol, the administrator check, the action log with its shared log views, the shared proposal store, the check of host proposals, the usage history store, " +
-				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, and nothing else of the deploy part or the command surface; " +
+				"the shared notification channels with their credential store and its vault and the drop folders of the deploy instances with the reading that follows no link, the client of the root helper, and nothing else of the deploy part or the command surface; " +
 				"it reaches the actions of the host only through that check, never the runner",
 		},
 		{

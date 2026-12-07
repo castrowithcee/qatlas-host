@@ -23,6 +23,7 @@ var notFunctions = map[string]string{
 	"heavy hold":             "holds a turn in the line of heavy tasks for a unit of the system until the unit ends",
 	"deploy-service prepare": "is the start step of the deploy service unit, which runs its transitions before it opens its channel",
 	"deploy-service started": "is the step after the start of the deploy service unit, which removes the account of earlier releases",
+	"root-helper":            "runs one task of the root helper on the connection its socket unit hands over",
 }
 
 // actingGroups are the commands that have subcommands and act on their own as well.

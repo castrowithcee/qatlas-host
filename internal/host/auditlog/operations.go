@@ -49,6 +49,11 @@ const (
 	// cleanup of expired data.
 	OperationStorageRead    = "storage.read"
 	OperationStorageCleanup = "storage.cleanup"
+
+	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
+	// name. The entry holds the result and its error code, never the arguments or the answer.
+	OperationHelperAuthEvents = "helper.auth-events"
+	OperationHelperSSHKeys    = "helper.ssh-keys"
 )
 
 // knownOperations is every action Validate accepts, so a new one is added here.
@@ -59,6 +64,7 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true,
+	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.
