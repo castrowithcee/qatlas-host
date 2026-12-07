@@ -81,6 +81,10 @@ type Config struct {
 	// empty turns the pickup off. eventdrop.DefaultRoot in production.
 	InstanceEvents string
 
+	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
+	// read; nil means it is not.
+	HookSetUp func() bool
+
 	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
 	// empty and 0 mean control.StationHome and root. Tests set them.
 	stationHome  string
@@ -123,7 +127,7 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 		now = time.Now
 	}
 	s := newServer(cfg, log, audit, now)
-	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown),
+	store := proposals.New(cfg.StateDir, cmp.Or(cfg.PasswdFile, admins.DefaultPasswdFile), now, log, normalizeProposal(hostproposal.Default(), s.commandSwitch.Enabled, s.channelKnown, cfg.HookSetUp),
 		proposals.IDPrefix(control.HostProposalIDPrefix))
 	if s.commands, s.actions, err = s.registry(store); err != nil {
 		return err
@@ -478,23 +482,4 @@ func linger(conn net.Conn) {
 	}
 	_ = conn.SetReadDeadline(time.Now().Add(lingerWait))
 	_, _ = io.Copy(io.Discard, io.LimitReader(conn, control.MaxRequestBytes))
-}
-
-// newHistory returns the collector for the configuration of the caller or the settings file. A file that
-// cannot be read leaves the history off with the reason, and the service goes on.
-func (s *server) newHistory(log *slog.Logger, cfg Config, now func() time.Time) *collector {
-	var histCfg usagehistory.Config
-	var settingsErr error
-	if cfg.History != nil {
-		histCfg = *cfg.History
-	} else if histCfg, settingsErr = s.historyCfg.Read(); settingsErr != nil {
-		log.Error("the settings file of the usage history cannot be used, the service goes on without a history",
-			"file", s.historyCfg.Path(), "error", settingsErr)
-		histCfg = usagehistory.Config{}
-	}
-	hist := newCollector(log, cfg.StateDir, now, histCfg, cfg.history)
-	if settingsErr != nil {
-		hist.offErr = historySettingsError(s.historyCfg.Path(), settingsErr)
-	}
-	return hist
 }

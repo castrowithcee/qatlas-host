@@ -114,17 +114,9 @@ func newHookRefreshCommand(program *cobracli.Program) *cobra.Command {
 			"/etc/systemd/system overrides the installed one. Without the setup it changes nothing. Needs root.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
-			if deploySetup.euid() != 0 {
-				return &cli.Failure{Code: output.CodePermission, Message: "renewing the webhook receiver needs root; run with sudo",
-					NextStep: "Run the same command with sudo."}
-			}
-			res, err := deploySetup.host.RefreshHook(c.Context())
-			if res.Shadowed {
-				_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: a unit in /etc/systemd/system overrides the installed unit of %s\n", deploysetup.HookService)
-			}
+			res, err := runHookRefresh(c)
 			if err != nil {
-				return &cli.Failure{Code: output.CodeRuntime, Message: "hook-service refresh: " + err.Error(), Cause: err,
-					NextStep: "Fix the cause named in the message, then run the command again."}
+				return err
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{
 				{Name: "unit_written", Value: res.UnitWritten},
@@ -132,4 +124,22 @@ func newHookRefreshCommand(program *cobracli.Program) *cobra.Command {
 			}})
 		},
 	}
+}
+
+// runHookRefresh refreshes the webhook receiver in this process, which must be root: the command and the approval
+// of a proposal of the kind hook-service-refresh share it.
+func runHookRefresh(c *cobra.Command) (deploysetup.HookRefresh, error) {
+	if deploySetup.euid() != 0 {
+		return deploysetup.HookRefresh{}, &cli.Failure{Code: output.CodePermission, Message: "renewing the webhook receiver needs root; run with sudo",
+			NextStep: "Run the same command with sudo."}
+	}
+	res, err := deploySetup.host.RefreshHook(c.Context())
+	if res.Shadowed {
+		_, _ = fmt.Fprintf(c.ErrOrStderr(), "warning: a unit in /etc/systemd/system overrides the installed unit of %s\n", deploysetup.HookService)
+	}
+	if err != nil {
+		return res, &cli.Failure{Code: output.CodeRuntime, Message: "hook-service refresh: " + err.Error(), Cause: err,
+			NextStep: "Fix the cause named in the message, then run the command again."}
+	}
+	return res, nil
 }

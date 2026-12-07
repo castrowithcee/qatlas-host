@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers 6 Proposals[7 System]      
+  Users Groups Folders(Proposals)Changes Log Updates Control stations           
+────────────────────────────────────────────────────────────────────────────────
+  ⚠ Why proposed: “disk is filling up” Proposal h-0010 from ana                 
+                                                                                
+  Yes runs the command shown. It marks the proposal as approved, reads the      
+  proposal and what it acts on again, and then runs the same command as qhost   
+  does by hand. Nothing is done if either differs from what you saw. The result 
+  is kept on the proposal.                                                      
+  why proposed: disk is filling up                                              
+                                                                                
+  from       ana (1001)                                                         
+  submitted  10-30 15:00                                                        
+  expires    11-13 15:00                                                        
+  state      open                                                               
+                                                                                
+  Proposed                                                                      
+    No further content: the proposal asks to restart the webhook receiver with  
+    the unit of this program.                                                   
+                                                                                
+  Effect if applied now                                                         
+    The webhook receiver (listens on 127.0.0.1:8099, 2 hooks) is restarted, so  
+y approve  n/esc/enter close  ? help  k actions                ↑/↓ scroll  19/23

@@ -92,6 +92,9 @@ func scrubSecrets(text string, secrets ...string) string {
 // decodeKindApplied reads what `proposal approve` prints for the kind of eff.
 func decodeKindApplied(eff *kindEffect, r sudoRun) (kindApplied, bool) {
 	applied := kindApplied{eff: eff}
+	if isServiceCmdKind(eff.kind) {
+		return applied, decodeServiceCmdApplied(r)
+	}
 	switch eff.kind {
 	case control.ProposalKindStackSettings:
 		var v struct {

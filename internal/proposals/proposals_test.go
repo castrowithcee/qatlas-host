@@ -512,3 +512,31 @@ func TestStoredProposalOfAnUnknownKindIsReadAndNotSubmitted(t *testing.T) {
 		t.Fatalf("submit = %v", err)
 	}
 }
+
+// A proposal file of the first format has no reason and holds a kind that is known now. It is listed and shown,
+// and an approval for its fingerprint is accepted, so a host that updates keeps its open proposals.
+func TestStoredProposalOfTheFirstFormatIsRead(t *testing.T) {
+	h := newHarness(t)
+	const id = "p-0123456789abcdef"
+	file := `{"schema":1,"id":"` + id + `","kind":"` + control.ProposalKindStackHold + `","content":{"stack":"web","action":"pause","base":"off"},` +
+		`"fingerprint":"fp-first-format","submitter_uid":4100,"submitter_name":"example-admin","submitted":"2030-01-09T10:00:00Z","state":"open"}`
+	if err := os.MkdirAll(h.dir, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(h.dir, id+".json"), []byte(file), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got, err := h.show(id)
+	if err != nil || got.Kind != control.ProposalKindStackHold || got.State != control.ProposalOpen || got.Reason != "" ||
+		string(got.Content) != `{"stack":"web","action":"pause","base":"off"}` {
+		t.Fatalf("show = %+v, %v", got, err)
+	}
+	l, err := h.p.List(context.Background(), nil)
+	if res := l.(control.ProposalListResult); err != nil || len(res.Proposals) != 1 || len(res.Unreadable) != 0 {
+		t.Fatalf("list = %+v, %v", l, err)
+	}
+	raw, _ := json.Marshal(control.ProposalApproveArgs{ID: id, Fingerprint: "fp-first-format"})
+	if _, err := h.p.Approve(control.WithPeer(context.Background(), 0), raw); err != nil {
+		t.Fatalf("approve = %v", err)
+	}
+}

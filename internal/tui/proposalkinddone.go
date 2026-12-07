@@ -28,6 +28,9 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 		done(t.Lookup(textDonePropDatadir, res.eff.stack))
 		return []tea.Cmd{m.reloadNow()}
 	}
+	if isServiceCmdKind(res.eff.kind) {
+		return m.serviceCmdDone(res, done)
+	}
 	if res.eff.kind == control.ProposalKindSourceMove {
 		done(t.Lookup(textDonePropMove, res.eff.move.Stack))
 		return []tea.Cmd{m.reloadNow()}

@@ -11,6 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
+	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 )
 
@@ -49,7 +50,8 @@ func proposalCommands(add func(name, action string, class control.Class, h contr
 // content strictly, refuses a password by name, and checks the action, its arguments and keys with check, which
 // reads nothing from the host and runs nothing. ProposalKindCommand is accepted only while commandsEnabled
 // says the switch is on.
-func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool, error), channelKnown func(string) (bool, error)) proposals.Normalizer {
+func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool, error), channelKnown func(string) (bool, error),
+	hookSetUp func() bool) proposals.Normalizer {
 	return func(_ context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 		if kind == control.ProposalKindCommand {
 			return normalizeCommandProposal(content, commandsEnabled)
@@ -57,9 +59,17 @@ func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool,
 		if kind == control.ProposalKindHostNotifyChannel {
 			return normalizeNotifyProposal(content, channelKnown)
 		}
+		if kind == control.ProposalKindHostNotifyTest {
+			return proposals.NormalizeNotifyTest(kind, content, notifier.ValidName, channelKnown)
+		}
+		if kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh {
+			return normalizeHostServiceCmd(kind, content, hookSetUp)
+		}
 		if kind != control.ProposalKindHostChange {
-			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s and %s only, not %q",
-				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel, proposals.Printable(kind))
+			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s, %s, %s, %s and %s only, not %q",
+				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel,
+				control.ProposalKindHostNotifyTest, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh,
+				proposals.Printable(kind))
 		}
 		var members map[string]json.RawMessage
 		if err := json.Unmarshal(content, &members); err != nil {

@@ -44,7 +44,7 @@ func newProposalCommand(program *cobracli.Program, state *notRunning, secrets *r
 func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var kind, file, engine, reason string
 	c := &cobra.Command{
-		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|stack-action|stack-promote|stack-datadir|update-version|rollback|source-changes|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
+		Use:   "submit --kind source-add|source-move|stack-settings|window|notify-channel|host-notify-channel|grant|stack-hold|stack-action|stack-promote|stack-datadir|update-version|rollback|source-changes|stack-backup|notify-test|host-notify-test|window-reset|storage-clean|host-storage-clean|hook-service-refresh|host-change|command [--reason <text>] [--engine <id>] [--file <path>|-]",
 		Short: "Submit a proposal read as JSON from a file or standard input",
 		Long: "submit sends the content of a proposal to the service of its kind, which checks and stores it, and prints its id. The\n" +
 			"content is a JSON object in the schema of the kind, read from --file or, without it or with '-', from\n" +
@@ -56,7 +56,7 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			"proposal may not name: {\"name\": \"ops\", \"type\": \"webhook\", \"events\": [\"failed\"]}. The kind host-notify-channel takes the same fields for a channel of the host and goes to the host service. The kind grant asks for a\n" +
 			"standing grant for yourself, never for another user: {\"action\": \"stack.restart\", \"stack\": \"name\",\n" +
 			"\"expires\": \"2030-01-31\", \"reason\": \"why\"}, expires optional, reason required, at most 500 characters;\n" +
-			"the action is one 'qhost grant' lists, and a valid equal grant refuses the proposal. " + updateVersionSubmitHelp + " " + rollbackSubmitHelp + " The kind stack-hold takes {\"stack\": \"name\", \"action\": \"pause\", \"reason\": \"why\"}, the action pause, unpause, pin, unpin or resume, and is refused when the action would change nothing. The kind stack-action takes {\"stack\": \"name\", \"action\": \"restart\", \"reason\": \"why\"}, the action start, stop, restart, deploy or cancel; cancel can roll a run back. The kind stack-promote takes {\"stack\": \"target\", \"source\": \"name\", \"reason\": \"why\"}, two stacks of the same service and no version: the approval reads the versions and the commit of the source and runs bound to the commit it showed. The kind stack-datadir takes {\"stack\": \"name\", \"owner\": \"1000:1000\", \"mode\": \"0750\", \"reason\": \"why\"}, owner and mode optional, and is refused unless the stack has missing data directories now. The kind host-change goes to the\n" +
+			"the action is one 'qhost grant' lists, and a valid equal grant refuses the proposal. " + updateVersionSubmitHelp + " " + rollbackSubmitHelp + " " + actionSubmitHelp + "The kind stack-hold takes {\"stack\": \"name\", \"action\": \"pause\", \"reason\": \"why\"}, the action pause, unpause, pin, unpin or resume, and is refused when the action would change nothing. The kind stack-action takes {\"stack\": \"name\", \"action\": \"restart\", \"reason\": \"why\"}, the action start, stop, restart, deploy or cancel; cancel can roll a run back. The kind stack-promote takes {\"stack\": \"target\", \"source\": \"name\", \"reason\": \"why\"}, two stacks of the same service and no version: the approval reads the versions and the commit of the source and runs bound to the commit it showed. The kind stack-datadir takes {\"stack\": \"name\", \"owner\": \"1000:1000\", \"mode\": \"0750\", \"reason\": \"why\"}, owner and mode optional, and is refused unless the stack has missing data directories now. The kind host-change goes to the\n" +
 			"host service and takes one action of 'qhost help host-admin' with its arguments and, for user.create and\n" +
 			"user.add-key, public SSH keys: {\"action\": \"user.create\", \"args\": [\"anna\", \"group=dev\"], \"keys\": [\"ssh-ed25519 ...\"]}.\n" +
 			"It never holds a password; user.set-password, user.set-admin, user.end-processes, user.create with admin and\n" +
@@ -93,12 +93,12 @@ func newProposalSubmit(program *cobracli.Program, state *notRunning) *cobra.Comm
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: withProposalEngine(c, res.ID, proposalFields(program.Format(), res))})
 		},
 	}
-	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, stack-promote, stack-datadir, update-version, rollback, source-changes, host-change or command")
+	c.Flags().StringVar(&kind, "kind", "", "kind of the proposal: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, stack-promote, stack-datadir, update-version, rollback, source-changes, stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean, hook-service-refresh, host-change or command")
 	c.Flags().StringVar(&reason, "reason", "", "why the change is proposed, at most 500 characters (optional)")
 	c.Flags().StringVar(&file, "file", "", "file with the content as JSON, or - for standard input (default)")
 	addEngineFlag(c, &engine, "Docker engine whose deploy service stores the proposal: "+engineIDs+" "+instanceDefault,
 		"The proposal goes to "+instanceRule+" The proposal itself carries no engine: the deploy service that stored it is "+
-			"the one that applies it. The kinds host-change, command and host-notify-channel go to the host service and take no --engine.")
+			"the one that applies it. The kinds host-change, command, host-notify-channel, host-notify-test, host-storage-clean and hook-service-refresh go to the host service and take no --engine.")
 	return c
 }
 
@@ -321,7 +321,13 @@ func hostProposalID(id string) bool { return strings.HasPrefix(id, control.HostP
 
 // hostKind reports whether the host service keeps proposals of kind.
 func hostKind(kind string) bool {
-	return kind == control.ProposalKindHostChange || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel
+	return kind == control.ProposalKindHostChange || kind == control.ProposalKindCommand || kind == control.ProposalKindHostNotifyChannel ||
+		kind == control.ProposalKindHostNotifyTest || hostServiceCmdKind(kind)
+}
+
+// hostServiceCmdKind reports whether kind proposes one command of the host service that takes sudo.
+func hostServiceCmdKind(kind string) bool {
+	return kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh
 }
 
 func newProposalShow(program *cobracli.Program, state *notRunning) *cobra.Command {

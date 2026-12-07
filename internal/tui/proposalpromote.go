@@ -103,8 +103,8 @@ func (m *Model) promoteEffectLines(eff *kindEffect, width int) []string {
 	return append(lines, m.wrapped(detailIndent, kittui.StyleText, t.Lookup(textPropPromoteEffect, eff.stack), width)...)
 }
 
-// approveStackKind asks for the approval of an open stack-action, stack-promote or stack-datadir proposal; false
-// for another kind.
+// approveStackKind asks for the approval of an open stack-action, stack-promote or stack-datadir proposal, or of
+// one that proposes a single command of a service; false for another kind.
 func (m *Model) approveStackKind(eff *kindEffect, shown *proposalCtx) bool {
 	switch eff.kind {
 	case control.ProposalKindStackAction:
@@ -114,7 +114,10 @@ func (m *Model) approveStackKind(eff *kindEffect, shown *proposalCtx) bool {
 	case control.ProposalKindStackDatadir:
 		m.approveDatadir(eff, shown)
 	default:
-		return false
+		if !isServiceCmdKind(eff.kind) {
+			return false
+		}
+		m.askServiceCmdSudo(eff, shown)
 	}
 	return true
 }

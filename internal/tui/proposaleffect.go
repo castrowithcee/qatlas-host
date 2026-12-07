@@ -158,6 +158,9 @@ func (m *Model) ownEffectLines(eff *kindEffect, width int) ([]string, bool) {
 		return m.datadirEffectLines(eff, width), true
 	case control.ProposalKindSourceMove:
 		return m.moveEffectLines(eff, width), true
+	case control.ProposalKindStackBackup, control.ProposalKindNotifyTest, control.ProposalKindHostNotifyTest, control.ProposalKindWindowReset,
+		control.ProposalKindStorageClean, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh:
+		return m.serviceCmdEffectLines(eff, width), true
 	case control.ProposalKindUpdateVersion:
 		return m.updateEffectLines(eff, width), true
 	case control.ProposalKindNotifyChannel, control.ProposalKindHostNotifyChannel:

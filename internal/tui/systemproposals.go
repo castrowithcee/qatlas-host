@@ -152,7 +152,7 @@ func (m *Model) fillHostProposals() {
 		word, tone := m.proposalStateWord(it.State)
 		p.tones[word] = tone
 		kind := m.text.Lookup(textPropKindHostChange)
-		if it.Kind == control.ProposalKindHostNotifyChannel {
+		if isHostChannelKind(it.Kind) {
 			kind = m.proposalKindWord(it.Kind)
 		}
 		if it.Kind == control.ProposalKindCommand {
@@ -292,7 +292,7 @@ func (m *Model) applyHostProposal(msg hostProposalMsg) tea.Cmd {
 		m.failure = m.text.Lookup(kittui.TextError, m.hostProposalError(msg.err, textHostPropFailed))
 		return nil
 	}
-	if msg.res.Kind == control.ProposalKindHostNotifyChannel {
+	if isHostChannelKind(msg.res.Kind) {
 		return m.readHostChannel(msg.id, msg.gen, msg.approve)
 	}
 	d := m.hostProposalDetail(msg.res)

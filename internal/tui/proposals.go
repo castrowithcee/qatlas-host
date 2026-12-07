@@ -154,8 +154,16 @@ func (m *Model) proposalKindWord(kind string) string {
 	case control.ProposalKindSourceChanges:
 		return m.text.Lookup(textPropKindSourceChanges)
 	}
+	return m.ownFileKindWord(kind)
+}
+
+// ownFileKindWord is the name of a kind whose texts live in a file of their own, else the kind itself.
+func (m *Model) ownFileKindWord(kind string) string {
 	if id, ok := stackKindWords[kind]; ok {
 		return m.text.Lookup(id)
+	}
+	if word, ok := m.serviceCmdKindWord(kind); ok {
+		return word
 	}
 	return proposalShort(kind)
 }
