@@ -10,11 +10,12 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/heavy"
 	"github.com/castrowithcee/qatlas-host/internal/service"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 func TestWindowWaitsForTheHeavyTaskBeforeAndNamesIt(t *testing.T) {
 	line := heavy.Line{Name: "qhost-heavy-test-" + strconv.FormatUint(rand.Uint64(), 36)}
-	held, err := line.Take(context.Background(), heavy.Backup, time.Now().Add(time.Hour), nil)
+	held, err := line.Take(context.Background(), heavy.Backup, testwait.Deadline(time.Hour), nil)
 	if err != nil || !held.Held() {
 		t.Fatalf("the test cannot hold the line: %v", err)
 	}
@@ -42,7 +43,7 @@ func TestWindowWaitsForTheHeavyTaskBeforeAndNamesIt(t *testing.T) {
 // awaitWaiting waits until window show names kind as what the running window waits for.
 func awaitWaiting(t *testing.T, h *harness, kind string) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var res control.WindowResult
 		if err := h.call(control.WindowShowCommand, nil, &res); err != nil {
 			t.Fatal(err)

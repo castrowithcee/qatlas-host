@@ -8,6 +8,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // A marker in the folder of the service checks the stack of its name, and one for a stack that waits for the
@@ -36,7 +37,7 @@ func TestServiceTakesWebhookMarkers(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		clock.Advance(time.Second)
 		_, e1 := os.Lstat(marker("plain-stack"))
 		_, e2 := os.Lstat(marker("demo-stack"))

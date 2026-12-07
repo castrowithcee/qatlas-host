@@ -10,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // nextWindow lets the clock reach the next daily opening, which follows the one at since, and waits until its
@@ -23,7 +24,7 @@ func nextWindow(t *testing.T, h *harness, clock *svcClock, since time.Time) time
 		clock.awaitTimer(t, clock.Now().Add(step))
 		clock.Advance(step)
 	}
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(5 * time.Millisecond) {
 		var res control.WindowResult
 		if err := h.call(control.WindowShowCommand, nil, &res); err != nil {
 			t.Fatal(err)

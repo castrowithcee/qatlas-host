@@ -4,6 +4,8 @@ import (
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 func TestBoundedSkipsAHangingMountAndRecovers(t *testing.T) {
@@ -31,7 +33,7 @@ func TestBoundedSkipsAHangingMountAndRecovers(t *testing.T) {
 		t.Fatalf("%d calls for the hanging path", n)
 	}
 	close(release)
-	deadline := time.Now().Add(2 * time.Second)
+	deadline := testwait.Deadline(2 * time.Second)
 	for {
 		if st, err := s("/hang"); err == nil && st.Blocks == 1 {
 			break

@@ -12,6 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // pullHoldDeployer holds every pull until its run is cancelled.
@@ -58,7 +59,7 @@ func TestCancelEndsTheRun(t *testing.T) {
 	if code != 0 || !strings.Contains(out, `"cancelled": true`) && !strings.Contains(out, `"cancelled":true`) {
 		t.Fatalf("cancel: %d %q %q", code, out, stderr)
 	}
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		_, runs, _ := run(t, "stack", "runs", "plain-stack")
 		if strings.Contains(runs, engine.ResultFailed) && strings.Contains(runs, engine.CauseCancelled+": ") {
 			break

@@ -16,6 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // fakeRegistry serves the tag list of demo/app from tags a test can change, or answers it with a status, and
@@ -93,7 +94,7 @@ func (l *passLog) add(at time.Time) {
 // await waits until the pass that began at the time has ended and the check waits for the next.
 func (l *passLog) await(t *testing.T, at time.Time) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); ; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); ; time.Sleep(time.Millisecond) {
 		l.mu.Lock()
 		found := slices.ContainsFunc(l.at, at.Equal)
 		l.mu.Unlock()
