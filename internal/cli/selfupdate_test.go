@@ -171,9 +171,11 @@ func useFakeHost(t *testing.T, f *fakeReleases, signer ssh.Signer, running strin
 			t.Fatal(err)
 		}
 	}
-	oldHost, oldVersion := selfUpdate, version
-	t.Cleanup(func() { selfUpdate, version = oldHost, oldVersion })
+	oldHost, oldVersion, oldSetup := selfUpdate, version, deploySetup
+	t.Cleanup(func() { selfUpdate, version, deploySetup = oldHost, oldVersion, oldSetup })
 	version = running
+	// The transitions run programs of the setup too; none may reach the real service manager.
+	deploySetup.host.Run = func(context.Context, string, ...string) error { return nil }
 	selfUpdate = selfUpdateHost{
 		apiURL:     f.server.URL + apiRepo,
 		keys:       func() []ssh.PublicKey { return []ssh.PublicKey{signer.PublicKey()} },

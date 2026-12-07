@@ -1,13 +1,12 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
    1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
-  Allgemein Zugangsdaten(Wartungsfenster)Benachrichtigungen Webhooks Backups Host-Kanäle Speicher Bereiche              
+> Allgemein Zugangsdaten Zeitplan(Wartungsfenster)Benachrichtigungen Webhooks Backups Host-Kanäle Speicher Bereiche     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                     [ I Instanz ] [ n eigenes Fenster ]
   Instanz: system                                                                                                       
-    Zeitplan des Hosts: Anker 01:00, Abstand 2h                                                                         
-      Backup: 01:00, so, noch nicht eingerichtet                                                                        
-      Deployment: 03:00, so, Dauer: 2h                                                                                  
-      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                                             
 ╭─ system ────────────────────────────────────────────────────────────────────────────────────────────── Host-Fenster ─╮
+│ Tage: so                                                                                                             │
+│ Beginn: 03:00, Dauer: 2h, Zeitzone: UTC                                                                              │
 │ Wartungsfenster zu                                                                                                   │
 │ nächste Öffnung: Sa 2026-10-31 03:00                                                                                 │
 │ Warnung: the host window file is damaged; the default window applies                                                 │
@@ -19,12 +18,13 @@
 │ nächste Öffnung: Fr 2026-10-30 04:30                                                                                 │
 │ letzte Arbeit begann: Di 2026-10-27 04:30                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+    Das Fenster des Hosts folgt dem Platz Deployment des Zeitplans. Ändere es auf der Seite Zeitplan.                   
                                                                                                                         
-           ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════════╗
-> Tage     ║ sun_                                                                                                      ║
-           ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-           daily oder Wochentage wie mon,thu                                                                            
-  …                                                                                                                     
                                                                                                                         
-[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
-F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen                             tab Nächstes Feld  shift+tab Voriges Feld
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+← vorherige Seite  → nächste Seite  d Host folgen  esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen      

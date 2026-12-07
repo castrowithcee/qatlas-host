@@ -225,7 +225,8 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	if code != 0 || !strings.Contains(stderr, "transition deploy-service-as-root: applied\n") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
+	// The first reload is that of the unit of the heavy turn, which the transitions install.
+	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
 	if !slices.Equal(*commands, want) {
 		t.Fatalf("commands:\n%v\nwant\n%v", *commands, want)
@@ -251,13 +252,13 @@ func TestRunTransitionRunsOnlyTheNamedOne(t *testing.T) {
 	}
 }
 
-func TestMigrateOnAHostWithoutTheDeployServiceChangesNothingAndNeedsRoot(t *testing.T) {
+func TestMigrateOnAHostWithoutTheDeployServiceOnlyInstallsTheHeavyTurnUnitAndNeedsRoot(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0"), signer, "v0.1.0")
 	t.Setenv("TMPDIR", t.TempDir())
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already present, recorded\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":3,"applied":""}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":4,"applied":"heavy-turn-unit"}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)

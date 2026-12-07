@@ -14,7 +14,6 @@ import (
 const (
 	reportFetch  = `{"dir":"` + stackDir + `","head":"0123456789abcdef","remote_head":"fedcba9876543210","updates_available":true}`
 	reportRemove = `{"id":"srv-stacks-example","path":"` + stackDir + `"}`
-	reportWindow = `{"days":"sun","start":"04:30","duration":"2h","zone":"UTC","open":false,"next_opening":"2026-11-01T04:30:00Z"}`
 	reportKey    = `{"public_key":"ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExampleKeyForTestsOnly qhost",` +
 		`"fingerprint":"SHA256:ExampleKeyFingerprintForTestsOnly000000000"}`
 )
@@ -52,9 +51,8 @@ func TestFolderAndSettingsActionsWithoutRootRunTheirCommand(t *testing.T) {
 			[]string{"source", "remove", "--yes", "--output", "json", "--", stackDir}, "The stack folder " + stackDir + " is released"},
 		{"key generate", keyHost, nil, toFolderKeyForm, reportKey,
 			[]string{"key", "generate", "--dir", stackDir, "--output", "json"}, "The deploy key is generated."},
-		{"window set", settingsBackend, nil, seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
-			typed("04:30"), keys("f2")), reportWindow,
-			[]string{"window", "set", "--start", "04:30", "--output", "json"}, "The maintenance window is changed."},
+		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("f2")), reportSchedule,
+			[]string{"schedule", "set", "--anchor", "02:30", "--output", "json"}, "The maintenance window is changed."},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d")), `{"name":"registry.docker.io","deleted":true}`,
 			[]string{"credential", "delete", "--yes", "--output", "json", "--", "registry.docker.io"}, "The credential registry.docker.io is deleted."},
 		{"notify remove", settingsBackend, nil, seq(toNotify, keys("down", "d")), `{"name":"ops-mail","removed":true}`,
@@ -138,8 +136,7 @@ func TestFolderAndSettingsActionsWithoutRootShowTheMessageOfTheCommand(t *testin
 		{"repo fetch", foldersBackend, onStackFolder, keys("F", "y")},
 		{"source remove", foldersBackend, onStackFolder, keys("d", "y")},
 		{"key generate", keyHost, nil, seq(toFolderKeyForm, keys("y"))},
-		{"window set", settingsBackend, nil, seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"),
-			typed("04:30"), keys("f2", "y"))},
+		{"schedule set", settingsBackend, nil, seq(toSchedule, retype("02:30"), keys("f2", "y"))},
 		{"credential delete", settingsBackend, nil, seq(toCreds, keys("d", "y"))},
 		{"notify remove", settingsBackend, nil, seq(toNotify, keys("down", "d", "y"))},
 		{"notify test", settingsBackend, nil, seq(toNotify, keys("s", "y"))},
@@ -214,9 +211,8 @@ func TestGoldenSudoKeyGenerateQuestion(t *testing.T) {
 	goldenSudoSettings(t, "stacks.key.generate.sudo", oneFolderBackend, toFolderKeyForm...)
 }
 
-func TestGoldenSudoWindowQuestion(t *testing.T) {
-	goldenSudoSettings(t, "settings.window.sudo", settingsBackend,
-		seq(toWindow, keys("tab", "backspace", "backspace", "backspace", "backspace", "backspace"), typed("04:30"), keys("f2"))...)
+func TestGoldenSudoScheduleQuestion(t *testing.T) {
+	goldenSudoSettings(t, "settings.schedule.sudo", settingsBackend, seq(toSchedule, retype("02:30"), keys("f2"))...)
 }
 
 func TestGoldenSudoNotifyTestQuestion(t *testing.T) {

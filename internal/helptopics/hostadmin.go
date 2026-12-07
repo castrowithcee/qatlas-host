@@ -13,8 +13,11 @@ Reading:
   qhost host user <name>
   qhost host groups
   qhost host group <name>
+  qhost host updates
   qhost host folder <path>
   sudo qhost host file <path>
+
+host updates lists the packages with a newer version, security updates first, and the packages the system holds back with the reason. It also shows how old the package list is and whether a restart is needed. It only reads, and on a system without a supported package manager it says so.
 
 A user or group is a system user or group when its ID lies outside 1000 to 60000, so root and nobody count as system accounts. A user is an admin in the group sudo, a docker user in the group docker, and enabled in the group qhost. A group lists the users whose primary group it is as members.
 
