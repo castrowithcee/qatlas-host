@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"os"
 	"regexp"
 	"slices"
@@ -76,7 +77,8 @@ func finalCheckGaps(workflow, sectionsScript []byte) []string {
 	}
 	gaps := sectionGaps(wf, needs, registered)
 	gaps = append(gaps, commandGaps(wf)...)
-	return append(gaps, scenarioStepGaps(wf)...)
+	gaps = append(gaps, scenarioStepGaps(wf)...)
+	return append(gaps, reportGaps(workflow)...)
 }
 
 // sectionGaps checks that the parts together run every registered section, with the sections they need.
@@ -151,6 +153,57 @@ func scenarioStepGaps(wf finalCheckFile) []string {
 	return []string{"no step passes matrix.sections through an env variable to `just test-e2e $VAR`"}
 }
 
+type workflowStep struct {
+	If  string `yaml:"if"`
+	Run string `yaml:"run"`
+}
+
+type workflowJobs struct {
+	Jobs map[string]struct {
+		If    string         `yaml:"if"`
+		Steps []workflowStep `yaml:"steps"`
+	} `yaml:"jobs"`
+}
+
+// reportGaps checks that only runs on main touch issues, that a red run comments on an open issue before it
+// opens one, and that a green run closes it.
+func reportGaps(workflow []byte) []string {
+	var wf workflowJobs
+	if err := yaml.Unmarshal(workflow, &wf); err != nil {
+		return []string{"final-check.yml does not parse: " + err.Error()}
+	}
+	var gaps []string
+	onFailure, onSuccess := false, false
+	for _, name := range slices.Sorted(maps.Keys(wf.Jobs)) {
+		job := wf.Jobs[name]
+		if !slices.ContainsFunc(job.Steps, func(st workflowStep) bool { return strings.Contains(st.Run, "gh issue") }) {
+			continue
+		}
+		if !strings.Contains(job.If, "github.ref == 'refs/heads/main'") {
+			gaps = append(gaps, fmt.Sprintf("job %q touches issues on every branch: its if needs github.ref == 'refs/heads/main'", name))
+		}
+		if !strings.Contains(job.If, "!cancelled()") {
+			gaps = append(gaps, fmt.Sprintf("job %q must run on red and green results: its if needs !cancelled()", name))
+		}
+		for _, st := range job.Steps {
+			if strings.Contains(st.If, "result == 'failure'") && strings.Contains(st.Run, "gh issue comment") &&
+				strings.Contains(st.Run, "gh issue create") {
+				onFailure = true
+			}
+			if strings.Contains(st.If, "result == 'success'") && strings.Contains(st.Run, "gh issue close") {
+				onSuccess = true
+			}
+		}
+	}
+	if !onFailure {
+		gaps = append(gaps, "no step comments on an open issue or opens one when the final check fails")
+	}
+	if !onSuccess {
+		gaps = append(gaps, "no step closes the open issue when the final check passes")
+	}
+	return gaps
+}
+
 func TestFinalCheckGapsDetected(t *testing.T) {
 	workflow, err := os.ReadFile(".github/workflows/final-check.yml")
 	if err != nil {
@@ -165,6 +218,12 @@ func TestFinalCheckGapsDetected(t *testing.T) {
 		"unknown section": func(s string) string { return strings.Replace(s, "sections: heal", "sections: no-such-section", 1) },
 		"test-ext gone":   func(s string) string { return strings.Replace(s, "just test-ext", "true", 1) },
 		"sections unused": func(s string) string { return strings.Replace(s, "just test-e2e $SECTIONS", "just test-e2e", 1) },
+		"report on every branch": func(s string) string {
+			return strings.Replace(s, " && github.ref == 'refs/heads/main'", "", 1)
+		},
+		"report only when red": func(s string) string { return strings.Replace(s, "!cancelled()", "failure()", 1) },
+		"red always opens":     func(s string) string { return strings.Replace(s, "gh issue comment", "gh issue create", 1) },
+		"green keeps it open":  func(s string) string { return strings.Replace(s, "gh issue close", "echo", 1) },
 	} {
 		mutated := mutate(string(workflow))
 		if mutated == string(workflow) {
