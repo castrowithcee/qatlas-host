@@ -20,6 +20,7 @@ const (
 	onJournal       = string(areaSystem) + "/" + string(pageChanges)
 	onHostProposals = string(areaSystem) + "/" + string(pageProposals)
 	onHostLog       = string(areaSystem) + "/" + string(pageLog)
+	onServices      = string(areaSystem) + "/" + string(pageServices)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -87,6 +88,9 @@ var actionPages = map[kittui.ActionID][]string{
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
+	// The service actions act on System > Services only.
+	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
+	actServiceEnable: {onServices}, actServiceDisable: {onServices},
 }
 
 // withPages ties the actions of table to their pages.

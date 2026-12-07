@@ -105,7 +105,7 @@ func newTUICommand() *cobra.Command {
 			"shows the exact sudo qhost source add or source remote with the confirmed fingerprint. That command\n" +
 			"changes nothing and says so when the folder or its remote changed since it was shown.\n\n" +
 			"System lists the local users and groups of the host, read from its account files, so it works without the\n" +
-			"deploy service; Users, Groups, Folders, Proposals, Changes and Log are its sub-tabs. On Users, a creates a user with an initial\n" +
+			"deploy service; Users, Groups, Folders, Proposals, Changes, Log and Services are its sub-tabs. On Users, a creates a user with an initial\n" +
 			"password that must be changed at the first login, e or enter offers the changes of the marked user\n" +
 			"(administrator, Docker, groups, password, SSH keys, lock and unlock) and x deletes it, keeping its home\n" +
 			"unless deleting it is chosen. On Groups, a creates a group, e or enter adds and removes members of the\n" +

@@ -47,6 +47,11 @@ var keyNotes = []keyNote{
 	{actPromote, "Takes the versions of another stack over into this one.", "Übernimmt die Versionen eines anderen Stacks in diesen."},
 	{actDataDirs, "Creates the data directories the stack is missing.", "Legt die Datenverzeichnisse an, die dem Stack fehlen."},
 
+	{actServiceStart, "Starts the marked service now.", "Startet den markierten Dienst jetzt."},
+	{actServiceStop, "Stops the marked service now.", "Stoppt den markierten Dienst jetzt."},
+	{actServiceRestart, "Stops the marked service and starts it again.", "Stoppt den markierten Dienst und startet ihn neu."},
+	{actServiceEnable, "Lets the marked service start at every boot.", "Lässt den markierten Dienst bei jedem Hochfahren starten."},
+	{actServiceDisable, "Stops the marked service from starting at boot.", "Hält den markierten Dienst davon ab, beim Hochfahren zu starten."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
 	{actCancelRun, "Ends the run of the stack that is going, and rolls the stack back if the run already changed it.", "Beendet den laufenden Lauf des Stacks und rollt den Stack zurück, falls der Lauf ihn schon verändert hat."},

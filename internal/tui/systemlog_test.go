@@ -55,7 +55,7 @@ func demoHostLog() *fakeHostLog {
 func toLogPage(t *testing.T, m *Model) {
 	t.Helper()
 	m.setZone(kittui.ZoneSubtabs)
-	send(m, "left")
+	send(m, "left", "left") // the first page wraps round to the last, services, and one more to the log
 	if m.sys.page != pageLog {
 		t.Fatalf("page %s, want the log page", m.sys.page)
 	}

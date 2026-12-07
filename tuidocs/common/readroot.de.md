@@ -4,7 +4,7 @@ keywords: [sudo, root, lesen, Passwort]
 ---
 # Als root lesen
 
-Nur root darf die Datei oder den Ordner lesen, die die Frage nennt. Die Frage zeigt den genauen Befehl, der sie liest, denn die Oberfläche führt keinen Befehl aus, den du nicht gesehen hast.
+Nur root darf die Datei, den Ordner oder das Dienstlog lesen, die die Frage nennt. Die Frage zeigt den genauen Befehl, der sie liest, denn die Oberfläche führt keinen Befehl aus, den du nicht gesehen hast.
 
 - {yes} führt den Befehl aus. sudo fragt auf dem Terminal selbst nach deinem Passwort, die Oberfläche sieht es nie.
 - {no} bricht ab, und es wird nichts gelesen.

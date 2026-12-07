@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+   Users   Groups   Folders   Proposals   Changes   Log  (Services)                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                          [ ctrl+r restart ] [ s start ]
+  SERVICE             STATE    AT BOOT      DESCRIPTION                                                                 
+  ─────────────────────────────────────────────────────────────────────────────────────                                 
+> demo-batch.service  failed   when needed  Demo nightly batch job                                                      
+  demo-web.service    running  yes          Demo web server                                                             
+  qhost-hook.service  running  yes          managed by qhost, Webhook receiver of qhost                                 
+  ssh.service         running  yes          OpenBSD Secure Shell server                                                 
+  demo-idle.service   stopped  no           Demo idle service                                                           
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+enter open  / search  m menu  R reload  1-7 area  q quit  ? help  k actions                              ↑/↓ choose  1/5

@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+   Users   Groups   Folders   Proposals   Changes   Log  (Services)                                                     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                            [ D boot off ] [ ctrl+r restart ] [ S stop ]
+╭─ demo-web.service ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Description: Demo web server                                                                                         │
+│ State: running (systemd: active, running)                                                                            │
+│ Since: 2023-11-14 22:13                                                                                              │
+│ Starts at boot: yes                                                                                                  │
+│                                                                                                                      │
+│ Last log lines                                                                                                       │
+│ Reading the log...                                                                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Read as root ═══════════════════════════════════════════════╗                            
+                            ║ ⚠ Only root may read the log of demo-web.service. Read it    ║                            
+                            ║   with sudo?                                                 ║                            
+                            ║                                                              ║                            
+                            ║ sudo asks for your password. Nothing is changed.             ║                            
+                            ║ $ sudo qhost host service --output json --lines 20 --        ║                            
+                            ║   demo-web.service                                           ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                       
