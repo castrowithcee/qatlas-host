@@ -17,6 +17,8 @@ here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/.." && pwd)
 # The denials, also of the policy server (USER_AVC) and of invalid contexts.
 avc_types=AVC,USER_AVC,SELINUX_ERR,USER_SELINUX_ERR
+# Names the test release key that lib/host.sh makes.
+prefix=qhost-selinux-vm
 
 fail() {
 	printf 'selinux-vm: %s\n' "$*" >&2
