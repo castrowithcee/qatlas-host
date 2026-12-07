@@ -320,19 +320,6 @@ func TestAChannelSendsItsOwnImmediateEventsAtOnce(t *testing.T) {
 	}
 }
 
-func TestTheDigestWaitOfAChannelHasNoEffect(t *testing.T) {
-	now := slack("now")
-	now.DigestWait = 0
-	r := newCollectRig(t, &chatSender{}, now)
-	r.collect(notifier.Event{Type: notifier.EventSucceeded, Stack: "web", Run: "r1"})
-	r.clock.Advance(notifier.CollectWindow - time.Second)
-	if got := r.send.messages("now"); len(got) != 0 {
-		t.Fatalf("sent before the five minutes ended: %+v", got)
-	}
-	r.clock.Advance(time.Second)
-	r.awaitMessages("now", 1)
-}
-
 func TestAWebhookSendsEveryEventAtOnce(t *testing.T) {
 	r := newCollectRig(t, &chatSender{}, notifier.Channel{Name: "hook", Type: notifier.TypeWebhook, Events: notifier.AllEvents},
 		slack("chat"))

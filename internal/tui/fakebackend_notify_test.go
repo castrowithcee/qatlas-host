@@ -20,9 +20,6 @@ func (f *fakeBackend) NotifySet(ctx context.Context, args control.NotifySetArgs)
 		if len(args.Events) > 0 {
 			c.Events = args.Events
 		}
-		if args.DigestWait != nil {
-			c.DigestWait = *args.DigestWait
-		}
 		if len(args.ImmediateEvents) > 0 {
 			c.ImmediateEvents = args.ImmediateEvents
 		}

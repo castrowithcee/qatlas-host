@@ -4,6 +4,8 @@
 package notifier
 
 import (
+	"bytes"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net"
@@ -110,10 +112,25 @@ type Channel struct {
 	// rollback-failed. Off unless the operator turns it on: container logs are foreign text and the message
 	// leaves the host.
 	SendLogs bool `json:"send_logs,omitempty"`
-	// DigestWait is still stored but no longer used: every channel that can collects for CollectWindow.
 	// ImmediateEvents are the events the channel sends at once in addition to the urgent ones.
-	DigestWait      int      `json:"digest_wait"`
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
+}
+
+// UnmarshalJSON reads a channel strictly, except that it accepts and drops digest_wait, the quiet time files of
+// earlier releases hold: every channel that can collects for CollectWindow now.
+func (c *Channel) UnmarshalJSON(b []byte) error {
+	type plain Channel
+	var in struct {
+		plain
+		DigestWait json.RawMessage `json:"digest_wait"`
+	}
+	dec := json.NewDecoder(bytes.NewReader(b))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&in); err != nil {
+		return err
+	}
+	*c = Channel(in.plain)
+	return nil
 }
 
 // Secrets are the secret parts a channel is added with. Secret is the URL of a webhook or Slack channel, the
@@ -281,7 +298,7 @@ func Validate(c Channel, s *Secrets) (Channel, error) {
 	default:
 		return c, invalid("the channel type must be webhook, slack, telegram or smtp")
 	}
-	return checkDigest(c)
+	return checkImmediate(c)
 }
 
 // plain reports whether s is valid text without control characters.

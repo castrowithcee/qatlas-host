@@ -105,7 +105,7 @@ func TestNotifyChannelProposalRefusesATakenName(t *testing.T) {
 	}
 }
 
-func TestNotifyChannelProposalGetsTheDigestDefaultsAndCannotSetThem(t *testing.T) {
+func TestNotifyChannelProposalGetsNoImmediateEventsAndCannotSetThem(t *testing.T) {
 	h := newProposalHarness(t)
 	if _, err := h.submit(admin, control.ProposalKindNotifyChannel,
 		`{"name":"chat","type":"slack","digest_wait":5}`); err == nil {
@@ -120,7 +120,7 @@ func TestNotifyChannelProposalGetsTheDigestDefaultsAndCannotSetThem(t *testing.T
 	}
 	// The channel the approval adds is built from the proposal like the call of notify.add without the fields.
 	c := addedChannel(control.NotifyAddArgs{Name: "chat", Type: control.NotifySlack})
-	if c.DigestWait != 60 || len(c.ImmediateEvents) != 2 {
+	if len(c.ImmediateEvents) != 0 {
 		t.Fatalf("channel = %+v", c)
 	}
 }
