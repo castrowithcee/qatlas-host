@@ -1,0 +1,48 @@
+# qhost-Profil, Formatversion 1.
+#
+# Ein Profil beschreibt, wie ein Host aussehen soll. Ausfüllen, dann prüfen:
+#   qhost profile check <datei>
+# Das Prüfen liest nur diesen Text. Es ändert nichts am Host und braucht kein root.
+# Lösche die Einträge, die du nicht willst. Heute prüft qhost jeden Eintrag, kann
+# ihn aber noch nicht anwenden: check meldet jeden gültigen Eintrag als "not-supported-yet".
+
+# Die Version dieses Dateiformats. Als erste Zeile stehen lassen.
+format: 1
+
+# Der Administrator, der sich mit einem SSH-Schlüssel anmeldet und sudo nutzen darf.
+admin:
+  user: admin
+  # Mindestens ein öffentlicher Schlüssel (je eine Zeile wie in authorized_keys). Nie ein privater.
+  keys:
+    - "<öffentlichen SSH-Schlüssel hier einfügen>"
+  # Nur für eine einmalige Einrichtungsdatei, geprüft mit: qhost profile check --setup <datei>
+  # qhost setzt das Passwort, speichert es nirgends und gibt es nie aus. Es dient nur
+  # sudo, angemeldet wird mit dem Schlüssel. In geteilten oder aufbewahrten Profilen weglassen.
+  # password: "<einmaliges Passwort>"
+
+# Wie SSH gesichert wird.
+ssh:
+  # true: nur Anmeldung mit Schlüssel, kein Passwort, kein root.
+  harden: true
+  # Eine Zahl von 1 bis 65535 oder "random" für einen zufälligen Port aus einem
+  # sinnvollen Bereich statt des bekannten 22.
+  port: random
+
+# Welche Ports offen bleiben. Alles andere ist geschlossen.
+firewall:
+  ports:
+    - port: 443
+      proto: tcp          # tcp (Standard) oder udp
+      reason: "Webzugriff"   # sage, warum er offen ist
+
+# Sicherheitsupdates automatisch einspielen.
+updates:
+  automatic: true
+
+# Rezepte zum Installieren, mit Namen.
+# recipes:
+#   - beispiel-rezept
+
+# Zweckbereiche, die angezeigt werden: heute gibt es nur "deploy".
+# areas:
+#   - deploy

@@ -95,7 +95,7 @@ func TestCommandTree(t *testing.T) {
 		}
 	}
 	slices.Sort(top)
-	want := []string{"agent-guide", "area", "audit", "container", "credential", "deploy-service", "diagnose", "doctor", "grant", "hook", "hook-service", "host", "key", "manpage", "notify", "proposal", "repo", "root-helper", "run", "schedule", "service", "source", "stack", "status", "storage", "tui", "uninstall", "update", "vault", "version", "window"}
+	want := []string{"agent-guide", "area", "audit", "container", "credential", "deploy-service", "diagnose", "doctor", "grant", "hook", "hook-service", "host", "key", "manpage", "notify", "profile", "proposal", "repo", "root-helper", "run", "schedule", "service", "source", "stack", "status", "storage", "tui", "uninstall", "update", "vault", "version", "window"}
 	// Cobra adds help and completion itself; they are not part of the qhost surface.
 	var got []string
 	for _, n := range top {
