@@ -39,6 +39,10 @@ const (
 // not exist.
 var ErrNotJoinable = errors.New("the service cannot join the proxy network")
 
+// ErrNotAdoptable matches the refusal to take over a join the compose files do not hold, or to choose among
+// several services without a name.
+var ErrNotAdoptable = errors.New("the join cannot be taken over")
+
 // State is how a stack is joined to its proxy network.
 type State string
 
@@ -86,6 +90,9 @@ func sourceName(st stacks.Stack) string {
 }
 
 func fileName(st stacks.Stack) string { return st.Name + ".yml" }
+
+// Path is where the file of st is or would be kept, for messages to administrators.
+func (s *Store) Path(st stacks.Stack) string { return s.path(st) }
 
 func (s *Store) path(st stacks.Stack) string {
 	return filepath.Join(s.stateDir, dirName, sourceName(st), fileName(st))
@@ -260,15 +267,15 @@ func (s *Store) Adopt(st stacks.Stack, service string) error {
 		return err
 	}
 	if status.State != StateCompose {
-		return fmt.Errorf("stack %s has no join to %s in its compose files, so there is nothing to take over", st.Name, status.Network)
+		return fmt.Errorf("%w: stack %s has no join to %s in its compose files, so there is nothing to take over", ErrNotAdoptable, st.Name, status.Network)
 	}
 	switch {
 	case service == "" && len(status.Services) == 1:
 		service = status.Services[0]
 	case service == "":
-		return fmt.Errorf("services %s of stack %s join %s; say which one to keep", strings.Join(status.Services, ", "), st.Name, status.Network)
+		return fmt.Errorf("%w: services %s of stack %s join %s; say which one to keep", ErrNotAdoptable, strings.Join(status.Services, ", "), st.Name, status.Network)
 	case !slices.Contains(status.Services, service):
-		return fmt.Errorf("service %s of stack %s does not join %s in its compose files; the services that do are %s", service, st.Name, status.Network, strings.Join(status.Services, ", "))
+		return fmt.Errorf("%w: service %s of stack %s does not join %s in its compose files; the services that do are %s", ErrNotAdoptable, service, st.Name, status.Network, strings.Join(status.Services, ", "))
 	}
 	return s.Set(st, service)
 }

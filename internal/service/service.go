@@ -254,7 +254,8 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) (err error) {
 	if err := registerRunCommands(registry, eng, cfg.Version, started, win.status, cfg.HostBackupOff); err != nil {
 		return err
 	}
-	if err := errors.Join(registerCancelCommand(registry, eng), registerChangeCommands(registry, eng)); err != nil {
+	if err := errors.Join(registerCancelCommand(registry, eng), registerChangeCommands(registry, eng),
+		registerNetworkCommands(registry, eng, cfg.StateDir, networkRemoverOf(cfg.Deployer), log)); err != nil {
 		return err
 	}
 	if err := registerBackupSizeCommands(registry, eng, cfg, secrets.Apply,

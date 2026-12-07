@@ -151,3 +151,8 @@ func (d *Deployer) HasBackup(_ context.Context, st stacks.Stack, id string) (boo
 	}
 	return d.Backups.Exists(st, id)
 }
+
+// RemoveProxyNetwork removes the proxy network of st when the engine has it; see Executor.RemoveProxyNetwork.
+func (d *Deployer) RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) (string, error) {
+	return d.Exec.RemoveProxyNetwork(ctx, st, log)
+}

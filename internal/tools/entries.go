@@ -23,6 +23,7 @@ func local(name string, class Class, scope Scope, desc string, schema []byte, cl
 
 var (
 	stackArg    = object([]string{"stack"}, props{"stack": str()})
+	networkArg  = object([]string{"stack", "service"}, props{"stack": str(), "service": str()})
 	nameArg     = object([]string{"name"}, props{"name": str()})
 	idArg       = object([]string{"id"}, props{"id": str()})
 	pathArg     = object([]string{"path"}, props{"path": str()})
@@ -56,6 +57,11 @@ var entries = []Entry{
 	deployCmd("stack.start", ClassChange, ScopeStack, "Start a stopped stack.", stackArg, "stack start"),
 	deployCmd("stack.stop", ClassChange, ScopeStack, "Stop a stack and keep it stopped.", stackArg, "stack stop"),
 	deployCmd("stack.restart", ClassChange, ScopeStack, "Restart a stack.", stackArg, "stack restart"),
+	deployCmd("stack.network.show", ClassRead, ScopeStack, "Show how a stack is joined to its own network with the reverse proxy: none, qhost file or in the compose file.", stackArg, "stack network show"),
+	deployCmd("stack.network.join", ClassChange, ScopeStack, "Join a service of a stack to its own network with the reverse proxy by a file qhost keeps; it takes effect at the next rollout.", networkArg, "stack network join"),
+	deployCmd("stack.network.leave", ClassChange, ScopeStack, "End the join of a stack to its network with the reverse proxy and remove the network; it takes effect at the next rollout.", stackArg, "stack network leave"),
+	deployCmd("stack.network.adopt", ClassChange, ScopeStack, "Keep a join the compose files of a stack hold as qhost's file too, so it stays when the lines are removed from the compose file.",
+		object([]string{"stack"}, props{"stack": str(), "service": str()}), "stack network adopt"),
 	deployCmd("stack.settings.get", ClassRead, ScopeStack, "Read the settings of a stack.", stackArg),
 	deployCmd("stack.settings.set", ClassChange, ScopeStack, "Replace the settings of a stack.",
 		object([]string{"stack", "settings"}, props{"stack": str(), "settings": anyObject()}), "stack settings set"),
