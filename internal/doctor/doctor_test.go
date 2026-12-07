@@ -10,6 +10,7 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
@@ -33,6 +34,8 @@ func newFixture(t *testing.T) *fixture {
 	t.Helper()
 	f := &fixture{t: t, root: t.TempDir(), proc: t.TempDir(), state: "active", pid: "42", root0: true}
 	f.write(HostUnitPath, packaging.HostUnit, 0o644)
+	f.write(deploysetup.HelperSocketPath(), packaging.HelperSocketUnit, 0o644)
+	f.write(deploysetup.HelperTemplatePath(), packaging.HelperServiceUnit, 0o644)
 	f.write(ProgramPath, []byte("program"), 0o755)
 	f.write("/etc/group", []byte("root:x:0:\nsudo:x:27:\nqhost:x:990:\n"), 0o644)
 	f.dir(HostRunDir, 0o750)
@@ -140,7 +143,7 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 22 || r.HasError() {
+	if len(r.Findings) != 23 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

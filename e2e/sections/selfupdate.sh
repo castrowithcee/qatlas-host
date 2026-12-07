@@ -11,6 +11,11 @@
 # The update also installs the unit qhost-heavy-turn@.service of the sources. A test unit that wants and follows it
 # starts only when no other heavy task holds the turn, at the latest at the deadline of the turn, and runs
 # without qhost; the turn runs as the user qhost.
+#
+# After the first update it proves the root helper: socket, refused tasks, a login read through it, the log entries and
+# the sandbox of its unit.
+#
+# After the repeated transitions the account of the control stations is proved (scenario_control_station).
 # Needs deploy: the running rootless instance and the bound /opt/stacks with demo-stack for the webhook.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -191,7 +196,7 @@ service_entered() {
 
 # unit_is_release succeeds when the installed unit $1 equals the one in the archive of the release $2.
 unit_is_release() {
-	arch=$(docker exec "$host" dpkg --print-architecture)
+	arch=$(host_arch)
 	tar -xzOf "$work/releases/$2/qhost_${2}_linux_$arch.tar.gz" "lib/systemd/system/$1.service" |
 		docker exec -i "$host" cmp -s - "/usr/local/lib/systemd/system/$1.service"
 }
@@ -381,6 +386,9 @@ scenario_selfupdate() {
 	printf '%s' "$out" | grep -q 'transition deploy-service-as-root: already recorded' || fail "the repeat does not report the moved deploy service: $out"
 	[ "$(docker exec "$host" cat "$transition_marker")" = applied ] || fail 'the repeated transitions ran the transition again'
 
+	scenario_root_helper
+	scenario_control_station
+
 	step 'a release with a tampered checksums.txt is refused and changes nothing'
 	release_build v0.3.0
 	good=$work/releases/v0.3.0
@@ -395,7 +403,7 @@ scenario_selfupdate() {
 	step 'a release with a tampered archive is refused and changes nothing'
 	rm -rf "$bad"
 	cp -r "$good" "$bad"
-	printf 'x' >>"$bad/qhost_v0.3.0_linux_$(docker exec "$host" dpkg --print-architecture).tar.gz"
+	printf 'x' >>"$bad/qhost_v0.3.0_linux_$(host_arch).tar.gz"
 	release_publish v0.3.0 "$bad"
 	refuse_update v0.3.0
 
@@ -449,6 +457,203 @@ scenario_selfupdate() {
 	log "scenario: updated to v0.3.0 without a deploy service: host service pid $hpid -> $(service_pid qhost), no deploy unit: $out"
 
 	docker exec "$host" systemctl stop qhost
+}
+
+# control_ssh runs ssh as the test admin with the key of the invented control station, to the host itself; the
+# options come first and the destination $cs_target and a command are the caller's. A pseudo terminal is never
+# allowed for the account, so -tt only makes the attempt.
+control_ssh() {
+	docker exec -i -u "$admin" "$host" ssh -i "$cs_key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ConnectTimeout=10 "$@"
+}
+
+# control_asks sends one question $1 of the invented station over SSH and prints what comes back.
+control_asks() {
+	printf '{"v":1,"question":"%s"}\n' "$1" | control_ssh "$cs_target" 2>&1
+}
+
+# control_answers succeeds when the question $1 is answered with ok and the text $2.
+control_answers() {
+	control_asks "$1" | tr -d ' \n' | grep -q "\"ok\":true.*$2"
+}
+
+# scenario_control_station proves the access of control stations over SSH on the host that scenario_selfupdate has
+# just updated: the account made by the transition has no shell and no group of qhost, a station added by hand to
+# its key file reads status and usage and is refused every other question and every shell, the list shows it with
+# the fingerprint and the latest access, never the key, the log names it, and sudo qhost control remove locks it
+# out at once and keeps the other lines of the file. scenario_uninstall proves that the uninstall removes the
+# account. The host service was restarted after the transition, so it serves the channel of the stations.
+scenario_control_station() {
+	cs_key=/tmp/e2e-station-key cs_target=qhost-control@127.0.0.1 cs_file=/var/lib/qhost-control/.ssh/authorized_keys
+	step 'the account of the control stations has the entry as its shell, no group of qhost and a key file of root'
+	[ "$(docker exec "$host" getent passwd qhost-control | cut -d: -f7)" = /usr/local/bin/qhost-control-shell ] ||
+		fail "the shell of qhost-control: $(docker exec "$host" getent passwd qhost-control 2>&1)"
+	[ "$(docker exec "$host" readlink -f /usr/local/bin/qhost-control-shell)" = "$(docker exec "$host" readlink -f /usr/local/bin/qhost)" ] ||
+		fail 'the login shell of qhost-control is not a link to qhost'
+	if docker exec "$host" id -nG qhost-control | tr ' ' '\n' | grep -qx qhost; then fail 'qhost-control is in the group qhost'; fi
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$cs_file")" = 'root:root 644' ] || fail "the key file: $(docker exec "$host" stat -c '%U:%G %a' "$cs_file" 2>&1)"
+	docker exec "$host" test -f /etc/tmpfiles.d/qhost-control.conf || fail 'the rule of the channel of the control stations is missing'
+	wait_for 'the channel of the control stations' 20 docker exec "$host" sh -c 'ls /run/qhost-control | grep -q sock'
+	docker exec "$host" systemctl start ssh || fail 'cannot start sshd'
+
+	step 'a station added by hand reads status and usage over SSH'
+	docker exec -u "$admin" "$host" sh -ec "rm -f $cs_key $cs_key.pub && ssh-keygen -q -t ed25519 -N '' -C e2e-station -f $cs_key" || fail 'cannot make the key of the station'
+	cs_pub=$(docker exec "$host" cut -d' ' -f1,2 "$cs_key.pub")
+	cs_body=${cs_pub#* }
+	printf '%s\n%s\n' '# kept by the administrator' \
+		"restrict,command=\"/usr/local/bin/qhost control serve e2e-station\" $cs_pub e2e probe" |
+		docker exec -i "$host" sh -c "cat >>$cs_file" || fail 'cannot add the line of the station'
+	wait_for 'the station to read the status over SSH' 20 control_answers status '"version":"[^"]*0.2.0'
+	control_answers usage '"result"' || fail "usage over SSH: $(control_asks usage)"
+
+	step 'a question that changes something or lies outside the list is refused as not-allowed'
+	for q in notify.add log.list host.record; do
+		control_asks "$q" | tr -d ' \n' | grep -q '"ok":false.*"code":"not-allowed"' || fail "the question $q was not refused: $(control_asks "$q")"
+	done
+
+	step 'no shell opens, with or without a command'
+	for cmd in '' id sh; do
+		out=$(printf 'echo SHELL-REACHED\nid\n' | control_ssh -tt "$cs_target" $cmd 2>&1) || true
+		if printf '%s' "$out" | grep -q -e 'uid=' -e 'SHELL-REACHED'; then fail "a command ran for the station with '$cmd': $out"; fi
+	done
+
+	step 'qhost control list shows the station with fingerprint and latest access without sudo and never the key'
+	out=$(as_admin 'qhost --output json control list' | tr -d ' \n') || fail 'qhost control list failed'
+	fp=$(docker exec "$host" ssh-keygen -lf "$cs_key.pub" | cut -d' ' -f2)
+	printf '%s' "$out" | grep -q '"id":"e2e-station"' || fail "the list lacks the station: $out"
+	printf '%s' "$out" | grep -qF "\"fingerprint\":\"$fp\"" || fail "the list lacks the fingerprint $fp: $out"
+	printf '%s' "$out" | grep -q '"last_access":"20' || fail "the list lacks the latest access: $out"
+	if printf '%s' "$out" | grep -qF "$cs_body"; then fail "the list shows the key: $out"; fi
+	as_admin 'qhost --output json audit --action control.status --limit 100' | tr -d ' \n' | grep -q '"station":"e2e-station"' ||
+		fail 'the action log does not name the station'
+
+	step 'sudo qhost control remove needs root and --confirm, ignores an unknown id and locks the station out at once'
+	sum=$(docker exec "$host" sha256sum "$cs_file")
+	if out=$(as_admin 'qhost control remove e2e-station --confirm 2>&1'); then fail "remove without root succeeded: $out"; fi
+	if out=$(as_admin 'sudo qhost control remove e2e-station 2>&1'); then fail "remove without --confirm succeeded: $out"; else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "remove without --confirm ended with the code $rc, want 2: $out"
+	fi
+	printf '%s' "$out" | grep -qF 'station-remove e2e-station' || fail "remove without --confirm does not show its command: $out"
+	if out=$(as_admin 'sudo qhost control remove no-such-station --confirm 2>&1'); then fail "an unknown id was removed: $out"; fi
+	[ "$(docker exec "$host" sha256sum "$cs_file")" = "$sum" ] || fail 'a refused or empty removal changed the key file'
+	control_answers status '"version"' || fail 'the station lost access before the removal'
+	out=$(as_admin 'sudo qhost control remove e2e-station --confirm 2>&1') || fail "remove failed: $out"
+	if control_asks status | grep -q '"ok":true'; then fail 'the removed station still reads the status'; fi
+	if control_ssh "$cs_target" </dev/null >/dev/null 2>&1; then fail 'the key of the removed station is still accepted'; fi
+	docker exec "$host" grep -qx '# kept by the administrator' "$cs_file" || fail 'the removal changed a line of the administrator'
+	if docker exec "$host" grep -q 'e2e-station' "$cs_file"; then fail 'a line of the station is left'; fi
+	[ "$(docker exec "$host" stat -c '%U:%G %a' "$cs_file")" = 'root:root 644' ] || fail 'the removal changed owner or mode of the key file'
+	if as_admin 'qhost --output json control list' | grep -q e2e-station; then fail 'the list still shows the removed station'; fi
+	host_audit_rows | grep -q 'control.remove' || fail 'the action log lacks the removal'
+	docker exec "$host" rm -f "$cs_key" "$cs_key.pub"
+	log "scenario: the control station read over SSH, was refused the rest and shells, and was locked out by remove: $out"
+}
+
+# helper_raw sends the request $2 to the socket of the root helper as the user $1 and prints the answer.
+helper_raw() {
+	printf '%s' "$2" | docker exec -i -u "$1" "$host" perl -MIO::Socket::UNIX -e '
+		my $s = IO::Socket::UNIX->new(Peer => "/run/qhost-helper.sock") or die "connect: $!\n";
+		local $/; my $req = <STDIN>; print $s $req; $s->shutdown(1); print <$s>;'
+}
+
+# login_listed succeeds when host auth-events, run without root, lists a successful login of $1 with the key
+# fingerprint $2 that was not for root.
+login_listed() {
+	as_admin 'qhost --output json host auth-events --since 10m' |
+		jq -e --arg u "$1" --arg fp "$2" '[.[] | select(.user == $u and .success == true and .root == false and .fingerprint == $fp)] | length >= 1' >/dev/null
+}
+
+# probe_unit is the temporary probe instance of the helper unit.
+probe_instance=probe
+probe_unit="qhost-helper@${probe_instance}.service"
+
+# probe_denied succeeds when the journal of the probe instance of the helper unit shows the denied write $1.
+probe_denied() {
+	docker exec "$host" journalctl --no-pager -o cat -u "$probe_unit" | grep -qx "denied $1"
+}
+
+# scenario_root_helper proves the root helper after the update: its socket listens for root and the user qhost only,
+# an unknown task and input outside a schema are refused at the socket, an SSH login on the host shows in
+# host auth-events with its user, success and key fingerprint, host ssh-keys lists the fingerprint of the key and
+# no key text, each run is an entry of the action log of the host service without the answer, and the sandbox of the
+# helper unit refuses writes below /etc, /var/lib and the homes. The probe is a temporary instance of the unit whose
+# program a drop-in replaces; the drop-in goes before the checks.
+scenario_root_helper() {
+	step 'the update set up the root helper: its socket listens and only root and the user qhost may connect'
+	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail 'the socket of the root helper is not active after the update'
+	[ "$(docker exec "$host" systemctl is-enabled qhost-helper.socket)" = enabled ] || fail 'the socket of the root helper is not enabled'
+	[ "$(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock)" = qhost:qhost:600 ] ||
+		fail "the helper socket is $(docker exec "$host" stat -c %U:%G:%a /run/qhost-helper.sock), want qhost:qhost:600"
+	if helper_raw "$admin" '{"task":"ssh-keys"}' >/dev/null 2>&1; then fail 'a user outside root and qhost reached the root helper'; fi
+
+	step 'the helper refuses an unknown task and input outside the schema of its task'
+	out=$(helper_raw root '{"task":"invented-task"}') || fail "no answer to an unknown task: $out"
+	printf '%s' "$out" | grep -q '"error":"unknown-task"' || fail "an unknown task was not refused as unknown-task: $out"
+	out=$(helper_raw root '{"task":"ssh-keys","args":{"path":"/etc/shadow"}}') || fail "no answer to a foreign input: $out"
+	printf '%s' "$out" | grep -q '"error":"invalid-request"' || fail "an input outside the schema was not refused: $out"
+	out=$(helper_raw root '{"task":"auth-events","args":{"since":1}}') || fail "no answer to a time out of range: $out"
+	printf '%s' "$out" | grep -q '"error":"invalid-request"' || fail "a time beyond 31 days was not refused: $out"
+
+	step 'an SSH login on the host shows in host auth-events with user, success and key fingerprint, and host ssh-keys lists the key without its text'
+	ensure_user e2e-sshprobe
+	docker exec "$host" usermod -p '*' e2e-sshprobe || fail 'cannot unlock the account e2e-sshprobe for a key login'
+	pub=$(as_admin "ssh-keygen -y -f /home/$admin/.ssh/id_ed25519") || fail "cannot read the public key of $admin: $pub"
+	keyfp=$(printf '%s\n' "$pub" | as_admin 'ssh-keygen -lf -' | cut -d ' ' -f 2)
+	keybody=$(printf '%s' "$pub" | cut -d ' ' -f 2)
+	case $keyfp in SHA256:*) ;; *) fail "no fingerprint of the test key: $keyfp" ;; esac
+	printf '%s\n' "$pub" | docker exec -i "$host" sh -ec '
+		install -d -m 700 -o e2e-sshprobe -g e2e-sshprobe /home/e2e-sshprobe/.ssh
+		cat >/home/e2e-sshprobe/.ssh/authorized_keys
+		chown e2e-sshprobe:e2e-sshprobe /home/e2e-sshprobe/.ssh/authorized_keys
+		chmod 600 /home/e2e-sshprobe/.ssh/authorized_keys' || fail 'cannot write authorized_keys of e2e-sshprobe'
+	wait_for 'sshd to run' 30 docker exec "$host" systemctl is-active --quiet ssh
+	as_admin "ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o IdentitiesOnly=yes -i /home/$admin/.ssh/id_ed25519 e2e-sshprobe@127.0.0.1 true" ||
+		fail 'the SSH login of e2e-sshprobe on the host failed'
+	wait_for 'the login to show in host auth-events' 30 login_listed e2e-sshprobe "$keyfp"
+	out=$(as_admin 'qhost host auth-events --since 10m 2>&1') || fail "host auth-events failed: $out"
+	if printf '%s' "$out" | grep -qF -- "$keybody"; then fail "host auth-events shows the key: $out"; fi
+	out=$(as_admin 'qhost --output json host ssh-keys 2>&1') || fail "host ssh-keys without sudo failed: $out"
+	printf '%s' "$out" | jq -e --arg fp "$keyfp" '[.[] | select(.user == "e2e-sshprobe" and .fingerprint == $fp)] | length == 1' >/dev/null ||
+		fail "host ssh-keys does not list the fingerprint of the key of e2e-sshprobe: $out"
+	if printf '%s' "$out" | grep -qF -- "$keybody"; then fail "host ssh-keys shows the key text: $out"; fi
+	docker exec "$host" userdel -r e2e-sshprobe >/dev/null 2>&1 || true
+
+	step 'each run is an entry of the action log of the host service with its task and result, and neither the log nor the helper unit holds the answer'
+	for task in auth-events ssh-keys; do
+		out=$(as_admin "qhost --output json audit --action helper.$task --limit 50 2>&1") || fail "qhost audit for helper.$task failed: $out"
+		printf '%s' "$out" | jq -e '[.[] | select(.result == "success")] | length >= 1' >/dev/null || fail "the action log has no successful helper.$task entry: $out"
+	done
+	if docker exec "$host" grep -rqF -e e2e-sshprobe -e "$keyfp" /var/lib/qhost/logs; then fail 'the action log of the host service holds the user or the fingerprint'; fi
+	out=$(docker exec "$host" journalctl --no-pager -o cat -u 'qhost-helper@*') || fail 'cannot read the journal of the helper units'
+	printf '%s' "$out" | grep -qx 'task auth-events: ok' || fail "the journal of the helper does not report the task auth-events: $out"
+	if printf '%s' "$out" | grep -qF -e e2e-sshprobe -e "$keyfp"; then fail "the journal of the helper units holds the user or the fingerprint: $out"; fi
+
+	step 'the sandbox of the helper unit refuses a write below /etc, /var/lib and the homes'
+	dropin="/run/systemd/system/$probe_unit.d"
+	docker exec "$host" sh -ec 'touch /etc/qhost-probe /var/lib/qhost-probe && rm /etc/qhost-probe /var/lib/qhost-probe' ||
+		fail 'root cannot write below /etc and /var/lib outside the sandbox, so the probe proves nothing'
+	docker exec -i "$host" sh -ec "mkdir -p $dropin && cat >$dropin/probe.conf" <<'EOF' || fail 'cannot write the probe drop-in'
+[Service]
+Type=oneshot
+RuntimeMaxSec=infinity
+StandardInput=null
+StandardOutput=journal
+ExecStart=
+ExecStart=/bin/sh -c 'for p in /etc/qhost-probe /var/lib/qhost-probe /root/qhost-probe; do if touch "$$p" 2>/dev/null; then echo "wrote $$p"; else echo "denied $$p"; fi; done'
+EOF
+	started=0
+	docker exec "$host" sh -ec "systemctl daemon-reload && systemctl start $probe_unit" || started=1
+	for p in /etc /var/lib /root; do wait_for "the probe to report the write below $p" 30 probe_denied "$p/qhost-probe"; done
+	out=$(docker exec "$host" journalctl --no-pager -o cat -u "$probe_unit")
+	docker exec "$host" sh -ec "rm -rf $dropin && systemctl daemon-reload && systemctl reset-failed $probe_unit" >/dev/null 2>&1 || true
+	[ "$started" = 0 ] || fail "the probe instance did not run: $out"
+	if printf '%s' "$out" | grep -q '^wrote '; then fail "the sandbox of the helper unit let a write through: $out"; fi
+	for f in /etc/qhost-probe /var/lib/qhost-probe /root/qhost-probe; do
+		if docker exec "$host" test -e "$f"; then fail "the probe left $f"; fi
+	done
+	if docker exec "$host" test -e "$dropin"; then fail 'the probe drop-in is still there'; fi
+	log "scenario: root helper: socket qhost:qhost 0600, unknown task refused, login and key fingerprint read, sandbox refused the writes: $(printf '%s' "$out" | tr '\n' ' ')"
 }
 
 # refuse_update requires that sudo qhost update fails for the release $1 and that program, units, version and

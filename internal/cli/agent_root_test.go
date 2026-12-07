@@ -44,7 +44,7 @@ func TestAgentAsRootRefusesStackSettingsSet(t *testing.T) {
 
 func TestAgentAsRootRefusesChangeWithoutKindAndNamesAPerson(t *testing.T) {
 	asEuid(t, 0)
-	code, _, stderr := run(t, "stack", "restart", "web", "--agent", "--yes")
+	code, _, stderr := run(t, "stack", "backup", "restore", "web", "20300101T000000Z-0000000a", "--agent", "--yes")
 	if code != 1 || !strings.Contains(stderr, "agent-as-root") || !strings.Contains(stderr, "Ask a person") ||
 		strings.Contains(stderr, "--kind") {
 		t.Fatalf("code %d, stderr %q", code, stderr)

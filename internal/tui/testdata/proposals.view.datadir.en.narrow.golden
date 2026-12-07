@@ -1,0 +1,24 @@
+◆ qhost                                                       v1.2.3  [esc] back
+  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
+────────────────────────────────────────────────────────────────────────────────
+                                                      [ N reject ] [ A approve ]
+  data directories                                                        p-0021
+                                                                                
+  from       ana (1001)                                                         
+  submitted  10-30 14:00                                                        
+  expires    11-13 14:00                                                        
+  state      open                                                               
+                                                                                
+  Proposed                                                                      
+    stack: demo                                                                 
+    owner: the one the finding proposes                                         
+    mode: 0750                                                                  
+    reason: after the import                                                    
+                                                                                
+  Effect if applied now                                                         
+    Stack demo: these directories are missing and are created below its folder, 
+    with owner 999:999 and mode 0750:                                           
+      data/db  container user 999:999, host owner 999:999                       
+      logs  owner 999:999                                                       
+    No existing directory is changed and nothing outside the stack folder is    
+esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/22

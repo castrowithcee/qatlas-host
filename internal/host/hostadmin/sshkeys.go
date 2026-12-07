@@ -4,26 +4,44 @@ import (
 	"bufio"
 	"errors"
 	"io"
-	"io/fs"
 	"os"
 	"path/filepath"
-	"syscall"
 
 	"golang.org/x/crypto/ssh"
+	"golang.org/x/sys/unix"
 )
 
 const maxAuthorizedKeysBytes = 1 << 20
 
+// UserKeys are the authorized keys of one local user. Nil Keys means the file could not be read safely.
+type UserKeys struct {
+	Name string
+	Keys []SSHKey
+}
+
+// AuthorizedKeys lists the authorized keys of every local user in the order of the passwd file. It reads only
+// passwd and the users' files, so it needs no access to the shadow file.
+func (h *Host) AuthorizedKeys() ([]UserKeys, error) {
+	users, err := h.passwd()
+	if err != nil {
+		return nil, err
+	}
+	out := make([]UserKeys, 0, len(users))
+	for _, p := range users {
+		out = append(out, UserKeys{Name: p.name, Keys: readAuthorizedKeys(p.home)})
+	}
+	return out, nil
+}
+
 // readAuthorizedKeys lists the keys of a home directory by type, comment and fingerprint. A missing file
-// is an empty list; a file that cannot be read safely is unknown (nil). Only a regular file is read, never
-// through a link, so a link cannot point the privileged read at another file.
+// is an empty list; a file that cannot be read safely is unknown (nil). Only a regular file is read, and
+// neither .ssh nor the file is followed as a link, so the user cannot point the privileged read elsewhere.
 func readAuthorizedKeys(home string) []SSHKey {
 	if !filepath.IsAbs(home) {
 		return nil
 	}
-	path := filepath.Join(home, ".ssh", "authorized_keys")
-	f, err := os.OpenFile(path, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
-	if errors.Is(err, fs.ErrNotExist) {
+	f, err := openAuthorizedKeys(home)
+	if errors.Is(err, unix.ENOENT) {
 		return []SSHKey{}
 	}
 	if err != nil {
@@ -48,4 +66,23 @@ func readAuthorizedKeys(home string) []SSHKey {
 		return nil
 	}
 	return keys
+}
+
+// openAuthorizedKeys opens home/.ssh/authorized_keys level by level; the home itself comes from passwd.
+func openAuthorizedKeys(home string) (*os.File, error) {
+	homeFD, err := unix.Open(home, unix.O_RDONLY|unix.O_DIRECTORY|unix.O_CLOEXEC, 0)
+	if err != nil {
+		return nil, err
+	}
+	defer unix.Close(homeFD)
+	sshFD, err := unix.Openat(homeFD, ".ssh", unix.O_RDONLY|unix.O_DIRECTORY|unix.O_NOFOLLOW|unix.O_CLOEXEC, 0)
+	if err != nil {
+		return nil, err
+	}
+	defer unix.Close(sshFD)
+	fd, err := unix.Openat(sshFD, "authorized_keys", unix.O_RDONLY|unix.O_NOFOLLOW|unix.O_NONBLOCK|unix.O_CLOEXEC, 0)
+	if err != nil {
+		return nil, err
+	}
+	return os.NewFile(uintptr(fd), filepath.Join(home, ".ssh", "authorized_keys")), nil
 }

@@ -1,14 +1,14 @@
 ---
 title: System
 order: 9
-keywords: [system, host, users, groups, folders, permissions, journal]
+keywords: [system, host, users, groups, folders, permissions, journal, updates]
 screens: [system]
 ---
 # System
 
 System manages the host itself: its users and groups, the permissions of folders and the files below them. It works while the deploy service is not set up.
 
-The tabs are Users, Groups, Folders, Proposals, Changes and Log.
+The tabs are Users, Groups, Folders, Proposals, Changes, Log, Updates and Control stations.
 
 - {left} and {right} step through the tabs on the tab line, and {down} enters the page.
 - {reload} reads again when reading failed. The reason stands in the area.

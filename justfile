@@ -3,7 +3,7 @@ set positional-arguments
 
 run := "scripts/test-run"
 
-# Downloads the Go modules and builds the e2e base images; the only test recipe besides test-ext that needs the internet.
+# Downloads the Go modules and builds the e2e base images; with test-ext and test-selinux the only recipes with internet.
 deps:
     @go mod download
     @e2e/run.sh deps
@@ -29,6 +29,10 @@ test-e2e *args:
 # The acceptance scenario with real third-party images; copies them from the internet.
 test-ext:
     @TEST_KIND=e2e TEST_NET=1 {{run}} e2e/run.sh check acceptance
+
+# The SELinux check in a virtual machine of Rocky Linux 9 or 10 under KVM (e2e/selinux-vm.sh); downloads the cloud image.
+test-selinux *args:
+    @TEST_KIND=e2e TEST_NET=1 {{run}} e2e/selinux-vm.sh "$@"
 
 # Rewrites the golden files of the terminal interface; review the diff like code.
 snap-update:

@@ -34,7 +34,8 @@ const (
 		"example-admin:x:4100:4100::/nonexistent:/usr/sbin/nologin\n" +
 		"example-reader:x:4102:4102::/nonexistent:/usr/sbin/nologin\n" +
 		"example-sudoer:x:4103:4103::/nonexistent:/usr/sbin/nologin\n" +
-		"qhost-deploy:x:4200:4200::/nonexistent:/usr/sbin/nologin\n"
+		"qhost-deploy:x:4200:4200::/nonexistent:/usr/sbin/nologin\n" +
+		"qhost-control:x:4300:4300::/nonexistent:/usr/sbin/nologin\n"
 )
 
 const (
@@ -47,6 +48,8 @@ type env struct {
 	endpoint localipc.ServiceEndpoint
 	stateDir string
 	group    string
+	// keysFile is the key file of the control stations of this service.
+	keysFile string
 	stop     func()
 	logs     *lockedBuffer
 }
@@ -97,7 +100,10 @@ func startCfg(t *testing.T, peer func(net.Conn) (uint32, error), tweak func(stat
 	if err := os.WriteFile(passwd, []byte(inventedUsers), 0o600); err != nil {
 		t.Fatal(err)
 	}
+	home := filepath.Join(dir, "station-home")
+	e.keysFile = writeStationKeys(t, home, testStation)
 	cfg := Config{
+		stationHome: home, stationOwner: uint32(os.Getuid()),
 		Version: "v9.9.9", Endpoint: e.endpoint, StateDir: e.stateDir, GroupFile: e.group, PasswdFile: passwd,
 		Now:     func() time.Time { return time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC) },
 		History: &usagehistory.Config{},

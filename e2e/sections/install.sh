@@ -285,7 +285,11 @@ scenario_host_changes() {
 	out=$(as_admin 'sudo qhost --output json host apply user.lock e2e-hostuser --confirm 2>&1') || fail "host apply user.lock failed: $out"
 	out=$(as_admin 'sudo qhost --output json host user e2e-hostuser 2>&1') || fail "sudo qhost host user failed: $out"
 	printf '%s' "$out" | grep -q '"locked": *true' || fail "e2e-hostuser is not shown as locked: $out"
-	[ "$(docker exec "$host" passwd -S e2e-hostuser | cut -d ' ' -f 2)" = L ] || fail 'passwd does not report e2e-hostuser as locked'
+	# passwd -S reports a locked password as L, on Rocky Linux 9 as LK.
+	case $(docker exec "$host" passwd -S e2e-hostuser | cut -d ' ' -f 2) in
+	L | LK) ;;
+	*) fail 'passwd does not report e2e-hostuser as locked' ;;
+	esac
 	out=$(as_admin 'sudo qhost --output json host apply user.delete e2e-hostuser --confirm 2>&1') || fail "host apply user.delete failed: $out"
 	if docker exec "$host" id e2e-hostuser >/dev/null 2>&1; then fail 'the user e2e-hostuser exists after user.delete'; fi
 	out=$(as_admin 'sudo qhost --output json host apply group.delete e2e-hostgroup --confirm 2>&1') || fail "host apply group.delete failed: $out"

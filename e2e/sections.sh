@@ -130,6 +130,13 @@ uninstall      selfupdate rootless
 old-release
 '
 
+# The sections that also run on the simulated Rocky Linux hosts (E2E_HOST=rocky9 or rocky10 in run.sh). Every other
+# section assumes a Debian host: the group sudo, apt, the Debian image of the backup helper. The final check runs
+# these on both Rocky releases; a section joins this list when it runs there.
+scenario_rhel='
+install
+'
+
 # scenario_sections prints the names of all sections.
 scenario_sections() {
 	printf '%s\n' "$scenario_needs" | awk 'NF { print $1 }'
@@ -146,11 +153,21 @@ scenario_add() {
 	for sc_need in "$@"; do scenario_add "$sc_need"; done
 }
 
-# scenario_select sets $sc_selected to the sections $@ and all they need; without names to every section.
+# scenario_select sets $sc_selected to the sections $@ and all they need; without names to every section of the host,
+# which on a Rocky host are those of scenario_rhel, and all it selects must run there.
 scenario_select() {
 	sc_selected=
-	[ $# -gt 0 ] || set -- $(scenario_sections)
+	if [ $# -eq 0 ]; then
+		if [ "$host_os" = debian ]; then set -- $(scenario_sections); else set -- $scenario_rhel; fi
+	fi
 	for sc_name in "$@"; do scenario_add "$sc_name"; done
+	[ "$host_os" != debian ] || return 0
+	for sc_name in $sc_selected; do
+		case " $(echo $scenario_rhel) " in
+		*" $sc_name "*) ;;
+		*) fail "the section $sc_name does not run on the host $host_os; sections there: $(echo $scenario_rhel)" ;;
+		esac
+	done
 }
 
 # scenario_units prints the units of the sections in $sc_selected in the order of the full run.

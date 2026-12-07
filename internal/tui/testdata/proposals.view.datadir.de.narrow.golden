@@ -1,0 +1,24 @@
+◆ qhost                                                     v1.2.3  [esc] Zurück
+  1 Übersicht 2 Stacks 3 Läufe 4 Einstellungen 5 Container[6 Vorschläge]7 System
+────────────────────────────────────────────────────────────────────────────────
+                                                  [ N ablehnen ] [ A freigeben ]
+  Datenordner                                                             p-0021
+                                                                                
+  von          ana (1001)                                                       
+  eingereicht  10-30 14:00                                                      
+  läuft ab     11-13 14:00                                                      
+  Zustand      offen                                                            
+                                                                                
+  Vorgeschlagen                                                                 
+    Stack: demo                                                                 
+    Besitzer: der, den der Befund vorschlägt                                    
+    Modus: 0750                                                                 
+    Grund: after the import                                                     
+                                                                                
+  Wirkung bei Anwendung jetzt                                                   
+    Stack demo: Diese Ordner fehlen und werden unter seinem Ordner angelegt, mit
+    Eigentümer 999:999 und Modus 0750:                                          
+      data/db  Container-Benutzer 999:999, Host-Besitzer 999:999                
+      logs  Besitzer 999:999                                                    
+    Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-Ordners
+esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen    

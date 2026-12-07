@@ -92,6 +92,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"cli/hostproposal.go", "opens the terminal device to ask a question; it stores nothing"},
 	{"cli/source_move_run.go", "puts back the .gitignore of a moved folder as it was, a file in git's format"},
 	{"compose/pullversions.go", "a temporary env file with the image versions of a pull for Docker Compose, removed after it"},
+	{"controlsetup/controlsetup.go", "the empty key file of the control station account, in OpenSSH format, and a rule for systemd; the stations in the file are never written here"},
 	{"credentials/credentials.go", "deploy keys in OpenSSH format and raw secret values, which are no document"},
 	{"deploysetup/deploysetup.go", "unit files and rules for systemd, sudo and polkit; the hook configuration it writes is numbered"},
 	{"deploysetup/channelstale.go", "removes the socket and lock of the service channel that an earlier release left; writes no store"},
@@ -107,6 +108,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"hostkey/replace.go", "known_hosts and its backup copy, both in OpenSSH format"},
 	{"releasegate/main.go", "the step outputs of a GitHub Actions job, in the format of GitHub Actions"},
 	{"service/dockerconfig.go", "the Docker client configuration, Docker's format"},
+	{"stationkeys/stationkeys.go", "only reads the key file of the control stations, in OpenSSH format; opening its folder is all it does"},
 	{"stacks/secretswrite.go", "secrets.env, an env file read by Docker Compose"},
 }
 
