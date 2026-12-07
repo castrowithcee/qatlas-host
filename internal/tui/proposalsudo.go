@@ -107,6 +107,8 @@ func decodeKindApplied(eff *kindEffect, r sudoRun) (kindApplied, bool) {
 		return applied, decodeHoldApplied(r)
 	case control.ProposalKindStackAction:
 		return applied, decodeActionApplied(r)
+	case control.ProposalKindStackPromote, control.ProposalKindStackDatadir:
+		return applied, decodeStackKindApplied(r)
 	case control.ProposalKindSourceMove:
 		if !decodeMoveApplied(r) {
 			return applied, false

@@ -41,6 +41,8 @@ var proposalKindOf = map[string][]string{
 	"stack restart":         {control.ProposalKindStackAction},
 	"stack deploy":          {control.ProposalKindStackAction},
 	"stack cancel":          {control.ProposalKindStackAction},
+	"stack promote":         {control.ProposalKindStackPromote},
+	"stack datadir":         {control.ProposalKindStackDatadir},
 	"stack update":          {control.ProposalKindUpdateVersion},
 	"stack rollback":        {control.ProposalKindRollback},
 	"source commit":         {control.ProposalKindSourceChanges},

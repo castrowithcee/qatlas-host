@@ -147,14 +147,15 @@ func (m *Model) proposalKindWord(kind string) string {
 		return m.text.Lookup(textPropKindGrant)
 	case control.ProposalKindStackHold:
 		return m.text.Lookup(textPropKindHold)
-	case control.ProposalKindStackAction:
-		return m.text.Lookup(textPropKindAction)
 	case control.ProposalKindUpdateVersion:
 		return m.text.Lookup(textPropKindUpdate)
 	case control.ProposalKindRollback:
 		return m.text.Lookup(textPropKindRollback)
 	case control.ProposalKindSourceChanges:
 		return m.text.Lookup(textPropKindSourceChanges)
+	}
+	if id, ok := stackKindWords[kind]; ok {
+		return m.text.Lookup(id)
 	}
 	return proposalShort(kind)
 }

@@ -814,6 +814,33 @@ scenario_promote() {
 	out=$(qd --output json stack settings remove demo-cache) || fail "settings remove failed: $out"
 	[ "$(stack_images demo-cache)" = "$image:2.0.0" ] || fail "demo-cache does not run 2.0.0 again: $(stack_images demo-cache)"
 	log "scenario: promote: run $run, commit $commit"
+
+	step 'an administrator proposes the promotion, root approves it bound to the source commit and an agent as root is pointed to the proposal'
+	out=$(qd --agent stack promote demo-stack demo-cache --confirm) && fail "stack promote as an agent of root succeeded: $out"
+	printf '%s' "$out" | grep -q 'agent-as-root' || fail "the refusal of an agent as root is unclear: $out"
+	printf '%s' "$out" | grep -q -- '--kind stack-promote' || fail "the refusal does not name the proposal kind stack-promote: $out"
+	settings_set demo-cache "$(printf 'version: 1\nupdate:\n  major: direct\n')"
+	out=$(printf '%s' '{"stack":"demo-cache","source":"demo-stack","reason":"e2e: release the tested version"}' |
+		as_admin 'qhost --output json proposal submit --kind stack-promote' 2>&1) || fail "submit --kind stack-promote failed: $out"
+	pp_id=$(printf '%s' "$out" | jq -er '.id') || fail "proposal submit printed no id: $out"
+	pp_fp=$(as_admin "qhost --output json proposal show $pp_id" | jq -r .fingerprint)
+	[ -n "$pp_fp" ] && [ "$pp_fp" != null ] || fail 'proposal show gave no fingerprint'
+	[ "$(stack_images demo-cache)" = "$image:2.0.0" ] || fail "the proposal changed demo-cache: $(stack_images demo-cache)"
+	pp_dir=$(as_admin 'mktemp -d') || fail 'cannot make the folder for the approval output'
+	as_admin "script -qec 'sudo qhost --output json proposal approve $pp_id --fingerprint $pp_fp --confirm >$pp_dir/out 2>/dev/null' /dev/null" >/dev/null ||
+		fail 'proposal approve failed'
+	as_admin "cat $pp_dir/out" | jq -e --arg p "$pp_id" '.proposal == $p and .stack == "demo-cache" and .source == "demo-stack" and .result == "succeeded" and (.source_commit | length) >= 40' >/dev/null ||
+		fail "the result of proposal approve is not the promotion of demo-cache: $(as_admin "cat $pp_dir/out")"
+	pp_run=$(as_admin "cat $pp_dir/out" | jq -r .run)
+	as_admin "rm -rf $pp_dir"
+	[ "$(prop_state "$pp_id")" = applied ] || fail "the proposal is $(prop_state "$pp_id"), want applied"
+	[ "$(stack_images demo-cache)" = "$image:3.0.0" ] || fail "demo-cache does not run 3.0.0 after the approved promotion: $(stack_images demo-cache)"
+	stack_healthy demo-cache || fail 'demo-cache is not healthy after the approved promotion'
+	out=$(qd --output json stack rollback demo-cache "$pp_run" --keep-data --yes) || fail "rollback of the approved promotion failed: $out"
+	out=$(qd stack unpin demo-cache) || fail "unpin failed: $out"
+	out=$(qd --output json stack settings remove demo-cache) || fail "settings remove failed: $out"
+	[ "$(stack_images demo-cache)" = "$image:2.0.0" ] || fail "demo-cache does not run 2.0.0 after the second return: $(stack_images demo-cache)"
+	log "scenario: $pp_id was approved by root and promoted demo-cache in run $pp_run; an agent as root was pointed to stack-promote"
 }
 
 # scenario_return sets demo-stack back with 'qhost stack rollback' after an update by qhost, which has backup rules:

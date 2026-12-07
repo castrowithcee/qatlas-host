@@ -20,6 +20,14 @@ func (m *Model) kindDone(res kindApplied, done func(text string, details ...stri
 		done(t.Lookup(textDonePropAction, res.eff.stackAction.Action, res.eff.stackAction.Stack))
 		return []tea.Cmd{m.reloadNow()}
 	}
+	if res.eff.kind == control.ProposalKindStackPromote {
+		done(t.Lookup(textDonePropPromote, res.eff.stackKind.promote.Source, res.eff.stack))
+		return []tea.Cmd{m.reloadNow()}
+	}
+	if res.eff.kind == control.ProposalKindStackDatadir {
+		done(t.Lookup(textDonePropDatadir, res.eff.stack))
+		return []tea.Cmd{m.reloadNow()}
+	}
 	if res.eff.kind == control.ProposalKindSourceMove {
 		done(t.Lookup(textDonePropMove, res.eff.move.Stack))
 		return []tea.Cmd{m.reloadNow()}
