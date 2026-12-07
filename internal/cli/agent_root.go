@@ -52,6 +52,7 @@ var proposalKindOf = map[string][]string{
 	"notify remove":         {control.ProposalKindHostNotifyRemove, control.ProposalKindNotifyRemove},
 	"grant remove":          {control.ProposalKindGrantRemove},
 	"credential delete":     {control.ProposalKindCredentialDelete},
+	"hook remove":           {control.ProposalKindHookRemove},
 	"window reset":          {control.ProposalKindWindowReset},
 	"storage clean":         {control.ProposalKindHostStorageClean, control.ProposalKindStorageClean},
 	"hook-service refresh":  {control.ProposalKindHookRefresh},

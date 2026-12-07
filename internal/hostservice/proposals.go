@@ -51,7 +51,7 @@ func proposalCommands(add func(name, action string, class control.Class, h contr
 // reads nothing from the host and runs nothing. ProposalKindCommand is accepted only while commandsEnabled
 // says the switch is on.
 func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool, error), channelKnown func(string) (bool, error),
-	hookSetUp func() bool) proposals.Normalizer {
+	hookSetUp func() bool, hooks func() ([]control.ProposalHookRemove, error)) proposals.Normalizer {
 	return func(_ context.Context, kind string, content json.RawMessage) (any, *control.Error) {
 		if kind == control.ProposalKindCommand {
 			return normalizeCommandProposal(content, commandsEnabled)
@@ -65,14 +65,17 @@ func normalizeProposal(check hostproposal.Checker, commandsEnabled func() (bool,
 		if kind == control.ProposalKindHostNotifyRemove {
 			return proposals.NormalizeNotifyRemove(kind, content, notifier.ValidName, channelKnown)
 		}
+		if kind == control.ProposalKindHookRemove {
+			return normalizeHookRemove(content, hooks)
+		}
 		if kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh {
 			return normalizeHostServiceCmd(kind, content, hookSetUp)
 		}
 		if kind != control.ProposalKindHostChange {
-			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s, %s, %s, %s, %s and %s only, not %q",
+			return nil, proposals.Invalid("the host service keeps proposals of the kinds %s, %s, %s, %s, %s, %s, %s and %s only, not %q",
 				control.ProposalKindHostChange, control.ProposalKindCommand, control.ProposalKindHostNotifyChannel,
 				control.ProposalKindHostNotifyTest, control.ProposalKindHostNotifyRemove, control.ProposalKindHostStorageClean, control.ProposalKindHookRefresh,
-				proposals.Printable(kind))
+				control.ProposalKindHookRemove, proposals.Printable(kind))
 		}
 		var members map[string]json.RawMessage
 		if err := json.Unmarshal(content, &members); err != nil {

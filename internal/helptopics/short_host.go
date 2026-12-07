@@ -5,7 +5,7 @@ package helptopics
 
 const proposalsShort = `A proposal asks for a change of the setup or of the host without sudo. An administrator in the group qhost submits it; only a person with root decides.
 
-- Kinds: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, stack-promote, stack-datadir, update-version, rollback, source-changes, stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean, hook-service-refresh, notify-remove, host-notify-remove, grant-remove, credential-delete, host-change and command. Content is a JSON object with only the fields the kind names; secrets are never part of it.
+- Kinds: source-add, source-move, stack-settings, window, notify-channel, host-notify-channel, grant, stack-hold, stack-action, stack-promote, stack-datadir, update-version, rollback, source-changes, stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean, hook-service-refresh, notify-remove, host-notify-remove, grant-remove, credential-delete, hook-remove, host-change and command. Content is a JSON object with only the fields the kind names; secrets are never part of it.
 - submit, list, show and withdraw run without sudo; sudo qhost proposal approve and reject need a person at a terminal and refuse --agent.
 - The fingerprint identifies exactly the content; approval is accepted only for the content you saw.
 - The kind source-changes names a stack folder, commit or discard, and its files as paths; the service binds it to the head and a hash of each file, and an approval after a change is refused with proposal-changed. Only root sees the diff.

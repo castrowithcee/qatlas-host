@@ -16,7 +16,7 @@ import (
 )
 
 // The kinds stack-backup, notify-test, host-notify-test, window-reset, storage-clean, host-storage-clean,
-// hook-service-refresh, notify-remove, host-notify-remove, grant-remove and credential-delete each propose one command that otherwise
+// hook-service-refresh, notify-remove, host-notify-remove, grant-remove, credential-delete and hook-remove each propose one command that otherwise
 // takes sudo. They are approved through `sudo qhost proposal approve` like a move: the question shows what the
 // command does now, and the command reads the proposal and the effect again before it acts.
 
@@ -29,7 +29,7 @@ func isServiceCmdKind(kind string) bool {
 // isHostChannelKind says the host service keeps the proposal and it is shown with the channels of the host.
 func isHostChannelKind(kind string) bool {
 	return kind == control.ProposalKindHostNotifyChannel || kind == control.ProposalKindHostNotifyTest ||
-		kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh || kind == control.ProposalKindHostNotifyRemove
+		kind == control.ProposalKindHostStorageClean || kind == control.ProposalKindHookRefresh || kind == control.ProposalKindHostNotifyRemove || kind == control.ProposalKindHookRemove
 }
 
 // serviceCmdEffect is what an action kind finds now: the backups of the stack, the channel to test or the own window.

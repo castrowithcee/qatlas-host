@@ -179,6 +179,7 @@ var proposalApprovers = map[string]func(c *cobra.Command, program *cobracli.Prog
 	control.ProposalKindHostNotifyRemove:  approveNotifyRemove,
 	control.ProposalKindGrantRemove:       approveGrantRemove,
 	control.ProposalKindCredentialDelete:  approveCredentialDelete,
+	control.ProposalKindHookRemove:        approveHookRemove,
 }
 
 func runProposalApprove(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, id string, o approveOptions) error {

@@ -1,7 +1,9 @@
 package control
 
+import "regexp"
+
 // The kinds that propose the removal of something a person can set up again: a notification channel, a standing
-// grant or a stored credential. Approving runs the command of the same name by hand. None of them deletes data of
+// grant, a stored credential or a webhook. Approving runs the command of the same name by hand. None of them deletes data of
 // a stack: the data, volumes, backups and history are never part of such a proposal.
 const (
 	// ProposalKindNotifyRemove proposes NotifyRemoveCommand for a channel of a deploy service; its content is a
@@ -16,6 +18,9 @@ const (
 	// ProposalKindCredentialDelete proposes CredentialDeleteCommand for a stored credential of a deploy service; its
 	// content is a ProposalCredentialDelete.
 	ProposalKindCredentialDelete = "credential-delete"
+	// ProposalKindHookRemove proposes the removal of one webhook of a stack; it is submitted as a
+	// ProposalHookRemoveRequest and stored as a ProposalHookRemove. The host service keeps these proposals.
+	ProposalKindHookRemove = "hook-remove"
 )
 
 // ProposalNotifyRemove is the content of a proposal of kind ProposalKindNotifyRemove or ProposalKindHostNotifyRemove:
@@ -45,3 +50,26 @@ type ProposalGrantRemove struct {
 type ProposalCredentialDelete struct {
 	Name string `json:"name"`
 }
+
+// ProposalHookRemoveRequest is the content a user submits for a proposal of kind ProposalKindHookRemove: the ID of
+// a webhook that exists.
+type ProposalHookRemoveRequest struct {
+	ID string `json:"id"`
+}
+
+// ProposalHookRemove is the stored content of a proposal of kind ProposalKindHookRemove. The service fills Stack
+// and Instance from the webhook as it is when the proposal is submitted, so an approval can refuse an ID that names
+// another webhook by then. It never holds the hash of a secret.
+type ProposalHookRemove struct {
+	ID       string `json:"id"`
+	Stack    string `json:"stack"`
+	Instance string `json:"instance"`
+}
+
+var hookIDPattern = regexp.MustCompile(`^h-[0-9a-f]{8}$`)
+
+// ValidHookID reports whether id has the form of a webhook ID.
+func ValidHookID(id string) bool { return hookIDPattern.MatchString(id) }
+
+// CodeNoSuchHook answers a proposal of kind ProposalKindHookRemove that names a webhook the receiver does not have.
+const CodeNoSuchHook = "no-such-hook"

@@ -2,13 +2,21 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the proposal kinds notify-remove, host-notify-remove, grant-remove and credential-delete. Each warning
+// The texts of the proposal kinds notify-remove, host-notify-remove, grant-remove and credential-delete and hook-remove. Each warning
 // starts with its label so it reads as a notice of its own.
 const (
 	textPropKindRmChannel     kittui.TextID = "prop.kind.rmchannel"
 	textPropKindRmHostChannel kittui.TextID = "prop.kind.rmhostchannel"
 	textPropKindRmGrant       kittui.TextID = "prop.kind.rmgrant"
 	textPropKindRmCredential  kittui.TextID = "prop.kind.rmcredential"
+	textPropKindRmHook        kittui.TextID = "prop.kind.rmhook"
+	textPropActRmHookRef      kittui.TextID = "prop.act.hookref"
+	textPropActRmHook         kittui.TextID = "prop.act.rmhook"
+	textPropActNoHook         kittui.TextID = "prop.act.nohook"
+	textPropWarnHook          kittui.TextID = "prop.warn.hook"
+	textPropWarnHookLast      kittui.TextID = "prop.warn.hooklast"
+	textAskPropRmHook         kittui.TextID = "ask.proprmhook"
+	textDonePropRmHook        kittui.TextID = "done.proprmhook"
 	textPropActGrant          kittui.TextID = "prop.act.grant"
 	textPropActCredential     kittui.TextID = "prop.act.credential"
 	textPropActRmChannel      kittui.TextID = "prop.act.rmchannel"
@@ -39,8 +47,17 @@ func proposalRemoveEnglish() map[kittui.TextID]string {
 		textPropKindRmHostChannel: "host channel removal",
 		textPropKindRmGrant:       "grant removal",
 		textPropKindRmCredential:  "credential deletion",
-		textPropActGrant:          "grant %s: user %s, action %s, stack %s",
-		textPropActCredential:     "credential: %s",
+		textPropKindRmHook:        "webhook removal",
+		textPropActRmHookRef:      "webhook %s: stack %s, instance %s",
+		textPropActRmHook: "The webhook %s of the stack %s is removed from the webhook receiver. Its secret address then gets 404 within ten seconds and cannot be brought back. " +
+			"A person can add a new webhook.",
+		textPropActNoHook:     "The webhook does not exist any more. The proposal cannot be approved; reject it.",
+		textPropWarnHookLast:  "WARNING: The stack %s has no other webhook. Afterwards a call can no longer make qhost check it at once or update it in automatic mode.",
+		textPropWarnHook:      "WARNING: The secret address of this webhook stops working for the stack %s. Other webhooks of the stack that stay: %d.",
+		textAskPropRmHook:     "Approve proposal %s and remove the webhook %s? Its secret address stops working and cannot be brought back.",
+		textDonePropRmHook:    "The webhook %s is removed.",
+		textPropActGrant:      "grant %s: user %s, action %s, stack %s",
+		textPropActCredential: "credential: %s",
 		textPropActRmChannel: "The channel %s (%s) is removed together with the credentials stored for it, such as an address or a token. They cannot be brought back. " +
 			"It sent to: %s. A person can add the channel again.",
 		textPropActRmGrant: "The grant %s is removed. User %s can no longer take the action %s for the stack %s without sudo. " +
@@ -73,8 +90,17 @@ func proposalRemoveGerman() map[kittui.TextID]string {
 		textPropKindRmHostChannel: "Host-Kanal entfernen",
 		textPropKindRmGrant:       "Freigabe entfernen",
 		textPropKindRmCredential:  "Zugangsdaten löschen",
-		textPropActGrant:          "Freigabe %s: Benutzer %s, Aktion %s, Stack %s",
-		textPropActCredential:     "Zugangsdaten: %s",
+		textPropKindRmHook:        "Webhook entfernen",
+		textPropActRmHookRef:      "Webhook %s: Stack %s, Instanz %s",
+		textPropActRmHook: "Der Webhook %s des Stacks %s wird aus dem Webhook-Empfänger entfernt. Seine geheime Adresse liefert danach binnen zehn Sekunden 404 und lässt sich nicht zurückholen. " +
+			"Ein Mensch kann einen neuen Webhook anlegen.",
+		textPropActNoHook:     "Den Webhook gibt es nicht mehr. Der Vorschlag kann nicht freigegeben werden, lehne ihn ab.",
+		textPropWarnHookLast:  "WARNUNG: Der Stack %s hat keinen weiteren Webhook. Danach kann ein Aufruf qhost nicht mehr dazu bringen, ihn sofort zu prüfen oder im automatischen Modus zu aktualisieren.",
+		textPropWarnHook:      "WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den Stack %s danach nicht mehr. Weitere Webhooks des Stacks, die bleiben: %d.",
+		textAskPropRmHook:     "Vorschlag %s freigeben und den Webhook %s entfernen? Seine geheime Adresse funktioniert danach nicht mehr und lässt sich nicht zurückholen.",
+		textDonePropRmHook:    "Der Webhook %s ist entfernt.",
+		textPropActGrant:      "Freigabe %s: Benutzer %s, Aktion %s, Stack %s",
+		textPropActCredential: "Zugangsdaten: %s",
 		textPropActRmChannel: "Der Kanal %s (%s) wird entfernt, zusammen mit den Zugangsdaten, die für ihn gespeichert sind, etwa einer Adresse oder einem Token. Sie lassen sich nicht zurückholen. " +
 			"Er sendete an: %s. Ein Mensch kann den Kanal wieder anlegen.",
 		textPropActRmGrant: "Die Freigabe %s wird entfernt. Benutzer %s darf die Aktion %s für den Stack %s danach nicht mehr ohne sudo ausführen. " +
