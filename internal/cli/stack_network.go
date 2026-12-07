@@ -15,7 +15,8 @@ import (
 const networkNote = "The join is a compose file that the deploy service keeps in its own state, outside the stacks repository; the\n" +
 	"compose files of the stack are never changed. Docker compose gets it as its last file at every call, so it\n" +
 	"survives update, rollback and redeploy. The network is qhost-proxy-<stack> and joins the reverse proxy with\n" +
-	"this one stack and nothing else. A change takes effect at the next rollout of the stack; this command starts none."
+	"this one stack and nothing else. join and adopt take effect at the next rollout of the stack, which these commands do not\n" +
+	"start; leave ends the join at once, because a network cannot be removed while containers are still connected to it."
 
 // networkStates names the state of a join for people.
 var networkStates = map[string]string{
@@ -43,10 +44,12 @@ func newNetworkCommand(program *cobracli.Program, state *notRunning) *cobra.Comm
 				"path of qhost's file and the lines that put a qhost file into the compose file. A qhost file whose service is gone or\n"+
 				"cannot join any more is reported as a problem and does nothing. It needs no sudo for an administrator of the group qhost.\n\n"+networkNote),
 		newNetworkOp(program, state, "leave <stack>", "End the join of a stack to its proxy network", 1, control.StackNetworkLeaveCommand,
-			"leave removes qhost's file and then the network qhost-proxy-<stack>. The network stays when a container, usually the\n"+
-				"proxy, is still connected to it; the command then says how to remove it. It prints the lines that put the join into the\n"+
-				"compose file, to keep the join there. A join held by the compose files is not touched: remove its lines yourself.\n"+
-				"Repeating it changes nothing. Run it with sudo.\n\n"+networkNote),
+			"leave ends the join at once: it removes qhost's file, disconnects the running containers of this stack from the network\n"+
+				"qhost-proxy-<stack> ('docker network disconnect') and then removes the network. Containers of other stacks are never\n"+
+				"disconnected. A foreign container, usually the proxy, that is still connected keeps the network; the command then names it\n"+
+				"and the docker command that removes the network later. If a network is left over without a join, leave cleans it up too.\n"+
+				"It prints the lines that put the join into the compose file, to keep it there. A join held by the compose files is not\n"+
+				"touched: remove its lines yourself. Repeating it changes nothing. Run it with sudo.\n\n"+networkNote),
 		newNetworkOp(program, state, "adopt <stack> [service]", "Keep a join from the compose file as qhost's file too", 2, control.StackNetworkAdoptCommand,
 			"adopt writes qhost's file for a join that the compose files of the stack already hold. Afterwards you remove those lines\n"+
 				"from the compose file yourself: qhost never changes it, and the join then stays as qhost's file from the next rollout on.\n"+

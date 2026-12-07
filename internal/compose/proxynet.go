@@ -18,9 +18,13 @@ func (x *Executor) networkCall(st stacks.Stack, args ...string) Command {
 	return Command{Name: dockerProgram, Args: append([]string{"network"}, args...), Dir: st.Dir, Env: x.Env}
 }
 
-// networkExists tells whether the engine has a network of exactly this name.
-func (x *Executor) networkExists(ctx context.Context, st stacks.Stack, log Logger, name string) (bool, error) {
-	c := x.networkCall(st, "ls", "--filter", "name=^"+name+"$", "--format", "{{.Name}}")
+// networkExists tells whether the engine has a network of exactly this name; each extra is one more filter.
+func (x *Executor) networkExists(ctx context.Context, st stacks.Stack, log Logger, name string, extra ...string) (bool, error) {
+	args := []string{"ls", "--filter", "name=^" + name + "$"}
+	for _, f := range extra {
+		args = append(args, "--filter", f)
+	}
+	c := x.networkCall(st, append(args, "--format", "{{.Name}}")...)
 	res, err := x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), "docker network ls")
 	if err != nil {
 		return false, err
@@ -57,19 +61,54 @@ func (x *Executor) EnsureProxyNetwork(ctx context.Context, st stacks.Stack, log 
 	return err
 }
 
-// RemoveProxyNetwork removes the proxy network of st when the engine has it. A container that is still
-// connected to it, usually the proxy, keeps the network: that is no error, note then says so and what to do.
-// note is empty when the network is gone or was never there.
-func (x *Executor) RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) (note string, err error) {
+// lines runs a docker call whose answer is one name per line and returns the names.
+func (x *Executor) lines(ctx context.Context, log Logger, c Command, name string) ([]string, error) {
+	res, err := x.runNamed(ctx, log, c, orDefault(x.PSTimeout, DefaultPSTimeout), name)
+	if err != nil {
+		return nil, err
+	}
+	return strings.Fields(string(res.Output)), nil
+}
+
+// firstLine shortens the output of a failed call to the line that names the cause.
+func firstLine(out []byte) string {
+	line, _, _ := strings.Cut(strings.TrimSpace(string(out)), "\n")
+	return line
+}
+
+// RemoveProxyNetwork ends the join on the engine for st: it disconnects the containers of this stack (Compose
+// project label) from its proxy network, then removes the network. It acts only on a network that qhost made
+// for the stack (label). A foreign container, usually the proxy, is never disconnected; it keeps the network.
+// That and a failed disconnect are no errors: the note says what is left and what to do. found tells
+// whether the network was there.
+func (x *Executor) RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log Logger) (found bool, note string, err error) {
 	name := appnet.NetworkName(st.Name)
-	ok, err := x.networkExists(ctx, st, log, name)
+	ok, err := x.networkExists(ctx, st, log, name, "label="+proxyNetworkLabel+"="+st.Name)
 	if err != nil || !ok {
-		return "", err
+		return false, "", err
+	}
+	own, err := x.lines(ctx, log, Command{Name: dockerProgram, Dir: st.Dir, Env: x.Env, Args: []string{"ps", "-a", "--filter", "network=" + name,
+		"--filter", "label=com.docker.compose.project=" + st.Name, "--format", "{{.Names}}"}}, "docker ps")
+	if err != nil {
+		return true, "", err
+	}
+	var notes []string
+	for _, c := range own {
+		res, err := x.runNamed(ctx, log, x.networkCall(st, "disconnect", name, c), orDefault(x.PSTimeout, DefaultPSTimeout), "docker network disconnect")
+		if err != nil {
+			notes = append(notes, fmt.Sprintf("The container %s could not be disconnected from %s: %s %s", c, name, err, firstLine(res.Output)))
+		}
 	}
 	res, err := x.runNamed(ctx, log, x.networkCall(st, "rm", name), orDefault(x.PSTimeout, DefaultPSTimeout), "docker network rm")
 	if err != nil && bytes.Contains(bytes.ToLower(res.Output), []byte("active endpoints")) {
-		return fmt.Sprintf("The network %s stays because a container is still connected to it, usually the proxy. "+
-			"Disconnect that container, then remove the network with 'docker network rm %s'.", name, name), nil
+		who, _ := x.lines(ctx, log, x.networkCall(st, "inspect", "--format", "{{range .Containers}}{{.Name}}\n{{end}}", name), "docker network inspect")
+		if len(who) == 0 {
+			who = []string{"a container"}
+		}
+		notes = append(notes, fmt.Sprintf("The network %s stays because %s is still connected to it (the proxy, usually). "+
+			"Disconnect it ('docker network disconnect %s <container>'), then remove the network with 'docker network rm %s'.",
+			name, strings.Join(who, ", "), name, name))
+		return true, strings.Join(notes, " "), nil
 	}
-	return "", err
+	return true, strings.Join(notes, " "), err
 }

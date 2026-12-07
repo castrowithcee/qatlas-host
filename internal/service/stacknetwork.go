@@ -20,7 +20,7 @@ import (
 // networkRemover removes the proxy network of a stack; *compose.Deployer implements it. Without one the
 // network is left to the administrator, and the answer says so.
 type networkRemover interface {
-	RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log compose.Logger) (string, error)
+	RemoveProxyNetwork(ctx context.Context, st stacks.Stack, log compose.Logger) (found bool, note string, err error)
 }
 
 // networkRemoverOf returns the deployer as a networkRemover, or nil when it cannot remove a network.
@@ -154,7 +154,14 @@ func (s *networkService) leave(ctx context.Context, st stacks.Stack, _ control.S
 	res := control.StackNetworkResult{Stack: before.Stack, State: control.NetworkStateNone, Network: before.Network, Lines: before.Lines}
 	switch before.State {
 	case control.NetworkStateNone:
+		// A network left over from an earlier leave is cleaned up now; without one nothing changed.
 		res.Notice = networkWhenNothing
+		if s.remove != nil {
+			if found, note := s.removeNetwork(ctx, st); found {
+				res.Changed, res.Note = true, note
+				res.Notice = "No join is set, but the network " + before.Network + " was still there. qhost disconnected the containers of this stack and removed it."
+			}
+		}
 		return res, nil
 	case control.NetworkStateCompose:
 		// The user's compose files hold the join; only they can end it.
@@ -163,25 +170,28 @@ func (s *networkService) leave(ctx context.Context, st stacks.Stack, _ control.S
 		return res, nil
 	}
 	res.Changed = true
-	res.Notice = "The join ends at the next rollout of the stack ('qhost stack deploy " + printable(st.Name) + "' starts one): docker compose is no longer given the file. " +
+	res.Notice = "The join ends now for the running containers: qhost disconnects the containers of this stack from the network and removes it. " +
+		"At the next rollout ('qhost stack deploy " + printable(st.Name) + "' starts one) docker compose no longer gets the file. " +
 		"The service keeps its other networks. To keep the join, put the lines into the compose file of the stack."
-	res.Note = s.removeNetwork(ctx, st)
+	_, res.Note = s.removeNetwork(ctx, st)
 	return res, nil
 }
 
-// removeNetwork removes the network and answers what the administrator has to do when that is not possible.
-func (s *networkService) removeNetwork(ctx context.Context, st stacks.Stack) string {
+// removeNetwork ends the join on the engine and answers what the administrator has to do when that is not
+// completely possible. found tells whether the network was there.
+func (s *networkService) removeNetwork(ctx context.Context, st stacks.Stack) (found bool, note string) {
+	netName := appnet.NetworkName(st.Name)
 	if s.remove == nil {
-		return "The network " + appnet.NetworkName(st.Name) + " is left in place; remove it with 'docker network rm " + appnet.NetworkName(st.Name) + "' when no container uses it."
+		return false, "The network " + netName + " is left in place; remove it with 'docker network rm " + netName + "' when no container uses it."
 	}
 	out := &projectLog{}
-	note, err := s.remove.RemoveProxyNetwork(ctx, st, out)
+	found, note, err := s.remove.RemoveProxyNetwork(ctx, st, out)
 	if err != nil {
 		s.log.Warn("stack network", "action", "remove network", "error", printable(err.Error()))
-		return printable(fmt.Sprintf("The file is removed, but removing the network %s failed: %s. Remove it with 'docker network rm %s' when no container uses it.",
-			appnet.NetworkName(st.Name), out.reason(err), appnet.NetworkName(st.Name)))
+		return true, printable(fmt.Sprintf("The file is removed, but removing the network %s failed: %s. Remove it with 'docker network rm %s' when no container uses it.",
+			netName, out.reason(err), netName))
 	}
-	return printable(note)
+	return found, printable(note)
 }
 
 func (s *networkService) adopt(_ context.Context, st stacks.Stack, a control.StackNetworkArgs) (any, error) {

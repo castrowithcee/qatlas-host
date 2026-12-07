@@ -18,11 +18,12 @@ type netDeployer struct {
 	fakeDeployer
 	removed []string
 	note    string
+	absent  bool // the engine has no network
 }
 
-func (d *netDeployer) RemoveProxyNetwork(_ context.Context, st stacks.Stack, _ compose.Logger) (string, error) {
+func (d *netDeployer) RemoveProxyNetwork(_ context.Context, st stacks.Stack, _ compose.Logger) (bool, string, error) {
 	d.removed = append(d.removed, st.Name)
-	return d.note, nil
+	return !d.absent, d.note, nil
 }
 
 func networkReads() map[string][]any {
@@ -112,9 +113,24 @@ func TestNetworkLeaveRemovesTheFileAndTheNetwork(t *testing.T) {
 	if _, err := os.Stat(file.File); !os.IsNotExist(err) {
 		t.Fatalf("the file is still there: %v", err)
 	}
-	wantNet(t, netDo(t, h, control.StackNetworkLeaveCommand, ""), control.NetworkStateNone, false)
-	if !slices.Equal(dep.removed, []string{"plain-stack"}) {
+	wantText(t, "notice", left.Notice, "ends now", "next rollout")
+	// The network is gone (the fake keeps answering "there"): state none with a network cleans up again.
+	again := netDo(t, h, control.StackNetworkLeaveCommand, "")
+	wantNet(t, again, control.NetworkStateNone, true)
+	wantText(t, "notice", again.Notice, "still there")
+	if !slices.Equal(dep.removed, []string{"plain-stack", "plain-stack"}) {
 		t.Fatalf("the network was removed for %v", dep.removed)
+	}
+}
+
+func TestNetworkLeaveWithoutAJoinAndWithoutANetworkChangesNothing(t *testing.T) {
+	dep := &netDeployer{absent: true}
+	h := bound(t, dep)
+	res := netDo(t, h, control.StackNetworkLeaveCommand, "")
+	wantNet(t, res, control.NetworkStateNone, false)
+	wantText(t, "notice", res.Notice, "Nothing changed")
+	if res.Note != "" || len(dep.removed) != 1 {
+		t.Fatalf("note = %q, removed = %v", res.Note, dep.removed)
 	}
 }
 

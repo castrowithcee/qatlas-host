@@ -2,6 +2,7 @@ package compose
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"slices"
@@ -140,38 +141,118 @@ func TestUpMakesTheMissingNetworkOnceAndOnlyForAJoinedStack(t *testing.T) {
 	}
 }
 
-func TestNetworkInUseStaysAndIsReportedNotFailed(t *testing.T) {
-	st, joins := joinedStack(t)
-	r := funcRunner(func(c Command) (Result, error) {
-		if c.Args[1] == "rm" {
-			return Result{Output: []byte("Error response from daemon: error while removing network: network qhost-proxy-demo id x has active endpoints")}, &ExitError{Code: 1}
+// netEngine scripts the docker calls of RemoveProxyNetwork and records the verbs it saw.
+type netEngine struct {
+	exists     bool
+	own        string // answer of docker ps
+	foreign    string // containers still connected after the disconnects
+	disconnect map[string]string
+	verbs      []string
+	removed    []string
+}
+
+func (e *netEngine) Run(_ context.Context, c Command) (Result, error) {
+	e.verbs = append(e.verbs, c.Args[0]+" "+c.Args[1])
+	switch {
+	case slices.Equal(c.Args[:2], []string{"network", "ls"}):
+		if !slices.Contains(c.Args, "label=io.qhost.proxy-network=demo") {
+			return Result{}, errors.New("the label filter is missing")
 		}
-		return Result{Output: []byte("qhost-proxy-demo\n")}, nil
-	})
-	x := &Executor{Runner: r, Env: []string{"PATH=/bin"}, Joins: joins}
-	note, err := x.RemoveProxyNetwork(context.Background(), st, &fakeLog{})
-	if err != nil || !strings.Contains(note, "docker network rm qhost-proxy-demo") {
-		t.Fatalf("note = %q, err = %v", note, err)
+		if e.exists {
+			return Result{Output: []byte("qhost-proxy-demo\n")}, nil
+		}
+	case c.Args[0] == "ps":
+		if !slices.Contains(c.Args, "label=com.docker.compose.project=demo") || !slices.Contains(c.Args, "network=qhost-proxy-demo") {
+			return Result{}, errors.New("ps is not limited to the stack")
+		}
+		return Result{Output: []byte(e.own)}, nil
+	case slices.Equal(c.Args[:2], []string{"network", "disconnect"}):
+		e.removed = append(e.removed, c.Args[3])
+		if out, bad := e.disconnect[c.Args[3]]; bad {
+			return Result{Output: []byte(out)}, &ExitError{Code: 1}
+		}
+	case slices.Equal(c.Args[:2], []string{"network", "rm"}):
+		if e.foreign != "" {
+			return Result{Output: []byte("network qhost-proxy-demo id x has active endpoints")}, &ExitError{Code: 1}
+		}
+	case slices.Equal(c.Args[:2], []string{"network", "inspect"}):
+		return Result{Output: []byte(e.foreign)}, nil
 	}
-	other := funcRunner(func(c Command) (Result, error) {
+	return Result{}, nil
+}
+
+func remove(t *testing.T, e *netEngine) (bool, string, error) {
+	t.Helper()
+	st, joins := joinedStack(t)
+	x := &Executor{Runner: e, Env: []string{"PATH=/bin"}, Joins: joins}
+	return x.RemoveProxyNetwork(context.Background(), st, &fakeLog{})
+}
+
+func TestLeaveDisconnectsOnlyTheContainersOfTheStackThenRemoves(t *testing.T) {
+	e := &netEngine{exists: true, own: "demo-web-1\ndemo-db-1\n"}
+	found, note, err := remove(t, e)
+	if err != nil || !found || note != "" {
+		t.Fatalf("found = %v, note = %q, err = %v", found, note, err)
+	}
+	if !slices.Equal(e.removed, []string{"demo-web-1", "demo-db-1"}) {
+		t.Fatalf("disconnected %v", e.removed)
+	}
+	want := "network ls|ps -a|network disconnect|network disconnect|network rm"
+	if got := strings.Join(e.verbs, "|"); got != want {
+		t.Fatalf("calls = %s, want %s", got, want)
+	}
+}
+
+func TestForeignContainerKeepsTheNetworkAndIsNamed(t *testing.T) {
+	e := &netEngine{exists: true, own: "demo-web-1\n", foreign: "proxy\n"}
+	found, note, err := remove(t, e)
+	if err != nil || !found {
+		t.Fatalf("found = %v, err = %v", found, err)
+	}
+	for _, sub := range []string{"proxy", "docker network rm qhost-proxy-demo"} {
+		if !strings.Contains(note, sub) {
+			t.Fatalf("note %q lacks %q", note, sub)
+		}
+	}
+	if !slices.Equal(e.removed, []string{"demo-web-1"}) {
+		t.Fatalf("disconnected %v: a foreign container was touched", e.removed)
+	}
+}
+
+func TestFailedDisconnectIsANoteNotAnError(t *testing.T) {
+	e := &netEngine{exists: true, own: "demo-web-1\n", foreign: "demo-web-1\n", disconnect: map[string]string{"demo-web-1": "permission denied\nmore"}}
+	found, note, err := remove(t, e)
+	if err != nil || !found {
+		t.Fatalf("found = %v, err = %v", found, err)
+	}
+	for _, sub := range []string{"demo-web-1 could not be disconnected", "permission denied", "docker network rm qhost-proxy-demo"} {
+		if !strings.Contains(note, sub) {
+			t.Fatalf("note %q lacks %q", note, sub)
+		}
+	}
+	if strings.Contains(note, "more") {
+		t.Fatalf("note %q holds more than the first line", note)
+	}
+}
+
+func TestStackWithoutANetworkMakesOnlyTheOneQuery(t *testing.T) {
+	e := &netEngine{}
+	found, note, err := remove(t, e)
+	if err != nil || found || note != "" || strings.Join(e.verbs, "|") != "network ls" {
+		t.Fatalf("found = %v, note = %q, err = %v, calls = %v", found, note, err, e.verbs)
+	}
+}
+
+func TestOtherFailureOfRemovingTheNetworkIsAnError(t *testing.T) {
+	st, joins := joinedStack(t)
+	x := &Executor{Env: []string{"PATH=/bin"}, Joins: joins, Runner: funcRunner(func(c Command) (Result, error) {
 		if c.Args[1] == "rm" {
 			return Result{Output: []byte("permission denied")}, &ExitError{Code: 1}
 		}
 		return Result{Output: []byte("qhost-proxy-demo\n")}, nil
-	})
-	x.Runner = other
-	if _, err := x.RemoveProxyNetwork(context.Background(), st, &fakeLog{}); err == nil {
+	})}
+	if _, _, err := x.RemoveProxyNetwork(context.Background(), st, &fakeLog{}); err == nil {
 		t.Fatal("another failure was swallowed")
-	}
-	gone := funcRunner(func(c Command) (Result, error) {
-		if c.Args[1] == "rm" {
-			t.Error("removed a network the engine does not have")
-		}
-		return Result{}, nil
-	})
-	x.Runner = gone
-	if note, err := x.RemoveProxyNetwork(context.Background(), st, &fakeLog{}); err != nil || note != "" {
-		t.Fatalf("note = %q, err = %v", note, err)
 	}
 }
 
