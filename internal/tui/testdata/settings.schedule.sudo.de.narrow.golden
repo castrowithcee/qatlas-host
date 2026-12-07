@@ -1,0 +1,24 @@
+◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe[4 Einstellungen]5 Container +2›  
+  Allgemein Zugangsdaten(Zeitplan)Wartungsfenster +6›   
+────────────────────────────────────────────────────────
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzo…
+      Backup: 01:00, so, noch nicht eingerichtet        
+      Deployment: 03:00, so, Dauer: 2h                  
+  ╔═ Zeitplan ändern ════════════════════════════════╗c…
+  ║ ⚠ Den Zeitplan des Hosts ändern?                 ║  
+  ║                                                  ║═╗
+> ║ Das Wartungsfenster folgt dem Platz des          ║ ║
+  ║ Deployments innerhalb von Sekunden.              ║═╝
+  ║ Anker: 01:00 -> 02:30                            ║  
+  ║ $ sudo qhost schedule set --anchor 02:30         ║  
+  ║   --output json                                  ║─╮
+  ║                                                  ║ │
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╯
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║─╮
+  ╚══════════════════════════════════════════════════╝ │
+           ╰───────────────────────────────────────────╯
+  …                                                     
+                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
+? Hilfe  k Aktionen                                     

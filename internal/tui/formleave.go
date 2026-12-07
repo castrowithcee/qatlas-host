@@ -19,7 +19,6 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 				m.restartPage(f)
 			} else {
 				m.dropForm()
-				m.showWindowPage()
 			}
 		}
 		return leave()
@@ -29,7 +28,7 @@ func (m *Model) leaveForm(leave func() tea.Cmd) tea.Cmd {
 
 // isPage says the form is the whole page of its tab or view, with the focus first outside it.
 func (f *settingsForm) isPage() bool {
-	return f.kind == formGeneral || f.kind == formKey || f.kind == formWindowHost || f.kind == formHookListen || f.onDetailTab()
+	return f.kind == formGeneral || f.kind == formKey || f.kind == formSchedule || f.kind == formHookListen || f.onDetailTab()
 }
 
 // restartPage starts a page form again from the saved state. A page of the detail reads it anew and keeps the
@@ -55,8 +54,8 @@ func (m *Model) pageForm(kind formKind) *settingsForm {
 	switch kind {
 	case formKey:
 		return m.keyPageForm()
-	case formWindowHost:
-		return m.windowHostForm()
+	case formSchedule:
+		return m.scheduleForm()
 	case formHookListen:
 		return m.hookListenForm()
 	}
@@ -79,13 +78,12 @@ func (m *Model) afterWrite() {
 		m.restartPage(f)
 	default:
 		m.set.form = nil
-		m.showWindowPage()
 	}
 }
 
 // tabPage says the form is the whole page of its Settings tab, so it shows no title of its own.
 func (f *settingsForm) tabPage() bool {
-	return f.kind == formGeneral || f.kind == formWindowHost || f.kind == formHookListen
+	return f.kind == formGeneral || f.kind == formSchedule || f.kind == formHookListen
 }
 
 // refreshPageForm takes a read of what a tab page shows: the page gets its form, outside of it, and a form
