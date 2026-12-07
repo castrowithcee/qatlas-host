@@ -93,6 +93,14 @@ func reportEvents(ctx context.Context, root string, w io.Writer) {
 	}
 }
 
+// reportHelper brings the units of the root helper to this program and warns when that fails: the helper is
+// not needed for the services to run, and the doctor names what is missing.
+func reportHelper(ctx context.Context, root string, w io.Writer) {
+	if err := deployHost(root).RefreshHelper(ctx); err != nil {
+		_, _ = fmt.Fprintf(w, "warning: set up the root helper: %v\n", err)
+	}
+}
+
 func removeStaleChannel(w io.Writer) {
 	if err := deployHost(deploySetup.host.Root).RemoveStaleChannel(); err != nil {
 		_, _ = fmt.Fprintf(w, "warning: remove the channel files of an earlier release: %v\n", err)

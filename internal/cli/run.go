@@ -44,9 +44,9 @@ func newRunCommand() *cobra.Command {
 			ctx, stop := signal.NotifyContext(c.Context(), syscall.SIGTERM, syscall.SIGINT)
 			defer stop()
 			return hostservice.Run(ctx, slog.New(slog.NewTextHandler(c.ErrOrStderr(), nil)).With("pid", os.Getpid()),
-				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StateDir: hostStateDir(), InstanceEvents: hostEventDrops(),
-					CredentialsDir: os.Getenv("CREDENTIALS_DIRECTORY"),
-					HookSetUp:      func() bool { return deploysetup.HookInstalled("") }})
+				hostservice.Config{Version: version, Endpoint: hostEndpoint(), StationEndpoint: stationChannel(), StateDir: hostStateDir(),
+					InstanceEvents: hostEventDrops(), CredentialsDir: os.Getenv("CREDENTIALS_DIRECTORY"),
+					HookSetUp: func() bool { return deploysetup.HookInstalled("") }})
 		},
 	}
 }

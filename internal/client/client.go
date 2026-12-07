@@ -50,6 +50,14 @@ func WithCaller(ctx context.Context, terminal, agent bool) context.Context {
 	return context.WithValue(ctx, callerKey{}, control.Caller{SudoUID: control.SudoUIDFromEnv(), Terminal: &terminal, Agent: agent})
 }
 
+type stationKey struct{}
+
+// WithStation returns ctx whose requests name the control station id, which the host service records with each
+// request of the control station account. It is a claim for display and decides nothing.
+func WithStation(ctx context.Context, id string) context.Context {
+	return context.WithValue(ctx, stationKey{}, id)
+}
+
 // Client is one connection to the service. It is not safe for concurrent calls.
 type Client struct {
 	conn net.Conn
@@ -118,6 +126,7 @@ func request(ctx context.Context, command string, args any) (control.Request, er
 	req := control.Request{V: control.Version, Command: command}
 	req.Origin, _ = ctx.Value(originKey{}).(string)
 	req.Caller, _ = ctx.Value(callerKey{}).(control.Caller)
+	req.Station, _ = ctx.Value(stationKey{}).(string)
 	if args != nil {
 		raw, err := json.Marshal(args)
 		if err != nil {

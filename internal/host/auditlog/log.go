@@ -98,6 +98,46 @@ func Read(dir string, q Query) (Page, error) {
 	return Page{Records: page.Records, Next: page.Next}, nil
 }
 
+// LastByStation returns the time of the newest entry of each of ids that names it as its control station, for the
+// ids that have one. It reads the day files newest first in one pass and stops once every id is found; an id that
+// has no entry makes it read the whole retention.
+func LastByStation(dir string, ids []string) (map[string]time.Time, error) {
+	last := map[string]time.Time{}
+	if len(ids) == 0 {
+		return last, nil
+	}
+	want := map[string]bool{}
+	for _, id := range ids {
+		want[id] = true
+	}
+	log, err := newLog(dir, nil)
+	if err != nil {
+		return nil, err
+	}
+	// Limit is the number of ids and a page ends at the entry after the last one it holds, so once all are found
+	// every entry matches and the read ends at the next one.
+	page, err := log.Read(kit.Query[Entry]{Limit: len(want), Match: func(r Record) bool {
+		if len(last) == len(want) {
+			return true
+		}
+		id := r.Entry.Station
+		if _, seen := last[id]; id == "" || !want[id] || seen {
+			return false
+		}
+		last[id] = r.Time
+		return true
+	}})
+	if err != nil {
+		return nil, err
+	}
+	for _, r := range page.Records {
+		if err := checkFormat(r.Entry); err != nil {
+			return nil, err
+		}
+	}
+	return last, nil
+}
+
 // checkFormat refuses a line whose number this version does not read. A line without a number was written
 // before numbers existed and reads as format 1.
 func checkFormat(e Entry) error {

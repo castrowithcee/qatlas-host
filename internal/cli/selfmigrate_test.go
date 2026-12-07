@@ -221,6 +221,7 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	old := selfUpdate
 	t.Cleanup(func() { selfUpdate = old })
 	selfUpdate = selfUpdateHost{euid: func() int { return 0 }, root: root}
+	useControlHost(t, root)
 	code, _, stderr := run(t, "update", "migrate")
 	if code != 0 || !strings.Contains(stderr, "transition deploy-service-as-root: applied\n") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
@@ -228,8 +229,9 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	// The first reload is that of the unit of the heavy turn, which the transitions install.
 	want := []string{"systemd-tmpfiles --create /etc/tmpfiles.d/qhost-deploy.conf", "systemctl daemon-reload", "systemd-tmpfiles --create /etc/tmpfiles.d/qhost-events.conf",
 		"systemctl daemon-reload", "systemctl try-restart qhost-deploy", "systemctl is-active --quiet qhost-deploy", "userdel qhost-deploy"}
-	if !slices.Equal(*commands, want) {
-		t.Fatalf("commands:\n%v\nwant\n%v", *commands, want)
+	// The setup of the root helper follows the transitions.
+	if len(*commands) < len(want) || !slices.Equal((*commands)[:len(want)], want) {
+		t.Fatalf("commands:\n%v\nwant first\n%v", *commands, want)
 	}
 	// The doctor no longer sees the transition.
 	if done, err := deployRootTransition.done(context.Background(), root); err != nil || !done {
@@ -252,13 +254,14 @@ func TestRunTransitionRunsOnlyTheNamedOne(t *testing.T) {
 	}
 }
 
-func TestMigrateOnAHostWithoutTheDeployServiceOnlyInstallsTheHeavyTurnUnitAndNeedsRoot(t *testing.T) {
+func TestMigrateOnAHostWithoutTheDeployServiceOnlyInstallsTheHeavyTurnUnitSetsUpTheControlAccountAndNeedsRoot(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0"), signer, "v0.1.0")
 	t.Setenv("TMPDIR", t.TempDir())
+	useControlHost(t, h.dir)
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already present, recorded\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":4,"applied":"heavy-turn-unit"}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":5,"applied":"heavy-turn-unit,control-station-account"}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)

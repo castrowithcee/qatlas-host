@@ -236,6 +236,42 @@ func TestAuthorizedKeysThroughLinkIsUnknown(t *testing.T) {
 	}
 }
 
+func TestAuthorizedKeysInLinkedFolderIsUnknown(t *testing.T) {
+	dir := t.TempDir()
+	other := filepath.Join(dir, "other")
+	if err := os.MkdirAll(other, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(other, "authorized_keys"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	home := filepath.Join(dir, "home")
+	if err := os.Mkdir(home, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(other, filepath.Join(home, ".ssh")); err != nil {
+		t.Fatal(err)
+	}
+	if keys := readAuthorizedKeys(home); keys != nil {
+		t.Errorf("keys in a linked .ssh = %v, want unknown", keys)
+	}
+}
+
+func TestAuthorizedKeysOfAllUsers(t *testing.T) {
+	f := newFixture(t, false)
+	all, err := f.host.AuthorizedKeys()
+	if err != nil {
+		t.Fatal(err)
+	}
+	by := map[string][]SSHKey{}
+	for _, u := range all {
+		by[u.Name] = u.Keys
+	}
+	if len(all) != 5 || len(by["demo-admin"]) != 1 || by["demo-user"] == nil || len(by["demo-user"]) != 0 {
+		t.Errorf("authorized keys = %+v", all)
+	}
+}
+
 func TestExpiry(t *testing.T) {
 	now := time.Date(2026, 1, 1, 12, 0, 0, 0, time.UTC) // day 20454
 	for expire, want := range map[string]bool{"": false, "-1": false, "20453": true, "20454": true, "20455": false} {

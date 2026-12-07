@@ -20,6 +20,7 @@ const (
 	onJournal       = string(areaSystem) + "/" + string(pageChanges)
 	onHostProposals = string(areaSystem) + "/" + string(pageProposals)
 	onHostLog       = string(areaSystem) + "/" + string(pageLog)
+	onStations      = string(areaSystem) + "/" + string(pageStations)
 	onUpdates       = string(areaSystem) + "/" + string(pageUpdates)
 )
 

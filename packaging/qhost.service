@@ -18,6 +18,8 @@ PrivateTmp=yes
 ProtectSystem=strict
 # The parent of the drop folders, so that a folder created after the start is writable without a restart.
 ReadWritePaths=-/var/spool
+# The channel of the control stations; its directory belongs to their setup, so it may be missing.
+ReadWritePaths=-/run/qhost-control
 Restart=on-failure
 
 [Install]
