@@ -37,3 +37,10 @@ var HelperSocketUnit []byte
 //
 //go:embed qhost-helper@.service
 var HelperServiceUnit []byte
+
+// HeavyTurnUnit is the template unit that holds a turn in the line of heavy tasks for a service of the system. The
+// program installs it with the update; it is not in the release archive, because the archive allows
+// no '@' in its paths.
+//
+//go:embed qhost-heavy-turn@.service
+var HeavyTurnUnit []byte

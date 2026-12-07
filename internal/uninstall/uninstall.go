@@ -166,7 +166,7 @@ func (p Plan) Apply(ctx context.Context) error {
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir, tmpfilesPath, channelDir,
-		deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
+		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
 		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir()}
 	for _, i := range instances {
 		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
@@ -281,6 +281,13 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	units := map[string]string{hostService: hostUnitPath, deployService: deployUnitPath, hookService: deploysetup.HookUnitPath(),
 		deploysetup.HelperSocket: deploysetup.HelperSocketPath()}
 	var reload bool
+	// The turn units are started by a service of the system and stopped with it; stop what runs before the file goes.
+	if ok, err := exists(deploysetup.HeavyTurnUnitPath()); err != nil {
+		return Plan{}, err
+	} else if ok {
+		command("systemctl", "stop", "qhost-heavy-turn@*.service")
+		reload = true
+	}
 	for _, name := range []string{deploysetup.HelperSocket, hookService, deployService, hostService} {
 		ok, err := exists(units[name])
 		if err != nil {
@@ -291,7 +298,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 			reload = true
 		}
 	}
-	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()} {
+	for _, p := range []string{hostUnitPath, deployUnitPath, deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath()} {
 		if err := file(p); err != nil {
 			return Plan{}, err
 		}

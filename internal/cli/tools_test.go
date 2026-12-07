@@ -20,6 +20,7 @@ var notFunctions = map[string]string{
 	"run":                    "runs the host service process in the foreground",
 	"deploy-service run":     "runs the deploy service process in the foreground",
 	"hook-service run":       "runs the webhook receiver process in the foreground",
+	"heavy hold":             "holds a turn in the line of heavy tasks for a unit of the system until the unit ends",
 	"deploy-service prepare": "is the start step of the deploy service unit, which runs its transitions before it opens its channel",
 	"deploy-service started": "is the step after the start of the deploy service unit, which removes the account of earlier releases",
 	"root-helper":            "runs one task of the root helper on the connection its socket unit hands over",
