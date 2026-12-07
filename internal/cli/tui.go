@@ -50,11 +50,6 @@ func prefsPath() (string, error) {
 	return uiprefs.Path(filepath.Join(home, ".qatlas", "qhost")), nil
 }
 
-// savePrefs writes the preferences file at path; the Settings area saves through it.
-func savePrefs(path string, schema uiprefs.Schema) func(uiprefs.Prefs) error {
-	return func(p uiprefs.Prefs) error { return uiprefs.Save(path, p, schema) }
-}
-
 func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
@@ -169,13 +164,7 @@ func newTUICommand() *cobra.Command {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),
 					NextStep: "Report this as a bug of qhost.", Cause: err}
 			}
-			opts.Prefs = uiprefs.Default(schema)
-			if path, err := prefsPath(); err != nil {
-				opts.PrefsWarnings = []string{fmt.Sprintf("no home directory, using the defaults: %v", err)}
-			} else {
-				opts.Prefs, opts.PrefsWarnings = uiprefs.Load(path, schema)
-				opts.SavePrefs = savePrefs(path, schema)
-			}
+			loadPrefs(&opts, schema)
 			if err := runTUI(opts); err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface failed: " + err.Error(),
 					NextStep: "Run 'qhost tui' again; if it keeps failing, use the commands such as 'qhost status'.", Cause: err}
