@@ -215,3 +215,44 @@ func (m *Model) submitUserCreate(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 	}
 	return nil
 }
+
+// fixedGroup is a group with a switch of its own, never one of the further groups.
+func fixedGroup(name string) bool {
+	return name == hostadmin.GroupAdmin || name == hostadmin.GroupDocker || name == hostadmin.GroupQhost
+}
+
+// furtherGroupsOf are the groups of a user besides its primary group and the groups of the switches.
+func furtherGroupsOf(u hostadmin.User) []string {
+	var gs []string
+	for _, g := range u.Groups {
+		if g != u.PrimaryGroup && !fixedGroup(g) {
+			gs = append(gs, g)
+		}
+	}
+	slices.Sort(gs)
+	return gs
+}
+
+// adminText is the Admin cell: an administrator without the group qhost has no access to qhost yet.
+func (m *Model) adminText(u hostadmin.User) string {
+	switch {
+	case u.Admin && !u.Enabled:
+		return m.text.Lookup(textAdminNoAccess)
+	case u.Admin:
+		return m.text.Lookup(textYes)
+	}
+	return m.text.Lookup(textNo)
+}
+
+// loginText says whether the account can log in; only root can read it.
+func (m *Model) loginText(u hostadmin.User) string {
+	switch {
+	case u.Locked == nil:
+		return m.text.Lookup(textLoginUnknown)
+	case *u.Locked:
+		return m.text.Lookup(textLoginLocked)
+	case u.Expired != nil && *u.Expired:
+		return m.text.Lookup(textLoginExpired)
+	}
+	return m.text.Lookup(textLoginActive)
+}

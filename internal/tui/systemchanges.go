@@ -48,6 +48,14 @@ type journalPage struct {
 	stale   bool
 }
 
+// shown is the list of the page, nil before the journal was read.
+func (j *journalPage) shown() *kittui.List {
+	if !j.read {
+		return nil
+	}
+	return j.list
+}
+
 func newJournalList(keys *kittui.Keymap, text kittui.Translator) (*kittui.List, error) {
 	failed, restored := text.Lookup(textJrnFailed), text.Lookup(textJrnRestored)
 	tone := func(cell string) kittui.TextStyle {
@@ -226,7 +234,7 @@ func (m *Model) markUndone(id string) {
 // password reads them again at once.
 func (m *Model) afterHostChange() tea.Cmd {
 	s := m.sys
-	s.jrnl.stale, s.hlog.stale, s.prop.stale = true, true, true
+	s.jrnl.stale, s.hlog.stale, s.prop.stale, s.stn.stale = true, true, true, true
 	if m.area != areaSystem {
 		return nil
 	}

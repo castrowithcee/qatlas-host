@@ -1,6 +1,6 @@
 [1;34m◆ qhost[m                               [1;7m⠋ Lauf web-shop 0:42[m  [90mv1.2.3[m  [90m[esc] Zurück[m
   [90m1 Übersicht[m [90m2 Stacks[m [90m3 Läufe[m [90m4 Einstellungen[m [90m5 Container[m [90m6 Vorschläge[m [1;44m7 System[m
-  [90m Benutzer [m [90m Gruppen [m  [4;34;4mO[m[4;34;4mr[m[4;34;4md[m[4;34;4mn[m[4;34;4me[m[4;34;4mr[m  [90m Vorschläge [m [90m Änderungen [m [90m Protokoll [m           
+  [90mBenutzer[m [90mGruppen[m [4;34;4mO[m[4;34;4mr[m[4;34;4md[m[4;34;4mn[m[4;34;4me[m[4;34;4mr[m [90mVorschläge[m [90mÄnderungen[m [90mProtokoll[m [90mLeitstellen[m           
 [90m────────────────────────────────────────────────────────────────────────────────[m
   [1;34m/etc/demo-app/app.yaml[m                                                        
   [90m1[m [90m# invented stack[m                                                            
