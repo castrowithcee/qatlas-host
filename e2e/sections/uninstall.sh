@@ -117,7 +117,7 @@ scenario_uninstall() {
 		docker exec "$host" test -d "$p" || fail "uninstall without --purge removed $p"
 	done
 	rootless_kept || fail "the uninstall changed the test user, its home, its rootless engine or its container"
-	for p in /usr/local/bin/qhost /usr/local/lib/systemd/system/qhost.service /usr/local/lib/systemd/system/qhost-deploy.service \
+	for p in /usr/local/bin/qhost /usr/local/lib/systemd/system/qhost.service /usr/local/lib/systemd/system/qhost-deploy.service /usr/local/lib/systemd/system/qhost-heavy-turn@.service \
 		/etc/tmpfiles.d/qhost-deploy.conf /run/qhost-deploy /usr/local/share/man/man1/qhost.1 \
 		/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf /usr/local/lib/systemd/system/qhost-hook.service \
 		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/tmpfiles.d/qhost-events.conf /var/spool/qhost-events/system; do
