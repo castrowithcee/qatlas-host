@@ -6,7 +6,8 @@
 # qhost uninstall --purge then removes the state folders, the state and configuration of the instance, the users and
 # the groups. The test user, its home, its rootless engine and its container stay. Only old-release follows, which
 # installs an earlier release afresh.
-# Needs selfupdate: the deploy unit it put aside and the webhook receiver. Needs rootless: the drop-in of the
+# The account of the control stations that selfupdate made goes with it. Needs selfupdate: the deploy unit it put
+# aside, the webhook receiver and that account. Needs rootless: the drop-in of the
 # instance with its stack folder.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -32,6 +33,19 @@ rootless_kept() {
 		[ "$(as_rootless "sha256sum $un_probe")" = "$un_probe_sum" ] &&
 		[ "$(as_rootless 'systemctl --user is-active docker.service')" = active ] &&
 		[ "$(as_rootless "docker inspect -f '{{.State.Running}}' $un_ct")" = true ]
+}
+
+# control_station_files succeeds when the account of the control stations and everything made for it is $1, present
+# or gone: the user, the group, the home with the key file, the entry as login shell, the rule and the channel.
+control_station_files() {
+	for p in /var/lib/qhost-control /usr/local/bin/qhost-control-shell /etc/tmpfiles.d/qhost-control.conf /run/qhost-control; do
+		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then now=present; else now=gone; fi
+		[ "$now" = "$1" ] || fail "$p is $now, want $1"
+	done
+	for kind in id 'getent group'; do
+		if docker exec "$host" $kind qhost-control >/dev/null 2>&1; then now=present; else now=gone; fi
+		[ "$now" = "$1" ] || fail "'$kind qhost-control' is $now, want $1"
+	done
 }
 
 # scenario_uninstall puts the deploy service back and proves sudo qhost uninstall: it needs root and --confirm, stops
@@ -73,6 +87,7 @@ scenario_uninstall() {
 		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock; do
 		docker exec "$host" test -e "$p" || fail "$p is missing before the uninstall"
 	done
+	control_station_files present
 	as_rootless "docker rm -f $un_ct >/dev/null 2>&1; docker run -d --quiet --name $un_ct demo/app:1.0.0" >/dev/null ||
 		fail 'cannot start the probe container in the rootless engine'
 	as_rootless "umask 022; mkdir -p ${un_probe%/*} && printf 'services: {}\n' >$un_probe" || fail "cannot write $un_probe"
@@ -144,6 +159,7 @@ scenario_uninstall() {
 	if docker exec "$host" id qhost-deploy >/dev/null 2>&1 || docker exec "$host" getent group qhost-deploy >/dev/null 2>&1; then
 		fail 'uninstall left the user or the group qhost-deploy of an earlier setup'
 	fi
+	control_station_files gone
 	log "scenario: uninstalled both services, the containers and stack folders are unchanged: $out"
 
 	step 'sudo qhost uninstall --purge removes the three state folders, the configuration of the deploy services and of the receiver, the state and configuration of the instance, the users and the group'

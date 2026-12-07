@@ -9,11 +9,12 @@ import (
 
 // planAccounts adds the removal of the accounts: with purge the users and groups of both services and of the
 // receiver, otherwise only qhost-deploy, because the deploy service runs as root, so a user and group of an
-// earlier setup have no use left.
+// earlier setup have no use left. The account of the control stations goes always: without the program its login
+// shell has nothing to run, and nothing else uses it.
 func (h Host) planAccounts(plan *Plan, purge bool) error {
-	accounts := []string{deployService}
+	accounts := []string{stationService, deployService}
 	if purge {
-		accounts = []string{hookService, deployService, hostService}
+		accounts = []string{stationService, hookService, deployService, hostService}
 	}
 	users, groups, err := h.accountNames(purge)
 	if err != nil {

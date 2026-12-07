@@ -142,6 +142,8 @@ type Request struct {
 	Origin string `json:"origin,omitempty"`
 	// Caller is what the client says about itself, for the action log only; see Caller.
 	Caller
+	// Station is the id of the control station a request of StationUser serves; see ValidStationID.
+	Station string `json:"station,omitempty"`
 }
 
 // The values of Request.Origin a service records; any other value, and none, is recorded as OriginUnknown.

@@ -72,9 +72,10 @@ release_make() {
 # transition_marker is the file the transition of the release built with changed-template appends a line to.
 transition_marker=/var/lib/qhost-e2e-transition
 
-# transition_source prints the register of transitions for the release built with changed-template: the transition
-# of the sources that moves the deploy service to root, the one that installs the unit of the heavy turn, then one that is done once $transition_marker exists and
-# otherwise appends a line to it, so a second run would show.
+# transition_source prints the register of transitions for the release built with changed-template: the transitions
+# of the sources that move the deploy service to root, install the unit of the heavy turn and set up the account of the
+# control stations, then one that is done once $transition_marker exists and otherwise appends a line to it, so a
+# second run would show.
 transition_source() {
 	cat <<EOF
 package cli
@@ -86,7 +87,7 @@ import (
 	"path/filepath"
 )
 
-var transitions = []transition{deployRootTransition, heavyTurnTransition, {
+var transitions = []transition{deployRootTransition, heavyTurnTransition, controlAccountTransition, {
 	name: "e2e-marker",
 	done: func(_ context.Context, root string) (bool, error) {
 		_, err := os.Lstat(filepath.Join(root, "$transition_marker"))

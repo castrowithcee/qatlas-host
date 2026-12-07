@@ -215,3 +215,27 @@ func (m *Model) submitUserCreate(f *settingsForm, v map[kittui.FieldID]kittui.Fo
 	}
 	return nil
 }
+
+// adminText is the Admin cell: an administrator without the group qhost has no access to qhost yet.
+func (m *Model) adminText(u hostadmin.User) string {
+	switch {
+	case u.Admin && !u.Enabled:
+		return m.text.Lookup(textAdminNoAccess)
+	case u.Admin:
+		return m.text.Lookup(textYes)
+	}
+	return m.text.Lookup(textNo)
+}
+
+// loginText says whether the account can log in; only root can read it.
+func (m *Model) loginText(u hostadmin.User) string {
+	switch {
+	case u.Locked == nil:
+		return m.text.Lookup(textLoginUnknown)
+	case *u.Locked:
+		return m.text.Lookup(textLoginLocked)
+	case u.Expired != nil && *u.Expired:
+		return m.text.Lookup(textLoginExpired)
+	}
+	return m.text.Lookup(textLoginActive)
+}

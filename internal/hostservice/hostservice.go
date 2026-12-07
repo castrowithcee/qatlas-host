@@ -62,6 +62,9 @@ type Config struct {
 	Version string
 	// Endpoint is the channel to listen on; control.HostEndpoint() in production.
 	Endpoint localipc.ServiceEndpoint
+	// StationEndpoint is the channel of the control stations; nil means none. control.StationEndpoint() in
+	// production.
+	StationEndpoint *localipc.ServiceEndpoint
 	// StateDir is the state directory; it is created when missing. DefaultStateDir in production.
 	StateDir string
 	// GroupFile and PasswdFile are the group database of the administrator check; empty means /etc/group and
@@ -78,6 +81,10 @@ type Config struct {
 	// empty turns the pickup off. eventdrop.DefaultRoot in production.
 	InstanceEvents string
 
+	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
+	// empty and 0 mean control.StationHome and root. Tests set them.
+	stationHome  string
+	stationOwner uint32
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
 	// history replaces the clock-driven parts of the usage history. Tests set it.
@@ -134,7 +141,9 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	histDone := make(chan struct{})
 	go func() { defer close(histDone); hist.run(ctx) }()
 	log.Info("host service started")
-	s.serve(ctx, l)
+	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
+	s.serve(ctx, l, false)
+	stationsDone()
 	<-histDone
 	log.Info("host service stopped")
 	return nil
@@ -150,8 +159,9 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, newSampler: cfg.sampler,
-		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns: map[net.Conn]bool{},
+		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns:       map[net.Conn]bool{},
+		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
@@ -193,25 +203,29 @@ type server struct {
 	newSampler  func() sampler
 	hub         usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
-	history  *collector
-	now      func() time.Time
-	db       admins.Database
-	commands *control.Registry
-	actions  map[string]string
+	history *collector
+	now     func() time.Time
+	db      admins.Database
+	// stationHome and stationOwner say where the key file of the control stations is and who must own it.
+	stationHome  string
+	stationOwner uint32
+	commands     *control.Registry
+	actions      map[string]string
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
 	vault  *hostvault.Store
 
 	mu sync.Mutex
-	// conns maps every open connection to whether it serves a stream.
-	conns   map[net.Conn]bool
-	streams int
-	wg      sync.WaitGroup
+	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel
+	// of the control stations among them.
+	conns        map[net.Conn]bool
+	stationConns int
+	streams      int
 }
 
-// serve accepts connections on l until ctx ends, then closes l and every open connection and waits for the
-// handlers. It owns l.
-func (s *server) serve(ctx context.Context, l net.Listener) {
+// serve accepts connections on l, the channel of the control stations when station is set, until ctx ends, then
+// closes l and every open connection and waits for its handlers. It owns l.
+func (s *server) serve(ctx context.Context, l net.Listener, station bool) {
 	stop := context.AfterFunc(ctx, func() {
 		_ = l.Close()
 		s.mu.Lock()
@@ -224,7 +238,8 @@ func (s *server) serve(ctx context.Context, l net.Listener) {
 		s.mu.Unlock()
 	})
 	defer stop()
-	defer s.wg.Wait()
+	var wg sync.WaitGroup
+	defer wg.Wait()
 	for {
 		conn, err := l.Accept()
 		if err != nil {
@@ -244,11 +259,12 @@ func (s *server) serve(ctx context.Context, l net.Listener) {
 			}
 			continue
 		}
-		if ctx.Err() != nil || !s.track(conn) {
+		if ctx.Err() != nil || !s.track(conn, station) {
 			_ = conn.Close()
 			continue
 		}
-		go s.handle(ctx, conn)
+		wg.Add(1)
+		go func() { defer wg.Done(); s.handle(ctx, conn, station) }()
 	}
 }
 
@@ -261,17 +277,6 @@ func (s *server) refused(conn net.Conn, _ error) {
 	}
 	s.record(auditlog.Fields{ClientUID: uid, Action: auditlog.OperationControlRefuse}, time.Now(), control.CodeNoAccess)
 	_ = control.WriteFrame(conn, failure(control.ErrNoAccess()), control.MaxResponseBytes)
-}
-
-func (s *server) track(conn net.Conn) bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if len(s.conns) >= maxConns {
-		return false
-	}
-	s.conns[conn] = false
-	s.wg.Add(1)
-	return true
 }
 
 // admitted reports whether uid may use the service now: root, or an administrator of the service group per the
@@ -291,21 +296,28 @@ func (s *server) refuse(conn net.Conn, uid uint32, start time.Time, e *control.E
 	linger(conn)
 }
 
-func (s *server) handle(ctx context.Context, conn net.Conn) {
-	defer s.wg.Done()
+// handle serves one connection of the channel of the control stations when station is set, else of the channel
+// of the administrators.
+func (s *server) handle(ctx context.Context, conn net.Conn, station bool) {
 	defer func() {
-		s.mu.Lock()
-		delete(s.conns, conn)
-		s.mu.Unlock()
+		s.untrack(conn, station)
 		_ = conn.Close()
 	}()
 	// The peer is checked before anything is read from it; the answers are fixed, so nothing a peer sent is echoed.
+	// The control station account is told by its user ID alone, on either channel, and never counts as an
+	// administrator; its channel serves nobody else.
 	uid, err := s.peer(conn)
-	if err != nil {
+	switch {
+	case err != nil:
 		s.refuse(conn, noUID, time.Now(), control.ErrNoAccess())
 		return
-	}
-	if !s.admitted(uid) {
+	case s.isStation(uid):
+		s.serveStation(ctx, conn, uid)
+		return
+	case station:
+		s.refuse(conn, uid, time.Now(), control.ErrNoAccess())
+		return
+	case !s.admitted(uid):
 		s.refuse(conn, uid, time.Now(), control.ErrNotAdmin())
 		return
 	}

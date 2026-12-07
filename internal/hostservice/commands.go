@@ -88,6 +88,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.VaultModeCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultMode},
 		{control.VaultPassphraseCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultPassphrase},
 		{control.VaultRecoveryCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultRecovery},
+		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},
@@ -144,7 +145,7 @@ func (s *server) logList(c *call) (any, error) {
 		e := r.Entry
 		out.Entries[i] = control.HostLogEntry{
 			Seq: r.Seq, Time: r.Time, ClientUID: e.ClientUID, Action: e.Action,
-			Result: e.Result, ErrorCode: e.ErrorCode, DurationMS: e.DurationMS, Local: e.LocalAction,
+			Result: e.Result, ErrorCode: e.ErrorCode, DurationMS: e.DurationMS, Local: e.LocalAction, Station: e.Station,
 			Caller: control.Caller{SudoUID: e.SudoUID, Terminal: e.Terminal, Agent: e.Agent},
 		}
 		if h := e.Host; h != nil {
