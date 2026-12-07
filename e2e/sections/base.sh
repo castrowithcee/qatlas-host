@@ -1,6 +1,7 @@
 #!/bin/sh
 # Section base: from the simulated host, the demo stacks repository is cloned over SSH and a commit is pushed; the
-# demo image tags are checked and a demo container turns unhealthy on purpose. The rootless Docker engine of a test
+# demo image tags are checked and a demo container turns unhealthy on purpose. The package source on disk offers apt
+# a security update without the internet, and automatic updates are off. The rootless Docker engine of a test
 # user runs without a login session, starts a container from the registry mirror under a sub-UID of the user, and the
 # system engine does not see that container. The Docker integration tests of the deployer run inside the host.
 # Needs no other section.
@@ -51,6 +52,30 @@ scenario_environment() {
 	wait_for 'the unhealthy demo container' 30 health_is "$prefix-demo-bad" unhealthy
 	log "scenario: $prefix-demo-ok healthy, $prefix-demo-bad unhealthy"
 	docker exec "$host" docker rm -f "$prefix-demo-ok" "$prefix-demo-bad" >/dev/null
+}
+
+# scenario_package_source checks the package source of the simulated host: the tools for ACLs and automatic updates
+# are installed, automatic updates are off, and apt offers the new dummy packages without the internet, the one
+# of the security suite as such.
+scenario_package_source() {
+	step 'ACL tools and unattended-upgrades are installed, automatic updates are off'
+	docker exec "$host" sh -c 'command -v getfacl && command -v setfacl && command -v unattended-upgrade' >/dev/null ||
+		fail 'getfacl, setfacl or unattended-upgrade is missing on the host'
+	for unit in unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer; do
+		[ "$(docker exec "$host" systemctl is-enabled "$unit" 2>&1)" = disabled ] || fail "$unit is not disabled"
+	done
+	docker exec "$host" test ! -e /etc/apt/apt.conf.d/20auto-upgrades || fail 'automatic updates are configured'
+
+	step 'apt lists the security update of the local package source without the internet'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	got=$(docker exec "$host" apt list --upgradable 2>/dev/null)
+	printf '%s' "$got" | grep -q '^qhost-e2e-security/bookworm-security 1.1 .*upgradable from: 1.0' ||
+		fail "apt does not list qhost-e2e-security as a security update: $got"
+	printf '%s' "$got" | grep -q '^qhost-e2e-regular/bookworm-updates 1.1 ' ||
+		fail "apt does not list qhost-e2e-regular from bookworm-updates: $got"
+	packages_reset_updates || fail 'cannot reset the package source'
+	[ -z "$(docker exec "$host" apt list --upgradable 2>/dev/null | grep '^qhost-e2e')" ] ||
+		fail 'the dummy packages are still upgradable after the reset'
 }
 
 rootless_health_is() {

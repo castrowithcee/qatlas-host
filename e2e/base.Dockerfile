@@ -8,7 +8,7 @@ ENV container=docker DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends systemd systemd-sysv dbus ca-certificates curl tmux git \
-		openssh-client openssh-server sudo \
+		openssh-client openssh-server sudo acl unattended-upgrades apt-utils \
 	&& install -m 0755 -d /etc/apt/keyrings \
 	&& curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc \
 	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian bookworm stable" \
@@ -17,7 +17,37 @@ RUN apt-get update \
 	&& apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-compose-plugin \
 		docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 \
 	&& rm -rf /var/lib/apt/lists/* \
-	&& systemctl enable docker containerd ssh
+	&& systemctl enable docker containerd ssh \
+	&& systemctl disable unattended-upgrades apt-daily.timer apt-daily-upgrade.timer \
+	&& rm -f /etc/apt/apt.conf.d/20auto-upgrades
+
+# A package source on disk for the update tests, since the host has no internet when they run: dummy packages in
+# two versions. The old versions are installed; the new ones sit in a security suite and a regular one, labelled
+# like the Debian archive so that apt and unattended-upgrades treat bookworm-security as security updates. e2e/lib
+# adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed.
+RUN set -eu; \
+	arch=$(dpkg --print-architecture); \
+	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
+	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
+	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates"; do \
+		set -- $spec; \
+		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
+		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
+		dpkg-deb --build "$pkg" "$3/$1_$2_all.deb" >/dev/null; rm -rf "$pkg"; \
+	done; \
+	dpkg -i "$old"/*.deb >/dev/null; \
+	cd "$repo"; \
+	for suite in security updates; do \
+		dist=dists/bookworm-$suite; \
+		mkdir -p "$dist/main/binary-$arch"; \
+		apt-ftparchive packages "pool/$suite" >"$dist/main/binary-$arch/Packages"; \
+		label=Debian; [ $suite = security ] && label=Debian-Security; \
+		apt-ftparchive -o APT::FTPArchive::Release::Origin=Debian -o "APT::FTPArchive::Release::Label=$label" \
+			-o "APT::FTPArchive::Release::Suite=bookworm-$suite" -o "APT::FTPArchive::Release::Codename=bookworm-$suite" \
+			-o "APT::FTPArchive::Release::Architectures=$arch" -o APT::FTPArchive::Release::Components=main \
+			release "$dist" >"$dist/Release"; \
+	done
 
 # The test registry mirrors Docker Hub for the images the stacks and qhost pull by their Hub names (the backup
 # helper busybox by digest); the host has no other way to reach Docker Hub.
