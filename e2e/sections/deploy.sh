@@ -487,7 +487,7 @@ scenario_notify() {
 	step 'a test proposed by an administrator without sudo sends the message when root approves it'
 	hook_tests() { docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -F '"path":"/notify"' | grep -cF '"X-Qhost-Event":"test"' || true; }
 	hook_before=$(hook_tests)
-	nt_id=$(prop_submit notify-test '{"name":"hook"}' --engine system) || fail "proposal submit --kind notify-test failed: $nt_id"
+	nt_id=$(prop_admin_submit notify-test '{"name":"hook"}' --engine system) || fail "proposal submit --kind notify-test failed: $nt_id"
 	[ -n "$nt_id" ] || fail 'proposal submit printed no id for the channel test'
 	[ "$(hook_tests)" = "$hook_before" ] || fail 'submitting the proposal sent a message'
 	out=$(prop_approve "$nt_id") || fail "proposal approve of the channel test failed: $out"

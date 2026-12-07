@@ -267,7 +267,7 @@ scenario_window_instances() {
 
 	step 'a window reset proposed by an administrator without sudo is applied when root approves it'
 	qd window set --engine "$wi_engine" --start "$wi_b" --duration 3m >/dev/null || fail 'own window set for the proposal failed'
-	wr_id=$(prop_submit window-reset '{}' --engine "$wi_engine") || fail "proposal submit --kind window-reset failed: $wr_id"
+	wr_id=$(prop_admin_submit window-reset '{}' --engine "$wi_engine") || fail "proposal submit --kind window-reset failed: $wr_id"
 	[ -n "$wr_id" ] || fail 'proposal submit printed no id for the window reset'
 	[ "$(window_field origin "$wi_engine")" = own ] || fail 'submitting the proposal removed the own window'
 	out=$(prop_approve "$wr_id") || fail "proposal approve of the window reset failed: $out"

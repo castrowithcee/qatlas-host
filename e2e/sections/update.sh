@@ -173,7 +173,7 @@ scenario_backup() {
 	log "scenario: backup create refused: $out"
 
 	step 'a backup proposed by an administrator without sudo is made when root approves it'
-	pa_id=$(prop_submit stack-backup '{"stack":"demo-stack"}' --reason 'e2e: backup before the next run') || fail "proposal submit --kind stack-backup failed: $pa_id"
+	pa_id=$(prop_admin_submit stack-backup '{"stack":"demo-stack"}' --reason 'e2e: backup before the next run') || fail "proposal submit --kind stack-backup failed: $pa_id"
 	[ -n "$pa_id" ] || fail 'proposal submit printed no id for the backup'
 	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$b3 $b2 " ] || fail "submitting the proposal changed the backups: $(qd stack backup list demo-stack)"
 	out=$(prop_approve "$pa_id") || fail "proposal approve of the backup failed: $out"
@@ -187,8 +187,8 @@ scenario_backup() {
 	printf '%s' "$out" | grep -q -- '--kind stack-backup' || fail "the refusal does not name the kind stack-backup: $out"
 	step 'a cleanup of the expired data proposed without sudo runs for one service only and leaves the backups'
 	sc_before=$(backup_ids demo-stack | tr '\n' ' ')
-	sc_id=$(prop_submit storage-clean '{}' --engine system --reason 'e2e: free the expired logs') || fail "proposal submit --kind storage-clean failed: $sc_id"
-	sh_id=$(prop_submit host-storage-clean '{}') || fail "proposal submit --kind host-storage-clean failed: $sh_id"
+	sc_id=$(prop_admin_submit storage-clean '{}' --engine system --reason 'e2e: free the expired logs') || fail "proposal submit --kind storage-clean failed: $sc_id"
+	sh_id=$(prop_admin_submit host-storage-clean '{}') || fail "proposal submit --kind host-storage-clean failed: $sh_id"
 	out=$(prop_approve "$sc_id") || fail "proposal approve of the cleanup failed: $out"
 	printf '%s' "$out" | jq -e --arg p "$sc_id" '.proposal == $p and .service == "system"' >/dev/null || fail "the result of the cleanup is not the one of the system engine: $out"
 	prop_is "$sh_id" open || fail "the cleanup of the deploy service closed the proposal of the host: $(prop_state "$sh_id")"
