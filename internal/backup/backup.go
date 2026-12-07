@@ -21,6 +21,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/compose"
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 	"github.com/castrowithcee/qatlas-host/internal/idmap"
@@ -74,7 +75,7 @@ type Manager struct {
 // stateDir, against the engine at socket (compose.DefaultDockerSocket when empty).
 func NewManager(root, stateDir, socket string) *Manager {
 	return &Manager{
-		Exec: &compose.Executor{Runner: &compose.ExecRunner{}, Env: compose.ProductionEnv(os.Getenv, stateDir, socket)},
+		Exec: &compose.Executor{Runner: &compose.ExecRunner{}, Env: compose.ProductionEnv(os.Getenv, stateDir, socket), Joins: appnet.Open(stateDir)},
 		Root: root,
 	}
 }

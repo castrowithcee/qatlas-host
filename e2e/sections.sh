@@ -34,6 +34,11 @@ deploy         scenario_read_access
 deploy         scenario_proposals
 deploy         scenario_container_actions
 deploy         scenario_stack_actions
+proxy-network  scenario_proxy_join
+proxy-network  scenario_proxy_update
+proxy-network  scenario_proxy_by_hand
+proxy-network  scenario_proxy_compose
+proxy-network  scenario_proxy_leave
 heal           scenario_repair_start
 heal           scenario_repair_attempt
 heal           scenario_container_monitor
@@ -108,6 +113,7 @@ install
 host-tui       install
 instance       install
 deploy         base instance
+proxy-network  deploy
 access         deploy
 tui-sudo       deploy
 heal           deploy

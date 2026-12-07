@@ -14,7 +14,7 @@ import (
 func (m *mover) checkStack(ctx context.Context, st stacks.Stack, v verdict, text func(string) string) error {
 	m.warnFixedTags(st)
 	remote := m.src.conf.Kind == control.SourceKindRemote
-	reports, err := stackcheck.Check(ctx, []stacks.Stack{st}, v.view, remote, m.s.repo.checkOptions(ctx)...)
+	reports, err := stackcheck.Check(ctx, []stacks.Stack{st}, v.view, remote, m.s.repo.checkOptions(ctx, []stacks.Stack{st})...)
 	if err != nil {
 		return gitFailure(err)
 	}

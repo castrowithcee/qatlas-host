@@ -286,6 +286,7 @@ func otherReads(depID, dir string) map[string][]any {
 	reads := promoteReads(depID)
 	maps.Copy(reads, folderReads(dir))
 	maps.Copy(reads, sizeReads())
+	maps.Copy(reads, networkReads())
 	return reads
 }
 
