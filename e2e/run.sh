@@ -666,7 +666,7 @@ check() {
 
 # source_lib loads the shared helpers of the scenarios from e2e/lib/.
 source_lib() {
-	for lib in core host stack source tui; do
+	for lib in core host packages stack source tui; do
 		. "$here/lib/$lib.sh"
 	done
 }
