@@ -12,7 +12,7 @@ import (
 // shortHelpTables hold the short form of the commands, keyed by the command path without the program name
 // ("" is the program itself). The Long of the command stays the complete text: the manpage and --agent show it,
 // 'help' and --help show the short form.
-var shortHelpTables = []map[string]string{sourceShortHelp, stackShortHelp, hostShortHelp, hookShortHelp, windowShortHelp, scheduleShortHelp, storageShortHelp, hostAdminShortHelp, proposalShortHelp, repoShortHelp, stackRunShortHelp, stackConfigShortHelp, programShortHelp, notifyShortHelp, vaultShortHelp, areaShortHelp}
+var shortHelpTables = []map[string]string{sourceShortHelp, stackShortHelp, hostShortHelp, hookShortHelp, windowShortHelp, scheduleShortHelp, storageShortHelp, hostAdminShortHelp, proposalShortHelp, repoShortHelp, stackRunShortHelp, stackConfigShortHelp, programShortHelp, notifyShortHelp, vaultShortHelp, areaShortHelp, profileShortHelp}
 
 // applyShortHelp moves the Long of each command that has a short form into its full help and sets the short form,
 // wrapped to 80 columns and pointing to the manpage of the command, as Long. It runs once on the finished tree.

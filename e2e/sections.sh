@@ -8,6 +8,7 @@
 # The units in the order of the full run, each after its section.
 scenario_register='
 base           scenario_environment
+base           scenario_package_source
 base           scenario_rootless_engine
 base           scenario_compose_integration
 install        setup_service
