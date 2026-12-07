@@ -1,0 +1,24 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe  [4 ⚙ Einstellungen]  5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+  Allgemein Zugangsdaten(Zeitplan)Wartungsfenster Benachrichtigungen Webhooks Backups Host-Kanäle Speicher Bereiche     
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzone UTC                                                           
+      Backup: 01:00, so, noch nicht eingerichtet                                                                        
+      Deployment: 03:00, so, Dauer: 2h                                                                                  
+      Updates des Hosts: 05:00, so, noch nicht eingerichtet                                                             
+                            ╔═ Zeitplan ändern ════════════════════════════════════════════╗                            
+           ╔════════════════║ ⚠ Den Zeitplan des Hosts ändern?                             ║═══════════════════════════╗
+> Anker    ║ 02:30_         ║                                                              ║                           ║
+           ╚════════════════║ Das Wartungsfenster folgt dem Platz des Deployments          ║═══════════════════════════╝
+           HH:MM, Beginn des║ innerhalb von Sekunden.                                      ║                            
+           ╭────────────────║ Anker: 01:00 -> 02:30                                        ║───────────────────────────╮
+  Abstand  │ 2h             ║                                                              ║                           │
+           ╰────────────────║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
+           ╭────────────────║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
+  Tage     │ sun            ╚══════════════════════════════════════════════════════════════╝                           │
+           ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
+                                                                                                                        
+                                                                                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                                                                                     
+? Hilfe  k Aktionen                                                                                                     

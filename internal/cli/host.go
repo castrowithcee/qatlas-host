@@ -69,7 +69,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 		RunE:              func(c *cobra.Command, _ []string) error { return c.Help() },
 	}
 	cmd.AddCommand(newHostUsersCommand(program), newHostUserCommand(program), newHostGroupsCommand(program),
-		newHostGroupCommand(program), newHostFolderCommand(program), newHostFileCommand(program),
+		newHostGroupCommand(program), newHostUpdatesCommand(program), newHostFolderCommand(program), newHostFileCommand(program),
 		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program),
 		newHostUsageCommand(program, state), newHostUsageHistoryCommand(program, state),
 		newHostUsageHistorySettingsCommand(program, state))

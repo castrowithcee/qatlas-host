@@ -10,6 +10,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // firstCheckFiles leaves demo-stack the only stack with an image, so the registry only hears its checks.
@@ -26,7 +27,7 @@ func firstCheckHarness(t *testing.T, reg *fakeRegistry) (*harness, *svcClock, *n
 // awaitLists waits until the registry has answered n requests for the tag list.
 func awaitLists(t *testing.T, reg *fakeRegistry, n int) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); reg.listCount() < n; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); reg.listCount() < n; time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatalf("the registry saw %d requests, want %d", reg.listCount(), n)
 		}
@@ -39,7 +40,7 @@ func TestFirstRunStoresTheCheckOnceAndChangesNothing(t *testing.T) {
 	h, _, notices, dep := firstCheckHarness(t, reg)
 	awaitLists(t, reg, 1)
 	var got control.StackUpdates
-	for deadline := time.Now().Add(10 * time.Second); len(got.Items) == 0; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); len(got.Items) == 0; time.Sleep(time.Millisecond) {
 		if got = storedUpdates(t, h, "demo-stack"); time.Now().After(deadline) {
 			t.Fatalf("nothing stored for demo-stack: %+v", got)
 		}
@@ -57,7 +58,7 @@ func TestFirstRunStoresTheCheckOnceAndChangesNothing(t *testing.T) {
 	if err := h.call(control.DeployCommand, control.DeployArgs{Stack: "demo-stack"}, nil); err != nil {
 		t.Fatal(err)
 	}
-	for deadline := time.Now().Add(10 * time.Second); runCount(t, h) == before; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); runCount(t, h) == before; time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatal("no second run")
 		}
@@ -84,7 +85,7 @@ func TestFirstCheckAsksAgainWithDoubledWaitUpToHalfAnHour(t *testing.T) {
 	awaitLogged(t, h, len(waits)+1) // the last advance made one more throttled check
 	reg.setStatus(0)
 	clock.Advance(30 * time.Minute)
-	for deadline := time.Now().Add(10 * time.Second); firstItem(t, h).Status != "update"; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); firstItem(t, h).Status != "update"; time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatalf("the answer after the wait was not stored: %+v", firstItem(t, h))
 		}
@@ -94,7 +95,7 @@ func TestFirstCheckAsksAgainWithDoubledWaitUpToHalfAnHour(t *testing.T) {
 // awaitLogged waits until the service has logged that it asks again n times.
 func awaitLogged(t *testing.T, h *harness, n int) {
 	t.Helper()
-	for deadline := time.Now().Add(10 * time.Second); strings.Count(h.logs.String(), "asking again") < n; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(10 * time.Second); strings.Count(h.logs.String(), "asking again") < n; time.Sleep(time.Millisecond) {
 		if time.Now().After(deadline) {
 			t.Fatalf("the service logged %d repeats, want %d", strings.Count(h.logs.String(), "asking again"), n)
 		}

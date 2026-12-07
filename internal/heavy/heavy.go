@@ -32,6 +32,12 @@ const (
 
 var kinds = []Kind{Window, Backup, HostUpdate}
 
+// ParseKind returns the kind named s, or false when s is none of them.
+func ParseKind(s string) (Kind, bool) {
+	k := Kind(s)
+	return k, k != Unknown && slices.Contains(kinds, k)
+}
+
 // DefaultName is the abstract socket name of the line of a host, without the leading '@'.
 const DefaultName = "qhost-heavy-tasks"
 

@@ -1,0 +1,208 @@
+package tui
+
+import (
+	"context"
+	"strings"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+)
+
+// System > Updates lists the software updates the host offers. It reads them directly like the other System
+// pages, as the user of the interface and without sudo, and changes nothing: installing updates and restarting
+// the host are not done here.
+
+// updatesPage is what the updates page holds. gen separates the answer of a read that was overtaken; read says an
+// overview is held, err that the last read failed.
+type updatesPage struct {
+	list    *kittui.List
+	tones   map[string]kittui.TextStyle
+	ov      pkgmgr.Overview
+	gen     int
+	read    bool
+	reading bool
+	err     error
+}
+
+// updatesMsg carries a read of the updates.
+type updatesMsg struct {
+	gen int
+	ov  pkgmgr.Overview
+	err error
+}
+
+func newUpdatesList(keys *kittui.Keymap, text kittui.Translator, tones map[string]kittui.TextStyle) (*kittui.List, error) {
+	tone := func(cell string) kittui.TextStyle {
+		if s, ok := tones[cell]; ok {
+			return s
+		}
+		return kittui.StyleText
+	}
+	l, err := kittui.NewList(kittui.ListSpec{Columns: []kittui.Column{
+		{Title: textColPackage}, {Title: textColInstalled}, {Title: textColAvailable},
+		{Title: textColStatus, Flex: true, Tone: tone}},
+		Keys: listKeys(), Search: kittui.SearchByKey, Empty: textUpdEmpty}, keys, text)
+	if err != nil {
+		return nil, err
+	}
+	l.SetFocused(true)
+	return l, nil
+}
+
+// readUpdates reads the updates off the event loop.
+func (m *Model) readUpdates() tea.Cmd {
+	p := &m.sys.upd
+	read := m.updatesSrc
+	if read == nil {
+		read = func(ctx context.Context) (pkgmgr.Overview, error) { return pkgmgr.Read(ctx, pkgmgr.SystemEnv()) }
+	}
+	p.gen++
+	p.reading = true
+	gen, ctx := p.gen, m.ctx
+	return func() tea.Msg {
+		ov, err := read(ctx)
+		return updatesMsg{gen: gen, ov: ov, err: err}
+	}
+}
+
+// applyUpdates takes a read. A failed read keeps what was read before.
+func (m *Model) applyUpdates(msg updatesMsg) {
+	p := &m.sys.upd
+	if msg.gen != p.gen {
+		return
+	}
+	p.reading, p.err = false, msg.err
+	if msg.err != nil {
+		return
+	}
+	p.ov, p.read = msg.ov, true
+	m.fillUpdates()
+}
+
+// fillUpdates sets the rows of the list from what was read last.
+func (m *Model) fillUpdates() {
+	p, t := &m.sys.upd, m.text
+	clear(p.tones)
+	security, normal := t.Lookup(textUpdSecurity), t.Lookup(textUpdNormal)
+	p.tones[security] = kittui.StyleWarn
+	names := make([]string, len(p.ov.Updates))
+	for i, u := range p.ov.Updates {
+		names[i] = u.Package
+	}
+	items := make([]kittui.ListItem, len(p.ov.Updates))
+	for i, id := range uniqueIDs(names) {
+		u := p.ov.Updates[i]
+		status := normal
+		switch {
+		case u.Held:
+			status = t.Lookup(textUpdHeld, m.heldReason(u.HeldReason))
+			p.tones[status] = kittui.StyleHint
+		case u.Security:
+			status = security
+		}
+		items[i] = kittui.ListItem{ID: id, Cells: []string{u.Package, orNone(t, u.Installed), orNone(t, u.Available), status}}
+	}
+	if err := p.list.SetItems(items); err != nil {
+		m.failure = t.Lookup(kittui.TextError, err.Error())
+	}
+}
+
+func orNone(t kittui.Translator, s string) string {
+	if s == "" {
+		return t.Lookup(textNoValue)
+	}
+	return s
+}
+
+// heldReason is the reason of a held package in words; a reason of another package manager shows as it is.
+func (m *Model) heldReason(reason string) string {
+	switch reason {
+	case pkgmgr.HeldKeptBack:
+		return m.text.Lookup(textUpdKeptBack)
+	case pkgmgr.HeldPhased:
+		return m.text.Lookup(textUpdPhased)
+	}
+	return reason
+}
+
+// ageText is how long ago the package list was refreshed, in the largest whole unit.
+func (m *Model) ageText(d time.Duration) string {
+	switch {
+	case d < time.Hour:
+		return m.text.Lookup(textUpdAgeMinutes, int(d.Minutes()))
+	case d < 48*time.Hour:
+		return m.text.Lookup(textUpdAgeHours, int(d.Hours()))
+	}
+	return m.text.Lookup(textUpdAgeDays, int(d.Hours()/24))
+}
+
+// updatesHead are the lines above the list: the age of the package list and a restart that is due.
+func (m *Model) updatesHead(width int) []string {
+	p, t := &m.sys.upd, m.text
+	age := t.Lookup(textUpdAgeUnknown)
+	if !p.ov.ListUpdated.IsZero() {
+		age = t.Lookup(textUpdAge, m.ageText(p.ov.ListAge))
+	}
+	head := m.wrapped(detailMargin, kittui.StyleText, age, width)
+	if r := p.ov.Reboot; r.Required {
+		note := t.Lookup(textUpdReboot)
+		if len(r.Packages) > 0 {
+			note += " " + t.Lookup(textUpdRebootBy, strings.Join(r.Packages, ", "))
+		}
+		head = append(head, m.wrapped(detailMargin, kittui.StyleWarn, note, width)...)
+	}
+	return append(head, "")
+}
+
+// updatesList is the list the page shows, nil while there is none to show.
+func (s *systemState) updatesList() *kittui.List {
+	if s.upd.read && s.upd.ov.Supported {
+		return s.upd.list
+	}
+	return nil
+}
+
+// updatesView draws the updates page in width by height cells.
+func (m *Model) updatesView(width, height int) string {
+	p, t := &m.sys.upd, m.text
+	var lines []string
+	switch {
+	case p.err != nil && !p.read:
+		lines = m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width)
+	case !p.read:
+		lines = m.wrapped(detailMargin, kittui.StyleHint, t.Lookup(textUpdReading), width)
+	case !p.ov.Supported:
+		lines = m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textUpdUnsupported), width)
+	default:
+		head := m.updatesHead(width)
+		if p.err != nil {
+			head = append(m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width), head...)
+		}
+		head = head[:min(len(head), max(height-minListRows, 0))]
+		return strings.Join(append(head, m.listView(p.list, width, max(height-len(head), 1), len(head))), "\n")
+	}
+	return strings.Join(lines[:min(len(lines), height)], "\n")
+}
+
+// updatesFooter are the keys of the updates page: it has only the search of its list.
+func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
+	l := m.sys.updatesList()
+	if l == nil {
+		return append(own, common...)
+	}
+	if l.Searching() {
+		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
+	}
+	own = append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
+	if l.Query() != "" {
+		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
+	}
+	return append(append(own, common...), nav...)
+}
+
+// applyTo takes a read of the updates.
+func (msg updatesMsg) applyTo(m *Model) { m.applyUpdates(msg) }

@@ -8,6 +8,9 @@
 # restarts the instance with the new program and warns about an instance unit an administrator overrides, refuses
 # tampered ones, and updates once more with the deploy service put aside, which leaves its unit uninstalled. The
 # move of a deploy service of earlier releases to root is proved by old-release with the real self-update of one.
+# The update also installs the unit qhost-heavy-turn@.service of the sources. A test unit that wants and follows it
+# starts only when no other heavy task holds the turn, at the latest at the deadline of the turn, and runs
+# without qhost; the turn runs as the user qhost.
 # Needs deploy: the running rootless instance and the bound /opt/stacks with demo-stack for the webhook.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -234,6 +237,76 @@ instance_template_is() {
 	docker exec -i "$host" cmp -s - "$su_template" <"$1"
 }
 
+# ht_unit is the unit of the turn the test unit of scenario_heavy_turn wants and follows, ht_after the test unit and
+# ht_stamp the file it writes the time of its start to.
+ht_kind=host-update
+ht_unit="qhost-heavy-turn@$ht_kind.service"
+ht_after=e2e-after-turn.service
+ht_stamp=/root/e2e-after-turn
+
+# ht_busy succeeds while some process holds the line of heavy tasks.
+ht_busy() { docker exec "$host" grep -q '@qhost-heavy-tasks' /proc/net/unix; }
+
+# ht_started succeeds once the test unit made its stamp.
+ht_started() { docker exec "$host" test -e "$ht_stamp"; }
+
+# ht_prepare gives the turn the deadline $1 seconds ahead, starts another holder of the line and waits until it holds it.
+ht_prepare() {
+	docker exec "$host" sh -ec "
+		rm -f $ht_stamp
+		systemctl stop $ht_after $ht_unit e2e-holder.service 2>/dev/null || true
+		systemctl reset-failed e2e-holder.service 2>/dev/null || true
+		mkdir -p /etc/systemd/system/$ht_unit.d
+		printf '[Service]\nExecStart=\nExecStart=/usr/local/bin/qhost heavy hold host-update --until %s\n' \$(date -u -d '+$1 seconds' +%Y-%m-%dT%H:%M:%SZ) >/etc/systemd/system/$ht_unit.d/e2e.conf
+		systemctl daemon-reload
+		systemd-run -q --unit=e2e-holder /usr/local/bin/qhost heavy hold backup --until \$(date -u -d '+1 hour' +%Y-%m-%dT%H:%M:%SZ)" ||
+		fail 'cannot start the other holder of the line'
+	wait_for 'the other holder to hold the line' 15 ht_busy
+	docker exec "$host" sh -ec "printf '[Unit]\nWants=$ht_unit\nAfter=$ht_unit\n[Service]\nType=oneshot\nExecStart=/usr/bin/touch $ht_stamp\n' >/etc/systemd/system/$ht_after && systemctl daemon-reload" ||
+		fail 'cannot write the test unit'
+}
+
+# scenario_heavy_turn proves what the update installed: the unit of the heavy turn, which a test unit with Wants= and
+# After= waits for while another holder has the line, but not past the deadline, which it does not wait for
+# once the line is free, and which does not stop it from running when qhost is missing.
+scenario_heavy_turn() {
+	step 'the update installed the unit of the heavy turn'
+	docker exec -i "$host" cmp -s - /usr/local/lib/systemd/system/qhost-heavy-turn@.service <"$root/packaging/qhost-heavy-turn@.service" ||
+		fail 'the unit of the heavy turn is missing or differs from the sources'
+
+	step 'a service that wants and follows the turn waits for another holder, but not past the deadline, and the turn runs as qhost'
+	ht_prepare 12
+	deadline=$(docker exec "$host" date -d "$(docker exec "$host" sed -n 's/.*--until \(.*\)$/\1/p' /etc/systemd/system/$ht_unit.d/e2e.conf)" +%s)
+	docker exec "$host" systemctl start --no-block "$ht_after"
+	sleep 3
+	if ht_started; then fail 'the test unit started while another holder had the line'; fi
+	pid=$(docker exec "$host" systemctl show -p MainPID --value "$ht_unit")
+	[ "$pid" != 0 ] && [ "$(docker exec "$host" stat -c %U "/proc/$pid")" = qhost ] || fail "the turn does not run as qhost: pid $pid"
+	wait_for 'the test unit to start at the deadline' 30 ht_started
+	at=$(docker exec "$host" stat -c %Y "$ht_stamp")
+	[ "$at" -ge $((deadline - 1)) ] && [ "$at" -le $((deadline + 10)) ] || fail "the test unit started at $at, the deadline was $deadline"
+
+	step 'a service that wants and follows the turn starts when the other holder gives the line back, long before the deadline'
+	ht_prepare 120
+	began=$(docker exec "$host" date +%s)
+	docker exec "$host" systemctl start --no-block "$ht_after"
+	sleep 3
+	if ht_started; then fail 'the test unit started while another holder had the line'; fi
+	docker exec "$host" systemctl stop e2e-holder.service || fail 'cannot stop the other holder'
+	wait_for 'the test unit to start after the other holder' 30 ht_started
+	[ "$(docker exec "$host" stat -c %Y "$ht_stamp")" -lt $((began + 60)) ] || fail 'the test unit waited for the deadline'
+
+	step 'without qhost the service that wants and follows the turn runs as before'
+	ht_prepare 120
+	docker exec "$host" sh -ec "mv /usr/local/bin/qhost /usr/local/bin/qhost.aside && rm -f $ht_stamp && systemctl start $ht_after" ||
+		{ docker exec "$host" mv /usr/local/bin/qhost.aside /usr/local/bin/qhost 2>/dev/null; fail 'the test unit did not run without qhost'; }
+	docker exec "$host" mv /usr/local/bin/qhost.aside /usr/local/bin/qhost || fail 'cannot put qhost back'
+	ht_started || fail 'the test unit did not write its stamp without qhost'
+	docker exec "$host" sh -ec "systemctl stop $ht_after $ht_unit e2e-holder.service 2>/dev/null || true
+		rm -rf /etc/systemd/system/$ht_unit.d /etc/systemd/system/$ht_after $ht_stamp
+		systemctl daemon-reload"
+}
+
 # scenario_selfupdate updates the installed services to a newer signed test release and refuses tampered ones.
 # The simulated host has the deploy service set up and the instance of scenario_rootless_instance running; every
 # update renews its template from the new program and restarts it. At the end the update runs once more on the same
@@ -320,6 +393,7 @@ scenario_selfupdate() {
 	as_admin 'qhost status >/dev/null 2>&1' || fail "qhost status fails after the update: $(as_admin 'qhost status 2>&1')"
 	qd source list >/dev/null || fail "qhost source list fails after the update: $(qd source list)"
 	log "scenario: updated to v0.2.0, host service pid $hpid -> $(service_pid qhost), deploy service pid $pid -> $(service_pid), instance pid $ipid -> $(service_pid "$su_unit"), services answering: $out"
+	scenario_heavy_turn
 	# Without the override the instance runs from the renewed template.
 	docker exec "$host" sh -ec "rm $su_override && systemctl daemon-reload && systemctl restart $su_unit" || fail "cannot remove $su_override"
 	[ "$(docker exec "$host" systemctl show -p FragmentPath --value "$su_unit")" = "$su_template" ] ||

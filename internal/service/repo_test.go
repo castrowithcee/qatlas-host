@@ -25,6 +25,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/registry"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/service/servicetest"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 	"github.com/castrowithcee/qatlas-host/internal/window"
 )
 
@@ -446,7 +447,7 @@ func TestEngineStartsPollingAfterRepoSet(t *testing.T) {
 	if _, err := h.set(h.srv.Key().Fingerprint); err != nil {
 		t.Fatal(err)
 	}
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(2 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(2 * time.Millisecond) {
 		data, err := os.ReadFile(statePath)
 		if err == nil && strings.Contains(string(data), `"demo-stack"`) {
 			if strings.Contains(string(data), `"deployed"`) {
