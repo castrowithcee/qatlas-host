@@ -16,10 +16,10 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var engine string
 	var sendLogs bool
 	cmd := &cobra.Command{
-		Use:   "set <name> [--events <list>] [--digest-wait <seconds>] [--immediate-events <list>] [--send-logs[=false]] [type settings]",
+		Use:   "set <name> [--events <list>] [--immediate-events <list>] [--send-logs[=false]] [type settings]",
 		Short: "Change the settings of a notification channel; its secret parts stay as they are",
-		Long: "set changes the settings of an existing channel that are not secret: --events, --digest-wait,\n" +
-			"--immediate-events, --send-logs and the settings of its type (smtp: --host, --port, --security, --from,\n" +
+		Long: "set changes the settings of an existing channel that are not secret: --events, --immediate-events,\n" +
+			"--send-logs and the settings of its type (smtp: --host, --port, --security, --from,\n" +
 			"--to and --user; telegram: --chat-id and --base-url). Only the flags given change something; a list\n" +
 			"replaces the whole stored list, and a setting cannot be cleared, only replaced. The result is checked like\n" +
 			"a new channel. When --events narrows the events and --immediate-events is not given, the immediate events\n" +
@@ -40,7 +40,7 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 				a.SendLogs = &sendLogs
 			}
 			if !settingGiven(c) {
-				return usageFailure("notify set changes nothing without a setting", "Give at least one flag, for example --digest-wait 120.")
+				return usageFailure("notify set changes nothing without a setting", "Give at least one flag, for example --events failed,rolled-back.")
 			}
 			if err := routeNotify(c, engine); err != nil {
 				return err
@@ -65,8 +65,8 @@ func newNotifySet(program *cobracli.Program, state *notRunning) *cobra.Command {
 	f.StringSliceVar(&a.To, "to", nil, "smtp: recipient addresses, comma separated or repeated; replaces the list")
 	f.StringVar(&a.ChatID, "chat-id", "", "telegram: chat to write to")
 	f.StringVar(&a.BaseURL, "base-url", "", "telegram: address of a Bot API server")
-	f.Var(&optionalInt{&a.DigestWait}, "digest-wait", "seconds without a new event before the channel sends what it collected, 0 to 600, 0 sends at once; a webhook takes only 0")
-	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events that never wait, comma separated, among the events of the channel; replaces the list")
+	deprecatedDigestWait(f, &a.DigestWait)
+	f.StringSliceVar(&a.ImmediateEvents, "immediate-events", nil, "events sent at once, comma separated, among the events of the channel; replaces the list")
 	f.BoolVar(&sendLogs, "send-logs", false, "add the last container log lines to rolled-back and rollback-failed; --send-logs=false turns it off")
 	addEngineFlag(cmd, &engine, notifyEngineUsage, notifyEngineNote)
 	return cmd
