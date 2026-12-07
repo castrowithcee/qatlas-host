@@ -141,12 +141,12 @@ func TestTabIsTextInASearch(t *testing.T) {
 	wantZone(t, m, kittui.ZoneRows)
 }
 
-func TestSettingsWindowPageIsAFormZone(t *testing.T) {
+func TestSettingsSchedulePageIsAFormZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "4")
 	wantZone(t, m, kittui.ZoneForm)
-	send(m, toWindow[1:]...)
-	if m.set.page != pageWindow || m.set.activeList() != nil {
+	send(m, toSchedule[1:]...)
+	if m.set.page != pageSchedule || m.set.activeList() != nil {
 		t.Fatalf("page %q is not a form page", m.set.page)
 	}
 	wantZone(t, m, kittui.ZoneForm)

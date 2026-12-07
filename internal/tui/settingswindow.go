@@ -13,9 +13,10 @@ import (
 )
 
 // The window page lists every deploy service with the window that applies to it and where that window comes from:
-// the host window, which every service without an own one follows, or an own window. Changing the host window
-// reaches no service; an own window is set and reset on the instance the person chose with the instance key.
-// Every change is a root action like the other settings, so it runs as the command `window set` or `window reset`.
+// the host window, which every service without an own one follows, or an own window. The host window follows the
+// schedule and is changed there; an own window is set and reset on the instance the person chose with the instance
+// key. Every change is a root action like the other settings, so it runs as the command `window set` or
+// `window reset`.
 
 // windowRead is what one deploy service answered to the read of its window.
 type windowRead struct {
@@ -26,12 +27,6 @@ type windowRead struct {
 
 // windowList is what the services answered to the read of their windows.
 type windowList []windowRead
-
-// windowAnswer is the answer of the read of the window page: the windows and the schedule of the host.
-type windowAnswer struct {
-	windows windowList
-	sched   ScheduleInfo
-}
 
 // readWindows asks each deploy service for its window; an empty engine asks the one service there is.
 func readWindows(ctx context.Context, b Backend, engines []string) windowList {
@@ -77,17 +72,6 @@ func (m *Model) windowOf(engine string) (windowRead, bool) {
 	return windowRead{}, false
 }
 
-// hostWindowBase is the window the host window form starts from: what a service that follows the host shows; zero
-// while none does, so that every part the person fills counts as a change.
-func (m *Model) hostWindowBase() control.WindowResult {
-	for _, w := range m.set.windows {
-		if w.err == nil && w.res.Origin == control.WindowOriginHost {
-			return w.res
-		}
-	}
-	return control.WindowResult{}
-}
-
 func (m *Model) originText(origin string) string {
 	if origin == control.WindowOriginOwn {
 		return m.text.Lookup(textWindowOriginOwn)
@@ -95,13 +79,7 @@ func (m *Model) originText(origin string) string {
 	return m.text.Lookup(textWindowOriginHost)
 }
 
-// windowLines are the lines of the window page while it has no form: why it shows nothing yet.
-func (m *Model) windowLines(width, height int) []string {
-	return m.partLines(m.set.window, width)
-}
-
-// openOwnWindowForm opens the form of the own window of an engine, after the question about the changes of the
-// host window form that is open behind it.
+// openOwnWindowForm opens the form of the own window of an engine.
 func (m *Model) openOwnWindowForm(engine string) tea.Cmd {
 	if m.needInstance() {
 		return nil
@@ -111,41 +89,33 @@ func (m *Model) openOwnWindowForm(engine string) tea.Cmd {
 		m.warn(m.text.Lookup(textWindowNotRead))
 		return nil
 	}
-	return m.leaveForm(func() tea.Cmd {
-		f := m.windowFields(formWindow, textTitleWindowOwn, w.res)
-		if f != nil {
-			f.engine, f.titleArg = engine, engine
-		}
-		return m.openForm(f)
-	})
+	f := m.windowFields(formWindow, textTitleWindowOwn, w.res)
+	if f != nil {
+		f.engine, f.titleArg = engine, engine
+	}
+	return m.openForm(f)
 }
 
 // windowFields is a window form holding the values of base.
-// extra are fields after the window ones.
-func (m *Model) windowFields(kind formKind, title kittui.TextID, base control.WindowResult, extra ...kittui.FormField) *settingsForm {
-	return m.newSettingsForm(kind, title, append([]kittui.FormField{
+func (m *Model) windowFields(kind formKind, title kittui.TextID, base control.WindowResult) *settingsForm {
+	return m.newSettingsForm(kind, title, []kittui.FormField{
 		textField("days", textFieldDays, textHintDays, strings.Join(base.Days, ",")),
 		textField("start", textFieldStart, textHintStart, base.Start),
 		textField("duration", textFieldDuration, textHintDuration, base.Duration),
 		textField("zone", textFieldZone, textHintZone, base.Zone),
-	}, extra...))
+	})
 }
 
 func (m *Model) submitWindow(f *settingsForm, text func(string) string) tea.Cmd {
 	days, start, duration, zone := text("days"), text("start"), text("duration"), text("zone")
-	cur := m.hostWindowBase()
-	if f.engine != "" {
-		if w, ok := m.windowOf(f.engine); ok {
-			cur = w.res
-		}
+	var cur control.WindowResult
+	if w, ok := m.windowOf(f.engine); ok {
+		cur = w.res
 	}
 	args, details := m.windowChanges(cur, days, start, duration, zone)
-	if f.engine == "" && m.askScheduleChange(f, args, details, text("anchor"), text("gap")) {
-		return nil
-	}
 	if len(details) == 0 {
 		// An own window is also a change when it only repeats the window that applies: it then stops following the host.
-		if f.engine == "" || cur.Origin == control.WindowOriginOwn {
+		if cur.Origin == control.WindowOriginOwn {
 			f.problem(m.text.Lookup(textProblemNoChange), m.text.Lookup(textFormFix))
 			return nil
 		}
@@ -154,13 +124,6 @@ func (m *Model) submitWindow(f *settingsForm, text func(string) string) tea.Cmd 
 			m.changeLine(textFieldDuration, cur.Duration, duration), m.changeLine(textFieldZone, cur.Zone, zone))
 	}
 	argv := windowSetArgv(args)
-	if f.engine == "" {
-		m.askSetting(settingChange{title: textTitleWindowHost, question: m.text.Lookup(textAskWindowHost),
-			consequence: m.text.Lookup(textWhatWindowHost), details: details, op: opWindowSet,
-			direct: func(b Backend) (any, error) { return b.HostWindowSet(m.ctx, args) },
-			args:   argv, decode: decodeWindow})
-		return nil
-	}
 	engine, ctx := f.engine, m.engineCtx(f.engine)
 	m.askSetting(settingChange{title: textTitleWindowOwnSet, question: m.text.Lookup(textAskWindowOwn, engine),
 		consequence: m.text.Lookup(textWhatWindowOwn), details: details, op: opWindowSet, name: engine,
