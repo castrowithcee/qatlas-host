@@ -51,11 +51,12 @@ func keys(k ...string) []string { return k }
 // The ways to a page of the Settings area from the Stacks area: the area opens on the General form; up leaves
 // it for the sub-tab line, the arrows choose a sub-tab, and down enters its content.
 var (
-	toSubtabs = keys("4", "up")
-	toGeneral = keys("4")
-	toCreds   = keys("4", "up", "right", "down")
-	toWindow  = keys("4", "up", "right", "right", "down")
-	toNotify  = keys("4", "up", "right", "right", "right", "down")
+	toSubtabs  = keys("4", "up")
+	toGeneral  = keys("4")
+	toCreds    = keys("4", "up", "right", "down")
+	toSchedule = keys("4", "up", "right", "right", "down")
+	toWindow   = keys("4", "up", "right", "right", "right")
+	toNotify   = keys("4", "up", "right", "right", "right", "right", "down")
 )
 
 // The ways to the folders in the Stacks area: the area itself, and the key view of the first folder.
@@ -104,7 +105,7 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
 	}
-	if n := len(settingsPages); n != 9 {
+	if n := len(settingsPages); n != 10 {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its sub-tab is chosen, without enter.
@@ -113,7 +114,7 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		step string
 		page settingsPage
 		want string
-	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Duration"}, {"right", pageNotify, "ops-hook"},
+	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageSchedule, "Anchor"}, {"right", pageWindow, "Maintenance window"}, {"right", pageNotify, "ops-hook"},
 		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageHostNotify, "ops-hook"},
 		{"right", pageStorage, "No store could be read"}, {"right", pageAreas, "Deployment"}, {"right", pageGeneral, "Theme"},
 		{"left", pageAreas, "Deployment"}, {"left", pageStorage, "No store could be read"},
@@ -272,51 +273,6 @@ func TestCredentialIsDeletedAfterConfirmation(t *testing.T) {
 	}
 }
 
-func TestWindowIsChangedAfterConfirmation(t *testing.T) {
-	b := settingsBackend()
-	m := newSettingsModel(t, b)
-	send(m, toWindow...)
-	contains(t, m, "Days", "sun", "03:00", "2h", "UTC")
-	// Nothing differs: no question.
-	send(m, "f2")
-	contains(t, m, "Nothing differs")
-	if m.modal != nil {
-		t.Fatal("an unchanged window was asked")
-	}
-	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
-	send(m, typed("04:30")...)
-	send(m, "f2")
-	contains(t, m, "Start: 03:00 -> 04:30")
-	send(m, "n")
-	if len(b.hostWindows) != 0 {
-		t.Fatal("changed before the confirmation")
-	}
-	send(m, "f2", "y")
-	if len(b.windows) != 0 || len(b.hostWindows) != 1 || !windowArgsEqual(b.hostWindows[0], control.WindowSetArgs{Start: "04:30"}) {
-		t.Fatalf("own %+v, host %+v", b.windows, b.hostWindows)
-	}
-	send(m, "enter")
-	contains(t, m, "04:30")
-}
-
-func windowArgsEqual(a, b control.WindowSetArgs) bool {
-	return slices.Equal(a.Days, b.Days) && a.Start == b.Start && a.Duration == b.Duration && a.Zone == b.Zone
-}
-
-func TestWindowDaysAreSplit(t *testing.T) {
-	b := settingsBackend()
-	m := newSettingsModel(t, b)
-	send(m, toWindow...)
-	for range 3 {
-		send(m, "backspace")
-	}
-	send(m, typed("mon, thu")...)
-	send(m, "f2", "y")
-	if len(b.hostWindows) != 1 || !slices.Equal(b.hostWindows[0].Days, []string{"mon", "thu"}) {
-		t.Fatalf("windows = %+v", b.hostWindows)
-	}
-}
-
 func TestNotificationsAreListedWithoutSecrets(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, toNotify...)
@@ -464,7 +420,7 @@ func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 	send(m, toSubtabs...)
 	send(m, "right", "right")
 	send(m, "b", "F", "O", "s")
-	if m.modal != nil || m.set.form != nil && m.set.form.kind != formWindowHost || len(b.actions()) != 0 || m.set.page != pageWindow {
+	if m.modal != nil || m.set.form != nil && m.set.form.kind != formSchedule || len(b.actions()) != 0 || m.set.page != pageSchedule {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)
 	}
 }
@@ -564,17 +520,20 @@ func (f *fakeFolders) changes() []string {
 	return out
 }
 
-func TestWindowDaysInUILanguage(t *testing.T) {
+func TestScheduleDaysInUILanguage(t *testing.T) {
 	week := []string{"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
 	for _, c := range []struct {
 		days []string
 		want string
 	}{{week, "Tage: mo,di,mi,do,fr,sa,so -> mo"}, {[]string{"mon", "thu", "x"}, "Tage: mo,do,x -> mo"}} {
 		b := settingsBackend()
-		b.window.Days = c.days
+		info := defaultSchedule()
+		for i := range info.Places {
+			info.Places[i].Days = c.days
+		}
+		b.setSchedule(info)
 		m := newTestModel(t, i18n.German, b, wideWidth, settingsRows)
-		send(m, toWindow...)
-		contains(t, m, "Sa 2026-10-31 03:00")
+		send(m, seq(toSchedule, keys("tab", "tab"))...)
 		for range 30 {
 			send(m, "backspace")
 		}

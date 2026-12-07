@@ -18,6 +18,7 @@ type settingsPage string
 const (
 	pageGeneral    settingsPage = "general"
 	pageCreds      settingsPage = "credentials"
+	pageSchedule   settingsPage = "schedule"
 	pageWindow     settingsPage = "window"
 	pageNotify     settingsPage = "notifications"
 	pageHooks      settingsPage = "webhooks"
@@ -36,6 +37,7 @@ type settingsEntry struct {
 var settingsPages = []settingsEntry{
 	{pageGeneral, textPageGeneral},
 	{pageCreds, textPageCreds},
+	{pageSchedule, textPageSchedule},
 	{pageWindow, textPageWindow},
 	{pageNotify, textPageNotify},
 	{pageHooks, textPageHooks},
@@ -89,8 +91,9 @@ type settingsState struct {
 	// window is the read of the window page: one entry per deploy service in windows.
 	window  part
 	windows []windowRead
-	// sched is the schedule of the host the page read alongside the windows.
-	sched ScheduleInfo
+	// schedPart is the read of the schedule page, sched what it answered.
+	schedPart part
+	sched     ScheduleInfo
 
 	notify     part
 	notifyList *kittui.List
@@ -299,11 +302,11 @@ func (m *Model) loadPage(force bool) tea.Cmd {
 	switch page {
 	case pageCreds:
 		return read(&s.creds, func() (any, error) { return b.Credentials(ctx) })
+	case pageSchedule:
+		return read(&s.schedPart, func() (any, error) { return readSchedule(m.ctx, b), nil })
 	case pageWindow:
 		engines := m.windowEngines()
-		return read(&s.window, func() (any, error) {
-			return windowAnswer{readWindows(m.ctx, b, engines), readSchedule(m.ctx, b)}, nil
-		})
+		return read(&s.window, func() (any, error) { return readWindows(m.ctx, b, engines), nil })
 	case pageNotify, pageHostNotify:
 		channels := read(&s.notify, func() (any, error) { return readNotifyPage(ctx, b, page == pageNotify) })
 		if page == pageHostNotify {
@@ -325,6 +328,8 @@ func (s *settingsState) pagePart(p settingsPage) *part {
 	switch p {
 	case pageCreds:
 		return &s.creds
+	case pageSchedule:
+		return &s.schedPart
 	case pageWindow:
 		return &s.window
 	case pageNotify, pageHostNotify:
@@ -361,9 +366,11 @@ func (m *Model) applySettingsLoad(msg settingsLoadMsg) {
 	switch res := msg.res.(type) {
 	case control.CredentialListResult:
 		m.setCredentials(res.Credentials)
-	case windowAnswer:
-		s.windows, s.sched = res.windows, res.sched
-		m.refreshPageForm(formWindowHost)
+	case windowList:
+		s.windows = res
+	case ScheduleInfo:
+		s.sched = res
+		m.refreshPageForm(formSchedule)
 	case notifyPage:
 		m.setChannels(res.list.Channels)
 		s.follow, s.followKnown = res.follow, res.known
@@ -394,8 +401,8 @@ func (m *Model) settingsAction(id kittui.ActionID) (cmd tea.Cmd, handled bool) {
 		return m.openForm(m.credentialForm()), true
 	case id == actRemove && s.page == pageCreds:
 		return m.askCredentialDelete(), true
-	case id == actEdit && s.page == pageWindow:
-		return m.focusPageForm(formWindowHost), true
+	case id == actEdit && s.page == pageSchedule:
+		return m.focusPageForm(formSchedule), true
 	case id == actAdd && s.page == pageWindow:
 		return m.openOwnWindowForm(m.windowTarget()), true
 	case id == actRemove && s.page == pageWindow:
@@ -550,7 +557,7 @@ func (m *Model) applySetting(msg settingMsg) tea.Cmd {
 		done(t.Lookup(textDoneWindow))
 		cmds = append(cmds, m.loadPage(true), m.reloadNow())
 	case scheduleDone:
-		s.window = part{}
+		s.window, s.schedPart = part{}, part{}
 		done(t.Lookup(textDoneWindow))
 		cmds = append(cmds, m.loadPage(true), m.reloadNow())
 	case control.NotifyChannelInfo:
@@ -761,10 +768,11 @@ func (m *Model) settingsFooter(common, nav []kittui.Hint) []kittui.Hint {
 	case pageCreds:
 		own = append(own, m.instanceHints()...)
 		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyAdd, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyRemove, Priority: 3})
+	case pageSchedule:
+		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyEdit, Priority: 3})
 	case pageWindow:
 		own = append(own, m.instanceHints()...)
-		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyWindowHost, Priority: 3},
-			kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
+		own = append(own, kittui.Hint{Action: actAdd, Label: textKeyWindowOwn, Priority: 3}, kittui.Hint{Action: actRemove, Label: textKeyWindowReset, Priority: 3})
 	case pageNotify, pageHostNotify:
 		own = append(own, m.instanceHints()...)
 		own = append(own, m.followHints()...)

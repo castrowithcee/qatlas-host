@@ -17,7 +17,7 @@ import (
 
 type formKind int
 
-const formNotifyEdit formKind = formWindowHost + 1
+const formNotifyEdit formKind = formSchedule + 1
 
 const (
 	formCred formKind = iota
@@ -216,8 +216,8 @@ func (m *Model) submitForm() tea.Cmd {
 		return m.submitGrantExpiry(f, text("expires"))
 	case formCred:
 		return m.submitCredential(f, string(v["kind"].Choice), text("host"), text("user"), v["token"].Text)
-	case formWindow, formWindowHost:
-		return m.submitWindow(f, text)
+	case formWindow, formSchedule:
+		return m.submitWindowOrSchedule(f, text)
 	case formNotifyBasics:
 		return m.submitNotifyBasics(f, text("name"), string(v["type"].Choice), v["events"].Selected)
 	case formNotifyDetail:
@@ -466,13 +466,11 @@ func (m *Model) discardForm() tea.Cmd {
 	}
 	if !f.form.Changed() {
 		m.dropForm()
-		m.showWindowPage()
 		return nil
 	}
 	m.ask(textTitleDiscard, m.text.Lookup(textAskDiscard), m.text.Lookup(textWhatDiscard), nil, true, func() tea.Cmd {
 		if m.set.form == f {
 			m.dropForm()
-			m.showWindowPage()
 		}
 		return nil
 	})
