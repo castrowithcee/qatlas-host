@@ -174,15 +174,18 @@ avc_new() {
 }
 
 # check_avc_detection provokes one denial and requires the audit check to see it, so a clean result means something.
-# Records of the window that runcon did not cause are violations as well.
+# The policy hides this denial behind a dontaudit rule, so the window runs without those rules; its other records are
+# the noise they normally hide and do not count, since qhost is not installed yet.
 check_avc_detection() {
 	avc_new >>"$work/violations"
+	vm 'semodule -DB' || fail 'cannot turn off the dontaudit rules'
 	if vm 'runcon system_u:system_r:httpd_t:s0 /usr/bin/true' 2>/dev/null; then
 		fail 'runcon entered httpd_t with the entry point /usr/bin/true, so SELinux does not enforce'
 	fi
 	avc_new >"$work/provoked"
+	vm 'semodule -B' || fail 'cannot turn the dontaudit rules back on'
 	grep -q runcon "$work/provoked" || fail "the audit log does not show the denial provoked with runcon: $(cat "$work/provoked")"
-	awk 'BEGIN { RS = "----" } NF && !/runcon/' "$work/provoked" >>"$work/violations"
+	avc_new >>"$work/violations"
 	log 'the audit check sees a provoked denial'
 }
 
