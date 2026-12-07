@@ -374,7 +374,7 @@ func TestNotificationsFollowTheChosenInstance(t *testing.T) {
 	b := twoEnginesBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, settingsRows)
 	m.euid = func() int { return 0 }
-	send(m, "4", "up", "right", "right", "right", "down", "I")
+	send(m, "4", "up", "right", "right", "right", "right", "down", "I")
 	if screen := m.render(); !strings.Contains(screen, "alice-hook") || strings.Contains(screen, "ops-hook") {
 		t.Fatalf("not the instance of alice:\n%s", screen)
 	}

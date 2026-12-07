@@ -107,17 +107,20 @@ scenario_tui_sudo() {
 	step 'Settings changes the maintenance window after the password is typed in the terminal'
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
-	tui_subtab 'Maintenance window'
-	# The page is the form of the host window; a click takes the focus of its first field, wherever the focus
-	# stood before.
+	tui_subtab 'Schedule'
+	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
+	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
-	tui_click Days
+	tui_click Anchor
 	sleep 0.3
 	tui_clear
-	tui_type daily
+	tui_type "$(date -u -d "$sa_start 2 hours ago" +%H:%M)"
 	tui_send Tab
 	tui_clear
-	tui_type "$sa_start"
+	tui_type 2h
+	tui_send Tab
+	tui_clear
+	tui_type daily
 	tui_send Tab
 	tui_clear
 	tui_type 1m
@@ -125,8 +128,8 @@ scenario_tui_sudo() {
 	tui_clear
 	tui_type UTC
 	tui_send F2
-	tui_wait 'Change the maintenance window of the host?' 10
-	tui_has 'sudo qhost window set' || fail "the question does not show the command: $(tui_screen)"
+	tui_wait 'Change the schedule of the host?' 10
+	tui_has 'sudo qhost schedule set' || fail "the question does not show the command: $(tui_screen)"
 	tui_send y
 	tui_wait "[sudo] password for $admin" 30
 	tui_wait_noecho 30
