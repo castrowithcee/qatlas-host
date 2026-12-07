@@ -33,6 +33,7 @@ var (
 	notifyAddArg = object([]string{"name", "type"}, props{"name": str(), "type": str(), "events": strList(), "secret": str(), "key": str(),
 		"host": str(), "port": integer(), "security": str(), "user": str(), "from": str(), "to": strList(),
 		"chat_id": str(), "base_url": str()})
+	// digest_wait stays in the schema of set because older callers send it; the service ignores it.
 	notifySetArg = object([]string{"name"}, props{"name": str(), "events": strList(), "host": str(), "port": integer(), "security": str(),
 		"user": str(), "from": str(), "to": strList(), "chat_id": str(), "base_url": str(), "send_logs": boolean(),
 		"digest_wait": integer(), "immediate_events": strList()})
