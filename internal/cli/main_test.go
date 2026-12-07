@@ -1,6 +1,8 @@
 package cli
 
 import (
+	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -23,6 +25,8 @@ func TestMain(m *testing.M) {
 	station := control.StationEndpoint()
 	station.Dir = filepath.Join(dir, "absent")
 	stationEndpoint = func() localipc.ServiceEndpoint { return station }
+	// No test makes a real account; one that needs the setup sets its own host.
+	controlSetup.Run = func(context.Context, string, ...string) error { return errors.New("no account tools in tests") }
 	code := m.Run()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)

@@ -80,6 +80,10 @@ type Config struct {
 	// empty turns the pickup off. eventdrop.DefaultRoot in production.
 	InstanceEvents string
 
+	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
+	// empty and 0 mean control.StationHome and root. Tests set them.
+	stationHome  string
+	stationOwner uint32
 	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
 	peerUID func(net.Conn) (uint32, error)
 	// history replaces the clock-driven parts of the usage history. Tests set it.
@@ -152,8 +156,9 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		version: cfg.Version, started: now().UTC(), log: log, peer: peer, audit: audit,
 		logDir: LogDir(cfg.StateDir), stateDir: cfg.StateDir, commandSwitch: proposals.NewCommandSwitch(cfg.StateDir), historyCfg: usagehistory.NewSettings(cfg.StateDir), usageSource: usage.NewSource(),
 		ticker: cfg.ticker, newSampler: cfg.sampler,
-		db:    admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
-		conns: map[net.Conn]bool{},
+		db:          admins.Database{Group: cfg.GroupFile, Passwd: cfg.PasswdFile},
+		conns:       map[net.Conn]bool{},
+		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -192,11 +197,14 @@ type server struct {
 	newSampler  func() sampler
 	hub         usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
-	history  *collector
-	now      func() time.Time
-	db       admins.Database
-	commands *control.Registry
-	actions  map[string]string
+	history *collector
+	now     func() time.Time
+	db      admins.Database
+	// stationHome and stationOwner say where the key file of the control stations is and who must own it.
+	stationHome  string
+	stationOwner uint32
+	commands     *control.Registry
+	actions      map[string]string
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
 	vault  *hostvault.Store

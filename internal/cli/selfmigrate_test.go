@@ -221,6 +221,7 @@ func TestMigrateRemovesTheOldDeployAccountOnlyAfterTheServiceRestartedAsRoot(t *
 	old := selfUpdate
 	t.Cleanup(func() { selfUpdate = old })
 	selfUpdate = selfUpdateHost{euid: func() int { return 0 }, root: root}
+	useControlHost(t, root)
 	code, _, stderr := run(t, "update", "migrate")
 	if code != 0 || !strings.Contains(stderr, "transition deploy-service-as-root: applied\n") {
 		t.Fatalf("code %d, stderr %q", code, stderr)
@@ -251,13 +252,14 @@ func TestRunTransitionRunsOnlyTheNamedOne(t *testing.T) {
 	}
 }
 
-func TestMigrateOnAHostWithoutTheDeployServiceChangesNothingAndNeedsRoot(t *testing.T) {
+func TestMigrateOnAHostWithoutTheDeployServiceOnlySetsUpTheControlAccountAndNeedsRoot(t *testing.T) {
 	signer := releasetest.NewSigner(t)
 	h := useFakeHost(t, newFakeReleases(t, signer, false, "v0.1.0"), signer, "v0.1.0")
 	t.Setenv("TMPDIR", t.TempDir())
+	useControlHost(t, h.dir)
 	code, stdout, stderr := run(t, "update", "migrate", "--output", "json")
 	if code != 0 || !strings.HasPrefix(stderr, "transition deploy-service-as-root: already present, recorded\n") ||
-		strings.ReplaceAll(stdout, " ", "") != `{"transitions":3,"applied":""}`+"\n" {
+		strings.ReplaceAll(stdout, " ", "") != `{"transitions":4,"applied":"control-station-account"}`+"\n" {
 		t.Fatalf("code %d, stdout %q, stderr %q", code, stdout, stderr)
 	}
 	useTestTransition(t, nil)

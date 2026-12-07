@@ -8,12 +8,14 @@ import (
 	"io/fs"
 	"net"
 	"os"
+	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
 
 // maxStationConns bounds the connections of the channel of the control stations served at once. They have their
@@ -35,6 +37,14 @@ type stationRequest struct {
 func (s *server) isStation(uid uint32) bool {
 	id, ok, err := s.db.UID(control.StationUser)
 	return err == nil && ok && uid != 0 && id == uid
+}
+
+// stationListed reports whether the control station id has a line in the key file of the account right now. The
+// file is read at every request, so removing the line also ends a session that is open; any doubt about the file
+// means no.
+func (s *server) stationListed(id string) bool {
+	keys, err := stationkeys.Read(s.stationHome, s.stationOwner)
+	return err == nil && slices.ContainsFunc(keys, func(k stationkeys.Key) bool { return k.ID == id })
 }
 
 // serveStations opens the channel of the control stations and serves it until ctx ends; the returned function
@@ -103,6 +113,10 @@ func (s *server) dispatchStation(uid uint32, raw []byte) (fields auditlog.Fields
 		return fail(control.NewError(control.CodeBadRequest, "request is not a valid question"), false)
 	}
 	fields.Station = req.Station
+	if !s.stationListed(req.Station) {
+		fields.Action = auditlog.OperationControlRefuse
+		return fail(control.ErrNotAllowed(), false)
+	}
 	if req.V != control.Version {
 		return fail(control.NewError(control.CodeVersion,
 			fmt.Sprintf("protocol version %d is not supported; this service speaks version %d", req.V, control.Version)), false)

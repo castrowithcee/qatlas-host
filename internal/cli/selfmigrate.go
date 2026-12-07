@@ -148,6 +148,10 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"read-only, without the checks of the version and of the running services, which still see the old state\n" +
 			"before the restart; a finding of the severity error is a warning with the next step, and the doctor repairs\n" +
 			"nothing and never fails the step.\n" +
+			"The transition control-station-account sets up the system user and group qhost-control for control stations: its\n" +
+			"home /var/lib/qhost-control with an empty key file, its login shell /usr/local/bin/qhost-control-shell, which\n" +
+			"runs only the forced command of a station, and the rule and directory /run/qhost-control of the channel that the\n" +
+			"host service opens at its next start. An account or group of that name that differs stops the step.\n" +
 			"The deploy service runs its own transitions in the start step of its unit with the same log, so a transition\n" +
 			"runs once, in whichever comes first. Securing the .git of stack folders that an earlier release shared with\n" +
 			"its service account runs only in that start step, after the service of the earlier release has stopped (see\n" +

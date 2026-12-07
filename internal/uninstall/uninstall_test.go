@@ -39,6 +39,10 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/run/qhost-hook",
 		"/etc/tmpfiles.d/qhost-events.conf",
 		"/var/spool/qhost-events/system",
+		"/etc/tmpfiles.d/qhost-control.conf",
+		"/run/qhost-control",
+		"/var/lib/qhost-control",
+		"/usr/local/bin/qhost-control-shell",
 		"/usr/local/share/man/man1/qhost.1",
 		"/usr/local/share/man/man1/qhost-stack.1",
 		"/usr/local/share/man/man1/qhost-stack-list.1",
@@ -55,7 +59,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 15 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 19 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -80,6 +84,8 @@ func TestConstantsMatchTheInstalledLayout(t *testing.T) {
 		"vault drop-in": {vaultDropIn, hostvault.DropInPath},
 		"host name":     {hostService, "qhost"},
 		"deploy name":   {deployService, deploysetup.Service},
+		"station name":  {stationService, "qhost-control"},
+		"station prog.": {control.StationProgram, host.Program},
 	} {
 		if pair[0] != pair[1] {
 			t.Errorf("%s: %q, installed layout %q", name, pair[0], pair[1])
@@ -139,12 +145,14 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 		}
 	}
 	for _, p := range Targets(true, testPages) {
-		if filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || p == channelDir || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == "" {
+		if filepath.Ext(p) == ".d" || strings.HasPrefix(p, "/var/lib") || p == channelDir || p == control.StationEndpoint().Dir || p == control.StationShell || p == deploysetup.HookRunDir || p == deploysetup.HookConfigDir || p == deployConfigDir || strings.HasPrefix(p, deploysetup.EventsDir) && filepath.Ext(p) == "" {
 			continue
 		}
 		write(p, "invented")
 	}
 	write("/run/qhost-deploy/control.sock", "invented")
+	write("/run/qhost-control/control.sock", "invented")
+	writeStation(t, f.root, write)
 	write("/run/qhost-hook/system/marker", "invented")
 	write("/var/spool/qhost-events/system/1.json", "invented")
 	write("/etc/qhost-hook/config.json", "{}")
@@ -157,8 +165,8 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	write("/var/lib/qhost-host/journal/1.json", "invented")
 	write("/var/lib/qhost-host/vault/machine-key", "invented")
 	write("/var/lib/qhost/vault/document", "invented")
-	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\n")
-	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\ndocker:x:998:qhost-deploy\n")
+	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\nqhost-control:x:994:994::/var/lib/qhost-control:/usr/local/bin/qhost-control-shell\n")
+	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\nqhost-control:x:994:\ndocker:x:998:qhost-deploy\n")
 	stack := "/srv/stacks"
 	bystanders := []string{stack + "/app/compose.yaml", stack + "/app/data/db", "/etc/qhost/keep", "/usr/local/bin/other",
 		"/usr/local/share/man/man1/other.1", "/etc/systemd/system/other.service"}
@@ -206,7 +214,7 @@ func apply(t *testing.T, f *fakeHost, purge bool, keep ...string) Plan {
 func assertOnlyTargetsVanished(t *testing.T, before, after []string, purge bool) {
 	t.Helper()
 	targets := Targets(purge, testPages)
-	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
+	dirs := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(), control.StationEndpoint().Dir, control.StationHome}
 	if purge {
 		dirs = append(dirs, hostStateDir, deployStateDir, deployConfigDir, journalDir, deploysetup.HookConfigDir, deploysetup.EventsDir)
 	}
@@ -258,7 +266,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 		}
 	}
 	want := []string{"systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload",
-		"userdel qhost-deploy", "groupdel qhost-deploy"}
+		"userdel qhost-control", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-deploy"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -297,7 +305,8 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 		}
 	}
 	want := []string{"systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload",
-		"userdel qhost-hook", "userdel qhost-deploy", "userdel qhost", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
+		"userdel qhost-control", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
+		"groupdel qhost-control", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -346,7 +355,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	if strings.Contains(plan.Sentence(), "qhost-deploy of an earlier setup") {
 		t.Errorf("the sentence names an account that is not there: %q", plan.Sentence())
 	}
-	want := []string{"systemctl disable --now qhost", "systemctl daemon-reload"}
+	want := []string{"systemctl disable --now qhost", "systemctl daemon-reload", "userdel qhost-control", "groupdel qhost-control"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -492,6 +501,8 @@ func TestUninstallWithoutAnAccountOfTheDeployServiceRemovesNone(t *testing.T) {
 	f, _, _ := newHost(t)
 	f.dropAccount("etc/passwd", "qhost-deploy")
 	f.dropAccount("etc/group", "qhost-deploy")
+	f.dropAccount("etc/passwd", "qhost-control")
+	f.dropAccount("etc/group", "qhost-control")
 	plan, err := f.host().Plan(false, testPages, nil)
 	if err != nil {
 		t.Fatal(err)
@@ -517,7 +528,7 @@ func assertDeployAccountNamed(t *testing.T, plan Plan) {
 func assertOnlyDeployAccountRemoved(t *testing.T, plan Plan) {
 	t.Helper()
 	for _, c := range plan.Commands() {
-		if (strings.HasPrefix(c, "userdel ") || strings.HasPrefix(c, "groupdel ")) && !strings.Contains(c, "qhost-deploy") {
+		if (strings.HasPrefix(c, "userdel ") || strings.HasPrefix(c, "groupdel ")) && !strings.Contains(c, "qhost-deploy") && !strings.Contains(c, "qhost-control") {
 			t.Errorf("plan without purge runs %q", c)
 		}
 	}
@@ -580,5 +591,70 @@ func TestPlanRefusesADropFolderThatIsAStackFolder(t *testing.T) {
 	f, _, _ := newHost(t)
 	if _, err := f.host().Plan(false, testPages, []string{"/var/spool/qhost-events/system"}); err == nil {
 		t.Fatal("the plan deletes a bound folder")
+	}
+}
+
+func TestUninstallRemovesTheControlStationAccountAndItsFilesAlways(t *testing.T) {
+	f, _, _ := newHost(t)
+	plan := apply(t, f, false)
+	for _, p := range []string{control.StationHome, control.StationKeysFile, control.StationShell, control.StationTmpfilesConf, control.StationEndpoint().Dir} {
+		if _, err := os.Lstat(filepath.Join(f.root, p)); err == nil {
+			t.Errorf("%s is still there", p)
+		}
+	}
+	if strings.Contains(f.passwd(t), "qhost-control") {
+		t.Errorf("passwd = %q", f.passwd(t))
+	}
+	if s := plan.Sentence(); !strings.Contains(s, "qhost-control of the control stations are deleted") || !strings.Contains(s, "lose their access") {
+		t.Errorf("the sentence does not name the control stations: %q", s)
+	}
+	// The rule goes before the directory, so that nothing makes it again at boot.
+	cmds := plan.Commands()
+	if slices.Index(cmds, "rm "+control.StationTmpfilesConf) > slices.Index(cmds, "rm -r "+control.StationEndpoint().Dir) {
+		t.Errorf("commands = %q", cmds)
+	}
+}
+
+func TestUninstallWithoutControlStationsNamesNone(t *testing.T) {
+	f, _, _ := newHost(t)
+	for _, p := range []string{control.StationHome, control.StationShell, control.StationTmpfilesConf, control.StationEndpoint().Dir} {
+		_ = os.RemoveAll(filepath.Join(f.root, p))
+	}
+	f.dropAccount("etc/passwd", "qhost-control")
+	f.dropAccount("etc/group", "qhost-control")
+	plan := apply(t, f, false)
+	if plan.Stations || strings.Contains(plan.Sentence(), "control stations") {
+		t.Errorf("the sentence names control stations that are not there: %q", plan.Sentence())
+	}
+}
+
+func TestUninstallLeavesAShellEntryThatIsNoLinkAndSaysSo(t *testing.T) {
+	f, _, _ := newHost(t)
+	p := filepath.Join(f.root, control.StationShell)
+	_ = os.Remove(p)
+	if err := os.WriteFile(p, []byte("not ours"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.host().Plan(false, testPages, nil); err == nil || !strings.Contains(err.Error(), "nothing was changed") {
+		t.Fatalf("err = %v", err)
+	}
+}
+
+func (f *fakeHost) passwd(t *testing.T) string {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(f.root, "etc/passwd"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+// writeStation puts the files of the control stations that are no target written as files: their keys and the link
+// of their login shell.
+func writeStation(t *testing.T, root string, write func(p, content string)) {
+	t.Helper()
+	write(control.StationKeysFile, "invented")
+	if err := os.Symlink(control.StationProgram, filepath.Join(root, control.StationShell)); err != nil {
+		t.Fatal(err)
 	}
 }

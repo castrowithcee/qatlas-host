@@ -19,6 +19,7 @@ import (
 	"syscall"
 
 	"github.com/castrowithcee/qatlas-host/internal/areas"
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 )
 
@@ -27,6 +28,8 @@ const (
 	hostService   = "qhost"
 	deployService = "qhost-deploy"
 	hookService   = deploysetup.HookService
+	// stationService is the account of the control stations; the files it owns are in control.
+	stationService = control.StationUser
 )
 
 // What the installer and the setup of the deploy service put on the host, and what the services create.
@@ -95,6 +98,8 @@ type Plan struct {
 	Purge bool
 	// Hook reports that the webhook receiver is on the host: its unit or its configuration is there.
 	Hook bool
+	// Stations reports that the account of the control stations or something of it is on the host.
+	Stations bool
 	// Instances are the units of the deploy service instances the removal covers.
 	Instances []string
 	// Leftover are the units of instances removed earlier whose state or configuration the purge deletes.
@@ -139,6 +144,11 @@ func (p Plan) Sentence() string {
 	if p.Purge && len(p.Leftover) > 0 {
 		s += " The state and configuration of the instances " + strings.Join(p.Leftover, ", ") + " removed earlier are deleted too."
 	}
+	if p.Stations {
+		s += " The system user and group qhost-control of the control stations are deleted, with its home /var/lib/qhost-control that holds " +
+			"their keys, its login entry /usr/local/bin/qhost-control-shell and the rule and directory of its channel /run/qhost-control, " +
+			"so control stations lose their access."
+	}
 	if p.Hook {
 		s += " The webhook receiver qhost-hook is stopped and disabled, and its unit, the rule of its marker folders and /run/qhost-hook are deleted."
 		if p.Purge {
@@ -167,7 +177,8 @@ func (p Plan) Apply(ctx context.Context) error {
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
 	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
-		deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir()}
+		deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
+		control.StationTmpfilesConf, control.StationEndpoint().Dir, control.StationHome, control.StationShell}
 	for _, i := range instances {
 		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
 	}
@@ -218,7 +229,8 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		purged = append(slices.Clone(instances), leftover...)
 	}
 	// Only the directories go with everything in them, so only they can reach a stack folder.
-	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir()}
+	recursive := []string{channelDir, deploysetup.HookRunDir, deploysetup.SystemEventsDir(),
+		control.StationEndpoint().Dir, control.StationHome}
 	for _, i := range instances {
 		recursive = append(recursive, i.ChannelDir(), i.EventsDir())
 	}
@@ -308,6 +320,9 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planFolders(&plan, instances, exists, file); err != nil {
 		return Plan{}, err
 	}
+	if err := h.planStations(&plan, exists, file); err != nil {
+		return Plan{}, err
+	}
 	if len(instances) > 0 {
 		reload = true
 	}
@@ -386,6 +401,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	if err := h.planAccounts(&plan, purge); err != nil {
 		return Plan{}, err
 	}
+	plan.Stations = slices.ContainsFunc(plan.Steps, func(s Step) bool { return strings.Contains(s.Command, stationService) })
 	return plan, nil
 }
 

@@ -42,3 +42,40 @@ func TestDecodeStrictRefusesWhatTheTypeDoesNotHold(t *testing.T) {
 		}
 	}
 }
+
+func TestStationShellTakesOnlyTheForcedCommandOfAValidID(t *testing.T) {
+	for _, id := range []string{"a", "example-station", strings.Repeat("a", 32)} {
+		if got, ok := StationShellID([]string{"-c", StationCommand(id)}); !ok || got != id {
+			t.Errorf("%s: %q, %v", id, got, ok)
+		}
+	}
+	cmd := StationCommand("example-station")
+	for name, args := range map[string][]string{
+		"no arguments":     nil,
+		"interactive":      {"-i"},
+		"login":            {"-l"},
+		"no command":       {"-c"},
+		"command alone":    {cmd},
+		"other flag":       {"-x", cmd},
+		"extra argument":   {"-c", cmd, "more"},
+		"other program":    {"-c", "/bin/sh"},
+		"other command":    {"-c", StationProgram + " host apply"},
+		"other subcommand": {"-c", StationProgram + " control list"},
+		"relative program": {"-c", "qhost control serve example-station"},
+		"no id":            {"-c", StationProgram + " control serve "},
+		"bad id":           {"-c", StationProgram + " control serve Example"},
+		"long id":          {"-c", StationCommand(strings.Repeat("a", 33))},
+		"second argument":  {"-c", cmd + " other"},
+		"semicolon":        {"-c", cmd + "; id"},
+		"substitution":     {"-c", StationCommand("$(id)")},
+		"newline":          {"-c", cmd + "\n"},
+		"pipe":             {"-c", cmd + " | cat"},
+		"quote":            {"-c", cmd + "'"},
+		"leading space":    {"-c", " " + cmd},
+		"tab":              {"-c", StationProgram + " control serve\texample-station"},
+	} {
+		if id, ok := StationShellID(args); ok {
+			t.Errorf("%s: accepted %q", name, id)
+		}
+	}
+}

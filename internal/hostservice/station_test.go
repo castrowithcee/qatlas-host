@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -17,12 +18,33 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/stationkeys"
 )
 
 // stationUID is the user ID of control.StationUser in the invented passwd file.
 const stationUID = 4300
 
 const testStation = "example-station"
+
+// writeStationKeys makes the key file below home with one line for each of ids and returns its path.
+func writeStationKeys(t *testing.T, home string, ids ...string) string {
+	t.Helper()
+	var b strings.Builder
+	for _, id := range ids {
+		b.WriteString(stationkeys.Key{ID: id, Type: "ssh-ed25519", Key: "AAAAC3NzaC1lZDI1NTE5AAAAIExampleExampleExample00"}.Line() + "\n")
+	}
+	p := filepath.Join(home, ".ssh", "authorized_keys")
+	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(p, []byte(b.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(p, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return p
+}
 
 // ask sends command as the control station id on ep.
 func ask(ctx context.Context, ep localipc.ServiceEndpoint, id, command string, args, result any) error {
@@ -189,4 +211,62 @@ func TestTheLogListShowsTheControlStation(t *testing.T) {
 	if !slices.ContainsFunc(out.Entries, func(en control.HostLogEntry) bool { return en.Station == testStation }) {
 		t.Fatalf("log.list = %+v", out.Entries)
 	}
+}
+
+func TestAControlStationWithoutALineInTheKeyFileIsRefusedAndLearnsNothing(t *testing.T) {
+	e := start(t, stationUID)
+	var out json.RawMessage
+	err := ask(context.Background(), e.endpoint, "other-station", control.StatusCommand, nil, &out)
+	wantCode(t, err, control.CodeNotAllowed)
+	if out != nil || err.Error() != control.ErrNotAllowed().Message {
+		t.Fatalf("result %s, message %q", out, err)
+	}
+	got := e.entries(t)
+	if len(got) != 1 || got[0].Entry.Action != auditlog.OperationControlRefuse || got[0].Entry.Station != "other-station" {
+		t.Fatalf("log = %+v", got)
+	}
+}
+
+func TestRemovingTheLineStopsTheStationAtTheNextRequestOfAnOpenSession(t *testing.T) {
+	e := start(t, stationUID)
+	ctx := client.WithStation(context.Background(), testStation)
+	cl, err := client.Dial(ctx, e.endpoint)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cl.Close()
+	if err := cl.Call(ctx, control.StatusCommand, nil, nil); err != nil {
+		t.Fatalf("listed: %v", err)
+	}
+	writeStationKeys(t, filepath.Dir(filepath.Dir(e.keysFile)), "other-station")
+	wantCode(t, cl.Call(ctx, control.StatusCommand, nil, nil), control.CodeNotAllowed)
+}
+
+func TestADoubtfulKeyFileMeansNoControlStation(t *testing.T) {
+	for name, damage := range map[string]func(file string){
+		"missing":    func(f string) { _ = os.Remove(f) },
+		"writable":   func(f string) { _ = os.Chmod(f, 0o666) },
+		"a link":     func(f string) { _ = os.Rename(f, f+".real"); _ = os.Symlink(f+".real", f) },
+		"too large":  func(f string) { _ = os.WriteFile(f, make([]byte, stationkeys.MaxSize+1), 0o644) },
+		"no station": func(f string) { _ = os.WriteFile(f, []byte("# nothing\n"), 0o644) },
+		"a folder":   func(f string) { _ = os.Remove(f); _ = os.Mkdir(f, 0o755) },
+		"a link as home": func(f string) {
+			home := filepath.Dir(filepath.Dir(f))
+			_ = os.Rename(home, home+".real")
+			_ = os.Symlink(home+".real", home)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			e := start(t, stationUID)
+			damage(e.keysFile)
+			wantCode(t, ask(context.Background(), e.endpoint, testStation, control.StatusCommand, nil, nil), control.CodeNotAllowed)
+		})
+	}
+}
+
+func TestAKeyFileOfAnotherOwnerMeansNoControlStation(t *testing.T) {
+	e := startCfg(t, func(net.Conn) (uint32, error) { return stationUID, nil }, func(_ string, c *Config) {
+		c.stationOwner = uint32(os.Getuid()) + 1
+	})
+	wantCode(t, ask(context.Background(), e.endpoint, testStation, control.StatusCommand, nil, nil), control.CodeNotAllowed)
 }

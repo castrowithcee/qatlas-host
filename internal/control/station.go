@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"slices"
+	"strings"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
@@ -21,6 +22,41 @@ const StationUser = "qhost-control"
 // StationGroup is the own group of StationUser and the group of StationEndpoint. Nobody else belongs to it, so
 // the account reaches no channel, file or drop folder that the group qhost opens.
 const StationGroup = "qhost-control"
+
+// The files of the account on the host. The home, its .ssh folder and the key file belong to root and nobody can
+// write them but root, so the account cannot add a key or change its own entry. They are readable by everybody,
+// because sshd reads the key file as the account, which is in no group of qhost, and the host service reads it as
+// qhost; the file holds public keys and ids of stations, no secret.
+const (
+	StationHome     = "/var/lib/qhost-control"
+	StationKeysFile = StationHome + "/.ssh/authorized_keys"
+	// StationProgram is the program the forced command of every station starts.
+	StationProgram = "/usr/local/bin/qhost"
+	// StationShell is the login shell of the account: a link to StationProgram that the program knows by its name.
+	// sshd starts a forced command as '<shell> -c "<command>"', so the account needs a shell, and this one
+	// accepts nothing but StationCommand.
+	StationShell = "/usr/local/bin/" + StationShellName
+	// StationShellName is the name that makes the program act as the login shell of the account.
+	StationShellName = "qhost-control-shell"
+	// StationTmpfilesConf is the rule that makes the directory of StationEndpoint at every boot.
+	StationTmpfilesConf = "/etc/tmpfiles.d/qhost-control.conf"
+)
+
+const stationServe = " control serve "
+
+// StationCommand is the forced command of the station id, the one the key file holds and the shell accepts.
+func StationCommand(id string) string { return StationProgram + stationServe + id }
+
+// StationShellID returns the id of the station if args, the arguments sshd gives the login shell, are exactly
+// '-c' and the StationCommand of a valid id. Anything else, interactive use, another command, further arguments or
+// shell characters, is not accepted; the id has no character a shell would act on.
+func StationShellID(args []string) (string, bool) {
+	if len(args) != 2 || args[0] != "-c" {
+		return "", false
+	}
+	id, ok := strings.CutPrefix(args[1], StationProgram+stationServe)
+	return id, ok && ValidStationID(id)
+}
 
 // StationEndpoint returns the channel of the host service for StationUser. The host service listens on it as
 // long as its directory, owned by the user qhost and StationGroup and closed to others, existed when it started.
