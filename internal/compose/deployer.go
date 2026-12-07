@@ -7,6 +7,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/docker"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
 )
@@ -47,7 +48,7 @@ var (
 // New returns the production deployer: docker through os/exec with ProductionEnv for the state directory and
 // the engine at socket (DefaultDockerSocket when empty), real clock.
 func New(backups Backups, stateDir, socket string) *Deployer {
-	x := &Executor{Runner: &ExecRunner{}, Env: ProductionEnv(os.Getenv, stateDir, socket)}
+	x := &Executor{Runner: &ExecRunner{}, Env: ProductionEnv(os.Getenv, stateDir, socket), Joins: appnet.Open(stateDir)}
 	k := &Checker{Exec: x}
 	if socket == "" {
 		socket = DefaultDockerSocket

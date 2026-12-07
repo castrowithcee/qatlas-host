@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/appnet"
 	"github.com/castrowithcee/qatlas-host/internal/credhelper"
 	"github.com/castrowithcee/qatlas-host/internal/idmap"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
@@ -83,6 +84,9 @@ type Executor struct {
 	// IDMaps, when set, returns the UID and GID mapping of the engine's containers instead of reading it
 	// through a helper container; tests replace it.
 	IDMaps func(ctx context.Context, log Logger) (uid, gid idmap.Map, err error)
+	// Joins, when set, adds the file that joins a stack to its proxy network as the last compose file of every
+	// call of a stack that has one. A nil Joins leaves every call as it is.
+	Joins *appnet.Store
 }
 
 func orDefault(d, def time.Duration) time.Duration {
@@ -99,6 +103,9 @@ func (x *Executor) Pull(ctx context.Context, st stacks.Stack, log Logger) error 
 
 // Up starts the stack detached and removes containers of services that are gone.
 func (x *Executor) Up(ctx context.Context, st stacks.Stack, log Logger) error {
+	if err := x.EnsureProxyNetwork(ctx, st, log); err != nil {
+		return err
+	}
 	return x.pulling(ctx, st, log, orDefault(x.UpTimeout, DefaultUpTimeout), "up", "up", "-d", "--remove-orphans")
 }
 
@@ -204,6 +211,10 @@ func (x *Executor) command(st stacks.Stack, project string, maxOutput int, words
 	}
 	if !projectName.MatchString(project) {
 		return Command{}, fmt.Errorf("stack name %q is not a valid Compose project name (lowercase letters, digits, - and _)", project)
+	}
+	st, err := x.Joins.With(st)
+	if err != nil {
+		return Command{}, fmt.Errorf("stack %s: %w", st.Name, err)
 	}
 	dir, envFiles, secretsSetName, err := inputsOf(st)
 	if err != nil {
