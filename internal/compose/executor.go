@@ -220,6 +220,9 @@ func (x *Executor) command(st stacks.Stack, project string, maxOutput int, words
 	for _, f := range st.ComposeFiles {
 		args = append(args, "-f", f)
 	}
+	for _, f := range st.ExtraComposeFiles {
+		args = append(args, "-f", f)
+	}
 	args = append(args, words...)
 	return Command{Name: dockerProgram, Args: args, Dir: dir, Env: x.Env, MaxOutput: maxOutput}, nil
 }
@@ -244,6 +247,11 @@ func inputsOf(st stacks.Stack) (dir string, envFiles []string, secretsSetName bo
 	for _, f := range st.ComposeFiles {
 		if err := composeFileName(f); err != nil {
 			return "", nil, false, fmt.Errorf("compose file %q: %w", f, err)
+		}
+	}
+	for _, f := range st.ExtraComposeFiles {
+		if err := extraComposeFileName(f); err != nil {
+			return "", nil, false, fmt.Errorf("extra compose file %q: %w", f, err)
 		}
 	}
 	return dir, envFiles, secretsSetName, nil
@@ -277,6 +285,7 @@ func InputsOf(st stacks.Stack) (DeployInputs, error) {
 	for _, f := range st.ComposeFiles {
 		in.ComposeFiles = append(in.ComposeFiles, filepath.Join(dir, f))
 	}
+	in.ComposeFiles = append(in.ComposeFiles, st.ExtraComposeFiles...)
 	return in, nil
 }
 
@@ -289,6 +298,19 @@ func composeFileName(f string) error {
 		return errors.New("not a relative path inside the stack folder")
 	case filepath.Clean(f) != f || f == ".." || strings.HasPrefix(f, "../"):
 		return errors.New("path must be clean and stay inside the stack folder")
+	}
+	return nil
+}
+
+// extraComposeFileName accepts only a clean absolute path without control characters.
+func extraComposeFileName(f string) error {
+	if !filepath.IsAbs(f) || filepath.Clean(f) != f || strings.HasPrefix(f, "-") {
+		return errors.New("not a clean absolute path")
+	}
+	for _, r := range f {
+		if r < 0x20 || r == 0x7f {
+			return errors.New("path contains a control character")
+		}
 	}
 	return nil
 }
