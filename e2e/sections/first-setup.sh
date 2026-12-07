@@ -223,10 +223,12 @@ scenario_tui_setup() {
 
 	step 'Settings: a webhook channel is added and its test message is sent'
 	own_channels
-	# Escape leaves the saved form of the window page for the sub-tab line; the arrows alone lead on from there:
-	# right to the next sub-tab, whose content stands at once, and down into it.
+	# Escape leaves the saved form of the schedule page for the sub-tab line; the arrows alone lead on from there:
+	# right past the maintenance window to Notifications, whose content stands at once, and down into it.
 	tui_send Escape
 	sleep 0.3
+	tui_send Right
+	tui_wait 'n  own window' 10
 	tui_send Right
 	tui_wait 's send test' 10
 	tui_send Down
