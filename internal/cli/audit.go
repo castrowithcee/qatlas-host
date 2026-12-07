@@ -85,7 +85,7 @@ func newAuditCommand(program *cobracli.Program, state *notRunning) *cobra.Comman
 				rows = append(rows, hostAuditRow(e))
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{
-				Columns: []string{"seq", "time", "client_uid", "action", "result", "error_code", "duration_ms", "change", "sudo_uid", "terminal", "agent"}, Rows: rows})
+				Columns: []string{"seq", "time", "client_uid", "action", "result", "error_code", "duration_ms", "change", "station", "sudo_uid", "terminal", "agent"}, Rows: rows})
 		},
 	}
 	cmd.Flags().StringVar(&since, "since", "", "only entries from this time on: a duration back from now or an RFC 3339 time")
@@ -270,6 +270,9 @@ func hostAuditRow(e control.HostLogEntry) output.Row {
 		row["client_uid"] = int64(*e.ClientUID)
 	}
 	callerFields(row, e.Caller)
+	if e.Station != "" {
+		row["station"] = e.Station
+	}
 	if ch := e.Change; ch != nil {
 		text := ch.ActionID + " " + ch.JournalID
 		if ch.ProposalID != "" {

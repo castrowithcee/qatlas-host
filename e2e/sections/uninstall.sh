@@ -6,7 +6,8 @@
 # qhost uninstall --purge then removes the state folders, the state and configuration of the instance, the users and
 # the groups. The test user, its home, its rootless engine and its container stay. Only old-release follows, which
 # installs an earlier release afresh.
-# Needs selfupdate: the deploy unit it put aside and the webhook receiver. Needs rootless: the drop-in of the
+# The account of the control stations that selfupdate made goes with it. Needs selfupdate: the deploy unit it put
+# aside, the webhook receiver and that account. Needs rootless: the drop-in of the
 # instance with its stack folder.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -32,6 +33,19 @@ rootless_kept() {
 		[ "$(as_rootless "sha256sum $un_probe")" = "$un_probe_sum" ] &&
 		[ "$(as_rootless 'systemctl --user is-active docker.service')" = active ] &&
 		[ "$(as_rootless "docker inspect -f '{{.State.Running}}' $un_ct")" = true ]
+}
+
+# control_station_files succeeds when the account of the control stations and everything made for it is $1, present
+# or gone: the user, the group, the home with the key file, the entry as login shell, the rule and the channel.
+control_station_files() {
+	for p in /var/lib/qhost-control /usr/local/bin/qhost-control-shell /etc/tmpfiles.d/qhost-control.conf /run/qhost-control; do
+		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then now=present; else now=gone; fi
+		[ "$now" = "$1" ] || fail "$p is $now, want $1"
+	done
+	for kind in id 'getent group'; do
+		if docker exec "$host" $kind qhost-control >/dev/null 2>&1; then now=present; else now=gone; fi
+		[ "$now" = "$1" ] || fail "'$kind qhost-control' is $now, want $1"
+	done
 }
 
 # scenario_uninstall puts the deploy service back and proves sudo qhost uninstall: it needs root and --confirm, stops
@@ -69,9 +83,11 @@ scenario_uninstall() {
 	[ -n "$containers" ] || fail 'no container runs before the uninstall'
 	[ "$(docker exec "$host" systemctl is-active "$un_unit")" = active ] || fail "the instance $un_unit does not run before the uninstall"
 	for p in "$un_template" "$un_rule" "$un_channel" "$un_state" "$un_config" "$un_dropin" /usr/local/lib/systemd/system/qhost-hook.service \
-		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/qhost-hook /etc/qhost-deploy/window.json /etc/qhost/areas.json; do
+		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/qhost-hook /etc/qhost-deploy/window.json /etc/qhost/areas.json \
+		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock; do
 		docker exec "$host" test -e "$p" || fail "$p is missing before the uninstall"
 	done
+	control_station_files present
 	as_rootless "docker rm -f $un_ct >/dev/null 2>&1; docker run -d --quiet --name $un_ct demo/app:1.0.0" >/dev/null ||
 		fail 'cannot start the probe container in the rootless engine'
 	as_rootless "umask 022; mkdir -p ${un_probe%/*} && printf 'services: {}\n' >$un_probe" || fail "cannot write $un_probe"
@@ -89,7 +105,7 @@ scenario_uninstall() {
 	if out=$(as_admin 'sudo qhost uninstall --yes 2>&1'); then fail "uninstall without --confirm succeeded: $out"; fi
 	printf '%s' "$out" | grep -q 'Remove qhost' || fail "uninstall without --confirm does not show its plan: $out"
 	printf '%s' "$out" | grep -q 'rm /usr/local/bin/qhost' || fail "uninstall without --confirm does not show its commands: $out"
-	for want in 'systemctl disable --now qhost-hook' 'rm /etc/tmpfiles.d/qhost-hook.conf' 'rm -r /run/qhost-hook'; do
+	for want in 'systemctl disable --now qhost-helper.socket' 'systemctl disable --now qhost-hook' 'rm /etc/tmpfiles.d/qhost-hook.conf' 'rm -r /run/qhost-hook'; do
 		printf '%s' "$out" | grep -qF -- "$want" || fail "uninstall without --confirm does not show '$want': $out"
 	done
 	if out=$(as_admin 'sudo qhost uninstall --confirm 2>&1 </dev/null'); then fail "uninstall without an answer succeeded: $out"; fi
@@ -120,15 +136,17 @@ scenario_uninstall() {
 	for p in /usr/local/bin/qhost /usr/local/lib/systemd/system/qhost.service /usr/local/lib/systemd/system/qhost-deploy.service /usr/local/lib/systemd/system/qhost-heavy-turn@.service \
 		/etc/tmpfiles.d/qhost-deploy.conf /run/qhost-deploy /usr/local/share/man/man1/qhost.1 \
 		/etc/systemd/system/qhost-deploy.service.d/10-stack-folders.conf /usr/local/lib/systemd/system/qhost-hook.service \
-		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/tmpfiles.d/qhost-events.conf /var/spool/qhost-events/system; do
+		/etc/tmpfiles.d/qhost-hook.conf /run/qhost-hook /etc/tmpfiles.d/qhost-events.conf /var/spool/qhost-events/system \
+		/usr/local/lib/systemd/system/qhost-helper.socket /usr/local/lib/systemd/system/qhost-helper@.service /run/qhost-helper.sock; do
 		if docker exec "$host" test -e "$p" || docker exec "$host" test -L "$p"; then fail "uninstall left $p: $out"; fi
 	done
 	docker exec "$host" test -f /etc/systemd/system/qhost-deploy.service.d/e2e.conf || fail 'uninstall removed a drop-in it does not own'
-	for u in qhost qhost-deploy qhost-hook; do
+	for u in qhost qhost-deploy qhost-hook qhost-helper.socket; do
 		[ "$(docker exec "$host" systemctl is-active "$u" || true)" != active ] || fail "$u still runs after the uninstall"
 		if docker exec "$host" systemctl is-enabled --quiet "$u"; then fail "$u is still enabled after the uninstall"; fi
 		if docker exec "$host" systemctl cat "$u" >/dev/null 2>&1; then fail "systemd still knows the unit $u after the uninstall"; fi
 	done
+	if docker exec "$host" systemctl cat qhost-helper@.service >/dev/null 2>&1; then fail 'systemd still knows the template of the root helper after the uninstall'; fi
 	[ "$(all_running_containers)" = "$containers" ] || fail "the containers changed: $(all_running_containers)"
 	[ "$(stack_folder_listing)" = "$folders" ] || fail 'a stack folder changed'
 	for p in /var/lib/qhost /var/lib/qhost-deploy /var/lib/qhost-host /etc/qhost-hook /var/spool/qhost-events; do
@@ -141,6 +159,7 @@ scenario_uninstall() {
 	if docker exec "$host" id qhost-deploy >/dev/null 2>&1 || docker exec "$host" getent group qhost-deploy >/dev/null 2>&1; then
 		fail 'uninstall left the user or the group qhost-deploy of an earlier setup'
 	fi
+	control_station_files gone
 	log "scenario: uninstalled both services, the containers and stack folders are unchanged: $out"
 
 	step 'sudo qhost uninstall --purge removes the three state folders, the configuration of the deploy services and of the receiver, the state and configuration of the instance, the users and the group'

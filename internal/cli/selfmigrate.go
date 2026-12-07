@@ -143,11 +143,17 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"Where the move of the deploy service to root is made and its old user and group qhost-deploy still exist, it\n" +
 			"then reloads systemd, restarts the deploy service if it runs and removes them only if the service is active\n" +
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
-			"services that are set up, which the update does before they restart; a failure there is a warning. It then renews the installed manpages that differ from those of the program, all pages, not only\n" +
+			"services that are set up, which the update does before they restart; a failure there is a warning. It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
+			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
+			"failure there is a warning too. It then renews the installed manpages that differ from those of the program, all pages, not only\n" +
 			"the main one that an older self-update replaces; a failure there is a warning. It ends with 'qhost doctor'\n" +
 			"read-only, without the checks of the version and of the running services, which still see the old state\n" +
 			"before the restart; a finding of the severity error is a warning with the next step, and the doctor repairs\n" +
 			"nothing and never fails the step.\n" +
+			"The transition control-station-account sets up the system user and group qhost-control for control stations: its\n" +
+			"home /var/lib/qhost-control with an empty key file, its login shell /usr/local/bin/qhost-control-shell, which\n" +
+			"runs only the forced command of a station, and the rule and directory /run/qhost-control of the channel that the\n" +
+			"host service opens at its next start. An account or group of that name that differs stops the step.\n" +
 			"The deploy service runs its own transitions in the start step of its unit with the same log, so a transition\n" +
 			"runs once, in whichever comes first. Securing the .git of stack folders that an earlier release shared with\n" +
 			"its service account runs only in that start step, after the service of the earlier release has stopped (see\n" +
@@ -194,6 +200,7 @@ func runMigrate(c *cobra.Command, program *cobracli.Program) error {
 				err.Error(),
 			NextStep: "Fix the cause named in the message, then run 'sudo qhost update " + migrateCommand + "' again."}
 	}
+	reportHelper(ctx, root, stderr)
 	reportManpages(program, root, stderr)
 	warnAfterUpdate(c.Context(), stderr, doctorSkipRunning...)
 	return output.Encode(c.OutOrStdout(), program.Format(), output.Object{Fields: []output.Field{

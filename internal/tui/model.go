@@ -89,6 +89,8 @@ type config struct {
 	accounts *hostadmin.Host
 	// hostLog reads the action log of the host service for System; nil when the interface cannot reach it.
 	hostLog HostLog
+	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
+	hostStations HostStations
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
 	// doctor runs the checks of the findings view; nil when the interface has none.
@@ -226,6 +228,8 @@ type Model struct {
 	human      func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
+	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
+	hostStations HostStations
 	// hostProps reads the proposals of the host service; nil when the interface cannot reach it.
 	hostProps HostProposals
 	// selfCheck asks for a newer release of qhost; nil when the interface cannot; rel is its background check.
@@ -274,7 +278,7 @@ func newModel(c config) (*Model, error) {
 		runTones: map[string]kittui.TextStyle{}, runByID: map[kittui.ItemID]runRow{}, after: tea.Tick, pulse: tea.Tick, edge: windowEdgeTimer{after: tea.Tick},
 		ctTones: map[string]kittui.TextStyle{}, ctRows: map[kittui.ItemID]ctRef{},
 		propTones: map[string]kittui.TextStyle{}, propByID: map[kittui.ItemID]control.ProposalInfo{},
-		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}}
+		euid: defaultEuid, makeDirs: defaultMakeDirs, mouseOn: c.mouse, root: c.root, accounts: c.accounts, hostLog: c.hostLog, hostStations: c.hostStations, hostProps: c.hostProps, dv: doctorState{check: c.doctor}, usageSrc: c.hostUsage, hostStorage: c.hostStorage, selfCheck: c.selfCheck, rel: c.rel, sudo: sudoState{SudoForget: c.sudo}}
 	if m.ctx == nil {
 		m.ctx = context.Background()
 	}

@@ -6,6 +6,7 @@ var hostAdminShortHelp = map[string]string{
 
 - users, user, groups, group and folder change nothing; only root and the administrators of the group qhost may use them. Whether an account is locked or expired and its SSH keys are shown only to root.
 - file reads a folder or file as root. apply, undo and journal change the host or read its journal and need root; apply --proposal applies a proposal after a person reviewed it.
+- auth-events and ssh-keys read the SSH login attempts and the fingerprints of the SSH keys through the root helper; they need no sudo.
 - services lists the services of the host and service shows one with its log; both change nothing.
 - usage reads the current load, usage-history its history, usage-history-settings turns the history on or off and sets how long it is kept.
 - Every change is recorded in the action log ('qhost audit'). See 'qhost help host-admin'.
@@ -63,6 +64,25 @@ Example:
 
 Example:
   sudo qhost host service nginx.service --lines 50`,
+
+	"host auth-events": `auth-events asks the host service for the finished SSH login attempts since a time and changes nothing.
+
+- The host service may not read the log of the system, so the root helper does it: a locked-down process that systemd starts as root for this one read and that gives back only these fields, never a log line.
+- Each attempt shows its time, user, address, the fingerprint of the key (for a key login), success and whether it was for root.
+- --since takes a duration (90m, 6h) or an RFC 3339 time; the default is 24h and the most is 31 days. If more attempts follow, a warning says so.
+- Root and administrators in the group qhost may read; run it without sudo. Without the root helper (set up by sudo qhost update migrate) the command says so.
+
+Example:
+  qhost host auth-events --since 6h`,
+
+	"host ssh-keys": `ssh-keys asks the host service for the fingerprints of the SSH keys in the authorized_keys files of all local users and changes nothing.
+
+- Those files are readable by their owners and root only, so the root helper reads them and gives back the user and fingerprint of each key, never the key itself.
+- A user whose file cannot be read safely, such as one behind a link, is named in a warning.
+- Root and administrators in the group qhost may read; run it without sudo.
+
+Example:
+  qhost host ssh-keys`,
 
 	"host usage": `usage asks the host service for the current load and changes nothing.
 

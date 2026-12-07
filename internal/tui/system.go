@@ -31,6 +31,7 @@ const (
 	pageChanges   systemPage = "changes"
 	pageLog       systemPage = "log"
 	pageUpdates   systemPage = "updates"
+	pageStations  systemPage = "stations"
 	pageServices  systemPage = "services"
 )
 
@@ -48,6 +49,7 @@ var systemPages = []systemEntry{
 	{pageChanges, textPageChanges},
 	{pageLog, textPageLog},
 	{pageUpdates, textPageUpdates},
+	{pageStations, textPageStations},
 	{pageServices, textPageServices},
 }
 
@@ -90,6 +92,8 @@ type systemState struct {
 	svc  servicePage
 	// upd is the updates page.
 	upd updatesPage
+	// stn is the control stations page.
+	stn stationPage
 }
 
 // systemMsg carries a read of the account files.
@@ -128,6 +132,9 @@ func newSystem(keys *kittui.Keymap, text kittui.Translator) (*systemState, error
 		return nil, err
 	}
 	if s.hlog.dlist, err = newDeployLogList(keys.Page(onHostLog), text); err != nil {
+		return nil, err
+	}
+	if s.stn.list, err = newStationList(keys.Page(onStations), text); err != nil {
 		return nil, err
 	}
 	if s.svc.list, err = newServiceList(keys.Page(onServices), text); err != nil {
@@ -252,30 +259,6 @@ func (m *Model) fillSystem() {
 	}
 }
 
-// adminText is the Admin cell: an administrator without the group qhost has no access to qhost yet.
-func (m *Model) adminText(u hostadmin.User) string {
-	switch {
-	case u.Admin && !u.Enabled:
-		return m.text.Lookup(textAdminNoAccess)
-	case u.Admin:
-		return m.text.Lookup(textYes)
-	}
-	return m.text.Lookup(textNo)
-}
-
-// loginText says whether the account can log in; only root can read it.
-func (m *Model) loginText(u hostadmin.User) string {
-	switch {
-	case u.Locked == nil:
-		return m.text.Lookup(textLoginUnknown)
-	case *u.Locked:
-		return m.text.Lookup(textLoginLocked)
-	case u.Expired != nil && *u.Expired:
-		return m.text.Lookup(textLoginExpired)
-	}
-	return m.text.Lookup(textLoginActive)
-}
-
 // selectedUser is the user under the cursor of the users page.
 func (m *Model) selectedUser() (hostadmin.User, bool) {
 	id, ok := m.sys.userList.Selected()
@@ -378,12 +361,12 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		act = m.groupAction(id)
 	case s.page == pageFolders:
 		return m.pageFolderAction(id)
-	case s.page == pageProposals && id == actApprove:
-		act = func() tea.Cmd { return m.askHostProposal(true) }
-	case s.page == pageProposals && id == actReject:
-		act = m.askHostProposalReject
+	case s.page == pageProposals || s.page == pageStations:
+		act = m.hostPageAction(id)
 	case s.page == pageServices:
 		act = m.serviceAction(id)
+	default:
+		return nil, false
 	}
 	if act == nil {
 		return nil, false
@@ -452,6 +435,8 @@ func (m *Model) systemFooter(common, nav []kittui.Hint) []kittui.Hint {
 		return m.hostProposalFooter(own, common, nav)
 	case s.page == pageUpdates:
 		return m.updatesFooter(own, common, nav)
+	case s.page == pageStations:
+		return m.stationFooter(own, common, nav)
 	case s.page == pageServices:
 		return m.servicesFooter(own, common, nav)
 	case s.page == pageUsers:
@@ -510,6 +495,8 @@ func (m *Model) systemView(width, height int) string {
 		return m.hostProposalsView(width, height)
 	case pageUpdates:
 		return m.updatesView(width, height)
+	case pageStations:
+		return m.stationsView(width, height)
 	case pageServices:
 		return m.servicesView(width, height)
 	}

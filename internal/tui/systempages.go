@@ -6,27 +6,23 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// readList is the list of a page that reads its own data, once it was read; ok is false for the other pages.
+// readList is the list of a page that reads its own data, nil until it was read; ok is false for the other pages.
 func (s *systemState) readList() (l *kittui.List, ok bool) {
-	var read bool
 	switch {
 	case s.page == pageProposals:
-		l, read = s.prop.list, s.prop.read
+		return s.prop.shown(), true
+	case s.page == pageStations:
+		return s.stn.list, true
 	case s.page == pageChanges:
-		l, read = s.jrnl.list, s.jrnl.read
+		return s.jrnl.shown(), true
 	case s.page == pageLog:
 		return s.hlog.readList(), true
 	case s.page == pageUpdates:
 		return s.updatesList(), true
 	case s.page == pageServices:
 		return s.svc.activeList(), true
-	default:
-		return nil, false
 	}
-	if !read {
-		return nil, true
-	}
-	return l, true
+	return nil, false
 }
 
 // groupAction is the action of a key on the groups page; nil for a key that is none there.
@@ -57,17 +53,23 @@ func (m *Model) showSystemPage() tea.Cmd {
 	case pageLog:
 		return m.showHostLog()
 	case pageProposals:
-		if !s.prop.read || s.prop.stale {
-			return m.readHostProposals()
-		}
+		return m.showHostProposals()
 	case pageUpdates:
-		if !s.upd.read && !s.upd.reading {
-			return m.readUpdates()
-		}
+		return m.showUpdates()
+	case pageStations:
+		return m.showStations()
 	case pageServices:
 		return m.showServices()
 	case pageFolders:
 		return m.showFolders()
+	}
+	return nil
+}
+
+// showUpdates reads the updates when their page opens and they are neither read nor being read.
+func (m *Model) showUpdates() tea.Cmd {
+	if !m.sys.upd.read && !m.sys.upd.reading {
+		return m.readUpdates()
 	}
 	return nil
 }
@@ -110,6 +112,8 @@ func (m *Model) reloadSystemPage() tea.Cmd {
 		return m.readHostProposals()
 	case pageUpdates:
 		return m.readUpdates()
+	case pageStations:
+		return m.readStations()
 	case pageServices:
 		return m.reloadServices()
 	case pageFolders:

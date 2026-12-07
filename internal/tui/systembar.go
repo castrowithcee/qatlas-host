@@ -29,6 +29,8 @@ func (m *Model) systemBarActions() []kittui.BarAction {
 		return m.folderBarActions()
 	case pageProposals:
 		return m.hostProposalBarActions()
+	case pageStations:
+		return m.stationBarActions()
 	case pageServices:
 		return m.serviceBarActions()
 	case pageChanges:
