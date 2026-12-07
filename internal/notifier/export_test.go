@@ -11,5 +11,8 @@ func DigestText(evs []Event, at time.Time) string {
 	for _, ev := range evs {
 		ps = append(ps, pending{ev: ev, at: at})
 	}
-	return digestMessage(ps).Text
+	return digestMessage(ps, 0).Text
 }
+
+// Settled marks the events that settle each other.
+func Settled(evs []Event) []bool { return settled(evs) }

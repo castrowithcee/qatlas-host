@@ -44,7 +44,7 @@ type number struct {
 // stores is the inventory. Every store here has its own test that a higher and a missing number are refused
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
-	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4GetDigestDefaultsByType"}}},
+	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4LoadWithoutImmediateEvents"}}},
 	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 1}},
 	{"notifier", "notifier/follow.go", "notify-follow.json", "schema", true, number{Const: "followSchema", Current: 1}},
 	{"notifier", "notifier/followallow.go", "notify-follow-allow.json (host service)", "schema", true, number{Const: "followAllowSchema", Current: 1}},

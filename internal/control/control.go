@@ -1595,10 +1595,9 @@ type NotifyAddArgs struct {
 	// SendLogs turns on the last log lines of the containers that were not ready in rolled-back and
 	// rollback-failed. Only notify.add sets it; a proposal cannot.
 	SendLogs bool `json:"send_logs,omitempty"`
-	// DigestWait is the quiet time in seconds before the channel sends what it collected, 0 at once, at most
-	// 600; absent means 60 for smtp, telegram and slack and 0 for a webhook, which accepts only 0.
-	// ImmediateEvents are the events, among those the channel receives, that never wait; absent means
-	// rollback-failed and recovery-failed where received.
+	// DigestWait is accepted and ignored: an earlier release sent the quiet time of a channel, which is now the
+	// same for every channel. ImmediateEvents are the events, among those the channel receives, that never wait
+	// in addition to the urgent ones.
 	DigestWait      *int     `json:"digest_wait,omitempty"`
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
@@ -1620,7 +1619,7 @@ type NotifySetArgs struct {
 	ChatID          string   `json:"chat_id,omitempty"`
 	BaseURL         string   `json:"base_url,omitempty"`
 	SendLogs        *bool    `json:"send_logs,omitempty"`
-	DigestWait      *int     `json:"digest_wait,omitempty"`
+	DigestWait      *int     `json:"digest_wait,omitempty"` // accepted and ignored, see NotifyAddArgs
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
@@ -1631,20 +1630,18 @@ type NotifyNameArgs struct {
 
 // NotifyChannelInfo describes one channel without any secret part.
 type NotifyChannelInfo struct {
-	Name     string   `json:"name"`
-	Type     string   `json:"type"`
-	Events   []string `json:"events"`
-	Host     string   `json:"host,omitempty"`
-	Port     int      `json:"port,omitempty"`
-	Security string   `json:"security,omitempty"`
-	User     string   `json:"user,omitempty"`
-	From     string   `json:"from,omitempty"`
-	To       []string `json:"to,omitempty"`
-	ChatID   string   `json:"chat_id,omitempty"`
-	BaseURL  string   `json:"base_url,omitempty"`
-	SendLogs bool     `json:"send_logs,omitempty"`
-	// DigestWait is the quiet time in seconds before the channel sends what it collected; 0 sends at once.
-	DigestWait      int      `json:"digest_wait"`
+	Name            string   `json:"name"`
+	Type            string   `json:"type"`
+	Events          []string `json:"events"`
+	Host            string   `json:"host,omitempty"`
+	Port            int      `json:"port,omitempty"`
+	Security        string   `json:"security,omitempty"`
+	User            string   `json:"user,omitempty"`
+	From            string   `json:"from,omitempty"`
+	To              []string `json:"to,omitempty"`
+	ChatID          string   `json:"chat_id,omitempty"`
+	BaseURL         string   `json:"base_url,omitempty"`
+	SendLogs        bool     `json:"send_logs,omitempty"`
 	ImmediateEvents []string `json:"immediate_events,omitempty"`
 }
 
@@ -1976,7 +1973,7 @@ type ProposalStackSettingsInput struct {
 }
 
 // ProposalNotifyChannel is the content of a proposal of kind ProposalKindNotifyChannel: the fields of
-// NotifyAddArgs without Secret and Key, the two secret parts, and without SendLogs, DigestWait and
+// NotifyAddArgs without Secret and Key, the two secret parts, and without SendLogs and
 // ImmediateEvents: a proposal gets the defaults of those. A proposal that names a secret part is refused, never
 // trimmed; the person who approves enters it. The other fields have the meaning they have there.
 type ProposalNotifyChannel struct {
