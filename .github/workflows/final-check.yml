@@ -26,6 +26,7 @@ jobs:
       TEST_MEM: "8G"
       TEST_TIMEOUT: "15m"
       TEST_TIMEOUT_E2E: "45m"
+      TEST_WAIT_SCALE: "3"
     strategy:
       fail-fast: false
       matrix:

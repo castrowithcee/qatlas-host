@@ -1,0 +1,25 @@
+[Unit]
+Description=qhost turn in the line of heavy tasks (%i)
+# Stopped, and the turn given back, as soon as no service wants it any more.
+StopWhenUnneeded=yes
+
+[Service]
+# Ready once the turn is taken or the deadline has come; a service that wants and follows this unit starts then.
+# The wait is bounded by the program itself, so systemd must not cut it short.
+Type=notify
+TimeoutStartSec=infinity
+ExecStart=/usr/local/bin/qhost heavy hold %i
+User=qhost
+Group=qhost
+# No PrivateNetwork: the turn is an abstract socket of the network namespace of the host.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallFilter=@system-service
+MemoryMax=64M

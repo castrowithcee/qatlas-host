@@ -4,7 +4,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
@@ -17,9 +16,34 @@ func windowPageModel(t *testing.T, keys ...string) *Model {
 	return m
 }
 
-func TestWindowPageShowsTheFormWithTheFocusOutside(t *testing.T) {
-	m := windowPageModel(t, toWindow[:4]...)
-	contains(t, m, "Days", "Start", "Duration", "Time zone", "03:00")
+func TestWindowPageHasNoFormAndPointsToTheSchedule(t *testing.T) {
+	m := windowPageModel(t, toWindow...)
+	contains(t, m, "Maintenance window", "03:00", "Change it on the Schedule page")
+	if m.set.page != pageWindow || m.set.form != nil {
+		t.Fatalf("page %q, form %+v", m.set.page, m.set.form)
+	}
+	if strings.Contains(m.render(), "Anchor") {
+		t.Fatalf("the page shows the schedule:\n%s", m.render())
+	}
+}
+
+func TestTheBarOfTheWindowPageActs(t *testing.T) {
+	m := windowPageModel(t, toWindow...)
+	if !strings.Contains(m.render(), "[ n own window ]") {
+		t.Fatalf("no bar on the page:\n%s", m.render())
+	}
+	clickOn(t, m, "[ n own window ]")
+	contains(t, m, "Own window of")
+	// Discarding the own window form brings the page back.
+	send(m, "esc")
+	if m.set.form != nil || m.set.page != pageWindow {
+		t.Fatalf("form %+v, page %q", m.set.form, m.set.page)
+	}
+}
+
+func TestSchedulePageShowsTheFormWithTheFocusOutside(t *testing.T) {
+	m := windowPageModel(t, toSchedule[:4]...)
+	contains(t, m, "Anchor", "Gap", "Days", "Duration", "Time zone", "01:00")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	if m.formFocused() {
 		t.Fatal("the form takes keys before down or a click")
@@ -37,14 +61,14 @@ func TestWindowPageShowsTheFormWithTheFocusOutside(t *testing.T) {
 	}
 }
 
-func TestAClickIntoTheWindowFormGivesItTheFocus(t *testing.T) {
-	m := windowPageModel(t, toWindow[:4]...)
+func TestAClickIntoTheScheduleFormGivesItTheFocus(t *testing.T) {
+	m := windowPageModel(t, toSchedule[:4]...)
 	clickOn(t, m, "Duration")
 	wantZone(t, m, kittui.ZoneForm)
 }
 
-func TestLeavingTheWindowFormWithChangesAsks(t *testing.T) {
-	m := windowPageModel(t, toWindow...)
+func TestLeavingTheScheduleFormWithChangesAsks(t *testing.T) {
+	m := windowPageModel(t, toSchedule...)
 	send(m, "x", "esc")
 	contains(t, m, "Discard")
 	send(m, "y")
@@ -52,41 +76,4 @@ func TestLeavingTheWindowFormWithChangesAsks(t *testing.T) {
 	if m.set.form.form.Changed() {
 		t.Fatal("the discarded changes stayed")
 	}
-}
-
-func TestOwnWindowAsksBeforeItDropsChangesOfTheHostWindowForm(t *testing.T) {
-	m := windowPageModel(t, toWindow...)
-	send(m, "x")
-	m.set.form.form.SetFocused(false)
-	m.setZone(kittui.ZoneSubtabs)
-	send(m, "n")
-	if m.modal == nil || m.set.form.kind != formWindowHost {
-		t.Fatalf("no question before the own window form:\n%s", m.render())
-	}
-	send(m, "y")
-	contains(t, m, "Own window of")
-	// Discarding the own window form brings the page back.
-	send(m, "esc")
-	if m.set.form == nil || m.set.form.kind != formWindowHost {
-		t.Fatalf("the page lost its form: %+v", m.set.form)
-	}
-}
-
-func TestTheBarOfTheWindowPageActsWhileTheFormHasNoFocus(t *testing.T) {
-	m := windowPageModel(t, toWindow[:4]...)
-	if !strings.Contains(m.render(), "[ n own window ]") {
-		t.Fatalf("no bar on the page:\n%s", m.render())
-	}
-	clickOn(t, m, "[ n own window ]")
-	contains(t, m, "Own window of")
-}
-
-func TestWindowFormSavesWithOldAndNewValue(t *testing.T) {
-	m := newTestModel(t, i18n.German, settingsBackend(), wideWidth, settingsRows)
-	m.euid = func() int { return 0 }
-	send(m, toWindow...)
-	send(m, "tab", "backspace", "backspace", "backspace", "backspace", "backspace")
-	send(m, typed("04:30")...)
-	send(m, "f2")
-	contains(t, m, "Beginn: 03:00 -> 04:30")
 }

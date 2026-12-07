@@ -18,6 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 const testMemTotal = 4000 * 1024
@@ -294,7 +295,7 @@ func TestAtMostFourStreamsAreOpenAndAClosedOneFreesItsSlot(t *testing.T) {
 	if err := open[0].result(t); !errors.Is(err, context.Canceled) {
 		t.Fatalf("end = %v", err)
 	}
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		o := e.stream(t, 0)
 		select {
 		case <-o.values:

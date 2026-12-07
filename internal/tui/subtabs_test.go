@@ -28,7 +28,7 @@ func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
 	send(m, "down")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	// The arrows walk the sub-tabs with wrap-around, and each page is shown at once.
-	for _, want := range []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups, pageHostNotify, pageStorage, pageAreas, pageGeneral} {
+	for _, want := range []settingsPage{pageCreds, pageSchedule, pageWindow, pageNotify, pageHooks, pageBackups, pageHostNotify, pageStorage, pageAreas, pageGeneral} {
 		send(m, "right")
 		if m.set.page != want {
 			t.Fatalf("page %q, want %q", m.set.page, want)

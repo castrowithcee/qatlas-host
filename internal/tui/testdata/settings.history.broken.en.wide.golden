@@ -1,11 +1,8 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs  [4 ⚙ Settings]  5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
-  (General)  Credentials   Maintenance window   Notifications   Webhooks   Backups   Host channels   Storage   Areas    
+ (General)Credentials Schedule Maintenance window Notifications Webhooks Backups Host channels Storage Areas            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   …                                                                                                                     
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Mouse                  │ on                                                                                        ▾ │
-                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Icons                  │ Unicode                                                                                   ▾ │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -34,6 +31,9 @@
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
                          Asks GitHub for a newer stable release at start and at most once a day, and shows it in the    
                          header; QHOST_NO_UPDATE_CHECK=1 turns it off                                                   
+                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
+  Forget sudo after      │ 5 min                                                                                     ▾ │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            

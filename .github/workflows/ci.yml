@@ -19,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # Full history: the repeated tests are the ones that differ from the base of the pull request.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         with:
@@ -37,7 +39,18 @@ jobs:
           TEST_CPU: "400%"
           TEST_MEM: "8G"
           TEST_TIMEOUT: "15m"
+          TEST_WAIT_SCALE: "3"
         run: just test
+      - name: Repeat new tests
+        env:
+          TEST_SLOTS: "1"
+          TEST_JOBS: "4"
+          TEST_CPU: "400%"
+          TEST_MEM: "8G"
+          TEST_TIMEOUT: "15m"
+          TEST_WAIT_SCALE: "3"
+          BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+        run: just test-repeat "$BASE"
       - name: Build
         run: |
           GOOS=linux GOARCH=amd64 go build -o /dev/null .
@@ -45,7 +58,8 @@ jobs:
 
   # Targeted scenarios: each entry runs its sections only when a pull request changes a path matching its
   # pattern. The sections of the update path run on changes to that path, the sections of the TUI on changes to
-  # internal/tui/, e2e/ or go.mod. The full scenario runs only in the final check.
+  # internal/tui/, e2e/ or go.mod, source-git on changes to the code of the sources and of the git access. The full
+  # scenario runs only in the final check.
   scenarios:
     name: scenarios (${{ matrix.part }})
     runs-on: ubuntu-latest
@@ -63,10 +77,10 @@ jobs:
         include:
           - part: selfupdate
             sections: selfupdate uninstall
-            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate)/|internal/cli/self(update|migrate)|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
+            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate|heavy|schedule)/|internal/cli/(self(update|migrate)|heavy)|e2e/lib/host\.sh$|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
           - part: old-release
             sections: old-release
-            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate)/|internal/cli/self(update|migrate)|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
+            paths: '^(packaging/|internal/(formatnum|deploysetup|hostservice|uninstall|release|releasegate|heavy|schedule)/|internal/cli/(self(update|migrate)|heavy)|e2e/lib/host\.sh$|e2e/sections/(old-release|selfupdate|uninstall)\.sh$)'
           - part: tui
             sections: tui-sudo access host-key host-tui
             paths: '^(internal/tui/|e2e/|go\.mod$)'
@@ -76,6 +90,9 @@ jobs:
           - part: tui-proposals
             sections: tui-proposals
             paths: '^(internal/tui/|e2e/|go\.mod$)'
+          - part: source-git
+            sections: source-git
+            paths: '^(internal/(gitrepo|hostkey)/|internal/control/source|internal/service/(source|emptysource|proposals_(sourcechanges|move)|poll)|internal/cli/(source|proposal_approve_source)|internal/tui/(adoptmove|folderremote|followremote|mergeremote|proposalmove|proposalsource|sourcechanges|stackchangesresolve)|e2e/sections/source-(local|git)\.sh$)'
     steps:
       # Full history: the changed paths are read against the base, and old-release builds old releases from tags.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
