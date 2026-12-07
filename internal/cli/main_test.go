@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"os"
 	"testing"
 
@@ -19,6 +20,8 @@ func TestMain(m *testing.M) {
 	ep := control.HostEndpoint()
 	ep.Dir = dir
 	hostEndpoint = func() localipc.ServiceEndpoint { return ep }
+	// No test reaches the real systemd; a test that checks the commands sets its own runner.
+	deploySetup.host.Run = func(context.Context, string, ...string) error { return nil }
 	code := m.Run()
 	_ = os.RemoveAll(dir)
 	os.Exit(code)

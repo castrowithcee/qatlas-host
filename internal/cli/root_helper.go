@@ -4,6 +4,8 @@ import (
 	"context"
 	"net"
 	"os"
+	"os/user"
+	"strconv"
 	"time"
 
 	"github.com/spf13/cobra"
@@ -11,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
@@ -25,8 +28,10 @@ func newRootHelperCommand() *cobra.Command {
 			"with the connection as standard input and output. It reads one request, runs exactly one task of its fixed list\n" +
 			"(auth-events: login attempts over SSH since a point in time; ssh-keys: the fingerprints in the authorized_keys\n" +
 			"files of all local users), writes the answer and ends. It refuses an unknown task and every input outside the\n" +
-			"schema of its task, and its answer holds only the named fields, never a log line or a key. Each run writes one\n" +
-			"line with the task and its outcome to standard error, which is the service log. Needs root.",
+			"schema of its task, and its answer holds only the named fields, never a log line or a key. It first checks that root\n" +
+			"or the host service's user is on the other end of the connection and lowers its capabilities to those of the\n" +
+			"task. Each run writes one line with the task and its outcome to standard error, which is the service log.\n" +
+			"Needs root.",
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if os.Geteuid() != 0 {
@@ -43,7 +48,21 @@ func newRootHelperCommand() *cobra.Command {
 			_ = conn.SetDeadline(time.Now().Add(roothelper.Timeout))
 			ctx, cancel := context.WithTimeout(c.Context(), roothelper.Timeout)
 			defer cancel()
-			return roothelper.New(c.ErrOrStderr()).Serve(ctx, conn, conn)
+			return roothelper.New(c.ErrOrStderr(), serviceUIDs()...).ServeConn(ctx, conn)
 		},
 	}
+}
+
+// serviceUIDs is the user ID of the host service's user, who may order tasks besides root. A host without that
+// user admits root only.
+func serviceUIDs() []uint32 {
+	u, err := user.Lookup(control.HostEndpoint().ServiceUser)
+	if err != nil {
+		return nil
+	}
+	uid, err := strconv.ParseUint(u.Uid, 10, 32)
+	if err != nil {
+		return nil
+	}
+	return []uint32{uint32(uid)}
 }

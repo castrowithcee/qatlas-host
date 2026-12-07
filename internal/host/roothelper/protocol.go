@@ -37,6 +37,8 @@ const (
 	CodeUnknownTask    = "unknown-task"
 	CodeInvalidRequest = "invalid-request"
 	CodeFailed         = "failed"
+	// CodeRefused is a caller that is neither root nor an allowed user.
+	CodeRefused = "refused"
 )
 
 // Request is one order to the helper. Args follow the schema of the task.

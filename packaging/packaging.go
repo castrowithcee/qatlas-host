@@ -25,3 +25,15 @@ var HookUnit []byte
 //
 //go:embed qhost.service
 var HostUnit []byte
+
+// HelperSocketUnit is the socket unit of the root helper. It is not in the release archive: the program writes it
+// together with the template unit, so that both come from one program.
+//
+//go:embed qhost-helper.socket
+var HelperSocketUnit []byte
+
+// HelperServiceUnit is the template unit the socket starts for each connection of the root helper. The release
+// archive allows no '@' in its paths, so the program writes it.
+//
+//go:embed qhost-helper@.service
+var HelperServiceUnit []byte

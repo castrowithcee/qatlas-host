@@ -7,14 +7,18 @@ import (
 	"crypto/rand"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
+	"net"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
 	"time"
 
 	"golang.org/x/crypto/ssh"
+	"golang.org/x/sys/unix"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 )
@@ -26,6 +30,8 @@ type fixture struct {
 	log     bytes.Buffer
 	lines   []string
 	since   []time.Time
+	kept    [][]int // the capabilities each run restricted itself to
+	capErr  error
 	keyBlob string // base64 body of the key of demo-admin
 	keyFP   string
 }
@@ -72,6 +78,7 @@ func newFixture(t *testing.T) *fixture {
 	host.ShadowPath = filepath.Join(dir, "missing-shadow")
 	f := &fixture{keyBlob: blob, keyFP: ssh.FingerprintSHA256(key)}
 	f.helper = &Helper{Host: host, Now: func() time.Time { return testNow }, Log: &f.log,
+		Restrict: func(keep []int) error { f.kept = append(f.kept, keep); return f.capErr },
 		Journal: func(_ context.Context, since time.Time, each func([]byte) bool) error {
 			f.since = append(f.since, since)
 			for _, l := range f.lines {
@@ -235,5 +242,96 @@ func TestResultAboveTheLimitFails(t *testing.T) {
 	resp, raw := f.serve(t, `{"task":"demo-big"}`)
 	if resp.Error != CodeFailed || len(raw) > 100 {
 		t.Errorf("answer of %d bytes, error %q", len(raw), resp.Error)
+	}
+}
+
+func TestRestrictsCapabilitiesPerTaskBeforeRunning(t *testing.T) {
+	f := newFixture(t)
+	f.serve(t, `{"task":"auth-events","args":{"since":`+sinceArg(-time.Hour)+`}}`)
+	f.serve(t, `{"task":"ssh-keys"}`)
+	f.serve(t, `{"task":"run-command"}`)
+	want := [][]int{nil, {unix.CAP_DAC_READ_SEARCH}}
+	if !reflect.DeepEqual(f.kept, want) {
+		t.Fatalf("restricted to %v, want %v", f.kept, want)
+	}
+}
+
+func TestTaskDoesNotRunWhenLoweringFails(t *testing.T) {
+	f := newFixture(t)
+	f.capErr = errors.New("not permitted")
+	resp, _ := f.serve(t, `{"task":"auth-events","args":{"since":`+sinceArg(-time.Hour)+`}}`)
+	if resp.Error != CodeFailed || len(f.since) != 0 {
+		t.Fatalf("error %q, journal reads %d: the task ran or did not fail", resp.Error, len(f.since))
+	}
+	f.helper.Restrict = nil
+	if resp, _ := f.serve(t, `{"task":"ssh-keys"}`); resp.Error != CodeFailed {
+		t.Fatalf("without a way to lower the capabilities the task ran: %+v", resp)
+	}
+}
+
+func TestCapData(t *testing.T) {
+	d := capData([]int{unix.CAP_DAC_READ_SEARCH, 33})
+	want := unix.CapUserData{Effective: 1 << unix.CAP_DAC_READ_SEARCH, Permitted: 1 << unix.CAP_DAC_READ_SEARCH, Inheritable: 1 << unix.CAP_DAC_READ_SEARCH}
+	if d[0] != want || d[1] != (unix.CapUserData{Effective: 2, Permitted: 2, Inheritable: 2}) {
+		t.Fatalf("capData = %+v", d)
+	}
+	if capData(nil) != [2]unix.CapUserData{} {
+		t.Fatal("no capabilities must give empty sets")
+	}
+}
+
+func TestServeConnChecksTheCaller(t *testing.T) {
+	cases := map[string]struct {
+		uid     uint32
+		peerErr error
+		refused bool
+	}{
+		"root":            {uid: 0},
+		"service user":    {uid: 990},
+		"other user":      {uid: 1000, refused: true},
+		"unreadable peer": {peerErr: errors.New("no credentials"), refused: true},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			f := newFixture(t)
+			f.helper.Allowed = []uint32{990}
+			f.helper.Peer = func(net.Conn) (uint32, error) { return tc.uid, tc.peerErr }
+			sock := filepath.Join(t.TempDir(), "h.sock")
+			ln, err := net.Listen("unix", sock)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer ln.Close()
+			done := make(chan error, 1)
+			go func() {
+				conn, err := ln.Accept()
+				if err != nil {
+					done <- err
+					return
+				}
+				defer conn.Close()
+				done <- f.helper.ServeConn(context.Background(), conn)
+			}()
+			var resp Response
+			if err := (Client{Socket: sock}).call(context.Background(), TaskSSHKeys, nil, &struct{}{}); err != nil {
+				var he *Error
+				if !errors.As(err, &he) {
+					t.Fatal(err)
+				}
+				resp.Error = he.Code
+			}
+			if err := <-done; err != nil {
+				t.Fatal(err)
+			}
+			switch {
+			case tc.refused && (resp.Error != CodeRefused || len(f.kept) != 0):
+				t.Fatalf("answer %+v, runs %d: a refused caller got a run", resp, len(f.kept))
+			case !tc.refused && len(f.kept) != 1:
+				t.Fatalf("an allowed caller got %d runs", len(f.kept))
+			}
+			if tc.refused && !strings.Contains(f.log.String(), "refused") {
+				t.Fatalf("no log line for the refusal: %q", f.log.String())
+			}
+		})
 	}
 }

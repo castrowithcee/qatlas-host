@@ -11,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/redact"
 
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/doctor"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
@@ -42,6 +43,8 @@ func useHealthyHost(t *testing.T, root bool, pending ...string) {
 		}
 	}
 	write(doctor.HostUnitPath, packaging.HostUnit, 0o644)
+	write(deploysetup.HelperSocketPath(), packaging.HelperSocketUnit, 0o644)
+	write(deploysetup.HelperTemplatePath(), packaging.HelperServiceUnit, 0o644)
 	write(doctor.ProgramPath, []byte("program"), 0o755)
 	mkdir(doctor.HostRunDir, 0o750)
 	mkdir("/var/lib/qhost", 0o700)

@@ -1,0 +1,14 @@
+[Unit]
+Description=qhost root helper socket
+
+[Socket]
+ListenStream=/run/qhost-helper.sock
+Accept=yes
+# Only the user of the host service and root may connect; the helper checks the caller again.
+SocketUser=qhost
+SocketGroup=qhost
+SocketMode=0600
+MaxConnections=8
+
+[Install]
+WantedBy=sockets.target

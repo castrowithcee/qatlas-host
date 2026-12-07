@@ -99,6 +99,7 @@ func New(env Env) (*kit.Registry, error) {
 	reg := kit.New(kit.Options{Redactor: env.Redactor, IsRoot: env.IsRoot, NoRootReason: NoRootReason})
 	for _, add := range []func(*kit.Registry, Env) error{
 		registerHostService,
+		registerHelper,
 		registerHostJournal,
 		registerHostVault,
 		registerDeployService, registerInstances, registerHook, registerEvents, registerEngines, registerFolders, registerOwners, registerAgentRisk, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
