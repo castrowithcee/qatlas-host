@@ -279,7 +279,7 @@ func TestRollbackEventSendsLogLinesOnlyToTheChannelThatTurnedThemOn(t *testing.T
 	}
 }
 
-// addSlack adds a Slack channel with the default digest settings: it collects for 60 seconds.
+// addSlack adds a Slack channel with the default settings: it collects every event that is not urgent.
 func (e *noticeEnv) addSlack(t *testing.T, n *notifyService, name string, events ...string) {
 	t.Helper()
 	raw, _ := json.Marshal(control.NotifyAddArgs{Name: name, Type: control.NotifySlack, Events: events, Secret: e.srv.URL + "/slack/" + noticeToken})
@@ -305,7 +305,7 @@ func TestStopSendsWhatAChannelCollected(t *testing.T) {
 		t.Fatalf("%d requests before the digest wait ended", got)
 	}
 	n.close()
-	if got := e.count(); got != 1 || !strings.Contains(e.body(0), "2 events for 2 stacks") {
+	if got := e.count(); got != 1 || !strings.Contains(e.body(0), "Summary of 2 events") {
 		t.Fatalf("%d requests: %q", got, e.bodies)
 	}
 }

@@ -51,22 +51,12 @@ func TestAMessageWithoutOtherWorkHasNoDuringField(t *testing.T) {
 	}
 }
 
-func TestADigestGroupsStacksUnderTheRun(t *testing.T) {
-	var evs []notifier.Event
-	for i := range 13 {
-		evs = append(evs, duringEvent(notifier.EventNotReady, "app"+string(rune('a'+i))))
-	}
+func TestADigestRowNamesTheWorkOfAnotherStack(t *testing.T) {
 	plain := duringEvent(notifier.EventContainerFailed, "solo")
 	plain.DuringStack, plain.DuringRun = "", ""
-	evs = append([]notifier.Event{plain}, evs...)
-	text := notifier.DigestText(evs, time.Date(2026, 5, 4, 3, 1, 0, 0, time.UTC))
-	const head = "During the run 20260504T025900Z-00000001 of stack proxy:"
-	if strings.Count(text, head) != 1 || strings.Index(text, "Stack solo:") > strings.Index(text, head) {
+	text := notifier.DigestText([]notifier.Event{plain, duringEvent(notifier.EventNotReady, "app")}, time.Date(2026, 5, 4, 3, 1, 0, 0, time.UTC))
+	if !strings.Contains(text, "\nstack app | not ready, during the run 20260504T025900Z-00000001 of stack proxy | 2026-05-04T03:01:00Z") ||
+		strings.Count(text, "during") != 1 {
 		t.Fatalf("text = %q", text)
-	}
-	for _, s := range []string{"Stack appa:", "Stack appm:"} {
-		if strings.Index(text, s) < strings.Index(text, head) {
-			t.Fatalf("%s is not under the heading: %q", s, text)
-		}
 	}
 }

@@ -34,7 +34,7 @@ func TestADigestKeepsStacksOfTheSameNameFromDifferentEnginesApart(t *testing.T) 
 	user.Instance = "example-alice"
 	system := duringEvent(notifier.EventContainerFailed, "web")
 	text := notifier.DigestText([]notifier.Event{user, system, user}, time.Date(2026, 5, 4, 3, 1, 0, 0, time.UTC))
-	if strings.Count(text, "Stack web (rootless engine of example-alice):") != 1 || strings.Count(text, "Stack web:") != 1 {
+	if strings.Count(text, "\ncontainer of stack web (rootless engine of example-alice) |") != 2 || strings.Count(text, "\ncontainer of stack web |") != 1 {
 		t.Fatalf("text = %q", text)
 	}
 }
