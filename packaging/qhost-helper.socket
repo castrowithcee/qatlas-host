@@ -9,6 +9,8 @@ SocketUser=qhost
 SocketGroup=qhost
 SocketMode=0600
 MaxConnections=8
+# Stopping the socket, as the uninstall does, removes its file too.
+RemoveOnStop=yes
 
 [Install]
 WantedBy=sockets.target
