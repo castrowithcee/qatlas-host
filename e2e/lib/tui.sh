@@ -202,7 +202,7 @@ prop_state() {
 }
 
 # prop_admin_submit prints the id of the proposal of kind $1 with the content $2 that the administrator without sudo submits;
-# further arguments, such as --engine <id>, go to proposal submit.
+# further arguments, such as --engine <id>, go to proposal submit and must hold no space.
 prop_admin_submit() {
 	ps_kind=$1 ps_content=$2
 	shift 2
