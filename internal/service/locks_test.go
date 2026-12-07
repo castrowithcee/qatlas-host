@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 // TestReadsAnswerWhileRepoFetchWaits: a "repo fetch" that hangs at the remote holds only the ref lock; the
@@ -12,7 +13,7 @@ import (
 func TestReadsAnswerWhileRepoFetchWaits(t *testing.T) {
 	h, _ := updatesHarness(t)
 	// The binding's first poll is over before the fetch is held, so the held fetch is the command's.
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var st control.StatusResult
 		if err := h.call(control.StatusCommand, nil, &st); err != nil {
 			t.Fatal(err)

@@ -3,20 +3,20 @@
  (Allgemein)Zugangsdaten Zeitplan Wartungsfenster Benachrichtigungen +5›        
 ────────────────────────────────────────────────────────────────────────────────
   …                                                                             
-                            ╭──────────────────────────────────────────────────╮
-  Verlauf der Auslastung    │ the settings file /var/lib/qhost/usage-          │
-                            │ history.json of the usage history cannot be used │
-                            │ (invalid). Fix or remove the file; until then    │
-                            │ the host service runs without a history (die     │
-                            │ Einstellungsdatei ist nicht nutzbar, daher gibt  │
-                            │ es keinen Verlauf und hier keine Änderung)       │
-                            ╰──────────────────────────────────────────────────╯
                             ╔══════════════════════════════════════════════════╗
 > Auf neue Versionen prüfen ║ aus                                            ▾ ║
                             ╚══════════════════════════════════════════════════╝
                             Fragt GitHub beim Start und höchstens einmal am Tag 
                             nach einem neueren stabilen Release und zeigt es im 
                             Kopf an; QHOST_NO_UPDATE_CHECK=1 schaltet es ab     
+                            ╭──────────────────────────────────────────────────╮
+  sudo vergessen nach       │ 5 min                                          ▾ │
+                            ╰──────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
                                                                                 
                                                                                 
                                                                                 

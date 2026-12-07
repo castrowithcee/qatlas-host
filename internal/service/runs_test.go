@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/engine"
 	"github.com/castrowithcee/qatlas-host/internal/service"
 	"github.com/castrowithcee/qatlas-host/internal/stacks"
+	"github.com/castrowithcee/qatlas-host/internal/testwait"
 )
 
 type fakeDeployer struct {
@@ -148,7 +149,7 @@ func boundWith(t *testing.T, dep engine.Deployer, files map[string]string, opts 
 	}
 	if dep != nil {
 		// Binding wakes the poll, which deploys the two readable stacks; the tests start after that.
-		for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+		for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 			var st control.StatusResult
 			if err := h.call(control.StatusCommand, nil, &st); err != nil {
 				t.Fatal(err)
@@ -174,7 +175,7 @@ func boundWith(t *testing.T, dep engine.Deployer, files map[string]string, opts 
 // waitRun returns the recorded run with the id once it has a result.
 func waitRun(t *testing.T, h *harness, id string) control.RunInfo {
 	t.Helper()
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(10 * time.Millisecond) {
 		var res control.RunsResult
 		if err := h.call(control.RunsCommand, control.RunsArgs{}, &res); err != nil {
 			t.Fatal(err)
@@ -346,7 +347,7 @@ func TestFailedRollbackPausesUntilResumed(t *testing.T) {
 // the run, and every such check has ended or waits to ask again.
 func awaitFirstChecks(t *testing.T, h *harness, idle func() bool) {
 	t.Helper()
-	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(time.Millisecond) {
+	for deadline := testwait.Deadline(5 * time.Second); ; time.Sleep(time.Millisecond) {
 		var st control.StatusResult
 		var up control.UpdatesResult
 		if err := h.call(control.StatusCommand, nil, &st); err != nil {
