@@ -484,6 +484,21 @@ scenario_notify() {
 	mail_seen '"to":["TO:\u003cops@example.test\u003e"]' || fail 'the mail server did not record the recipient'
 	mail_seen '"user":"qhost-mailer"' || fail 'the mail server did not record the login name'
 
+	step 'a test proposed by an administrator without sudo sends the message when root approves it'
+	hook_tests() { docker exec "$prefix-hooks" cat /data/requests.jsonl | grep -F '"path":"/notify"' | grep -cF '"X-Qhost-Event":"test"' || true; }
+	hook_before=$(hook_tests)
+	nt_id=$(prop_admin_submit notify-test '{"name":"hook"}' --engine system) || fail "proposal submit --kind notify-test failed: $nt_id"
+	[ -n "$nt_id" ] || fail 'proposal submit printed no id for the channel test'
+	[ "$(hook_tests)" = "$hook_before" ] || fail 'submitting the proposal sent a message'
+	out=$(prop_approve "$nt_id") || fail "proposal approve of the channel test failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$nt_id" '.proposal == $p and .name == "hook" and .sent == true' >/dev/null ||
+		fail "the result of proposal approve is not the test of hook: $out"
+	[ "$(hook_tests)" = "$((hook_before + 1))" ] ||
+		fail 'the approval did not send exactly one test message'
+	prop_is "$nt_id" applied || fail "the proposal is $(prop_state "$nt_id"), want applied"
+	out=$(qd_fails --agent notify test --engine system hook) || fail "notify test with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- 'the kind is notify-test' || fail "the refusal does not name the kind notify-test: $out"
+
 	step 'the channel commands report their errors'
 	if out=$(qd_in "$slack_url_value
 " notify add --engine system hook --type slack); then fail 'a duplicate channel was added'; fi

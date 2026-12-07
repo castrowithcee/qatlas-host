@@ -265,6 +265,20 @@ scenario_window_instances() {
 		fail "the rootless instance does not follow the host after the reset: $(qd --output json window show)"
 	qd_fails window reset | grep -q -- '--engine' || fail 'window reset without --engine does not ask for it'
 
+	step 'a window reset proposed by an administrator without sudo is applied when root approves it'
+	qd window set --engine "$wi_engine" --start "$wi_b" --duration 3m >/dev/null || fail 'own window set for the proposal failed'
+	wr_id=$(prop_admin_submit window-reset '{}' --engine "$wi_engine") || fail "proposal submit --kind window-reset failed: $wr_id"
+	[ -n "$wr_id" ] || fail 'proposal submit printed no id for the window reset'
+	[ "$(window_field origin "$wi_engine")" = own ] || fail 'submitting the proposal removed the own window'
+	out=$(prop_approve "$wr_id") || fail "proposal approve of the window reset failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$wr_id" --arg e "$wi_engine" '.proposal == $p and .engine == $e and .origin == "host"' >/dev/null ||
+		fail "the result of proposal approve is not the reset of $wi_engine: $out"
+	[ "$(window_field origin "$wi_engine")" = host ] && [ "$(window_field start "$wi_engine")" = "$wi_c" ] ||
+		fail "the rootless instance does not follow the host after the approved reset: $(qd --output json window show)"
+	prop_is "$wr_id" applied || fail "the proposal is $(prop_state "$wr_id"), want applied"
+	out=$(qd_fails --agent window reset --engine "$wi_engine") || fail "window reset with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind window-reset' || fail "the refusal does not name the kind window-reset: $out"
+
 	step 'window set moves the anchor of the schedule, schedule set --anchor moves the window back'
 	wi_place() { qd --output json schedule show | jq -r --arg p "$1" '.[] | select(.place == $p) | .start'; }
 	qd window set --start 04:00 >/dev/null || fail 'host window set to 04:00 failed'

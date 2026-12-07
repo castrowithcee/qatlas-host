@@ -171,6 +171,34 @@ scenario_backup() {
 	printf '%s' "$out" | grep -q -- 'config-invalid' || fail "backup create does not refuse the invalid settings: $out"
 	if docker exec "$host" test -e /var/lib/qhost-deploy/backups/demo-badpath; then fail 'a refused backup left a store directory'; fi
 	log "scenario: backup create refused: $out"
+
+	step 'a backup proposed by an administrator without sudo is made when root approves it'
+	pa_id=$(prop_admin_submit stack-backup '{"stack":"demo-stack"}') || fail "proposal submit --kind stack-backup failed: $pa_id"
+	[ -n "$pa_id" ] || fail 'proposal submit printed no id for the backup'
+	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$b3 $b2 " ] || fail "submitting the proposal changed the backups: $(qd stack backup list demo-stack)"
+	out=$(prop_approve "$pa_id") || fail "proposal approve of the backup failed: $out"
+	b4=$(printf '%s' "$out" | jq -er .backup) || fail "proposal approve printed no backup id: $out"
+	printf '%s' "$out" | jq -e --arg p "$pa_id" --arg r "$b2" '.proposal == $p and .stack == "demo-stack" and .removed == $r' >/dev/null ||
+		fail "the result of proposal approve is not the backup of demo-stack: $out"
+	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$b4 $b3 " ] || fail "backup list does not show $b4 and $b3: $(qd stack backup list demo-stack)"
+	prop_is "$pa_id" applied || fail "the proposal is $(prop_state "$pa_id"), want applied"
+	stack_running demo-stack || fail 'demo-stack is not running after the approved backup'
+	out=$(qd_fails --agent stack backup create demo-stack) || fail "stack backup create with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind stack-backup' || fail "the refusal does not name the kind stack-backup: $out"
+	step 'a cleanup of the expired data proposed without sudo runs for one service only and leaves the backups'
+	sc_before=$(backup_ids demo-stack | tr '\n' ' ')
+	sc_id=$(prop_admin_submit storage-clean '{}' --engine system) || fail "proposal submit --kind storage-clean failed: $sc_id"
+	sh_id=$(prop_admin_submit host-storage-clean '{}') || fail "proposal submit --kind host-storage-clean failed: $sh_id"
+	out=$(prop_approve "$sc_id") || fail "proposal approve of the cleanup failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$sc_id" '.proposal == $p and .service == "system"' >/dev/null || fail "the result of the cleanup is not the one of the system engine: $out"
+	prop_is "$sh_id" open || fail "the cleanup of the deploy service closed the proposal of the host: $(prop_state "$sh_id")"
+	out=$(prop_approve "$sh_id") || fail "proposal approve of the host cleanup failed: $out"
+	printf '%s' "$out" | jq -e --arg p "$sh_id" '.proposal == $p and .service == "host"' >/dev/null || fail "the result of the cleanup is not the one of the host: $out"
+	prop_is "$sc_id" applied && prop_is "$sh_id" applied || fail 'a cleanup proposal is not applied'
+	[ "$(backup_ids demo-stack | tr '\n' ' ')" = "$sc_before" ] || fail "a cleanup changed the backups: $(qd stack backup list demo-stack)"
+	out=$(qd_fails --agent storage clean --yes) || fail "storage clean with --agent as root succeeded: $out"
+	printf '%s' "$out" | grep -q -- '--kind host-storage-clean' || fail "the refusal does not name the kind host-storage-clean: $out"
+	log "scenario: backup $b4 was proposed without sudo and made after the approval of $pa_id"
 }
 
 # scenario_backup_space proves the warning for little space for the next backup, without a refusal. demo-stack gets a
