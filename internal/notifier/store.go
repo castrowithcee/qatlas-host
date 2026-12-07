@@ -260,10 +260,9 @@ func CheckFormat(stateDir string) error {
 
 // upgradeDoc turns an older document into the newest format, one format after the other. From format 1 a channel
 // that selected failed also selects not-ready and ready; from format 2 a channel that selected update-available
-// also selects check-failed; from format 3 every channel has send_logs off; from format 4 every channel has
-// the digest settings of its type (WithDigestDefaults) and every channel that selected update-available also
-// selects patch-available. A channel that selected something else, or nothing, is
-// left as it is. A later format adds its step as one more call below.
+// also selects check-failed; from format 3 every channel has send_logs off; from format 4 every channel that
+// selected update-available also selects patch-available. A channel that selected something else, or nothing,
+// is left as it is. The quiet time of format 4 and 5 is dropped when a channel is read, see Channel.UnmarshalJSON. A later format adds its step as one more call below.
 func upgradeDoc(d settingsDoc) settingsDoc {
 	if d.Schema == 1 {
 		d = addEventsFor(d, EventFailed, EventNotReady, EventReady)
@@ -281,9 +280,6 @@ func upgradeDoc(d settingsDoc) settingsDoc {
 		d.Schema = 4
 	}
 	if d.Schema == 4 {
-		for i, c := range d.Channels {
-			d.Channels[i] = WithDigestDefaults(c, nil, nil)
-		}
 		d = addEventsFor(d, EventUpdateAvailable, EventPatchAvailable)
 		d.Schema = 5
 	}
