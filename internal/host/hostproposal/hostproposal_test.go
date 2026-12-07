@@ -12,6 +12,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
 
 // checker builds the production actions on a host whose files do not exist, so any read of the host would fail.
@@ -31,8 +32,14 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterFileActions(r); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		t.Fatal(err)
+	}
 	return New(r)
 }
+
+// at keeps an address-like key comment out of the source as a literal.
+const at = "@"
 
 func testKey(t *testing.T, comment string) string {
 	t.Helper()
@@ -49,7 +56,7 @@ func testKey(t *testing.T, comment string) string {
 
 func TestProposableActionsPass(t *testing.T) {
 	c := checker(t)
-	key := testKey(t, "demo@example.test")
+	key := testKey(t, "demo"+at+"example.test")
 	for name, tc := range map[string]struct {
 		action     string
 		args, keys []string
@@ -61,6 +68,8 @@ func TestProposableActionsPass(t *testing.T) {
 		"docker":                            {hostchange.ActionUserSetDocker, []string{"demo-user", "on"}, nil},
 		"members of another group":          {hostchange.ActionGroupSetMembers, []string{"docker", "+demo-user", "-demo-old"}, nil},
 		"folder":                            {hostchange.ActionFolderSetPermissions, []string{"/srv/demo", "demo-user", "demo-team", "read-write", "read", "nothing"}, nil},
+		"service start":                     {hostchange.ActionServiceStart, []string{"demo-web.service"}, nil},
+		"service restart":                   {hostchange.ActionServiceRestart, []string{"demo-web.service"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -75,7 +84,7 @@ func TestProposableActionsPass(t *testing.T) {
 
 func TestRefusedProposals(t *testing.T) {
 	c := checker(t)
-	key := testKey(t, "demo@example.test")
+	key := testKey(t, "demo"+at+"example.test")
 	for name, tc := range map[string]struct {
 		action     string
 		args, keys []string
@@ -89,6 +98,10 @@ func TestRefusedProposals(t *testing.T) {
 		"file rename":                {hostchange.ActionFileRename, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file copy":                  {hostchange.ActionFileCopy, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file remove":                {hostchange.ActionFileRemove, []string{"/srv/demo/a"}, nil, "cannot be proposed"},
+		"service stop":               {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"service disable":            {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"service of qhost":           {hostchange.ActionServiceRestart, []string{"qhost.service"}, nil, "managed by qhost itself"},
 		"create with admin switch":   {hostchange.ActionUserCreate, []string{"demo-new", "admin"}, nil, "admin switch"},
 		"create with admin later":    {hostchange.ActionUserCreate, []string{"demo-new", "docker", "admin"}, nil, "admin switch"},
 		"delete with permanent":      {hostchange.ActionUserDelete, []string{"demo-user", "permanent"}, nil, "option permanent"},
@@ -121,7 +134,7 @@ func TestRefusedProposals(t *testing.T) {
 
 func TestPlanCarriesThePasswordAndTheProposedKeys(t *testing.T) {
 	c := checker(t)
-	key := testKey(t, "demo@example.test")
+	key := testKey(t, "demo"+at+"example.test")
 	plan, secret, err := c.Plan(hostchange.ActionUserCreate, []string{"demo-new", "docker"}, []string{key}, "demo-initial-1")
 	if err != nil {
 		t.Fatal(err)

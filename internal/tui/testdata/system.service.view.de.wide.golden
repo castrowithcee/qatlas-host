@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                       [ D autostart aus ] [ ctrl+r restart ] [ S stop ]
+╭─ demo-web.service ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Beschreibung: Demo web server                                                                                        │
+│ Zustand: läuft (systemd: active, running)                                                                            │
+│ Seit: 2023-11-14 22:13                                                                                               │
+│ Startet beim Hochfahren: ja                                                                                          │
+│                                                                                                                      │
+│ Letzte Logzeilen                                                                                                     │
+│ 2026-01-02T10:00:00+0000 host demo[1]: started                                                                       │
+│ 2026-01-02T10:00:05+0000 host demo[1]: ready                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+esc Zurück  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                               ↑/↓ Auswählen

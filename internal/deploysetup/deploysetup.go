@@ -21,13 +21,14 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/hookservice"
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/packaging"
 )
 
 const (
 	// Program is the executable the unit starts and Service the name of the unit.
 	Program = "qhost"
-	Service = "qhost-deploy"
+	Service = ownunits.Deploy
 	// dockerGroup is the group of the container engine; its existence shows that the engine is installed.
 	dockerGroup = "docker"
 	// DockerGroup is dockerGroup for the checks of the doctor.

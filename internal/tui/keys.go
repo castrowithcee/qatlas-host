@@ -128,6 +128,12 @@ const (
 	actCancelRun kittui.ActionID = "cancelrun"
 	// actStorageClean applies the retention of every store on Settings > Storage.
 	actStorageClean kittui.ActionID = "storageclean"
+	// The actions on the service marked in System > Services.
+	actServiceStart   kittui.ActionID = "servicestart"
+	actServiceStop    kittui.ActionID = "servicestop"
+	actServiceRestart kittui.ActionID = "servicerestart"
+	actServiceEnable  kittui.ActionID = "serviceenable"
+	actServiceDisable kittui.ActionID = "servicedisable"
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
@@ -230,7 +236,7 @@ func keyTable(areas ...int) []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), storageKeys()...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), serviceKeys()...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
@@ -282,4 +288,14 @@ func formKeys() kittui.FormKeys {
 	return kittui.FormKeys{Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, PageUp: actPageUp,
 		PageDown: actPageDown, Left: actLeft, Right: actRight, First: actFirst, Last: actLast, Enter: actEnter,
 		Toggle: actToggle, Save: actSave, Back: actBack}
+}
+
+// serviceKeys are the actions of the services page. They follow the keys of the stack actions of the same name; e and
+// d belong to the standard actions edit and delete, so enable and disable take the capital letters.
+func serviceKeys() []kittui.Action {
+	return []kittui.Action{act(actServiceStart, kittui.LevelLetter, textKeyStart, "s"),
+		act(actServiceStop, kittui.LevelLetter, textKeyStop, "S"),
+		act(actServiceRestart, kittui.LevelCtrl, textKeyRestart, "ctrl+r"),
+		act(actServiceEnable, kittui.LevelLetter, textKeyBootOn, "E"),
+		act(actServiceDisable, kittui.LevelLetter, textKeyBootOff, "D")}
 }

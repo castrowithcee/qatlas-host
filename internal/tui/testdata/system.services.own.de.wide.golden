@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll   Updates   Leitstellen  (Dienste)                 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG                                                     
+  ───────────────────────────────────────────────────────────────────────────────────────────────────                   
+  demo-batch.service  fehlgeschlagen  bei Bedarf       Demo nightly batch job                                           
+  demo-web.service    läuft           ja               Demo web server                                                  
+> qhost-hook.service  läuft           ja               von qhost verwaltet, Webhook receiver of qhost                   
+  ssh.service         läuft           ja               OpenBSD Secure Shell server                                      
+  demo-idle.service   gestoppt        nein             Demo idle service                                                
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+  qhost-hook.service ist ein Dienst von qhost. qhost verwaltet ihn selbst (siehe qhost doctor und qhost update), deshalb
+  bietet diese Seite dafür keine Aktion.                                                                                
+enter öffnen  / Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen              ↑/↓ Auswählen  3/5

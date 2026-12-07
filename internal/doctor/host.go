@@ -13,6 +13,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
+	"github.com/castrowithcee/qatlas-host/internal/host/ownunits"
 	"github.com/castrowithcee/qatlas-host/internal/hostservice"
 	"github.com/castrowithcee/qatlas-host/internal/logview"
 	"github.com/castrowithcee/qatlas-host/packaging"
@@ -21,7 +22,7 @@ import (
 // What the installer puts on the host for the host service.
 const (
 	// HostService is the unit, user and group of the host service.
-	HostService = "qhost"
+	HostService = ownunits.Host
 	// ProgramPath is the program every service starts from.
 	ProgramPath = "/usr/local/bin/qhost"
 	// HostUnitPath is the installed unit of the host service.

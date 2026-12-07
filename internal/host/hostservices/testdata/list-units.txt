@@ -1,0 +1,9 @@
+cron.service                       loaded    active   running Regular background program processing daemon
+demo-batch.service                 loaded    failed   failed  Demo nightly batch job
+demo-web.service                   loaded    active   running Demo web server
+demo-retry.service                 loaded    activating auto-restart Demo service that keeps crashing
+demo-gone.service                  not-found inactive dead    demo-gone.service
+demo-lost.service                  not-found failed   failed  demo-lost.service
+demo-idle.service                  loaded    inactive dead    Demo idle service
+getty{at}tty1.service                 loaded    active   running Getty on tty1
+ssh.service                        loaded    active   running OpenBSD Secure Shell server
