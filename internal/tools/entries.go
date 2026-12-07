@@ -285,6 +285,7 @@ var entries = []Entry{
 	local("host.users.show", ClassRead, ScopeHost, "Show one local user.", nameArg, "host user"),
 	local("host.groups.list", ClassRead, ScopeHost, "List the local groups.", none, "host groups"),
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
+	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
 	local("hook.list", ClassRead, ScopeHost, "List the webhooks of the stacks without hashes or secrets.", none, "hook list"),
