@@ -276,7 +276,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 			t.Errorf("%s was removed", p)
 		}
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-deploy"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
@@ -315,7 +315,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 			t.Errorf("%s was removed", p)
 		}
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
 		"groupdel qhost-control", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
 	if !slices.Equal(f.ran, want) {
@@ -366,7 +366,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	if strings.Contains(plan.Sentence(), "qhost-deploy of an earlier setup") {
 		t.Errorf("the sentence names an account that is not there: %q", plan.Sentence())
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl daemon-reload", "loginctl terminate-user qhost-control", "userdel qhost-control", "groupdel qhost-control"}
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "groupdel qhost-control"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -700,6 +700,12 @@ func TestUninstallRemovesTheFilesOfTheAutomaticUpdatesAndKeepsTheRest(t *testing
 	}
 	if n := strings.Count(strings.Join(f.ran, "\n"), "systemctl daemon-reload"); n != 1 {
 		t.Errorf("daemon-reload ran %d times, want once after the removal", n)
+	}
+	// The timer takes its own time again: restarted while it runs, after systemd read the units again.
+	reload := slices.Index(f.ran, "systemctl daemon-reload")
+	restart := slices.Index(f.ran, "systemctl try-restart -- apt-daily-upgrade.timer")
+	if restart < 0 || restart < reload {
+		t.Errorf("the timer is not restarted after daemon-reload: %q", f.ran)
 	}
 }
 

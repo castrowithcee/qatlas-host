@@ -108,6 +108,8 @@ type Plan struct {
 	Leftover []string
 	// Orders are the journal ids of the changes whose order to take them back after a deadline the removal deletes.
 	Orders []string
+	// afterReload are steps that need the units read again first; they follow the daemon-reload.
+	afterReload []Step
 }
 
 // Empty reports whether nothing is left to do.
@@ -384,6 +386,7 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 	}
 	if reload || len(plan.Steps) > 0 {
 		command("systemctl", "daemon-reload")
+		plan.Steps = append(plan.Steps, plan.afterReload...)
 	}
 
 	if purge {

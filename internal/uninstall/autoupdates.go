@@ -28,7 +28,8 @@ func autoDirs() []string {
 func autoTargets() []string { return append(pkgmgr.AutoPaths(), autoDirs()...) }
 
 // planAutoUpdates adds the removal of the files the setup of the automatic updates wrote. A drop-in found
-// sets reload, because systemd must read the units again.
+// sets reload, because systemd must read the units again, and a timer whose drop-in goes is restarted after
+// that while it runs, so that it takes its own time again.
 func (h Host) planAutoUpdates(plan *Plan, reload *bool, exists func(string) (bool, error), file func(string) error) error {
 	for _, p := range pkgmgr.AutoPaths() {
 		if err := file(p); err != nil {
@@ -39,6 +40,9 @@ func (h Host) planAutoUpdates(plan *Plan, reload *bool, exists func(string) (boo
 			return err
 		}
 		*reload = *reload || ok && strings.HasPrefix(p, systemdDir)
+		if unit := strings.TrimSuffix(filepath.Base(filepath.Dir(p)), ".d"); ok && strings.HasSuffix(unit, ".timer") {
+			plan.afterReload = append(plan.afterReload, h.restartTimer(unit))
+		}
 	}
 	for _, dir := range autoDirs() {
 		if ok, err := exists(dir); err != nil {
@@ -48,4 +52,11 @@ func (h Host) planAutoUpdates(plan *Plan, reload *bool, exists func(string) (boo
 		}
 	}
 	return nil
+}
+
+// restartTimer restarts the timer unit only while it runs (try-restart). Whether a running timer takes a changed
+// OnCalendar from daemon-reload alone is not settled for every systemd version, so qhost does not rely on it.
+func (h Host) restartTimer(unit string) Step {
+	return Step{Command: "systemctl try-restart -- " + unit,
+		do: func(ctx context.Context) error { return h.run(ctx, "systemctl", "try-restart", "--", unit) }}
 }
