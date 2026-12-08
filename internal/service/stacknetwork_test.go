@@ -80,6 +80,9 @@ func TestNetworkJoinShowAndTheFileOfTheService(t *testing.T) {
 	h := bound(t, &netDeployer{})
 	before := netDo(t, h, control.StackNetworkShowCommand, "")
 	wantNet(t, before, control.NetworkStateNone, false)
+	if len(before.Candidates) == 0 || before.Candidates[0].Service != "app" || before.Candidates[0].Reason != "" {
+		t.Fatalf("show lists no service to join: %+v", before.Candidates)
+	}
 	wantText(t, "network", before.Network, "qhost-proxy-plain-stack")
 
 	res := netDo(t, h, control.StackNetworkJoinCommand, "app")

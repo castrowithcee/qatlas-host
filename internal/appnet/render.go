@@ -97,3 +97,27 @@ func joinedServices(stack string, view stacks.NetworkView) []string {
 	}
 	return out
 }
+
+// Candidate is one service of the compose files of a stack as a choice for Set. Reason is empty when the
+// service can join and says why it cannot otherwise.
+type Candidate struct{ Service, Reason string }
+
+// Candidates lists every service of the compose files of st, sorted, with the reason it cannot join.
+func Candidates(st stacks.Stack) ([]Candidate, error) {
+	if err := usable(st); err != nil {
+		return nil, err
+	}
+	view, err := stacks.ReadNetworks(st.Dir, st.ComposeFiles)
+	if err != nil {
+		return nil, err
+	}
+	var out []Candidate
+	for _, name := range view.ServiceNames() {
+		c := Candidate{Service: name}
+		if err := joinable(st.Name, name, view); err != nil {
+			c.Reason = strings.TrimPrefix(err.Error(), ErrNotJoinable.Error()+": ")
+		}
+		out = append(out, c)
+	}
+	return out, nil
+}

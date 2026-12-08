@@ -86,6 +86,8 @@ func screenRow(id kittui.ActionID, label, row, stacks kittui.TextID) (kittui.Act
 		return r, false
 	case slices.Contains(stacksListActions, id):
 		r.Section = ""
+	case slices.Contains(networkActions, id):
+		r.Section = sectionNetwork
 	case slices.Contains(stackActions, id):
 		r.Section = stacks
 		return r, row == "" || stacks != ""

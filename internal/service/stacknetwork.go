@@ -114,6 +114,13 @@ func (s *networkService) show(_ context.Context, st stacks.Stack, _ control.Stac
 	if err != nil {
 		return nil, s.answer(err, "read")
 	}
+	cands, err := appnet.Candidates(st)
+	if err != nil {
+		return nil, s.answer(err, "read")
+	}
+	for _, c := range cands {
+		res.Candidates = append(res.Candidates, control.NetworkCandidate{Service: printable(c.Service), Reason: printable(c.Reason)})
+	}
 	return res, nil
 }
 

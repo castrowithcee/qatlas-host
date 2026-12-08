@@ -354,7 +354,14 @@ scenario_tui_setup() {
 	tui_send y
 	tui_wait 'set for the stack demo-echo' 20
 	tui_send Enter
-	tui_wait 'DEMO_ECHO_TAG' 10
+	# The Secrets panel may stand below the first screen of the detail; Down scrolls it into view.
+	i=0
+	until tui_has 'DEMO_ECHO_TAG'; do
+		i=$((i + 1))
+		[ "$i" -lt 60 ] || fail "the detail does not show the secret DEMO_ECHO_TAG: $(tui_screen)"
+		tui_send Down
+		sleep 0.25
+	done
 	[ "$(docker exec "$host" cat /opt/stacks/demo-echo/secrets.env)" = "DEMO_ECHO_TAG='$tui_stack_value'" ] ||
 		fail "secrets.env does not hold the secret: $(docker exec "$host" cat /opt/stacks/demo-echo/secrets.env)"
 	[ "$(docker exec "$host" stat -c %U:%a /opt/stacks/demo-echo/secrets.env)" = root:600 ] || fail 'secrets.env has the wrong owner or mode'

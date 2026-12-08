@@ -1,0 +1,17 @@
+---
+title: Network of a stack
+order: 13
+keywords: [network, proxy, join, reverse proxy, compose file, rollout]
+screens: ["title:title.netjoin", "title:title.netleave", "title:title.netadopt", "title:title.netjoined"]
+---
+# Network of a stack
+
+A stack can join one of its services to a network of its own, shared with the reverse proxy and with no other stack. The Network panel of the stack detail shows where the join is held: not at all, in the file of qhost, or in the compose file of the stack. For a file it also shows the service, the path and the lines that keep the join in the compose file instead. A file whose service is gone or cannot join any more shows its reason as a problem, and the join does nothing then. Warnings of the check and of the doctor about the network stand with the other findings of the stack.
+
+- {netjoin} opens the list of the services of the stack, and choosing one opens its question. A service that cannot join, for example with network mode host, is listed with its reason and refused when chosen. {yes} joins it, {no} or {enter} cancels. A join of another service is replaced.
+- {netleave} asks first. {yes} ends the join at once: the running containers are disconnected from the network and the network is removed. The result shows the lines for the compose file and any container that keeps the network, with the reason.
+- {netadopt} keeps the join of the compose file as the file of qhost too. Where several services join, a list asks which. The compose file is not changed.
+
+A join takes effect at the next rollout of the stack, and a question then offers to roll the stack out now, with {yes}. The keys appear only where they act: {netjoin} without a join or with a file, {netleave} with a file, {netadopt} with a join of the compose file.
+
+Details: `qhost help stack-network`.
