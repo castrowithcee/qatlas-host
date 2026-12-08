@@ -79,7 +79,7 @@ scenario_control_pairing() {
 	out=$(station_redeem "$token") || fail "redeem failed: $out"
 	printf '%s' "$out" | tr -d ' \n' | grep -q "\"id\":\"$cp_id\"" || fail "redeem does not name the id: $out"
 	fp=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" host_key_fingerprint)
-	docker exec "$host" sh -c 'ssh-keygen -lf /etc/ssh/ssh_host_*_key.pub' | grep -qF "$fp" || fail "the fingerprint $fp is no host key of the first host"
+	docker exec "$host" sh -c 'for k in /etc/ssh/ssh_host_*_key.pub; do ssh-keygen -lf "$k"; done' | grep -qF "$fp" || fail "the fingerprint $fp is no host key of the first host"
 	docker exec "$cp_station" sh -c 'cat /var/lib/qhost/control-pairings.json' | tr -d ' \n' | grep -q "\"id\":\"$cp_id\"" ||
 		fail 'the second host kept no pairing'
 
