@@ -64,7 +64,10 @@ func (a packageActions) plan(id string, op pkgmgr.Operation, args []string) (Pla
 	for i, v := range argv {
 		cmds[i] = Command{Argv: v}
 	}
-	wait := fmt.Sprintf(" If another update is running, it waits up to %d minutes for it to finish.", int(pkgmgr.LockWait.Minutes()))
+	wait := " If another update is running, it waits for it to finish, however long that takes."
+	if lw := pkgmgr.LockWaitFor(backend); lw > 0 {
+		wait = fmt.Sprintf(" If another update is running, it waits up to %d minutes for it to finish.", int(lw.Minutes()))
+	}
 	plan := Plan{Commands: cmds, Live: true, NotReversible: notReversiblePackages}
 	switch op {
 	case pkgmgr.OpRefresh:

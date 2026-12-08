@@ -92,6 +92,38 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 	&& dnf clean all \
 	&& systemctl enable docker containerd sshd
 
+# A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
+# Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
+# /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. e2e/lib writes the .repo file,
+# so the source is off until a test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
+RUN dnf install -y rpm-build createrepo_c && dnf clean all
+RUN set -eu; \
+	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
+	mkdir -p "$repo" "$old"; \
+	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo" \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo"; do \
+		set -- $spec; \
+		printf 'Name: %s\nVersion: %s\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n' \
+			"$1" "$2" >"$top/p.spec"; \
+		rpmbuild -bb --quiet --define "_topdir $top" --define "_rpmdir $top/out" "$top/p.spec"; \
+		mv "$top/out/noarch/$1-$2-1.noarch.rpm" "$3/"; \
+	done; \
+	rm -rf "$top"; \
+	rpm -i "$old"/*.rpm; \
+	createrepo_c -q "$repo"; \
+	printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<updates>' \
+		'<update from="qhost-e2e" status="stable" type="security" version="1">' \
+		'<id>QHOST-E2E-0001</id><title>qhost-e2e-security security update</title>' \
+		'<issued date="2024-01-01 00:00:00"/><severity>Important</severity>' \
+		'<description>Dummy advisory of the e2e tests.</description><references/>' \
+		'<pkglist><collection short="qhost-e2e"><name>qhost-e2e</name>' \
+		'<package name="qhost-e2e-security" version="1.1" release="1" epoch="0" arch="noarch" src="qhost-e2e-security-1.1-1.src.rpm">' \
+		'<filename>qhost-e2e-security-1.1-1.noarch.rpm</filename></package>' \
+		'</collection></pkglist></update>' '</updates>' >/tmp/updateinfo.xml; \
+	modifyrepo_c /tmp/updateinfo.xml "$repo/repodata"; \
+	rm -f /tmp/updateinfo.xml
+
 # RHEL gives newuidmap and newgidmap file capabilities, which do not take effect in the simulated host; the setuid
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
 RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap

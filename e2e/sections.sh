@@ -14,6 +14,7 @@ base           scenario_compose_integration
 install        setup_service
 install        scenario_host_service
 install        scenario_host_changes
+packages       scenario_package_updates
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
 host-tui       scenario_tui_acl
@@ -114,6 +115,7 @@ old-release    scenario_old_reboot
 scenario_needs='
 base
 install
+packages       install
 host-tui       install
 software       install
 instance       install
@@ -141,6 +143,8 @@ old-release
 # these on both Rocky releases; a section joins this list when it runs there.
 scenario_rhel='
 install
+packages
+software
 '
 
 # scenario_sections prints the names of all sections.

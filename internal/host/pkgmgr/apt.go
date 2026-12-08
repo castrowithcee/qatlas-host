@@ -20,6 +20,10 @@ func newApt(ids []string) Backend {
 
 func (apt) Name() string { return "apt" }
 
+var debPackageName = regexp.MustCompile(`^[a-z0-9][a-z0-9+.-]*$`)
+
+func (apt) PackageName() *regexp.Regexp { return debPackageName }
+
 // Updates combines the upgradable list, which has every package with a newer version and its archives,
 // with a simulated upgrade, which names the packages apt keeps back.
 func (apt) Updates(ctx context.Context, env Env) ([]Update, error) {

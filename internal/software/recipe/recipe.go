@@ -6,6 +6,7 @@
 package recipe
 
 import (
+	"errors"
 	"fmt"
 	"io/fs"
 	"regexp"
@@ -91,9 +92,17 @@ func (r Recipe) Validate() error {
 			paths[f] = true
 		}
 	}
-	// Rendering with the defaults proves that every template parses and names known non-secret settings only.
-	if _, err := r.Files(r.defaults()); err != nil {
-		return fmt.Errorf("recipe %s: %w", r.Name, err)
+	return r.checkTemplates()
+}
+
+// checkTemplates renders with the defaults, which proves that every template parses and names known
+// non-secret settings only. A source that has one form only is no failure here: a host of the other family
+// refuses it when it installs.
+func (r Recipe) checkTemplates() error {
+	for _, backend := range []string{"apt", "dnf"} {
+		if _, err := r.Files(backend, r.defaults()); err != nil && !errors.Is(err, ErrNoSource) {
+			return fmt.Errorf("recipe %s: %w", r.Name, err)
+		}
 	}
 	return nil
 }
@@ -122,12 +131,13 @@ type RenderedFile struct {
 	Content []byte
 }
 
-// Files renders the files of every Source and File step with the checked settings, in step order. Only
-// non-secret settings reach a template.
-func (r Recipe) Files(values map[string]string) ([]RenderedFile, error) {
+// Files renders the files of every Source and File step for the package manager backend ("apt" or "dnf") with the
+// checked settings, in step order. Only non-secret settings reach a template. A Source without a form for the
+// backend is ErrNoSource.
+func (r Recipe) Files(backend string, values map[string]string) ([]RenderedFile, error) {
 	var out []RenderedFile
 	for _, s := range r.Steps {
-		files, err := s.render(r, values)
+		files, err := s.render(r, backend, values)
 		if err != nil {
 			return nil, err
 		}

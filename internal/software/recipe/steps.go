@@ -2,6 +2,7 @@ package recipe
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	iofs "io/fs"
 	"net/url"
@@ -20,23 +21,31 @@ type Step interface {
 	validate() error
 	// files lists the paths the step writes.
 	files() []string
-	render(r Recipe, values map[string]string) ([]RenderedFile, error)
+	render(r Recipe, backend string, values map[string]string) ([]RenderedFile, error)
 }
 
 // Package installs packages with the package manager of the host, and removes them again.
 type Package struct{ Names []string }
 
-// Source adds a package source in the deb822 format with its signing key. The key is part of the binary; nothing
-// is downloaded.
+// Source adds a package source with its signing key, for apt in the deb822 format and for dnf as a .repo file.
+// A source may give one of the two forms; a host of the other family refuses the recipe. The keys are part of
+// the binary; nothing is downloaded.
 type Source struct {
-	// Name becomes part of the file names qhost-<name>.sources and qhost-<name>.asc.
-	Name       string
+	// Name becomes part of the file names, for example qhost-<name>.sources.
+	Name string
+	// The apt form: URIs, Suites and Components, signed by Key, the armored public key of the source.
 	URIs       []string
 	Suites     []string
 	Components []string
-	// Key is the armored public key of the source.
-	Key string
+	Key        string
+	// The dnf form: the base URL of the repository, signed by RPMKey, its armored public key. The URL may
+	// use the variables of dnf such as $releasever and $basearch.
+	RPMBaseURL string
+	RPMKey     string
 }
+
+func (s Source) hasApt() bool { return len(s.URIs)+len(s.Suites)+len(s.Components) > 0 || s.Key != "" }
+func (s Source) hasRPM() bool { return s.RPMBaseURL != "" || s.RPMKey != "" }
 
 // File writes a file from a template of the recipe. The path is fixed in the recipe, never from a setting.
 type File struct {
@@ -93,24 +102,52 @@ func (p Package) validate() error {
 	}
 	return nil
 }
-func (Package) files() []string                                          { return nil }
-func (Package) render(Recipe, map[string]string) ([]RenderedFile, error) { return nil, nil }
+func (Package) files() []string                                                  { return nil }
+func (Package) render(Recipe, string, map[string]string) ([]RenderedFile, error) { return nil, nil }
 
-// SourcePath and KeyPath are where a source of that name is written.
+// SourcePath and KeyPath are where an apt source of that name is written, RepoPath and RPMKeyPath a dnf source.
 func SourcePath(name string) string { return "/etc/apt/sources.list.d/qhost-" + name + ".sources" }
 func KeyPath(name string) string    { return "/etc/apt/keyrings/qhost-" + name + ".asc" }
+func RepoPath(name string) string   { return "/etc/yum.repos.d/qhost-" + name + ".repo" }
+func RPMKeyPath(name string) string { return "/etc/pki/rpm-gpg/RPM-GPG-KEY-qhost-" + name }
+
+// ErrNoSource says a Source has no form for the package manager of the host.
+var ErrNoSource = errors.New("the recipe has no package source for this package manager")
+
+// checkURL accepts an http or https address without credentials, spaces or control characters.
+func checkURL(u string) error {
+	pu, err := url.Parse(u)
+	if err != nil || (pu.Scheme != "https" && pu.Scheme != "http") || pu.Host == "" || pu.User != nil || strings.ContainsAny(u, " \t\r\n") ||
+		strings.IndexFunc(u, unicode.IsControl) >= 0 {
+		return fmt.Errorf("%q is not an http or https address without credentials", u)
+	}
+	return nil
+}
 
 func (s Source) validate() error {
 	if !NamePattern.MatchString(s.Name) {
 		return fmt.Errorf("the source name %q is not valid", s.Name)
 	}
+	if !s.hasApt() && !s.hasRPM() {
+		return fmt.Errorf("a source needs the apt form or the dnf form")
+	}
+	if s.hasRPM() {
+		if err := checkURL(s.RPMBaseURL); err != nil {
+			return err
+		}
+		if err := checkArmor(s.RPMKey); err != nil {
+			return err
+		}
+	}
+	if !s.hasApt() {
+		return nil
+	}
 	if len(s.URIs) == 0 || len(s.Suites) == 0 || len(s.Components) == 0 {
 		return fmt.Errorf("a source needs URIs, suites and components")
 	}
 	for _, u := range s.URIs {
-		pu, err := url.Parse(u)
-		if err != nil || (pu.Scheme != "https" && pu.Scheme != "http") || pu.Host == "" || pu.User != nil || strings.ContainsAny(u, " \t\r\n") {
-			return fmt.Errorf("%q is not an http or https address without credentials", u)
+		if err := checkURL(u); err != nil {
+			return err
 		}
 	}
 	for _, w := range slices.Concat(s.Suites, s.Components) {
@@ -132,13 +169,32 @@ func checkArmor(key string) error {
 	}
 	return nil
 }
-func (s Source) files() []string { return []string{SourcePath(s.Name), KeyPath(s.Name)} }
-func (s Source) render(Recipe, map[string]string) ([]RenderedFile, error) {
+
+func (s Source) files() []string {
+	var out []string
+	if s.hasApt() {
+		out = append(out, SourcePath(s.Name), KeyPath(s.Name))
+	}
+	if s.hasRPM() {
+		out = append(out, RepoPath(s.Name), RPMKeyPath(s.Name))
+	}
+	return out
+}
+
+func (s Source) render(_ Recipe, backend string, _ map[string]string) ([]RenderedFile, error) {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\nSigned-By: %s\n",
-		strings.Join(s.URIs, " "), strings.Join(s.Suites, " "), strings.Join(s.Components, " "), KeyPath(s.Name))
-	key := strings.TrimRight(s.Key, "\n") + "\n"
-	return []RenderedFile{{SourcePath(s.Name), b.Bytes()}, {KeyPath(s.Name), []byte(key)}}, nil
+	switch {
+	case backend == "apt" && s.hasApt():
+		fmt.Fprintf(&b, "Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\nSigned-By: %s\n",
+			strings.Join(s.URIs, " "), strings.Join(s.Suites, " "), strings.Join(s.Components, " "), KeyPath(s.Name))
+		return []RenderedFile{{SourcePath(s.Name), b.Bytes()}, {KeyPath(s.Name), []byte(strings.TrimRight(s.Key, "\n") + "\n")}}, nil
+	case backend == "dnf" && s.hasRPM():
+		// Packages and the key are checked: gpgcheck=1 refuses a package that the key does not sign.
+		fmt.Fprintf(&b, "[qhost-%s]\nname=qhost %s\nbaseurl=%s\nenabled=1\ngpgcheck=1\ngpgkey=file://%s\n",
+			s.Name, s.Name, s.RPMBaseURL, RPMKeyPath(s.Name))
+		return []RenderedFile{{RepoPath(s.Name), b.Bytes()}, {RPMKeyPath(s.Name), []byte(strings.TrimRight(s.RPMKey, "\n") + "\n")}}, nil
+	}
+	return nil, ErrNoSource
 }
 
 func (f File) validate() error {
@@ -148,7 +204,7 @@ func (f File) validate() error {
 	return checkPath(f.Path)
 }
 func (f File) files() []string { return []string{f.Path} }
-func (f File) render(r Recipe, values map[string]string) ([]RenderedFile, error) {
+func (f File) render(r Recipe, _ string, values map[string]string) ([]RenderedFile, error) {
 	raw, err := fsReadFile(r, f.Template)
 	if err != nil {
 		return nil, err
@@ -177,8 +233,8 @@ func (s Service) validate() error {
 	}
 	return nil
 }
-func (Service) files() []string                                          { return nil }
-func (Service) render(Recipe, map[string]string) ([]RenderedFile, error) { return nil, nil }
+func (Service) files() []string                                                  { return nil }
+func (Service) render(Recipe, string, map[string]string) ([]RenderedFile, error) { return nil, nil }
 
 func (v Verify) validate() error {
 	if len(v.Units)+len(v.Files) == 0 {
@@ -196,8 +252,8 @@ func (v Verify) validate() error {
 	}
 	return nil
 }
-func (Verify) files() []string                                          { return nil }
-func (Verify) render(Recipe, map[string]string) ([]RenderedFile, error) { return nil, nil }
+func (Verify) files() []string                                                  { return nil }
+func (Verify) render(Recipe, string, map[string]string) ([]RenderedFile, error) { return nil, nil }
 
 func fsReadFile(r Recipe, name string) (string, error) {
 	if r.Templates == nil {

@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"os/exec"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -60,6 +61,8 @@ type Overview struct {
 // Backend reads the state of one package manager. A new package manager is one more Backend in backends.
 type Backend interface {
 	Name() string
+	// PackageName is the form of a package name of this package manager. It never lets a name start with a dash.
+	PackageName() *regexp.Regexp
 	// Updates returns the packages with a newer version available, in no particular order.
 	Updates(ctx context.Context, env Env) ([]Update, error)
 	// ListUpdated returns when the package list was refreshed, or the zero time when unknown.
@@ -103,6 +106,7 @@ func runSystem(ctx context.Context, name string, args ...string) ([]byte, error)
 // ID and ID_LIKE words of os-release.
 var backends = []func(osID []string) Backend{
 	newApt,
+	newDnf,
 }
 
 // Detect returns the backend for the host, or nil when none is supported.
@@ -114,6 +118,14 @@ func Detect(env Env) Backend {
 		}
 	}
 	return nil
+}
+
+// BackendName is the name of the backend of the host, or empty when there is none.
+func BackendName(env Env) string {
+	if be := Detect(env); be != nil {
+		return be.Name()
+	}
+	return ""
 }
 
 // Read returns the overview of the host. A host without a backend yields Supported false and no error.
@@ -182,7 +194,7 @@ func Installed(ctx context.Context, env Env, names []string) (map[string]string,
 		return nil, ErrUnsupported
 	}
 	for _, n := range names {
-		if err := ValidPackage(n); err != nil {
+		if err := validName(be.PackageName(), n); err != nil {
 			return nil, err
 		}
 	}
