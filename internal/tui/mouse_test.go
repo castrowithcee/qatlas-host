@@ -365,3 +365,23 @@ func TestAStaleRowAndTheWheelOfAnOpenQuestionDoNotAct(t *testing.T) {
 		t.Fatal("the wheel acted beneath a question")
 	}
 }
+
+func TestTheHelpInTheWorkAreaKeepsItsCloseKeyClickable(t *testing.T) {
+	m, _ := newMouseModel(t)
+	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: 10}) // too short for the help as an overlay
+	send(m, "?")
+	m.render()
+	x, y := cellOf(t, m, "Runs")
+	clickAt(m, x, y)
+	if m.area != areaStacks {
+		t.Fatalf("a click on a tab beneath the help changed the area to %s", m.area)
+	}
+	if !m.helpOpen {
+		t.Fatal("a click on a tab beneath the help closed it")
+	}
+	x, y = cellOf(t, m, "esc")
+	clickAt(m, x, y)
+	if m.helpOpen {
+		t.Fatal("the close key of the help did not close it")
+	}
+}
