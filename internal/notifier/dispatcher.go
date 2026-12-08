@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"os"
 	"slices"
 	"sync"
 	"time"
@@ -43,6 +44,8 @@ type DispatchConfig struct {
 	// RunLog, if set, is called from the delivery goroutine with the run of an event and a line about a
 	// failed delivery. Events without a run do not call it; its failure is its own business.
 	RunLog func(run, text string)
+	// Host is the name of this host in the HTML table of an email; empty means the name the system reports.
+	Host string
 
 	// idle, when set, is told the number of collecting submits the digest goroutine has seen each time it
 	// starts to wait. Tests only.
@@ -93,6 +96,9 @@ func NewDispatcher(cfg DispatchConfig) *Dispatcher {
 	}
 	if cfg.Log == nil {
 		cfg.Log = slog.New(slog.DiscardHandler)
+	}
+	if cfg.Host == "" {
+		cfg.Host, _ = os.Hostname()
 	}
 	d := &Dispatcher{cfg: cfg, clock: cfg.Clock, queue: make(chan job, cfg.Queue), done: make(chan struct{}),
 		wake: make(chan struct{}, 1), stop: make(chan struct{}), collector: make(chan struct{})}
@@ -252,14 +258,27 @@ func (d *Dispatcher) deliverDigest(j job) {
 
 // messageFor is the message of the events for the channel: one event as it is, several, or one with others that
 // settled, as the table of a digest.
-func messageFor(c Channel, ps []pending, settled int) kitnotify.Message {
+// An email also gets an HTML version with the table, left out when the template fails.
+func messageFor(c Channel, ps []pending, settled int, host string) kitnotify.Message {
+	var m kitnotify.Message
+	var shown int
+	digest := len(ps) > 1 || settled > 0
 	switch {
-	case len(ps) > 1 || settled > 0:
-		return digestMessage(ps, settled)
+	case digest:
+		m, shown = digestCut(ps, settled)
 	case c.SendLogs:
-		return MessageWithLogs(ps[0].ev)
+		m = MessageWithLogs(ps[0].ev)
+	default:
+		m = Message(ps[0].ev)
 	}
-	return Message(ps[0].ev)
+	switch {
+	case c.Type != TypeSMTP:
+	case digest:
+		m.HTML = digestHTML(m, ps, shown, settled, host)
+	default:
+		m.HTML = eventHTML(m, ps[0], host)
+	}
+	return m
 }
 
 // eventAttrs are the log attributes of the events of a delivery.
@@ -280,7 +299,7 @@ func (d *Dispatcher) send(ctx context.Context, c Channel, ps []pending, settled 
 			d.cfg.Log.Error("notification not delivered: the sender panicked", append(attrs, "panic", fmt.Sprint(p))...)
 		}
 	}()
-	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, ps, settled))
+	err := Send(ctx, d.cfg.Sender, d.cfg.Creds, c, messageFor(c, ps, settled, d.cfg.Host))
 	if err != nil {
 		d.cfg.Log.Warn("notification not delivered", append(attrs, "code", ErrorCode(err), "error", err.Error())...)
 		d.logRuns(ps, fmt.Sprintf("notification to channel %s not delivered: %s: %s", c.Name, ErrorCode(err), err.Error()))

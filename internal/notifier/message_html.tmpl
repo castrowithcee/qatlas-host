@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{.Title}}</title>
+</head>
+<body style="margin:0;padding:16px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.4">
+<h1 style="margin:0 0 12px;font-size:18px;font-weight:600">{{.Title}}</h1>
+<table role="presentation" cellspacing="0" cellpadding="0" style="border-collapse:collapse;width:100%;max-width:720px">
+<thead>
+<tr>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Subject</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">State</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Time</th>
+<th align="left" style="padding:6px 10px;border-bottom:2px solid #888888;font-weight:600">Host</th>
+</tr>
+</thead>
+<tbody>
+{{range .Rows}}<tr>
+<td style="padding:6px 10px;border-bottom:1px solid #888888;word-break:break-word">{{.Subject}}</td>
+<td style="padding:6px 10px;border-bottom:1px solid #888888;word-break:break-word">{{.State}}</td>
+<td style="padding:6px 10px;border-bottom:1px solid #888888;white-space:nowrap">{{.Time}}</td>
+<td style="padding:6px 10px;border-bottom:1px solid #888888;word-break:break-word">{{.Host}}</td>
+</tr>
+{{end}}</tbody>
+</table>
+{{if .More}}<p style="margin:12px 0 0">&hellip; and {{.More}} more</p>
+{{end}}{{if .Note}}<p style="margin:12px 0 0">{{.Note}}</p>
+{{end}}{{if .Details}}<p style="margin:12px 0 0;white-space:pre-wrap;word-break:break-word">{{.Details}}</p>
+{{end}}</body>
+</html>

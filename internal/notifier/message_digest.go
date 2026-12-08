@@ -26,9 +26,15 @@ var states = map[string]string{
 // because they settled each other. A text over the limit of the chat services ends after the rows that fit
 // with "… and N more". A digest never goes to a webhook, so it has no JSON.
 func digestMessage(ps []pending, settled int) kitnotify.Message {
+	m, _ := digestCut(ps, settled)
+	return m
+}
+
+// digestCut is digestMessage and the number of rows its text shows.
+func digestCut(ps []pending, settled int) (kitnotify.Message, int) {
 	m := kitnotify.Message{Subject: "Summary of " + eventCount(len(ps)), Text: digestText(ps, settled, len(ps))}
 	if textUnits(m) <= kitnotify.MaxText-textMargin {
-		return m
+		return m, len(ps)
 	}
 	// The longest cut text that fits: its length grows with the number of rows shown.
 	shown := sort.Search(len(ps)-1, func(n int) bool {
@@ -36,7 +42,7 @@ func digestMessage(ps []pending, settled int) kitnotify.Message {
 		return textUnits(m) > kitnotify.MaxText-textMargin
 	})
 	m.Text = digestText(ps, settled, shown)
-	return m
+	return m, shown
 }
 
 // digestText is the table of the first n events and the line on the settled ones.
@@ -50,10 +56,15 @@ func digestText(ps []pending, settled, n int) string {
 		b.WriteString("\n… and " + strconv.Itoa(len(ps)-n) + " more")
 	}
 	if settled > 0 {
-		b.WriteString("\n\nLeft out: " + eventCount(settled) + " that settled within the collection time, " +
-			"such as a container that failed and runs again.")
+		b.WriteString("\n\n" + settledNote(settled))
 	}
 	return b.String()
+}
+
+// settledNote is the line on the events left out because they settled each other.
+func settledNote(settled int) string {
+	return "Left out: " + eventCount(settled) + " that settled within the collection time, " +
+		"such as a container that failed and runs again."
 }
 
 // stateOf is the state cell of an event, with its run, its cause and the work of another stack it was found during.
