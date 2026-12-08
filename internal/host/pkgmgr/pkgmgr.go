@@ -1,5 +1,6 @@
 // Package pkgmgr is a read-only view of the software updates of the host behind a replaceable package
-// manager backend. It never installs, refreshes or changes anything and needs no root.
+// manager backend. It never installs, refreshes or changes anything and needs no root. For the changes it
+// only says which commands and files they use (AutoSpec); the host change framework runs them.
 package pkgmgr
 
 import (
@@ -65,6 +66,9 @@ type Backend interface {
 	// ListUpdated returns when the package list was refreshed, or the zero time when unknown.
 	ListUpdated(env Env) time.Time
 	Reboot(env Env) (Reboot, error)
+	// AutoSpec says how the backend sets up automatic updates; AutoUpdates reads what is set up.
+	AutoSpec() AutoSpec
+	AutoUpdates(ctx context.Context, env Env) (AutoUpdates, error)
 }
 
 // Env is what a backend reads from the host. Tests replace both parts.

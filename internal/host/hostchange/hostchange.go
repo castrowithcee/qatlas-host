@@ -240,5 +240,8 @@ func Default() *Registry {
 	if err := RegisterServiceActions(r, hostservices.Reader{}); err != nil {
 		panic(err)
 	}
+	if err := RegisterAutoUpdateActions(r, DefaultAutoHost()); err != nil {
+		panic(err)
+	}
 	return r
 }
