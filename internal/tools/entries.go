@@ -28,6 +28,7 @@ var (
 	idArg       = object([]string{"id"}, props{"id": str()})
 	pathArg     = object([]string{"path"}, props{"path": str()})
 	proposalArg = idArg
+	recipeArg   = object([]string{"recipe"}, props{"recipe": str(), "settings": strList()})
 	promoteArg  = object([]string{"stack", "source"}, props{"stack": str(), "source": anyObject(), "commit": str()})
 	returnArg   = object([]string{"stack", "run", "data"}, props{"stack": str(), "run": str(), "data": str()})
 	// The channels of an instance and those of the host take the same arguments.
@@ -293,6 +294,8 @@ var entries = []Entry{
 	local("host.groups.list", ClassRead, ScopeHost, "List the local groups.", none, "host groups"),
 	local("host.groups.show", ClassRead, ScopeHost, "Show one local group.", nameArg, "host group"),
 	local("host.updates.list", ClassRead, ScopeHost, "List the available software updates, security updates first, with held-back packages, the age of the package list and whether a restart is needed.", none, "host updates"),
+	local("software.list", ClassRead, ScopeHost, "List the software recipes with what is on this host: missing, partly there, foreign (there but not led by qhost), installed or taken over, and the installed versions.", none, "software list"),
+	local("software.show", ClassRead, ScopeHost, "Show one software recipe with its packages, files, services, settings and what is on this host. A secret setting never shows a value.", nameArg, "software show"),
 	local("host.folder.show", ClassRead, ScopeHost, "Show owner, group and permissions of a folder or file.", pathArg, "host folder"),
 	local("host.file.read", ClassRead, ScopeHost, "List a folder or show a file of the host.", pathArg, "host file"),
 	local("host.services.list", ClassRead, ScopeHost, "List the services of the host with their state and whether they start at boot, failed ones first.", none, "host services"),
@@ -307,6 +310,14 @@ var entries = []Entry{
 		object(nil, props{"action": str(), "args": strList(), "proposal": str(), "fingerprint": str()}), "host apply"),
 	local("proposal.run", ClassRoot, ScopeHost, "Run the commands of an open proposal of free commands as root, after review.",
 		object([]string{"id"}, props{"id": str(), "fingerprint": str(), "timeout": str()}), "proposal run"),
+	local("software.install", ClassRoot, ScopeHost, "Install the tool of a recipe and set it up, as the action recipe.install of host.apply. Settings are key=value; a secret setting is not given here.",
+		recipeArg, "software install"),
+	local("software.configure", ClassRoot, ScopeHost, "Write the files of a recipe again with new settings, as the action recipe.configure of host.apply.",
+		recipeArg, "software configure"),
+	local("software.remove", ClassRoot, ScopeHost, "Remove the packages qhost installed for a recipe, as the action recipe.remove of host.apply.",
+		object([]string{"recipe"}, props{"recipe": str()}), "software remove"),
+	local("software.take-over", ClassRoot, ScopeHost, "Record that qhost leads a tool that is already there, as the action recipe.take-over of host.apply.",
+		recipeArg, "software take-over"),
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),
