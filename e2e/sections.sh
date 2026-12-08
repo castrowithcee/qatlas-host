@@ -24,6 +24,7 @@ host-tui       scenario_tui_updates
 host-tui       scenario_tui_file_edit
 host-tui       scenario_tui_host_proposal
 host-tui       scenario_free_command_proposal
+software       scenario_software
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -113,6 +114,7 @@ scenario_needs='
 base
 install
 host-tui       install
+software       install
 instance       install
 deploy         base instance
 proxy-network  deploy

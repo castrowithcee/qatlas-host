@@ -1,0 +1,345 @@
+package hostchange
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"sort"
+	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+)
+
+// The recipe actions install, set up, remove and take over a tool from a recipe (internal/software/recipe).
+// Every one runs the blocks of the recipe as parts of a single action, with one journal entry that the undo
+// reverses. The first argument is the recipe name. Install, configure and take-over then take the settings as
+// key=value arguments; a secret setting is never an argument, it lives in the vault.
+const (
+	ActionRecipeInstall   = "recipe.install"
+	ActionRecipeConfigure = "recipe.configure"
+	ActionRecipeRemove    = "recipe.remove"
+	ActionRecipeTakeOver  = "recipe.take-over"
+)
+
+// RecipeHost is what the recipe actions read from the host and which recipes they know.
+type RecipeHost struct {
+	Env      pkgmgr.Env
+	Services hostservices.Reader
+	Recipes  *recipe.Registry
+}
+
+// RegisterRecipeActions adds the recipe actions for the recipes of h.
+func RegisterRecipeActions(r *Registry, h RecipeHost) error {
+	a := recipeActions{env: h.Env, rd: h.Services, recipes: h.Recipes}
+	for _, d := range []struct {
+		id   string
+		plan func([]string) (Plan, error)
+	}{
+		{ActionRecipeInstall, a.planInstall},
+		{ActionRecipeConfigure, a.planConfigure},
+		{ActionRecipeRemove, a.planRemove},
+		{ActionRecipeTakeOver, a.planTakeOver},
+	} {
+		if err := r.Register(Definition{ID: d.id,
+			Plan:    func(args []string, _ []byte) (Plan, error) { return d.plan(args) },
+			Inverse: a.inverseParts}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type recipeActions struct {
+	env     pkgmgr.Env
+	rd      hostservices.Reader
+	recipes *recipe.Registry
+}
+
+// pkgReader lets the detection of the recipe package read through the package manager of the host.
+type pkgReader struct{ env pkgmgr.Env }
+
+func (p pkgReader) Installed(ctx context.Context, names []string) (map[string]string, error) {
+	return pkgmgr.Installed(ctx, p.env, names)
+}
+
+// parse reads the arguments: the recipe, then the checked settings; with noSettings the recipe alone.
+func (a recipeActions) parse(id string, args []string, noSettings bool) (recipe.Recipe, map[string]string, error) {
+	if len(args) == 0 {
+		return recipe.Recipe{}, nil, Argf("%s needs the name of a recipe", id)
+	}
+	rec, ok := a.recipes.Get(args[0])
+	if !ok {
+		return recipe.Recipe{}, nil, Argf("%v", a.recipes.Unknown(args[0]))
+	}
+	if noSettings {
+		if len(args) > 1 {
+			return recipe.Recipe{}, nil, Argf("%s takes the recipe name only", id)
+		}
+		return rec, nil, nil
+	}
+	given := map[string]string{}
+	secret := map[string]bool{}
+	for _, s := range rec.Settings {
+		secret[s.Key] = s.Secret()
+	}
+	for _, kv := range args[1:] {
+		k, v, ok := strings.Cut(kv, "=")
+		if !ok {
+			return recipe.Recipe{}, nil, Argf("a setting is given as key=value")
+		}
+		if _, dup := given[k]; dup {
+			return recipe.Recipe{}, nil, Argf("the setting %s is given twice", k)
+		}
+		if secret[k] {
+			return recipe.Recipe{}, nil, Argf("the setting %s is secret and is stored in the vault, never passed as an argument", k)
+		}
+		given[k] = v
+	}
+	values, err := rec.Check(given)
+	if err != nil {
+		return recipe.Recipe{}, nil, Argf("%v", err)
+	}
+	return rec, values, nil
+}
+
+// guard reads the state file and the detection of the recipe, keeps the entry in run and lets want refuse.
+func (a recipeActions) guard(rec recipe.Recipe, run *recipeRun, want func(recipe.Detection) error) func(context.Context) error {
+	return func(ctx context.Context) error {
+		st, err := readRecipeState()
+		if err != nil {
+			return err
+		}
+		d, err := recipe.Detect(ctx, pkgReader{a.env}, rec, st)
+		if err != nil {
+			return fmt.Errorf("read the installed packages: %w", err)
+		}
+		run.entry = d.Entry
+		return want(d)
+	}
+}
+
+func (a recipeActions) planInstall(args []string) (Plan, error) {
+	rec, values, err := a.parse(ActionRecipeInstall, args, false)
+	if err != nil {
+		return Plan{}, err
+	}
+	run := &recipeRun{}
+	var parts []recipePart
+	for _, s := range rec.Steps {
+		ps, err := a.installParts(rec, s, values, run)
+		if err != nil {
+			return Plan{}, err
+		}
+		parts = append(parts, ps...)
+	}
+	state, err := statePlan(stateSet, rec.Name, rec.Packages()[0], func(ctx context.Context) recipeStateInput {
+		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values}
+	})
+	if err != nil {
+		return Plan{}, err
+	}
+	parts = append(parts, recipePart{partState, state})
+	guard := a.guard(rec, run, func(d recipe.Detection) error {
+		if d.Entry != nil && !d.Stale {
+			return Refusef("%s is led by qhost already", rec.Name)
+		}
+		return nil
+	})
+	return composePlan(describe(rec, "Install", values, "", parts), guard, parts), nil
+}
+
+func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun) ([]recipePart, error) {
+	switch st := s.(type) {
+	case recipe.Package:
+		p, err := a.pkgInstallPart(st.Names, run)
+		return []recipePart{p}, err
+	case recipe.Source:
+		files, err := fileParts(rec, s, values, true)
+		if err != nil {
+			return nil, err
+		}
+		refresh, err := a.refreshPart()
+		return append(files, refresh), err
+	case recipe.File:
+		return fileParts(rec, s, values, true)
+	case recipe.Service:
+		p, err := a.serviceUpPart(st.Unit)
+		return []recipePart{p}, err
+	case recipe.Verify:
+		return []recipePart{a.verifyPart(st)}, nil
+	}
+	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
+}
+
+// fileParts writes the files of one step; for an install a file that exists already is refused, because it
+// belongs to a tool qhost does not lead yet.
+func fileParts(rec recipe.Recipe, s recipe.Step, values map[string]string, refuseExisting bool) ([]recipePart, error) {
+	var render recipe.Recipe
+	render.Name, render.Templates, render.Settings, render.Steps = rec.Name, rec.Templates, rec.Settings, []recipe.Step{s}
+	files, err := render.Files(values)
+	if err != nil {
+		return nil, Argf("%v", err)
+	}
+	var parts []recipePart
+	for _, f := range files {
+		plan, err := planFileWrite(FileArgs(f.Path), f.Content)
+		if err != nil {
+			return nil, err
+		}
+		plan.Sentence = fmt.Sprintf("Write %s from the recipe.", f.Path)
+		if refuseExisting {
+			capture, path := plan.Capture, f.Path
+			plan.Capture = func(ctx context.Context) (json.RawMessage, error) {
+				if st, err := captureFile(path); err != nil {
+					return nil, err
+				} else if st.Existed {
+					return nil, Refusef("%s exists already; it belongs to a tool qhost does not lead, so take that over instead", path)
+				}
+				return capture(ctx)
+			}
+		}
+		parts = append(parts, recipePart{partFile, plan})
+	}
+	return parts, nil
+}
+
+func (a recipeActions) verifyPart(v recipe.Verify) recipePart {
+	return recipePart{partVerify, Plan{Check: func(ctx context.Context) error {
+		for _, u := range v.Units {
+			if err := a.checkUnitRunning(ctx, u, false); err != nil {
+				return err
+			}
+		}
+		for _, f := range v.Files {
+			if r, err := resultOf(f); err != nil || !r.Exists {
+				return fmt.Errorf("%s is missing after the change", f)
+			}
+		}
+		return nil
+	}}}
+}
+
+func (a recipeActions) planConfigure(args []string) (Plan, error) {
+	rec, values, err := a.parse(ActionRecipeConfigure, args, false)
+	if err != nil {
+		return Plan{}, err
+	}
+	var parts, restarts []recipePart
+	for _, s := range rec.Steps {
+		switch st := s.(type) {
+		case recipe.File:
+			ps, err := fileParts(rec, s, values, false)
+			if err != nil {
+				return Plan{}, err
+			}
+			parts = append(parts, ps...)
+		case recipe.Service:
+			restarts = append(restarts, restartPart(st.Unit))
+		}
+	}
+	run := &recipeRun{}
+	state, err := statePlan(stateConfigure, rec.Name, "", func(ctx context.Context) recipeStateInput {
+		return recipeStateInput{Journal: EntryID(ctx), Settings: values}
+	})
+	if err != nil {
+		return Plan{}, err
+	}
+	parts = append(append(parts, restarts...), recipePart{partState, state})
+	return composePlan(describe(rec, "Apply the settings of", values, "", parts), a.guard(rec, run, wantLed(rec, false)), parts), nil
+}
+
+// wantLed refuses a recipe that qhost does not lead, or whose packages are gone; partly gone packages are
+// accepted where partial is set, so that a damaged install can still be removed.
+func wantLed(rec recipe.Recipe, partial bool) func(recipe.Detection) error {
+	return func(d recipe.Detection) error {
+		switch {
+		case d.Entry == nil:
+			return Refusef("%s is not led by qhost: install it or take it over first", rec.Name)
+		case d.Status == recipe.Missing || (d.Status == recipe.Partial && !partial):
+			return Refusef("%s is listed but its packages are not all installed; the state does not match the host", rec.Name)
+		}
+		return nil
+	}
+}
+
+func (a recipeActions) planRemove(args []string) (Plan, error) {
+	rec, _, err := a.parse(ActionRecipeRemove, args, true)
+	if err != nil {
+		return Plan{}, err
+	}
+	run := &recipeRun{}
+	var parts []recipePart
+	units := rec.Units()
+	for i := len(units) - 1; i >= 0; i-- {
+		p, err := a.serviceDownPart(units[i], run)
+		if err != nil {
+			return Plan{}, err
+		}
+		parts = append(parts, p)
+	}
+	pk, err := a.pkgRemovePart(rec.Packages(), run)
+	if err != nil {
+		return Plan{}, err
+	}
+	state, err := statePlan(stateDelete, rec.Name, "", nil)
+	if err != nil {
+		return Plan{}, err
+	}
+	parts = append(parts, pk, recipePart{partState, state})
+	tail := "Only what qhost installed is removed: for a recipe it took over, that is nothing, and it only ends its lead. " +
+		"Configuration files and package sources that qhost wrote stay, so a later install finds them."
+	return composePlan(describe(rec, "Remove", nil, tail, parts), a.guard(rec, run, wantLed(rec, true)), parts), nil
+}
+
+func (a recipeActions) planTakeOver(args []string) (Plan, error) {
+	rec, values, err := a.parse(ActionRecipeTakeOver, args, false)
+	if err != nil {
+		return Plan{}, err
+	}
+	state, err := statePlan(stateSet, rec.Name, rec.Packages()[0], func(ctx context.Context) recipeStateInput {
+		return recipeStateInput{Origin: recipe.OriginTakenOver, Journal: EntryID(ctx), Settings: values}
+	})
+	if err != nil {
+		return Plan{}, err
+	}
+	parts := []recipePart{{partState, state}}
+	guard := a.guard(rec, &recipeRun{}, func(d recipe.Detection) error {
+		switch {
+		case d.Entry != nil && !d.Stale:
+			return Refusef("%s is led by qhost already", rec.Name)
+		case d.Status != recipe.Foreign:
+			return Refusef("%s is not there to take over: not all of its packages are installed (install it instead)", rec.Name)
+		}
+		return nil
+	})
+	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
+	return composePlan(describe(rec, "Take over", values, tail, parts), guard, parts), nil
+}
+
+// describe is the sentence of a recipe action: the title, what the parts do, the settings without a secret.
+func describe(rec recipe.Recipe, verb string, values map[string]string, tail string, parts []recipePart) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "%s %s.", verb, rec.Title.EN)
+	for _, p := range parts {
+		if p.plan.Sentence != "" && p.kind != partState {
+			b.WriteString(" " + p.plan.Sentence)
+		}
+	}
+	if len(values) > 0 {
+		keys := make([]string, 0, len(values))
+		for k := range values {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for i, k := range keys {
+			keys[i] = k + "=" + values[k]
+		}
+		b.WriteString(" Settings: " + strings.Join(keys, ", ") + ".")
+	}
+	if tail != "" {
+		b.WriteString(" " + tail)
+	}
+	return b.String()
+}
