@@ -403,6 +403,11 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	}
 	check := func(reg *Registry, name string) {
 		for _, id := range []string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeRemove, ActionRecipeTakeOver} {
+			if rec, ok := shipped.Get(name); ok && id == ActionRecipeTakeOver {
+				if _, container := rec.Stack(); container {
+					continue // a container recipe is not taken over, which its own test proves
+				}
+			}
 			plan, err := reg.Describe(id, []string{name}, nil)
 			if err != nil {
 				t.Fatalf("%s %s: %v", id, name, err)

@@ -22,6 +22,11 @@ var testPackage string
 // testImage is the image of the container test recipe, set the same way; empty leaves that recipe out too.
 var testImage string
 
+// netbirdImage is the client image of the NetBird recipe: a version and the digest of its multi-platform manifest,
+// never latest. It stands here, one line, so that the end-to-end tests can build with another image in its place and
+// pull no real client; nothing sets it at run time.
+var netbirdImage = "netbirdio/netbird:0.84.0@sha256:0095ff483b5a06b0f4e9528032e4dd28a9ec126dc2e246c2336d3a7a4d54fcbe"
+
 // TestRecipeName is the name of the test recipe.
 const TestRecipeName = "test-tool"
 
@@ -42,7 +47,7 @@ func NewRegistry(testPackage string) (*recipe.Registry, error) {
 
 // NewRegistryWith is NewRegistry that also adds the container test recipe for testImage when it is not empty.
 func NewRegistryWith(testPackage, testImage string) (*recipe.Registry, error) {
-	list := []recipe.Recipe{DockerRecipe(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), FZF(), MC(), Micro()}
+	list := []recipe.Recipe{DockerRecipe(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), netbirdRecipe(), FZF(), MC(), Micro()}
 	if testPackage != "" {
 		list = append(list, TestRecipe(testPackage))
 	}
