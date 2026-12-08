@@ -19,6 +19,7 @@ const (
 	maxHelperEvents     = 1000
 	maxHelperKeys       = 2000
 	maxHelperUnreadable = 1000
+	maxHelperBans       = 5000
 	// defaultAuthLookback is how far back auth.events reads without a since.
 	defaultAuthLookback = 24 * time.Hour
 )

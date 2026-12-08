@@ -34,6 +34,7 @@ host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
 docker-stack   scenario_software_stack
+fail2ban       scenario_fail2ban
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -129,6 +130,7 @@ host-tui       install
 software       install
 docker         install
 docker-stack   install
+fail2ban       install
 instance       install
 deploy         base instance
 proxy-network  deploy
