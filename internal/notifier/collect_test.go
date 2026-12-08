@@ -81,6 +81,8 @@ func (s *chatSender) Send(ctx context.Context, ch kitnotify.Channel, m kitnotify
 		url = c.URL
 	case kitnotify.Webhook:
 		url = c.URL
+	case kitnotify.SMTP:
+		url = "smtp://" + c.Host
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -124,7 +126,7 @@ func newCollectRig(t *testing.T, s *chatSender, list ...notifier.Channel) *colle
 		store[notifier.KeyName(c.Name)] = demoKey
 	}
 	cfg := notifier.DispatchConfig{Sender: s, Channels: r.channels, Creds: store, Clock: r.clock,
-		Log: slog.New(slog.NewTextHandler(r.logs, nil)), Grace: 50 * time.Millisecond}
+		Log: slog.New(slog.NewTextHandler(r.logs, nil)), Grace: 50 * time.Millisecond, Host: "qhost-demo.example.test"}
 	notifier.SetIdle(&cfg, func(n int) { r.seen.Store(int64(n)) })
 	r.d = notifier.NewDispatcher(cfg)
 	t.Cleanup(r.d.Close)
