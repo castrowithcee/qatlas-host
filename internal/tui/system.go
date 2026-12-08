@@ -361,7 +361,7 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		act = m.groupAction(id)
 	case s.page == pageFolders:
 		return m.pageFolderAction(id)
-	case s.page == pageProposals || s.page == pageStations:
+	case s.page.hostPage():
 		act = m.hostPageAction(id)
 	case s.page == pageServices:
 		act = m.serviceAction(id)

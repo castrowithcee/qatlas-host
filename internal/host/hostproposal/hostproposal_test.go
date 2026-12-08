@@ -99,6 +99,7 @@ func TestRefusedProposals(t *testing.T) {
 		"file copy":                  {hostchange.ActionFileCopy, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file remove":                {hostchange.ActionFileRemove, []string{"/srv/demo/a"}, nil, "cannot be proposed"},
 		"service stop":               {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"host reboot":                {hostchange.ActionHostReboot, nil, nil, "cannot be proposed"},
 		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service disable":            {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service of qhost":           {hostchange.ActionServiceRestart, []string{"qhost.service"}, nil, "managed by qhost itself"},

@@ -3,7 +3,7 @@
 // changes anything, checks the result, and restores the previous state when the change or its check fails.
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
-// actions of services.go.
+// actions of services.go and the restart of reboot.go.
 package hostchange
 
 import (
@@ -238,6 +238,9 @@ func Default() *Registry {
 		panic(err)
 	}
 	if err := RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		panic(err)
+	}
+	if err := registerRebootAction(r); err != nil {
 		panic(err)
 	}
 	return r

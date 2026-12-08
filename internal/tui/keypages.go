@@ -84,6 +84,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actMoveUp:         {onDetail},
 	actMoveDown:       {onDetail},
 	actApprove:        {onProposals, onHostProposals},
+	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
 	// The pages that choose an instance ask for it before a test as well.
 	actInstance: {onCreds, onWindow, onNotify, onHostLog},

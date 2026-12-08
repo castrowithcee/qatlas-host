@@ -97,6 +97,7 @@ func Run(opts Options) error {
 	if s, err := hostmetrics.New(hostmetrics.Options{}); err == nil {
 		m.usage.sample = s.Sample
 	}
+	m.rebootSrc = readRebootNeeded
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In

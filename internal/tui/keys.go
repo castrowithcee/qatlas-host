@@ -86,6 +86,8 @@ const (
 	actRights = kittui.ActionInfo
 	// actDiagnose writes the diagnostic package from the service log.
 	actDiagnose kittui.ActionID = "diagnose"
+	// actHostReboot restarts the host from System > Updates.
+	actHostReboot kittui.ActionID = "hostreboot"
 	// actSaveLog saves the lines a log view holds as a file.
 	actSaveLog kittui.ActionID = "savelog"
 	// actBackup and actCompose open the backup and the compose file forms in the stack detail.
@@ -236,7 +238,7 @@ func keyTable(areas ...int) []kittui.Action {
 		act(actNo, kittui.LevelConfirm, textAnswerCancel, "n", "esc"),
 		act(actShowLog, kittui.LevelConfirm, textAnswerLog, "l"),
 	}
-	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), serviceKeys()...)...)...)...)...)...)...)...)))
+	return withPages(addKeyNotes(append(append(append(table, append(promoteKeys(), append(append(secureKeys(), rekeyKeys()...), append(checkAllKeys(), append(checkProbeKeys(), append(detailOpenKeys(), majorKeys()...)...)...)...)...)...), append(browserKeys(), append(changesKeys(), append(uncommittedKeys(), append(followKeys(), append(followHostKeys(), historyKeys()...)...)...)...)...)...), append(kittui.LogViewActions(), append(navActions(), append(doctorKeys(), append(workKeys(), append(cancelKeys(), append(vaultKeys(), append(storageKeys(), append(serviceKeys(), updatesKeys()...)...)...)...)...)...)...)...)...)))
 }
 
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
@@ -288,6 +290,11 @@ func formKeys() kittui.FormKeys {
 	return kittui.FormKeys{Up: actUp, Down: actDown, Next: actNext, Prev: actPrev, PageUp: actPageUp,
 		PageDown: actPageDown, Left: actLeft, Right: actRight, First: actFirst, Last: actLast, Enter: actEnter,
 		Toggle: actToggle, Save: actSave, Back: actBack}
+}
+
+// updatesKeys are the actions of the updates page: the restart of the host. B for boot, since R is the reload.
+func updatesKeys() []kittui.Action {
+	return []kittui.Action{act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B")}
 }
 
 // serviceKeys are the actions of the services page. They follow the keys of the stack actions of the same name; e and

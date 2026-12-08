@@ -12,7 +12,8 @@ The page shows the software updates this host offers: each package with the vers
 - {reload} reads the updates again.
 
 Above the list stands when the list of packages was refreshed. It only knows updates up to that time.
-If the host needs a restart for software that is already installed, the page says so. It only tells you; nothing is installed or restarted from here.
+If the host needs a restart for software that is already installed, the page says so and names the packages that ask for it, and the Overview shows the same hint. Until the restart, the old versions keep running. Nothing is installed from here, and qhost never restarts the host by itself.
+- {hostreboot} restarts the host. It asks first and shows the exact command; every service and every stack stops while the host restarts and starts again when it is up, and everyone logged in is disconnected. The restart begins one minute after you confirm, so that the change is recorded first, and cannot be undone. {yes} runs it with sudo, {no} drops it. The channels of the host get the message reboot-required once for each time the host needs a restart.
 On a system without apt the page says that updates are not supported there yet.
 
 Details: `qhost help host-tui`, `qhost help host-admin`.
