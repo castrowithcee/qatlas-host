@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Host   Sicherheit  [Software]  Deployment   Plattform            
+────────────────────────────────────────────────────────────────────────────────
+  Einstellungen von Testwerkzeug                                                
+                                                                                
+Testwerkzeug wird mit diesen Einstellungen eingerichtet. Speichern zeigt, was   
+sich ändert, und die genauen Befehle, bevor etwas läuft. Ein Geheimnis wird nie 
+angezeigt: Lass sein Feld leer, um zu behalten, was der Tresor hält.            
+                                                                                
+            ╔══════════════════════════════════════════════════════════════════╗
+> Begrüßung ║ hello_                                                           ║
+            ╚══════════════════════════════════════════════════════════════════╝
+            Ein Wort, das das Werkzeug zeigt.                                   
+            ╭──────────────────────────────────────────────────────────────────╮
+  Modus     │ quiet                                                          ▾ │
+            ╰──────────────────────────────────────────────────────────────────╯
+            ╭──────────────────────────────────────────────────────────────────╮
+  Token     │ leer                                                             │
+            ╰──────────────────────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

@@ -106,6 +106,8 @@ var actionPages = map[kittui.ActionID][]string{
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
 	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
+	// The recipe actions act on Software only.
+	actRecipeInstall: {onSoftware}, actRecipeTakeOver: {onSoftware},
 }
 
 // withPages ties the actions of table to their pages.

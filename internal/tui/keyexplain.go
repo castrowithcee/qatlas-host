@@ -54,6 +54,8 @@ var keyNotes = []keyNote{
 	{actServiceDisable, "Stops the marked service from starting at boot.", "Hält den markierten Dienst davon ab, beim Hochfahren zu starten."},
 	{actUpdatesRefresh, "Asks the package sources which updates exist; nothing is installed.", "Fragt die Paketquellen, welche Updates es gibt. Es wird nichts installiert."},
 	{actUpdatesInstall, "Installs all available updates, after you confirm.", "Spielt alle verfügbaren Updates ein, nachdem du bestätigt hast."},
+	{actRecipeInstall, "Installs the marked tool from its recipe, after the form of its settings and your confirmation.", "Installiert das markierte Werkzeug aus seinem Rezept, nach dem Formular seiner Einstellungen und deiner Bestätigung."},
+	{actRecipeTakeOver, "Hands the marked tool, which is here without qhost, to qhost without changing a package.", "Übergibt das markierte Werkzeug, das ohne qhost da ist, an qhost, ohne ein Paket zu ändern."},
 	{actUpdatesSecurity, "Installs only the security updates, after you confirm.", "Spielt nur die Sicherheitsupdates ein, nachdem du bestätigt hast."},
 	{actStackStart, "Starts all containers of the stack.", "Startet alle Container des Stacks."},
 	{actStackStop, "Stops all containers of the stack.", "Stoppt alle Container des Stacks."},
