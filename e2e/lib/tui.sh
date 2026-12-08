@@ -8,6 +8,7 @@
 # stands before the name.
 tui_icon_overview='◉'
 tui_icon_host='◎'
+tui_icon_network='◌'
 tui_icon_deployment='▤'
 tui_icon_platform='⚙'
 
@@ -47,7 +48,8 @@ tui_menu_open() {
 	tui_screen | grep -qE 'All areas|Alle Bereiche'
 }
 
-# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview or main/page: host/
+# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, network or
+# main/page: host/
 # users, groups, folders, proposals, changes, log, updates, stations or services; deployment/ stacks, runs,
 # containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule, hostnotify, storage
 # or areas. The titles are those of the language on the screen: the main point line shows Übersicht in German.
@@ -57,6 +59,7 @@ tui_place() {
 	tp_page=${1#*/}
 	case $1 in
 	overview) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' tp_page= ;;
+	network) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' tp_page= ;;
 	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
 	deployment/*) tp_icon=$tui_icon_deployment tp_title=Deployment ;;
 	platform/*) tp_icon=$tui_icon_platform tp_title='Platform|Plattform' ;;
@@ -85,7 +88,7 @@ tui_place() {
 	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
 	platform/storage) tp_sub='Storage|Speicher' ;;
 	platform/areas) tp_sub='Areas|Bereiche' ;;
-	overview) tp_sub= ;;
+	overview | network) tp_sub= ;;
 	*) fail "tui_place: unknown place '$1'" ;;
 	esac
 	# The text to click: the title of the language on the screen.

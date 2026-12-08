@@ -142,15 +142,23 @@ func (s Source) validate() error {
 	if !s.hasApt() {
 		return nil
 	}
+	return s.validateApt()
+}
+
+func (s Source) validateApt() error {
 	if len(s.URIs) == 0 || len(s.Suites) == 0 || len(s.Components) == 0 {
 		return fmt.Errorf("a source needs URIs, suites and components")
 	}
-	for _, u := range s.URIs {
+	uris, suites, err := s.aptForm(standInHost)
+	if err != nil {
+		return err
+	}
+	for _, u := range uris {
 		if err := checkURL(u); err != nil {
 			return err
 		}
 	}
-	for _, w := range slices.Concat(s.Suites, s.Components) {
+	for _, w := range slices.Concat(suites, s.Components) {
 		if !word.MatchString(w) {
 			return fmt.Errorf("%q is not a suite or component name", w)
 		}
@@ -181,12 +189,16 @@ func (s Source) files() []string {
 	return out
 }
 
-func (s Source) render(_ Recipe, backend string, _ map[string]string) ([]RenderedFile, error) {
+func (s Source) render(_ Recipe, backend string, values map[string]string) ([]RenderedFile, error) {
 	var b bytes.Buffer
 	switch {
 	case backend == "apt" && s.hasApt():
+		uris, suites, err := s.aptForm(values)
+		if err != nil {
+			return nil, err
+		}
 		fmt.Fprintf(&b, "Types: deb\nURIs: %s\nSuites: %s\nComponents: %s\nSigned-By: %s\n",
-			strings.Join(s.URIs, " "), strings.Join(s.Suites, " "), strings.Join(s.Components, " "), KeyPath(s.Name))
+			strings.Join(uris, " "), strings.Join(suites, " "), strings.Join(s.Components, " "), KeyPath(s.Name))
 		return []RenderedFile{{SourcePath(s.Name), b.Bytes()}, {KeyPath(s.Name), []byte(strings.TrimRight(s.Key, "\n") + "\n")}}, nil
 	case backend == "dnf" && s.hasRPM():
 		// Packages and the key are checked: gpgcheck=1 refuses a package that the key does not sign.

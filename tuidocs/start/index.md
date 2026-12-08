@@ -5,10 +5,11 @@ keywords: [areas, help, search]
 ---
 # Welcome
 
-The interface has four main points: Overview, Host, Deployment and Platform. Deployment appears only where it is switched on.
+The interface has the main points Overview, Host, Network, Deployment and Platform. Network appears only where a Tailscale client is found, Deployment only where it is switched on.
 
 - Overview shows how the host is doing.
 - Host manages the machine: Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services.
+- Network shows the state of Tailscale on this host.
 - Deployment holds the stacks: Stacks, Runs, Containers and Proposals, then the settings of the deploy service instances: Credentials, Maintenance window, Notifications, Webhooks and Backups.
 - Platform holds what applies to the whole host and this device: General, Schedule, Host channels, Storage and Areas.
 

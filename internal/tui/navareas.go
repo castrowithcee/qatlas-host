@@ -11,7 +11,7 @@ import (
 // The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
 // pages of the deploy service instances under Deployment, the System pages under Host and the other Settings pages
-// under Platform. The Overview is a screen and an area alike; the stack detail stands under Deployment > Stacks
+// under Platform. The Overview and Network are a screen and an area alike; the stack detail stands under Deployment > Stacks
 // with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
@@ -23,6 +23,7 @@ func areas() []kittui.Area {
 	return []kittui.Area{
 		{ID: areaOverview, Title: textAreaOverview},
 		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs()},
+		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
 		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
 	}
@@ -71,8 +72,8 @@ func (m *Model) place(area, page kittui.TextID) string {
 // areaOf is the area of the tab line the screen stands under.
 func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	switch screen {
-	case areaOverview:
-		return areaOverview
+	case areaOverview, areaNetwork:
+		return screen
 	case areaSystem:
 		return areaHost
 	case areaSettings:

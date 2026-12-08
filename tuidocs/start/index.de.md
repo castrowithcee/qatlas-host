@@ -4,10 +4,11 @@ keywords: [Bereiche, Hilfe, Suche]
 ---
 # Willkommen
 
-Die Oberfläche hat vier Hauptpunkte: Übersicht, Host, Deployment und Plattform. Deployment erscheint nur dort, wo es eingeschaltet ist.
+Die Oberfläche hat die Hauptpunkte Übersicht, Host, Netzwerk, Deployment und Plattform. Netzwerk erscheint nur dort, wo ein Tailscale-Client gefunden wird, Deployment nur dort, wo es eingeschaltet ist.
 
 - Übersicht zeigt, wie es dem Host geht.
 - Host verwaltet die Maschine: Benutzer, Gruppen, Ordner, Vorschläge, Änderungen, Protokoll, Updates, Leitstellen und Dienste.
+- Netzwerk zeigt den Zustand von Tailscale auf diesem Host.
 - Deployment hält die Stacks: Stacks, Läufe, Container und Vorschläge, dann die Einstellungen der Instanzen des Deploy-Dienstes: Zugangsdaten, Wartungsfenster, Benachrichtigungen, Webhooks und Backups.
 - Plattform hält, was für den ganzen Host und dieses Gerät gilt: Allgemein, Zeitplan, Kanäle des Hosts, Speicher und Bereiche.
 

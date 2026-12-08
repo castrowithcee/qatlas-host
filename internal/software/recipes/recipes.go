@@ -1,6 +1,5 @@
 // Package recipes holds the recipes of this build as Go data, each with its templates embedded. A recipe is
-// built from the blocks of package recipe only. The production list is empty until the first tool gets its
-// recipe; the test recipe is part of a build only when the build asks for it.
+// built from the blocks of package recipe only. The test recipe is part of a build only when the build asks for it.
 package recipes
 
 import (
@@ -35,7 +34,7 @@ func Default() *recipe.Registry {
 // NewRegistry returns the registry of the production recipes and, when testPackage is not empty, the test
 // recipe for that package.
 func NewRegistry(testPackage string) (*recipe.Registry, error) {
-	var list []recipe.Recipe
+	list := []recipe.Recipe{DockerRecipe(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), FZF(), MC(), Micro()}
 	if testPackage != "" {
 		list = append(list, TestRecipe(testPackage))
 	}

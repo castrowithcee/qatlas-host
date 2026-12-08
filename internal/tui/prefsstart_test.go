@@ -37,7 +37,10 @@ func TestStoredStartAreasLoadOnTheirNewArea(t *testing.T) {
 
 // The choice of the start area in General offers the areas of the tab line and nothing else.
 func TestStartChoiceOffersTheAreasOfTheTabLine(t *testing.T) {
-	want := []string{"overview", "host", "deployment", "platform"}
+	want := []string{"overview", "host", "network", "deployment", "platform"}
+	if len(areas()) != len(want) {
+		t.Fatalf("the tab line has %d areas, want %d", len(areas()), len(want))
+	}
 	for i, a := range areas() {
 		if string(a.ID) != want[i] {
 			t.Errorf("area %d is %q, want %q", i, a.ID, want[i])

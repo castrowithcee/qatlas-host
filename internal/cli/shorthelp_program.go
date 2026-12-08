@@ -15,7 +15,7 @@ Example:
 
 	"tui": `tui opens the terminal interface. 'qhost' without a command at a terminal opens it too.
 
-- It has four main points, switched with the left and right keys on the tab line or with the menu (m): Overview, Host, Deployment and Platform. ? opens the help, r reads the service again, q quits.
+- Its main points are switched with the left and right keys on the tab line or with the menu (m): Overview, Host, Network (only where a Tailscale client is found), Deployment and Platform. ? opens the help, r reads the service again, q quits.
 - Every action first asks; the mouse works too, with a click doing what the key does.
 - It needs a terminal on standard input and output. Root and administrators in the group qhost may open it; without sudo a change shows its sudo command and runs it after y.
 - Device preferences are in ~/.qatlas/qhost/tui.yaml, changed under Platform > General.

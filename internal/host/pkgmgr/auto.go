@@ -43,6 +43,8 @@ type AutoUpdates struct {
 	Installed bool   `json:"installed"`
 	// Timers are the timers the automatic run needs, in the order of AutoSpec.Timers.
 	Timers []TimerState `json:"timers"`
+	// Variants are the timers of AutoSpec.Variants, in that order, empty for a backend without any.
+	Variants []TimerState `json:"variants,omitempty"`
 	// Periodic holds the values of the system's own settings file that decide whether the run happens, by key.
 	Periodic map[string]string `json:"periodic,omitempty"`
 	// PackageConfig is set when the package's own configuration file exists. qhost never changes it.
@@ -68,20 +70,49 @@ type AutoSpec struct {
 	// Timers must be enabled and running; RunTimer, one of them, starts the upgrade at the time of the place.
 	Timers   []string
 	RunTimer string
+	// Variants are timers of the same package that run the same job in another way. The setup stops and disables
+	// the ones that are on, so that the updates are not installed twice, and the undo puts them back.
+	Variants []string
 	// Install and Remove are the commands for Package, non-interactive and waiting for the lock of the package manager.
 	Install, Remove []string
 	// Files returns the files of qhost, among them the drop-in of RunTimer with the given OnCalendar value.
 	Files func(set AutoSettings, calendar string) []AutoFile
 }
 
+// autoSpecs are the setups of all backends that have automatic updates.
+var autoSpecs = map[string]AutoSpec{"apt": aptAutoSpec, "dnf": dnfAutoSpec}
+
 // AutoPaths lists the files qhost may have written for automatic updates on any supported system, for the
 // removal.
 func AutoPaths() []string {
 	var paths []string
-	for _, f := range aptAutoSpec.Files(AutoSettings{Select: SelectAll}, "x") {
+	for _, name := range []string{"apt", "dnf"} {
+		paths = append(paths, AutoPathsOf(name)...)
+	}
+	return paths
+}
+
+// AutoPathsOf lists the files qhost writes for automatic updates with the backend of that name.
+func AutoPathsOf(backend string) []string {
+	var paths []string
+	for _, f := range autoSpecs[backend].Files(AutoSettings{Select: SelectAll}, "x") {
 		paths = append(paths, f.Path)
 	}
 	return paths
+}
+
+// RunSwitch reports whether the system's own setting switches the automatic run on, and whether it is known.
+// The setting is APT::Periodic::Unattended-Upgrade on apt and apply_updates on dnf.
+func (a AutoUpdates) RunSwitch() (on, known bool) {
+	if v, ok := a.Periodic["apply_updates"]; ok {
+		switch strings.ToLower(v) {
+		case "yes", "true", "1", "on":
+			return true, true
+		}
+		return false, true
+	}
+	v, ok := a.Periodic["Unattended-Upgrade"]
+	return ok && v != "" && v != "0", ok
 }
 
 // ErrNoAuto marks a host without a backend for automatic updates.

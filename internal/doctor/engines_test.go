@@ -27,6 +27,10 @@ func TestNoDockerGroupIsInfoAndTheRestIsUnchecked(t *testing.T) {
 	f.want("engines-group", kit.SeverityInfo)
 	f.want("engines-active", kit.SeverityUnchecked)
 	f.want("engines-socket", kit.SeverityUnchecked)
+	got, err := f.env.checkDockerGroup(context.Background())
+	if err != nil || len(got) != 1 || !strings.Contains(got[0].NextStep, "qhost software install docker") {
+		t.Fatalf("the next step does not name the recipe: %+v %v", got, err)
+	}
 }
 
 func TestHealthySystemEngine(t *testing.T) {
