@@ -126,6 +126,11 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
+	if be := pkgmgr.BackendName(a.env); be != "" && !rec.InstallableOn(be) {
+		return Plan{}, Refusef("%s cannot be installed on this system: its package is not in the package sources of this system "+
+			"(on RHEL, Rocky Linux and AlmaLinux it is only in EPEL, which qhost does not set up). "+
+			"Install it yourself, then take it over with qhost software take-over %s", rec.Name, rec.Name)
+	}
 	run := &recipeRun{}
 	var parts []recipePart
 	wroteFile := false

@@ -28,6 +28,7 @@ func Fail2ban() recipe.Recipe {
 			EN: "Blocks addresses that fail to log in again and again. The blocks of its SSH protection are kept in their own nftables table, not among the ufw rules. Jails and files of an existing fail2ban stay as they are, qhost only adds its own file.",
 			DE: "Sperrt Adressen, die immer wieder falsche Anmeldungen versuchen. Die Sperren seines SSH-Schutzes stehen in einer eigenen nftables-Tabelle, nicht zwischen den ufw-Regeln. Jails und Dateien eines vorhandenen fail2ban bleiben, qhost ergänzt nur seine eigene Datei.",
 		},
+		Backends: []string{"apt"}, // RHEL family: EPEL only
 		Settings: []recipe.Setting{
 			{Key: "sshd", Kind: tui.FieldChoice, Choices: []string{"on", "off"}, Default: "on",
 				Label: recipe.Text{EN: "Protect SSH", DE: "SSH schützen"},

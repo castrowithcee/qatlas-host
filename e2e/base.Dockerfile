@@ -29,8 +29,10 @@ RUN apt-get update \
 # like the Debian archive so that apt and unattended-upgrades treat bookworm-security as security updates. e2e/lib
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
-# the regular suite only. The packages of the recipe fail2ban sit there too, not installed: only those the image
-# lacks are downloaded, so no installed package gets an update, and with the recommendations, as apt installs them.
+# the regular suite only. So are dummy packages restic and borgbackup, for the recipes of these tools: the real
+# packages and their dependencies cannot be fetched without the internet. The Rocky source below has none. The
+# packages of the recipe fail2ban sit there too, not installed: only those the image lacks are downloaded, so no
+# installed package gets an update, and with the recommendations, as apt installs them.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
@@ -41,7 +43,8 @@ RUN set -eu; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
+		"restic 0.14.0 $repo/pool/updates" "borgbackup 1.2.4 $repo/pool/updates"; do \
 		set -- $spec; \
 		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
 		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
@@ -101,7 +104,8 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # A package source on disk for the update tests, since the host has no internet when they run: the counterpart of the
 # Debian one above. Dummy packages in two versions: the old ones are installed, the new ones sit in the repository
 # /srv/e2e-rpm, where an advisory (updateinfo.xml) names qhost-e2e-security 1.1 as a security update. A third dummy
-# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. e2e/lib writes the .repo file,
+# package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. restic and borgbackup have no
+# dummy here: on this family they are only in EPEL, and the recipes refuse to install. e2e/lib writes the .repo file,
 # so the source is off until a test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
 RUN set -eu; \

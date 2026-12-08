@@ -272,6 +272,9 @@ func Default() *Registry {
 	if err := RegisterRecipeActions(r, RecipeHost{Env: pkgmgr.SystemEnv(), Services: hostservices.Reader{}, Recipes: recipes.Default()}); err != nil {
 		panic(err)
 	}
+	if err := registerTmuxConfigAction(r, DefaultUserHost().Accounts); err != nil {
+		panic(err)
+	}
 	if err := registerFail2banActions(r); err != nil {
 		panic(err)
 	}
