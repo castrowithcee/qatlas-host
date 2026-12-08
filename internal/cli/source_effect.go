@@ -27,6 +27,8 @@ type sourceEffect struct {
 	missing     bool
 	perms       *permPlan
 	fingerprint string
+	// selinux is the mode of SELinux where it is active, in which adding labels the folder.
+	selinux string
 }
 
 // permissionsChanged is the number of paths the permission plan changes.
@@ -67,11 +69,13 @@ func newSourceEffect(res control.SourceInspectResult, perms *permPlan) (*sourceE
 		Included []string `json:"included,omitempty"`
 		Changed  int      `json:"changed"`
 		Summary  []string `json:"summary"`
-	}{res.Case, missing, files, left, included, changed, summary})
+		// SELinux is the line of the preview on the SELinux label; a host without SELinux keeps the effect it had.
+		SELinux []string `json:"selinux,omitempty"`
+	}{res.Case, missing, files, left, included, changed, summary, stackFolderSELinuxLines(res.Path)})
 	if err != nil {
 		return nil, folderFailure("cannot fingerprint the effect of the folder", err)
 	}
-	return &sourceEffect{missing: missing, perms: perms, fingerprint: fp}, nil
+	return &sourceEffect{missing: missing, perms: perms, fingerprint: fp, selinux: activeSELinuxMode()}, nil
 }
 
 // inspectEffect plans the permissions of the folder of res like source add and returns the effect. A rejected
@@ -106,6 +110,9 @@ func effectFields(format output.Format, e *sourceEffect) []output.Field {
 				fields = append(fields, output.Field{Name: "permission", Value: strings.TrimSpace(l)})
 			}
 		}
+	}
+	if e.selinux != "" {
+		fields = append(fields, output.Field{Name: "selinux", Value: e.selinux})
 	}
 	return append(fields, output.Field{Name: "effect", Value: e.fingerprint})
 }
