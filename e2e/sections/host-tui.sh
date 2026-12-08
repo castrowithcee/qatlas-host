@@ -1373,6 +1373,8 @@ scenario_tui_netbird() {
 	if out=$(as_admin 'sudo qhost software install netbird --confirm 2>&1'); then fail "a second install succeeded: $out"; fi
 
 	step 'software remove stops the stack, and with the interface gone the Network area goes too'
+	# the configure above rolled the stack out again, and a stop waits for no run
+	wait_for 'the run of the stack netbird to end' 180 stack_free netbird
 	out=$(as_admin 'sudo qhost software remove netbird --confirm 2>&1') || fail "software remove netbird failed: $out"
 	docker exec "$host" sh -c 'ip link del wt0'
 	wait_for 'no NetBird client container to run' 120 nb_stopped
