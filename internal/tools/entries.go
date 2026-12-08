@@ -239,6 +239,9 @@ var entries = []Entry{
 		"host usage-history-settings set"),
 	hostCmd("usage.history.settings", ClassRead, "Show whether the history of the host load is on and how long each resolution is kept.", none,
 		"host usage-history-settings show"),
+	hostCmd("control.redeem", ClassChange, "Couple this host as a control station to the host that made the token a person pasted: check its host key "+
+		"against the token, hand over the public key of this instance and keep the pairing. Answers address, port, id, role and host key.",
+		object([]string{"token"}, props{"token": str()}), "control redeem"),
 	hostCmd("station.list", ClassRead, "List the control stations that may reach this host over SSH: id, role, fingerprint of the key and time of the latest access in the action log.", none, "control list"),
 	hostCmd("storage", ClassRead, "Show every store of the host service: its size, its oldest entry and how long it keeps its data.", none, "storage show"),
 	hostCmd("storage.cleanup", ClassChange, "Apply the retention of every store of the host service at once and compact the history database. Deletes only what the retention would delete anyway.", none, "storage clean"),

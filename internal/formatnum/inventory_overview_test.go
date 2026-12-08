@@ -52,6 +52,8 @@ var overview = map[string]struct {
 	".qatlas/qhost/<stack>.yaml (format 1, read and upgraded)":                          {Reason: "the settings of a stack live in its stack folder, not in a state folder"},
 	"journal/<id>.json":                                                                 {Reason: "the journal is below /var/lib/qhost-host, root 0700, which no service may read"},
 	"stacks-repo.json (earlier format, read for the transition)":                        {Reason: "a format of an earlier release that is only read"},
+	"control-pairings.json":                                                             {Reason: "the hosts this instance is coupled to; no list or storage view shows them yet"},
+	"control-key.json":                                                                  {Reason: "the permanent SSH key of this instance as a control station; it is never listed or measured"},
 }
 
 // stringLiterals returns every string literal of the non-test sources in the packages below internal/.

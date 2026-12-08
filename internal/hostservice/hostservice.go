@@ -230,6 +230,7 @@ type server struct {
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
 	vault  *hostvault.Store
+	redeem redeemState
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel
@@ -421,7 +422,9 @@ func (s *server) dispatch(uid uint32, raw []byte) (fields auditlog.Fields, code 
 	}
 	fields.Action = s.actions[req.Command]
 	c := &call{uid: uid, args: req.Args}
-	if resp = s.run(cmd, c); resp.Error != nil {
+	resp = s.run(cmd, c)
+	fields.Station = c.station
+	if resp.Error != nil {
 		return fields, resp.Error.Code, resp, true, c.stream
 	}
 	if c.change != nil {

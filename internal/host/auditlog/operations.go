@@ -15,6 +15,9 @@ const (
 	// or the root helper failed. A pairing without a valid invitation or with a key that is not accepted is
 	// OperationControlRefuse. Both name the station, never the key.
 	OperationControlPair = "control.pair"
+	// OperationControlRedeem is the redemption of a token on the control station: the result and the id of the
+	// station, never the token or a key.
+	OperationControlRedeem = "control.redeem"
 
 	// OperationHostChange is a change of the host that root made with a registered action. Its entry names
 	// the human behind sudo as the client and the action in Host, never an argument.
@@ -72,6 +75,7 @@ var knownOperations = map[string]bool{
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperStationSweep: true, OperationControlPair: true,
+	OperationControlRedeem: true,
 }
 
 // KnownOperation reports whether action is one of the Operation constants.
