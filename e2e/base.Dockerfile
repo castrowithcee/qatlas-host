@@ -197,8 +197,9 @@ CMD ["/bin/sh", "-c", "mount --make-rshared / && exec /sbin/init"]
 # Simulated host of the RHEL family without Docker, for the recipe Docker: the host above with Docker CE taken out
 # again and the group docker gone. The five packages of the recipe stay on disk as the package source of Docker that
 # the recipe writes: /srv/e2e-docker/linux/rhel/<release>/<arch>/stable, served for download.docker.com by the
-# section docker. Their dependencies are in the image already. The packages keep the signature of Docker, which
-# the RPM key of the recipe checks.
+# section docker. Their dependencies are in the image already, so the repositories of the distribution go as on
+# Debian: the host reaches no package source of the internet when the tests run. The packages keep the signature
+# of Docker, which the RPM key of the recipe checks.
 FROM host-rocky AS host-rocky-nodocker
 
 RUN set -eu; \
@@ -207,10 +208,11 @@ RUN set -eu; \
 	dnf download --destdir "$repo" docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin; \
 	createrepo_c -q "$repo"; \
 	rpm -e $(rpm -qa 'docker-*' containerd.io); \
-	rm -rf /var/lib/docker /var/lib/containerd /etc/docker /etc/yum.repos.d/docker-ce.repo \
+	rm -rf /var/lib/docker /var/lib/containerd /etc/docker \
 		/etc/systemd/system/multi-user.target.wants/docker.service /etc/systemd/system/multi-user.target.wants/containerd.service; \
 	(getent group docker >/dev/null && groupdel docker || true); \
-	dnf clean all
+	dnf clean all; \
+	rm -f /etc/yum.repos.d/*.repo
 
 # Git platform: SSH access limited to git-shell with a key (account git, and qhost as a second name for it so
 # the service reaches the repository by a URL without a user part), bare repositories under /srv/git.
