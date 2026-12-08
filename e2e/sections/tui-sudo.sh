@@ -84,7 +84,7 @@ scenario_tui_sudo() {
 	wait_for 'the single container' 30 health_is "$sa_single" healthy
 	sa_started=$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$sa_single")
 	tui_area deployment/containers
-	tui_wait '(Containers)' 10
+	tui_wait containers 10 tui_page_shown
 	tui_wait "$sa_single" 15
 	tui_send Home
 	tui_walk_down "$sa_single" tui_ct_cursor_on "$sa_single"

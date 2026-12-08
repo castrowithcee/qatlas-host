@@ -871,7 +871,7 @@ scenario_tui_containers_engine() {
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_area deployment/containers
-	tui_wait '(Containers)' 10
+	tui_wait containers 10 tui_page_shown
 	tui_wait "Engine $tc_engine" 30
 	tui_wait 'Engine system' 30
 	tui_send Home

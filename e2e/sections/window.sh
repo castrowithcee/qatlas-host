@@ -607,7 +607,7 @@ scenario_tui() {
 	wait_for 'the single container' 30 health_is "$single" healthy
 	tui_send Escape
 	tui_area deployment/containers
-	tui_wait '(Containers)' 10
+	tui_wait containers 10 tui_page_shown
 	tui_wait 'single containers' 15
 	running_seen=0 stopped_seen=0
 	tui_screen | grep -qE " $single +ok " && running_seen=1
@@ -689,7 +689,7 @@ scenario_tui() {
 	wait_for 'the foreign container' 30 health_is "$foreign" healthy
 	tui_send Escape
 	tui_area deployment/containers
-	tui_wait '(Containers)' 10
+	tui_wait containers 10 tui_page_shown
 	tui_wait 'foreign project demo-foreign-tui' 15
 	# ct_action presses the action key $1 on the row of $foreign (the group order depends on the language, so the
 	# cursor is found by name), confirms the question that starts with $2 and closes the result sheet of the
@@ -705,7 +705,7 @@ scenario_tui() {
 		tui_wait "$3 finished: 1 ok, 0 failed" 60
 		tui_has "$foreign" || fail "the result sheet of $3 does not name $foreign: $(tui_screen)"
 		tui_send Escape
-		tui_wait '(Containers)' 10
+		tui_wait containers 10 tui_page_shown
 	}
 	# ct_expect waits without a key press for the row of $foreign to show the state $1 and checks the engine state $2.
 	ct_expect() {
@@ -743,7 +743,7 @@ scenario_tui() {
 	tui_send Escape
 	tui_wait 'STARTED' 10
 	tui_area deployment/stacks
-	tui_wait '(Stacks)' 10
+	tui_wait stacks 10 tui_page_shown
 	# The tab line has the focus while the footer offers "previous area"; Right and Left switch the main point
 	# and open it on the page it showed last. The content shows the page: the Stacks list has the CURRENT
 	# column, Runs the STARTED column, and Platform opens on General.

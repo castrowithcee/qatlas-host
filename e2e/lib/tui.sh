@@ -114,6 +114,16 @@ tui_area() {
 	sleep 0.3
 }
 
+# tui_page_shown tells whether the page $1 (containers or stacks) is shown, by the head row of its list in either
+# language: the selected sub-tab is marked by its style alone.
+tui_page_shown() {
+	case $1 in
+	containers) tui_screen | grep -qE 'NAME .*(UPTIME|LAUFZEIT)' ;;
+	stacks) tui_screen | grep -qE 'STACK .*(CURRENT|VERSION)' ;;
+	*) fail "tui_page_shown: unknown page '$1'" ;;
+	esac
+}
+
 # tui_main_shown tells whether the main point $1 (host, deployment or platform; any other has no sub-tabs) is
 # shown, by the line under the main point line: the sub-tab line of that main point, which names its first two
 # pages, or the rule under the main point line where the main point has no sub-tabs.
