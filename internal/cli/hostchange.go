@@ -71,6 +71,14 @@ func recordChange(a hostchange.AuditEntry) error {
 	return err
 }
 
+// liveRunner is the runner of 'host apply': the output of long commands, such as an update, appears on w while
+// they run.
+func (e changeEnvironment) liveRunner(j *hostchange.Journal, w io.Writer) *hostchange.Runner {
+	r := e.runner(j)
+	r.Live = w
+	return r
+}
+
 func (e changeEnvironment) runner(j *hostchange.Journal) *hostchange.Runner {
 	return &hostchange.Runner{
 		Registry: e.registry(), Journal: j, Exec: e.exec, Now: e.now, SudoUID: e.sudoUID(), Record: e.record,
@@ -211,6 +219,12 @@ func previewChange(c *cobra.Command, program *cobracli.Program, def hostchange.D
 }
 
 func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration, unconfirmed error) error {
+	return applyChangeWith(c, program, secrets, args, revertAfter, unconfirmed, nil)
+}
+
+// applyChangeWith is applyChange with fields that join the report only if the change stands.
+func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, revertAfter time.Duration,
+	unconfirmed error, standing []output.Field) error {
 	def, ok := changeEnv.registry().Lookup(args[0])
 	if !ok {
 		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
@@ -238,7 +252,7 @@ func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Re
 	if err != nil {
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
-	runner := changeEnv.runner(journal)
+	runner := changeEnv.liveRunner(journal, c.ErrOrStderr())
 	runner.RevertAfter = revertAfter
 	res, err := runner.Apply(c.Context(), args[0], args[1:], secret)
 	if err != nil {
@@ -251,7 +265,10 @@ func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Re
 		}
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
-	return finishChange(c, program, res)
+	if res.Entry.Result != hostchange.ResultApplied {
+		standing = nil
+	}
+	return finishChange(c, program, res, standing...)
 }
 
 func newHostUndoCommand(program *cobracli.Program) *cobra.Command {

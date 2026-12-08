@@ -331,3 +331,20 @@ func checkStationList(t *testing.T, res control.StationListResult, fingerprint s
 		t.Fatalf("second = %+v", b)
 	}
 }
+
+func TestAnInvitationLineIsNoStationOfTheHostService(t *testing.T) {
+	e := start(t, stationUID)
+	inv := stationkeys.Invitation{ID: "invited", Expires: time.Now().Add(time.Hour), Key: "AAAAC3NzaC1lZDI1NTE5AAAAIExampleExampleExample00"}
+	if err := os.WriteFile(e.keysFile, []byte(inv.Line()+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var out json.RawMessage
+	wantCode(t, ask(context.Background(), e.endpoint, "invited", control.StatusCommand, nil, &out), control.CodeNotAllowed)
+	if out != nil {
+		t.Fatalf("an invitation got an answer: %s", out)
+	}
+	keys, err := stationkeys.Read(filepath.Dir(filepath.Dir(e.keysFile)), uint32(os.Getuid()))
+	if err != nil || len(keys) != 0 {
+		t.Fatalf("keys = %v, err = %v", keys, err)
+	}
+}

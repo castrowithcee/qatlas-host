@@ -1,0 +1,47 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
+  (Overview)  Update rules   Backup   Compose   Check   
+────────────────────────────────────────────────────────
+      [ B back to before update ] [ u update ] [ o log ]
+  ╔═ Actions ════════════════════════════════════════╗  
+  ║ / search…                                        ║  
+  ║                                                  ║  
+  ║ This screen                                      ║  
+  ║ > u          update                              ║  
+  ║ >            Moves the stack to the newest       ║  
+╭─║ >            versions its rules allow.           ║─╮
+│ ║   G          check registries                    ║ │
+│ ║              Looks for newer images of the stack ║ │
+╰─║              at the registries.                  ║─╯
+╭─║   B          back to before up…                  ║─╮
+│ ║              Returns the stack to the state      ║ │
+╰─║              before its last update.             ║─╯
+╭─║   e          edit                                ║─╮
+│ ║              Edits the selected item.            ║ │
+│ ║   b          backup                              ║ │
+│ ║              Opens the backup settings of the    ║ │
+│ ║              stack.                              ║ │
+│ ║   p          compose                             ║ │
+│ ║              Opens the compose file settings of  ║ │
+│ ║              the stack.                          ║ │
+│ ║   H          checks                              ║ │
+│ ║              Opens the checks that decide        ║ │
+╰─║              whether the stack runs well.        ║─╯
+╭─║   s          clear settings                      ║─╮
+│ ║              Removes all settings of the stack   ║ │
+│ ║              after asking.                       ║ │
+│ ║   o          log                                 ║ │
+│ ║              Shows the output of the container,  ║ │
+│ ║              or of the whole stack.              ║ │
+│ ║   I          files                               ║ │
+│ ║              Opens the files of the stack        ║ │
+│ ║              folder.                             ║ │
+│ ║   n          add                                 ║ │
+│ ║              Creates a new item.                 ║ │
+╰─║   d          remove                              ║─╯
+╭─║              Deletes the selected item, after    ║─╮
+│ ║ 1-11 of 28                                       ║ │
+│ ║                                                  ║ │
+╰─║ enter run  / search  esc/k close    ↑ up  ↓ down ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+G check registries  R reload  q quit  ? help  k actions 

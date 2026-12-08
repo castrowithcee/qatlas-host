@@ -1,0 +1,80 @@
+package roothelper
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"regexp"
+	"time"
+)
+
+// StationKeys changes the key file of the control station account, the only file a task writes. The command line
+// gives the helper the one of the host changes, so the file is written one way for all; tests replace it.
+type StationKeys interface {
+	// Pair replaces the invitation of the station id by its line with the ssh-ed25519 public key blob, while the
+	// invitation is valid at now. It returns ErrNoInvitation or ErrKeyInUse for a refusal.
+	Pair(id, key string, now time.Time) error
+	// Sweep removes the invitations that have expired at now and returns the ids of their stations.
+	Sweep(now time.Time) ([]string, error)
+}
+
+// The refusals of station-pair; nothing is changed after either.
+var (
+	ErrNoInvitation = errors.New("no valid invitation of the control station")
+	ErrKeyInUse     = errors.New("the key file holds the key already")
+)
+
+// StationSweep is the result of station-sweep.
+type StationSweep struct {
+	// Removed are the ids of the stations whose expired invitations are gone.
+	Removed []string `json:"removed"`
+}
+
+type stationPairArgs struct {
+	ID  string `json:"id"`
+	Key string `json:"key"`
+}
+
+var (
+	// stationIDPattern is the form of the id of a control station.
+	stationIDPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,31}$`)
+	// ed25519Pattern is the form of the base64 blob of an ssh-ed25519 public key; the writer checks the key itself.
+	ed25519Pattern = regexp.MustCompile(`^AAAAC3NzaC1lZDI1NTE5AAAAI[A-Za-z0-9+/]{43}$`)
+)
+
+// maxSwept bounds the ids of one sweep; the key file has room for fewer.
+const maxSwept = 1000
+
+func (h *Helper) stationPair(_ context.Context, raw json.RawMessage) (any, error) {
+	var a stationPairArgs
+	if decodeStrict(raw, &a) != nil || !stationIDPattern.MatchString(a.ID) || !ed25519Pattern.MatchString(a.Key) {
+		return nil, errInvalid
+	}
+	if h.Stations == nil {
+		return nil, errors.New("no way to change the key file of the control stations")
+	}
+	if err := h.Stations.Pair(a.ID, a.Key, h.Now()); err != nil {
+		return nil, err
+	}
+	return struct{}{}, nil
+}
+
+func (h *Helper) stationSweep(_ context.Context, raw json.RawMessage) (any, error) {
+	if len(raw) > 0 && decodeStrict(raw, &struct{}{}) != nil {
+		return nil, errInvalid
+	}
+	if h.Stations == nil {
+		return nil, errors.New("no way to change the key file of the control stations")
+	}
+	removed, err := h.Stations.Sweep(h.Now())
+	if err != nil {
+		return nil, err
+	}
+	res := StationSweep{Removed: []string{}}
+	for _, id := range removed {
+		if stationIDPattern.MatchString(id) && len(res.Removed) < maxSwept {
+			res.Removed = append(res.Removed, id)
+		}
+	}
+	return res, nil
+}

@@ -45,7 +45,10 @@ func TestDecodeStrictRefusesWhatTheTypeDoesNotHold(t *testing.T) {
 
 func TestStationShellTakesOnlyTheForcedCommandOfAValidID(t *testing.T) {
 	for _, id := range []string{"a", "example-station", strings.Repeat("a", 32)} {
-		if got, ok := StationShellID([]string{"-c", StationCommand(id)}); !ok || got != id {
+		if got, ok := StationShellArgs([]string{"-c", StationCommand(id)}); !ok || strings.Join(got, " ") != "control serve "+id {
+			t.Errorf("%s: %q, %v", id, got, ok)
+		}
+		if got, ok := StationShellArgs([]string{"-c", StationInvitationCommand(id)}); !ok || strings.Join(got, " ") != "control pair "+id {
 			t.Errorf("%s: %q, %v", id, got, ok)
 		}
 	}
@@ -73,9 +76,13 @@ func TestStationShellTakesOnlyTheForcedCommandOfAValidID(t *testing.T) {
 		"quote":            {"-c", cmd + "'"},
 		"leading space":    {"-c", " " + cmd},
 		"tab":              {"-c", StationProgram + " control serve\texample-station"},
+		"pair without id":  {"-c", StationProgram + " control pair "},
+		"pair extra":       {"-c", StationInvitationCommand("example-station") + " more"},
+		"pair bad id":      {"-c", StationInvitationCommand("Example")},
+		"other verb":       {"-c", StationProgram + " control remove example-station"},
 	} {
-		if id, ok := StationShellID(args); ok {
-			t.Errorf("%s: accepted %q", name, id)
+		if got, ok := StationShellArgs(args); ok {
+			t.Errorf("%s: accepted %q", name, got)
 		}
 	}
 }

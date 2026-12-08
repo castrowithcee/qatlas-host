@@ -324,3 +324,22 @@ func TestMergeWithDockerComposeKeepsTheNetworksOfTheService(t *testing.T) {
 		})
 	}
 }
+
+func TestCandidatesListEveryServiceWithTheReasonItCannotJoin(t *testing.T) {
+	compose := "services:\n  host:\n    image: a\n    network_mode: host\n  side:\n    image: a\n    network_mode: service:host\n" +
+		"  box:\n    image: a\n    network_mode: container:other\n  ok:\n    image: a\n"
+	st, _, _ := newStack(t, compose)
+	got, err := Candidates(st)
+	if err != nil || len(got) != 4 {
+		t.Fatalf("Candidates = %v, %v", got, err)
+	}
+	for i, want := range []string{"container:other", "network_mode: host", "", "service:host"} {
+		c := got[i]
+		if want == "" && c.Reason != "" || !strings.Contains(c.Reason, want) || strings.HasPrefix(c.Reason, ErrNotJoinable.Error()) {
+			t.Errorf("candidate %d = %+v, want reason with %q and without the error prefix", i, c, want)
+		}
+	}
+	if got[2].Service != "ok" {
+		t.Errorf("order = %v", got)
+	}
+}

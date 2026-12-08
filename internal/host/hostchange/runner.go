@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"strings"
 	"time"
 )
@@ -50,6 +51,9 @@ type Runner struct {
 	// OrderRevert sets up the order that takes back the change of a journal id at the given time; a change with a
 	// deadline is refused without it.
 	OrderRevert func(ctx context.Context, journalID string, at time.Time) error
+	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
+	// keeps the output out of sight, as for every other plan.
+	Live io.Writer
 }
 
 // Apply runs an action. An error means nothing was changed; a change that failed or was taken back is a
@@ -154,6 +158,31 @@ func (r *Runner) undoLocked(ctx context.Context, journalID string) (Result, erro
 	return res, nil
 }
 
+// capture records the previous state and then lets the plan fix the commands that depend on it (Plan.Resolve).
+// An error means nothing was changed.
+func (j *job) capture(ctx context.Context, scrub func(string) string) (prev json.RawMessage, err error) {
+	if j.plan.Capture != nil {
+		if prev, err = j.plan.Capture(ctx); err != nil {
+			if ref, ok := isRefusal(err); ok {
+				return nil, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override}
+			}
+			return nil, fmt.Errorf("record the previous state: %s", scrub(err.Error()))
+		}
+	}
+	if j.plan.Resolve == nil {
+		return prev, nil
+	}
+	if j.plan.Commands, err = j.plan.Resolve(ctx); err != nil {
+		return nil, fmt.Errorf("resolve the commands: %s", scrub(err.Error()))
+	}
+	for _, c := range j.plan.Commands {
+		if err := validateCommand(c); err != nil {
+			return nil, err
+		}
+	}
+	return prev, nil
+}
+
 type job struct {
 	action     string
 	args       []string
@@ -187,15 +216,12 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	var prev json.RawMessage
-	if j.plan.Capture != nil {
-		if prev, err = j.plan.Capture(ctx); err != nil {
-			if ref, ok := isRefusal(err); ok {
-				return Result{}, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override}
-			}
-			return Result{}, fmt.Errorf("record the previous state: %s", scrub(err.Error()))
-		}
+	ctx = withEntryID(ctx, id)
+	prev, err := j.capture(ctx, scrub)
+	if err != nil {
+		return Result{}, err
 	}
+	scrub = scrubber(j.plan.Commands, j.plan.Redact, j.secret)
 	e := Entry{
 		ID: id, Time: now, Action: j.action, Args: j.args, Sentence: j.plan.Sentence,
 		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID,
@@ -207,7 +233,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		return Result{}, fmt.Errorf("write the journal: %w", err)
 	}
 
-	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub)
+	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub, j.plan.Live)
 	if j.plan.Seal != nil && (problem == "" || failed > 0) {
 		if sealed, serr := j.plan.Seal(ctx); serr != nil {
 			if problem == "" {
@@ -291,7 +317,7 @@ func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub
 			return err.Error()
 		}
 	}
-	if problem, _ := r.runCommands(ctx, plan.Commands, scrub); problem != "" {
+	if problem, _ := r.runCommands(ctx, plan.Commands, scrub, false); problem != "" {
 		return problem
 	}
 	if plan.Check != nil {
@@ -304,9 +330,9 @@ func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub
 
 // runCommands runs the commands in order and stops at the first failure; it returns the problem and the index
 // of the failed command, or "" and -1.
-func (r *Runner) runCommands(ctx context.Context, cmds []Command, scrub func(string) string) (string, int) {
+func (r *Runner) runCommands(ctx context.Context, cmds []Command, scrub func(string) string, live bool) (string, int) {
 	for i, c := range cmds {
-		out, err := r.Exec.Run(ctx, c)
+		out, err := r.runOne(ctx, c, live)
 		if err != nil {
 			text := fmt.Sprintf("command %d (%s) failed: %v", i+1, c.Display(), err)
 			if tail := strings.TrimSpace(string(out)); tail != "" {
@@ -319,6 +345,19 @@ func (r *Runner) runCommands(ctx context.Context, cmds []Command, scrub func(str
 		}
 	}
 	return "", -1
+}
+
+// runOne runs a command, showing its output while it runs when live is set and the runner has a writer.
+func (r *Runner) runOne(ctx context.Context, c Command, live bool) ([]byte, error) {
+	if !live || r.Live == nil {
+		return r.Exec.Run(ctx, c)
+	}
+	if le, ok := r.Exec.(LiveExecutor); ok {
+		return nil, le.RunLive(ctx, c, r.Live)
+	}
+	out, err := r.Exec.Run(ctx, c)
+	_, _ = r.Live.Write(out)
+	return out, err
 }
 
 func displays(cmds []Command) []string {

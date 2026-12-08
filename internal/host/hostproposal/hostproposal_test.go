@@ -7,12 +7,15 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // checker builds the production actions on a host whose files do not exist, so any read of the host would fail.
@@ -33,6 +36,16 @@ func checker(t *testing.T) Checker {
 		t.Fatal(err)
 	}
 	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterPackageActions(r, pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}); err != nil {
+		t.Fatal(err)
+	}
+	reg, err := recipes.NewRegistry("demo-package")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterRecipeActions(r, hostchange.RecipeHost{Env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}, Recipes: reg}); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -68,8 +81,15 @@ func TestProposableActionsPass(t *testing.T) {
 		"docker":                            {hostchange.ActionUserSetDocker, []string{"demo-user", "on"}, nil},
 		"members of another group":          {hostchange.ActionGroupSetMembers, []string{"docker", "+demo-user", "-demo-old"}, nil},
 		"folder":                            {hostchange.ActionFolderSetPermissions, []string{"/srv/demo", "demo-user", "demo-team", "read-write", "read", "nothing"}, nil},
+		"folder acl":                        {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "default:group:demo-team=remove", "recursive"}, nil},
 		"service start":                     {hostchange.ActionServiceStart, []string{"demo-web.service"}, nil},
 		"service restart":                   {hostchange.ActionServiceRestart, []string{"demo-web.service"}, nil},
+		"packages refresh":                  {hostchange.ActionPackagesRefresh, nil, nil},
+		"packages upgrade":                  {hostchange.ActionPackagesUpgrade, nil, nil},
+		"packages upgrade security":         {hostchange.ActionPackagesUpgradeSecurity, []string{"demo-lib"}, nil},
+		"recipe install":                    {hostchange.ActionRecipeInstall, []string{"test-tool", "greeting=hi", "mode=loud"}, nil},
+		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
+		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -98,9 +118,16 @@ func TestRefusedProposals(t *testing.T) {
 		"file rename":                {hostchange.ActionFileRename, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file copy":                  {hostchange.ActionFileCopy, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file remove":                {hostchange.ActionFileRemove, []string{"/srv/demo/a"}, nil, "cannot be proposed"},
+		"folder acl with permanent":  {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "permanent"}, nil, "option permanent"},
+		"folder acl with a key":      {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x"}, []string{key}, "takes no SSH key"},
 		"service stop":               {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service disable":            {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"recipe take-over":           {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},
+		"recipe secret setting":      {hostchange.ActionRecipeInstall, []string{"test-tool", "token=demo-secret-value"}, nil, "vault"},
+		"recipe unknown":             {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, nil, "not a recipe"},
+		"recipe bad choice":          {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, nil, "do not fit"},
+		"recipe remove with setting": {hostchange.ActionRecipeRemove, []string{"test-tool", "mode=loud"}, nil, "do not fit"},
 		"service of qhost":           {hostchange.ActionServiceRestart, []string{"qhost.service"}, nil, "managed by qhost itself"},
 		"create with admin switch":   {hostchange.ActionUserCreate, []string{"demo-new", "admin"}, nil, "admin switch"},
 		"create with admin later":    {hostchange.ActionUserCreate, []string{"demo-new", "docker", "admin"}, nil, "admin switch"},
@@ -156,5 +183,16 @@ func TestPlanCarriesThePasswordAndTheProposedKeys(t *testing.T) {
 	}
 	if !NeedsPassword(hostchange.ActionUserCreate) || NeedsPassword(hostchange.ActionUserAddKey) {
 		t.Fatal("NeedsPassword")
+	}
+}
+
+// On a system whose admin group is wheel, a proposal that changes its members is refused, and sudo is an ordinary group.
+func TestProposalRefusesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	_, err := checker(t).Check(hostchange.ActionGroupSetMembers, []string{"wheel", "+demo-user"}, nil)
+	if err == nil || !strings.Contains(err.Error(), "members of wheel") {
+		t.Errorf("wheel members: %v", err)
 	}
 }

@@ -1,0 +1,47 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview  [2 ▤ Stacks]  3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals   7 ◎ System                    
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                          [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
+  demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
+                    ║ / search…                                                                    ║                    
+  mode      automati║                                                                              ║                    
+  state     deployed║ This screen                                                                  ║                    
+  findings  1 warnin║ > u          update              Moves the stack to the newest versions its  ║                    
+                    ║ >                                rules allow.                                ║                    
+╭─ Image versions ──║   G          check registries    Looks for newer images of the stack at the  ║───────────────────╮
+│ APP_VERSION  examp║                                  registries.                                 ║                   │
+│   1.4.2 -> 1.5.0  ║   B          back to before up…  Returns the stack to the state before its   ║                   │
+╰───────────────────║                                  last update.                                ║───────────────────╯
+╭─ Containers ──────║   e          edit                Edits the selected item.                    ║───────────────────╮
+│ No containers of t║   b          backup              Opens the backup settings of the stack.     ║                   │
+╰───────────────────║   p          compose             Opens the compose file settings of the      ║───────────────────╯
+╭─ Network ─────────║                                  stack.                                      ║───────────────────╮
+│ qhost-proxy-demo-s║   H          checks              Opens the checks that decide whether the    ║                   │
+│ Services: app     ║                                  stack runs well.                            ║                   │
+│ File: /var/lib/qho║   s          clear settings      Removes all settings of the stack after     ║                   │
+│ To keep the join i║                                  asking.                                     ║                   │
+│   services:       ║   o          log                 Shows the output of the container, or of    ║                   │
+│     app:          ║                                  the whole stack.                            ║                   │
+│       networks:   ║   I          files               Opens the files of the stack folder.        ║                   │
+│         - qhost-pr║   n          add                 Creates a new item.                         ║                   │
+╰───────────────────║   d          remove              Deletes the selected item, after asking.    ║───────────────────╯
+╭─ Changelog ───────║   l          restore backup      Brings back the data of a backup of the     ║───────────────────╮
+│ APP_VERSION  1.4.2║                                  stack.                                      ║                   │
+│   source example/a║   z          grant               Allows a user to run an action on the       ║                   │
+│   1.5.0  Spring re║                                  stack.                                      ║                   │
+│     Adds a dark th║   tab        next field          Moves the focus to the next part of the     ║                   │
+│                   ║                                  screen.                                     ║                   │
+│     - faster start║   shift+tab  previous field      Moves the focus to the previous part of the ║                   │
+│     - fixes the up║                                  screen.                                     ║                   │
+│   1.4.3  2026-10-2║   M          take versions of …  Takes the versions of another stack over    ║                   │
+│     Fixes a crash ║                                  into this one.                              ║                   │
+│   more at https://║   Network                                                                    ║                   │
+╰───────────────────║   +          join network        Lets a service of the stack join its        ║───────────────────╯
+╭─ Secrets ─────────║                                  network with the reverse proxy, after       ║───────────────────╮
+│ API_SIGNING_KEY   ║                                  asking.                                     ║                   │
+│ DB_PASSWORD       ║ 1-18 of 28                                                                   ║                   │
+╰───────────────────║                                                                              ║───────────────────╯
+╭─ Webhooks ────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╮
+│ No webhook receive╚══════════════════════════════════════════════════════════════════════════════╝                   │
+e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

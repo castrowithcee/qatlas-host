@@ -1,0 +1,508 @@
+package hostchange
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"testing/fstest"
+	"time"
+
+	"github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
+)
+
+const demoUnit = "demo-tool.service"
+
+// recipeWorld is an invented host for the recipe actions: a dpkg database, a systemd and a file tree below a
+// temporary folder, which the executor changes as the commands say. The state file lives in the same tree.
+type recipeWorld struct {
+	t         *testing.T
+	root      string
+	installed map[string]string
+	sd        *systemd
+	calls     []string
+	failApt   bool
+	runner    *Runner
+	recipe    recipe.Recipe
+	env       pkgmgr.Env
+}
+
+func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
+	w.calls = append(w.calls, c.Display())
+	switch {
+	case c.Builtin && c.Argv[0] == stepRecipeState:
+		return nil, runRecipeState(c, fileOps{chown: func(int, int, int) error { return nil }})
+	case c.Builtin:
+		return nil, runFileStep(c, fileOps{chown: func(int, int, int) error { return nil }})
+	case c.Argv[0] == "env":
+		return nil, w.apt(c.Argv)
+	}
+	if c.Argv[1] == "enable" || c.Argv[1] == "disable" {
+		verb := "start"
+		if c.Argv[1] == "disable" {
+			verb = "stop"
+		}
+		if slicesContains(c.Argv, "--now") {
+			if _, err := w.sd.Run(ctx, Command{Argv: []string{"systemctl", verb, "--", c.Argv[len(c.Argv)-1]}}); err != nil {
+				return nil, err
+			}
+		}
+	}
+	return w.sd.Run(ctx, c)
+}
+
+func slicesContains(s []string, v string) bool {
+	for _, x := range s {
+		if x == v {
+			return true
+		}
+	}
+	return false
+}
+
+func (w *recipeWorld) apt(argv []string) error {
+	if w.failApt {
+		return errors.New("apt-get: exit status 100")
+	}
+	dash := slicesIndex(argv, "--")
+	for _, p := range argv[dash+1:] {
+		switch {
+		case slicesContains(argv, "install"):
+			w.installed[p] = "1.0-1"
+			// a service comes with the package
+			if _, ok := w.sd.units[demoUnit]; !ok {
+				w.sd.units[demoUnit] = [2]string{"inactive", "disabled"}
+			}
+		case slicesContains(argv, "remove"):
+			delete(w.installed, p)
+			delete(w.sd.units, demoUnit)
+		}
+	}
+	return nil
+}
+
+func slicesIndex(s []string, v string) int {
+	for i, x := range s {
+		if x == v {
+			return i
+		}
+	}
+	return -1
+}
+
+func demoRecipe(root string) recipe.Recipe {
+	return recipe.Recipe{
+		Name:    "demo-tool",
+		Title:   recipe.Text{EN: "Demo tool", DE: "Demo-Werkzeug"},
+		Summary: recipe.Text{EN: "A demo.", DE: "Ein Demo."},
+		Settings: []recipe.Setting{
+			{Key: "mode", Kind: tui.FieldChoice, Choices: []string{"quiet", "loud"}, Default: "quiet",
+				Label: recipe.Text{EN: "Mode", DE: "Modus"}, Help: recipe.Text{EN: "Mode.", DE: "Modus."}},
+			{Key: "token", Kind: tui.FieldMasked, Label: recipe.Text{EN: "Token", DE: "Token"}, Help: recipe.Text{EN: "Secret.", DE: "Geheim."}},
+		},
+		Steps: []recipe.Step{
+			recipe.Package{Names: []string{"demo-tool", "demo-lib"}},
+			recipe.File{Path: root + "/etc/demo-tool.conf", Template: "demo.tmpl"},
+			recipe.Service{Unit: demoUnit},
+			recipe.Verify{Units: []string{demoUnit}},
+		},
+		Templates: fstest.MapFS{"demo.tmpl": {Data: []byte("mode = {{.mode}}\n")}},
+	}
+}
+
+func newRecipeWorld(t *testing.T) *recipeWorld {
+	t.Helper()
+	dir, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, d := range []string{"etc", "qhost-etc"} {
+		if err := os.Mkdir(filepath.Join(dir, d), 0o750); err != nil {
+			t.Fatal(err)
+		}
+	}
+	oldRoot, oldState := recipe.WriteRoot, recipeStatePath
+	recipe.WriteRoot, recipeStatePath = dir+"/etc/", dir+"/qhost-etc/recipes.json"
+	oldVer := recipeInstalledVersion
+	recipeInstalledVersion = func(string) string { return "1.0-1" }
+	t.Cleanup(func() { recipe.WriteRoot, recipeStatePath, recipeInstalledVersion = oldRoot, oldState, oldVer })
+
+	w := &recipeWorld{t: t, root: dir, installed: map[string]string{}, sd: &systemd{units: map[string][2]string{}}}
+	w.recipe = demoRecipe(dir)
+	reg, err := recipe.NewRegistry(w.recipe)
+	if err != nil {
+		t.Fatal(err)
+	}
+	env := pkgmgr.Env{
+		FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}},
+		Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
+			pkg := args[len(args)-1]
+			if v, ok := w.installed[pkg]; ok {
+				return []byte("install ok installed\t" + v), nil
+			}
+			return nil, errors.New("dpkg-query: no packages found matching " + pkg)
+		},
+		Now: time.Now,
+	}
+	w.env = env
+	r := NewRegistry()
+	if err := RegisterRecipeActions(r, RecipeHost{Env: env, Services: hostservices.Reader{Exec: w.sd.show}, Recipes: reg}); err != nil {
+		t.Fatal(err)
+	}
+	j, err := OpenJournal(filepath.Join(dir, "host", "journal"), os.Getuid())
+	if err != nil {
+		t.Fatal(err)
+	}
+	clock := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC)
+	w.runner = &Runner{Registry: r, Journal: j, Exec: w, SudoUID: 1000,
+		Now: func() time.Time { clock = clock.Add(time.Second); return clock }}
+	return w
+}
+
+func (w *recipeWorld) apply(action string, args ...string) (Result, error) {
+	w.t.Helper()
+	return w.runner.Apply(context.Background(), action, args, nil)
+}
+
+func (w *recipeWorld) mustApply(action string, args ...string) Result {
+	w.t.Helper()
+	res, err := w.apply(action, args...)
+	if err != nil || res.Entry.Result != ResultApplied || res.Entry.Check != CheckPassed {
+		w.t.Fatalf("%s: %v %+v", action, err, res.Entry)
+	}
+	return res
+}
+
+func (w *recipeWorld) file(name string) string {
+	b, err := os.ReadFile(filepath.Join(w.root, name))
+	if err != nil {
+		return ""
+	}
+	return string(b)
+}
+
+func (w *recipeWorld) state() recipe.State {
+	w.t.Helper()
+	st, err := readRecipeState()
+	if err != nil {
+		w.t.Fatal(err)
+	}
+	return st
+}
+
+func TestRecipeInstallRunsTheBlocksAndRecordsTheState(t *testing.T) {
+	w := newRecipeWorld(t)
+	res := w.mustApply(ActionRecipeInstall, "demo-tool", "mode=loud")
+	if _, ok := w.installed["demo-tool"]; !ok || w.file("etc/demo-tool.conf") != "mode = loud\n" || w.sd.units[demoUnit] != [2]string{"active", "enabled"} {
+		t.Fatalf("host after install: %v %q %v", w.installed, w.file("etc/demo-tool.conf"), w.sd.units)
+	}
+	e := w.state().Recipes["demo-tool"]
+	if e.Origin != recipe.OriginInstalled || e.Version != "1.0-1" || e.Settings["mode"] != "loud" {
+		t.Fatalf("state entry %+v", e)
+	}
+	if !res.Entry.Reversible || !strings.Contains(strings.Join(res.Entry.Commands, "\n"), "DEBIAN_FRONTEND=noninteractive") {
+		t.Fatalf("journal entry %+v", res.Entry)
+	}
+	info, err := os.Stat(recipeStatePath)
+	if err != nil || info.Mode().Perm() != 0o640 {
+		t.Fatalf("state file %v %v", info, err)
+	}
+}
+
+func TestRecipeInstallRefusesWhatIsThereAlready(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.installed["demo-tool"], w.installed["demo-lib"] = "0.9", "0.9"
+	if _, err := w.apply(ActionRecipeInstall, "demo-tool"); err == nil || !strings.Contains(err.Error(), "take it over") {
+		t.Fatalf("installed package: %v", err)
+	}
+	delete(w.installed, "demo-tool")
+	delete(w.installed, "demo-lib")
+	if err := os.WriteFile(filepath.Join(w.root, "etc/demo-tool.conf"), []byte("mine\n"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.apply(ActionRecipeInstall, "demo-tool"); err == nil || !strings.Contains(err.Error(), "exists already") {
+		t.Fatalf("existing file: %v", err)
+	}
+	if len(w.calls) != 0 || w.file("etc/demo-tool.conf") != "mine\n" {
+		t.Fatalf("something ran or changed: %v", w.calls)
+	}
+	if _, err := os.Stat(recipeStatePath); err == nil {
+		t.Fatal("the state file exists before any recipe was installed")
+	}
+}
+
+func TestRecipeInstallUndoRestoresTheHost(t *testing.T) {
+	w := newRecipeWorld(t)
+	res := w.mustApply(ActionRecipeInstall, "demo-tool")
+	undone, err := w.runner.Undo(context.Background(), res.Entry.ID)
+	if err != nil || undone.Entry.Result != ResultApplied {
+		t.Fatalf("%v %+v", err, undone.Entry)
+	}
+	if len(w.installed) != 0 || w.file("etc/demo-tool.conf") != "" {
+		t.Fatalf("host after undo: %v %q", w.installed, w.file("etc/demo-tool.conf"))
+	}
+	if _, err := os.Stat(recipeStatePath); err == nil {
+		t.Fatal("the state file stays after the undo of the first recipe")
+	}
+}
+
+func TestRecipeFailedInstallIsTakenBack(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.failApt = true
+	res, err := w.apply(ActionRecipeInstall, "demo-tool")
+	if err != nil || res.Entry.Result == ResultApplied {
+		t.Fatalf("%v %+v", err, res.Entry)
+	}
+	if w.file("etc/demo-tool.conf") != "" || len(w.installed) != 0 {
+		t.Fatal("a failed install left its file behind")
+	}
+}
+
+func TestRecipeConfigureRewritesTheFileAndRestartsOnlyAfterIt(t *testing.T) {
+	w := newRecipeWorld(t)
+	if _, err := w.apply(ActionRecipeConfigure, "demo-tool"); err == nil || !strings.Contains(err.Error(), "not led by qhost") {
+		t.Fatalf("configure before install: %v", err)
+	}
+	w.mustApply(ActionRecipeInstall, "demo-tool")
+	w.calls = nil
+	res := w.mustApply(ActionRecipeConfigure, "demo-tool", "mode=loud")
+	if w.file("etc/demo-tool.conf") != "mode = loud\n" || w.state().Recipes["demo-tool"].Settings["mode"] != "loud" {
+		t.Fatal("configure did not write the file and the settings")
+	}
+	if len(w.calls) != 3 || !strings.HasPrefix(w.calls[1], "systemctl try-restart") {
+		t.Fatalf("calls %q", w.calls)
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if w.file("etc/demo-tool.conf") != "mode = quiet\n" || w.state().Recipes["demo-tool"].Settings["mode"] != "quiet" {
+		t.Fatal("undo did not bring back the file and the settings")
+	}
+}
+
+func TestRecipeRemoveAndItsUndo(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.mustApply(ActionRecipeInstall, "demo-tool")
+	res := w.mustApply(ActionRecipeRemove, "demo-tool")
+	if len(w.installed) != 0 || len(w.sd.units) != 0 {
+		t.Fatalf("host after remove: %v %v", w.installed, w.sd.units)
+	}
+	if _, ok := w.state().Recipes["demo-tool"]; ok || w.file("etc/demo-tool.conf") == "" {
+		t.Fatal("remove must drop the entry and keep the configuration file")
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := w.installed["demo-tool"]; !ok || w.sd.units[demoUnit] != [2]string{"active", "enabled"} {
+		t.Fatalf("undo of the removal: %v %v", w.installed, w.sd.units)
+	}
+	if _, ok := w.state().Recipes["demo-tool"]; !ok {
+		t.Fatal("undo did not bring the entry back")
+	}
+}
+
+func TestRecipeTakeOverOnlyRecordsAndOnlyForAForeignTool(t *testing.T) {
+	w := newRecipeWorld(t)
+	if _, err := w.apply(ActionRecipeTakeOver, "demo-tool"); err == nil || !strings.Contains(err.Error(), "not there to take over") {
+		t.Fatalf("take over a missing tool: %v", err)
+	}
+	w.installed["demo-tool"], w.installed["demo-lib"] = "0.9", "0.9"
+	w.sd.units[demoUnit] = [2]string{"active", "enabled"}
+	if err := os.WriteFile(filepath.Join(w.root, "etc/demo-tool.conf"), []byte("mine\n"), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	res := w.mustApply(ActionRecipeTakeOver, "demo-tool")
+	for _, c := range w.calls {
+		if !strings.HasPrefix(c, "[builtin] recipe-state") {
+			t.Fatalf("take over ran %q", c)
+		}
+	}
+	if e := w.state().Recipes["demo-tool"]; e.Origin != recipe.OriginTakenOver || w.file("etc/demo-tool.conf") != "mine\n" {
+		t.Fatalf("%+v", e)
+	}
+	if _, err := w.apply(ActionRecipeTakeOver, "demo-tool"); err == nil || !strings.Contains(err.Error(), "led by qhost already") {
+		t.Fatalf("second take over: %v", err)
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := w.state().Recipes["demo-tool"]; ok {
+		t.Fatal("undo kept the entry")
+	}
+}
+
+func TestRecipeArgumentsAreChecked(t *testing.T) {
+	w := newRecipeWorld(t)
+	for name, args := range map[string][]string{
+		"no recipe":      nil,
+		"unknown recipe": {"nope"},
+		"secret":         {"demo-tool", "token=demo-secret-value"},
+		"unknown key":    {"demo-tool", "color=red"},
+		"bad choice":     {"demo-tool", "mode=--purge"},
+		"no equals":      {"demo-tool", "mode"},
+		"twice":          {"demo-tool", "mode=loud", "mode=quiet"},
+	} {
+		if _, err := w.apply(ActionRecipeInstall, args...); err == nil {
+			t.Errorf("%s was accepted", name)
+		} else if strings.Contains(err.Error(), "demo-secret-value") {
+			t.Errorf("%s: the secret is in the error: %v", name, err)
+		}
+	}
+	if len(w.calls) != 0 {
+		t.Fatalf("ran %q", w.calls)
+	}
+}
+
+func TestRecipeStateNeverHoldsASecretAndFormatIsChecked(t *testing.T) {
+	w := newRecipeWorld(t)
+	res := w.mustApply(ActionRecipeInstall, "demo-tool")
+	raw, _ := os.ReadFile(recipeStatePath)
+	if strings.Contains(string(raw), "token") || strings.Contains(strings.Join(res.Entry.Commands, ""), "token") {
+		t.Fatalf("a secret setting reached the state or the journal: %s", raw)
+	}
+	if err := os.WriteFile(recipeStatePath, []byte(`{"format": 99, "recipes": {}}`), 0o640); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.apply(ActionRecipeRemove, "demo-tool"); err == nil || !strings.Contains(err.Error(), "99") {
+		t.Fatalf("a newer format must be refused by name: %v", err)
+	}
+}
+
+func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
+	shipped, err := recipes.NewRegistry("demo-package") // before the world moves the write root
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := newRecipeWorld(t)
+	r := NewRegistry()
+	env := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
+	if err := RegisterRecipeActions(r, RecipeHost{Env: env, Recipes: shipped}); err != nil {
+		t.Fatal(err)
+	}
+	check := func(reg *Registry, name string) {
+		for _, id := range []string{ActionRecipeInstall, ActionRecipeConfigure, ActionRecipeRemove, ActionRecipeTakeOver} {
+			plan, err := reg.Describe(id, []string{name}, nil)
+			if err != nil {
+				t.Fatalf("%s %s: %v", id, name, err)
+			}
+			for _, c := range plan.Commands {
+				if !isBlockCommand(c) {
+					t.Errorf("%s of %s runs %q, which is no block", id, name, c.Display())
+				}
+			}
+		}
+	}
+	for _, name := range shipped.Names() {
+		check(r, name)
+	}
+	check(w.runner.Registry, w.recipe.Name)
+}
+
+// isBlockCommand reports whether c is what a block of a recipe runs: a file or state step of qhost, a systemctl
+// verb for a service block, or the non-interactive apt-get line of the package manager layer.
+func isBlockCommand(c Command) bool {
+	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
+	switch {
+	case c.Builtin:
+		return c.Argv[0] == stepFileWrite || c.Argv[0] == stepRecipeState
+	case c.Argv[0] == "systemctl":
+		return slicesContains([]string{"enable", "disable", "try-restart"}, c.Argv[1])
+	}
+	return len(c.Argv) > 4 && strings.Join(c.Argv[:4], " ") == aptHead
+}
+
+func (w *recipeWorld) aptCalls() []string {
+	var out []string
+	for _, c := range w.calls {
+		if strings.HasPrefix(c, "env ") {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+func TestRecipeInstallKeepsASharedPackageThatWasThere(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.installed["demo-lib"] = "2.0"
+	if d, err := recipe.Detect(context.Background(), pkgReader{w.env}, w.recipe, recipe.NewState()); err != nil || d.Status != recipe.Partial {
+		t.Fatalf("detect: %+v %v", d, err)
+	}
+	res := w.mustApply(ActionRecipeInstall, "demo-tool")
+	calls := w.aptCalls()
+	if len(calls) != 1 || !strings.HasSuffix(calls[0], "install --no-upgrade -- demo-tool") {
+		t.Fatalf("apt calls %q", calls)
+	}
+	if w.installed["demo-lib"] != "2.0" || w.installed["demo-tool"] == "" {
+		t.Fatalf("packages %v", w.installed)
+	}
+	if e := w.state().Recipes["demo-tool"]; len(e.Packages) != 1 || e.Packages[0] != "demo-tool" {
+		t.Fatalf("the entry must name only the package qhost installed: %+v", e)
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if w.installed["demo-lib"] != "2.0" || len(w.installed) != 1 {
+		t.Fatalf("undo touched a package it did not install: %v", w.installed)
+	}
+}
+
+func TestRecipeRemoveLeavesPackagesQhostDidNotInstall(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.installed["demo-lib"] = "2.0"
+	w.mustApply(ActionRecipeInstall, "demo-tool")
+	res := w.mustApply(ActionRecipeRemove, "demo-tool")
+	if _, ok := w.installed["demo-tool"]; ok || w.installed["demo-lib"] != "2.0" {
+		t.Fatalf("packages after remove: %v", w.installed)
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := w.installed["demo-tool"]; !ok || w.installed["demo-lib"] != "2.0" {
+		t.Fatalf("packages after the undo of the removal: %v", w.installed)
+	}
+}
+
+func TestRecipeRemoveOfATakenOverToolOnlyEndsTheLead(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.installed["demo-tool"], w.installed["demo-lib"] = "0.9", "0.9"
+	w.sd.units[demoUnit] = [2]string{"active", "enabled"}
+	w.mustApply(ActionRecipeTakeOver, "demo-tool")
+	w.calls = nil
+	w.mustApply(ActionRecipeRemove, "demo-tool")
+	for _, c := range w.calls {
+		if !strings.HasPrefix(c, "[builtin] recipe-state") {
+			t.Fatalf("remove of a taken-over tool ran %q", c)
+		}
+	}
+	if len(w.installed) != 2 || w.sd.units[demoUnit] != [2]string{"active", "enabled"} {
+		t.Fatalf("the tool changed: %v %v", w.installed, w.sd.units)
+	}
+	if _, ok := w.state().Recipes["demo-tool"]; ok {
+		t.Fatal("the entry stays")
+	}
+}
+
+func TestRecipeEntryCarriesTheJournalIDsOfItsWriters(t *testing.T) {
+	w := newRecipeWorld(t)
+	inst := w.mustApply(ActionRecipeInstall, "demo-tool")
+	if got := w.state().Recipes["demo-tool"].Journal; len(got) != 1 || got[0] != inst.Entry.ID {
+		t.Fatalf("after install %v, want %s", got, inst.Entry.ID)
+	}
+	conf := w.mustApply(ActionRecipeConfigure, "demo-tool", "mode=loud")
+	if got := w.state().Recipes["demo-tool"].Journal; len(got) != 2 || got[0] != inst.Entry.ID || got[1] != conf.Entry.ID {
+		t.Fatalf("after configure %v", got)
+	}
+	w2 := newRecipeWorld(t)
+	w2.installed["demo-tool"], w2.installed["demo-lib"] = "0.9", "0.9"
+	take := w2.mustApply(ActionRecipeTakeOver, "demo-tool")
+	if got := w2.state().Recipes["demo-tool"].Journal; len(got) != 1 || got[0] != take.Entry.ID {
+		t.Fatalf("after take-over %v, want %s", got, take.Entry.ID)
+	}
+}

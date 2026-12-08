@@ -179,7 +179,7 @@ func (m *Model) folderLines(f hostadmin.Folder, width int) []string {
 	case f.ACL == nil:
 		lines = append(lines, line(kittui.StyleHint, textFolderACLUnknown))
 	case *f.ACL:
-		lines = append(lines, line(kittui.StyleWarn, textFolderACL))
+		lines = append(lines, m.aclLines(f, width)...)
 	}
 	var special []string
 	for _, b := range []struct {
@@ -296,6 +296,31 @@ func (m *Model) countFolder(path string, recursive bool) (int, error) {
 	return hostchange.CountFolderEntries(path, recursive)
 }
 
+// countBelow counts what a change of everything below path touches and puts the number into the question a; it
+// reports false, with the problem on the form, when the change cannot be asked.
+func (m *Model) countBelow(f *settingsForm, a *hostAsk, path string) bool {
+	t := m.text
+	// The plan is asked first, so a path the root action refuses as a whole is not walked at all.
+	if _, refusal := m.planHost(*a); refusal != "" {
+		f.problem(refusal, t.Lookup(textFormFix))
+		return false
+	}
+	n, err := m.countFolder(path, true)
+	note := t.Lookup(textFolderCount, n)
+	switch {
+	case errors.Is(err, hostchange.ErrTooManyEntries):
+		f.problem(t.Lookup(textFolderTooMany, path, hostchange.MaxFolderEntries), t.Lookup(textFolderSmaller))
+		return false
+	case err != nil:
+		f.problem(t.Lookup(textFolderCountFailed, err.Error()), t.Lookup(textFolderSmaller))
+		return false
+	case n == 1:
+		note = t.Lookup(textFolderCountOne)
+	}
+	a.note = strings.TrimSpace(note + " " + a.note)
+	return true
+}
+
 func (m *Model) submitFolderChange(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	t, folder := m.text, *f.folder
 	path := realPath(folder)
@@ -310,25 +335,8 @@ func (m *Model) submitFolderChange(f *settingsForm, v map[kittui.FieldID]kittui.
 	a := hostAsk{id: hostchange.ActionFolderSetPermissions, args: hostchange.FolderArgs(req),
 		question: t.Lookup(question, path, req.Owner, req.Group, t.Lookup(levelText(req.UserAccess)),
 			t.Lookup(levelText(req.GroupAccess)), t.Lookup(levelText(req.OtherAccess)))}
-	if req.Recursive {
-		// The plan is asked first, so a path the root action refuses as a whole is not walked at all.
-		if _, refusal := m.planHost(a); refusal != "" {
-			f.problem(refusal, t.Lookup(textFormFix))
-			return nil
-		}
-		n, err := m.countFolder(path, true)
-		switch {
-		case errors.Is(err, hostchange.ErrTooManyEntries):
-			f.problem(t.Lookup(textFolderTooMany, path, hostchange.MaxFolderEntries), t.Lookup(textFolderSmaller))
-			return nil
-		case err != nil:
-			f.problem(t.Lookup(textFolderCountFailed, err.Error()), t.Lookup(textFolderSmaller))
-			return nil
-		case n == 1:
-			a.note = t.Lookup(textFolderCountOne)
-		default:
-			a.note = t.Lookup(textFolderCount, n)
-		}
+	if req.Recursive && !m.countBelow(f, &a, path) {
+		return nil
 	}
 	// The acknowledgement of a system path is in the arguments that y runs; this red question is the only way
 	// to reach that run.

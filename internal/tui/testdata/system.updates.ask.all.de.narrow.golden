@@ -1,0 +1,24 @@
+◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
+────────────────────────────────────────────────────────────────────────────────
+       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  ⚠ Alle unten aufgeführten Updates einspielen?                                 
+                                                                                
+  Die Updates werden jetzt eingespielt. Das kann mehrere Minuten dauern, und die
+  bisherigen Versionen bleiben nicht erhalten, deshalb lässt es sich nicht      
+  rückgängig machen. Programme, die aktualisiert werden, starten eventuell neu. 
+  Manche Updates wirken erst nach einem Neustart des Hosts, das sagt diese Seite
+  danach. Zurückgehaltene Pakete bleiben, wie sie sind. Die Ausgabe der         
+  Paketverwaltung erscheint hier, während sie läuft. Läuft gerade ein anderes   
+  Update, wartet sie bis zu 10 Minuten darauf.                                  
+  - libdemo1  1.2.3-1 -> 1.2.4-1                                                
+  - demo-tools  2.0-1 -> 2.1-1                                                  
+  $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get -o            
+    DPkg::Lock::Timeout=600 -y -o Dpkg::Options::=--force-confdef -o            
+    Dpkg::Options::=--force-confold upgrade                                     
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+y ja, mit sudo  n/esc/enter abbrechen  k Aktionen                               
