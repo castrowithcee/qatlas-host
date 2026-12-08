@@ -188,6 +188,12 @@ func previewChange(c *cobra.Command, program *cobracli.Program, def hostchange.D
 }
 
 func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, unconfirmed error) error {
+	return applyChangeWith(c, program, secrets, args, unconfirmed, nil)
+}
+
+// applyChangeWith is applyChange with fields that join the report only if the change stands.
+func applyChangeWith(c *cobra.Command, program *cobracli.Program, secrets *redact.Redactor, args []string, unconfirmed error,
+	standing []output.Field) error {
 	def, ok := changeEnv.registry().Lookup(args[0])
 	if !ok {
 		return usageFailure(fmt.Sprintf("unknown action %q", args[0]), "Use an action id that 'qhost help host-admin' lists.")
@@ -226,7 +232,10 @@ func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Re
 		}
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
-	return finishChange(c, program, res)
+	if res.Entry.Result != hostchange.ResultApplied {
+		standing = nil
+	}
+	return finishChange(c, program, res, standing...)
 }
 
 func newHostUndoCommand(program *cobracli.Program) *cobra.Command {

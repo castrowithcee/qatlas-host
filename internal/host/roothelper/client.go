@@ -31,6 +31,19 @@ func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	return res, err
 }
 
+// PairStation asks to swap the valid invitation of the control station id for its ssh-ed25519 public key blob.
+func (c Client) PairStation(ctx context.Context, id, key string) error {
+	var res struct{}
+	return c.call(ctx, TaskStationPair, stationPairArgs{ID: id, Key: key}, &res)
+}
+
+// SweepInvitations asks to remove the expired invitations of the control stations.
+func (c Client) SweepInvitations(ctx context.Context) (StationSweep, error) {
+	var res StationSweep
+	err := c.call(ctx, TaskStationSweep, nil, &res)
+	return res, err
+}
+
 func (c Client) call(ctx context.Context, task string, args, result any) error {
 	req := Request{Task: task}
 	if args != nil {

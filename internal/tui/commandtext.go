@@ -74,6 +74,7 @@ var commandRows = []commandRow{
 	{actSetupDeploy, areaStacks, "set up deploy service", "Set up the deploy service where it does not exist yet", "deploy-dienst einrichten|set up deploy service", "Den Deploy-Dienst einrichten, wo es ihn noch nicht gibt"},
 	{actApprove, areaProposals, "approve", "Approve the open proposal", "freigeben|approve", "Den geöffneten Vorschlag freigeben"},
 	{actReject, areaProposals, "reject", "Reject the open proposal", "ablehnen|reject", "Den geöffneten Vorschlag ablehnen"},
+	{actPair, areaSystem, "pair|pair with host", "Pair this host with another host by a token", "koppeln|mit host koppeln|pair", "Diesen Host mit einem anderen Host per Token koppeln"},
 	{actInstance, areaSettings, "instance", "Choose the deploy service whose settings are shown", "instanz|instance", "Den Deploy-Dienst wählen, dessen Einstellungen gezeigt werden"},
 	{actVault, areaSettings, "vault", "Set up, open or change the vault of the host credentials", "tresor|vault", "Den Tresor der Host-Zugangsdaten einrichten, öffnen oder ändern"},
 	{actHookAdd, areaDetail, "add hook", "Add a webhook for the stack", "hook anlegen|add hook", "Einen Webhook für den Stack anlegen"},

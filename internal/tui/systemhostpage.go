@@ -23,7 +23,7 @@ func (m *Model) showHostProposals() tea.Cmd {
 }
 
 // hostPageAction is the action of a key on the pages that list what the host service reports: approve and reject
-// on Proposals, remove on Control stations; nil for any other key.
+// on Proposals, invite, pair and remove on Control stations; nil for any other key.
 func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 	switch {
 	case m.sys.page == pageProposals && id == actApprove:
@@ -32,6 +32,10 @@ func (m *Model) hostPageAction(id kittui.ActionID) func() tea.Cmd {
 		return m.askHostProposalReject
 	case m.sys.page == pageStations && id == actRemove:
 		return m.askStationRemove
+	case m.sys.page == pageStations && id == actAdd:
+		return m.openStationInvite
+	case m.sys.page == pageStations && id == actPair:
+		return m.openStationPair
 	}
 	return nil
 }

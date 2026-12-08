@@ -22,6 +22,10 @@ const DefaultSocket = "/run/qhost-helper.sock"
 const (
 	TaskAuthEvents = "auth-events"
 	TaskSSHKeys    = "ssh-keys"
+	// TaskStationPair swaps the valid invitation of a control station for the line of its permanent key.
+	TaskStationPair = "station-pair"
+	// TaskStationSweep removes the expired invitations of the control stations.
+	TaskStationSweep = "station-sweep"
 )
 
 // Limits of one run.
@@ -39,6 +43,9 @@ const (
 	CodeFailed         = "failed"
 	// CodeRefused is a caller that is neither root nor an allowed user.
 	CodeRefused = "refused"
+	// CodeNoInvitation and CodeKeyInUse are the refusals of station-pair; see ErrNoInvitation and ErrKeyInUse.
+	CodeNoInvitation = "no-invitation"
+	CodeKeyInUse     = "key-in-use"
 )
 
 // Request is one order to the helper. Args follow the schema of the task.
