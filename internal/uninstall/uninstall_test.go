@@ -170,6 +170,7 @@ func newHost(t *testing.T) (*fakeHost, string, []string) {
 	write("/var/lib/qhost-host/vault/machine-key", "invented")
 	write("/var/lib/qhost/vault/document", "invented")
 	write("/etc/passwd", "root:x:0:0::/root:/bin/sh\nqhost:x:997:997::/var/lib/qhost:/usr/sbin/nologin\nqhost-deploy:x:996:996::/x:/usr/sbin/nologin\nqhost-hook:x:995:995::/nonexistent:/usr/sbin/nologin\nqhost-control:x:994:994::/var/lib/qhost-control:/usr/local/bin/qhost-control-shell\n")
+	write("/proc/stat", "invented")
 	write("/etc/group", "root:x:0:\nqhost:x:997:alice\nqhost-deploy:x:996:\nqhost-hook:x:995:\nqhost-control:x:994:\ndocker:x:998:qhost-deploy\n")
 	stack := "/srv/stacks"
 	bystanders := []string{stack + "/app/compose.yaml", stack + "/app/data/db", "/etc/qhost/keep", "/usr/local/bin/other",
@@ -270,7 +271,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 		}
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload",
-		"userdel qhost-control", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-deploy"}
+		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-deploy"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -309,7 +310,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 		}
 	}
 	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload",
-		"userdel qhost-control", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
+		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
 		"groupdel qhost-control", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
@@ -359,7 +360,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	if strings.Contains(plan.Sentence(), "qhost-deploy of an earlier setup") {
 		t.Errorf("the sentence names an account that is not there: %q", plan.Sentence())
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl daemon-reload", "userdel qhost-control", "groupdel qhost-control"}
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl daemon-reload", "loginctl terminate-user qhost-control", "userdel qhost-control", "groupdel qhost-control"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}

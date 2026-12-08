@@ -149,7 +149,7 @@ func (p Plan) Sentence() string {
 		s += " The state and configuration of the instances " + strings.Join(p.Leftover, ", ") + " removed earlier are deleted too."
 	}
 	if p.Stations {
-		s += " The system user and group qhost-control of the control stations are deleted, with its home /var/lib/qhost-control that holds " +
+		s += " The open sessions of the control stations are ended, and the system user and group qhost-control of the control stations are deleted, with its home /var/lib/qhost-control that holds " +
 			"their keys, its login entry /usr/local/bin/qhost-control-shell and the rule and directory of its channel /run/qhost-control, " +
 			"so control stations lose their access."
 	}
