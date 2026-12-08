@@ -51,7 +51,7 @@ func (h AutoHost) Reschedule(ctx context.Context, days []string, start int, zone
 	if _, err := os.Lstat(drop.Path); err != nil {
 		return false, nil
 	}
-	if err := os.WriteFile(drop.Path, []byte(drop.Content), 0o644); err != nil {
+	if err := rewriteFile(drop.Path, drop.Content); err != nil {
 		return true, err
 	}
 	for _, argv := range [][]string{{"daemon-reload"}, {"restart", "--", spec.RunTimer}} {

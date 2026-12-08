@@ -299,40 +299,58 @@ func (h AutoHost) inverseSetup(prev json.RawMessage) (Plan, error) {
 		return Plan{}, err
 	}
 	spec := be.AutoSpec()
+	cmds, err := h.undoCommands(spec, st)
+	if err != nil {
+		return Plan{}, err
+	}
+	sentence := "Put the files of the automatic updates and the timers back as they were before the setup."
+	if st.Installed {
+		sentence += fmt.Sprintf(" Remove the package %s, which the setup installed.", spec.Package)
+	}
+	return Plan{Sentence: sentence, Commands: cmds,
+		// An undo checks every file before its first step (prepareUndo), so that a refusal leaves nothing half undone.
+		Resolve: func(context.Context) ([]Command, error) {
+			if err := h.prepareUndo(&st); err != nil {
+				return nil, err
+			}
+			return h.undoCommands(spec, st)
+		}}, nil
+}
+
+// undoCommands are the steps that put the recorded state back.
+func (h AutoHost) undoCommands(spec pkgmgr.AutoSpec, st autoState) ([]Command, error) {
 	known := h.files(spec, pkgmgr.AutoSettings{Select: pkgmgr.SelectAll}, "x")
 	bad := errors.New("the recorded state of the automatic updates is not usable")
 	var cmds []Command
 	for _, f := range st.Files {
 		if !slices.ContainsFunc(known, func(k pkgmgr.AutoFile) bool { return k.Path == f.Path }) || checkFileState(f) != nil {
-			return Plan{}, bad
+			return nil, bad
 		}
 		if !f.Existed && f.After != nil && !f.After.Exists {
 			continue // the change never wrote it
 		}
 		input, err := json.Marshal(f)
 		if err != nil {
-			return Plan{}, err
+			return nil, err
 		}
 		cmds = append(cmds, Command{Argv: []string{stepFileRestore, f.Path}, Builtin: true, Secret: input, SecretLabel: previousContentLabel})
 	}
 	for _, d := range st.NewDirs {
 		if !slices.ContainsFunc(known, func(k pkgmgr.AutoFile) bool { return filepath.Dir(k.Path) == d }) {
-			return Plan{}, bad
+			return nil, bad
 		}
 		cmds = append(cmds, Command{Argv: []string{stepFolderRemove, d}, Builtin: true})
 	}
 	cmds = append(cmds, Command{Argv: []string{"systemctl", "daemon-reload"}})
 	timers, err := restoreTimers(spec, st.Timers)
 	if err != nil {
-		return Plan{}, bad
+		return nil, bad
 	}
 	cmds = append(cmds, timers...)
-	sentence := "Put the files of the automatic updates and the timers back as they were before the setup."
 	if st.Installed {
 		cmds = append(cmds, Command{Argv: spec.Remove})
-		sentence += fmt.Sprintf(" Remove the package %s, which the setup installed.", spec.Package)
 	}
-	return Plan{Sentence: sentence, Commands: cmds}, nil
+	return cmds, nil
 }
 
 // restoreTimers brings each recorded timer back to enabled or disabled and to running or stopped; a state

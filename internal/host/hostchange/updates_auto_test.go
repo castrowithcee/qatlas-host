@@ -390,3 +390,62 @@ func TestAutoSetupUndoRefusesForeignRecordedState(t *testing.T) {
 		}
 	}
 }
+
+func (f *autoFixture) host() AutoHost {
+	return AutoHost{Root: f.root, Env: pkgmgr.Env{FS: os.DirFS(f.root), Run: f.systemctl}}
+}
+
+func TestAutoSetupUndoAfterAChangeOfTheScheduleRestoresTheStart(t *testing.T) {
+	f := newAutoFixture(t, true)
+	res := f.apply(t, weekdays)
+	set, err := f.host().Reschedule(t.Context(), []string{"sat", "sun"}, 4*60+30, "local")
+	if err != nil || !set {
+		t.Fatalf("reschedule: %v %v", set, err)
+	}
+	if got, _ := f.read(timerConf); !strings.Contains(got, "OnCalendar=Sat,Sun *-*-* 04:30:00\n") {
+		t.Fatalf("timer drop-in after the change of the schedule = %q", got)
+	}
+	f.undo(t, res)
+	for _, p := range []string{aptConf, timerConf, svcConf, filepath.Dir(timerConf), filepath.Dir(svcConf)} {
+		if _, err := os.Lstat(f.path(p)); err == nil {
+			t.Errorf("%s is still there", p)
+		}
+	}
+	for u, s := range f.timers {
+		if s != [2]string{"inactive", "disabled"} {
+			t.Errorf("%s is %v after undo", u, s)
+		}
+	}
+}
+
+// A file changed by somebody else after the setup refuses the whole undo before its first step.
+func TestAutoSetupUndoRefusesAChangedFileBeforeAnyStep(t *testing.T) {
+	for name, change := range map[string]func(f *autoFixture){
+		"apt file":             func(f *autoFixture) { f.write(t, aptConf, "// changed by hand\n") },
+		"timer drop-in":        func(f *autoFixture) { f.write(t, timerConf, "[Timer]\nOnCalendar=\nOnCalendar=daily\n") },
+		"file in a new folder": func(f *autoFixture) { f.write(t, filepath.Dir(svcConf)+"/10-admin.conf", "[Unit]\n") },
+	} {
+		t.Run(name, func(t *testing.T) {
+			f := newAutoFixture(t, true)
+			res := f.apply(t, weekdays)
+			change(f)
+			before := map[string]string{}
+			for _, p := range []string{aptConf, timerConf, svcConf} {
+				before[p], _ = f.read(p)
+			}
+			f.calls = nil
+			u, err := f.runner.Undo(t.Context(), res.Entry.ID)
+			if err == nil && u.Entry.Result == ResultApplied {
+				t.Fatalf("undo applied: %+v", u.Entry)
+			}
+			if len(f.calls) != 0 {
+				t.Errorf("steps ran: %q", f.calls)
+			}
+			for p, want := range before {
+				if got, _ := f.read(p); got != want {
+					t.Errorf("%s = %q, want it unchanged %q", p, got, want)
+				}
+			}
+		})
+	}
+}
