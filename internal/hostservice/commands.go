@@ -51,6 +51,13 @@ func handler(h func(*call) (any, error)) control.Handler {
 	}
 }
 
+// commandSpec is one command of the registry table.
+type commandSpec struct {
+	name, action string
+	class        control.Class
+	handle       func(*call) (any, error)
+}
+
 // registry returns the commands of the host service, each with its class and scope host, and the log action
 // each one's requests are recorded under.
 func (s *server) registry(store *proposals.Store) (*control.Registry, map[string]string, error) {
@@ -61,11 +68,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
 	st := storage{s: s, props: store}
-	for _, c := range []struct {
-		name, action string
-		class        control.Class
-		handle       func(*call) (any, error)
-	}{
+	for _, c := range []commandSpec{
 		{control.StatusCommand, auditlog.OperationControlStatus, control.ClassRead, s.status},
 		{control.HostLogListCommand, auditlog.OperationLogRead, control.ClassRead, s.logList},
 		{control.HostLogVerifyCommand, auditlog.OperationLogRead, control.ClassRead, s.logVerify},
@@ -91,6 +94,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.VaultModeCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultMode},
 		{control.VaultPassphraseCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultPassphrase},
 		{control.VaultRecoveryCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultRecovery},
+		{control.SoftwareSecretsSetCommand, auditlog.OperationVaultChange, control.ClassChange, s.softwareSecretsSet},
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},

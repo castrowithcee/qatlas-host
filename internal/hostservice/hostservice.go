@@ -36,6 +36,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // DefaultStateDir is the state directory of the host service under systemd's StateDirectory convention.
@@ -96,12 +98,10 @@ type Config struct {
 	peerUID func(net.Conn) (uint32, error)
 	// history replaces the clock-driven parts of the usage history. Tests set it.
 	history historyHooks
-	// usage is where the load of the host is read and ticker the clock of a stream; nil means the machine and
-	// time.NewTicker. Tests set them.
-	usage  *usage.Source
-	ticker func(time.Duration) (<-chan time.Time, func())
-	// inviteTicker is the clock of the sweep of expired invitations; nil means time.NewTicker. Tests set it.
-	inviteTicker func(time.Duration) (<-chan time.Time, func())
+	// usage is where the load of the host is read, ticker the clock of a stream and inviteTicker that of the sweep
+	// of expired invitations; nil means the machine and time.NewTicker. Tests set them.
+	usage                *usage.Source
+	ticker, inviteTicker func(time.Duration) (<-chan time.Time, func())
 	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
@@ -110,6 +110,8 @@ type Config struct {
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
 	vaultWorkFactor int
+	// recipes replaces the recipes of this build. Tests set it.
+	recipes *recipe.Registry
 }
 
 // Run serves the channel until ctx ends.
@@ -174,15 +176,13 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		conns:       map[net.Conn]bool{},
 		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
+	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
 	}
 	if s.ticker == nil {
 		s.ticker = realTicker
-	}
-	if s.inviteTicker == nil {
-		s.inviteTicker = realTicker
 	}
 	if s.newSampler == nil {
 		s.newSampler = newKitSampler
@@ -212,12 +212,10 @@ type server struct {
 	// helper asks the root helper for what only root can read.
 	helper roothelper.Client
 	// storageFree is the free-space check before the history database is compacted; nil means the real one.
-	storageFree usagehistory.FreeFunc
-	ticker      func(time.Duration) (<-chan time.Time, func())
-	// inviteTicker is the clock of the sweep of expired invitations of control stations.
-	inviteTicker func(time.Duration) (<-chan time.Time, func())
-	newSampler   func() sampler
-	hub          usageHub
+	storageFree          usagehistory.FreeFunc
+	ticker, inviteTicker func(time.Duration) (<-chan time.Time, func())
+	newSampler           func() sampler
+	hub                  usageHub
 	// history and now are set before the first request; history is nil only in tests that never read it.
 	history *collector
 	now     func() time.Time
@@ -231,6 +229,8 @@ type server struct {
 	notify *hostNotify
 	vault  *hostvault.Store
 	redeem redeemState
+	// recipes are the recipes whose secret settings the vault takes.
+	recipes *recipe.Registry
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel

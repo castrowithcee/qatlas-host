@@ -3,7 +3,7 @@
 // changes anything, checks the result, and restores the previous state when the change or its check fails.
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
-// actions of services.go and the package actions of packages.go.
+// actions of services.go, the package actions of packages.go and the recipe actions of recipe_actions.go.
 package hostchange
 
 import (
@@ -17,6 +17,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // DefaultSecretLabel stands for a secret input wherever a command is shown.
@@ -88,6 +89,10 @@ type Plan struct {
 	Seal func(ctx context.Context) (json.RawMessage, error)
 	// Check runs after the commands; an error means the change is not acceptable and is taken back.
 	Check func(ctx context.Context) error
+	// Resolve, when set, runs after Capture and returns the commands that run, in place of Commands, for a plan whose
+	// commands depend on the state Capture read, such as the packages that are not installed yet. Commands then
+	// is what a preview shows and must name at least everything Resolve may return. Resolve changes nothing.
+	Resolve func(ctx context.Context) ([]Command, error)
 	// Live says that the output of the commands is shown while they run, when the runner has a terminal for it.
 	Live bool
 	// NotReversible is the reason the change cannot be undone; empty means the definition's Inverse applies.
@@ -151,6 +156,19 @@ func withActor(ctx context.Context, uid int) context.Context {
 func ActingUID(ctx context.Context) int {
 	uid, _ := ctx.Value(actorKey{}).(int)
 	return uid
+}
+
+type entryKey struct{}
+
+// withEntryID hands the ID of the journal entry of this run to Capture, Resolve and Check.
+func withEntryID(ctx context.Context, id string) context.Context {
+	return context.WithValue(ctx, entryKey{}, id)
+}
+
+// EntryID is the ID of the journal entry the runner writes for this run; empty outside a run.
+func EntryID(ctx context.Context) string {
+	id, _ := ctx.Value(entryKey{}).(string)
+	return id
 }
 
 func isRefusal(err error) (*RefusedError, bool) {
@@ -244,6 +262,9 @@ func Default() *Registry {
 		panic(err)
 	}
 	if err := RegisterPackageActions(r, pkgmgr.SystemEnv()); err != nil {
+		panic(err)
+	}
+	if err := RegisterRecipeActions(r, RecipeHost{Env: pkgmgr.SystemEnv(), Services: hostservices.Reader{}, Recipes: recipes.Default()}); err != nil {
 		panic(err)
 	}
 	return r

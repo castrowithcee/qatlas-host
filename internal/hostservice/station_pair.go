@@ -93,7 +93,11 @@ func controlError(err error) *control.Error {
 // ends; the returned function waits for that. sshd refuses an expired single-use key by itself, and the sweep keeps
 // the key file free of it.
 func (s *server) startSweep(ctx context.Context) (wait func()) {
-	tick, stop := s.inviteTicker(inviteSweepEvery)
+	newTicker := s.inviteTicker
+	if newTicker == nil {
+		newTicker = realTicker
+	}
+	tick, stop := newTicker(inviteSweepEvery)
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
