@@ -46,12 +46,16 @@ func networkBackend(res control.StackNetworkResult) func() *fakeBackend {
 
 const demoNetwork = "qhost-proxy-demo-stack"
 
+// networkCandidates are the services of the compose files of demo-stack: one can join, one shares the network of the host.
+var networkCandidates = []control.NetworkCandidate{{Service: "app"},
+	{Service: "sniffer", Reason: "service sniffer of stack demo-stack uses network_mode: host, so it has no network of its own"}}
+
 var networkStates = map[string]control.StackNetworkResult{
-	"none": {State: control.NetworkStateNone, Network: demoNetwork},
-	"file": {State: control.NetworkStateFile, Network: demoNetwork, Services: []string{"app"},
+	"none": {State: control.NetworkStateNone, Network: demoNetwork, Candidates: networkCandidates},
+	"file": {State: control.NetworkStateFile, Network: demoNetwork, Services: []string{"app"}, Candidates: networkCandidates,
 		File: "/var/lib/qhost/join/demo-stack.yaml", Lines: "services:\n  app:\n    networks:\n      - " + demoNetwork + "\n"},
-	"compose": {State: control.NetworkStateCompose, Network: demoNetwork, Services: []string{"app"}},
-	"problem": {State: control.NetworkStateFile, Network: demoNetwork, Services: []string{"app"},
+	"compose": {State: control.NetworkStateCompose, Network: demoNetwork, Services: []string{"app"}, Candidates: networkCandidates},
+	"problem": {State: control.NetworkStateFile, Network: demoNetwork, Services: []string{"app"}, Candidates: networkCandidates,
 		File: "/var/lib/qhost/join/demo-stack.yaml", Problem: "service app uses network_mode host"},
 }
 

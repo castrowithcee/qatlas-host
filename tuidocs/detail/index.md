@@ -6,7 +6,7 @@ screens: [detail]
 ---
 # Stack detail
 
-The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Changelog, Major, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
+The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
 
 - {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to the area you opened it from.
 
@@ -24,6 +24,7 @@ On the overview these keys open a form, a list or a question. Nothing changes be
 - {cancelrun} cancels the run of the stack that is going, after a question. It is offered only while a run is going.
 - {rollback} goes back to the state before the last update. It needs a successful update run.
 - {promote} takes over the versions of another stack.
+- {netjoin}, {netleave} and {netadopt} manage the join of a service to the proxy network. They work where the Network panel shows a state they act on.
 - {hookadd} and {hookremove} manage webhooks. They work once a webhook receiver is set up.
 - {grantadd} and {grantremove} manage grants.
 - {containerlogs} opens the log of the containers and {files} the files of the stack folder.

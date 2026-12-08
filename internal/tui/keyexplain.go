@@ -102,6 +102,9 @@ var keyNotes = []keyNote{
 	{actHookRemove, "Removes the chosen command.", "Entfernt den gewählten Befehl."},
 	{actGrantAdd, "Allows a user to run an action on the stack.", "Erlaubt einem Benutzer, eine Aktion auf dem Stack auszuführen."},
 	{actGrantRemove, "Withdraws the permission of a user.", "Nimmt die Erlaubnis eines Benutzers zurück."},
+	{actNetJoin, "Lets a service of the stack join its network with the reverse proxy, after asking.", "Lässt einen Dienst des Stacks seinem Netz mit dem Reverse-Proxy beitreten, nach Rückfrage."},
+	{actNetLeave, "Ends the join at once and disconnects the running containers from the network, after asking.", "Beendet den Beitritt sofort und trennt die laufenden Container vom Netz, nach Rückfrage."},
+	{actNetAdopt, "Keeps a join of the compose file as the file of qhost as well, after asking.", "Hält einen Beitritt der Compose-Datei zusätzlich als Datei von qhost, nach Rückfrage."},
 	{actMoveUp, "Moves the chosen entry one place up.", "Verschiebt den gewählten Eintrag um eine Stelle nach oben."},
 	{actMoveDown, "Moves the chosen entry one place down.", "Verschiebt den gewählten Eintrag um eine Stelle nach unten."},
 	{actSetupDeploy, "Sets up the deploy service that rolls out the stacks.", "Richtet den Deploy-Dienst ein, der die Stacks ausrollt."},
@@ -141,6 +144,7 @@ const (
 	sectionFolderRow  kittui.TextID = "keysection.folder"
 	sectionStackRow   kittui.TextID = "keysection.stack"
 	sectionTicked     kittui.TextID = "keysection.ticked"
+	sectionNetwork    kittui.TextID = "keysection.network"
 	explainTickFolder kittui.TextID = "explain.toggle.folder"
 )
 
@@ -148,6 +152,7 @@ var overviewTexts = map[kittui.TextID][2]string{
 	sectionFolderRow:  {"Folder row", "Ordnerzeile"},
 	sectionStackRow:   {"Stack row", "Stackzeile"},
 	sectionTicked:     {"Ticked stacks", "Angehakte Stacks"},
+	sectionNetwork:    {"Network", "Netz"},
 	explainTickFolder: {"Ticks or unticks all stacks of the folder.", "Setzt oder entfernt das Häkchen an allen Stacks des Ordners."},
 }
 
