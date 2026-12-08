@@ -86,6 +86,11 @@ func (m *Model) folderKey(id kittui.ActionID) func() tea.Cmd {
 	switch {
 	case id == actEdit:
 		return m.folderEditKey
+	case id == actACL:
+		if m.sys.fold.asked == "" {
+			return nil
+		}
+		return m.openACLChange
 	case m.sys.fold.asked != "":
 		return nil
 	}

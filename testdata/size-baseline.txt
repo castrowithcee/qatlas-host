@@ -149,7 +149,6 @@ cx internal/host/hostchange/filetree_test.go:TestFileRemoveAndUndo 20
 cx internal/host/hostchange/filetree_test.go:TestFileRenameAndUndo 22
 cx internal/host/hostchange/filetree_test.go:TestFileRenameUndoChecksTheStamp 16
 cx internal/host/hostchange/filetree_test.go:TestFileTreeUndoLimit 16
-cx internal/host/hostchange/folder.go:collectEntries 16
 cx internal/host/hostchange/folder.go:folderActions.planSetPermissions 28
 cx internal/host/hostchange/folder.go:restoreCommands 17
 cx internal/host/hostchange/folder_test.go:TestRecursiveCaptureAndUndoRestoreEveryEntry 26
@@ -303,7 +302,7 @@ file internal/engine/engine_test.go 1366
 file internal/gitrepo/gitrepo.go 511
 file internal/gitrepo/remote.go 653
 file internal/host/hostchange/filemove.go 534
-file internal/host/hostchange/filetree.go 1098
+file internal/host/hostchange/filetree.go 952
 file internal/host/hostchange/users.go 964
 file internal/registry/client.go 706
 file internal/service/inspect.go 844

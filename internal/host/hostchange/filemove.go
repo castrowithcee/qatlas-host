@@ -487,7 +487,7 @@ func captureRemove(path string, permanent bool) (removeState, error) {
 	if permanent {
 		return removeState{Path: path, Permanent: true}, nil
 	}
-	s, err = scanTree(path, scanOpts{limit: MaxFolderEntries, maxBytes: MaxUndoBytes, lockBases: []string{path}, content: true})
+	s, err = scanTree(path, scanOpts{limit: MaxFolderEntries, maxBytes: MaxUndoBytes, lockBases: []string{path}, content: true, acls: true})
 	if errors.Is(err, ErrTooManyEntries) {
 		return removeState{}, Refusef("%s grew beyond %d entries while it was read; add %s to remove it without an undo",
 			path, MaxFolderEntries, optionPermanent)
@@ -498,7 +498,7 @@ func captureRemove(path string, permanent bool) (removeState, error) {
 	st := removeState{Path: path, Entries: make([]treeEntry, len(s.entries))}
 	for i, e := range s.entries {
 		st.Entries[i] = treeEntry{Rel: e.rel, Kind: e.kind, UID: e.uid, GID: e.gid, Mode: e.mode, MTime: e.mtime.Nano(),
-			Content: e.content, Link: e.link}
+			Content: e.content, Link: e.link, ACL: e.acl, DefaultACL: e.defaultACL}
 	}
 	return st, nil
 }
