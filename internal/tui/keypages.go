@@ -23,6 +23,7 @@ const (
 	onStations      = string(areaSystem) + "/" + string(pageStations)
 	onUpdates       = string(areaSystem) + "/" + string(pageUpdates)
 	onServices      = string(areaSystem) + "/" + string(pageServices)
+	onFolders       = string(areaSystem) + "/" + string(pageFolders)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -86,6 +87,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCheckProbe:     {onDetail},
 	actMoveUp:         {onDetail},
 	actMoveDown:       {onDetail},
+	actACL:            {onFolders},
 	actApprove:        {onProposals, onHostProposals},
 	actReject:         {onProposals, onHostProposals},
 	// The pages that choose an instance ask for it before a test as well.
