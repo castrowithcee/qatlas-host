@@ -291,7 +291,7 @@ func goldenKindsWith(t *testing.T, prefix string, row int, setup func(*fakeBacke
 					setup(b)
 				}
 				m := proposalModel(t, lang, b, true, dim[0], dim[1])
-				send(m, "6")
+				send(m, "go:proposals")
 				for range row {
 					send(m, "down")
 				}

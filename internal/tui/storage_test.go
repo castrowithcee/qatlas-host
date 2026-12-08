@@ -13,7 +13,7 @@ import (
 )
 
 // The Storage page of Settings: every store of the host service and of the deploy services.
-var toStorage = keys("4", "up", "left", "left", "down")
+var toStorage = keys("go:settings", "up", "left", "left", "down")
 
 func oldestAt(day int) *time.Time {
 	t := at(day, 3, 4)
@@ -120,7 +120,7 @@ func TestStorageCleanIsInTheActionOverviewOfThePage(t *testing.T) {
 
 func TestStorageCleanIsNotOfferedBeforeTheStoresAreRead(t *testing.T) {
 	m, f := sudoDetailModel(t, i18n.English, storageBackend(), 160, 30)
-	send(m, "4", "up", "right", "right", "right", "right", "right", "right", "right")
+	send(m, "go:settings", "up", "right", "right", "right", "right", "right", "right", "right")
 	m.set.storage = part{}
 	send(m, "u")
 	if m.modal != nil || len(f.reqs) != 0 {

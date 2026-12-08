@@ -229,7 +229,7 @@ func (m *Model) navKeyOpen(msg tea.KeyPressMsg) tea.Cmd {
 	return m.choose(choice)
 }
 
-// choose runs a choice of the overlay as the click on that tab: the area as its digit, then the tab of it.
+// choose runs a choice of the overlay as the click on that tab: the area, then the tab of it.
 func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	if c.Area == "" {
 		return nil

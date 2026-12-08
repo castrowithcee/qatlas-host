@@ -76,14 +76,14 @@ func TestEveryOwnActionHasItsPages(t *testing.T) {
 // The pages name the screens: a key of the stacks area acts there, and the page of System follows its tab.
 func TestThePageFollowsTheAreaAndTheTabOfSettingsAndSystem(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
-	send(m, "2")
+	send(m, "go:stacks")
 	if m.page() != onStacks {
 		t.Fatalf("the page of Stacks is %q", m.page())
 	}
 	if id, ok := m.pageKeys().Match(tea.KeyPressMsg{Code: 'u', Text: "u"}, kittui.InputNavigation); !ok || id != actUpdate {
 		t.Fatalf("u on Stacks is %q", id)
 	}
-	send(m, "7")
+	send(m, "go:system")
 	m.sys.page = pageLog
 	if m.page() != onHostLog || !m.pageKeys().Is(keyMsg("I"), actInstance, kittui.InputNavigation) {
 		t.Fatalf("the page of the log of System is %q", m.page())

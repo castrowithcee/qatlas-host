@@ -62,9 +62,9 @@ func proposalEnglish() map[kittui.TextID]string {
 
 		textPropEmpty:      "No proposals.",
 		textPropLoading:    "Reading the proposals…",
-		textPropNotice:     "%d open proposals wait for you. Press %s to review them.",
-		textPropNoticeOne:  "%d open proposal waits for you. Press %s to review it.",
-		textPropNoticeBoth: "%d open proposals wait for you: %d under %s (%s), %d under %s (%s).",
+		textPropNotice:     "%d open proposals wait for you. Open %s from the menu (m) to review them.",
+		textPropNoticeOne:  "%d open proposal waits for you. Open %s from the menu (m) to review it.",
+		textPropNoticeBoth: "%d open proposals wait for you: %d under %s, %d under %s. Open them from the menu (m).",
 
 		textPropKindSourceAdd: "stack folder",
 		textPropOpen:          "open",
@@ -108,9 +108,9 @@ func proposalGerman() map[kittui.TextID]string {
 
 		textPropEmpty:      "Keine Vorschläge.",
 		textPropLoading:    "Vorschläge werden gelesen…",
-		textPropNotice:     "%d offene Vorschläge warten auf dich. Mit %s prüfst du sie.",
-		textPropNoticeOne:  "%d offener Vorschlag wartet auf dich. Mit %s prüfst du ihn.",
-		textPropNoticeBoth: "%d offene Vorschläge warten auf dich: %d unter %s (%s), %d unter %s (%s).",
+		textPropNotice:     "%d offene Vorschläge warten auf dich. Öffne %s im Menü (m), um sie zu prüfen.",
+		textPropNoticeOne:  "%d offener Vorschlag wartet auf dich. Öffne %s im Menü (m), um ihn zu prüfen.",
+		textPropNoticeBoth: "%d offene Vorschläge warten auf dich: %d unter %s, %d unter %s. Öffne sie im Menü (m).",
 
 		textPropKindSourceAdd: "Stack-Ordner",
 		textPropOpen:          "offen",

@@ -178,7 +178,7 @@ func TestOwnActionShowsInTheHeaderAndItsEnd(t *testing.T) {
 	if h := header(m); !strings.Contains(h, "Update demo-stack 0:00 +1") {
 		t.Fatalf("header %q", h)
 	}
-	send(m, "esc", "3", "f3")
+	send(m, "esc", "go:runs", "f3")
 	contains(t, m, "Update demo-stack 0:00", "Run web-shop", "show progress")
 	send(m, "l")
 	if m.shownProgress() == nil {

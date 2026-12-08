@@ -30,25 +30,10 @@ func (m *Model) pageHidden(p settingsPage) bool {
 	return !m.deployShown() && slices.Contains(deployPages, p)
 }
 
-// shownCount is the number of areas of the tab line for the host side deploy.
-func shownCount(deploy DeploySetup) int {
-	if deploy == nil || deploy.Area().On {
-		return len(areas())
-	}
-	n := 0
-	for _, a := range areas() {
-		if !slices.Contains(deployAreas, a.ID) {
-			n++
-		}
-	}
-	return n
-}
-
-// readChoice reads the choice again. A screen that became hidden is left for the first one that is not, and the
-// digit keys are bound again for the areas that are shown.
-func (m *Model) readChoice() tea.Cmd {
+// readChoice reads the choice again. A screen that became hidden is left for the first one that is not.
+func (m *Model) readChoice() {
 	if m.deploy == nil {
-		return nil
+		return
 	}
 	m.choice = m.deploy.Area()
 	if m.areaHidden(m.area) {
@@ -57,22 +42,6 @@ func (m *Model) readChoice() tea.Cmd {
 	if m.set != nil && m.pageHidden(m.set.page) {
 		m.set.page, m.set.form = pageGeneral, nil
 	}
-	return m.rekey()
-}
-
-// rekey builds the key tables and what holds them again when the number of shown areas changed; a model that is
-// still being built has them right already.
-func (m *Model) rekey() tea.Cmd {
-	n := len(m.shownAreas())
-	if n == m.keyAreas || m.set == nil {
-		return nil
-	}
-	keys, err := newKeymaps(m.charset, n)
-	if err != nil {
-		return nil
-	}
-	m.keys, m.keyAreas = keys, n
-	return m.relocalize(m.lang)
 }
 
 // startArea reads the choice and shows the area the interface starts in, when it is shown.
@@ -101,31 +70,22 @@ func (m *Model) filterAreas(as []kittui.Area) []kittui.Area {
 // shownAreas are the areas of the tab line.
 func (m *Model) shownAreas() []kittui.Area { return m.filterAreas(areas()) }
 
-// areaKey is the key that opens the area id, taken from its place in the tab line.
-func (m *Model) areaKey(id kittui.AreaID) string {
-	i := slices.IndexFunc(m.shownAreas(), func(a kittui.Area) bool { return a.ID == id })
-	if i < 0 || i >= len(areaKeys) {
-		return ""
-	}
-	return areaKeys[i]
-}
-
 // areaDone is the answer of a change of the choice.
 type areaDone struct{ on bool }
 
 func (d areaDone) finish(m *Model, done func(string, ...string)) tea.Cmd {
-	rekeyed := m.readChoice()
+	m.readChoice()
 	if d.on && !m.deploy.Installed() {
 		// The choice is made; without a deploy service the setup follows, as it does from the stacks area.
 		m.afterWrite()
-		return tea.Batch(rekeyed, m.beginSetup(), m.reloadNow())
+		return tea.Batch(m.beginSetup(), m.reloadNow())
 	}
 	text := textDoneAreaOff
 	if d.on {
 		text = textDoneAreaOn
 	}
 	done(m.text.Lookup(text))
-	return tea.Batch(rekeyed, m.reloadNow())
+	return m.reloadNow()
 }
 
 func (m *Model) areaLines(width int) []string {

@@ -195,7 +195,7 @@ func TestClosedUpdateProgressRunsOnAndTheTableLeadsBack(t *testing.T) {
 	if m.area != areaDetail {
 		t.Fatalf("enter on a stack outside the update did not open the detail:\n%s", m.render())
 	}
-	send(m, "2")
+	send(m, "go:stacks")
 	selectStack(t, m, "demo-stack")
 	send(m, "enter")
 	if m.shownProgress() == nil {

@@ -51,14 +51,14 @@ func readSwitch(m *Model, h *fakeHostProposals) {
 func TestGoldenSettingsFreeSwitchOff(t *testing.T) {
 	goldenSystem(t, "settings.free.off", func(t *testing.T, m *Model) {
 		readSwitch(m, demoFreeProposals(t, false))
-		send(m, "4", "down", "down", "down", "down", "down", "down", "down")
+		send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down")
 	})
 }
 
 func TestGoldenSettingsFreeSwitchOn(t *testing.T) {
 	goldenSystem(t, "settings.free.on", func(t *testing.T, m *Model) {
 		readSwitch(m, demoFreeProposals(t, true))
-		send(m, "4", "down", "down", "down", "down", "down", "down", "down")
+		send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down")
 	})
 }
 
@@ -254,7 +254,7 @@ func TestFreeProposalIsMarkedInTheListInTheWarningTone(t *testing.T) {
 
 func TestFreeSwitchIsAFieldOfGeneralOnlyOnceItWasRead(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
-	send(m, "4")
+	send(m, "go:settings")
 	if strings.Contains(m.render(), "Free proposals") {
 		t.Fatalf("the switch shows without having been read:\n%s", m.render())
 	}
@@ -264,7 +264,7 @@ func TestFreeSwitchOnAsksWithTheConsequenceAndRunsEnableOverSudo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, false))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "4", "down", "down", "down", "down", "down", "down", "down")
+	send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down")
 	contains(t, m, "Free proposals", "does not check and cannot undo")
 	f.report = `{"enabled":true}`
 	send(m, "left", "f2")
@@ -291,7 +291,7 @@ func TestFreeSwitchOffRunsDisableOverSudo(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, true))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "4", "down", "down", "down", "down", "down", "down", "down")
+	send(m, "go:settings", "down", "down", "down", "down", "down", "down", "down")
 	f.report = `{"enabled":false}`
 	send(m, "right", "f2", "y")
 	want := []string{"sudo-fake", "qhost-fake", "proposal", "commands", "disable", "--output", "json"}
@@ -307,7 +307,7 @@ func TestFreeSwitchUnchangedAsksNothing(t *testing.T) {
 	m, f := systemModel(t, i18n.English, wideWidth, 40)
 	readSwitch(m, demoFreeProposals(t, true))
 	m.savePrefs = func(p uiprefs.Prefs) error { return nil }
-	send(m, "4", "down", "f2")
+	send(m, "go:settings", "down", "f2")
 	if m.modal != nil || len(f.reqs) != 0 {
 		t.Fatalf("saving without a change of the switch asked or ran something: %v", f.reqs)
 	}

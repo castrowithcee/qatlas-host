@@ -13,7 +13,6 @@ const (
 	textAreaStacks kittui.TextID = "area.stacks"
 	textAreaRuns   kittui.TextID = "area.runs"
 
-	textKeyArea     kittui.TextID = "key.area"
 	textKeyZone     kittui.TextID = "key.zone"
 	textKeyPrevArea kittui.TextID = "key.prevarea"
 	textKeyNextArea kittui.TextID = "key.nextarea"
@@ -339,7 +338,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAreaStacks: "Stacks",
 			textAreaRuns:   "Runs",
 
-			textKeyArea:     "area",
 			textKeyZone:     "zone",
 			textKeyPrevArea: "previous area",
 			textKeyNextArea: "next area",
@@ -540,7 +538,6 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textAreaStacks: "Stacks",
 			textAreaRuns:   "Läufe",
 
-			textKeyArea:     "Bereich",
 			textKeyZone:     "Zone",
 			textKeyPrevArea: "voriger Bereich",
 			textKeyNextArea: "nächster Bereich",

@@ -30,7 +30,7 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 		}, kittui.ZoneDetail, true},
 		"run log": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-			send(m, "3", "down", "enter")
+			send(m, "go:runs", "down", "enter")
 			return m
 		}, kittui.ZoneRows, false},
 		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, false},
@@ -110,12 +110,12 @@ func TestEnterAndDownInTheTabLineDoNotOpenARow(t *testing.T) {
 
 func TestDigitsLeadToTheContentZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
-	send(m, "tab", "3")
+	send(m, "tab", "go:runs")
 	if m.area != areaRuns {
 		t.Fatalf("area %s", m.area)
 	}
 	wantZone(t, m, kittui.ZoneRows)
-	send(m, "tab", "2")
+	send(m, "tab", "go:stacks")
 	wantZone(t, m, kittui.ZoneRows)
 }
 
@@ -143,7 +143,7 @@ func TestTabIsTextInASearch(t *testing.T) {
 
 func TestSettingsSchedulePageIsAFormZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "4")
+	send(m, "go:settings")
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, toSchedule[1:]...)
 	if m.set.page != pageSchedule || m.set.activeList() != nil {

@@ -43,7 +43,7 @@ func TestRollbackProposalShowsTargetAndConsequences(t *testing.T) {
 		t.Fatalf("the base is shown:\n%s", m.render())
 	}
 	de := proposalModel(t, i18n.German, rollbackBackend(), true, 120, 40)
-	send(de, "6", "enter")
+	send(de, "go:proposals", "enter")
 	contains(t, de, "Rückweg", "würde auf den Stand vor dem Update-Lauf r-0001 zurückgehen", "Du wählst bei der Freigabe")
 }
 
@@ -202,7 +202,7 @@ func goldenRollback(t *testing.T, prefix string, root bool, keys ...string) {
 					m.euid = func() int { return 1000 }
 					m.root = (&fakeRoot{}).hook()
 				}
-				send(m, "6", "enter")
+				send(m, "go:proposals", "enter")
 				send(m, keys...)
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])

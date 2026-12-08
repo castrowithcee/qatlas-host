@@ -51,18 +51,18 @@ func keys(k ...string) []string { return k }
 // The ways to a page of the Settings area from the Stacks area: the area opens on the General form; up leaves
 // it for the sub-tab line, the arrows choose a sub-tab, and down enters its content.
 var (
-	toSubtabs  = keys("4", "up")
-	toGeneral  = keys("4")
-	toCreds    = keys("4", "up", "right", "down")
-	toSchedule = keys("4", "up", "right", "right", "down")
-	toWindow   = keys("4", "up", "right", "right", "right")
-	toNotify   = keys("4", "up", "right", "right", "right", "right", "down")
+	toSubtabs  = keys("go:settings", "up")
+	toGeneral  = keys("go:settings")
+	toCreds    = keys("go:settings", "up", "right", "down")
+	toSchedule = keys("go:settings", "up", "right", "right", "down")
+	toWindow   = keys("go:settings", "up", "right", "right", "right")
+	toNotify   = keys("go:settings", "up", "right", "right", "right", "right", "down")
 )
 
 // The ways to the folders in the Stacks area: the area itself, and the key view of the first folder.
 var (
-	toFolders = keys("2")
-	toKey     = keys("2", "up", "e")
+	toFolders = keys("go:stacks")
+	toKey     = keys("go:stacks", "up", "e")
 )
 
 func newSettingsModel(t *testing.T, b *fakeBackend) *Model {
@@ -100,7 +100,7 @@ func contains(t *testing.T, m *Model, want ...string) {
 
 func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
-	send(m, "4")
+	send(m, "go:settings")
 	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups", "Host channels", "Storage", "Areas", "Theme")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)

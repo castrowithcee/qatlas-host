@@ -1,5 +1,5 @@
 ◆ qhost                                                                                                     [esc] Zurück
-  [1 ◉ Übersicht]  2 ⚙ Einstellungen   3 ◈ Vorschläge   4 ◎ System                                                      
+  [◉ Übersicht]  ⚙ Einstellungen   ◈ Vorschläge   ◎ System                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Auslastung                                                                                                            
   Die Auslastung des Hosts kann nicht gelesen werden.                                                                   
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m Menü  R Neu laden  1-4 Bereich  q Beenden  ? Hilfe  k Aktionen                                                        
+m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                                                     

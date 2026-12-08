@@ -15,7 +15,7 @@ Die Liste zeigt die Läufe des Deploy-Dienstes, die neuesten zuerst, mit Stack, 
 - {search} filtert die Liste nach deiner Eingabe. {enter} behält den Filter, {back} hebt ihn auf.
 - {up}, {down}, {pageup}, {pagedown}, {first} und {last} bewegen den Cursor.
 - {reload} liest die Läufe neu.
-- {area} wechselt in einen anderen Bereich.
+- {menu} wechselt in einen anderen Bereich.
 
 Ein Lauf, der noch läuft, steht als läuft in der Liste.
 Ein Lauf, der den Stack gestartet hat, dessen HTTP-Prüfung aber rot blieb, steht als gestartet, nicht bereit in der Warnfarbe: Es wurde nichts zurückgerollt, und es ist kein Erfolg.

@@ -21,10 +21,10 @@ func commandText(id kittui.ActionID, part string) kittui.TextID {
 func (m *Model) commands() []kittui.Command {
 	shown := m.shownAreas()
 	cmds := make([]kittui.Command, 0, len(shown)+len(commandRows))
-	for i, a := range shown {
+	for _, a := range shown {
 		title := m.text.Lookup(a.Title)
 		cmds = append(cmds, kittui.Command{Name: strings.ToLower(title), Kind: kittui.CommandGo, Description: textCmdArea,
-			DescriptionArgs: []any{title}, Action: actArea, Key: i + 1, Area: a.ID, Available: m.commandAvailable(actArea, "")})
+			DescriptionArgs: []any{title}, Area: a.ID, Available: kittui.Always})
 	}
 	for _, a := range shown {
 		for _, t := range a.Tabs {
@@ -73,9 +73,7 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 		if id == actDoctor || id == actSelfUpdate {
 			return true, ""
 		}
-		// The tab of an area takes a click while the General form has the keys, and the click is its way there.
-		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) ||
-			id == actArea && m.formShown() && m.set.form.isPage() {
+		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) {
 			return true, ""
 		}
 		if i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == home }); i >= 0 && home != m.area {

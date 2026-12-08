@@ -12,7 +12,7 @@ var overviewLeftOut = []kittui.ActionID{actUp, actDown, actLeft, actRight, actFi
 	actEnter, actSearch, actBack, kittui.ActionActions}
 
 // everywhereActions are the actions of "Everywhere" in their order.
-var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actArea, actWork, actReload, actSelfUpdate,
+var everywhereActions = []kittui.ActionID{actHelp, actCommand, actMenu, actWork, actReload, actSelfUpdate,
 	actQuit, actForceQuit}
 
 // stacksListActions act on the Stacks list as a whole, stackActions on the ticked stacks or else the marked one.

@@ -32,7 +32,7 @@ func TestProposalBarOffersOnlyThePossibleActionsInOrder(t *testing.T) {
 		t.Fatalf("decided proposal bar %v", got)
 	}
 	m := proposalModel(t, i18n.English, approveBackend(), true, 120, 40)
-	send(m, "5")
+	send(m, "go:containers")
 	if got := proposalBarLabels(m); len(got) != 0 {
 		t.Fatalf("list bar %v", got)
 	}
@@ -62,7 +62,7 @@ func TestProposalBarShowsButtonsWithoutRepeatingThemInTheFooterAndAClickActs(t *
 
 func TestProposalBarCutsFromTheLeftOnANarrowWidth(t *testing.T) {
 	m := proposalModel(t, i18n.German, grantBackend(grantContent(control.GrantActionStackRestart, "", grantReason)), true, 40, 30)
-	send(m, "6", "enter")
+	send(m, "go:proposals", "enter")
 	screen := m.render()
 	if !strings.Contains(screen, "[ A freigeben ]") || strings.Contains(screen, "[ e Ablauf ]") {
 		t.Fatalf("a narrow bar keeps the most important action only\n%s", screen)

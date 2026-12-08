@@ -1,5 +1,5 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+   Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
   ‹+2 Ordner Vorschläge Änderungen Protokoll Updates Leitstellen(Dienste)       
 ────────────────────────────────────────────────────────────────────────────────
   DIENST              ZUSTAND         BEIM HOCHFAHREN  BESCHREIBUNG             
@@ -21,4 +21,4 @@
                                                                                 
   qhost-hook.service ist ein Dienst von qhost. qhost verwaltet ihn selbst (siehe
   qhost doctor und qhost update), deshalb bietet diese Seite dafür keine Aktion.
-enter öffnen  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     
+enter öffnen  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen  3/5
