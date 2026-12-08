@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                          [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
+  The list of packages was refreshed 2 days ago. Updates that came out since are not shown.                             
+  This host needs a restart to use software that is already installed. Until then the old versions keep running. qhost  
+  does not restart it by itself. Asked for by: linux-image-demo.                                                        
+                                                                                                                        
+  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
+  ──────────────────────────────────────────────────────────────────                                                    
+> libdemo1     1.2.3-1    1.2.4-1    security                                                                           
+  demo-tools   2.0-1      2.1-1      update                                                                             
+  demo-server  3.1-2      3.2-1      held back: rolled out in stages                                                    
+                                                                                                                        
+                            ╔═ Change the host ════════════════════════════════════════════╗                            
+                            ║ ⚠ Refresh the list of available packages?                    ║                            
+                            ║                                                              ║                            
+                            ║ The package manager asks the package sources, over the       ║                            
+                            ║ network, which updates exist. Nothing is installed. Its      ║                            
+                            ║ output shows here while it runs. If another update is        ║                            
+                            ║ running, it waits up to 10 minutes for it to finish.         ║                            
+                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                            ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/3

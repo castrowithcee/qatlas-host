@@ -82,6 +82,8 @@ const (
 	// actServiceLog opens the log of the service from the Runs list, actLogLevel chooses its minimum level.
 	actServiceLog kittui.ActionID = "servicelog"
 	actLogLevel   kittui.ActionID = "loglevel"
+	// actACL changes the access list of the folder shown on System > Folders.
+	actACL kittui.ActionID = "acl"
 	// actRights shows the permissions of the entry marked in the file browser of System > Folders.
 	actRights = kittui.ActionInfo
 	// actDiagnose writes the diagnostic package from the service log.
@@ -136,6 +138,10 @@ const (
 	actServiceRestart kittui.ActionID = "servicerestart"
 	actServiceEnable  kittui.ActionID = "serviceenable"
 	actServiceDisable kittui.ActionID = "servicedisable"
+	// The actions of System > Updates: refresh the package list, install all updates, install the security updates.
+	actUpdatesRefresh  kittui.ActionID = "updatesrefresh"
+	actUpdatesInstall  kittui.ActionID = "updatesinstall"
+	actUpdatesSecurity kittui.ActionID = "updatessecurity"
 )
 
 // areaKeys are the keys of actArea, one per area in the order of the tab line.
@@ -244,7 +250,7 @@ func keyTable(areas ...int) []kittui.Action {
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
 func browserKeys() []kittui.Action {
 	return append([]kittui.Action{std(actRights, textKeyRights), std(actCopy, kittui.TextKeyCopy),
-		act(actFiles, kittui.LevelLetter, textKeyFiles, "I")}, kittui.TextViewActions()...)
+		act(actFiles, kittui.LevelLetter, textKeyFiles, "I"), act(actACL, kittui.LevelLetter, textKeyACL, "a")}, kittui.TextViewActions()...)
 }
 
 func textKeys() kittui.TextViewKeys {
@@ -292,11 +298,6 @@ func formKeys() kittui.FormKeys {
 		Toggle: actToggle, Save: actSave, Back: actBack}
 }
 
-// updatesKeys are the actions of the updates page: the restart of the host. B for boot, since R is the reload.
-func updatesKeys() []kittui.Action {
-	return []kittui.Action{act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B")}
-}
-
 // serviceKeys are the actions of the services page. They follow the keys of the stack actions of the same name; e and
 // d belong to the standard actions edit and delete, so enable and disable take the capital letters.
 func serviceKeys() []kittui.Action {
@@ -305,4 +306,14 @@ func serviceKeys() []kittui.Action {
 		act(actServiceRestart, kittui.LevelCtrl, textKeyRestart, "ctrl+r"),
 		act(actServiceEnable, kittui.LevelLetter, textKeyBootOn, "E"),
 		act(actServiceDisable, kittui.LevelLetter, textKeyBootOff, "D")}
+}
+
+// updatesKeys are the actions of the updates page. The letters follow the names: r, R and i belong to the standard
+// actions rename, reload and info, so refresh list takes l, install all I and install security s, and the restart
+// of the host takes B for boot.
+func updatesKeys() []kittui.Action {
+	return []kittui.Action{act(actUpdatesRefresh, kittui.LevelLetter, textKeyUpdRefresh, "l"),
+		act(actUpdatesInstall, kittui.LevelLetter, textKeyUpdInstall, "I"),
+		act(actUpdatesSecurity, kittui.LevelLetter, textKeyUpdSecurity, "s"),
+		act(actHostReboot, kittui.LevelLetter, textKeyHostReboot, "B")}
 }

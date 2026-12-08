@@ -35,11 +35,18 @@ type Folder struct {
 	GroupAcc  Access `json:"group_access"`
 	OthersAcc Access `json:"others_access"`
 	// ACL is nil when the file system could not say.
-	ACL       *bool `json:"acl"`
-	Setuid    bool  `json:"setuid"`
-	Setgid    bool  `json:"setgid"`
-	Sticky    bool  `json:"sticky"`
-	Protected bool  `json:"protected"`
+	ACL *bool `json:"acl"`
+	// AccessACL is the ACL that applies to the folder itself, DefaultACL the one new files and folders inside
+	// get. Each is nil when there is none or it could not be read.
+	AccessACL  *ACLSet `json:"access_acl,omitempty"`
+	DefaultACL *ACLSet `json:"default_acl,omitempty"`
+	// GroupIsMask says that the group level above is the mask of the access ACL: the limit of every named
+	// entry, not what the owning group alone may do. It holds whenever the access ACL has named entries.
+	GroupIsMask bool `json:"group_is_mask"`
+	Setuid      bool `json:"setuid"`
+	Setgid      bool `json:"setgid"`
+	Sticky      bool `json:"sticky"`
+	Protected   bool `json:"protected"`
 }
 
 // level reduces three permission bits to a level. A directory needs execute (traversal) for either right.
@@ -107,7 +114,7 @@ func (h *Host) Folder(path string) (Folder, error) {
 		Setgid:    info.Mode()&fs.ModeSetgid != 0,
 		Sticky:    info.Mode()&fs.ModeSticky != 0,
 	}
-	f.ACL = h.hasACL(resolved)
+	h.fillACL(&f, d)
 	// The lexical path, the resolved given path and the path resolved without cleaning ".." first are all
 	// checked, so neither ".." nor a link into a protected directory hides it.
 	f.Protected = h.protected(clean) || h.protected(resolved)
@@ -151,7 +158,7 @@ func (h *Host) hasACL(path string) *bool {
 	}
 	has := false
 	for _, n := range names {
-		if n == "system.posix_acl_access" || n == "system.posix_acl_default" {
+		if n == XattrACLAccess || n == XattrACLDefault {
 			has = true
 		}
 	}

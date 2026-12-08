@@ -71,8 +71,8 @@ func (m *Model) rebootHint() (ovLine, bool) {
 		tone: kittui.StyleWarn, area: areaSystem}, true
 }
 
-// updatesAction is the action of a key on the updates page; nil for a key that is none there.
-func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
+// rebootAction is the restart of the host on the updates page; nil for another key or while no restart is needed.
+func (m *Model) rebootAction(id kittui.ActionID) func() tea.Cmd {
 	if id == actHostReboot && m.reboot.read && m.reboot.r.Required {
 		return m.askHostReboot
 	}
@@ -87,8 +87,8 @@ func (m *Model) askHostReboot() tea.Cmd {
 	return nil
 }
 
-// updatesBarActions is the button of the updates page: the restart, while the host needs one.
-func (m *Model) updatesBarActions() []kittui.BarAction {
+// rebootBarActions is the button of the restart on the updates page, while the host needs one.
+func (m *Model) rebootBarActions() []kittui.BarAction {
 	if m.reboot.read && m.reboot.r.Required {
 		return []kittui.BarAction{{Action: actHostReboot, Label: textKeyHostReboot, Kind: kittui.ButtonDanger}}
 	}

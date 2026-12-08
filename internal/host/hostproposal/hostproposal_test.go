@@ -7,12 +7,14 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // checker builds the production actions on a host whose files do not exist, so any read of the host would fail.
@@ -33,6 +35,9 @@ func checker(t *testing.T) Checker {
 		t.Fatal(err)
 	}
 	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterPackageActions(r, pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -68,8 +73,12 @@ func TestProposableActionsPass(t *testing.T) {
 		"docker":                            {hostchange.ActionUserSetDocker, []string{"demo-user", "on"}, nil},
 		"members of another group":          {hostchange.ActionGroupSetMembers, []string{"docker", "+demo-user", "-demo-old"}, nil},
 		"folder":                            {hostchange.ActionFolderSetPermissions, []string{"/srv/demo", "demo-user", "demo-team", "read-write", "read", "nothing"}, nil},
+		"folder acl":                        {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "default:group:demo-team=remove", "recursive"}, nil},
 		"service start":                     {hostchange.ActionServiceStart, []string{"demo-web.service"}, nil},
 		"service restart":                   {hostchange.ActionServiceRestart, []string{"demo-web.service"}, nil},
+		"packages refresh":                  {hostchange.ActionPackagesRefresh, nil, nil},
+		"packages upgrade":                  {hostchange.ActionPackagesUpgrade, nil, nil},
+		"packages upgrade security":         {hostchange.ActionPackagesUpgradeSecurity, []string{"demo-lib"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -98,6 +107,8 @@ func TestRefusedProposals(t *testing.T) {
 		"file rename":                {hostchange.ActionFileRename, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file copy":                  {hostchange.ActionFileCopy, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
 		"file remove":                {hostchange.ActionFileRemove, []string{"/srv/demo/a"}, nil, "cannot be proposed"},
+		"folder acl with permanent":  {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "permanent"}, nil, "option permanent"},
+		"folder acl with a key":      {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x"}, []string{key}, "takes no SSH key"},
 		"service stop":               {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"host reboot":                {hostchange.ActionHostReboot, nil, nil, "cannot be proposed"},
 		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},

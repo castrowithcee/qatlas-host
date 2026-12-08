@@ -3,7 +3,7 @@
 // changes anything, checks the result, and restores the previous state when the change or its check fails.
 // Default registers the production actions: the user actions of users.go, the folder action of folder.go and
 // the file actions of file.go and filemove.go, the removal of a control station in station.go and the service
-// actions of services.go and the restart of reboot.go.
+// actions of services.go, the package actions of packages.go and the restart of reboot.go.
 package hostchange
 
 import (
@@ -16,6 +16,7 @@ import (
 	"strings"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // DefaultSecretLabel stands for a secret input wherever a command is shown.
@@ -87,6 +88,8 @@ type Plan struct {
 	Seal func(ctx context.Context) (json.RawMessage, error)
 	// Check runs after the commands; an error means the change is not acceptable and is taken back.
 	Check func(ctx context.Context) error
+	// Live says that the output of the commands is shown while they run, when the runner has a terminal for it.
+	Live bool
 	// NotReversible is the reason the change cannot be undone; empty means the definition's Inverse applies.
 	NotReversible string
 	// PartialSteps says that a command can fail after it changed part of the host and that the inverse is
@@ -238,6 +241,9 @@ func Default() *Registry {
 		panic(err)
 	}
 	if err := RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		panic(err)
+	}
+	if err := RegisterPackageActions(r, pkgmgr.SystemEnv()); err != nil {
 		panic(err)
 	}
 	if err := registerRebootAction(r); err != nil {

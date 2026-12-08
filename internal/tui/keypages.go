@@ -23,6 +23,7 @@ const (
 	onStations      = string(areaSystem) + "/" + string(pageStations)
 	onUpdates       = string(areaSystem) + "/" + string(pageUpdates)
 	onServices      = string(areaSystem) + "/" + string(pageServices)
+	onFolders       = string(areaSystem) + "/" + string(pageFolders)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -83,6 +84,7 @@ var actionPages = map[kittui.ActionID][]string{
 	actCheckProbe:     {onDetail},
 	actMoveUp:         {onDetail},
 	actMoveDown:       {onDetail},
+	actACL:            {onFolders},
 	actApprove:        {onProposals, onHostProposals},
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
@@ -94,6 +96,8 @@ var actionPages = map[kittui.ActionID][]string{
 	// The service actions act on System > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
+	// The update actions act on System > Updates only.
+	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 }
 
 // withPages ties the actions of table to their pages.

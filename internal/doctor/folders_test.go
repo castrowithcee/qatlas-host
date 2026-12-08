@@ -119,7 +119,7 @@ func TestHealthyStackFolders(t *testing.T) {
 			}
 		}
 	}
-	if n != 5 {
+	if n != 6 {
 		t.Errorf("%d findings", n)
 	}
 }

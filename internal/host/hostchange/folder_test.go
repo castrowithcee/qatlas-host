@@ -82,6 +82,7 @@ func TestFolderChangeCommandsAreSymbolic(t *testing.T) {
 	want := []string{
 		"chown -- demo-user:demo-group " + f.root,
 		"chmod -- u=rwX,g=rX,o= " + f.root,
+		"[builtin] folder-acl-group " + f.root + " once",
 	}
 	if strings.Join(f.calls, "\n") != strings.Join(want, "\n") || strings.Join(res.Entry.Commands, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("executed %q, journaled %q", f.calls, res.Entry.Commands)
@@ -108,6 +109,7 @@ func TestFolderChangeRecursiveArgv(t *testing.T) {
 	want := []string{
 		"chown -R -h -- demo-user:demo-group " + f.root,
 		"chmod -R -- u=rwX,g=rX,o= " + f.root,
+		"[builtin] folder-acl-group " + f.root + " recursive",
 	}
 	if got := displays(plan.Commands); strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("got %q", got)
