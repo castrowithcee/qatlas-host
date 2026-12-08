@@ -39,6 +39,13 @@ Example:
 Example:
   sudo qhost host journal`,
 
+	"host ssh": `ssh shows the settings with which the SSH server lets people log in and whether they amount to keys only and no login as root.
+
+- It reads them with sshd -T, which needs root, and changes nothing. The action ssh.harden of 'host apply' changes them.
+
+Example:
+  sudo qhost host ssh`,
+
 	"host confirm": `confirm keeps a change that 'host apply --revert-after' made, so the root helper does not take it back at its deadline.
 
 - It must run in an SSH login that began after the change: a login that was already open, tmux, screen and the console are refused.

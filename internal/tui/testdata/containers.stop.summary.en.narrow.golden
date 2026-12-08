@@ -1,5 +1,5 @@
 ◆ qhost          ⠋ Run web-shop 0:42  ● Stop demo-stack-app-1: succeeded  v1.2.3
-   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
   Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
   stop finished: 1 ok, 0 failed                                                 

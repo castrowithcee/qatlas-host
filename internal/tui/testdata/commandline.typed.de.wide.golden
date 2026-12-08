@@ -1,5 +1,5 @@
 ◆ qhost                     ╔═ Befehle ════════════════════════════════════════════════════╗⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht   ◎ Host  [▤ ║ : res_                                                       ║                            
+   ◉ Übersicht   ◎ Host   ▣ ║ : res_                                                       ║                            
   (Stacks)  Läufe   Containe║                                                              ║gungen   Webhooks   Backups 
 ────────────────────────────║ > do wiederaufnehmen    Die markierten oder angehakt…      g ║────────────────────────────
                             ║   do stack neu starten  Die Container der markierten… ctrl+r ║ ] [ u update ] [ a deploy ]

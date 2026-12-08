@@ -1,5 +1,5 @@
 ◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview   ◎ Host  [▤ D║ : res_                                                       ║                            
+   ◉ Overview   ◎ Host   ▣ S║ : res_                                                       ║                            
   (Stacks)  Runs   Container║                                                              ║ns   Webhooks   Backups     
 ────────────────────────────║ > do resume          Resume the marked or ticked sta…      g ║────────────────────────────
                             ║   do restart stack   Restart the containers of the m… ctrl+r ║ ] [ u update ] [ a deploy ]
