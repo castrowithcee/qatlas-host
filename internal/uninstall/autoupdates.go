@@ -8,8 +8,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// systemdDir holds the drop-in folders qhost creates for the automatic updates; the folder of the apt settings
-// belongs to the system and is never removed.
+// systemdDir holds the drop-in folders qhost creates for the automatic updates; the folders of the apt and dnf settings
+// belong to the system and are never removed.
 const systemdDir = "/etc/systemd/system/"
 
 // autoDirs are the drop-in folders of the automatic updates, which go while empty.
