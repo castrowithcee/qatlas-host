@@ -38,6 +38,8 @@ type Detection struct {
 	Versions map[string]string
 	// TooOld maps each installed package that is older than the minimum version of the recipe to that minimum.
 	TooOld map[string]string
+	// Notices are the notices of the clashes whose packages are installed.
+	Notices []Text
 	// Stale says the state file leads the recipe but the packages are gone from the host.
 	Stale bool
 	Entry *Entry
@@ -50,11 +52,17 @@ func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, erro
 		return detectContainer(r, st), nil
 	}
 	names := r.Packages()
-	versions, err := rd.Installed(ctx, slices.Concat(append([][]string{names}, r.Others...)...))
+	sets := append([][]string{names}, r.Others...)
+	for _, c := range r.Clashes {
+		sets = append(sets, c.Packages)
+	}
+	versions, err := rd.Installed(ctx, slices.Concat(sets...))
 	if err != nil {
 		return Detection{}, err
 	}
-	d := Detection{Versions: versions, Status: Missing}
+	d := Detection{Status: Missing}
+	d.Notices = r.takeClashes(versions)
+	d.Versions = versions
 	if e, ok := st.Recipes[r.Name]; ok {
 		d.Entry = &e
 	}
@@ -83,6 +91,39 @@ func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, erro
 		d.Status = Foreign
 	}
 	return d, nil
+}
+
+// ClashNotices returns the notices of the clashes that have an installed package, read live.
+func (r Recipe) ClashNotices(ctx context.Context, rd Reader) ([]Text, error) {
+	var names []string
+	for _, c := range r.Clashes {
+		names = append(names, c.Packages...)
+	}
+	if len(names) == 0 {
+		return nil, nil
+	}
+	versions, err := rd.Installed(ctx, names)
+	if err != nil {
+		return nil, err
+	}
+	return r.takeClashes(versions), nil
+}
+
+// takeClashes removes the packages of the clashes from versions, which are neither versions of the tool nor part of
+// its status, and returns the notices of the clashes that are installed.
+func (r Recipe) takeClashes(versions map[string]string) []Text {
+	var notices []Text
+	for _, c := range r.Clashes {
+		if slices.ContainsFunc(c.Packages, func(n string) bool { _, ok := versions[n]; return ok }) {
+			notices = append(notices, c.Notice)
+		}
+		for _, n := range c.Packages {
+			if !slices.Contains(r.Packages(), n) {
+				delete(versions, n)
+			}
+		}
+	}
+	return notices
 }
 
 // detectContainer is the finding for a container recipe: it has no package, so only the state file tells that
