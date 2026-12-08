@@ -152,6 +152,14 @@ func versionList(d recipe.Detection) []string {
 	return out
 }
 
+func noticeList(d recipe.Detection) []string {
+	out := make([]string, 0, len(d.Notices))
+	for _, n := range d.Notices {
+		out = append(out, n.EN)
+	}
+	return out
+}
+
 func newSoftwareShowCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "show <recipe>",
@@ -196,6 +204,7 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 		{Name: "packages", Value: listValue(f, rec.Packages())},
 		{Name: "installable", Value: be == "" || rec.InstallableOn(be)},
 		{Name: "versions", Value: listValueSep(f, versionList(d), ", ")},
+		{Name: "notices", Value: listValueSep(f, noticeList(d), " ")},
 		{Name: "files", Value: listValue(f, recipeFiles(rec, be))},
 		{Name: "services", Value: listValue(f, rec.Units())},
 		{Name: "settings", Value: listValueSep(f, settingLines(rec, settings), "; ")},
