@@ -730,12 +730,12 @@ func (u userActions) planAdmin(args []string, _ []byte) (Plan, error) {
 	m := membershipChange{name: name, groups: []string{hostadmin.GroupAdmin, hostadmin.GroupQhost}, add: on}
 	switch {
 	case on:
-		m.sentence = "Make " + name + " an administrator with access to qhost (groups sudo and qhost)."
+		m.sentence = "Make " + name + " an administrator with access to qhost (groups " + hostadmin.GroupAdmin + " and qhost)."
 	case withoutQhost:
 		m.groups = []string{hostadmin.GroupAdmin}
-		m.sentence = "Take administrator rights from " + name + " (group sudo)."
+		m.sentence = "Take administrator rights from " + name + " (group " + hostadmin.GroupAdmin + ")."
 	default:
-		m.sentence = "Take administrator rights and access to qhost from " + name + " (groups sudo and qhost)."
+		m.sentence = "Take administrator rights and access to qhost from " + name + " (groups " + hostadmin.GroupAdmin + " and qhost)."
 	}
 	return u.membershipPlan(m), nil
 }

@@ -10,6 +10,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 )
 
 const marker = "hunter-demo-42"
@@ -693,4 +695,22 @@ func TestInversesRefuseANegativeRecordedUID(t *testing.T) {
 			t.Errorf("%s: err %v, want a refusal of the recorded state", id, err)
 		}
 	}
+}
+
+// On the RHEL family the admin group is wheel: the switch adds to and removes from it, and the sentence names it.
+func TestSetAdminUsesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	f := newUserFixture(t, 1000)
+	f.group("sudo").name = "wheel"
+	f.flush()
+	res := f.apply(t, ActionUserSetAdmin, "", "demo-user", "on")
+	sameList(t, "executed", f.calls, []string{"usermod -aG wheel,qhost demo-user"})
+	if !f.member("demo-user", "wheel") || !strings.Contains(res.Entry.Sentence, "groups wheel and qhost") {
+		t.Errorf("%+v", res.Entry)
+	}
+	f.calls = nil
+	f.apply(t, ActionUserSetAdmin, "", "demo-user", "off")
+	sameList(t, "executed", f.calls, []string{"gpasswd -d demo-user wheel", "gpasswd -d demo-user qhost"})
 }
