@@ -1,14 +1,14 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
   [◉ Overview]  ◎ Host   ▣ Security   ▤ Deployment   ⚙ Platform                                                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Usage                                                                                                                 
+  Host ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> Host service  unreachable                                                                                             
+  Proposals     -                                                                                                       
+  Monitoring ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   The host service cannot be reached. error: cannot talk to the service: connection refused                             
-╔═ > Running ═══╗ ╭─ Stopped ─────╮ ╭─ Paused ─────╮ ╭─ Findings ───╮ ╭─ Updates ────╮ ╭─ Unhealthy ──╮ ╭─ Proposals ──╮
-║       4       ║ │       0       │ │      1       │ │      3       │ │      2       │ │      0       │ │      0       │
-╚═══════════════╝ ╰───────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯ ╰──────────────╯
-  Services                                                                                                              
-  Host service    unreachable                                                                                           
-  Deploy service  reachable                                                                                             
+  Deployment ───────────────────────────────────────────────────────────────────────────────────────────────────────────
   Attention                                                                                                             
   photo-album  rollback                                                                                                 
+  demo-stack   ⚠ warnings                                                                                               
+  wiki         ⚠ warnings                                                                                               
 enter open  esc back  m menu  R reload  q quit  ? help  k actions                                             ↑/↓ choose

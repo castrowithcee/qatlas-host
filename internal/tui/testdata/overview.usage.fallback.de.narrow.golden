@@ -1,14 +1,14 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
  [Übersicht]Host Sicherheit Deployment Plattform        
 ────────────────────────────────────────────────────────
-  Auslastung                                            
+  Überwachung ──────────────────────────────────────────
   CPU              42 %                                 
   Last             1.00 0.50 0.25 (4 Kerne)             
   Arbeitsspeicher  2.0 GiB / 8.0 GiB  25 %              
   Swap             1.0 GiB / 2.0 GiB  50 %              
   /srv/example     95.0 GiB / 100.0 GiB  95 %           
   Alle 30 s gelesen: Der Host-Dienst hat keinen Live-Str
+  Deployment ───────────────────────────────────────────
   Hinweise                                              
 > photo-album  Rollback                                 
-  demo-stack   ⚠ Warnungen                              
 enter öffnen  esc Zurück  q Beenden  ? Hilfe  k Aktionen
