@@ -1,5 +1,5 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy them.“ Vorschlag p-0004 freigeben und diese
     Änderungen an /srv/new-example anwenden?                                                                            
