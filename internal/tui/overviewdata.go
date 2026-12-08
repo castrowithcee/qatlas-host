@@ -32,15 +32,6 @@ type ovLine struct {
 	area  kittui.AreaID
 }
 
-// ovData is what the overview shows of the data the other areas read.
-type ovData struct {
-	cards    []ovCard
-	services []ovLine
-	hints    []ovLine
-	reverts  []ovLine
-	runs     []ovLine
-}
-
 // stackAttention is why a stack needs attention, in one word; false when it does not.
 func stackAttention(r stackRow) (kittui.TextID, bool) {
 	switch {
@@ -111,39 +102,76 @@ func (m *Model) unhealthyContainers() int {
 	return n
 }
 
-// openProposalCount counts the open proposals of both services; ok is false when neither could be read.
-func (m *Model) openProposalCount() (n int, ok bool) {
-	if m.prop.loaded && m.prop.err == nil {
-		n, ok = openProposals(m.prop.list), true
-	}
-	if hp := &m.sys.prop; hp.read && hp.err == nil {
-		n, ok = n+openProposals(hp.items), true
-	}
-	return n, ok
-}
-
+// overviewData groups what the overview shows by area, in the order of the areas. A section is built by its area and
+// is left out when the area has nothing to show; another area joins by adding its builder to the list.
 func (m *Model) overviewData() ovData {
-	var d ovData
 	var rows []stackRow
 	read := m.stackDataRead()
 	if read {
 		rows = buildRows(m.snap)
 	}
-	d.cards = m.overviewCards(rows, read)
-	d.services = m.overviewServices()
-	d.hints = m.overviewHints(rows)
-	d.runs = m.overviewRunLines()
-	d.reverts = m.revertLines()
+	var d ovData
+	for _, build := range []func(rows []stackRow, read bool) (ovSection, bool){m.hostSection, m.monitoringSection, m.deploymentSection} {
+		if s, ok := build(rows, read); ok {
+			d.sections = append(d.sections, s)
+		}
+	}
 	return d
 }
 
-func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
-	count := func(ok bool, n int) string {
-		if !ok {
-			return m.text.Lookup(textNoValue)
-		}
-		return strconv.Itoa(n)
+func (m *Model) count(ok bool, n int) string {
+	if !ok {
+		return m.text.Lookup(textNoValue)
 	}
+	return strconv.Itoa(n)
+}
+
+// hostSection is the host service, the open proposals of the host, what needs attention on the host and the
+// changes that wait for a confirmation.
+func (m *Model) hostSection(_ []stackRow, _ bool) (ovSection, bool) {
+	t := m.text
+	word, tone := m.hostServiceWord()
+	lines := []ovLine{{key: "svc:host", label: t.Lookup(textOvServiceHost), word: t.Lookup(word), tone: tone, area: areaSystem}}
+	prop := ovLine{key: "host:proposals", label: t.Lookup(textOvCardProposals), word: t.Lookup(textNoValue), tone: kittui.StyleHint, area: areaSystem}
+	if hp := &m.sys.prop; hp.read && hp.err == nil {
+		n := openProposals(hp.items)
+		prop.word = strconv.Itoa(n)
+		if n > 0 {
+			prop.tone = kittui.StyleWarn
+		}
+	}
+	s := ovSection{area: areaHost, title: textAreaHost}
+	if r := m.revertLines(); len(r) > 0 {
+		s.groups = append(s.groups, ovGroup{rank: rankRevert, kind: ovRevert, title: textRevertTitle, lines: r})
+	}
+	s.groups = append(s.groups, ovGroup{rank: rankCards, kind: ovLines, lines: append(lines, prop)})
+	if h := m.hostHints(); len(h) > 0 {
+		s.groups = append(s.groups, ovGroup{rank: rankAttention, kind: ovLines, title: textOvTitleAttention, lines: h})
+	}
+	return s, true
+}
+
+// monitoringSection is the load of the host. Its area has no page yet, so nothing in it opens anything.
+func (m *Model) monitoringSection(_ []stackRow, _ bool) (ovSection, bool) {
+	return ovSection{title: textOvAreaMonitoring, groups: []ovGroup{{rank: rankUsage, kind: ovUsage}}}, true
+}
+
+// deploymentSection is the stacks, the containers, the deploy services, what needs attention and the runs. It is
+// left out while Deployment is switched off.
+func (m *Model) deploymentSection(rows []stackRow, read bool) (ovSection, bool) {
+	if !m.deployShown() {
+		return ovSection{}, false
+	}
+	return ovSection{area: areaDeployment, title: textAreaDeployment, groups: []ovGroup{
+		{rank: rankCards, kind: ovCards, cards: m.overviewCards(rows, read)},
+		{rank: rankServices, kind: ovLines, title: textOvTitleServices, lines: m.overviewServices()},
+		{rank: rankAttention, kind: ovLines, title: textOvTitleAttention, empty: textOvNoAttention, lines: m.deployHints(rows)},
+		{rank: rankRuns, kind: ovLines, title: textOvTitleRuns, empty: textOvNoRuns, lines: m.overviewRunLines()},
+	}}, true
+}
+
+func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
+	count := m.count
 	running, stopped, paused, updates := stackCounts(rows)
 	issues := 0
 	for _, r := range rows {
@@ -153,14 +181,9 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 			issues++
 		}
 	}
-	proposals, propsRead := m.openProposalCount()
-	// Open proposals of the host service only, or all while Deployment is hidden, are in System, not in Proposals.
-	propArea := areaProposals
-	if hp := &m.sys.prop; !m.deployShown() || openProposals(m.prop.list) == 0 && hp.read && hp.err == nil && openProposals(hp.items) > 0 {
-		propArea = areaSystem
-	}
-	if !m.deployShown() {
-		return []ovCard{{"proposals", textOvCardProposals, count(propsRead, proposals), propArea}}
+	proposals := 0
+	if m.prop.loaded && m.prop.err == nil {
+		proposals = openProposals(m.prop.list)
 	}
 	return []ovCard{
 		{"running", textOvCardRunning, count(read, running), areaStacks},
@@ -169,7 +192,7 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 		{"findings", textOvCardFindings, count(read, issues), areaStacks},
 		{"updates", textOvCardUpdates, count(read, updates), areaStacks},
 		{"unhealthy", textOvCardUnhealthy, count(m.ct.loaded, m.unhealthyContainers()), areaContainers},
-		{"proposals", textOvCardProposals, count(propsRead, proposals), propArea},
+		{"proposals", textOvCardProposals, count(m.prop.loaded && m.prop.err == nil, proposals), areaProposals},
 	}
 }
 
@@ -205,19 +228,14 @@ func (m *Model) deployServiceWord(engine string) (kittui.TextID, kittui.TextStyl
 	return textOvStateReachable, kittui.StyleOK
 }
 
+// overviewServices is a line per deploy service.
 func (m *Model) overviewServices() []ovLine {
 	t := m.text
-	word, tone := m.hostServiceWord()
-	out := []ovLine{{key: "svc:host", label: t.Lookup(textOvServiceHost), word: t.Lookup(word), tone: tone, area: areaSystem}}
-	if !m.deployShown() {
-		// The line is the way back: it opens Settings, where the switch is.
-		return append(out, ovLine{key: "svc:deploy:", label: t.Lookup(textOvServiceDeploy), word: t.Lookup(textOvDeploymentOff),
-			tone: kittui.StyleHint, area: areaSettings})
-	}
 	engines := m.engines()
 	if len(engines) == 0 {
 		engines = []string{""}
 	}
+	var out []ovLine
 	for _, e := range engines {
 		label := t.Lookup(textOvServiceDeploy)
 		if e != "" && len(engines) > 1 {
@@ -229,19 +247,20 @@ func (m *Model) overviewServices() []ovLine {
 	return out
 }
 
-// overviewHints lists what needs attention: a restart of the host first, then a missing or silent deploy service
-// and the stacks that need it.
-func (m *Model) overviewHints(rows []stackRow) []ovLine {
-	t := m.text
+// hostHints lists what needs attention on the host: a restart of the host first, then the failed system services and
+// the processes the kernel ended.
+func (m *Model) hostHints() []ovLine {
 	var out []ovLine
-	// The restart of the host is no matter of Deployment, so it comes before the check of it.
 	if h, ok := m.rebootHint(); ok {
 		out = append(out, h)
 	}
-	out = append(out, m.alertHints()...)
-	if !m.deployShown() {
-		return out
-	}
+	return append(out, m.alertHints()...)
+}
+
+// deployHints lists what needs attention in Deployment: a missing or silent deploy service and the stacks that need it.
+func (m *Model) deployHints(rows []stackRow) []ovLine {
+	t := m.text
+	var out []ovLine
 	if m.notSetUp || m.down != downNone {
 		word := textOvStateMissing
 		if m.down != downNone {
@@ -279,9 +298,6 @@ func (m *Model) stackLabel(engine, name string) string {
 
 // overviewRunLines are the newest runs, the running ones first.
 func (m *Model) overviewRunLines() []ovLine {
-	if !m.deployShown() {
-		return nil
-	}
 	runs := slices.Clone(m.runData)
 	slices.SortStableFunc(runs, func(a, b runRow) int {
 		switch {
