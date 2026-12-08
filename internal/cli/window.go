@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"errors"
 	"os"
 	"strings"
@@ -108,7 +109,7 @@ func newWindowCommand(program *cobracli.Program, state *notRunning) *cobra.Comma
 					"Run 'qhost window set --start 02:30', for example; 'qhost window show' prints the window.")
 			}
 			if engine == "" {
-				fields, err := setHostWindow(a)
+				fields, err := setHostWindow(c.Context(), a)
 				if err != nil {
 					return err
 				}
@@ -174,7 +175,7 @@ func schedulePaths() schedule.Paths {
 // changeHostWindow changes the host window file; only root writes it. The schedule moves with it: its anchor
 // shifts so that the deployment place lies at the new start (see package schedule). Before the file exists, the
 // window the system deploy service kept before the host window existed becomes its first content.
-func changeHostWindow(a control.WindowSetArgs) (window.Window, error) {
+func changeHostWindow(ctx context.Context, a control.WindowSetArgs) (window.Window, error) {
 	if windowEuid() != 0 {
 		return window.Window{}, &cli.Failure{Code: output.CodePermission, Message: "changing the host window needs root; run with sudo",
 			NextStep: "Run the same command with sudo, or name a deploy service with --engine to set its own window."}
@@ -192,11 +193,23 @@ func changeHostWindow(a control.WindowSetArgs) (window.Window, error) {
 		return window.Window{}, &cli.Failure{Code: output.CodeRuntime, Message: "the host window was not changed: " + err.Error(),
 			NextStep: hostWindowNextStep(err, "run the command again"), Cause: err}
 	}
+	// The deployment place moved the whole schedule, so the timer of the automatic updates moves with it.
+	s, _, err := schedule.Read(schedulePaths())
+	if err == nil {
+		var attempted bool
+		if attempted, err = moveHostUpdates(ctx, s); attempted {
+			_ = recordLocalCtx(ctx, control.LocalScheduleUpdates, err)
+		}
+	}
+	if err != nil {
+		return window.Window{}, &cli.Failure{Code: output.CodeRuntime, Message: err.Error(),
+			NextStep: "Run 'sudo qhost schedule set' with the same anchor to move the timer again.", Cause: err}
+	}
 	return w, nil
 }
 
-func setHostWindow(a control.WindowSetArgs) ([]output.Field, error) {
-	w, err := changeHostWindow(a)
+func setHostWindow(ctx context.Context, a control.WindowSetArgs) ([]output.Field, error) {
+	w, err := changeHostWindow(ctx, a)
 	if err != nil {
 		return nil, err
 	}

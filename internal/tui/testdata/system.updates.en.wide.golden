@@ -2,6 +2,14 @@
    1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                 [ e automatic updates ]
+  Automatic updates                                                                                                     
+  Already running here without qhost, through the system's service unattended-upgrades. Taking them over keeps that     
+  service and adds qhost's own settings on top. Files of the system are not changed.                                    
+  Set before qhost: the daily run is switched on, the timer apt-daily-upgrade.timer is active.                          
+  Once set up, they start sun at 05:00 (UTC), in the place "Updates of the host" of the schedule, which comes after the 
+  backup and the deployment.                                                                                            
+                                                                                                                        
   The list of packages was refreshed 2 days ago. Updates that came out since are not shown.                             
   This host needs a restart to use software that is already installed. qhost does not restart it. Asked for by: linux-  
   image-demo.                                                                                                           
@@ -11,14 +19,6 @@
 > libdemo1     1.2.3-1    1.2.4-1    security                                                                           
   demo-tools   2.0-1      2.1-1      update                                                                             
   demo-server  3.1-2      3.2-1      held back: rolled out in stages                                                    
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

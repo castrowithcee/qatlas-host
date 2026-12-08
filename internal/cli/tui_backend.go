@@ -574,8 +574,8 @@ func (b *engineBackend) HostWindow(_ context.Context) (control.WindowResult, err
 }
 
 // HostWindowSet writes the host window file, as 'sudo qhost window set' does; no deploy service is involved.
-func (b *engineBackend) HostWindowSet(_ context.Context, args control.WindowSetArgs) (control.WindowResult, error) {
-	w, err := changeHostWindow(args)
+func (b *engineBackend) HostWindowSet(ctx context.Context, args control.WindowSetArgs) (control.WindowResult, error) {
+	w, err := changeHostWindow(ctx, args)
 	if err != nil {
 		return control.WindowResult{}, routeFailure(err)
 	}

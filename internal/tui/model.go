@@ -225,7 +225,9 @@ type Model struct {
 	hostReg  *hostchange.Registry
 	// updatesSrc reads the updates of the host; nil reads the real package manager.
 	updatesSrc func(context.Context) (pkgmgr.Overview, error)
-	human      func() int
+	// autoSrc reads the automatic updates of the host; nil reads the real one.
+	autoSrc func(context.Context) (pkgmgr.AutoUpdates, error)
+	human   func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.

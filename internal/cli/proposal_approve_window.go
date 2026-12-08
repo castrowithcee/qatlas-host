@@ -68,7 +68,7 @@ func approveWindow(c *cobra.Command, program *cobracli.Program, state *notRunnin
 	var applied []output.Field
 	var applyErr error
 	if o.engine == "" {
-		applied, applyErr = setHostWindow(content)
+		applied, applyErr = setHostWindow(c.Context(), content)
 	} else {
 		var res control.WindowResult
 		if applyErr = credentialCall(c, state, control.WindowSetCommand, content, &res); applyErr == nil {

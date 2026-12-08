@@ -109,3 +109,33 @@ func readFileOrFail(t *testing.T, p string) string {
 	}
 	return string(b)
 }
+
+func TestWindowSetMovesTheTimerOfTheAutomaticUpdates(t *testing.T) {
+	useHostWindow(t)
+	root, calls := useUpdatesHost(t, true)
+	own := readFileOrFail(t, filepath.Join(root, testOwnConf))
+	if code, _, stderr := run(t, "window", "set", "--start", "01:00", "--days", "mon,fri", "--zone", "UTC"); code != 0 {
+		t.Fatalf("window set: %d %s", code, stderr)
+	}
+	// The deployment place lies at 01:00, so the updates place, one gap later, starts at 03:00.
+	if got := readFileOrFail(t, filepath.Join(root, testTimerDropIn)); !strings.Contains(got, "OnCalendar=Mon,Fri *-*-* 03:00:00 UTC\n") {
+		t.Errorf("drop-in\n%s", got)
+	}
+	if got := readFileOrFail(t, filepath.Join(root, testOwnConf)); got != own {
+		t.Errorf("the setting changed:\n%s", got)
+	}
+	if len(*calls) < 2 || (*calls)[0] != "systemctl daemon-reload" {
+		t.Errorf("calls = %q", *calls)
+	}
+}
+
+func TestWindowSetWithoutTheDropInTouchesNoTimer(t *testing.T) {
+	useHostWindow(t)
+	_, calls := useUpdatesHost(t, false)
+	if code, _, stderr := run(t, "window", "set", "--start", "01:00"); code != 0 {
+		t.Fatalf("window set: %d %s", code, stderr)
+	}
+	if len(*calls) != 0 {
+		t.Errorf("systemctl ran: %q", *calls)
+	}
+}

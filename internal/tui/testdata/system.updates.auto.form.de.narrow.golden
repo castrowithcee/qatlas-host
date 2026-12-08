@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+  ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
+────────────────────────────────────────────────────────────────────────────────
+  Automatische Updates                                                          
+                                                                                
+Der Host installiert Updates von selbst zur Zeit des Zeitplans. qhost richtet   
+das ein oder übernimmt, was schon da ist.                                       
+                                                                                
+                             ╔═════════════════════════════════════════════════╗
+> Installieren               ║ nur Sicherheitsupdates                        ▾ ║
+                             ╚═════════════════════════════════════════════════╝
+                             Sicherheitsupdates schließen bekannte Lücken und   
+                             ändern selten, wie sich Software verhält. Alle     
+                             Updates bringen auch neue Versionen.               
+                             ╭─────────────────────────────────────────────────╮
+  Host von selbst neu        │ nein                                          ▾ │
+  starten                    │                                                 │
+                             ╰─────────────────────────────────────────────────╯
+                                                                                
+                                                                                
+                                                                                
+[ F2 speichern ]  [ esc Verwerfen ]                                             
+enter Auswählen  F2 Speichern  esc verwerfen  ? Hilfe  k Aktionen               

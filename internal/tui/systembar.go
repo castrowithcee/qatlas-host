@@ -33,6 +33,10 @@ func (m *Model) systemBarActions() []kittui.BarAction {
 		return m.stationBarActions()
 	case pageServices:
 		return m.serviceBarActions()
+	case pageUpdates:
+		if m.autoReady() {
+			return []kittui.BarAction{barButton(actEdit, textKeyAutoUpdates)}
+		}
 	case pageChanges:
 		return m.changeBarActions()
 	case pageLog:

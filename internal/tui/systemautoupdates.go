@@ -1,0 +1,240 @@
+package tui
+
+import (
+	"context"
+	"fmt"
+	"slices"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+)
+
+// The automatic updates on System > Updates: the page shows what is set up, and e sets them up or takes over what
+// the system already runs. The change goes through host apply with a question in plain words; the package is
+// installed only when the person confirmed that question.
+
+// formAutoUpdates is the form that chooses the updates and the restart.
+const formAutoUpdates formKind = formUserLock + 1
+
+const (
+	fieldAutoSelect = "select"
+	fieldAutoReboot = "reboot"
+)
+
+// autoPage is what the updates page holds about the automatic updates and the schedule place they run in.
+type autoPage struct {
+	auto  pkgmgr.AutoUpdates
+	sched ScheduleInfo
+	err   error
+}
+
+// autoReader reads the automatic updates and the schedule beside the updates; the closure is for the goroutine
+// of the read and takes what it needs off the model now.
+func (m *Model) autoReader() func(ctx context.Context) autoPage {
+	src, backend := m.autoSrc, m.backend
+	if src == nil {
+		src = func(ctx context.Context) (pkgmgr.AutoUpdates, error) { return pkgmgr.ReadAuto(ctx, pkgmgr.SystemEnv()) }
+	}
+	return func(ctx context.Context) autoPage {
+		var p autoPage
+		p.auto, p.err = src(ctx)
+		if backend != nil {
+			p.sched = readSchedule(ctx, backend)
+		}
+		return p
+	}
+}
+
+// autoPlace is the place of the updates of the host in the schedule; false when the schedule has none to give.
+func (p autoPage) autoPlace() (SchedulePlace, bool) {
+	if p.sched.Problem != "" {
+		return SchedulePlace{}, false
+	}
+	i := slices.IndexFunc(p.sched.Places, func(pl SchedulePlace) bool { return pl.Name == placeHostUpdates })
+	if i < 0 {
+		return SchedulePlace{}, false
+	}
+	return p.sched.Places[i], true
+}
+
+// autoReady says the page can set the automatic updates up: they were read and a package manager knows them.
+func (m *Model) autoReady() bool {
+	p := &m.sys.upd
+	return p.read && p.ov.Supported && p.auto.err == nil && p.auto.auto.Supported
+}
+
+func (m *Model) onOff(on bool) string {
+	if on {
+		return m.text.Lookup(textAutoOn)
+	}
+	return m.text.Lookup(textAutoOff)
+}
+
+func (m *Model) selectWord(sel string) string {
+	if sel == pkgmgr.SelectAll {
+		return m.text.Lookup(textAutoSelAll)
+	}
+	return m.text.Lookup(textAutoSelSec)
+}
+
+func (m *Model) rebootWord(on bool) string {
+	if on {
+		return m.text.Lookup(textAutoRebootOn)
+	}
+	return m.text.Lookup(textAutoRebootOff)
+}
+
+// autoLines describes what was found: who runs the automatic updates, with what was set before where qhost did not
+// set it, and the time of their place.
+func (m *Model) autoLines(width int) []string {
+	t, p := m.text, m.sys.upd.auto
+	a := p.auto
+	var out []string
+	add := func(style kittui.TextStyle, id kittui.TextID, args ...any) {
+		out = append(out, m.wrapped(detailMargin, style, t.Lookup(id, args...), width)...)
+	}
+	out = append(out, m.line(detailMargin, kittui.StyleActive, t.Lookup(textAutoHead), width))
+	if p.err != nil {
+		add(kittui.StyleFail, textAutoFailed, p.err.Error())
+		return append(out, "")
+	}
+	own := a.Own != nil
+	switch {
+	case own && a.Active:
+		add(kittui.StyleText, textAutoOwn, m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot))
+	case own:
+		add(kittui.StyleWarn, textAutoOwnOff, m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot))
+	case !a.Installed:
+		add(kittui.StyleText, textAutoMissing, a.Package)
+	case a.Active:
+		add(kittui.StyleText, textAutoForeign, a.Package)
+	default:
+		add(kittui.StyleText, textAutoIdle, a.Package)
+	}
+	if !own && a.Installed {
+		add(kittui.StyleHint, textAutoBefore, m.periodicWord(a), m.runTimer(a).Unit, m.timerWord(m.runTimer(a)))
+	}
+	if place, ok := p.autoPlace(); ok {
+		id := textAutoTimeWill
+		if own {
+			id = textAutoTime
+		}
+		add(kittui.StyleText, id, m.dayList(place.Days), place.Start, p.sched.Zone)
+	} else {
+		add(kittui.StyleWarn, textAutoNoPlace, p.sched.Problem)
+	}
+	return append(out, "")
+}
+
+// runTimer is the timer that starts the run, the last of the timers the backend lists.
+func (m *Model) runTimer(a pkgmgr.AutoUpdates) pkgmgr.TimerState {
+	if len(a.Timers) == 0 {
+		return pkgmgr.TimerState{}
+	}
+	return a.Timers[len(a.Timers)-1]
+}
+
+// periodicWord is whether the system's own setting switches the daily run on.
+func (m *Model) periodicWord(a pkgmgr.AutoUpdates) string {
+	v, ok := a.Periodic["Unattended-Upgrade"]
+	if !ok {
+		return m.text.Lookup(textAutoUnknown)
+	}
+	return m.onOff(v != "" && v != "0")
+}
+
+func (m *Model) timerWord(s pkgmgr.TimerState) string {
+	if s.Active == "" {
+		return m.text.Lookup(textAutoUnknown)
+	}
+	return s.Active
+}
+
+// otherPageAction is the action of a key on the pages that have none of their own cases in systemAction; nil for a
+// key that is none there.
+func (m *Model) otherPageAction(id kittui.ActionID) func() tea.Cmd {
+	switch m.sys.page {
+	case pageServices:
+		return m.serviceAction(id)
+	case pageUpdates:
+		return m.updatesAction(id)
+	}
+	return nil
+}
+
+// updatesAction is e on the updates page.
+func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
+	if id != actEdit || !m.autoReady() {
+		return nil
+	}
+	return m.openAutoForm
+}
+
+// openAutoForm opens the form with what is set now, or with the safe start: security updates, no restart.
+func (m *Model) openAutoForm() tea.Cmd {
+	p := m.sys.upd.auto
+	if _, ok := p.autoPlace(); !ok {
+		m.warn(m.text.Lookup(textAutoNoPlace, p.sched.Problem))
+		return nil
+	}
+	sel, reboot := pkgmgr.SelectSecurity, choiceNo
+	if p.auto.Own != nil {
+		sel = p.auto.Own.Select
+		if p.auto.Own.Reboot {
+			reboot = choiceYes
+		}
+	}
+	form := m.newSettingsForm(formAutoUpdates, textTitleAuto, []kittui.FormField{
+		choiceField(fieldAutoSelect, textFieldAutoSel, textHintAutoSel,
+			[]kittui.Choice{choice(pkgmgr.SelectSecurity, textAutoSelSec), choice(pkgmgr.SelectAll, textAutoSelAll)}, sel),
+		choiceField(fieldAutoReboot, textFieldAutoBoot, textHintAutoBoot, yesNoChoices(), reboot),
+	})
+	if form == nil {
+		return nil
+	}
+	form.form.SetLead(textLeadAuto)
+	return m.openForm(form)
+}
+
+// submitAutoUpdates asks for the setup of the chosen updates. The question names the files, what stays and, where it
+// applies, the installation and the restart; only y passes install and runs it.
+func (m *Model) submitAutoUpdates(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	t, p := m.text, m.sys.upd.auto
+	place, ok := p.autoPlace()
+	if !ok {
+		f.problem(t.Lookup(textAutoNoPlace, p.sched.Problem), t.Lookup(textFormFix))
+		return nil
+	}
+	var hour, minute int
+	if _, err := fmt.Sscanf(place.Start, "%d:%d", &hour, &minute); err != nil {
+		f.problem(t.Lookup(textAutoNoPlace, place.Start), t.Lookup(textFormFix))
+		return nil
+	}
+	req := hostchange.AutoSetupRequest{Select: string(v[fieldAutoSelect].Choice), Reboot: v[fieldAutoReboot].Choice == choiceYes,
+		Days: place.Days, Start: hour*60 + minute, Zone: p.sched.Zone, Install: !p.auto.Installed}
+	lead := []kittui.DialogLine{{Text: t.Lookup(textAskAutoWhen, m.dayList(place.Days), place.Start, req.Zone)},
+		{Text: t.Lookup(textAskAutoFiles)}}
+	for _, path := range pkgmgr.AutoPaths() {
+		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: path, Style: kittui.StyleHint})
+	}
+	switch {
+	case req.Install:
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoInstall, p.auto.Package), Style: kittui.StyleWarn})
+	case p.auto.Own == nil:
+		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoKeep, p.auto.Package)})
+	}
+	a := hostAsk{id: hostchange.ActionUpdatesAutoSetup, args: hostchange.AutoSetupArgs(req), lead: lead,
+		question: t.Lookup(textAskAuto, m.selectWord(req.Select), m.rebootWord(req.Reboot)),
+		then:     func(bool) tea.Cmd { return m.readUpdates() }}
+	if req.Reboot {
+		a.risk = t.Lookup(textRiskAutoReboot)
+	}
+	if m.askHost(a, f) {
+		m.dropForm()
+	}
+	return nil
+}

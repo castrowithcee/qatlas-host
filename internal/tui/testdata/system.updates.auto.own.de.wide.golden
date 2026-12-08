@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   1 ◉ Übersicht   2 ▤ Stacks   3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge  [7 ◎ System]            
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                              [ e automatische Updates ]
+  Automatische Updates                                                                                                  
+  Von qhost eingerichtet. Sie installieren alle Updates, und der Host wird nicht neu gestartet.                         
+  Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und dem Deployment     
+  kommt.                                                                                                                
+                                                                                                                        
+  Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.                     
+  Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. qhost startet ihn nicht neu. Verlangt 
+  von: linux-image-demo.                                                                                                
+                                                                                                                        
+  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
+  ──────────────────────────────────────────────────────────────────────────                                            
+> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                                                       
+  demo-tools   2.0-1        2.1-1      Update                                                                           
+  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+/ Suchen  m Menü  R Neu laden  1-7 Bereich  q Beenden  ? Hilfe  k Aktionen                            ↑/↓ Auswählen  1/3

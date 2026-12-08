@@ -9,7 +9,9 @@
 # from the interface without sudo through the chain lock, end the processes, delete, which the journal holds as
 # three changes. System > Services stops, starts and switches off and on at boot a test service of systemd through
 # sudo qhost host apply, shows its view with the log, refuses a service of qhost, and Changes undoes the last switch;
-# qhost host services lists the service.
+# qhost host services lists the service. System > Updates sets up the automatic updates of the system through sudo
+# qhost host apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes
+# the setup, which restores the files and the timers as they were.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -447,6 +449,82 @@ scenario_tui_services() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	docker exec "$host" sh -ec "{ systemctl disable --now '$tv_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$tv_unit'; systemctl daemon-reload"
 	log "scenario: the interface without sudo stopped, started and switched $tv_unit at boot through sudo and undid the last switch"
+}
+
+# scenario_tui_auto_updates sets up the automatic updates on System > Updates of the interface without sudo. The host
+# has unattended-upgrades installed with its timers off, so the setup installs nothing. systemd must report the days and
+# the time of the place Updates of the host for the timer of the run; Changes then undoes the setup, which removes
+# the three files of qhost and puts the timers back to off.
+scenario_tui_auto_updates() {
+	tui_log=$work/tui-auto-updates-screens.log
+	: >"$tui_log"
+	au_timer=apt-daily-upgrade.timer
+	au_conf=/etc/apt/apt.conf.d/52qhost-unattended-upgrades
+	au_dropin=/etc/systemd/system/$au_timer.d/50-qhost.conf
+	au_service_dropin=/etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.conf
+	au_place=$(as_admin 'qhost --output json schedule show 2>&1') || fail "qhost schedule show failed: $au_place"
+	au_start=$(printf '%s' "$au_place" | jq -r '[.. | objects | select(.place? == "host-updates")][0].start')
+	au_days=$(printf '%s' "$au_place" | jq -r '[.. | objects | select(.place? == "host-updates")][0].days')
+	[ -n "$au_start" ] && [ "$au_start" != null ] || fail "the schedule has no place for the updates of the host: $au_place"
+	docker exec "$host" test ! -e "$au_dropin" || fail "$au_dropin exists before the setup"
+	au_before=$(docker exec "$host" systemctl is-enabled "$au_timer" 2>&1 || true)
+
+	step 'System > Updates shows what was found, and the form starts with security updates and no restart'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Updates
+	tui_wait 'Automatic updates' 30
+	tui_send e
+	tui_wait 'Restart the host by itself' 10
+
+	step 'saving asks in plain words with the files and the time, and passes no install for the installed package'
+	tui_send F2
+	tui_wait 'Set up automatic updates for only security updates?' 10
+	tui_has "$au_start" || fail "the question does not show the time $au_start of the place: $(tui_screen)"
+	tui_has 'qhost writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
+	if tui_has 'installed now'; then fail "the question offers an installation: $(tui_screen)"; fi
+	tui_send y
+	tui_wait 'Done: Set up automatic updates' 120
+	tui_send Enter
+	docker exec "$host" test -f "$au_conf" || fail "the setup wrote no $au_conf"
+	docker exec "$host" test -f "$au_dropin" || fail "the setup wrote no $au_dropin"
+	docker exec "$host" test -f "$au_service_dropin" || fail "the setup wrote no $au_service_dropin"
+
+	step 'systemd reports the time of the place for the timer of the run, and the page says set up by qhost'
+	au_cal=$(docker exec "$host" systemctl show -p TimersCalendar "$au_timer") || fail "systemctl show failed: $au_cal"
+	printf '%s' "$au_cal" | grep -qF "$au_start:00" || fail "the timer does not run at $au_start: $au_cal"
+	if [ "$(printf '%s' "$au_days" | tr ',' '\n' | wc -l)" -lt 7 ]; then
+		au_day=$(printf '%s' "$au_days" | cut -d, -f1 | sed 's/^./\U&/')
+		printf '%s' "$au_cal" | grep -qF "$au_day" || fail "the timer does not run on $au_day: $au_cal"
+	fi
+	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
+	tui_wait 'Set up by qhost' 30
+
+	step 'System > Changes undoes the setup: the files are gone and the timers are as before'
+	tui_system_tab Changes
+	tui_wait 'only root can read' 10
+	tui_send R
+	tui_wait 'Set up automatic updates' 60
+	tui_send Enter
+	tui_wait 'Undo the change:' 10
+	tui_send y
+	tui_wait 'Done: Undo the change' 120
+	tui_send Enter
+	for au_file in "$au_conf" "$au_dropin" "$au_service_dropin"; do
+		docker exec "$host" test ! -e "$au_file" || fail "the undo left $au_file"
+	done
+	au_after=$(docker exec "$host" systemctl is-enabled "$au_timer" 2>&1 || true)
+	[ "$au_after" = "$au_before" ] || fail "the undo left $au_timer as $au_after, not $au_before"
+	[ "$(docker exec "$host" systemctl is-active "$au_timer" 2>&1 || true)" != active ] || fail "$au_timer still runs after the undo"
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	log "scenario: the interface without sudo set up the automatic updates at $au_start, systemd reported the time, and the undo restored the files and timers"
 }
 
 # tui_services_mark marks the service $1 on System > Services: / filters by the name, enter keeps the filter, and the
