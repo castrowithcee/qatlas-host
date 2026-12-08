@@ -3,6 +3,7 @@ package notifier
 import (
 	"encoding/json"
 	"path/filepath"
+	"slices"
 
 	"github.com/castrowithcee/qatlas-kit/configfile"
 
@@ -12,8 +13,18 @@ import (
 const (
 	// HostSettingsFile is the file of the channels of the host in the state directory of the host service.
 	HostSettingsFile = "notify-channels.json"
-	// hostSettingsSchema is the format number of notify-channels.json.
-	hostSettingsSchema = 1
+	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and
+	// number 2 no change-taken-back and number 3 no oom-killed, service-failed and service-recovered; all are still
+	// read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 4
+)
+
+var hostFileOlder = []int{1, 2, 3}
+
+// The events each format added to the channels of the host.
+var (
+	format3Events = []string{EventChangeTakenBack}
+	format4Events = []string{EventOOMKilled, EventServiceFailed, EventServiceRecovered}
 )
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
@@ -23,18 +34,21 @@ func OpenHostSettings(stateDir string) (*Settings, error) {
 	path := filepath.Join(stateDir, HostSettingsFile)
 	st, err := configfile.NewStore(path, configfile.Codec[settingsDoc]{
 		Validate: func(d settingsDoc) error {
-			if err := formatnum.Check(path, "schema", d.Schema, hostSettingsSchema); err != nil {
+			if err := formatnum.Check(path, "schema", d.Schema, hostSettingsSchema, hostFileOlder...); err != nil {
 				return err
 			}
-			return validChannels(d.Channels)
+			return validChannelsFor(d.Channels, HostEvents)
 		},
 		Encode: func(d settingsDoc) ([]byte, error) { return json.MarshalIndent(d, "", "  ") },
 		Decode: func(b []byte) (settingsDoc, error) {
 			var d settingsDoc
-			if err := formatnum.CheckJSON(path, "schema", b, hostSettingsSchema); err != nil {
+			if err := formatnum.CheckJSON(path, "schema", b, hostSettingsSchema, hostFileOlder...); err != nil {
 				return d, err
 			}
-			return d, strictDecode(b, &d)
+			if err := strictDecode(b, &d); err != nil {
+				return d, err
+			}
+			return upgradeHostDoc(d), nil
 		},
 	})
 	if err != nil {
@@ -46,5 +60,37 @@ func OpenHostSettings(stateDir string) (*Settings, error) {
 // CheckHostFormat reads the file of the channels of the host in stateDir and checks its format number,
 // changing nothing. A file that does not exist passes.
 func CheckHostFormat(stateDir string) error {
-	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema)
+	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema, hostFileOlder...)
+}
+
+// upgradeHostDoc turns the older formats into the newest, see withHostEvents.
+func upgradeHostDoc(d settingsDoc) settingsDoc {
+	had := slices.Clone(AllEvents)
+	if d.Schema == 1 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, EventRebootRequired), 2
+	}
+	had = append(had, EventRebootRequired)
+	if d.Schema == 2 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format3Events...), 3
+	}
+	had = append(had, format3Events...)
+	if d.Schema == 3 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format4Events...), 4
+	}
+	return d
+}
+
+// withHostEvents gives the events in add to every channel that selected every event of had, which is what a channel
+// added without events holds. A channel with a chosen subset is left as it is.
+func withHostEvents(list []Channel, had []string, add ...string) []Channel {
+	list = slices.Clone(list)
+	for i, c := range list {
+		if slices.ContainsFunc(had, func(e string) bool { return !c.Subscribes(e) }) {
+			continue
+		}
+		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), add...)); err == nil {
+			list[i].Events = ev
+		}
+	}
+	return list
 }

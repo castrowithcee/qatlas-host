@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]                                 
+   Users   Groups   Folders   Proposals   Changes   Log   Updates  (Control stations)  Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                [ d remove ] [ p pair with a host ] [ n invite station ]
+  STATION  ROLE  KEY FINGERPRINT                                     LAST ACCESS                                        
+  ──────────────────────────────────────────────────────────────────────────────────────                                
+> office   read  SHA256:AbCdEf0123456789AbCdEf0123456789AbCdEf01234  2026-10-28 09:30:00                                
+  lab      read  SHA256:ZyXwVu9876543210ZyXwVu9876543210ZyXwVu98765  never                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                            ╔═ Host ═══════════════════════════════════════════════════════╗                            
+                            ║ Paired with 203.0.113.7, port 22                             ║                            
+                            ║                                                              ║                            
+                            ║ The other host knows this one as the control station office, ║                            
+                            ║ role read.                                                   ║                            
+                            ║ Host key checked: ssh-ed25519 SHA256:demoDemoDemo            ║                            
+                            ║ The token does not work any more.                            ║                            
+                            ║                                                              ║                            
+                            ║ [ enter close ]                                              ║                            
+                            ║ n/esc/enter close                                            ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/2

@@ -29,6 +29,9 @@ func isUpdatesAction(id kittui.ActionID) bool {
 
 // updatesAction is the action of a key on the updates page; nil for a key that is none there.
 func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
+	if a := m.rebootAction(id); a != nil {
+		return a
+	}
 	if !isUpdatesAction(id) || m.sys.updatesList() == nil {
 		return nil
 	}
@@ -51,10 +54,13 @@ func (p *updatesPage) installable(securityOnly bool) []pkgmgr.Update {
 func (m *Model) askUpdatesAction(id kittui.ActionID) tea.Cmd {
 	t, p := m.text, &m.sys.upd
 	then := func(bool) tea.Cmd { return m.readUpdates() }
-	wait := int(pkgmgr.LockWait.Minutes())
+	wait := t.Lookup(textWaitUnbounded)
+	if lw := pkgmgr.LockWaitFor(p.ov.Backend); lw > 0 {
+		wait = t.Lookup(textWaitBounded, int(lw.Minutes()))
+	}
 	if id == actUpdatesRefresh {
 		m.askHost(hostAsk{id: hostchange.ActionPackagesRefresh, live: true, question: t.Lookup(textAskUpdRefresh),
-			final: t.Lookup(textWhatUpdRefresh, wait), then: then}, nil)
+			final: t.Lookup(textWhatUpdRefresh) + " " + wait, then: then}, nil)
 		return nil
 	}
 	security := id == actUpdatesSecurity
@@ -64,9 +70,9 @@ func (m *Model) askUpdatesAction(id kittui.ActionID) tea.Cmd {
 		return nil
 	}
 	a := hostAsk{id: hostchange.ActionPackagesUpgrade, live: true, question: t.Lookup(textAskUpdAll),
-		final: t.Lookup(textWhatUpdAll, wait), then: then}
+		final: t.Lookup(textWhatUpdAll) + " " + wait, then: then}
 	if security {
-		a.id, a.question, a.final = hostchange.ActionPackagesUpgradeSecurity, t.Lookup(textAskUpdSecurity), t.Lookup(textWhatUpdSecurity, wait)
+		a.id, a.question, a.final = hostchange.ActionPackagesUpgradeSecurity, t.Lookup(textAskUpdSecurity), t.Lookup(textWhatUpdSecurity)+" "+wait
 		for _, u := range list {
 			a.args = append(a.args, u.Package)
 		}
@@ -91,12 +97,11 @@ func updatesHints() []kittui.Hint {
 
 // updatesBarActions are the buttons of the updates page.
 func (m *Model) updatesBarActions() []kittui.BarAction {
-	if m.sys.updatesList() == nil {
-		return nil
-	}
 	var out []kittui.BarAction
-	for _, h := range updatesHints() {
-		out = append(out, barButton(h.Action, h.Label))
+	if m.sys.updatesList() != nil {
+		for _, h := range updatesHints() {
+			out = append(out, barButton(h.Action, h.Label))
+		}
 	}
-	return out
+	return append(out, m.rebootBarActions()...)
 }

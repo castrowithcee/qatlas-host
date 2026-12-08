@@ -40,15 +40,22 @@ func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock 
 	usage := m.usageSection(width)
 	usageRows := min(len(usage), max(height-2, 1))
 	room := height - usageRows
-	hintFull, runFull := 1+max(len(d.hints), 1), 1+max(len(d.runs), 1)
-	cardH, svcH := m.cardsHeight(d.cards, width), 1+len(d.services)
-	// The sections in the order they are kept, with the least and the most lines each takes.
-	sizes := [4][2]int{{2, hintFull}, {cardH, cardH}, {svcH, svcH}, {2, runFull}}
-	if !m.deployShown() {
-		// What needs attention and the runs are about stacks; a host without Deployment has neither.
-		sizes[0], sizes[3] = [2]int{}, [2]int{}
+	revFull, hintFull, runFull := 1+len(m.revertExplain(width))+len(d.reverts), 1+max(len(d.hints), 1), 1+max(len(d.runs), 1)
+	if len(d.reverts) == 0 {
+		revFull = 0
 	}
-	var got [4]int
+	cardH, svcH := m.cardsHeight(d.cards, width), 1+len(d.services)
+	// The sections in the order they are kept, with the least and the most lines each takes. A change that waits for
+	// a confirmation comes first with all its lines: it has a deadline.
+	sizes := [5][2]int{{min(revFull, room), revFull}, {2, hintFull}, {cardH, cardH}, {svcH, svcH}, {2, runFull}}
+	if !m.deployShown() {
+		// The runs are about stacks, and so is what needs attention, except a restart of the host.
+		sizes[4] = [2]int{}
+		if len(d.hints) == 0 {
+			sizes[1] = [2]int{}
+		}
+	}
+	var got [5]int
 	for i, s := range sizes {
 		if room < s[0] {
 			break
@@ -63,17 +70,20 @@ func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock 
 	}
 	var out ovBlock
 	out.add(ovBlock{lines: usage[:usageRows]})
-	if got[1] > 0 {
-		out.add(m.cardsBlock(d.cards, width, sel))
+	if got[0] > 0 {
+		out.add(m.revertBlock(d.reverts, got[0], width, sel))
 	}
 	if got[2] > 0 {
-		out.add(m.lineSection(textOvTitleServices, "", d.services, got[2]-1, width, sel))
-	}
-	if got[0] > 0 {
-		out.add(m.lineSection(textOvTitleAttention, textOvNoAttention, d.hints, got[0]-1, width, sel))
+		out.add(m.cardsBlock(d.cards, width, sel))
 	}
 	if got[3] > 0 {
-		out.add(m.lineSection(textOvTitleRuns, textOvNoRuns, d.runs, got[3]-1, width, sel))
+		out.add(m.lineSection(textOvTitleServices, "", d.services, got[3]-1, width, sel))
+	}
+	if got[1] > 0 {
+		out.add(m.lineSection(textOvTitleAttention, textOvNoAttention, d.hints, got[1]-1, width, sel))
+	}
+	if got[4] > 0 {
+		out.add(m.lineSection(textOvTitleRuns, textOvNoRuns, d.runs, got[4]-1, width, sel))
 	}
 	return out
 }

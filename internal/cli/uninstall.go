@@ -69,6 +69,8 @@ func newUninstallCommand(program *cobracli.Program) *cobra.Command {
 			"their homes, their rootless engines and containers always stay.\n" +
 			"The socket of the root helper is stopped and disabled first, and its units qhost-helper.socket and\n" +
 			"qhost-helper@.service are deleted with the others.\n" +
+			"Each open order that would take a change of the journal back after its deadline has its timer qhost-revert-<id>.timer stopped, and that\n" +
+			"timer, its service, its link in timers.target.wants and its stamp in /var/lib/systemd/timers are deleted; these changes then stay.\n" +
 			"Where the webhook receiver is set up, it is stopped and disabled too, and its unit, /etc/tmpfiles.d/qhost-hook.conf and\n" +
 			"/run/qhost-hook are deleted; with --purge also /etc/qhost-hook and the user and group qhost-hook.",
 		Args: cobra.NoArgs,

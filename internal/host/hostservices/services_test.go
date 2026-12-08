@@ -166,3 +166,47 @@ func TestConsequences(t *testing.T) {
 		t.Error("an ordinary service has no note")
 	}
 }
+
+func TestFailedListsOnlyFailedUnitsWithTheirTime(t *testing.T) {
+	var calls [][]string
+	r := Reader{Exec: func(_ context.Context, argv []string) ([]byte, []byte, error) {
+		calls = append(calls, argv)
+		switch argv[1] {
+		case "list-units":
+			return []byte("demo-b.service loaded failed failed Demo B\n" +
+				"demo-a.service loaded failed failed Demo A\n" +
+				"demo-r.service loaded activating auto-restart Demo R\n" +
+				"-bad.service loaded failed failed Not a name\n"), nil, nil
+		case "show":
+			if argv[len(argv)-1] == "demo-b.service" {
+				return nil, []byte("gone"), errors.New("exit status 1")
+			}
+			return []byte("LoadState=loaded\nActiveState=failed\nSubState=failed\nDescription=Demo A\nStateChangeTimestamp=@1767225600\n"), nil, nil
+		}
+		t.Fatalf("unexpected call %v", argv)
+		return nil, nil, nil
+	}}
+	got, err := r.Failed(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 || got[0].Unit != "demo-a.service" || got[1].Unit != "demo-b.service" {
+		t.Fatalf("got %+v", got)
+	}
+	if !got[0].Since.Equal(time.Unix(1767225600, 0)) || got[0].State != StateFailed {
+		t.Errorf("demo-a = %+v", got[0])
+	}
+	if !got[1].Since.IsZero() || got[1].State != StateFailed || got[1].Description != "Demo B" {
+		t.Errorf("demo-b = %+v", got[1])
+	}
+	if strings.Join(calls[0], " ") != "systemctl list-units --type=service --state=failed --plain --no-legend --no-pager" {
+		t.Errorf("first call = %v", calls[0])
+	}
+}
+
+func TestFailedReportsAListError(t *testing.T) {
+	r := Reader{Exec: (&fake{t: t, err: errors.New("exit status 1"), stderr: "no bus"}).exec}
+	if _, err := r.Failed(context.Background()); err == nil {
+		t.Error("a failing systemctl must fail")
+	}
+}

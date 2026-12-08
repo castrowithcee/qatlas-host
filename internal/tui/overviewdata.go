@@ -37,6 +37,7 @@ type ovData struct {
 	cards    []ovCard
 	services []ovLine
 	hints    []ovLine
+	reverts  []ovLine
 	runs     []ovLine
 }
 
@@ -132,6 +133,7 @@ func (m *Model) overviewData() ovData {
 	d.services = m.overviewServices()
 	d.hints = m.overviewHints(rows)
 	d.runs = m.overviewRunLines()
+	d.reverts = m.revertLines()
 	return d
 }
 
@@ -227,12 +229,18 @@ func (m *Model) overviewServices() []ovLine {
 	return out
 }
 
-// overviewHints lists the stacks that need attention, and a missing or silent deploy service first.
+// overviewHints lists what needs attention: a restart of the host first, then a missing or silent deploy service
+// and the stacks that need it.
 func (m *Model) overviewHints(rows []stackRow) []ovLine {
 	t := m.text
 	var out []ovLine
+	// The restart of the host is no matter of Deployment, so it comes before the check of it.
+	if h, ok := m.rebootHint(); ok {
+		out = append(out, h)
+	}
+	out = append(out, m.alertHints()...)
 	if !m.deployShown() {
-		return nil
+		return out
 	}
 	if m.notSetUp || m.down != downNone {
 		word := textOvStateMissing

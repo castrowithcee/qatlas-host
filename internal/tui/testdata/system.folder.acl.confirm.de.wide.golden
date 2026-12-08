@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge  [◎ System]                          
+   Benutzer   Gruppen  (Ordner)  Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                        [ a Zugriffsliste ] [ e ändern ]
+╭─ /srv/media ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ Art: Ordner                                                                                                          │
+│ Besitzer cleo darf: lesen und schreiben                                                                              │
+│ Gruppe media darf: lesen                                                                                             │
+│ Alle anderen dürfen: nichts                                                                                          │
+│ Modus: 0750                                                                                                          │
+│ Zusätzliche Rechte (ACL) für einzelne Benutzer und Gruppen:                                                          │
+│ Benutzer ben erhält lesen, schreiben, ausführen (rwx), die Stufe der Gruppe begrenzt das aber auf: lesen, ausführen  │
+│ (r-x)                                                                                                                │
+│ Gruppe dev darf: lesen, au╔═ Host ändern ════════════════════════════════════════════════╗                           │
+│ Neue Dateien und Ordner da║ ⚠ Ändern, wer /srv/media nutzen darf: für diesen Ordner,     ║                           │
+│ Benutzer ada darf: lesen, ║   Benutzer ben. Jetzt: lesen, schreiben, ausführen (rwx).    ║                           │
+│ Mit einer ACL ist die Stuf║   Danach: nichts (---).                                      ║lauben als die Stufe der   │
+│ Gruppe, und die Gruppe sel║                                                              ║                           │
+╰───────────────────────────║ Braucht der Eintrag mehr, als die Stufe der Gruppe jetzt     ║───────────────────────────╯
+                            ║ erlaubt, wird die Stufe der Gruppe angehoben. Sie wird nie   ║                            
+                            ║ gesenkt. Läuft mit sudo, steht im Journal und lässt sich     ║                            
+                            ║ rückgängig machen.                                           ║                            
+                            ║ $ [builtin] folder-acl-edit /srv/media once                  ║                            
+                            ║   access:user:ben=---                                        ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? Hilfe  k Aktionen                                                                                                     

@@ -11,7 +11,13 @@ import (
 // taskCaps are the capabilities each task keeps; the helper lowers every set to exactly these before it runs.
 var taskCaps = map[string][]int{
 	TaskAuthEvents: nil, // the journal files belong to root
+	TaskOOMEvents:  nil, // the kernel messages in the journal belong to root
 	TaskSSHKeys:    {unix.CAP_DAC_READ_SEARCH},
+	TaskRevert:     revertCaps, // unlike the reading tasks it changes the host, see revertCaps
+	// The key file and its folder belong to root, so their owner writes them without a capability; the owner of
+	// the new file stays root, which needs no capability either.
+	TaskStationPair:  nil,
+	TaskStationSweep: nil,
 }
 
 // capData is the bit set of keep for Capset, the same in all three sets.

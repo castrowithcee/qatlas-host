@@ -2,7 +2,7 @@
    ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge  [◎ System]                          
    Benutzer   Gruppen  (Ordner)  Vorschläge   Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                            [ e ändern ]
+                                                                                        [ a Zugriffsliste ] [ e ändern ]
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Art: Ordner                                                                                                          │
 │ Besitzer cleo darf: lesen und schreiben                                                                              │
@@ -23,11 +23,11 @@
                             ║ rückgängig machen.                                           ║                            
                             ║ $ chown -- cleo:media /etc/demo                              ║                            
                             ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║                            
+                            ║ $ [builtin] folder-acl-group /etc/demo once                  ║                            
                             ║                                                              ║                            
                             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
                             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

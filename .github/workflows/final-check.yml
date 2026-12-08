@@ -42,7 +42,7 @@ jobs:
           - part: e2e-heal
             sections: heal
           - part: e2e-tui
-            sections: tui-sudo access host-key host-tui
+            sections: tui-sudo access host-key host-tui software packages
           - part: e2e-rootless
             sections: rootless tui-proposals
           - part: e2e-sources
@@ -50,15 +50,15 @@ jobs:
           - part: e2e-proxy-network
             sections: proxy-network
           - part: e2e-selfupdate
-            sections: selfupdate uninstall
+            sections: selfupdate control uninstall
           - part: e2e-old-release
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install
+            sections: install packages software
           - part: e2e-rocky10
             host: rocky10
-            sections: install
+            sections: install packages software
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

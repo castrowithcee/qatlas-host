@@ -6,7 +6,8 @@
   Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen
   sind, fehlen hier.                                                            
   Dieser Host braucht einen Neustart, um bereits installierte Software zu       
-  nutzen. qhost startet ihn nicht neu. Verlangt von: linux-image-demo.          
+  nutzen. Bis dahin laufen noch die alten Versionen. qhost startet ihn nicht von
+  allein neu. Verlangt von: linux-image-demo.                                   
                                                                                 
   PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                   
   ──────────────────────────────────────────────────────────────────────────    
@@ -20,5 +21,4 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-/ Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                1/3
+/ Suchen  B Host neu starten  R Neu laden  q Beenden  ? Hilfe  k Aktionen       

@@ -2,7 +2,7 @@
    Overview   Stacks   Runs   Settings   Containers   Proposals  [System]       
   Users Groups(Folders)Proposals Changes Log Updates Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
-                                                                    [ e change ]
+                                                  [ a access list ] [ e change ]
 ╭─ /srv/media ─────────────────────────────────────────────────────────────────╮
 │ Type: folder                                                                 │
 │ Owner ╔═ Change the host ════════════════════════════════════════════╗       │
@@ -14,11 +14,11 @@
         ║ with sudo, goes into the journal and can be undone.          ║        
         ║ $ chown -R -h -- cleo:media /srv/media                       ║        
         ║ $ chmod -R -- u=rwX,g=rX,o= /srv/media                       ║        
+        ║ $ [builtin] folder-acl-group /srv/media recursive            ║        
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
 ? help  k actions                                                               

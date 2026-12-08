@@ -3,8 +3,20 @@ package uninstall
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io/fs"
+	"os"
+	"strconv"
 	"strings"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+)
+
+// How long the removal waits for the processes of the control stations to end, and how often it looks.
+var (
+	stationEndWait = 15 * time.Second
+	stationEndPoll = 100 * time.Millisecond
 )
 
 // planAccounts adds the removal of the accounts: with purge the users and groups of both services and of the
@@ -24,6 +36,11 @@ func (h Host) planAccounts(plan *Plan, purge bool) error {
 		plan.Hook = true
 	}
 	for _, name := range accounts {
+		if users[name] && name == stationService {
+			plan.Steps = append(plan.Steps, Step{Command: "loginctl terminate-user " + name + ", then wait up to " +
+				stationEndWait.String() + " until no process of " + name + " runs",
+				do: func(ctx context.Context) error { return h.endSessions(ctx, name) }})
+		}
 		if users[name] {
 			plan.Steps = append(plan.Steps, Step{Command: "userdel " + name,
 				do: func(ctx context.Context) error { return h.run(ctx, "userdel", name) }})
@@ -36,6 +53,48 @@ func (h Host) planAccounts(plan *Plan, purge bool) error {
 		}
 	}
 	return nil
+}
+
+// endSessions ends the sessions of the account and waits until none of its processes runs, the user manager that
+// logind keeps for some seconds after the last session included: userdel refuses a user with a running process.
+func (h Host) endSessions(ctx context.Context, name string) error {
+	uid, err := h.uid(name)
+	if err != nil {
+		return err
+	}
+	_ = h.run(ctx, "loginctl", "terminate-user", name) // a user without a session makes loginctl fail, which is no reason to stop
+	deadline := time.Now().Add(stationEndWait)
+	for {
+		left, err := hostchange.ProcessesOf(h.path("/proc"), uid)
+		if err != nil {
+			return fmt.Errorf("read the processes of %s: %w", name, err)
+		}
+		if len(left) == 0 {
+			return nil
+		}
+		if !time.Now().Before(deadline) {
+			return fmt.Errorf("%d processes of %s still run, for example %s (PID %d)", len(left), name, left[0].Name, left[0].PID)
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(stationEndPoll):
+		}
+	}
+}
+
+// uid reads the user id of an account from the user file below the root.
+func (h Host) uid(name string) (int, error) {
+	data, err := os.ReadFile(h.path("/etc/passwd"))
+	if err != nil {
+		return 0, err
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		if f := strings.Split(line, ":"); len(f) > 2 && f[0] == name {
+			return strconv.Atoi(f[2])
+		}
+	}
+	return 0, fmt.Errorf("%s is not in /etc/passwd", name)
 }
 
 // accountNames reads the user and group names. Without purge a missing file means no account to remove.

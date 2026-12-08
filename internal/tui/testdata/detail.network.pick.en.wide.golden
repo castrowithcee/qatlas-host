@@ -1,0 +1,24 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+  (Overview)  Update rules   Backup   Compose   Check                                                                   
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Join the proxy network                                                                                                
+                                                                                                                        
+  SERVICE  NOTE                                                                                                         
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────    
+> app                                                                                                                   
+  sniffer  Cannot join: service sniffer of stack demo-stack uses network_mode: host, so it has no network of its own    
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+enter choose  esc back  m menu  R reload  q quit  ? help  k actions                                           ↑/↓ choose

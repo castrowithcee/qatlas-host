@@ -1,6 +1,7 @@
 package hostservice
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -23,6 +24,8 @@ type call struct {
 	change     *auditlog.Host
 	changeUID  uint32
 	changeCode string
+	// station names the control station an entry belongs to, when a handler knows its id.
+	station string
 	// local names the local function of the class root that a host.local request reports.
 	local string
 
@@ -48,6 +51,13 @@ func handler(h func(*call) (any, error)) control.Handler {
 	}
 }
 
+// commandSpec is one command of the registry table.
+type commandSpec struct {
+	name, action string
+	class        control.Class
+	handle       func(*call) (any, error)
+}
+
 // registry returns the commands of the host service, each with its class and scope host, and the log action
 // each one's requests are recorded under.
 func (s *server) registry(store *proposals.Store) (*control.Registry, map[string]string, error) {
@@ -58,16 +68,12 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		return reg.Register(name, control.Command{Class: class, Scope: control.ScopeHost, Handle: h})
 	}
 	st := storage{s: s, props: store}
-	for _, c := range []struct {
-		name, action string
-		class        control.Class
-		handle       func(*call) (any, error)
-	}{
+	for _, c := range []commandSpec{
 		{control.StatusCommand, auditlog.OperationControlStatus, control.ClassRead, s.status},
 		{control.HostLogListCommand, auditlog.OperationLogRead, control.ClassRead, s.logList},
 		{control.HostLogVerifyCommand, auditlog.OperationLogRead, control.ClassRead, s.logVerify},
 		// The sudo call that made the change is the proof, so only root may report one.
-		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, hostRecord},
+		{control.HostRecordCommand, auditlog.OperationHostChange, control.ClassChange, s.hostRecord},
 		{control.HostLocalCommand, auditlog.OperationHostLocal, control.ClassChange, hostLocal},
 		{control.HostCommandsSetCommand, auditlog.OperationProposalCommands, control.ClassChange, s.commandsSet},
 		{control.HostCommandsStatusCommand, auditlog.OperationProposalRead, control.ClassRead, s.commandsStatus},
@@ -88,10 +94,12 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.VaultModeCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultMode},
 		{control.VaultPassphraseCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultPassphrase},
 		{control.VaultRecoveryCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultRecovery},
+		{control.SoftwareSecretsSetCommand, auditlog.OperationVaultChange, control.ClassChange, s.softwareSecretsSet},
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
 		{control.HostAuthEventsCommand, auditlog.OperationHelperAuthEvents, control.ClassRead, s.authEvents},
+		{control.HostAlertsCommand, auditlog.OperationAlertsRead, control.ClassRead, s.alertsRead},
 		{control.HostSSHKeysCommand, auditlog.OperationHelperSSHKeys, control.ClassRead, s.sshKeys},
 	} {
 		if err := add(c.name, c.action, c.class, handler(c.handle)); err != nil {
@@ -99,10 +107,10 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		}
 	}
 	// The CPU measurement waits briefly, so it follows the context of the request.
-	if err := add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage); err != nil {
-		return nil, nil, err
-	}
-	if err := add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory); err != nil {
+	if err := cmp.Or(
+		add(control.HostUsageCommand, auditlog.OperationUsageRead, control.ClassRead, s.readUsage),
+		add(control.HostUsageHistoryCommand, auditlog.OperationUsageRead, control.ClassRead, s.usageHistory),
+		add(control.ControlRedeemCommand, auditlog.OperationControlRedeem, control.ClassChange, handler(s.controlRedeem))); err != nil {
 		return nil, nil, err
 	}
 	if err := proposalCommands(add, store, s.commandSwitch.Enabled); err != nil {
@@ -173,13 +181,13 @@ const (
 // hostRecord turns a host.record request into the entry it leaves: the human behind sudo as its client, the
 // change, and the error code of a change that did not stand. Everything it takes is a fixed word or an
 // identifier checked against its form.
-func hostRecord(c *call) (any, error) {
+func (s *server) hostRecord(c *call) (any, error) {
 	var a control.HostRecordArgs
 	if err := json.Unmarshal(c.args, &a); err != nil {
 		return nil, badRequest()
 	}
 	change := auditlog.Host{ActionID: a.Action, JournalID: a.JournalID, UndoOf: a.UndoOf, ProposalID: a.ProposalID}
-	if change.Validate() != nil {
+	if change.Validate() != nil || a.Deadline && a.UndoOf == "" {
 		return nil, badRequest()
 	}
 	var code string
@@ -194,6 +202,9 @@ func hostRecord(c *call) (any, error) {
 	}
 	// The request is served either way; the entry of a change that did not stand carries the code.
 	c.change, c.changeUID, c.changeCode = &change, a.SudoUID, code
+	if a.Deadline {
+		s.reportTakeBack(a)
+	}
 	return struct{}{}, nil
 }
 

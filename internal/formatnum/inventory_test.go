@@ -45,7 +45,9 @@ type number struct {
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
 	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4LoadWithoutImmediateEvents"}}},
-	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 1}},
+	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack", 3: "TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate"}}},
+	{"hostservice", "hostservice/rebootwatch.go", "reboot-notified (host service)", "schema", true, number{Const: "rebootSeenSchema", Current: 1}},
+	{"hostservice", "hostservice/alertwatch.go", "host-alerts.json (host service)", "schema", true, number{Const: "alertSchema", Current: 1}},
 	{"notifier", "notifier/follow.go", "notify-follow.json", "schema", true, number{Const: "followSchema", Current: 1}},
 	{"notifier", "notifier/followallow.go", "notify-follow-allow.json (host service)", "schema", true, number{Const: "followAllowSchema", Current: 1}},
 	{"notifier", "notifier/hostimport.go", "notify-import.json (host service, handed over by the update)", "schema", true, number{Const: "hostImportSchema", Current: 1}},
@@ -75,6 +77,8 @@ var stores = []store{
 	{"usagehistory", "host/usagehistory/store.go", "metrics.db (SQLite: application_id, then the migration history)", "schema_migrations", true, number{Const: "schemaVersion", Current: 1}},
 	{"usagehistory", "host/usagehistory/settings.go", "usage-history.json", "schema", true, number{Const: "settingsSchema", Current: 1}},
 	{"appnet", "appnet/appnet.go", "networks/<source>/<stack>.yml (a compose file; the number is its top-level field)", "x-qhost-format", true, number{Const: "fileFormat", Current: 1}},
+	{"pairings", "pairings/store.go", "control-pairings.json", "schema", true, number{Const: "fileSchema", Current: 1}},
+	{"pairings", "pairings/key.go", "control-key.json", "schema", true, number{Const: "keySchema", Current: 1}},
 	{"eventdrop", "eventdrop/eventdrop.go", "/var/spool/qhost-events/<instance>/<time>-<id>.json", "schema", true, number{Const: "fileSchema", Current: 1}},
 }
 
@@ -92,6 +96,7 @@ var exceptions = []struct{ Source, Reason string }{
 	{"cli/hostproposal.go", "opens the terminal device to ask a question; it stores nothing"},
 	{"cli/source_move_run.go", "puts back the .gitignore of a moved folder as it was, a file in git's format"},
 	{"compose/pullversions.go", "a temporary env file with the image versions of a pull for Docker Compose, removed after it"},
+	{"host/roothelper/revert.go", "the service and timer units of the orders that take a change back, in systemd format; they hold only a journal id"},
 	{"controlsetup/controlsetup.go", "the empty key file of the control station account, in OpenSSH format, and a rule for systemd; the stations in the file are never written here"},
 	{"credentials/credentials.go", "deploy keys in OpenSSH format and raw secret values, which are no document"},
 	{"deploysetup/deploysetup.go", "unit files and rules for systemd, sudo and polkit; the hook configuration it writes is numbered"},

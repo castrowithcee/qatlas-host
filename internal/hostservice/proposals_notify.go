@@ -43,7 +43,7 @@ func normalizeNotifyProposal(content json.RawMessage, known func(string) (bool, 
 		return nil, proposals.Invalid("the content of a %s proposal must be a JSON object with the fields name, type, events, "+
 			"host, port, security, user, from, to, chat_id and base_url only", control.ProposalKindHostNotifyChannel)
 	}
-	ch, err := notifier.Validate(addedChannel(control.NotifyAddArgs{Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host,
+	ch, err := notifier.ValidateHost(addedChannel(control.NotifyAddArgs{Name: c.Name, Type: c.Type, Events: c.Events, Host: c.Host,
 		Port: c.Port, Security: c.Security, User: c.User, From: c.From, To: c.To, ChatID: c.ChatID, BaseURL: c.BaseURL}), nil)
 	if err != nil {
 		var ie *notifier.InvalidError

@@ -149,7 +149,6 @@ cx internal/host/hostchange/filetree_test.go:TestFileRemoveAndUndo 20
 cx internal/host/hostchange/filetree_test.go:TestFileRenameAndUndo 22
 cx internal/host/hostchange/filetree_test.go:TestFileRenameUndoChecksTheStamp 16
 cx internal/host/hostchange/filetree_test.go:TestFileTreeUndoLimit 16
-cx internal/host/hostchange/folder.go:collectEntries 16
 cx internal/host/hostchange/folder.go:folderActions.planSetPermissions 28
 cx internal/host/hostchange/folder.go:restoreCommands 17
 cx internal/host/hostchange/folder_test.go:TestRecursiveCaptureAndUndoRestoreEveryEntry 26
@@ -287,7 +286,7 @@ cx internal/tui/systemgroups.go:Model.guardMembers 18
 cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
 cx internal/tui/systemuserchange.go:Model.changesFor 18
 cx internal/tui/systemuserchange.go:Model.pickChange 16
-cx internal/uninstall/uninstall.go:Host.Plan 62
+cx internal/uninstall/uninstall.go:Host.Plan 50
 cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
@@ -303,7 +302,7 @@ file internal/engine/engine_test.go 1366
 file internal/gitrepo/gitrepo.go 511
 file internal/gitrepo/remote.go 653
 file internal/host/hostchange/filemove.go 534
-file internal/host/hostchange/filetree.go 1098
+file internal/host/hostchange/filetree.go 952
 file internal/host/hostchange/users.go 964
 file internal/registry/client.go 706
 file internal/service/inspect.go 844
@@ -487,5 +486,5 @@ len internal/tui/systemtext.go:systemGerman permanent: text catalog of the termi
 len internal/tui/text.go:baseCatalog permanent: text catalog of the terminal interface, pure data
 len internal/tui/updatetext.go:updateEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/updatetext.go:updateGerman permanent: text catalog of the terminal interface, pure data
-len internal/uninstall/uninstall.go:Host.Plan 195
+len internal/uninstall/uninstall.go:Host.Plan 165
 len internal/version/version_test.go:TestSelect 63

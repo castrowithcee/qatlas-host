@@ -3,6 +3,7 @@ package hostservice
 import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
+	"github.com/castrowithcee/qatlas-host/internal/pairings"
 )
 
 // StateRefusals returns every format number refusal, damaged file or read error of the files that hold the state
@@ -16,7 +17,7 @@ func StateRefusals(stateDir string) []error {
 	if err := notifier.CheckFollowAllowFormat(stateDir); err != nil {
 		errs = append(errs, err)
 	}
-	return errs
+	return append(errs, pairings.CheckFormat(stateDir)...)
 }
 
 // stateCheck answers state.check with the refusals of StateRefusals for the state directory.

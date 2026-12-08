@@ -11,6 +11,9 @@ RuntimeMaxSec=3min
 CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SETPCAP
 NoNewPrivileges=yes
 ProtectSystem=strict
+# The key file of the control stations is the only file a task writes; the '-' keeps the other tasks on a host
+# without the account.
+ReadWritePaths=-/var/lib/qhost-control/.ssh
 ProtectHome=read-only
 PrivateTmp=yes
 PrivateDevices=yes

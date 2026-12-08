@@ -1,0 +1,45 @@
+package helptopics
+
+import "github.com/castrowithcee/qatlas-kit/helptopics"
+
+func init() {
+	register(175, helptopics.Topic{Name: "software-recipes", Short: "Install, set up, remove and take over tools from recipes", Text: softwareShort, Full: softwareTopic})
+}
+
+const softwareShort = `A recipe installs and sets up one tool from fixed steps built into qhost: packages, files from a template, a service and a check. A recipe runs no script. Reading changes nothing; changing needs root.
+
+- qhost software list and show read the host live and need no sudo for root and the administrators of the group qhost. On a host that never used a recipe they write nothing.
+- sudo qhost software install|configure|remove|take-over <recipe> [key=value...] --confirm changes the host. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
+- A tool that is already there stays as it is until you take it over; remove deletes only the packages qhost installed.
+- Every change is a journal entry: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
+- A secret setting is never an argument: pipe it as a JSON object on standard input with --secrets-stdin; qhost hands it to the vault of the host service before the change runs.
+
+Examples:
+- qhost software list
+- sudo qhost software install example-tool mode=quiet
+- sudo qhost software install example-tool mode=quiet --confirm
+- echo '{"key":"value"}' | sudo qhost software configure example-tool --secrets-stdin --confirm
+
+The complete text is in the manual: man qhost.`
+
+const softwareTopic = `A recipe installs and sets up one tool. Recipes are part of the qhost program, each is built from the same fixed steps and none runs a script or a free command, so everything a recipe does to the host is visible in the sentence and the commands that are shown before it runs.
+
+Steps: install packages, add a package source with its key, write a file from a template with the settings, switch a service on and start it, check the result, and remove again.
+
+Reading (root and the administrators of the group qhost, no sudo):
+  qhost software list
+  qhost software show <recipe>
+
+list shows each recipe with what is on the host, read live: missing (no package of the tool is installed), partial (only some of its packages, for example a library other tools share), foreign (the tool is there but qhost did not set it up and does not lead it), installed (qhost installed it and leads it) or taken-over (it was there and you handed it to qhost). show adds the packages, the files, the services and the settings with their kind and stored value; a secret setting never shows a value. Neither command writes anything: the state file /etc/qhost/recipes.json is created by the first change only.
+
+Changing (root; each shows the sentence and the exact commands first and needs --confirm):
+  sudo qhost software install <recipe> [key=value...]
+  sudo qhost software configure <recipe> [key=value...]
+  sudo qhost software remove <recipe>
+  sudo qhost software take-over <recipe> [key=value...]
+
+install installs only the packages that are missing and leaves the ones that are there. configure writes the files again with the new settings. remove removes only the packages qhost installed; configuration files and package sources it wrote stay, so a later install finds them, and for a taken-over tool it only ends the lead of qhost. take-over installs nothing and changes nothing of the tool: it only records that qhost leads it from now on. A tool that is already there is never changed without take-over.
+
+Every change is the action recipe.install, recipe.configure, recipe.remove or recipe.take-over of sudo qhost host apply, with a journal entry and, where possible, an undo (sudo qhost host undo <journal-id>). Upgrading a package that was already installed cannot be undone. Package commands run without questions and wait for the lock of the package manager. An agent may propose install, configure and remove (see qhost help proposals) and never take-over.
+
+Settings are checked before anything runs; a value that does not fit its kind is refused with the name of the setting. Secret settings are stored only in the vault of the host service, never in an argument, the journal, the state file or an output; with --secrets-stdin (a JSON object of setting key and value on standard input, never from a terminal) install, configure and take-over first hand them to the host service, which checks them and stores them under the name of the recipe and the setting. Only root may do that, and no agent may: an agent has no way to give or propose a secret setting. If the change fails after the secret was stored, the secret stays in the vault and the next attempt replaces it.`

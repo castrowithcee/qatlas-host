@@ -50,11 +50,28 @@ func notifyEditGerman() map[kittui.TextID]string {
 	}
 }
 
-// eventChoices are all events a channel can receive, in the order of the notifier.
-func eventChoices() []kittui.Choice {
+// hostOnlyEvents are the events only a channel of the host can select.
+var hostOnlyEvents = map[string]bool{control.NotifyEventRebootRequired: true, control.NotifyEventChangeTakenBack: true,
+	control.NotifyEventOOMKilled: true, control.NotifyEventServiceFailed: true, control.NotifyEventServiceRecovered: true}
+
+// channelEvents are the events the channels of the page shown can receive, in the order of the notifier. Only the
+// channels of the host get the events of the host itself.
+func (m *Model) channelEvents() []string {
+	var out []string
+	for _, e := range notifyEvents {
+		if !hostOnlyEvents[e.id] || m.set.page == pageHostNotify {
+			out = append(out, e.id)
+		}
+	}
+	return out
+}
+
+func (m *Model) eventChoices() []kittui.Choice {
 	var out []kittui.Choice
 	for _, e := range notifyEvents {
-		out = append(out, choice(e.id, e.text))
+		if slices.Contains(m.channelEvents(), e.id) {
+			out = append(out, choice(e.id, e.text))
+		}
 	}
 	return out
 }
@@ -77,11 +94,11 @@ func idStrings(ids []kittui.ChoiceID) []string {
 
 // immediateFields are the immediate events of a channel that collects events; a webhook gets every event at once,
 // so it has none.
-func immediateFields(typ string, immediate []string, hint kittui.TextID) []kittui.FormField {
+func (m *Model) immediateFields(typ string, immediate []string, hint kittui.TextID) []kittui.FormField {
 	if typ == control.NotifyWebhook {
 		return nil
 	}
-	return []kittui.FormField{{ID: "immediate", Kind: kittui.FieldMultiple, Label: textFieldImmediate, Hint: hint, Choices: eventChoices(),
+	return []kittui.FormField{{ID: "immediate", Kind: kittui.FieldMultiple, Label: textFieldImmediate, Hint: hint, Choices: m.eventChoices(),
 		Value: kittui.FormValue{Selected: choiceIDs(immediate)}}}
 }
 
@@ -97,11 +114,11 @@ func immediateValues(v map[kittui.FieldID]kittui.FormValue, typ string) []string
 func (m *Model) notifyEditForm(c control.NotifyChannelInfo) *settingsForm {
 	events := c.Events
 	if len(events) == 0 {
-		events = allNotifyEvents()
+		events = m.channelEvents()
 	}
 	fields := []kittui.FormField{{ID: "events", Kind: kittui.FieldMultiple, Label: textFieldEvents, Hint: textHintEventsEdit,
-		Choices: eventChoices(), Value: kittui.FormValue{Selected: choiceIDs(events)}}}
-	fields = append(fields, immediateFields(c.Type, c.ImmediateEvents, textHintImmediateEdit)...)
+		Choices: m.eventChoices(), Value: kittui.FormValue{Selected: choiceIDs(events)}}}
+	fields = append(fields, m.immediateFields(c.Type, c.ImmediateEvents, textHintImmediateEdit)...)
 	switch c.Type {
 	case control.NotifyTelegram:
 		fields = append(fields, textField("chat_id", textFieldChatID, textHintChatID, c.ChatID),
@@ -114,14 +131,6 @@ func (m *Model) notifyEditForm(c control.NotifyChannelInfo) *settingsForm {
 		f.edit, f.titleArg = &c, c.Name
 	}
 	return f
-}
-
-func allNotifyEvents() []string {
-	var out []string
-	for _, e := range notifyEvents {
-		out = append(out, e.id)
-	}
-	return out
 }
 
 func smtpEditFields(c control.NotifyChannelInfo) []kittui.FormField {
@@ -162,7 +171,7 @@ func (m *Model) notifySetArgs(f *settingsForm, v map[kittui.FieldID]kittui.FormV
 	a.ImmediateEvents = immediateValues(v, c.Type)
 	stored := c.Events
 	if len(stored) == 0 {
-		stored = allNotifyEvents()
+		stored = m.channelEvents()
 	}
 	if ticked := idStrings(v["events"].Selected); len(ticked) > 0 && !slices.Equal(ticked, stored) {
 		a.Events = ticked
