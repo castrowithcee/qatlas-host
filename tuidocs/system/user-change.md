@@ -2,7 +2,7 @@
 title: Change a user
 order: 3
 keywords: [change user, admin, docker, lock, password, groups, ssh key]
-screens: ["system/users/pick", "title:title.changeuser", "title:title.addgroups", "title:title.removegroups", "title:title.usersecret", "title:title.addkey", "title:title.removekey"]
+screens: ["host/users/pick", "title:title.changeuser", "title:title.addgroups", "title:title.removegroups", "title:title.usersecret", "title:title.addkey", "title:title.removekey"]
 ---
 # Change a user
 

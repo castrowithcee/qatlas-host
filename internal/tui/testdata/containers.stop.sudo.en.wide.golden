@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings  [▦ Containers]  ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   Stacks   Runs  (Containers)  Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  [ S stop ] [ ctrl+r restart ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS                                        
@@ -11,10 +12,9 @@
       wiki-app-1         restarting  example.invalid/wiki:1     -       14                                              
   ▾ ■ own stack demo-stack (2)                                                                                          
 >     demo-stack-app-1   ok          example.invalid/app:1.4.2  3h2m    0                                               
-      demo-stack-db-1    unhealthy   example.invalid/db:16      1m      2                                               
-  ▾ ■ single containers (1) ╔═ stop ═══════════════════════════════════════════════════════╗                            
-      example-cache      ok ║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║                            
-                            ║                                                              ║                            
+      demo-stack-db-1    unh╔═ stop ═══════════════════════════════════════════════════════╗                            
+  ▾ ■ single containers (1) ║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║                            
+      example-cache      ok ║                                                              ║                            
                             ║ Signals the container to end and kills it after 10 seconds.  ║                            
                             ║ Whatever it serves is unavailable until it is started again. ║                            
                             ║ The stack is not marked as stopped: a run of the stack       ║                            

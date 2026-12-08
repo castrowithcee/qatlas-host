@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
@@ -8,17 +9,16 @@
   bleiben unverändert.                                                          
                                                                                 
   …     ╔═ Erledigt ═══════════════════════════════════════════════════╗        
-        ║ Backup des Stacks demo-stack gespeichert.                    ║───────╮
-  Befehl║                                                              ║       │
-        ║ Commit: 222222222222                                         ║───────╯
-        ║                                                              ║═══════╗
-> Aufbew║ [ enter schließen ]                                          ║       ║
-        ║ n/esc/enter schließen                                        ║═══════╝
-        ╚══════════════════════════════════════════════════════════════╝1; leer 
-                           behält 7, wenn kein Alter gesetzt ist                
-                           ╭───────────────────────────────────────────────────╮
-  Höchstalter (Tage)       │ 30                                                │
+        ║ Backup des Stacks demo-stack gespeichert.                    ║═══════╗
+> Aufbew║                                                              ║       ║
+        ║ Commit: 222222222222                                         ║═══════╝
+        ║                                                              ║1; leer 
+        ║ [ enter schließen ]                                          ║        
+        ║ n/esc/enter schließen                                        ║───────╮
+  Höchst╚══════════════════════════════════════════════════════════════╝       │
                            ╰───────────────────────────────────────────────────╯
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Aktionen                                                             

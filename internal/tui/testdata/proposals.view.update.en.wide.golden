@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   update to a version                                                                                             p-0030
@@ -23,7 +24,6 @@
     Steps: the new version is pulled, the stack is stopped and backed up if it has backup rules, the change of the .env 
     file is committed and pushed, then the stack is started and checked. A step that fails is rolled back.              
     release notes: https://example.invalid/app/releases                                                                 
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

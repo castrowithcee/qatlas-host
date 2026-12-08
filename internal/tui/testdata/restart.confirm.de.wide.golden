@@ -1,15 +1,15 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployt   erfolgreich 10-30 14:02              1 Warnung   
-  [ ] mail-relay   3.1      ╔═ restart ════════════════════════════════════════════════════╗10              keine       
-  [ ] old-tool     -        ║ ⚠ demo-stack neu starten (restart)?                          ║                keine       
-  [ ] photo-album  2.0.1    ║                                                              ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ Startet die Container des Stacks neu und prüft den Stack.    ║2:00            keine       
-  [ ] wiki         1.41.0   ║ Ein über qhost gestoppter Stack wird abgelehnt; starte ihn   ║10              2 Warnungen 
-                            ║ stattdessen.                                                 ║                            
+> [ ] demo-stack   1.4.2    ╔═ restart ════════════════════════════════════════════════════╗02              1 Warnung   
+  [ ] mail-relay   3.1      ║ ⚠ demo-stack neu starten (restart)?                          ║10              keine       
+  [ ] old-tool     -        ║                                                              ║                keine       
+  [ ] photo-album  2.0.1    ║ Startet die Container des Stacks neu und prüft den Stack.    ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║ Ein über qhost gestoppter Stack wird abgelehnt; starte ihn   ║2:00            keine       
+  [ ] wiki         1.41.0   ║ stattdessen.                                                 ║10              2 Warnungen 
                             ║                                                              ║                            
                             ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                            
                             ║ y ja, ausführen  n/esc/enter abbrechen                       ║                            

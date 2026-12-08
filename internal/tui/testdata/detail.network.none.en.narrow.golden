@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals +2›
-  (Overview)  Update rules   Backup   Compose   Check   
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
@@ -38,10 +39,9 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ No webhook receiver is set up. Set it up under       │
-│ Settings, Webhooks.                                  │
+│ Deployment > Webhooks.                               │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │
 │ working under the account of the user.               │
-│ No grants for this stack.                            │
 G check registries  R reload  q quit  ? help  k actions 

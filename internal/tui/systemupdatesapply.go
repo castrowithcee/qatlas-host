@@ -11,7 +11,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// The actions of System > Updates refresh the package list and install updates. They run as the root actions
+// The actions of Host > Updates refresh the package list and install updates. They run as the root actions
 // packages.refresh, packages.upgrade and packages.upgrade-security through `sudo qhost host apply`, which takes the
 // terminal over so that the output of the package manager shows while it runs.
 

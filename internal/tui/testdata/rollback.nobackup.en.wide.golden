@@ -1,24 +1,24 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
-  demo-stack                                                                                                            
-                            ╔═ Back to the state before ═══════════════════════════════════╗                            
-  mode      automatic       ║ ⚠ Set demo-stack back to the state before the update run     ║                            
-  state     deployed        ║   20261030T140200Z-0000000c?                                 ║                            
-  findings  1 warning       ║                                                              ║                            
-                            ║ The stack is pinned afterwards, so no update or window moves ║                            
-╭─ Image versions ──────────║ it on. Choose what happens to its data.                      ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                           │
-│   1.4.2 -> 1.5.0  update a║ DB_VERSION: 16.2 -> 16.1                                     ║                           │
-╰───────────────────────────║ With data: Everything written since this update is lost.     ║───────────────────────────╯
-╭─ Containers ──────────────║ Version only: The data stays, the old version may not        ║───────────────────────────╮
-│ No containers of this stac║ understand migrated data.                                    ║                           │
-╰───────────────────────────║ This run made no backup, so only the version can go back.    ║───────────────────────────╯
-╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║ [ version only ]  [ enter cancel ]                           ║                           │
-│   source example/app      ║ v version only  n/esc/enter cancel                           ║                           │
-│   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
-│     Adds a dark theme.                                                                                               │
-? help  k actions                                                                                                  18/66
+  demo-stack                ╔═ Back to the state before ═══════════════════════════════════╗                            
+                            ║ ⚠ Set demo-stack back to the state before the update run     ║                            
+  mode      automatic       ║   20261030T140200Z-0000000c?                                 ║                            
+  state     deployed        ║                                                              ║                            
+  findings  1 warning       ║ The stack is pinned afterwards, so no update or window moves ║                            
+                            ║ it on. Choose what happens to its data.                      ║                            
+╭─ Image versions ──────────║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║───────────────────────────╮
+│ APP_VERSION  example/app  ║ DB_VERSION: 16.2 -> 16.1                                     ║                           │
+│   1.4.2 -> 1.5.0  update a║ With data: Everything written since this update is lost.     ║                           │
+╰───────────────────────────║ Version only: The data stays, the old version may not        ║───────────────────────────╯
+╭─ Containers ──────────────║ understand migrated data.                                    ║───────────────────────────╮
+│ No containers of this stac║ This run made no backup, so only the version can go back.    ║                           │
+╰───────────────────────────║                                                              ║───────────────────────────╯
+╭─ Changelog ───────────────║ [ version only ]  [ enter cancel ]                           ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ v version only  n/esc/enter cancel                           ║                           │
+│   source example/app      ╚══════════════════════════════════════════════════════════════╝                           │
+│   1.5.0  Spring release  2026-10-29                                                                                  │
+? help  k actions                                                                                                  17/66

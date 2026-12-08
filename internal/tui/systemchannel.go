@@ -8,7 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// A proposal of the kind host-notify-channel lives in the host service and is shown on System > Proposals like the
+// A proposal of the kind host-notify-channel lives in the host service and is shown on Host > Proposals like the
 // other proposals of the host, but it is applied like a channel of a deploy service: the person enters the secret
 // parts, and the channel goes to the host service, never to a deploy service.
 

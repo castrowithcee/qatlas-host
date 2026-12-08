@@ -14,7 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// System > Changes lists the latest changes of the host from the journal, which only root can read. It is read
+// Host > Changes lists the latest changes of the host from the journal, which only root can read. It is read
 // with `host journal` through the same hand-over to sudo as a change: started as root the page reads it on its own,
 // otherwise only on r, so that no password prompt appears unasked. enter on an entry asks to undo it with the same
 // question as a change: a sentence, the exact commands of the undo dimmed below it, and y or n. What cannot be

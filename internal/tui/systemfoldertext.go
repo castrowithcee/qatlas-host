@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the permissions on System > Folders. Paths and names of the host come in as arguments; setuid,
+// The texts of the permissions on Host > Folders. Paths and names of the host come in as arguments; setuid,
 // setgid, sticky and ACL stay as they are in every language.
 const (
 	textPageFolders kittui.TextID = "system.page.folders"

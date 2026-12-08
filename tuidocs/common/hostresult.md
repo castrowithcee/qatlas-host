@@ -10,7 +10,7 @@ This dialog reports what a command run with sudo did: Done, Not changed, Failed 
 
 - {no} and {enter} close the dialog. The lists behind it are read again.
 
-Done names the journal entry, and System > Changes takes it back. A change that cannot be undone says so instead.
+Done names the journal entry, and Host > Changes takes it back. A change that cannot be undone says so instead.
 
 When the run gave no usable answer, the dialog says why: sudo is missing, the password prompt was cancelled or denied, the command ended with an exit code, or its answer could not be read. A cancelled prompt means nothing was changed.
 

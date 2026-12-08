@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
@@ -26,17 +27,17 @@
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
-│   mehr unter https://example.invalid/app/releases                                                                    │
-╰───────────────────────────╔═ Webhook anlegen ════════════════════════════════════════════╗───────────────────────────╯
-╭─ Geheimnisse ─────────────║ ⚠ Dem Stack demo-stack einen Webhook geben?                  ║───────────────────────────╮
-│ API_SIGNING_KEY           ║                                                              ║                           │
-│ DB_PASSWORD               ║ Es entsteht eine geheime Adresse. Sie wird danach einmal     ║                           │
-╰───────────────────────────║ gezeigt und ist nicht wieder lesbar.                         ║───────────────────────────╯
-╭─ Webhooks ────────────────║ $ sudo qhost hook add --output json -- demo-stack            ║───────────────────────────╮
-│ Kein Webhook für diesen St║                                                              ║                           │
-╰───────────────────────────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────────────────────────╯
-╭─ Freigaben ───────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╮
-│ Eine Freigabe gilt für den╚══════════════════════════════════════════════════════════════╝.                          │
+│   mehr unter https://examp╔═ Webhook anlegen ════════════════════════════════════════════╗                           │
+╰───────────────────────────║ ⚠ Dem Stack demo-stack einen Webhook geben?                  ║───────────────────────────╯
+╭─ Geheimnisse ─────────────║                                                              ║───────────────────────────╮
+│ API_SIGNING_KEY           ║ Es entsteht eine geheime Adresse. Sie wird danach einmal     ║                           │
+│ DB_PASSWORD               ║ gezeigt und ist nicht wieder lesbar.                         ║                           │
+╰───────────────────────────║ $ sudo qhost hook add --output json -- demo-stack            ║───────────────────────────╯
+╭─ Webhooks ────────────────║                                                              ║───────────────────────────╮
+│ Kein Webhook für diesen St║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
+╰───────────────────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╯
+╭─ Freigaben ───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -60,5 +61,4 @@
 │ Update  geht, automatisch                                                                                            │
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback mit Daten  geht                                                                                             │
-│   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-? Hilfe  k Aktionen                                                                                                58/66
+? Hilfe  k Aktionen                                                                                                57/66

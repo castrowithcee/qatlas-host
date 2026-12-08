@@ -407,7 +407,7 @@ $hook_signing_value
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait old-demo 30
 	if tui_has 'qhost-exit='; then fail "the interface ended: $(tui_screen)"; fi
 	tui_tmux kill-server >/dev/null 2>&1 || true

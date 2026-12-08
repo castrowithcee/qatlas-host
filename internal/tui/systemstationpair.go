@@ -15,7 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/pairtoken"
 )
 
-// System > Control stations pairs hosts. The invitation runs `sudo qhost control invite` and shows the token it
+// Host > Control stations pairs hosts. The invitation runs `sudo qhost control invite` and shows the token it
 // prints, once; the pairing runs `sudo qhost control redeem` with the pasted token on standard input. Both go
 // through the question with the exact command and y, like every change of the host. The token is a secret: it
 // lives in the dialog that shows it and in nothing else, and no log or message quotes it.

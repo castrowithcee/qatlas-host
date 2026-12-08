@@ -10,8 +10,10 @@ import (
 // The texts of the interface. Command names and the terms stack, deploy, update, pin and rollback stay
 // English in every language.
 const (
-	textAreaStacks kittui.TextID = "area.stacks"
-	textAreaRuns   kittui.TextID = "area.runs"
+	textAreaStacks   kittui.TextID = "area.stacks"
+	textAreaRuns     kittui.TextID = "area.runs"
+	textAreaHost     kittui.TextID = "area.host"
+	textAreaPlatform kittui.TextID = "area.platform"
 
 	textKeyZone     kittui.TextID = "key.zone"
 	textKeyPrevArea kittui.TextID = "key.prevarea"
@@ -335,8 +337,10 @@ func addLateCatalogs(c i18n.Catalogs[kittui.TextID]) {
 func baseCatalog() i18n.Catalogs[kittui.TextID] {
 	return i18n.Catalogs[kittui.TextID]{
 		i18n.English: {
-			textAreaStacks: "Stacks",
-			textAreaRuns:   "Runs",
+			textAreaStacks:   "Stacks",
+			textAreaRuns:     "Runs",
+			textAreaHost:     "Host",
+			textAreaPlatform: "Platform",
 
 			textKeyZone:     "zone",
 			textKeyPrevArea: "previous area",
@@ -535,8 +539,10 @@ func baseCatalog() i18n.Catalogs[kittui.TextID] {
 			textStepSkipped:   "not attempted",
 		},
 		i18n.German: {
-			textAreaStacks: "Stacks",
-			textAreaRuns:   "Läufe",
+			textAreaStacks:   "Stacks",
+			textAreaRuns:     "Läufe",
+			textAreaHost:     "Host",
+			textAreaPlatform: "Plattform",
 
 			textKeyZone:     "Zone",
 			textKeyPrevArea: "voriger Bereich",

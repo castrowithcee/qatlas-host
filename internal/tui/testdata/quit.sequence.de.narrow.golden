@@ -1,15 +1,15 @@
 ◆ qhost         ⠋ Deploy 1/2: demo-stack 0:00 +1  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
   [x] demo-stack   1.4.2    1.5.0      deployt  1 Warnu…
-> [x] mail-relay   3.1      aktuell    offen    keine   
-  ╔═ Beenden ════════════════════════════════════════╗  
-  ║ ⚠ Trotzdem beenden?                              ║er
-  ║                                                  ║  
-  ║ Das Beenden verliert oder bricht ab, was hier    ║u…
-  ║ steht.                                           ║  
+> ╔═ Beenden ════════════════════════════════════════╗  
+  ║ ⚠ Trotzdem beenden?                              ║  
+  ║                                                  ║er
+  ║ Das Beenden verliert oder bricht ab, was hier    ║  
+  ║ steht.                                           ║u…
   ║ Stacks, die die Aktion deploy noch nicht         ║  
   ║ gestartet hat: 1. Ohne die Oberfläche starten    ║  
   ║ sie nicht.                                       ║  

@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“ Vorschlag p-0005 freigeben und    
     diese Änderungen an /srv/files-example anwenden?                                                                    
@@ -36,5 +37,4 @@
     als lokaler Stack-Ordner übernommen.                                                                                
     Eine .gitignore wird mit den 2 ausgelassenen Pfaden in einem von qhost markierten Block angelegt, und der erste     
     Commit enthält sie. Keine andere Datei im Ordner wird geschrieben.                                                  
-    3 paths get the group of the service account with group write; the owner stays                                      
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen                            ↑/↓ Scrollen  36/37
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen                            ↑/↓ Scrollen  35/37

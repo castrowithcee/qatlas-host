@@ -10,30 +10,30 @@ import (
 
 func TestHelpScreenIDsPerKind(t *testing.T) {
 	m := newActionModel(t, demoBackend())
-	if got := m.helpScreens(); !slices.Equal(got, []string{"stacks"}) {
+	if got := m.helpScreens(); !slices.Equal(got, []string{"deployment/stacks", "deployment"}) {
 		t.Errorf("area: %v", got)
 	}
 	m.set.keyOpen = true
-	if got := m.helpScreens(); !slices.Equal(got, []string{"stacks/key", "stacks"}) {
+	if got := m.helpScreens(); !slices.Equal(got, []string{"deployment/stacks/key", "deployment/stacks", "deployment"}) {
 		t.Errorf("state: %v", got)
 	}
 	m.set.keyOpen = false
 	send(m, "a")
-	if got := m.helpScreens(); !slices.Equal(got, []string{"action:deploy", "stacks"}) {
+	if got := m.helpScreens(); !slices.Equal(got, []string{"action:deploy", "deployment/stacks", "deployment"}) {
 		t.Errorf("stack action: %v", got)
 	}
 	send(m, "esc")
 
 	m = newActionModel(t, demoBackend())
 	send(m, "go:settings")
-	if got := m.helpScreens(); !slices.Equal(got, []string{"settings/general", "settings"}) {
+	if got := m.helpScreens(); !slices.Equal(got, []string{"platform/general", "platform"}) {
 		t.Errorf("tab: %v", got)
 	}
 
 	m = newSettingsModel(t, settingsBackend())
 	send(m, toFolders...)
 	send(m, "n")
-	want := []string{"title:" + string(m.set.form.title), "stacks"}
+	want := []string{"title:" + string(m.set.form.title), "deployment/stacks", "deployment"}
 	if got := m.helpScreens(); !slices.Equal(got, want) || !strings.HasPrefix(want[0], "title:title.") {
 		t.Errorf("form: %v, want %v", got, want)
 	}

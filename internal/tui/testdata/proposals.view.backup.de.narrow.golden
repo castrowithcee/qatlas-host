@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Stack sichern                                                           p-0030
@@ -20,5 +21,4 @@
     still, das kann lange dauern. An seinen Dateien ändert sich nichts.         
     Der Stack hat jetzt 2 Backups. Danach werden die Backups über seine         
     Aufbewahrungsgrenzen hinaus endgültig gelöscht, die ältesten zuerst.        
-                                                                                
 esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen

@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   /srv/reject-example cannot be taken over.             
                                                         
@@ -11,7 +12,6 @@
     no SSH address                                      
     what to do: Set an SSH origin, or choose another    
     folder.                                             
-                                                        
                                                         
                                                         
                                                         

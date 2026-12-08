@@ -1,10 +1,10 @@
 ---
-title: System
-keywords: [System, Host, Benutzer, Gruppen, Ordner, Rechte, Journal, Updates]
+title: Host
+keywords: [Host, Benutzer, Gruppen, Ordner, Rechte, Journal, Updates]
 ---
-# System
+# Host
 
-System verwaltet den Host selbst: seine Benutzer und Gruppen, die Rechte von Ordnern und die Dateien darunter. Es arbeitet auch, solange der Deploy-Dienst nicht eingerichtet ist.
+Host verwaltet den Host selbst: seine Benutzer und Gruppen, die Rechte von Ordnern und die Dateien darunter. Es arbeitet auch, solange der Deploy-Dienst nicht eingerichtet ist.
 
 Die Reiter sind Benutzer, Gruppen, Ordner, Vorschläge, Änderungen, Protokoll, Updates, Leitstellen und Dienste.
 

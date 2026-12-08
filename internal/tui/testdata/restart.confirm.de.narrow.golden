@@ -1,15 +1,15 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
-> [ ] demo-stack   1.4.2    1.5.0      deployt  1 Warnu…
-  ╔═ restart ════════════════════════════════════════╗  
+> ╔═ restart ════════════════════════════════════════╗u…
   ║ ⚠ demo-stack neu starten (restart)?              ║  
-  ║                                                  ║er
-  ║ Startet die Container des Stacks neu und prüft   ║  
-  ║ den Stack. Ein über qhost gestoppter Stack wird  ║u…
-  ║ abgelehnt; starte ihn stattdessen.               ║  
+  ║                                                  ║  
+  ║ Startet die Container des Stacks neu und prüft   ║er
+  ║ den Stack. Ein über qhost gestoppter Stack wird  ║  
+  ║ abgelehnt; starte ihn stattdessen.               ║u…
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  

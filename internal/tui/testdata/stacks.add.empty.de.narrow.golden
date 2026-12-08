@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ /srv/empty-example als leeren Stack-Ordner anlegen  
     oder ein Repository hineinklonen?                   
@@ -20,5 +21,4 @@
     der Dienst kann ihn schreiben: nein                 
     Rechte werden gesetzt: nein                         
                                                         
-  Änderungen nach Ja                                    
 y leer…  w Repo…  n/esc/enter abbr…  ? Hilfe  k Aktionen

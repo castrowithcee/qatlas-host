@@ -1,14 +1,14 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks[Läufe]Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
                                      [ A Log speichern ]
   demo-stack      erfolgreich  20261030T140200Z-0000000c
-  step backup                                           
   info backup 20261030T140100Z-0123abcd, 12.0 MiB       
   step deploy                                           
   info pull example/app:1.4.2                           
   info up -d finished                                   
   step verify                                           
   info all services healthy                             
-[ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 3-9 von 9
+[ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 4-9 von 9
 / Suchen  L mitlaufen  q Beenden  ? Hilfe  k Aktionen   

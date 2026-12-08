@@ -63,7 +63,7 @@ func deployEnglish() map[kittui.TextID]string {
 		textDownRefused: "The deploy service refused this connection: the owner or mode of its channel folder, or the user the service runs as, " +
 			"is not what the host expects.",
 		textDownDoctor: "{setupdeploy} opens the findings of the doctor, with the cause and a repair that runs only after you confirm; " +
-			":doctor opens them in every area. The service log names the reason too: System, Log shows it ({instance} chooses the service).\n" +
+			":doctor opens them in every area. The service log names the reason too: Host > Log shows it ({instance} chooses the service).\n" +
 			"On the command line: qhost doctor, journalctl -u qhost-deploy",
 	}
 }
@@ -100,7 +100,7 @@ func deployGerman() map[kittui.TextID]string {
 		textDownRefused: "Der Deploy-Dienst hat diese Verbindung abgelehnt: Besitzer oder Modus seines Kanalordners oder der Benutzer, " +
 			"als der der Dienst läuft, entspricht nicht dem, was der Host erwartet.",
 		textDownDoctor: "{setupdeploy} öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; " +
-			":doctor öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: System, Log zeigt es ({instance} wählt den Dienst).\n" +
+			":doctor öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: Host > Protokoll zeigt es ({instance} wählt den Dienst).\n" +
 			"Auf der Kommandozeile: qhost doctor, journalctl -u qhost-deploy",
 	}
 }

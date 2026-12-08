@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
@@ -18,7 +19,6 @@
                            ╭───────────────────────────────────────────────────╮
   Höchstalter (Tage)       │ 30                                                │
                            ╰───────────────────────────────────────────────────╯
-                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

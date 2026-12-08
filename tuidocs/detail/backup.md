@@ -21,6 +21,6 @@ This form sets what is saved in a backup of the stack and how long backups are k
 - In an editor, {new} adds an entry, {edit} changes the one under the cursor, {delete} removes it and {back} closes the editor. In the command, {moveup} and {movedown} move the entry. {save} applies an entry and {back} discards it.
 
 A stack without a backup setting starts with the default filled in, marked by a note above the fields. Saving stores it as the stack's own setting.
-The Backup section of the stack shows where its backup comes from. The switch for the whole host is in Settings, Backups.
+The Backup section of the stack shows where its backup comes from. The switch for the whole host is in Deployment > Backups.
 
 Details: `qhost help backups`, `qhost help stack-settings`

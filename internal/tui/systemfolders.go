@@ -15,7 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// Rights on System > Folders shows owner, group and the three levels of the entry marked in the browser; e changes
+// Rights on Host > Folders shows owner, group and the three levels of the entry marked in the browser; e changes
 // a folder in a form that offers owner and group from the accounts of the host and three levels per position, never
 // free text or numbers. A change of everything below it counts the entries first and names the number in the
 // confirmation; a system path asks in red, which is the only way to pass the acknowledgement the root action demands.

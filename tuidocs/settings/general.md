@@ -2,7 +2,7 @@
 title: General
 order: 1
 keywords: [general, new versions, update check, usage line, footer, theme, language, mouse, icons, editor, navigation, free proposals, usage history, retention, sudo, password]
-screens: ["settings/general", "title:title.freeswitch", "title:title.history"]
+screens: ["platform/general", "title:title.freeswitch", "title:title.history"]
 ---
 # General
 

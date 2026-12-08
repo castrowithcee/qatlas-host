@@ -2,7 +2,7 @@
 title: Notifications
 order: 4
 keywords: [notifications, channels, webhook, slack, telegram, smtp, events, test, instance]
-screens: ["settings/notifications", "title:title.notify", "title:title.notifydetail", "title:title.notifyedit"]
+screens: ["deployment/notifications", "title:title.notify", "title:title.notifydetail", "title:title.notifyedit"]
 ---
 # Notifications
 

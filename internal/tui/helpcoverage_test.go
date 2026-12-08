@@ -25,10 +25,11 @@ const (
 
 // helpStateTable lists the states of helpState.
 var helpStateTable = []string{
-	"stacks/setup", "detail/setup", "runs/setup", "containers/setup", "proposals/setup",
-	"detail/clog", "containers/clog", "runs/clog",
-	"stacks/key", "stacks/changes", "stacks/history", "stacks/progress", "stacks/preview", "detail/pick", "containers/detail", "proposals/preview",
-	"runs/log", "system/users/pick", "system/folders/rights", "system/folders/preview",
+	"deployment/stacks/setup", "detail/setup", "deployment/runs/setup", "deployment/containers/setup", "deployment/proposals/setup",
+	"detail/clog", "deployment/containers/clog", "deployment/runs/clog",
+	"deployment/stacks/key", "deployment/stacks/changes", "deployment/stacks/history", "deployment/stacks/progress",
+	"deployment/stacks/preview", "detail/pick", "deployment/containers/detail", "deployment/proposals/preview",
+	"deployment/runs/log", "host/users/pick", "host/folders/rights", "host/folders/preview",
 }
 
 // helpOtherTitles are the titles of dialogs and forms whose text ID does not start with "title.".

@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Umzug in eine Quelle                                                                                            p-0015
@@ -21,7 +22,6 @@
     alles zurückgenommen.                                                                                               
     Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar sind, sind während des Umzugs eventuell   
     nicht erreichbar.                                                                                                   
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Den Stand des Hosts in /srv/local-example als einen Commit auf Branch main von ssh://git.example.test/ops/local-    
     example.git setzen und pushen?                                                                                      
@@ -20,5 +21,4 @@
     a                                                                                                                   
     b                                                                                                                   
     c                                                                                                                   
-    d                                                                                                                   
-y setzen und pushen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  20/27
+y setzen und pushen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  19/27

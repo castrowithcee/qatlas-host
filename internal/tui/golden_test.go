@@ -49,8 +49,8 @@ func newTestModelIn(t *testing.T, lang i18n.Lang, b Backend, width, height int, 
 		host = fb.host
 	}
 	m, err := newModel(config{ctx: context.Background(), backend: b, folders: host, lang: lang, theme: kittui.ThemeTerminal,
-		profile: kittui.ProfileNone, charset: charset, start: areaStacks, loc: time.UTC, rel: releaseState{version: "v1.2.3"},
-		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaStacks), Icons: uiprefs.IconsUnicode,
+		profile: kittui.ProfileNone, charset: charset, start: areaDeployment, loc: time.UTC, rel: releaseState{version: "v1.2.3"},
+		prefs: uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaDeployment), Icons: uiprefs.IconsUnicode,
 			Language: uiprefs.LanguageEnglish, MouseEnabled: true},
 		// The System area reads the invented account files and has no way to run anything as root.
 		accounts: testAccounts(false), hostStorage: hostStorageOf(b)})
@@ -160,6 +160,13 @@ func pressKey(m *Model, k string) tea.Cmd {
 	if area, ok := strings.CutPrefix(k, "go:"); ok {
 		cmd := m.enter(kittui.AreaID(area))
 		_, after := m.Update(nil) // what every key press does after it: the syncs of the screen
+		return tea.Batch(cmd, after)
+	}
+	// "tab:<area>/<tab>" opens a sub-tab as a click on it does.
+	if place, ok := strings.CutPrefix(k, "tab:"); ok {
+		area, tab, _ := strings.Cut(place, "/")
+		cmd := m.openTab(kittui.AreaID(area), kittui.TabID(tab))
+		_, after := m.Update(nil)
 		return tea.Batch(cmd, after)
 	}
 	_, cmd := m.Update(keyMsg(k))

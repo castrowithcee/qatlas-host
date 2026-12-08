@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
@@ -26,17 +27,17 @@
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
-│   mehr unter https://example.invalid/app/releases                                                                    │
-╰───────────────────────────╔═ Webhook entfernen ══════════════════════════════════════════╗───────────────────────────╯
-╭─ Geheimnisse ─────────────║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║───────────────────────────╮
-│ API_SIGNING_KEY           ║                                                              ║                           │
-│ DB_PASSWORD               ║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║                           │
-╰───────────────────────────║ mehr. Das lässt sich nicht rückgängig machen.                ║───────────────────────────╯
-╭─ Webhooks ────────────────║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║───────────────────────────╮
-│ h-a1b2c3d0  2026-01-02 03:║                                                              ║                           │
-│ h-a1b2c3d1  -             ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
-╰───────────────────────────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────────────────────────╯
-╭─ Freigaben ───────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│   mehr unter https://examp╔═ Webhook entfernen ══════════════════════════════════════════╗                           │
+╰───────────────────────────║ ⚠ Den Webhook h-a1b2c3d0 des Stacks demo-stack entfernen?    ║───────────────────────────╯
+╭─ Geheimnisse ─────────────║                                                              ║───────────────────────────╮
+│ API_SIGNING_KEY           ║ Seine Adresse wirkt nach spätestens zehn Sekunden nicht      ║                           │
+│ DB_PASSWORD               ║ mehr. Das lässt sich nicht rückgängig machen.                ║                           │
+╰───────────────────────────║ $ sudo qhost hook remove --yes --output json -- h-a1b2c3d0   ║───────────────────────────╯
+╭─ Webhooks ────────────────║                                                              ║───────────────────────────╮
+│ h-a1b2c3d0  2026-01-02 03:║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                           │
+│ h-a1b2c3d1  -             ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                           │
+╰───────────────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
+╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │
 │ Keine Freigaben für diesen Stack.                                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -60,5 +61,4 @@
 │   Compose starts the stack from compose.yaml                                                                         │
 │ Update  geht, automatisch                                                                                            │
 │   the maintenance window updates APP_VERSION by itself                                                               │
-│ Rollback mit Daten  geht                                                                                             │
-? Hilfe  k Aktionen                                                                                                58/67
+? Hilfe  k Aktionen                                                                                                57/67

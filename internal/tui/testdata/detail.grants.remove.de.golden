@@ -1,24 +1,24 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
                              [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                    
                                                                                 
-  Modus    automatisch                                                          
-  Zustan╔═ Freigabe entziehen ═════════════════════════════════════════╗        
-  Befund║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║        
-        ║   stack)?                                                    ║        
-╭─ Image║                                                              ║───────╮
-│ APP_VE║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║       │
-│   1.4.║ dafür wieder sudo.                                           ║       │
-╰───────║ $ sudo qhost grant remove --confirm --output json --         ║───────╯
-╭─ Conta║   g-0a1b2c3d                                                 ║───────╮
-│ Keine ║                                                              ║       │
-╰───────║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╯
-╭─ Chang║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╮
-│ APP_VE╚══════════════════════════════════════════════════════════════╝       │
+  Modus ╔═ Freigabe entziehen ═════════════════════════════════════════╗        
+  Zustan║ ⚠ Die Freigabe von ada entziehen: Stack neu starten (demo-   ║        
+  Befund║   stack)?                                                    ║        
+        ║                                                              ║        
+╭─ Image║ Der Benutzer und jeder Agent unter seinem Konto brauchen     ║───────╮
+│ APP_VE║ dafür wieder sudo.                                           ║       │
+│   1.4.║ $ sudo qhost grant remove --confirm --output json --         ║       │
+╰───────║   g-0a1b2c3d                                                 ║───────╯
+╭─ Conta║                                                              ║───────╮
+│ Keine ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║       │
+╰───────║ y ja, mit sudo  n/esc/enter abbrechen                        ║───────╯
+╭─ Chang╚══════════════════════════════════════════════════════════════╝───────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   Quelle example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-? Hilfe  k Aktionen                                                        18/70
+? Hilfe  k Aktionen                                                        17/70

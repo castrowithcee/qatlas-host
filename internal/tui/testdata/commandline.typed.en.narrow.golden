@@ -1,14 +1,14 @@
 ◆ ╔═ Commands ═══════════════════════════════════════╗.3
-  ║ : res_                                           ║2›
-──║                                                  ║──
-  ║ > do resume          Resume the marked o…      g ║ ]
-  ║   do restart stack   Restart the contain… ctrl+r ║  
-  ║   do restore backup  Choose a backup of …      l ║──
-> ║                                                  ║g 
-  ║ enter open or confirm  esc back                  ║  
+  ║ : res_                                           ║  
+ (║                                                  ║  
+──║ > do resume          Resume the marked o…      g ║──
+  ║   do restart stack   Restart the contain… ctrl+r ║ ]
+  ║   do restore backup  Choose a backup of …      l ║  
+  ║                                                  ║──
+> ║ enter open or confirm  esc back                  ║g 
   ╚══════════════════════════════════════════════════╝  
+  [ ] old-tool     -        unchecked  remo…  none      
   [ ] photo-album  2.0.1    error      roll…  1 error   
   [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  none      
   [ ] wiki         1.41.0   unchecked  pinn…  2 warnings
-                                                        
 enter details  / search  space tick  ? help  k actions  

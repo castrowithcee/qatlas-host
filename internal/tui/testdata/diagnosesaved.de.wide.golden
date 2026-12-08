@@ -1,12 +1,12 @@
 ◆ qhost                                                                    ⠋ Lauf web-shop 3:00:00  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks  [▶ Läufe]  ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks  (Läufe)  Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Dienstlog                                                                                                  alle Stufen
   INFO service started version=1.2.3                                                                                    
   DEBUG poll tick                                                                                                       
   WARN maintenance window without a bound source window="night shift"                                                   
   ERROR registry unreachable                                                                                            
-                                                                                                                        
                                                                                                                         
 [ L mitlaufend ]  [ / Suchen ]  [ T Zeitraum: alle ]  [ w Zeilen umbrechen aus ]  [ t aus ]             Zeilen 1-4 von 4
 Diagnosepaket gespeichert unter /home/demo/qhost/qhost-diagnose-demo-20261030-170000.tar.gz. Es enthält Hostnamen und   

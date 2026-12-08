@@ -45,7 +45,7 @@ func TestTheArrowKeysOnTheTabLineReachEveryShownArea(t *testing.T) {
 	for name, m := range areaNavModels(t) {
 		var seen []kittui.AreaID
 		for range m.shownAreas() {
-			seen = append(seen, m.area)
+			seen = append(seen, m.tabArea())
 			m.setZone(kittui.ZoneTabs)
 			send(m, "right")
 		}
@@ -67,7 +67,7 @@ func menuChoice(m *Model) string {
 }
 
 func TestTheMenuReachesEveryShownArea(t *testing.T) {
-	for name, count := range map[string]int{"without deployment": 4, "with deployment": 7} {
+	for name, count := range map[string]int{"without deployment": 3, "with deployment": 4} {
 		for i := 0; i < count; i++ {
 			m := areaNavModels(t)[name]
 			m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: goldenRows + 14})
@@ -84,8 +84,8 @@ func TestTheMenuReachesEveryShownArea(t *testing.T) {
 				send(m, "down") // enter on an area with pages opens its first page
 			}
 			send(m, "enter")
-			if m.navOpen() || m.area != want {
-				t.Errorf("%s: %s: open %v, area %s", name, title, m.navOpen(), m.area)
+			if m.navOpen() || m.tabArea() != want {
+				t.Errorf("%s: %s: open %v, area %s", name, title, m.navOpen(), m.tabArea())
 			}
 		}
 	}

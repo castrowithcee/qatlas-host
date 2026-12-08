@@ -2,7 +2,7 @@
 title: Uncommitted changes
 order: 10
 keywords: [changes, diff, uncommitted, commit, discard, modified, new, deleted]
-screens: [stacks/changes, title:title.diff, title:title.localchanges]
+screens: [deployment/stacks/changes, title:title.diff, title:title.localchanges]
 ---
 # Uncommitted changes
 

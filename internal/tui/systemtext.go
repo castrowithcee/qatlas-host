@@ -6,7 +6,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // command reports come in as arguments and are escaped where they are drawn; sudo, root, qhost and Docker stay
 // as they are in every language.
 const (
-	textAreaSystem kittui.TextID = "area.system"
 	textPageUsers  kittui.TextID = "system.page.users"
 	textPageGroups kittui.TextID = "system.page.groups"
 
@@ -219,7 +218,6 @@ const (
 
 func systemEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAreaSystem: "System",
 		textPageUsers:  "Users",
 		textPageGroups: "Groups",
 
@@ -391,10 +389,10 @@ func systemEnglish() map[kittui.TextID]string {
 		textRiskRoot:      "root is the account with all rights on this host.",
 		textRiskAccount:   "Packages or services may depend on this system account.",
 		textRiskGroup:     "Packages or services may depend on a system group of this change.",
-		textSelfAdmin:     "You cannot take administrator rights from yourself. First make another user an administrator in System › Users.",
-		textSelfLock:      "You cannot lock yourself. First make another user an administrator in System › Users, who can then lock you.",
-		textSelfDelete:    "You cannot delete yourself. First make another user an administrator in System › Users, who can then delete you.",
-		textLastAdmin:     "%s is the last administrator with access to qhost and stays one. First make another user an administrator in System › Users.",
+		textSelfAdmin:     "You cannot take administrator rights from yourself. First make another user an administrator in Host › Users.",
+		textSelfLock:      "You cannot lock yourself. First make another user an administrator in Host › Users, who can then lock you.",
+		textSelfDelete:    "You cannot delete yourself. First make another user an administrator in Host › Users, who can then delete you.",
+		textLastAdmin:     "%s is the last administrator with access to qhost and stays one. First make another user an administrator in Host › Users.",
 		textNoKeys:        "%s has no SSH key.",
 
 		textTitleHostChange:  "Change the host",
@@ -403,7 +401,7 @@ func systemEnglish() map[kittui.TextID]string {
 		textHostReversible:   "Runs with sudo, goes into the journal and can be undone.",
 		textHostIrreversible: "Runs with sudo. This cannot be undone.",
 		textHostDone:         "Done: %s",
-		textHostDoneUndo:     "Journal entry %s. System > Changes takes it back.",
+		textHostDoneUndo:     "Journal entry %s. Host > Changes takes it back.",
 		textHostDoneFinal:    "This change cannot be undone.",
 		textHostRefused:      "Not changed: %s",
 		textHostRefusedNote:  "A rule of the host refused this change before anything was done.",
@@ -433,7 +431,6 @@ func systemEnglish() map[kittui.TextID]string {
 
 func systemGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAreaSystem: "System",
 		textPageUsers:  "Benutzer",
 		textPageGroups: "Gruppen",
 
@@ -605,10 +602,10 @@ func systemGerman() map[kittui.TextID]string {
 		textRiskRoot:      "root ist das Konto mit allen Rechten auf diesem Host.",
 		textRiskAccount:   "Pakete oder Dienste können von diesem Systemkonto abhängen.",
 		textRiskGroup:     "Pakete oder Dienste können von einer Systemgruppe dieser Änderung abhängen.",
-		textSelfAdmin:     "Du kannst dir die Administratorrechte nicht selbst nehmen. Mach zuerst einen anderen Benutzer unter System › Benutzer zum Administrator.",
-		textSelfLock:      "Du kannst dich nicht selbst sperren. Mach zuerst einen anderen Benutzer unter System › Benutzer zum Administrator, der dich dann sperren kann.",
-		textSelfDelete:    "Du kannst dich nicht selbst löschen. Mach zuerst einen anderen Benutzer unter System › Benutzer zum Administrator, der dich dann löschen kann.",
-		textLastAdmin:     "%s ist der letzte Administrator mit Zugang zu qhost und bleibt es. Mach zuerst einen anderen Benutzer unter System › Benutzer zum Administrator.",
+		textSelfAdmin:     "Du kannst dir die Administratorrechte nicht selbst nehmen. Mach zuerst einen anderen Benutzer unter Host › Benutzer zum Administrator.",
+		textSelfLock:      "Du kannst dich nicht selbst sperren. Mach zuerst einen anderen Benutzer unter Host › Benutzer zum Administrator, der dich dann sperren kann.",
+		textSelfDelete:    "Du kannst dich nicht selbst löschen. Mach zuerst einen anderen Benutzer unter Host › Benutzer zum Administrator, der dich dann löschen kann.",
+		textLastAdmin:     "%s ist der letzte Administrator mit Zugang zu qhost und bleibt es. Mach zuerst einen anderen Benutzer unter Host › Benutzer zum Administrator.",
 		textNoKeys:        "%s hat keinen SSH-Schlüssel.",
 
 		textTitleHostChange:  "Host ändern",
@@ -617,7 +614,7 @@ func systemGerman() map[kittui.TextID]string {
 		textHostReversible:   "Läuft mit sudo, steht im Journal und lässt sich rückgängig machen.",
 		textHostIrreversible: "Läuft mit sudo. Das lässt sich nicht rückgängig machen.",
 		textHostDone:         "Erledigt: %s",
-		textHostDoneUndo:     "Journaleintrag %s. System > Änderungen nimmt ihn zurück.",
+		textHostDoneUndo:     "Journaleintrag %s. Host > Änderungen nimmt ihn zurück.",
 		textHostDoneFinal:    "Diese Änderung lässt sich nicht rückgängig machen.",
 		textHostRefused:      "Nicht geändert: %s",
 		textHostRefusedNote:  "Eine Regel des Hosts hat die Änderung abgelehnt, bevor etwas geschah.",

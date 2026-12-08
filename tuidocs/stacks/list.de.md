@@ -4,7 +4,7 @@ keywords: [Liste, Ordner, Stack, Hinzufügen, Deploy-Schlüssel, Remote]
 ---
 # Stack-Liste
 
-Jeder Stack-Ordner ist eine Zeile mit seiner Art (Klon oder lokal) und seinem letzten Abruf, die Stacks des Ordners stehen darunter. Die Details des markierten Ordners zeigen seine Adresse und seinen letzten Abruf. Ohne Ordner weist der Bereich aufs Hinzufügen hin.
+Jeder Stack-Ordner ist eine Zeile mit seiner Art (Klon oder lokal) und seinem letzten Abruf, die Stacks des Ordners stehen darunter. Die Details des markierten Ordners zeigen seine Adresse und seinen letzten Abruf. Ohne Ordner weist die Seite aufs Hinzufügen hin.
 
 Auf einer Ordnerzeile:
 

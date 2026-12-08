@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks[Läufe]Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
  [ f dieser Stack ] [ v Dienstlog ] [ ! Lauf abbrechen ]
   STACK        START        ERGEBNIS                    
@@ -10,5 +11,4 @@
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
   mail-relay   10-28 03:10  erfolgreich                 
-  wiki         10-27 03:10  erfolgreich                 
 enter Log  / Suchen  q Beenden  ? Hilfe  k Aktionen     

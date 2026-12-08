@@ -2,7 +2,7 @@
 title: Control stations
 order: 13
 keywords: [control station, control stations, SSH, invite, pair, token, remove, access, fingerprint]
-screens: [system/stations]
+screens: [host/stations]
 ---
 # Control stations
 

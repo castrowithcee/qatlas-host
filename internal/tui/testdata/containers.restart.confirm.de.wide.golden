@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen  [▦ Container]  ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS                                       
@@ -12,9 +13,8 @@
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
       legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                                               
       legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                                               
-  ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                                            
-      wiki-app-1         Neu╔═ restart ════════════════════════════════════════════════════╗                            
-                            ║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
+  ▾ ■ fremdes Projekt wiki [╔═ restart ════════════════════════════════════════════════════╗                            
+      wiki-app-1         Neu║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
                             ║   (restart)?                                                 ║                            
                             ║                                                              ║                            
                             ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            

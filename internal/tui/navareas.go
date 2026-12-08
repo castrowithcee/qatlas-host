@@ -1,0 +1,181 @@
+package tui
+
+import (
+	"slices"
+
+	tea "charm.land/bubbletea/v2"
+
+	kittui "github.com/castrowithcee/qatlas-kit/tui"
+)
+
+// The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
+// of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
+// pages of the deploy service instances under Deployment, the System pages under Host and the other Settings pages
+// under Platform. The Overview, Security and Network are a screen and an area alike; the stack detail stands under Deployment > Stacks
+// with its pages as sections, whichever screen it was opened from.
+const (
+	areaHost       kittui.AreaID = "host"
+	areaDeployment kittui.AreaID = "deployment"
+	areaPlatform   kittui.AreaID = "platform"
+)
+
+func areas() []kittui.Area {
+	return []kittui.Area{
+		{ID: areaOverview, Title: textAreaOverview},
+		{ID: areaHost, Title: textAreaHost, Tabs: systemTabs()},
+		{ID: areaSecurity, Title: textAreaSecurity},
+		{ID: areaNetwork, Title: textAreaNetwork},
+		{ID: areaDeployment, Title: textAreaDeployment, Tabs: deploymentTabs()},
+		{ID: areaPlatform, Title: textAreaPlatform, Tabs: platformTabs()},
+	}
+}
+
+type deployList struct {
+	screen kittui.AreaID
+	title  kittui.TextID
+}
+
+// deployLists are the screens of Deployment that are sub-tabs of their own; its Settings pages follow them.
+var deployLists = []deployList{
+	{areaStacks, textAreaStacks}, {areaRuns, textAreaRuns}, {areaContainers, textAreaContainers}, {areaProposals, textAreaProposals},
+}
+
+// deploymentTabs are the sub-tabs of Deployment: its lists, then the settings of the instances as a group.
+func deploymentTabs() []kittui.Tab {
+	tabs := make([]kittui.Tab, 0, len(deployLists)+len(deployPages))
+	for _, l := range deployLists {
+		tabs = append(tabs, kittui.Tab{ID: kittui.TabID(l.screen), Title: l.title})
+	}
+	for _, p := range settingsPages {
+		if slices.Contains(deployPages, p.page) {
+			tabs = append(tabs, kittui.Tab{ID: kittui.TabID(p.page), Title: p.title, GroupStart: len(tabs) == len(deployLists)})
+		}
+	}
+	return tabs
+}
+
+// platformTabs are the sub-tabs of Platform: the Settings pages that do not belong to Deployment.
+func platformTabs() []kittui.Tab {
+	var tabs []kittui.Tab
+	for _, p := range settingsPages {
+		if !slices.Contains(deployPages, p.page) {
+			tabs = append(tabs, kittui.Tab{ID: kittui.TabID(p.page), Title: p.title})
+		}
+	}
+	return tabs
+}
+
+// place names a page for a hint, as "Host > Users".
+func (m *Model) place(area, page kittui.TextID) string {
+	return m.text.Lookup(area) + " > " + m.text.Lookup(page)
+}
+
+// areaOf is the area of the tab line the screen stands under.
+func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
+	switch screen {
+	case areaOverview, areaSecurity, areaNetwork:
+		return screen
+	case areaSystem:
+		return areaHost
+	case areaSettings:
+		if slices.Contains(deployPages, m.set.page) {
+			return areaDeployment
+		}
+		return areaPlatform
+	}
+	return areaDeployment
+}
+
+// screenOf is the screen that shows the sub-tab tab of area.
+func screenOf(area kittui.AreaID, tab kittui.TabID) kittui.AreaID {
+	switch area {
+	case areaHost:
+		return areaSystem
+	case areaPlatform:
+		return areaSettings
+	case areaDeployment:
+		if slices.ContainsFunc(deployLists, func(l deployList) bool { return kittui.TabID(l.screen) == tab }) {
+			return kittui.AreaID(tab)
+		}
+		return areaSettings
+	}
+	return area
+}
+
+// keepTab notes the sub-tab shown, before the screen changes, so its area opens on it again.
+func (m *Model) keepTab() {
+	if m.area == areaDetail || m.area == areaOverview {
+		return
+	}
+	if m.lastTab == nil {
+		m.lastTab = map[kittui.AreaID]kittui.TabID{}
+	}
+	m.lastTab[m.tabArea()] = m.activeTab()
+}
+
+// enterArea shows an area of the tab line on the sub-tab it showed last, or on its first.
+func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
+	shown := m.shownAreas()
+	i := slices.IndexFunc(shown, func(a kittui.Area) bool { return a.ID == id })
+	switch {
+	case i < 0:
+		return nil
+	case len(shown[i].Tabs) == 0:
+		return m.enter(id)
+	}
+	tab := shown[i].Tabs[0].ID
+	if last := m.lastTab[id]; slices.ContainsFunc(shown[i].Tabs, func(t kittui.Tab) bool { return t.ID == last }) {
+		tab = last
+	}
+	if id == m.tabArea() && m.area != areaDetail {
+		tab = m.activeTab() // already there: stay on the page shown, whatever the area showed earlier
+	}
+	return m.showTab(id, tab, false)
+}
+
+// openTab shows the page of a sub-tab and gives the focus to the sub-tab line, as a click on it does. Unsaved
+// changes of the open form are asked about first.
+func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
+	switch screen := screenOf(area, tab); {
+	case m.area == areaSettings && screen == areaSettings && area == m.tabArea():
+		return m.selectTab(tab)
+	case m.area == areaSystem && screen == areaSystem:
+		return m.selectSystemTab(tab)
+	case m.area == screen && screen != areaSettings:
+		m.setZone(kittui.ZoneSubtabs)
+		return nil
+	}
+	return m.showTab(area, tab, true)
+}
+
+// showTab shows the screen of a sub-tab of another screen. onTab gives the focus to the sub-tab line; else it lies
+// where entering the screen puts it.
+func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cmd {
+	return m.leaveForm(func() tea.Cmd {
+		m.dropForm()
+		m.keepTab() // before the page changes: a Settings page may stand under another area than the one left
+		screen := screenOf(area, tab)
+		switch page := settingsPage(tab); {
+		case screen == areaSettings && page != m.set.page:
+			m.swapChannels(page)
+			m.set.page = page
+		case screen == areaSystem && systemPage(tab) != m.sys.page:
+			m.sys.page, m.sys.changes = systemPage(tab), nil
+		}
+		cmd := m.enter(screen)
+		if onTab {
+			m.setZone(kittui.ZoneSubtabs)
+		}
+		return cmd
+	})
+}
+
+// stepTab shows the sub-tab step places after the one shown, with wrap-around.
+func (m *Model) stepTab(step int) tea.Cmd {
+	for _, a := range m.shownAreas() {
+		if a.ID == m.tabArea() && len(a.Tabs) > 0 {
+			return m.openTab(a.ID, kittui.StepTab(a, m.activeTab(), step))
+		}
+	}
+	return nil
+}

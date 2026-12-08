@@ -118,7 +118,7 @@ func TestAnotherChangeOfAreaForgetsTheOrigin(t *testing.T) {
 		t.Fatalf("area %s from %q", m.area, m.ov.from)
 	}
 	send(m, "esc")
-	if m.area != areaRuns || m.focus() != kittui.ZoneTabs {
+	if m.area != areaRuns || m.focus() != kittui.ZoneSubtabs {
 		t.Fatalf("esc went to %s", m.area)
 	}
 }
@@ -128,7 +128,7 @@ func TestEnterOnAHintOrARunOpensTheStackDetail(t *testing.T) {
 		m := overviewModel(t, i18n.English, wideWidth, overviewRows)
 		selectKey(t, m, key)
 		send(m, "enter")
-		if m.area != areaDetail || m.tabArea() != areaOverview {
+		if m.area != areaDetail || m.tabArea() != areaDeployment {
 			t.Fatalf("%s: area %s, tab %s", key, m.area, m.tabArea())
 		}
 		wantStack := map[string]string{"hint:/photo-album": "photo-album", "run:/20261030T140200Z-0000000c": "demo-stack"}[key]

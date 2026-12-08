@@ -11,10 +11,10 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// The restart the host needs after updates. The Overview and System > Updates show it; the restart itself runs
+// The restart the host needs after updates. The Overview and Host > Updates show it; the restart itself runs
 // through host apply like every other change that needs root.
 
-// rebootKey is the key of the hint line in the Overview, which opens System > Updates.
+// rebootKey is the key of the hint line in the Overview, which opens Host > Updates.
 const rebootKey = "hint:reboot"
 
 // overviewRebootPackages is how many of the packages that asked for the restart the Overview names.

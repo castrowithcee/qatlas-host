@@ -18,7 +18,7 @@ import (
 // replies[<group> <command>].
 func sudoProposalOpen(t *testing.T, lang i18n.Lang, b *fakeBackend, row int, replies map[string]string) (*Model, *fakeRoot) {
 	t.Helper()
-	return sudoProposalAt(t, lang, b, row, replies, wideWidth, 50)
+	return sudoProposalAt(t, lang, b, row, replies, wideWidth, 51)
 }
 
 // sudoProposalAt is sudoProposalOpen on a screen of the given size.

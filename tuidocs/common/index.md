@@ -5,7 +5,7 @@ keywords: [usage line, dialogs, questions, sudo, results]
 ---
 # Shared dialogs
 
-Several areas open the same questions, forms and results. Their pages are collected here.
+Several pages open the same questions, forms and results. Their pages are collected here.
 
 - Stack actions: the question, the update preview and the result of an action on stacks or containers.
 - Service log: the output of a container, of a stack and of the deploy service.
@@ -18,6 +18,6 @@ Several areas open the same questions, forms and results. Their pages are collec
 - Update qhost: the check, the question and the restart after installing a newer release.
 - Running work: the list of what runs on the host and how it ended.
 
-The usage line under the header shows the load of this host. Switch it with the command `usage` or in Settings > General.
+The usage line under the header shows the load of this host. Switch it with the command `usage` or in Platform > General.
 
 Nothing runs before you answer. {no} cancels every question, and {enter} takes the answer marked as the default, which is always the harmless one.

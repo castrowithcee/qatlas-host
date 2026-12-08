@@ -17,7 +17,7 @@ import (
 // word for word with their control characters escaped, never words them differently and never hands them to a
 // shell of its own: running one is `sudo qhost proposal run`, which takes the id and the fingerprint of the
 // proposal as it was shown and the argument list as it is. The switch that allows these proposals is turned
-// with `sudo qhost proposal commands enable|disable` from Settings > General.
+// with `sudo qhost proposal commands enable|disable` from Platform > General.
 
 // fieldFreeCmds is the field of the General form that holds the switch; it exists only once the switch was read.
 const fieldFreeCmds = "freecmds"

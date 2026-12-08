@@ -1,5 +1,6 @@
 ◆ qhost                                                       v1.2.3  [esc] back
-  Overview Stacks Runs Settings Containers[Proposals]System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   stack action                                                            p-0024
@@ -20,5 +21,4 @@
     stopped the stack or went further is ROLLED BACK: its data is restored from 
     the backup of the run, and a commit that puts the stack folder back is      
     pushed to the branch. That commit counts as failed, so no automatic run     
-    starts for it until someone deploys. Without a run in progress the command  
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/20
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/20

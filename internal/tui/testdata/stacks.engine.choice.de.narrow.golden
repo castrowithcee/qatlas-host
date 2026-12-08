@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner hinzufügen                                                       
                                                                                 
@@ -8,7 +9,6 @@
          ╚═════════════════════════════════════════════════════════════════════╝
          vorgewählt ist die Engine, in der Container des Ordners laufen; für    
          eine andere wird der Ordner neu geprüft                                
-                                                                                
                                                                                 
                                                                                 
                                                                                 

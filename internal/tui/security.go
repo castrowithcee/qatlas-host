@@ -14,7 +14,7 @@ import (
 )
 
 // areaSecurity holds what protects the host from the outside. Its first function is SSH: how people may log in, and
-// the button that allows keys only. It is the last area so the keys of the others stay.
+// the button that allows keys only. It stands between Host and Network.
 const areaSecurity kittui.AreaID = "security"
 
 // sshRevertAfter is the time to log in anew and confirm before the root helper takes the hardening back.

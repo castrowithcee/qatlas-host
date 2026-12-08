@@ -1,12 +1,12 @@
 ◆ qhost                                                      ⠋ Run web-shop 0:42
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
   The deploy service is set up, but it is not running.                          
   O opens the findings of the doctor, with the cause and a repair that runs only
   after you confirm; :doctor opens them in every area. The service log names the
-  reason too: System, Log shows it (I chooses the service).                     
+  reason too: Host > Log shows it (I chooses the service).                      
   On the command line: qhost doctor, journalctl -u qhost-deploy                 
-                                                                                
                                                                                 
                                                                                 
                                                                                 

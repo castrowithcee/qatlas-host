@@ -7,17 +7,17 @@
 # file only root may read after the password prompt of the real sudo. A script as the editor changes a file of /etc,
 # Changes undoes it, and a file is created, renamed and removed in the browser. A user with a running process is deleted
 # from the interface without sudo through the chain lock, end the processes, delete, which the journal holds as
-# three changes. System > Services stops, starts and switches off and on at boot a test service of systemd through
+# three changes. Host > Services stops, starts and switches off and on at boot a test service of systemd through
 # sudo qhost host apply, shows its view with the log, refuses a service of qhost, and Changes undoes the last switch;
 # qhost host services lists the service. The access list of a folder gives a test user read through a form, Changes
-# undoes it, and getfacl and the access of the user show both. System > Updates installs the security update of a
+# undoes it, and getfacl and the access of the user show both. Host > Updates installs the security update of a
 # dummy package and then the rest from the local package source through sudo qhost host apply, and the action log
-# names the administrator. System > Updates also sets up the automatic updates of the system through sudo qhost host
+# names the administrator. Host > Updates also sets up the automatic updates of the system through sudo qhost host
 # apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes the setup,
 # which restores the files and the timers as they were. A restart marker of the host shows on the Overview and on
-# System > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
+# Host > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
 # of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
-# for the client from the local package source and the Network area shows it unsigned and signed in, and not at all after
+# for the client from the local package source and the main point Network shows it unsigned and signed in, and not at all after
 # the removal. sudo qhost host apply ssh.harden
 # with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
 # at the deadline when nobody confirms.
@@ -52,7 +52,7 @@ tui_system_user_create_count() {
 	host_audit_rows | grep -o "\"client_uid\":$admin_uid,\"action\":\"host.change\",\"result\":\"success\"[^}]*\"change\":\"user\.create[0-9]" | wc -l
 }
 
-# scenario_tui_system proves the System area of the interface started without sudo. On Groups the administrator
+# scenario_tui_system proves the Host area of the interface started without sudo. On Groups the administrator
 # creates a group; on Users a user with an initial password in that group. Each change hands the terminal to the
 # real sudo: the group through sudo qhost host apply, the user first through sudo -v and then sudo -n with the
 # initial password on standard input. qhost host users then shows the user with the group, the password is set and
@@ -72,14 +72,12 @@ scenario_tui_system() {
 	docker exec "$host" sh -c "id $ts_user >/dev/null 2>&1 && userdel -r $ts_user; getent group $ts_group >/dev/null && groupdel $ts_group; rm -rf /home/$ts_user; true"
 	creates_before=$(tui_system_user_create_count)
 
-	step 'the interface without sudo creates a group on System > Groups through sudo qhost host apply'
+	step 'the interface without sudo creates a group on Host > Groups through sudo qhost host apply'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Groups
+	tui_area host/groups
 	tui_wait 'MEMBERS' 10
 	tui_send n
 	tui_wait 'The system gives the group a regular group number.' 10
@@ -93,7 +91,7 @@ scenario_tui_system() {
 	docker exec "$host" getent group "$ts_group" >/dev/null || fail "the group $ts_group does not exist after the interface created it"
 
 	step 'the interface without sudo creates a user with an initial password in that group, through sudo -v and sudo -n'
-	tui_system_tab Users
+	tui_page Users
 	tui_wait 'DOCKER' 10
 	tui_send n
 	tui_wait 'The user must change the initial password at the first login.' 10
@@ -149,7 +147,7 @@ scenario_tui_system() {
 	log "scenario: the interface without sudo created $ts_group and $ts_user in it through sudo; qhost host users shows both"
 }
 
-# scenario_tui_changes proves System > Folders, Changes and Log of the interface started without sudo. The
+# scenario_tui_changes proves Host > Folders, Changes and Log of the interface started without sudo. The
 # administrator takes the permissions of everyone else from a test folder through sudo qhost host apply; Changes reads
 # the journal through sudo qhost host journal on R and lists the change; its undo through sudo qhost host undo brings
 # back owner, group and mode, as stat shows; Log shows the change of the host under an intact chain of hashes. The
@@ -162,14 +160,12 @@ scenario_tui_changes() {
 	tc_before=$(as_admin "stat -c %U:%G:%a '$tc_dir'")
 	[ "${tc_before##*:}" = 755 ] || fail "the test folder starts as $tc_before, want the mode 755"
 
-	step 'the interface without sudo takes the permissions of everyone else from a folder on System > Folders'
+	step 'the interface without sudo takes the permissions of everyone else from a folder on Host > Folders'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Folders
+	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "home/$admin"
 	tui_browse_mark "${tc_dir##*/}"
@@ -190,8 +186,8 @@ scenario_tui_changes() {
 	tui_send Enter
 	[ "$(as_admin "stat -c %a '$tc_dir'")" = 750 ] || fail "the folder has the mode $(as_admin "stat -c %a '$tc_dir'") after the change, want 750"
 
-	step 'System > Changes reads the journal through sudo on R and lists the change of the folder'
-	tui_system_tab Changes
+	step 'Host > Changes reads the journal through sudo on R and lists the change of the folder'
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait "Change $tc_dir" 60
@@ -224,8 +220,8 @@ scenario_tui_changes() {
 	journal=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $journal"
 	printf '%s' "$journal" | tr -d ' \n' | grep -q '"result":"undone"' || fail "the journal does not mark the change undone: $journal"
 
-	step 'System > Log shows the change of the host under an intact chain of hashes'
-	tui_system_tab Log
+	step 'Host > Log shows the change of the host under an intact chain of hashes'
+	tui_page Log
 	tui_wait 'Chain of hashes intact' 30
 	tui_has 'host.change' || fail "the log does not show the change of the host: $(tui_screen)"
 	tui_has 'folder.set-permissions' || fail "the log does not name the action of the change: $(tui_screen)"
@@ -238,7 +234,7 @@ scenario_tui_changes() {
 	log "scenario: the interface without sudo changed $tc_dir to 750, listed the change on Changes and undid it back to $tc_before"
 }
 
-# scenario_tui_acl proves the access list of System > Folders of the interface started without sudo. A test user outside
+# scenario_tui_acl proves the access list of Host > Folders of the interface started without sudo. A test user outside
 # every group of a test folder cannot open it. The interface gives that user read through the form, after a question
 # that shows the entry as it is now and as it becomes and the exact command; as the user, the folder opens, and
 # getfacl shows the entry. Changes undoes it, and the user cannot open the folder again. The rule of $admin lets sudo
@@ -258,9 +254,7 @@ scenario_tui_acl() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Folders
+	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "var/tmp"
 	tui_browse_mark "${ta_dir##*/}"
@@ -287,9 +281,9 @@ scenario_tui_acl() {
 	as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1 || fail "$ta_user cannot open $ta_dir after the ACL"
 	docker exec "$host" getfacl -p "$ta_dir" | grep -q "^user:$ta_user:r-x" || fail "getfacl does not show the entry of $ta_user: $(docker exec "$host" getfacl -p "$ta_dir")"
 
-	step 'System > Folders shows the entry, and Changes undoes it'
+	step 'Host > Folders shows the entry, and Changes undoes it'
 	tui_wait "User $ta_user may: read, execute (r-x)" 10
-	tui_system_tab Changes
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait "Change the ACLs of $ta_dir" 60
@@ -339,7 +333,7 @@ scenario_tui_end_processes() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
+	tui_area host/users
 	tui_wait 'DOCKER' 15
 	tui_click "$te_user"
 	i=0
@@ -377,7 +371,7 @@ scenario_tui_end_processes() {
 	log "scenario: the interface without sudo deleted $te_user with a running process through lock, end-processes and delete"
 }
 
-# scenario_tui_files proves the file browser of System > Folders started without sudo. A file the administrator may
+# scenario_tui_files proves the file browser of Host > Folders started without sudo. A file the administrator may
 # read shows directly, without a question; a file only root may read asks first with the exact command sudo qhost
 # host file, the real sudo asks for the password, and the file shows. The rule of $admin is put aside, so that sudo
 # asks, and put back at the end with the password locked again; the password shows on no captured screen.
@@ -401,9 +395,7 @@ scenario_tui_files() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Folders
+	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "${tf_dir#/}/readable.yaml"
 	tui_wait 'e2e-readable-7702' 10
@@ -439,7 +431,7 @@ scenario_tui_files() {
 	log "scenario: the interface without sudo showed a readable file directly and $tf_root after the password prompt of sudo"
 }
 
-# scenario_tui_services proves System > Services of the interface started without sudo with a test service the
+# scenario_tui_services proves Host > Services of the interface started without sudo with a test service the
 # scenario makes itself and removes at the end. qhost host services lists it as running. The interface opens its view
 # with the log (read through sudo after a question if the administrator may not read the journal), stops it, starts it,
 # switches it off and on at boot, each after a question with the exact systemctl command and through sudo, as
@@ -464,9 +456,7 @@ scenario_tui_services() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Services
+	tui_area host/services
 	tui_wait 'AT BOOT' 15
 	tui_services_mark "$tv_unit"
 	tui_send Enter
@@ -517,8 +507,8 @@ scenario_tui_services() {
 	tui_wait 'qhost manages it itself' 10
 	if tui_has "Stop qhost.service"; then fail "a service of qhost was offered a stop: $(tui_screen)"; fi
 
-	step 'System > Changes undoes the last switch: the service does not start at boot any more'
-	tui_system_tab Changes
+	step 'Host > Changes undoes the last switch: the service does not start at boot any more'
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait "Start $tv_unit at every boot" 60
@@ -536,7 +526,7 @@ scenario_tui_services() {
 	log "scenario: the interface without sudo stopped, started and switched $tv_unit at boot through sudo and undid the last switch"
 }
 
-# scenario_tui_updates proves System > Updates of the interface started without sudo with the two dummy packages of the
+# scenario_tui_updates proves Host > Updates of the interface started without sudo with the two dummy packages of the
 # local package source (packages_provide_updates; the host has no internet, so the refresh against the Debian sources
 # is not tried here). The page lists both. l asks to refresh the list and n drops the question. s installs only the
 # security update after a question that names it, through sudo qhost host apply, and the regular one stays upgradable.
@@ -553,9 +543,7 @@ scenario_tui_updates() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Updates
+	tui_area host/updates
 	tui_wait 'qhost-e2e-security' 30
 	tui_has 'qhost-e2e-regular' || fail "the page does not list qhost-e2e-regular: $(tui_screen)"
 
@@ -604,7 +592,7 @@ scenario_tui_updates() {
 	log 'scenario: the interface without sudo installed the security update and then the rest through sudo, and the action log names the administrator'
 }
 
-# tui_updates_gone waits up to 30 seconds until the package $1 is no longer on the screen of System > Updates, which
+# tui_updates_gone waits up to 30 seconds until the package $1 is no longer on the screen of Host > Updates, which
 # reads again after a run.
 tui_updates_gone() {
 	i=0
@@ -615,7 +603,7 @@ tui_updates_gone() {
 	done
 }
 
-# scenario_tui_auto_updates sets up the automatic updates on System > Updates of the interface without sudo. The host
+# scenario_tui_auto_updates sets up the automatic updates on Host > Updates of the interface without sudo. The host
 # has unattended-upgrades installed with its timers off, so the setup installs nothing. systemd must report the days and
 # the time of the place Updates of the host for the timer of the run; Changes then undoes the setup, which removes
 # the three files of qhost and puts the timers back to off.
@@ -634,14 +622,12 @@ scenario_tui_auto_updates() {
 	docker exec "$host" test ! -e "$au_dropin" || fail "$au_dropin exists before the setup"
 	au_before=$(docker exec "$host" systemctl is-enabled "$au_timer" 2>&1 || true)
 
-	step 'System > Updates shows what was found, and the form starts with security updates and no restart'
+	step 'Host > Updates shows what was found, and the form starts with security updates and no restart'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Updates
+	tui_area host/updates
 	tui_wait 'Automatic updates' 30
 	tui_send e
 	tui_wait 'Restart the host by itself' 10
@@ -675,8 +661,8 @@ scenario_tui_auto_updates() {
 	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
 	tui_wait 'Set up by qhost' 30
 
-	step 'System > Changes undoes the setup: the files are gone and the timers are as before'
-	tui_system_tab Changes
+	step 'Host > Changes undoes the setup: the files are gone and the timers are as before'
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait 'Set up automatic updates' 60
@@ -698,7 +684,7 @@ scenario_tui_auto_updates() {
 	log "scenario: the interface without sudo set up the automatic updates at $au_start, systemd reported the time, and the undo restored the files and timers"
 }
 
-# tui_services_mark marks the service $1 on System > Services: / filters by the name, enter keeps the filter, and the
+# tui_services_mark marks the service $1 on Host > Services: / filters by the name, enter keeps the filter, and the
 # marked row must then be the service.
 tui_services_mark() {
 	tui_send /
@@ -720,7 +706,7 @@ tui_sudo_password() {
 	tui_send Enter
 }
 
-# scenario_tui_file_edit proves the writing actions of the file browser of System > Folders started without sudo. A
+# scenario_tui_file_edit proves the writing actions of the file browser of Host > Folders started without sudo. A
 # script stands in for the editor, set through VISUAL; qhost does not know it, so it asks about backup and swap files
 # first. The editor changes a file of /etc, which the administrator may read: the question is red, shows the exact
 # command of file.write and asks for the password of sudo -v; owner, group and mode stay. Changes
@@ -757,9 +743,7 @@ scenario_tui_file_edit() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Folders
+	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to etc
 	tui_browse_mark "${fe_etc##*/}"
@@ -779,8 +763,8 @@ scenario_tui_file_edit() {
 	[ "$(docker exec "$host" stat -c %U:%G:%a "$fe_etc")" = "$fe_stat" ] ||
 		fail "$fe_etc is $(docker exec "$host" stat -c %U:%G:%a "$fe_etc") after the write, want $fe_stat"
 
-	step 'System > Changes lists the write and the undo brings the old text back'
-	tui_system_tab Changes
+	step 'Host > Changes lists the write and the undo brings the old text back'
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait "Write the given content to $fe_etc" 60
@@ -811,9 +795,7 @@ scenario_tui_file_edit() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$fe_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Folders
+	tui_area host/folders
 	tui_wait 'etc/' 10
 	tui_browse_to "${fe_dir#/}"
 	tui_wait 'keep.txt' 10
@@ -865,7 +847,7 @@ scenario_tui_file_edit() {
 	tui_send Enter
 	[ "$(as_admin "cksum <'$fe_dir/e2e-blob.bin'")" = "$fe_source_sum" ] || fail "$fe_dir/e2e-blob.bin does not hold the source after the replace"
 	[ "$(as_admin "cksum <'$fe_dir/e2e-source.bin'")" = "$fe_source_sum" ] || fail "the replace changed the source file"
-	tui_system_tab Changes
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait "Replace the content of $fe_dir/e2e-blob.bin" 60
@@ -899,10 +881,10 @@ scenario_tui_file_edit() {
 # scenario_tui_host_proposal proves a proposal of the host from submission to undo. An administrator without sudo
 # proposes a user in a group with a public SSH key through qhost proposal; the proposal is listed and shown with its
 # sentence and the key fingerprint, and a process of a user outside the group qhost is turned away from the proposals of the host.
-# The interface without sudo approves it on System > Proposals: the form asks for the initial password, sudo -v asks
+# The interface without sudo approves it on Host > Proposals: the form asks for the initial password, sudo -v asks
 # for the password of the administrator, and sudo qhost host apply --proposal creates the user. The user, the group and
 # authorized_keys are checked, the journal lists the change, the proposal stands as applied, and the undo on
-# System > Changes removes the user again. The initial password shows in no output, no captured screen, no state of
+# Host > Changes removes the user again. The initial password shows in no output, no captured screen, no state of
 # qhost and no system log.
 scenario_tui_host_proposal() {
 	tui_log=$work/tui-host-proposal-screens.log
@@ -955,14 +937,12 @@ scenario_tui_host_proposal() {
 	fi
 	if printf '%s' "$out" | grep -qF -e "$hp_user" -e "$hp_blob" -e e2e-propkey; then fail "the refusal for e2e-outsider shows data of the proposal: $out"; fi
 
-	step 'the interface without sudo approves the proposal on System > Proposals, asks for the initial password and creates the user'
+	step 'the interface without sudo approves the proposal on Host > Proposals, asks for the initial password and creates the user'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Proposals
+	tui_area host/proposals
 	tui_wait "$hp_id" 15
 	tui_send Enter
 	tui_wait "Proposal $hp_id from $admin" 10
@@ -1023,8 +1003,8 @@ scenario_tui_host_proposal() {
 	printf '%s\n' "$out" >>"$leaks"
 	printf '%s\n' "$out" | grep -F -- "$hp_id" | grep -q 'applied' || fail "qhost proposal list does not show $hp_id as applied: $out"
 
-	step 'the undo on System > Changes removes the user again'
-	tui_system_tab Changes
+	step 'the undo on Host > Changes removes the user again'
+	tui_page Changes
 	tui_wait 'only root can read' 10
 	tui_send R
 	tui_wait "Create the user $hp_user" 60
@@ -1158,7 +1138,7 @@ scenario_free_command_proposal() {
 }
 
 # scenario_tui_reboot_needed proves the hint of a restart the host needs. With /run/reboot-required and a package
-# list in place the Overview names the package and System > Updates shows it with the button B; B asks with the
+# list in place the Overview names the package and Host > Updates shows it with the button B; B asks with the
 # command and the answer n ends it without a restart. The files are removed at the end, so no later step differs.
 scenario_tui_reboot_needed() {
 	tui_log=$work/tui-reboot-needed-screens.log
@@ -1167,16 +1147,14 @@ scenario_tui_reboot_needed() {
 	docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
 		fail 'cannot make the restart marker'
 
-	step 'the Overview names the restart and its package, System > Updates shows the package and the button'
+	step 'the Overview names the restart and its package, Host > Updates shows the package and the button'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
 	tui_wait "Host restart" 15
 	tui_has "$rn_pkg" || fail "the Overview does not name $rn_pkg: $(tui_screen)"
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Updates
+	tui_area host/updates
 	tui_wait "Asked for by: $rn_pkg" 15
 	tui_wait_action 'B restart host' 10
 

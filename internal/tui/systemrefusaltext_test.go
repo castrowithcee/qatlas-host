@@ -8,13 +8,13 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The refusals of the System area name their way through qhost in both languages.
+// The refusals of the Host area name their way through qhost in both languages.
 func TestSystemRefusalsNameTheirWay(t *testing.T) {
 	for _, tt := range []struct {
 		lang  i18n.Lang
 		admin string
 		name  string
-	}{{i18n.English, "System › Users", "Choose another name."}, {i18n.German, "System › Benutzer", "Wähle einen anderen Namen."}} {
+	}{{i18n.English, "Host › Users", "Choose another name."}, {i18n.German, "Host › Benutzer", "Wähle einen anderen Namen."}} {
 		m, _ := systemModel(t, tt.lang, wideWidth, 40)
 		for _, id := range []kittui.TextID{textSelfAdmin, textSelfLock, textSelfDelete} {
 			if got := m.text.Lookup(id); !strings.Contains(got, tt.admin) {

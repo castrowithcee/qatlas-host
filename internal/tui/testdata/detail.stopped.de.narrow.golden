@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
                  [ s Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
@@ -31,7 +32,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ Kein Webhook-Empfänger eingerichtet. Richte ihn      │
-│ unter Einstellungen, Webhooks ein.                   │
+│ unter Deployment > Webhooks ein.                     │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
@@ -43,5 +44,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Letzte Läufe ───────────────────────────────────────╮
 │ erfolgreich  10-28 03:10  poll  31s                  │
-│   20261028T031000Z-0000000e                          │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

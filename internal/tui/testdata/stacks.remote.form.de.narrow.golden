@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Remote hinzufügen                                     
                                                         
@@ -9,7 +10,6 @@
           Adresse des Repositorys für den markierten    
           Stack-Ordner; sie wird verglichen, bevor sich 
           etwas ändert                                  
-                                                        
                                                         
                                                         
                                                         

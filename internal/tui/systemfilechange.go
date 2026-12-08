@@ -13,7 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// n, r, c and d on the browser of System > Folders create, rename, copy and remove an entry of the shown folder as
+// n, r, c and d on the browser of Host > Folders create, rename, copy and remove an entry of the shown folder as
 // the root actions file.write (an empty file), file.create-folder, file.rename, file.copy and file.remove. The name
 // comes from a form and is checked here, the root command checks it again. The entry comes unchanged from the
 // browser, a link is never resolved. A folder is counted before a copy or a removal: beyond what an undo keeps the

@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                                                                     
                                                                                                                         
@@ -22,7 +23,6 @@
         Aus den Release-Notes, vom Projekt verfasst und von qhost nicht geprüft:                                        
           excerpt only, read the full notes                                                                             
           Breaking: the old API is gone.                                                                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

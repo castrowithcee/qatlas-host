@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Why proposed: “The demo stacks live in this folder and should be deployed from it.” Approve proposal p-0005 and     
     apply these changes to /srv/files-example?                                                                          
@@ -36,5 +37,4 @@
       conflict: the container demo-web-1 of the project demo runs in the folder, in the engine system                   
                                                                                                                         
   Changes after yes                                                                                                     
-    A git repository is started with branch main and a first commit of the listed files as qhost. It is taken over as a 
-y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions                                   ↑/↓ scroll  36/41
+y yes, do it  w with a remote  n/esc/enter cancel  ? help  k actions                                   ↑/↓ scroll  35/41

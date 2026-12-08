@@ -7,7 +7,7 @@ import (
 
 // The help screen IDs name a screen for the pages of tuidocs, the most specific first: a dialog or form
 // "title:<TextID>", the confirmation of a stack action "action:<action ID>", a state "<area>[/<tab>]/<state>",
-// a tab "<area>/<tab>" and an area "<area>".
+// a tab "<area>/<tab>" and an area "<area>", the area of the tab line or the stack detail.
 
 // titleScreen is the screen ID of a dialog or form under the title text id.
 func titleScreen(id kittui.TextID) string { return "title:" + string(id) }
@@ -36,7 +36,10 @@ func (m *Model) helpScreens() []string {
 	if m.formShown() && !m.set.form.tabPage() {
 		ids = append(ids, titleScreen(m.set.form.title))
 	}
-	area, base := string(m.area), m.page()
+	area, base := string(m.tabArea()), m.page()
+	if m.area == areaDetail {
+		area = string(areaDetail)
+	}
 	if state := m.helpState(); state != "" {
 		ids = append(ids, base+"/"+state)
 	}

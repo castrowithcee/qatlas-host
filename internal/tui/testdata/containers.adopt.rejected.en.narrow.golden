@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks Runs Settings[Containers]Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
   The project legacy-blog cannot be taken over.                                 
                                                                                 
@@ -13,7 +14,6 @@
     env files (labels): /srv/elsewhere/blog.env                                 
     reason: /srv/elsewhere/blog.env lies outside the working directory          
     /srv/demo-foreign; a stack folder holds all files of its stack              
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -1,5 +1,6 @@
 ◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?            
                                                                                 
@@ -20,5 +21,4 @@
     demo/.env                                                                   
     demo/compose.yaml                                                           
                                                                                 
-  Ausgelassen (2), von den Stacks nicht gebraucht, per .gitignore von Git ausge…
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen  20/44
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen  19/44

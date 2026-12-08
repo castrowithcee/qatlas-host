@@ -16,7 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// Users are created, changed and deleted on System > Users with a, e (or enter) and x. Each form collects one
+// Users are created, changed and deleted on Host > Users with a, e (or enter) and x. Each form collects one
 // change and checks what it can before anything leaves the form; the confirmation follows, and the root command
 // checks it all again.
 

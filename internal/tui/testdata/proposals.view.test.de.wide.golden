@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Kanal testen                                                                                                    p-0031
@@ -15,7 +16,6 @@
   Wirkung bei Anwendung jetzt                                                                                           
     Eine kurze Testnachricht geht einmal und ohne Wiederholung über den Kanal ops (smtp). Ziel: Mail an ops@example.test
     über mail.example.test. Die Nachricht verlässt diesen Host. Sonst ändert sich nichts.                               
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

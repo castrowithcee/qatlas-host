@@ -2,7 +2,7 @@
 title: History of a stack folder
 order: 14
 keywords: [history, log, commits, author, diff]
-screens: [stacks/history, title:title.show]
+screens: [deployment/stacks/history, title:title.show]
 ---
 # History of a stack folder
 

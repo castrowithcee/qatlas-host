@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Den Klon /srv/clone-example mit der Adresse ssh://git.example.test/ops/stacks.git übernehmen?                       
                                                                                                                         
@@ -20,5 +21,4 @@
   Änderungen nach Ja                                                                                                    
     Der Hostschlüssel wird gespeichert und der Klon mit seiner Adresse übernommen.                                      
     9 paths get the group of the service account with group write; the owner stays                                      
-    Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-y weiter  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                                        ↑/↓ Scrollen
+y weiter  n/esc/enter abbrechen  ? Hilfe  k Aktionen                                                 ↑/↓ Scrollen  19/20

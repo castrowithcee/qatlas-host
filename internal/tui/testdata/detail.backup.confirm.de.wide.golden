@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                                                                   
                                                                                                                         
@@ -13,19 +14,18 @@
   Datenordner              │ data/db                                                                                   │
                            ╰───────────────────────────────────────────────────────────────────────────────────────────╯
                            ╭───────────────────────────────────────────────────────────────────────────────────────────╮
-  Volumes                  │  [x] app-data  [x] old-volume (!)  [ ] db-data                                            │
-                           ╰╔═ Backup eines Stacks ════════════════════════════════════════╗───────────────────────────╯
-                           ╭║ ⚠ Das Backup des Stacks demo-stack speichern?                ║───────────────────────────╮
-  Befehl                   │║                                                              ║                           │
-                           ╰║ Im Stack-Repository entsteht ein Commit mit den neuen        ║───────────────────────────╯
-                           ╔║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║═══════════════════════════╗
-> Aufbewahren (Anzahl)     ║║ beim nächsten Update.                                        ║                           ║
-                           ╚║ backup.retention.keep: 3 -> 4                                ║═══════════════════════════╝
-                           s║                                                              ║nn kein Alter gesetzt ist   
-                           ╭║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╮
-  Höchstalter (Tage)       │║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
-                           ╰╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
-                                                                                                                        
+  Volumes                  │╔═ Backup eines Stacks ════════════════════════════════════════╗                           │
+                           ╰║ ⚠ Das Backup des Stacks demo-stack speichern?                ║───────────────────────────╯
+                           ╭║                                                              ║───────────────────────────╮
+  Befehl                   │║ Im Stack-Repository entsteht ein Commit mit den neuen        ║                           │
+                           ╰║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────────────────────────╯
+                           ╔║ beim nächsten Update.                                        ║═══════════════════════════╗
+> Aufbewahren (Anzahl)     ║║ backup.retention.keep: 3 -> 4                                ║                           ║
+                           ╚║                                                              ║═══════════════════════════╝
+                           s║ [ ja, ausführen ]  [ enter abbrechen ]                       ║nn kein Alter gesetzt ist   
+                           ╭║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
+  Höchstalter (Tage)       │╚══════════════════════════════════════════════════════════════╝                           │
+                           ╰───────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

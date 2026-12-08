@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the usage history settings in Settings > General.
+// The texts of the usage history settings in Platform > General.
 const (
 	textFieldHistory        kittui.TextID = "field.history"
 	textHintHistory         kittui.TextID = "hint.history"

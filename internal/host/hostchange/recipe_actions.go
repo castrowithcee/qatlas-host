@@ -122,16 +122,20 @@ func (a recipeActions) guard(rec recipe.Recipe, run *recipeRun, want func(recipe
 }
 
 func (a recipeActions) planInstall(args []string) (Plan, error) {
+	args, enable := cutEnableDeploy(args)
 	rec, values, err := a.parse(ActionRecipeInstall, args, false)
 	if err != nil {
 		return Plan{}, err
+	}
+	if _, container := rec.Stack(); enable && !container {
+		return Plan{}, Argf("%s is for container recipes only; %s is no container", OptionEnableDeploy, rec.Name)
 	}
 	if be := pkgmgr.BackendName(a.env); be != "" && !rec.InstallableOn(be) {
 		return Plan{}, Refusef("%s cannot be installed on this system: its package is not in the package sources of this system "+
 			"(on RHEL, Rocky Linux and AlmaLinux it is only in EPEL, which qhost does not set up). "+
 			"Install it yourself, then take it over with qhost software take-over %s", rec.Name, rec.Name)
 	}
-	run := &recipeRun{}
+	run := &recipeRun{enableDeploy: enable}
 	var parts []recipePart
 	for _, s := range rec.Steps {
 		ps, err := a.installParts(rec, s, values, run)
@@ -140,7 +144,7 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		}
 		parts = append(parts, ps...)
 	}
-	state, err := statePlan(stateSet, rec.Name, rec.Packages()[0], func(ctx context.Context) recipeStateInput {
+	state, err := statePlan(stateSet, rec.Name, versionPackage(rec), func(ctx context.Context) recipeStateInput {
 		return recipeStateInput{Origin: recipe.OriginInstalled, Packages: run.installed, Journal: EntryID(ctx), Settings: values}
 	})
 	if err != nil {
@@ -182,12 +186,22 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{a.verifyPart(st)}, nil
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
+	case recipe.Stack:
+		return a.stackInstallParts(rec, values, run.enableDeploy)
 	case recipe.CrowdSecReader:
 		return []recipePart{readerPart(rec)}, nil
 	case recipe.CrowdSecCollections:
 		return []recipePart{collectionsPart(st, values, true)}, nil
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
+}
+
+// versionPackage is the package whose installed version the state records; a container recipe has none.
+func versionPackage(rec recipe.Recipe) string {
+	if p := rec.Packages(); len(p) > 0 {
+		return p[0]
+	}
+	return ""
 }
 
 // fileParts writes the files of one step; for an install a file that exists already is refused, because it
@@ -262,6 +276,12 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 			restarts = append(restarts, restartPart(st.Unit))
 		case recipe.TailscaleUp:
 			restarts = append(restarts, loginPart(st, values, true))
+		case recipe.Stack:
+			ps, err := a.stackConfigureParts(rec, st, values)
+			if err != nil {
+				return Plan{}, err
+			}
+			parts = append(parts, ps...)
 		case recipe.CrowdSecCollections:
 			restarts = append(restarts, collectionsPart(st, values, false))
 		}
@@ -297,6 +317,23 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 		return Plan{}, err
 	}
 	run := &recipeRun{}
+	parts, tail, err := a.removeParts(rec, run)
+	if err != nil {
+		return Plan{}, err
+	}
+	state, err := statePlan(stateDelete, rec.Name, "", nil)
+	if err != nil {
+		return Plan{}, err
+	}
+	parts = append(parts, recipePart{partState, state})
+	return composePlan(describe(rec, "Remove", nil, tail, parts), a.guard(rec, run, wantLed(rec, true)), parts), nil
+}
+
+// removeParts are the parts that undo the blocks of the recipe, and the closing sentence of the action.
+func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipePart, string, error) {
+	if _, ok := rec.Stack(); ok {
+		return stackRemoveParts(rec), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
+	}
 	var parts []recipePart
 	for _, s := range rec.Steps {
 		switch s.(type) {
@@ -310,28 +347,23 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 	for i := len(units) - 1; i >= 0; i-- {
 		p, err := a.serviceDownPart(units[i], run)
 		if err != nil {
-			return Plan{}, err
+			return nil, "", err
 		}
 		parts = append(parts, p)
 	}
 	pk, err := a.pkgRemovePart(rec.Packages(), run)
-	if err != nil {
-		return Plan{}, err
-	}
-	state, err := statePlan(stateDelete, rec.Name, "", nil)
-	if err != nil {
-		return Plan{}, err
-	}
-	parts = append(parts, pk, recipePart{partState, state})
 	tail := "Only what qhost installed is removed: for a recipe it took over, that is nothing, and it only ends its lead. " +
 		"Configuration files and package sources that qhost wrote stay, so a later install finds them."
-	return composePlan(describe(rec, "Remove", nil, tail, parts), a.guard(rec, run, wantLed(rec, true)), parts), nil
+	return append(parts, pk), tail, err
 }
 
 func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	rec, values, err := a.parse(ActionRecipeTakeOver, args, false)
 	if err != nil {
 		return Plan{}, err
+	}
+	if _, ok := rec.Stack(); ok {
+		return Plan{}, Refusef("%s is a container recipe: install it as a stack of the deployment, it is not taken over", rec.Name)
 	}
 	state, err := statePlan(stateSet, rec.Name, rec.Packages()[0], func(ctx context.Context) recipeStateInput {
 		return recipeStateInput{Origin: recipe.OriginTakenOver, Journal: EntryID(ctx), Settings: values}

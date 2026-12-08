@@ -1,10 +1,10 @@
 ◆ qhost                                                                                                     [esc] Zurück
-   ◉ Übersicht  [⚙ Einstellungen]  ◈ Vorschläge   ◎ System   ▣ Sicherheit                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [⚙ Plattform]                                                                   
 >  Allgemein   Zeitplan   Host-Kanäle   Speicher  (Bereiche)                                                            
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Deployment ────────────────────────────────────────────────────────────────────────────────────────── ausgeblendet ─╮
-│ Deployment ist ausgeblendet: keine Stacks, Läufe, Container und keine Einstellungen der Instanzen des Deploy-        │
-│ Dienstes. Ein eingerichteter Deploy-Dienst läuft weiter und deployt im Zeitplan, und nichts wird entfernt.           │
+│ Deployment ist ausgeblendet: keine Stacks, Läufe, Container, Vorschläge und keine Einstellungen der Instanzen des    │
+│ Deploy-Dienstes. Ein eingerichteter Deploy-Dienst läuft weiter und deployt im Zeitplan, und nichts wird entfernt.    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         

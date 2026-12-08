@@ -67,6 +67,9 @@ func (f *settingsForm) pageZones() []kittui.FocusZone {
 	if f.kind == formKey {
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneForm}
 	}
+	if f.onDetailTab() {
+		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, kittui.ZoneForm}
+	}
 	return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneForm}
 }
 

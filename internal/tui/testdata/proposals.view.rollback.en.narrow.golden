@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks Runs Settings Containers[Proposals]System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   rollback                                                                p-0030
@@ -20,5 +21,4 @@
     These versions would be set:                                                
        APP_VERSION: 2.0.0 -> 1.9.0                                              
        DB_VERSION: 16.2 -> 16.1                                                 
-    Afterwards the stack is pinned on these versions: no update and no          
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/22
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/22

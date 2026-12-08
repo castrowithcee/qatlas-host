@@ -10,15 +10,17 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// wantDetail checks that the detail shows the stack name of engine and that the tab line marks the area from.
+// wantDetail checks that the detail shows the stack name of engine, opened from the area from, and that the tab
+// line marks Deployment > Stacks whatever that was.
 func wantDetail(t *testing.T, m *Model, engine, name string, from kittui.AreaID) {
 	t.Helper()
 	r, ok := m.rows[m.chosen]
 	if m.area != areaDetail || !ok || r.name != name || r.engine != engine {
 		t.Fatalf("area %s, stack %q of %q, want the detail of %q of %q", m.area, r.name, r.engine, name, engine)
 	}
-	if got := m.frameSpec().ActiveArea; got != from {
-		t.Fatalf("the tab line marks %s, want %s", got, from)
+	spec := m.frameSpec()
+	if spec.ActiveArea != areaDeployment || spec.ActiveTab != kittui.TabID(areaStacks) || m.detailOrigin() != from {
+		t.Fatalf("the tab line marks %s > %s, opened from %s", spec.ActiveArea, spec.ActiveTab, m.detailOrigin())
 	}
 }
 

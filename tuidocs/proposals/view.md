@@ -2,7 +2,7 @@
 title: Reading a proposal
 order: 1
 keywords: [proposal, content, effect, approve, reject, note, reason]
-screens: [proposals/preview]
+screens: [deployment/proposals/preview]
 ---
 # Reading a proposal
 

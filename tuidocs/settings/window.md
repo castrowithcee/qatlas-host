@@ -2,7 +2,7 @@
 title: Maintenance window
 order: 3
 keywords: [maintenance window, host window, own window, instance]
-screens: ["settings/window", "title:title.window.own", "title:title.window.ownset", "title:title.window.reset"]
+screens: ["deployment/window", "title:title.window.own", "title:title.window.ownset", "title:title.window.reset"]
 ---
 # Maintenance window
 

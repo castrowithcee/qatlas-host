@@ -1,16 +1,16 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ────────────────────────────────────────────────────────────────────────────────────────────────────          
 > ▾ [ ] ■ /srv/stacks-example (6)  clone                                               polled 2026-10-30 14:30          
-      [ ] demo-stack               1.4.2        1.5.0          auto · minor  deployed  1 warning                        
-      [ ] mail-relay        ╔═ Stack folders ══════════════════════════════════════════════╗                            
-      [ ] old-tool          ║ ⚠ Release the stack folder /srv/stacks-example?              ║                            
-      [ ] photo-album       ║                                                              ║or                          
-      [ ] web-shop          ║ qhost no longer deploys from it. Nothing is deleted and no   ║                            
-      [ ] wiki              ║ container is stopped; the permissions, the systemd drop-in   ║nings                       
-                            ║ entry and the deploy key stay.                               ║                            
+      [ ] demo-stack        ╔═ Stack folders ══════════════════════════════════════════════╗ning                        
+      [ ] mail-relay        ║ ⚠ Release the stack folder /srv/stacks-example?              ║                            
+      [ ] old-tool          ║                                                              ║                            
+      [ ] photo-album       ║ qhost no longer deploys from it. Nothing is deleted and no   ║or                          
+      [ ] web-shop          ║ container is stopped; the permissions, the systemd drop-in   ║                            
+      [ ] wiki              ║ entry and the deploy key stay.                               ║nings                       
                             ║ $ sudo qhost source remove --yes --output json --            ║                            
                             ║   /srv/stacks-example                                        ║                            
                             ║                                                              ║                            

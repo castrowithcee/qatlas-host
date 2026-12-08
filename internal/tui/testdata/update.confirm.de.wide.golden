@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Update von demo-stack ausführen?                                                                                    
                                                                                                                         
@@ -22,7 +23,6 @@
       1.4.3  2026-10-20                                                                                                 
         Fixes a crash on empty input.                                                                                   
       mehr unter https://example.invalid/app/releases                                                                   
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

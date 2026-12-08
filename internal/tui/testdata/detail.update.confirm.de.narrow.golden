@@ -1,23 +1,23 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
   Regeln des Stacks demo-stack. Backup, Prüfung und Compose-Dateien bleiben     
-  unverändert.                                                                  
-        ╔═ Update-Regeln eines Stacks ═════════════════════════════════╗        
-  …     ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║        
-        ║                                                              ║═══════╗
-> Obergr║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║     ▾ ║
-        ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║═══════╝
-        ║ Update.                                                      ║lgt;    
-        ║ ! update.ceiling: "patch" -> "major"                         ║ber     
-        ║                                                              ║te      
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
-  Major-╚══════════════════════════════════════════════════════════════╝     ▾ │
-                          ╰────────────────────────────────────────────────────╯
+  unverä╔═ Update-Regeln eines Stacks ═════════════════════════════════╗        
+        ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║        
+        ║                                                              ║───────╮
+  Modus ║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║     ▾ │
+        ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║───────╯
+        ║ Update.                                                      ║═══════╗
+> Obergr║ ! update.ceiling: "patch" -> "major"                         ║     ▾ ║
+        ║                                                              ║═══════╝
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║lgt;    
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║ber     
+        ╚══════════════════════════════════════════════════════════════╝te      
+                          aktualisieren in der Stack-Ansicht)                   
   …                                                                             
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
