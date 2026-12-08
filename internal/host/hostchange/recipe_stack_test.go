@@ -1,0 +1,308 @@
+package hostchange
+
+import (
+	"context"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"testing/fstest"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+)
+
+// fakeStacks stands in for the deploy service: a repository of the files below the stack root, whose committed
+// content is what the commits recorded.
+type fakeStacks struct {
+	root       string
+	bound      bool
+	committed  map[string]string // path below root to content; a path that is not there is not committed
+	commits    [][]string
+	stopped    []string
+	failCommit bool
+}
+
+var currentFake *fakeStacks
+
+func (f *fakeStacks) add() error {
+	f.bound = true
+	return os.MkdirAll(filepath.Join(f.root, ".git"), 0o750)
+}
+
+func (f *fakeStacks) content(path string) (string, bool) {
+	b, err := os.ReadFile(filepath.Join(f.root, path))
+	return string(b), err == nil
+}
+
+func (f *fakeStacks) Bound(context.Context, string) (bool, error) { return f.bound, nil }
+
+func (f *fakeStacks) Changed(_ context.Context, _ string, files []string) ([]string, error) {
+	var out []string
+	for _, p := range files {
+		now, there := f.content(p)
+		was, had := f.committed[p]
+		if there != had || now != was {
+			out = append(out, p)
+		}
+	}
+	return out, nil
+}
+
+func (f *fakeStacks) Commit(ctx context.Context, root string, files []string) error {
+	changed, _ := f.Changed(ctx, root, files)
+	if len(changed) == 0 {
+		return nil
+	}
+	if f.failCommit {
+		return errors.New("the service refused the commit")
+	}
+	for _, p := range changed {
+		if now, there := f.content(p); there {
+			f.committed[p] = now
+		} else {
+			delete(f.committed, p)
+		}
+	}
+	f.commits = append(f.commits, changed)
+	return nil
+}
+
+func (f *fakeStacks) Stop(_ context.Context, name string) error {
+	f.stopped = append(f.stopped, name)
+	return nil
+}
+
+func (w *recipeWorld) sourceAdd() error { return currentFake.add() }
+
+const demoStack = "demo-box"
+
+// newStackWorld is a recipeWorld that also knows the container recipe demo-box, with a stack root below its tree.
+func newStackWorld(t *testing.T) (*recipeWorld, *fakeStacks) {
+	t.Helper()
+	w := newRecipeWorld(t)
+	box := recipe.Recipe{
+		Name: demoStack, Title: recipe.Text{EN: "Demo box", DE: "Demo-Box"}, Summary: recipe.Text{EN: "A box.", DE: "Eine Box."},
+		Steps:     []recipe.Step{recipe.Stack{Files: []recipe.StackFile{{Name: "compose.yaml", Template: "c"}, {Name: "box.env", Template: "e"}}}},
+		Templates: fstest.MapFS{"c": {Data: []byte("name: demo-box\n")}, "e": {Data: []byte("X=1\n")}},
+	}
+	reg, err := recipe.NewRegistry(w.recipe, box)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := NewRegistry()
+	if err := RegisterRecipeActions(r, RecipeHost{Env: w.env, Services: hostservices.Reader{Exec: w.sd.show}, Recipes: reg}); err != nil {
+		t.Fatal(err)
+	}
+	w.runner.Registry = r
+	oldRoot, oldSvc := recipe.StackRoot, stackService
+	f := &fakeStacks{root: filepath.Join(w.root, "srv", "stacks"), committed: map[string]string{}}
+	recipe.StackRoot, stackService, currentFake = f.root, f, f
+	t.Cleanup(func() { recipe.StackRoot, stackService, currentFake = oldRoot, oldSvc, nil })
+	return w, f
+}
+
+func (w *recipeWorld) stackFile(name string) string {
+	return w.file("srv/stacks/" + demoStack + "/" + name)
+}
+
+func TestStackInstallCreatesTheSourceWritesTheFilesAndCommits(t *testing.T) {
+	w, f := newStackWorld(t)
+	res := w.mustApply(ActionRecipeInstall, demoStack)
+	if w.stackFile("compose.yaml") != "name: demo-box\n" || w.stackFile("box.env") != "X=1\n" || !f.bound {
+		t.Fatalf("host after install: %q %q bound=%v", w.stackFile("compose.yaml"), w.stackFile("box.env"), f.bound)
+	}
+	if len(f.commits) != 1 || strings.Join(f.commits[0], " ") != demoStack+"/compose.yaml "+demoStack+"/box.env" {
+		t.Fatalf("commits %v", f.commits)
+	}
+	if e := w.state().Recipes[demoStack]; e.Origin != recipe.OriginInstalled || len(e.Packages) != 0 {
+		t.Fatalf("state entry %+v", e)
+	}
+	if !res.Entry.Reversible || len(w.aptCalls()) != 0 {
+		t.Fatalf("entry %+v apt %v", res.Entry, w.aptCalls())
+	}
+	if len(f.stopped) != 0 {
+		t.Fatalf("an install stopped %v", f.stopped)
+	}
+}
+
+func TestStackInstallKeepsASourceThatIsBoundAlready(t *testing.T) {
+	w, f := newStackWorld(t)
+	if err := os.MkdirAll(filepath.Join(f.root, ".git"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(f.root, "other-stack"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	f.bound = true
+	w.mustApply(ActionRecipeInstall, demoStack)
+	for _, c := range w.calls {
+		if strings.Contains(c, "source add") {
+			t.Fatalf("the source was added again: %v", w.calls)
+		}
+	}
+}
+
+func TestStackInstallRefusesAFolderThatHoldsForeignContent(t *testing.T) {
+	for name, fill := range map[string]func(root string) error{
+		"a file":            func(root string) error { return os.WriteFile(filepath.Join(root, "notes.txt"), []byte("mine"), 0o640) },
+		"no git folder":     func(root string) error { return os.Mkdir(filepath.Join(root, "app"), 0o750) },
+		"a file instead":    func(root string) error { return os.RemoveAll(root) },
+		"a stack of the id": func(root string) error { return os.MkdirAll(filepath.Join(root, demoStack, "data"), 0o750) },
+	} {
+		w, f := newStackWorld(t)
+		if err := os.MkdirAll(f.root, 0o750); err != nil {
+			t.Fatal(err)
+		}
+		if err := fill(f.root); err != nil {
+			t.Fatal(err)
+		}
+		if name == "a file instead" {
+			if err := os.WriteFile(f.root, []byte("x"), 0o640); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if name == "a stack of the id" {
+			if err := os.Mkdir(filepath.Join(f.root, ".git"), 0o750); err != nil {
+				t.Fatal(err)
+			}
+			f.bound = true
+		}
+		res, err := w.apply(ActionRecipeInstall, demoStack)
+		var refused *RefusedError
+		if !errors.As(err, &refused) {
+			t.Fatalf("%s: install was not refused: %v %+v", name, err, res.Entry)
+		}
+		if f.bound && name != "a stack of the id" || len(w.calls) != 0 || len(f.commits) != 0 {
+			t.Fatalf("%s: something ran: %v %v", name, w.calls, f.commits)
+		}
+		if _, ok := w.state().Recipes[demoStack]; ok {
+			t.Fatalf("%s: the state lists the recipe", name)
+		}
+	}
+}
+
+func TestStackInstallUsesAnEmptyStackFolder(t *testing.T) {
+	w, f := newStackWorld(t)
+	if err := os.MkdirAll(filepath.Join(f.root, demoStack), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(f.root, ".git"), 0o750); err != nil {
+		t.Fatal(err)
+	}
+	f.bound = true
+	w.mustApply(ActionRecipeInstall, demoStack)
+	if w.stackFile("compose.yaml") == "" {
+		t.Fatal("no compose file")
+	}
+}
+
+func TestStackInstallThatCannotCommitIsTakenBack(t *testing.T) {
+	w, f := newStackWorld(t)
+	f.failCommit = true
+	res, err := w.apply(ActionRecipeInstall, demoStack)
+	if err != nil || res.Entry.Result != ResultRestored {
+		t.Fatalf("result %v %+v", err, res.Entry)
+	}
+	if w.stackFile("compose.yaml") != "" || len(f.commits) != 0 {
+		t.Fatalf("files stay: %q commits %v", w.stackFile("compose.yaml"), f.commits)
+	}
+	if _, ok := w.state().Recipes[demoStack]; ok {
+		t.Fatal("the state lists the recipe")
+	}
+}
+
+func TestStackRemoveStopsTheStackRemovesItsFilesAndKeepsItsData(t *testing.T) {
+	w, f := newStackWorld(t)
+	w.mustApply(ActionRecipeInstall, demoStack)
+	data := filepath.Join(f.root, demoStack, "data")
+	if err := os.WriteFile(data, []byte("certs"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	w.mustApply(ActionRecipeRemove, demoStack)
+	if w.stackFile("compose.yaml") != "" || w.stackFile("box.env") != "" || w.stackFile("data") != "certs" {
+		t.Fatalf("files after remove: %q %q %q", w.stackFile("compose.yaml"), w.stackFile("box.env"), w.stackFile("data"))
+	}
+	if len(f.stopped) != 1 || f.stopped[0] != demoStack || len(f.committed) != 0 || len(f.commits) != 2 {
+		t.Fatalf("stopped %v committed %v commits %v", f.stopped, f.committed, f.commits)
+	}
+	if _, ok := w.state().Recipes[demoStack]; ok {
+		t.Fatal("the state lists the recipe")
+	}
+}
+
+func TestStackRemoveToleratesAFileThatIsGone(t *testing.T) {
+	w, f := newStackWorld(t)
+	w.mustApply(ActionRecipeInstall, demoStack)
+	if err := os.Remove(filepath.Join(f.root, demoStack, "box.env")); err != nil {
+		t.Fatal(err)
+	}
+	w.mustApply(ActionRecipeRemove, demoStack)
+	if len(f.committed) != 0 {
+		t.Fatalf("committed %v", f.committed)
+	}
+}
+
+func TestStackUndoOfInstallStopsRemovesAndCommits(t *testing.T) {
+	w, f := newStackWorld(t)
+	res := w.mustApply(ActionRecipeInstall, demoStack)
+	undo, err := w.runner.Undo(context.Background(), res.Entry.ID)
+	if err != nil || undo.Entry.Result != ResultApplied {
+		t.Fatalf("undo: %v %+v", err, undo.Entry)
+	}
+	if w.stackFile("compose.yaml") != "" || len(f.committed) != 0 || len(f.stopped) != 1 {
+		t.Fatalf("after undo: %q committed %v stopped %v", w.stackFile("compose.yaml"), f.committed, f.stopped)
+	}
+	if _, ok := w.state().Recipes[demoStack]; ok {
+		t.Fatal("the state lists the recipe")
+	}
+}
+
+func TestStackUndoOfRemoveRestoresAndCommitsTheFiles(t *testing.T) {
+	w, f := newStackWorld(t)
+	w.mustApply(ActionRecipeInstall, demoStack)
+	res := w.mustApply(ActionRecipeRemove, demoStack)
+	undo, err := w.runner.Undo(context.Background(), res.Entry.ID)
+	if err != nil || undo.Entry.Result != ResultApplied {
+		t.Fatalf("undo: %v %+v", err, undo.Entry)
+	}
+	if w.stackFile("compose.yaml") != "name: demo-box\n" || len(f.committed) != 2 {
+		t.Fatalf("after undo: %q committed %v", w.stackFile("compose.yaml"), f.committed)
+	}
+}
+
+func TestStackRecipeIsNeitherTakenOverNorConfiguredYet(t *testing.T) {
+	w, _ := newStackWorld(t)
+	for _, id := range []string{ActionRecipeTakeOver, ActionRecipeConfigure} {
+		if _, err := w.apply(id, demoStack); err == nil {
+			t.Errorf("%s was accepted", id)
+		}
+	}
+}
+
+func TestEveryStackCommandBelongsToABlock(t *testing.T) {
+	w, _ := newStackWorld(t)
+	for _, id := range []string{ActionRecipeInstall, ActionRecipeRemove} {
+		plan, err := w.runner.Registry.Describe(id, []string{demoStack}, nil)
+		if err != nil || len(plan.Commands) == 0 {
+			t.Fatalf("%s: %v", id, err)
+		}
+		for _, c := range plan.Commands {
+			if !isBlockCommand(c) {
+				t.Errorf("%s runs %q, which is no block", id, c.Display())
+			}
+		}
+	}
+}
+
+func TestStackStepsRefuseWrongArguments(t *testing.T) {
+	for _, argv := range [][]string{
+		{stepStackCommit}, {stepStackCommit, "demo-box"}, {stepStackCommit, "demo-box", "../x"}, {stepStackCommit, "Bad Name", "a"},
+		{stepStackStop, "demo-box", "a"}, {stepStackStop},
+	} {
+		if err := runStackStep(Command{Argv: argv, Builtin: true}); err == nil || errors.Is(err, errNoStackService) {
+			t.Errorf("%v: %v", argv, err)
+		}
+	}
+}

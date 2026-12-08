@@ -143,11 +143,14 @@ var runTailscaleLogout = func(c Command) error {
 }
 
 // recipeSteps are the built-in steps of the recipe actions.
-var recipeSteps = map[string]bool{stepRecipeState: true, stepTailscaleLogout: true}
+var recipeSteps = map[string]bool{stepRecipeState: true, stepTailscaleLogout: true, stepStackCommit: true, stepStackStop: true}
 
 func runRecipeStep(c Command) error {
 	if c.Argv[0] == stepTailscaleLogout {
 		return runTailscaleLogout(c)
+	}
+	if c.Argv[0] == stepStackCommit || c.Argv[0] == stepStackStop {
+		return runStackStep(c)
 	}
 	return runRecipeState(c, systemFileOps)
 }

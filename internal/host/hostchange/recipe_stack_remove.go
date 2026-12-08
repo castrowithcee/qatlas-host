@@ -1,0 +1,111 @@
+package hostchange
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"os"
+
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+)
+
+// stackRemoveParts takes the stack down and removes the files the recipe wrote, then lets the deploy service
+// commit that. The stack folder stays, with whatever else is in it: the data of the stack is not the recipe's to
+// delete.
+func stackRemoveParts(rec recipe.Recipe) ([]recipePart, error) {
+	st, _ := rec.Stack()
+	_, names, err := stackOf(rec, "", nil)
+	if err != nil {
+		return nil, err
+	}
+	run := &stackRun{}
+	paths := st.Paths(rec.Name)
+	stop := Plan{
+		Sentence: fmt.Sprintf("Stop the containers of the stack %s through the deploy service. The stack is marked as stopped; no "+
+			"container and no volume is deleted.", rec.Name),
+		Commands: []Command{stackCommand(stepStackStop, rec.Name, nil)},
+		Capture: func(context.Context) (json.RawMessage, error) {
+			run.existing = existingOf(paths)
+			return json.Marshal(stackHeadState{Recipe: rec.Name, Files: filesOf(run.existing, rec.Name)})
+		},
+	}
+	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run), stackCommitPart(rec.Name, names)}, nil
+}
+
+func existingOf(paths []string) []string {
+	var out []string
+	for _, p := range paths {
+		if _, err := os.Lstat(p); !errors.Is(err, fs.ErrNotExist) {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// filesOf turns paths of the stack folder of the recipe into file names.
+func filesOf(paths []string, name string) []string {
+	var out []string
+	for _, p := range paths {
+		out = append(out, p[len(recipe.StackDir(name))+1:])
+	}
+	return out
+}
+
+// stackRemoveFilesPart removes the files that are there; the journal keeps their content for the undo.
+func stackRemoveFilesPart(paths []string, run *stackRun) recipePart {
+	remove := func(list []string) []Command {
+		var cmds []Command
+		for _, p := range list {
+			cmds = append(cmds, Command{Argv: []string{stepFileRemove, p}, Builtin: true})
+		}
+		return cmds
+	}
+	return recipePart{partStackFiles, Plan{
+		Sentence: "Remove the files the recipe wrote to the stack folder. The journal keeps their content, so that undo can put them back.",
+		Commands: remove(paths),
+		Resolve:  func(context.Context) ([]Command, error) { return remove(run.existing), nil },
+		Capture: func(context.Context) (json.RawMessage, error) {
+			states := []removeState{}
+			for _, p := range run.existing {
+				st, err := captureRemove(p, false)
+				if err != nil {
+					return nil, err
+				}
+				states = append(states, st)
+			}
+			return json.Marshal(states)
+		},
+		Check: func(context.Context) error {
+			for _, p := range run.existing {
+				if _, err := os.Lstat(p); !errors.Is(err, fs.ErrNotExist) {
+					return fmt.Errorf("%s still exists after the removal", p)
+				}
+			}
+			return nil
+		},
+	}}
+}
+
+// inverseStackFiles puts the removed files back, each as it was.
+func inverseStackFiles(prev json.RawMessage) (Plan, error) {
+	var states []removeState
+	if err := decodeState(prev, &states); err != nil {
+		return Plan{}, err
+	}
+	plan := Plan{Sentence: "Put the removed files of the stack back as they were."}
+	for _, st := range states {
+		raw, err := json.Marshal(st)
+		if err != nil {
+			return Plan{}, err
+		}
+		p, err := inverseRemove(raw)
+		if err != nil {
+			return Plan{}, err
+		}
+		plan.Commands = append(plan.Commands, p.Commands...)
+		plan.Redact = append(plan.Redact, p.Redact...)
+	}
+	return plan, nil
+}

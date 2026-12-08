@@ -96,7 +96,11 @@ func applyRecipeState(st recipe.State, c Command) (recipe.State, error) {
 		if in.Origin != recipe.OriginInstalled && in.Origin != recipe.OriginTakenOver {
 			return st, errors.New("the recorded origin of the recipe is not valid")
 		}
-		return st.With(name, &recipe.Entry{Origin: in.Origin, Version: recipeInstalledVersion(c.Argv[3]),
+		version := ""
+		if c.Argv[3] != "" { // a container recipe has no package
+			version = recipeInstalledVersion(c.Argv[3])
+		}
+		return st.With(name, &recipe.Entry{Origin: in.Origin, Version: version,
 			Packages: in.Packages, Settings: in.Settings, Journal: []string{in.Journal}}), nil
 	case c.Argv[1] == stateConfigure && len(c.Argv) == 3:
 		e, ok := st.Recipes[name]

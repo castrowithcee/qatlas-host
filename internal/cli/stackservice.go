@@ -1,0 +1,86 @@
+package cli
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"slices"
+	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
+)
+
+// stackService lets the Stack block of the recipe actions reach the deploy service of the system engine.
+type stackService struct{}
+
+func init() { hostchange.SetStackService(stackService{}) }
+
+func stackCall(ctx context.Context, limit time.Duration, command string, args, result any) error {
+	err := callFor(ctx, limit, serviceEndpoint(), command, args, result)
+	if errors.Is(err, client.ErrNotRunning) {
+		return errors.New("the deploy service is not running; set it up with 'sudo qhost deploy-service setup' and turn the area on with 'sudo qhost area enable deploy'")
+	}
+	return err
+}
+
+// source reads the source bound to root, nil when there is none.
+func (stackService) source(ctx context.Context, root string) (*control.SourceStatus, error) {
+	var res control.SourceListResult
+	if err := stackCall(ctx, client.CallTimeout, control.SourceListCommand, nil, &res); err != nil {
+		return nil, err
+	}
+	i := slices.IndexFunc(res.Sources, func(s control.SourceStatus) bool { return s.Path == root })
+	if i < 0 {
+		return nil, nil
+	}
+	return &res.Sources[i], nil
+}
+
+func (s stackService) Bound(ctx context.Context, root string) (bool, error) {
+	src, err := s.source(ctx, root)
+	return src != nil, err
+}
+
+// Changed returns those of the files that the service lists as uncommitted changes of the source.
+func (stackService) Changed(ctx context.Context, root string, files []string) ([]string, error) {
+	var changes control.SourceChangesResult
+	if err := stackCall(ctx, client.CallTimeout, control.SourceChangesCommand, control.SourceChangesArgs{Path: root}, &changes); err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, c := range changes.Changes {
+		if slices.Contains(files, c.Path) {
+			out = append(out, c.Path)
+		}
+	}
+	return out, nil
+}
+
+// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing.
+func (s stackService) Commit(ctx context.Context, root string, files []string) error {
+	src, err := s.source(ctx, root)
+	if err != nil {
+		return err
+	}
+	if src == nil {
+		return fmt.Errorf("%s is not a source of the deploy service", root)
+	}
+	want, err := s.Changed(ctx, root, files)
+	if err != nil || len(want) == 0 {
+		return err
+	}
+	a := control.SourceCommitArgs{Path: root, Files: want, Head: src.Head, SudoUID: uint32(changeEnv.sudoUID())}
+	return stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
+}
+
+// Stop stops the stack; a stack the service does not know is already not running.
+func (stackService) Stop(ctx context.Context, name string) error {
+	err := stackCall(ctx, control.StackActionTimeout, control.StackStopCommand, control.StackActionArgs{Stack: name}, &control.StackActionResult{})
+	var remote *control.Error
+	if errors.As(err, &remote) && remote.Code == control.CodeNoSuchStack {
+		return nil
+	}
+	return err
+}
