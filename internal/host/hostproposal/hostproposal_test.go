@@ -38,6 +38,9 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
 		t.Fatal(err)
 	}
+	if err := hostchange.RegisterSSHActions(r, hostchange.SSHHost{Accounts: accounts}); err != nil {
+		t.Fatal(err)
+	}
 	debian := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
 	if err := hostchange.RegisterPackageActions(r, debian); err != nil {
 		t.Fatal(err)
@@ -94,6 +97,7 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe install":                    {hostchange.ActionRecipeInstall, []string{"test-tool", "greeting=hi", "mode=loud"}, nil},
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
+		"ssh hardening":                     {hostchange.ActionSSHHarden, nil, nil},
 		"automatic updates without restart": {hostchange.ActionUpdatesAutoSetup, []string{"security", "no-reboot", "mon,tue", "03:00", "local", "install"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
