@@ -56,6 +56,7 @@ heal           scenario_repair_attempt
 heal           scenario_container_monitor
 heal           scenario_repair_second
 access         scenario_deploy_audit
+access         scenario_firewall_ports
 access         scenario_grants
 access         scenario_grant_proposal
 tui-sudo       scenario_tui_sudo

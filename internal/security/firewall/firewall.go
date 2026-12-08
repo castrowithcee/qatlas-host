@@ -120,7 +120,8 @@ type Port struct {
 }
 
 // Report is the firewall of the host with its ports. Active is false for KindNone. DockerBackend is empty when
-// Docker is not installed. Notes name what could not be read or must be known.
+// Docker is not installed. Notes name what could not be read or must be known, in English; Items are the same
+// notes with a fixed code each, for an interface that shows them in its own language.
 type Report struct {
 	Kind          Kind       `json:"kind"`
 	Control       Control    `json:"control"`
@@ -129,13 +130,15 @@ type Report struct {
 	DockerBackend string     `json:"docker_backend,omitempty"`
 	Ports         []Port     `json:"ports"`
 	Notes         []string   `json:"notes"`
+	Items         []Note     `json:"note_items"`
 }
 
 // Read builds the report. containers are the running containers of the deploy services; nil when none could be
 // asked, which the caller says in its own note.
 func Read(ctx context.Context, env Env, containers []Container) Report {
 	d := detect(ctx, env)
-	r := Report{Kind: d.kind, Control: controlOf(d.kind), Active: d.kind != KindNone, Ports: []Port{}, Notes: d.notes}
+	r := Report{Kind: d.kind, Control: controlOf(d.kind), Active: d.kind != KindNone, Ports: []Port{}, Notes: []string{}, Items: []Note{}}
+	r.AddNotes(d.notes...)
 	rs := d.loaded
 	r.Rules = RulesRead
 	if rs == nil {
@@ -143,11 +146,11 @@ func Read(ctx context.Context, env Env, containers []Container) Report {
 	}
 	switch r.Rules {
 	case RulesNeedRoot:
-		r.Notes = append(r.Notes, NeedsRootNote)
+		r.AddNotes(Note{Code: NoteNeedsRoot})
 	case RulesUnsupported:
-		r.Notes = append(r.Notes, "the rules of "+string(d.kind)+" cannot be assessed by qhost yet")
+		r.AddNotes(Note{Code: NoteUnsupported, Args: []string{string(d.kind)}})
 	case RulesFailed:
-		r.Notes = append(r.Notes, "the rules of the firewall could not be read; whether it lets a port through is unknown")
+		r.AddNotes(Note{Code: NoteRulesFailed})
 	}
 	docker := dockerBackend(env.FS)
 	r.DockerBackend = docker

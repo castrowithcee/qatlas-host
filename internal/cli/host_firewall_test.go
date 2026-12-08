@@ -35,7 +35,7 @@ func useFirewallEnv(t *testing.T, root bool) {
 				return nil, context.DeadlineExceeded
 			}}
 	}
-	firewallContainers = func(context.Context) ([]firewall.Container, []string) {
+	firewallContainers = func(context.Context) ([]firewall.Container, []firewall.Note) {
 		return []firewall.Container{{Engine: control.EngineSystem, Name: "demo-web",
 			Ports: []control.ContainerPort{{PrivatePort: 80, PublicPort: 8080, Protocol: "tcp", HostIP: "0.0.0.0"}}}}, nil
 	}
@@ -51,12 +51,16 @@ func TestHostFirewallPrintsTheReportAsJSON(t *testing.T) {
 	var got struct {
 		Kind, Control, Rules string
 		Ports                []firewall.Port
+		NoteItems            []firewall.Note `json:"note_items"`
 	}
 	if err := json.Unmarshal([]byte(out), &got); err != nil {
 		t.Fatal(err)
 	}
 	if got.Kind != "ufw" || got.Control != "can-lead" || got.Rules != "read" || len(got.Ports) != 2 {
 		t.Fatalf("report %s", out)
+	}
+	if len(got.NoteItems) != 0 {
+		t.Fatalf("note items %v, want none for a ufw host with deploy services", got.NoteItems)
 	}
 	if p := got.Ports[0]; p.Port != 22 || p.Reach != firewall.ReachOpen || p.Origin != firewall.OriginHost {
 		t.Errorf("ssh %+v", p)

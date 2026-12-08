@@ -55,12 +55,12 @@ func newHostFirewallCommand(program *cobracli.Program) *cobra.Command {
 func firewallResult(ctx context.Context, f output.Format) output.Object {
 	containers, notes := firewallContainers(ctx)
 	r := firewall.Read(ctx, firewallEnv(), containers)
-	r.Notes = append(r.Notes, notes...)
+	r.AddNotes(notes...)
 	ports := any(r.Ports)
 	if f != output.FormatJSON {
 		ports = firewallPortsText(r.Ports)
 	}
-	return output.Object{Fields: []output.Field{
+	fields := []output.Field{
 		{Name: "kind", Value: string(r.Kind)},
 		{Name: "control", Value: string(r.Control)},
 		{Name: "active", Value: r.Active},
@@ -68,7 +68,12 @@ func firewallResult(ctx context.Context, f output.Format) output.Object {
 		{Name: "docker_backend", Value: r.DockerBackend},
 		{Name: "notes", Value: listValueSep(f, r.Notes, "\n")},
 		{Name: "ports", Value: ports},
-	}}
+	}
+	if f == output.FormatJSON {
+		// The same notes with a fixed code each, for an interface that shows them in its own language.
+		fields = append(fields, output.Field{Name: "note_items", Value: r.Items})
+	}
+	return output.Object{Fields: fields}
 }
 
 func firewallPortsText(ports []firewall.Port) string {
@@ -93,19 +98,19 @@ func firewallPortsText(ports []firewall.Port) string {
 
 // askFirewallContainers asks the deploy service of every engine for its running containers and their ports. What
 // could not be asked is a note, never a failure: the report still shows the ports the host listens on.
-func askFirewallContainers(ctx context.Context) ([]firewall.Container, []string) {
+func askFirewallContainers(ctx context.Context) ([]firewall.Container, []firewall.Note) {
 	targets, err := folders.engineTargets()
 	if err != nil {
-		return nil, []string{"the deploy services could not be listed, so the ports of containers are not shown: " + err.Error()}
+		return nil, []firewall.Note{{Code: firewall.NoteNoServices, Args: []string{err.Error()}}}
 	}
 	if len(targets) == 0 {
-		return nil, []string{"no deploy service is set up, so the ports of containers are not shown"}
+		return nil, []firewall.Note{{Code: firewall.NoteNoDeploy}}
 	}
 	var out []firewall.Container
-	var notes []string
+	var notes []firewall.Note
 	for _, r := range askEach[control.ContainerListResult](ctx, client.CallTimeout, targets, control.ContainerListCommand, control.ContainerListArgs{}) {
 		if r.err != nil {
-			notes = append(notes, fmt.Sprintf("the deploy service of the %s engine could not be asked (%s), so its container ports are not shown", r.target.id(), briefReason(r.err)))
+			notes = append(notes, firewall.Note{Code: firewall.NoteEngineFailed, Args: []string{r.target.id(), briefReason(r.err)}})
 			continue
 		}
 		for _, g := range r.value.Groups {
@@ -115,12 +120,12 @@ func askFirewallContainers(ctx context.Context) ([]firewall.Container, []string)
 				}
 				var d control.ContainerDetail
 				if err := callFor(ctx, client.CallTimeout, r.target.endpoint(), control.ContainerGetCommand, control.ContainerGetArgs{Name: s.Name}, &d); err != nil {
-					notes = append(notes, fmt.Sprintf("the ports of the container %s could not be read (%s)", s.Name, briefReason(err)))
+					notes = append(notes, firewall.Note{Code: firewall.NotePortsFailed, Args: []string{s.Name, briefReason(err)}})
 					continue
 				}
 				out = append(out, firewall.Container{Engine: r.target.id(), Name: s.Name, Ports: d.Ports})
 			}
 		}
 	}
-	return out, append(notes, "containers of Docker engines without a deploy service are not read")
+	return out, append(notes, firewall.Note{Code: firewall.NoteBareEngines})
 }

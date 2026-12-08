@@ -12,7 +12,7 @@ import (
 // the rules when finding the kind read them already.
 type detection struct {
 	kind   Kind
-	notes  []string
+	notes  []Note
 	loaded *rulesets
 }
 
@@ -21,14 +21,14 @@ type detection struct {
 // reported as without firewall, with the note that loaded rules stay out of sight.
 func detect(ctx context.Context, env Env) detection {
 	if pleskFirewall(env.FS) {
-		return detection{kind: KindPlesk, notes: []string{"Plesk leads this firewall: qhost only assesses it and changes it only after you take it over"}}
+		return detection{kind: KindPlesk, notes: []Note{{Code: NotePlesk}}}
 	}
 	if ufwEnabled(ctx, env) {
 		return detection{kind: KindUFW}
 	}
-	var notes []string
+	var notes []Note
 	if packageInstalled(env.FS, "ufw") {
-		notes = append(notes, "ufw is installed but turned off")
+		notes = append(notes, Note{Code: NoteUFWOff})
 	}
 	if serviceActive(ctx, env, "firewalld") {
 		return detection{kind: KindFirewalld, notes: notes}
@@ -37,12 +37,12 @@ func detect(ctx context.Context, env Env) detection {
 		return detection{kind: KindNftables, notes: notes}
 	}
 	if !env.root() {
-		return detection{kind: KindNone, notes: append(notes, "no firewall service is active; rules loaded by hand are visible only to root")}
+		return detection{kind: KindNone, notes: append(notes, Note{Code: NoteNoneNoRoot})}
 	}
 	if kind, rs := handLoaded(ctx, env); kind != KindNone {
-		return detection{kind: kind, notes: append(notes, "the rules were loaded by hand or by another tool, no firewall service leads them"), loaded: rs}
+		return detection{kind: kind, notes: append(notes, Note{Code: NoteHandLoaded}), loaded: rs}
 	}
-	return detection{kind: KindNone, notes: append(notes, "no firewall is active"), loaded: &rulesets{v4: &ruleset{accept: true}, v6: &ruleset{accept: true}}}
+	return detection{kind: KindNone, notes: append(notes, Note{Code: NoteNone}), loaded: &rulesets{v4: &ruleset{accept: true}, v6: &ruleset{accept: true}}}
 }
 
 func pleskFirewall(fsys fs.FS) bool {
