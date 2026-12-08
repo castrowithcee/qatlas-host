@@ -29,6 +29,7 @@ type recipeWorld struct {
 	sd        *systemd
 	calls     []string
 	failApt   bool
+	pkgDir    string // a folder the package install creates
 	runner    *Runner
 	recipe    recipe.Recipe
 	env       pkgmgr.Env
@@ -76,6 +77,11 @@ func (w *recipeWorld) apt(argv []string) error {
 		switch {
 		case slicesContains(argv, "install"):
 			w.installed[p] = "1.0-1"
+			if w.pkgDir != "" {
+				if err := os.MkdirAll(w.pkgDir, 0o750); err != nil {
+					return err
+				}
+			}
 			// a service comes with the package
 			if _, ok := w.sd.units[demoUnit]; !ok {
 				w.sd.units[demoUnit] = [2]string{"inactive", "disabled"}
@@ -568,5 +574,43 @@ func TestRecipeInstallRestartsTheServiceAfterItsFiles(t *testing.T) {
 	}
 	if len(w.installed) != 0 || len(w.sd.units) != 0 {
 		t.Fatalf("host after undo: %v %v", w.installed, w.sd.units)
+	}
+}
+
+func TestRecipeFileInAFolderThePackageCreates(t *testing.T) {
+	w := newRecipeWorld(t)
+	w.pkgDir = filepath.Join(w.root, "etc/demo.d")
+	for i, st := range w.recipe.Steps {
+		if f, ok := st.(recipe.File); ok {
+			f.Path = w.pkgDir + "/demo-tool.conf"
+			w.recipe.Steps[i] = f
+		}
+	}
+	reg, err := recipe.NewRegistry(w.recipe)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := NewRegistry()
+	if err := RegisterRecipeActions(r, RecipeHost{Env: w.env, Services: hostservices.Reader{Exec: w.sd.show}, Recipes: reg}); err != nil {
+		t.Fatal(err)
+	}
+	w.runner.Registry = r
+	res := w.mustApply(ActionRecipeInstall, "demo-tool", "mode=loud")
+	if w.file("etc/demo.d/demo-tool.conf") != "mode = loud\n" {
+		t.Fatal("the file was not written")
+	}
+	if _, err := w.runner.Undo(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if len(w.installed) != 0 || w.file("etc/demo.d/demo-tool.conf") != "" {
+		t.Fatalf("host after undo: %v %q", w.installed, w.file("etc/demo.d/demo-tool.conf"))
+	}
+}
+
+func TestFileWriteStillRefusesAMissingFolder(t *testing.T) {
+	_, err := captureFile(filepath.Join(t.TempDir(), "gone", "x.conf"))
+	var r *RefusedError
+	if !errors.As(err, &r) || !strings.Contains(err.Error(), "does not exist") {
+		t.Fatalf("capture: %v", err)
 	}
 }
