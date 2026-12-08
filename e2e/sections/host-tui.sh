@@ -16,7 +16,9 @@
 # apply: systemd then reports the days and the time of the place Updates of the host, and Changes undoes the setup,
 # which restores the files and the timers as they were. A restart marker of the host shows on the Overview and on
 # System > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
-# of the host at once and named on the Overview, and its recovery is reported too.
+# of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
+# for the client from the local package source and the Network area shows it unsigned and signed in, and not at all after
+# the removal.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1253,4 +1255,82 @@ $hook_signing_value
 	docker exec "$host" sh -ec "{ systemctl stop '$fs_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$fs_unit'; systemctl daemon-reload; systemctl reset-failed '$fs_unit' >/dev/null 2>&1 || true"
 	out=$(qd notify remove "$fs_channel" --yes) || fail "notify remove $fs_channel failed: $out"
 	log "scenario: $fs_unit failed and the channel of the host and the Overview heard of it once, then of its recovery"
+}
+
+# tn_tab_has_network succeeds when the tab line of the interface offers the Network area.
+tn_tab_has_network() {
+	tui_screen | grep -F -- "$tui_icon_overview Overview" | grep -qF -- Network
+}
+
+# tn_tab_no_network succeeds when the tab line does not offer the Network area.
+tn_tab_no_network() {
+	! tn_tab_has_network
+}
+
+# tn_start starts the interface in a terminal and waits for the Overview.
+tn_start() {
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 140 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "$tui_icon_overview Overview" 30
+}
+
+# tn_stop leaves the interface.
+tn_stop() {
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+}
+
+# scenario_tui_network proves the recipe tailscale and the Network area. The package source of Tailscale cannot be
+# reached from the simulated host, so the package tailscale of the local source (see base.Dockerfile) stands in for the
+# client: a script that answers 'status --json' from a state file with made-up values, and a unit that only sleeps. The
+# recipe installs it without an auth key, as on a host that is signed in later. Before that the interface has no Network
+# area. After it the area says that the host is not signed in and names the command to sign in; with the state file at
+# Running the same page shows the made-up name, network and address. Removing the recipe takes the area away again. That
+# the sign-in itself works is proven by the unit tests, since it needs a control server.
+scenario_tui_network() {
+	tui_log=$work/tui-network-screens.log
+	: >"$tui_log"
+	tn_state=/var/lib/qhost-e2e/tailscale-state
+	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
+
+	step 'on a host without Tailscale the interface has no Network area'
+	tn_start
+	tn_tab_no_network || fail "the tab line offers Network on a host without Tailscale: $(tui_screen)"
+	tn_stop
+
+	step 'sudo qhost software install tailscale installs the client from the package source, the recipe stays unsigned'
+	packages_provide_updates || fail 'cannot refresh the local package source'
+	out=$(as_admin 'sudo qhost software install tailscale --confirm 2>&1') || fail "software install tailscale failed: $out"
+	[ -n "$(package_version tailscale)" ] || fail "tailscale is not installed after software install: $out"
+	[ "$(docker exec "$host" systemctl is-active tailscaled.service)" = active ] || fail 'tailscaled.service is not active after software install'
+	docker exec "$host" test -e /etc/apt/sources.list.d/qhost-tailscale.sources || fail 'the package source of Tailscale was not written'
+
+	step 'the Network area says that the host is not signed in and names the command that signs it in'
+	tn_start
+	tui_wait 'Network' 15 tn_tab_has_network
+	tui_area network
+	tui_wait 'not signed in' 15
+	tui_wait 'sudo qhost software configure tailscale --secrets-stdin' 5
+	tui_has '--secrets-stdin' || fail "the page does not name the sign-in command: $(tui_screen)"
+
+	step 'with the client signed in the same page shows its name, network and address'
+	docker exec "$host" sh -c "printf 'Running\n' >'$tn_state'" || fail 'cannot set the state of the stand-in client'
+	tui_send R
+	tui_wait 'e2e-host.example.ts.net' 15
+	tui_has '100.64.0.1' || fail "the page does not show the address: $(tui_screen)"
+	tui_has 'connected' || fail "the page does not say connected: $(tui_screen)"
+	tn_stop
+
+	step 'software remove takes the client away and with it the Network area'
+	out=$(as_admin 'sudo qhost software remove tailscale --confirm 2>&1') || fail "software remove tailscale failed: $out"
+	[ -z "$(package_version tailscale)" ] || fail 'tailscale is still installed after software remove'
+	tn_start
+	tn_tab_no_network || fail "the tab line still offers Network after the removal: $(tui_screen)"
+	tn_stop
+
+	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
+	packages_reset_updates || fail 'cannot reset the package source'
+	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
 }

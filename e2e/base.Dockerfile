@@ -29,7 +29,9 @@ RUN apt-get update \
 # like the Debian archive so that apt and unattended-upgrades treat bookworm-security as security updates. e2e/lib
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
-# the regular suite only.
+# the regular suite only. A fourth, tailscale, stands in for the client of Tailscale, whose package source cannot be
+# reached: a script that answers 'status --json' from a state file (NeedsLogin unless the file says Running) with
+# made-up values, and a unit that only sleeps. It is not installed either; the recipe tailscale installs it.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
@@ -41,6 +43,16 @@ RUN set -eu; \
 		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
 		dpkg-deb --build "$pkg" "$3/$1_$2_all.deb" >/dev/null; rm -rf "$pkg"; \
 	done; \
+	pkg=$(mktemp -d); mkdir -p "$pkg/DEBIAN" "$pkg/usr/bin" "$pkg/lib/systemd/system"; \
+	printf 'Package: tailscale\nVersion: 1.0\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e stand-in for the Tailscale client\n' >"$pkg/DEBIAN/control"; \
+	printf '%s\n' '#!/bin/sh' '[ "$1 $2" = "status --json" ] || exit 1' \
+		'case $(cat /var/lib/qhost-e2e/tailscale-state 2>/dev/null) in' \
+		'Running) printf "%s\n" '"'"'{"Version":"1.0.0-e2e","BackendState":"Running","TailscaleIPs":["100.64.0.1"],"Self":{"DNSName":"e2e-host.example.ts.net.","TailscaleIPs":["100.64.0.1"]},"CurrentTailnet":{"Name":"example.ts.net"}}'"'"' ;;' \
+		'*) printf "%s\n" '"'"'{"Version":"1.0.0-e2e","BackendState":"NeedsLogin","TailscaleIPs":null,"Self":null,"CurrentTailnet":null}'"'"' ;;' \
+		'esac' >"$pkg/usr/bin/tailscale"; \
+	chmod 0755 "$pkg/usr/bin/tailscale"; \
+	printf '[Unit]\nDescription=e2e stand-in for tailscaled\n[Service]\nExecStart=/bin/sleep infinity\n[Install]\nWantedBy=multi-user.target\n' >"$pkg/lib/systemd/system/tailscaled.service"; \
+	dpkg-deb --build "$pkg" "$repo/pool/updates/tailscale_1.0_all.deb" >/dev/null; rm -rf "$pkg"; \
 	dpkg -i "$old"/*.deb >/dev/null; \
 	cd "$repo"; \
 	for suite in security updates; do \
