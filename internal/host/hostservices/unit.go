@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -54,4 +55,27 @@ func (r Reader) Show(ctx context.Context, unit string) (Service, error) {
 		s.Since = time.Unix(sec, 0).UTC()
 	}
 	return s, nil
+}
+
+// Failed returns the services in the state failed, by name, each with the time of its failure when systemd
+// tells it. A service that waits to restart after a crash is not listed: only the failed state counts here.
+func (r Reader) Failed(ctx context.Context) ([]Service, error) {
+	out, _, err := r.run(ctx, "systemctl", "list-units", "--type=service", "--state=failed", "--plain", "--no-legend", "--no-pager")
+	if err != nil {
+		return nil, err
+	}
+	var failed []Service
+	for name, u := range parseUnits(out) {
+		if u.active != "failed" || ValidUnit(name) != nil {
+			continue
+		}
+		s := build(name, u, "")
+		// A unit that vanished since the list, or whose time cannot be read, stays in the list without a time.
+		if shown, err := r.Show(ctx, name); err == nil {
+			s = shown
+		}
+		failed = append(failed, s)
+	}
+	sort.Slice(failed, func(i, j int) bool { return failed[i].Unit < failed[j].Unit })
+	return failed, nil
 }

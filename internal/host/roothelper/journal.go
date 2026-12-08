@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Journal streams the entries of sshd since a point in time, one JSON object per line, to each until each
+// Journal streams the entries of one fixed source of the system journal since a point in time, one JSON object per line, to each until each
 // returns false.
 type Journal func(ctx context.Context, since time.Time, each func(line []byte) bool) error
 
@@ -22,19 +22,37 @@ const maxJournalLine = 64 << 10
 
 // journalArgs are the fixed arguments; only the time comes from the request, as a number.
 func journalArgs(since time.Time) []string {
-	return []string{"--no-pager", "--quiet", "--output=json", "--output-fields=MESSAGE",
-		"--since=@" + strconv.FormatInt(since.Unix(), 10),
+	return append(baseJournalArgs(since),
 		// journald sets _UID itself, so a local user who logs under the name sshd is not read.
-		"_UID=0", "SYSLOG_IDENTIFIER=sshd", "SYSLOG_IDENTIFIER=sshd-session", "SYSLOG_IDENTIFIER=sshd-auth"}
+		"_UID=0", "SYSLOG_IDENTIFIER=sshd", "SYSLOG_IDENTIFIER=sshd-session", "SYSLOG_IDENTIFIER=sshd-auth")
 }
 
-// ReadJournal is the Journal of the host, read with journalctl without a shell.
+// kernelJournalArgs select the messages of the kernel; journald sets _TRANSPORT itself, so no user can write them.
+func kernelJournalArgs(since time.Time) []string {
+	return append(baseJournalArgs(since), "_TRANSPORT=kernel")
+}
+
+func baseJournalArgs(since time.Time) []string {
+	return []string{"--no-pager", "--quiet", "--output=json", "--output-fields=MESSAGE",
+		"--since=@" + strconv.FormatInt(since.Unix(), 10)}
+}
+
+// ReadJournal is the Journal of sshd on the host, read with journalctl without a shell.
 func ReadJournal(ctx context.Context, since time.Time, each func(line []byte) bool) error {
+	return readJournal(ctx, journalArgs(since), each)
+}
+
+// ReadKernelJournal is the Journal of the kernel log on the host.
+func ReadKernelJournal(ctx context.Context, since time.Time, each func(line []byte) bool) error {
+	return readJournal(ctx, kernelJournalArgs(since), each)
+}
+
+func readJournal(ctx context.Context, args []string, each func(line []byte) bool) error {
 	path, err := journalctl()
 	if err != nil {
 		return err
 	}
-	cmd := exec.CommandContext(ctx, path, journalArgs(since)...)
+	cmd := exec.CommandContext(ctx, path, args...)
 	cmd.Env = []string{"LC_ALL=C"}
 	out, err := cmd.StdoutPipe()
 	if err != nil {
