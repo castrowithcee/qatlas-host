@@ -75,6 +75,8 @@ func (m *Model) coverInput() (kittui.InputFocus, bool) {
 		return m.dv.view.Input(), true
 	case m.clogShown():
 		return m.clog.view.Input(), true
+	case m.area == areaControl:
+		return m.controlInput(), true
 	}
 	return kittui.InputNavigation, false
 }

@@ -74,8 +74,8 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 
 func TestShownDeploymentKeepsEveryScreen(t *testing.T) {
 	m, _ := deployModel(t, i18n.English, instanceDeploy(), 1000, wideWidth, goldenRows, true)
-	// Network is shown only on a host with Tailscale.
-	if got := areaIDs(m); len(got) != len(areas())-1 {
+	// Network is shown only on a host with Tailscale, Control only with the purpose area on.
+	if got := areaIDs(m); len(got) != len(areas())-2 {
 		t.Fatalf("areas %v", got)
 	}
 	if m.pageHidden(pageBackups) {

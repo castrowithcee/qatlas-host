@@ -1,0 +1,14 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  Overview Host Security Deployment[Control]Platform    
+────────────────────────────────────────────────────────
+  No host is coupled to this control station. To couple 
+  one, open Host > Control stations and choose 'pair    
+  with a host' there. The host gives you an invitation  
+  to paste there.                                       
+                                                        
+  This host logs in to each host in the list over SSH   
+  every 5 minutes with its own key and asks only fixed  
+  read questions: version and load. It changes nothing  
+  on the hosts. Press R to ask them now.                
+                                                        
+m menu  R reload  q quit  ? help  k actions             
