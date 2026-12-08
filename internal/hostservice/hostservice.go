@@ -36,6 +36,8 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // DefaultStateDir is the state directory of the host service under systemd's StateDirectory convention.
@@ -110,6 +112,8 @@ type Config struct {
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
 	vaultWorkFactor int
+	// recipes replaces the recipes of this build. Tests set it.
+	recipes *recipe.Registry
 }
 
 // Run serves the channel until ctx ends.
@@ -172,6 +176,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		conns:       map[net.Conn]bool{},
 		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
+	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -223,6 +228,8 @@ type server struct {
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
 	vault  *hostvault.Store
+	// recipes are the recipes whose secret settings the vault takes.
+	recipes *recipe.Registry
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel

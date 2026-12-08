@@ -15,6 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
 )
 
 // checker builds the production actions on a host whose files do not exist, so any read of the host would fail.
@@ -38,6 +39,13 @@ func checker(t *testing.T) Checker {
 		t.Fatal(err)
 	}
 	if err := hostchange.RegisterPackageActions(r, pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}); err != nil {
+		t.Fatal(err)
+	}
+	reg, err := recipes.NewRegistry("demo-package")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterRecipeActions(r, hostchange.RecipeHost{Env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}, Recipes: reg}); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -79,6 +87,9 @@ func TestProposableActionsPass(t *testing.T) {
 		"packages refresh":                  {hostchange.ActionPackagesRefresh, nil, nil},
 		"packages upgrade":                  {hostchange.ActionPackagesUpgrade, nil, nil},
 		"packages upgrade security":         {hostchange.ActionPackagesUpgradeSecurity, []string{"demo-lib"}, nil},
+		"recipe install":                    {hostchange.ActionRecipeInstall, []string{"test-tool", "greeting=hi", "mode=loud"}, nil},
+		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
+		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -113,6 +124,11 @@ func TestRefusedProposals(t *testing.T) {
 		"host reboot":                {hostchange.ActionHostReboot, nil, nil, "cannot be proposed"},
 		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service disable":            {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"recipe take-over":           {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},
+		"recipe secret setting":      {hostchange.ActionRecipeInstall, []string{"test-tool", "token=demo-secret-value"}, nil, "vault"},
+		"recipe unknown":             {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, nil, "not a recipe"},
+		"recipe bad choice":          {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, nil, "do not fit"},
+		"recipe remove with setting": {hostchange.ActionRecipeRemove, []string{"test-tool", "mode=loud"}, nil, "do not fit"},
 		"service of qhost":           {hostchange.ActionServiceRestart, []string{"qhost.service"}, nil, "managed by qhost itself"},
 		"create with admin switch":   {hostchange.ActionUserCreate, []string{"demo-new", "admin"}, nil, "admin switch"},
 		"create with admin later":    {hostchange.ActionUserCreate, []string{"demo-new", "docker", "admin"}, nil, "admin switch"},

@@ -14,6 +14,7 @@ base           scenario_compose_integration
 install        setup_service
 install        scenario_host_service
 install        scenario_host_changes
+packages       scenario_package_updates
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
 host-tui       scenario_tui_acl
@@ -25,6 +26,7 @@ host-tui       scenario_tui_file_edit
 host-tui       scenario_tui_host_proposal
 host-tui       scenario_free_command_proposal
 host-tui       scenario_tui_reboot_needed
+software       scenario_software
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -55,6 +57,7 @@ tui-sudo       scenario_datadir_nested
 tui-sudo       scenario_tui_secrets
 tui-sudo       scenario_tui_stack_files
 tui-sudo       scenario_tui_stack_changes
+tui-sudo       scenario_tui_stack_network
 tui-sudo       scenario_tui_folder_sudo
 update         scenario_backup
 update         scenario_backup_space
@@ -113,7 +116,9 @@ old-release    scenario_old_reboot
 scenario_needs='
 base
 install
+packages       install
 host-tui       install
+software       install
 instance       install
 deploy         base instance
 proxy-network  deploy
@@ -139,6 +144,8 @@ old-release
 # these on both Rocky releases; a section joins this list when it runs there.
 scenario_rhel='
 install
+packages
+software
 '
 
 # scenario_sections prints the names of all sections.

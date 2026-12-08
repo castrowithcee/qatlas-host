@@ -108,7 +108,7 @@ func TestListUpdatedFallsBackToListsDirectory(t *testing.T) {
 }
 
 func TestReadWithoutBackendIsNotSupported(t *testing.T) {
-	env := fakeEnv(t, "ID=fedora\nID_LIKE=\"rhel\"\n", "empty-list.txt", "debian-sim.txt", nil)
+	env := fakeEnv(t, "ID=arch\nID_LIKE=\"archlinux\"\n", "empty-list.txt", "debian-sim.txt", nil)
 	env.Run = func(context.Context, string, ...string) ([]byte, error) {
 		t.Fatal("no command expected")
 		return nil, nil

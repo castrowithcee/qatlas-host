@@ -21,21 +21,30 @@ func (apt) Reboot(env Env) (Reboot, error) {
 	} else if !errors.Is(err, fs.ErrNotExist) {
 		return Reboot{}, err
 	}
+	if kernelNewer(env, sameFlavor) {
+		return Reboot{Required: true, Reason: "kernel"}, nil
+	}
+	return Reboot{}, nil
+}
+
+// kernelNewer reports whether /boot holds a kernel newer than the running one of the same kind, as same
+// decides. Without the running release or /boot there is nothing to compare.
+func kernelNewer(env Env, same func(a, b string) bool) bool {
 	run, err := fs.ReadFile(env.FS, "proc/sys/kernel/osrelease")
 	if err != nil {
-		return Reboot{}, nil // without the running release there is nothing to compare
+		return false
 	}
 	running := strings.TrimSpace(string(run))
 	entries, err := fs.ReadDir(env.FS, "boot")
 	if err != nil {
-		return Reboot{}, nil
+		return false
 	}
 	for _, e := range entries {
-		if rel, ok := strings.CutPrefix(e.Name(), "vmlinuz-"); ok && sameFlavor(rel, running) && compareRelease(rel, running) > 0 {
-			return Reboot{Required: true, Reason: "kernel"}, nil
+		if rel, ok := strings.CutPrefix(e.Name(), "vmlinuz-"); ok && same(rel, running) && compareRelease(rel, running) > 0 {
+			return true
 		}
 	}
-	return Reboot{}, nil
+	return false
 }
 
 // flavor is the trailing word of a release such as "5.15.0-91-generic".

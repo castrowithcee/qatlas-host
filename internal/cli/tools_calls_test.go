@@ -9,6 +9,7 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 	"github.com/castrowithcee/qatlas-kit/cli"
 	"github.com/castrowithcee/qatlas-kit/output"
@@ -56,6 +57,9 @@ func TestCallsAnswerWhatTheCommandsPrint(t *testing.T) {
 	sameAsCommand(t, "host.groups.list", `{}`, "host", "groups")
 	useUpdatesEnv(t, "ID=debian\n", fstest.MapFS{})
 	sameAsCommand(t, "host.updates.list", `{}`, "host", "updates")
+	useSoftwareEnv(t, nil, recipe.NewState())
+	sameAsCommand(t, "software.list", `{}`, "software", "list")
+	sameAsCommand(t, "software.show", `{"name":"test-tool"}`, "software", "show", "test-tool")
 	sameAsCommand(t, "host.groups.show", `{"name":"demo-user"}`, "host", "group", "demo-user")
 	sameAsCommand(t, "host.folder.show", `{"path":`+quote(dir)+`}`, "host", "folder", dir)
 	sameAsCommand(t, "host.file.read", `{"path":`+quote(dir)+`}`, "host", "file", dir)
