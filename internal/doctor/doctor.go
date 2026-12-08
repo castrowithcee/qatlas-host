@@ -18,6 +18,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/rootless"
+	"github.com/castrowithcee/qatlas-host/internal/selinux"
 )
 
 // NoRootReason is the reason of every check that is unchecked for lack of root.
@@ -92,6 +93,9 @@ type Env struct {
 	Ask func(ctx context.Context, target, command string, result any) error
 	// Now is the clock of the name of a file set aside. Nil means time.Now.
 	Now func() time.Time
+	// SELinux reads the mode and labels and runs the repairs of SELinux; its Root is replaced by Root. The zero value
+	// is the real host.
+	SELinux selinux.Host
 }
 
 // New returns the registry of all checks, in the order they run and are shown.
@@ -102,7 +106,7 @@ func New(env Env) (*kit.Registry, error) {
 		registerHelper,
 		registerHostJournal,
 		registerHostVault,
-		registerDeployService, registerInstances, registerHook, registerEvents, registerEngines, registerFolders, registerOwners, registerAgentRisk, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
+		registerDeployService, registerInstances, registerHook, registerEvents, registerEngines, registerFolders, registerOwners, registerSELinux, registerAgentRisk, registerTransitions, registerDeployState, registerDeployCredentials, registerBinary,
 	} {
 		if err := add(reg, env); err != nil {
 			return nil, err

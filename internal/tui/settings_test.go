@@ -453,8 +453,10 @@ type fakeFolders struct {
 	absent   bool
 	readOnly bool
 	grantErr error
-	plans    map[string]PermPlan
-	calls    []string
+	// selinux is the mode of SELinux the host reports; empty where it is not active.
+	selinux string
+	plans   map[string]PermPlan
+	calls   []string
 	// engines, when set, adds what the rootless engines tell to an answer.
 	engines func(control.SourceInspectResult) control.SourceInspectResult
 	// enginesFor is engines for the engine the call was addressed to.
@@ -478,6 +480,8 @@ func (f *fakeFolders) Grant(ctx context.Context, dir string, create bool) error 
 	f.calls = append(f.calls, fmt.Sprintf("grant:%s:%t%s", dir, create, engineSuffix(ctx)))
 	return f.grantErr
 }
+
+func (f *fakeFolders) SELinuxMode() string { return f.selinux }
 
 func (f *fakeFolders) PlanPermissions(ctx context.Context, res control.SourceInspectResult) (PermPlan, error) {
 	f.calls = append(f.calls, "plan:"+res.Path+engineSuffix(ctx))
