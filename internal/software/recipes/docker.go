@@ -31,8 +31,10 @@ func DockerRecipe() recipe.Recipe {
 			EN: "Docker Engine (Docker CE) with Compose v2 and Buildx from the package source of Docker. A Docker that is already there is taken over, not replaced.",
 			DE: "Docker Engine (Docker CE) mit Compose v2 und Buildx aus der Paketquelle von Docker. Ein vorhandenes Docker wird übernommen, nicht ausgetauscht.",
 		},
-		// The distribution's own Docker; installing Docker CE next to it would replace its packages.
-		Others: [][]string{{"docker.io"}},
+		// Other builds of Docker that count as there: the distribution's docker.io, whose packages Docker CE would
+		// replace, and Docker CE without the Buildx and Compose plugins, which hosts often lack. Installing next
+		// to either would write a second package source, so they are taken over.
+		Others: [][]string{{"docker.io"}, {"docker-ce", "docker-ce-cli", "containerd.io"}},
 		Steps: []recipe.Step{
 			recipe.Source{Name: "docker", URIs: []string{"https://download.docker.com/linux/{distro}"},
 				Suites: []string{"{codename}"}, Components: []string{"stable"}, Key: string(key)},

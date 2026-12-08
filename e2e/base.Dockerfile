@@ -17,8 +17,8 @@ RUN apt-get update \
 	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian bookworm stable" \
 		>/etc/apt/sources.list.d/docker.list \
 	&& apt-get update \
-	&& apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-buildx-plugin \
-		docker-compose-plugin docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 \
+	&& apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-compose-plugin \
+		docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& systemctl enable docker containerd ssh \
 	&& systemctl disable unattended-upgrades apt-daily.timer apt-daily-upgrade.timer \
@@ -95,7 +95,7 @@ RUN set -eu; \
 	apt-ftparchive -o APT::FTPArchive::Release::Codename=bookworm -o APT::FTPArchive::Release::Suite=bookworm \
 		-o "APT::FTPArchive::Release::Architectures=$arch" -o APT::FTPArchive::Release::Components=stable \
 		release dists/bookworm >dists/bookworm/Release; \
-	apt-get purge -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras; \
+	apt-get purge -y docker-ce docker-ce-cli containerd.io docker-compose-plugin docker-ce-rootless-extras; \
 	rm -rf /var/lib/docker /var/lib/containerd /etc/docker /var/lib/apt/lists/* /etc/apt/sources.list /etc/apt/sources.list.d/* \
 		/etc/apt/keyrings/docker.asc; \
 	(getent group docker >/dev/null && groupdel docker || true); \

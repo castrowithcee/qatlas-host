@@ -1,6 +1,7 @@
 package recipes
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -20,8 +21,36 @@ func TestDockerRecipeIsRegisteredAndNamesDockerCE(t *testing.T) {
 	if !slices.Equal(rec.Packages(), want) || !slices.Equal(rec.Units(), []string{"docker.service"}) {
 		t.Fatalf("%v %v", rec.Packages(), rec.Units())
 	}
-	if !slices.Equal(rec.Others[0], []string{"docker.io"}) {
-		t.Fatalf("the distribution's Docker is not known: %v", rec.Others)
+	if !slices.Equal(rec.Others[0], []string{"docker.io"}) || !slices.Equal(rec.Others[1], []string{"docker-ce", "docker-ce-cli", "containerd.io"}) {
+		t.Fatalf("the other builds of Docker are not known: %v", rec.Others)
+	}
+}
+
+type installed map[string]string
+
+func (i installed) Installed(_ context.Context, names []string) (map[string]string, error) {
+	out := map[string]string{}
+	for _, n := range names {
+		if v, ok := i[n]; ok {
+			out[n] = v
+		}
+	}
+	return out, nil
+}
+
+func TestDockerCEWithoutThePluginsAndDockerIoAreForeign(t *testing.T) {
+	rec := DockerRecipe()
+	for name, have := range map[string]installed{
+		"ce without plugins": {"docker-ce": "1", "docker-ce-cli": "1", "containerd.io": "1"},
+		"ce with compose":    {"docker-ce": "1", "docker-ce-cli": "1", "containerd.io": "1", "docker-compose-plugin": "1"},
+		"docker.io":          {"docker.io": "1"},
+	} {
+		if d, err := recipe.Detect(context.Background(), have, rec, recipe.NewState()); err != nil || d.Status != recipe.Foreign {
+			t.Errorf("%s: %+v %v", name, d, err)
+		}
+	}
+	if d, _ := recipe.Detect(context.Background(), installed{"docker-ce-cli": "1"}, rec, recipe.NewState()); d.Status != recipe.Partial {
+		t.Errorf("the client alone: %+v", d)
 	}
 }
 

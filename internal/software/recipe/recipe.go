@@ -40,9 +40,10 @@ type Recipe struct {
 	Summary Text
 	// Settings are the fields of the form of the recipe, in the kinds of the kit.
 	Settings []Setting
-	// Others are package sets of other builds of the same tool, for example the distribution's own package. A
-	// host that has all packages of one set, and not all of Packages, has the tool: it is Foreign, and qhost
-	// takes it over without replacing a package.
+	// Others are package sets of other builds of the same tool, for example the distribution's own package, or the
+	// core of Packages without its plugins (a set may share packages with Packages). A host that has all packages
+	// of one set, and not all of Packages, has the tool: it is Foreign, and qhost takes it over without replacing
+	// a package.
 	Others [][]string
 	// Steps run in this order to install and again, minus the package and source steps, to configure.
 	Steps []Step
@@ -108,9 +109,13 @@ func (r Recipe) Validate() error {
 func (r Recipe) validateOthers() error {
 	for _, set := range r.Others {
 		for _, n := range set {
-			if err := pkgmgr.ValidPackage(n); err != nil || slices.Contains(r.Packages(), n) {
-				return fmt.Errorf("recipe %s: %q is no package of another build", r.Name, n)
+			if err := pkgmgr.ValidPackage(n); err != nil {
+				return fmt.Errorf("recipe %s: %w", r.Name, err)
 			}
+		}
+		// A set that holds every package of the recipe would never be told from the recipe itself.
+		if len(set) == 0 || !slices.ContainsFunc(r.Packages(), func(n string) bool { return !slices.Contains(set, n) }) {
+			return fmt.Errorf("recipe %s: a set of another build is empty or holds every package of the recipe", r.Name)
 		}
 	}
 	return nil
