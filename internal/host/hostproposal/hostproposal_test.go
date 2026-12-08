@@ -94,6 +94,7 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe install":                    {hostchange.ActionRecipeInstall, []string{"test-tool", "greeting=hi", "mode=loud"}, nil},
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
+		"tailscale install":                 {hostchange.ActionRecipeInstall, []string{"tailscale", "login-server=https://headscale.example.org"}, nil},
 		"automatic updates without restart": {hostchange.ActionUpdatesAutoSetup, []string{"security", "no-reboot", "mon,tue", "03:00", "local", "install"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
@@ -131,6 +132,8 @@ func TestRefusedProposals(t *testing.T) {
 		"service disable":                {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"recipe take-over":               {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},
 		"recipe secret setting":          {hostchange.ActionRecipeInstall, []string{"test-tool", "token=demo-secret-value"}, nil, "vault"},
+		"tailscale auth key":             {hostchange.ActionRecipeInstall, []string{"tailscale", "auth-key=tskey-auth-example0123456789"}, nil, "vault"},
+		"tailscale plain http server":    {hostchange.ActionRecipeConfigure, []string{"tailscale", "login-server=http://hs.example.org"}, nil, "do not fit"},
 		"recipe unknown":                 {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, nil, "not a recipe"},
 		"recipe bad choice":              {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, nil, "do not fit"},
 		"recipe remove with setting":     {hostchange.ActionRecipeRemove, []string{"test-tool", "mode=loud"}, nil, "do not fit"},

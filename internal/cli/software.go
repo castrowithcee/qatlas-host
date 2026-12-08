@@ -270,6 +270,10 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 					return err
 				}
 			}
+			if len(secret) > 0 {
+				// The values are known to this process alone; a step that needs one reads it from the context.
+				c.SetContext(hostchange.WithRecipeSecrets(c.Context(), secret))
+			}
 			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
 		},
 	}
