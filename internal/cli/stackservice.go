@@ -84,3 +84,42 @@ func (stackService) Stop(ctx context.Context, name string) error {
 	}
 	return err
 }
+
+// stackRetryEvery and stackRetryFor bound how long a call that needs the stack waits for its first run: right after
+// the commit the service may not know the stack yet or may still be running it.
+var (
+	stackRetryEvery = 2 * time.Second
+	stackRetryFor   = 3 * time.Minute
+)
+
+// whenReady repeats call while the service says the stack is unknown, busy or running.
+func whenReady(ctx context.Context, call func() error) error {
+	deadline := time.Now().Add(stackRetryFor)
+	for {
+		err := call()
+		var remote *control.Error
+		retry := errors.As(err, &remote) && slices.Contains([]string{control.CodeNoSuchStack, control.CodeBusy, control.CodeRunActive}, remote.Code)
+		if !retry || time.Now().After(deadline) {
+			return err
+		}
+		select {
+		case <-ctx.Done():
+			return err
+		case <-time.After(stackRetryEvery):
+		}
+	}
+}
+
+// SetSecret writes one key of secrets.env of the stack through the service, which keeps it out of Git.
+func (stackService) SetSecret(ctx context.Context, stack, key, value string) error {
+	return whenReady(ctx, func() error {
+		return stackCall(ctx, client.CallTimeout, control.SecretSetCommand, control.SecretSetArgs{Stack: stack, Key: key, Value: value}, &control.SecretResult{})
+	})
+}
+
+// Deploy starts a run of the stack, so that it uses the secrets written before.
+func (stackService) Deploy(ctx context.Context, stack string) error {
+	return whenReady(ctx, func() error {
+		return stackCall(ctx, remoteCallLimit, control.DeployCommand, control.DeployArgs{Stack: stack}, &control.DeployResult{})
+	})
+}

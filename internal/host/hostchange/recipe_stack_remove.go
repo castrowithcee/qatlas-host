@@ -14,12 +14,9 @@ import (
 // stackRemoveParts takes the stack down and removes the files the recipe wrote, then lets the deploy service
 // commit that. The stack folder stays, with whatever else is in it: the data of the stack is not the recipe's to
 // delete.
-func stackRemoveParts(rec recipe.Recipe) ([]recipePart, error) {
+func stackRemoveParts(rec recipe.Recipe) []recipePart {
 	st, _ := rec.Stack()
-	_, names, err := stackOf(rec, "", nil)
-	if err != nil {
-		return nil, err
-	}
+	names := stackNames(st)
 	run := &stackRun{}
 	paths := st.Paths(rec.Name)
 	stop := Plan{
@@ -31,7 +28,7 @@ func stackRemoveParts(rec recipe.Recipe) ([]recipePart, error) {
 			return json.Marshal(stackHeadState{Recipe: rec.Name, Files: filesOf(run.existing, rec.Name)})
 		},
 	}
-	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run), stackCommitPart(rec.Name, names)}, nil
+	return []recipePart{{partStackHead, stop}, stackRemoveFilesPart(paths, run), stackCommitPart(rec.Name, names)}
 }
 
 func existingOf(paths []string) []string {

@@ -26,9 +26,9 @@ type StackFile struct {
 // it installs no package and the host needs Docker. Only non-secret settings reach its templates.
 type Stack struct{ Files []StackFile }
 
-// stackFileName is the form of a file name of a stack: no path, no leading dot, so nothing of Git or of the
-// settings folder of a stack can be named.
-var stackFileName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$`)
+// stackFileName is the form of a file name of a stack: no path and no leading dot, so nothing of Git or of the
+// settings folder of a stack can be named; only .env, the variables of Compose, may start with one.
+var stackFileName = regexp.MustCompile(`^(\.env|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$`)
 
 // composeFile is the file every stack needs at its root.
 const composeFile = "compose.yaml"

@@ -15,6 +15,32 @@ func TestProductionHasNoTestRecipe(t *testing.T) {
 	if _, ok := Default().Get(TestRecipeName); ok {
 		t.Fatal("the test recipe is registered without the build setting")
 	}
+	if _, ok := Default().Get(TestStackRecipeName); ok || testImage != "" {
+		t.Fatal("the container test recipe is registered without the build setting")
+	}
+}
+
+func TestTestStackRecipeRendersItsSettingsIntoTheStack(t *testing.T) {
+	reg, err := NewRegistryWith("", "registry.example.test/demo/app:1.0.0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec, ok := reg.Get(TestStackRecipeName)
+	if !ok {
+		t.Fatal("the container test recipe is missing")
+	}
+	values, err := rec.Check(map[string]string{"greeting": "hi"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := rec.Files("apt", values)
+	if err != nil || len(files) != 2 || files[1].Path != "/srv/qhost/stacks/test-stack/.env" ||
+		string(files[1].Content) != "# Written by qhost.\nIMAGE=registry.example.test/demo/app:1.0.0\nGREETING=hi\n" {
+		t.Fatalf("%+v %v", files, err)
+	}
+	if _, err := rec.Check(map[string]string{"greeting": "hi there\nX=1"}); err == nil {
+		t.Fatal("a value that would break the .env file was accepted")
+	}
 }
 
 func TestTestRecipeIsValidAndUsableWhenAsked(t *testing.T) {

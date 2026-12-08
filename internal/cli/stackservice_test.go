@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
@@ -58,5 +59,30 @@ func TestStackServiceKnowsWhetherTheRootIsBoundAndStopsAnUnknownStackQuietly(t *
 	}
 	if err := s.Stop(context.Background(), "box"); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestStackServiceWaitsForTheStackBeforeItWritesASecretAndStartsARun(t *testing.T) {
+	old := stackRetryEvery
+	stackRetryEvery = time.Millisecond
+	t.Cleanup(func() { stackRetryEvery = old })
+	asked, deployed := 0, 0
+	var got control.SecretSetArgs
+	startFakeService(t, fakeHandlers{
+		control.SecretSetCommand: func(raw json.RawMessage) any {
+			if asked++; asked < 3 {
+				return control.NewError(control.CodeNoSuchStack, "no such stack")
+			}
+			_ = json.Unmarshal(raw, &got)
+			return control.SecretResult{Stack: "box", Key: got.Key}
+		},
+		control.DeployCommand: func(json.RawMessage) any { deployed++; return control.DeployResult{Stack: "box"} },
+	})
+	s := stackService{}
+	if err := s.SetSecret(context.Background(), "box", "TOKEN", "v"); err != nil || asked != 3 || got.Key != "TOKEN" || got.Stack != "box" {
+		t.Fatalf("err %v asked %d got %+v", err, asked, got)
+	}
+	if err := s.Deploy(context.Background(), "box"); err != nil || deployed != 1 {
+		t.Fatalf("err %v deployed %d", err, deployed)
 	}
 }

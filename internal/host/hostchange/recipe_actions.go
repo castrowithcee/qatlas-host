@@ -255,9 +255,6 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 	if err != nil {
 		return Plan{}, err
 	}
-	if _, ok := rec.Stack(); ok {
-		return Plan{}, Refusef("%s is a container recipe: its settings are not changed here yet", rec.Name)
-	}
 	var parts, restarts []recipePart
 	for _, s := range rec.Steps {
 		switch st := s.(type) {
@@ -271,6 +268,12 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 			restarts = append(restarts, restartPart(st.Unit))
 		case recipe.TailscaleUp:
 			restarts = append(restarts, loginPart(st, values, true))
+		case recipe.Stack:
+			ps, err := a.stackConfigureParts(rec, st, values)
+			if err != nil {
+				return Plan{}, err
+			}
+			parts = append(parts, ps...)
 		}
 	}
 	run := &recipeRun{}
@@ -319,8 +322,7 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 // removeParts are the parts that undo the blocks of the recipe, and the closing sentence of the action.
 func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipePart, string, error) {
 	if _, ok := rec.Stack(); ok {
-		parts, err := stackRemoveParts(rec)
-		return parts, "The volumes and the data the stack keeps in its folder stay, and so does its folder.", err
+		return stackRemoveParts(rec), "The volumes and the data the stack keeps in its folder stay, and so does its folder.", nil
 	}
 	var parts []recipePart
 	for _, s := range rec.Steps {

@@ -202,6 +202,9 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 }
 
 func recipeFiles(rec recipe.Recipe, backend string) []string {
+	if st, ok := rec.Stack(); ok {
+		return st.Paths(rec.Name)
+	}
 	files, _ := rec.Files(backend, map[string]string{})
 	var out []string
 	for _, f := range files {

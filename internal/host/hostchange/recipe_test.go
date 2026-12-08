@@ -37,7 +37,7 @@ type recipeWorld struct {
 func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
 	switch {
-	case c.Builtin && (c.Argv[0] == stepStackCommit || c.Argv[0] == stepStackStop):
+	case c.Builtin && (c.Argv[0] == stepStackCommit || c.Argv[0] == stepStackStop || c.Argv[0] == stepStackSecrets):
 		return nil, runStackStep(c)
 	case c.Argv[0] == qhostProgram:
 		return nil, w.sourceAdd()
@@ -423,7 +423,7 @@ func isBlockCommand(c Command) bool {
 	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
 	switch {
 	case c.Builtin:
-		return slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout, stepStackCommit, stepStackStop}, c.Argv[0])
+		return slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout, stepStackCommit, stepStackStop, stepStackSecrets}, c.Argv[0])
 	case c.Argv[0] == qhostProgram:
 		// the Stack block binds its folder as a source, and nothing else
 		return strings.Join(c.Argv[1:3], " ") == "source add" && len(c.Argv) == 5

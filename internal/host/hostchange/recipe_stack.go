@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 )
 
@@ -31,6 +33,8 @@ const (
 	qhostProgram = "/usr/local/bin/qhost"
 
 	stackStepTimeout = 11 * time.Minute
+
+	secretsFile = "secrets.env"
 )
 
 // StackService is what the Stack block asks of the deploy service of the system engine. Commit commits those of
@@ -41,6 +45,9 @@ type StackService interface {
 	Changed(ctx context.Context, root string, files []string) ([]string, error)
 	Commit(ctx context.Context, root string, files []string) error
 	Stop(ctx context.Context, stack string) error
+	// SetSecret writes a key of secrets.env of the stack, which Git never holds; Deploy starts a run of the stack.
+	SetSecret(ctx context.Context, stack, key, value string) error
+	Deploy(ctx context.Context, stack string) error
 }
 
 type noStackService struct{}
@@ -53,8 +60,19 @@ func (noStackService) Changed(context.Context, string, []string) ([]string, erro
 }
 func (noStackService) Commit(context.Context, string, []string) error { return errNoStackService }
 func (noStackService) Stop(context.Context, string) error             { return errNoStackService }
+func (noStackService) SetSecret(context.Context, string, string, string) error {
+	return errNoStackService
+}
+func (noStackService) Deploy(context.Context, string) error { return errNoStackService }
 
 var stackService StackService = noStackService{}
+
+// dockerInstalled says the host has a system Docker engine: its group exists, as the deploy service setup asks.
+// Tests replace it.
+var dockerInstalled = func() bool {
+	_, err := hostadmin.NewHost(false).Group(hostadmin.GroupDocker)
+	return err == nil
+}
 
 // SetStackService connects the Stack block to the deploy service; the command line does it at start.
 func SetStackService(s StackService) { stackService = s }
@@ -91,6 +109,8 @@ func runStackStep(c Command) error {
 	ctx, cancel := context.WithTimeout(context.Background(), stackStepTimeout)
 	defer cancel()
 	switch {
+	case c.Argv[0] == stepStackSecrets && len(files) == 0:
+		return setStackSecrets(ctx, c.Argv[1], c.Secret)
 	case c.Argv[0] == stepStackStop && len(files) == 0:
 		return stackService.Stop(ctx, c.Argv[1])
 	case c.Argv[0] == stepStackCommit && len(files) > 0:
@@ -106,11 +126,15 @@ func stackOf(rec recipe.Recipe, backend string, values map[string]string) ([]rec
 	if err != nil {
 		return nil, nil, Argf("%v", err)
 	}
+	return files, stackNames(st), nil
+}
+
+func stackNames(st recipe.Stack) []string {
 	names := make([]string, len(st.Files))
 	for i, f := range st.Files {
 		names[i] = f.Name
 	}
-	return files, names, nil
+	return names
 }
 
 func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]string) ([]recipePart, error) {
@@ -132,7 +156,34 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 		parts = append(parts, p)
 	}
 	halt := Plan{Capture: func(context.Context) (json.RawMessage, error) { return json.Marshal(stackHeadState{Recipe: rec.Name}) }}
-	return append(parts, stackCommitPart(rec.Name, names), recipePart{partStackHalt, halt}), nil
+	parts = append(parts, stackCommitPart(rec.Name, names))
+	if sp, ok := stackSecretsPart(rec); ok {
+		parts = append(parts, sp)
+	}
+	return append(parts, recipePart{partStackHalt, halt}), nil
+}
+
+// stackConfigureParts rewrites the files of the stack from the new settings and lets the deploy service commit
+// them; the stack then rolls out again by itself. The first part only holds the undo, which commits the files as
+// the undo puts them back.
+func (a recipeActions) stackConfigureParts(rec recipe.Recipe, st recipe.Stack, values map[string]string) ([]recipePart, error) {
+	files, err := fileParts(rec, st, pkgmgr.BackendName(a.env), values, false)
+	if err != nil {
+		return nil, err
+	}
+	_, names, err := stackOf(rec, "", values)
+	if err != nil {
+		return nil, err
+	}
+	head := Plan{Capture: func(context.Context) (json.RawMessage, error) {
+		return json.Marshal(stackHeadState{Recipe: rec.Name, Files: names})
+	}}
+	parts := append([]recipePart{{partStackHead, head}}, files...)
+	parts = append(parts, stackCommitPart(rec.Name, names))
+	if sp, ok := stackSecretsPart(rec); ok {
+		parts = append(parts, sp)
+	}
+	return parts, nil
 }
 
 func stackAddPart(name string, files []string, run *stackRun) recipePart {
@@ -148,7 +199,7 @@ func stackAddPart(name string, files []string, run *stackRun) recipePart {
 			return nil, nil
 		},
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if err := run.inspectRoot(ctx); err != nil {
+			if err := run.inspectRoot(ctx, name); err != nil {
 				return nil, err
 			}
 			if err := run.inspectDir(name); err != nil {
@@ -165,10 +216,20 @@ func stackAddPart(name string, files []string, run *stackRun) recipePart {
 	}}
 }
 
-// inspectRoot reads the source folder: missing or empty it is created, one that holds only stack folders of a
-// Git repository is qhost's own, and anything else belongs to someone and is not touched.
-func (run *stackRun) inspectRoot(ctx context.Context) error {
+// inspectRoot refuses what the Stack block needs and the host lacks: Docker, then the deploy service. It then reads
+// the source folder: missing or empty it is created, one that holds only stack folders of a Git repository is
+// qhost's own, and anything else belongs to someone and is not touched.
+func (run *stackRun) inspectRoot(ctx context.Context, name string) error {
 	root := recipe.StackRoot
+	if !dockerInstalled() {
+		return Refusef("%s runs as a container and this host has no Docker engine. Install Docker first with the recipe docker: "+
+			"sudo qhost software install docker. qhost changed nothing", name)
+	}
+	bound, err := stackService.Bound(ctx, root)
+	if err != nil {
+		return Refusef("%s needs the deploy service of qhost, which cannot be asked: %v. If it is not set up, run "+
+			"sudo qhost deploy-service setup and sudo qhost area enable deploy, then try again. qhost changed nothing", name, err)
+	}
 	info, err := os.Lstat(root)
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
@@ -186,10 +247,6 @@ func (run *stackRun) inspectRoot(ctx context.Context) error {
 	if len(entries) > 0 && !holdsOnlyStacks(root, entries) {
 		return Refusef("%s exists and holds something qhost did not put there, and qhost keeps its stacks there; "+
 			"move that away, then try again. qhost changed nothing", root)
-	}
-	bound, err := stackService.Bound(ctx, root)
-	if err != nil {
-		return Refusef("the deploy service cannot be asked about %s: %v", root, err)
 	}
 	run.needAdd = !bound
 	return nil
@@ -212,7 +269,7 @@ func holdsOnlyStacks(root string, entries []fs.DirEntry) bool {
 	return git && err == nil && info.IsDir()
 }
 
-// inspectDir refuses a stack folder that holds anything; an empty one is used.
+// inspectDir refuses a stack folder that holds anything but secrets.env; an empty one is used.
 func (run *stackRun) inspectDir(name string) error {
 	dir := recipe.StackDir(name)
 	info, err := os.Lstat(dir)
@@ -225,7 +282,8 @@ func (run *stackRun) inspectDir(name string) error {
 	if !info.IsDir() {
 		return Refusef("%s exists and is not a folder; move it away, then try again", dir)
 	}
-	if entries, err := os.ReadDir(dir); err != nil || len(entries) > 0 {
+	// secrets.env stays when a stack is removed, because it is data; a new install of the stack reuses it.
+	if entries, err := os.ReadDir(dir); err != nil || len(entries) > 1 || (len(entries) == 1 && entries[0].Name() != secretsFile) {
 		return Refusef("%s exists and is not empty, so it belongs to a stack qhost does not lead; "+
 			"move it away or remove it, then try again", dir)
 	}
@@ -315,7 +373,7 @@ func inverseStack(ps recipePartState) (Plan, error) {
 			return Plan{}, nil
 		}
 		return inverseCreateFolder(ps.State)
-	case partStackCommit:
+	case partStackCommit, partStackSecrets:
 		return Plan{}, nil
 	case partStackFiles:
 		return inverseStackFiles(ps.State)
