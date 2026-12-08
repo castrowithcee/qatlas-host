@@ -65,6 +65,14 @@ func recordChange(a hostchange.AuditEntry) error {
 	return err
 }
 
+// liveRunner is the runner of 'host apply': the output of long commands, such as an update, appears on w while
+// they run.
+func (e changeEnvironment) liveRunner(j *hostchange.Journal, w io.Writer) *hostchange.Runner {
+	r := e.runner(j)
+	r.Live = w
+	return r
+}
+
 func (e changeEnvironment) runner(j *hostchange.Journal) *hostchange.Runner {
 	return &hostchange.Runner{
 		Registry: e.registry(), Journal: j, Exec: e.exec, Now: e.now, SudoUID: e.sudoUID(), Record: e.record,
@@ -207,7 +215,7 @@ func applyChange(c *cobra.Command, program *cobracli.Program, secrets *redact.Re
 	if err != nil {
 		return changeFailed(fmt.Errorf("host apply: %w", err))
 	}
-	res, err := changeEnv.runner(journal).Apply(c.Context(), args[0], args[1:], secret)
+	res, err := changeEnv.liveRunner(journal, c.ErrOrStderr()).Apply(c.Context(), args[0], args[1:], secret)
 	if err != nil {
 		if refused, ok := refusedChange(c, program, args[0], err); ok {
 			return refused
