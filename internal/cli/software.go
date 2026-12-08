@@ -189,14 +189,14 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 		{Name: "stale", Value: d.Stale},
 		{Name: "packages", Value: listValue(f, rec.Packages())},
 		{Name: "versions", Value: listValueSep(f, versionList(d.Versions), ", ")},
-		{Name: "files", Value: listValue(f, recipeFiles(rec))},
+		{Name: "files", Value: listValue(f, recipeFiles(rec, pkgmgr.BackendName(softwareEnv.pkg())))},
 		{Name: "services", Value: listValue(f, rec.Units())},
 		{Name: "settings", Value: listValueSep(f, settingLines(rec, settings), "; ")},
 	}}, nil
 }
 
-func recipeFiles(rec recipe.Recipe) []string {
-	files, _ := rec.Files(map[string]string{})
+func recipeFiles(rec recipe.Recipe, backend string) []string {
+	files, _ := rec.Files(backend, map[string]string{})
 	var out []string
 	for _, f := range files {
 		out = append(out, f.Path)

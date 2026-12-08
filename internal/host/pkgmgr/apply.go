@@ -34,12 +34,13 @@ const LockWait = 10 * time.Minute
 // MaxPackages bounds the packages of one OpUpgradeSecurity run.
 const MaxPackages = 500
 
-// packageName is the form of a Debian package name; a name never starts with a dash.
-var packageName = regexp.MustCompile(`^[a-z0-9][a-z0-9+.-]*$`)
+// ValidPackage reports whether name can be a package name of any backend, for checks that run without a host.
+// A name never starts with a dash, and has no space or control character. Commands and Installed check the
+// stricter form of the backend of the host.
+func ValidPackage(name string) error { return validName(rpmPackageName, name) }
 
-// ValidPackage reports whether name can be handed to a package manager command as a package.
-func ValidPackage(name string) error {
-	if len(name) > 100 || !packageName.MatchString(name) {
+func validName(re *regexp.Regexp, name string) error {
+	if len(name) > 100 || !re.MatchString(name) {
 		return fmt.Errorf("%q is not a package name", name)
 	}
 	return nil
@@ -57,7 +58,7 @@ func Commands(env Env, op Operation, packages []string) (backend string, argv []
 			return "", nil, fmt.Errorf("name between 1 and %d packages", MaxPackages)
 		}
 		for _, p := range packages {
-			if err := ValidPackage(p); err != nil {
+			if err := validName(be.PackageName(), p); err != nil {
 				return "", nil, err
 			}
 		}
@@ -69,7 +70,7 @@ func Commands(env Env, op Operation, packages []string) (backend string, argv []
 }
 
 // ErrUnsupported is the answer for a host whose package manager has no backend.
-var ErrUnsupported = fmt.Errorf("this host has no supported package manager: only apt (Debian, Ubuntu) can install updates so far")
+var ErrUnsupported = fmt.Errorf("this host has no supported package manager: only apt (Debian, Ubuntu) and dnf (RHEL, Rocky Linux, AlmaLinux) can install updates so far")
 
 // Commands of apt run through env so that debconf and needrestart never ask, and with the lock wait of apt.
 // A configuration file the admin changed is kept and the package default is taken for the rest, so that no

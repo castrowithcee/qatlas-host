@@ -183,7 +183,7 @@ func TestPackageArgumentsAreChecked(t *testing.T) {
 }
 
 func TestPackageActionsRefuseAHostWithoutBackend(t *testing.T) {
-	f := newPackageFixture(t, "ID=fedora\n", false)
+	f := newPackageFixture(t, "ID=arch\n", false)
 	_, err := f.runner.Apply(context.Background(), ActionPackagesUpgrade, nil, nil)
 	var ref *RefusedError
 	if !errors.As(err, &ref) || !strings.Contains(ref.Msg, "no supported package manager") {
