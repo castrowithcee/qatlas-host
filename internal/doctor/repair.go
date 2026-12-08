@@ -25,6 +25,7 @@ var repairable = map[string]bool{
 
 	"hook-config": true,
 	"events-rule": true, "events-folders": true,
+	"selinux": true,
 }
 
 // instanceRepairable are the kinds of the checks of a rootless instance that offer a repair; the engine and the

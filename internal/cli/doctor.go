@@ -32,7 +32,7 @@ var doctorEnv = func(secrets *redact.Redactor) doctor.Env {
 		Root: selfUpdate.root, IsRoot: func() bool { return selfUpdate.euid() == 0 },
 		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition, SetAside: setAside,
 		Services: []doctor.Service{{Name: "host", Version: hostServiceVersion}, {Name: "deploy", Version: deployServiceVersion}},
-		Ask:      askService,
+		Ask:      askService, SELinux: selinuxSetup,
 	}
 	env.Folders = doctorFolders(env.Root)
 	env.RootlessScan = func(ctx context.Context) rootless.Scan { return folders.detector.Scan(ctx) }
@@ -230,6 +230,12 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 without an account (an error), outside the data folders and the sources of bind mounts\n" +
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
+	"  SELinux        only where SELinux is active, else no finding: an info finding shows its mode (enforcing or\n" +
+	"                 permissive); each qhost path that needs an SELinux label, today the folder\n" +
+	"                 /var/lib/qhost-control/.ssh with the keys of the control stations that sshd reads (type\n" +
+	"                 ssh_home_t), has its permanent rule in the local file contexts and carries the type in the whole\n" +
+	"                 folder. Another type is an error under enforcing and a warning under permissive, a missing rule\n" +
+	"                 alone a warning, since a relabel of the file system would take the type away\n" +
 	"  access         a warning for each administrator account (in qhost and sudo) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
 	"                 commands is an info finding with the rule; without root only the own account's sudo rules are\n" +
@@ -287,6 +293,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
+	"  SELinux          'semanage fcontext --add' (or --modify) with the type of the path, which needs the package\n" +
+	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the mode of SELinux stays\n" +
 	"  credential store owner and mode of the folder and files without following a link, then a restart of the\n" +
 	"                   service; a link is moved to aside-<name>.aside-<UTC time stamp> in the state directory, kept and\n" +
 	"                   never followed, and the value is to be set again; a file with a second name is replaced by a\n" +
