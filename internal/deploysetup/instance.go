@@ -323,7 +323,7 @@ func (h Host) PlanInstance(ctx context.Context, user string) (Plan, error) {
 	} {
 		if inGroup(groups, g.name, user, a) {
 			return Plan{}, fmt.Errorf("the user %s is in the group %s, and the instance would reach %s, because it runs with "+
-				"the groups of its user; remove %s from the group in the area System first", user, g.name, g.reach, user)
+				"the groups of its user; remove %s from the group in Host > Groups first", user, g.name, g.reach, user)
 		}
 	}
 	socket := EngineSocket(a.uid)

@@ -557,3 +557,21 @@ func TestRecipeTakeOverStaysPossibleOnDnf(t *testing.T) {
 		t.Fatalf("%+v", e)
 	}
 }
+
+func TestRecipeInstallSentenceNotesPodmanAndOnlyThen(t *testing.T) {
+	rocky := fstest.MapFS{"etc/os-release": {Data: []byte("ID=rocky\nID_LIKE=\"rhel fedora\"\n")}}
+	for rpm, want := range map[string]bool{"podman-docker 0:1.0-1\n": true, "bash 0:5.1-1\n": false} {
+		env := pkgmgr.Env{FS: rocky, Run: func(context.Context, string, ...string) ([]byte, error) { return []byte(rpm), nil }}
+		reg, err := recipe.NewRegistry(recipes.DockerRecipe())
+		if err != nil {
+			t.Fatal(err)
+		}
+		plan, err := recipeActions{env: env, recipes: reg}.planInstall([]string{"docker"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := strings.Contains(plan.Sentence, "Note: Podman is installed"); got != want {
+			t.Errorf("%q: notice shown %v, want %v: %q", rpm, got, want, plan.Sentence)
+		}
+	}
+}

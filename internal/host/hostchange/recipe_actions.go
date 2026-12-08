@@ -160,7 +160,21 @@ func (a recipeActions) planInstall(args []string) (Plan, error) {
 		}
 		return nil
 	})
-	return composePlan(describe(rec, "Install", values, "", parts), guard, parts), nil
+	return composePlan(describe(rec, "Install", values, a.clashTail(rec), parts), guard, parts), nil
+}
+
+// clashTail is the notice of the tools that clash with the recipe and are installed, such as Podman next to Docker,
+// shown in the sentence the admin confirms. Nothing is removed. A host that cannot be read shows no notice.
+func (a recipeActions) clashTail(rec recipe.Recipe) string {
+	if a.env.Run == nil {
+		return ""
+	}
+	notices, _ := rec.ClashNotices(context.Background(), pkgReader{a.env})
+	var out []string
+	for _, n := range notices {
+		out = append(out, "Note: "+n.EN)
+	}
+	return strings.Join(out, " ")
 }
 
 func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map[string]string, run *recipeRun) ([]recipePart, error) {
