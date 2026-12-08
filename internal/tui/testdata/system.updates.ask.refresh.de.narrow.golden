@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
+────────────────────────────────────────────────────────────────────────────────
+       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen
+  sind, fehlen hier.                                                            
+  Dieser╔═ Host ändern ════════════════════════════════════════════════╗u       
+  nutzen║ ⚠ Die Liste der verfügbaren Pakete auffrischen?              ║        
+        ║                                                              ║        
+  PAKET ║ Die Paketverwaltung fragt die Paketquellen über das          ║        
+  ──────║ Netzwerk, welche Updates es gibt. Es wird nichts             ║────    
+> libdem║ installiert. Ihre Ausgabe erscheint hier, während sie läuft. ║        
+  demo-t║ Läuft gerade ein anderes Update, wartet sie bis zu 10        ║        
+  demo-s║ Minuten darauf.                                              ║eilt    
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+        ║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+        ║                                                              ║        
+        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+        ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+? Hilfe  k Aktionen                                                          1/3
