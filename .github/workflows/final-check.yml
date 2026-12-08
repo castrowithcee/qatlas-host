@@ -50,7 +50,7 @@ jobs:
           - part: e2e-proxy-network
             sections: proxy-network
           - part: e2e-selfupdate
-            sections: selfupdate uninstall
+            sections: selfupdate control uninstall
           - part: e2e-old-release
             sections: old-release
           - part: e2e-rocky9
