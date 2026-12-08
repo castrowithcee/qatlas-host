@@ -36,6 +36,9 @@ type HostRequest struct {
 	// terminal stays with sudo for the password and then with the interface: as file.write for an empty file, or an
 	// update whose progress the interface shows while it runs.
 	EmptyInput bool
+	// Live lets the progress the command writes to standard error reach the terminal while it runs, as the output
+	// of a package update does. The command takes the terminal over, also where the interface runs as root.
+	Live bool
 }
 
 // HostRunner builds the command that runs a request as root. The interface sets Stdout (it reads the report
@@ -88,7 +91,7 @@ func (m *Model) runHost(req HostRequest, after func(out []byte, err error) tea.C
 		// The hook needs nothing for this request, as for the password check of a hook that runs as root.
 		return func() tea.Msg { return hostRanMsg{after: after} }
 	}
-	if m.euid() == 0 {
+	if m.euid() == 0 && !req.Live {
 		// Run as root, nothing asks for a password: the command runs without taking the screen over.
 		return m.runHostBackground(cmd, nil, after)
 	}
@@ -99,14 +102,18 @@ func (m *Model) runHost(req HostRequest, after func(out []byte, err error) tea.C
 	if cmd.Stdin == nil && m.root.in != nil {
 		cmd.Stdin = m.root.in
 	}
-	if cmd.Stderr == nil {
+	h := &handover{cmd: cmd}
+	if cmd.Stderr == nil && !req.Live {
 		cmd.Stderr = &errOut
+	}
+	if req.Live {
+		h.copyErr = &errOut
 	}
 	run := m.root.exec
 	if run == nil {
 		run = tea.Exec
 	}
-	return run(&handover{cmd: cmd}, func(err error) tea.Msg {
+	return run(h, func(err error) tea.Msg {
 		if err != nil && errOut.Len() > 0 {
 			err = &hostRunError{err: err, stderr: errOut.String()}
 		}
@@ -123,6 +130,8 @@ const clearScreen = ansi.CursorHomePosition + ansi.EraseEntireScreen
 type handover struct {
 	cmd  *exec.Cmd
 	term io.Writer
+	// copyErr, when set, also keeps what the command writes to standard error, which reaches the terminal as well.
+	copyErr io.Writer
 	// start runs the command; nil takes (*exec.Cmd).Run. Tests replace it so nothing real runs.
 	start func(*exec.Cmd) error
 }
@@ -143,6 +152,9 @@ func (h *handover) SetStdout(w io.Writer) {
 
 func (h *handover) SetStderr(w io.Writer) {
 	if h.cmd.Stderr == nil {
+		if h.copyErr != nil {
+			w = io.MultiWriter(w, h.copyErr)
+		}
 		h.cmd.Stderr = w
 	}
 }

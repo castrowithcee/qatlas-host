@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers   6 ◈ Proposals  [7 ◎ System]                   
+   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                             [ s install security ] [ I install all ] [ l refresh list ]
+  The list of packages was refreshed 2 days ago. Updates that came out since are not shown.                             
+  This host needs a restart to use software that is already installed. qhost does not restart it. Asked for by: linux-  
+  image-demo.                                                                                                           
+                                                                                                                        
+  PACKAGE      INSTALLED  AVAILABLE  STATUS                                                                             
+  ──────────────────────────────────────────────────────────────────                                                    
+> libdemo1     1.2.3-1    1.2.4-1    security                                                                           
+  demo-tools   2.0-1      2.╔═ Change the host ════════════════════════════════════════════╗                            
+  demo-server  3.1-2      3.║ ⚠ Install the security updates listed below?                 ║                            
+                            ║                                                              ║                            
+                            ║ Only these packages are updated, nothing else. This can take ║                            
+                            ║ several minutes, and the previous versions are not kept, so  ║                            
+                            ║ it cannot be undone. Programs that are updated may restart;  ║                            
+                            ║ some updates only take effect after the host restarts, and   ║                            
+                            ║ this page says so afterwards. The output of the package      ║                            
+                            ║ manager shows here while it runs. If another update is       ║                            
+                            ║ running, it waits up to 10 minutes for it to finish.         ║                            
+                            ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║                            
+                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
+                            ║   Dpkg::Options::=--force-confdef -o                         ║                            
+                            ║   Dpkg::Options::=--force-confold install --only-upgrade     ║                            
+                            ║   libdemo1                                                   ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+? help  k actions                                                                                                    1/3

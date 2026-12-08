@@ -102,7 +102,7 @@ func (u userActions) planCreateService(args []string, _ []byte) (Plan, error) {
 				}
 			}
 			for _, g := range req.groups() {
-				if err := checkGroup(groups, g, !fixedGroups[g]); err != nil {
+				if err := checkGroup(groups, g, !fixedGroup(g)); err != nil {
 					return nil, err
 				}
 			}
