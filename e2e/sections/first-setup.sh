@@ -848,7 +848,7 @@ scenario_tui_check() {
 		fail "area show does not say off after hiding: $(qd area show)"
 	[ "$(docker exec "$host" systemctl is-active qhost-deploy)" = active ] || fail 'hiding Deployment stopped the deploy service'
 	service_serving || fail 'the services do not answer after hiding Deployment'
-	if tui_screen | grep -Eq '[0-9] [^ ]+ Stacks'; then fail "the tab line still shows Stacks: $(tui_screen)"; fi
+	if tui_screen | grep -qF "$tui_icon_stacks Stacks"; then fail "the tab line still shows Stacks: $(tui_screen)"; fi
 	tui_send e
 	tui_wait 'Show Deployment?' 10
 	tui_send y
@@ -856,7 +856,7 @@ scenario_tui_check() {
 	tui_send Enter
 	qd_stdout --output json area show | jq -e '.deploy == "on" and .deploy_source == "file"' >/dev/null ||
 		fail "area show does not say on after showing: $(qd area show)"
-	tui_screen | grep -Eq '[0-9] [^ ]+ Stacks' || fail "the tab line does not show Stacks again: $(tui_screen)"
+	tui_screen | grep -qF "$tui_icon_stacks Stacks" || fail "the tab line does not show Stacks again: $(tui_screen)"
 	docker exec "$host" rm -f /etc/qhost/areas.json
 	log 'scenario: Deployment hidden and shown through the interface; the deploy service kept running'
 	tui_area stacks
