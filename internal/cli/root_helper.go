@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"fmt"
 	"net"
 	"os"
 	"os/user"
@@ -14,13 +15,14 @@ import (
 	"github.com/castrowithcee/qatlas-kit/output"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 )
 
 const rootHelperCommand = "root-helper"
 
 func newRootHelperCommand() *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:    rootHelperCommand,
 		Short:  "Run one task of the root helper on the connection systemd hands over",
 		Hidden: true,
@@ -49,6 +51,39 @@ func newRootHelperCommand() *cobra.Command {
 			ctx, cancel := context.WithTimeout(c.Context(), roothelper.Timeout)
 			defer cancel()
 			return roothelper.New(c.ErrOrStderr(), serviceUIDs()...).ServeConn(ctx, conn)
+		},
+	}
+	cmd.AddCommand(newRootHelperRevertCommand())
+	return cmd
+}
+
+func newRootHelperRevertCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:    "revert <journal-id>",
+		Short:  "Take back a change whose deadline has passed",
+		Hidden: true,
+		Long: "revert is what the order of a change with a deadline starts as root when the deadline has passed. It takes\n" +
+			"back the change of that journal entry the same way as 'host undo', unless the entry has no open deadline or\n" +
+			"its deadline lies ahead, and then removes the order. It writes its outcome to standard error, which is the\n" +
+			"service log. Needs root.",
+		Args: exactlyOne("journal id"),
+		RunE: func(c *cobra.Command, args []string) error {
+			if err := requireRoot("root-helper revert"); err != nil {
+				return err
+			}
+			h := roothelper.New(c.ErrOrStderr())
+			h.Orders = changeEnv.orders()
+			h.Changes = func() (*hostchange.Runner, error) {
+				j, err := changeEnv.openJournal()
+				if err != nil {
+					return nil, err
+				}
+				return changeEnv.runner(j), nil
+			}
+			if err := h.Revert(c.Context(), args[0]); err != nil {
+				return changeFailed(fmt.Errorf("root-helper revert: %w", err))
+			}
+			return nil
 		},
 	}
 }

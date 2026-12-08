@@ -67,7 +67,7 @@ func newControlRemoveCommand(program *cobracli.Program, state *notRunning, secre
 					"List the stations with 'qhost control list'.")
 			}
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
-			return applyChange(c, program, secrets, []string{hostchange.ActionControlRemove, args[0]}, unconfirmed)
+			return applyChange(c, program, secrets, []string{hostchange.ActionControlRemove, args[0]}, 0, unconfirmed)
 		},
 	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})

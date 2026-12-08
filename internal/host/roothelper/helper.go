@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 // Helper runs the tasks. Its fields are the only ways a task reaches the host, so tests replace them.
@@ -31,6 +32,10 @@ type Helper struct {
 	Peer func(conn net.Conn) (uint32, error)
 	// Allowed are the user IDs that may order a task besides root.
 	Allowed []uint32
+	// Changes opens the runner of the journaled changes for the task revert; nil means it does not run.
+	Changes func() (*hostchange.Runner, error)
+	// Orders removes the order of a change once the task revert is done with it.
+	Orders Orders
 }
 
 // New returns a Helper for the real host that logs to log and serves root and the users in allowed.
@@ -104,15 +109,7 @@ func (h *Helper) answer(ctx context.Context, in io.Reader) (string, Response) {
 	if !ok {
 		return "-", Response{Error: CodeUnknownTask}
 	}
-	// The capabilities are per thread, so the task stays on the thread that lowered them. The thread is never
-	// unlocked: the process ends with the request, and no other work may run on it.
-	runtime.LockOSThread()
-	if h.Restrict == nil {
-		err = errors.New("no way to lower the capabilities")
-	} else {
-		err = h.Restrict(taskCaps[req.Task])
-	}
-	if err != nil {
+	if err := h.lower(req.Task); err != nil {
 		h.logf("task %s failed: lowering the capabilities: %v", req.Task, err)
 		return req.Task, Response{Error: CodeFailed}
 	}
@@ -130,6 +127,17 @@ func (h *Helper) answer(ctx context.Context, in io.Reader) (string, Response) {
 		return req.Task, Response{Error: CodeFailed}
 	}
 	return req.Task, Response{Result: data}
+}
+
+// lower keeps the calling goroutine on its thread and lowers the capabilities to those of the task. The capabilities
+// are per thread, and the programs a task starts inherit them from it. The thread is never unlocked: the process
+// ends with the task, and no other work may run on it.
+func (h *Helper) lower(task string) error {
+	runtime.LockOSThread()
+	if h.Restrict == nil {
+		return errors.New("no way to lower the capabilities")
+	}
+	return h.Restrict(taskCaps[task])
 }
 
 func (h *Helper) logf(format string, args ...any) {

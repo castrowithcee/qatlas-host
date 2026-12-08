@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
@@ -93,6 +94,9 @@ type Plan struct {
 	// safe on any intermediate state, so the runner restores also when the first command failed. Without it
 	// a failed first command counts as having changed nothing.
 	PartialSteps bool
+	// RevertAfter, when set, is the deadline after which the root helper takes the change back unless it is
+	// confirmed; the runner orders this only once the change stands. Only a reversible change can have one.
+	RevertAfter time.Duration
 	// Redact lists further values that must never appear in an error text, beyond the command secrets: a
 	// password inside a larger standard input, for example.
 	Redact [][]byte

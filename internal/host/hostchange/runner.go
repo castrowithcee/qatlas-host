@@ -45,6 +45,11 @@ type Runner struct {
 	// SudoUID is the human behind the sudo call, 0 when unknown.
 	SudoUID int
 	Record  Recorder
+	// RevertAfter is the deadline the admin chose for this change; zero keeps the one of the plan.
+	RevertAfter time.Duration
+	// OrderRevert sets up the order that takes back the change of a journal id at the given time; a change with a
+	// deadline is refused without it.
+	OrderRevert func(ctx context.Context, journalID string, at time.Time) error
 }
 
 // Apply runs an action. An error means nothing was changed; a change that failed or was taken back is a
@@ -61,6 +66,15 @@ func (r *Runner) Apply(ctx context.Context, id string, args []string, secret []b
 	reversible := plan.NotReversible == ""
 	if reversible && def.Inverse == nil {
 		return Result{}, fmt.Errorf("action %s declares neither an inverse nor a reason", id)
+	}
+	if r.RevertAfter != 0 {
+		plan.RevertAfter = r.RevertAfter
+	}
+	if err := CheckRevertAfter(plan); err != nil {
+		return Result{}, err
+	}
+	if plan.RevertAfter > 0 && r.OrderRevert == nil {
+		return Result{}, errors.New("this program cannot take a change back after a deadline")
 	}
 	return r.run(ctx, job{
 		action: id, args: args, plan: plan, secret: secret, reversible: reversible,
@@ -111,11 +125,15 @@ func (r *Runner) Undo(ctx context.Context, journalID string) (Result, error) {
 		return Result{}, err
 	}
 	defer unlock()
+	return r.undoLocked(ctx, journalID)
+}
+
+func (r *Runner) undoLocked(ctx context.Context, journalID string) (Result, error) {
 	orig, def, plan, err := r.undoPlan(journalID)
 	if err != nil {
 		return Result{}, err
 	}
-	plan.NotReversible = "an undo is not undone"
+	plan.NotReversible, plan.RevertAfter = "an undo is not undone", 0
 	res, err := r.runLocked(ctx, job{
 		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID,
 		restore: func(json.RawMessage) (Plan, error) {
@@ -199,13 +217,8 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 			prev, e.Previous = sealed, sealed
 		}
 	}
-	if problem == "" && j.plan.Check != nil {
-		if cerr := j.plan.Check(ctx); cerr != nil {
-			e.Check, e.CheckError = CheckFailed, scrub(cerr.Error())
-			problem = "the check failed: " + e.CheckError
-		} else {
-			e.Check = CheckPassed
-		}
+	if problem == "" {
+		problem = r.verify(ctx, j.plan, &e, scrub)
 	}
 	e.Result = ResultApplied
 	switch {
@@ -242,6 +255,26 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		}
 	}
 	return res, nil
+}
+
+// verify runs the check of the plan and then orders taking the change back after its deadline. It returns the
+// problem that keeps the change from standing, or "".
+func (r *Runner) verify(ctx context.Context, plan Plan, e *Entry, scrub func(string) string) string {
+	if plan.Check != nil {
+		if err := plan.Check(ctx); err != nil {
+			e.Check, e.CheckError = CheckFailed, scrub(err.Error())
+			return "the check failed: " + e.CheckError
+		}
+		e.Check = CheckPassed
+	}
+	if plan.RevertAfter > 0 {
+		at := revertTime(r.Now(), plan.RevertAfter)
+		if err := r.OrderRevert(ctx, e.ID, at); err != nil {
+			return "set up taking the change back after its deadline: " + scrub(err.Error())
+		}
+		e.RevertAt = at
+	}
+	return ""
 }
 
 // restore returns an empty string when the previous state is back, otherwise the reason it is not.

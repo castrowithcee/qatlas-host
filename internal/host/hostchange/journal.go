@@ -77,6 +77,14 @@ type Entry struct {
 	// UndoOf names the entry an undo reverts; UndoneBy names the undo that reverted this entry.
 	UndoOf   string `json:"undo_of,omitempty"`
 	UndoneBy string `json:"undone_by,omitempty"`
+	// RevertAt is the deadline after which the root helper takes the change back; zero means none. Earlier entries
+	// have no such field and read as before.
+	RevertAt time.Time `json:"revert_at,omitzero"`
+}
+
+// RevertOpen reports whether the change still waits for its deadline: it stands, has one and is not undone.
+func (e Entry) RevertOpen() bool {
+	return !e.RevertAt.IsZero() && e.Result == ResultApplied && e.UndoneBy == ""
 }
 
 var entryID = regexp.MustCompile(`^[0-9]{8}T[0-9]{6}\.[0-9]{6}Z-[0-9a-f]{6}$`)
@@ -294,7 +302,7 @@ func (j *Journal) List() ([]Entry, error) {
 }
 
 // Prune removes the oldest entries beyond keep. An entry with a format number this version does not read stays
-// and counts toward keep.
+// and counts toward keep, as does one whose deadline is open, because the root helper still needs it.
 func (j *Journal) Prune(keep int) error {
 	ids, err := j.ids()
 	if err != nil {
@@ -306,6 +314,9 @@ func (j *Journal) Prune(keep int) error {
 			break
 		}
 		if j.checkExisting(j.path(id)) != nil {
+			continue
+		}
+		if e, err := j.Get(id); err == nil && e.RevertOpen() {
 			continue
 		}
 		if err := os.Remove(j.path(id)); err != nil {

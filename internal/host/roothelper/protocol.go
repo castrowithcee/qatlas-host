@@ -22,6 +22,8 @@ const DefaultSocket = "/run/qhost-helper.sock"
 const (
 	TaskAuthEvents = "auth-events"
 	TaskSSHKeys    = "ssh-keys"
+	// TaskRevert is not offered on the socket: only the order of a change starts it, see Helper.Revert.
+	TaskRevert = "revert"
 )
 
 // Limits of one run.
