@@ -77,15 +77,16 @@ RUN apt-get update \
 # tailscale, stands in for the client of Tailscale, whose package source cannot be reached: a script that answers
 # 'status --json' from a state file (NeedsLogin unless the file says Running) with made-up values, and a unit that
 # only sleeps. It is not installed either; the recipe tailscale installs it.
-# The packages of Debian that the firewall bouncer of CrowdSec depends on sit there too, not installed: only those the
-# image lacks are downloaded, so no installed package gets an update.
+# The packages of the recipe fail2ban and those of Debian that the firewall bouncer of CrowdSec depends on sit there
+# too, not installed: only those the image lacks are downloaded, so no installed package gets an update, and with
+# the recommendations, as apt installs them.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
 	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
 	cache=/tmp/qhost-e2e-debs; mkdir -p "$cache/partial"; chown _apt "$cache/partial"; \
 	apt-get update -qq; \
-	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" nftables gettext-base >/dev/null; \
+	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables gettext-base >/dev/null; \
 	mv "$cache"/*.deb "$repo/pool/updates/"; \
 	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
@@ -247,6 +248,26 @@ RUN useradd --create-home --uid 1001 --shell /bin/bash e2e-rootless \
 
 STOPSIGNAL SIGRTMIN+3
 CMD ["/bin/sh", "-c", "mount --make-rshared / && exec /sbin/init"]
+
+# Simulated host of the RHEL family without Docker, for the recipe Docker: the host above with Docker CE taken out
+# again and the group docker gone. The five packages of the recipe stay on disk as the package source of Docker that
+# the recipe writes: /srv/e2e-docker/linux/rhel/<release>/<arch>/stable, served for download.docker.com by the
+# section docker. Their dependencies are in the image already, so the repositories of the distribution go as on
+# Debian: the host reaches no package source of the internet when the tests run. The packages keep the signature
+# of Docker, which the RPM key of the recipe checks.
+FROM host-rocky AS host-rocky-nodocker
+
+RUN set -eu; \
+	repo=/srv/e2e-docker/linux/rhel/$(rpm -E %rhel)/$(uname -m)/stable; \
+	mkdir -p "$repo"; \
+	dnf download --destdir "$repo" docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin; \
+	createrepo_c -q "$repo"; \
+	rpm -e $(rpm -qa 'docker-*' containerd.io); \
+	rm -rf /var/lib/docker /var/lib/containerd /etc/docker \
+		/etc/systemd/system/multi-user.target.wants/docker.service /etc/systemd/system/multi-user.target.wants/containerd.service; \
+	(getent group docker >/dev/null && groupdel docker || true); \
+	dnf clean all; \
+	rm -f /etc/yum.repos.d/*.repo
 
 # Git platform: SSH access limited to git-shell with a key (account git, and qhost as a second name for it so
 # the service reaches the repository by a URL without a user part), bare repositories under /srv/git.

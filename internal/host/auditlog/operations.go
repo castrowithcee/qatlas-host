@@ -63,6 +63,8 @@ const (
 	// name. The entry holds the result and its error code, never the arguments or the answer.
 	OperationHelperAuthEvents = "helper.auth-events"
 	OperationHelperSSHKeys    = "helper.ssh-keys"
+	// OperationHelperFail2banBans is one run of the root helper that reads the bans of fail2ban.
+	OperationHelperFail2banBans = "helper.fail2ban-bans"
 	// OperationHelperStationSweep is the removal of an expired invitation of a control station by the root helper,
 	// one entry for each station, or one without a station for a failed run.
 	OperationHelperStationSweep = "helper.station-sweep"
@@ -76,7 +78,7 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
-	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperStationSweep: true, OperationControlPair: true,
+	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperFail2banBans: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true,
 }
 

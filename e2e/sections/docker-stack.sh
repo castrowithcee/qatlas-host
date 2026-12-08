@@ -1,0 +1,112 @@
+#!/bin/sh
+# Section docker-stack: a container recipe is a stack of the deployment. On the host, where the deploy service runs,
+# the test recipe test-stack shows its plan without a change, then software install writes its files to
+# /srv/qhost/stacks, which qhost creates as a local source, the deploy service commits them and the stack runs with its
+# setting and its secret (the secret is in secrets.env, not in Git). Removing stops the stack, removes the files with a
+# commit and keeps secrets.env; the source is released afterwards, so later sections see the host as before.
+# Debian only. Needs install: the host service and the release with the recipe; the helpers of the section software.
+# Sourced by run.sh; defines only functions and constants.
+
+# recipe_stack_git runs git in the local source of the container recipes as root, which owns its .git.
+recipe_stack_git() {
+	docker exec "$host" git -C /srv/qhost/stacks "$@"
+}
+
+# recipe_stack_containers prints the ids of the running containers of the test stack.
+recipe_stack_containers() {
+	docker exec "$host" docker ps -q --filter label=com.docker.compose.project=test-stack
+}
+
+# recipe_stack_diagnose logs what shows why the test stack does not run: the runs and their last log, the state of the
+# stack for qhost, the changes of the source, the containers of the project and the end of the journal of the deploy service.
+recipe_stack_diagnose() {
+	log 'scenario: the container stack is not as expected; its diagnosis follows'
+	runs=$(qd stack runs test-stack)
+	log "scenario: runs of test-stack: $runs"
+	last_run=$(printf '%s\n' "$runs" | grep -o '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-z]*' | head -n 1)
+	[ -z "$last_run" ] || log "scenario: log of the run $last_run: $(qd stack log "$last_run")"
+	log "scenario: state of test-stack: $(qd --output json status | grep '"stack\.test-stack\.\|"sources\|"head\|poll_error' | tr -s ' ')"
+	log "scenario: sources: $(qd --output json source list | tr -s ' \n' ' ')"
+	log "scenario: git status of the source: $(recipe_stack_git status --short --untracked-files=all 2>&1)"
+	log "scenario: git log of the source: $(recipe_stack_git log --oneline 2>&1)"
+	log "scenario: containers of the project: $(docker exec "$host" docker ps -a --filter label=com.docker.compose.project=test-stack --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
+	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager 2>&1)"
+}
+
+# recipe_stack_wait is wait_for that writes the diagnosis of the test stack before it fails, also at once when a run of
+# the stack ended as failed, which no further waiting changes.
+recipe_stack_wait() {
+	what=$1 tries=$(($2 * 4))
+	shift 2
+	i=0
+	until "$@" >/dev/null 2>&1; do
+		i=$((i + 1))
+		if [ "$i" -ge "$tries" ] || { [ $((i % 20)) -eq 0 ] && [ "$(stack_field test-stack last_run)" = failed ]; }; then
+			recipe_stack_diagnose
+			fail "timeout or a failed run while waiting for $what"
+		fi
+		sleep 0.25
+	done
+}
+
+recipe_stack_running() {
+	[ "$(stack_images test-stack)" = "$test_stack_image" ] && stack_idle test-stack
+}
+
+recipe_stack_stopped() {
+	[ -z "$(recipe_stack_containers)" ] && stack_free test-stack
+}
+
+scenario_software_stack() {
+	stack_dir=/srv/qhost/stacks/test-stack
+	step 'a container recipe shows its plan with the source and the commit and changes nothing without --confirm'
+	[ "$(software_status test-stack)" = missing ] || fail "software list shows $(software_status test-stack) for the container recipe, want missing"
+	docker exec "$host" test ! -e /srv/qhost || fail '/srv/qhost exists before the first container recipe'
+	if out=$(as_admin 'sudo qhost software install test-stack 2>&1'); then fail "software install without --confirm succeeded: $out"; else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "software install without --confirm ended with the code $rc, want 2: $out"
+	fi
+	printf '%s' "$out" | grep -q 'source add /srv/qhost/stacks' || fail "the plan does not show the source: $out"
+	printf '%s' "$out" | grep -q 'stack-commit test-stack' || fail "the plan does not show the commit: $out"
+	docker exec "$host" test ! -e /srv/qhost || fail 'the plan without --confirm created /srv/qhost'
+
+	step 'software install writes the stack, the deploy service commits it and it runs with its setting and its secret'
+	stack_token=token-$(date +%s)
+	out=$(as_admin "printf '{\"token\":\"%s\"}' '$stack_token' | sudo qhost --output json software install test-stack greeting=hi --secrets-stdin --confirm 2>&1") ||
+		fail "software install of the container recipe failed: $out"
+	install_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	[ -n "$install_id" ] || fail "software install reports no journal entry: $out"
+	software_journal_has "$install_id" recipe.install
+	recipe_stack_wait 'the stack of the container recipe to run' 180 recipe_stack_running
+	[ "$(software_status test-stack)" = installed ] || fail "software list shows $(software_status test-stack) after the install, want installed"
+	docker exec "$host" grep -qx 'GREETING=hi' "$stack_dir/.env" || fail 'the setting did not reach the .env of the stack'
+	docker exec "$host" grep -q "$stack_token" "$stack_dir/secrets.env" || fail 'the secret did not reach secrets.env of the stack'
+	[ "$(docker exec "$host" stat -c %U /srv/qhost/stacks/.git)" = root ] || fail '.git of the stack source does not belong to root'
+	[ -z "$(recipe_stack_git remote)" ] || fail 'the stack source has a remote'
+	files=$(recipe_stack_git ls-tree -r --name-only HEAD)
+	printf '%s\n' "$files" | grep -qx 'test-stack/compose.yaml' || fail "the commit does not hold the compose file: $files"
+	printf '%s\n' "$files" | grep -qx 'test-stack/.env' || fail "the commit does not hold the .env: $files"
+	printf '%s\n' "$files" | grep -q 'secrets.env' && fail "the secret is in Git: $files"
+	recipe_stack_git log -p | grep -q "$stack_token" && fail 'the secret is in the history of the stack source'
+	qd --output json source list | grep -q '"path": *"/srv/qhost/stacks"' || fail 'the source /srv/qhost/stacks is not bound'
+	commits_before=$(recipe_stack_git rev-list --count HEAD)
+
+	step 'software remove stops the stack, removes its files with a commit and keeps its data'
+	flat=$(software_apply remove test-stack)
+	remove_id=$(json_value "$flat" journal_id)
+	software_journal_has "$remove_id" recipe.remove
+	recipe_stack_wait 'no container of the stack to run' 120 recipe_stack_stopped
+	docker exec "$host" test ! -e "$stack_dir/compose.yaml" || fail 'the compose file is still there after the removal'
+	docker exec "$host" test ! -e "$stack_dir/.env" || fail 'the .env is still there after the removal'
+	docker exec "$host" test -e "$stack_dir/secrets.env" || fail 'the removal deleted secrets.env, which is data of the stack'
+	[ "$(software_status test-stack)" = missing ] || fail "software list shows $(software_status test-stack) after the removal, want missing"
+	[ "$(recipe_stack_git rev-list --count HEAD)" -gt "$commits_before" ] || fail 'the removal made no commit'
+	recipe_stack_git ls-tree -r --name-only HEAD | grep -q '^test-stack/' && fail 'the commit of the removal still holds files of the stack'
+	[ -z "$(recipe_stack_git status --porcelain --untracked-files=all | grep -v secrets.env)" ] || fail 'the stack source has uncommitted changes after the removal'
+
+	step 'the source and the leftovers of the stack are taken away, so later sections see the host as before'
+	docker exec "$host" docker compose -p test-stack down --remove-orphans >/dev/null 2>&1 || true
+	out=$(qd --output json source remove /srv/qhost/stacks --yes) || fail "source remove of /srv/qhost/stacks failed: $out"
+	docker exec "$host" rm -rf /srv/qhost
+	log "scenario: container recipe installed as $install_id and removed as $remove_id; the commit of each stands in /srv/qhost/stacks"
+}

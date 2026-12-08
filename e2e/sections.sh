@@ -33,7 +33,8 @@ host-tui       scenario_tui_network
 host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
-docker         scenario_software_stack
+docker-stack   scenario_software_stack
+fail2ban       scenario_fail2ban
 crowdsec       scenario_crowdsec
 instance       scenario_rootless_instance
 instance       scenario_service_log
@@ -129,6 +130,8 @@ packages       install
 host-tui       install
 software       install
 docker         install
+docker-stack   install
+fail2ban       install
 crowdsec       install
 instance       install
 deploy         base instance
@@ -158,6 +161,7 @@ scenario_rhel='
 install
 packages
 software
+docker
 '
 
 # scenario_sections prints the names of all sections.

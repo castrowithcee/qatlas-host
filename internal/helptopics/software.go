@@ -8,7 +8,7 @@ func init() {
 
 const softwareShort = `A recipe installs and sets up one tool from fixed steps built into qhost: packages, files from a template, a service and a check. A recipe runs no script. Reading changes nothing; changing needs root.
 
-- qhost software list and show read the host live and need no sudo for root and the administrators of the group qhost. On a host that never used a recipe they write nothing.
+- qhost software list, show and bans read the host live and need no sudo for root and the administrators of the group qhost. On a host that never used a recipe they write nothing.
 - sudo qhost software install|configure|remove|take-over <recipe> [key=value...] --confirm changes the host. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - A tool that is already there stays as it is until you take it over; remove deletes only the packages qhost installed.
 - Every change is a journal entry: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
@@ -29,16 +29,18 @@ Steps: install packages, add a package source with its key, write a file from a 
 Reading (root and the administrators of the group qhost, no sudo):
   qhost software list
   qhost software show <recipe>
+  qhost software bans
 
-list shows each recipe with what is on the host, read live: missing (no package of the tool is installed), partial (only some of its packages, for example a library other tools share), foreign (the tool is there but qhost did not set it up and does not lead it), installed (qhost installed it and leads it) or taken-over (it was there and you handed it to qhost). show adds the packages, the files, the services and the settings with their kind and stored value; a secret setting never shows a value. Neither command writes anything: the state file /etc/qhost/recipes.json is created by the first change only.
+list shows each recipe with what is on the host, read live: missing (no package of the tool is installed), partial (only some of its packages, for example a library other tools share), foreign (the tool is there but qhost did not set it up and does not lead it), installed (qhost installed it and leads it) or taken-over (it was there and you handed it to qhost). show adds the packages, the files, the services and the settings with their kind and stored value; a secret setting never shows a value. bans lists the addresses the blocking tools block now, today only fail2ban, with tool, jail, address, the start of the ban and its end (empty for a ban without an end). The socket of fail2ban is open to root only, so the host service asks the root helper (task fail2ban-bans), which gives back only these fields, never a line of fail2ban; each run is an entry in the action log (qhost audit). A tool that is not installed or not running is named in a warning. None of these commands writes anything: the state file /etc/qhost/recipes.json is created by the first change only.
 
 Changing (root; each shows the sentence and the exact commands first and needs --confirm):
   sudo qhost software install <recipe> [key=value...]
   sudo qhost software configure <recipe> [key=value...]
   sudo qhost software remove <recipe>
   sudo qhost software take-over <recipe> [key=value...]
+  sudo qhost software unban <jail> <address>
 
-install installs only the packages that are missing and leaves the ones that are there. configure writes the files again with the new settings. remove removes only the packages qhost installed; configuration files and package sources it wrote stay, so a later install finds them, and for a taken-over tool it only ends the lead of qhost. take-over installs nothing and changes nothing of the tool: it only records that qhost leads it from now on. A tool that is already there is never changed without take-over.
+install installs only the packages that are missing and leaves the ones that are there. configure writes the files again with the new settings. remove removes only the packages qhost installed; configuration files and package sources it wrote stay, so a later install finds them, and for a taken-over tool it only ends the lead of qhost. take-over installs nothing and changes nothing of the tool: it only records that qhost leads it from now on. A tool that is already there is never changed without take-over. unban lifts the ban of one address in one jail of fail2ban (jail and address as bans shows them) and is refused with a message when fail2ban is not installed, the jail is unknown or the address is not banned there; it is the action fail2ban.unban, which undo takes back by banning the address again for the full ban time of the jail, and an agent may propose it. After an install that writes files, the service of the recipe is restarted so that it reads them, also where the package started it already.
 
 The recipes restic and borg install the package of the distribution and have no settings; the backups set the tools up. list and show report an installed version that is older than the oldest one the backups need (restic 0.12.0, borg 1.2.0) as too old and change nothing. On RHEL, Rocky Linux and AlmaLinux both packages are only in EPEL, which qhost does not set up: install refuses there before any change, and a package you installed yourself can still be taken over. show names this as installable false.
 
