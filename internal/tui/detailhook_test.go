@@ -124,7 +124,8 @@ func TestHookSectionListsTheHooksOfTheStack(t *testing.T) {
 	send(m, toDetail...)
 	contains(t, m, "Webhooks", "h-a1b2c3d0", "h-a1b2c3d1")
 	contains(t, m, "h-a1b2c3d0  2026-01-02 03:04", "h-a1b2c3d1  -")
-	if strings.Contains(m.render(), "Maintenance window") {
+	// Below the navigation lines: the sub-tab line of Deployment names the Maintenance window page.
+	if body := strings.Join(strings.Split(m.render(), "\n")[sectionRow+2:], "\n"); strings.Contains(body, "Maintenance window") {
 		t.Fatalf("the trigger webhook gets the note about the window:\n%s", m.render())
 	}
 }

@@ -1,10 +1,9 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
-╭─ Größe ──────────────────────────────────────────────╮
-│ Daten (data/): 12.0 MiB                              │
 │ Volume db: mindestens 2.0 GiB                        │
 │ Images (1): 180.0 MiB, Layer, die Images teilen,     │
 │ zählen je Image                                      │
@@ -21,4 +20,5 @@
 │   20261030T140200Z-0000000c                          │
 │ fehlgeschlagen  10-29 02:00  poll  850ms             │
 │   20261029T020000Z-00000010                          │
+│   compose pull failed: registry unreachable          │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

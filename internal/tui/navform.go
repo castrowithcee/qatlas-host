@@ -78,11 +78,13 @@ func (m *Model) choiceForm() bool { return m.prefs.Navigation == uiprefs.Navigat
 // zones of the tab line inside: ZoneTabs is its area section and ZoneSubtabs its tab section; the frame
 // sees both as ZonePath.
 func (m *Model) onNavLine() bool {
-	return m.focus() == kittui.ZoneTabs || m.focus() == kittui.ZoneSubtabs
+	return m.focus() == kittui.ZoneTabs || m.focus() == kittui.ZoneSubtabs || m.focus() == kittui.ZoneSections
 }
 
 // stepsPages reports whether left and right step the sub-tab pages: they do on the sub-tab line, not on a path.
-func (m *Model) stepsPages() bool { return m.focus() == kittui.ZoneSubtabs && !m.pathForm() }
+func (m *Model) stepsPages() bool {
+	return (m.focus() == kittui.ZoneSubtabs || m.focus() == kittui.ZoneSections) && !m.pathForm()
+}
 
 // frameFocus is the focus zone as the frame names it.
 func (m *Model) frameFocus() kittui.FocusZone {
@@ -112,7 +114,9 @@ func (m *Model) openNav(open func(*kittui.PathNav, kittui.FrameSpec) bool) {
 
 // pathZones are the zones a path form walks: its sections are one line.
 func (m *Model) pathZones() []kittui.FocusZone {
-	return slices.DeleteFunc(slices.Clone(m.zones()), func(z kittui.FocusZone) bool { return z == kittui.ZoneSubtabs })
+	return slices.DeleteFunc(slices.Clone(m.zones()), func(z kittui.FocusZone) bool {
+		return z == kittui.ZoneSubtabs || z == kittui.ZoneSections
+	})
 }
 
 // zoneKey handles the keys that move the focus between the lines of the navigation and the work area.
@@ -169,34 +173,41 @@ func (m *Model) pathLineKey(id kittui.ActionID) (tea.Cmd, bool) {
 	return nil, true
 }
 
-// tabKey is a key on the tab line and the sub-tab line.
+// tabKey is a key on the tab line, the sub-tab line and the section line.
 func (m *Model) tabKey(id kittui.ActionID) (tea.Cmd, bool) {
-	zones, cur := m.zones(), m.focus()
-	tabs, sub := cur == kittui.ZoneTabs, cur == kittui.ZoneSubtabs
+	zones, cur, on := m.zones(), m.focus(), m.onNavLine()
 	switch {
-	case id == actNext, (tabs || sub) && (id == actDown || id == actEnter):
+	case id == actNext, on && (id == actDown || id == actEnter):
 		m.setZone(kittui.CycleZone(zones, cur, 1))
 	case id == actPrev:
 		m.setZone(kittui.CycleZone(zones, cur, -1))
-	case tabs && id == actUp:
+	case on && id == actUp:
 		// nothing lies above the tab line; the unfocused content must not move under it
-	case sub && id == actUp:
-		m.setZone(kittui.ZoneTabs)
-	case (tabs || sub) && (id == actLeft || id == actRight):
-		return m.stepLine(id, sub), true
+		m.setZone(lineAbove[cur])
+	case on && (id == actLeft || id == actRight):
+		return m.stepLine(id, cur), true
 	default:
 		return nil, false
 	}
 	return nil, true
 }
 
-// stepLine steps the sub-tab line, or the tab line with the focus staying on it so the arrows can go on.
-func (m *Model) stepLine(id kittui.ActionID, sub bool) tea.Cmd {
+// lineAbove is the line that lies above each line of the navigation; the tab line keeps the focus.
+var lineAbove = map[kittui.FocusZone]kittui.FocusZone{
+	kittui.ZoneTabs: kittui.ZoneTabs, kittui.ZoneSubtabs: kittui.ZoneTabs, kittui.ZoneSections: kittui.ZoneSubtabs,
+}
+
+// stepLine steps the section line, the sub-tab line, or the tab line with the focus staying on it so the arrows
+// can go on.
+func (m *Model) stepLine(id kittui.ActionID, zone kittui.FocusZone) tea.Cmd {
 	step := 1
 	if id == actLeft {
 		step = -1
 	}
-	if sub {
+	switch zone {
+	case kittui.ZoneSections:
+		return m.stepDetailTab(step)
+	case kittui.ZoneSubtabs:
 		return m.stepTab(step)
 	}
 	cmd := m.enterArea(kittui.StepArea(m.shownAreas(), m.tabArea(), step))
@@ -236,6 +247,8 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	}
 	var cmd tea.Cmd
 	switch {
+	case c.Section != "" && m.area == areaDetail:
+		cmd = m.selectDetailTab(c.Section)
 	case c.Tab != "":
 		cmd = m.openTab(c.Area, c.Tab)
 	case c.Area != m.tabArea() || m.area == areaDetail:
@@ -243,7 +256,9 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	}
 	if m.modal == nil {
 		m.setZone(kittui.ZoneTabs)
-		if c.Tab != "" {
+		if c.Section != "" && m.area == areaDetail {
+			m.setZone(m.sectionZone())
+		} else if c.Tab != "" {
 			m.setZone(kittui.ZoneSubtabs)
 		}
 	}

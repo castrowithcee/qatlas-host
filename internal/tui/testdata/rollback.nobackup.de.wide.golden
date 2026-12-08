@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                ╔═ Zurück auf den Stand davor ═════════════════════════════════╗                            
@@ -15,10 +16,9 @@
 ╰───────────────────────────║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║───────────────────────────╯
 ╭─ Container ───────────────║ verloren.                                                    ║───────────────────────────╮
 │ Keine Container dieses Sta║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                           │
-╰───────────────────────────║ migrierte Daten womöglich nicht.                             ║───────────────────────────╯
-╭─ Changelog ───────────────║ Zeilen 1-6 von 8                                             ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   Quelle example/app      ║ [ nur Version ]  [ enter abbrechen ]                         ║                           │
-│   1.5.0  Spring release  2║ v nur Version  n/esc/enter abbrechen                         ║                           │
-│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
-? Hilfe  k Aktionen                                                                                                18/66
+╰───────────────────────────║ Zeilen 1-5 von 8                                             ║───────────────────────────╯
+╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ [ nur Version ]  [ enter abbrechen ]                         ║                           │
+│   Quelle example/app      ║ v nur Version  n/esc/enter abbrechen                         ║                           │
+│   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
+? Hilfe  k Aktionen                                                                                                17/66

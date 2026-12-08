@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack        ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
@@ -39,9 +40,8 @@
 │   mehr unter https║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
 ╰───────────────────║                                  Stacks in diesen.                           ║───────────────────╯
 ╭─ Geheimnisse ─────║   Netz                                                                       ║───────────────────╮
-│ API_SIGNING_KEY   ║   +          Netz beitreten      Lässt einen Dienst des Stacks seinem Netz   ║                   │
-│ DB_PASSWORD       ║ 1-17 von 27                                                                  ║                   │
-╰───────────────────║                                                                              ║───────────────────╯
-╭─ Webhooks ────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╮
-│ Kein Webhook-Empfä╚══════════════════════════════════════════════════════════════════════════════╝                   │
+│ API_SIGNING_KEY   ║ 1-17 von 27                                                                  ║                   │
+│ DB_PASSWORD       ║                                                                              ║                   │
+╰───────────────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╯
+╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮
 e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

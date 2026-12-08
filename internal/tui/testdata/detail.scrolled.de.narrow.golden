@@ -1,8 +1,10 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
+│   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────╮
 │ Keine Container dieses Stacks.                       │
@@ -11,6 +13,4 @@
 │ APP_VERSION  1.4.2 -> 1.5.0                          │
 │   Quelle example/app                                 │
 │   1.5.0  Spring release  2026-10-29                  │
-│     Adds a dark theme.                               │
-│                                                      │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

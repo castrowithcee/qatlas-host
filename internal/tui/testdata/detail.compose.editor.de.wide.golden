@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-   Übersicht   Update-Regeln   Backup  (Compose)  Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Compose-Dateien                                                                                                       
   Compose führt die Dateien in dieser Reihenfolge zusammen; eine spätere überschreibt eine frühere. K und J verschieben 
@@ -10,7 +11,6 @@
   ─────────────────                                                                                                     
 > compose.yaml                                                                                                          
   compose.prod.yaml                                                                                                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

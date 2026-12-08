@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
@@ -43,5 +44,4 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
 │ Fehler: der Dienst hat die Anfrage abgelehnt: the    │
-│ service is busy                                      │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

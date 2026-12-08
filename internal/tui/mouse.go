@@ -174,7 +174,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 			}
 		}
 	case res.Tab != "":
-		return m.openTab(res.Area, res.Tab)
+		return m.tabClick(res.Area, res.Tab, res.Section)
 	case res.Area != "":
 		return m.areaClick(res.Area)
 	case res.Action != "":

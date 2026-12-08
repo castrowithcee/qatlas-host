@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
-   Overview  (Update rules)  Backup   Compose   Check                           
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Changelog repositories                                                        
   The releases of this repository are shown as the changelog of the variable.   
@@ -8,7 +9,6 @@
   VARIABLE     REPOSITORY                                                       
   ──────────────────────────────────────                                        
 > APP_VERSION  example/app  (suggestion)                                        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

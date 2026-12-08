@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                ╔═ Versionen übernehmen ═══════════════════════════════════════╗                            
@@ -15,10 +16,9 @@
 ╰───────────────────────────║ Quelle mail-relay bei Commit 89abcdef0123: letzter Lauf      ║───────────────────────────╯
 ╭─ Container ───────────────║ erfolgreich, gesund.                                         ║───────────────────────────╮
 │ Keine Container dieses Sta║ Die Fingerabdrücke der Images werden nicht verglichen        ║                           │
-╰───────────────────────────║ (Einstellung promote.compare_images ist aus).                ║───────────────────────────╯
-╭─ Changelog ───────────────║ APP_VERSION: 1.4.2 -> 1.5.0                                  ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   Quelle example/app      ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
-│   1.5.0  Spring release  2║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
-│     Adds a dark theme.    ╚══════════════════════════════════════════════════════════════╝                           │
-? Hilfe  k Aktionen                                                                                                18/66
+╰───────────────────────────║ Zeilen 1-3 von 5                                             ║───────────────────────────╯
+╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+│   Quelle example/app      ║ y ja, ausführen  n/esc/enter abbrechen                       ║                           │
+│   1.5.0  Spring release  2╚══════════════════════════════════════════════════════════════╝                           │
+? Hilfe  k Aktionen                                                                                                17/66

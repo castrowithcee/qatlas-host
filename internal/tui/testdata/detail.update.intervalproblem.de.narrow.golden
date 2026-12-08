@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
-   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                       
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                    
                                                                                 
@@ -15,10 +16,9 @@
                           Abfrage, sonst ignoriert                              
                           [!] Der Abstand ist eine ganze Zahl von Sekunden von  
                           30 bis 86400. - Korrigiere das Feld.                  
-                          ╭────────────────────────────────────────────────────╮
-  Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                         │
-                          ╰────────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

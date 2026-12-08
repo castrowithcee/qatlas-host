@@ -1,13 +1,13 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
-  (Overview)  Update rules   Backup   Compose   Check   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   Restore a backup                                      
                                                         
   BACKUP                     CREATED      SIZE          
   ────────────────────────────────────────────────      
 > 20261023T031000Z-4567cdef  10-23 03:10  11.0 MiB      
-                                                        
                                                         
                                                         
                                                         

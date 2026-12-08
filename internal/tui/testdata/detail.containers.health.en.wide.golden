@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                                                            
@@ -36,5 +37,4 @@
 │   more at https://example.invalid/app/releases                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Secrets ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ API_SIGNING_KEY                                                                                                      │
 e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

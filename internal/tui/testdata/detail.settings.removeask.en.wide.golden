@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                                                            
@@ -14,17 +15,17 @@
 │   1.4.2 -> 1.5.0  update available                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Containers ─────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No containers of this stack.                                                                                         │
-╰───────────────────────────╔═ Remove the settings of a stack ═════════════════════════════╗───────────────────────────╯
-╭─ Changelog ───────────────║ ⚠ Remove all settings of the stack demo-stack?               ║───────────────────────────╮
-│ APP_VERSION  1.4.2 -> 1.5.║                                                              ║                           │
-│   source example/app      ║ A commit deletes the settings file of the stack, with update ║                           │
-│   1.5.0  Spring release  2║ rules, backup, compose files and check, and is pushed to its ║                           │
-│     Adds a dark theme.    ║ remote. Afterwards the stack is deployed but never updated.  ║                           │
-│                           ║                                                              ║                           │
-│     - faster start        ║ [ yes, do it ]  [ enter cancel ]                             ║                           │
-│     - fixes the upload lim║ y yes, do it  n/esc/enter cancel                             ║                           │
-│   1.4.3  2026-10-20       ╚══════════════════════════════════════════════════════════════╝                           │
+│ No containers of this stac╔═ Remove the settings of a stack ═════════════════════════════╗                           │
+╰───────────────────────────║ ⚠ Remove all settings of the stack demo-stack?               ║───────────────────────────╯
+╭─ Changelog ───────────────║                                                              ║───────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.║ A commit deletes the settings file of the stack, with update ║                           │
+│   source example/app      ║ rules, backup, compose files and check, and is pushed to its ║                           │
+│   1.5.0  Spring release  2║ remote. Afterwards the stack is deployed but never updated.  ║                           │
+│     Adds a dark theme.    ║                                                              ║                           │
+│                           ║ [ yes, do it ]  [ enter cancel ]                             ║                           │
+│     - faster start        ║ y yes, do it  n/esc/enter cancel                             ║                           │
+│     - fixes the upload lim╚══════════════════════════════════════════════════════════════╝                           │
+│   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
 │   more at https://example.invalid/app/releases                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -36,5 +37,4 @@
 │ No webhook receiver is set up. Set it up under Settings, Webhooks.                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ A grant applies to the user and to every agent working under the account of the user.                                │
-? help  k actions                                                                                                  34/66
+? help  k actions                                                                                                  33/66

@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
@@ -20,5 +21,4 @@
 │ APP_VERSION  1.4.2 -> 1.5.╚══════════════════════════════════════════════════════════════╝                           │
 │   Quelle example/app                                                                                                 │
 │   1.5.0  Spring release  2026-10-29                                                                                  │
-│     Adds a dark theme.                                                                                               │
-? Hilfe  k Aktionen                                                                                                18/66
+? Hilfe  k Aktionen                                                                                                17/66

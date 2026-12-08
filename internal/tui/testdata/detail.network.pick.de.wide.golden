@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Dem Proxy-Netz beitreten                                                                                              
                                                                                                                         
@@ -8,7 +9,6 @@
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 > app                                                                                                                   
   sniffer  Kann nicht beitreten: service sniffer of stack demo-stack uses network_mode: host, so it has no network of i…
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

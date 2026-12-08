@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
-  (Overview)  Update rules   Backup   Compose   Check   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
   ╔═ Create data directories ════════════════════════╗  
   ║ ⚠ Create the missing data directories of the     ║  
@@ -19,6 +20,5 @@
   ║                                                  ║  
   ║ [ yes, with sudo ]  [ enter cancel ]             ║  
   ║ y yes, with sudo  n/esc/enter cancel             ║  
-  ╚══════════════════════════════════════════════════╝  
-[ F2 save ]  [ esc discard ]                            
+[ ╚══════════════════════════════════════════════════╝  
 ? help  k actions                                       

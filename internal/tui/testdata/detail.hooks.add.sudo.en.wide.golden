@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                                                            
@@ -26,17 +27,17 @@
 │     - fixes the upload limit                                                                                         │
 │   1.4.3  2026-10-20                                                                                                  │
 │     Fixes a crash on empty input.                                                                                    │
-│   more at https://example.invalid/app/releases                                                                       │
-╰───────────────────────────╔═ Add a webhook ══════════════════════════════════════════════╗───────────────────────────╯
-╭─ Secrets ─────────────────║ ⚠ Give the stack demo-stack a webhook?                       ║───────────────────────────╮
-│ API_SIGNING_KEY           ║                                                              ║                           │
-│ DB_PASSWORD               ║ A secret address is created. It is shown once after this and ║                           │
-╰───────────────────────────║ cannot be read again.                                        ║───────────────────────────╯
-╭─ Webhooks ────────────────║ $ sudo qhost hook add --output json -- demo-stack            ║───────────────────────────╮
-│ No webhook for this stack.║                                                              ║                           │
-╰───────────────────────────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────────────────────────╯
-╭─ Grants ──────────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╮
-│ A grant applies to the use╚══════════════════════════════════════════════════════════════╝                           │
+│   more at https://example.╔═ Add a webhook ══════════════════════════════════════════════╗                           │
+╰───────────────────────────║ ⚠ Give the stack demo-stack a webhook?                       ║───────────────────────────╯
+╭─ Secrets ─────────────────║                                                              ║───────────────────────────╮
+│ API_SIGNING_KEY           ║ A secret address is created. It is shown once after this and ║                           │
+│ DB_PASSWORD               ║ cannot be read again.                                        ║                           │
+╰───────────────────────────║ $ sudo qhost hook add --output json -- demo-stack            ║───────────────────────────╯
+╭─ Webhooks ────────────────║                                                              ║───────────────────────────╮
+│ No webhook for this stack.║ [ yes, with sudo ]  [ enter cancel ]                         ║                           │
+╰───────────────────────────║ y yes, with sudo  n/esc/enter cancel                         ║───────────────────────────╯
+╭─ Grants ──────────────────╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+│ A grant applies to the user and to every agent working under the account of the user.                                │
 │ No grants for this stack.                                                                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
@@ -60,5 +61,4 @@
 │ Update  works, automatic                                                                                             │
 │   the maintenance window updates APP_VERSION by itself                                                               │
 │ Rollback with data  works                                                                                            │
-│   a failed run goes back to the previous commit and restores the backup it made before the change                    │
-? help  k actions                                                                                                  58/66
+? help  k actions                                                                                                  57/66

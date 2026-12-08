@@ -1,9 +1,9 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
-│   20261029T020000Z-00000010                          │
 │   compose pull failed: registry unreachable          │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Funktionen ─────────────────────────────────────────╮

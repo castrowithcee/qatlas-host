@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-   Overview  (Update rules)  Backup   Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
                                                                                                                         
@@ -32,9 +33,8 @@
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Release lines          │ APP_VERSION → minor                                                                         │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
-                         ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Promote source         │ mail-relay                                                                                  │
-                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
+                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 enter choose  F2 save  esc discard  ? help  k actions                           tab next field  shift+tab previous field

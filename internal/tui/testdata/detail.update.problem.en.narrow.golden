@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
-   Overview  (Update rules)  Backup   Compose   Check                           
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
                                                                                 
@@ -18,7 +19,6 @@
                          [!] The observation time is a whole number of minutes  
                          from 0 to 1440. - Correct the field.                   
   …                                                                             
-                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 F2 save  esc discard  F9 help  F4 actions                         tab next field

@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
-  (Overview)  Update rules   Backup   Compose   Check   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
   ╔═ Take over versions ═════════════════════════════╗  
@@ -15,10 +16,9 @@
 ╰─║ Source mail-relay at commit 89abcdef0123: last   ║─╯
 ╭─║ run succeeded, healthy.                          ║─╮
 │ ║ The image fingerprints are not compared (setting ║ │
-╰─║ promote.compare_images is off).                  ║─╯
-╭─║ APP_VERSION: 1.4.2 -> 1.5.0                      ║─╮
-│ ║                                                  ║ │
+╰─║ lines 1-3 of 5                                   ║─╯
+╭─║                                                  ║─╮
 │ ║ [ yes, do it ]  [ enter cancel ]                 ║ │
 │ ║ y yes, do it  n/esc/enter cancel                 ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-? help  k actions                                  18/72
+? help  k actions                                  17/72

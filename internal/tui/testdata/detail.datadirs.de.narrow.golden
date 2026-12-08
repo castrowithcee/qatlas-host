@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
@@ -20,5 +21,4 @@
 │ APP_VERSION  example/app                             │
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
-╭─ Container ──────────────────────────────────────────╮
 D Datenordner anlegen  q Beenden  ? Hilfe  k Aktionen   

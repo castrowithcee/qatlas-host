@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:00  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
                  [ s Einstellungen entfernen ] [ o Log ]
   mail-relay                                            
@@ -43,5 +44,4 @@
 │ Keine Backups.                                       │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Letzte Läufe ───────────────────────────────────────╮
-│ erfolgreich  10-28 03:10  poll  31s                  │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

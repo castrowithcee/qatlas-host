@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
-   Übersicht   Update-Regeln   Backup  (Compose)  Prüfung                       
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Compose-Dateien eines Stacks                                                  
                                                                                 
@@ -15,7 +16,6 @@
         ║ [ enter schließen ]                                          ║        
         ║ n/esc/enter schließen                                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

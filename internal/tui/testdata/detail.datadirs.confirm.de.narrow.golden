@@ -1,22 +1,22 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
-  Datenordner anlegen                                   
   ╔═ Datenordner anlegen ════════════════════════════╗  
   ║ ⚠ Die fehlenden Datenordner des Stacks demo-     ║  
   ║   stack anlegen und ihn ausrollen?               ║  
   ║                                                  ║  
   ║ Es werden nur die unten genannten Ordner mit     ║  
-  ║ diesem Besitzer und Modus angelegt. Vorhandene   ║═╗
-> ║ Ordner bleiben unverändert. Danach wird ein Lauf ║ ║
-  ║ des Stacks gestartet.                            ║═╝
-  ║ Stack-Ordner: /srv/stacks/demo-stack             ║r 
-  ║ Besitzer: 1000:1000                              ║  
-  ║ Modus: 0750                                      ║─╮
-  ║   data/db                                        ║ │
-  ║   data/files                                     ║─╯
-  ║                                                  ║  
+  ║ diesem Besitzer und Modus angelegt. Vorhandene   ║  
+  ║ Ordner bleiben unverändert. Danach wird ein Lauf ║═╗
+> ║ des Stacks gestartet.                            ║ ║
+  ║ Stack-Ordner: /srv/stacks/demo-stack             ║═╝
+  ║ Besitzer: 1000:1000                              ║r 
+  ║ Modus: 0750                                      ║  
+  ║   data/db                                        ║─╮
+  ║   data/files                                     ║ │
+  ║                                                  ║─╯
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  
   ╚══════════════════════════════════════════════════╝  

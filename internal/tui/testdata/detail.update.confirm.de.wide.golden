@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                                                            
                                                                                                                         
@@ -13,18 +14,18 @@
 > Obergrenze              ║ major                                                                                    ▾ ║
                           ╚════════════════════════════════════════════════════════════════════════════════════════════╝
                           der größte Versionssprung, der von selbst erfolgt; major folgt immer der neuesten Version,    
-                          auch über Major-Grenzen (ein einzelner Sprung: Auf neueste aktualisieren in der Stack-Ansicht)
-                          ╭─╔═ Update-Regeln eines Stacks ═════════════════════════════════╗───────────────────────────╮
-  Major-Sprung            │ ║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║                         ▾ │
-                          ╰─║                                                              ║───────────────────────────╯
-                          ╭─║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────────────────────────╮
-  Beobachtung (Minuten)   │ ║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║                           │
-                          ╰─║ Update.                                                      ║───────────────────────────╯
-                          ╭─║ ! update.ceiling: "patch" -> "major"                         ║───────────────────────────╮
-  Höchstdauer eines Laufs │ ║                                                              ║                           │
-                          ╰─║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────────────────────────╯
-                          ╭─║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╮
-  Auslöser                │ ╚══════════════════════════════════════════════════════════════╝                         ▾ │
+                          au╔═ Update-Regeln eines Stacks ═════════════════════════════════╗sieren in der Stack-Ansicht)
+                          ╭─║ ⚠ Die Update-Regeln des Stacks demo-stack speichern?         ║───────────────────────────╮
+  Major-Sprung            │ ║                                                              ║                         ▾ │
+                          ╰─║ Im Stack-Repository entsteht ein Commit mit den neuen Regeln ║───────────────────────────╯
+                          ╭─║ und wird zum Remote gepusht. Die Regeln wirken beim nächsten ║───────────────────────────╮
+  Beobachtung (Minuten)   │ ║ Update.                                                      ║                           │
+                          ╰─║ ! update.ceiling: "patch" -> "major"                         ║───────────────────────────╯
+                          ╭─║                                                              ║───────────────────────────╮
+  Höchstdauer eines Laufs │ ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║                           │
+                          ╰─║ y ja, ausführen  n/esc/enter abbrechen                       ║───────────────────────────╯
+                          ╭─╚══════════════════════════════════════════════════════════════╝───────────────────────────╮
+  Auslöser                │ Wartungsfenster                                                                          ▾ │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Abstand (Sekunden)      │ 60                                                                                         │
@@ -33,7 +34,6 @@
   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                                                 │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     

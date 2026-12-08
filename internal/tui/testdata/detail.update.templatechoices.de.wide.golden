@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
-   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Tag-Filter                                                                                                            
                                                                                                                         
@@ -20,7 +21,6 @@
            ║   Mit Präfix (v1.2.3)             ║                                                                        
            ║   Mit Endung (1.2.3-alpine)       ║                                                                        
            ╚═══════════════════════════════════╝                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,24 +1,24 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
-  (Overview)  Update rules   Backup   Compose   Check                           
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
          [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                    
                                                                                 
-  mode      automatic                                                           
-  state ╔═ Withdraw a grant ═══════════════════════════════════════════╗        
-  findin║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║        
-        ║   stack)?                                                    ║        
-╭─ Image║                                                              ║───────╮
-│ APP_VE║ The user and every agent under the account need sudo for     ║       │
-│   1.4.║ this again.                                                  ║       │
-╰───────║ $ sudo qhost grant remove --confirm --output json --         ║───────╯
-╭─ Conta║   g-0a1b2c3d                                                 ║───────╮
-│ No con║                                                              ║       │
-╰───────║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
-╭─ Chang║ y yes, with sudo  n/esc/enter cancel                         ║───────╮
-│ APP_VE╚══════════════════════════════════════════════════════════════╝       │
+  mode  ╔═ Withdraw a grant ═══════════════════════════════════════════╗        
+  state ║ ⚠ Withdraw the grant of ada to restart the stack (demo-      ║        
+  findin║   stack)?                                                    ║        
+        ║                                                              ║        
+╭─ Image║ The user and every agent under the account need sudo for     ║───────╮
+│ APP_VE║ this again.                                                  ║       │
+│   1.4.║ $ sudo qhost grant remove --confirm --output json --         ║       │
+╰───────║   g-0a1b2c3d                                                 ║───────╯
+╭─ Conta║                                                              ║───────╮
+│ No con║ [ yes, with sudo ]  [ enter cancel ]                         ║       │
+╰───────║ y yes, with sudo  n/esc/enter cancel                         ║───────╯
+╭─ Chang╚══════════════════════════════════════════════════════════════╝───────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   source example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-? help  k actions                                                          18/69
+? help  k actions                                                          17/69

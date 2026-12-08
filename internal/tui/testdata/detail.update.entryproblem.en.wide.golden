@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-   Overview  (Update rules)  Backup   Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Changelog repositories                                                                                                
                                                                                                                         
@@ -12,7 +13,6 @@
              ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════╝
              owner/name on GitHub                                                                                       
              [!] Use a GitHub repository as owner/name. - Correct the field.                                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

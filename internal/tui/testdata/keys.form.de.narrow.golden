@@ -1,39 +1,39 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
-  Übersicht Update-Regeln(Backup)Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  Übersicht Update-Regeln ▸Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
   Backup eines Stacks                                   
                                                         
   Backup des Stacks demo-stack. Update-Regeln, Prüfung  
   und Compose-Dateien bleiben unverändert.              
                                                         
-                     ╔═════════════════════════════════╗
-> ╔═ Aktionen ═══════════════════════════════════════╗ ║
-  ║ / suchen…                                        ║ ║
-  ║                                                  ║═╝
-  ║ Dieser Bildschirm                                ║  
+  ╔═ Aktionen ═══════════════════════════════════════╗═╗
+> ║ / suchen…                                        ║ ║
+  ║                                                  ║ ║
+  ║ Dieser Bildschirm                                ║═╝
   ║ > F2         speichern                           ║  
   ║ >            Speichert Ihre Änderungen.          ║  
   ║   tab        nächstes Feld                       ║  
-  ║              Wechselt zum nächsten Feld des      ║─╮
-  ║              Formulars.                          ║ │
-  ║   shift+tab  voriges Feld                        ║─╯
-  ║              Wechselt zum vorigen Feld des       ║─╮
-  ║              Formulars.                          ║ │
+  ║              Wechselt zum nächsten Feld des      ║  
+  ║              Formulars.                          ║─╮
+  ║   shift+tab  voriges Feld                        ║ │
+  ║              Wechselt zum vorigen Feld des       ║─╯
+  ║              Formulars.                          ║─╮
   ║                                                  ║ │
   ║ Überall                                          ║ │
-  ║   ?/F9       Hilfe                               ║─╯
-  ║              Öffnet die Hilfe mit Themen und den ║─╮
-  ║              Tasten dieses Bildschirms.          ║ │
-  ║   :          Befehle                             ║─╯
-  ║              Öffnet die Befehlszeile, um einen   ║─╮
-  ║              Befehl über seinen Namen            ║ │
+  ║   ?/F9       Hilfe                               ║ │
+  ║              Öffnet die Hilfe mit Themen und den ║─╯
+  ║              Tasten dieses Bildschirms.          ║─╮
+  ║   :          Befehle                             ║ │
+  ║              Öffnet die Befehlszeile, um einen   ║─╯
+  ║              Befehl über seinen Namen            ║─╮
   ║              auszuführen.                        ║ │
-  ║   F3         laufende Arbeit                     ║─╯
-  ║              Listet die laufende Arbeit und wie  ║─╮
-  ║              die letzte Arbeit endete.           ║ │
-  ║   ctrl+c     Beenden                             ║─╯
-  ║              Beendet das Programm sofort, ohne   ║  
+  ║   F3         laufende Arbeit                     ║ │
+  ║              Listet die laufende Arbeit und wie  ║─╯
+  ║              die letzte Arbeit endete.           ║─╮
+  ║   ctrl+c     Beenden                             ║ │
+  ║              Beendet das Programm sofort, ohne   ║─╯
   ║              Rückfrage.                          ║  
   ║                                                  ║  
   ║ enter ausführen  / Suchen  esc/k Schließen       ║  

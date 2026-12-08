@@ -1,6 +1,7 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   ⚠ Die Image-Versionen von demo-stack auf die setzen,  
@@ -17,7 +18,6 @@
   Die Fingerabdrücke der Images werden nicht verglichen 
   (Einstellung promote.compare_images ist aus).         
   APP_VERSION: 1.4.2 -> 1.5.0                           
-                                                        
                                                         
                                                         
                                                         

@@ -1,24 +1,24 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
                                                         
-  Modus    automatisch                                  
   ╔═ Erledigt ═══════════════════════════════════════╗  
   ║ Datenordner für den Stack demo-stack angelegt.   ║  
   ║                                                  ║  
-╭─║ angelegt: data/db                                ║─╮
-│ ║ Elternordner: data                               ║ │
+  ║ angelegt: data/db                                ║  
+╭─║ Elternordner: data                               ║─╮
 │ ║ bereits vorhanden: data/files                    ║ │
 │ ║ Lauf 20261031T100000Z-demo-stack bei Commit      ║ │
 │ ║ 222222222222 gestartet                           ║ │
 │ ║                                                  ║ │
-╰─║ [ enter schließen ]                              ║─╯
-╭─║ n/esc/enter schließen                            ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
+│ ║ [ enter schließen ]                              ║ │
+╰─║ n/esc/enter schließen                            ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ APP_VERSION  example/app                             │
 │   1.4.2 -> 1.5.0  Update verfügbar                   │
 ╰──────────────────────────────────────────────────────╯
-╭─ Container ──────────────────────────────────────────╮
-? Hilfe  k Aktionen                                18/79
+? Hilfe  k Aktionen                                17/79

@@ -1,24 +1,24 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
-  (Overview)  Update rules   Backup   Compose   Check                           
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
          [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                    
                                                                                 
   mode      automatic                                                           
-  state     deployed                                                            
-  findin╔═ Remove the settings of a stack ═════════════════════════════╗        
-        ║ ⚠ Remove all settings of the stack demo-stack?               ║        
-╭─ Image║                                                              ║───────╮
-│ APP_VE║ A commit deletes the settings file of the stack, with update ║       │
-│   1.4.║ rules, backup, compose files and check, and is pushed to its ║       │
-╰───────║ remote. Afterwards the stack is deployed but never updated.  ║───────╯
-╭─ Conta║                                                              ║───────╮
-│ No con║ [ yes, do it ]  [ enter cancel ]                             ║       │
-╰───────║ y yes, do it  n/esc/enter cancel                             ║───────╯
-╭─ Chang╚══════════════════════════════════════════════════════════════╝───────╮
+  state ╔═ Remove the settings of a stack ═════════════════════════════╗        
+  findin║ ⚠ Remove all settings of the stack demo-stack?               ║        
+        ║                                                              ║        
+╭─ Image║ A commit deletes the settings file of the stack, with update ║───────╮
+│ APP_VE║ rules, backup, compose files and check, and is pushed to its ║       │
+│   1.4.║ remote. Afterwards the stack is deployed but never updated.  ║       │
+╰───────║                                                              ║───────╯
+╭─ Conta║ [ yes, do it ]  [ enter cancel ]                             ║───────╮
+│ No con║ y yes, do it  n/esc/enter cancel                             ║       │
+╰───────╚══════════════════════════════════════════════════════════════╝───────╯
+╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
 │   source example/app                                                         │
 │   1.5.0  Spring release  2026-10-29                                          │
-│     Adds a dark theme.                                                       │
-? help  k actions                                                          18/68
+? help  k actions                                                          17/68

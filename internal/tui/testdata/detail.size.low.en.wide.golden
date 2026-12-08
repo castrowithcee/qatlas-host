@@ -1,10 +1,9 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
-│ 20261030T140100Z-0123abcd                                                                                            │
-│   10-30 14:01  12.0 MiB                                                                                              │
 │ 20261023T031000Z-4567cdef                                                                                            │
 │   10-23 03:10  11.0 MiB                                                                                              │
 │ 20261016T031000Z-89abcdef                                                                                            │
@@ -21,4 +20,5 @@
 │ Measured 10-30 14:30                                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Last runs ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│ succeeded  10-30 14:02  update  48s                                                                                  │
 e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

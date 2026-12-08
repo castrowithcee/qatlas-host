@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
                              [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                    
@@ -20,5 +21,4 @@
 │ demo-stack-db-1  ungesund                                                    │
 │   example.invalid/db:16  1m                                                  │
 │   Kommando: pg_isready -h localhost                                          │
-│   letztes Ergebnis 2030-01-02 03:04:06, Exit-Code 1: localhost:5432 - no re… │
 G Registries prüfen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                

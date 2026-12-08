@@ -15,25 +15,26 @@ func wantZone(t *testing.T, m *Model, want kittui.FocusZone) {
 }
 
 // Tab walks the zones of a list, a text view and a log with wrap-around, and shift+tab walks back. The sub-tab line
-// of the area, or the pages of the stack detail, stand between the tab line and the content.
+// of the area, and in the stack detail the section line of its pages, stand between the tab line and the content.
 func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 	views := map[string]struct {
 		model   func(t *testing.T) *Model
 		content kittui.FocusZone
 		subtabs bool
+		pages   bool
 	}{
-		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows, true},
+		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows, true, false},
 		"text": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
 			send(m, "enter")
 			return m
-		}, kittui.ZoneDetail, true},
+		}, kittui.ZoneDetail, true, true},
 		"run log": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 			send(m, "go:runs", "down", "enter")
 			return m
-		}, kittui.ZoneRows, true},
-		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, true},
+		}, kittui.ZoneRows, true, false},
+		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, true, false},
 	}
 	for name, v := range views {
 		t.Run(name, func(t *testing.T) {
@@ -41,6 +42,9 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 			cycle := []kittui.FocusZone{v.content, kittui.ZoneTabs, v.content}
 			if v.subtabs {
 				cycle = []kittui.FocusZone{v.content, kittui.ZoneTabs, kittui.ZoneSubtabs, v.content}
+			}
+			if v.pages {
+				cycle = []kittui.FocusZone{v.content, kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, v.content}
 			}
 			wantZone(t, m, v.content)
 			for _, z := range cycle[1:] {

@@ -53,7 +53,7 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 			zone kittui.FocusZone
 		}{
 			"list": {nil, kittui.ZoneRows},
-			// The detail of a stack, back to the tab line; its pages stand on the sub-tab line below.
+			// The detail of a stack, back to the tab line; its pages stand on the section line below the sub-tabs.
 			"text": {[]string{"down", "down", "enter", "tab"}, kittui.ZoneDetail},
 			"log":  {[]string{"go:runs"}, kittui.ZoneRows},
 		} {
@@ -63,9 +63,13 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 				send(m, "down", "enter", "tab") // open a run log, back to the tab line
 			}
 			wantZone(t, m, kittui.ZoneTabs)
-			// The sub-tab line lies between the tab line and the content.
+			// The sub-tab line (and in the detail the section line) lies between the tab line and the content.
 			send(m, key)
 			wantZone(t, m, kittui.ZoneSubtabs)
+			if name == "text" {
+				send(m, key)
+				wantZone(t, m, kittui.ZoneSections)
+			}
 			send(m, key)
 			wantZone(t, m, v.zone)
 		}
@@ -131,7 +135,9 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	}
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneDetail)
-	// The pages of the detail stand on the sub-tab line between the text and the tab line.
+	// The pages of the detail stand on the section line between the text and the sub-tab line.
+	send(m, "up")
+	wantZone(t, m, kittui.ZoneSections)
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	send(m, "up")

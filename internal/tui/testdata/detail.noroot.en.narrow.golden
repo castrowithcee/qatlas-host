@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
-  (Overview)  Update rules   Backup   Compose   Check   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                            
@@ -43,5 +44,4 @@
 ╭─ Last runs ──────────────────────────────────────────╮
 │ succeeded  10-30 14:02  update  48s                  │
 │   20261030T140200Z-0000000c                          │
-│ failed  10-29 02:00  poll  850ms                     │
 G check registries  R reload  q quit  ? help  k actions 

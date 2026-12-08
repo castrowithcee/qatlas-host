@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ demo-stack auf die Version 2.0.0 aktualisieren?                             
                                                                                 
@@ -20,5 +21,4 @@
     APP_VERSION  1.5.0 -> 2.0.0                                                 
       Quelle example/app                                                        
       2.0.0  Big release                                                        
-        mehr unter https://example.invalid/app/releases/2.0.0                   
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/22
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  18/22

@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
-   Übersicht   Update-Regeln   Backup   Compose  (Prüfung)                      
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   Backup   Compose   ▸Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                          
                                                                                 
@@ -15,10 +16,9 @@
                              muss, 100 bis 599; Standard 200.                   
                              [!] Der Status ist eine ganze Zahl von 100 bis 599.
                              Korrigiere das Feld.                               
-                             ╭─────────────────────────────────────────────────╮
-  Bereit innerhalb           │ 5m                                              │
-                             ╰─────────────────────────────────────────────────╯
   …                                                                             
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 F2 Speichern  esc verwerfen  F9 Hilfe  F4 Aktionen             tab Nächstes Feld

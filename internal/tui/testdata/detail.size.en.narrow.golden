@@ -1,10 +1,9 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
-  (Overview)  Update rules   Backup   Compose   Check   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
-│ 20261016T031000Z-89abcdef                            │
-│   0 B  incomplete                                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Size ───────────────────────────────────────────────╮
 │ Data (data/): 12.0 MiB                               │
@@ -21,4 +20,5 @@
 │   20261030T140200Z-0000000c                          │
 │ failed  10-29 02:00  poll  850ms                     │
 │   20261029T020000Z-00000010                          │
+│   compose pull failed: registry unreachable          │
 G check registries  R reload  q quit  ? help  k actions 

@@ -11,8 +11,8 @@ import (
 // The tab line shows the Overview, one area for each part of qhost that has a page, and the Platform. The screens
 // of the interface (Model.area) stand under them as sub-tabs: Stacks, Runs, Containers, Proposals and the Settings
 // pages of the deploy service instances under Deployment, the System pages under Host and the other Settings pages
-// under Platform. The Overview is a screen and an area alike; the stack detail stands under the area it was opened
-// from.
+// under Platform. The Overview is a screen and an area alike; the stack detail stands under Deployment > Stacks
+// with its pages as sections, whichever screen it was opened from.
 const (
 	areaHost       kittui.AreaID = "host"
 	areaDeployment kittui.AreaID = "deployment"
@@ -75,8 +75,6 @@ func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 			return areaDeployment
 		}
 		return areaPlatform
-	case areaDetail:
-		return m.areaOf(m.detailOrigin())
 	}
 	return areaDeployment
 }
@@ -129,8 +127,6 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 // changes of the open form are asked about first.
 func (m *Model) openTab(area kittui.AreaID, tab kittui.TabID) tea.Cmd {
 	switch screen := screenOf(area, tab); {
-	case m.area == areaDetail && area == m.tabArea():
-		return m.selectDetailTab(tab)
 	case m.area == areaSettings && screen == areaSettings && area == m.tabArea():
 		return m.selectTab(tab)
 	case m.area == areaSystem && screen == areaSystem:
@@ -166,9 +162,6 @@ func (m *Model) showTab(area kittui.AreaID, tab kittui.TabID, onTab bool) tea.Cm
 
 // stepTab shows the sub-tab step places after the one shown, with wrap-around.
 func (m *Model) stepTab(step int) tea.Cmd {
-	if m.area == areaDetail {
-		return m.stepDetailTab(step)
-	}
 	for _, a := range m.shownAreas() {
 		if a.ID == m.tabArea() && len(a.Tabs) > 0 {
 			return m.openTab(a.ID, kittui.StepTab(a, m.activeTab(), step))

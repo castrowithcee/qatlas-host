@@ -67,7 +67,7 @@ var (
 
 func newSettingsModel(t *testing.T, b *fakeBackend) *Model {
 	t.Helper()
-	return newTestModel(t, i18n.English, b, wideWidth, 40)
+	return newTestModel(t, i18n.English, b, wideWidth, 41) // one row more for the section line of the stack detail
 }
 
 // sendHidden sends keys and checks after each that no screen shows a hidden value.

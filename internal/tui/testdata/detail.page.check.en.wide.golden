@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
->  Overview   Update rules   Backup   Compose  (Check)                                                                  
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+>  Overview   Update rules   Backup   Compose   ▸Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Check of a stack                                                                                                      
                                                                                                                         
@@ -34,7 +35,6 @@
   Ready within                │ 5m                                                                                     │
                               ╰────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 ← previous page  → next page  e update rules  b backup  p compose  esc back  R reload  q quit  ? help  k actions        

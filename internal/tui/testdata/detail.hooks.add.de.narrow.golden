@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
    ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
@@ -26,17 +27,17 @@
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
 │     Fixes a crash on empty input.                    │
-│   mehr unter https://example.invalid/app/releases    │
-╰─╔═ Webhook anlegen ════════════════════════════════╗─╯
-╭─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╮
-│ ║                                                  ║ │
+│ ╔═ Webhook anlegen ════════════════════════════════╗ │
+╰─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╯
+╭─║                                                  ║─╮
 │ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
-╰─║ danach einmal gezeigt und ist nicht wieder       ║─╯
-╭─║ lesbar.                                          ║─╮
-│ ║                                                  ║ │
-╰─║ [ ja, ausführen ]  [ enter abbrechen ]           ║─╯
-╭─║ y ja, ausführen  n/esc/enter abbrechen           ║─╮
-│ ╚══════════════════════════════════════════════════╝ │
+│ ║ danach einmal gezeigt und ist nicht wieder       ║ │
+╰─║ lesbar.                                          ║─╯
+╭─║                                                  ║─╮
+│ ║ [ ja, ausführen ]  [ enter abbrechen ]           ║ │
+╰─║ y ja, ausführen  n/esc/enter abbrechen           ║─╯
+╭─╚══════════════════════════════════════════════════╝─╮
+│ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
 │ Keine Freigaben für diesen Stack.                    │
 ╰──────────────────────────────────────────────────────╯
@@ -60,5 +61,4 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
 │   the maintenance window updates APP_VERSION by      │
-│   itself                                             │
-? Hilfe  k Aktionen                                58/71
+? Hilfe  k Aktionen                                57/71

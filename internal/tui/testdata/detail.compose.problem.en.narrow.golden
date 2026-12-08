@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
-   Overview   Update rules   Backup  (Compose)  Check                           
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   Overview   Update rules   Backup   ▸Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Compose files of a stack                                                      
                                                                                 
@@ -13,7 +14,6 @@
         in merge order, relative to the stack folder; empty uses the files      
         Compose finds itself                                                    
         [!] A stack has at most 16 compose files. - Correct the field.          
-                                                                                
                                                                                 
                                                                                 
                                                                                 

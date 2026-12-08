@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
-   Overview   Update rules  (Backup)  Compose   Check                                                                   
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   Overview   Update rules   ▸Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup of a stack                                                                                                     
                                                                                                                         
@@ -13,19 +14,18 @@
   Data directories       │ data/db                                                                                     │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Volumes                │  [x] app-data  [x] old-volume (!)  [ ] db-data                                              │
-                         ╰──╔═ Backup of a stack ══════════════════════════════════════════╗───────────────────────────╯
-                         ╭──║ ⚠ Save the backup of the stack demo-stack?                   ║───────────────────────────╮
-  Command                │ p║                                                              ║                           │
-                         ╰──║ A commit with the new settings is created in the stack       ║───────────────────────────╯
-                         ╔══║ repository and pushed to its remote. The backup acts on the  ║═══════════════════════════╗
-> Keep (number)          ║ 4║ next update.                                                 ║                           ║
-                         ╚══║ backup.retention.keep: 3 -> 4                                ║═══════════════════════════╝
-                         the║                                                              ║ set                        
-                         ╭──║ [ yes, do it ]  [ enter cancel ]                             ║───────────────────────────╮
-  Maximum age (days)     │ 3║ y yes, do it  n/esc/enter cancel                             ║                           │
-                         ╰──╚══════════════════════════════════════════════════════════════╝───────────────────────────╯
-                                                                                                                        
+  Volumes                │  ╔═ Backup of a stack ══════════════════════════════════════════╗                           │
+                         ╰──║ ⚠ Save the backup of the stack demo-stack?                   ║───────────────────────────╯
+                         ╭──║                                                              ║───────────────────────────╮
+  Command                │ p║ A commit with the new settings is created in the stack       ║                           │
+                         ╰──║ repository and pushed to its remote. The backup acts on the  ║───────────────────────────╯
+                         ╔══║ next update.                                                 ║═══════════════════════════╗
+> Keep (number)          ║ 4║ backup.retention.keep: 3 -> 4                                ║                           ║
+                         ╚══║                                                              ║═══════════════════════════╝
+                         the║ [ yes, do it ]  [ enter cancel ]                             ║ set                        
+                         ╭──║ y yes, do it  n/esc/enter cancel                             ║───────────────────────────╮
+  Maximum age (days)     │ 3╚══════════════════════════════════════════════════════════════╝                           │
+                         ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                                                                                                                         
                                                                                                                         
                                                                                                                         

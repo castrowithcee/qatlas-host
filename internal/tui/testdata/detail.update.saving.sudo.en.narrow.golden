@@ -1,6 +1,7 @@
 ◆ qhost         ⠋ Saving and pushing to example.test 0:03 +1  v1.2.3  [esc] back
    ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
-   Overview  (Update rules)  Backup   Compose   Check                           
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   Overview   ▸Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                       
                                                                                 
@@ -18,7 +19,6 @@
   Ceiling                │ patch                                             ▾ │
                          ╰─────────────────────────────────────────────────────╯
   …                                                                             
-                                                                                
                                                                                 
 [ F2 save ]  [ esc discard ]                                                    
 enter choose  F2 save  esc discard  ? help  k actions             tab next field

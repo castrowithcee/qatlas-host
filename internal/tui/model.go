@@ -896,6 +896,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 
 // above is the zone over the content: the sub-tab line where the screen leads to it, else the tab line.
 func (m *Model) above() kittui.FocusZone {
+	if slices.Contains(m.zones(), m.sectionZone()) {
+		return m.sectionZone()
+	}
 	if slices.Contains(m.zones(), kittui.ZoneSubtabs) {
 		return kittui.ZoneSubtabs
 	}
@@ -994,8 +997,9 @@ func (m *Model) zones() []kittui.FocusZone {
 	case m.area == areaOverview:
 		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
+	case m.area == areaDetail && m.pick == nil:
+		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneSections, kittui.ZoneDetail}
 	case m.area == areaSettings && m.set.activeList() == nil,
-		m.area == areaDetail && m.pick == nil,
 		m.area == areaStacks && m.set.keyOpen,
 		m.area == areaContainers && m.ctv.open,
 		m.area == areaProposals && m.pv.open:
@@ -1028,7 +1032,7 @@ func (m *Model) setZone(z kittui.FocusZone) {
 	}
 	for _, l := range lists {
 		if l != nil {
-			l.SetFocused(z != kittui.ZoneTabs && z != kittui.ZoneSubtabs)
+			l.SetFocused(z != kittui.ZoneTabs && z != kittui.ZoneSubtabs && z != kittui.ZoneSections)
 		}
 	}
 	// Of the engine sections only the marked one shows its cursor, so the screen never shows two.
@@ -1184,7 +1188,7 @@ func (m *Model) frameSpec() kittui.FrameSpec {
 	icons := iconsFor(m.prefs.Icons)
 	spec := kittui.FrameSpec{
 		Width: m.width, Height: m.height, Product: productName, Icon: icons.logo, Status: m.marks(),
-		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
+		Areas: m.frameAreas(icons), Nav: navForm(m.prefs.Navigation), ActiveArea: m.tabArea(), ActiveTab: m.activeTab(), ActiveSection: m.activeSection(), Focus: m.frameFocus(), PathFocusArea: m.pathFocusArea(), Input: m.input(),
 		Message: m.message(), Footer: append(m.footer(), m.helpHint()), Bar: m.barActions(),
 		Usage: m.usage.values, FooterRows: m.footerRows(),
 	}
@@ -1384,7 +1388,7 @@ func (m *Model) activeTab() kittui.TabID {
 	case areaSystem:
 		return kittui.TabID(m.sys.page)
 	case areaDetail:
-		return kittui.TabID(m.detailTab())
+		return kittui.TabID(areaStacks)
 	case areaSettings:
 		return kittui.TabID(m.set.page)
 	case areaOverview:
