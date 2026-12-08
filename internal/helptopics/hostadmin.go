@@ -71,6 +71,7 @@ Actions (a secret input is marked with stdin):
   host.reboot  (restarts the host; run by the Restart button of the Updates page)
   packages.refresh, packages.upgrade, packages.upgrade-security <package>...  (software updates: refresh the package list, install all updates, install the named security updates)
   recipe.install <recipe> [key=value]..., recipe.configure <recipe> [key=value]..., recipe.take-over <recipe> [key=value]..., recipe.remove <recipe>  (software recipes: run by qhost software, see qhost help software-recipes; a secret setting is never a key=value)
+  fail2ban.unban <jail> <address>  (lifts the ban of an address in a jail of fail2ban; run by qhost software unban)
   updates.auto-setup <all|security> <reboot|no-reboot> <days> <HH:MM> <zone> [install]  (days: mon,tue,... in the zone; the time of the place Updates of the host of the schedule)
   state.set-aside <file> <file>.aside-<UTC time stamp>  (only stored state files of the deploy service and the webhook receiver; run by qhost doctor --fix)
 

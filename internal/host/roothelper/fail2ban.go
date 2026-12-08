@@ -10,10 +10,11 @@ import (
 	"net/netip"
 	"os"
 	"os/exec"
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
 // Ban is one address that fail2ban blocks. It holds these fields only, never a line of fail2ban-client.
@@ -52,8 +53,6 @@ const (
 var (
 	errFail2banMissing = errors.New("fail2ban-client not found")
 	errFail2banDown    = errors.New("fail2ban-client failed")
-	// jailName is narrow on purpose: the name becomes an argument, so it never starts with a dash.
-	jailName = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$`)
 )
 
 // Fail2banClient runs fail2ban-client with fixed arguments and returns its standard output. It returns
@@ -151,7 +150,7 @@ func parseJails(out string) (jails []string, skipped int) {
 		for _, name := range strings.Split(list, ",") {
 			switch name = strings.TrimSpace(name); {
 			case name == "":
-			case !jailName.MatchString(name) || len(jails) == maxJails:
+			case !hostchange.ValidFail2banJail(name) || len(jails) == maxJails:
 				skipped++
 			default:
 				jails = append(jails, name)
