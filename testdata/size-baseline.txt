@@ -302,7 +302,7 @@ file internal/engine/engine_test.go 1366
 file internal/gitrepo/gitrepo.go 511
 file internal/gitrepo/remote.go 653
 file internal/host/hostchange/filemove.go 534
-file internal/host/hostchange/filetree.go 1098
+file internal/host/hostchange/filetree.go 952
 file internal/host/hostchange/users.go 964
 file internal/registry/client.go 706
 file internal/service/inspect.go 844

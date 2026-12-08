@@ -156,6 +156,8 @@ type folderState struct {
 	Path      string        `json:"path"`
 	Recursive bool          `json:"recursive"`
 	Entries   []folderEntry `json:"entries"`
+	// ACLs holds the ACLs and mode of the entries that had any; the journals of earlier versions have none.
+	ACLs []aclEntryState `json:"acls,omitempty"`
 }
 
 func entryOf(path string, info fs.FileInfo) (folderEntry, error) {
@@ -327,7 +329,7 @@ func (f folderActions) planSetPermissions(args []string, _ []byte) (Plan, error)
 	var state folderState
 	return Plan{
 		Sentence: sentence,
-		Commands: []Command{{Argv: chown}, {Argv: chmod}},
+		Commands: []Command{{Argv: chown}, {Argv: chmod}, aclGroupCommand(path, recursive)},
 		// A recursive chown can fail midway; the inverse sets every recorded entry to its recorded value.
 		PartialSteps: true,
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
@@ -347,20 +349,28 @@ func (f folderActions) planSetPermissions(args []string, _ []byte) (Plan, error)
 			if _, err := f.h.Accounts.Group(group); err != nil {
 				return nil, Refusef("there is no local group %s", group)
 			}
-			entries, err := collectEntries(path, recursive)
-			if errors.Is(err, ErrTooManyEntries) {
-				return nil, Refusef("%s has more than %d entries; change a smaller folder", path, MaxFolderEntries)
-			}
-			if err != nil {
+			if state, err = f.captureFolder(path, recursive); err != nil {
 				return nil, err
 			}
-			state = folderState{Path: path, Recursive: recursive, Entries: entries}
 			return json.Marshal(state)
 		},
 		Check: func(ctx context.Context) error {
 			return specialBitsUnchanged(state.Entries, lstatEntry)
 		},
 	}, nil
+}
+
+// captureFolder reads the entries a change touches, with their ACLs.
+func (f folderActions) captureFolder(path string, recursive bool) (folderState, error) {
+	entries, err := collectEntries(path, recursive)
+	if errors.Is(err, ErrTooManyEntries) {
+		return folderState{}, Refusef("%s has more than %d entries; change a smaller folder", path, MaxFolderEntries)
+	}
+	if err != nil {
+		return folderState{}, err
+	}
+	acls, err := captureACLs(f.ops(), entries)
+	return folderState{Path: path, Recursive: recursive, Entries: entries, ACLs: acls}, err
 }
 
 func lstatEntry(path string) (folderEntry, error) {
@@ -405,6 +415,11 @@ func (f folderActions) inverseSetPermissions(prev json.RawMessage) (Plan, error)
 	if err != nil {
 		return Plan{}, err
 	}
+	acls, err := aclRestoreCommands(st)
+	if err != nil {
+		return Plan{}, err
+	}
+	cmds = append(cmds, acls...)
 	what := "the folder " + st.Path
 	if st.Recursive {
 		what = fmt.Sprintf("the folder %s and everything below it (%d entries)", st.Path, len(st.Entries))

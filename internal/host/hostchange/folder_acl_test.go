@@ -44,6 +44,11 @@ func (w *aclWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		return nil, runACLEdit(c, w.ops.orSystem(), w.accounts)
 	case stepFolderACLRestore:
 		return nil, runACLRestore(c, w.ops.orSystem())
+	case stepFolderACLGroup:
+		return nil, runACLGroup(c, w.ops.orSystem())
+	}
+	if !c.Builtin {
+		return nil, nil // chown and chmod change nothing in these tests
 	}
 	return nil, fmt.Errorf("unexpected command %s", c.Display())
 }
