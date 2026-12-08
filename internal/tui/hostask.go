@@ -51,6 +51,8 @@ type hostAsk struct {
 	// then, when set, runs after a run that may have changed the host, as to read again what the page shows;
 	// applied says the report names the change as applied.
 	then func(applied bool) tea.Cmd
+	// live lets the progress of the command show in the terminal while it runs, as for a package update.
+	live bool
 }
 
 // wipe overwrites the secret of the change.
@@ -153,7 +155,7 @@ func (m *Model) runHostChange(a hostAsk) tea.Cmd {
 	if a.apply != nil {
 		argv = append([]string{"host"}, a.apply...)
 	}
-	req := HostRequest{Args: argv, Secret: a.secret, EmptyInput: a.emptyInput}
+	req := HostRequest{Args: argv, Secret: a.secret, EmptyInput: a.emptyInput, Live: a.live}
 	after := func(out []byte, err error) tea.Cmd {
 		report, ok := parseReport(out)
 		if ok && m.offerPermanent(a, report) {

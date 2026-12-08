@@ -351,12 +351,8 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 	}
 	var act func() tea.Cmd
 	switch {
-	case s.page == pageUsers && id == actAdd:
-		act = func() tea.Cmd { return m.openForm(m.userCreateForm()) }
-	case s.page == pageUsers && id == actEdit:
-		act = m.openChanges
-	case s.page == pageUsers && id == actRemove:
-		act = m.openUserDelete
+	case s.page == pageUsers:
+		act = m.userAction(id)
 	case s.page == pageGroups:
 		act = m.groupAction(id)
 	case s.page == pageFolders:
@@ -365,6 +361,8 @@ func (m *Model) systemAction(id kittui.ActionID) (tea.Cmd, bool) {
 		act = m.hostPageAction(id)
 	case s.page == pageServices:
 		act = m.serviceAction(id)
+	case s.page == pageUpdates:
+		act = m.updatesAction(id)
 	default:
 		return nil, false
 	}

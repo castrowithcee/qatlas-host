@@ -1,0 +1,82 @@
+package pkgmgr
+
+import (
+	"fmt"
+	"regexp"
+	"time"
+)
+
+// Operation is a change of the packages of the host that root runs.
+type Operation string
+
+const (
+	// OpRefresh downloads the current package list. Nothing is installed.
+	OpRefresh Operation = "refresh"
+	// OpUpgradeAll installs every update that the package manager can install on its own.
+	OpUpgradeAll Operation = "upgrade"
+	// OpUpgradeSecurity installs the updates of the named packages only, and never installs a new package.
+	OpUpgradeSecurity Operation = "upgrade-security"
+)
+
+// LockWait is how long a command waits for another package manager run to finish before it gives up.
+const LockWait = 10 * time.Minute
+
+// MaxPackages bounds the packages of one OpUpgradeSecurity run.
+const MaxPackages = 500
+
+// packageName is the form of a Debian package name; a name never starts with a dash.
+var packageName = regexp.MustCompile(`^[a-z0-9][a-z0-9+.-]*$`)
+
+// ValidPackage reports whether name can be handed to a package manager command as a package.
+func ValidPackage(name string) error {
+	if len(name) > 100 || !packageName.MatchString(name) {
+		return fmt.Errorf("%q is not a package name", name)
+	}
+	return nil
+}
+
+// Commands returns the command lines of an operation for the backend of the host, each with its Argv as it runs.
+// They are non-interactive and wait for the lock of the package manager. Env is read only to detect the backend.
+func Commands(env Env, op Operation, packages []string) (backend string, argv [][]string, err error) {
+	be := Detect(env)
+	if be == nil {
+		return "", nil, ErrUnsupported
+	}
+	if op == OpUpgradeSecurity {
+		if len(packages) == 0 || len(packages) > MaxPackages {
+			return "", nil, fmt.Errorf("name between 1 and %d packages", MaxPackages)
+		}
+		for _, p := range packages {
+			if err := ValidPackage(p); err != nil {
+				return "", nil, err
+			}
+		}
+	} else if len(packages) > 0 {
+		return "", nil, fmt.Errorf("%s takes no packages", op)
+	}
+	argv, err = be.Commands(op, packages)
+	return be.Name(), argv, err
+}
+
+// ErrUnsupported is the answer for a host whose package manager has no backend.
+var ErrUnsupported = fmt.Errorf("this host has no supported package manager: only apt (Debian, Ubuntu) can install updates so far")
+
+// Commands of apt run through env so that debconf and needrestart never ask, and with the lock wait of apt.
+// A configuration file the admin changed is kept and the package default is taken for the rest, so that no
+// question about a file is left unanswered.
+func (apt) Commands(op Operation, packages []string) ([][]string, error) {
+	argv := []string{"env", "DEBIAN_FRONTEND=noninteractive", "NEEDRESTART_MODE=a", "apt-get",
+		"-o", fmt.Sprintf("DPkg::Lock::Timeout=%d", int(LockWait.Seconds()))}
+	install := []string{"-y", "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold"}
+	switch op {
+	case OpRefresh:
+		argv = append(argv, "update")
+	case OpUpgradeAll:
+		argv = append(append(argv, install...), "upgrade")
+	case OpUpgradeSecurity:
+		argv = append(append(append(argv, install...), "install", "--only-upgrade"), packages...)
+	default:
+		return nil, fmt.Errorf("unknown operation %q", op)
+	}
+	return [][]string{argv}, nil
+}
