@@ -1,8 +1,12 @@
 package cli
 
 import (
+	"bufio"
 	"errors"
 	"fmt"
+	"io"
+	"os"
+	"strings"
 
 	"github.com/spf13/cobra"
 
@@ -49,7 +53,11 @@ func newControlRedeemCommand(program *cobracli.Program, state *notRunning, secre
 }
 
 func redeem(c *cobra.Command, program *cobracli.Program, state *notRunning, secrets *redact.Redactor, stdin bool) error {
-	values, err := readVaultSecrets(c, stdin, secretPrompt{text: "Pairing token"})
+	read := func() ([]string, error) { return readVaultSecrets(c, false, secretPrompt{text: "Pairing token"}) }
+	if stdin {
+		read = readTokenStdin
+	}
+	values, err := read()
 	if err != nil {
 		var f *cli.Failure
 		if errors.As(err, &f) && errors.Is(f.Cause, vault.ErrNoTerminal) {
@@ -113,4 +121,23 @@ func unclearNextStep(token string) string {
 	}
 	return "The other host may be paired although this host kept nothing. On that host run 'qhost control list': if the station " + id +
 		" is listed, remove it with 'sudo qhost control remove " + id + "' and invite again; if not, " + newToken
+}
+
+// readTokenStdin reads the token as one line from standard input. Unlike a secret of the vault it needs no person
+// at a terminal: root couples the host, and a script of root may hand the token over.
+func readTokenStdin() ([]string, error) {
+	in := stdinStream()
+	if f, ok := in.(*os.File); ok && isTerminal(f) {
+		return nil, usageFailure("--stdin reads what a program hands over, not what a person types",
+			"Run the command without --stdin to be asked at the terminal.")
+	}
+	line, err := bufio.NewReader(io.LimitReader(in, pairtoken.MaxSize+2)).ReadString('\n')
+	if err != nil && !errors.Is(err, io.EOF) {
+		return nil, &cli.Failure{Code: output.CodeRuntime, Message: "cannot read from standard input", NextStep: "Run the command again.", Cause: err}
+	}
+	line = strings.TrimSpace(line)
+	if line == "" {
+		return nil, usageFailure("standard input must hold the token on one line", "Hand over the token as one line.")
+	}
+	return []string{line}, nil
 }

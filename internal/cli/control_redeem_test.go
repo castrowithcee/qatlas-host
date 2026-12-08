@@ -38,7 +38,8 @@ func TestRedeemSendsTheTokenToTheServiceAndShowsTheResultWithoutIt(t *testing.T)
 	startFakeHostService(t, redeemHandlers(control.RedeemResult{Address: "203.0.113.7", Port: 22, ID: "office", Role: "read",
 		KeyType: "ssh-ed25519", Fingerprint: "SHA256:demoDemo"}, &got))
 	token := inventedToken(t)
-	useControllingTerminal(t, true)
+	// A script of root hands the token over without a terminal of its own.
+	useControllingTerminal(t, false)
 	code, out, errOut := runWithStdin(t, token+"\n", "control", "redeem", "--stdin", "--output", "json")
 	if code != 0 || !strings.Contains(string(got), token) {
 		t.Fatalf("code %d, sent %s, stderr %q", code, got, errOut)
