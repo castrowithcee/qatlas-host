@@ -4,7 +4,7 @@
 ────────────────────────────────────────────────────────────────────────────────
   Proposal h-0005 from ben                                                      
                                                                                 
-  Running is off: turn on Free proposals under Settings, General.               
+  Running is off: turn on Free proposals under Platform > General.              
   ⚠ unchecked, no computed effect, no undo                                      
                                                                                 
   from       ben (1001)                                                         
@@ -20,5 +20,5 @@
      2. echo cleanup done                                                       
      3. rm -f /var/tmp/demo-cache.tmp                                           
                                                                                 
-  Running is off: turn on Free proposals under Settings, General.               
+  Running is off: turn on Free proposals under Platform > General.              
 n/esc/enter close  ? help  k actions                                  ↑/↓ scroll

@@ -8,7 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The texts of pairing on System > Control stations: the token an invitation makes and the form that redeems it.
+// The texts of pairing on Host > Control stations: the token an invitation makes and the form that redeems it.
 const (
 	textKeyInvite kittui.TextID = "key.stationinvite"
 	textKeyPair   kittui.TextID = "key.stationpair"

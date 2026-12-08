@@ -5,7 +5,7 @@
   The deploy service is set up, but it is not running.                          
   O opens the findings of the doctor, with the cause and a repair that runs only
   after you confirm; :doctor opens them in every area. The service log names the
-  reason too: System, Log shows it (I chooses the service).                     
+  reason too: Host > Log shows it (I chooses the service).                      
   On the command line: qhost doctor, journalctl -u qhost-deploy                 
                                                                                 
                                                                                 

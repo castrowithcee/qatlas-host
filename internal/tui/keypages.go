@@ -94,17 +94,17 @@ var actionPages = map[kittui.ActionID][]string{
 	actApprove:        {onProposals, onHostProposals},
 	actHostReboot:     {onUpdates},
 	actReject:         {onProposals, onHostProposals},
-	// Pairing acts on System > Control stations only.
+	// Pairing acts on Host > Control stations only.
 	actPair: {onStations},
 	// The pages that choose an instance ask for it before a test as well.
 	actInstance: {onCreds, onWindow, onNotify, onHostLog},
 	actTest:     {onCreds, onWindow, onNotify, onHostNotify},
 	// Cleaning up acts on the Storage page only.
 	actStorageClean: {onStorage},
-	// The service actions act on System > Services only.
+	// The service actions act on Host > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
-	// The update actions act on System > Updates only.
+	// The update actions act on Host > Updates only.
 	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 }
 

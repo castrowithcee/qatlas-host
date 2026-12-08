@@ -4,7 +4,7 @@ keywords: [update, qhost, Version, Release, installieren, Neustart, sudo]
 ---
 # qhost aktualisieren
 
-{update} aktualisiert in jedem Bereich qhost selbst. Es fragt zuerst den Release-Server, ob es ein neueres Release gibt, ohne root und ohne etwas zu ändern. Gibt es keins, sagt das die Meldungszeile.
+{update} aktualisiert auf jeder Seite qhost selbst. Es fragt zuerst den Release-Server, ob es ein neueres Release gibt, ohne root und ohne etwas zu ändern. Gibt es keins, sagt das die Meldungszeile.
 
 - Mit einem neueren Release nennt eine Frage beide Versionen und den genauen Befehl, qhost update --confirm --yes --output json, über sudo oder als root ohne. Die Frage sagt, dass ein Release von GitHub geladen wird und der Deploy-Dienst neu startet.
 - {yes} installiert es, {no} und {enter} brechen ab.

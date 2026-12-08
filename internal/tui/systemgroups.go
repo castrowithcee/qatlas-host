@@ -12,7 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// Groups are created, renamed and deleted on System > Groups with a, n and x; e (or enter) adds and removes
+// Groups are created, renamed and deleted on Host > Groups with a, n and x; e (or enter) adds and removes
 // members of the marked group, several at once with one confirmation. Each form checks what it can before
 // anything leaves it; the root command checks it all again and stays the authority.
 

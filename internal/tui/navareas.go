@@ -63,6 +63,11 @@ func platformTabs() []kittui.Tab {
 	return tabs
 }
 
+// place names a page for a hint, as "Host > Users".
+func (m *Model) place(area, page kittui.TextID) string {
+	return m.text.Lookup(area) + " > " + m.text.Lookup(page)
+}
+
 // areaOf is the area of the tab line the screen stands under.
 func (m *Model) areaOf(screen kittui.AreaID) kittui.AreaID {
 	switch screen {
@@ -119,6 +124,9 @@ func (m *Model) enterArea(id kittui.AreaID) tea.Cmd {
 	tab := shown[i].Tabs[0].ID
 	if last := m.lastTab[id]; slices.ContainsFunc(shown[i].Tabs, func(t kittui.Tab) bool { return t.ID == last }) {
 		tab = last
+	}
+	if id == m.tabArea() && m.area != areaDetail {
+		tab = m.activeTab() // already there: stay on the page shown, whatever the area showed earlier
 	}
 	return m.showTab(id, tab, false)
 }

@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the ACL on System > Folders. Names of users and groups come in as arguments.
+// The texts of the ACL on Host > Folders. Names of users and groups come in as arguments.
 const (
 	textKeyACL kittui.TextID = "key.acl"
 

@@ -232,16 +232,16 @@ func (m *Model) noteProposals() {
 	var text string
 	switch {
 	case deploy > 0 && host > 0:
-		text = m.text.Lookup(textPropNoticeBoth, n, deploy, m.text.Lookup(textAreaProposals), host, m.text.Lookup(textAreaSystem))
+		text = m.text.Lookup(textPropNoticeBoth, n, deploy, m.place(textAreaDeployment, textAreaProposals), host, m.place(textAreaHost, textPageProposals))
 	default:
-		id, area := textPropNotice, textAreaProposals
+		id, area := textPropNotice, m.place(textAreaDeployment, textAreaProposals)
 		if n == 1 {
 			id = textPropNoticeOne
 		}
 		if deploy == 0 {
-			area = textAreaSystem
+			area = m.place(textAreaHost, textPageProposals)
 		}
-		text = m.text.Lookup(id, n, m.text.Lookup(area))
+		text = m.text.Lookup(id, n, area)
 	}
 	m.notice = m.text.Lookup(kittui.TextWarning, text)
 }

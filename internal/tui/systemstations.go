@@ -14,7 +14,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// System > Control stations lists the control stations that may ask this host read-only questions over SSH, with
+// Host > Control stations lists the control stations that may ask this host read-only questions over SSH, with
 // the fingerprint of their key and the time of their latest request. It reads them from the host service like the
 // log page does, so it needs no sudo. Removing a station runs the root action control.remove through sudo with
 // the same confirmation as every other change; pairing is in systemstationpair.go.

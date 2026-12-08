@@ -163,7 +163,7 @@ func TestGoldenSystemGroupDeleteConfirm(t *testing.T) {
 	})
 }
 
-// The file browser of System > Folders over the invented tree: a folder, a YAML file in colour, a binary file and
+// The file browser of Host > Folders over the invented tree: a folder, a YAML file in colour, a binary file and
 // the question before a read through sudo.
 func TestGoldenSystemBrowser(t *testing.T) {
 	goldenSystem(t, "system.browser", func(t *testing.T, m *Model) {

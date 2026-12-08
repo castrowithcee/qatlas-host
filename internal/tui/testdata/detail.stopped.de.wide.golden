@@ -29,7 +29,7 @@
 │ Keine Geheimnisse.                                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Einstellungen, Webhooks ein.                                   │
+│ Kein Webhook-Empfänger eingerichtet. Richte ihn unter Deployment > Webhooks ein.                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden Agenten, der unter seinem Konto arbeitet.                          │

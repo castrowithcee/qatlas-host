@@ -13,7 +13,7 @@ Administratoren und Agenten können eine Änderung des Hosts vorschlagen. Die Li
 - {reload} liest die Vorschläge neu.
 
 Nur offene Vorschläge lassen sich entscheiden.
-Ein Vorschlag freier Befehle lässt sich nur ausführen, solange Freie Vorschläge unter Einstellungen, Allgemein an ist.
+Ein Vorschlag freier Befehle lässt sich nur ausführen, solange Freie Vorschläge unter Plattform > Allgemein an ist.
 Hat sich der Host oder ein Vorschlag seit dem Lesen der Liste geändert, bittet die Seite, {reload} zu drücken.
 
 Details: `qhost help host-tui`, `man qhost-proposal`.

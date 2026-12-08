@@ -461,12 +461,12 @@ func TestStartNoticeNamesTheAreaOfEachKind(t *testing.T) {
 		host   HostProposals
 		en, de string
 	}{
-		{"deploy plural", proposalBackend(), nil, "3 open proposals wait for you. Open Proposals from the menu (m) to review them.", "3 offene Vorschläge warten auf dich. Öffne Vorschläge im Menü (m), um sie zu prüfen."},
-		{"deploy singular", oneDeploy(), nil, "1 open proposal waits for you. Open Proposals from the menu (m) to review it.", "1 offener Vorschlag wartet auf dich. Öffne Vorschläge im Menü (m), um ihn zu prüfen."},
-		{"host plural", noDeploy(), hostOnlyProposals(t, 2), "2 open proposals wait for you. Open System from the menu (m) to review them.", "2 offene Vorschläge warten auf dich. Öffne System im Menü (m), um sie zu prüfen."},
-		{"host singular", noDeploy(), hostOnlyProposals(t, 1), "1 open proposal waits for you. Open System from the menu (m) to review it.", "1 offener Vorschlag wartet auf dich. Öffne System im Menü (m), um ihn zu prüfen."},
-		{"both", twoDeploy(), hostOnlyProposals(t, 1), "3 open proposals wait for you: 2 under Proposals, 1 under System. Open them from the menu (m).",
-			"3 offene Vorschläge warten auf dich: 2 unter Vorschläge, 1 unter System. Öffne sie im Menü (m)."},
+		{"deploy plural", proposalBackend(), nil, "3 open proposals wait for you. Open Deployment > Proposals from the menu (m) to review them.", "3 offene Vorschläge warten auf dich. Öffne Deployment > Vorschläge im Menü (m), um sie zu prüfen."},
+		{"deploy singular", oneDeploy(), nil, "1 open proposal waits for you. Open Deployment > Proposals from the menu (m) to review it.", "1 offener Vorschlag wartet auf dich. Öffne Deployment > Vorschläge im Menü (m), um ihn zu prüfen."},
+		{"host plural", noDeploy(), hostOnlyProposals(t, 2), "2 open proposals wait for you. Open Host > Proposals from the menu (m) to review them.", "2 offene Vorschläge warten auf dich. Öffne Host > Vorschläge im Menü (m), um sie zu prüfen."},
+		{"host singular", noDeploy(), hostOnlyProposals(t, 1), "1 open proposal waits for you. Open Host > Proposals from the menu (m) to review it.", "1 offener Vorschlag wartet auf dich. Öffne Host > Vorschläge im Menü (m), um ihn zu prüfen."},
+		{"both", twoDeploy(), hostOnlyProposals(t, 1), "3 open proposals wait for you: 2 under Deployment > Proposals, 1 under Host > Proposals. Open them from the menu (m).",
+			"3 offene Vorschläge warten auf dich: 2 unter Deployment > Vorschläge, 1 unter Host > Vorschläge. Öffne sie im Menü (m)."},
 	}
 	for _, c := range cases {
 		for lang, want := range map[i18n.Lang]string{i18n.English: c.en, i18n.German: c.de} {

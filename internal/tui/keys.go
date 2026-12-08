@@ -59,9 +59,9 @@ const (
 	actAdd                    = kittui.ActionNew
 	actRemove                 = kittui.ActionDelete
 	actEdit                   = kittui.ActionEdit
-	// actRename renames the group marked on System > Groups.
+	// actRename renames the group marked on Host > Groups.
 	actRename = kittui.ActionRename
-	// actCopy copies the entry marked in the file browser of System > Folders.
+	// actCopy copies the entry marked in the file browser of Host > Folders.
 	actCopy = kittui.ActionCopy
 	// actFiles opens the file browser over a stack folder, from its row in Stacks and from the stack detail.
 	actFiles kittui.ActionID = "files"
@@ -81,13 +81,13 @@ const (
 	// actServiceLog opens the log of the service from the Runs list, actLogLevel chooses its minimum level.
 	actServiceLog kittui.ActionID = "servicelog"
 	actLogLevel   kittui.ActionID = "loglevel"
-	// actACL changes the access list of the folder shown on System > Folders.
+	// actACL changes the access list of the folder shown on Host > Folders.
 	actACL kittui.ActionID = "acl"
-	// actRights shows the permissions of the entry marked in the file browser of System > Folders.
+	// actRights shows the permissions of the entry marked in the file browser of Host > Folders.
 	actRights = kittui.ActionInfo
 	// actDiagnose writes the diagnostic package from the service log.
 	actDiagnose kittui.ActionID = "diagnose"
-	// actHostReboot restarts the host from System > Updates.
+	// actHostReboot restarts the host from Host > Updates.
 	actHostReboot kittui.ActionID = "hostreboot"
 	// actSaveLog saves the lines a log view holds as a file.
 	actSaveLog kittui.ActionID = "savelog"
@@ -129,15 +129,15 @@ const (
 	actWork kittui.ActionID = "work"
 	// actCancelRun ends the run of a stack that is going.
 	actCancelRun kittui.ActionID = "cancelrun"
-	// actStorageClean applies the retention of every store on Settings > Storage.
+	// actStorageClean applies the retention of every store on Platform > Storage.
 	actStorageClean kittui.ActionID = "storageclean"
-	// The actions on the service marked in System > Services.
+	// The actions on the service marked in Host > Services.
 	actServiceStart   kittui.ActionID = "servicestart"
 	actServiceStop    kittui.ActionID = "servicestop"
 	actServiceRestart kittui.ActionID = "servicerestart"
 	actServiceEnable  kittui.ActionID = "serviceenable"
 	actServiceDisable kittui.ActionID = "servicedisable"
-	// The actions of System > Updates: refresh the package list, install all updates, install the security updates.
+	// The actions of Host > Updates: refresh the package list, install all updates, install the security updates.
 	actUpdatesRefresh  kittui.ActionID = "updatesrefresh"
 	actUpdatesInstall  kittui.ActionID = "updatesinstall"
 	actUpdatesSecurity kittui.ActionID = "updatessecurity"

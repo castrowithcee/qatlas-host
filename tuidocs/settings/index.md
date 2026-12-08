@@ -1,12 +1,12 @@
 ---
-title: Settings
+title: Platform
 order: 6
-keywords: [settings, tabs, instance]
+keywords: [platform, settings, tabs, instance]
 screens: ["platform"]
 ---
-# Settings
+# Platform
 
-Settings has one tab for each job: General, Credentials, Schedule, Maintenance window, Notifications, Webhooks, Backups, Host channels, Storage and Areas. The tab line is focused when you arrive.
+Platform has one tab for each job that applies to the whole host: General, Schedule, Host channels, Storage and Areas. The settings of the deploy service instances (Credentials, Maintenance window, Notifications, Webhooks and Backups) work the same way and stand in Deployment. The tab line is focused when you arrive.
 
 - {left} and {right} step between the tabs, {next} moves into the page of a tab.
 - {reload} reads the page again. {back} leaves the form or the page you are on.

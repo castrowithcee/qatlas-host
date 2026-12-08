@@ -11,4 +11,4 @@ keywords: [beenden, verlassen, Strg+C, ungespeichert, läuft, kopieren, Zwischen
 - Ziehe die Maus über Text, um ihn zu kopieren: Die Oberfläche übergibt die Auswahl dem Terminal für die Zwischenablage. {forcequit} kopiert nicht, es beendet.
 
 Eine Aktion, die der Deploy-Dienst ausführt, läuft nach dem Ende weiter. Eine Zeile im Terminal nennt sie dann und den Befehl, mit dem du sie verfolgst, etwa qhost stack runs mit dem Stack. Weitere Zeilen nennen die Stacks, die nicht mehr gestartet sind, und einen Befehl als root oder eine Änderung, die womöglich abgebrochen ist. Eine abgebrochene Änderung am Host bleibt in sudo qhost host journal als pending stehen.
-Mit eingeschalteter Maus wählst du mit gedrückter Umschalttaste Text im Terminal selbst aus. Mit ausgeschalteter Maus in Einstellungen, Allgemein wählt das Terminal Text wie gewohnt aus.
+Mit eingeschalteter Maus wählst du mit gedrückter Umschalttaste Text im Terminal selbst aus. Mit ausgeschalteter Maus in Plattform > Allgemein wählt das Terminal Text wie gewohnt aus.

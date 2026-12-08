@@ -6,7 +6,7 @@ screens: ["platform/areas", "title:title.areas"]
 ---
 # Areas
 
-This tab shows whether Deployment is shown: the Stacks, Runs and Containers areas and the tabs of the deploy service instances in Settings.
+This tab shows whether Deployment is shown: the main point Deployment with Stacks, Runs, Containers, Proposals and the pages of the deploy service instances.
 
 - {edit} asks to hide Deployment, or to show it again when it is hidden. {yes} confirms, {no} cancels. A change needs root, so a further question follows when you are not root.
 - {reload} reads the choice again.

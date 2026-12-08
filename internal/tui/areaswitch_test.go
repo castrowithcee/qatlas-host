@@ -60,7 +60,7 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 		}
 	}
 	m.enter(areaOverview)
-	contains(t, m, "Deploy service", "hidden, see Settings")
+	contains(t, m, "Deploy service", "hidden, see Platform > Areas")
 	if strings.Contains(m.render(), "Running") || strings.Contains(m.render(), "Stopped") {
 		t.Fatalf("the overview shows the stack counts:\n%s", m.render())
 	}

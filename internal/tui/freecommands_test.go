@@ -182,7 +182,7 @@ func TestFreeProposalOffersNoRunWhileTheSwitchIsOff(t *testing.T) {
 		t.Fatalf("the view of the proposal offers a yes while the switch is off:\n%s", m.render())
 	}
 	screen := flat(m.render())
-	if !strings.Contains(screen, "unchecked, no computed effect, no undo") || !strings.Contains(screen, "Settings, General") {
+	if !strings.Contains(screen, "unchecked, no computed effect, no undo") || !strings.Contains(screen, "Platform > General") {
 		t.Fatalf("the view lacks the notice or the name of the switch:\n%s", screen)
 	}
 	send(m, "y")

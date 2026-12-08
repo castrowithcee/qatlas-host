@@ -34,7 +34,7 @@
 │ DB_PASSWORD                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ No webhook receiver is set up. Set it up under Settings, Webhooks.                                                   │
+│ No webhook receiver is set up. Set it up under Deployment > Webhooks.                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 warning: The stack demo-stack has no settings. It is already deploy only; nothing was removed.                          
 e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

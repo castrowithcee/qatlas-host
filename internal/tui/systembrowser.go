@@ -18,7 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 )
 
-// System > Folders is a file browser over the whole host, from /. What the administrator may read is read
+// Host > Folders is a file browser over the whole host, from /. What the administrator may read is read
 // directly; anything else is read as root through sudo qhost host file, after a question with the sentence and the
 // exact command. Started as root, the interface reads everything directly. A link is shown with its target and never
 // followed. e edits the marked file in the editor of the person (systemedit.go). Rights shows the permissions of the

@@ -4,7 +4,7 @@ keywords: [Auslastungszeile, Dialoge, Fragen, sudo, Ergebnisse]
 ---
 # Gemeinsame Dialoge
 
-Mehrere Bereiche öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten stehen hier gesammelt.
+Mehrere Seiten öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten stehen hier gesammelt.
 
 - Stack-Aktionen: die Frage, die Update-Vorschau und das Ergebnis einer Aktion auf Stacks oder Containern.
 - Dienstlog: die Ausgabe eines Containers, eines Stacks und des Deploy-Dienstes.
@@ -17,6 +17,6 @@ Mehrere Bereiche öffnen dieselben Fragen, Formulare und Ergebnisse. Ihre Seiten
 - qhost aktualisieren: die Prüfung, die Frage und der Neustart nach dem Installieren eines neueren Releases.
 - Laufende Arbeit: die Liste dessen, was auf dem Host läuft, und wie es endete.
 
-Die Auslastungszeile unter dem Kopf zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Einstellungen > Allgemein.
+Die Auslastungszeile unter dem Kopf zeigt die Last dieses Hosts. Schalte sie mit dem Befehl `usage` oder in Plattform > Allgemein.
 
 Nichts läuft, bevor du antwortest. {no} bricht jede Frage ab, und {enter} nimmt die als Vorgabe markierte Antwort, die immer die harmlose ist.

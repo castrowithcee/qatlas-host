@@ -18,8 +18,8 @@
                             ║ Done: Lock cleo: no login is possible any more, with a       ║                            
                             ║ password or an SSH key.                                      ║                            
                             ║                                                              ║                            
-                            ║ Journal entry 20261102T090000-0001. System > Changes takes   ║                            
-                            ║ it back.                                                     ║                            
+                            ║ Journal entry 20261102T090000-0001. Host > Changes takes it  ║                            
+                            ║ back.                                                        ║                            
                             ║                                                              ║                            
                             ║ Check: passed.                                               ║                            
                             ║                                                              ║                            

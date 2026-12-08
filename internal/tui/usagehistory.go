@@ -16,7 +16,7 @@ import (
 
 // The settings of the usage history (on or off, and how long each resolution is kept) are read from the host
 // service and changed with `sudo qhost host usage-history-settings set`, as the switch for free proposals is. They
-// sit in Settings > General after that switch and are read together with it.
+// sit in Platform > General after that switch and are read together with it.
 
 // The fields of the General form for the usage history.
 const (

@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the automatic updates on System > Updates.
+// The texts of the automatic updates on Host > Updates.
 const (
 	textKeyAutoUpdates kittui.TextID = "key.autoupdates"
 

@@ -35,7 +35,7 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ No webhook receiver is set up. Set it up under       │
-│ Settings, Webhooks.                                  │
+│ Deployment > Webhooks.                               │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent       │

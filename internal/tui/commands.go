@@ -76,8 +76,8 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) {
 			return true, ""
 		}
-		if title, ok := homeTitle(home); ok && home != m.area && home != m.tabArea() {
-			return false, m.text.Lookup(textCmdOpenArea, m.text.Lookup(title))
+		if place, ok := m.homePlace(home); ok && home != m.area && home != m.tabArea() {
+			return false, m.text.Lookup(textCmdOpenArea, place)
 		}
 		if home == areaDetail && home != m.area {
 			return false, m.text.Lookup(textCmdOpenDetail)
@@ -86,16 +86,16 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 	}
 }
 
-// homeTitle is the title of the place an action acts: an area of the tab line or a list of Deployment.
-func homeTitle(home kittui.AreaID) (kittui.TextID, bool) {
+// homePlace names the place an action acts: an area of the tab line, or a list of Deployment under it.
+func (m *Model) homePlace(home kittui.AreaID) (string, bool) {
 	for _, a := range areas() {
 		if a.ID == home {
-			return a.Title, true
+			return m.text.Lookup(a.Title), true
 		}
 	}
 	for _, l := range deployLists {
 		if l.screen == home {
-			return l.title, true
+			return m.place(textAreaDeployment, l.title), true
 		}
 	}
 	return "", false

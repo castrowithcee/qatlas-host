@@ -6,7 +6,7 @@ screens: [deployment/stacks]
 ---
 # Stack list
 
-Every stack folder is a row with its kind (clone or local) and its last poll, and the stacks of the folder stand below it. The detail of the marked folder shows its address and last poll. Without a folder the area points to adding one.
+Every stack folder is a row with its kind (clone or local) and its last poll, and the stacks of the folder stand below it. The detail of the marked folder shows its address and last poll. Without a folder the page points to adding one.
 
 On a folder row:
 

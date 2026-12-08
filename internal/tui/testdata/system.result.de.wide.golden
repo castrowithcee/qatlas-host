@@ -18,8 +18,8 @@
                             ║ Erledigt: cleo sperren: Danach ist kein Login mehr möglich,  ║                            
                             ║ weder mit Passwort noch mit SSH-Schlüssel.                   ║                            
                             ║                                                              ║                            
-                            ║ Journaleintrag 20261102T090000-0001. System > Änderungen     ║                            
-                            ║ nimmt ihn zurück.                                            ║                            
+                            ║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║                            
+                            ║ ihn zurück.                                                  ║                            
                             ║                                                              ║                            
                             ║ Prüfung: bestanden.                                          ║                            
                             ║                                                              ║                            
