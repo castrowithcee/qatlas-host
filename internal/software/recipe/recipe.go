@@ -96,7 +96,7 @@ func (r Recipe) Validate() error {
 	}
 	paths := map[string]bool{}
 	for i, s := range r.Steps {
-		if err := s.validate(); err != nil {
+		if err := validateStep(r, s); err != nil {
 			return fmt.Errorf("recipe %s: step %d: %w", r.Name, i+1, err)
 		}
 		for _, f := range s.files() {
@@ -107,6 +107,17 @@ func (r Recipe) Validate() error {
 		}
 	}
 	return r.checkTemplates()
+}
+
+// validateStep checks the step alone and, for a step that names settings of the recipe, against them.
+func validateStep(r Recipe, s Step) error {
+	if err := s.validate(); err != nil {
+		return err
+	}
+	if c, ok := s.(interface{ check(Recipe) error }); ok {
+		return c.check(r)
+	}
+	return nil
 }
 
 func (r Recipe) checkMinVersions() error {
