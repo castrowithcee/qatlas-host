@@ -5,6 +5,7 @@
 # with sudo, set up, set up again and removed, each as a journal entry with the person behind sudo, and the undo of
 # a new setting and of the removal brings the previous state back. A package that is already there is read as
 # foreign, stays unchanged until it is taken over, and removing a taken-over tool ends only the lead of qhost.
+# It runs on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -16,7 +17,7 @@ software_status() {
 
 # software_installed prints yes when the dummy package is installed on the host.
 software_installed() {
-	if docker exec "$host" dpkg-query -W -f '${Status}' "$test_recipe_package" 2>/dev/null | grep -q '^install ok installed$'; then
+	if [ -n "$(package_version "$test_recipe_package")" ]; then
 		echo yes
 	else
 		echo no
@@ -64,7 +65,7 @@ scenario_software() {
 		[ "$rc" -eq 2 ] || fail "software install without --confirm ended with the code $rc, want 2: $out"
 	fi
 	printf '%s' "$out" | grep -q 'These commands run as root' || fail "software install without --confirm does not show its plan: $out"
-	printf '%s' "$out" | grep -q "apt-get" || fail "software install without --confirm does not show the package command: $out"
+	printf '%s' "$out" | grep -q "$(package_tool)" || fail "software install without --confirm does not show the package command: $out"
 	[ "$(software_installed)" = no ] || fail 'software install without --confirm installed the package'
 	docker exec "$host" test ! -e /etc/qhost/recipes.json || fail 'software install without --confirm wrote the state file'
 
@@ -114,8 +115,7 @@ scenario_software() {
 	docker exec "$host" rm -f /etc/default/qhost-test-tool
 
 	step 'a package that is already there is foreign, stays unchanged until it is taken over, and removing it ends only the lead'
-	docker exec "$host" dpkg -i "/srv/e2e-apt/pool/updates/${test_recipe_package}_1.0_all.deb" >/dev/null ||
-		fail "cannot install $test_recipe_package by hand"
+	package_install_by_hand || fail "cannot install $test_recipe_package by hand"
 	[ "$(software_status)" = foreign ] || fail "software list shows $(software_status) for a package that qhost did not install, want foreign"
 	if out=$(as_admin 'sudo qhost software install test-tool --confirm 2>&1'); then fail "software install took over a foreign tool: $out"; fi
 	docker exec "$host" test ! -e /etc/default/qhost-test-tool || fail 'a refused software install wrote the settings file'
@@ -129,7 +129,7 @@ scenario_software() {
 	flat=$(software_apply remove test-tool)
 	[ "$(software_installed)" = yes ] || fail 'software remove of a taken-over tool removed its package'
 	[ "$(software_status)" = foreign ] || fail "software list shows $(software_status) after removing a taken-over tool, want foreign"
-	docker exec "$host" dpkg -r "$test_recipe_package" >/dev/null || fail "cannot remove $test_recipe_package"
+	package_remove_by_hand || fail "cannot remove $test_recipe_package"
 
 	step 'the action log names the person behind sudo for every recipe change'
 	rows=$(host_audit_rows)

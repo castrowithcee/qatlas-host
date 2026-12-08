@@ -19,7 +19,7 @@ const (
 	// OpInstall installs the named packages that are not installed yet. A package that is installed already
 	// is never upgraded by it.
 	OpInstall Operation = "install"
-	// OpRemove removes the named packages and keeps their configuration files.
+	// OpRemove removes the named packages; see RemoveKeepsAllConfig for their configuration files.
 	OpRemove Operation = "remove"
 )
 
@@ -30,6 +30,19 @@ func (op Operation) needsPackages() bool {
 
 // LockWait is how long a command waits for another package manager run to finish before it gives up.
 const LockWait = 10 * time.Minute
+
+// LockWaitFor is how long the commands of the named backend wait for another run of the package manager; 0 means
+// without a bound (dnf).
+func LockWaitFor(backend string) time.Duration {
+	if backend == (dnf{}).Name() {
+		return 0
+	}
+	return LockWait
+}
+
+// RemoveKeepsAllConfig reports whether a removal keeps every configuration file of the package (apt). rpm keeps
+// only the files that were changed, as .rpmsave files.
+func RemoveKeepsAllConfig(backend string) bool { return backend != (dnf{}).Name() }
 
 // MaxPackages bounds the packages of one OpUpgradeSecurity run.
 const MaxPackages = 500

@@ -199,3 +199,30 @@ func TestFailedUpdateIsReportedWithoutRestore(t *testing.T) {
 		t.Fatalf("%+v %v", res.Entry, err)
 	}
 }
+
+func TestPackageSentenceNamesTheLockWaitOfTheBackend(t *testing.T) {
+	f := newPackageFixture(t, "ID=rocky\nID_LIKE=\"rhel centos fedora\"\n", false)
+	plan, err := f.runner.Registry.Preview(ActionPackagesUpgrade, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(plan.Sentence, "up to") || !strings.Contains(plan.Sentence, "however long that takes") {
+		t.Errorf("dnf does not bound the wait: %q", plan.Sentence)
+	}
+}
+
+func TestRemoveSentenceTellsWhatHappensToConfigurationFiles(t *testing.T) {
+	for osRelease, want := range map[string]string{
+		"ID=debian\n":                         "Their configuration files stay.",
+		"ID=rocky\nID_LIKE=\"rhel fedora\"\n": "stay as .rpmsave files",
+	} {
+		a := recipeActions{env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte(osRelease)}}}}
+		plan, err := a.pkgPlan(pkgmgr.OpRemove, []string{"demo"}, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.Contains(plan.Sentence, want) {
+			t.Errorf("%q: sentence %q lacks %q", osRelease, plan.Sentence, want)
+		}
+	}
+}

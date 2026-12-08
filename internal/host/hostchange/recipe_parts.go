@@ -92,7 +92,11 @@ func (a recipeActions) pkgPlan(op pkgmgr.Operation, names []string, undo bool) (
 	plan := Plan{Commands: []Command{{Argv: argv[0]}}, Live: true, PartialSteps: true}
 	list := strings.Join(names, ", ")
 	if op == pkgmgr.OpRemove {
-		plan.Sentence = fmt.Sprintf("Remove the packages of the list %s that qhost installed, with %s. Their configuration files stay. Packages qhost did not install stay.", list, backend)
+		keep := "Their configuration files stay."
+		if !pkgmgr.RemoveKeepsAllConfig(backend) {
+			keep = "Configuration files that were changed stay as .rpmsave files, the others are removed."
+		}
+		plan.Sentence = fmt.Sprintf("Remove the packages of the list %s that qhost installed, with %s. %s Packages qhost did not install stay.", list, backend, keep)
 	} else {
 		plan.Sentence = fmt.Sprintf("Install the packages %s with %s. A package that is installed already stays as it is and is not upgraded.", list, backend)
 	}
