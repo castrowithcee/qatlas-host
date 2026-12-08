@@ -1,12 +1,12 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks[Läufe]Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
             [ v Dienstlog ] [ B zurück auf Stand davor ]
   STACK        START        ERGEBNIS                    
   ─────────────────────────────────────────────────     
-  web-shop     10-30 15:00  läuft                       
-> ╔═ Zurück auf den Stand davor ═════════════════════╗  
-  ║ ⚠ demo-stack auf die Versionen vor dem Update-   ║  
+  ╔═ Zurück auf den Stand davor ═════════════════════╗  
+> ║ ⚠ demo-stack auf die Versionen vor dem Update-   ║  
   ║   Lauf 20261030T140200Z-0000000c zurücksetzen?   ║  
   ║                                                  ║  
   ║ Der Stack wird gestoppt, seine aktuellen Daten   ║  

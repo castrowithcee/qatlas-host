@@ -14,7 +14,7 @@ import (
 )
 
 // areaNetwork shows the state of Tailscale on this host. It appears once a client is found and only reads: the
-// sign-in is the command named on the page. It sits before System, which stays last.
+// sign-in is the command named on the page. It stands between Host and Deployment.
 const areaNetwork kittui.AreaID = "network"
 
 // tailscaleReadTimeout bounds one read, so a client that hangs never holds the interface.

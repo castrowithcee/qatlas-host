@@ -1,5 +1,6 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Freigabe entfernen                                                                                              p-0051
@@ -17,7 +18,6 @@
     mehr ohne sudo ausführen. Ein Mensch kann sie erneut erteilen.                                                      
     WARNUNG: Danach braucht ana für die Aktion stack.restart auf dem Stack demo wieder sudo, in der Terminal-Oberfläche,
     auf der Kommandozeile und über MCP. Das gilt auch für jeden Agenten unter diesem Konto.                             
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

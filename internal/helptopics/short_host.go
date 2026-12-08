@@ -47,7 +47,7 @@ Examples:
 
 The complete text is in the manual: man qhost.`
 
-const hostTUIShort = `System in the terminal interface shows the users and groups of this host, its files and folder permissions, the proposals of administrators, the latest changes with undo and the action log.
+const hostTUIShort = `Host in the terminal interface shows the users and groups of this host, its files and folder permissions, the proposals of administrators, the latest changes with undo and the action log.
 
 - It reads the account files and the file system directly, so it works without the deploy service and without sudo; what only root can read shows as unknown.
 - Every change shows a sentence, the exact commands and y or n; y hands the terminal to sudo qhost host apply, which asks for the password itself.

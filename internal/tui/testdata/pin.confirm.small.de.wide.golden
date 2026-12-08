@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION  ╔═ pin ════════════════════════════════════════════════════════╗                BEFUNDE     
       ──────────────────────║ ⚠ demo-stack pinnen?                                         ║─────────────────────────── 
@@ -10,5 +11,4 @@
   [ ] web-shop     5.2.0, 16║ [ ja, ausführen ]  [ enter abbrechen ]                       ║2:00            keine       
   [ ] wiki         1.41.0   ║ y ja, ausführen  n/esc/enter abbrechen                       ║10              2 Warnungen 
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
 ? Hilfe  k Aktionen                                                                                                  1/6

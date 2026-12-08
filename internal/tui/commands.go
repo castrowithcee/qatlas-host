@@ -59,7 +59,7 @@ func commandKind(id kittui.ActionID) kittui.CommandKind {
 // tabAvailable is where the sub-tabs of area a take a click: while that area is shown.
 func (m *Model) tabAvailable(a kittui.Area) func(kittui.Context) (bool, string) {
 	return func(kittui.Context) (bool, string) {
-		if m.area == a.ID {
+		if m.area != areaDetail && m.tabArea() == a.ID {
 			return true, ""
 		}
 		return false, m.text.Lookup(textCmdOpenArea, m.text.Lookup(a.Title))
@@ -76,14 +76,29 @@ func (m *Model) commandAvailable(id kittui.ActionID, home kittui.AreaID) func(ki
 		if slices.ContainsFunc(m.commandHints(), func(h kittui.Hint) bool { return h.Action == id }) {
 			return true, ""
 		}
-		if i := slices.IndexFunc(areas(), func(a kittui.Area) bool { return a.ID == home }); i >= 0 && home != m.area {
-			return false, m.text.Lookup(textCmdOpenArea, m.text.Lookup(areas()[i].Title))
+		if place, ok := m.homePlace(home); ok && home != m.area && home != m.tabArea() {
+			return false, m.text.Lookup(textCmdOpenArea, place)
 		}
 		if home == areaDetail && home != m.area {
 			return false, m.text.Lookup(textCmdOpenDetail)
 		}
 		return false, m.text.Lookup(textCmdNotHere)
 	}
+}
+
+// homePlace names the place an action acts: an area of the tab line, or a list of Deployment under it.
+func (m *Model) homePlace(home kittui.AreaID) (string, bool) {
+	for _, a := range areas() {
+		if a.ID == home {
+			return m.text.Lookup(a.Title), true
+		}
+	}
+	for _, l := range deployLists {
+		if l.screen == home {
+			return m.place(textAreaDeployment, l.title), true
+		}
+	}
+	return "", false
 }
 
 // commandHints are the hints the help lists and two keys the screens leave out: the detail of a stack takes the
@@ -119,7 +134,7 @@ func (m *Model) commandKey(msg tea.KeyPressMsg) (cmd tea.Cmd, taken bool) {
 		m.failure = m.text.Lookup(kittui.TextError, err.Error())
 		return nil, true
 	}
-	line.SetContext(kittui.Context{Area: m.area, Tab: m.activeTab(), Zone: m.focus(), Focus: m.input()})
+	line.SetContext(kittui.Context{Area: m.tabArea(), Tab: m.activeTab(), Zone: m.focus(), Focus: m.input()})
 	m.cmdline = line
 	return nil, true
 }
@@ -131,7 +146,7 @@ func (m *Model) commandDone(c kittui.Command, done bool) tea.Cmd {
 	}
 	m.cmdline = nil
 	if c.Tab != "" {
-		return m.selectTab(c.Tab)
+		return m.openTab(c.Area, c.Tab)
 	}
 	if c.Area != "" {
 		return m.areaClick(c.Area)

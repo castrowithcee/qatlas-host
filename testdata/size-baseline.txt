@@ -319,7 +319,6 @@ file internal/tui/folders.go 757
 file internal/tui/model.go 1405
 file internal/tui/settings.go 907
 file internal/tui/settingstext.go permanent: text catalog of the terminal interface, pure data
-file internal/tui/system.go 603
 file internal/tui/systemproposals.go 617
 file internal/tui/systemtext.go permanent: text catalog of the terminal interface, pure data
 file internal/tui/text.go permanent: text catalog of the terminal interface, pure data

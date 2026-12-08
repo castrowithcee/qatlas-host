@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Benachrichtigungskanal                                                                                          p-0014
@@ -24,7 +25,6 @@
   Wirkung bei Anwendung jetzt                                                                                           
     Der Kanal würde angelegt, einen Kanal dieses Namens gibt es jetzt nicht. Der Vorschlag enthält keine geheimen Teile:
     Du gibst sie bei der Freigabe ein.                                                                                  
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

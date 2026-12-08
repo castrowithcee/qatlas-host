@@ -2,7 +2,7 @@
 title: Schedule
 order: 3
 keywords: [schedule, anchor, gap, days, duration, time zone, backup, deployment, host updates, host window]
-screens: ["settings/schedule", "title:title.schedule"]
+screens: ["platform/schedule", "title:title.schedule"]
 ---
 # Schedule
 

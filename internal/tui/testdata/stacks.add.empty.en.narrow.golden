@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Create /srv/empty-example as an empty stack folder, 
     or clone a repository into it?                      
@@ -20,5 +21,4 @@
     permissions are set: no                             
                                                         
   Changes after yes                                     
-    The folder is created with owner root:root and mode 
 y crea…  w clone…  n/esc/enter cancel  ? help  k actions

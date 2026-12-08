@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Umzug in eine Quelle                                                    p-0015
@@ -20,5 +21,4 @@
     bekommt den Ordner /srv/stacks/web.                                         
     Beim Umzug wird es kurz gestoppt und danach aus dem neuen Ordner wieder     
     gestartet. Schlägt ein Schritt fehl, wird alles zurückgenommen.             
-    Es veröffentlicht Port 80 oder 443. Andere Stacks, die über es erreichbar   
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/20
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/20

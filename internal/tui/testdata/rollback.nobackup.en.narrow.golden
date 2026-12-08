@@ -1,6 +1,7 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals +2›
-  (Overview)  Update rules   Backup   Compose   Check   
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
+   ▸Overview   Update rules   Backup   Compose   Check  
 ────────────────────────────────────────────────────────
       [ B back to before update ] [ u update ] [ o log ]
   ╔═ Back to the state before ═══════════════════════╗  
@@ -15,10 +16,9 @@
 ╰─║ With data: Everything written since this update  ║─╯
 ╭─║ is lost.                                         ║─╮
 │ ║ Version only: The data stays, the old version    ║ │
-╰─║ may not understand migrated data.                ║─╯
-╭─║ lines 1-6 of 8                                   ║─╮
-│ ║                                                  ║ │
+╰─║ lines 1-5 of 8                                   ║─╯
+╭─║                                                  ║─╮
 │ ║ [ version only ]  [ enter cancel ]               ║ │
 │ ║ v version only  n/esc/enter cancel               ║ │
 │ ╚══════════════════════════════════════════════════╝ │
-? help  k actions                                  18/72
+? help  k actions                                  17/72

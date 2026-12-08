@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Wartungsfenster                                                         p-0012
@@ -20,5 +21,4 @@
        - vorher:  "03:00"                                                       
        + nachher: "02:30"                                                       
                                                                                 
-  ▸ Vorgeschlagen, vollständiger Inhalt (3 Werte)                               
 esc Zurück  space Inhalt zeigen  R Neu laden  q Beenden  ? Hilfe  k Aktionen    

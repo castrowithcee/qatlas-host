@@ -1,5 +1,6 @@
 ◆ qhost                                                           ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   local changes                                                                                                   p-0030
@@ -23,7 +24,6 @@
     !! The local changes of these files are deleted. They cannot be brought back.                                       
     Only root sees the diff of the files, because it can hold secrets. Open this interface as root, or run sudo qhost   
     source diff.                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

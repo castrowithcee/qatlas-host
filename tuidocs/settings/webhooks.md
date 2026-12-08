@@ -2,7 +2,7 @@
 title: Webhooks
 order: 5
 keywords: [webhooks, receiver, address, listen, proxy, set up]
-screens: ["settings/webhooks", "title:title.hook", "title:title.hooklisten"]
+screens: ["deployment/webhooks", "title:title.hook", "title:title.hooklisten"]
 ---
 # Webhooks
 

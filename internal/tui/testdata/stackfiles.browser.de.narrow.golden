@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
              [ r Umbenennen ] [ n Neu ] [ e bearbeiten ]
   /srv/stacks-example                                   
@@ -8,7 +9,6 @@
 > .git/               2026-11-02 09:00  rwxrwxr-x       
   .qatlas/            2026-11-02 09:00  rwxrwxr-x       
   demo-stack/         2026-11-02 09:00  rwxrwxr-x       
-                                                        
                                                         
                                                         
                                                         

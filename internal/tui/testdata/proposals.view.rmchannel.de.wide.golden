@@ -1,5 +1,6 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Kanal entfernen                                                                                                 p-0050
@@ -19,7 +20,6 @@
     Adresse oder einem Token. Sie lassen sich nicht zurückholen. Er sendete an: die im Zugangsspeicher abgelegte        
     Adresse, die hier nicht angezeigt wird. Ein Mensch kann den Kanal wieder anlegen.                                   
     WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed.                                               
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

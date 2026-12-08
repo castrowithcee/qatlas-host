@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen[Container]Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                           [ n übernehmen ] [ s start ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
@@ -17,7 +18,6 @@
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

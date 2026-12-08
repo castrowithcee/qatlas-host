@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-   Overview   Update rules   Backup  (Compose)  Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   Overview   Update rules   Backup   ▸Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Compose files of a stack                                                                                              
                                                                                                                         
@@ -10,7 +11,6 @@
 > Files ║ compose.yaml, compose.prod.yaml                                                                              ║
         ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
         in merge order, relative to the stack folder; empty uses the files Compose finds itself                         
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

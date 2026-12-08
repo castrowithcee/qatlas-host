@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the deploy services in System > Log.
+// The texts of the deploy services in Host > Log.
 const (
 	textColFunction kittui.TextID = "col.function"
 	textColOrigin   kittui.TextID = "col.origin"

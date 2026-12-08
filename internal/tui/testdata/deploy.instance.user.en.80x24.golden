@@ -1,15 +1,15 @@
 ◆ qhost                                                      ⠋ Run web-shop 0:42
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
       ─────────────────────────────────────────────────────────────             
 > [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning              
   [ ] mail-relay   3.1          up to date     pending   none                   
-  [ ] old-tool     -            unchecked      removed   none                   
-  [ ] ph╔═ Deploy service ═════════════════════════════════════════════╗        
-  [ ] we║ User of the rootless engine (with an engine: demo_ops, bob)  ║        
-  [ ] wi║                                                              ║        
-        ║ _                                                            ║        
+  [ ] ol╔═ Deploy service ═════════════════════════════════════════════╗        
+  [ ] ph║ User of the rootless engine (with an engine: demo_ops, bob)  ║        
+  [ ] we║                                                              ║        
+  [ ] wi║ _                                                            ║        
         ║   demo_ops                                                   ║        
         ║   bob                                                        ║        
         ║                                                              ║        

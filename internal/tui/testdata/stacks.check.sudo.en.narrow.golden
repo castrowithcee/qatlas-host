@@ -1,5 +1,6 @@
 ◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
       ─────────────────────────────────────────────────────────────             
@@ -17,7 +18,6 @@
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

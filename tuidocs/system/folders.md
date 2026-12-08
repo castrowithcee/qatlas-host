@@ -2,7 +2,7 @@
 title: Folders
 order: 7
 keywords: [folders, files, browser, permissions, new, rename, copy, delete, edit, search]
-screens: [system/folders]
+screens: [host/folders]
 ---
 # Folders
 

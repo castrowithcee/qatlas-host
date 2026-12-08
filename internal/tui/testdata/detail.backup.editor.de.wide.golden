@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Backup-Befehl                                                                                                         
   Das Programm und seine Argumente, der Reihe nach. K und J verschieben den Eintrag.                                    
@@ -9,7 +10,6 @@
   ────────                                                                                                              
 > pg_dump                                                                                                               
   --clean                                                                                                               
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

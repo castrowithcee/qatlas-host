@@ -12,7 +12,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// System > Updates lists the software updates the host offers. It reads them directly like the other System
+// Host > Updates lists the software updates the host offers. It reads them directly like the other System
 // pages, as the user of the interface and without sudo. Refreshing the list and installing updates run as root
 // actions (systemupdatesapply.go), and so do the restart of the host after a confirmation (systemreboot.go) and the
 // setup of the automatic updates (systemautoupdates.go).

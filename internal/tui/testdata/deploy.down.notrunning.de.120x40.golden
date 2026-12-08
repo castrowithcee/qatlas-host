@@ -1,11 +1,11 @@
 ◆ qhost                                                                                             ⠋ Lauf web-shop 0:42
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist eingerichtet, läuft aber nicht.                                                                 
   O öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; :doctor
-  öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: System, Log zeigt es (I wählt den Dienst).           
+  öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: Host > Protokoll zeigt es (I wählt den Dienst).      
   Auf der Kommandozeile: qhost doctor, journalctl -u qhost-deploy                                                       
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

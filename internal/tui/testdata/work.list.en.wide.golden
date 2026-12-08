@@ -1,14 +1,14 @@
 ◆ qhost                                                           ⠋ Run mail-relay 1:42 +2  v1.2.3  ● Maintenance active
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT  ╔═ Running work ═══════════════════════════════════════════════╗        FINDINGS            
-      ──────────────────────║ 3 running                                                    ║──────────────────          
-> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
-  [ ] mail-relay   3.1      ║ Run mail-relay 1:42                                          ║        none                
-  [ ] old-tool     -        ║ Run web-shop 0:42                                            ║        none                
-  [ ] photo-album  2.0.1    ║ Maintenance window 5:00                                      ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
-  [ ] wiki         1.41.0   ║ [ enter close ]                                              ║        2 warnings          
-                            ║ n/esc/enter close                                            ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-? help  k actions                                                                                                    1/6
+  3 running                                                                                                             
+                                                                                                                        
+  Run mail-relay 1:42                                                                                                   
+  Run web-shop 0:42                                                                                                     
+  Maintenance window 5:00                                                                                               
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+n/esc/enter close  k actions                                                                                            

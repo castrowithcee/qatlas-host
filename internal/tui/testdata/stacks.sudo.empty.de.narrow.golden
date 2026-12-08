@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ /srv/empty-example als leeren Stack-Ordner anlegen  
     oder ein Repository hineinklonen?                   
@@ -36,5 +37,4 @@
       sha256:example-effect-for-tests-only-0000000000000
       000000000000000 --yes --output json --            
       /srv/empty-example                                
-                                                        
 y leer…  w Repo…  n/esc/enter abbr…  ? Hilfe  k Aktionen

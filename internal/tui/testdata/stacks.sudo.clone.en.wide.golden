@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Clone ssh://git.example.test/ops/stacks.git into /srv/new-example?                                                  
                                                                                                                         
@@ -18,7 +19,6 @@
     $ sudo qhost source add --url ssh://git.example.test/ops/stacks.git --fingerprint                                   
       SHA256:ExampleFingerprintForTestsOnly0000000000 --expect-effect                                                   
       sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json -- /srv/new-example         
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-   Overview  (Update rules)  Backup   Compose   Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   Overview   ▸Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update rules of a stack                                                                                               
                                                                                                                         
@@ -34,7 +35,6 @@
   Tag filters            │ APP_VERSION → ^1\.[0-9.]+$                                                                  │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
-                                                                                                                        
                                                                                                                         
 [ F2 save ]  [ esc discard ]                                                                                            
 ? help  k actions                                                                                                       

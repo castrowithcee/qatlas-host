@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ In /srv/files-example ein Git-Repository anlegen und übernehmen?                                                    
                                                                                                                         
@@ -20,5 +21,4 @@
                                                                                                                         
   Unklare Dateien (2), Daten oder ein Secret können darin liegen                                                        
     Sie bleiben draußen, solange du sie nicht wählst; die Wahl plant den Ordner neu. Eine gewählte Datei mit Secret-    
-    Inhalt wird vor jedem Push weiter geprüft.                                                                          
-y ja, ausführen  w mit Remote  c Dateien wählen  n/esc/enter abbrechen  ? Hilfe  k Aktionen          ↑/↓ Scrollen  20/42
+y ja, ausführen  w mit Remote  c Dateien wählen  n/esc/enter abbrechen  ? Hilfe  k Aktionen          ↑/↓ Scrollen  19/42

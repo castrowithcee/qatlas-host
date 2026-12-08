@@ -2,7 +2,7 @@
 title: Run log
 order: 1
 keywords: [log, run, follow, period, save, search]
-screens: [runs/log]
+screens: [deployment/runs/log]
 ---
 # Run log
 

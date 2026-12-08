@@ -1,5 +1,6 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Datenordner                                                                                                     p-0021
@@ -22,7 +23,6 @@
     Kein vorhandener Ordner wird geändert und nichts außerhalb des Stack-Ordners berührt. Danach startet ein Lauf des   
     Stacks beim Commit der Arbeitskopie. Ein ausgerollter Stack mit Backup-Regeln wird für sein Backup gestoppt und ist 
     dabei offline, ein gescheiterter Lauf wird zurückgerollt.                                                           
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

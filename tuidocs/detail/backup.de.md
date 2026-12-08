@@ -19,6 +19,6 @@ Dieses Formular legt fest, was ein Backup des Stacks sichert und wie lange Backu
 - In einem Editor fügt {new} einen Eintrag hinzu, {edit} ändert den unter dem Cursor, {delete} entfernt ihn und {back} schließt den Editor. Beim Befehl verschieben {moveup} und {movedown} den Eintrag. {save} übernimmt einen Eintrag und {back} verwirft ihn.
 
 Ein Stack ohne Backup-Einstellung startet mit dem Standard vorbelegt, markiert durch einen Hinweis über den Feldern. Das Speichern legt ihn als eigene Einstellung des Stacks ab.
-Der Abschnitt Backup des Stacks zeigt, woher sein Backup kommt. Der Schalter für den ganzen Host liegt in Einstellungen, Backups.
+Der Abschnitt Backup des Stacks zeigt, woher sein Backup kommt. Der Schalter für den ganzen Host liegt in Deployment > Backups.
 
 Details: `qhost help backups`, `qhost help stack-settings`

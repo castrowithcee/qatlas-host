@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Dateien des Commits 111111111111: Add the demo stack  
   Es wurden mehr Dateien geändert, als aufgelistet sind.
@@ -8,7 +9,6 @@
   ─────────────────────────────────                     
 > demo-stack/compose.yaml  neu                          
   demo-stack/old.txt       gelöscht                     
-                                                        
                                                         
                                                         
                                                         

@@ -1,5 +1,6 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Aktion                                                                                                    p-0024
@@ -20,7 +21,6 @@
     ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs wiederhergestellt, und ein Commit, der den Stack-Ordner  
     zurücksetzt, wird in den Branch gepusht. Dieser Commit gilt als gescheitert, darum startet dafür kein automatischer 
     Lauf, bis jemand ausrollt. Ohne laufenden Lauf wird der Befehl abgelehnt.                                           
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,14 +1,14 @@
 ◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶║ : search or run a command…                                   ║ecurity                     
-────────────────────────────║                                                              ║────────────────────────────
-                            ║ > go overview    Open the area Overview                      ║ ] [ u update ] [ a deploy ]
-      STACK        CURRENT  ║   go stacks      Open the area Stacks                        ║        FINDINGS            
-      ──────────────────────║   go runs        Open the area Runs                          ║──────────────────          
-> [ ] demo-stack   1.4.2    ║   go settings    Open the area Settings                      ║        1 warning           
-  [ ] mail-relay   3.1      ║   go containers  Open the area Containers                    ║        none                
-  [ ] old-tool     -        ║   go proposals   Open the area Proposals                     ║        none                
-  [ ] photo-album  2.0.1    ║   go system      Open the area System                        ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ 1-7 of 106                                                   ║00      none                
-  [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
-                            ║ enter open or confirm  esc back                              ║                            
+   ◉ Overview   ◎ Host   ▣ S║ : search or run a command…                                   ║                            
+  (Stacks)  Runs   Container║                                                              ║ns   Webhooks   Backups     
+────────────────────────────║ > go overview     Open the area Overview                     ║────────────────────────────
+                            ║   go host         Open the area Host                         ║ ] [ u update ] [ a deploy ]
+      STACK        CURRENT  ║   go security     Open the area Security                     ║        FINDINGS            
+      ──────────────────────║   go deployment   Open the area Deployment                   ║──────────────────          
+> [ ] demo-stack   1.4.2    ║   go platform     Open the area Platform                     ║        1 warning           
+  [ ] mail-relay   3.1      ║   go host users   Open the page Users of the area Host       ║        none                
+  [ ] old-tool     -        ║   go host groups  Open the page Groups of the area Host      ║        none                
+  [ ] photo-album  2.0.1    ║ 1-7 of 107                                                   ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║ enter open or confirm  esc back                              ║        2 warnings          
 enter details  / search  spa╚══════════════════════════════════════════════════════════════╝             ↑/↓ choose  1/6

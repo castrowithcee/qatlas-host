@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
-  (Overview)  Update rules   Backup   Compose   Check                           
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
          [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                    
@@ -18,7 +19,6 @@
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Changelog ──────────────────────────────────────────────────────────────────╮
 │ APP_VERSION  1.4.2 -> 1.5.0                                                  │
-│   source example/app                                                         │
 warning: The stack demo-stack has no settings. It is already deploy only;       
 nothing was removed.                                                            
 G check registries  e update rules  R reload  q quit  ? help  k actions         

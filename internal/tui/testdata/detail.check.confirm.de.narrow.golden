@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-   Übersicht   Update-Regeln   Backup   Compose  (Prüfung)                      
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   Backup   Compose   ▸Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                          
                                                                                 
@@ -15,10 +16,9 @@
         ║ check.containers: true -> false                              ║───────╮
   HTTP-P║                                                              ║     ▾ │
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
-  Adress╚══════════════════════════════════════════════════════════════╝       │
-                             ╰─────────────────────────────────────────────────╯
-  …                                                                             
+  …     ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Aktionen                                                             

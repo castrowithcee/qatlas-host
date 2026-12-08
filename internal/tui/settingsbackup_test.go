@@ -10,7 +10,7 @@ import (
 )
 
 // The Backups page of Settings: the switch of the host for the automatic backups.
-var toHostBackups = keys("go:settings", "up", "right", "right", "right", "right", "right", "right", "down")
+var toHostBackups = keys("tab:deployment/backups", "down")
 
 const hostBackupsFile = "/etc/qhost-deploy/backup.json"
 

@@ -1,6 +1,7 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
-  (Overview)  Update rules   Backup   Compose   Check                           
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
          [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack                                                                    
@@ -33,7 +34,7 @@
 │ DB_PASSWORD                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────────────────────────────╮
-│ No webhook receiver is set up. Set it up under Settings, Webhooks.           │
+│ No webhook receiver is set up. Set it up under Deployment > Webhooks.        │
 ╰──────────────────────────────────────────────────────────────────────────────╯
 ╭─ Grants ─────────────────────────────────────────────────────────────────────╮
 │ A grant applies to the user and to every agent working under the account of  │
@@ -44,5 +45,4 @@
 ╭─ Backups ────────────────────────────────────────────────────────────────────╮
 │ 20261030T140100Z-0123abcd                                                    │
 │   10-30 14:01  12.0 MiB                                                      │
-│ 20261023T031000Z-4567cdef                                                    │
 G check registries  e update rules  R reload  q quit  ? help  k actions         

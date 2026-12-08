@@ -90,7 +90,7 @@ func rootlessOnlyBackend() *fakeBackend {
 	return b
 }
 
-var toInstanceCreds = keys("go:settings", "up", "right", "down")
+var toInstanceCreds = keys("tab:deployment/credentials", "down")
 
 func TestGoldenStacksOfTwoEngines(t *testing.T) {
 	goldenScreens(t, "stacks.engines", 26, twoEnginesBackend)
@@ -374,7 +374,7 @@ func TestNotificationsFollowTheChosenInstance(t *testing.T) {
 	b := twoEnginesBackend()
 	m := newTestModel(t, i18n.English, b, wideWidth, settingsRows)
 	m.euid = func() int { return 0 }
-	send(m, "go:settings", "up", "right", "right", "right", "right", "down", "I")
+	send(m, "tab:deployment/notifications", "down", "I")
 	if screen := m.render(); !strings.Contains(screen, "alice-hook") || strings.Contains(screen, "ops-hook") {
 		t.Fatalf("not the instance of alice:\n%s", screen)
 	}

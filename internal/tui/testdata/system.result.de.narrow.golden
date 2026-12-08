@@ -1,5 +1,5 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container Vorschläge[System]Sicherheit   
+   ◉ Übersicht  [◎ Host]  ▣ Sicherheit   ▤ Deployment   ⚙ Plattform             
  (Benutzer)Gruppen Ordner Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
                                  [ d löschen ] [ e ändern ] [ n neuer Benutzer ]
@@ -10,8 +10,8 @@
       be║ Erledigt: cleo sperren: Danach ist kein Login mehr möglich,  ║        
 >     cl║ weder mit Passwort noch mit SSH-Schlüssel.                   ║        
   ▾ ■ Sy║                                                              ║        
-      ro║ Journaleintrag 20261102T090000-0001. System > Änderungen     ║        
-      da║ nimmt ihn zurück.                                            ║        
+      ro║ Journaleintrag 20261102T090000-0001. Host > Änderungen nimmt ║        
+      da║ ihn zurück.                                                  ║        
       no║                                                              ║        
 ╭─ cleo ║ Prüfung: bestanden.                                          ║───────╮
 │ Home: ║                                                              ║       │

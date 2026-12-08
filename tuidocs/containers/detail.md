@@ -2,7 +2,7 @@
 title: Container details
 order: 1
 keywords: [detail, health check, ports, mounts, networks, labels, compose files, env files]
-screens: [containers/detail]
+screens: [deployment/containers/detail]
 ---
 # Container details
 

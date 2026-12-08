@@ -1,10 +1,10 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks  [▶ Läufe]  ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks  (Läufe)  Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Dienstlog                                                                                                Stufe ab warn
   WARN maintenance window without a bound source window="night shift"                                                   
   ERROR registry unreachable                                                                                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

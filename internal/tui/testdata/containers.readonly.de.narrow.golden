@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen[Container]Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                          [ S stop ] [ ctrl+r restart ] [ o Log ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════╗
@@ -7,7 +8,6 @@
 ║       ────────────────────────────────────────────────────────────────────── ║
 ║   ▾ ■ eigener Stack demo-stack (2)                                           ║
 ║ >     demo-stack-app-1   ok        example.invalid/app…  3h2m      0         ║
-║       demo-stack-db-1    ungesund  example.invalid/db:…  1m        2         ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────╮
 │       NAME               ZUSTAND  IMAGE                  LAUFZEIT  NEUSTARTS │

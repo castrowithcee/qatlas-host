@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+2 Runs Settings Containers[Proposals]System Security
+   Overview   Host   Security  [Deployment]  Platform   
+  Stacks Runs Containers(Proposals)| Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Approve proposal p-0011 and apply these settings to 
     the stack demo?                                     
@@ -34,7 +35,6 @@
                                                         
     $ sudo qhost proposal approve p-0011 --fingerprint  
       fp-p-0011 --confirm --output json                 
-                                                        
                                                         
                                                         
 y yes, do it  n/esc/enter cancel  ? help  k actions     

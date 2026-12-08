@@ -1,24 +1,24 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-   Übersicht   Update-Regeln  (Backup)  Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   ▸Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Backup eines Stacks                                                           
                                                                                 
   Backup des Stacks demo-stack. Update-Regeln, Prüfung und Compose-Dateien      
-  bleiben unverändert.                                                          
-        ╔═ Backup eines Stacks ════════════════════════════════════════╗        
-  …     ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
-        ║                                                              ║───────╮
-  Befehl║ Im Stack-Repository entsteht ein Commit mit den neuen        ║       │
-        ║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║───────╯
-        ║ beim nächsten Update.                                        ║═══════╗
-> Aufbew║ backup.retention.keep: 3 -> 4                                ║       ║
-        ║                                                              ║═══════╝
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║1; leer 
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
-        ╚══════════════════════════════════════════════════════════════╝───────╮
-  Höchstalter (Tage)       │ 30                                                │
-                           ╰───────────────────────────────────────────────────╯
+  bleibe╔═ Backup eines Stacks ════════════════════════════════════════╗        
+        ║ ⚠ Das Backup des Stacks demo-stack speichern?                ║        
+  …     ║                                                              ║        
+        ║ Im Stack-Repository entsteht ein Commit mit den neuen        ║═══════╗
+> Aufbew║ Einstellungen und wird zum Remote gepusht. Das Backup wirkt  ║       ║
+        ║ beim nächsten Update.                                        ║═══════╝
+        ║ backup.retention.keep: 3 -> 4                                ║1; leer 
+        ║                                                              ║        
+        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╮
+  Höchst║ y ja, ausführen  n/esc/enter abbrechen                       ║       │
+        ╚══════════════════════════════════════════════════════════════╝───────╯
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Aktionen                                                             

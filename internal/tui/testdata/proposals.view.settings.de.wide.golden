@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                                                             p-0011
@@ -31,7 +32,6 @@
     !! Der Backup-Befehl läuft später auf dem Host, vor jedem Update. Lies jedes Wort davon.                            
                                                                                                                         
   ▸ Vorgeschlagen, vollständiger Inhalt (7 Werte)                                                                       
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

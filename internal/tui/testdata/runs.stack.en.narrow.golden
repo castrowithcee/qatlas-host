@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks[Runs]Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+  Stacks(Runs)Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
            [ v service log ] [ B back to before update ]
   Runs of demo-stack only. f shows all stacks.          
@@ -7,7 +8,6 @@
   ───────────────────────────────────────────────────── 
 > demo-stack  10-30 14:02  succeeded  update   48s      
   demo-stack  10-29 02:00  failed     poll     850ms    
-                                                        
                                                         
                                                         
                                                         

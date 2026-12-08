@@ -4,7 +4,7 @@ keywords: [Bereiche, Deployment, ausblenden, einblenden, Deploy-Dienst]
 ---
 # Bereiche
 
-Dieser Reiter zeigt, ob Deployment eingeblendet ist: die Bereiche Stacks, Läufe und Container und die Reiter der Instanzen des Deploy-Dienstes in den Einstellungen.
+Dieser Reiter zeigt, ob Deployment eingeblendet ist: der Hauptpunkt Deployment mit Stacks, Läufe, Container, Vorschläge und den Seiten der Instanzen des Deploy-Dienstes.
 
 - {edit} fragt, ob Deployment ausgeblendet werden soll, oder wieder eingeblendet, wenn es ausgeblendet ist. {yes} bestätigt, {no} bricht ab. Eine Änderung braucht root, deshalb folgt eine weitere Frage, wenn du nicht root bist.
 - {reload} liest die Wahl neu.

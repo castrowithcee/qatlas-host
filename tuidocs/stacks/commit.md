@@ -11,7 +11,7 @@ The question names the number of files and the folder, and lists the files. The 
 - {yes} commits, and for a clone pushes. Without root the question shows the sudo command that Yes runs.
 - {no} cancels, and {enter} takes the marked answer, which is cancel.
 - {up} and {down} scroll the question.
-- After the commit a notice says that the run of the stacks starts now. {showlog} opens the area Runs, {no} closes the notice.
+- After the commit a notice says that the run of the stacks starts now. {showlog} opens Deployment > Runs, {no} closes the notice.
 - A refused commit shows a notice with the reason and says that nothing was committed, and the list is read again. {no} or {enter} closes it.
 
 A commit that would push secret-like files is refused. Keep secret values in secrets.env, which never leaves the host.

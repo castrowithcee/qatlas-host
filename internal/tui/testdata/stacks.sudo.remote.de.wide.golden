@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Den Stand des Hosts in /srv/local-example als einen Commit auf Branch main von ssh://git.example.test/ops/local-    
     example.git setzen und pushen?                                                                                      
@@ -32,7 +33,6 @@
     $ sudo qhost source remote --fingerprint SHA256:ExampleFingerprintForTestsOnly0000000000 --expect-state different   
       --expect-commit 1111111111111111111111111111111111111111 --yes --output json -- /srv/local-example                
       ssh://git.example.test/ops/local-example.git                                                                      
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

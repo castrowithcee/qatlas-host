@@ -2,7 +2,7 @@
 title: A file of a stack folder
 order: 13
 keywords: [file, edit, secrets, reveal, search, wrap, line numbers]
-screens: [stacks/preview]
+screens: [deployment/stacks/preview]
 ---
 # A file of a stack folder
 

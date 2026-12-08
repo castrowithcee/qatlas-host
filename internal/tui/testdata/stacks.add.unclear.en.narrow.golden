@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Start a git repository in /srv/files-example and    
     take it over?                                       
@@ -20,5 +21,4 @@
   Files of the first commit (2)                         
     demo/.env                                           
     demo/compose.yaml                                   
-                                                        
 y ye…  w wi…  c ch…  n/esc/enter can…  ? help  k actions

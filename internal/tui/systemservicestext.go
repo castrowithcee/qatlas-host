@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of System > Services. The description of a service and the lines of its log come from the host and
+// The texts of Host > Services. The description of a service and the lines of its log come from the host and
 // stay as they are.
 const (
 	textPageServices kittui.TextID = "system.page.services"

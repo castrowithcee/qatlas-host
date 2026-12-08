@@ -50,21 +50,21 @@ func wantFormReadAgain(t *testing.T, m *Model, kind formKind) {
 	}
 }
 
-func TestDetailPagesStandOnTheSubtabLineAndStepWithTheArrows(t *testing.T) {
+func TestDetailPagesStandOnTheSectionLineAndStepWithTheArrows(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
 	send(m, "enter")
-	line := strings.Split(m.render(), "\n")[subtabRow]
+	line := strings.Split(m.render(), "\n")[sectionRow]
 	for _, title := range []string{"Overview", "Update rules", "Backup", "Compose", "Check"} {
 		if !strings.Contains(line, title) {
-			t.Fatalf("the sub-tab line lacks %q: %q", title, line)
+			t.Fatalf("the section line lacks %q: %q", title, line)
 		}
 	}
 	if m.focus() != kittui.ZoneDetail {
 		t.Fatalf("the detail opens with the focus %s", m.focus())
 	}
-	// Up at the top of the overview leads to the sub-tab line, the arrows step the pages there.
+	// Up at the top of the overview leads to the section line, the arrows step the pages there.
 	send(m, "up")
-	if m.focus() != kittui.ZoneSubtabs {
+	if m.focus() != kittui.ZoneSections {
 		t.Fatalf("up at the top leads to %s", m.focus())
 	}
 	send(m, "right")
@@ -95,10 +95,10 @@ func TestDetailPageTakesKeysOnlyAfterDown(t *testing.T) {
 	}
 	send(m, "down")
 	wantPage(t, m, tabRules, formUpdate, true)
-	// Up above the first field leaves the form for the sub-tab line again.
+	// Up above the first field leaves the form for the section line again.
 	send(m, "up")
 	wantPage(t, m, tabRules, formUpdate, false)
-	if m.focus() != kittui.ZoneSubtabs {
+	if m.focus() != kittui.ZoneSections {
 		t.Fatalf("up from the first field leads to %s", m.focus())
 	}
 }
@@ -118,17 +118,17 @@ func TestDetailPageKeysJumpIntoTheirForm(t *testing.T) {
 	}
 }
 
-func TestDetailPageClickOnASubtabAndIntoTheForm(t *testing.T) {
+func TestDetailPageClickOnASectionAndIntoTheForm(t *testing.T) {
 	m := newSettingsModel(t, updateBackend())
 	m.mouseOn = true
 	send(m, "enter")
-	clickSubtab(t, m, "Compose")
+	clickSection(t, m, "Compose")
 	wantPage(t, m, tabCompose, formCompose, false)
-	clickSubtab(t, m, "Backup")
+	clickSection(t, m, "Backup")
 	wantPage(t, m, tabBackup, formBackup, false)
 	clickOn(t, m, "Backups for this stack")
 	wantPage(t, m, tabBackup, formBackup, true)
-	clickSubtab(t, m, "Overview")
+	clickSection(t, m, "Overview")
 	if m.detailTab() != tabOverview || m.set.form != nil {
 		t.Fatalf("a click on Overview shows %q", m.detailTab())
 	}
@@ -153,14 +153,14 @@ func TestDetailPageAsksBeforeLeavingUnsavedChanges(t *testing.T) {
 		t.Fatal("cancel lost the form or its focus")
 	}
 	// A click on another page asks too, and yes shows that page with a fresh form.
-	clickSubtab(t, m, "Check")
+	clickSection(t, m, "Check")
 	if m.modal == nil || m.detailTab() != tabRules {
 		t.Fatal("a click on another page left the changes without a question")
 	}
 	send(m, "y")
 	wantPage(t, m, tabCheck, formCheck, false)
 	// Back on the page, its form is read anew without the change.
-	clickSubtab(t, m, "Update rules")
+	clickSection(t, m, "Update rules")
 	wantPage(t, m, tabRules, formUpdate, false)
 	if m.set.form == form || m.set.form.form.Changed() {
 		t.Fatal("the page kept the discarded change")
@@ -171,7 +171,7 @@ func TestDetailPageAsksBeforeLeavingUnsavedChanges(t *testing.T) {
 		t.Fatal("esc after a change did not ask")
 	}
 	send(m, "y")
-	if m.modal != nil || m.focus() != kittui.ZoneSubtabs {
+	if m.modal != nil || m.focus() != kittui.ZoneSections {
 		t.Fatalf("discarding leads to %s", m.focus())
 	}
 	send(m, "b")

@@ -1,14 +1,14 @@
 ◆ qhost                     ╔═ Commands ═══════════════════════════════════════════════════╗ ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶║ : res_                                                       ║ecurity                     
-────────────────────────────║                                                              ║────────────────────────────
-                            ║ > do resume          Resume the marked or ticked sta…      g ║ ] [ u update ] [ a deploy ]
-      STACK        CURRENT  ║   do restart stack   Restart the containers of the m… ctrl+r ║        FINDINGS            
-      ──────────────────────║   do restore backup  Choose a backup of the stack to…      l ║──────────────────          
-> [ ] demo-stack   1.4.2    ║                                                              ║        1 warning           
-  [ ] mail-relay   3.1      ║ enter open or confirm  esc back                              ║        none                
-  [ ] old-tool     -        ╚══════════════════════════════════════════════════════════════╝        none                
+   ◉ Overview   ◎ Host   ▣ S║ : res_                                                       ║                            
+  (Stacks)  Runs   Container║                                                              ║ns   Webhooks   Backups     
+────────────────────────────║ > do resume          Resume the marked or ticked sta…      g ║────────────────────────────
+                            ║   do restart stack   Restart the containers of the m… ctrl+r ║ ] [ u update ] [ a deploy ]
+      STACK        CURRENT  ║   do restore backup  Choose a backup of the stack to…      l ║        FINDINGS            
+      ──────────────────────║                                                              ║──────────────────          
+> [ ] demo-stack   1.4.2    ║ enter open or confirm  esc back                              ║        1 warning           
+  [ ] mail-relay   3.1      ╚══════════════════════════════════════════════════════════════╝        none                
+  [ ] old-tool     -            unchecked      -             removed   succeeded                    none                
   [ ] photo-album  2.0.1        error          auto · major  rollback  rollback failed 10-29 03:10  1 error             
   [ ] web-shop     5.2.0, 16.4  6.0.0 (newer)  automatic     running   rolled back 10-30 12:00      none                
   [ ] wiki         1.41.0       unchecked      none          pinned    succeeded 10-27 03:10        2 warnings          
-                                                                                                                        
 enter details  / search  space tick  n add  m menu  R reload  q quit  ? help  k actions                  ↑/↓ choose  1/6

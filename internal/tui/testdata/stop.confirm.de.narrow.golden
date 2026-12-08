@@ -1,15 +1,15 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
-      ──────────────────────────────────────────────────
-> ╔═ stop ═══════════════════════════════════════════╗u…
-  ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, ║  
+  ╔═ stop ═══════════════════════════════════════════╗──
+> ║ ⚠ demo-stack stoppen (stop) und gestoppt lassen, ║u…
   ║   bis er gestartet wird?                         ║  
-  ║                                                  ║er
-  ║ Stoppt die Container des Stacks, ohne sie zu     ║  
-  ║ entfernen. Der Stack bleibt gestoppt, bis er     ║u…
-  ║ gestartet wird: Commits, das Wartungsfenster und ║  
+  ║                                                  ║  
+  ║ Stoppt die Container des Stacks, ohne sie zu     ║er
+  ║ entfernen. Der Stack bleibt gestoppt, bis er     ║  
+  ║ gestartet wird: Commits, das Wartungsfenster und ║u…
   ║ Updates lassen ihn aus.                          ║  
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  

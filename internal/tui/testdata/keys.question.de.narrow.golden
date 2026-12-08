@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ Update von demo-stack ausführen?                    
                                                         
@@ -12,7 +13,6 @@
                                                         
   demo-stack                                            
     APP_VERSION  example/app                            
-      1.4.2 -> 1.5.0  Update verfügbar                  
   ╔═ Aktionen ═══════════════════════════════════════╗  
   ║ / suchen…                                        ║  
   ║                                                  ║  

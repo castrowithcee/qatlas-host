@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                                                             p-0011
@@ -13,7 +14,6 @@
     Die Einstellungen entsprechen den geltenden. Nichts würde sich ändern.                                              
                                                                                                                         
   ▸ Vorgeschlagen, vollständiger Inhalt (7 Werte)                                                                       
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

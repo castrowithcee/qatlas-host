@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ART            VON  BEGRÜNDUNG  EINGEREICHT  LÄUFT AB     ZUSTAND             
   ─────────────────────────────────────────────────────────────────             
@@ -18,7 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-Warnung: 1 offener Vorschlag wartet auf dich. Öffne Vorschläge im Menü (m), um  
-ihn zu prüfen.                                                                  
+Warnung: 1 offener Vorschlag wartet auf dich. Öffne Deployment > Vorschläge im  
+Menü (m), um ihn zu prüfen.                                                     
 enter Details  / Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen    

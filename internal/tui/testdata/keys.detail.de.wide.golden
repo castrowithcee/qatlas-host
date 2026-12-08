@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack        ╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗                    
@@ -39,9 +40,8 @@
 │ Eine Freigabe gilt║   M          Versionen von and…  Übernimmt die Versionen eines anderen       ║                   │
 │ Keine Freigaben fü║                                  Stacks in diesen.                           ║                   │
 ╰───────────────────║                                                                              ║───────────────────╯
-╭─ Backups ─────────║ Überall                                                                      ║───────────────────╮
-│ 20261030T140100Z-0║ 1-17 von 25                                                                  ║                   │
-│   10-30 14:01  12.║                                                                              ║                   │
-│ 20261023T031000Z-4║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
-│   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │
+╭─ Backups ─────────║ 1-17 von 25                                                                  ║───────────────────╮
+│ 20261030T140100Z-0║                                                                              ║                   │
+│   10-30 14:01  12.║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                   │
+│ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │
 e Update-Regeln  b Backup  p Compose  n Geheimnis setzen  R Neu laden  q Beenden  ? Hilfe  k Aktionen                   

@@ -1,14 +1,14 @@
 ◆ qhost                                                               ⠋ Lauf mail-relay 1:42 +2  v1.2.3  ● Wartung aktiv
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-      STACK        VERSION  ╔═ Laufende Arbeit ════════════════════════════════════════════╗                BEFUNDE     
-      ──────────────────────║ 3 laufend                                                    ║─────────────────────────── 
-> [ ] demo-stack   1.4.2    ║                                                              ║02              1 Warnung   
-  [ ] mail-relay   3.1      ║ Lauf mail-relay 1:42                                         ║10              keine       
-  [ ] old-tool     -        ║ Lauf web-shop 0:42                                           ║                keine       
-  [ ] photo-album  2.0.1    ║ Wartungsfenster 5:00                                         ║en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
-  [ ] wiki         1.41.0   ║ [ enter schließen ]                                          ║10              2 Warnungen 
-                            ║ n/esc/enter schließen                                        ║                            
-                            ╚══════════════════════════════════════════════════════════════╝                            
-? Hilfe  k Aktionen                                                                                                  1/6
+  3 laufend                                                                                                             
+                                                                                                                        
+  Lauf mail-relay 1:42                                                                                                  
+  Lauf web-shop 0:42                                                                                                    
+  Wartungsfenster 5:00                                                                                                  
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+n/esc/enter schließen  k Aktionen                                                                                       

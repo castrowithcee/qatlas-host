@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                                                                    p-0005
@@ -13,12 +14,11 @@
                                                                                                                         
   Vorgeschlagen                                                                                                         
     Pfad: /srv/files-example                                                                                            
-    Adresse: keine vorgeschlagen                                                                                        
-                            ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
-  Wirkung bei Anwendung jetz║ Der Ordner /srv/files-example oder sein Remote hat sich seit ║                            
-    Die Wirkung dieses Vorsc║ der Prüfung des Vorschlags geändert. Es wurde nichts         ║nem Passwort, und bis zu    
-    deiner Bestätigung änder║ angewendet.                                                  ║                            
-                            ║                                                              ║                            
+    Adresse: keine vorgeschl╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
+                            ║ Der Ordner /srv/files-example oder sein Remote hat sich seit ║                            
+  Wirkung bei Anwendung jetz║ der Prüfung des Vorschlags geändert. Es wurde nichts         ║                            
+    Die Wirkung dieses Vorsc║ angewendet.                                                  ║nem Passwort, und bis zu    
+    deiner Bestätigung änder║                                                              ║                            
                             ║ Gib den Vorschlag erneut frei, um ihn im aktuellen Stand zu  ║                            
                             ║ prüfen.                                                      ║                            
                             ║                                                              ║                            

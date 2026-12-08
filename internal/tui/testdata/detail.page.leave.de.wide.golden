@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Update-Regeln eines Stacks                                                                                            
                                                                                                                         
@@ -31,10 +32,9 @@
                           ╭────────────────────────────────────────────────────────────────────────────────────────────╮
   Tag-Filter              │ APP_VERSION → ^1\.[0-9.]+$                                                                 │
                           ╰────────────────────────────────────────────────────────────────────────────────────────────╯
-                          ╭────────────────────────────────────────────────────────────────────────────────────────────╮
-  Changelog-Repositories  │ APP_VERSION → example/app                                                                  │
-                          ╰────────────────────────────────────────────────────────────────────────────────────────────╯
   …                                                                                                                     
+                                                                                                                        
+                                                                                                                        
                                                                                                                         
 [ F2 speichern ]  [ esc Verwerfen ]                                                                                     
 ? Hilfe  k Aktionen                                                                                                     

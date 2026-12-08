@@ -6,7 +6,7 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The texts of creating, renaming, copying and removing in the browser of System > Folders. Paths and sizes come in
+// The texts of creating, renaming, copying and removing in the browser of Host > Folders. Paths and sizes come in
 // as arguments.
 const (
 	textTitleFileNew      kittui.TextID = "title.filenew"

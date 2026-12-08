@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   ╔═ Aktionen ═══════════════════════════════════════╗  
@@ -39,9 +40,8 @@
 │ ║              Öffnet die Dateien des              ║ │
 │ ║              Stack-Ordners.                      ║ │
 ╰─║   n          hinzufügen                          ║─╯
-╭─║              Legt einen neuen Eintrag an.        ║─╮
-│ ║ 1-11 von 27                                      ║ │
+╭─║ 1-10 von 27                                      ║─╮
 │ ║                                                  ║ │
-╰─║ enter ausführen  / Suchen  esc/k Schließen       ║─╯
-╭─╚══════════════════════════════════════════════════╝─╮
+│ ║ enter ausführen  / Suchen  esc/k Schließen       ║ │
+╰─╚══════════════════════════════════════════════════╝─╯
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

@@ -2,7 +2,7 @@
 title: Services
 order: 14
 keywords: [services, systemd, start, stop, restart, boot, log, journal, sudo]
-screens: [system/services]
+screens: [host/services]
 ---
 # Services
 

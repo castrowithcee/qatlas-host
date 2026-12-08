@@ -1,5 +1,6 @@
 ◆ qhost             ● Lauf web-shop: gescheitert  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
                    [ p pause ] [ u update ] [ a deploy ]
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
@@ -10,5 +11,4 @@
   [ ] photo-album  2.0.1    Fehler     Rollba…  1 Fehler
   [ ] web-shop     5.2.0,…  6.0.0 (n…  Fehler   keine   
   [ ] wiki         1.41.0   ungeprüft  gepinnt  2 Warnu…
-                                                        
 enter Details  / Suchen  ? Hilfe  k Aktionen            

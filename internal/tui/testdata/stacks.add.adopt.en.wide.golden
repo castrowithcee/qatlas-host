@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Take over the clone /srv/clone-example with the address ssh://git.example.test/ops/stacks.git?                      
                                                                                                                         
@@ -20,5 +21,4 @@
     The host key is stored and the clone is taken over with its address.                                                
     9 paths get the group of the service account with group write; the owner stays                                      
     The folder is added to the systemd drop-in of the service, which restarts once.                                     
-                                                                                                                        
 y continue  n/esc/enter cancel  ? help  k actions                                                             ↑/↓ scroll

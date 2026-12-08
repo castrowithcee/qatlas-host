@@ -1,5 +1,6 @@
 ◆ qhost                                                                             ● Lauf web-shop: gescheitert  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
@@ -10,5 +11,4 @@
   [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  Rollback fehlgeschlagen 10-29 03:10  1 Fehler    
   [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   Fehler    zurückgerollt 10-30 15:00            keine       
   [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
-                                                                                                                        
 enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen          1/6

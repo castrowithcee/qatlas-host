@@ -1,12 +1,12 @@
 ---
-title: System
+title: Host
 order: 9
-keywords: [system, host, users, groups, folders, permissions, journal, updates]
-screens: [system]
+keywords: [host, users, groups, folders, permissions, journal, updates]
+screens: [host]
 ---
-# System
+# Host
 
-System manages the host itself: its users and groups, the permissions of folders and the files below them. It works while the deploy service is not set up.
+Host manages the host itself: its users and groups, the permissions of folders and the files below them. It works while the deploy service is not set up.
 
 The tabs are Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services.
 

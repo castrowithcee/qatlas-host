@@ -272,7 +272,7 @@ func (m *Model) proposalDecided(d *proposalDone) tea.Cmd {
 	return tea.Batch(m.reloadNow(), m.readProposal(), m.rereadHostProposals())
 }
 
-// rereadHostProposals reads the list of System > Proposals again when it is shown, after a proposal of the host
+// rereadHostProposals reads the list of Host > Proposals again when it is shown, after a proposal of the host
 // was decided; elsewhere the list is marked so that it is read when it is shown.
 func (m *Model) rereadHostProposals() tea.Cmd {
 	m.sys.prop.stale = true

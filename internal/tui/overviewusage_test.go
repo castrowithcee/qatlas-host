@@ -109,7 +109,7 @@ func sample() control.HostUsageResult {
 }
 
 func TestOverviewIsTheStartAreaUnlessAnotherIsSaved(t *testing.T) {
-	for start, want := range map[string]kittui.AreaID{"": areaOverview, "stacks": areaStacks, "runs": areaRuns, "system": areaSystem} {
+	for start, want := range map[string]kittui.AreaID{"": areaOverview, "deployment": areaStacks, "platform": areaSettings, "host": areaSystem} {
 		m, err := newModel(config{backend: demoBackend(), lang: i18n.English, start: toArea(start)})
 		if err != nil {
 			t.Fatal(err)

@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen  [▦ Container]  ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  [ S stop ] [ ctrl+r restart ] [ o Log ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
@@ -25,7 +26,6 @@
 │       example-cache      ok       example.invalid/alice-cache:8  30s       0                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
   Engines ohne Deploy-Dienst werden nur mit sudo gezeigt.                                                               
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

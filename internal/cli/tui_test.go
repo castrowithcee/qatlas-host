@@ -86,13 +86,13 @@ func TestTUICommandReadsThePreferences(t *testing.T) {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "tui.yaml"), []byte("language: deutsch\nstart: runs\n"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(dir, "tui.yaml"), []byte("language: deutsch\nstart: deployment\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	if code, stderr := runOn(out, "tui"); code != 0 || len(*started) != 1 {
 		t.Fatalf("code %d, stderr %q", code, stderr)
 	}
-	if p := (*started)[0].Prefs; p.Language != "deutsch" || p.Start != "runs" {
+	if p := (*started)[0].Prefs; p.Language != "deutsch" || p.Start != "deployment" {
 		t.Fatalf("prefs = %+v", p)
 	}
 }
@@ -112,7 +112,7 @@ func TestTUICommandSavesThePreferencesWhereItReadsThem(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := opts.Prefs
-	want.Language, want.Start, want.MouseEnabled = uiprefs.LanguageGerman, "runs", false
+	want.Language, want.Start, want.MouseEnabled = uiprefs.LanguageGerman, "deployment", false
 	if err := opts.SavePrefs(want); err != nil {
 		t.Fatal(err)
 	}
@@ -373,7 +373,7 @@ func TestTUICommandReadsEveryNavigationFormAndDefaultsToTabs(t *testing.T) {
 		if err := os.MkdirAll(dir, 0o700); err != nil {
 			t.Fatal(err)
 		}
-		if err := os.WriteFile(filepath.Join(dir, "tui.yaml"), []byte("start: runs\n"+yaml), 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(dir, "tui.yaml"), []byte("start: deployment\n"+yaml), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		if code, stderr := runOn(out, "tui"); code != 0 || len(*started) != 1 {

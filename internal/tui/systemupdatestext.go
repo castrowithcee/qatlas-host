@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of System > Updates.
+// The texts of Host > Updates.
 const (
 	textPageUpdates  kittui.TextID = "system.page.updates"
 	textColPackage   kittui.TextID = "col.package"

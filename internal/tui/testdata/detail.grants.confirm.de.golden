@@ -1,20 +1,20 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Aktion freigeben                                                              
                                                                                 
               ╔════════════════════════════════════════════════════════════════╗
-> Benutzer    ║ ada                                                          ▾ ║
-        ╔═ Aktion freigeben ═══════════════════════════════════════════╗═══════╝
-        ║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║        
-        ║                                                              ║───────╮
-  Aktion║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║     ▾ │
-        ║ Die Freigabe läuft nicht ab.                                 ║───────╯
-        ║ $ sudo qhost grant add --confirm --output json -- ada        ║───────╮
-  Letzte║   stack.restart demo-stack                                   ║       │
-        ║                                                              ║───────╯
-        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
+> Benutz╔═ Aktion freigeben ═══════════════════════════════════════════╗     ▾ ║
+        ║ ⚠ ada erlauben: Stack neu starten (demo-stack), ohne sudo?   ║═══════╝
+        ║                                                              ║        
+        ║ Der Stack hat weder Backup noch Prüfung eingerichtet.        ║───────╮
+  Aktion║ Die Freigabe läuft nicht ab.                                 ║     ▾ │
+        ║ $ sudo qhost grant add --confirm --output json -- ada        ║───────╯
+        ║   stack.restart demo-stack                                   ║───────╮
+  Letzte║                                                              ║       │
+        ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║───────╯
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 

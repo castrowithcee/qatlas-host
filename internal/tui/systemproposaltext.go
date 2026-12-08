@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of System > Proposals. The sentence and the commands of a proposal are what the host administration
+// The texts of Host > Proposals. The sentence and the commands of a proposal are what the host administration
 // reports; they come in as arguments in English.
 const (
 	textPageProposals kittui.TextID = "system.page.proposals"

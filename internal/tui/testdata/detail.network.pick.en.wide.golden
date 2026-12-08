@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Join the proxy network                                                                                                
                                                                                                                         
@@ -8,7 +9,6 @@
   ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────    
 > app                                                                                                                   
   sniffer  Cannot join: service sniffer of stack demo-stack uses network_mode: host, so it has no network of its own    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

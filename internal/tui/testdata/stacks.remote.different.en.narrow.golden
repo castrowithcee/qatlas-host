@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Put the state of the host in /srv/local-example as  
     one commit on branch main of                        
@@ -20,5 +21,4 @@
     demo/compose.yaml                                   
     demo/.env                                           
     wiki/compose.yaml                                   
-    wiki/data                                           
 y put and push  n/esc/enter cancel  ? help  k actions   

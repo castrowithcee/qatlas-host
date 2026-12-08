@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Take over the repository /srv/repo-example as a     
     local stack folder?                                 
@@ -25,7 +26,6 @@
       sha256:example-effect-for-tests-only-0000000000000
       000000000000000 --yes --output json --            
       /srv/repo-example                                 
-                                                        
                                                         
                                                         
                                                         

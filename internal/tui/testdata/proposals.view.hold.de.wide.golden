@@ -1,5 +1,6 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack halten                                                                                                    p-0021
@@ -18,7 +19,6 @@
     Stack demo: Die Pause nach einem gescheiterten Rollback und der Stopp der automatischen Reparatur werden aufgehoben.
     Nichts wird gestartet, der gescheiterte Commit bleibt markiert.                                                     
     Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf 20261029T031000Z-0000000a)                             
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

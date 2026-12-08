@@ -2,7 +2,7 @@
 title: Runs
 order: 5
 keywords: [runs, history, update, rollback, filter, log]
-screens: [runs]
+screens: [deployment/runs]
 ---
 # Runs
 

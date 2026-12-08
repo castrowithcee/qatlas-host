@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   Address of the repository to clone                    
                                                         
@@ -8,7 +9,6 @@
           ╚════════════════════════════════════════════╝
           user@host:path or                             
           ssh://[user@]host[:port]/path                 
-                                                        
                                                         
                                                         
                                                         

@@ -13,7 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
-// The automatic updates on System > Updates: the page shows what is set up, and e sets them up or takes over what
+// The automatic updates on Host > Updates: the page shows what is set up, and e sets them up or takes over what
 // the system already runs. The change goes through host apply with a question in plain words; the package is
 // installed only when the person confirmed that question.
 

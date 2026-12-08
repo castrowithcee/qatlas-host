@@ -1,11 +1,11 @@
 ◆ qhost                                                               [esc] back
-   ◉ Overview  [⚙ Settings]  ◈ Proposals   ◎ System   ▣ Security                
+   ◉ Overview   ◎ Host   ▣ Security  [⚙ Platform]                               
 >  General   Schedule   Host channels   Storage  (Areas)                        
 ────────────────────────────────────────────────────────────────────────────────
 ╭─ Deployment ──────────────────────────────────────────────────────── hidden ─╮
-│ Deployment is hidden: no stacks, runs, containers or settings of the deploy  │
-│ service instances. A deploy service that is set up keeps running and keeps   │
-│ deploying on its schedule, and nothing is removed.                           │
+│ Deployment is hidden: no stacks, runs, containers, proposals or settings of  │
+│ the deploy service instances. A deploy service that is set up keeps running  │
+│ and keeps deploying on its schedule, and nothing is removed.                 │
 ╰──────────────────────────────────────────────────────────────────────────────╯
                                                                                 
                                                                                 

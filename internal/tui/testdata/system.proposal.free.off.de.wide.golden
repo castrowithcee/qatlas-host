@@ -1,10 +1,10 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge  [◎ System]  ▣ Sicherheit            
+   ◉ Übersicht  [◎ Host]  ▣ Sicherheit   ▤ Deployment   ⚙ Plattform                                                     
    Benutzer   Gruppen   Ordner  (Vorschläge)  Änderungen   Protokoll   Updates   Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Vorschlag h-0005 von ben                                                                                              
                                                                                                                         
-  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen, Allgemein ein.                                   
+  Das Ausführen ist aus: Schalte Freie Vorschläge unter Plattform > Allgemein ein.                                      
   ⚠ ungeprüft, keine berechnete Wirkung, kein Rückgängig                                                                
                                                                                                                         
   von          ben (1001)                                                                                               
@@ -20,7 +20,7 @@
      2. echo cleanup done                                                                                               
      3. rm -f /var/tmp/demo-cache.tmp                                                                                   
                                                                                                                         
-  Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen, Allgemein ein.                                   
+  Das Ausführen ist aus: Schalte Freie Vorschläge unter Plattform > Allgemein ein.                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         

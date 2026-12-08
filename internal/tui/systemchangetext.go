@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of System > Changes and System > Log. The sentences and commands of the journal and the action words of
+// The texts of Host > Changes and Host > Log. The sentences and commands of the journal and the action words of
 // the action log are what the root command and the host service report; they come in as arguments in English.
 const (
 	textPageChanges kittui.TextID = "system.page.changes"

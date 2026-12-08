@@ -1,5 +1,5 @@
 ◆ qhost                                                                                                       [esc] back
-  [◉ Overview]  ⚙ Settings   ◈ Proposals   ◎ System   ▣ Security                                                        
+  [◉ Overview]  ◎ Host   ▣ Security   ⚙ Platform                                                                        
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Usage                                                                                                                 
   The load of the host cannot be read.                                                                                  
@@ -8,7 +8,7 @@
 ╚══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
   Services                                                                                                              
   Host service    -                                                                                                     
-  Deploy service  hidden, see Settings                                                                                  
+  Deploy service  hidden, see Platform > Areas                                                                          
                                                                                                                         
                                                                                                                         
                                                                                                                         

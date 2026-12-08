@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „The demo stacks live in this folder and should be deployed from
     it.“ Vorschlag p-0005 freigeben und diese Änderungen an /srv/files-example  
@@ -20,5 +21,4 @@
     Container des Ordners laufen in der Engine system, nicht in rootless:alice. 
     Ein Deploy würde in rootless:alice eine zweite Gruppe starten und die       
     anderen weiterlaufen lassen; nichts verschiebt sie.                         
-    Eigentümer: root, Gruppe: root, Modus: 0755                                 
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen  20/54
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen  19/54

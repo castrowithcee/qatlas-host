@@ -4,7 +4,7 @@ keywords: [Sicherheit, SSH, härten, Schlüssel, Passwort, root, Anmeldung, best
 ---
 # Sicherheit
 
-Der Bereich für das, was den Host nach außen schützt. Seine erste Seite ist SSH: wie sich Menschen an diesem Host anmelden dürfen, und der Knopf, der nur noch SSH-Schlüssel zulässt.
+Der Hauptpunkt für das, was den Host nach außen schützt. Seine erste Seite ist SSH: wie sich Menschen an diesem Host anmelden dürfen, und der Knopf, der nur noch SSH-Schlüssel zulässt.
 
 Die Seite zeigt die vier Einstellungen, die der SSH-Server jetzt benutzt, so wie `sshd -T` sie meldet: Anmeldung mit Passwort, Anmeldung mit getippter Antwort (keyboard-interactive), Anmeldung als root und Anmeldung mit Schlüssel. Zum Lesen ist root nötig. Läuft die Oberfläche nicht als root, fragt {reload} nach dem sudo-Passwort und liest sie.
 

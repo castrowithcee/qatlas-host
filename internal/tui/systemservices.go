@@ -13,7 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 )
 
-// System > Services lists the systemd services of the host, failed ones first, and shows one with its description,
+// Host > Services lists the systemd services of the host, failed ones first, and shows one with its description,
 // since when it is in its state and the last lines of its log. The list and the state are read without root. The
 // journal needs root or the group adm or systemd-journal: where the person lacks it, the log is read with
 // `sudo qhost host service`, after a question with the exact command. A change runs through `sudo qhost host

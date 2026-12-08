@@ -2,7 +2,7 @@
 title: Updates
 order: 13
 keywords: [updates, security, packages, apt, restart, held back, automatic updates, unattended-upgrades, dnf-automatic]
-screens: [system/updates, "title:title.autoupdates"]
+screens: [host/updates, "title:title.autoupdates"]
 ---
 # Updates
 

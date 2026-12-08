@@ -1,5 +1,6 @@
 ◆ qhost                                                                                              ⠋ Run web-shop 0:42
->  ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+>  ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                             [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
@@ -34,7 +35,6 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-warning: 5 open proposals wait for you: 3 under Proposals, 2 under System. Open them from the menu (m).                 
+warning: 5 open proposals wait for you: 3 under Deployment > Proposals, 2 under Host > Proposals. Open them from the    
+menu (m).                                                                                                               
 enter details  / search  space tick  n add  ← previous area  → next area  tab zone  R reload  q quit  ? help  k actions 

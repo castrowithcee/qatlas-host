@@ -2,7 +2,7 @@
 title: Credentials
 order: 2
 keywords: [credentials, registry, login, token, github, instance]
-screens: ["settings/credentials", "title:title.cred"]
+screens: ["deployment/credentials", "title:title.cred"]
 ---
 # Credentials
 

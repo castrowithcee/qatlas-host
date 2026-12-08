@@ -16,7 +16,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/userfile"
 )
 
-// System > Log shows the action log of one service at a time: the host service, or the deploy service of an
+// Host > Log shows the action log of one service at a time: the host service, or the deploy service of an
 // engine. H chooses the service. A deploy service that cannot be asked is a note on its page, never a failure of
 // the view. The entries carry no argument and no secret; the origin is what the client claimed.
 

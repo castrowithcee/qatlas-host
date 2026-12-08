@@ -1,5 +1,6 @@
 ◆ qhost                                                       ⠋ Lauf web-shop 0:42  ● Stop 3 Stacks: gescheitert  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   stop beendet: 1 ok, 1 fehlgeschlagen                                                                                  
                                                                                                                         
@@ -11,7 +12,6 @@
                                                                                                                         
   wiki  nicht ausgeführt                                                                                                
     ein früherer Stack ist fehlgeschlagen                                                                               
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

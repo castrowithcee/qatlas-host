@@ -1,5 +1,6 @@
 ◆ qhost            ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-   
     0030 freigeben und die lokalen Änderungen dieser Dateien LÖSCHEN?           
@@ -20,5 +21,4 @@
     Nur root sieht den Diff der Dateien, weil er Secrets enthalten kann. Öffne  
     diese Oberfläche als root oder führe sudo qhost source diff aus.            
                                                                                 
-    $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm      
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  20/21
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/21
