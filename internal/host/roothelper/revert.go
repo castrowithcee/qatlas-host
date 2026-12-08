@@ -21,6 +21,9 @@ const DefaultUnitDir = "/etc/systemd/system"
 // DefaultStampDir is where systemd keeps the last run of a timer with Persistent=true.
 const DefaultStampDir = "/var/lib/systemd/timers"
 
+// orderTimeLayout is the form of the deadline in a timer file.
+const orderTimeLayout = "2006-01-02 15:04:05 UTC"
+
 // orderPrefix starts the unit names of an order; the journal id completes them.
 const orderPrefix = "qhost-revert-"
 
@@ -113,7 +116,7 @@ func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 	service, timer, wants := o.paths(id)
 	err := writeUnit(service, fmt.Sprintf(revertService, id))
 	if err == nil {
-		err = writeUnit(timer, fmt.Sprintf(revertTimer, id, at.UTC().Format("2006-01-02 15:04:05 UTC")))
+		err = writeUnit(timer, fmt.Sprintf(revertTimer, id, at.UTC().Format(orderTimeLayout)))
 	}
 	if err == nil {
 		err = os.MkdirAll(filepath.Dir(wants), 0o755)

@@ -270,3 +270,30 @@ func TestOrderNamesGiveTheJournalID(t *testing.T) {
 		}
 	}
 }
+
+func TestReadOrdersListsTheTimersByDeadline(t *testing.T) {
+	dir := t.TempDir()
+	const early, late = "20300102T030405.000000Z-abcdef", "20300102T030406.000000Z-123456"
+	o := Orders{Dir: dir, Exec: &revertHost{values: map[string]string{}}}
+	at := time.Date(2030, 1, 2, 3, 20, 0, 0, time.UTC)
+	for id, when := range map[string]time.Time{late: at.Add(time.Hour), early: at} {
+		if err := o.Add(context.Background(), id, when); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for name, body := range map[string]string{"other.timer": "[Timer]\nOnCalendar=2030-01-02 03:00:00 UTC\n", "qhost-revert-bad.timer": "x"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := ReadOrders(dir)
+	if err != nil || len(got) != 2 || got[0].ID != early || !got[0].At.Equal(at) || got[1].ID != late {
+		t.Fatalf("orders %+v, err %v", got, err)
+	}
+	if want := time.Date(2030, 1, 2, 3, 4, 5, 0, time.UTC); !got[0].Made.Equal(want) {
+		t.Errorf("made %v, want %v", got[0].Made, want)
+	}
+	if none, err := ReadOrders(filepath.Join(dir, "missing")); err != nil || len(none) != 0 {
+		t.Errorf("missing dir: %v, %v", none, err)
+	}
+}
