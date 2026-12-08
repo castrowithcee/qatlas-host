@@ -1,0 +1,126 @@
+package cli
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"strings"
+
+	"github.com/spf13/cobra"
+
+	"github.com/castrowithcee/qatlas-kit/cobracli"
+	"github.com/castrowithcee/qatlas-kit/output"
+
+	"github.com/castrowithcee/qatlas-host/internal/client"
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/security/firewall"
+	"github.com/castrowithcee/qatlas-host/internal/tools"
+)
+
+// firewallEnv is what the firewall is read from, and firewallContainers where the published ports of the containers
+// come from. Tests replace both, so no real firewall, /proc or deploy service is involved.
+var (
+	firewallEnv = func() firewall.Env {
+		e := firewall.SystemEnv()
+		e.IsRoot = func() bool { return hostEnv.euid() == 0 }
+		return e
+	}
+	firewallContainers = askFirewallContainers
+)
+
+func init() {
+	tools.Register("host.firewall", func(ctx context.Context, _ json.RawMessage) (json.RawMessage, error) {
+		if err := hostEnv.requireAdmin(); err != nil {
+			return nil, err
+		}
+		return encodeResult(firewallResult(ctx, output.FormatJSON), nil)
+	})
+}
+
+func newHostFirewallCommand(program *cobracli.Program) *cobra.Command {
+	return &cobra.Command{
+		Use:   "firewall",
+		Short: "Show the firewall and the ports that can be reached from outside",
+		Long: "Shows which firewall leads the host (ufw, firewalld, nftables, iptables, Plesk or none), whether qhost can lead it\n" +
+			"or only assesses it, and the listening ports of the host and the ports Docker publishes, each with its protocol,\n" +
+			"address, origin and whether the firewall lets it through. The rules of the firewall can be read only as root;\n" +
+			"without root the report says so and shows what can be seen without them. It changes nothing.",
+		Args: cobra.NoArgs,
+		RunE: func(c *cobra.Command, _ []string) error {
+			return output.Encode(c.OutOrStdout(), program.Format(), firewallResult(c.Context(), program.Format()))
+		},
+	}
+}
+
+func firewallResult(ctx context.Context, f output.Format) output.Object {
+	containers, notes := firewallContainers(ctx)
+	r := firewall.Read(ctx, firewallEnv(), containers)
+	r.Notes = append(r.Notes, notes...)
+	ports := any(r.Ports)
+	if f != output.FormatJSON {
+		ports = firewallPortsText(r.Ports)
+	}
+	return output.Object{Fields: []output.Field{
+		{Name: "kind", Value: string(r.Kind)},
+		{Name: "control", Value: string(r.Control)},
+		{Name: "active", Value: r.Active},
+		{Name: "rules", Value: string(r.Rules)},
+		{Name: "docker_backend", Value: r.DockerBackend},
+		{Name: "notes", Value: listValueSep(f, r.Notes, "\n")},
+		{Name: "ports", Value: ports},
+	}}
+}
+
+func firewallPortsText(ports []firewall.Port) string {
+	if len(ports) == 0 {
+		return "none"
+	}
+	lines := make([]string, len(ports))
+	for i, p := range ports {
+		origin := p.Service
+		switch {
+		case p.Origin == firewall.OriginContainer:
+			origin = "container " + p.Container + " (" + p.Engine + ")"
+		case origin == "":
+			origin = "host, " + p.User
+		default:
+			origin = "host, " + origin + " (" + p.User + ")"
+		}
+		lines[i] = fmt.Sprintf("%d/%s %s  %s  %s", p.Port, p.Protocol, p.Address, origin, p.Reach)
+	}
+	return strings.Join(lines, "\n")
+}
+
+// askFirewallContainers asks the deploy service of every engine for its running containers and their ports. What
+// could not be asked is a note, never a failure: the report still shows the ports the host listens on.
+func askFirewallContainers(ctx context.Context) ([]firewall.Container, []string) {
+	targets, err := folders.engineTargets()
+	if err != nil {
+		return nil, []string{"the deploy services could not be listed, so the ports of containers are not shown: " + err.Error()}
+	}
+	if len(targets) == 0 {
+		return nil, []string{"no deploy service is set up, so the ports of containers are not shown"}
+	}
+	var out []firewall.Container
+	var notes []string
+	for _, r := range askEach[control.ContainerListResult](ctx, client.CallTimeout, targets, control.ContainerListCommand, control.ContainerListArgs{}) {
+		if r.err != nil {
+			notes = append(notes, fmt.Sprintf("the deploy service of the %s engine could not be asked (%s), so its container ports are not shown", r.target.id(), briefReason(r.err)))
+			continue
+		}
+		for _, g := range r.value.Groups {
+			for _, s := range g.Containers {
+				if s.State == control.ContainerStopped {
+					continue
+				}
+				var d control.ContainerDetail
+				if err := callFor(ctx, client.CallTimeout, r.target.endpoint(), control.ContainerGetCommand, control.ContainerGetArgs{Name: s.Name}, &d); err != nil {
+					notes = append(notes, fmt.Sprintf("the ports of the container %s could not be read (%s)", s.Name, briefReason(err)))
+					continue
+				}
+				out = append(out, firewall.Container{Engine: r.target.id(), Name: s.Name, Ports: d.Ports})
+			}
+		}
+	}
+	return out, append(notes, "containers of Docker engines without a deploy service are not read")
+}

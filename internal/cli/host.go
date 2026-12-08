@@ -74,7 +74,7 @@ func newHostCommand(program *cobracli.Program, state *notRunning, secrets *redac
 	cmd.AddCommand(newHostUsersCommand(program), newHostUserCommand(program), newHostGroupsCommand(program),
 		newHostGroupCommand(program), newHostUpdatesCommand(program), newHostFolderCommand(program), newHostFileCommand(program),
 		newHostServicesCommand(program), newHostServiceCommand(program),
-		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program), newHostConfirmCommand(program), newHostSSHCommand(program),
+		newHostApplyCommand(program, state, secrets), newHostUndoCommand(program), newHostJournalCommand(program), newHostConfirmCommand(program), newHostSSHCommand(program), newHostFirewallCommand(program),
 		newHostUsageCommand(program, state), newHostUsageHistoryCommand(program, state),
 		newHostUsageHistorySettingsCommand(program, state), newHostAuthEventsCommand(program, state), newHostSSHKeysCommand(program, state))
 	return cmd

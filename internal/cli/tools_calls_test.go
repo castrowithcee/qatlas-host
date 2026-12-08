@@ -57,6 +57,8 @@ func TestCallsAnswerWhatTheCommandsPrint(t *testing.T) {
 	sameAsCommand(t, "host.groups.list", `{}`, "host", "groups")
 	useUpdatesEnv(t, "ID=debian\n", fstest.MapFS{})
 	sameAsCommand(t, "host.updates.list", `{}`, "host", "updates")
+	useFirewallEnv(t, true)
+	sameAsCommand(t, "host.firewall", `{}`, "host", "firewall")
 	useSoftwareEnv(t, nil, recipe.NewState())
 	sameAsCommand(t, "software.list", `{}`, "software", "list")
 	sameAsCommand(t, "software.show", `{"name":"test-tool"}`, "software", "show", "test-tool")
@@ -122,6 +124,8 @@ func TestCallsKeepTheRequirementsOfTheCommands(t *testing.T) {
 		"host.users.list": `{}`, "host.users.show": `{"name":"demo-user"}`, "host.groups.list": `{}`, "host.updates.list": `{}`,
 		"host.groups.show": `{"name":"sudo"}`, "host.folder.show": `{"path":"/"}`, "host.file.read": `{"path":"/"}`,
 	}
+	calls["host.firewall"] = `{}`
+	useFirewallEnv(t, false)
 	// Not an administrator: nothing is answered.
 	useHostFixture(t, 1001)
 	for name, args := range calls {
