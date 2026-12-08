@@ -23,6 +23,11 @@ host_log_rewrite() {
 	docker exec "$host" sh -ec 'sed -E "$1" "$2" >/tmp/qhost-log.jsonl && cat /tmp/qhost-log.jsonl >"$2" && rm -f /tmp/qhost-log.jsonl' sh "$1" "$2"
 }
 
+# admin_group prints the group of the administrators: wheel on the RHEL family, sudo on Debian.
+admin_group() {
+	case $host_os in rocky*) echo wheel ;; *) echo sudo ;; esac
+}
+
 # scenario_host_service proves the access to the host service and its action log: an administrator of the group qhost
 # reads the state of the host service and the log without sudo, a user of the group without sudo is told not-admin, a
 # user outside the group is turned away at the channel, a revoked administrator is refused at the next request, and
@@ -59,13 +64,13 @@ scenario_host_service() {
 
 	step 'a revoked administrator is refused by the host service at the next request'
 	ensure_user e2e-hostadmin
-	docker exec "$host" usermod -aG qhost,sudo e2e-hostadmin || fail 'cannot make e2e-hostadmin an administrator of the group qhost'
+	docker exec "$host" usermod -aG "qhost,$(admin_group)" e2e-hostadmin || fail 'cannot make e2e-hostadmin an administrator of the group qhost'
 	out=$(as_user e2e-hostadmin 'qhost audit verify 2>&1') || fail "qhost audit verify failed for the administrator e2e-hostadmin: $out"
-	docker exec "$host" gpasswd -d e2e-hostadmin sudo >/dev/null || fail 'cannot remove e2e-hostadmin from the group sudo'
+	docker exec "$host" gpasswd -d e2e-hostadmin "$(admin_group)" >/dev/null || fail "cannot remove e2e-hostadmin from the group $(admin_group)"
 	if out=$(as_user e2e-hostadmin 'qhost audit verify 2>&1'); then fail "qhost audit verify succeeded after the revocation: $out"; fi
 	printf '%s' "$out" | grep -q 'qhost is reserved for administrators (sudo)' || fail "unexpected refusal after the revocation: $out"
-	docker exec "$host" id -nG e2e-hostadmin | tr ' ' '\n' | grep -qx qhost || fail 'e2e-hostadmin lost the group qhost, so the refusal proves nothing about sudo'
-	log 'scenario: e2e-hostadmin read the log as an administrator and was refused after leaving the group sudo'
+	docker exec "$host" id -nG e2e-hostadmin | tr ' ' '\n' | grep -qx qhost || fail 'e2e-hostadmin lost the group qhost, so the refusal proves nothing about the admin group'
+	log 'scenario: e2e-hostadmin read the log as an administrator and was refused after leaving the group '"$(admin_group)"
 
 	step 'the check of the action log reports a changed line and passes again once the line is back'
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed on the untouched log: $out"
@@ -91,7 +96,7 @@ scenario_host_service() {
 # qhost host apply, the journal lists the change with what its undo does, the undo brings the permissions back, and
 # the action log names the journal entry and the person behind sudo for both. A user is created with its password on
 # standard input only, put in a group, locked and deleted, with the group deleted after it. The protection rules
-# refuse changing one's own account and the group sudo, a change needs root and --confirm, and neither the
+# refuse changing one's own account and the admin group, a change needs root and --confirm, and neither the
 # password nor anything else secret reaches the journal or the action log. It runs after the setup, when the host
 # service keeps the action log.
 scenario_host_changes() {
@@ -253,10 +258,10 @@ scenario_host_changes() {
 	[ "$(docker exec "$host" sha256sum "$entry")" = "$sum" ] || fail 'the refused file.remove changed the journal file'
 	[ "$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')" = "$before" ] || fail 'the refused file.remove changed the number of journal entries'
 
-	step 'the protection rules refuse changing the own account, the group sudo and a system path, and leave no journal entry'
+	step 'the protection rules refuse changing the own account, the admin group and a system path, and leave no journal entry'
 	before=$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')
 	for refused in "user.lock $admin|first make another user an administrator" "user.delete $admin|first make another user an administrator" \
-		"user.set-admin $admin off|qhost host apply user.set-admin" "group.delete sudo|never deleted" "group.delete qhost|never deleted" "folder.set-permissions /etc $admin $grp read-write read nothing|system path"; do
+		"user.set-admin $admin off|qhost host apply user.set-admin" "group.delete $(admin_group)|never deleted" "group.delete qhost|never deleted" "folder.set-permissions /etc $admin $grp read-write read nothing|system path"; do
 		args=${refused%%|*}
 		want=${refused#*|}
 		if out=$(as_admin "sudo qhost --output json host apply $args --confirm 2>&1"); then fail "the rule did not refuse 'host apply $args': $out"; fi
@@ -265,7 +270,7 @@ scenario_host_changes() {
 	done
 	[ "$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal | wc -l')" = "$before" ] || fail 'a refused change wrote a journal entry'
 	[ "$(docker exec "$host" stat -c %a /etc)" = 755 ] || fail 'a refused change touched /etc'
-	docker exec "$host" getent group sudo >/dev/null || fail 'the group sudo is gone'
+	docker exec "$host" getent group "$(admin_group)" >/dev/null || fail "the group $(admin_group) is gone"
 
 	step 'a user is created with the password on standard input, put in a group, locked and deleted'
 	pw=E2e-demo-Pw-7731
@@ -295,6 +300,15 @@ scenario_host_changes() {
 	out=$(as_admin 'sudo qhost --output json host apply group.delete e2e-hostgroup --confirm 2>&1') || fail "host apply group.delete failed: $out"
 	if docker exec "$host" getent group e2e-hostgroup >/dev/null; then fail 'the group e2e-hostgroup exists after group.delete'; fi
 	docker exec "$host" rm -rf /home/e2e-hostuser
+
+	step 'a user created as administrator is in the admin group and in qhost'
+	out=$(printf '{"password":"%s"}' "$pw" | docker exec -i -u "$admin" "$host" sudo qhost --output json host apply user.create e2e-hostboss admin --confirm 2>&1) ||
+		fail "host apply user.create with admin failed: $out"
+	groups_of=$(docker exec "$host" id -nG e2e-hostboss | tr ' ' '\n')
+	printf '%s\n' "$groups_of" | grep -qx "$(admin_group)" || fail "the administrator e2e-hostboss is not in $(admin_group): $groups_of"
+	printf '%s\n' "$groups_of" | grep -qx qhost || fail "the administrator e2e-hostboss is not in qhost: $groups_of"
+	out=$(as_admin 'sudo qhost --output json host apply user.delete e2e-hostboss --confirm 2>&1') || fail "host apply user.delete of the administrator failed: $out"
+	docker exec "$host" rm -rf /home/e2e-hostboss
 
 	step 'the action log lists every change of the user, and no secret reaches the journal or the action log'
 	rows=$(host_audit_rows)

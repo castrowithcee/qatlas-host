@@ -39,7 +39,7 @@ var notProposable = map[string]string{
 
 // accessGroups are the groups whose members a proposal may not change: being in both is administrator access to
 // the host and to qhost, which is what user.set-admin gives.
-var accessGroups = []string{hostadmin.GroupAdmin, hostadmin.GroupQhost}
+func accessGroups() []string { return []string{hostadmin.GroupAdmin, hostadmin.GroupQhost} }
 
 // Checker checks proposals against the actions of one registry.
 type Checker struct{ r *hostchange.Registry }
@@ -66,7 +66,7 @@ func (c Checker) Check(action string, args, keys []string) ([]string, error) {
 	case slices.Contains(args, hostchange.OptionPermanent):
 		return nil, fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
 			action, hostchange.OptionPermanent)
-	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups, args[0]):
+	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
 		return nil, fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
 			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
 	}
