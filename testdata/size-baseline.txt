@@ -149,7 +149,6 @@ cx internal/host/hostchange/filetree_test.go:TestFileRemoveAndUndo 20
 cx internal/host/hostchange/filetree_test.go:TestFileRenameAndUndo 22
 cx internal/host/hostchange/filetree_test.go:TestFileRenameUndoChecksTheStamp 16
 cx internal/host/hostchange/filetree_test.go:TestFileTreeUndoLimit 16
-cx internal/host/hostchange/folder.go:collectEntries 16
 cx internal/host/hostchange/folder.go:folderActions.planSetPermissions 28
 cx internal/host/hostchange/folder.go:restoreCommands 17
 cx internal/host/hostchange/folder_test.go:TestRecursiveCaptureAndUndoRestoreEveryEntry 26

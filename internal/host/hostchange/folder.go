@@ -122,6 +122,7 @@ func isPseudoFS(path string) bool {
 // FolderHost names what the folder action reads as root. Tests point it at an invented host.
 type FolderHost struct {
 	Accounts *hostadmin.Host
+	acl      aclOps
 }
 
 // DefaultFolderHost is the real host.
@@ -132,7 +133,10 @@ func DefaultFolderHost() FolderHost {
 // RegisterFolderActions adds the folder actions, reading the host through h.
 func RegisterFolderActions(r *Registry, h FolderHost) error {
 	f := folderActions{h}
-	return r.Register(Definition{ID: ActionFolderSetPermissions, Plan: f.planSetPermissions, Inverse: f.inverseSetPermissions})
+	if err := r.Register(Definition{ID: ActionFolderSetPermissions, Plan: f.planSetPermissions, Inverse: f.inverseSetPermissions}); err != nil {
+		return err
+	}
+	return r.Register(Definition{ID: ActionFolderSetACL, Plan: f.planSetACL, Inverse: f.inverseSetACL})
 }
 
 type folderActions struct{ h FolderHost }
@@ -174,6 +178,12 @@ func entryOf(path string, info fs.FileInfo) (folderEntry, error) {
 // collectEntries reads the folder and, when asked, everything below it, without following a link. It refuses
 // what a change could not restore or should not cross.
 func collectEntries(root string, recursive bool) ([]folderEntry, error) {
+	return collectTree(root, recursive, true)
+}
+
+// collectTree is collectEntries; refuseBits says whether an entry with a special bit is refused, as a change of
+// owner and mode must, while a change of an ACL leaves the special bits alone.
+func collectTree(root string, recursive, refuseBits bool) ([]folderEntry, error) {
 	var out []folderEntry
 	var rootDev uint64
 	walk := func(path string, d fs.DirEntry, err error) error {
@@ -199,7 +209,7 @@ func collectEntries(root string, recursive bool) ([]folderEntry, error) {
 		}
 		// The symbolic mode clears the sticky bit of every entry, and setuid and setgid of a file; chown
 		// drops the latter as well. Special bits stay unchanged, so such an entry is refused.
-		if e.Kind != "link" && (e.Mode&0o1000 != 0 || (e.Kind != "dir" && e.Mode&0o6000 != 0)) {
+		if refuseBits && dropsSpecialBit(e) {
 			return Refusef("%s has a special bit (setuid, setgid or sticky) that this change would drop; special bits stay unchanged", path)
 		}
 		if len(out) >= MaxFolderEntries {
@@ -217,6 +227,10 @@ func collectEntries(root string, recursive bool) ([]folderEntry, error) {
 	return out, nil
 }
 
+func dropsSpecialBit(e folderEntry) bool {
+	return e.Kind != "link" && (e.Mode&0o1000 != 0 || (e.Kind != "dir" && e.Mode&0o6000 != 0))
+}
+
 // CountFolderEntries counts the entries a change of the folder touches: the folder itself and, when
 // recursive, everything below it. A folder with more than MaxFolderEntries entries answers ErrTooManyEntries.
 func CountFolderEntries(path string, recursive bool) (int, error) {
@@ -225,6 +239,20 @@ func CountFolderEntries(path string, recursive bool) (int, error) {
 		return 0, err
 	}
 	return len(entries), err
+}
+
+// checkFolderTarget applies the protection of system paths to a change of the folder and says whether it is one.
+func checkFolderTarget(path string, recursive, ack bool) (system bool, err error) {
+	system = IsSystemPath(path)
+	switch {
+	case isPseudoFS(path):
+		return system, Refusef("%s is a virtual file system; its permissions are not changed"+reasonVirtualFS, path)
+	case recursive && isSystemRoot(path):
+		return system, Refusef("%s is a system path and not changed together with everything below it"+reasonSystemRoot, path)
+	case system && !ack:
+		return system, Refusef("%s is a system path; changing it needs the acknowledgement of the system path", path)
+	}
+	return system, nil
 }
 
 func checkFolderPath(path string) error {
@@ -271,14 +299,9 @@ func (f folderActions) planSetPermissions(args []string, _ []byte) (Plan, error)
 			return Plan{}, Argf("unknown or repeated option %q for folder.set-permissions", o)
 		}
 	}
-	system := IsSystemPath(path)
-	switch {
-	case isPseudoFS(path):
-		return Plan{}, Refusef("%s is a virtual file system; its permissions are not changed"+reasonVirtualFS, path)
-	case recursive && isSystemRoot(path):
-		return Plan{}, Refusef("%s is a system path and not changed together with everything below it"+reasonSystemRoot, path)
-	case system && !ack:
-		return Plan{}, Refusef("%s is a system path; changing it needs the acknowledgement of the system path", path)
+	system, err := checkFolderTarget(path, recursive, ack)
+	if err != nil {
+		return Plan{}, err
 	}
 
 	symMode := strings.Join(mode, ",")

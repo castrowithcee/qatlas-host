@@ -75,6 +75,8 @@ type Host struct {
 	Now func() time.Time
 	// Xattrs lists the extended attribute names of a path; nil means the real file system.
 	Xattrs func(path string) ([]string, error)
+	// Getxattr reads one extended attribute of a path, nil when it is not there; nil means the real file system.
+	Getxattr func(path, name string) ([]byte, error)
 	// ProtectedRoots are the directories that are protected together with everything below them.
 	ProtectedRoots []string
 }
