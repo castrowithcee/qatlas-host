@@ -6,14 +6,21 @@
 # a new setting and of the removal brings the previous state back. A package that is already there is read as
 # foreign, stays unchanged until it is taken over, and removing a taken-over tool ends only the lead of qhost.
 # The tmux recipe is taken over from the tmux of the image and imports a configuration for a user and for the system,
-# undone each time. It runs on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
+# undone each time. restic and borg install their package on Debian; on the Rocky hosts, where the packages are only
+# in EPEL, the install is refused. It runs on Debian and on the Rocky Linux hosts, each with the package source of its
+# family (lib/packages.sh).
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
+# software_row prints the object that qhost software list shows for the recipe $1, flat, read without sudo.
+software_row() {
+	flat=$(as_admin 'qhost --output json software list 2>&1' | tr -d ' \n') || fail "qhost software list failed: $flat"
+	printf '%s' "$flat" | tr '}' '\n' | grep "\"name\":\"$1\"" || true
+}
+
 # software_status prints the status that qhost software list shows for the test recipe, read without sudo.
 software_status() {
-	flat=$(as_admin 'qhost --output json software list 2>&1' | tr -d ' \n') || fail "qhost software list failed: $flat"
-	printf '%s' "$flat" | grep -o '"status":"[^"]*"' | head -n 1 | cut -d '"' -f 4
+	software_row test-tool | grep -o '"status":"[^"]*"' | head -n 1 | cut -d '"' -f 4
 }
 
 # software_installed prints yes when the dummy package is installed on the host.
@@ -131,6 +138,38 @@ scenario_software() {
 	[ "$(software_installed)" = yes ] || fail 'software remove of a taken-over tool removed its package'
 	[ "$(software_status)" = foreign ] || fail "software list shows $(software_status) after removing a taken-over tool, want foreign"
 	package_remove_by_hand || fail "cannot remove $test_recipe_package"
+
+	step 'the recipes restic and borg install their package and show its version, and removing ends it again'
+	for pair in restic:restic borg:borgbackup; do
+		recipe=${pair%%:*}
+		pkg=${pair#*:}
+		[ -z "$(package_version "$pkg")" ] || fail "$pkg is installed on a fresh host"
+		row=$(software_row "$recipe")
+		printf '%s' "$row" | grep -q '"status":"missing"' || fail "software list does not show $recipe as missing: $row"
+		case $host_os in
+		rocky*)
+			# only in EPEL, which qhost does not set up: refused before any change, the plan included
+			for confirm in '' --confirm; do
+				if out=$(as_admin "sudo qhost software install $recipe $confirm 2>&1"); then fail "software install $recipe succeeded on the RHEL family: $out"; fi
+				printf '%s' "$out" | grep -q 'not in the package sources of this system' || fail "software install $recipe does not say that the package is missing: $out"
+				printf '%s' "$out" | grep -q EPEL || fail "software install $recipe does not name EPEL: $out"
+			done
+			[ -z "$(package_version "$pkg")" ] || fail "$pkg is installed after the refused software install $recipe"
+			printf '%s' "$(as_admin "qhost --output json software show $recipe 2>&1" | tr -d ' \n')" | grep -q '"installable":false' ||
+				fail "software show does not mark $recipe as not installable"
+			continue
+			;;
+		esac
+		flat=$(software_apply install "$recipe")
+		printf '%s' "$flat" | grep -q '"result":"applied"' || fail "software install $recipe does not report the result applied: $flat"
+		version=$(package_version "$pkg")
+		[ -n "$version" ] || fail "$pkg is not installed after software install $recipe"
+		row=$(software_row "$recipe")
+		printf '%s' "$row" | grep -q '"status":"installed"' || fail "software list does not show $recipe as installed: $row"
+		printf '%s' "$row" | grep -q "\"versions\":\\[\"$pkg$version\"\\]" || fail "software list does not show the version $version of $pkg: $row"
+		software_apply remove "$recipe" >/dev/null
+		[ -z "$(package_version "$pkg")" ] || fail "$pkg is still installed after software remove $recipe"
+	done
 
 	step 'the tmux recipe: tmux is on the host, so it is foreign and is taken over, a configuration is imported for a user and for the system, and the undo restores the old files'
 	# The package source of the test host has no tmux, which the image carries for the interface sections, so the
