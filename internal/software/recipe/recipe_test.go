@@ -253,6 +253,28 @@ func TestDetectReadsLive(t *testing.T) {
 	}
 }
 
+func TestDetectKnowsAnotherBuildOfTheTool(t *testing.T) {
+	r := Recipe{Name: "demo-tool", Steps: []Step{Package{Names: []string{"demo-ce", "demo-cli"}}}, Others: [][]string{{"demo-distro"}}}
+	for name, c := range map[string]struct {
+		have map[string]string
+		want Status
+	}{
+		"missing":        {nil, Missing},
+		"other build":    {map[string]string{"demo-distro": "1"}, Foreign},
+		"own build":      {map[string]string{"demo-ce": "1", "demo-cli": "1"}, Foreign},
+		"part of own":    {map[string]string{"demo-ce": "1"}, Partial},
+		"other and part": {map[string]string{"demo-distro": "1", "demo-ce": "1"}, Foreign},
+	} {
+		if d, err := Detect(context.Background(), fakeReader(c.have), r, NewState()); err != nil || d.Status != c.want {
+			t.Errorf("%s: %+v %v", name, d, err)
+		}
+	}
+	st := NewState().With("demo-tool", &Entry{Origin: OriginTakenOver})
+	if d, _ := Detect(context.Background(), fakeReader{"demo-distro": "1"}, r, st); d.Status != TakenOver {
+		t.Errorf("taken over: %+v", d)
+	}
+}
+
 func TestMinVersionIsDetected(t *testing.T) {
 	r := Recipe{Name: "demo", Steps: []Step{Package{Names: []string{"demo"}}}, MinVersions: map[string]string{"demo": "0.12.0"}}
 	for ver, old := range map[string]bool{

@@ -18,9 +18,10 @@ software_row() {
 	printf '%s' "$flat" | tr '}' '\n' | grep "\"name\":\"$1\"" || true
 }
 
-# software_status prints the status that qhost software list shows for the test recipe, read without sudo.
+# software_status prints the status that qhost software list shows for the recipe $1 (default the test recipe),
+# read without sudo.
 software_status() {
-	software_row test-tool | grep -o '"status":"[^"]*"' | head -n 1 | cut -d '"' -f 4
+	software_row "${1:-test-tool}" | grep -o '"status":"[^"]*"' | head -n 1 | cut -d '"' -f 4
 }
 
 # software_installed prints yes when the dummy package is installed on the host.

@@ -30,6 +30,9 @@ const (
 	partVerify      = "verify"
 )
 
+// noFileState is the journal state of a file part that wrote nothing, so the undo has nothing to put back.
+const noFileState = "{}"
+
 // recipeRun is what the parts of one recipe action learn at capture and use to resolve their commands: the
 // entry of the state file and which packages the run installs or removes.
 type recipeRun struct {
@@ -51,6 +54,9 @@ type recipePart struct {
 func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 	switch ps.Kind {
 	case partFile, partState:
+		if string(ps.State) == noFileState {
+			return Plan{}, nil
+		}
 		return inverseFileWrite(ps.State)
 	case partRefresh, partVerify:
 		return Plan{}, nil

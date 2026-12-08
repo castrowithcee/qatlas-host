@@ -31,6 +31,7 @@ host-tui       scenario_tui_reboot_needed
 host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_network
 software       scenario_software
+docker         scenario_docker
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -124,6 +125,7 @@ install
 packages       install
 host-tui       install
 software       install
+docker         install
 instance       install
 deploy         base instance
 proxy-network  deploy
