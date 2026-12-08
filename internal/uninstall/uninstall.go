@@ -121,7 +121,7 @@ func (p Plan) Commands() []string {
 // Sentence says in plain words what the removal does and what stays.
 func (p Plan) Sentence() string {
 	s := "Remove qhost and the deploy service from this host: both services are stopped and disabled, and the program, " +
-		"the units, the drop-ins of the deploy unit and of the vault key, the rule of its channel, its drop folder for events and the manpages are deleted."
+		"the units, the drop-ins of the deploy unit and of the vault key, the files of the automatic updates where set up, the rule of its channel, its drop folder for events and the manpages are deleted."
 	deploy := p.removesDeployAccount()
 	if deploy && !p.Purge {
 		s += " The system user and group qhost-deploy of an earlier setup are deleted too."
@@ -175,10 +175,11 @@ func (p Plan) Apply(ctx context.Context) error {
 // the program. It is the only list of what is deleted.
 // instances are the instances of the host; their paths come from deploysetup.
 func Targets(purge bool, pages []string, instances ...deploysetup.Instance) []string {
-	out := []string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir, tmpfilesPath, channelDir,
+	out := append([]string{hostUnitPath, deployUnitPath, dropInFile, dropInDir, vaultDropIn, vaultDropInDir}, autoTargets()...)
+	out = append(out, tmpfilesPath, channelDir,
 		deploysetup.HookUnitPath(), deploysetup.HeavyTurnUnitPath(), deploysetup.HookTmpfilesConf, deploysetup.HookRunDir,
 		deploysetup.HelperSocketPath(), deploysetup.HelperTemplatePath(), deploysetup.EventsTmpfilesConf, deploysetup.SystemEventsDir(),
-		control.StationTmpfilesConf, control.StationEndpoint().Dir, control.StationHome, control.StationShell}
+		control.StationTmpfilesConf, control.StationEndpoint().Dir, control.StationHome, control.StationShell)
 	for _, i := range instances {
 		out = append(out, i.DropInDir(), i.TmpfilesConf(), i.ChannelDir(), i.EventsDir())
 	}
@@ -327,6 +328,9 @@ func (h Host) Plan(purge bool, pages, keep []string) (Plan, error) {
 		return Plan{}, err
 	} else if found {
 		reload = true
+	}
+	if err := h.planAutoUpdates(&plan, &reload, exists, file); err != nil {
+		return Plan{}, err
 	}
 	if err := file(tmpfilesPath); err != nil {
 		return Plan{}, err

@@ -74,6 +74,16 @@ type AutoSpec struct {
 	Files func(set AutoSettings, calendar string) []AutoFile
 }
 
+// AutoPaths lists the files qhost may have written for automatic updates on any supported system, for the
+// removal.
+func AutoPaths() []string {
+	var paths []string
+	for _, f := range aptAutoSpec.Files(AutoSettings{Select: SelectAll}, "x") {
+		paths = append(paths, f.Path)
+	}
+	return paths
+}
+
 // ErrNoAuto marks a host without a backend for automatic updates.
 var ErrNoAuto = errors.New("this host has no supported package manager for automatic updates")
 

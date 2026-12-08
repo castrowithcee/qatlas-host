@@ -1,0 +1,70 @@
+package hostchange
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
+)
+
+// TimerDropIn is the drop-in of the run timer that qhost writes, with the root put in front of its path. ok is
+// false on a host without a backend for automatic updates.
+func (h AutoHost) TimerDropIn(calendar string) (f pkgmgr.AutoFile, spec pkgmgr.AutoSpec, ok bool) {
+	be, err := h.backend()
+	if err != nil {
+		return f, spec, false
+	}
+	spec = be.AutoSpec()
+	// The drop-in does not depend on the setting, so any valid one gives the same file.
+	for _, f := range h.files(spec, pkgmgr.AutoSettings{Select: pkgmgr.SelectAll}, calendar) {
+		if strings.Contains(f.Path, spec.RunTimer+".d/") {
+			return f, spec, true
+		}
+	}
+	return f, spec, false
+}
+
+// TimerDropInExists reports whether qhost has set up automatic updates: its drop-in of the run timer exists.
+func (h AutoHost) TimerDropInExists() bool {
+	f, _, ok := h.TimerDropIn("x")
+	if !ok {
+		return false
+	}
+	_, err := os.Lstat(f.Path)
+	return err == nil
+}
+
+// Reschedule writes the drop-in of the run timer with the new time of the place, reloads systemd and restarts
+// the timer. Without the drop-in nothing changes and set is false. The setting (selection, restart) lives in
+// other files and stays as it is. It runs as root, from the command that changed the schedule.
+func (h AutoHost) Reschedule(ctx context.Context, days []string, start int, zone string) (set bool, err error) {
+	calendar, err := pkgmgr.OnCalendar(days, start, zone)
+	if err != nil {
+		return false, err
+	}
+	drop, spec, ok := h.TimerDropIn(calendar)
+	if !ok {
+		return false, nil
+	}
+	if _, err := os.Lstat(drop.Path); err != nil {
+		return false, nil
+	}
+	if err := os.WriteFile(drop.Path, []byte(drop.Content), 0o644); err != nil {
+		return true, err
+	}
+	for _, argv := range [][]string{{"daemon-reload"}, {"restart", "--", spec.RunTimer}} {
+		if _, err := h.Env.Run(ctx, "systemctl", argv...); err != nil {
+			return true, err
+		}
+	}
+	out, err := h.Env.Run(ctx, "systemctl", "show", "-p", "TimersCalendar", "--", spec.RunTimer)
+	if err != nil {
+		return true, err
+	}
+	if got := pkgmgr.TimersCalendar(string(out)); len(got) != 1 || !pkgmgr.SameCalendar(got[0], calendar) {
+		return true, fmt.Errorf("%s runs at %q, not at %q as set", spec.RunTimer, got, calendar)
+	}
+	return true, nil
+}

@@ -36,6 +36,7 @@ func useHostWindow(t *testing.T) string {
 	windowHostFile, windowEuid = func() string { return file }, func() int { return 0 }
 	scheduleFile = func() string { return filepath.Join(root, "qhost", "schedule.json") }
 	t.Cleanup(func() { windowHostFile, scheduleFile, windowEuid = oldFile, oldSched, oldEuid })
+	useUpdatesHost(t, false)
 	return file
 }
 
