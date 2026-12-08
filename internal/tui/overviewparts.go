@@ -33,61 +33,6 @@ func (b *ovBlock) add(o ovBlock) {
 	b.lines = append(b.lines, o.lines...)
 }
 
-// overviewLayout stacks the sections in the order of the screen. A small terminal gives them up from the last of
-// this order: the runs, then the services, then the cards. The load and the hints stay longest: the load gives up
-// lines only to leave the hints a title and one line.
-func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock {
-	usage := m.usageSection(width)
-	usageRows := min(len(usage), max(height-2, 1))
-	room := height - usageRows
-	revFull, hintFull, runFull := 1+len(m.revertExplain(width))+len(d.reverts), 1+max(len(d.hints), 1), 1+max(len(d.runs), 1)
-	if len(d.reverts) == 0 {
-		revFull = 0
-	}
-	cardH, svcH := m.cardsHeight(d.cards, width), 1+len(d.services)
-	// The sections in the order they are kept, with the least and the most lines each takes. A change that waits for
-	// a confirmation comes first with all its lines: it has a deadline.
-	sizes := [5][2]int{{min(revFull, room), revFull}, {2, hintFull}, {cardH, cardH}, {svcH, svcH}, {2, runFull}}
-	if !m.deployShown() {
-		// The runs are about stacks, and so is what needs attention, except a restart of the host.
-		sizes[4] = [2]int{}
-		if len(d.hints) == 0 {
-			sizes[1] = [2]int{}
-		}
-	}
-	var got [5]int
-	for i, s := range sizes {
-		if room < s[0] {
-			break
-		}
-		got[i], room = s[0], room-s[0]
-	}
-	for i, s := range sizes {
-		if got[i] > 0 {
-			n := min(room, s[1]-got[i])
-			got[i], room = got[i]+n, room-n
-		}
-	}
-	var out ovBlock
-	out.add(ovBlock{lines: usage[:usageRows]})
-	if got[0] > 0 {
-		out.add(m.revertBlock(d.reverts, got[0], width, sel))
-	}
-	if got[2] > 0 {
-		out.add(m.cardsBlock(d.cards, width, sel))
-	}
-	if got[3] > 0 {
-		out.add(m.lineSection(textOvTitleServices, "", d.services, got[3]-1, width, sel))
-	}
-	if got[1] > 0 {
-		out.add(m.lineSection(textOvTitleAttention, textOvNoAttention, d.hints, got[1]-1, width, sel))
-	}
-	if got[4] > 0 {
-		out.add(m.lineSection(textOvTitleRuns, textOvNoRuns, d.runs, got[4]-1, width, sel))
-	}
-	return out
-}
-
 // cardGrid is how many cards stand in a row and how many rows they take; the rows are as even as they can be.
 func (m *Model) cardGrid(cards []ovCard, width int) (per, rows int) {
 	need := 8
@@ -135,9 +80,13 @@ func (m *Model) cardsBlock(cards []ovCard, width int, sel string) ovBlock {
 	return b
 }
 
-// lineSection is a title and rows lines below it; empty says so when there are no lines.
+// lineSection is a title and rows lines below it; empty says so when there are no lines. Without a title the lines
+// stand alone.
 func (m *Model) lineSection(title, empty kittui.TextID, lines []ovLine, rows, width int, sel string) ovBlock {
-	b := ovBlock{lines: []string{"  " + m.styles.Render(kittui.StyleTitle, m.text.Lookup(title))}}
+	var b ovBlock
+	if title != "" {
+		b.lines = append(b.lines, "  "+m.styles.Render(kittui.StyleTitle, m.text.Lookup(title)))
+	}
 	if len(lines) == 0 && empty != "" {
 		b.lines = append(b.lines, "  "+m.styles.Render(kittui.StyleHint, kittui.Clip(m.text.Lookup(empty), max(width-2, 1))))
 		return b
@@ -151,9 +100,9 @@ func (m *Model) lineSection(title, empty kittui.TextID, lines []ovLine, rows, wi
 		midW += 2
 	}
 	labelW = max(min(labelW, width-4-midW-wordW), 4)
-	for i, l := range lines {
+	for _, l := range lines {
 		b.lines = append(b.lines, m.lineRow(l, sel == l.key, labelW, midW, width))
-		b.items = append(b.items, ovItem{key: l.key, area: l.area, stack: l.stack, rect: kittui.Rect{Y: i + 1, Width: width, Height: 1}})
+		b.items = append(b.items, ovItem{key: l.key, area: l.area, stack: l.stack, rect: kittui.Rect{Y: len(b.lines) - 1, Width: width, Height: 1}})
 	}
 	return b
 }

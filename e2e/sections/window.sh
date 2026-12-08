@@ -340,7 +340,7 @@ scenario_tui() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_wait 'Usage' 10
+	tui_wait 'Monitoring' 10
 	tui_wait 'Attention' 10
 	tui_send Right
 	tui_wait host 10 tui_main_shown
@@ -823,7 +823,7 @@ scenario_tui() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Übersicht" 30
-	tui_wait 'Auslastung' 30
+	tui_wait 'Überwachung' 30
 	tui_wait 'q Beenden' 10
 	tui_area platform/general
 	tui_wait 'Startbereich' 10
@@ -858,7 +858,7 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait 'Usage' 30
+	tui_wait 'Monitoring' 30
 	tui_area_menu platform/general
 	tui_wait 'Platform ▾ ›' 10
 	tui_wait '> Theme' 10

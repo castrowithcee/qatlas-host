@@ -5,7 +5,7 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 const (
 	textAreaOverview kittui.TextID = "area.overview"
 
-	textUsageTitle       kittui.TextID = "usage.title"
+	textOvAreaMonitoring kittui.TextID = "overview.area.monitoring"
 	textUsageLoading     kittui.TextID = "usage.loading"
 	textUsageCPU         kittui.TextID = "usage.cpu"
 	textUsageLoad        kittui.TextID = "usage.load"
@@ -51,7 +51,7 @@ const (
 func overviewEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textAreaOverview:     "Overview",
-		textUsageTitle:       "Usage",
+		textOvAreaMonitoring: "Monitoring",
 		textUsageLoading:     "Reading the load of the host ...",
 		textUsageCPU:         "CPU",
 		textUsageLoad:        "Load",
@@ -98,7 +98,7 @@ func overviewEnglish() map[kittui.TextID]string {
 func overviewGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
 		textAreaOverview:     "Übersicht",
-		textUsageTitle:       "Auslastung",
+		textOvAreaMonitoring: "Überwachung",
 		textUsageLoading:     "Die Auslastung des Hosts wird gelesen ...",
 		textUsageCPU:         "CPU",
 		textUsageLoad:        "Last",

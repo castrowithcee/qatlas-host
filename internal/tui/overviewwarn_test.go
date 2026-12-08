@@ -22,7 +22,7 @@ func TestFindingsCountStacksWithWarningsOnce(t *testing.T) {
 			t.Errorf("findings = %s, want 4", c.value)
 		}
 	}
-	hints := m.overviewHints(rows)
+	hints := m.deployHints(rows)
 	sign := m.styles.Glyph(kittui.GlyphWarning) + " "
 	want := []struct{ name, word string }{
 		{"b-both", "findings"}, {"a-warn", sign + "warnings"}, {"c-local", sign + "uncommitted"}, {"d-notready", sign + "not ready"},
@@ -49,7 +49,7 @@ func TestAHintOfTheCheckIsNoWarning(t *testing.T) {
 			t.Errorf("findings = %s, want 0", c.value)
 		}
 	}
-	if hints := m.overviewHints(rows); len(hints) != 0 {
+	if hints := m.deployHints(rows); len(hints) != 0 {
 		t.Errorf("hints: %+v", hints)
 	}
 }

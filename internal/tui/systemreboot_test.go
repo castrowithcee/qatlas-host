@@ -19,11 +19,11 @@ func needsRestart(pkgs ...string) rebootState {
 func TestOverviewHintNamesTheRestartAlsoWithoutDeployment(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
 	m.deploy, m.choice = &fakeDeploy{hidden: true}, AreaInfo{On: false, Chosen: true}
-	if hints := m.overviewHints(nil); len(hints) != 0 {
+	if hints := m.hostHints(); len(hints) != 0 {
 		t.Fatalf("hints without a restart: %+v", hints)
 	}
 	m.reboot = needsRestart("libdemo1", "demo-a", "demo-b", "demo-c")
-	hints := m.overviewHints(nil)
+	hints := m.hostHints()
 	if len(hints) != 1 || hints[0].key != rebootKey || !strings.Contains(hints[0].word, "needed: libdemo1, demo-a, demo-b and 1 more") {
 		t.Fatalf("hints: %+v", hints)
 	}

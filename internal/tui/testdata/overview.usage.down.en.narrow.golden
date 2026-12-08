@@ -1,14 +1,14 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
  [Overview]Host Security Software Deployment Platform   
 ────────────────────────────────────────────────────────
-  Usage                                                 
+  Host ─────────────────────────────────────────────────
+> Host service  unreachable                             
+  Proposals     -                                       
+  Monitoring ───────────────────────────────────────────
   The host service cannot be reached. error: cannot talk
   to the service: connection refused                    
+  Deployment ───────────────────────────────────────────
   Attention                                             
-> photo-album  rollback                                 
+  photo-album  rollback                                 
   demo-stack   ⚠ warnings                               
-  wiki         ⚠ warnings                               
-                                                        
-                                                        
-                                                        
 enter open  esc back  q quit  ? help  k actions         

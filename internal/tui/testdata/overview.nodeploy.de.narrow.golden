@@ -1,15 +1,19 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
  [Übersicht]Host Sicherheit Software Deployment +1›     
 ────────────────────────────────────────────────────────
-  Auslastung                                            
+  Host ─────────────────────────────────────────────────
+> Host-Dienst  erreichbar                               
+  Vorschläge   -                                        
+  Überwachung ──────────────────────────────────────────
   CPU              42 %                                 
   Last             1.00 0.50 0.25 (4 Kerne)             
   Arbeitsspeicher  2.0 GiB / 8.0 GiB  25 %              
   Swap             -                                    
   /srv/example     95.0 GiB / 100.0 GiB  95 %           
-╔═ > Laufend ════╗ ╭─ Gestoppt ─────╮ ╭─ Pausiert ─────╮
-║       -        ║ │       -        │ │       -        │
-╚════════════════╝ ╰────────────────╯ ╰────────────────╯
+  Deployment ───────────────────────────────────────────
+╭─ Laufend ──────╮ ╭─ Gestoppt ─────╮ ╭─ Pausiert ─────╮
+│       -        │ │       -        │ │       -        │
+╰────────────────╯ ╰────────────────╯ ╰────────────────╯
 ╭─ Befunde ──────╮ ╭─ Updates ──────╮ ╭─ Nicht gesund ─╮
 │       -        │ │       -        │ │       0        │
 ╰────────────────╯ ╰────────────────╯ ╰────────────────╯
@@ -17,7 +21,6 @@
 │                          0                           │
 ╰──────────────────────────────────────────────────────╯
   Dienste                                               
-  Host-Dienst    erreichbar                             
   Deploy-Dienst  fehlt                                  
   Hinweise                                              
   Deploy-Dienst  fehlt                                  
@@ -27,9 +30,6 @@
   web-shop     10-30 12:00  zurückgerollt               
   photo-album  10-29 03:10  Rollback fehlgeschlagen     
   demo-stack   10-29 02:00  fehlgeschlagen              
-                                                        
-                                                        
-                                                        
                                                         
                                                         
                                                         
