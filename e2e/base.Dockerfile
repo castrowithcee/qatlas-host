@@ -98,6 +98,10 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # package, qhost-e2e-recipe, is not installed: it is the package of the test recipe. e2e/lib writes the .repo file,
 # so the source is off until a test needs it; it needs no key. rpm-build and createrepo_c stay in the image.
 RUN dnf install -y rpm-build createrepo_c && dnf clean all
+
+# The service of the automatic updates, installed with its timer off like unattended-upgrades on Debian: the host
+# reaches no package source of the internet when the tests run.
+RUN dnf install -y dnf-automatic && dnf clean all
 RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \

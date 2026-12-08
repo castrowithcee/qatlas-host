@@ -36,8 +36,13 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 		"/etc/apt/apt.conf.d/52qhost-unattended-upgrades",
 		"/etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.conf",
 		"/etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.conf",
+		"/etc/dnf/qhost-automatic.conf",
+		"/etc/systemd/system/dnf-automatic.timer.d/50-qhost.conf",
+		"/etc/systemd/system/dnf-automatic.service.d/50-qhost.conf",
 		"/etc/systemd/system/apt-daily-upgrade.timer.d",
 		"/etc/systemd/system/apt-daily-upgrade.service.d",
+		"/etc/systemd/system/dnf-automatic.timer.d",
+		"/etc/systemd/system/dnf-automatic.service.d",
 		"/etc/tmpfiles.d/qhost-deploy.conf",
 		"/run/qhost-deploy",
 		"/usr/local/lib/systemd/system/qhost-hook.service",
@@ -68,7 +73,7 @@ func TestTargetsAreTheFixedPaths(t *testing.T) {
 
 func TestPagesThatAreNotManpagesOfTheProgramAreIgnored(t *testing.T) {
 	got := Targets(false, []string{"../../etc/passwd", "qhost.1", "qhost-/x.1", "other.1", "qhost-a.1/..", "qhost.1"})
-	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 27 {
+	if !slices.Contains(got, "/usr/local/share/man/man1/qhost.1") || len(got) != 32 {
 		t.Fatalf("targets = %q", got)
 	}
 }
@@ -276,7 +281,7 @@ func TestUninstallRemovesServicesAndKeepsStateAndStacks(t *testing.T) {
 			t.Errorf("%s was removed", p)
 		}
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-deploy", "groupdel qhost-control", "groupdel qhost-deploy"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
@@ -315,7 +320,7 @@ func TestPurgeRemovesStateJournalUsersAndGroup(t *testing.T) {
 			t.Errorf("%s was removed", p)
 		}
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer",
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost-hook", "systemctl disable --now qhost-deploy", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer",
 		"loginctl terminate-user qhost-control", "userdel qhost-control", "userdel qhost-hook", "userdel qhost-deploy", "userdel qhost",
 		"groupdel qhost-control", "groupdel qhost-hook", "groupdel qhost-deploy", "groupdel qhost"}
 	if !slices.Equal(f.ran, want) {
@@ -366,7 +371,7 @@ func TestUninstallWithoutDeployServiceTouchesOnlyTheHostService(t *testing.T) {
 	if strings.Contains(plan.Sentence(), "qhost-deploy of an earlier setup") {
 		t.Errorf("the sentence names an account that is not there: %q", plan.Sentence())
 	}
-	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "groupdel qhost-control"}
+	want := []string{"systemctl stop qhost-heavy-turn@*.service", "systemctl disable --now qhost-helper.socket", "systemctl disable --now qhost", "systemctl daemon-reload", "systemctl try-restart -- apt-daily-upgrade.timer", "systemctl try-restart -- dnf-automatic.timer", "loginctl terminate-user qhost-control", "userdel qhost-control", "groupdel qhost-control"}
 	if !slices.Equal(f.ran, want) {
 		t.Errorf("commands = %q, want %q", f.ran, want)
 	}
@@ -706,6 +711,35 @@ func TestUninstallRemovesTheFilesOfTheAutomaticUpdatesAndKeepsTheRest(t *testing
 	restart := slices.Index(f.ran, "systemctl try-restart -- apt-daily-upgrade.timer")
 	if restart < 0 || restart < reload {
 		t.Errorf("the timer is not restarted after daemon-reload: %q", f.ran)
+	}
+}
+
+func TestUninstallRemovesTheFilesOfDnfAutomaticAndKeepsThePackageSettings(t *testing.T) {
+	f, _, _ := newHost(t)
+	write := func(p string) {
+		full := filepath.Join(f.root, p)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte("invented"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("/etc/dnf/automatic.conf")
+	for _, p := range pkgmgr.AutoPathsOf("dnf") {
+		write(p)
+	}
+	apply(t, f, false)
+	for _, p := range append(pkgmgr.AutoPathsOf("dnf"), "/etc/systemd/system/dnf-automatic.timer.d") {
+		if exists(f.root, p) {
+			t.Errorf("%s was not removed", p)
+		}
+	}
+	if !exists(f.root, "/etc/dnf/automatic.conf") || !exists(f.root, "/etc/dnf") {
+		t.Error("the settings of the package or the folder /etc/dnf was removed")
+	}
+	if !slices.Contains(f.ran, "systemctl try-restart -- dnf-automatic.timer") {
+		t.Errorf("the timer is not restarted: %q", f.ran)
 	}
 }
 
