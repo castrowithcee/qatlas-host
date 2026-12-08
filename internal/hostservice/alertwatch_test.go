@@ -4,11 +4,15 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"net"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 	"time"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
 	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
@@ -146,5 +150,46 @@ func TestAlertRecordWithUnknownFormatNumberIsKept(t *testing.T) {
 	}
 	if got, _ := os.ReadFile(path); string(got) != doc {
 		t.Fatalf("the record changed: %q", got)
+	}
+}
+
+func TestAlertsReadGivesTheKillsOfTheLastDayFromTheWatchWithoutTheHelper(t *testing.T) {
+	now := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	var asked atomic.Int32
+	e := startWith(t, func(net.Conn) (uint32, error) { return 4100, nil }, func(c *Config) {
+		c.notifySender = &fakeSender{}
+		c.helperSocket = filepath.Join(t.TempDir(), "none.sock") // the helper cannot be reached: a read must not need it
+		c.FailedServices = func(context.Context) ([]hostservices.Service, error) { return nil, nil }
+		c.oomEvents = func(context.Context, time.Time) (roothelper.OOMEvents, error) {
+			asked.Add(1)
+			return roothelper.OOMEvents{Events: []roothelper.OOMEvent{
+				{Time: now.Add(-25 * time.Hour), Program: "ancient"},
+				{Time: now.Add(-time.Hour), Program: "demo\x1b[31m", Service: "demo-app.service"}}}, nil
+		}
+	})
+	var res control.HostAlertsResult
+	deadline := time.Now().Add(5 * time.Second)
+	for len(res.OOM) == 0 {
+		if time.Now().After(deadline) {
+			t.Fatal("the watch did not make its first look")
+		}
+		if err := e.do(control.HostAlertsCommand, nil, &res); err != nil {
+			t.Fatal(err)
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if len(res.OOM) != 1 || res.OOM[0].Program != "demo?[31m" || res.OOM[0].Service != "demo-app.service" {
+		t.Fatalf("oom = %+v", res.OOM)
+	}
+	if err := e.do(control.HostAlertsCommand, nil, &res); err != nil || asked.Load() != 1 {
+		t.Fatalf("err %v, the helper was asked %d times", err, asked.Load())
+	}
+	for _, en := range e.entries(t) {
+		if en.Entry.Action != auditlog.OperationAlertsRead || en.Entry.Result != auditlog.ResultSuccess {
+			t.Fatalf("entry = %+v", en.Entry)
+		}
+	}
+	if len(e.entries(t)) == 0 {
+		t.Fatal("no entry in the action log")
 	}
 }

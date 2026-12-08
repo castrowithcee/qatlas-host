@@ -158,7 +158,7 @@ func newTUICommand() *cobra.Command {
 			}
 			hostChannel := tui.NewHostChannel(hostEndpoint())
 			opts := tui.Options{Backend: backend, Folders: tuiFolders{}, Deploy: tuiDeploySetup{}, In: in, Out: out, HostRun: hostRunner,
-				HostLog: hostChannel, HostStations: hostChannel, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostOOM: hostChannel, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1"}
+				HostLog: hostChannel, HostStations: hostChannel, HostProposals: hostChannel, HostUsage: hostChannel, HostStorage: hostChannel, HostAlerts: hostChannel, Doctor: tuiDoctorRun, SelfUpdate: tuiSelfUpdateCheck, Version: version, NoReleaseCheck: os.Getenv("QHOST_NO_UPDATE_CHECK") == "1"}
 			schema, err := tui.PrefsSchema()
 			if err != nil {
 				return &cli.Failure{Code: output.CodeRuntime, Message: "the terminal interface cannot start: " + err.Error(),

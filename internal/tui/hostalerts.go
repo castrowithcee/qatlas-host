@@ -28,15 +28,15 @@ const (
 	oomKey             = "hint:oom"
 )
 
-// HostOOM reads the processes the kernel ended for lack of memory from the host service, which asks the root helper.
-type HostOOM interface {
-	OOMEvents(ctx context.Context, since time.Time) (control.HostOOMEventsResult, error)
+// HostAlerts reads the processes the kernel ended for lack of memory from the host service, which keeps the last
+// day of them and does not ask the root helper for this read.
+type HostAlerts interface {
+	Alerts(ctx context.Context) (control.HostAlertsResult, error)
 }
 
-// OOMEvents implements HostOOM.
-func (h *HostChannel) OOMEvents(ctx context.Context, since time.Time) (res control.HostOOMEventsResult, err error) {
-	err = client.Do(ctx, h.endpoint, client.CallTimeout, control.HostOOMEventsCommand,
-		control.HostOOMEventsArgs{Since: since.UTC().Format(time.RFC3339)}, &res)
+// Alerts implements HostAlerts.
+func (h *HostChannel) Alerts(ctx context.Context) (res control.HostAlertsResult, err error) {
+	err = client.Do(ctx, h.endpoint, client.CallTimeout, control.HostAlertsCommand, nil, &res)
 	return res, err
 }
 
@@ -55,16 +55,16 @@ type alertState struct {
 
 type alertsMsg struct{ alertsRead }
 
-// readAlertsFrom is the source of the Overview: the failed services without root, the kills through the host service.
-func readAlertsFrom(oom HostOOM, now func() time.Time) func(context.Context) alertsRead {
+// readAlertsFrom is the source of the Overview: the failed services without root, the kills from the host service.
+func readAlertsFrom(alerts HostAlerts) func(context.Context) alertsRead {
 	return func(ctx context.Context) alertsRead {
 		var a alertsRead
 		if failed, err := (hostservices.Reader{}).Failed(ctx); err == nil {
 			a.failed, a.failedRead = failed, true
 		}
-		if oom != nil {
-			if res, err := oom.OOMEvents(ctx, now().Add(-oomWindow)); err == nil {
-				a.oom, a.oomRead = res.Events, true
+		if alerts != nil {
+			if res, err := alerts.Alerts(ctx); err == nil {
+				a.oom, a.oomRead = res.OOM, true
 			}
 		}
 		return a

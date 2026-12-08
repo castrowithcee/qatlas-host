@@ -77,6 +77,7 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 			oom = s.helper.OOMEvents
 		}
 		w := &alertWatch{failed: cfg.FailedServices, oom: oom, now: now, state: cfg.StateDir, submit: s.notify.submit, log: s.log}
+		s.alerts = w
 		wg.Go(func() { w.run(ctx) })
 	}
 	wg.Go(func() {

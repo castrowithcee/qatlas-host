@@ -9,7 +9,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
@@ -83,25 +82,6 @@ func TestAuthEventsGoThroughTheHelperAndAreLoggedWithoutTheirContent(t *testing.
 		if strings.Contains(string(data), "demo") || strings.Contains(string(data), "192.0.2.7") {
 			t.Errorf("the log carries a user or an address: %s", data)
 		}
-	}
-}
-
-func TestOOMEventsGoThroughTheHelperAndAreLoggedUnderTheirTask(t *testing.T) {
-	socket, seen := fakeHelper(t, result(t, roothelper.OOMEvents{Events: []roothelper.OOMEvent{
-		{Time: time.Unix(1767312100, 0).UTC(), Program: "demo\x1b[31m", Service: "demo-app.service"}}}))
-	e := startHelper(t, socket)
-	var res control.HostOOMEventsResult
-	if err := e.do(control.HostOOMEventsCommand, control.HostOOMEventsArgs{Since: "2026-01-02T00:00:00Z"}, &res); err != nil {
-		t.Fatal(err)
-	}
-	if len(res.Events) != 1 || res.Events[0].Program != "demo?[31m" || res.Events[0].Service != "demo-app.service" {
-		t.Fatalf("events = %+v", res.Events)
-	}
-	if req := <-seen; req.Task != roothelper.TaskOOMEvents || !strings.Contains(string(req.Args), `"since":1767312000`) {
-		t.Errorf("request = %s %s", req.Task, req.Args)
-	}
-	if got := e.entries(t); len(got) != 1 || got[0].Entry.Action != auditlog.OperationHelperOOMEvents || got[0].Entry.Result != auditlog.ResultSuccess {
-		t.Fatalf("log = %+v", got)
 	}
 }
 

@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"slices"
 	"strconv"
+	"sync"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
@@ -54,6 +55,13 @@ type alertWatch struct {
 	// refused is true when the record file has a format this version does not read; it is never overwritten.
 	refused bool
 	warned  map[string]bool
+
+	// mu guards recent: the watch writes it, the read of the interface takes it. recent holds the kills of the last
+	// alertMaxAge, so that the interface reads them without the root helper being asked again.
+	mu     sync.Mutex
+	recent []roothelper.OOMEvent
+	// recentRead is true once a read of the helper filled recent.
+	recentRead bool
 }
 
 func (w *alertWatch) run(ctx context.Context) {
@@ -131,7 +139,12 @@ func (w *alertWatch) lookOOM(ctx context.Context) {
 		since = now
 	}
 	base := since.Unix()
-	res, err := w.oom(ctx, since)
+	// The first read fills recent with the whole last day; the later ones ask from the last kill reported.
+	from := since
+	if !w.recentRead {
+		from = now.Add(-alertMaxAge)
+	}
+	res, err := w.oom(ctx, from)
 	if err != nil {
 		w.warn("oom", "the kills for lack of memory cannot be read through the root helper", err)
 		return
@@ -143,6 +156,7 @@ func (w *alertWatch) lookOOM(ctx context.Context) {
 	}
 	latest, keys := base, slices.Clone(seen)
 	var evs []notifier.Event
+	var fresh []roothelper.OOMEvent
 	for _, e := range res.Events {
 		at := e.Time.Unix()
 		key := strconv.FormatInt(e.Time.UnixMicro(), 10) + "|" + e.Program + "|" + e.Service
@@ -155,13 +169,35 @@ func (w *alertWatch) lookOOM(ctx context.Context) {
 		if at == latest {
 			keys = append(keys, key)
 		}
+		fresh = append(fresh, e)
 		evs = append(evs, notifier.Event{Type: notifier.EventOOMKilled, Unit: e.Service, Program: e.Program, Since: e.Time, Time: e.Time,
 			Subject: notifier.Subject{Area: "memory", Name: e.Program}})
 	}
 	if len(evs) > 0 {
 		w.doc.OOMSince, w.doc.OOMSeen = latest, keys
 	}
+	w.keepRecent(res.Events, fresh, now)
 	w.send(evs)
+}
+
+// keepRecent sets the kills of the last alertMaxAge: all of the first read, then each new one.
+func (w *alertWatch) keepRecent(all, fresh []roothelper.OOMEvent, now time.Time) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if !w.recentRead {
+		w.recent, w.recentRead = slices.Clone(all), true
+	} else {
+		w.recent = append(w.recent, fresh...)
+	}
+	w.recent = slices.DeleteFunc(w.recent, func(e roothelper.OOMEvent) bool { return now.Sub(e.Time) > alertMaxAge })
+}
+
+// recentKills are the kills of the last alertMaxAge as the last look saw them, oldest first.
+func (w *alertWatch) recentKills() []roothelper.OOMEvent {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	now := w.now()
+	return slices.DeleteFunc(slices.Clone(w.recent), func(e roothelper.OOMEvent) bool { return now.Sub(e.Time) > alertMaxAge })
 }
 
 // send records the state and then reports the events: a restart of the service between the two steps loses a

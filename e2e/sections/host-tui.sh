@@ -1123,7 +1123,8 @@ fs_overview_clear() {
 # events of the host hears service-failed at once, once for the failure, and the Overview names the service without
 # any deployment. After the service starts again and runs, the channel hears service-recovered and the line leaves
 # the Overview. A process ended for lack of memory is not made here: the simulated host is a container whose
-# kernel log the root helper cannot read, so that case is proven by the unit tests with test data.
+# kernel log the root helper cannot read, and the section runs before the root helper is set up, so that case is proven
+# by the unit tests with test data.
 scenario_tui_service_failed() {
 	tui_log=$work/tui-service-failed-screens.log
 	: >"$tui_log"

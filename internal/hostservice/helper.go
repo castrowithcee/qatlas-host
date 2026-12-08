@@ -101,26 +101,21 @@ func (s *server) authEvents(c *call) (any, error) {
 	return res, nil
 }
 
-// oomEvents reads the processes the kernel ended for lack of memory since the time of the request.
-func (s *server) oomEvents(c *call) (any, error) {
-	since, err := s.helperSince(c)
-	if err != nil {
-		return nil, err
+// alertsRead answers with the kills for lack of memory the watch saw in the last day. It never asks the root
+// helper: the watch is the only place that does.
+func (s *server) alertsRead(*call) (any, error) {
+	res := control.HostAlertsResult{OOM: []roothelper.OOMEvent{}}
+	if s.alerts != nil {
+		res.OOM = s.alerts.recentKills()
+		maskOOM(res.OOM)
 	}
-	ctx, cancel := helperContext()
-	defer cancel()
-	res, err := s.helper.OOMEvents(ctx, since)
-	if err != nil {
-		return nil, s.helperError(err)
-	}
-	maskOOM(&res)
 	return res, nil
 }
 
 // maskOOM replaces what a terminal would act on in the text of the kernel's entries.
-func maskOOM(res *roothelper.OOMEvents) {
-	for i := range res.Events {
-		res.Events[i].Program, res.Events[i].Service = maskText(res.Events[i].Program), maskText(res.Events[i].Service)
+func maskOOM(events []roothelper.OOMEvent) {
+	for i := range events {
+		events[i].Program, events[i].Service = maskText(events[i].Program), maskText(events[i].Service)
 	}
 }
 

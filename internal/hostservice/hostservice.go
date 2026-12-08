@@ -170,6 +170,8 @@ type server struct {
 	actions      map[string]string
 	// notify is nil while the channels of the host cannot be used, vault while the credential store cannot.
 	notify *hostNotify
+	// alerts is the watch for failed services and kills for lack of memory; nil while it does not run.
+	alerts *alertWatch
 	vault  *hostvault.Store
 	redeem redeemState
 	// recipes are the recipes whose secret settings the vault takes.
