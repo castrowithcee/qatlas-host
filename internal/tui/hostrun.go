@@ -39,6 +39,8 @@ type HostRequest struct {
 	// Live lets the progress the command writes to standard error reach the terminal while it runs, as the output
 	// of a package update does. The command takes the terminal over, also where the interface runs as root.
 	Live bool
+	// Output, with Live, also keeps what the command writes to standard error, for the result to show it.
+	Output io.Writer
 }
 
 // HostRunner builds the command that runs a request as root. The interface sets Stdout (it reads the report
@@ -103,12 +105,7 @@ func (m *Model) runHost(req HostRequest, after func(out []byte, err error) tea.C
 		cmd.Stdin = m.root.in
 	}
 	h := &handover{cmd: cmd}
-	if cmd.Stderr == nil && !req.Live {
-		cmd.Stderr = &errOut
-	}
-	if req.Live {
-		h.copyErr = &errOut
-	}
+	keepErr(h, req, &errOut)
 	run := m.root.exec
 	if run == nil {
 		run = tea.Exec
@@ -119,6 +116,19 @@ func (m *Model) runHost(req HostRequest, after func(out []byte, err error) tea.C
 		}
 		return hostRanMsg{after: after, out: out.Bytes(), err: err}
 	})
+}
+
+// keepErr keeps the standard error of the command in errOut, for the reason of a run that printed no report. A live
+// run writes it to the terminal as well and, where the request asks, to its Output.
+func keepErr(h *handover, req HostRequest, errOut *bytes.Buffer) {
+	switch {
+	case !req.Live && h.cmd.Stderr == nil:
+		h.cmd.Stderr = errOut
+	case req.Live && req.Output != nil:
+		h.copyErr = io.MultiWriter(errOut, req.Output)
+	case req.Live:
+		h.copyErr = errOut
+	}
 }
 
 // clearScreen moves the cursor to the top left and clears the screen.

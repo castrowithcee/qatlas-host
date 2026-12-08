@@ -1,5 +1,5 @@
 ◆ qhost                                   ⠋ Run a-running-media-srv 0:42  v1.2.3
-   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+   ◉ Overview   ◎ Host   ▣ Security   ◈ Backups  [▤ Deployment]  ⚙ Platform     
  (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
    [ G check registries ] [ ! cancel run ] [ p pause ] [ u update ] [ a deploy ]

@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ◎ Host   ▣ Security  [◈ Backups]  ▤ Deployment   ⚙ Platform     
+────────────────────────────────────────────────────────────────────────────────
+                        [ d remove ] [ s show key ] [ h check ] [ n add target ]
+  The backups of this host go to these targets with restic. Setting up a target 
+  creates its repository there and shows its key once: keep the key off this    
+  host, or the backups cannot be read once the host is lost. The list holds no  
+  secret; the key and the access to each target are encrypted on this host with 
+  systemd-creds. restic must be installed: sudo qhost software install restic --
+  confirm.                                                                      
+                                                                                
+  NAME     KIND    REPOSITORY                   LOGIN                           
+  ──────────────────────────────────────────────────────                        
+> disk     folder  /mnt/backup/restic           none                            
+  offsite  SFTP    sftp:u100@192.0.2.10:restic  password                        
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+m menu  R reload  q quit  ? help  k actions                           ↑/↓ choose

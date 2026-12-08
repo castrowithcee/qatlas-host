@@ -1,5 +1,5 @@
 ◆ qhost                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1  v1.2.3
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [▤ Deployment]  ⚙ Plattform                                         
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     

@@ -1,5 +1,5 @@
 [1;34m◆ qhost[m                                                                          [1;7m⠋ Run web-shop 0:42[m  [90mv1.2.3[m  [90m[esc] back[m
-  [90m ◉ Overview [m [1;44m ◎ Host [m [90m ▣ Security [m [90m ▤ Deployment [m [90m ⚙ Platform [m                                                        
+  [90m ◉ Overview [m [1;44m ◎ Host [m [90m ▣ Security [m [90m ◈ Backups [m [90m ▤ Deployment [m [90m ⚙ Platform [m                                            
   [90m Users [m [90m Groups [m  [4;34;4mF[m[4;34;4mo[m[4;34;4ml[m[4;34;4md[m[4;34;4me[m[4;34;4mr[m[4;34;4ms[m  [90m Proposals [m [90m Changes [m [90m Log [m [90m Updates [m [90m Control stations [m [90m Services [m                        
 [90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
   [1;34m/etc/demo-app/app.yaml[m                                                                                                

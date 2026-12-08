@@ -1,5 +1,5 @@
 ◆ qhost                                                                  ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
-   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit   ◈ Backups  [▤ Deployment]  ⚙ Plattform                                         
   (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                         [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ N Änderungen ] [ u update ] [ a deploy ]
