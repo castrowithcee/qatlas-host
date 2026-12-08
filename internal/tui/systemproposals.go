@@ -496,7 +496,7 @@ func (m *Model) hostProposalRisk(action string, args []string) string {
 			names = append(names, strings.TrimLeft(a, "+-"))
 		}
 		add(m.membersRisk(m.groupNamed(args[0]), names))
-	case hostchange.ActionFolderSetPermissions:
+	case hostchange.ActionFolderSetPermissions, hostchange.ActionFolderSetACL:
 		if hostchange.IsSystemPath(args[0]) {
 			add(t.Lookup(textRiskFolderSystem))
 		}

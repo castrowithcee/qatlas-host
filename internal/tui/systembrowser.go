@@ -373,7 +373,8 @@ func (m *Model) foldersFooter() []kittui.Hint {
 	if m.sys.fold.asked != "" {
 		back := kittui.Hint{Action: actBack, Label: kittui.TextKeyBack, Priority: 1}
 		if _, ok := m.changeableFolder(); ok {
-			return []kittui.Hint{{Action: actEdit, Label: textKeyChange, Priority: 3}, back}
+			return []kittui.Hint{{Action: actEdit, Label: textKeyChange, Priority: 3},
+				{Action: actACL, Label: textKeyACL, Priority: 3}, back}
 		}
 		return []kittui.Hint{back}
 	}

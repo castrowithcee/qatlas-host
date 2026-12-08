@@ -35,7 +35,8 @@ var builtinSteps = map[string]bool{
 	stepKeysAdd: true, stepKeysRemove: true,
 	stepFileWrite: true, stepFileRestore: true, stepFileReplace: true, stepFolderCreate: true, stepFolderRemove: true,
 	stepFileRename: true, stepFileCopy: true, stepFileRemove: true, stepFileRemoveCopy: true, stepFileRestoreTree: true,
-	stepStationRemove: true, stepEndProcesses: true, stepRecipeState: true,
+	stepStationRemove: true, stepEndProcesses: true, stepFolderACLEdit: true, stepFolderACLRestore: true,
+	stepFolderACLGroup: true, stepRecipeState: true,
 }
 
 // accountLookup resolves the user a built-in step works for.
@@ -52,6 +53,12 @@ func runBuiltin(c Command, lookup accountLookup) error {
 		return runFileStep(c, systemFileOps)
 	case c.Argv[0] == stepRecipeState:
 		return runRecipeState(c, systemFileOps)
+	case c.Argv[0] == stepFolderACLEdit:
+		return runACLEdit(c, aclOps{}.orSystem(), hostadmin.NewHost(false))
+	case c.Argv[0] == stepFolderACLGroup:
+		return runACLGroup(c, aclOps{}.orSystem())
+	case c.Argv[0] == stepFolderACLRestore:
+		return runACLRestore(c, aclOps{}.orSystem())
 	case c.Argv[0] == stepStationRemove && len(c.Argv) == 2:
 		return runStationRemove(c.Argv[1], systemFileOps)
 	case c.Argv[0] == stepEndProcesses:

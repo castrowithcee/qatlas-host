@@ -9,8 +9,10 @@
 # from the interface without sudo through the chain lock, end the processes, delete, which the journal holds as
 # three changes. System > Services stops, starts and switches off and on at boot a test service of systemd through
 # sudo qhost host apply, shows its view with the log, refuses a service of qhost, and Changes undoes the last switch;
-# qhost host services lists the service. System > Updates installs the security update of a dummy package and then the
-# rest from the local package source through sudo qhost host apply, and the action log names the administrator.
+# qhost host services lists the service. The access list of a folder gives a test user read through a form, Changes
+# undoes it, and getfacl and the access of the user show both. System > Updates installs the security update of a
+# dummy package and then the rest from the local package source through sudo qhost host apply, and the action log
+# names the administrator.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -226,6 +228,82 @@ scenario_tui_changes() {
 	out=$(as_admin 'qhost audit verify 2>&1') || fail "qhost audit verify failed after the changes from the interface: $out"
 	as_admin "rm -rf '$tc_dir'"
 	log "scenario: the interface without sudo changed $tc_dir to 750, listed the change on Changes and undid it back to $tc_before"
+}
+
+# scenario_tui_acl proves the access list of System > Folders of the interface started without sudo. A test user outside
+# every group of a test folder cannot open it. The interface gives that user read through the form, after a question
+# that shows the entry as it is now and as it becomes and the exact command; as the user, the folder opens, and
+# getfacl shows the entry. Changes undoes it, and the user cannot open the folder again. The rule of $admin lets sudo
+# run a command without the password, so none is asked here.
+scenario_tui_acl() {
+	tui_log=$work/tui-acl-screens.log
+	: >"$tui_log"
+	ta_user=e2e-acl-guest
+	ta_dir=/var/tmp/e2e-tui-acl
+	ensure_user "$ta_user"
+	docker exec "$host" sh -ec "rm -rf '$ta_dir' && mkdir '$ta_dir' && touch '$ta_dir/note.txt' && chown -R '$admin:$admin' '$ta_dir' && chmod 0750 '$ta_dir'" ||
+		fail 'cannot make the test folder'
+	if as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1; then fail "$ta_user opens $ta_dir before any ACL"; fi
+
+	step 'the interface without sudo gives the test user read through the access list after a question with old and new'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Folders
+	tui_wait 'etc/' 10
+	tui_browse_to "var/tmp"
+	tui_browse_mark "${ta_dir##*/}"
+	tui_send i
+	tui_wait "Owner $admin may: read and write" 10
+	tui_send a
+	tui_wait 'User or group' 10
+	# Down moves to the field of the user or group; Right steps through the accounts until the test user shows.
+	tui_send Down
+	i=0
+	until tui_screen | grep -q "user $ta_user"; do
+		i=$((i + 1))
+		[ "$i" -lt 100 ] || fail "the form does not offer $ta_user: $(tui_screen)"
+		tui_send Right
+		sleep 0.1
+	done
+	tui_send F2
+	tui_wait 'Now: no entry' 10
+	tui_has 'folder-acl-edit' || fail "the question does not show the command: $(tui_screen)"
+	tui_has "user $ta_user" || fail "the question does not name $ta_user: $(tui_screen)"
+	tui_send y
+	tui_wait "Done: Change who may use $ta_dir" 60
+	tui_send Enter
+	as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1 || fail "$ta_user cannot open $ta_dir after the ACL"
+	docker exec "$host" getfacl -p "$ta_dir" | grep -q "^user:$ta_user:r-x" || fail "getfacl does not show the entry of $ta_user: $(docker exec "$host" getfacl -p "$ta_dir")"
+
+	step 'System > Folders shows the entry, and Changes undoes it'
+	tui_wait "User $ta_user may: read, execute (r-x)" 10
+	tui_system_tab Changes
+	tui_wait 'only root can read' 10
+	tui_send R
+	tui_wait "Change the ACLs of $ta_dir" 60
+	i=0
+	until tui_screen | grep "^> " | grep -q "Change the ACLs of $ta_dir"; do
+		i=$((i + 1))
+		[ "$i" -lt 20 ] || fail "the newest change is not the ACL change under the cursor: $(tui_screen)"
+		sleep 0.25
+	done
+	tui_send Enter
+	tui_wait 'Undo the change: Change the ACLs' 10
+	tui_send y
+	tui_wait 'Done: Undo the change' 60
+	tui_send Enter
+	if as_user "$ta_user" "ls '$ta_dir'" >/dev/null 2>&1; then fail "$ta_user still opens $ta_dir after the undo"; fi
+	if docker exec "$host" getfacl -p "$ta_dir" | grep -q "^user:$ta_user:"; then fail "the entry of $ta_user is still there after the undo"; fi
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" sh -c "rm -rf '$ta_dir'; userdel -r '$ta_user' >/dev/null 2>&1; true"
+	log "scenario: the interface without sudo gave $ta_user read on $ta_dir through the access list and Changes took it back"
 }
 
 # scenario_tui_end_processes proves the delete of a user with a running process from the interface started without

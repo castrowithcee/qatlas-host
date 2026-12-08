@@ -295,3 +295,23 @@ func TestGoldenSystemEditWriteSystem(t *testing.T) {
 		edited(m, exteditor.ChangedMsg{Text: []byte("127.0.0.1 localhost demo\n")})
 	})
 }
+
+func TestGoldenSystemFolderACL(t *testing.T) {
+	goldenSystem(t, "system.folder.acl", func(t *testing.T, m *Model) {
+		fakeACLFolders(m)
+		toFolderPage(t, m)
+		showFolder(t, m, "/srv/media")
+	})
+	goldenSystem(t, "system.folder.acl.form", func(t *testing.T, m *Model) {
+		fakeACLFolders(m)
+		toFolderPage(t, m)
+		showFolder(t, m, "/srv/media")
+		send(m, "a", "down")
+	})
+	goldenSystem(t, "system.folder.acl.confirm", func(t *testing.T, m *Model) {
+		fakeACLFolders(m)
+		toFolderPage(t, m)
+		showFolder(t, m, "/srv/media")
+		send(m, "a", "down", "down", "left", "f2")
+	})
+}
