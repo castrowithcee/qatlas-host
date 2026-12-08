@@ -114,6 +114,38 @@ stack_containers() {
 	docker exec "$host" docker ps -q --filter label=com.docker.compose.project=test-stack
 }
 
+# stack_diagnose logs what shows why the test stack does not run: the runs and their last log, the state of the stack
+# for qhost, the changes of the source, the containers of the project and the end of the journal of the deploy service.
+stack_diagnose() {
+	log 'scenario: the container stack is not as expected; its diagnosis follows'
+	runs=$(qd stack runs test-stack)
+	log "scenario: runs of test-stack: $runs"
+	last_run=$(printf '%s\n' "$runs" | grep -o '[0-9]\{8\}T[0-9]\{6\}Z-[0-9a-z]*' | head -n 1)
+	[ -z "$last_run" ] || log "scenario: log of the run $last_run: $(qd stack log "$last_run")"
+	log "scenario: state of test-stack: $(qd --output json status | grep '"stack\.test-stack\.\|"sources\|"head\|poll_error' | tr -s ' ')"
+	log "scenario: sources: $(qd --output json source list | tr -s ' \n' ' ')"
+	log "scenario: git status of the source: $(stack_git status --short --untracked-files=all 2>&1)"
+	log "scenario: git log of the source: $(stack_git log --oneline 2>&1)"
+	log "scenario: containers of the project: $(docker exec "$host" docker ps -a --filter label=com.docker.compose.project=test-stack --format '{{.Names}} {{.Image}} {{.Status}}' 2>&1)"
+	log "scenario: journal of the deploy service: $(docker exec "$host" journalctl -u qhost-deploy -n 60 --no-pager 2>&1)"
+}
+
+# stack_wait is wait_for that writes the diagnosis of the test stack before it fails, also at once when a run of the
+# stack ended as failed, which no further waiting changes.
+stack_wait() {
+	what=$1 tries=$(($2 * 4))
+	shift 2
+	i=0
+	until "$@" >/dev/null 2>&1; do
+		i=$((i + 1))
+		if [ "$i" -ge "$tries" ] || { [ $((i % 20)) -eq 0 ] && [ "$(stack_field test-stack last_run)" = failed ]; }; then
+			stack_diagnose
+			fail "timeout or a failed run while waiting for $what"
+		fi
+		sleep 0.25
+	done
+}
+
 stack_running() {
 	[ "$(stack_images test-stack)" = "$test_stack_image" ] && stack_idle test-stack
 }
@@ -142,7 +174,7 @@ scenario_software_stack() {
 	install_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
 	[ -n "$install_id" ] || fail "software install reports no journal entry: $out"
 	software_journal_has "$install_id" recipe.install
-	wait_for 'the stack of the container recipe to run' 180 stack_running
+	stack_wait 'the stack of the container recipe to run' 180 stack_running
 	[ "$(software_status test-stack)" = installed ] || fail "software list shows $(software_status test-stack) after the install, want installed"
 	docker exec "$host" grep -qx 'GREETING=hi' "$stack_dir/.env" || fail 'the setting did not reach the .env of the stack'
 	docker exec "$host" grep -q "$stack_token" "$stack_dir/secrets.env" || fail 'the secret did not reach secrets.env of the stack'
@@ -160,7 +192,7 @@ scenario_software_stack() {
 	flat=$(software_apply remove test-stack)
 	remove_id=$(json_value "$flat" journal_id)
 	software_journal_has "$remove_id" recipe.remove
-	wait_for 'no container of the stack to run' 120 stack_stopped
+	stack_wait 'no container of the stack to run' 120 stack_stopped
 	docker exec "$host" test ! -e "$stack_dir/compose.yaml" || fail 'the compose file is still there after the removal'
 	docker exec "$host" test ! -e "$stack_dir/.env" || fail 'the .env is still there after the removal'
 	docker exec "$host" test -e "$stack_dir/secrets.env" || fail 'the removal deleted secrets.env, which is data of the stack'
