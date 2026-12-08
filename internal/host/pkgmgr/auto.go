@@ -68,7 +68,7 @@ type AutoSpec struct {
 	// Timers must be enabled and running; RunTimer, one of them, starts the upgrade at the time of the place.
 	Timers   []string
 	RunTimer string
-	// Install and Remove are the commands for Package; the first is non-interactive.
+	// Install and Remove are the commands for Package, non-interactive and waiting for the lock of the package manager.
 	Install, Remove []string
 	// Files returns the files of qhost, among them the drop-in of RunTimer with the given OnCalendar value.
 	Files func(set AutoSettings, calendar string) []AutoFile

@@ -23,11 +23,17 @@ func (apt) AutoSpec() AutoSpec {
 		Package:  aptAutoPackage,
 		Timers:   []string{aptUpdateTimer, aptRunTimer},
 		RunTimer: aptRunTimer,
-		// DEBIAN_FRONTEND is part of the command because the executor passes on only PATH and LC_ALL.
-		Install: []string{"env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "install", "-y", "--no-install-recommends", "--", aptAutoPackage},
-		Remove:  []string{"env", "DEBIAN_FRONTEND=noninteractive", "apt-get", "remove", "-y", "--", aptAutoPackage},
-		Files:   aptAutoFiles,
+		Install:  aptAutoCommand(OpInstall),
+		Remove:   aptAutoCommand(OpRemove),
+		Files:    aptAutoFiles,
 	}
+}
+
+// aptAutoCommand is the command line of op for the package of the automatic updates, the same as the package
+// actions run: non-interactive and waiting for the lock of apt.
+func aptAutoCommand(op Operation) []string {
+	argv, _ := apt{}.Commands(op, []string{aptAutoPackage})
+	return argv[0]
 }
 
 // The origins the automatic run may install from. Security covers Debian, Ubuntu and Ubuntu's extended

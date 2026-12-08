@@ -3,22 +3,22 @@
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
   [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
-  Automatic updates                                                             
-  Already running here without qhost, through the system's service unattended-  
-  upgrad╔═ Change the host ════════════════════════════════════════════╗tings on
-  top. F║ ⚠ Refresh the list of available packages?                    ║        
-  Set be║                                                              ║        
-  upgrad║ The package manager asks the package sources, over the       ║        
-  Once s║ network, which updates exist. Nothing is installed. Its      ║he host"
-  of the║ output shows here while it runs. If another update is        ║        
+  Automatic updates: running without qhost. Time of their place: sun at 05:00   
+  (UTC).                                                                        
+        ╔═ Change the host ════════════════════════════════════════════╗        
+  The li║ ⚠ Refresh the list of available packages?                    ║ince are
+  not sh║                                                              ║        
+  This h║ The package manager asks the package sources, over the       ║ntil    
+  then t║ network, which updates exist. Nothing is installed. Its      ║hen the 
+  automa║ output shows here while it runs. If another update is        ║        
         ║ running, it waits up to 10 minutes for it to finish.         ║        
-  The li║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║ince are
-  not sh║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
-  This h║                                                              ║ntil    
-  then t║ [ yes, with sudo ]  [ enter cancel ]                         ║hen the 
-  PACKAG║ y yes, with sudo  n/esc/enter cancel                         ║        
-  ──────╚══════════════════════════════════════════════════════════════╝        
-> libdemo1     1.2.3-1    1.2.4-1    security                                   
-  demo-tools   2.0-1      2.1-1      update                                     
-  demo-server  3.1-2      3.2-1      held back: rolled out in stages            
+  PACKAG║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+  ──────║   apt-get -o DPkg::Lock::Timeout=600 update                  ║        
+> libdem║                                                              ║        
+  demo-t║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+  demo-s║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
+                                                                                
 ? help  k actions                                                            1/3

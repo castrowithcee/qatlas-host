@@ -4,19 +4,19 @@
 ────────────────────────────────────────────────────────────────────────────────
        [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   Automa╔═ Host ändern ════════════════════════════════════════════════╗        
-  Nicht ║ ⚠ Automatische Updates für nur Sicherheitsupdates            ║ ist    
-  nicht ║   einrichten? Der Host startet von selbst neu, wenn ein      ║ung.    
-  Nach d║   Update es braucht.                                         ║es      
-  Hosts“║                                                              ║        
-        ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║        
-  Die Pa║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║schienen
-  sind, ║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║        
-  Dieser║ steht im Journal und lässt sich rückgängig machen.           ║u       
-  nutzen║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║ur dann 
-  von al║ des Zeitplans.                                               ║erlangt 
-  von: l║ qhost schreibt drei eigene Dateien. Dateien des Systems,     ║        
-        ║ etwa die Einstellungen des Pakets, bleiben unverändert:      ║        
-  PAKET ║ Zeilen 1-4 von 30                                            ║        
+  Nicht ║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║ ist    
+  nicht ║   mit Neustart, wenn ein Update ihn braucht?                 ║ung.    
+  Nach d║                                                              ║es      
+  Hosts“║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║        
+        ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║        
+  Die Pa║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║schienen
+  sind, ║ steht im Journal und lässt sich rückgängig machen.           ║        
+  Dieser║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║u       
+  nutzen║ des Zeitplans.                                               ║ur dann 
+  von al║ qhost schreibt drei eigene Dateien. Dateien des Systems,     ║erlangt 
+  von: l║ etwa die Einstellungen des Pakets, bleiben unverändert:      ║        
+        ║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
+  PAKET ║ Zeilen 1-5 von 33                                            ║        
   ──────║                                                              ║────    
 > libdem║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
   demo-t║ y ja, mit sudo  n/esc/enter abbrechen                        ║        

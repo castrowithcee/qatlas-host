@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -64,7 +65,7 @@ func (w *autoWorld) Run(_ context.Context, c Command) ([]byte, error) {
 		return nil, os.MkdirAll(a[3], 0o755)
 	case a[0] == "env":
 		status := "Package: unattended-upgrades\nStatus: deinstall ok config-files\n"
-		if a[3] == "install" {
+		if slices.Contains(a, "install") {
 			status = pkgStatus
 		}
 		return nil, os.WriteFile(w.path(statusFile), []byte(status), 0o644)
@@ -321,8 +322,8 @@ func TestAutoSetupInstallsAndUndoRemovesOnlyWhatItInstalled(t *testing.T) {
 	req := weekdays
 	req.Install = true
 	res := f.apply(t, req)
-	wantInstall := "env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends -- unattended-upgrades"
-	if res.Entry.Commands[0] != wantInstall {
+	// The same command as the package actions, which waits for the lock of apt.
+	if c := res.Entry.Commands[0]; !strings.Contains(c, "DPkg::Lock::Timeout=") || !strings.HasSuffix(c, " install --no-upgrade -- unattended-upgrades") {
 		t.Fatalf("first command %q", res.Entry.Commands[0])
 	}
 	if st, _ := f.read(statusFile); !strings.Contains(st, "install ok installed") {

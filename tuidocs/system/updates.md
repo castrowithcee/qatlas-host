@@ -21,6 +21,6 @@ If the host needs a restart for software that is already installed, the page say
 - {hostreboot} restarts the host. It asks first and shows the exact command; every service and every stack stops while the host restarts and starts again when it is up, and everyone logged in is disconnected. The restart begins one minute after you confirm, so that the change is recorded first, and cannot be undone. {yes} runs it with sudo, {no} drops it. The channels of the host get the message reboot-required once for each time the host needs a restart.
 The block Automatic updates above shows what was found: set up by qhost, running already without qhost (with what was set before), not set up, or switched off. On a system with dnf it says that qhost cannot set them up there yet. It also shows when they start, which is the place "Updates of the host" of the schedule, after the backup and the deployment.
 {edit} opens a form: install all updates or only security updates, and restart the host by itself or not. The restart is off at first, because it stops every service and stack, and a late run can hit the window of the deployment. A question names the files qhost writes, says that files of the system stay as they are and that a missing package is installed, and runs only after you confirm. The Changes page undoes the setup.
-On a system without apt the page says that updates are not supported there yet.
+On a system without apt or dnf the page says that updates are not supported there yet.
 
 Details: `qhost help host-tui`, `qhost help host-admin`.

@@ -81,6 +81,14 @@ func (m *Model) selectWord(sel string) string {
 	return m.text.Lookup(textAutoSelSec)
 }
 
+// askBootWord is the restart as the question of the setup names it.
+func (m *Model) askBootWord(on bool) string {
+	if on {
+		return m.text.Lookup(textAskAutoBootOn)
+	}
+	return m.text.Lookup(textAskAutoBootOff)
+}
+
 func (m *Model) rebootWord(on bool) string {
 	if on {
 		return m.text.Lookup(textAutoRebootOn)
@@ -107,18 +115,8 @@ func (m *Model) autoLines(width int) []string {
 		return append(out, "")
 	}
 	own := a.Own != nil
-	switch {
-	case own && a.Active:
-		add(kittui.StyleText, textAutoOwn, m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot))
-	case own:
-		add(kittui.StyleWarn, textAutoOwnOff, m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot))
-	case !a.Installed:
-		add(kittui.StyleText, textAutoMissing, a.Package)
-	case a.Active:
-		add(kittui.StyleText, textAutoForeign, a.Package)
-	default:
-		add(kittui.StyleText, textAutoIdle, a.Package)
-	}
+	found := m.autoFound()
+	add(found.style, found.full, found.args...)
 	if !own && a.Installed {
 		add(kittui.StyleHint, textAutoBefore, m.periodicWord(a), m.runTimer(a).Unit, m.timerWord(m.runTimer(a)))
 	}
@@ -132,6 +130,44 @@ func (m *Model) autoLines(width int) []string {
 		add(kittui.StyleWarn, textAutoNoPlace, p.sched.Problem)
 	}
 	return append(out, "")
+}
+
+// autoState is what was found, as the sentence of the full block and the short words of the compact one.
+type autoState struct {
+	full, short kittui.TextID
+	style       kittui.TextStyle
+	args        []any
+}
+
+// autoFound tells who runs the automatic updates of a host that supports them.
+func (m *Model) autoFound() autoState {
+	a := m.sys.upd.auto.auto
+	switch {
+	case a.Own != nil && a.Active:
+		return autoState{textAutoOwn, textAutoStOwn, kittui.StyleText, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
+	case a.Own != nil:
+		return autoState{textAutoOwnOff, textAutoStOwnOff, kittui.StyleWarn, []any{m.selectWord(a.Own.Select), m.rebootWord(a.Own.Reboot)}}
+	case !a.Installed:
+		return autoState{textAutoMissing, textAutoStMissing, kittui.StyleText, []any{a.Package}}
+	case a.Active:
+		return autoState{textAutoForeign, textAutoStForeign, kittui.StyleText, []any{a.Package}}
+	}
+	return autoState{textAutoIdle, textAutoStIdle, kittui.StyleText, []any{a.Package}}
+}
+
+// autoShort is the automatic updates in one sentence, for a page too low for the full block, so that the hint
+// about a needed restart above the list stays whole.
+func (m *Model) autoShort(width int) []string {
+	t, p := m.text, m.sys.upd.auto
+	if p.err != nil || !p.auto.Supported {
+		return m.autoLines(width)
+	}
+	found := m.autoFound()
+	line := t.Lookup(textAutoShortNoPlace, t.Lookup(found.short))
+	if place, ok := p.autoPlace(); ok {
+		line = t.Lookup(textAutoShort, t.Lookup(found.short), m.dayList(place.Days), place.Start, p.sched.Zone)
+	}
+	return append(m.wrapped(detailMargin, found.style, line, width), "")
 }
 
 // runTimer is the timer that starts the run, the last of the timers the backend lists.
@@ -229,7 +265,7 @@ func (m *Model) submitAutoUpdates(f *settingsForm, v map[kittui.FieldID]kittui.F
 		lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoKeep, p.auto.Package)})
 	}
 	a := hostAsk{id: hostchange.ActionUpdatesAutoSetup, args: hostchange.AutoSetupArgs(req), lead: lead,
-		question: t.Lookup(textAskAuto, m.selectWord(req.Select), m.rebootWord(req.Reboot)),
+		question: t.Lookup(textAskAuto, m.selectWord(req.Select), m.askBootWord(req.Reboot)),
 		then:     func(bool) tea.Cmd { return m.readUpdates() }}
 	if req.Reboot {
 		a.risk = t.Lookup(textRiskAutoReboot)

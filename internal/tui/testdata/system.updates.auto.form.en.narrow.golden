@@ -8,7 +8,7 @@ The host installs updates by itself at the time of the schedule. qhost sets this
 up, or takes over what is already there.                                        
                                                                                 
                              ╔═════════════════════════════════════════════════╗
-> Install                    ║ only security updates                         ▾ ║
+> Install                    ║ security updates only                         ▾ ║
                              ╚═════════════════════════════════════════════════╝
                              Security updates fix known holes and rarely change 
                              how software behaves. All updates also bring new   

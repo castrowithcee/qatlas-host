@@ -185,7 +185,11 @@ func (m *Model) updatesView(width, height int) string {
 	case !p.ov.Supported:
 		lines = m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textUpdUnsupported), width)
 	default:
-		head := append(m.autoLines(width), m.updatesHead(width)...)
+		head, auto := m.updatesHead(width), m.autoLines(width)
+		if len(auto)+len(head) > height-minListRows {
+			auto = m.autoShort(width)
+		}
+		head = append(auto, head...)
 		if p.err != nil {
 			head = append(m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width), head...)
 		}

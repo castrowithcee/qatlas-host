@@ -3,22 +3,22 @@
   Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
 ────────────────────────────────────────────────────────────────────────────────
   [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
-  Automatic updates                                                             
-  Already running here without qhost, through the system's service unattended-  
-  upgrades. Taking them over keeps that service and adds qhost's own settings on
-  top. Files of the system are not changed.                                     
-  Set before qhost: the daily run is switched on, the timer apt-daily-          
-  upgrade.timer is active.                                                      
-  Once set up, they start sun at 05:00 (UTC), in the place "Updates of the host"
-  of the schedule, which comes after the backup and the deployment.             
+  Automatic updates: running without qhost. Time of their place: sun at 05:00   
+  (UTC).                                                                        
                                                                                 
   The list of packages was refreshed 2 days ago. Updates that came out since are
   not shown.                                                                    
   This host needs a restart to use software that is already installed. Until    
   then the old versions keep running. qhost restarts it by itself only when the 
+  automatic updates are set up to. Asked for by: linux-image-demo.              
+                                                                                
   PACKAGE      INSTALLED  AVAILABLE  STATUS                                     
   ──────────────────────────────────────────────────────────────────            
 > libdemo1     1.2.3-1    1.2.4-1    security                                   
   demo-tools   2.0-1      2.1-1      update                                     
   demo-server  3.1-2      3.2-1      held back: rolled out in stages            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
 / search  e automatic updates  m menu  R reload  q quit  ? help  k actions      

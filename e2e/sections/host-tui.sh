@@ -625,7 +625,8 @@ scenario_tui_auto_updates() {
 	au_place=$(as_admin 'qhost --output json schedule show 2>&1') || fail "qhost schedule show failed: $au_place"
 	au_start=$(printf '%s' "$au_place" | jq -r '[.. | objects | select(.place? == "host-updates")][0].start')
 	au_days=$(printf '%s' "$au_place" | jq -r '[.. | objects | select(.place? == "host-updates")][0].days')
-	[ -n "$au_start" ] && [ "$au_start" != null ] || fail "the schedule has no place for the updates of the host: $au_place"
+	[ -n "$au_start" ] && [ "$au_start" != null ] && [ -n "$au_days" ] && [ "$au_days" != null ] ||
+		fail "the schedule has no place for the updates of the host: $au_place"
 	docker exec "$host" test ! -e "$au_dropin" || fail "$au_dropin exists before the setup"
 	au_before=$(docker exec "$host" systemctl is-enabled "$au_timer" 2>&1 || true)
 
@@ -643,7 +644,8 @@ scenario_tui_auto_updates() {
 
 	step 'saving asks in plain words with the files and the time, and passes no install for the installed package'
 	tui_send F2
-	tui_wait 'Set up automatic updates for only security updates?' 10
+	tui_wait 'Set up automatic updates: security updates only,' 10
+	tui_has 'no restart?' || fail "the question does not say that the host is not restarted: $(tui_screen)"
 	tui_has "$au_start" || fail "the question does not show the time $au_start of the place: $(tui_screen)"
 	tui_has 'qhost writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
 	if tui_has 'installed now'; then fail "the question offers an installation: $(tui_screen)"; fi
@@ -657,9 +659,14 @@ scenario_tui_auto_updates() {
 	step 'systemd reports the time of the place for the timer of the run, and the page says set up by qhost'
 	au_cal=$(docker exec "$host" systemctl show -p TimersCalendar "$au_timer") || fail "systemctl show failed: $au_cal"
 	printf '%s' "$au_cal" | grep -qF "$au_start:00" || fail "the timer does not run at $au_start: $au_cal"
-	if [ "$(printf '%s' "$au_days" | tr ',' '\n' | wc -l)" -lt 7 ]; then
-		au_day=$(printf '%s' "$au_days" | cut -d, -f1 | sed 's/^./\U&/')
-		printf '%s' "$au_cal" | grep -qF "$au_day" || fail "the timer does not run on $au_day: $au_cal"
+	# days lists the weekdays Monday first (mon,tue,...); systemd leaves the weekday out for all seven and else
+	# names the first one first, Mon..Fri for a run of days.
+	if [ "$(printf '%s\n' "$au_days" | tr ',' '\n' | grep -c .)" -eq 7 ]; then
+		printf '%s' "$au_cal" | grep -qF "OnCalendar=*-*-* $au_start:00" || fail "the timer does not run every day: $au_cal"
+	else
+		au_day=$(printf '%s' "$au_days" | cut -d, -f1)
+		au_day=$(printf '%s' "$au_day" | cut -c1 | tr a-z A-Z)$(printf '%s' "$au_day" | cut -c2-)
+		printf '%s' "$au_cal" | grep -qF "OnCalendar=$au_day" || fail "the timer does not run on $au_day: $au_cal"
 	fi
 	[ "$(docker exec "$host" systemctl is-active "$au_timer")" = active ] || fail "$au_timer does not run after the setup"
 	tui_wait 'Set up by qhost' 30

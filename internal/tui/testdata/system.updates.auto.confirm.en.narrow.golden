@@ -4,8 +4,8 @@
 ────────────────────────────────────────────────────────────────────────────────
   [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
   Automa╔═ Change the host ════════════════════════════════════════════╗        
-  Not se║ ⚠ Set up automatic updates for only security updates? The    ║        
-  instal║   host restarts by itself when an update needs it.           ║        
+  Not se║ ⚠ Set up automatic updates: security updates only, with a    ║        
+  instal║   restart when an update needs one?                          ║        
   Once s║                                                              ║he host"
   of the║ The restart stops all services and all stacks of this host.  ║        
         ║ A late update run can hit the window of the deployment while ║        
@@ -16,7 +16,7 @@
   automa║ qhost writes three files of its own. Files of the system,    ║        
         ║ such as the settings of the package, stay as they are:       ║        
   PACKAG║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║        
-  ──────║ lines 1-5 of 30                                              ║        
+  ──────║ lines 1-5 of 33                                              ║        
 > libdem║                                                              ║        
   demo-t║ [ yes, with sudo ]  [ enter cancel ]                         ║        
   demo-s║ y yes, with sudo  n/esc/enter cancel                         ║        

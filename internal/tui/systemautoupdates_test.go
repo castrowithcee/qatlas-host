@@ -85,7 +85,7 @@ func TestAutoUpdatesAskInPlainWordsAndRunTheSetup(t *testing.T) {
 		t.Fatalf("no confirmation:\n%s", m.render())
 	}
 	screen := flat(m.render())
-	for _, want := range []string{"Set up automatic updates for only security updates?",
+	for _, want := range []string{"Set up automatic updates: security updates only,",
 		"They start sun at 05:00 (UTC)", "qhost writes three files of its own", "52qhost-unattended-upgrades", "The package unattended-upgrades is not installed. It is installed now"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the confirmation lacks %q:\n%s", want, screen)
@@ -126,7 +126,7 @@ func TestAutoUpdatesRestartIsOffByDefaultAndAsksWithItsConsequences(t *testing.T
 	toUpdatesPage(t, m, demoUpdates(), nil)
 	send(m, "e", "down", "right", "f2")
 	screen := flat(m.render())
-	for _, want := range []string{"restarts by itself when an update needs it.", "stops all services and all stacks",
+	for _, want := range []string{"restart when an update needs one?", "stops all services and all stacks",
 		"window of the deployment"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the confirmation lacks %q:\n%s", want, screen)
