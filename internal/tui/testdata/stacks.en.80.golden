@@ -1,5 +1,5 @@
 ◆ qhost                                   ⠋ Run a-running-media-srv 0:42  v1.2.3
-   Overview  [Stacks]  Runs   Settings   Containers   Proposals   System        
+  Overview[Stacks]Runs Settings Containers Proposals System Security            
 ────────────────────────────────────────────────────────────────────────────────
    [ G check registries ] [ ! cancel run ] [ p pause ] [ u update ] [ a deploy ]
       STACK                 CURRENT         AVAILABLE      STATE     FINDINGS   

@@ -18,7 +18,9 @@
 # System > Updates, and the question of B is cancelled. A test service of systemd that fails is reported to a channel
 # of the host at once and named on the Overview, and its recovery is reported too. The recipe tailscale installs a stand-in
 # for the client from the local package source and the Network area shows it unsigned and signed in, and not at all after
-# the removal.
+# the removal. sudo qhost host apply ssh.harden
+# with a deadline leaves the SSH server with keys only, a key still logs in, and the root helper takes the hardening back
+# at the deadline when nobody confirms.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1333,4 +1335,62 @@ scenario_tui_network() {
 	docker exec "$host" sh -c "rm -f '$tn_state' /etc/qhost/recipes.json"
 	packages_reset_updates || fail 'cannot reset the package source'
 	log 'scenario: the recipe tailscale installed the stand-in client and the Network area showed it unsigned and signed in'
+}
+
+# ssh_methods prints the login methods the SSH server offers the administrator, as the client sees them before it
+# tries any: "none" is the one method that always fails and makes the server list what it accepts.
+ssh_methods() {
+	as_admin "ssh -o PreferredAuthentications=none -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+		-o LogLevel=DEBUG1 $admin@127.0.0.1 true 2>&1 | sed -n 's/.*Authentications that can continue: //p' | head -n 1" | tr -d '\r '
+}
+
+# ssh_password_offered succeeds when the server offers the password.
+ssh_password_offered() { ssh_methods | grep -q password; }
+
+# ssh_dropin_gone succeeds when the drop-in of the hardening is not there.
+ssh_dropin_gone() { ! docker exec "$host" test -e /etc/ssh/sshd_config.d/00-qhost-hardening.conf; }
+
+# ssh_key_login succeeds when the key $1 logs the administrator in.
+ssh_key_login() {
+	docker exec -u "$admin" "$host" ssh -i "$1" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=no \
+		-o UserKnownHostsFile=/dev/null -o LogLevel=ERROR "$admin@127.0.0.1" true </dev/null
+}
+
+# scenario_ssh_harden proves the hardening of SSH: sudo qhost host apply ssh.harden with a deadline of one minute
+# writes the drop-in, after which the server offers keys only (no password, no keyboard-interactive login) and a
+# key still logs in. Nobody confirms, so the root helper takes the hardening back at the deadline: the drop-in is
+# gone, the password is offered again and the journal shows the change as undone.
+scenario_ssh_harden() {
+	sh_dir=/home/$admin/.e2e-ssh-harden
+	as_admin "rm -rf '$sh_dir' && mkdir '$sh_dir' && ssh-keygen -q -t ed25519 -N '' -C e2e-ssh-harden -f '$sh_dir/key' &&
+		mkdir -p ~/.ssh && cat '$sh_dir/key.pub' >>~/.ssh/authorized_keys" || fail 'cannot make the login key'
+
+	step 'before the hardening the server offers the password'
+	out=$(ssh_methods)
+	printf '%s' "$out" | grep -q 'password' || fail "the server does not offer the password before the hardening: $out"
+
+	step 'ssh.harden with a deadline writes the drop-in and the server then offers keys only'
+	out=$(as_admin 'sudo qhost --output json host apply ssh.harden --revert-after 1m --confirm 2>&1') || fail "host apply ssh.harden failed: $out"
+	flat=$(printf '%s' "$out" | tr -d ' \n')
+	sh_id=$(json_value "$flat" journal_id)
+	[ -n "$sh_id" ] || fail "host apply reports no journal entry: $out"
+	printf '%s' "$flat" | grep -q '"result":"applied"' || fail "ssh.harden was not applied: $out"
+	printf '%s' "$flat" | grep -q '"revert_at":"20' || fail "ssh.harden reports no deadline: $out"
+	docker exec "$host" grep -qx 'PasswordAuthentication no' /etc/ssh/sshd_config.d/00-qhost-hardening.conf || fail 'the drop-in lacks PasswordAuthentication no'
+	out=$(ssh_methods)
+	[ "$out" = publickey ] || fail "the server offers $out after the hardening, not only publickey"
+	docker exec "$host" sshd -T | grep -qx 'permitrootlogin no' || fail 'sshd -T does not report permitrootlogin no'
+
+	step 'the key still logs in'
+	ssh_key_login "$sh_dir/key" || fail 'the key does not log in after the hardening'
+
+	step 'nobody confirms: the root helper takes the hardening back at the deadline'
+	wait_for 'the hardening to be taken back' 150 ssh_dropin_gone
+	wait_for 'the server to offer the password again' 30 ssh_password_offered
+	out=$(as_admin 'sudo qhost --output json host journal 2>&1') || fail "sudo qhost host journal failed: $out"
+	printf '%s' "$out" | jq -e --arg id "$sh_id" '[.. | objects | select(.id? == $id)][0].result == "undone"' >/dev/null ||
+		fail "the journal does not show $sh_id as undone: $out"
+
+	as_admin "sed -i '/e2e-ssh-harden/d' ~/.ssh/authorized_keys; [ -s ~/.ssh/authorized_keys ] || rm -f ~/.ssh/authorized_keys; rm -rf '$sh_dir'"
+	log "scenario: ssh.harden left keys only, the key logged in, and $sh_id was taken back at its deadline without a confirmation"
 }
