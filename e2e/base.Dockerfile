@@ -17,8 +17,8 @@ RUN apt-get update \
 	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian bookworm stable" \
 		>/etc/apt/sources.list.d/docker.list \
 	&& apt-get update \
-	&& apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-compose-plugin \
-		docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 \
+	&& apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io docker-buildx-plugin \
+		docker-compose-plugin docker-ce-rootless-extras uidmap dbus-user-session slirp4netns iproute2 \
 	&& rm -rf /var/lib/apt/lists/* \
 	&& systemctl enable docker containerd ssh \
 	&& systemctl disable unattended-upgrades apt-daily.timer apt-daily-upgrade.timer \
@@ -77,6 +77,29 @@ RUN useradd --create-home --uid 1001 --shell /bin/bash e2e-rootless \
 # has shared mounts, which systemd needs to pass credentials to a service (LoadCredentialEncrypted).
 STOPSIGNAL SIGRTMIN+3
 CMD ["/bin/sh", "-c", "mount --make-rshared / && exec /sbin/init"]
+
+# Simulated host without Docker, for the recipe Docker: the host above with Docker CE taken out again and the group
+# docker gone. The five packages of the recipe stay on disk, as the package source of Docker that the recipe writes:
+# /srv/e2e-docker/linux/debian, served for download.docker.com by the section docker. Their dependencies are in
+# the image already. The source is not signed, so this image lets apt use it; the recipe still writes the real key.
+FROM host AS host-nodocker
+
+RUN set -eu; \
+	arch=$(dpkg --print-architecture); \
+	repo=/srv/e2e-docker/linux/debian; \
+	mkdir -p "$repo/pool" "$repo/dists/bookworm/stable/binary-$arch"; \
+	apt-get update -qq; \
+	(cd "$repo/pool" && apt-get download docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin); \
+	cd "$repo"; \
+	apt-ftparchive packages pool >"dists/bookworm/stable/binary-$arch/Packages"; \
+	apt-ftparchive -o APT::FTPArchive::Release::Codename=bookworm -o APT::FTPArchive::Release::Suite=bookworm \
+		-o "APT::FTPArchive::Release::Architectures=$arch" -o APT::FTPArchive::Release::Components=stable \
+		release dists/bookworm >dists/bookworm/Release; \
+	apt-get purge -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras; \
+	rm -rf /var/lib/docker /var/lib/containerd /etc/docker /var/lib/apt/lists/* /etc/apt/sources.list /etc/apt/sources.list.d/* \
+		/etc/apt/keyrings/docker.asc; \
+	(getent group docker >/dev/null && groupdel docker || true); \
+	printf 'Acquire::AllowInsecureRepositories "true";\nAPT::Get::AllowUnauthenticated "true";\n' >/etc/apt/apt.conf.d/99e2e-unsigned
 
 # Simulated host of the RHEL family, built per release with --build-arg ROCKY=9 or 10: the same as the target host
 # on Rocky Linux. The administrator is in the group wheel, which RHEL grants sudo.

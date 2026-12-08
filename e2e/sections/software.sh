@@ -9,10 +9,12 @@
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
-# software_status prints the status that qhost software list shows for the test recipe, read without sudo.
+# software_status prints the status that qhost software list shows for the recipe $1 (default the test recipe),
+# read without sudo.
 software_status() {
-	flat=$(as_admin 'qhost --output json software list 2>&1' | tr -d ' \n') || fail "qhost software list failed: $flat"
-	printf '%s' "$flat" | grep -o '"status":"[^"]*"' | head -n 1 | cut -d '"' -f 4
+	out=$(as_admin 'qhost --output json software list 2>&1') || fail "qhost software list failed: $out"
+	printf '%s' "$out" | jq -r --arg n "${1:-test-tool}" '[.. | objects | select(.name? == $n)] | first | .status' ||
+		fail "qhost software list is no JSON: $out"
 }
 
 # software_installed prints yes when the dummy package is installed on the host.
