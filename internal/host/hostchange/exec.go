@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"io"
 	"os/exec"
 )
 
@@ -11,6 +12,14 @@ import (
 type Executor interface {
 	// Run runs the command and returns its combined output, which is used for error text only.
 	Run(ctx context.Context, c Command) ([]byte, error)
+}
+
+// LiveExecutor is an Executor that can also stream the output of a command while it runs. The runner uses it for a
+// plan that asks for live output when it has a writer; another Executor gets its output written after the run.
+type LiveExecutor interface {
+	Executor
+	// RunLive runs the command and writes its standard output and standard error to w as they appear.
+	RunLive(ctx context.Context, c Command, w io.Writer) error
 }
 
 // SystemExecutor runs the commands on the host with a fixed environment and the built-in steps itself.
@@ -23,12 +32,29 @@ func (SystemExecutor) Run(ctx context.Context, c Command) ([]byte, error) {
 	if c.Builtin {
 		return nil, runBuiltin(c, systemAccount)
 	}
+	return systemCommand(ctx, c).CombinedOutput()
+}
+
+// RunLive streams the output of a program; a built-in step has none and runs as in Run.
+func (SystemExecutor) RunLive(ctx context.Context, c Command, w io.Writer) error {
+	if err := validateCommand(c); err != nil {
+		return err
+	}
+	if c.Builtin {
+		return runBuiltin(c, systemAccount)
+	}
+	cmd := systemCommand(ctx, c)
+	cmd.Stdout, cmd.Stderr = w, w
+	return cmd.Run()
+}
+
+func systemCommand(ctx context.Context, c Command) *exec.Cmd {
 	cmd := exec.CommandContext(ctx, c.Argv[0], c.Argv[1:]...)
 	cmd.Env = []string{"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL=C"}
 	if len(c.Secret) > 0 {
 		cmd.Stdin = bytes.NewReader(c.Secret)
 	}
-	return cmd.CombinedOutput()
+	return cmd
 }
 
 func validateCommand(c Command) error {

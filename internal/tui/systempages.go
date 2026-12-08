@@ -25,6 +25,19 @@ func (s *systemState) readList() (l *kittui.List, ok bool) {
 	return nil, false
 }
 
+// userAction is the action of a key on the users page; nil for a key that is none there.
+func (m *Model) userAction(id kittui.ActionID) func() tea.Cmd {
+	switch id {
+	case actAdd:
+		return func() tea.Cmd { return m.openForm(m.userCreateForm()) }
+	case actEdit:
+		return m.openChanges
+	case actRemove:
+		return m.openUserDelete
+	}
+	return nil
+}
+
 // groupAction is the action of a key on the groups page; nil for a key that is none there.
 func (m *Model) groupAction(id kittui.ActionID) func() tea.Cmd {
 	switch id {

@@ -93,6 +93,8 @@ var actionPages = map[kittui.ActionID][]string{
 	// The service actions act on System > Services only.
 	actServiceStart: {onServices}, actServiceStop: {onServices}, actServiceRestart: {onServices},
 	actServiceEnable: {onServices}, actServiceDisable: {onServices},
+	// The update actions act on System > Updates only.
+	actUpdatesRefresh: {onUpdates}, actUpdatesInstall: {onUpdates}, actUpdatesSecurity: {onUpdates},
 }
 
 // withPages ties the actions of table to their pages.
