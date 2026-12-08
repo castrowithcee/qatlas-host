@@ -50,13 +50,15 @@ const (
 	LocalFolderPermissions = "folder.permissions"
 	// LocalSourceMove renames a stack folder.
 	LocalSourceMove = "source.move"
+	// LocalScheduleUpdates moves the timer of the automatic updates to the new time of their place in the schedule.
+	LocalScheduleUpdates = "schedule.updates"
 )
 
 // ValidLocalAction reports whether action is one of the Local constants.
 func ValidLocalAction(action string) bool {
 	switch action {
 	case LocalHookAdd, LocalHookRemove, LocalHookServiceSetup, LocalDeployServiceSetup, LocalBackupHost, LocalAreaSwitch,
-		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove:
+		LocalUpdateInstall, LocalFolderGrant, LocalFolderPermissions, LocalSourceMove, LocalScheduleUpdates:
 		return true
 	}
 	return false

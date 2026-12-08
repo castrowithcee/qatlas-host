@@ -13,6 +13,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/cobracli"
 	"github.com/castrowithcee/qatlas-kit/output"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/tools"
 	"github.com/castrowithcee/qatlas-host/internal/window"
@@ -21,12 +22,15 @@ import (
 const scheduleLong = "The schedule of the host has one anchor time for every planned task, in the order backup, deployment, updates of\n" +
 	"the host, one gap apart (2h by default). The anchor is the place of the backup, the deployment follows one gap\n" +
 	"later and the updates of the host two gaps later. The deployment place is the maintenance window of the host\n" +
-	"(see 'qhost help maintenance-window'); the places without a task show 'not set up yet'. The weekdays apply to\n" +
+	"(see 'qhost help maintenance-window'); the places without a task, and the updates of the host until they are set up, show 'not set up yet'. The weekdays apply to\n" +
 	"the whole schedule. The schedule is the file " + schedule.FilePath + ", written only by the client under sudo."
 
 // scheduleStatus is what 'schedule show' says about a place.
 func scheduleStatus(p schedule.Place) string {
-	if p.Set {
+	switch {
+	case p.Set && p.Name == schedule.PlaceHostUpdates:
+		return "set up"
+	case p.Set:
 		return "deploy services follow it"
 	}
 	return "not set up yet"
@@ -37,7 +41,7 @@ var scheduleColumns = []string{"place", "start", "days", "duration", "zone", "ga
 
 func scheduleRows(s schedule.Schedule) []output.Row {
 	var rows []output.Row
-	for _, p := range s.Places() {
+	for _, p := range schedulePlaces(s) {
 		row := output.Row{"place": p.Name, "start": window.FormatStart(p.Start), "days": strings.Join(p.Days.Names(), ","),
 			"zone": s.Zone, "gap": window.FormatDuration(s.Gap), "status": scheduleStatus(p)}
 		if p.Duration > 0 {
@@ -105,6 +109,12 @@ func newScheduleSet(program *cobracli.Program) *cobra.Command {
 			s, err := schedule.Set(schedulePaths(), ch)
 			if err != nil {
 				return scheduleFailure(err, "the schedule was not changed: ")
+			}
+			if attempted, err := moveHostUpdates(c.Context(), s); err != nil {
+				recordLocal(c, control.LocalScheduleUpdates, err)
+				return scheduleFailure(err, "")
+			} else if attempted {
+				recordLocal(c, control.LocalScheduleUpdates, nil)
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), output.Collection{Columns: scheduleColumns, Rows: scheduleRows(s)})
 		},

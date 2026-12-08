@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge  [◎ System]                          
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                        [ B Host neu starten ] [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  Automatische Updates                                                                                                  
+  Nicht eingerichtet. Der Dienst des Systems dafür, unattended-upgrades, ist nicht installiert. Das Einrichten          
+  installiert ihn nach deiner Bestätigung.                                                                              
+  Nach dem Einrichten starten sie so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und
+  dem Deployment kommt.                                                                                                 
+                                                                                                                        
+  Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.                     
+  Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten       
+  Versionen. qhost startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind. Verlangt   
+  von: linux-image-demo.                                                                                                
+                                                                                                                        
+  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
+  ──────────────────────────────────────────────────────────────────────────                                            
+> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                                                                       
+  demo-tools   2.0-1        2.1-1      Update                                                                           
+  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt                                            
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+/ Suchen  e automatische Updates  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                 ↑/↓ Auswählen  1/3

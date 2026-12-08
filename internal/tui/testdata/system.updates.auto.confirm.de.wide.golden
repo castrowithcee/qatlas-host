@@ -1,0 +1,40 @@
+◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge  [◎ System]                          
+   Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                        [ B Host neu starten ] [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  Automatische Updates      ╔═ Host ändern ════════════════════════════════════════════════╗                            
+  Nicht eingerichtet. Der Di║ ⚠ Automatische Updates einrichten: nur Sicherheitsupdates,   ║rt. Das Einrichten          
+  installiert ihn nach deine║   mit Neustart, wenn ein Update ihn braucht?                 ║                            
+  Nach dem Einrichten starte║                                                              ║ans, der nach dem Backup und
+  dem Deployment kommt.     ║ Der Neustart hält alle Dienste und alle Stacks dieses Hosts  ║                            
+                            ║ an. Ein verspäteter Lauf der Updates kann in das Fenster des ║                            
+  Die Paketliste wurde vor 2║ Deployments fallen, solange es noch läuft. Läuft mit sudo,   ║n hier.                     
+  Dieser Host braucht einen ║ steht im Journal und lässt sich rückgängig machen.           ║laufen noch die alten       
+  Versionen. qhost startet i║ Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“  ║ngerichtet sind. Verlangt   
+  von: linux-image-demo.    ║ des Zeitplans.                                               ║                            
+                            ║ qhost schreibt drei eigene Dateien. Dateien des Systems,     ║                            
+  PAKET        INSTALLIERT  ║ etwa die Einstellungen des Pakets, bleiben unverändert:      ║                            
+  ──────────────────────────║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
+> libdemo1     1.2.3-1      ║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
+  demo-tools   2.0-1        ║   f                                                          ║                            
+  demo-server  3.1-2        ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
+                            ║   onf                                                        ║                            
+                            ║ Das Paket unattended-upgrades ist nicht installiert. Es wird ║                            
+                            ║ jetzt aus den Paketquellen dieses Hosts installiert.         ║                            
+                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
+                            ║   Dpkg::Options::=--force-confdef -o                         ║                            
+                            ║   Dpkg::Options::=--force-confold install --no-upgrade --    ║                            
+                            ║   unattended-upgrades                                        ║                            
+                            ║ $ mkdir -p -- /etc/apt/apt.conf.d                            ║                            
+                            ║ $ mkdir -p -- /etc/systemd/system/apt-daily-upgrade.timer.d  ║                            
+                            ║ $ mkdir -p --                                                ║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d            ║                            
+                            ║ $ [builtin] file-write                                       ║                            
+                            ║ Zeilen 1-21 von 33                                           ║                            
+                            ║                                                              ║                            
+                            ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║                            
+                            ║ y ja, mit sudo  n/esc/enter abbrechen                        ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+? Hilfe  k Aktionen                                                                                                  1/3

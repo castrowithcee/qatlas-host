@@ -11,6 +11,31 @@ import (
 // submitHostForm submits the forms of System: users, groups, folders and the password of a proposal.
 func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
 	switch f.kind {
+	case formUserKeyAdd, formUserKeyRemove, formUserDelete, formUserLock, formGroupCreate, formGroupMembers, formGroupRename:
+		return m.submitAccountForm(f, v)
+	case formHostFolder:
+		return m.submitFolderChange(f, v)
+	case formHostACL:
+		return m.submitACLChange(f, v)
+	case formFileNew, formFileRename, formFileCopy:
+		return m.submitFileForm(f, v)
+	case formAutoUpdates:
+		return m.submitAutoUpdates(f, v)
+	case formProposalPassword:
+		return m.submitProposalPassword(f, v)
+	case formStationInvite:
+		return m.submitStationInvite(f, v)
+	case formStationPair:
+		return m.submitStationPair(f, v)
+	case formRekey:
+		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
+	}
+	return m.submitVault(f, v)
+}
+
+// submitAccountForm submits the forms of the users and groups of System.
+func (m *Model) submitAccountForm(f *settingsForm, v map[kittui.FieldID]kittui.FormValue) tea.Cmd {
+	switch f.kind {
 	case formUserKeyAdd:
 		return m.submitUserKeyAdd(f, v)
 	case formUserKeyRemove:
@@ -25,20 +50,6 @@ func (m *Model) submitHostForm(f *settingsForm, v map[kittui.FieldID]kittui.Form
 		return m.submitGroupMembers(f, v)
 	case formGroupRename:
 		return m.submitGroupRename(f, v)
-	case formHostFolder:
-		return m.submitFolderChange(f, v)
-	case formHostACL:
-		return m.submitACLChange(f, v)
-	case formFileNew, formFileRename, formFileCopy:
-		return m.submitFileForm(f, v)
-	case formProposalPassword:
-		return m.submitProposalPassword(f, v)
-	case formStationInvite:
-		return m.submitStationInvite(f, v)
-	case formStationPair:
-		return m.submitStationPair(f, v)
-	case formRekey:
-		return m.submitRekey(f, strings.TrimSpace(v["fingerprint"].Text))
 	}
-	return m.submitVault(f, v)
+	return nil
 }

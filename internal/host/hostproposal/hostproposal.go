@@ -62,15 +62,8 @@ func (c Checker) Check(action string, args, keys []string) ([]string, error) {
 	if _, ok := c.r.Lookup(action); !ok {
 		return nil, fmt.Errorf("unknown action %q; propose one of the actions that 'qhost help host-admin' lists", action)
 	}
-	switch {
-	case action == hostchange.ActionUserCreate && len(args) > 1 && slices.Contains(args[1:], hostchange.OptionAdmin):
-		return nil, errors.New("user.create cannot be proposed with the admin switch: administrator rights are given by a person")
-	case slices.Contains(args, hostchange.OptionPermanent):
-		return nil, fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
-			action, hostchange.OptionPermanent)
-	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
-		return nil, fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
-			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
+	if err := refuseByArgs(action, args); err != nil {
+		return nil, err
 	}
 	canonical := make([]string, 0, len(keys))
 	for _, text := range keys {
@@ -87,6 +80,23 @@ func (c Checker) Check(action string, args, keys []string) ([]string, error) {
 		return nil, err
 	}
 	return canonical, nil
+}
+
+// refuseByArgs refuses the arguments of an action that only a person may choose.
+func refuseByArgs(action string, args []string) error {
+	switch {
+	case action == hostchange.ActionUserCreate && len(args) > 1 && slices.Contains(args[1:], hostchange.OptionAdmin):
+		return errors.New("user.create cannot be proposed with the admin switch: administrator rights are given by a person")
+	case action == hostchange.ActionUpdatesAutoSetup && len(args) > 1 && args[1] == hostchange.WordReboot:
+		return errors.New("updates.auto-setup cannot be proposed with the automatic restart: a restart stops every service and stack, so a person switches it on")
+	case slices.Contains(args, hostchange.OptionPermanent):
+		return fmt.Errorf("%s cannot be proposed with the option %s: only a person as root skips the checks of an exact undo",
+			action, hostchange.OptionPermanent)
+	case action == hostchange.ActionGroupSetMembers && len(args) > 0 && slices.Contains(accessGroups(), args[0]):
+		return fmt.Errorf("the members of %s cannot be proposed: membership in %s and %s is administrator access, given by a person",
+			args[0], hostadmin.GroupAdmin, hostadmin.GroupQhost)
+	}
+	return nil
 }
 
 // View is the plan of a proposal as the person sees it before approving: the sentence and the commands, the

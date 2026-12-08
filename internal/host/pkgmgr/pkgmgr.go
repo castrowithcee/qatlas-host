@@ -1,5 +1,6 @@
 // Package pkgmgr is a view of the software updates of the host behind a replaceable package manager backend.
-// It reads without root and changes nothing itself: Commands only names the command lines that root runs.
+// It reads without root and changes nothing itself: Commands and AutoSpec only name the command lines and files
+// that root runs and writes through the host change framework.
 package pkgmgr
 
 import (
@@ -68,6 +69,10 @@ type Backend interface {
 	// ListUpdated returns when the package list was refreshed, or the zero time when unknown.
 	ListUpdated(env Env) time.Time
 	Reboot(env Env) (Reboot, error)
+	// AutoSpec says how the backend sets up automatic updates; AutoUpdates reads what is set up. A backend
+	// without automatic updates returns the zero AutoSpec.
+	AutoSpec() AutoSpec
+	AutoUpdates(ctx context.Context, env Env) (AutoUpdates, error)
 	// Installed returns the installed version of each named package that is installed; others are missing from
 	// the map. Names are validated already.
 	Installed(ctx context.Context, env Env, names []string) (map[string]string, error)

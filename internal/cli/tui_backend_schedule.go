@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 
+	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/schedule"
 	"github.com/castrowithcee/qatlas-host/internal/tui"
 	"github.com/castrowithcee/qatlas-host/internal/window"
@@ -20,7 +21,7 @@ func (b *engineBackend) Schedule(_ context.Context) (tui.ScheduleInfo, error) {
 }
 
 // ScheduleSet writes the schedule, as 'sudo qhost schedule set' does; no deploy service is involved.
-func (b *engineBackend) ScheduleSet(_ context.Context, a tui.ScheduleSetArgs) (tui.ScheduleInfo, error) {
+func (b *engineBackend) ScheduleSet(ctx context.Context, a tui.ScheduleSetArgs) (tui.ScheduleInfo, error) {
 	if windowEuid() != 0 {
 		return tui.ScheduleInfo{}, routeFailure(scheduleRootFailure())
 	}
@@ -32,12 +33,18 @@ func (b *engineBackend) ScheduleSet(_ context.Context, a tui.ScheduleSetArgs) (t
 	if err != nil {
 		return tui.ScheduleInfo{}, routeFailure(scheduleFailure(err, "the schedule was not changed: "))
 	}
+	if attempted, err := moveHostUpdates(ctx, s); err != nil {
+		_ = recordLocalCtx(ctx, control.LocalScheduleUpdates, err)
+		return tui.ScheduleInfo{}, routeFailure(scheduleFailure(err, ""))
+	} else if attempted {
+		_ = recordLocalCtx(ctx, control.LocalScheduleUpdates, nil)
+	}
 	return scheduleInfo(s), nil
 }
 
 func scheduleInfo(s schedule.Schedule) tui.ScheduleInfo {
 	info := tui.ScheduleInfo{Gap: window.FormatDuration(s.Gap), Zone: s.Zone}
-	for _, p := range s.Places() {
+	for _, p := range schedulePlaces(s) {
 		sp := tui.SchedulePlace{Name: p.Name, Start: window.FormatStart(p.Start), Days: p.Days.Names(), Set: p.Set}
 		if p.Duration > 0 {
 			sp.Duration = window.FormatDuration(p.Duration)

@@ -30,6 +30,9 @@ func demoUpdates() pkgmgr.Overview {
 func toUpdatesPage(t *testing.T, m *Model, ov pkgmgr.Overview, err error) {
 	t.Helper()
 	m.updatesSrc = func(context.Context) (pkgmgr.Overview, error) { return ov, err }
+	if m.autoSrc == nil {
+		m.autoSrc = autoSource(demoAutoForeign(), nil)
+	}
 	m.setZone(kittui.ZoneSubtabs)
 	// Left from the first tab wraps to the last, the services; the control stations and the updates come before.
 	send(m, "left", "left", "left")

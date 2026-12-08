@@ -1,0 +1,24 @@
+◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
+   Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
+  ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
+────────────────────────────────────────────────────────────────────────────────
+       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  Automatische Updates                                                          
+  Von qhost eingerichtet. Sie installieren alle Updates, und der Host wird nicht
+  neu gestartet.                                                                
+  Sie starten so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der
+  nach dem Backup und dem Deployment kommt.                                     
+                                                                                
+  Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen
+  sind, fehlen hier.                                                            
+  Dieser Host braucht einen Neustart, um bereits installierte Software zu       
+  nutzen. Bis dahin laufen noch die alten Versionen. qhost startet ihn nur dann 
+  von allein neu, wenn die automatischen Updates so eingerichtet sind. Verlangt 
+  von: linux-image-demo.                                                        
+                                                                                
+  PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                   
+  ──────────────────────────────────────────────────────────────────────────    
+> libdemo1     1.2.3-1      1.2.4-1    Sicherheit                               
+  demo-tools   2.0-1        2.1-1      Update                                   
+  demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt    
+/ Suchen  B Host neu starten  R Neu laden  q Beenden  ? Hilfe  k Aktionen       

@@ -34,24 +34,24 @@ func (h Host) planFolders(plan *Plan, instances []deploysetup.Instance, exists f
 }
 
 // planDropIns adds the removal of the drop-ins of the two units and of the folders they leave empty; a folder with
-// another drop-in of the administrator stays. It reports whether any drop-in was there, so systemd reloads.
-func (h Host) planDropIns(plan *Plan, exists func(string) (bool, error), file func(string) error) (bool, error) {
-	found := false
+// another drop-in of the administrator stays. Then come the files of the automatic updates (planAutoUpdates). A
+// drop-in found sets reload, so systemd reloads.
+func (h Host) planDropIns(plan *Plan, reload *bool, exists func(string) (bool, error), file func(string) error) error {
 	for _, d := range [][2]string{{dropInFile, dropInDir}, {vaultDropIn, vaultDropInDir}} {
 		if err := file(d[0]); err != nil {
-			return false, err
+			return err
 		}
 		ok, err := exists(d[0])
 		if err != nil {
-			return false, err
+			return err
 		}
 		if ok {
-			found = true
+			*reload = true
 			dir := d[1]
 			plan.Steps = append(plan.Steps, Step{Command: "rmdir " + dir + " if it is empty", do: func(context.Context) error { return h.removeEmptyDir(dir) }})
 		}
 	}
-	return found, nil
+	return h.planAutoUpdates(plan, reload, exists, file)
 }
 
 // planStations adds the removal of the files of the control stations: the rule of their channel goes first, so the

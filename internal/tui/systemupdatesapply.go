@@ -32,6 +32,9 @@ func (m *Model) updatesAction(id kittui.ActionID) func() tea.Cmd {
 	if a := m.rebootAction(id); a != nil {
 		return a
 	}
+	if a := m.autoAction(id); a != nil {
+		return a
+	}
 	if !isUpdatesAction(id) || m.sys.updatesList() == nil {
 		return nil
 	}
@@ -103,5 +106,5 @@ func (m *Model) updatesBarActions() []kittui.BarAction {
 			out = append(out, barButton(h.Action, h.Label))
 		}
 	}
-	return append(out, m.rebootBarActions()...)
+	return append(append(out, m.rebootBarActions()...), m.autoBarActions()...)
 }

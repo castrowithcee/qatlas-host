@@ -14,7 +14,8 @@ import (
 
 // System > Updates lists the software updates the host offers. It reads them directly like the other System
 // pages, as the user of the interface and without sudo. Refreshing the list and installing updates run as root
-// actions (systemupdatesapply.go), and so does the restart of the host after a confirmation (systemreboot.go).
+// actions (systemupdatesapply.go), and so do the restart of the host after a confirmation (systemreboot.go) and the
+// setup of the automatic updates (systemautoupdates.go).
 
 // updatesPage is what the updates page holds. gen separates the answer of a read that was overtaken; read says an
 // overview is held, err that the last read failed.
@@ -22,6 +23,7 @@ type updatesPage struct {
 	list    *kittui.List
 	tones   map[string]kittui.TextStyle
 	ov      pkgmgr.Overview
+	auto    autoPage
 	gen     int
 	read    bool
 	reading bool
@@ -30,9 +32,10 @@ type updatesPage struct {
 
 // updatesMsg carries a read of the updates.
 type updatesMsg struct {
-	gen int
-	ov  pkgmgr.Overview
-	err error
+	gen  int
+	ov   pkgmgr.Overview
+	auto autoPage
+	err  error
 }
 
 func newUpdatesList(keys *kittui.Keymap, text kittui.Translator, tones map[string]kittui.TextStyle) (*kittui.List, error) {
@@ -62,10 +65,10 @@ func (m *Model) readUpdates() tea.Cmd {
 	}
 	p.gen++
 	p.reading = true
-	gen, ctx := p.gen, m.ctx
+	gen, ctx, readAuto := p.gen, m.ctx, m.autoReader()
 	return func() tea.Msg {
 		ov, err := read(ctx)
-		return updatesMsg{gen: gen, ov: ov, err: err}
+		return updatesMsg{gen: gen, ov: ov, auto: readAuto(ctx), err: err}
 	}
 }
 
@@ -79,7 +82,7 @@ func (m *Model) applyUpdates(msg updatesMsg) {
 	if msg.err != nil {
 		return
 	}
-	p.ov, p.read = msg.ov, true
+	p.ov, p.auto, p.read = msg.ov, msg.auto, true
 	m.reboot = rebootState{r: msg.ov.Reboot, read: msg.ov.Supported}
 	m.fillUpdates()
 }
@@ -182,7 +185,11 @@ func (m *Model) updatesView(width, height int) string {
 	case !p.ov.Supported:
 		lines = m.wrapped(detailMargin, kittui.StyleText, t.Lookup(textUpdUnsupported), width)
 	default:
-		head := m.updatesHead(width)
+		head, auto := m.updatesHead(width), m.autoLines(width)
+		if len(auto)+len(head) > height-minListRows {
+			auto = m.autoShort(width)
+		}
+		head = append(auto, head...)
 		if p.err != nil {
 			head = append(m.wrapped(detailMargin, kittui.StyleFail, t.Lookup(textUpdFailed, p.err.Error()), width), head...)
 		}
@@ -192,18 +199,22 @@ func (m *Model) updatesView(width, height int) string {
 	return strings.Join(lines[:min(len(lines), height)], "\n")
 }
 
-// updatesFooter are the keys of the updates page: its actions and the search of its list.
+// updatesFooter are the keys of the updates page: its actions, the setup of the automatic updates and the search of
+// its list.
 func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	l := m.sys.updatesList()
+	if l != nil && l.Searching() {
+		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
+	}
 	if l == nil {
 		return append(own, common...)
-	}
-	if l.Searching() {
-		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
 	own = append(append(own, updatesHints()...), kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
 	if m.reboot.read && m.reboot.r.Required {
 		own = append(own, kittui.Hint{Action: actHostReboot, Label: textKeyHostReboot, Priority: 3})
+	}
+	if m.autoReady() {
+		own = append(own, kittui.Hint{Action: actEdit, Label: textKeyAutoUpdates, Priority: 3})
 	}
 	if l.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})

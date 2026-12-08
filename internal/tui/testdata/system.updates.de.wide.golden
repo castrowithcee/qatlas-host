@@ -3,9 +3,17 @@
    Benutzer   Gruppen   Ordner   Vorschläge   Änderungen   Protokoll  (Updates)  Leitstellen   Dienste                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                         [ B Host neu starten ] [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
+  Automatische Updates                                                                                                  
+  Laufen hier schon ohne qhost, über den Dienst des Systems unattended-upgrades. Beim Übernehmen bleibt dieser Dienst in
+  Gebrauch, und qhost legt seine eigenen Einstellungen darüber. Dateien des Systems bleiben unverändert.                
+  Vor qhost eingestellt: Der tägliche Lauf ist eingeschaltet, der Timer apt-daily-upgrade.timer ist active.             
+  Nach dem Einrichten starten sie so um 05:00 (UTC), im Platz „Updates des Hosts“ des Zeitplans, der nach dem Backup und
+  dem Deployment kommt.                                                                                                 
+                                                                                                                        
   Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen sind, fehlen hier.                     
   Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten       
-  Versionen. qhost startet ihn nicht von allein neu. Verlangt von: linux-image-demo.                                    
+  Versionen. qhost startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind. Verlangt   
+  von: linux-image-demo.                                                                                                
                                                                                                                         
   PAKET        INSTALLIERT  VERFÜGBAR  STATUS                                                                           
   ──────────────────────────────────────────────────────────────────────────                                            
@@ -29,12 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-/ Suchen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                         ↑/↓ Auswählen  1/3
+/ Suchen  e automatische Updates  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                 ↑/↓ Auswählen  1/3

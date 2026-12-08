@@ -219,13 +219,13 @@ type Model struct {
 	sel      kittui.TextSelection
 	// The System area: the users and groups read, and the way to run changes as root. hostReg describes the
 	// changes, human is the person behind the interface; tests replace both.
-	sys      *systemState
-	root     hostRoot
-	accounts *hostadmin.Host
-	hostReg  *hostchange.Registry
-	// updatesSrc reads the updates of the host; nil reads the real package manager.
-	updatesSrc func(context.Context) (pkgmgr.Overview, error)
-	rebootSrc  func() (pkgmgr.Reboot, error) // whether the host needs a restart, for the Overview; nil in tests
+	sys        *systemState
+	root       hostRoot
+	accounts   *hostadmin.Host
+	hostReg    *hostchange.Registry
+	updatesSrc func(context.Context) (pkgmgr.Overview, error)    // the updates of the host; nil reads the real package manager
+	autoSrc    func(context.Context) (pkgmgr.AutoUpdates, error) // the automatic updates of the host; nil reads the real ones
+	rebootSrc  func() (pkgmgr.Reboot, error)                     // whether the host needs a restart, for the Overview; nil in tests
 	reboot     rebootState
 	alerts     alertState // the failed services and the kills for lack of memory for the Overview
 	human      func() int

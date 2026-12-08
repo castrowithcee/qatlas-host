@@ -44,7 +44,7 @@ func updatesEnglish() map[kittui.TextID]string {
 
 		textUpdReading:     "Reading the available updates...",
 		textUpdFailed:      "The updates cannot be read: %s",
-		textUpdUnsupported: "Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian, are shown so far.",
+		textUpdUnsupported: "Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian, or dnf, such as Rocky Linux and AlmaLinux, are shown so far.",
 		textUpdEmpty:       "No updates are available. The software of this host is up to date, as far as its package list knows.",
 		textUpdSecurity:    "security",
 		textUpdNormal:      "update",
@@ -56,7 +56,7 @@ func updatesEnglish() map[kittui.TextID]string {
 		textUpdAgeMinutes:  "%d minutes ago",
 		textUpdAgeHours:    "%d hours ago",
 		textUpdAgeDays:     "%d days ago",
-		textUpdReboot:      "This host needs a restart to use software that is already installed. Until then the old versions keep running. qhost does not restart it by itself.",
+		textUpdReboot:      "This host needs a restart to use software that is already installed. Until then the old versions keep running. qhost restarts it by itself only when the automatic updates are set up to.",
 		textUpdRebootBy:    "Asked for by: %s.",
 
 		textUpdRebootKernel: "A newer system kernel is installed than the one that runs.",
@@ -78,7 +78,7 @@ func updatesGerman() map[kittui.TextID]string {
 
 		textUpdReading:     "Die verfügbaren Updates werden gelesen...",
 		textUpdFailed:      "Die Updates lassen sich nicht lesen: %s",
-		textUpdUnsupported: "Updates werden auf diesem System noch nicht unterstützt. Bisher werden nur Systeme mit der Paketverwaltung apt gezeigt, etwa Ubuntu und Debian.",
+		textUpdUnsupported: "Updates werden auf diesem System noch nicht unterstützt. Bisher werden nur Systeme mit der Paketverwaltung apt gezeigt, etwa Ubuntu und Debian, oder dnf, etwa Rocky Linux und AlmaLinux.",
 		textUpdEmpty:       "Es sind keine Updates verfügbar. Die Software dieses Hosts ist auf dem Stand, den seine Paketliste kennt.",
 		textUpdSecurity:    "Sicherheit",
 		textUpdNormal:      "Update",
@@ -90,7 +90,7 @@ func updatesGerman() map[kittui.TextID]string {
 		textUpdAgeMinutes:  "vor %d Minuten",
 		textUpdAgeHours:    "vor %d Stunden",
 		textUpdAgeDays:     "vor %d Tagen",
-		textUpdReboot:      "Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten Versionen. qhost startet ihn nicht von allein neu.",
+		textUpdReboot:      "Dieser Host braucht einen Neustart, um bereits installierte Software zu nutzen. Bis dahin laufen noch die alten Versionen. qhost startet ihn nur dann von allein neu, wenn die automatischen Updates so eingerichtet sind.",
 		textUpdRebootBy:    "Verlangt von: %s.",
 
 		textUpdRebootKernel: "Es ist ein neuerer System-Kernel installiert, als gerade läuft.",

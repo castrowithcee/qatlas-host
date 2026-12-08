@@ -2,8 +2,8 @@
    ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]                                 
    Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian,   
-  are shown so far.                                                                                                     
+  Updates are not supported on this system yet. Only systems with the package manager apt, such as Ubuntu and Debian, or
+  dnf, such as Rocky Linux and AlmaLinux, are shown so far.                                                             
                                                                                                                         
                                                                                                                         
                                                                                                                         

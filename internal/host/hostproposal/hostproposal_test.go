@@ -38,14 +38,18 @@ func checker(t *testing.T) Checker {
 	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
 		t.Fatal(err)
 	}
-	if err := hostchange.RegisterPackageActions(r, pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}); err != nil {
+	debian := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
+	if err := hostchange.RegisterPackageActions(r, debian); err != nil {
 		t.Fatal(err)
 	}
 	reg, err := recipes.NewRegistry("demo-package")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := hostchange.RegisterRecipeActions(r, hostchange.RecipeHost{Env: pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}, Recipes: reg}); err != nil {
+	if err := hostchange.RegisterRecipeActions(r, hostchange.RecipeHost{Env: debian, Recipes: reg}); err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterAutoUpdateActions(r, hostchange.AutoHost{Env: debian}); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -90,6 +94,7 @@ func TestProposableActionsPass(t *testing.T) {
 		"recipe install":                    {hostchange.ActionRecipeInstall, []string{"test-tool", "greeting=hi", "mode=loud"}, nil},
 		"recipe configure":                  {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=quiet"}, nil},
 		"recipe remove":                     {hostchange.ActionRecipeRemove, []string{"test-tool"}, nil},
+		"automatic updates without restart": {hostchange.ActionUpdatesAutoSetup, []string{"security", "no-reboot", "mon,tue", "03:00", "local", "install"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -110,48 +115,49 @@ func TestRefusedProposals(t *testing.T) {
 		args, keys []string
 		want       string
 	}{
-		"set-admin":                  {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
-		"set-password":               {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
-		"end-processes":              {hostchange.ActionUserEndProcesses, []string{"demo-user"}, nil, "cannot be proposed"},
-		"file write":                 {hostchange.ActionFileWrite, []string{"/srv/demo/app.conf"}, nil, "cannot be proposed"},
-		"file create folder":         {hostchange.ActionFileCreateFolder, []string{"/srv/demo/data"}, nil, "cannot be proposed"},
-		"file rename":                {hostchange.ActionFileRename, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
-		"file copy":                  {hostchange.ActionFileCopy, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
-		"file remove":                {hostchange.ActionFileRemove, []string{"/srv/demo/a"}, nil, "cannot be proposed"},
-		"folder acl with permanent":  {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "permanent"}, nil, "option permanent"},
-		"folder acl with a key":      {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x"}, []string{key}, "takes no SSH key"},
-		"service stop":               {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
-		"host reboot":                {hostchange.ActionHostReboot, nil, nil, "cannot be proposed"},
-		"service enable":             {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
-		"service disable":            {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
-		"recipe take-over":           {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},
-		"recipe secret setting":      {hostchange.ActionRecipeInstall, []string{"test-tool", "token=demo-secret-value"}, nil, "vault"},
-		"recipe unknown":             {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, nil, "not a recipe"},
-		"recipe bad choice":          {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, nil, "do not fit"},
-		"recipe remove with setting": {hostchange.ActionRecipeRemove, []string{"test-tool", "mode=loud"}, nil, "do not fit"},
-		"service of qhost":           {hostchange.ActionServiceRestart, []string{"qhost.service"}, nil, "managed by qhost itself"},
-		"create with admin switch":   {hostchange.ActionUserCreate, []string{"demo-new", "admin"}, nil, "admin switch"},
-		"create with admin later":    {hostchange.ActionUserCreate, []string{"demo-new", "docker", "admin"}, nil, "admin switch"},
-		"delete with permanent":      {hostchange.ActionUserDelete, []string{"demo-user", "permanent"}, nil, "option permanent"},
-		"lock with permanent":        {hostchange.ActionUserLock, []string{"demo-user", "permanent"}, nil, "option permanent"},
-		"group delete permanent":     {hostchange.ActionGroupDelete, []string{"demo-group", "permanent"}, nil, "option permanent"},
-		"unknown action":             {"user.make-root", []string{"demo-user"}, nil, "unknown action"},
-		"argument outside schema":    {hostchange.ActionUserCreate, []string{"demo-new", "--shell=/bin/sh"}, nil, "do not fit"},
-		"invalid name":               {hostchange.ActionUserLock, []string{"Demo;rm"}, nil, "do not fit"},
-		"too many arguments":         {hostchange.ActionUserEnable, []string{"demo-user", "demo-other"}, nil, "do not fit"},
-		"sudo members added":         {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupAdmin, "+demo-user"}, nil, "members of sudo"},
-		"sudo members removed":       {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupAdmin, "-demo-user"}, nil, "members of sudo"},
-		"qhost members added":        {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupQhost, "+demo-user"}, nil, "members of qhost"},
-		"qhost members removed":      {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupQhost, "-demo-user"}, nil, "members of qhost"},
-		"sudo as further group":      {hostchange.ActionUserAddGroups, []string{"demo-user", hostadmin.GroupAdmin}, nil, "do not fit"},
-		"key that is no key":         {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{"demo-not-a-key"}, "public key"},
-		"private key text":           {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{"-----BEGIN OPENSSH " + "PRIVATE KEY-----"}, "public key"},
-		"key with options":           {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{`command="/bin/sh" ` + key}, "options"},
-		"add-key without key":        {hostchange.ActionUserAddKey, []string{"demo-user"}, nil, "exactly one"},
-		"add-key with two keys":      {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{key, testKey(t, "two")}, "exactly one"},
-		"key on an action without":   {hostchange.ActionUserLock, []string{"demo-user"}, []string{key}, "takes no SSH key"},
-		"same key twice":             {hostchange.ActionUserCreate, []string{"demo-new"}, []string{key, key}, "twice"},
-		"system path unacknowledged": {hostchange.ActionFolderSetPermissions, []string{"/etc/demo", "root", "root", "read-write", "read", "nothing"}, nil, "system path"},
+		"set-admin":                      {hostchange.ActionUserSetAdmin, []string{"demo-user", "on"}, nil, "cannot be proposed"},
+		"set-password":                   {hostchange.ActionUserSetPassword, []string{"demo-user"}, nil, "cannot be proposed"},
+		"end-processes":                  {hostchange.ActionUserEndProcesses, []string{"demo-user"}, nil, "cannot be proposed"},
+		"file write":                     {hostchange.ActionFileWrite, []string{"/srv/demo/app.conf"}, nil, "cannot be proposed"},
+		"file create folder":             {hostchange.ActionFileCreateFolder, []string{"/srv/demo/data"}, nil, "cannot be proposed"},
+		"file rename":                    {hostchange.ActionFileRename, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
+		"file copy":                      {hostchange.ActionFileCopy, []string{"/srv/demo/a", "/srv/demo/b"}, nil, "cannot be proposed"},
+		"file remove":                    {hostchange.ActionFileRemove, []string{"/srv/demo/a"}, nil, "cannot be proposed"},
+		"folder acl with permanent":      {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "permanent"}, nil, "option permanent"},
+		"folder acl with a key":          {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x"}, []string{key}, "takes no SSH key"},
+		"service stop":                   {hostchange.ActionServiceStop, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"host reboot":                    {hostchange.ActionHostReboot, nil, nil, "cannot be proposed"},
+		"service enable":                 {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"service disable":                {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
+		"recipe take-over":               {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},
+		"recipe secret setting":          {hostchange.ActionRecipeInstall, []string{"test-tool", "token=demo-secret-value"}, nil, "vault"},
+		"recipe unknown":                 {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, nil, "not a recipe"},
+		"recipe bad choice":              {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, nil, "do not fit"},
+		"recipe remove with setting":     {hostchange.ActionRecipeRemove, []string{"test-tool", "mode=loud"}, nil, "do not fit"},
+		"service of qhost":               {hostchange.ActionServiceRestart, []string{"qhost.service"}, nil, "managed by qhost itself"},
+		"create with admin switch":       {hostchange.ActionUserCreate, []string{"demo-new", "admin"}, nil, "admin switch"},
+		"create with admin later":        {hostchange.ActionUserCreate, []string{"demo-new", "docker", "admin"}, nil, "admin switch"},
+		"delete with permanent":          {hostchange.ActionUserDelete, []string{"demo-user", "permanent"}, nil, "option permanent"},
+		"lock with permanent":            {hostchange.ActionUserLock, []string{"demo-user", "permanent"}, nil, "option permanent"},
+		"group delete permanent":         {hostchange.ActionGroupDelete, []string{"demo-group", "permanent"}, nil, "option permanent"},
+		"automatic updates with restart": {hostchange.ActionUpdatesAutoSetup, []string{"all", "reboot", "mon", "03:00", "local"}, nil, "automatic restart"},
+		"unknown action":                 {"user.make-root", []string{"demo-user"}, nil, "unknown action"},
+		"argument outside schema":        {hostchange.ActionUserCreate, []string{"demo-new", "--shell=/bin/sh"}, nil, "do not fit"},
+		"invalid name":                   {hostchange.ActionUserLock, []string{"Demo;rm"}, nil, "do not fit"},
+		"too many arguments":             {hostchange.ActionUserEnable, []string{"demo-user", "demo-other"}, nil, "do not fit"},
+		"sudo members added":             {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupAdmin, "+demo-user"}, nil, "members of sudo"},
+		"sudo members removed":           {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupAdmin, "-demo-user"}, nil, "members of sudo"},
+		"qhost members added":            {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupQhost, "+demo-user"}, nil, "members of qhost"},
+		"qhost members removed":          {hostchange.ActionGroupSetMembers, []string{hostadmin.GroupQhost, "-demo-user"}, nil, "members of qhost"},
+		"sudo as further group":          {hostchange.ActionUserAddGroups, []string{"demo-user", hostadmin.GroupAdmin}, nil, "do not fit"},
+		"key that is no key":             {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{"demo-not-a-key"}, "public key"},
+		"private key text":               {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{"-----BEGIN OPENSSH " + "PRIVATE KEY-----"}, "public key"},
+		"key with options":               {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{`command="/bin/sh" ` + key}, "options"},
+		"add-key without key":            {hostchange.ActionUserAddKey, []string{"demo-user"}, nil, "exactly one"},
+		"add-key with two keys":          {hostchange.ActionUserAddKey, []string{"demo-user"}, []string{key, testKey(t, "two")}, "exactly one"},
+		"key on an action without":       {hostchange.ActionUserLock, []string{"demo-user"}, []string{key}, "takes no SSH key"},
+		"same key twice":                 {hostchange.ActionUserCreate, []string{"demo-new"}, []string{key, key}, "twice"},
+		"system path unacknowledged":     {hostchange.ActionFolderSetPermissions, []string{"/etc/demo", "root", "root", "read-write", "read", "nothing"}, nil, "system path"},
 	} {
 		_, err := c.Check(tc.action, tc.args, tc.keys)
 		if err == nil || !strings.Contains(err.Error(), tc.want) {

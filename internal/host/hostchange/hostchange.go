@@ -275,5 +275,8 @@ func Default() *Registry {
 	if err := registerRebootAction(r); err != nil {
 		panic(err)
 	}
+	if err := RegisterAutoUpdateActions(r, DefaultAutoHost()); err != nil {
+		panic(err)
+	}
 	return r
 }

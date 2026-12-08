@@ -64,11 +64,17 @@ func (s Schedule) Deployment() window.Window {
 	return window.Window{Days: p.Days, Start: p.Start, Duration: s.Duration, Zone: s.Zone}
 }
 
-// Places returns the three places in order.
-func (s Schedule) Places() []Place {
+// Places returns the three places in order, the one for the updates of the host not yet in use.
+func (s Schedule) Places() []Place { return s.PlacesWith(false) }
+
+// PlacesWith is Places with the updates of the host marked as in use or not. The schedule cannot know it: the
+// caller reads it from the host, which keeps Read free of side effects.
+func (s Schedule) PlacesWith(hostUpdatesSet bool) []Place {
 	d := s.place(PlaceDeployment, 1)
 	d.Duration, d.Set = s.Duration, true
-	return []Place{s.place(PlaceBackup, 0), d, s.place(PlaceHostUpdates, 2)}
+	u := s.place(PlaceHostUpdates, 2)
+	u.Set = hostUpdatesSet
+	return []Place{s.place(PlaceBackup, 0), d, u}
 }
 
 func (s Schedule) place(name string, n int) Place {

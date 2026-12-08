@@ -1,0 +1,40 @@
+◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]                                 
+   Users   Groups   Folders   Proposals   Changes   Log  (Updates)  Control stations   Services                         
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+                  [ e automatic updates ] [ B restart host ] [ s install security ] [ I install all ] [ l refresh list ]
+  Automatic updates         ╔═ Change the host ════════════════════════════════════════════╗                            
+  Not set up. The system's s║ ⚠ Set up automatic updates: security updates only, with a    ║them up installs it, after  
+  you confirm.              ║   restart when an update needs one?                          ║                            
+  Once set up, they start su║                                                              ║dule, which comes after the 
+  backup and the deployment.║ The restart stops all services and all stacks of this host.  ║                            
+                            ║ A late update run can hit the window of the deployment while ║                            
+  The list of packages was r║ it is still running. Runs with sudo, goes into the journal   ║                            
+  This host needs a restart ║ and can be undone.                                           ║rsions keep running. qhost  
+  restarts it by itself only║ They start sun at 05:00 (UTC), in the place "Updates of the  ║mage-demo.                  
+                            ║ host" of the schedule.                                       ║                            
+  PACKAGE      INSTALLED  AV║ qhost writes three files of its own. Files of the system,    ║                            
+  ──────────────────────────║ such as the settings of the package, stay as they are:       ║                            
+> libdemo1     1.2.3-1    1.║   /etc/apt/apt.conf.d/52qhost-unattended-upgrades            ║                            
+  demo-tools   2.0-1      2.║   /etc/systemd/system/apt-daily-upgrade.timer.d/50-qhost.con ║                            
+  demo-server  3.1-2      3.║   f                                                          ║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d/50-qhost.c ║                            
+                            ║   onf                                                        ║                            
+                            ║ The package unattended-upgrades is not installed. It is      ║                            
+                            ║ installed now, from the package sources of this host.        ║                            
+                            ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║                            
+                            ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║                            
+                            ║   Dpkg::Options::=--force-confdef -o                         ║                            
+                            ║   Dpkg::Options::=--force-confold install --no-upgrade --    ║                            
+                            ║   unattended-upgrades                                        ║                            
+                            ║ $ mkdir -p -- /etc/apt/apt.conf.d                            ║                            
+                            ║ $ mkdir -p -- /etc/systemd/system/apt-daily-upgrade.timer.d  ║                            
+                            ║ $ mkdir -p --                                                ║                            
+                            ║   /etc/systemd/system/apt-daily-upgrade.service.d            ║                            
+                            ║ $ [builtin] file-write                                       ║                            
+                            ║ lines 1-21 of 33                                             ║                            
+                            ║                                                              ║                            
+                            ║ [ yes, with sudo ]  [ enter cancel ]                         ║                            
+                            ║ y yes, with sudo  n/esc/enter cancel                         ║                            
+                            ╚══════════════════════════════════════════════════════════════╝                            
+? help  k actions                                                                                                    1/3
