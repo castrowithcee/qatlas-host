@@ -120,6 +120,7 @@ func newServer(cfg Config, log *slog.Logger, audit auditLogger, now func() time.
 		stationHome: cmp.Or(cfg.stationHome, control.StationHome), stationOwner: cfg.stationOwner,
 	}
 	s.recipes = cmp.Or(cfg.recipes, recipes.Default())
+	s.recipeState, s.cscliPath = cmp.Or(cfg.recipeState, recipe.StatePath), cmp.Or(cfg.cscliPath, "/usr/bin/cscli")
 	s.helper = roothelper.Client{Socket: cfg.helperSocket}
 	if cfg.usage != nil {
 		s.usageSource = *cfg.usage
@@ -176,6 +177,8 @@ type server struct {
 	redeem redeemState
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
+	// recipeState and cscliPath are where the list of bans looks for CrowdSec.
+	recipeState, cscliPath string
 
 	mu sync.Mutex
 	// conns maps every open connection to whether it serves a stream; stationConns counts those of the channel

@@ -6,15 +6,18 @@
 # CrowdSec installed by hand is foreign: software install refuses it and leaves /etc/crowdsec as it was, and it is
 # purged again. sudo qhost software install then runs CrowdSec and its firewall bouncer with the files of qhost, the
 # collection of SSH installed, and registers the bouncer qhost-reader, whose key goes to the vault of the host service.
-# A decision made by hand with cscli is set by the bouncer in its nftables table and in no other rule. Removing the
-# recipe removes the packages qhost installed, the bouncer qhost-reader and its key; what the packages leave is purged,
-# so the host has the packages it had before.
+# A decision made by hand with cscli is set by the bouncer in its nftables table and in no other rule. qhost software
+# bans lists it without sudo, read from the local API with the key of the vault; sudo qhost software unban crowdsec
+# changes nothing without --confirm, deletes the decision with it as a journal entry, and the undo makes it again.
+# Removing the recipe removes the packages qhost installed, the bouncer qhost-reader and its key; what the packages
+# leave is purged, so the host has the packages it had before.
 # Deviation of the test environment only: the host cannot reach the central API of CrowdSec, so every install here
 # answers the question of the package about it (debconf crowdsec/capi) with no. On a real host the package registers
 # with the central API, which no test can do without the internet.
 # Debian only: the recipe has no package source for the RHEL family.
-# Needs install: the host service, its vault, the release and the journal of the host changes. It uses the helpers of
-# the section software.
+# Needs install: the host service, its vault, the release and the journal of the host changes. software bans also
+# asks the root helper for fail2ban, which comes with an update only; the section sets it up with the repair of the
+# doctor, as the section fail2ban does. It uses the helpers of the section software.
 # Sourced by run.sh; defines only functions and constants.
 
 cs_names='packagecloud.io cdn-hub.crowdsec.net hub-data.crowdsec.net version.crowdsec.net'
@@ -84,6 +87,24 @@ cs_nft_has() {
 	docker exec "$host" nft list table ip crowdsec | grep -qFw "$1"
 }
 
+# cs_decided succeeds when cscli lists a decision for exactly the address $1.
+cs_decided() {
+	docker exec "$host" cscli decisions list --ip "$1" -o json | tr -d ' \n' | grep -qF "\"value\":\"$1\""
+}
+
+# cs_bans prints the bans that qhost software bans reads without sudo, as JSON with every space and line break
+# removed; the warning about fail2ban, which the section does not install, is part of it.
+cs_bans() {
+	out=$(as_admin 'qhost --output json software bans 2>&1') || fail "qhost software bans failed: $out"
+	printf '%s' "$out" | tr -d ' \n'
+}
+
+# cs_lists succeeds when the bans $1, as cs_bans prints them, hold the address $2 as a decision made by hand with
+# cscli. The bans are read by the caller, so that a failed read ends the section and never passes as no ban.
+cs_lists() {
+	printf '%s' "$1" | grep -qF "\"tool\":\"crowdsec\",\"jail\":\"cscli\",\"address\":\"$2\""
+}
+
 # scenario_crowdsec runs the section; see its head.
 scenario_crowdsec() {
 	cs_serve
@@ -147,7 +168,33 @@ scenario_crowdsec() {
 	fi
 	if docker exec "$host" iptables-save 2>/dev/null | grep -qFw "$cs_ip"; then fail "an iptables rule names $cs_ip"; fi
 
-	# list and unban: added with the bans list
+	step 'qhost software bans lists the decision without sudo, read with the key of the vault'
+	out=$(as_admin 'sudo qhost doctor --fix helper-unit.content --confirm --yes 2>&1') || true
+	[ "$(docker exec "$host" systemctl is-active qhost-helper.socket)" = active ] || fail "the doctor did not set up the root helper: $out"
+	flat=$(cs_bans)
+	cs_lists "$flat" "$cs_ip" || fail "qhost software bans does not list $cs_ip as a decision of CrowdSec: $flat"
+
+	step 'sudo qhost software unban crowdsec changes nothing without --confirm, deletes the decision with it, and the undo makes it again'
+	if out=$(as_admin "sudo qhost software unban crowdsec $cs_ip 2>&1"); then
+		fail "software unban crowdsec without --confirm succeeded: $out"
+	else
+		rc=$?
+		[ "$rc" -eq 2 ] || fail "software unban crowdsec without --confirm ended with the code $rc, want 2: $out"
+	fi
+	cs_decided "$cs_ip" || fail 'software unban crowdsec without --confirm deleted the decision'
+	flat=$(software_apply unban crowdsec "$cs_ip")
+	unban_id=$(json_value "$flat" journal_id)
+	[ -n "$unban_id" ] || fail "software unban crowdsec reports no journal entry: $flat"
+	software_journal_has "$unban_id" crowdsec.unban
+	if cs_decided "$cs_ip"; then fail "cscli still lists a decision for $cs_ip after the unban"; fi
+	flat=$(cs_bans)
+	if cs_lists "$flat" "$cs_ip"; then fail "qhost software bans still lists $cs_ip after the unban: $flat"; fi
+	out=$(as_admin "sudo qhost --output json host undo $unban_id --confirm 2>&1") || fail "undo of software unban crowdsec failed: $out"
+	cs_decided "$cs_ip" || fail "the undo of software unban crowdsec did not make a decision for $cs_ip again"
+	flat=$(cs_bans)
+	cs_lists "$flat" "$cs_ip" || fail "qhost software bans does not list $cs_ip after the undo: $flat"
+	software_apply unban crowdsec "$cs_ip" >/dev/null
+	if cs_decided "$cs_ip"; then fail "cscli still lists a decision for $cs_ip after the second unban"; fi
 
 	step 'sudo qhost software remove removes the packages qhost installed, the bouncer qhost-reader and its key'
 	flat=$(software_apply remove crowdsec)
@@ -165,5 +212,5 @@ scenario_crowdsec() {
 	docker exec "$host" sh -c 'rm -f /var/lib/apt/lists/packagecloud.io_*'
 	packages_reset_updates || fail 'cannot reset the package source'
 	cs_unserve || fail 'cannot stop serving the copy of CrowdSec'
-	log "scenario: CrowdSec installed as $install_id and removed as $remove_id; its bouncer set the decision for $cs_ip in nftables"
+	log "scenario: CrowdSec installed as $install_id and removed as $remove_id; its bouncer set the decision for $cs_ip in nftables, lifted as $unban_id"
 }

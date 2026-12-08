@@ -17,8 +17,12 @@ import (
 //go:embed keys/crowdsec.asc
 var crowdsecKey string
 
-// CrowdSecRecipeName is the name of the CrowdSec recipe.
-const CrowdSecRecipeName = "crowdsec"
+// CrowdSecRecipeName is the name of the CrowdSec recipe, and CrowdSecLAPISetting its setting of the address of
+// the local API.
+const (
+	CrowdSecRecipeName  = "crowdsec"
+	CrowdSecLAPISetting = "lapi-address"
+)
 
 // crowdsecRecipe installs CrowdSec and its firewall bouncer for nftables from the package source of CrowdSec. The
 // packages create the files that hold secrets (the login of the local API, the key of the bouncer); qhost
@@ -37,17 +41,21 @@ func crowdsecRecipe() recipe.Recipe {
 				"Installs CrowdSec and its firewall bouncer from the package source of CrowdSec. Its local API answers only on this host. " +
 				"Like every CrowdSec, it registers with the central service of CrowdSec, reports the addresses it blocks there and receives the shared block list. " +
 				"qhost registers a read access of its own (the bouncer qhost-reader) and keeps its key in the vault of the host service, never in a file. " +
-				"A CrowdSec that is already there is taken over, not changed.",
+				"A CrowdSec that is already there is taken over, not changed, except that qhost adds its read access.",
 			DE: "Überwacht die Protokolle dieses Hosts auf Angriffe wie erratene SSH-Passwörter und sperrt die Adressen der Angreifer in der Firewall (nftables). " +
 				"Installiert CrowdSec und seinen Firewall-Bouncer aus der Paketquelle von CrowdSec. Seine lokale Schnittstelle antwortet nur auf diesem Host. " +
 				"Wie jedes CrowdSec meldet es sich beim zentralen Dienst von CrowdSec an, meldet dort die gesperrten Adressen und erhält die gemeinsame Sperrliste. " +
 				"qhost richtet einen eigenen Lesezugang ein (den Bouncer qhost-reader) und bewahrt dessen Schlüssel im Tresor des Host-Dienstes auf, nie in einer Datei. " +
-				"Ein vorhandenes CrowdSec wird übernommen, nicht verändert.",
+				"Ein vorhandenes CrowdSec wird übernommen und nicht verändert, nur der Lesezugang von qhost kommt hinzu.",
 		},
 		Settings: crowdsecSettings(),
 		// Any CrowdSec or bouncer that is there, also the distribution's packages, counts as there and is taken over:
 		// installing next to it would point its bouncer at another local API.
 		Others: [][]string{{"crowdsec"}, {"crowdsec-firewall-bouncer-nftables"}, {"crowdsec-firewall-bouncer-iptables"}, {"crowdsec-firewall-bouncer"}},
+		Clashes: []recipe.Clash{{Packages: []string{"fail2ban"}, Notice: recipe.Text{
+			EN: "fail2ban is installed on this host. CrowdSec and fail2ban both read the logins of this host, so with both running an address can be blocked twice, and lifting the block in one leaves the block of the other. qhost changes neither of them because of the other.",
+			DE: "fail2ban ist auf diesem Host installiert. CrowdSec und fail2ban werten beide die Anmeldungen dieses Hosts aus. Laufen beide, kann eine Adresse doppelt gesperrt werden, und wer die Sperre im einen aufhebt, lässt die Sperre im anderen stehen. qhost ändert keines der beiden wegen des anderen.",
+		}}},
 		Steps: []recipe.Step{
 			// shortcut: apt only; the packages for dnf are signed with further keys than the source, which a Source
 			// cannot hold yet.
@@ -80,7 +88,7 @@ func crowdsecSettings() []recipe.Setting {
 					"qhost führt 'cscli collections install crowdsecurity/sshd' aus und lädt CrowdSec neu. Meist bringt das Paket von CrowdSec sie schon mit, als Teil von crowdsecurity/linux; " +
 					"sonst lädt cscli sie aus dem CrowdSec Hub im Internet.",
 			}},
-		{Key: "lapi-address", Kind: tui.FieldText, Default: "127.0.0.1:8080", Valid: validLAPIAddress,
+		{Key: CrowdSecLAPISetting, Kind: tui.FieldText, Default: "127.0.0.1:8080", Valid: ValidCrowdSecLAPIAddress,
 			Label: recipe.Text{EN: "Local API address", DE: "Adresse der lokalen Schnittstelle"},
 			Help: recipe.Text{
 				EN: "Where the local API (LAPI) of CrowdSec listens. CrowdSec, the command cscli and the firewall bouncer talk to it, so qhost sets it for all three. " +
@@ -103,9 +111,10 @@ func crowdsecSettings() []recipe.Setting {
 	}
 }
 
-// validLAPIAddress accepts a loopback address with a port in its canonical form, so the value is safe in the
-// YAML files and the local API cannot be opened to the network.
-func validLAPIAddress(v string) error {
+// ValidCrowdSecLAPIAddress accepts a loopback address with a port in its canonical form, so the value is safe in
+// the YAML files, the local API cannot be opened to the network and the host service never sends its read key
+// off the host.
+func ValidCrowdSecLAPIAddress(v string) error {
 	ap, err := netip.ParseAddrPort(v)
 	if err != nil || ap.String() != v || ap.Port() == 0 || !(ap.Addr().Is4() && ap.Addr().IsLoopback() || ap.Addr() == netip.IPv6Loopback()) {
 		return errors.New("the value must be an address of this host with a port, such as 127.0.0.1:8080 or [::1]:8080")

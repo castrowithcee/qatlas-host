@@ -91,8 +91,8 @@ func readerCommand(step, name string, argv []string) []Command {
 	return []Command{{Argv: append([]string{step, name}, argv...), Builtin: true}}
 }
 
-// readerPart registers the bouncer of qhost when the recipe is installed. The capture refuses before anything
-// changes when the vault cannot take the key.
+// readerPart registers the bouncer of qhost when the recipe is installed or taken over. The capture refuses before
+// anything changes when the vault cannot take the key.
 func readerPart(rec recipe.Recipe) recipePart {
 	vaultName := recipe.SecretName(rec.Name, recipe.CrowdSecReaderKey)
 	return recipePart{partCrowdSecReader, Plan{
@@ -120,19 +120,12 @@ func readerPart(rec recipe.Recipe) recipePart {
 	}}
 }
 
-// readerRemovePart deletes the bouncer of qhost and its key when qhost installed the recipe. An undo of the
-// removal cannot bring the key back; a new install makes a new one.
-func readerRemovePart(rec recipe.Recipe, run *recipeRun) recipePart {
-	del := readerCommand(stepCrowdSecReaderDelete, rec.Name, readerDeleteArgv)
+// readerRemovePart deletes the bouncer of qhost and its key: install and take-over registered it, and only qhost
+// uses its name. An undo of the removal cannot bring the key back; a new install or take-over makes a new one.
+func readerRemovePart(rec recipe.Recipe) recipePart {
 	return recipePart{partCrowdSecReader, Plan{
 		Sentence: readerDeleteSentence(rec.Name),
-		Commands: del,
-		Resolve: func(context.Context) ([]Command, error) {
-			if run.installedByQhost() {
-				return del, nil
-			}
-			return nil, nil
-		},
+		Commands: readerCommand(stepCrowdSecReaderDelete, rec.Name, readerDeleteArgv),
 		Capture: func(context.Context) (json.RawMessage, error) {
 			return json.Marshal(recipeReaderState{Recipe: rec.Name})
 		},
@@ -140,9 +133,9 @@ func readerRemovePart(rec recipe.Recipe, run *recipeRun) recipePart {
 }
 
 func readerDeleteSentence(name string) string {
-	return fmt.Sprintf("Take the read access of qhost to CrowdSec away, if qhost installed it: '%s', then the key %s in the vault of the host "+
+	return fmt.Sprintf("Take the read access of qhost to CrowdSec away: '%s', then the key %s in the vault of the host "+
 		"service. A bouncer that is gone already counts as deleted. If the vault cannot be reached, its entry stays; it opens nothing anymore "+
-		"and the next install replaces it.", strings.Join(readerDeleteArgv, " "), recipe.SecretName(name, recipe.CrowdSecReaderKey))
+		"and the next install or take-over replaces it.", strings.Join(readerDeleteArgv, " "), recipe.SecretName(name, recipe.CrowdSecReaderKey))
 }
 
 func inverseReader(ps recipePartState) (Plan, error) {

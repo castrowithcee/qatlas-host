@@ -304,19 +304,36 @@ func TestCrowdSecConfigureInstallsOnlyMissingCollectionsAndItsUndoRemovesThem(t 
 	}
 }
 
-func TestCrowdSecTakeOverChangesNothingOfCrowdSec(t *testing.T) {
+func TestCrowdSecTakeOverGivesQhostItsReadAccessOnlyAndRemoveTakesItAway(t *testing.T) {
 	w := newCrowdSecWorld(t)
 	w.installed["demo-tool"] = "1.0"
 	w.sd.units[demoUnit] = [2]string{"active", "enabled"}
-	w.mustApply(ActionRecipeTakeOver, demoSec)
-	if len(w.calls) != 1 || len(w.bouncers) != 0 || len(w.vault.values) != 0 {
-		t.Fatalf("calls %q", w.calls)
-	}
-	// Removing a taken-over CrowdSec leaves a bouncer of that name alone, since qhost did not make it.
+	// A bouncer of that name left from an earlier install is replaced, since nobody knows its key.
 	w.bouncers["qhost-reader"] = true
+	res := w.mustApply(ActionRecipeTakeOver, demoSec)
+	if len(w.calls) != 2 || w.calls[0] != "[builtin] crowdsec-reader-add demo-sec cscli bouncers add qhost-reader -o raw" ||
+		!w.bouncers["qhost-reader"] || len(w.keys) != 1 || w.vault.values[readerVaultName] != w.keys[0] {
+		t.Fatalf("calls %q bouncers %v keys %d", w.calls, w.bouncers, len(w.keys))
+	}
+	if where := w.leaks(res, w.keys[0]); len(where) > 0 {
+		t.Fatalf("the read key shows in %v", where)
+	}
 	w.mustApply(ActionRecipeRemove, demoSec)
-	if !w.bouncers["qhost-reader"] {
-		t.Fatal("the removal of a taken-over CrowdSec deleted a bouncer")
+	if len(w.bouncers) != 0 || len(w.vault.values) != 0 || w.installed["demo-tool"] != "1.0" {
+		t.Fatalf("remove of the taken-over tool: bouncers %v vault %v packages %v", w.bouncers, w.vault.values, w.installed)
+	}
+}
+
+func TestCrowdSecTakeOverRefusesWhenTheVaultCannotTakeTheKey(t *testing.T) {
+	w := newCrowdSecWorld(t)
+	w.installed["demo-tool"] = "1.0"
+	w.sd.units[demoUnit] = [2]string{"active", "enabled"}
+	w.vault.ready = errors.New("the vault is locked")
+	if _, err := w.apply(ActionRecipeTakeOver, demoSec); err == nil || !strings.Contains(err.Error(), "the vault is locked") {
+		t.Fatalf("take-over with a locked vault: %v", err)
+	}
+	if len(w.calls) != 0 || len(w.bouncers) != 0 {
+		t.Fatalf("calls %q bouncers %v", w.calls, w.bouncers)
 	}
 }
 

@@ -364,7 +364,7 @@ func (a recipeActions) removeParts(rec recipe.Recipe, run *recipeRun) ([]recipeP
 		case recipe.TailscaleUp:
 			parts = append(parts, logoutPart(run))
 		case recipe.CrowdSecReader:
-			parts = append(parts, readerRemovePart(rec, run))
+			parts = append(parts, readerRemovePart(rec))
 		}
 	}
 	units := rec.Units()
@@ -398,13 +398,18 @@ func (a recipeActions) planTakeOver(args []string) (Plan, error) {
 	var parts []recipePart
 	tail := "Nothing of the tool itself changes: qhost only records that it leads it from now on."
 	for _, step := range rec.Steps {
-		if m, ok := step.(recipe.Merge); ok {
-			ps, err := mergeParts(rec, m, pkgmgr.BackendName(a.env), values)
+		switch st := step.(type) {
+		case recipe.Merge:
+			ps, err := mergeParts(rec, st, pkgmgr.BackendName(a.env), values)
 			if err != nil {
 				return Plan{}, err
 			}
 			parts = append(parts, ps...)
 			tail = "No package changes and no restart: qhost merges its settings into the configuration file, which they reach at the next restart, and records that it leads the tool from now on."
+		case recipe.CrowdSecReader:
+			// The person hands the tool to qhost, so qhost gets the same read access as after an install.
+			parts = append(parts, readerPart(rec))
+			tail = "Apart from this read access, nothing of the tool itself changes: qhost records that it leads it from now on."
 		}
 	}
 	parts = append(parts, recipePart{partState, state})
