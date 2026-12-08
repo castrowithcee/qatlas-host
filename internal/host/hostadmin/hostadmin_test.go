@@ -470,3 +470,18 @@ func TestRegularRangeBoundaries(t *testing.T) {
 		}
 	}
 }
+
+func TestAdminGroupFollowsTheSystem(t *testing.T) {
+	for name, tc := range map[string]struct{ osRelease, want string }{
+		"debian":    {"PRETTY_NAME=\"Debian GNU/Linux 12\"\nID=debian\n", "sudo"},
+		"ubuntu":    {"NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n", "sudo"},
+		"rocky":     {"NAME=\"Rocky Linux\"\nID=\"rocky\"\nID_LIKE=\"rhel centos fedora\"\n", "wheel"},
+		"almalinux": {"ID=\"almalinux\"\nID_LIKE=\"rhel centos fedora\"\n", "wheel"},
+		"rhel":      {"ID=\"rhel\"\n", "wheel"},
+		"unknown":   {"", "sudo"},
+	} {
+		if got := AdminGroupFor(tc.osRelease); got != tc.want {
+			t.Errorf("%s: %q, want %q", name, got, tc.want)
+		}
+	}
+}
