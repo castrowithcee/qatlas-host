@@ -10,9 +10,9 @@ import (
 	"time"
 )
 
-// dnf is the package manager of the RHEL family. The command lines below are the ones dnf4 (Rocky Linux and
-// AlmaLinux 9) and dnf5 (version 10) both accept, so no version needs to be detected: the output formats that
-// differ between them (list, check-update) are not read.
+// dnf is the package manager of the RHEL family. The command lines below are the ones dnf4 (RHEL, Rocky Linux
+// and AlmaLinux 9 and 10) and dnf5 (Fedora) both accept, so no version needs to be detected: the output formats
+// that differ between them (list, check-update) are not read.
 type dnf struct{}
 
 func newDnf(ids []string) Backend {
