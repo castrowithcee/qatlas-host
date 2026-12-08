@@ -143,7 +143,7 @@ func TestHealthyHostHasOnlyOkFindings(t *testing.T) {
 			t.Errorf("%s is %s: %s %s", x.ID, x.Severity, x.Cause, x.Reason)
 		}
 	}
-	if len(r.Findings) != 23 || r.HasError() {
+	if len(r.Findings) != 24 || r.HasError() {
 		t.Fatalf("findings %v", severities(r))
 	}
 }

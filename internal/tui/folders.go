@@ -70,6 +70,10 @@ type addFlow struct {
 	// proposal. It is empty on a host with one engine. engineSet says the inspection was made for it.
 	engine    string
 	engineSet bool
+	// selinux is the mode of SELinux where it is active, which labels the folder; labelWarning is set when adding
+	// bound the folder without its label.
+	selinux      string
+	labelWarning *LabelWarning
 }
 
 // inspected is the answer of the inspection of a folder to add.
@@ -307,6 +311,7 @@ func inspectFolderURL(ctx context.Context, b Backend, host Folders, path, url st
 	if flow.plan, err = host.PlanPermissions(ctx, res); err != nil {
 		return nil, hostError{err}
 	}
+	flow.selinux = host.SELinuxMode()
 	return inspected{flow}, nil
 }
 
@@ -540,7 +545,11 @@ func applyFolder(ctx context.Context, b Backend, host Folders, flow *addFlow) (a
 		return err
 	}
 	if err := host.Grant(ctx, path, flow.missing); err != nil {
-		return nil, kept(hostError{err})
+		var warned LabelWarning
+		if !errors.As(err, &warned) {
+			return nil, kept(hostError{err})
+		}
+		flow.labelWarning = &warned
 	}
 	switch res.Case {
 	case control.SourceCaseClone, control.SourceCaseAdopt:
@@ -704,44 +713,6 @@ func (m *Model) stackLines(res control.SourceInspectResult, width int) []string 
 		lines = append(lines, text(detailIndent, kittui.StyleWarn, t.Lookup(textContainersError, res.ContainersError))...)
 	}
 	return lines
-}
-
-// changeLines are the changes yes makes.
-func (m *Model) changeLines(flow *addFlow, width int) []string {
-	t := m.text
-	text := func(s string) []string { return m.wrapped(detailIndent, kittui.StyleText, s, width) }
-	lines := []string{"", m.line(detailMargin, kittui.StyleActive, t.Lookup(textHeadChanges), width)}
-	switch flow.res.Case {
-	case control.SourceCaseClone:
-		if flow.missing {
-			lines = append(lines, text(t.Lookup(textChangeCreate))...)
-		}
-		lines = append(lines, text(t.Lookup(textChangeClone))...)
-	case control.SourceCaseEmpty:
-		lines = append(lines, m.emptyChangeLines(flow, text)...)
-	case control.SourceCaseAdopt:
-		lines = append(lines, text(t.Lookup(textChangeAdopt))...)
-	case control.SourceCaseFiles:
-		lines = append(lines, text(t.Lookup(textChangeFiles))...)
-		switch ig := flow.res.Ignore; {
-		case ig == nil:
-			lines = append(lines, text(t.Lookup(textChangeIgnoreNone))...)
-		case ig.Action == control.SourceIgnoreExtend:
-			lines = append(lines, text(t.Lookup(textChangeIgnoreExtend, len(ig.Lines)))...)
-		default:
-			lines = append(lines, text(t.Lookup(textChangeIgnoreCreate, len(ig.Lines)))...)
-		}
-	default:
-		lines = append(lines, text(t.Lookup(textChangeLocal))...)
-	}
-	if flow.noPermissions() {
-		lines = append(lines, text(t.Lookup(textChangeNoPerms))...)
-	}
-	// The plan is the host side's own words; they stay as it wrote them.
-	for _, l := range flow.plan.Summary {
-		lines = append(lines, m.wrapped(detailIndent, kittui.StyleText, l, width)...)
-	}
-	return append(lines, text(t.Lookup(textChangeDropIn))...)
 }
 
 func caseText(c string) kittui.TextID {
