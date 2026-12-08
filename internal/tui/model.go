@@ -228,6 +228,9 @@ type Model struct {
 	// rebootSrc reads whether the host needs a restart for the Overview; nil reads nothing, as in tests.
 	rebootSrc func() (pkgmgr.Reboot, error)
 	reboot    rebootState
+	// alertsSrc reads the failed services and the kills for lack of memory for the Overview; nil reads nothing, as in tests.
+	alertsSrc func(context.Context) alertsRead
+	alerts    alertState
 	human     func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog

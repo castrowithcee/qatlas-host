@@ -58,6 +58,8 @@ type Options struct {
 	HostUsage HostUsage
 	// HostStorage reads the stores of the host service for Settings; nil leaves them out.
 	HostStorage HostStorage
+	// HostOOM reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
+	HostOOM HostOOM
 }
 
 // PrefsSchema is what the preferences file of the interface may hold.
@@ -98,6 +100,7 @@ func Run(opts Options) error {
 		m.usage.sample = s.Sample
 	}
 	m.rebootSrc = readRebootNeeded
+	m.alertsSrc = readAlertsFrom(opts.HostOOM, m.now)
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In

@@ -58,11 +58,11 @@ func (s *server) helperError(err error) error {
 	return control.NewError(control.CodeHelperFailed, "the root helper failed")
 }
 
-// authEvents reads the logins since the time of the request, 24 hours back by default.
-func (s *server) authEvents(c *call) (any, error) {
+// helperSince is the time of the request, 24 hours back by default.
+func (s *server) helperSince(c *call) (time.Time, error) {
 	var a control.HostAuthEventsArgs
 	if len(c.args) > 0 && json.Unmarshal(c.args, &a) != nil {
-		return nil, badRequest()
+		return time.Time{}, badRequest()
 	}
 	now := time.Now()
 	if s.now != nil {
@@ -72,9 +72,18 @@ func (s *server) authEvents(c *call) (any, error) {
 	if a.Since != "" {
 		t, err := time.Parse(time.RFC3339, a.Since)
 		if err != nil {
-			return nil, badRequest()
+			return time.Time{}, badRequest()
 		}
 		since = t
+	}
+	return since, nil
+}
+
+// authEvents reads the logins since the time of the request.
+func (s *server) authEvents(c *call) (any, error) {
+	since, err := s.helperSince(c)
+	if err != nil {
+		return nil, err
 	}
 	ctx, cancel := helperContext()
 	defer cancel()
@@ -90,6 +99,29 @@ func (s *server) authEvents(c *call) (any, error) {
 		e.User, e.From, e.Fingerprint = maskText(e.User), maskText(e.From), maskText(e.Fingerprint)
 	}
 	return res, nil
+}
+
+// oomEvents reads the processes the kernel ended for lack of memory since the time of the request.
+func (s *server) oomEvents(c *call) (any, error) {
+	since, err := s.helperSince(c)
+	if err != nil {
+		return nil, err
+	}
+	ctx, cancel := helperContext()
+	defer cancel()
+	res, err := s.helper.OOMEvents(ctx, since)
+	if err != nil {
+		return nil, s.helperError(err)
+	}
+	maskOOM(&res)
+	return res, nil
+}
+
+// maskOOM replaces what a terminal would act on in the text of the kernel's entries.
+func maskOOM(res *roothelper.OOMEvents) {
+	for i := range res.Events {
+		res.Events[i].Program, res.Events[i].Service = maskText(res.Events[i].Program), maskText(res.Events[i].Service)
+	}
 }
 
 // sshKeys reads the fingerprints of the SSH keys of the local users.

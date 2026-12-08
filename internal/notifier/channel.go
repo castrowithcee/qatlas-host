@@ -52,6 +52,12 @@ const (
 	// EventRebootRequired is the host asking for a restart that finishes its updates. Only the channels of the host
 	// select it, see HostEvents; it comes from the host service once for each time the host starts.
 	EventRebootRequired = "reboot-required"
+	// EventOOMKilled is a process the kernel ended because the memory was full, EventServiceFailed a system service
+	// that went into the failed state and EventServiceRecovered one that is no longer failed. They are events of
+	// the host as well, sent at once, see urgentEvents.
+	EventOOMKilled        = "oom-killed"
+	EventServiceFailed    = "service-failed"
+	EventServiceRecovered = "service-recovered"
 )
 
 // The causes an event carries in addition to its type.
@@ -81,7 +87,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventOOMKilled, EventServiceFailed, EventServiceRecovered)
 
 // The security of an SMTP channel.
 const (
@@ -178,7 +184,7 @@ func KeyName(channel string) string { return "notify." + channel + ".key" }
 // means all.
 func NormalizeEvents(events []string) ([]string, error) { return normalizeEvents(events, AllEvents) }
 
-// NormalizeHostEvents is NormalizeEvents for a channel of the host, which can also select reboot-required.
+// NormalizeHostEvents is NormalizeEvents for a channel of the host, which can also select the events of the host.
 func NormalizeHostEvents(events []string) ([]string, error) {
 	return normalizeEvents(events, HostEvents)
 }

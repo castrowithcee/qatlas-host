@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/formatnum"
 )
@@ -46,6 +47,55 @@ func TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate(t *testing.T) {
 	}
 }
 
+func TestHostChannelOfFormat2GetsTheAlertEventsOnUpdate(t *testing.T) {
+	dir := t.TempDir()
+	old := strings.Replace(oldAll, "]", `,"reboot-required"]`, 1)
+	doc := strings.Replace(channelsDoc("2"), oldAll, old, 1)
+	if err := os.WriteFile(filepath.Join(dir, HostSettingsFile), []byte(doc), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s, err := OpenHostSettings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := eventsOf(t, s, "all"); !slices.Equal(got, HostEvents) {
+		t.Fatalf("all = %v", got)
+	}
+	if got := eventsOf(t, s, "some"); !slices.Equal(got, []string{"failed", "ready"}) {
+		t.Fatalf("some = %v", got)
+	}
+}
+
+func TestAlertEventsAreUrgentAndOnlyForChannelsOfTheHost(t *testing.T) {
+	for _, e := range alertEvents {
+		if !slices.Contains(urgentEvents, e) || slices.Contains(AllEvents, e) || !slices.Contains(HostEvents, e) {
+			t.Errorf("%s: urgent %v, instance %v, host %v", e, slices.Contains(urgentEvents, e), slices.Contains(AllEvents, e), slices.Contains(HostEvents, e))
+		}
+		if !waits(Channel{Type: TypeSMTP}, EventReady) || waits(Channel{Type: TypeSMTP}, e) {
+			t.Errorf("%s is collected by a mail channel", e)
+		}
+	}
+}
+
+func TestAlertMessages(t *testing.T) {
+	at := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	m := Message(Event{Type: EventOOMKilled, Program: "demo", Unit: "demo-app.service", Since: at})
+	if !strings.Contains(m.Text, "demo of the service demo-app.service") || !strings.Contains(m.Text, "2026-01-02T03:04:05Z") || !strings.Contains(string(m.JSON), `"program":"demo"`) {
+		t.Fatalf("%+v %s", m, m.JSON)
+	}
+	m = Message(Event{Type: EventServiceFailed, Unit: "demo-app.service", Since: at})
+	if m.Event != EventServiceFailed || !strings.Contains(m.Subject, "demo-app.service failed") || !strings.Contains(string(m.JSON), `"unit":"demo-app.service"`) {
+		t.Fatalf("%+v %s", m, m.JSON)
+	}
+	m = Message(Event{Type: EventServiceRecovered, Unit: "demo-app.service", Since: at, Time: at.Add(90 * time.Second)})
+	if !strings.Contains(m.Text, "down for 1m30s") {
+		t.Fatalf("%+v", m)
+	}
+	if m = Message(Event{Type: EventServiceFailed, Unit: "demo-app.service"}); strings.Contains(m.Text, "since") || strings.Contains(string(m.JSON), `"since"`) {
+		t.Fatalf("%+v %s", m, m.JSON)
+	}
+}
+
 func TestInstanceChannelsDoNotSelectRebootRequired(t *testing.T) {
 	if _, err := Validate(Channel{Name: "ops", Type: TypeTelegram, ChatID: "-1001", Events: []string{EventRebootRequired}}, nil); err == nil {
 		t.Fatal("an instance channel selected reboot-required")
@@ -81,7 +131,7 @@ func TestHostSettingsWithRebootRequiredAreRefusedByTheFormerFormat(t *testing.T)
 	var doc struct {
 		Schema int `json:"schema"`
 	}
-	if err := json.Unmarshal(raw, &doc); err != nil || doc.Schema != 2 || !strings.Contains(string(raw), EventRebootRequired) {
+	if err := json.Unmarshal(raw, &doc); err != nil || doc.Schema != 3 || !strings.Contains(string(raw), EventRebootRequired) {
 		t.Fatalf("schema %d, %v, %s", doc.Schema, err, raw)
 	}
 	// The former release read format 1 only.

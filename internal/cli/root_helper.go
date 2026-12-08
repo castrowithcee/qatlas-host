@@ -28,7 +28,8 @@ func newRootHelperCommand() *cobra.Command {
 		Hidden: true,
 		Long: "root-helper is what the helper unit starts as root for each connection on " + roothelper.DefaultSocket + ",\n" +
 			"with the connection as standard input and output. It reads one request, runs exactly one task of its fixed list\n" +
-			"(auth-events: login attempts over SSH since a point in time; ssh-keys: the fingerprints in the authorized_keys\n" +
+			"(auth-events: login attempts over SSH since a point in time; oom-events: the processes the kernel ended for\n" +
+			"lack of memory since a point in time, with time, program and service; ssh-keys: the fingerprints in the authorized_keys\n" +
 			"files of all local users; station-pair: the line of a control station with its key in place of its valid\n" +
 			"invitation in " + control.StationKeysFile + "; station-sweep: the removal of the expired invitations there),\n" +
 			"writes the answer and ends. It refuses an unknown task and every input outside the\n" +

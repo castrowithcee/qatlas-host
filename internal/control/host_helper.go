@@ -9,6 +9,8 @@ const (
 	HostAuthEventsCommand = "auth.events"
 	// HostSSHKeysCommand reads the fingerprints of the SSH keys in the authorized_keys files of the local users.
 	HostSSHKeysCommand = "ssh.keys"
+	// HostOOMEventsCommand reads the processes the kernel ended because the memory was full since a point in time.
+	HostOOMEventsCommand = "oom.events"
 )
 
 // The codes of a request the root helper could not serve. The message names the next step.
@@ -27,6 +29,12 @@ type HostAuthEventsArgs struct {
 
 // HostAuthEventsResult answers HostAuthEventsCommand, oldest first.
 type HostAuthEventsResult = roothelper.AuthEvents
+
+// HostOOMEventsArgs are the arguments of HostOOMEventsCommand, with the meaning of HostAuthEventsArgs.
+type HostOOMEventsArgs = HostAuthEventsArgs
+
+// HostOOMEventsResult answers HostOOMEventsCommand, oldest first.
+type HostOOMEventsResult = roothelper.OOMEvents
 
 // HostSSHKeysResult answers HostSSHKeysCommand.
 type HostSSHKeysResult = roothelper.SSHKeys

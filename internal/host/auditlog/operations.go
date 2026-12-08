@@ -61,6 +61,8 @@ const (
 	// name. The entry holds the result and its error code, never the arguments or the answer.
 	OperationHelperAuthEvents = "helper.auth-events"
 	OperationHelperSSHKeys    = "helper.ssh-keys"
+	// OperationHelperOOMEvents is the read of the processes the kernel ended for lack of memory, for the Overview.
+	OperationHelperOOMEvents = "helper.oom-events"
 	// OperationHelperStationSweep is the removal of an expired invitation of a control station by the root helper,
 	// one entry for each station, or one without a station for a failed run.
 	OperationHelperStationSweep = "helper.station-sweep"
@@ -74,7 +76,7 @@ var knownOperations = map[string]bool{
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
 	OperationStorageRead: true, OperationStorageCleanup: true,
-	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperStationSweep: true, OperationControlPair: true,
+	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperOOMEvents: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true,
 }
 

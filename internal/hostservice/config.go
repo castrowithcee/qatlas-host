@@ -1,12 +1,15 @@
 package hostservice
 
 import (
+	"context"
 	"net"
 	"time"
 
 	"github.com/castrowithcee/qatlas-kit/localipc"
 
 	"github.com/castrowithcee/qatlas-host/internal/control"
+	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/roothelper"
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/notifier"
@@ -40,6 +43,9 @@ type Config struct {
 	// RebootCheck tells whether the host needs a restart; nil turns the watch for it off.
 	RebootCheck func() (RebootState, error)
 
+	// FailedServices lists the system services in the failed state; nil turns the watch for failed services and for
+	// processes the kernel ended for lack of memory off.
+	FailedServices func(context.Context) ([]hostservices.Service, error)
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.
 	HookSetUp func() bool
@@ -63,6 +69,8 @@ type Config struct {
 	sampler func() sampler
 	// notifySender replaces the senders of the notification kit. Tests set it.
 	notifySender notifier.Sender
+	// oomEvents replaces the read of the kills for lack of memory through the root helper. Tests set it.
+	oomEvents func(context.Context, time.Time) (roothelper.OOMEvents, error)
 	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
 	helperSocket string
 	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.

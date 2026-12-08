@@ -236,6 +236,7 @@ func (m *Model) overviewHints(rows []stackRow) []ovLine {
 	if h, ok := m.rebootHint(); ok {
 		out = append(out, h)
 	}
+	out = append(out, m.alertHints()...)
 	if !m.deployShown() {
 		return out
 	}

@@ -10,4 +10,8 @@ const (
 	NotifyEventPatchAvailable = "patch-available"
 	// NotifyEventRebootRequired is the host asking for a restart that finishes its updates.
 	NotifyEventRebootRequired = "reboot-required"
+	// The events of a process the kernel ended for lack of memory and of a system service that failed or is fine again.
+	NotifyEventOOMKilled        = "oom-killed"
+	NotifyEventServiceFailed    = "service-failed"
+	NotifyEventServiceRecovered = "service-recovered"
 )

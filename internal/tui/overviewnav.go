@@ -13,7 +13,7 @@ import (
 func (m *Model) syncOverview() tea.Cmd {
 	var cmds []tea.Cmd
 	if show := m.area == areaOverview; show && !m.ov.visible {
-		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce())
+		cmds = append(cmds, m.readContainers(), m.readHostProposalsOnce(), m.readAlerts())
 		m.ov.visible = true
 	} else if !show {
 		m.ov.visible = false
@@ -36,9 +36,9 @@ func (m *Model) overviewTick() tea.Cmd {
 		return nil
 	}
 	if m.pushing() {
-		return m.readHostProposalsOnce()
+		return tea.Batch(m.readHostProposalsOnce(), m.readAlerts())
 	}
-	return tea.Batch(m.readContainers(), m.readHostProposalsOnce())
+	return tea.Batch(m.readContainers(), m.readHostProposalsOnce(), m.readAlerts())
 }
 
 // neighbour is the item next to the selected one in the direction (dx, dy), or -1: the nearest row for a vertical
