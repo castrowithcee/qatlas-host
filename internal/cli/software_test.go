@@ -106,6 +106,12 @@ func useRecipeActions(t *testing.T) *changeFixture {
 		t.Fatal(err)
 	}
 	changeEnv.registry = func() *hostchange.Registry { return reg }
+	// After the registry is built, which checks the recipe paths against the real write root.
+	restore, err := hostchange.RedirectRecipeFilesForTest(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(restore)
 	return f
 }
 

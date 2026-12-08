@@ -32,7 +32,7 @@ var doctorEnv = func(secrets *redact.Redactor) doctor.Env {
 		Root: selfUpdate.root, IsRoot: func() bool { return selfUpdate.euid() == 0 },
 		Transitions: doctorTransitions(), Redactor: secrets, Deploy: deploySetup.host, ApplyTransition: applyTransition, SetAside: setAside,
 		Services: []doctor.Service{{Name: "host", Version: hostServiceVersion}, {Name: "deploy", Version: deployServiceVersion}},
-		Ask:      askService,
+		Ask:      askService, SELinux: selinuxSetup,
 	}
 	env.Folders = doctorFolders(env.Root)
 	env.RootlessScan = func(ctx context.Context) rootless.Scan { return folders.detector.Scan(ctx) }
@@ -228,8 +228,19 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 'qhost stack check' of the engine are taken over with their severity; no entry of a folder,\n" +
 	"                 the folder itself included and .qatlas, .env and secrets.env first, has an owner or group\n" +
 	"                 without an account (an error), outside the data folders and the sources of bind mounts\n" +
+	"                 and, where SELinux is active, each bound folder has the permanent rule and, to the depth of its\n" +
+	"                 stacks and their entries, the type container_file_t that containers confined by SELinux need (an\n" +
+	"                 error under enforcing, a warning under permissive or for a missing rule alone)\n" +
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
+	"  SELinux        only where SELinux is active, else no finding: an info finding shows its mode (enforcing or\n" +
+	"                 permissive); each qhost path that needs an SELinux label, today the folder\n" +
+	"                 /var/lib/qhost-control/.ssh with the keys of the control stations that sshd reads (type\n" +
+	"                 ssh_home_t), has its permanent rule in the local file contexts and carries the type in the whole\n" +
+	"                 folder. Another type is an error under enforcing and a warning under permissive, a missing rule\n" +
+	"                 alone a warning, since a relabel of the file system would take the type away. Where a deploy\n" +
+	"                 service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
+	"                 error under enforcing, a warning under permissive; unchecked without root)\n" +
 	"  access         a warning for each administrator account (in qhost and the admin group) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
 	"                 commands is an info finding with the rule; without root only the own account's sudo rules are\n" +
@@ -280,13 +291,17 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   with the owner the finding proposes, which also deploys the stack; an owner or group\n" +
 	"                   without an account goes to root in a folder of the system engine and to the user of the\n" +
 	"                   instance and its group in a rootless one, only the number without an account, links not\n" +
-	"                   followed, modes and data folders as they are. 'stack check' findings have no repair\n" +
+	"                   followed, modes and data folders as they are; for the SELinux labels the rule with\n" +
+	"                   'semanage fcontext' and 'restorecon -R' on the folder. 'stack check' findings have no repair\n" +
 	"  docker engines   none: nothing is repaired at Docker\n" +
 	"  host service     owner and mode of /run/qhost and /var/lib/qhost, then a restart of the service; a\n" +
 	"                   broken hash chain of the action log has no repair\n" +
 	"  transitions      the pending transition, with the code of 'qhost update migrate'; a step only the\n" +
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
+	"  SELinux          'semanage fcontext --add' (or --modify) with the type of the path, which needs the package\n" +
+	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the policy module qhost with\n" +
+	"                   'semodule --install' from a copy in a new temporary folder; the mode of SELinux stays\n" +
 	"  credential store owner and mode of the folder and files without following a link, then a restart of the\n" +
 	"                   service; a link is moved to aside-<name>.aside-<UTC time stamp> in the state directory, kept and\n" +
 	"                   never followed, and the value is to be set again; a file with a second name is replaced by a\n" +

@@ -175,7 +175,7 @@ Example:
 	"doctor": `doctor checks the host without asking a service that may not run: it reads files and asks systemd.
 
 - Each finding has a severity (ok, info, warning, error or unchecked), what was examined, the cause and the next step.
-- Checks cover the host service, deploy service and instances, webhook receiver, Docker engines, stack folders, owners, transitions, stored state and program.
+- Checks cover the host service, deploy service and instances, webhook receiver, Docker engines, stack folders, owners, SELinux labels, transitions, stored state and program.
 - Without --fix it changes nothing. A check whose prerequisite has a finding is not run and shows as unchecked.
 - Without sudo, checks that need root show as unchecked.
 - Exit code 0 when no finding is an error, 3 when one is, 1 when the command fails, 2 for a wrong use.

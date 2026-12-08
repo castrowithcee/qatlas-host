@@ -1,0 +1,7 @@
+; Policy module qhost. The deploy services of qhost run with NoNewPrivileges and start the docker client, whose
+; program type container_runtime_exec_t moves it into container_runtime_t. Under NoNewPrivileges, or on a file system
+; mounted nosuid, SELinux allows that move only where the policy grants it, so this module grants exactly that move
+; from the unconfined services and nothing else. The optional block keeps it valid where container-selinux is missing.
+(optional qhost_container_runtime
+    (allow unconfined_service_t container_runtime_t (process2 (nnp_transition nosuid_transition)))
+)
