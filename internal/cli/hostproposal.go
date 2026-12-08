@@ -170,7 +170,7 @@ func applyProposal(c *cobra.Command, program *cobracli.Program, state *notRunnin
 		control.ProposalApproveArgs{ID: id, Fingerprint: first.Fingerprint}, &control.ProposalInfo{}); err != nil {
 		return err
 	}
-	res, applyErr := changeEnv.runner(journal).Apply(c.Context(), content.Action, content.Args, secret)
+	res, applyErr := changeEnv.liveRunner(journal, c.ErrOrStderr()).Apply(c.Context(), content.Action, content.Args, secret)
 	result := control.ProposalResultArgs{ID: id, Fingerprint: first.Fingerprint, Applied: applyErr == nil && res.Entry.Result == hostchange.ResultApplied}
 	var refusal *hostchange.RefusedError
 	switch {

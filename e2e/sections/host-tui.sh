@@ -10,7 +10,9 @@
 # three changes. System > Services stops, starts and switches off and on at boot a test service of systemd through
 # sudo qhost host apply, shows its view with the log, refuses a service of qhost, and Changes undoes the last switch;
 # qhost host services lists the service. The access list of a folder gives a test user read through a form, Changes
-# undoes it, and getfacl and the access of the user show both.
+# undoes it, and getfacl and the access of the user show both. System > Updates installs the security update of a
+# dummy package and then the rest from the local package source through sudo qhost host apply, and the action log
+# names the administrator.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -524,6 +526,85 @@ scenario_tui_services() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	docker exec "$host" sh -ec "{ systemctl disable --now '$tv_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$tv_unit'; systemctl daemon-reload"
 	log "scenario: the interface without sudo stopped, started and switched $tv_unit at boot through sudo and undid the last switch"
+}
+
+# scenario_tui_updates proves System > Updates of the interface started without sudo with the two dummy packages of the
+# local package source (packages_provide_updates; the host has no internet, so the refresh against the Debian sources
+# is not tried here). The page lists both. l asks to refresh the list and n drops the question. s installs only the
+# security update after a question that names it, through sudo qhost host apply, and the regular one stays upgradable.
+# I installs the rest. After each run the page reads again and no longer lists what was installed, apt does not list
+# it as upgradable, and the action log names the administrator behind sudo. The rule of $admin lets sudo run a command
+# without the password, so none is asked here. The package source is reset at the end.
+scenario_tui_updates() {
+	tui_log=$work/tui-updates-screens.log
+	: >"$tui_log"
+	packages_provide_updates || fail 'cannot refresh the local package source'
+
+	step 'the interface without sudo lists the security update and the regular one'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Updates
+	tui_wait 'qhost-e2e-security' 30
+	tui_has 'qhost-e2e-regular' || fail "the page does not list qhost-e2e-regular: $(tui_screen)"
+
+	step 'l asks to refresh the package list with the command, and n drops the question'
+	tui_send l
+	tui_wait 'Refresh the list of available packages?' 10
+	tui_has 'apt-get' || fail "the question does not show the command: $(tui_screen)"
+	tui_send n
+	tui_wait 'qhost-e2e-security' 10
+
+	step 's installs only the security update after a question that names it'
+	tui_send s
+	tui_wait 'security updates listed below?' 10
+	tui_has '- qhost-e2e-security' || fail "the question does not name qhost-e2e-security: $(tui_screen)"
+	if tui_has '- qhost-e2e-regular'; then fail "the security question names qhost-e2e-regular: $(tui_screen)"; fi
+	tui_send y
+	tui_wait 'Done: Install the' 180
+	tui_send Enter
+	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-security)" = 1.1 ] || fail 'qhost-e2e-security was not updated'
+	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-regular)" = 1.0 ] || fail 'the security update installed qhost-e2e-regular'
+	tui_updates_gone qhost-e2e-security
+	tui_has 'qhost-e2e-regular' || fail "the page lost qhost-e2e-regular: $(tui_screen)"
+
+	step 'I installs the remaining updates, and the dummy packages are no longer upgradable'
+	tui_send I
+	tui_wait 'available updates, as listed below?' 10
+	tui_has '- qhost-e2e-regular' || fail "the question does not name qhost-e2e-regular: $(tui_screen)"
+	tui_send y
+	tui_wait 'Done: Install all' 180
+	tui_send Enter
+	[ "$(docker exec "$host" dpkg-query -W -f '${Version}' qhost-e2e-regular)" = 1.1 ] || fail 'qhost-e2e-regular was not updated'
+	[ -z "$(docker exec "$host" apt list --upgradable 2>/dev/null | grep '^qhost-e2e')" ] || fail 'a dummy package is still upgradable'
+	tui_updates_gone qhost-e2e-regular
+
+	step 'the action log names the administrator behind sudo for both runs'
+	rows=$(host_audit_rows)
+	for ta_action in packages\\.upgrade-security packages\\.upgrade; do
+		printf '%s' "$rows" | grep -q "\"client_uid\":$admin_uid,\"action\":\"host.change\",\"result\":\"success\"[^}]*\"change\":\"$ta_action[0-9][^}]*\"sudo_uid\":$admin_uid" ||
+			fail "the action log does not record $ta_action for uid $admin_uid: $rows"
+	done
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	packages_reset_updates || fail 'cannot reset the package source'
+	log 'scenario: the interface without sudo installed the security update and then the rest through sudo, and the action log names the administrator'
+}
+
+# tui_updates_gone waits up to 30 seconds until the package $1 is no longer on the screen of System > Updates, which
+# reads again after a run.
+tui_updates_gone() {
+	i=0
+	while tui_has "$1"; do
+		i=$((i + 1))
+		[ "$i" -lt 120 ] || fail "the updates page still lists $1 after the run: $(tui_screen)"
+		sleep 0.25
+	done
 }
 
 # tui_services_mark marks the service $1 on System > Services: / filters by the name, enter keeps the filter, and the

@@ -7,12 +7,14 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // checker builds the production actions on a host whose files do not exist, so any read of the host would fail.
@@ -33,6 +35,9 @@ func checker(t *testing.T) Checker {
 		t.Fatal(err)
 	}
 	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterPackageActions(r, pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -71,6 +76,9 @@ func TestProposableActionsPass(t *testing.T) {
 		"folder acl":                        {hostchange.ActionFolderSetACL, []string{"/srv/demo", "access:user:demo-user=r-x", "default:group:demo-team=remove", "recursive"}, nil},
 		"service start":                     {hostchange.ActionServiceStart, []string{"demo-web.service"}, nil},
 		"service restart":                   {hostchange.ActionServiceRestart, []string{"demo-web.service"}, nil},
+		"packages refresh":                  {hostchange.ActionPackagesRefresh, nil, nil},
+		"packages upgrade":                  {hostchange.ActionPackagesUpgrade, nil, nil},
+		"packages upgrade security":         {hostchange.ActionPackagesUpgradeSecurity, []string{"demo-lib"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
