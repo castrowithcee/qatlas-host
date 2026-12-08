@@ -15,6 +15,9 @@ import (
 
 const areaSELinux = "SELinux"
 
+// shownLabels is how many entries with another type a finding names.
+const shownLabels = 5
+
 // registerSELinux shows the mode of SELinux where it is active and reports every rule for a qhost path that the host
 // lacks or whose labels differ, with the repair through semanage and restorecon. Without SELinux it has no finding.
 func registerSELinux(reg *kit.Registry, env Env) error {
@@ -42,7 +45,7 @@ func (e Env) checkSELinux(rules []selinux.Rule) ([]kit.Finding, error) {
 	out := []kit.Finding{{ID: "selinux.mode", Severity: kit.SeverityInfo, Subject: "SELinux", Cause: modeText(mode)}}
 	slugs := slugger{"mode": true}
 	for _, p := range problems {
-		out = append(out, selinuxFinding(h, mode, p, slugs.of(p.Rule.Path)))
+		out = append(out, selinuxFinding(h, mode, p, "selinux."+slugs.of(p.Rule.Path)))
 	}
 	return out, nil
 }
@@ -55,20 +58,43 @@ func modeText(mode selinux.Mode) string {
 		"labels of its paths so that it works once SELinux enforces"
 }
 
-func selinuxFinding(h selinux.Host, mode selinux.Mode, p selinux.Problem, slug string) kit.Finding {
+// checkFolderSELinux reports the bound stack folders of the engine whose rule or labels differ from the type that
+// containers confined by SELinux need. Without SELinux it has no finding; its mode is shown by the check selinux.
+func (e Env) checkFolderSELinux(sc folderScope) ([]kit.Finding, error) {
+	var rules []selinux.Rule
+	for _, dir := range e.bound(sc) {
+		rules = append(rules, selinux.StackFolderRule(dir))
+	}
+	h := e.selinuxHost()
+	mode, problems, err := h.Check(rules)
+	if err != nil {
+		return nil, err
+	}
+	var out []kit.Finding
+	slugs := slugger{}
+	for _, p := range problems {
+		out = append(out, selinuxFinding(h, mode, p, sc.id+"-selinux."+slugs.of(p.Rule.Path)))
+	}
+	return out, nil
+}
+
+func selinuxFinding(h selinux.Host, mode selinux.Mode, p selinux.Problem, id string) kit.Finding {
 	r := p.Rule
-	f := kit.Finding{ID: "selinux." + slug, Severity: kit.SeverityWarning, Subject: r.Path}
+	f := kit.Finding{ID: id, Severity: kit.SeverityWarning, Subject: r.Path}
 	var causes []string
 	if len(p.Wrong) > 0 {
 		if mode == selinux.Enforcing {
 			f.Severity = kit.SeverityError
 		}
-		wrong := make([]string, len(p.Wrong))
-		for i, l := range p.Wrong {
-			wrong[i] = fmt.Sprintf("%s (%s)", l.Path, cmp.Or(l.Type, "no label"))
+		var wrong []string
+		for _, l := range p.Wrong[:min(len(p.Wrong), shownLabels)] {
+			wrong = append(wrong, fmt.Sprintf("%s (%s)", l.Path, cmp.Or(l.Type, "no label")))
 		}
-		causes = append(causes, fmt.Sprintf("these entries do not carry the SELinux type %s, so SELinux denies what needs it (%s): %s",
-			r.Type, r.Need, strings.Join(wrong, ", ")))
+		if more := len(p.Wrong) - shownLabels; more > 0 {
+			wrong = append(wrong, fmt.Sprintf("and %d more", more))
+		}
+		causes = append(causes, fmt.Sprintf("these entries do not carry the SELinux type %s, so SELinux denies the access "+
+			"where its policy confines the program that needs it (%s): %s", r.Type, r.Need, strings.Join(wrong, ", ")))
 	}
 	if p.RuleMissing() {
 		causes = append(causes, fmt.Sprintf("the permanent rule that gives %s the type %s is missing, so a relabel of the file "+

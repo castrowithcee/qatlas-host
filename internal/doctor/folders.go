@@ -120,8 +120,11 @@ func (e Env) folderChecks(sc folderScope) []kit.Check {
 			return e.checkStacks(ctx, sc)
 		}))
 	}
-	return append(out, check("owners", "owners of the stack folders have accounts", func(ctx context.Context) ([]kit.Finding, error) {
+	out = append(out, check("owners", "owners of the stack folders have accounts", func(ctx context.Context) ([]kit.Finding, error) {
 		return e.checkFolderOwners(ctx, sc)
+	}))
+	return append(out, check("selinux", "SELinux labels of the stack folders", func(context.Context) ([]kit.Finding, error) {
+		return e.checkFolderSELinux(sc)
 	}))
 }
 

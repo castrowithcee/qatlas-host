@@ -24,6 +24,9 @@ type Rule struct {
 	Type string
 	// Need says in plain words who needs the label, for the findings of the doctor.
 	Need string
+	// Depth bounds the check of the tree: entries deeper below Path than Depth are not read. Zero checks the whole
+	// tree. restorecon always relabels the whole tree, and what is made later inherits the type of its folder.
+	Depth int
 }
 
 // TreeRule is the rule that gives the folder p and everything below it the type typ.
@@ -38,6 +41,20 @@ func TreeRule(p, typ, need string) Rule {
 // folder in a home, as the policy itself sets for other accounts with a home in /var/lib.
 var PathRules = []Rule{
 	TreeRule(path.Dir(control.StationKeysFile), "ssh_home_t", "sshd reads the keys of the control stations there"),
+}
+
+// StackFolderDepth is how deep the check of a stack folder reads: the folder, its stacks and their entries, such as
+// the data folders, so that a large data folder is never read whole.
+const StackFolderDepth = 3
+
+// StackFolderRule is the rule for a stack folder whose subfolders containers bind. A container that SELinux confines
+// (container_t), as the engine runs it where its SELinux support is on, may use only files of the type
+// container_file_t. The rule gives the folder that type without a category, as the option z of a bind mount does;
+// a file that the option Z gave a private category keeps it, because restorecon leaves a customizable type alone.
+func StackFolderRule(dir string) Rule {
+	r := TreeRule(dir, "container_file_t", "containers use the folders they bind from it")
+	r.Depth = StackFolderDepth
+	return r
 }
 
 // Label is an entry of a tree with the type it carries; empty means it has no label.
@@ -82,7 +99,8 @@ func (h Host) Check(rules []Rule) (Mode, []Problem, error) {
 // wrongLabels walks the tree of the rule without following links; a tree that does not exist has none.
 func (h Host) wrongLabels(r Rule) ([]Label, error) {
 	var out []Label
-	err := filepath.WalkDir(h.path(r.Path), func(p string, d fs.DirEntry, err error) error {
+	top := h.path(r.Path)
+	err := filepath.WalkDir(top, func(p string, d fs.DirEntry, err error) error {
 		if err != nil {
 			if d == nil && errors.Is(err, fs.ErrNotExist) {
 				return nil
@@ -96,9 +114,21 @@ func (h Host) wrongLabels(r Rule) ([]Label, error) {
 		if t := contextType(got); t != r.Type {
 			out = append(out, Label{Path: h.hostPath(p), Type: t})
 		}
+		if d.IsDir() && r.Depth > 0 && depth(top, p) >= r.Depth {
+			return fs.SkipDir
+		}
 		return nil
 	})
 	return out, err
+}
+
+// depth is the number of levels p lies below top.
+func depth(top, p string) int {
+	rel, err := filepath.Rel(top, p)
+	if err != nil || rel == "." {
+		return 0
+	}
+	return strings.Count(rel, string(filepath.Separator)) + 1
 }
 
 // Plan is the commands that bring the host to the rules.

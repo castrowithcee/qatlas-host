@@ -34,7 +34,7 @@ var instanceRepairable = map[string]bool{"unit": true, "active": true, "linger":
 
 // folderRepairable are the kinds of the checks of the stack folders of an engine that offer a repair; the report
 // of 'stack check' has none.
-var folderRepairable = map[string]bool{"grant": true, "git": true, "data": true, "owners": true}
+var folderRepairable = map[string]bool{"grant": true, "git": true, "data": true, "owners": true, "selinux": true}
 
 // isRepairable reports whether the check keeps the repairs of its findings.
 func isRepairable(id string) bool {

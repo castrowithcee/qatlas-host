@@ -356,7 +356,6 @@ len internal/cli/settings.go:newSettingsCommand 105
 len internal/cli/source.go:newSourceCommand 66
 len internal/cli/source.go:sourceResult 122
 len internal/cli/source_add.go:executeSourceFiles 61
-len internal/cli/source_add.go:newSourceAddCommand 79
 len internal/cli/source_add.go:prepareSourceAdd 92
 len internal/cli/source_add_test.go:TestPermissionsPlanAndApplyTouchOnlyVersionedPaths 62
 len internal/cli/source_move.go:addMoveHost 119

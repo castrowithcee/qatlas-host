@@ -89,3 +89,27 @@ func TestUnreadableLabelsWithoutRootAreUnchecked(t *testing.T) {
 	f.env.SELinux.Label = func(string) (string, error) { return "", os.ErrPermission }
 	f.want("selinux", kit.SeverityUnchecked)
 }
+
+func TestStackFoldersWithoutTheContainerTypeOfferTheRelabel(t *testing.T) {
+	f := newFoldersFixture(t)
+	c := f.withSELinux("1", "var_t")
+	f.env.SELinux.Label = func(string) (string, error) { return "system_u:object_r:var_t:s0", nil }
+	got := f.want("folders-system-selinux.srv-stacks", kit.SeverityError)
+	if !strings.Contains(got.Cause, "container_file_t") || !strings.Contains(got.Cause, "and ") || !strings.Contains(got.Cause, "containers use") {
+		t.Errorf("cause %s", got.Cause)
+	}
+	_, rep := f.repair("folders-system-selinux.srv-stacks")
+	want := []string{"semanage fcontext --add --type container_file_t '/srv/stacks(/.*)?'", "restorecon -R /srv/stacks"}
+	if !slices.Equal(rep.Display, want) {
+		t.Fatalf("display %q", rep.Display)
+	}
+	if err := rep.Run(context.Background()); err != nil || len(*c) != 2 || (*c)[1] != "restorecon -R /srv/stacks" {
+		t.Fatalf("run %v, ran %q", err, *c)
+	}
+}
+
+func TestStackFoldersWithoutSELinuxHaveNoFinding(t *testing.T) {
+	f := newFoldersFixture(t)
+	f.env.SELinux.Label = func(string) (string, error) { t.Fatal("a label was read without SELinux"); return "", nil }
+	f.want("folders-system-selinux", kit.SeverityOK)
+}

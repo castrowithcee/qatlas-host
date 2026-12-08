@@ -163,8 +163,8 @@ func folderFailure(message string, cause error) error {
 		NextStep: "Fix the cause and run the command again."}
 }
 
-// grant makes the stack folder usable by the service: it creates a missing folder when create is set, adds the
-// folder to the drop-in and, when anything changed, reloads systemd, restarts the service and waits for its
+// grant makes the stack folder usable by the service: it creates a missing folder when create is set, gives it the
+// SELinux label of the containers where SELinux is active, adds the folder to the drop-in and, when anything changed, reloads systemd, restarts the service and waits for its
 // control socket. The caller has confirmed the path before it passes create.
 func (h folderHost) grant(ctx context.Context, dir string, create bool, notice io.Writer) (err error) {
 	if err := h.requireRoot(); err != nil {
@@ -196,6 +196,7 @@ func (h folderHost) grant(ctx context.Context, dir string, create bool, notice i
 		created = true
 		_, _ = fmt.Fprintf(notice, "Created the stack folder %s (owner %s:%s, mode %04o).\n", dir, t.account(), t.account(), folderMode)
 	}
+	labelStackFolder(ctx, dir, notice)
 	added, err := h.addToDropIn(t, dir)
 	if err != nil {
 		return err

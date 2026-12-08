@@ -228,6 +228,9 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 'qhost stack check' of the engine are taken over with their severity; no entry of a folder,\n" +
 	"                 the folder itself included and .qatlas, .env and secrets.env first, has an owner or group\n" +
 	"                 without an account (an error), outside the data folders and the sources of bind mounts\n" +
+	"                 and, where SELinux is active, each bound folder has the permanent rule and, to the depth of its\n" +
+	"                 stacks and their entries, the type container_file_t that containers confined by SELinux need (an\n" +
+	"                 error under enforcing, a warning under permissive or for a missing rule alone)\n" +
 	"  owners         an owner or group without an account at /etc/qhost-*, /var/lib/qhost-* and /run/qhost-* is\n" +
 	"                 an error, since the services read them as root and a later account would inherit the number\n" +
 	"  SELinux        only where SELinux is active, else no finding: an info finding shows its mode (enforcing or\n" +
@@ -286,7 +289,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   with the owner the finding proposes, which also deploys the stack; an owner or group\n" +
 	"                   without an account goes to root in a folder of the system engine and to the user of the\n" +
 	"                   instance and its group in a rootless one, only the number without an account, links not\n" +
-	"                   followed, modes and data folders as they are. 'stack check' findings have no repair\n" +
+	"                   followed, modes and data folders as they are; for the SELinux labels the rule with\n" +
+	"                   'semanage fcontext' and 'restorecon -R' on the folder. 'stack check' findings have no repair\n" +
 	"  docker engines   none: nothing is repaired at Docker\n" +
 	"  host service     owner and mode of /run/qhost and /var/lib/qhost, then a restart of the service; a\n" +
 	"                   broken hash chain of the action log has no repair\n" +

@@ -142,3 +142,36 @@ func TestAMissingSemanageNamesTheProgram(t *testing.T) {
 		t.Fatalf("Apply = %v", err)
 	}
 }
+
+func TestAStackFolderIsCheckedToItsDepthOnly(t *testing.T) {
+	f := newFake(t, "1")
+	write(t, f.Root, "/srv/stacks/app/data/db/deep/file", "")
+	var read []string
+	f.Label = func(p string) (string, error) {
+		read = append(read, f.hostPath(p))
+		return "system_u:object_r:var_t:s0", nil
+	}
+	rule := StackFolderRule("/srv/stacks")
+	if rule.Pattern != `/srv/stacks(/.*)?` || rule.Type != "container_file_t" {
+		t.Fatalf("rule %+v", rule)
+	}
+	_, problems, err := f.Check([]Rule{rule})
+	want := []string{"/srv/stacks", "/srv/stacks/app", "/srv/stacks/app/data", "/srv/stacks/app/data/db"}
+	if err != nil || !reflect.DeepEqual(read, want) || len(problems) != 1 || len(problems[0].Wrong) != 4 {
+		t.Fatalf("read %q, problems %+v, %v", read, problems, err)
+	}
+	if got := f.Plan(problems).Commands(); !reflect.DeepEqual(got, []string{
+		"semanage fcontext --add --type container_file_t '/srv/stacks(/.*)?'", "restorecon -R /srv/stacks"}) {
+		t.Fatalf("plan %q", got)
+	}
+}
+
+func TestAPrivateCategoryOfTheStackFolderTypeCounts(t *testing.T) {
+	f := newFake(t, "1")
+	write(t, f.Root, "/etc/selinux/targeted/contexts/files/file_contexts.local", `/srv/stacks(/.*)?    system_u:object_r:container_file_t:s0`+"\n")
+	write(t, f.Root, "/srv/stacks/app/data/x", "")
+	f.Label = func(string) (string, error) { return "system_u:object_r:container_file_t:s0:c12,c34", nil }
+	if _, problems, err := f.Check([]Rule{StackFolderRule("/srv/stacks")}); err != nil || problems != nil {
+		t.Fatalf("problems %+v, %v", problems, err)
+	}
+}
