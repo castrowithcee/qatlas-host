@@ -26,6 +26,9 @@ type Setting struct {
 	// Choices are the allowed values of a FieldChoice.
 	Choices  []string
 	Required bool
+	// Valid is an extra check for a value that goes into a file with a strict syntax. Its error never holds the
+	// value.
+	Valid func(v string) error
 }
 
 // Secret reports whether the value is kept in the vault.
@@ -63,6 +66,13 @@ func (s Setting) validate() error {
 
 // check validates one value of the setting. The error text never holds the value.
 func (s Setting) check(v string) error {
+	if err := s.checkKind(v); err != nil || s.Valid == nil {
+		return err
+	}
+	return s.Valid(v)
+}
+
+func (s Setting) checkKind(v string) error {
 	if len(v) > MaxValueBytes || !utf8.ValidString(v) {
 		return fmt.Errorf("the value is not UTF-8 text of at most %d bytes", MaxValueBytes)
 	}
