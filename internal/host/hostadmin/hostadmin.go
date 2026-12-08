@@ -14,10 +14,35 @@ import (
 
 // Group names that carry a meaning for qhost.
 const (
-	GroupAdmin  = "sudo"
 	GroupDocker = "docker"
 	GroupQhost  = "qhost"
 )
+
+// GroupAdmin is the group of the administrators: sudo on Debian and Ubuntu, wheel on the RHEL family. It is sudo
+// until the program calls UseSystemAdminGroup, so tests do not depend on the system they run on.
+var GroupAdmin = "sudo"
+
+// AdminGroupFor returns the admin group of the system that an os-release file describes: wheel when its ID or
+// ID_LIKE names RHEL, Fedora or CentOS (so Rocky Linux and AlmaLinux too), else sudo.
+func AdminGroupFor(osRelease string) string {
+	for _, line := range strings.Split(osRelease, "\n") {
+		if k, v, ok := strings.Cut(line, "="); ok && (k == "ID" || k == "ID_LIKE") {
+			for _, w := range strings.Fields(strings.ToLower(strings.Trim(strings.TrimSpace(v), `"'`))) {
+				if w == "rhel" || w == "fedora" || w == "centos" {
+					return "wheel"
+				}
+			}
+		}
+	}
+	return "sudo"
+}
+
+// UseSystemAdminGroup sets GroupAdmin from /etc/os-release and returns it. A host without that file keeps sudo.
+func UseSystemAdminGroup() string {
+	data, _ := os.ReadFile("/etc/os-release")
+	GroupAdmin = AdminGroupFor(string(data))
+	return GroupAdmin
+}
 
 // Regular accounts and groups have an ID from RegularIDMin to RegularIDMax, the usual range of a Debian
 // login.defs. Every other ID, root and nobody (65534) included, belongs to a system account or group.

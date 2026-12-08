@@ -241,7 +241,7 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 alone a warning, since a relabel of the file system would take the type away. Where a deploy\n" +
 	"                 service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
 	"                 error under enforcing, a warning under permissive; unchecked without root)\n" +
-	"  access         a warning for each administrator account (in qhost and sudo) that may run every command as root\n" +
+	"  access         a warning for each administrator account (in qhost and the admin group) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
 	"                 commands is an info finding with the rule; without root only the own account's sudo rules are\n" +
 	"                 asked, the others are unchecked. No repair: qhost changes neither sudoers nor groups\n" +

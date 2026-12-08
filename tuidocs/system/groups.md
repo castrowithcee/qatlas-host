@@ -16,6 +16,6 @@ The list shows the local groups with GID and members.
 - {reload} reads the groups again.
 
 A group that is the primary group of a user cannot be deleted, and the message names the users.
-Members of sudo gain access to qhost, and members of docker use Docker, which is practically root.
+Members of the admin group (sudo, or wheel on RHEL) gain access to qhost, and members of docker use Docker, which is practically root.
 
 Details: `qhost help host-tui`, `man qhost-host-groups`.

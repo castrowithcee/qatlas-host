@@ -39,7 +39,7 @@ const hostAdminShort = `The host commands read the local users, groups and folde
 - Changing: sudo qhost host apply <action> [args...] --confirm. Without --confirm it shows the sentence and the exact commands and changes nothing (exit code 2).
 - Every change is a journal entry with its undo: sudo qhost host journal lists them, sudo qhost host undo <journal-id> --confirm takes one back.
 - Secrets, passwords and key texts are read from standard input only.
-- Nobody takes administrator rights from themselves or deletes the last administrator; the groups sudo and qhost are neither renamed nor deleted.
+- Nobody takes administrator rights from themselves or deletes the last administrator; the admin group (sudo, on RHEL wheel) and qhost are neither renamed nor deleted.
 
 Examples:
 - sudo qhost host apply user.lock anna

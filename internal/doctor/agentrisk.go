@@ -34,7 +34,7 @@ func registerAgentRisk(reg *kit.Registry, env Env) error {
 		Timeout: time.Minute, Run: env.checkAgentRisk})
 }
 
-// checkAgentRisk warns for each administrator account (member of qhost and of sudo) that may use sudo without a
+// checkAgentRisk warns for each administrator account (member of qhost and of the admin group) that may use sudo without a
 // password for every command or is in the group docker: an agent that runs under it needs no person to say yes.
 // As root it asks sudo about each account; without root only about the own account, since sudo shows the rules of
 // others to root only. The group membership needs no root.

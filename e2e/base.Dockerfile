@@ -94,17 +94,16 @@ RUN dnf install -y systemd dbus-daemon ca-certificates tmux git openssh-clients 
 # bit, as on Debian, lets the rootless engine map its sub-IDs.
 RUN chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
 
-# Temporary: qhost does not yet find itself under sudo on RHEL, whose secure_path lacks /usr/local/bin, and does
-# not yet take wheel as the admin group. Until it does, the host extends secure_path and has a group sudo too.
+# Temporary: qhost does not yet find itself under sudo on RHEL, whose secure_path lacks /usr/local/bin. Until it
+# does, the host extends secure_path.
 RUN printf 'Defaults secure_path = /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n' \
 		>/etc/sudoers.d/00-secure-path \
-	&& chmod 0440 /etc/sudoers.d/00-secure-path \
-	&& groupadd sudo
+	&& chmod 0440 /etc/sudoers.d/00-secure-path
 
 RUN mkdir -p /etc/docker \
 	&& echo '{"registry-mirrors": ["https://registry.qhoste2e.test"]}' >/etc/docker/daemon.json
 
-RUN useradd --create-home --shell /bin/bash --groups wheel,sudo e2e-admin \
+RUN useradd --create-home --shell /bin/bash --groups wheel e2e-admin \
 	&& echo 'e2e-admin ALL=(ALL) NOPASSWD:ALL' >/etc/sudoers.d/e2e-admin \
 	&& chmod 0440 /etc/sudoers.d/e2e-admin
 
