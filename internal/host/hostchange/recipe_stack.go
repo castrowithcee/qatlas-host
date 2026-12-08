@@ -29,6 +29,8 @@ const (
 
 	stepStackCommit = "stack-commit"
 	stepStackStop   = "stack-stop"
+	// stepStackRelease unbinds the source and removes its folder, but only where it holds nothing but its .git.
+	stepStackRelease = "stack-release"
 
 	// qhostProgram is how the actions call qhost itself, where it is installed.
 	qhostProgram = "/usr/local/bin/qhost"
@@ -52,6 +54,8 @@ type StackService interface {
 	Stop(ctx context.Context, stack string) error
 	// SetSecret writes a key of secrets.env of the stack, which Git never holds; Deploy starts a run of the stack.
 	SetSecret(ctx context.Context, stack, key, value string) error
+	// Release unbinds the source at root; no file is touched.
+	Release(ctx context.Context, root string) error
 	Deploy(ctx context.Context, stack string) error
 }
 
@@ -68,7 +72,8 @@ func (noStackService) Stop(context.Context, string) error             { return e
 func (noStackService) SetSecret(context.Context, string, string, string) error {
 	return errNoStackService
 }
-func (noStackService) Deploy(context.Context, string) error { return errNoStackService }
+func (noStackService) Deploy(context.Context, string) error  { return errNoStackService }
+func (noStackService) Release(context.Context, string) error { return errNoStackService }
 
 var stackService StackService = noStackService{}
 
@@ -90,6 +95,8 @@ func cutEnableDeploy(args []string) ([]string, bool) {
 
 // stackRun is what the parts of one Stack action learn at capture.
 type stackRun struct {
+	// created says the source folder was not there, so this change made it and may take it away again.
+	created   bool
 	needSetup bool
 	needAdd   bool
 	dirExists bool
@@ -101,6 +108,10 @@ type stackRun struct {
 type stackHeadState struct {
 	Recipe string   `json:"recipe"`
 	Files  []string `json:"files,omitempty"`
+	// Created says the change made the source folder. Committed says the files of the stack were committed, so
+	// the deploy service knows the stack; both are known only for the parts that set them.
+	Created   bool `json:"created,omitempty"`
+	Committed bool `json:"committed,omitempty"`
 }
 
 func stackCommand(step, name string, files []string) Command {
@@ -108,6 +119,11 @@ func stackCommand(step, name string, files []string) Command {
 }
 
 func runStackStep(c Command) error {
+	if c.Argv[0] == stepStackRelease && len(c.Argv) == 1 {
+		ctx, cancel := context.WithTimeout(context.Background(), stackStepTimeout)
+		defer cancel()
+		return runStackRelease(ctx)
+	}
 	bad := fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
 	if len(c.Argv) < 2 || !recipe.NamePattern.MatchString(c.Argv[1]) {
 		return bad
@@ -167,12 +183,24 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 		}
 		parts = append(parts, p)
 	}
-	halt := Plan{Capture: func(context.Context) (json.RawMessage, error) { return json.Marshal(stackHeadState{Recipe: rec.Name}) }}
+	halt := stackHaltPlan(rec.Name, names)
 	parts = append(parts, stackCommitPart(rec.Name, names))
 	if sp, ok := stackSecretsPart(rec); ok {
 		parts = append(parts, sp)
 	}
 	return append(parts, recipePart{partStackHalt, halt}), nil
+}
+
+// stackHaltPlan has no command. Its undo stops the stack, but only if the files were committed: before that the
+// deploy service skips the stack for its local changes and has nothing to stop. The seal reads that after the commands.
+func stackHaltPlan(name string, files []string) Plan {
+	return Plan{
+		Capture: func(context.Context) (json.RawMessage, error) { return json.Marshal(stackHeadState{Recipe: name}) },
+		Seal: func(ctx context.Context) (json.RawMessage, error) {
+			left, err := stackService.Changed(ctx, recipe.StackRoot, stackPaths(name, files))
+			return json.Marshal(stackHeadState{Recipe: name, Committed: err == nil && len(left) == 0})
+		},
+	}
 }
 
 // stackConfigureParts rewrites the files of the stack from the new settings and lets the deploy service commit
@@ -232,7 +260,7 @@ func stackAddPart(name string, files []string, run *stackRun, enable bool) recip
 			if err := run.inspectDir(name); err != nil {
 				return nil, err
 			}
-			return json.Marshal(stackHeadState{Recipe: name, Files: files})
+			return json.Marshal(stackHeadState{Recipe: name, Files: files, Created: run.created})
 		},
 		Check: func(ctx context.Context) error {
 			if bound, err := stackService.Bound(ctx, recipe.StackRoot); err != nil || !bound {
@@ -261,7 +289,7 @@ func (run *stackRun) inspectRoot(ctx context.Context, name string, enable bool) 
 	info, err := os.Lstat(root)
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
-		run.needAdd = true
+		run.needAdd, run.created = true, true
 		return nil
 	case err != nil:
 		return fmt.Errorf("read %s: %w", root, err)
@@ -414,13 +442,45 @@ func inverseStack(ps recipePartState) (Plan, error) {
 		return Plan{}, errors.New("the recorded state of the stack is not usable")
 	}
 	if ps.Kind == partStackHalt {
+		if !st.Committed {
+			return Plan{}, nil
+		}
 		return Plan{Sentence: "Stop the stack " + st.Recipe + " through the deploy service, if it runs.",
 			Commands: []Command{stackCommand(stepStackStop, st.Recipe, nil)}}, nil
 	}
-	if len(st.Files) == 0 {
-		return Plan{}, nil
+	plan := Plan{}
+	if len(st.Files) > 0 {
+		plan.Sentence = "Let the deploy service commit the files of the stack " + st.Recipe + " as they are now, so that the " +
+			"repository matches the folder again. A stack that is put back stays stopped until 'qhost stack start'."
+		plan.Commands = []Command{stackCommand(stepStackCommit, st.Recipe, st.Files)}
 	}
-	return Plan{Sentence: "Let the deploy service commit the files of the stack " + st.Recipe + " as they are now, so that the " +
-		"repository matches the folder again. A stack that is put back stays stopped until 'qhost stack start'.",
-		Commands: []Command{stackCommand(stepStackCommit, st.Recipe, st.Files)}}, nil
+	if st.Created {
+		plan.Sentence += " Release the source " + recipe.StackRoot + " and remove its folder if nothing but its .git is in it, because this change made it."
+		plan.Commands = append(plan.Commands, Command{Argv: []string{stepStackRelease}, Builtin: true})
+	}
+	return plan, nil
+}
+
+// runStackRelease unbinds the source and removes its folder, unless something but .git is in it.
+func runStackRelease(ctx context.Context) error {
+	root := recipe.StackRoot
+	if info, err := os.Lstat(root); errors.Is(err, fs.ErrNotExist) || (err == nil && !info.IsDir()) {
+		return nil
+	}
+	entries, err := os.ReadDir(root)
+	if err != nil {
+		return err
+	}
+	if len(entries) != 1 || entries[0].Name() != ".git" || !entries[0].IsDir() {
+		return nil
+	}
+	if err := stackService.Release(ctx, root); err != nil {
+		return err
+	}
+	// The file steps never write in a .git folder, so the folder this change made is taken away here: only .git
+	// is in it, and a link is removed as a link, never followed.
+	if err := os.RemoveAll(filepath.Join(root, ".git")); err != nil {
+		return err
+	}
+	return os.Remove(root)
 }

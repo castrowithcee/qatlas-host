@@ -20,6 +20,9 @@ import (
 
 const demoUnit = "demo-tool.service"
 
+// stackStepNames are the built-in steps of the Stack block, which the fake host runs as qhost does.
+var stackStepNames = []string{stepStackCommit, stepStackStop, stepStackSecrets, stepStackRelease}
+
 // recipeWorld is an invented host for the recipe actions: a dpkg database, a systemd and a file tree below a
 // temporary folder, which the executor changes as the commands say. The state file lives in the same tree.
 type recipeWorld struct {
@@ -37,7 +40,7 @@ type recipeWorld struct {
 func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	w.calls = append(w.calls, c.Display())
 	switch {
-	case c.Builtin && (c.Argv[0] == stepStackCommit || c.Argv[0] == stepStackStop || c.Argv[0] == stepStackSecrets):
+	case c.Builtin && slicesContains(stackStepNames, c.Argv[0]):
 		return nil, runStackStep(c)
 	case c.Argv[0] == qhostProgram:
 		return nil, w.qhostCall(c.Argv)
@@ -423,7 +426,8 @@ func isBlockCommand(c Command) bool {
 	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
 	switch {
 	case c.Builtin:
-		return slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout, stepStackCommit, stepStackStop, stepStackSecrets}, c.Argv[0])
+		return slicesContains(stackStepNames, c.Argv[0]) ||
+			slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout}, c.Argv[0])
 	case c.Argv[0] == qhostProgram:
 		// the Stack block binds its folder as a source, and with --enable-deploy sets up the service and the area first
 		return slicesContains([]string{"source add", "deploy-service setup", "area on"}, strings.Join(c.Argv[1:3], " "))

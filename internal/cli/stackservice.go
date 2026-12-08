@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"time"
 
@@ -58,21 +59,36 @@ func (stackService) Changed(ctx context.Context, root string, files []string) ([
 	return out, nil
 }
 
-// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing.
+// fullCommitID is the form of the head that source.commit takes.
+var fullCommitID = regexp.MustCompile(`^[0-9a-f]{40,64}$`)
+
+// Commit commits the changed ones of the files, as the person behind sudo; with none changed it does nothing. A
+// source that was bound a moment ago has no head in the list until the service has read it, so the call waits for
+// one, and asks again when the head moved meanwhile.
 func (s stackService) Commit(ctx context.Context, root string, files []string) error {
-	src, err := s.source(ctx, root)
-	if err != nil {
-		return err
-	}
-	if src == nil {
-		return fmt.Errorf("%s is not a source of the deploy service", root)
-	}
-	want, err := s.Changed(ctx, root, files)
-	if err != nil || len(want) == 0 {
-		return err
-	}
-	a := control.SourceCommitArgs{Path: root, Files: want, Head: src.Head, SudoUID: uint32(changeEnv.sudoUID())}
-	return stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
+	return whenReady(ctx, func() error {
+		src, err := s.source(ctx, root)
+		if err != nil {
+			return err
+		}
+		if src == nil {
+			return fmt.Errorf("%s is not a source of the deploy service", root)
+		}
+		want, err := s.Changed(ctx, root, files)
+		if err != nil || len(want) == 0 {
+			return err
+		}
+		if !fullCommitID.MatchString(src.Head) {
+			return control.NewError(control.CodeBusy, "the deploy service has not read the head of "+root+" yet")
+		}
+		a := control.SourceCommitArgs{Path: root, Files: want, Head: src.Head, SudoUID: uint32(changeEnv.sudoUID())}
+		return stackCall(ctx, remoteCallLimit, control.SourceCommitCommand, a, &control.SourceCommitResult{})
+	})
+}
+
+// Release unbinds the source; the folder stays.
+func (stackService) Release(ctx context.Context, root string) error {
+	return stackCall(ctx, client.CallTimeout, control.SourceRemoveCommand, control.SourceRemoveArgs{Path: root}, &control.SourceRemoveResult{})
 }
 
 // Stop stops the stack; a stack the service does not know is already not running.
@@ -98,7 +114,7 @@ func whenReady(ctx context.Context, call func() error) error {
 	for {
 		err := call()
 		var remote *control.Error
-		retry := errors.As(err, &remote) && slices.Contains([]string{control.CodeNoSuchStack, control.CodeBusy, control.CodeRunActive}, remote.Code)
+		retry := errors.As(err, &remote) && slices.Contains([]string{control.CodeNoSuchStack, control.CodeBusy, control.CodeRunActive, control.CodeHeadMoved}, remote.Code)
 		if !retry || time.Now().After(deadline) {
 			return err
 		}

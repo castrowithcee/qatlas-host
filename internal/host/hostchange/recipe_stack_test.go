@@ -83,8 +83,27 @@ func (f *fakeStacks) Commit(ctx context.Context, root string, files []string) er
 	return nil
 }
 
-func (f *fakeStacks) Stop(_ context.Context, name string) error {
+// Stop refuses a stack with uncommitted changes, as the deploy service does: it skips such a stack.
+func (f *fakeStacks) Stop(ctx context.Context, name string) error {
+	var files []string
+	entries, _ := os.ReadDir(filepath.Join(f.root, name))
+	for _, e := range entries {
+		if e.Name() != "data" && e.Name() != secretsFile { // the service leaves these out of the changes
+			files = append(files, name+"/"+e.Name())
+		}
+	}
+	for p := range f.committed {
+		files = append(files, p)
+	}
+	if changed, _ := f.Changed(ctx, f.root, files); len(changed) > 0 {
+		return errors.New("the stack has local changes in the working copy and is skipped")
+	}
 	f.stopped = append(f.stopped, name)
+	return nil
+}
+
+func (f *fakeStacks) Release(context.Context, string) error {
+	f.bound = false
 	return nil
 }
 
@@ -236,6 +255,10 @@ func TestStackInstallThatCannotCommitIsTakenBack(t *testing.T) {
 	if w.stackFile("compose.yaml") != "" || len(f.commits) != 0 {
 		t.Fatalf("files stay: %q commits %v", w.stackFile("compose.yaml"), f.commits)
 	}
+	// A stack that was never committed is not stopped, and the source this change made is gone again.
+	if _, err := os.Lstat(f.root); err == nil || f.bound || len(f.stopped) != 0 {
+		t.Fatalf("the host is not as before: root %v bound %v stopped %v", err, f.bound, f.stopped)
+	}
 	if _, ok := w.state().Recipes[demoStack]; ok {
 		t.Fatal("the state lists the recipe")
 	}
@@ -266,6 +289,7 @@ func TestStackRemoveToleratesAFileThatIsGone(t *testing.T) {
 	if err := os.Remove(filepath.Join(f.root, demoStack, "box.env")); err != nil {
 		t.Fatal(err)
 	}
+	delete(f.committed, demoStack+"/box.env") // the admin committed the deletion; the service skips a stack with local changes
 	w.mustApply(ActionRecipeRemove, demoStack)
 	if len(f.committed) != 0 {
 		t.Fatalf("committed %v", f.committed)
@@ -442,5 +466,38 @@ func TestStackWithoutGivenSecretsStartsNoRun(t *testing.T) {
 	w.mustApply(ActionRecipeInstall, demoStack)
 	if len(f.secrets) != 0 || len(f.deployed) != 0 {
 		t.Fatalf("secrets %v deployed %v", f.secrets, f.deployed)
+	}
+}
+
+func TestStackReleaseLeavesASourceThatHoldsMoreThanItsGit(t *testing.T) {
+	_, f := newStackWorld(t)
+	for _, d := range []string{".git", "other-stack"} {
+		if err := os.MkdirAll(filepath.Join(f.root, d), 0o750); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.bound = true
+	if err := runStackStep(Command{Argv: []string{stepStackRelease}, Builtin: true}); err != nil || !f.bound {
+		t.Fatalf("err %v, bound %v", err, f.bound)
+	}
+	if _, err := os.Lstat(filepath.Join(f.root, "other-stack")); err != nil {
+		t.Fatal("the stack of someone else is gone")
+	}
+}
+
+func TestStackInstallKeepsASourceItDidNotMake(t *testing.T) {
+	w, f := newStackWorld(t)
+	f.failCommit = true
+	for _, d := range []string{".git"} {
+		if err := os.MkdirAll(filepath.Join(f.root, d), 0o750); err != nil {
+			t.Fatal(err)
+		}
+	}
+	f.bound = true
+	if res, err := w.apply(ActionRecipeInstall, demoStack); err != nil || res.Entry.Result != ResultRestored {
+		t.Fatalf("result %v %+v", err, res.Entry)
+	}
+	if _, err := os.Lstat(filepath.Join(f.root, ".git")); err != nil || !f.bound {
+		t.Fatalf("the source that was there is gone: %v bound %v", err, f.bound)
 	}
 }
