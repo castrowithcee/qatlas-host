@@ -216,19 +216,19 @@ scenario_software() {
 	software_apply remove tmux >/dev/null
 	[ -n "$(docker exec "$host" tmux -V 2>/dev/null)" ] || fail 'software remove of a taken-over tmux removed tmux'
 
-	step 'a work tool recipe (mc) installs its package from the local source and removes it again'
+	step 'a work tool recipe (fzf) installs its package from the local source and removes it again'
 	case $host_os in
 	rocky*)
 		# only in EPEL, which qhost does not set up: refused
-		if out=$(as_admin 'sudo qhost software install mc --confirm 2>&1'); then fail "software install mc succeeded on the RHEL family: $out"; fi
-		printf '%s' "$out" | grep -q EPEL || fail "software install mc does not name EPEL: $out"
-		[ -z "$(package_version mc)" ] || fail 'mc is installed after the refused software install mc'
+		if out=$(as_admin 'sudo qhost software install fzf --confirm 2>&1'); then fail "software install fzf succeeded on the RHEL family: $out"; fi
+		printf '%s' "$out" | grep -q EPEL || fail "software install fzf does not name EPEL: $out"
+		[ -z "$(package_version fzf)" ] || fail 'fzf is installed after the refused software install fzf'
 		;;
 	*)
-		flat=$(software_apply install mc)
-		[ -n "$(package_version mc)" ] || fail 'mc is not installed after software install mc'
-		flat=$(software_apply remove mc)
-		[ -z "$(package_version mc)" ] || fail 'mc is still installed after software remove mc'
+		flat=$(software_apply install fzf)
+		[ -n "$(package_version fzf)" ] || fail 'fzf is not installed after software install fzf'
+		flat=$(software_apply remove fzf)
+		[ -z "$(package_version fzf)" ] || fail 'fzf is still installed after software remove fzf'
 		;;
 	esac
 
