@@ -34,7 +34,6 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/usage"
 	"github.com/castrowithcee/qatlas-host/internal/host/usagehistory"
 	"github.com/castrowithcee/qatlas-host/internal/hostvault"
-	"github.com/castrowithcee/qatlas-host/internal/notifier"
 	"github.com/castrowithcee/qatlas-host/internal/proposals"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipe"
 	"github.com/castrowithcee/qatlas-host/internal/software/recipes"
@@ -56,64 +55,6 @@ const noUID = ^uint32(0)
 type StatusResult struct {
 	Version   string    `json:"version"`
 	StartedAt time.Time `json:"started_at"`
-}
-
-// Config is what Run needs from its caller.
-type Config struct {
-	// Version is reported by the status command.
-	Version string
-	// Endpoint is the channel to listen on; control.HostEndpoint() in production.
-	Endpoint localipc.ServiceEndpoint
-	// StationEndpoint is the channel of the control stations; nil means none. control.StationEndpoint() in
-	// production.
-	StationEndpoint *localipc.ServiceEndpoint
-	// StateDir is the state directory; it is created when missing. DefaultStateDir in production.
-	StateDir string
-	// GroupFile and PasswdFile are the group database of the administrator check; empty means /etc/group and
-	// /etc/passwd.
-	GroupFile, PasswdFile string
-	// Now returns the current time; nil means the system clock.
-	Now func() time.Time
-	// History is the configuration of the usage history; nil means the settings file in the state directory,
-	// which falls back to usagehistory.DefaultConfig() when it is missing.
-	History *usagehistory.Config
-	// CredentialsDir is the folder of the credentials systemd passes, $CREDENTIALS_DIRECTORY; empty means none.
-	CredentialsDir string
-	// InstanceEvents holds the drop folders of the deploy instances, whose events go to the channels of the host;
-	// empty turns the pickup off. eventdrop.DefaultRoot in production.
-	InstanceEvents string
-	// RebootCheck tells whether the host needs a restart; nil turns the watch for it off.
-	RebootCheck func() (RebootState, error)
-
-	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
-	// read; nil means it is not.
-	HookSetUp func() bool
-	// Hooks lists the webhooks the receiver has, as ID, stack and instance without any hash, from its configuration,
-	// which everybody may read; nil means it has none.
-	Hooks func() ([]control.ProposalHookRemove, error)
-
-	// stationHome and stationOwner are the home of the control station account and the owner of its key file;
-	// empty and 0 mean control.StationHome and root. Tests set them.
-	stationHome  string
-	stationOwner uint32
-	// peerUID returns the user of a peer; nil means the user the kernel reports. Tests set it.
-	peerUID func(net.Conn) (uint32, error)
-	// history replaces the clock-driven parts of the usage history. Tests set it.
-	history historyHooks
-	// usage is where the load of the host is read, ticker the clock of a stream and inviteTicker that of the sweep
-	// of expired invitations; nil means the machine and time.NewTicker. Tests set them.
-	usage                *usage.Source
-	ticker, inviteTicker func(time.Duration) (<-chan time.Time, func())
-	// sampler returns a sampler of network and GPUs; nil means the one of the kit. Tests set it.
-	sampler func() sampler
-	// notifySender replaces the senders of the notification kit. Tests set it.
-	notifySender notifier.Sender
-	// helperSocket is the socket of the root helper; empty means roothelper.DefaultSocket. Tests set it.
-	helperSocket string
-	// vaultWorkFactor lowers the cost of a new passphrase of the vault; 0 is the default of the kit. Tests set it.
-	vaultWorkFactor int
-	// recipes replaces the recipes of this build. Tests set it.
-	recipes *recipe.Registry
 }
 
 // Run serves the channel until ctx ends.
