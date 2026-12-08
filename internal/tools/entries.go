@@ -310,6 +310,8 @@ var entries = []Entry{
 	local("host.undo", ClassRoot, ScopeHost, "Undo a journaled change of the host.",
 		object([]string{"journal_id"}, props{"journal_id": str()}), "host undo"),
 	local("host.journal", ClassRoot, ScopeHost, "List the latest changes of the host.", none, "host journal"),
+	local("host.confirm", ClassRoot, ScopeHost, "Confirm a change with a deadline from a new SSH login, so the root helper does not take it back. Only a person at a terminal.",
+		object([]string{"journal_id"}, props{"journal_id": str()}), "host confirm"),
 	local("host.file.write", ClassRoot, ScopeHost, "Write, create, copy, move or remove files and folders of the host, as the file actions of host.apply.",
 		object([]string{"action"}, props{"action": str(), "args": strList()}), "host apply"),
 	local("host.doctor.fix", ClassRoot, ScopeHost, "Repair the findings of the doctor that offer a repair, after the plan and a confirmation.",

@@ -34,7 +34,7 @@ const codeChangeRefused output.Code = "change-refused"
 var changeEnv = changeEnvironment{
 	registry: hostchange.Default, exec: hostchange.SystemExecutor{},
 	journalDir: hostchange.DefaultJournalDir, now: time.Now, sudoUID: sudoUID, record: recordChange,
-	unitDir: roothelper.DefaultUnitDir,
+	unitDir: roothelper.DefaultUnitDir, stampDir: roothelper.DefaultStampDir, loginStart: callerLoginStart,
 }
 
 type changeEnvironment struct {
@@ -50,8 +50,10 @@ type changeEnvironment struct {
 	record hostchange.Recorder
 	// shell runs the free commands of 'proposal run'; nil means the system shell.
 	shell hostchange.ShellExecutor
-	// unitDir holds the orders that take a change back after its deadline.
-	unitDir string
+	// unitDir holds the orders that take a change back after its deadline, stampDir the stamps of their timers.
+	unitDir, stampDir string
+	// loginStart tells when the login of the caller began; nil means it cannot be found.
+	loginStart func() (time.Time, error)
 }
 
 // sudoUID is SUDO_UID as control.SudoUIDFromEnv reads it: 0 counts as root itself, so the journal and the
@@ -77,7 +79,7 @@ func (e changeEnvironment) runner(j *hostchange.Journal) *hostchange.Runner {
 }
 
 func (e changeEnvironment) orders() roothelper.Orders {
-	return roothelper.Orders{Dir: e.unitDir, Exec: e.exec}
+	return roothelper.Orders{Dir: e.unitDir, StampDir: e.stampDir, Exec: e.exec}
 }
 
 func (e changeEnvironment) openJournal() (*hostchange.Journal, error) {
@@ -109,8 +111,8 @@ const hostApplyLong = "Runs one registered action as root: records the previous 
 	"error; without --confirm it stops there with exit code 2 and changes nothing, and a secret input is not\n" +
 	"read. With --confirm there is no question. See 'qhost help host-admin' for the actions.\n\n" +
 	"With --revert-after, for example 10m, a change that can be undone exactly is taken back after that time\n" +
-	"unless it is confirmed from a new login: once it stands, its order goes to the root helper as a systemd timer\n" +
-	"that also fires after a restart. It takes 1m to 24h.\n\n" +
+	"unless it is confirmed from a new login with 'sudo qhost host confirm <journal-id>': once it stands, its order\n" +
+	"goes to the root helper as a systemd timer that also fires after a restart. It takes 1m to 24h.\n\n" +
 	"With --proposal it applies an open proposal of the host service instead (kind host-change): it reads the\n" +
 	"proposal, checks it again with the rules of proposals, shows the sentence and the commands on standard\n" +
 	"error, reads the proposal once more right before the change and applies nothing if it differs from what\n" +
@@ -312,8 +314,9 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 	return &cobra.Command{
 		Use:   "journal",
 		Short: "List the latest changes of the host (needs root)",
-		Long: fmt.Sprintf("Lists the latest %d changes, newest first, with what an undo of each would do. The journal is readable by\n"+
-			"root only.", hostchange.KeepEntries),
+		Long: fmt.Sprintf("Lists the latest %d changes, newest first, with what an undo of each would do. revert_at is the deadline\n"+
+			"after which the root helper takes a change back, confirmed_at when a new login confirmed it; both are empty\n"+
+			"when they do not apply. The journal is readable by root only.", hostchange.KeepEntries),
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
 			if err := requireRoot("host journal"); err != nil {
@@ -329,7 +332,7 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 			}
 			registry := changeEnv.registry()
 			result := output.Collection{Columns: []string{"id", "time", "action", "sentence", "result", "reversible",
-				"sudo_uid", "undo_sentence", "undo_commands"}}
+				"sudo_uid", "undo_sentence", "undo_commands", "revert_at", "confirmed_at"}}
 			for _, e := range entries {
 				reversible := e.Reversible && e.Result == hostchange.ResultApplied && e.UndoneBy == ""
 				undoSentence, undoCommands := undoPlan(registry, e, reversible)
@@ -337,6 +340,7 @@ func newHostJournalCommand(program *cobracli.Program) *cobra.Command {
 					"id": e.ID, "time": e.Time.UTC().Format(time.RFC3339), "action": e.Action, "sentence": e.Sentence,
 					"result": e.Result, "reversible": reversible, "sudo_uid": int64(e.SudoUID),
 					"undo_sentence": undoSentence, "undo_commands": listValueSep(program.Format(), undoCommands, "; "),
+					"revert_at": timeField(e.RevertAt), "confirmed_at": timeField(e.ConfirmedAt),
 				})
 			}
 			return output.Encode(c.OutOrStdout(), program.Format(), result)
@@ -381,6 +385,7 @@ func refusedChange(c *cobra.Command, program *cobracli.Program, action string, e
 		{Name: "reversible", Value: false},
 		{Name: "error", Value: refusal.Msg},
 		{Name: "warning", Value: ""},
+		{Name: "revert_at", Value: ""},
 		{Name: "override", Value: refusal.Override},
 	}, extra...)}); emitErr != nil {
 		return emitErr, true
@@ -416,6 +421,7 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		{Name: "reversible", Value: e.Reversible},
 		{Name: "error", Value: e.Error},
 		{Name: "warning", Value: res.Warning},
+		{Name: "revert_at", Value: timeField(e.RevertAt)},
 	}, extra...)}); err != nil {
 		return err
 	}
@@ -423,8 +429,8 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		fmt.Fprintf(c.ErrOrStderr(), "warning: %s\n", res.Warning)
 	}
 	if !e.RevertAt.IsZero() {
-		fmt.Fprintf(c.ErrOrStderr(), "Unless it is confirmed from a new login, the root helper takes the change back at %s.\n",
-			e.RevertAt.Format(time.RFC3339))
+		fmt.Fprintf(c.ErrOrStderr(), "Unless it is confirmed from a new SSH login with 'sudo qhost host confirm %s', the root helper takes the change back at %s.\n",
+			e.ID, e.RevertAt.Format(time.RFC3339))
 	}
 	switch e.Result {
 	case hostchange.ResultApplied:
@@ -433,6 +439,14 @@ func finishChange(c *cobra.Command, program *cobracli.Program, res hostchange.Re
 		return changeFailed(fmt.Errorf("the change did not succeed and the previous state is back: %s", e.Error))
 	}
 	return changeFailed(fmt.Errorf("the change did not succeed: %s", e.Error))
+}
+
+// timeField is a time of the journal as a field of a report: RFC 3339 in UTC, empty for none.
+func timeField(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return t.UTC().Format(time.RFC3339)
 }
 
 func readChangeSecret(in io.Reader) ([]byte, error) {

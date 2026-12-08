@@ -3,6 +3,7 @@ package hostchange
 import (
 	"context"
 	"errors"
+	"fmt"
 	"time"
 )
 
@@ -13,10 +14,11 @@ const (
 	MaxRevertAfter = 24 * time.Hour
 )
 
-// Refusals of RevertDue.
+// Refusals of RevertDue and Confirm.
 var (
 	ErrNoOpenRevert = errors.New("the change has no open deadline")
 	ErrRevertNotDue = errors.New("the deadline of the change has not passed yet")
+	ErrNoNewLogin   = errors.New("only a login that began after the change can confirm it")
 )
 
 // CheckRevertAfter refuses a deadline outside the bounds and one on a change that cannot be undone exactly.
@@ -55,4 +57,42 @@ func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error
 		return Result{}, ErrRevertNotDue
 	}
 	return r.undoLocked(ctx, journalID)
+}
+
+// Confirm marks the open deadline of a journal entry as confirmed, so that the root helper no longer takes the change
+// back. loginStart tells when the login of the caller began; it must lie after the moment the change stood, because
+// only a new login shows that logging in still works. It refuses an entry without an open deadline, and with
+// ErrNoNewLogin a login that began earlier or cannot be found.
+func (r *Runner) Confirm(journalID string, loginStart func() (time.Time, error)) (Entry, error) {
+	unlock, err := r.Journal.Lock()
+	if err != nil {
+		return Entry{}, err
+	}
+	defer unlock()
+	e, err := r.Journal.Get(journalID)
+	switch {
+	case errors.Is(err, ErrNoEntry) || err == nil && !e.RevertOpen():
+		return Entry{}, ErrNoOpenRevert
+	case err != nil:
+		return Entry{}, err
+	case loginStart == nil:
+		return Entry{}, fmt.Errorf("%w: there is no way to find the login", ErrNoNewLogin)
+	}
+	began, err := loginStart()
+	if err != nil {
+		return Entry{}, fmt.Errorf("%w: %w", ErrNoNewLogin, err)
+	}
+	stood := e.RevertOrderedAt
+	if stood.Before(e.Time) {
+		stood = e.Time
+	}
+	if !began.After(stood) {
+		return Entry{}, fmt.Errorf("%w: this login began at %s, the change stood at %s", ErrNoNewLogin,
+			began.UTC().Format(time.RFC3339), stood.UTC().Format(time.RFC3339))
+	}
+	e.ConfirmedAt = r.Now().UTC()
+	if err := r.Journal.Write(e); err != nil {
+		return Entry{}, err
+	}
+	return e, nil
 }

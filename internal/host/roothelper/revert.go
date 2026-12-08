@@ -18,6 +18,9 @@ import (
 // DefaultUnitDir holds the orders, so that systemd loads them again after a restart.
 const DefaultUnitDir = "/etc/systemd/system"
 
+// DefaultStampDir is where systemd keeps the last run of a timer with Persistent=true.
+const DefaultStampDir = "/var/lib/systemd/timers"
+
 // orderPrefix starts the unit names of an order; the journal id completes them.
 const orderPrefix = "qhost-revert-"
 
@@ -59,6 +62,8 @@ WantedBy=timers.target
 type Orders struct {
 	// Dir is the unit directory; empty means DefaultUnitDir.
 	Dir string
+	// StampDir holds the stamps of the timers; empty means DefaultStampDir.
+	StampDir string
 	// Exec runs systemctl.
 	Exec hostchange.Executor
 }
@@ -71,6 +76,32 @@ func (o Orders) paths(id string) (service, timer, wants string) {
 	name := orderPrefix + id
 	return filepath.Join(dir, name+".service"), filepath.Join(dir, name+".timer"),
 		filepath.Join(dir, "timers.target.wants", name+".timer")
+}
+
+func (o Orders) stamp(id string) string {
+	dir := o.StampDir
+	if dir == "" {
+		dir = DefaultStampDir
+	}
+	return filepath.Join(dir, "stamp-"+orderPrefix+id+".timer")
+}
+
+// OrderFiles are the files of the order of a change on the host, in the order Remove deletes them: the link that
+// starts the timer at boot, the timer, the service and the stamp of the timer.
+func OrderFiles(id string) []string {
+	service, timer, wants := Orders{}.paths(id)
+	return []string{wants, timer, service, Orders{}.stamp(id)}
+}
+
+// OrderID returns the journal id of the change whose order a unit file or timer stamp named name belongs to.
+func OrderID(name string) (string, bool) {
+	name = strings.TrimPrefix(name, "stamp-")
+	rest, ok := strings.CutPrefix(name, orderPrefix)
+	if !ok {
+		return "", false
+	}
+	id := strings.TrimSuffix(strings.TrimSuffix(rest, ".timer"), ".service")
+	return id, id != rest && hostchange.ValidID(id)
 }
 
 // Add writes the order of the change with the journal id for the time at and starts its timer. On failure it takes
@@ -102,8 +133,8 @@ func (o Orders) Add(ctx context.Context, id string, at time.Time) error {
 	return nil
 }
 
-// Remove stops the timer of the order of the change with the journal id and removes its files. A missing file is
-// no error.
+// Remove stops the timer of the order of the change with the journal id and removes its files and the stamp of the
+// timer. A missing file is no error.
 func (o Orders) Remove(ctx context.Context, id string) error {
 	if !hostchange.ValidID(id) {
 		return fmt.Errorf("invalid journal id %q", id)
@@ -112,7 +143,7 @@ func (o Orders) Remove(ctx context.Context, id string) error {
 	// A timer that is not loaded cannot be stopped, and one that stays loaded only fires a service that is gone.
 	_ = o.systemctl(ctx, "stop", filepath.Base(timer))
 	var errs []error
-	for _, p := range []string{wants, timer, service} {
+	for _, p := range []string{wants, timer, service, o.stamp(id)} {
 		if err := os.Remove(p); err != nil && !errors.Is(err, fs.ErrNotExist) {
 			errs = append(errs, err)
 		}

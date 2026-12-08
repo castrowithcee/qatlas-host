@@ -44,6 +44,7 @@ type revertFixture struct {
 	host    *revertHost
 	journal string
 	units   string
+	stamps  string
 	clock   time.Time
 	kept    [][]int
 	log     bytes.Buffer
@@ -52,14 +53,19 @@ type revertFixture struct {
 func newRevertFixture(t *testing.T) *revertFixture {
 	t.Helper()
 	dir := t.TempDir()
-	if err := os.Mkdir(filepath.Join(dir, "system"), 0o755); err != nil {
-		t.Fatal(err)
+	for _, d := range []string{"system", "timers"} {
+		if err := os.Mkdir(filepath.Join(dir, d), 0o755); err != nil {
+			t.Fatal(err)
+		}
 	}
 	return &revertFixture{host: &revertHost{values: map[string]string{"alpha": "old"}},
-		journal: filepath.Join(dir, "qhost-host", "journal"), units: filepath.Join(dir, "system"), clock: testNow}
+		journal: filepath.Join(dir, "qhost-host", "journal"), units: filepath.Join(dir, "system"),
+		stamps: filepath.Join(dir, "timers"), clock: testNow}
 }
 
-func (f *revertFixture) orders() Orders { return Orders{Dir: f.units, Exec: f.host} }
+func (f *revertFixture) orders() Orders {
+	return Orders{Dir: f.units, StampDir: f.stamps, Exec: f.host}
+}
 
 func (f *revertFixture) runner(t *testing.T) *hostchange.Runner {
 	t.Helper()
@@ -110,7 +116,7 @@ func (f *revertFixture) apply(t *testing.T) hostchange.Entry {
 func (f *revertFixture) orderFiles(id string) []string {
 	s, tm, w := f.orders().paths(id)
 	var there []string
-	for _, p := range []string{s, tm, w} {
+	for _, p := range []string{s, tm, w, f.orders().stamp(id)} {
 		if _, err := os.Lstat(p); err == nil {
 			there = append(there, p)
 		}
@@ -223,5 +229,44 @@ func TestRevertUnitAllowsTheCapabilitiesOfTheTask(t *testing.T) {
 	want = append(want, "CAP_SETPCAP")
 	if !strings.Contains(revertService, "\nCapabilityBoundingSet="+strings.Join(want, " ")+"\n") {
 		t.Fatalf("the unit does not allow exactly %v:\n%s", want, revertService)
+	}
+}
+
+func TestRevertLeavesAConfirmedChangeAndRemovesItsOrder(t *testing.T) {
+	f := newRevertFixture(t)
+	e := f.apply(t)
+	if _, err := f.runner(t).Confirm(e.ID, func() (time.Time, error) { return e.RevertOrderedAt.Add(time.Minute), nil }); err != nil {
+		t.Fatal(err)
+	}
+	stamp := f.orders().stamp(e.ID)
+	if err := os.WriteFile(stamp, nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	f.clock = e.RevertAt.Add(time.Hour)
+	if err := f.helper(t).Revert(context.Background(), e.ID); !errors.Is(err, hostchange.ErrNoOpenRevert) {
+		t.Fatalf("confirmed entry: %v", err)
+	}
+	if f.host.values["alpha"] != "new" || len(f.orderFiles(e.ID)) != 0 {
+		t.Errorf("values %v, order files %v", f.host.values, f.orderFiles(e.ID))
+	}
+}
+
+func TestOrderNamesGiveTheJournalID(t *testing.T) {
+	const id = "20300102T030405.000000Z-abcdef"
+	files := OrderFiles(id)
+	want := []string{"/etc/systemd/system/timers.target.wants/qhost-revert-" + id + ".timer", "/etc/systemd/system/qhost-revert-" + id + ".timer",
+		"/etc/systemd/system/qhost-revert-" + id + ".service", "/var/lib/systemd/timers/stamp-qhost-revert-" + id + ".timer"}
+	if !reflect.DeepEqual(files, want) {
+		t.Fatalf("files %q", files)
+	}
+	for _, f := range files {
+		if got, ok := OrderID(filepath.Base(f)); !ok || got != id {
+			t.Errorf("%s: %q %v", f, got, ok)
+		}
+	}
+	for _, name := range []string{"qhost-revert-" + id, "qhost-revert-../x.timer", "qhost.service", "stamp-qhost-revert-x.timer", "qhost-revert-" + id + ".socket"} {
+		if got, ok := OrderID(name); ok {
+			t.Errorf("%s: %q", name, got)
+		}
 	}
 }

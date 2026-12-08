@@ -287,7 +287,7 @@ cx internal/tui/systemgroups.go:Model.guardMembers 18
 cx internal/tui/systemgroups.go:Model.submitGroupMembers 19
 cx internal/tui/systemuserchange.go:Model.changesFor 18
 cx internal/tui/systemuserchange.go:Model.pickChange 16
-cx internal/uninstall/uninstall.go:Host.Plan 62
+cx internal/uninstall/uninstall.go:Host.Plan 50
 cx internal/version/version.go:Select 18
 cx internal/window/window_test.go:TestParseStartDurationZone 16
 file internal/backup/backup.go 710
@@ -488,5 +488,5 @@ len internal/tui/systemtext.go:systemGerman permanent: text catalog of the termi
 len internal/tui/text.go:baseCatalog permanent: text catalog of the terminal interface, pure data
 len internal/tui/updatetext.go:updateEnglish permanent: text catalog of the terminal interface, pure data
 len internal/tui/updatetext.go:updateGerman permanent: text catalog of the terminal interface, pure data
-len internal/uninstall/uninstall.go:Host.Plan 195
+len internal/uninstall/uninstall.go:Host.Plan 165
 len internal/version/version_test.go:TestSelect 63

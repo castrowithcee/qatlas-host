@@ -268,11 +268,12 @@ func (r *Runner) verify(ctx context.Context, plan Plan, e *Entry, scrub func(str
 		e.Check = CheckPassed
 	}
 	if plan.RevertAfter > 0 {
-		at := revertTime(r.Now(), plan.RevertAfter)
+		now := r.Now().UTC()
+		at := revertTime(now, plan.RevertAfter)
 		if err := r.OrderRevert(ctx, e.ID, at); err != nil {
 			return "set up taking the change back after its deadline: " + scrub(err.Error())
 		}
-		e.RevertAt = at
+		e.RevertAt, e.RevertOrderedAt = at, now
 	}
 	return ""
 }
