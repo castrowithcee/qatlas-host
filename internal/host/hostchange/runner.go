@@ -25,6 +25,10 @@ type AuditEntry struct {
 	UndoOf     string    `json:"undo_of,omitempty"`
 	// ProposalID names the proposal of free commands whose run this is; such an entry has no Commands.
 	ProposalID string `json:"proposal_id,omitempty"`
+	// Deadline is set when the entry is the take-back of a change whose deadline passed; TakenBack is then the
+	// sentence of that change.
+	Deadline  bool   `json:"deadline,omitempty"`
+	TakenBack string `json:"taken_back,omitempty"`
 }
 
 // Recorder hands a finished change to the audit log. A failure never undoes the change.
@@ -129,17 +133,18 @@ func (r *Runner) Undo(ctx context.Context, journalID string) (Result, error) {
 		return Result{}, err
 	}
 	defer unlock()
-	return r.undoLocked(ctx, journalID)
+	return r.undoLocked(ctx, journalID, false)
 }
 
-func (r *Runner) undoLocked(ctx context.Context, journalID string) (Result, error) {
+// undoLocked undoes the entry; byDeadline marks the audit entry as the take-back after a deadline.
+func (r *Runner) undoLocked(ctx context.Context, journalID string, byDeadline bool) (Result, error) {
 	orig, def, plan, err := r.undoPlan(journalID)
 	if err != nil {
 		return Result{}, err
 	}
 	plan.NotReversible, plan.RevertAfter = "an undo is not undone", 0
 	res, err := r.runLocked(ctx, job{
-		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID,
+		action: orig.Action, args: orig.Args, plan: plan, undoOf: orig.ID, byDeadline: byDeadline, takenBack: orig.Sentence,
 		restore: func(json.RawMessage) (Plan, error) {
 			// The forward plan again; a secret input is not kept, so such a change cannot be redone here.
 			if def.WantsSecret {
@@ -190,6 +195,9 @@ type job struct {
 	secret     []byte
 	reversible bool
 	undoOf     string
+	// byDeadline and takenBack: see AuditEntry.Deadline and TakenBack.
+	byDeadline bool
+	takenBack  string
 	// restore builds the plan that takes the change back, from the captured previous state.
 	restore func(previous json.RawMessage) (Plan, error)
 }
@@ -275,6 +283,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		audit := AuditEntry{
 			ID: e.ID, Time: e.Time, Action: e.Action, Sentence: e.Sentence, Commands: e.Commands,
 			Result: e.Result, SudoUID: e.SudoUID, Reversible: e.Reversible, UndoOf: e.UndoOf,
+			Deadline: j.byDeadline, TakenBack: j.takenBack,
 		}
 		if err := r.Record(audit); err != nil {
 			res.Warning = joinWarning(res.Warning, "the audit entry is missing: "+scrub(err.Error()))

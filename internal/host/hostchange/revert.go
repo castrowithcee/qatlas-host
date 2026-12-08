@@ -56,7 +56,25 @@ func (r *Runner) RevertDue(ctx context.Context, journalID string) (Result, error
 	case r.Now().Before(e.RevertAt):
 		return Result{}, ErrRevertNotDue
 	}
-	return r.undoLocked(ctx, journalID)
+	res, err := r.undoLocked(ctx, journalID, true)
+	if err != nil {
+		r.recordRevertError(e)
+	}
+	return res, err
+}
+
+// recordRevertError reports a take-back that failed before it left an entry of its own, so that the admin hears of
+// it. The audit entry carries no text of the error; that stays in the log of the root helper.
+func (r *Runner) recordRevertError(e Entry) {
+	if r.Record == nil {
+		return
+	}
+	id, err := newID(r.Now().UTC())
+	if err != nil {
+		return
+	}
+	_ = r.Record(AuditEntry{ID: id, Time: r.Now().UTC(), Action: e.Action, Result: ResultFailed, SudoUID: r.SudoUID,
+		UndoOf: e.ID, Deadline: true, TakenBack: e.Sentence})
 }
 
 // Confirm marks the open deadline of a journal entry as confirmed, so that the root helper no longer takes the change

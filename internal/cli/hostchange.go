@@ -63,7 +63,8 @@ func sudoUID() int { return int(control.SudoUIDFromEnv()) }
 // recordChange hands a finished change to the action log of the host service. Only a final result is
 // recorded; the sentence and the commands stay in the journal.
 func recordChange(a hostchange.AuditEntry) error {
-	args := control.HostRecordArgs{Action: a.Action, Result: a.Result, SudoUID: uint32(a.SudoUID), JournalID: a.ID, UndoOf: a.UndoOf, ProposalID: a.ProposalID}
+	args := control.HostRecordArgs{Action: a.Action, Result: a.Result, SudoUID: uint32(a.SudoUID), JournalID: a.ID, UndoOf: a.UndoOf, ProposalID: a.ProposalID,
+		Deadline: a.Deadline, TakenBack: a.TakenBack}
 	err := call(context.Background(), hostEndpoint(), control.HostRecordCommand, args, nil)
 	if errors.Is(err, client.ErrNotRunning) {
 		return errors.New("the host service is not running")

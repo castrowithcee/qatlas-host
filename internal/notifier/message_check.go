@@ -10,6 +10,8 @@ func laterMessage(ev Event) (string, []string) {
 		return patchMessage(ev)
 	case EventRebootRequired:
 		return rebootMessage(ev)
+	case EventChangeTakenBack:
+		return takenBackMessage(ev)
 	case EventCheckFailed:
 	default:
 		return readinessMessage(ev)

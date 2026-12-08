@@ -181,3 +181,59 @@ func TestPruneKeepsAnOpenDeadline(t *testing.T) {
 		t.Errorf("%d entries", len(list))
 	}
 }
+
+func TestTakeBackAfterTheDeadlineIsRecordedAsSuch(t *testing.T) {
+	f := newFixture(t, false)
+	var audits []AuditEntry
+	f.runner.Record = func(a AuditEntry) error { audits = append(audits, a); return nil }
+	withOrders(f, 10*time.Minute, nil)
+	res, _ := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
+	f.clock = res.Entry.RevertAt
+	if _, err := f.runner.RevertDue(context.Background(), res.Entry.ID); err != nil {
+		t.Fatal(err)
+	}
+	if len(audits) != 2 || audits[0].Deadline {
+		t.Fatalf("audits %+v", audits)
+	}
+	if got := audits[1]; !got.Deadline || got.UndoOf != res.Entry.ID || got.TakenBack != res.Entry.Sentence || got.Result != ResultApplied {
+		t.Errorf("take-back audit %+v", got)
+	}
+}
+
+func TestFailedTakeBackAfterTheDeadlineIsRecordedToo(t *testing.T) {
+	f := newFixture(t, false)
+	var audits []AuditEntry
+	f.runner.Record = func(a AuditEntry) error { audits = append(audits, a); return nil }
+	withOrders(f, 10*time.Minute, nil)
+	res, _ := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
+	// The undo of this entry runs the inverse command; make it fail.
+	f.w.failOn = "demo-set alpha old"
+	f.clock = res.Entry.RevertAt
+	undo, err := f.runner.RevertDue(context.Background(), res.Entry.ID)
+	last := audits[len(audits)-1]
+	if err == nil && undo.Entry.Result == ResultApplied || !last.Deadline || last.Result == ResultApplied || last.UndoOf != res.Entry.ID {
+		t.Fatalf("undo %+v, %v, audit %+v", undo.Entry, err, last)
+	}
+}
+
+func TestTakeBackThatFailsBeforeAnEntryExistsIsRecorded(t *testing.T) {
+	f := newFixture(t, false)
+	var audits []AuditEntry
+	f.runner.Record = func(a AuditEntry) error { audits = append(audits, a); return nil }
+	withOrders(f, 10*time.Minute, nil)
+	res, _ := f.runner.Apply(context.Background(), "demo.set", []string{"alpha", "new"}, nil)
+	f.clock = res.Entry.RevertAt
+	// An action this build does not know has no inverse, so the undo cannot even start.
+	e, _ := f.journal.Get(res.Entry.ID)
+	e.Action = "gone.action"
+	if err := f.journal.Write(e); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := f.runner.RevertDue(context.Background(), res.Entry.ID); err == nil {
+		t.Fatal("no error")
+	}
+	last := audits[len(audits)-1]
+	if !last.Deadline || last.Result != ResultFailed || last.UndoOf != res.Entry.ID || last.Action != "gone.action" || !ValidID(last.ID) {
+		t.Fatalf("audit %+v", last)
+	}
+}
