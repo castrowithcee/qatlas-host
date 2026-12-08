@@ -1,0 +1,184 @@
+// Package recipe is the framework of the software recipes: a recipe is fixed data in the binary that installs
+// and sets up one tool from a closed set of building blocks (Package, Source, File, Service, Verify). It has no
+// block that runs a script or a free command, so everything a recipe can do to the host is visible in the
+// blocks. The package holds only definitions, the check of settings, the rendering of templates, the stored
+// state and the live detection. Turning blocks into root actions is the job of the host changes.
+package recipe
+
+import (
+	"fmt"
+	"io/fs"
+	"regexp"
+	"slices"
+	"strings"
+
+	"github.com/castrowithcee/qatlas-kit/tui"
+)
+
+// Text is a screen text in both languages of the interface.
+type Text struct{ EN, DE string }
+
+// In returns the text for lang, "de" for German and English for everything else.
+func (t Text) In(lang string) string {
+	if lang == "de" && t.DE != "" {
+		return t.DE
+	}
+	return t.EN
+}
+
+// NamePattern is the form of a recipe name; it is also part of file and credential names.
+var NamePattern = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
+
+// Recipe describes one tool.
+type Recipe struct {
+	Name    string
+	Title   Text
+	Summary Text
+	// Settings are the fields of the form of the recipe, in the kinds of the kit.
+	Settings []Setting
+	// Steps run in this order to install and again, minus the package and source steps, to configure.
+	Steps []Step
+	// Templates holds the files the File steps name, as text/template files.
+	Templates fs.FS
+}
+
+// Packages returns the packages of all Package steps, in order, each once.
+func (r Recipe) Packages() []string {
+	var out []string
+	for _, s := range r.Steps {
+		if p, ok := s.(Package); ok {
+			for _, n := range p.Names {
+				if !slices.Contains(out, n) {
+					out = append(out, n)
+				}
+			}
+		}
+	}
+	return out
+}
+
+// Validate checks the definition: every step, every setting and that every template renders with the
+// defaults. A recipe that fails is a programming error and never registered.
+func (r Recipe) Validate() error {
+	if !NamePattern.MatchString(r.Name) {
+		return fmt.Errorf("recipe name %q is not valid", r.Name)
+	}
+	if r.Title.EN == "" || r.Title.DE == "" || r.Summary.EN == "" || r.Summary.DE == "" {
+		return fmt.Errorf("recipe %s needs a title and a summary in English and German", r.Name)
+	}
+	keys := map[string]bool{}
+	for _, s := range r.Settings {
+		if err := s.validate(); err != nil {
+			return fmt.Errorf("recipe %s: setting %s: %w", r.Name, s.Key, err)
+		}
+		if keys[s.Key] {
+			return fmt.Errorf("recipe %s: setting %s is defined twice", r.Name, s.Key)
+		}
+		keys[s.Key] = true
+	}
+	if len(r.Packages()) == 0 {
+		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
+	}
+	paths := map[string]bool{}
+	for i, s := range r.Steps {
+		if err := s.validate(); err != nil {
+			return fmt.Errorf("recipe %s: step %d: %w", r.Name, i+1, err)
+		}
+		for _, f := range s.files() {
+			if paths[f] {
+				return fmt.Errorf("recipe %s: %s is written twice", r.Name, f)
+			}
+			paths[f] = true
+		}
+	}
+	// Rendering with the defaults proves that every template parses and names known non-secret settings only.
+	if _, err := r.Files(r.defaults()); err != nil {
+		return fmt.Errorf("recipe %s: %w", r.Name, err)
+	}
+	return nil
+}
+
+// defaults is a value for every setting, for the check of the templates: the default, else a stand-in.
+func (r Recipe) defaults() map[string]string {
+	v := map[string]string{}
+	for _, s := range r.Settings {
+		v[s.Key] = s.Default
+		if v[s.Key] == "" && !s.Secret() {
+			v[s.Key] = "example"
+			if s.Kind == tui.FieldPath {
+				v[s.Key] = "/example"
+			}
+			if s.Kind == tui.FieldChoice && len(s.Choices) > 0 {
+				v[s.Key] = s.Choices[0]
+			}
+		}
+	}
+	return v
+}
+
+// RenderedFile is a file the recipe writes, with its final content.
+type RenderedFile struct {
+	Path    string
+	Content []byte
+}
+
+// Files renders the files of every Source and File step with the checked settings, in step order. Only
+// non-secret settings reach a template.
+func (r Recipe) Files(values map[string]string) ([]RenderedFile, error) {
+	var out []RenderedFile
+	for _, s := range r.Steps {
+		files, err := s.render(r, values)
+		if err != nil {
+			return nil, err
+		}
+		out = append(out, files...)
+	}
+	return out, nil
+}
+
+// Units returns the units of the Service steps, in order.
+func (r Recipe) Units() []string {
+	var out []string
+	for _, s := range r.Steps {
+		if sv, ok := s.(Service); ok {
+			out = append(out, sv.Unit)
+		}
+	}
+	return out
+}
+
+// Registry is the set of the recipes of a build.
+type Registry struct {
+	byName map[string]Recipe
+	names  []string
+}
+
+// NewRegistry validates the recipes and returns their registry; a duplicate name is an error.
+func NewRegistry(recipes ...Recipe) (*Registry, error) {
+	r := &Registry{byName: map[string]Recipe{}}
+	for _, rec := range recipes {
+		if err := rec.Validate(); err != nil {
+			return nil, err
+		}
+		if _, dup := r.byName[rec.Name]; dup {
+			return nil, fmt.Errorf("recipe %s is registered twice", rec.Name)
+		}
+		r.byName[rec.Name] = rec
+		r.names = append(r.names, rec.Name)
+	}
+	slices.Sort(r.names)
+	return r, nil
+}
+
+func (r *Registry) Get(name string) (Recipe, bool) {
+	rec, ok := r.byName[name]
+	return rec, ok
+}
+
+// Names lists the recipe names in order.
+func (r *Registry) Names() []string { return slices.Clone(r.names) }
+
+// Unknown is the refusal text for a name that is no recipe, with the known names.
+func (r *Registry) Unknown(name string) error {
+	return fmt.Errorf("%q is not a recipe; the recipes are: %s", name, strings.Join(r.names, ", "))
+}

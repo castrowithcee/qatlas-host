@@ -110,8 +110,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "host-proposal-check-sees-the-actions-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostproposal"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/pkgmgr"),
-			Hint:  "the check of host proposals builds plans of the actions and imports no other package of the module, so the host service can use it without the runner",
+			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/pkgmgr", "internal/software/recipes"),
+			Hint:  "the check of host proposals builds plans of the actions and imports no other package of the module, so the host service can use it without the runner; only its tests build the recipes of the recipe actions",
 		},
 		{
 			Name:  "formatnum-imports-nothing-of-the-module",
@@ -176,8 +176,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin, hostservices and pkgmgr and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/software/recipe", "internal/software/recipes", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices and pkgmgr, turn the recipes of internal/software into actions and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",
@@ -206,8 +206,14 @@ func hostRules() []archtest.Rule {
 		{
 			Name:  "host-part-imports-only-its-own-packages",
 			Files: archtest.Files{Under: []string{"internal/host"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/...", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
-			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part",
+			Check: archtest.AllowImports("internal/host/...", "internal/software/recipe", "internal/software/recipes", "internal/formatnum", "internal/formatnum/formatnumtest", "internal/testwait"),
+			Hint:  "the host administration sits below the service and the command surface and knows no package of the deploy part; the software recipes are the one package family it reads, to turn them into actions",
+		},
+		{
+			Name:  "software-recipes-sit-below-the-host-changes",
+			Files: archtest.Files{Under: []string{"internal/software"}, Tests: archtest.WithTests},
+			Check: archtest.AllowImports("internal/software/...", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "recipes are plain data that the host changes turn into actions: they know the package name check and the format number refusal and no host change, service or command surface",
 		},
 		{
 			Name:  "host-part-does-not-touch-the-container-engine",

@@ -1,0 +1,175 @@
+package recipe
+
+import (
+	"fmt"
+	"path/filepath"
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"github.com/castrowithcee/qatlas-kit/tui"
+)
+
+// MaxValueBytes bounds one setting value.
+const MaxValueBytes = 4096
+
+// Setting is one field of the form of a recipe. Kind is a field kind of the kit; only the kinds below take a
+// value a recipe can use. A masked kind is a secret: its value lives in the vault, never in the state file,
+// in an argument, in the journal or in a template.
+type Setting struct {
+	Key     string
+	Kind    tui.FieldKind
+	Label   Text
+	Help    Text
+	Default string
+	// Choices are the allowed values of a FieldChoice.
+	Choices  []string
+	Required bool
+}
+
+// Secret reports whether the value is kept in the vault.
+func (s Setting) Secret() bool { return s.Kind == tui.FieldMasked || s.Kind == tui.FieldMaskedBlock }
+
+func (s Setting) validate() error {
+	switch {
+	case !NamePattern.MatchString(s.Key):
+		return fmt.Errorf("the key is not valid")
+	case s.Label.EN == "" || s.Label.DE == "" || s.Help.EN == "" || s.Help.DE == "":
+		return fmt.Errorf("it needs a label and a help text in English and German")
+	}
+	switch s.Kind {
+	case tui.FieldText, tui.FieldPath, tui.FieldMasked, tui.FieldMaskedBlock:
+		if len(s.Choices) > 0 {
+			return fmt.Errorf("only a choice has choices")
+		}
+	case tui.FieldChoice:
+		if len(s.Choices) == 0 {
+			return fmt.Errorf("a choice needs choices")
+		}
+	default:
+		return fmt.Errorf("the field kind %q is not offered to recipes", s.Kind)
+	}
+	if s.Secret() && s.Default != "" {
+		return fmt.Errorf("a secret has no default")
+	}
+	if s.Default != "" {
+		if err := s.check(s.Default); err != nil {
+			return fmt.Errorf("the default: %w", err)
+		}
+	}
+	return nil
+}
+
+// check validates one value of the setting. The error text never holds the value.
+func (s Setting) check(v string) error {
+	if len(v) > MaxValueBytes || !utf8.ValidString(v) {
+		return fmt.Errorf("the value is not UTF-8 text of at most %d bytes", MaxValueBytes)
+	}
+	switch s.Kind {
+	case tui.FieldChoice:
+		if !slices.Contains(s.Choices, v) {
+			return fmt.Errorf("the value is none of: %s", strings.Join(s.Choices, ", "))
+		}
+	case tui.FieldMaskedBlock:
+		if strings.IndexFunc(v, func(r rune) bool { return unicode.IsControl(r) && r != '\n' && r != '\t' }) >= 0 {
+			return fmt.Errorf("the value has a control character")
+		}
+	case tui.FieldPath:
+		if !filepath.IsAbs(v) || filepath.Clean(v) != v || v == "/" || strings.IndexFunc(v, unicode.IsControl) >= 0 {
+			return fmt.Errorf("the value must be an absolute path, clean, without control characters")
+		}
+	default:
+		if strings.IndexFunc(v, unicode.IsControl) >= 0 {
+			return fmt.Errorf("the value must be one line without control characters")
+		}
+	}
+	return nil
+}
+
+// Check validates values for all settings of the recipe: no unknown key, every required one present, each value
+// of its kind. It returns the values with the defaults filled in. Secrets are validated like the rest but the
+// caller keeps them apart with SplitSecrets.
+func (r Recipe) Check(values map[string]string) (map[string]string, error) {
+	out := map[string]string{}
+	known := map[string]bool{}
+	for _, s := range r.Settings {
+		known[s.Key] = true
+		v, given := values[s.Key]
+		if !given || v == "" {
+			v = s.Default
+		}
+		if v == "" {
+			// A secret is not part of the values the actions see; RequireSecrets checks it where it is read.
+			if s.Required && !s.Secret() {
+				return nil, fmt.Errorf("the setting %s is required", s.Key)
+			}
+			continue
+		}
+		if err := s.check(v); err != nil {
+			return nil, fmt.Errorf("the setting %s: %w", s.Key, err)
+		}
+		out[s.Key] = v
+	}
+	for k := range values {
+		if !known[k] {
+			return nil, fmt.Errorf("%s has no setting %q", r.Name, k)
+		}
+	}
+	return out, nil
+}
+
+// RequireSecrets checks the secret values: each given one is valid and each required one is there.
+func (r Recipe) RequireSecrets(secret map[string]string) error {
+	for _, s := range r.Settings {
+		if !s.Secret() {
+			continue
+		}
+		v := secret[s.Key]
+		if v == "" && s.Required {
+			return fmt.Errorf("the setting %s is required", s.Key)
+		}
+		if v != "" {
+			if err := s.check(v); err != nil {
+				return fmt.Errorf("the setting %s: %w", s.Key, err)
+			}
+		}
+	}
+	return nil
+}
+
+// SplitSecrets separates the secret values, for the vault, from the rest, for the state file.
+func (r Recipe) SplitSecrets(values map[string]string) (plain, secret map[string]string) {
+	plain, secret = map[string]string{}, map[string]string{}
+	for _, s := range r.Settings {
+		if v, ok := values[s.Key]; ok {
+			if s.Secret() {
+				secret[s.Key] = v
+			} else {
+				plain[s.Key] = v
+			}
+		}
+	}
+	return plain, secret
+}
+
+// SecretStore is the part of the vault of the host service that recipes use.
+type SecretStore interface {
+	Set(name, value string) error
+	Value(name string) (string, error)
+}
+
+// SecretName is the name under which the secret setting key of the recipe lives in the vault.
+func SecretName(recipe, key string) string { return "recipe-" + recipe + "-" + key }
+
+// StoreSecrets writes the secret values into the vault; the values appear in no error.
+func (r Recipe) StoreSecrets(store SecretStore, secret map[string]string) error {
+	for _, s := range r.Settings {
+		if v, ok := secret[s.Key]; ok && s.Secret() {
+			if err := store.Set(SecretName(r.Name, s.Key), v); err != nil {
+				return fmt.Errorf("store the secret setting %s: %w", s.Key, err)
+			}
+		}
+	}
+	return nil
+}

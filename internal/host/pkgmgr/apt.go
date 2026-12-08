@@ -106,3 +106,23 @@ func (apt) ListUpdated(env Env) time.Time {
 	}
 	return time.Time{}
 }
+
+// Installed reads the dpkg database, one package at a time because dpkg-query fails for an unknown name and
+// the Env keeps no output of a failed call. A package counts as installed only in the state "install ok
+// installed", not when it is removed with its configuration left or half installed.
+func (apt) Installed(ctx context.Context, env Env, names []string) (map[string]string, error) {
+	out := map[string]string{}
+	for _, n := range names {
+		raw, err := env.Run(ctx, "dpkg-query", "-W", "-f=${Status}\t${Version}", "--", n)
+		if err != nil {
+			if strings.Contains(err.Error(), "no packages found matching") {
+				continue
+			}
+			return nil, err
+		}
+		if st, ver, ok := strings.Cut(string(raw), "\t"); ok && st == "install ok installed" {
+			out[n] = ver
+		}
+	}
+	return out, nil
+}

@@ -16,7 +16,17 @@ const (
 	OpUpgradeAll Operation = "upgrade"
 	// OpUpgradeSecurity installs the updates of the named packages only, and never installs a new package.
 	OpUpgradeSecurity Operation = "upgrade-security"
+	// OpInstall installs the named packages that are not installed yet. A package that is installed already
+	// is never upgraded by it.
+	OpInstall Operation = "install"
+	// OpRemove removes the named packages and keeps their configuration files.
+	OpRemove Operation = "remove"
 )
+
+// needsPackages reports whether op acts on named packages.
+func (op Operation) needsPackages() bool {
+	return op == OpUpgradeSecurity || op == OpInstall || op == OpRemove
+}
 
 // LockWait is how long a command waits for another package manager run to finish before it gives up.
 const LockWait = 10 * time.Minute
@@ -42,7 +52,7 @@ func Commands(env Env, op Operation, packages []string) (backend string, argv []
 	if be == nil {
 		return "", nil, ErrUnsupported
 	}
-	if op == OpUpgradeSecurity {
+	if op.needsPackages() {
 		if len(packages) == 0 || len(packages) > MaxPackages {
 			return "", nil, fmt.Errorf("name between 1 and %d packages", MaxPackages)
 		}
@@ -75,6 +85,11 @@ func (apt) Commands(op Operation, packages []string) ([][]string, error) {
 		argv = append(append(argv, install...), "upgrade")
 	case OpUpgradeSecurity:
 		argv = append(append(append(argv, install...), "install", "--only-upgrade"), packages...)
+	case OpInstall:
+		// "--" ends the options, so that no name can act as one.
+		argv = append(append(append(argv, install...), "install", "--no-upgrade", "--"), packages...)
+	case OpRemove:
+		argv = append(append(append(argv, install...), "remove", "--"), packages...)
 	default:
 		return nil, fmt.Errorf("unknown operation %q", op)
 	}

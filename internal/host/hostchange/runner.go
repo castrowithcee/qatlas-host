@@ -140,6 +140,31 @@ func (r *Runner) Undo(ctx context.Context, journalID string) (Result, error) {
 	return res, nil
 }
 
+// capture records the previous state and then lets the plan fix the commands that depend on it (Plan.Resolve).
+// An error means nothing was changed.
+func (j *job) capture(ctx context.Context, scrub func(string) string) (prev json.RawMessage, err error) {
+	if j.plan.Capture != nil {
+		if prev, err = j.plan.Capture(ctx); err != nil {
+			if ref, ok := isRefusal(err); ok {
+				return nil, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override}
+			}
+			return nil, fmt.Errorf("record the previous state: %s", scrub(err.Error()))
+		}
+	}
+	if j.plan.Resolve == nil {
+		return prev, nil
+	}
+	if j.plan.Commands, err = j.plan.Resolve(ctx); err != nil {
+		return nil, fmt.Errorf("resolve the commands: %s", scrub(err.Error()))
+	}
+	for _, c := range j.plan.Commands {
+		if err := validateCommand(c); err != nil {
+			return nil, err
+		}
+	}
+	return prev, nil
+}
+
 type job struct {
 	action     string
 	args       []string
@@ -173,15 +198,12 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	var prev json.RawMessage
-	if j.plan.Capture != nil {
-		if prev, err = j.plan.Capture(ctx); err != nil {
-			if ref, ok := isRefusal(err); ok {
-				return Result{}, &RefusedError{Msg: scrub(ref.Msg), Override: ref.Override}
-			}
-			return Result{}, fmt.Errorf("record the previous state: %s", scrub(err.Error()))
-		}
+	ctx = withEntryID(ctx, id)
+	prev, err := j.capture(ctx, scrub)
+	if err != nil {
+		return Result{}, err
 	}
+	scrub = scrubber(j.plan.Commands, j.plan.Redact, j.secret)
 	e := Entry{
 		ID: id, Time: now, Action: j.action, Args: j.args, Sentence: j.plan.Sentence,
 		Commands: displays(j.plan.Commands), Result: ResultPending, SudoUID: r.SudoUID,
