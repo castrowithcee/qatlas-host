@@ -192,3 +192,14 @@ func writeNewFile(dir int, name string, content []byte, meta fileMeta, ops fileO
 	}
 	return nil
 }
+
+// runStationStep runs a built-in step on the key file of the control station account.
+func runStationStep(c Command) error {
+	switch {
+	case c.Argv[0] == stepStationRemove && len(c.Argv) == 2:
+		return runStationRemove(c.Argv[1], systemFileOps)
+	case c.Argv[0] == stepStationInvite && len(c.Argv) == 4:
+		return runStationInvite(c.Argv[1], c.Argv[2], c.Argv[3], systemFileOps)
+	}
+	return fmt.Errorf("built-in step %s has the wrong arguments", c.Argv[0])
+}

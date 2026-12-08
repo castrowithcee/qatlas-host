@@ -29,7 +29,7 @@ func stationKeys() []kittui.Action {
 }
 
 const (
-	formStationInvite formKind = formUserLock + 1
+	formStationInvite formKind = formHostACL + 1
 	formStationPair   formKind = formStationInvite + 1
 )
 

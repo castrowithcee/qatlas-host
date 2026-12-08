@@ -102,6 +102,7 @@ var keyNotes = []keyNote{
 	{actCheckProbe, "Asks the container of the stack once for the chosen suggested check and shows only the status and whether the texts were found.", "Fragt den Container des Stacks einmal mit der gewählten vorgeschlagenen Prüfung ab und zeigt nur den Status und ob die Texte gefunden wurden."},
 	{actRemoveSettings, "Removes all settings of the stack after asking.", "Entfernt alle Einstellungen des Stacks, nach Rückfrage."},
 	{actVault, "Sets up the vault that encrypts the credentials of the host, opens a locked one or changes it.", "Richtet den Tresor ein, der die Zugangsdaten des Hosts verschlüsselt, öffnet einen gesperrten oder ändert ihn."},
+	{actACL, "Gives one more user or group rights to the folder, changes them or removes them.", "Gibt einem weiteren Benutzer oder einer Gruppe Rechte am Ordner, ändert sie oder entfernt sie."},
 	{actHookAdd, "Adds a command that runs at a step of the stack's update.", "Fügt einen Befehl hinzu, der bei einem Schritt des Stack-Updates läuft."},
 	{actHookRemove, "Removes the chosen command.", "Entfernt den gewählten Befehl."},
 	{actGrantAdd, "Allows a user to run an action on the stack.", "Erlaubt einem Benutzer, eine Aktion auf dem Stack auszuführen."},

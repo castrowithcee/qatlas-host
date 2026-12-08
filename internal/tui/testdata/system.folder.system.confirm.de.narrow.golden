@@ -2,7 +2,7 @@
   ‹+1 2 Stacks 3 Läufe 4 Einstellungen 5 Container 6 Vorschläge[7 System]       
   Benutzer Gruppen(Ordner)Vorschläge Änderungen Protokoll Updates +2›           
 ────────────────────────────────────────────────────────────────────────────────
-                                                                    [ e ändern ]
+                                                [ a Zugriffsliste ] [ e ändern ]
 ╭─ /etc/demo ──────────────────────────────────────────────────────────────────╮
 │ Art: O╔═ Host ändern ════════════════════════════════════════════════╗       │
 │ Besitz║ ⚠ /etc/demo ändern: Besitzer cleo, Gruppe media. Der         ║       │
@@ -15,10 +15,10 @@
         ║ rückgängig machen.                                           ║        
         ║ $ chown -- cleo:media /etc/demo                              ║        
         ║ $ chmod -- u=rwX,g=rX,o= /etc/demo                           ║        
+        ║ $ [builtin] folder-acl-group /etc/demo once                  ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
 ? Hilfe  k Aktionen                                                             
