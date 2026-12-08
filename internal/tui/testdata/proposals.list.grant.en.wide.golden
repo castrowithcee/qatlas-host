@@ -1,5 +1,5 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   1 ◉ Overview   2 ▤ Stacks   3 ▶ Runs   4 ⚙ Settings   5 ▦ Containers  [6 ◈ Proposals]  7 ◎ System                    
+   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   KIND            FROM  REASON  SUBMITTED    EXPIRES      STATE                                                         
   ─────────────────────────────────────────────────────────────                                                         
@@ -36,5 +36,5 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-enter details  / search  m menu  R reload  1-7 area  q quit  ? help  k actions                           ↑/↓ choose  1/1
+warning: 1 open proposal waits for you. Open Proposals from the menu (m) to review it.                                  
+enter details  / search  m menu  R reload  q quit  ? help  k actions                                     ↑/↓ choose  1/1

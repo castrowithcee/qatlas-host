@@ -31,7 +31,7 @@ Auf jeder Zeile:
 - {update} sucht nach einem neueren qhost und installiert es nach einer Frage über sudo. Die Oberfläche bietet danach das Beenden an und muss neu gestartet werden.
 - {search} filtert die Liste. {reload} liest sie neu.
 - {setupdeploy} richtet einen Deploy-Dienst ein oder öffnet die Befunde für einen, der nicht antwortet.
-- {area} wechselt den Bereich.
+- {menu} wechselt den Bereich.
 
 In der Dateiansicht eines Ordners, geöffnet mit {files}:
 

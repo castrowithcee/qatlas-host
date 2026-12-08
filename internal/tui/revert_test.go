@@ -22,7 +22,7 @@ func revertModel(t *testing.T, lang i18n.Lang, width int, deadline time.Time) (*
 	m.orders = func() ([]roothelper.OpenOrder, error) {
 		return []roothelper.OpenOrder{{ID: revertID, Made: time.Date(2026, 10, 30, 14, 50, 0, 0, time.UTC), At: deadline}}, nil
 	}
-	send(m, "1")
+	send(m, "go:overview")
 	drain(m, m.readRevert())
 	return m, f
 }

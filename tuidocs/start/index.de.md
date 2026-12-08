@@ -6,7 +6,7 @@ keywords: [Bereiche, Hilfe, Suche]
 
 Die Oberfläche hat für jede Aufgabe einen Bereich: Übersicht, Stacks, Läufe, Einstellungen, Container, Vorschläge und System.
 
-- {area} wechselt zwischen den Bereichen. {command} und der Name eines Bereichs öffnet ihn. Jeder Befehl ist entweder `go`, er öffnet nur etwas wie einen Bereich, einen Unterreiter oder eine Ansicht, oder `do`, er löst etwas aus oder schaltet es um. Das Präfix ist beim Tippen freiwillig: `go ` oder `do ` vor dem Text begrenzt die Liste auf diese Art, und der bloße Name findet wie bisher. In Einstellungen und System öffnet `go` auch einen Unterreiter, etwa `go einstellungen zugangsdaten`.
+- {left} und {right} auf der Reiterzeile wechseln zwischen den Bereichen. {command} und der Name eines Bereichs öffnet ihn. Jeder Befehl ist entweder `go`, er öffnet nur etwas wie einen Bereich, einen Unterreiter oder eine Ansicht, oder `do`, er löst etwas aus oder schaltet es um. Das Präfix ist beim Tippen freiwillig: `go ` oder `do ` vor dem Text begrenzt die Liste auf diese Art, und der bloße Name findet wie bisher. In Einstellungen und System öffnet `go` auch einen Unterreiter, etwa `go einstellungen zugangsdaten`.
 - Die Details eines Stacks sind eine Ansicht, kein Bereich: {enter} öffnet sie in Stacks, {stackdetail} in Container und Läufe.
 - {help} oder {help.f9} öffnet die Hilfe des Bildschirms. Zurück schließt sie und führt zum Bildschirm, den du verlassen hast.
 - {help.outline} öffnet die Übersicht und {search} die Suche.

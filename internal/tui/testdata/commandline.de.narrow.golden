@@ -1,13 +1,13 @@
 ◆ ╔═ Befehle ════════════════════════════════════════╗.3
   ║ : Befehl suchen oder ausführen…                  ║  
 ──║                                                  ║──
-  ║ > go übersicht      Den Bereich Übersicht öff… 1 ║ ]
-  ║   go stacks         Den Bereich Stacks öffnen  2 ║E 
-  ║   go läufe          Den Bereich Läufe öffnen   3 ║──
-> ║   go einstellungen  Den Bereich Einstellungen… 4 ║u…
-  ║   go container      Den Bereich Container öff… 5 ║  
-  ║   go vorschläge     Den Bereich Vorschläge öf… 6 ║  
-  ║   go system         Den Bereich System öffnen  7 ║er
+  ║ > go übersicht      Den Bereich Übersicht öffn…  ║ ]
+  ║   go stacks         Den Bereich Stacks öffnen    ║E 
+  ║   go läufe          Den Bereich Läufe öffnen     ║──
+> ║   go einstellungen  Den Bereich Einstellungen …  ║u…
+  ║   go container      Den Bereich Container öffn…  ║  
+  ║   go vorschläge     Den Bereich Vorschläge öff…  ║  
+  ║   go system         Den Bereich System öffnen    ║er
   ║ 1-7 von 105                                      ║  
   ║                                                  ║u…
   ║ enter Öffnen oder bestätigen  esc Zurück         ║  

@@ -1,5 +1,5 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
+   Overview   Stacks   Runs   Settings   Containers  [Proposals]  System        
 ────────────────────────────────────────────────────────────────────────────────
                                          [ e expiry ] [ N reject ] [ A approve ]
   standing grant                                                          p-0020
@@ -21,4 +21,4 @@
     backup of the stack: set up                                                 
     health check of the stack: not set up                                       
     !! An update started with this grant commits and pushes to the source of the
-esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/20
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/20

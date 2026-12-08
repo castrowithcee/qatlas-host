@@ -123,7 +123,7 @@ func goldenUpdateProposal(t *testing.T, prefix string, keys ...string) {
 				m := proposalModel(t, lang, updVersionBackend(updVersionContent("2.1.0", commitA)), false, dim[0], dim[1])
 				m.euid = func() int { return 1000 }
 				m.root = (&fakeRoot{}).hook()
-				send(m, "6", "enter")
+				send(m, "go:proposals", "enter")
 				send(m, keys...)
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])

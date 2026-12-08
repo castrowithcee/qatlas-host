@@ -94,7 +94,7 @@ func TestGoldenProposalsViewStackAction(t *testing.T) {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m := proposalModel(t, lang, stackActionBackend(), true, dim[0], dim[1])
-				send(m, "6")
+				send(m, "go:proposals")
 				for range stackActionFirstRow + len(control.StackActions) - 1 {
 					send(m, "down")
 				}

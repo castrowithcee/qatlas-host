@@ -17,7 +17,7 @@ func newSubtabModel(t *testing.T) *Model {
 func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
 	m := newSubtabModel(t)
 	m.setZone(kittui.ZoneTabs)
-	send(m, "4") // the digit shows the area on its first page, the form
+	send(m, "go:settings") // the digit shows the area on its first page, the form
 	wantZone(t, m, kittui.ZoneForm)
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneSubtabs)
@@ -78,7 +78,7 @@ func TestEnterAndTabLeadFromTheSubtabLineIntoThePage(t *testing.T) {
 func TestTheSubtabIsKeptWhileTheAreaIsLeft(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toCreds...)
-	send(m, "2", "4")
+	send(m, "go:stacks", "go:settings")
 	if m.set.page != pageCreds {
 		t.Fatalf("page %q", m.set.page)
 	}

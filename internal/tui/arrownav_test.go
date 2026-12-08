@@ -71,9 +71,9 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 
 func TestUpInTheFirstRowLeadsToTheTabLine(t *testing.T) {
 	for name, keys := range map[string][]string{
-		"stacks":     {"2"},
-		"runs":       {"3"},
-		"containers": {"5"},
+		"stacks":     {"go:stacks"},
+		"runs":       {"go:runs"},
+		"containers": {"go:containers"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
@@ -112,7 +112,7 @@ func TestUpInAnEmptyListLeadsToTheTabLine(t *testing.T) {
 	b := containersBackend()
 	b.containers = control.ContainerListResult{}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
-	send(m, "5", "up")
+	send(m, "go:containers", "up")
 	wantZone(t, m, kittui.ZoneTabs)
 }
 
@@ -133,7 +133,7 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	wantZone(t, m, kittui.ZoneTabs)
 
 	m = newTestModel(t, i18n.English, containersBackend(), ctWide, goldenRows)
-	send(m, "5", "enter")
+	send(m, "go:containers", "enter")
 	if !m.ctv.open {
 		t.Fatal("no container view")
 	}
@@ -165,7 +165,7 @@ func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
 	for name, area := range map[string]struct {
 		key  string
 		area kittui.AreaID
-	}{"stacks": {"2", areaStacks}, "runs": {"3", areaRuns}, "containers": {"5", areaContainers}, "settings": {"4", areaSettings}} {
+	}{"stacks": {"go:stacks", areaStacks}, "runs": {"go:runs", areaRuns}, "containers": {"go:containers", areaContainers}, "settings": {"go:settings", areaSettings}} {
 		t.Run(name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
 			send(m, area.key, "esc")
@@ -189,7 +189,7 @@ func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
 
 func TestEscClearsAFilterBeforeItLeadsToTheTabLine(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "3", "/", "x", "enter")
+	send(m, "go:runs", "/", "x", "enter")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
 	wantZone(t, m, kittui.ZoneRows)
@@ -206,7 +206,7 @@ func TestDrillDownLevelsKeepTheirEsc(t *testing.T) {
 	if m.area != areaStacks {
 		t.Fatalf("detail: area %s", m.area)
 	}
-	send(m, "3", "enter")
+	send(m, "go:runs", "enter")
 	if !m.log.open {
 		t.Fatal("no run log")
 	}

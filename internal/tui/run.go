@@ -75,7 +75,21 @@ func PrefsSchema() (uiprefs.Schema, error) {
 		ids = append(ids, string(a.ID))
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
-		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true, ReleaseCheck: true}, nil
+		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true, ReleaseCheck: true,
+		Rewrite: dropAreaBinding}, nil
+}
+
+// dropAreaBinding takes the binding of the former action "area", which switched the areas by digit, out of a
+// stored file, so it loads without a warning. An empty keys section goes with it.
+func dropAreaBinding(raw map[string]any) {
+	keys, ok := raw["keys"].(map[string]any)
+	if !ok {
+		return
+	}
+	delete(keys, "area")
+	if len(keys) == 0 {
+		delete(raw, "keys")
+	}
 }
 
 // requestContext is the context of every request of the interface: it claims the origin tui, a terminal and no

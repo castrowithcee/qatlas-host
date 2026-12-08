@@ -1,5 +1,5 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   1 ◉ Übersicht  [2 ▤ Stacks]  3 ▶ Läufe   4 ⚙ Einstellungen   5 ▦ Container   6 ◈ Vorschläge   7 ◎ System             
+   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
   (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                [ G Registries prüfen ] [ s Einstellungen entfernen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
@@ -40,7 +40,7 @@
 ╰───────────────────║                                  Stacks in diesen.                           ║───────────────────╯
 ╭─ Geheimnisse ─────║   Netz                                                                       ║───────────────────╮
 │ API_SIGNING_KEY   ║   +          Netz beitreten      Lässt einen Dienst des Stacks seinem Netz   ║                   │
-│ DB_PASSWORD       ║ 1-17 von 28                                                                  ║                   │
+│ DB_PASSWORD       ║ 1-17 von 27                                                                  ║                   │
 ╰───────────────────║                                                                              ║───────────────────╯
 ╭─ Webhooks ────────║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║───────────────────╮
 │ Kein Webhook-Empfä╚══════════════════════════════════════════════════════════════════════════════╝                   │

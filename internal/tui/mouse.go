@@ -130,7 +130,7 @@ func (m *Model) formClick(form *kittui.Form, res kittui.MouseResult) tea.Cmd {
 }
 
 // mouse acts on one mouse event. A click takes the way of the key it stands for, so the mouse can never do more
-// than a key does; a click on an area tab shows the area directly, as a digit typed into a field would be text.
+// than a key does; a click on an area tab shows the area directly, as a letter typed into a field would be text.
 func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 	res := m.mouseMap.Handle(msg)
 	if !res.Handled {
@@ -191,7 +191,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 }
 
 // areaClick shows an area for a click on its tab, a choice of the path overlay and the command of the area. It
-// never presses the digit of the area: a focused text field would take that as typing.
+// never presses a key for the area: a focused text field would take that as typing.
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
 	m.sel.Clear()
 	m.notice, m.result, m.keep = "", "", ""

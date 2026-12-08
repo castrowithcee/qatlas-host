@@ -1,5 +1,5 @@
 ◆ qhost                                                       v1.2.3  [esc] back
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
+   Overview   Stacks   Runs   Settings   Containers  [Proposals]  System        
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   data directories                                                        p-0021
@@ -21,4 +21,4 @@
       data/db  container user 999:999, host owner 999:999                       
       logs  owner 999:999                                                       
     No existing directory is changed and nothing outside the stack folder is    
-esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/22
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/22

@@ -80,7 +80,7 @@ func TestLineAndOverviewShowTheSameValuesAfterEveryMeasurement(t *testing.T) {
 	f.emit <- gpuSample()
 	take(t, m, sent)
 	// The overview reads the same measurement, on the page where the stream is already open.
-	send(m, "1")
+	send(m, "go:overview")
 	if n, _ := f.counts(); n != 1 || m.ov.usage.cur == nil || *m.ov.usage.cur.CPUPercent != 42 {
 		t.Fatalf("overview: %d streams, cur %v", n, m.ov.usage.cur)
 	}
@@ -95,7 +95,7 @@ func TestLineAndOverviewShowTheSameValuesAfterEveryMeasurement(t *testing.T) {
 		t.Fatalf("after the next measurement: line %q, overview %v", lineText(m, "cpu"), *m.ov.usage.cur.CPUPercent)
 	}
 	// The stream does not follow the page, and the own chain stays off.
-	send(m, "2")
+	send(m, "go:stacks")
 	if n, _ := f.counts(); n != 1 || m.usage.on || *calls != 1 {
 		t.Fatalf("on a page: %d streams, on %v, %d own measurements", n, m.usage.on, *calls)
 	}
@@ -118,7 +118,7 @@ func TestWithoutAServiceTheLineMeasuresItself(t *testing.T) {
 	m.usage.sample = func(ctx context.Context) (hostmetrics.Snapshot, error) { calls++; return fixedSample(7, 7, 7)(ctx) }
 	m.prefs.UsageLine = true
 	drain(m, m.usageCmd())
-	send(m, "1")
+	send(m, "go:overview")
 	timersOf[m].fire(t, m)
 	if calls < 2 || !m.usage.on || lineText(m, "network") == "" || m.ov.usage.shown {
 		t.Fatalf("%d own measurements, on %v, network %q, stream wanted %v", calls, m.usage.on, lineText(m, "network"), m.ov.usage.shown)
@@ -190,9 +190,9 @@ func TestNoLineAndNoOverviewMeasureNothingAndOpenNoStream(t *testing.T) {
 		t.Fatalf("%d streams, %d own measurements, on %v, values %v", n, *calls, m.usage.on, m.usage.values)
 	}
 	// The overview alone opens the stream and leaving it closes the stream again.
-	send(m, "1")
+	send(m, "go:overview")
 	waitFor(t, f.started, "the stream for the overview")
-	send(m, "2")
+	send(m, "go:stacks")
 	waitFor(t, f.stopped, "the stream to close")
 	if *calls != before || m.usage.on {
 		t.Fatal("the own source measured without a line")

@@ -19,4 +19,4 @@ Ein kleines Terminal gibt Teile in fester Reihenfolge auf: zuerst die letzten L�
 
 - {enter} auf einer Karte öffnet ihren Bereich. Auf einem Stack oder Lauf öffnet es die Stack-Details. {back} führt von dort zurück in die Übersicht, auf dieselbe Zeile, und in einem Bereich, den du aus einer Karte geöffnet hast, an der Stelle, an der es sonst zur Reiterzeile führt. Wer den Bereich anders wechselt, vergisst, woher er kam.
 - {up}, {down}, {left}, {right}, {first} und {last} bewegen die Auswahl, die mit ">" und einem Rahmen markiert ist. {up} auf der ersten Zeile führt zur Reiterzeile, {down} oder {enter} von dort in den Inhalt. Ein Klick wählt eine Karte oder Zeile, ein Klick auf die gewählte öffnet sie.
-- {reload} liest den Dienst neu, {area} wechselt den Bereich.
+- {reload} liest den Dienst neu, {menu} wechselt den Bereich.

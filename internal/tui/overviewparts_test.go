@@ -18,7 +18,7 @@ const overviewRows = 40
 func overviewModel(t *testing.T, lang i18n.Lang, width, rows int) *Model {
 	t.Helper()
 	m := newTestModel(t, lang, demoBackend(), width, rows)
-	send(m, "1")
+	send(m, "go:overview")
 	return m
 }
 
@@ -113,7 +113,7 @@ func TestEscKeepsItsOtherMeaningBeforeItLeadsBack(t *testing.T) {
 
 func TestAnotherChangeOfAreaForgetsTheOrigin(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
-	send(m, "enter", "3")
+	send(m, "enter", "go:runs")
 	if m.area != areaRuns || m.ov.from != "" {
 		t.Fatalf("area %s from %q", m.area, m.ov.from)
 	}
@@ -166,7 +166,7 @@ func TestAClickMarksAnItemAndASecondOneOpensIt(t *testing.T) {
 
 func TestServicesNameEachDeployServiceAndRunsPutTheActiveFirst(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesDown(), wideWidth, overviewRows)
-	send(m, "1")
+	send(m, "go:overview")
 	var got []string
 	for _, l := range m.overviewData().services {
 		got = append(got, l.label+"="+l.word)

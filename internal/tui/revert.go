@@ -60,7 +60,7 @@ func (m *Model) noteRevert(read bool) {
 	o, now := m.rev.list[0], m.now()
 	text := m.text.Lookup(textRevertNoticeNow)
 	if o.At.After(now) {
-		text = m.text.Lookup(textRevertNotice, o.At.In(m.loc).Format(lastRunLayout), m.areaKey(areaOverview))
+		text = m.text.Lookup(textRevertNotice, o.At.In(m.loc).Format(lastRunLayout))
 	}
 	text = m.text.Lookup(kittui.TextWarning, text)
 	if m.notice != "" {

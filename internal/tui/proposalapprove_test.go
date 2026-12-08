@@ -22,7 +22,7 @@ func approveBackend() *fakeBackend {
 func proposalOpen(t *testing.T, b *fakeBackend, root bool, row int) *Model {
 	t.Helper()
 	m := proposalModel(t, i18n.English, b, root, 120, 40)
-	send(m, "6")
+	send(m, "go:proposals")
 	for range row {
 		send(m, "down")
 	}
@@ -291,7 +291,7 @@ func TestProposalDecidedProposalOffersNoKeys(t *testing.T) {
 }
 
 func TestGoldenProposalApproveFilesQuestion(t *testing.T) {
-	goldenProposals(t, "proposals.approve.files", true, "6", "enter", "A")
+	goldenProposals(t, "proposals.approve.files", true, "go:proposals", "enter", "A")
 }
 
 func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
@@ -300,7 +300,7 @@ func TestGoldenProposalApproveCloneFinalQuestion(t *testing.T) {
 			t.Run(name+"."+size, func(t *testing.T) {
 				b := approveBackend()
 				m := proposalModel(t, lang, b, true, dim[0], dim[1])
-				send(m, "6", "down", "enter", "A", "y", "f2", "y")
+				send(m, "go:proposals", "down", "enter", "A", "y", "f2", "y")
 				screen := m.render()
 				checkScreen(t, screen, dim[0], dim[1])
 				checkGolden(t, "proposals.approve.clone."+name+"."+size+".golden", screen+"\n")

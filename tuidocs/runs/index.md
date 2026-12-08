@@ -17,7 +17,7 @@ The list shows the runs of the deploy service, newest first, with stack, start, 
 - {search} filters the list by what you type. {enter} keeps the filter and {back} clears it.
 - {up}, {down}, {pageup}, {pagedown}, {first} and {last} move the cursor.
 - {reload} reads the runs again.
-- {area} switches to another area.
+- {menu} switches to another area.
 
 A run that is still going shows as running.
 A run that started the stack but whose HTTP check stayed red shows as started, not ready, in the warning colour: nothing was rolled back, and it is not a success.

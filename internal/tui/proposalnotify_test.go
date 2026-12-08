@@ -242,7 +242,7 @@ func TestGoldenProposalsViewNotifyChannel(t *testing.T) {
 		for size, dim := range goldenFormSizes {
 			t.Run(name+"."+size, func(t *testing.T) {
 				m := proposalModel(t, lang, channelBackend(), true, dim[0], dim[1])
-				send(m, "6")
+				send(m, "go:proposals")
 				for range channelMailRow {
 					send(m, "down")
 				}

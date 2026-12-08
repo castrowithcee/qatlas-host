@@ -1,5 +1,5 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  1 Übersicht[2 Stacks]3 Läufe 4 Einstellungen +3›      
+  Übersicht[Stacks]Läufe Einstellungen Container +2›    
 ────────────────────────────────────────────────────────
   222222222222 Update the app image                     
   diff --git a/demo-stack/compose.yaml b/demo-stack/com…

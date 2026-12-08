@@ -2,6 +2,8 @@ package tui
 
 import (
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -9,6 +11,7 @@ import (
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
+	"github.com/castrowithcee/qatlas-kit/uiprefs"
 
 	"github.com/castrowithcee/qatlas-host/internal/client"
 	"github.com/castrowithcee/qatlas-host/internal/control"
@@ -22,7 +25,7 @@ func TestCatalogsAreComplete(t *testing.T) {
 	if err := kittui.CheckCatalogs(catalog()); err != nil {
 		t.Fatal(err)
 	}
-	keys, err := newKeymaps(kittui.CharsetUnicode, len(areaKeys))
+	keys, err := newKeymaps(kittui.CharsetUnicode)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -43,6 +46,21 @@ func TestPrefsSchemaAcceptsTheAreas(t *testing.T) {
 	}
 	if schema.DefaultArea != string(areaOverview) || len(schema.Areas) != len(areas()) || len(schema.Themes) == 0 {
 		t.Fatalf("schema = %+v", schema)
+	}
+}
+
+// A file saved while digit keys switched the areas still names the action; it loads without a warning.
+func TestPrefsWithAStoredAreaBindingLoadWithoutWarning(t *testing.T) {
+	schema, err := PrefsSchema()
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(t.TempDir(), "tui.yaml")
+	if err := os.WriteFile(path, []byte("start: runs\nkeys:\n  area: \"1\"\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got, warnings := uiprefs.Load(path, schema); len(warnings) != 0 || got.Start != "runs" {
+		t.Fatalf("start %q, warnings %v", got.Start, warnings)
 	}
 }
 
@@ -106,13 +124,13 @@ func TestKeysMoveBetweenAreasAndQuit(t *testing.T) {
 	if m.area != areaStacks {
 		t.Fatalf("esc: area %s", m.area)
 	}
-	press(m, "3")
+	press(m, "go:runs")
 	if m.area != areaRuns || !strings.Contains(m.render(), "20261030T140200Z-0000000c") {
-		t.Fatalf("3: area %s\n%s", m.area, m.render())
+		t.Fatalf("runs: area %s\n%s", m.area, m.render())
 	}
-	press(m, "2")
+	press(m, "go:stacks")
 	if m.area != areaStacks {
-		t.Fatalf("2: area %s", m.area)
+		t.Fatalf("stacks: area %s", m.area)
 	}
 	if !isQuit(press(m, "q")) || !isQuit(press(m, "ctrl+c")) {
 		t.Fatal("q and ctrl+c do not quit")

@@ -12,4 +12,4 @@ This list holds the entries a change of the stack can apply to: secrets to delet
 - {enter} chooses the entry under the cursor and opens the question.
 - {back} leaves the list without a change.
 - {reload} reads the stack again.
-- {area} switches to another area.
+- {menu} switches to another area.

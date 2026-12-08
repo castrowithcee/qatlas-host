@@ -1,5 +1,5 @@
 ◆ qhost                                                                                                       [esc] back
-  [1 ◉ Overview]  2 ⚙ Settings   3 ◈ Proposals   4 ◎ System                                                             
+  [◉ Overview]  ⚙ Settings   ◈ Proposals   ◎ System                                                                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Usage                                                                                                                 
   The load of the host cannot be read.                                                                                  
@@ -37,4 +37,4 @@
                                                                                                                         
                                                                                                                         
                                                                                                                         
-m menu  R reload  1-4 area  q quit  ? help  k actions                                                                   
+m menu  R reload  q quit  ? help  k actions                                                                             

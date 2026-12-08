@@ -171,7 +171,7 @@ func TestKeyViewIsForTheMarkedFolderAlone(t *testing.T) {
 	first, second := "/srv/first-example", "/srv/second-example"
 	b := keyBackend(first, second)
 	m := newSettingsModel(t, b)
-	send(m, "2")
+	send(m, "go:stacks")
 	onFolder(t, m, second)
 	send(m, "e")
 	contains(t, m, "stack folder: "+second, "No deploy key yet")
@@ -312,7 +312,7 @@ func TestKeyPageLeavingWithChangesAsksAndDiscards(t *testing.T) {
 	if m.set.form == nil || m.set.form.form.Changed() {
 		t.Fatal("the page did not start again from the saved state")
 	}
-	send(m, "3")
+	send(m, "go:runs")
 	if m.area != areaRuns || m.set.form != nil {
 		t.Fatalf("area %s, form open %v", m.area, m.set.form != nil)
 	}

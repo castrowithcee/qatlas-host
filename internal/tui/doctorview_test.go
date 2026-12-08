@@ -62,7 +62,7 @@ func openDoctorByCommand(m *Model) {
 }
 
 func TestDoctorCommandOpensTheFindingsInEveryArea(t *testing.T) {
-	for _, area := range []string{"1", "2", "3", "4", "5", "6", "7"} {
+	for _, area := range []string{"go:overview", "go:stacks", "go:runs", "go:settings", "go:containers", "go:proposals", "go:system"} {
 		m, _, _ := doctorModel(t, i18n.English, 1000, wideWidth, 30)
 		send(m, area)
 		m.setZone(kittui.ZoneRows)
@@ -94,7 +94,7 @@ func TestDoctorViewLeavesWithBackAndWithAnotherArea(t *testing.T) {
 	}
 	openDoctorByCommand(m)
 	send(m, "esc", "up")
-	send(m, "3")
+	send(m, "go:runs")
 	if m.doctorShown() || m.area != areaRuns {
 		t.Fatal("another area did not replace the findings")
 	}

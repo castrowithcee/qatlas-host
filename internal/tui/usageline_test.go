@@ -49,7 +49,7 @@ func TestGoldenUsageLine(t *testing.T) {
 func TestUsageLineShowsInEveryArea(t *testing.T) {
 	m := usageModel(t, i18n.English, wideWidth, goldenRows)
 	seen := map[kittui.AreaID]bool{}
-	for _, key := range []string{"1", "2", "3", "4", "5", "6", "7"} {
+	for _, key := range []string{"go:overview", "go:stacks", "go:runs", "go:settings", "go:containers", "go:proposals", "go:system"} {
 		send(m, "esc", "esc", key)
 		seen[m.area] = true
 		if lines := strings.SplitN(m.render(), "\n", 3); !strings.Contains(lines[1], "CPU") {

@@ -1,5 +1,5 @@
 ◆ qhost                                                       v1.2.3  [esc] back
-  1 Overview 2 Stacks 3 Runs 4 Settings 5 Containers[6 Proposals]7 System       
+   Overview   Stacks   Runs   Settings   Containers  [Proposals]  System        
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   stack action                                                            p-0024
@@ -21,4 +21,4 @@
     the backup of the run, and a commit that puts the stack folder back is      
     pushed to the branch. That commit counts as failed, so no automatic run     
     starts for it until someone deploys. Without a run in progress the command  
-esc back  m menu  R reload  1-7 area  q quit  ? help  k actions            19/20
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/20
