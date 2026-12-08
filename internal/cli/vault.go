@@ -375,7 +375,7 @@ func noTerminalFailure(err error) error {
 	if errors.Is(err, vault.ErrNoTerminal) {
 		return &cli.Failure{Code: output.CodeUsage, Usage: true, Cause: err,
 			Message:  "the vault asks a person at a terminal, and none is attached",
-			NextStep: "Run the command at a terminal, for example over SSH, or use 'qhost tui' (Settings, Host channels)."}
+			NextStep: "Run the command at a terminal, for example over SSH, or use 'qhost tui' (Platform > Host channels)."}
 	}
 	return &cli.Failure{Code: output.CodeRuntime, Message: "cannot read the value from the terminal", NextStep: "Run the command again.", Cause: err}
 }
@@ -398,7 +398,7 @@ func vaultFailure(remote *control.Error) error {
 	switch remote.Code {
 	case control.CodeVaultLocked:
 		return &cli.Failure{Code: output.CodeVaultLocked, Message: remote.Message, Cause: remote,
-			NextStep: "Open the vault with 'qhost vault unlock' at a terminal, or in 'qhost tui' under Settings, Host channels."}
+			NextStep: "Open the vault with 'qhost vault unlock' at a terminal, or in 'qhost tui' under Platform > Host channels."}
 	case control.CodeNoVault:
 		return &cli.Failure{Code: output.CodeNotFound, Message: remote.Message, Cause: remote,
 			NextStep: "Set the vault up with 'sudo qhost vault setup'."}
