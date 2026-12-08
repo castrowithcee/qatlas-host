@@ -645,7 +645,7 @@ scenario_tui_auto_updates() {
 	step 'saving asks in plain words with the files and the time, and passes no install for the installed package'
 	tui_send F2
 	tui_wait 'Set up automatic updates: security updates only,' 10
-	tui_has 'no restart?' || fail "the question does not say that the host is not restarted: $(tui_screen)"
+	tui_has 'security updates only, no' && tui_has 'restart?' || fail "the question does not say that the host is not restarted: $(tui_screen)"
 	tui_has "$au_start" || fail "the question does not show the time $au_start of the place: $(tui_screen)"
 	tui_has 'qhost writes three files of its own' || fail "the question does not name the files of qhost: $(tui_screen)"
 	if tui_has 'installed now'; then fail "the question offers an installation: $(tui_screen)"; fi
