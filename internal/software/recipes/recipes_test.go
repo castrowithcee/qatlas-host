@@ -32,6 +32,25 @@ func TestTestRecipeIsValidAndUsableWhenAsked(t *testing.T) {
 	}
 }
 
+func TestWorkToolRecipes(t *testing.T) {
+	reg := Default()
+	for _, name := range []string{"fzf", "mc", "micro"} {
+		rec, ok := reg.Get(name)
+		if !ok {
+			t.Fatalf("recipe %s is not registered", name)
+		}
+		if err := rec.Validate(); err != nil {
+			t.Fatal(err)
+		}
+		if rec.InstallableOn("dnf") || !rec.InstallableOn("apt") {
+			t.Fatalf("%s has the wrong backends", name)
+		}
+		if p := rec.Packages(); len(p) != 1 || p[0] != name {
+			t.Fatalf("%s installs %v", name, p)
+		}
+	}
+}
+
 func TestTailscaleRecipe(t *testing.T) {
 	rec, ok := Default().Get(TailscaleRecipeName)
 	if !ok {

@@ -40,7 +40,8 @@ RUN set -eu; \
 	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
-		"restic 0.14.0 $repo/pool/updates" "borgbackup 1.2.4 $repo/pool/updates"; do \
+		"restic 0.14.0 $repo/pool/updates" "borgbackup 1.2.4 $repo/pool/updates" \
+		"fzf 1.0 $repo/pool/updates" "micro 1.0 $repo/pool/updates"; do \
 		set -- $spec; \
 		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
 		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
