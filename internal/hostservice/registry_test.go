@@ -39,6 +39,7 @@ var commandClasses = map[string]control.Class{
 	control.HostUsageHistorySettingsCommand: control.ClassRead,
 	control.HostUsageStreamCommand:          control.ClassRead,
 	control.StationListCommand:              control.ClassRead,
+	control.HostsCommand:                    control.ClassRead,
 	control.ControlRedeemCommand:            control.ClassChange,
 	control.StorageCommand:                  control.ClassRead,
 	control.StorageCleanupCommand:           control.ClassChange,

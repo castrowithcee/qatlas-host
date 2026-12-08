@@ -27,6 +27,7 @@ import (
 	"github.com/castrowithcee/qatlas-kit/redact"
 
 	"github.com/castrowithcee/qatlas-host/internal/admins"
+	"github.com/castrowithcee/qatlas-host/internal/areas"
 	"github.com/castrowithcee/qatlas-host/internal/control"
 	"github.com/castrowithcee/qatlas-host/internal/host/auditlog"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
@@ -96,10 +97,16 @@ func Run(ctx context.Context, log *slog.Logger, cfg Config) error {
 	go func() { defer close(histDone); hist.run(ctx) }()
 	log.Info("host service started")
 	sweepDone := s.startSweep(ctx)
+	s.hosts = &hostWatch{stateDir: cfg.StateDir, areaFile: cmp.Or(cfg.areaFile, areas.FilePath), log: log}
+	if s.hosts.newTick = cfg.hostsTicker; s.hosts.newTick == nil {
+		s.hosts.newTick = realTicker
+	}
+	hostsDone := s.hosts.start(ctx)
 	stationsDone := s.serveStations(ctx, cfg.StationEndpoint)
 	s.serve(ctx, l, false)
 	stationsDone()
 	sweepDone()
+	hostsDone()
 	<-histDone
 	log.Info("host service stopped")
 	return nil
@@ -174,6 +181,8 @@ type server struct {
 	alerts *alertWatch
 	vault  *hostvault.Store
 	redeem redeemState
+	// hosts asks the hosts this instance is coupled to; set before the first request.
+	hosts *hostWatch
 	// recipes are the recipes whose secret settings the vault takes.
 	recipes *recipe.Registry
 
