@@ -131,6 +131,12 @@ scenario_software() {
 	[ "$(software_status)" = foreign ] || fail "software list shows $(software_status) after removing a taken-over tool, want foreign"
 	package_remove_by_hand || fail "cannot remove $test_recipe_package"
 
+	step 'a work tool recipe (mc) installs its package from the local source and removes it again'
+	flat=$(software_apply install mc)
+	[ -n "$(package_version mc)" ] || fail 'mc is not installed after software install mc'
+	flat=$(software_apply remove mc)
+	[ -z "$(package_version mc)" ] || fail 'mc is still installed after software remove mc'
+
 	step 'the action log names the person behind sudo for every recipe change'
 	rows=$(host_audit_rows)
 	for action in recipe.install recipe.configure recipe.remove recipe.take-over; do

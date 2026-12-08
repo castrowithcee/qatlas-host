@@ -35,7 +35,8 @@ RUN set -eu; \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
 	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates" \
+		"fzf 1.0 $repo/pool/updates" "mc 1.0 $repo/pool/updates" "micro 1.0 $repo/pool/updates"; do \
 		set -- $spec; \
 		pkg=$(mktemp -d); mkdir "$pkg/DEBIAN"; \
 		printf 'Package: %s\nVersion: %s\nArchitecture: all\nMaintainer: qhost e2e\nDescription: e2e dummy package\n' "$1" "$2" >"$pkg/DEBIAN/control"; \
@@ -102,7 +103,8 @@ RUN set -eu; \
 	repo=/srv/e2e-rpm; old=/var/lib/qhost-e2e/old; top=$(mktemp -d); \
 	mkdir -p "$repo" "$old"; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo" \
-		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo"; do \
+		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo" "qhost-e2e-recipe 1.0 $repo" \
+		"fzf 1.0 $repo" "mc 1.0 $repo" "micro 1.0 $repo"; do \
 		set -- $spec; \
 		printf 'Name: %s\nVersion: %s\nRelease: 1\nSummary: e2e dummy package\nLicense: MIT\nBuildArch: noarch\n%%description\ne2e dummy package\n%%files\n' \
 			"$1" "$2" >"$top/p.spec"; \

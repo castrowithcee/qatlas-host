@@ -25,3 +25,19 @@ func TestTestRecipeIsValidAndUsableWhenAsked(t *testing.T) {
 		t.Fatalf("%v %v", files, err)
 	}
 }
+
+func TestWorkToolRecipes(t *testing.T) {
+	reg := Default()
+	for _, name := range []string{"fzf", "mc", "micro"} {
+		rec, ok := reg.Get(name)
+		if !ok {
+			t.Fatalf("recipe %s is not registered", name)
+		}
+		if err := rec.Validate(); err != nil {
+			t.Fatal(err)
+		}
+		if p := rec.Packages(); len(p) != 1 || p[0] != name {
+			t.Fatalf("%s installs %v", name, p)
+		}
+	}
+}
