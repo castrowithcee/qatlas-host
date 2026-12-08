@@ -154,6 +154,11 @@ scenario_control_pairing() {
 	cs_id=e2e-hosts
 	out=$(docker exec -u "$admin" "$host" sh -c 'qhost control hosts --output json 2>&1') || fail "control hosts failed: $out"
 	printf '%s' "$out" | tr -d ' \n' | grep -q '"area_control":"off"' || fail "the list does not say that the area control is off: $out"
+	# The installer sets up neither the root helper nor the account of the control stations; the transitions of
+	# the release do, and the host service opens the channel of the account at its next start.
+	out=$(docker exec -u "$admin" "$cp_station" sh -c 'sudo qhost update migrate 2>&1') || fail "the transitions failed on the second host: $out"
+	docker exec "$cp_station" systemctl restart qhost || fail 'cannot restart the host service of the second host'
+	wait_for 'the host service of the second host to serve again' 30 docker exec "$cp_station" sh -c 'qhost --output json status | grep -q "\"host_service\": *\"running\""'
 	cs_token=$(docker exec -u "$admin" "$cp_station" sudo qhost control invite --confirm --output json --address "$cp_station" --id "$cs_id" \
 		2>"$work/invite.err" | jq -r '.token // empty') || fail "the invitation of the second host failed: $(cat "$work/invite.err")"
 	[ -n "$cs_token" ] || fail "the invitation of the second host printed no token: $(cat "$work/invite.err")"
