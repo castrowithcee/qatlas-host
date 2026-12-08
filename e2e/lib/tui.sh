@@ -106,11 +106,26 @@ tui_place() {
 tui_area() {
 	tui_place "$1"
 	tui_tab_click "$tp_icon"
-	# The sub-tab line below is that of the old main point until the click has drawn the new one.
-	tui_wait "[$tp_icon " 10
+	# The sub-tab line below is that of the old main point until the click has drawn the new one. The active tab
+	# is marked by its style alone, so the line under the main point line tells which main point is shown.
+	tui_wait "${1%%/*}" 10 tui_main_shown
 	[ -z "$tp_page" ] || tui_subtab_click "$tp_click_sub" sub-tab
 	tui_send Down
 	sleep 0.3
+}
+
+# tui_main_shown tells whether the main point $1 (host, deployment or platform; any other has no sub-tabs) is
+# shown, by the line under the main point line: the sub-tab line of that main point, which names its first two
+# pages, or the rule under the main point line where the main point has no sub-tabs.
+tui_main_shown() {
+	case $1 in
+	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
+	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
+	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
+	*) tm_want='^─' ;;
+	esac
+	tui_screen | awk -v tab="$tui_icon_overview " '!n && index($0, tab) { n = NR; next } n { print; exit }' |
+		sed 's/^ *//' | grep -qE "$tm_want"
 }
 
 # tui_tab_click clicks the main point whose icon is $1, on its first letter: the icon is the same in both

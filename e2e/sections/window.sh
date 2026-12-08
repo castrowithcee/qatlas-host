@@ -343,9 +343,9 @@ scenario_tui() {
 	tui_wait 'Usage' 10
 	tui_wait 'Attention' 10
 	tui_send Right
-	tui_wait "[$tui_icon_host " 10
+	tui_wait host 10 tui_main_shown
 	tui_send Right
-	tui_wait "[$tui_icon_security " 10
+	tui_wait security 10 tui_main_shown
 	tui_send Right
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
 	tui_wait 'q quit' 10
