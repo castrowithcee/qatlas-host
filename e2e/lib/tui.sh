@@ -39,7 +39,7 @@ tui_menu_open() {
 # tui_area opens the area $1 (overview, stacks, runs, settings, containers, proposals or system) from the menu: m
 # opens it with the mark on the open area, Home goes to its first row and Down walks to the title, in English or
 # German. Enter on an area with pages would only fold it, so there the mark moves on to its first page, which the
-# menu shows unfolded, and Enter opens that page with the focus in the content. The menu must be gone afterwards.
+# menu shows unfolded, and Enter opens that page. The menu must be gone afterwards, and the focus ends in the content.
 tui_area() {
 	case $1 in
 	overview) ta_title='Overview|Übersicht' ta_pages= ;;
@@ -67,6 +67,9 @@ tui_area() {
 		[ "$i" -lt 20 ] || fail "the menu stays open after the choice of the area $1: $(tui_screen)"
 		sleep 0.25
 	done
+	# The choice leaves the focus on the tab line or the sub-tab line; down leads it into the content.
+	tui_send Down
+	sleep 0.3
 }
 
 # tui_system_tab clicks the sub-tab $1 of the System area and leads the focus into its content.
