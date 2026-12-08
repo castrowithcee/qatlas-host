@@ -10,6 +10,8 @@ release_template=$instance_service@.service
 # test_recipe_package is the package of the test recipe in the local package source (see base.Dockerfile). The test
 # release carries the recipe for it; no other build does.
 test_recipe_package=qhost-e2e-recipe
+# test_stack_image is the image of the container test recipe: a small one from the registry of the environment.
+test_stack_image=registry.$domain/demo/app:1.0.0
 
 known_hosts_sum() {
 	docker exec "$host" sh -c 'sha256sum /var/lib/qhost-deploy/known_hosts 2>/dev/null || echo none'
@@ -60,13 +62,15 @@ release_trust() {
 	printf '{"Replace":{"%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" >"$2/overlay.json"
 }
 
-# release_test_recipe adds the test recipe to the release build of the source tree $1: recipes.go with the package
-# of test_recipe_package in the directory $2, and the overlay.json of release_trust extended by it. Only the test
-# releases of the end-to-end tests carry it, never a real release.
+# release_test_recipe adds the test recipes to the release build of the source tree $1: recipes.go with the package
+# of test_recipe_package and the image of test_stack_image in the directory $2, and the overlay.json of
+# release_trust extended by it. Only the test releases of the end-to-end tests carry them, never a real release.
 release_test_recipe() {
-	sed "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
+	sed -e "s|^var testPackage string\$|var testPackage = \"$test_recipe_package\"|" \
+		-e "s|^var testImage string\$|var testImage = \"$test_stack_image\"|" \
 		"$1/internal/software/recipes/recipes.go" >"$2/recipes.go"
 	grep -q "^var testPackage = \"$test_recipe_package\"\$" "$2/recipes.go" || fail "cannot add the test recipe to the build of $1"
+	grep -q "^var testImage = \"$test_stack_image\"\$" "$2/recipes.go" || fail "cannot add the container test recipe to the build of $1"
 	printf '{"Replace":{"%s":"%s","%s":"%s"}}' "$1/internal/release/release.go" "$2/release.go" \
 		"$1/internal/software/recipes/recipes.go" "$2/recipes.go" >"$2/overlay.json"
 }

@@ -31,6 +31,7 @@ host-tui       scenario_tui_service_failed
 host-tui       scenario_tui_network
 software       scenario_software
 docker         scenario_docker
+docker         scenario_software_stack
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
