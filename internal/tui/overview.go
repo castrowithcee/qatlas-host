@@ -30,6 +30,8 @@ func (m *Model) independentView(width, height int) (string, bool) {
 	switch m.area {
 	case areaSystem:
 		return m.systemView(width, height), true
+	case areaSecurity:
+		return m.securityView(width, height), true
 	case areaOverview:
 		return m.overviewView(width, height), true
 	}

@@ -1,5 +1,5 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Put the state of the host in /srv/local-example as one commit on branch main of ssh://git.example.test/ops/local-   
     example.git and push it?                                                                                            

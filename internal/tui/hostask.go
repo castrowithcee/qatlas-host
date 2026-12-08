@@ -53,6 +53,9 @@ type hostAsk struct {
 	then func(applied bool) tea.Cmd
 	// live lets the progress of the command show in the terminal while it runs, as for a package update.
 	live bool
+	// revertAfter, when set, is the deadline (such as 10m) after which the root helper takes the change back unless a new
+	// login confirms it.
+	revertAfter string
 }
 
 // wipe overwrites the secret of the change.
@@ -151,7 +154,11 @@ func (m *Model) askCommands(title kittui.TextID, question, consequence string, i
 // runHostChange runs host apply and shows what it reported. The lists are read again afterwards: the host may
 // have changed even when the run failed and was restored.
 func (m *Model) runHostChange(a hostAsk) tea.Cmd {
-	argv := append([]string{"host", "apply", "--confirm", "--output", "json", "--", a.id}, a.args...)
+	argv := []string{"host", "apply", "--confirm", "--output", "json"}
+	if a.revertAfter != "" {
+		argv = append(argv, "--revert-after", a.revertAfter)
+	}
+	argv = append(append(argv, "--", a.id), a.args...)
 	if a.apply != nil {
 		argv = append([]string{"host"}, a.apply...)
 	}
@@ -199,6 +206,8 @@ func (m *Model) hostResult(r hostReport, a hostAsk) {
 			note = kittui.DialogLine{Text: t.Lookup(textUndoDone, r.JournalID), Style: kittui.StyleHint}
 		case !r.Reversible:
 			note = kittui.DialogLine{Text: t.Lookup(textHostDoneFinal), Style: kittui.StyleHint}
+		case a.revertAfter != "":
+			note = kittui.DialogLine{Text: t.Lookup(textHostDoneBack, r.JournalID, a.revertAfter), Style: kittui.StyleWarn}
 		}
 	case hostchange.ResultRefused:
 		title, note = t.Lookup(textHostRefused, r.Error), kittui.DialogLine{Text: t.Lookup(textHostRefusedNote), Style: kittui.StyleWarn}
