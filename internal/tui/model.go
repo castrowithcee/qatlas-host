@@ -225,7 +225,10 @@ type Model struct {
 	hostReg  *hostchange.Registry
 	// updatesSrc reads the updates of the host; nil reads the real package manager.
 	updatesSrc func(context.Context) (pkgmgr.Overview, error)
-	human      func() int
+	// rebootSrc reads whether the host needs a restart for the Overview; nil reads nothing, as in tests.
+	rebootSrc func() (pkgmgr.Reboot, error)
+	reboot    rebootState
+	human     func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
 	// hostStations reads the control stations of the host service; nil when the interface cannot reach it.
@@ -350,7 +353,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.releaseCmd(), m.releaseTick(), m.sudoArm()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -741,7 +744,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 			if m.saveOpenLog() {
 				return nil
 			}
-		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actACL, actPair,
+		case actFetch, actAdd, actRemove, actEdit, actRename, actCopy, actFiles, actTest, actEnter, actRestore, actRollback, actPromote, actMajor, actDataDirs, actBackup, actCompose, actCheckForm, actRemoveSettings, actHookAdd, actHookRemove, actGrantAdd, actGrantRemove, actNetJoin, actNetLeave, actNetAdopt, actRemote, actSecure, actRekey, actFollow, actFollowHost, actAbort, actTakeMine, actTakeTheirs, actCommitMerge, actMerge, actApprove, actReject, actToggle, actChanges, actCommit, actHistory, actShowCommit, actCancelRun, actStorageClean, actHostReboot, actACL, actPair,
 			actServiceStart, actServiceStop, actServiceRestart, actServiceEnable, actServiceDisable, actUpdatesRefresh, actUpdatesInstall, actUpdatesSecurity:
 			switch m.area {
 			case areaSystem:

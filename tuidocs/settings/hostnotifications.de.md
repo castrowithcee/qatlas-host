@@ -8,6 +8,7 @@ Dieser Reiter listet die Benachrichtigungskanäle des Hosts selbst. Sie gehören
 
 - {up} und {down} wählen einen Kanal.
 - {new} legt einen Kanal an, {edit} ändert den gewählten, {test} sendet eine Testnachricht darüber und {delete} entfernt ihn mit seinen gespeicherten Geheimnissen. Formulare und Fragen sind die von Benachrichtigungen, ebenso die Regel, wann eine Nachricht geht: Wichtiges sofort, der Rest 5 Minuten gesammelt in einer Tabelle, ein Webhook eine Nachricht je Ereignis.
+- Ein Kanal des Hosts kann außer den Ereignissen von Benachrichtigungen auch reboot-required wählen: Der Host braucht einen Neustart, um bereits eingespielte Updates zu nutzen. Es wird einmal für jeden Anlass gesendet, mit den Paketen, die ihn verlangen. Neu gestartet wird unter System, Updates. Ein Kanal, der bisher alle Ereignisse bekam, bekommt weiterhin alle, dieses eingeschlossen.
 - Ohne root zeigt die Frage den Befehl `sudo qhost notify`, der läuft. Ein Vorschlag eines Agenten für einen Kanal des Hosts wird unter System, Vorschläge freigegeben.
 - {reload} liest die Liste neu.
 

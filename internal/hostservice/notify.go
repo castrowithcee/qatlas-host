@@ -152,7 +152,7 @@ func addedChannel(a control.NotifyAddArgs) notifier.Channel {
 		ImmediateEvents: a.ImmediateEvents,
 	}
 	// An event list that is not valid is left for Validate to refuse.
-	if ev, err := notifier.NormalizeEvents(c.Events); err == nil {
+	if ev, err := notifier.NormalizeHostEvents(c.Events); err == nil {
 		c.Events = ev
 	}
 	return c
@@ -167,7 +167,7 @@ func (s *server) notifyAdd(c *call) (any, error) {
 	if err := decodeArgs(c.args, &a); err != nil {
 		return nil, err
 	}
-	ch, err := notifier.Validate(addedChannel(a), &notifier.Secrets{Secret: a.Secret, Key: a.Key})
+	ch, err := notifier.ValidateHost(addedChannel(a), &notifier.Secrets{Secret: a.Secret, Key: a.Key})
 	if err != nil {
 		return nil, invalidChannel(err)
 	}

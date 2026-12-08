@@ -45,8 +45,11 @@ func (m *Model) overviewLayout(d ovData, width, height int, sel string) ovBlock 
 	// The sections in the order they are kept, with the least and the most lines each takes.
 	sizes := [4][2]int{{2, hintFull}, {cardH, cardH}, {svcH, svcH}, {2, runFull}}
 	if !m.deployShown() {
-		// What needs attention and the runs are about stacks; a host without Deployment has neither.
-		sizes[0], sizes[3] = [2]int{}, [2]int{}
+		// The runs are about stacks, and so is what needs attention, except a restart of the host.
+		sizes[3] = [2]int{}
+		if len(d.hints) == 0 {
+			sizes[0] = [2]int{}
+		}
 	}
 	var got [4]int
 	for i, s := range sizes {

@@ -13,7 +13,7 @@ func changedChannel(c notifier.Channel, a control.NotifySetArgs) notifier.Channe
 	if len(a.Events) > 0 {
 		c.Events = a.Events
 		// An event list that is not valid is left for Validate to refuse.
-		if ev, err := notifier.NormalizeEvents(c.Events); err == nil {
+		if ev, err := notifier.NormalizeHostEvents(c.Events); err == nil {
 			c.Events = ev
 			if len(a.ImmediateEvents) == 0 {
 				c.ImmediateEvents = slices.DeleteFunc(slices.Clone(c.ImmediateEvents), func(e string) bool { return !c.Subscribes(e) })
@@ -70,7 +70,7 @@ func (s *server) notifySet(c *call) (any, error) {
 	if a.User != "" && old.User == "" {
 		return nil, control.NewError(control.CodeInvalid, "a user cannot be added to a channel without one: its password cannot be set; remove the channel and add it again")
 	}
-	ch, err := notifier.Validate(changedChannel(old, a), nil)
+	ch, err := notifier.ValidateHost(changedChannel(old, a), nil)
 	if err != nil {
 		return nil, invalidChannel(err)
 	}

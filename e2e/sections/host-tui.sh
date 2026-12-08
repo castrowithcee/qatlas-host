@@ -12,7 +12,8 @@
 # qhost host services lists the service. The access list of a folder gives a test user read through a form, Changes
 # undoes it, and getfacl and the access of the user show both. System > Updates installs the security update of a
 # dummy package and then the rest from the local package source through sudo qhost host apply, and the action log
-# names the administrator.
+# names the administrator. A restart marker of the host shows on the Overview and on System > Updates, and the
+# question of B is cancelled.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1064,4 +1065,43 @@ scenario_free_command_proposal() {
 	as_admin "qhost proposal withdraw $fc_id2 >/dev/null 2>&1" || true
 	docker exec "$host" rm -rf "$fc_dir" "$fc_out"
 	log "scenario: $fc_id ran as $fc_journal behind the switch and cannot be undone"
+}
+
+# scenario_tui_reboot_needed proves the hint of a restart the host needs. With /run/reboot-required and a package
+# list in place the Overview names the package and System > Updates shows it with the button B; B asks with the
+# command and the answer n ends it without a restart. The files are removed at the end, so no later step differs.
+scenario_tui_reboot_needed() {
+	tui_log=$work/tui-reboot-needed-screens.log
+	: >"$tui_log"
+	rn_pkg=e2e-demo-kernel
+	docker exec "$host" sh -ec "printf '*** System restart required ***\n' >/run/reboot-required; printf '%s\n' '$rn_pkg' >/run/reboot-required.pkgs" ||
+		fail 'cannot make the restart marker'
+
+	step 'the Overview names the restart and its package, System > Updates shows the package and the button'
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "Host restart" 15
+	tui_has "$rn_pkg" || fail "the Overview does not name $rn_pkg: $(tui_screen)"
+	tui_send 7
+	tui_wait 'DOCKER' 15
+	tui_system_tab Updates
+	tui_wait "Asked for by: $rn_pkg" 15
+	tui_wait_action 'B restart host' 10
+
+	step 'B asks with the command and n ends it without a restart'
+	tui_send B
+	tui_wait 'Restart the host?' 10
+	tui_has 'shutdown' || fail "the question does not show the command: $(tui_screen)"
+	tui_send n
+	tui_wait_action 'B restart host' 10
+	docker exec "$host" test ! -e /run/systemd/shutdown/scheduled || fail 'a restart was scheduled'
+
+	tui_send Escape
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" rm -f /run/reboot-required /run/reboot-required.pkgs
+	log "scenario: the interface showed the restart of $rn_pkg on the Overview and on Updates and cancelled the question of B"
 }
