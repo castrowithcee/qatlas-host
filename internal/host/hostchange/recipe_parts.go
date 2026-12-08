@@ -39,6 +39,8 @@ type recipeRun struct {
 	entry     *recipe.Entry
 	installed []string
 	removable []string
+	// enableDeploy says the install may set up the deploy service first, which a container recipe needs.
+	enableDeploy bool
 }
 
 // installedByQhost says the state file lists the recipe as installed by qhost, not taken over.

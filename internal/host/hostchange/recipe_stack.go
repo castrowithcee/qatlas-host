@@ -8,6 +8,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
@@ -35,6 +36,10 @@ const (
 	stackStepTimeout = 11 * time.Minute
 
 	secretsFile = "secrets.env"
+
+	// OptionEnableDeploy is the argument of recipe.install that lets a container recipe set up the deploy service
+	// first, when the host has none.
+	OptionEnableDeploy = "--enable-deploy"
 )
 
 // StackService is what the Stack block asks of the deploy service of the system engine. Commit commits those of
@@ -77,8 +82,15 @@ var dockerInstalled = func() bool {
 // SetStackService connects the Stack block to the deploy service; the command line does it at start.
 func SetStackService(s StackService) { stackService = s }
 
+// cutEnableDeploy removes OptionEnableDeploy from the arguments and says whether it was there.
+func cutEnableDeploy(args []string) ([]string, bool) {
+	rest := slices.DeleteFunc(slices.Clone(args), func(a string) bool { return a == OptionEnableDeploy })
+	return rest, len(rest) != len(args)
+}
+
 // stackRun is what the parts of one Stack action learn at capture.
 type stackRun struct {
+	needSetup bool
 	needAdd   bool
 	dirExists bool
 	// existing are the files of the stack that are on the host, for a removal.
@@ -137,7 +149,7 @@ func stackNames(st recipe.Stack) []string {
 	return names
 }
 
-func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]string) ([]recipePart, error) {
+func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]string, enable bool) ([]recipePart, error) {
 	files, names, err := stackOf(rec, "", values)
 	if err != nil {
 		return nil, err
@@ -147,7 +159,7 @@ func (a recipeActions) stackInstallParts(rec recipe.Recipe, values map[string]st
 	if err != nil {
 		return nil, err
 	}
-	parts := []recipePart{stackAddPart(rec.Name, names, run), folder}
+	parts := []recipePart{stackAddPart(rec.Name, names, run, enable), folder}
 	for _, f := range files {
 		p, err := stackFilePart(f)
 		if err != nil {
@@ -186,20 +198,35 @@ func (a recipeActions) stackConfigureParts(rec recipe.Recipe, st recipe.Stack, v
 	return parts, nil
 }
 
-func stackAddPart(name string, files []string, run *stackRun) recipePart {
-	add := []Command{{Argv: []string{qhostProgram, "source", "add", recipe.StackRoot, "--yes"}}}
+func stackAddPart(name string, files []string, run *stackRun, enable bool) recipePart {
+	setup := []Command{
+		{Argv: []string{qhostProgram, "deploy-service", "setup", "--confirm", "--yes"}},
+		{Argv: []string{qhostProgram, "area", "on", "deploy"}},
+	}
+	add := Command{Argv: []string{qhostProgram, "source", "add", recipe.StackRoot, "--yes"}}
+	sentence := fmt.Sprintf("Make %s the local stack folder of the deployment, a Git repository without a remote that only qhost "+
+		"writes to, with 'qhost source add'; the folder is created if it is missing, and nothing happens if it is bound already.", recipe.StackRoot)
+	preview := []Command{add}
+	if enable {
+		sentence = "If the deploy service is not set up, set it up first with 'qhost deploy-service setup' and turn the area deploy on " +
+			"with 'qhost area on deploy'; both stay if this change is undone. " + sentence
+		preview = append(setup, add)
+	}
 	return recipePart{partStackHead, Plan{
-		Sentence: fmt.Sprintf("Make %s the local stack folder of the deployment, a Git repository without a remote that only qhost "+
-			"writes to, with 'qhost source add'; the folder is created if it is missing, and nothing happens if it is bound already.", recipe.StackRoot),
-		Commands: add,
+		Sentence: sentence,
+		Commands: preview,
 		Resolve: func(context.Context) ([]Command, error) {
-			if run.needAdd {
-				return add, nil
+			var cmds []Command
+			if run.needSetup {
+				cmds = append(cmds, setup...)
 			}
-			return nil, nil
+			if run.needAdd {
+				cmds = append(cmds, add)
+			}
+			return cmds, nil
 		},
 		Capture: func(ctx context.Context) (json.RawMessage, error) {
-			if err := run.inspectRoot(ctx, name); err != nil {
+			if err := run.inspectRoot(ctx, name, enable); err != nil {
 				return nil, err
 			}
 			if err := run.inspectDir(name); err != nil {
@@ -219,17 +246,18 @@ func stackAddPart(name string, files []string, run *stackRun) recipePart {
 // inspectRoot refuses what the Stack block needs and the host lacks: Docker, then the deploy service. It then reads
 // the source folder: missing or empty it is created, one that holds only stack folders of a Git repository is
 // qhost's own, and anything else belongs to someone and is not touched.
-func (run *stackRun) inspectRoot(ctx context.Context, name string) error {
+func (run *stackRun) inspectRoot(ctx context.Context, name string, enable bool) error {
 	root := recipe.StackRoot
 	if !dockerInstalled() {
 		return Refusef("%s runs as a container and this host has no Docker engine. Install Docker first with the recipe docker: "+
 			"sudo qhost software install docker. qhost changed nothing", name)
 	}
 	bound, err := stackService.Bound(ctx, root)
-	if err != nil {
-		return Refusef("%s needs the deploy service of qhost, which cannot be asked: %v. If it is not set up, run "+
-			"sudo qhost deploy-service setup and sudo qhost area enable deploy, then try again. qhost changed nothing", name, err)
+	if err != nil && !enable {
+		return Refusef("%s needs the deploy service of qhost, which cannot be asked: %v. If it is not set up, install again with %s: "+
+			"it sets up the deploy service and turns the area deploy on first. qhost changed nothing", name, err, OptionEnableDeploy)
 	}
+	run.needSetup = err != nil
 	info, err := os.Lstat(root)
 	switch {
 	case errors.Is(err, fs.ErrNotExist):
@@ -248,7 +276,7 @@ func (run *stackRun) inspectRoot(ctx context.Context, name string) error {
 		return Refusef("%s exists and holds something qhost did not put there, and qhost keeps its stacks there; "+
 			"move that away, then try again. qhost changed nothing", root)
 	}
-	run.needAdd = !bound
+	run.needAdd = !bound || run.needSetup
 	return nil
 }
 

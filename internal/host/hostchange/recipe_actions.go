@@ -122,16 +122,20 @@ func (a recipeActions) guard(rec recipe.Recipe, run *recipeRun, want func(recipe
 }
 
 func (a recipeActions) planInstall(args []string) (Plan, error) {
+	args, enable := cutEnableDeploy(args)
 	rec, values, err := a.parse(ActionRecipeInstall, args, false)
 	if err != nil {
 		return Plan{}, err
+	}
+	if _, container := rec.Stack(); enable && !container {
+		return Plan{}, Argf("%s is for container recipes only; %s is no container", OptionEnableDeploy, rec.Name)
 	}
 	if be := pkgmgr.BackendName(a.env); be != "" && !rec.InstallableOn(be) {
 		return Plan{}, Refusef("%s cannot be installed on this system: its package is not in the package sources of this system "+
 			"(on RHEL, Rocky Linux and AlmaLinux it is only in EPEL, which qhost does not set up). "+
 			"Install it yourself, then take it over with qhost software take-over %s", rec.Name, rec.Name)
 	}
-	run := &recipeRun{}
+	run := &recipeRun{enableDeploy: enable}
 	var parts []recipePart
 	for _, s := range rec.Steps {
 		ps, err := a.installParts(rec, s, values, run)
@@ -183,7 +187,7 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
 	case recipe.Stack:
-		return a.stackInstallParts(rec, values)
+		return a.stackInstallParts(rec, values, run.enableDeploy)
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
 }

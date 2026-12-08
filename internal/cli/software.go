@@ -238,10 +238,13 @@ func settingLines(rec recipe.Recipe, stored map[string]string) []string {
 // working setup still uses.
 func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secrets *redact.Redactor, verb, action string, settings bool, short string) *cobra.Command {
 	var gate *cobracli.Gate
-	var secretsStdin bool
+	var secretsStdin, enableDeploy bool
 	use, args := verb+" <recipe>", exactlyOne("recipe name")
 	if settings {
 		use = verb + " <recipe> [key=value...] [--secrets-stdin]"
+		if verb == "install" {
+			use += " [--enable-deploy]"
+		}
 		args = cobra.MinimumNArgs(1)
 	}
 	cmd := &cobra.Command{
@@ -249,27 +252,9 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 		Short: short,
 		Args:  args,
 		RunE: func(c *cobra.Command, args []string) error {
-			if err := requireRoot("software " + verb); err != nil {
+			secret, err := givenSecrets(verb, settings, secretsStdin, args, secrets)
+			if err != nil {
 				return err
-			}
-			if err := refuseSecretSettings(args); err != nil {
-				return err
-			}
-			var secret map[string]string
-			if secretsStdin {
-				var err error
-				if secret, err = readSoftwareSecrets(secrets); err != nil {
-					return err
-				}
-			}
-			if rec, ok := softwareEnv.recipes().Get(args[0]); ok && settings {
-				check := rec.CheckSecrets
-				if verb == "install" {
-					check = rec.RequireSecrets
-				}
-				if err := check(secret); err != nil {
-					return usageFailure(err.Error(), "Give the secret settings as a JSON object on standard input with --secrets-stdin.")
-				}
 			}
 			unconfirmed := gate.Run(cobracli.Request{Changes: true}, func() error { return nil })
 			if unconfirmed == nil && len(secret) > 0 {
@@ -283,6 +268,9 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 				// The values are known to this process alone; a step that needs one reads it from the context.
 				c.SetContext(hostchange.WithRecipeSecrets(c.Context(), secret))
 			}
+			if enableDeploy {
+				args = append(args, hostchange.OptionEnableDeploy)
+			}
 			return applyChange(c, program, secrets, append([]string{action}, args...), 0, unconfirmed)
 		},
 	}
@@ -290,8 +278,39 @@ func newSoftwareChangeCommand(program *cobracli.Program, state *notRunning, secr
 		cmd.Flags().BoolVar(&secretsStdin, "secrets-stdin", false,
 			"read the secret settings from standard input as a JSON object of key and value, for the vault of the host service")
 	}
+	if verb == "install" {
+		cmd.Flags().BoolVar(&enableDeploy, "enable-deploy", false,
+			"for a container recipe on a host without a deploy service: set it up first and turn the area deploy on, as part of the change")
+	}
 	gate = program.AddGate(cmd, cobracli.Gates{Change: true})
 	return cmd
+}
+
+// givenSecrets checks root and the arguments of a change and reads the secret settings from standard input when asked.
+func givenSecrets(verb string, settings, secretsStdin bool, args []string, secrets *redact.Redactor) (map[string]string, error) {
+	if err := requireRoot("software " + verb); err != nil {
+		return nil, err
+	}
+	if err := refuseSecretSettings(args); err != nil {
+		return nil, err
+	}
+	var secret map[string]string
+	if secretsStdin {
+		var err error
+		if secret, err = readSoftwareSecrets(secrets); err != nil {
+			return nil, err
+		}
+	}
+	if rec, ok := softwareEnv.recipes().Get(args[0]); ok && settings {
+		check := rec.CheckSecrets
+		if verb == "install" {
+			check = rec.RequireSecrets
+		}
+		if err := check(secret); err != nil {
+			return nil, usageFailure(err.Error(), "Give the secret settings as a JSON object on standard input with --secrets-stdin.")
+		}
+	}
+	return secret, nil
 }
 
 // readSoftwareSecrets reads the secret settings as one JSON object from standard input, never from a terminal,

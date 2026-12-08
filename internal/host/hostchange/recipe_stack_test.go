@@ -88,7 +88,17 @@ func (f *fakeStacks) Stop(_ context.Context, name string) error {
 	return nil
 }
 
-func (w *recipeWorld) sourceAdd() error { return currentFake.add() }
+// qhostCall is what the fake host does for a call of qhost itself.
+func (w *recipeWorld) qhostCall(argv []string) error {
+	if argv[1] == "deploy-service" {
+		currentFake.boundErr = nil // the service runs after its setup
+		return nil
+	}
+	if argv[1] == "source" {
+		return currentFake.add()
+	}
+	return nil
+}
 
 const demoStack = "demo-box"
 
@@ -338,12 +348,51 @@ func TestStackInstallNamesTheDeploymentSetupWhenTheServiceIsOff(t *testing.T) {
 	f.boundErr = errors.New("the deploy service is not running")
 	_, err := w.apply(ActionRecipeInstall, demoStack)
 	var refused *RefusedError
-	if !errors.As(err, &refused) || !strings.Contains(err.Error(), "deploy-service setup") || !strings.Contains(err.Error(), "area enable deploy") ||
-		len(w.calls) != 0 {
+	if !errors.As(err, &refused) || !strings.Contains(err.Error(), OptionEnableDeploy) || len(w.calls) != 0 {
 		t.Fatalf("err %v, calls %v", err, w.calls)
 	}
 	if _, statErr := os.Stat(f.root); statErr == nil {
 		t.Fatal("the source folder was made")
+	}
+}
+
+func TestStackInstallWithEnableDeploySetsUpTheServiceFirst(t *testing.T) {
+	w, f := newStackWorld(t)
+	f.boundErr = errors.New("the deploy service is not running")
+	plan, err := w.runner.Registry.Describe(ActionRecipeInstall, []string{demoStack, OptionEnableDeploy}, nil)
+	if err != nil || !strings.Contains(plan.Sentence, "deploy-service setup") {
+		t.Fatalf("plan: %v %q", err, plan.Sentence)
+	}
+	w.mustApply(ActionRecipeInstall, demoStack, OptionEnableDeploy)
+	var qhost []string
+	for _, c := range w.calls {
+		if strings.HasPrefix(c, qhostProgram) {
+			qhost = append(qhost, strings.TrimPrefix(c, qhostProgram+" "))
+		}
+	}
+	want := []string{"deploy-service setup --confirm --yes", "area on deploy", "source add " + f.root + " --yes"}
+	if strings.Join(qhost, "|") != strings.Join(want, "|") || w.stackFile("compose.yaml") == "" || len(f.commits) != 1 {
+		t.Fatalf("qhost calls %v, commits %v", qhost, f.commits)
+	}
+}
+
+func TestStackInstallWithEnableDeploySkipsASetupThatIsDone(t *testing.T) {
+	w, _ := newStackWorld(t)
+	w.mustApply(ActionRecipeInstall, demoStack, OptionEnableDeploy)
+	for _, c := range w.calls {
+		if strings.Contains(c, "deploy-service") || strings.Contains(c, "area on") {
+			t.Fatalf("the setup ran: %v", w.calls)
+		}
+	}
+}
+
+func TestEnableDeployIsForContainerRecipesOnly(t *testing.T) {
+	w, _ := newStackWorld(t)
+	if _, err := w.apply(ActionRecipeInstall, "demo-tool", OptionEnableDeploy); err == nil {
+		t.Fatal("the option was accepted for a recipe that is no container")
+	}
+	if _, err := w.apply(ActionRecipeConfigure, demoStack, OptionEnableDeploy); err == nil {
+		t.Fatal("configure accepted the option")
 	}
 }
 

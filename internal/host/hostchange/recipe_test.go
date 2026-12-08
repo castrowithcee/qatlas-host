@@ -40,7 +40,7 @@ func (w *recipeWorld) Run(ctx context.Context, c Command) ([]byte, error) {
 	case c.Builtin && (c.Argv[0] == stepStackCommit || c.Argv[0] == stepStackStop || c.Argv[0] == stepStackSecrets):
 		return nil, runStackStep(c)
 	case c.Argv[0] == qhostProgram:
-		return nil, w.sourceAdd()
+		return nil, w.qhostCall(c.Argv)
 	case c.Builtin && c.Argv[0] == stepRecipeState:
 		return nil, runRecipeState(c, fileOps{chown: func(int, int, int) error { return nil }})
 	case c.Builtin:
@@ -425,8 +425,8 @@ func isBlockCommand(c Command) bool {
 	case c.Builtin:
 		return slicesContains([]string{stepFileWrite, stepFileRemove, stepFolderCreate, stepRecipeState, stepTailscaleLogout, stepStackCommit, stepStackStop, stepStackSecrets}, c.Argv[0])
 	case c.Argv[0] == qhostProgram:
-		// the Stack block binds its folder as a source, and nothing else
-		return strings.Join(c.Argv[1:3], " ") == "source add" && len(c.Argv) == 5
+		// the Stack block binds its folder as a source, and with --enable-deploy sets up the service and the area first
+		return slicesContains([]string{"source add", "deploy-service setup", "area on"}, strings.Join(c.Argv[1:3], " "))
 	case c.Argv[0] == "tailscale":
 		// the TailscaleUp block: the key comes on standard input, never as an argument
 		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0
