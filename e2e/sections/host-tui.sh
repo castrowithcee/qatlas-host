@@ -284,15 +284,15 @@ scenario_tui_acl() {
 	tui_system_tab Changes
 	tui_wait 'only root can read' 10
 	tui_send R
-	tui_wait "Change who may use $ta_dir" 60
+	tui_wait "Change the ACLs of $ta_dir" 60
 	i=0
-	until tui_screen | grep "^> " | grep -q "Change who may use $ta_dir"; do
+	until tui_screen | grep "^> " | grep -q "Change the ACLs of $ta_dir"; do
 		i=$((i + 1))
 		[ "$i" -lt 20 ] || fail "the newest change is not the ACL change under the cursor: $(tui_screen)"
 		sleep 0.25
 	done
 	tui_send Enter
-	tui_wait 'Undo the change: Change who may' 10
+	tui_wait 'Undo the change: Change the ACLs' 10
 	tui_send y
 	tui_wait 'Done: Undo the change' 60
 	tui_send Enter
