@@ -28,6 +28,9 @@ func protectedGroup(name string) bool {
 	return name == hostadmin.GroupAdmin || name == hostadmin.GroupQhost
 }
 
+// fixedGroup is a group with switches of its own, which further groups never include.
+func fixedGroup(g string) bool { return protectedGroup(g) || g == hostadmin.GroupDocker }
+
 // primaryUsers names the users whose primary group has the GID, in file order.
 func (u userActions) primaryUsers(gid int) ([]string, error) {
 	users, err := accountRows(u.h.Accounts.PasswdPath)

@@ -163,12 +163,22 @@ func folderFailure(message string, cause error) error {
 		NextStep: "Fix the cause and run the command again."}
 }
 
-// grant makes the stack folder usable by the service: it creates a missing folder when create is set, adds the
-// folder to the drop-in and, when anything changed, reloads systemd, restarts the service and waits for its
-// control socket. The caller has confirmed the path before it passes create.
-func (h folderHost) grant(ctx context.Context, dir string, create bool, notice io.Writer) (err error) {
+// grant makes the stack folder usable by the service: it creates a missing folder when create is set, gives it the
+// SELinux label of the containers where SELinux is active, adds the folder to the drop-in and, when anything changed,
+// reloads systemd, restarts the service and waits for its control socket. The caller has confirmed the path before it
+// passes create. A label that could not be set is a warning on notice: the folder is bound all the same.
+func (h folderHost) grant(ctx context.Context, dir string, create bool, notice io.Writer) error {
+	labelErr, err := h.grantFolder(ctx, dir, create, notice)
+	if err == nil && labelErr != nil {
+		_, _ = fmt.Fprintf(notice, "warning: set the SELinux label of the stack folder %s: %v; 'sudo qhost doctor' names what is missing\n", dir, labelErr)
+	}
+	return err
+}
+
+// grantFolder is grant that hands back the failure of the SELinux label as labelErr.
+func (h folderHost) grantFolder(ctx context.Context, dir string, create bool, notice io.Writer) (labelErr, err error) {
 	if err := h.requireRoot(); err != nil {
-		return err
+		return nil, err
 	}
 	changed := false
 	// A failed record is not shown: the steps of the interface have no output, and the command's notice is not
@@ -180,34 +190,35 @@ func (h folderHost) grant(ctx context.Context, dir string, create bool, notice i
 	}()
 	absent, err := h.missing(dir)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	t := targetOf(ctx)
 	created := false
 	if absent {
 		if !create {
-			return &cli.Failure{Code: output.CodeConfirmationRequired, Usage: true,
+			return nil, &cli.Failure{Code: output.CodeConfirmationRequired, Usage: true,
 				Message:  "the stack folder " + dir + " does not exist and was not created",
 				NextStep: "Confirm creating it, or create it yourself and run the command again."}
 		}
 		if err := h.create(t, dir); err != nil {
-			return err
+			return nil, err
 		}
 		created = true
 		_, _ = fmt.Fprintf(notice, "Created the stack folder %s (owner %s:%s, mode %04o).\n", dir, t.account(), t.account(), folderMode)
 	}
+	labelErr = labelStackFolder(ctx, dir, notice)
 	added, err := h.addToDropIn(t, dir)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if !added && !created {
-		return nil
+		return labelErr, nil
 	}
 	if added {
 		_, _ = fmt.Fprintf(notice, "Granted the service write access to %s in %s.\n", dir, h.dropIn(t))
 	}
 	changed = true
-	return h.restart(ctx, notice)
+	return labelErr, h.restart(ctx, notice)
 }
 
 // create makes the folder and its missing parents; only the folder itself belongs to the service account.
@@ -417,8 +428,15 @@ func (h tuiFolders) Grant(ctx context.Context, dir string, create bool) error {
 	if err != nil {
 		return err
 	}
-	return folders.grant(ctx, dir, create, io.Discard)
+	labelErr, err := folders.grantFolder(ctx, dir, create, io.Discard)
+	if err == nil && labelErr != nil {
+		return tui.LabelWarning{Path: dir, Err: labelErr}
+	}
+	return err
 }
+
+// SELinuxMode is the mode of SELinux where it is active, in which Grant labels the folder.
+func (tuiFolders) SELinuxMode() string { return activeSELinuxMode() }
 
 func (h tuiFolders) PlanPermissions(ctx context.Context, res control.SourceInspectResult) (tui.PermPlan, error) {
 	if err := folders.requireRoot(); err != nil {

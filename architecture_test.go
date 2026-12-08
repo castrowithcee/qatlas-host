@@ -110,7 +110,7 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "host-proposal-check-sees-the-actions-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostproposal"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices"),
+			Check: archtest.AllowImports("internal/host/hostchange", "internal/host/hostadmin", "internal/host/hostservices", "internal/host/pkgmgr"),
 			Hint:  "the check of host proposals builds plans of the actions and imports no other package of the module, so the host service can use it without the runner",
 		},
 		{
@@ -176,8 +176,8 @@ func TestArchitecture(t *testing.T) {
 		{
 			Name:  "hostchange-sees-hostadmin-only",
 			Files: archtest.Files{Under: []string{"internal/host/hostchange"}, Tests: archtest.WithTests},
-			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/formatnum", "internal/formatnum/formatnumtest"),
-			Hint:  "the host changes read the host through hostadmin and hostservices and import no other package of the module",
+			Check: archtest.AllowImports("internal/host/hostadmin", "internal/host/hostservices", "internal/host/ownunits", "internal/host/pkgmgr", "internal/formatnum", "internal/formatnum/formatnumtest"),
+			Hint:  "the host changes read the host through hostadmin, hostservices and pkgmgr and import no other package of the module",
 		},
 		{
 			Name:  "host-service-reads-the-tool-table-in-tests-only",

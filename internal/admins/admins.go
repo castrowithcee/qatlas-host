@@ -15,8 +15,9 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// AdminGroup is the group whose members are the administrators of the host.
-const AdminGroup = "sudo"
+// AdminGroup is the group whose members are the administrators of the host: sudo, or wheel on the RHEL family. The
+// program sets it once at start; the zero choice keeps tests independent of the system.
+var AdminGroup = "sudo"
 
 // The group database a Database reads when it names none.
 const (

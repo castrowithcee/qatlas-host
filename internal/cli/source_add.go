@@ -23,6 +23,62 @@ const emptyFolderHelp = "without --url it becomes an empty stack folder: a git r
 	"tree, made as qhost, without a remote, bound as a local source ('source remote' gives it a remote later;\n" +
 	"while its tree is empty it follows the remote and never replaces the remote's files); a clone with an origin\n"
 
+// sourceAddLong is the help text of 'qhost source add'.
+const sourceAddLong = "add inspects the folder like 'source inspect', shows the case, the answer and the changes it would make,\n" +
+	"and applies them only after you confirm: at a terminal by answering the question, without a terminal\n" +
+	"with --yes. It never overwrites silently. A folder that is missing or empty is cloned from --url like\n" +
+	"'repo set' (and created with the owner and group of the service account and mode 0755 when missing);\n" + emptyFolderHelp +
+	"remote is taken over with that address; a repository without a remote is bound as a local source; a\n" +
+	"folder with files and no repository gets a repository with a first commit of the files its stacks refer to (compose files, .env, env_file, configs, build contexts, include and extends, read-only mounts; also\n" +
+	".gitignore, .gitattributes and the stack settings), branch main, as qhost; everything else is left out\n" +
+	"with its reason. Each path left out becomes a line of a block marked by qhost in the .gitignore of the\n" +
+	"folder, so every clone ignores it too: a missing .gitignore is created, an existing one keeps its own\n" +
+	"lines and gets the block at its end (a block of an earlier takeover is extended), and it is committed\n" +
+	"with the files. The preview shows these lines; with nothing to add, no file of the folder is written. A\n" +
+	".gitignore that is a symbolic link, cannot be read or is larger than 1 MiB is refused. The folder is\n" +
+	"bound as a local source. With --url, a folder of files is instead compared, the .gitignore included,\n" +
+	"with the repository at that address, which must hold commits: a file of the folder that the remote versions is also taken when no stack refers to\n" +
+	"it, marked as versioned in the remote, so joining removes nothing the remote has (a file left out for\n" +
+	"another reason, such as a writable mount, a secrets file, data or an unreadable stack, stays out); add\n" +
+	"shows how they relate like 'source remote' does, stops at secret-like files in what a push would\n" +
+	"publish, and after you confirm starts the repository on the history of the remote (the state of the\n" +
+	"host becomes one commit and is pushed when the files differ) and binds it as a remote source. If the\n" +
+	"list changed since it was shown, add stops before it changes anything.\n" +
+	"A file that may be data or a secret is unclear: a file a stack mounts writable (writable-file) and the\n" +
+	"file of a Compose secret (secrets-file). A file no stack refers to (not-referenced, such as a README)\n" +
+	"can be chosen as well, unless it lies in a data folder or is secrets.env. The preview lists these\n" +
+	"apart from the other left-out files with their reason, and they stay out unless you choose them. At a terminal without --yes add asks for\n" +
+	"each one (default no). --include <path> (repeatable, a path below the folder) chooses a file in advance,\n" +
+	"also with --yes and without a terminal; a path that cannot be chosen (a file in a data folder, secrets.env,\n" +
+	"a link, a folder, a path outside the folder) is refused with the reason and nothing changes. A\n" +
+	"chosen file with a secret in it is taken like any other, and with --url the check of what a push would\n" +
+	"publish still applies to it. --expect-effect covers the choice: take the effect from 'source inspect'\n" +
+	"with the same --include, or add stops with state-changed. Only a folder of files has unclear files.\n" +
+	"A folder that is rejected is refused and nothing changes.\n" +
+	"Like 'source inspect', add checks the Docker engine of the service and the rootless engines of the users for containers of the stack folders and names each conflict with its engine, and the engines it\n" +
+	"could not check. Conflicts only warn: the question says deploying would create duplicate containers\n" +
+	"and take their ports twice, and the folder can still be taken over.\nFor the system engine add changes only .git, and only for root: an existing one gets the owner and group root, no write for group and others and loses core.sharedRepository (see 'source secure'); a new repository or a clone is made that way. The service inspects no other .git, so add first shows that change, asks and makes .git root-only before it inspects; --expect-effect refuses instead and names 'source secure'. For a rootless engine, when its service cannot write the folder or its .git, add gives them to the group\n" +
+	"of the user of the instance as root: the group of the folder, of the folders of versioned files and of .git, group write and setgid\n" +
+	"on folders, group read and write on versioned files (for a folder of files, the listed files) and on\n" +
+	"files in .git, and core.sharedRepository group. The owner never changes. Bind-mount sources of the stacks and everything below, unversioned\n" +
+	"files and folders, symbolic links and paths outside the folder stay as they are. Where SELinux is active\n" +
+	"(enforcing or permissive), the preview says so and the folder gets the permanent SELinux rule of the type\n" +
+	"container_file_t (semanage fcontext), which containers confined by SELinux need for the folders they bind,\n" +
+	"and restorecon -R relabels it where its labels differ; a label with a private category, as the option Z of a\n" +
+	"bind mount gives it, stays, the mode of SELinux never changes, and a failure there is a warning that 'sudo qhost\n" +
+	"doctor --fix' repairs. The folder is then added\n" +
+	"to the systemd drop-in and the service restarts once. --yes does not confirm a server's host key: that\n" +
+	"takes the terminal or --fingerprint. Run it with sudo.\n" +
+	"--engine names the Docker engine the folder belongs to: system (the default) or rootless:<user>, for a\n" +
+	"user whose deploy service instance is set up ('qhost deploy-service setup --rootless <user>'). Everything\n" +
+	"above then concerns that instance: it inspects and binds the folder, the group of the folder is the\n" +
+	"primary group of its user, a created folder gets that user as owner, and the drop-in and the restart are\n" +
+	"those of its unit. The system engine does not start the stacks. Before it changes anything, add asks\n" +
+	"the deploy services of all other engines and refuses a folder that overlaps one of their stack folders and\n" +
+	"a stack name that one of them already has. A service that cannot be asked is named in the question,\n" +
+	"which you confirm like the rest. When containers of the folder run in another engine, add suggests it\n" +
+	"with the option; the engine never changes silently."
+
 func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Command {
 	var url, fingerprint, engine, expectEffect, expectState, expectCommit string
 	var include []string
@@ -30,55 +86,7 @@ func newSourceAddCommand(program *cobracli.Program, state *notRunning) *cobra.Co
 	add := &cobra.Command{
 		Use:   "add <path>",
 		Short: "Take over a folder as a stack folder, or create an empty one, and give the service the access it needs",
-		Long: "add inspects the folder like 'source inspect', shows the case, the answer and the changes it would make,\n" +
-			"and applies them only after you confirm: at a terminal by answering the question, without a terminal\n" +
-			"with --yes. It never overwrites silently. A folder that is missing or empty is cloned from --url like\n" +
-			"'repo set' (and created with the owner and group of the service account and mode 0755 when missing);\n" + emptyFolderHelp +
-			"remote is taken over with that address; a repository without a remote is bound as a local source; a\n" +
-			"folder with files and no repository gets a repository with a first commit of the files its stacks refer to (compose files, .env, env_file, configs, build contexts, include and extends, read-only mounts; also\n" +
-			".gitignore, .gitattributes and the stack settings), branch main, as qhost; everything else is left out\n" +
-			"with its reason. Each path left out becomes a line of a block marked by qhost in the .gitignore of the\n" +
-			"folder, so every clone ignores it too: a missing .gitignore is created, an existing one keeps its own\n" +
-			"lines and gets the block at its end (a block of an earlier takeover is extended), and it is committed\n" +
-			"with the files. The preview shows these lines; with nothing to add, no file of the folder is written. A\n" +
-			".gitignore that is a symbolic link, cannot be read or is larger than 1 MiB is refused. The folder is\n" +
-			"bound as a local source. With --url, a folder of files is instead compared, the .gitignore included,\n" +
-			"with the repository at that address, which must hold commits: a file of the folder that the remote versions is also taken when no stack refers to\n" +
-			"it, marked as versioned in the remote, so joining removes nothing the remote has (a file left out for\n" +
-			"another reason, such as a writable mount, a secrets file, data or an unreadable stack, stays out); add\n" +
-			"shows how they relate like 'source remote' does, stops at secret-like files in what a push would\n" +
-			"publish, and after you confirm starts the repository on the history of the remote (the state of the\n" +
-			"host becomes one commit and is pushed when the files differ) and binds it as a remote source. If the\n" +
-			"list changed since it was shown, add stops before it changes anything.\n" +
-			"A file that may be data or a secret is unclear: a file a stack mounts writable (writable-file) and the\n" +
-			"file of a Compose secret (secrets-file). A file no stack refers to (not-referenced, such as a README)\n" +
-			"can be chosen as well, unless it lies in a data folder or is secrets.env. The preview lists these\n" +
-			"apart from the other left-out files with their reason, and they stay out unless you choose them. At a terminal without --yes add asks for\n" +
-			"each one (default no). --include <path> (repeatable, a path below the folder) chooses a file in advance,\n" +
-			"also with --yes and without a terminal; a path that cannot be chosen (a file in a data folder, secrets.env,\n" +
-			"a link, a folder, a path outside the folder) is refused with the reason and nothing changes. A\n" +
-			"chosen file with a secret in it is taken like any other, and with --url the check of what a push would\n" +
-			"publish still applies to it. --expect-effect covers the choice: take the effect from 'source inspect'\n" +
-			"with the same --include, or add stops with state-changed. Only a folder of files has unclear files.\n" +
-			"A folder that is rejected is refused and nothing changes.\n" +
-			"Like 'source inspect', add checks the Docker engine of the service and the rootless engines of the users for containers of the stack folders and names each conflict with its engine, and the engines it\n" +
-			"could not check. Conflicts only warn: the question says deploying would create duplicate containers\n" +
-			"and take their ports twice, and the folder can still be taken over.\nFor the system engine add changes only .git, and only for root: an existing one gets the owner and group root, no write for group and others and loses core.sharedRepository (see 'source secure'); a new repository or a clone is made that way. The service inspects no other .git, so add first shows that change, asks and makes .git root-only before it inspects; --expect-effect refuses instead and names 'source secure'. For a rootless engine, when its service cannot write the folder or its .git, add gives them to the group\n" +
-			"of the user of the instance as root: the group of the folder, of the folders of versioned files and of .git, group write and setgid\n" +
-			"on folders, group read and write on versioned files (for a folder of files, the listed files) and on\n" +
-			"files in .git, and core.sharedRepository group. The owner never changes. Bind-mount sources of the stacks and everything below, unversioned\n" +
-			"files and folders, symbolic links and paths outside the folder stay as they are. The folder is then added\n" +
-			"to the systemd drop-in and the service restarts once. --yes does not confirm a server's host key: that\n" +
-			"takes the terminal or --fingerprint. Run it with sudo.\n" +
-			"--engine names the Docker engine the folder belongs to: system (the default) or rootless:<user>, for a\n" +
-			"user whose deploy service instance is set up ('qhost deploy-service setup --rootless <user>'). Everything\n" +
-			"above then concerns that instance: it inspects and binds the folder, the group of the folder is the\n" +
-			"primary group of its user, a created folder gets that user as owner, and the drop-in and the restart are\n" +
-			"those of its unit. The system engine does not start the stacks. Before it changes anything, add asks\n" +
-			"the deploy services of all other engines and refuses a folder that overlaps one of their stack folders and\n" +
-			"a stack name that one of them already has. A service that cannot be asked is named in the question,\n" +
-			"which you confirm like the rest. When containers of the folder run in another engine, add suggests it\n" +
-			"with the option; the engine never changes silently.",
+		Long:  sourceAddLong,
 		Args: func(_ *cobra.Command, args []string) error {
 			if len(args) != 1 {
 				return usageFailure("source add takes exactly one argument, the path of the folder",
@@ -556,6 +564,7 @@ func previewSourceAdd(w io.Writer, quiet bool, t engineTarget, res control.Sourc
 	if plan != nil {
 		lines = append(lines, plan.summary()...)
 	}
+	lines = append(lines, stackFolderSELinuxLines(res.Path)...)
 	lines = append(lines, "The first run deploys every stack: containers whose configuration and image are unchanged keep running, and a stack stopped by hand is started.")
 	lines = append(lines, fmt.Sprintf("The folder belongs to the %s engine, is added to %s and the %s service restarts.",
 		t.id(), folders.dropIn(t), t.unit()))

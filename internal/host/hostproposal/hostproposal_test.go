@@ -7,12 +7,14 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"golang.org/x/crypto/ssh"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/hostadmin"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostchange"
 	"github.com/castrowithcee/qatlas-host/internal/host/hostservices"
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // checker builds the production actions on a host whose files do not exist, so any read of the host would fail.
@@ -33,6 +35,9 @@ func checker(t *testing.T) Checker {
 		t.Fatal(err)
 	}
 	if err := hostchange.RegisterServiceActions(r, hostservices.Reader{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := hostchange.RegisterPackageActions(r, pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}); err != nil {
 		t.Fatal(err)
 	}
 	return New(r)
@@ -70,6 +75,9 @@ func TestProposableActionsPass(t *testing.T) {
 		"folder":                            {hostchange.ActionFolderSetPermissions, []string{"/srv/demo", "demo-user", "demo-team", "read-write", "read", "nothing"}, nil},
 		"service start":                     {hostchange.ActionServiceStart, []string{"demo-web.service"}, nil},
 		"service restart":                   {hostchange.ActionServiceRestart, []string{"demo-web.service"}, nil},
+		"packages refresh":                  {hostchange.ActionPackagesRefresh, nil, nil},
+		"packages upgrade":                  {hostchange.ActionPackagesUpgrade, nil, nil},
+		"packages upgrade security":         {hostchange.ActionPackagesUpgradeSecurity, []string{"demo-lib"}, nil},
 	} {
 		keys, err := c.Check(tc.action, tc.args, tc.keys)
 		if err != nil {
@@ -156,5 +164,16 @@ func TestPlanCarriesThePasswordAndTheProposedKeys(t *testing.T) {
 	}
 	if !NeedsPassword(hostchange.ActionUserCreate) || NeedsPassword(hostchange.ActionUserAddKey) {
 		t.Fatal("NeedsPassword")
+	}
+}
+
+// On a system whose admin group is wheel, a proposal that changes its members is refused, and sudo is an ordinary group.
+func TestProposalRefusesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	_, err := checker(t).Check(hostchange.ActionGroupSetMembers, []string{"wheel", "+demo-user"}, nil)
+	if err == nil || !strings.Contains(err.Error(), "members of wheel") {
+		t.Errorf("wheel members: %v", err)
 	}
 }
