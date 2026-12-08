@@ -32,6 +32,13 @@ func (c Client) OOMEvents(ctx context.Context, since time.Time) (OOMEvents, erro
 	return res, err
 }
 
+// Fail2banBans asks for the addresses fail2ban blocks.
+func (c Client) Fail2banBans(ctx context.Context) (Fail2banBans, error) {
+	var res Fail2banBans
+	err := c.call(ctx, TaskFail2banBans, nil, &res)
+	return res, err
+}
+
 // SSHKeys asks for the fingerprints in the authorized_keys files of all local users.
 func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	var res SSHKeys
