@@ -34,7 +34,7 @@ host-tui       scenario_tui_software
 host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
-docker         scenario_software_stack
+docker-stack   scenario_software_stack
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
@@ -129,6 +129,7 @@ packages       install
 host-tui       install
 software       install
 docker         install
+docker-stack   install
 instance       install
 deploy         base instance
 proxy-network  deploy
@@ -157,6 +158,7 @@ scenario_rhel='
 install
 packages
 software
+docker
 '
 
 # scenario_sections prints the names of all sections.

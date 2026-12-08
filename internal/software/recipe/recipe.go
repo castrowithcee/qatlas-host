@@ -33,6 +33,12 @@ func (t Text) In(lang string) string {
 // NamePattern is the form of a recipe name; it is also part of file and credential names.
 var NamePattern = regexp.MustCompile(`^[a-z][a-z0-9-]{0,39}$`)
 
+// Clash is a set of packages of another tool and the notice shown when any of them is installed.
+type Clash struct {
+	Packages []string
+	Notice   Text
+}
+
 // Recipe describes one tool.
 type Recipe struct {
 	Name    string
@@ -45,6 +51,9 @@ type Recipe struct {
 	// of one set, and not all of Packages, has the tool: it is Foreign, and qhost takes it over without replacing
 	// a package.
 	Others [][]string
+	// Clashes name packages of another tool that does not go with this one, for example Podman next to Docker.
+	// Detection reports one that is installed, and nothing ever removes it.
+	Clashes []Clash
 	// Steps run in this order to install and again, minus the package and source steps, to configure.
 	Steps []Step
 	// Backends lists the package managers ("apt", "dnf") whose package sources of the distribution have the
@@ -123,10 +132,20 @@ func (r Recipe) checkDetectable() error {
 	return r.validateOthers()
 }
 
-// validateOthers checks the other builds and the minimum versions, which both name packages of the recipe.
+// validateOthers checks the clashes, the other builds and the minimum versions, which both name packages of the recipe.
 func (r Recipe) validateOthers() error {
 	if err := r.checkMinVersions(); err != nil {
 		return err
+	}
+	for _, c := range r.Clashes {
+		for _, n := range c.Packages {
+			if err := pkgmgr.ValidPackage(n); err != nil {
+				return fmt.Errorf("recipe %s: %w", r.Name, err)
+			}
+		}
+		if len(c.Packages) == 0 || c.Notice.EN == "" || c.Notice.DE == "" {
+			return fmt.Errorf("recipe %s: a clash needs packages and a notice in both languages", r.Name)
+		}
 	}
 	for _, set := range r.Others {
 		for _, n := range set {
