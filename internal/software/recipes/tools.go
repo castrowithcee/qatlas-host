@@ -5,10 +5,11 @@ import "github.com/castrowithcee/qatlas-host/internal/software/recipe"
 // tool returns a recipe that only installs one package of the same name.
 func tool(name string, title, summary recipe.Text) recipe.Recipe {
 	return recipe.Recipe{
-		Name:    name,
-		Title:   title,
-		Summary: summary,
-		Steps:   []recipe.Step{recipe.Package{Names: []string{name}}},
+		Name:     name,
+		Title:    title,
+		Summary:  summary,
+		Backends: []string{"apt"}, // RHEL family: EPEL only
+		Steps:    []recipe.Step{recipe.Package{Names: []string{name}}},
 	}
 }
 

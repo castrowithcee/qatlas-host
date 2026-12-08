@@ -42,6 +42,9 @@ func TestWorkToolRecipes(t *testing.T) {
 		if err := rec.Validate(); err != nil {
 			t.Fatal(err)
 		}
+		if rec.InstallableOn("dnf") || !rec.InstallableOn("apt") {
+			t.Fatalf("%s has the wrong backends", name)
+		}
 		if p := rec.Packages(); len(p) != 1 || p[0] != name {
 			t.Fatalf("%s installs %v", name, p)
 		}

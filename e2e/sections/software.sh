@@ -217,10 +217,20 @@ scenario_software() {
 	[ -n "$(docker exec "$host" tmux -V 2>/dev/null)" ] || fail 'software remove of a taken-over tmux removed tmux'
 
 	step 'a work tool recipe (mc) installs its package from the local source and removes it again'
-	flat=$(software_apply install mc)
-	[ -n "$(package_version mc)" ] || fail 'mc is not installed after software install mc'
-	flat=$(software_apply remove mc)
-	[ -z "$(package_version mc)" ] || fail 'mc is still installed after software remove mc'
+	case $host_os in
+	rocky*)
+		# only in EPEL, which qhost does not set up: refused
+		if out=$(as_admin 'sudo qhost software install mc --confirm 2>&1'); then fail "software install mc succeeded on the RHEL family: $out"; fi
+		printf '%s' "$out" | grep -q EPEL || fail "software install mc does not name EPEL: $out"
+		[ -z "$(package_version mc)" ] || fail 'mc is installed after the refused software install mc'
+		;;
+	*)
+		flat=$(software_apply install mc)
+		[ -n "$(package_version mc)" ] || fail 'mc is not installed after software install mc'
+		flat=$(software_apply remove mc)
+		[ -z "$(package_version mc)" ] || fail 'mc is still installed after software remove mc'
+		;;
+	esac
 
 	step 'the action log names the person behind sudo for every recipe change'
 	rows=$(host_audit_rows)
