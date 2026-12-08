@@ -16,6 +16,7 @@ install        scenario_host_service
 install        scenario_host_changes
 host-tui       scenario_tui_system
 host-tui       scenario_tui_changes
+host-tui       scenario_tui_acl
 host-tui       scenario_tui_end_processes
 host-tui       scenario_tui_files
 host-tui       scenario_tui_services

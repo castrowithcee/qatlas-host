@@ -56,7 +56,7 @@ func (m *Model) systemBarOpen() bool {
 
 func (m *Model) folderBarActions() []kittui.BarAction {
 	if _, ok := m.changeableFolder(); ok && m.sys.fold.asked != "" {
-		return []kittui.BarAction{barButton(actEdit, textKeyChange)}
+		return []kittui.BarAction{barButton(actEdit, textKeyChange), barButton(actACL, textKeyACL)}
 	}
 	return nil
 }

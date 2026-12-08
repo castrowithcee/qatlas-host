@@ -82,6 +82,8 @@ const (
 	// actServiceLog opens the log of the service from the Runs list, actLogLevel chooses its minimum level.
 	actServiceLog kittui.ActionID = "servicelog"
 	actLogLevel   kittui.ActionID = "loglevel"
+	// actACL changes the access list of the folder shown on System > Folders.
+	actACL kittui.ActionID = "acl"
 	// actRights shows the permissions of the entry marked in the file browser of System > Folders.
 	actRights = kittui.ActionInfo
 	// actDiagnose writes the diagnostic package from the service log.
@@ -246,7 +248,7 @@ func keyTable(areas ...int) []kittui.Action {
 // browserKeys are the actions of the file browser and its text view beyond those of a list and a log.
 func browserKeys() []kittui.Action {
 	return append([]kittui.Action{std(actRights, textKeyRights), std(actCopy, kittui.TextKeyCopy),
-		act(actFiles, kittui.LevelLetter, textKeyFiles, "I")}, kittui.TextViewActions()...)
+		act(actFiles, kittui.LevelLetter, textKeyFiles, "I"), act(actACL, kittui.LevelLetter, textKeyACL, "a")}, kittui.TextViewActions()...)
 }
 
 func textKeys() kittui.TextViewKeys {
