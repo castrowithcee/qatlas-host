@@ -1,0 +1,47 @@
+◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+  1 Overview[2 Stacks]3 Runs 4 Settings 5 Containers +2›
+  (Overview)  Update rules   Backup   Compose   Check   
+────────────────────────────────────────────────────────
+      [ B back to before update ] [ u update ] [ o log ]
+  demo-stack                                            
+                                                        
+  mode      automatic                                   
+  state     deployed                                    
+  findings  1 warning                                   
+                                                        
+╭─ Image versions ─────────────────────────────────────╮
+│ APP_VERSION  example/app                             │
+│   1.4.2 -> 1.5.0  update available                   │
+╰──────────────────────────────────────────────────────╯
+╭─ Containers ─────────────────────────────────────────╮
+│ No containers of this stack.                         │
+╰──────────────────────────────────────────────────────╯
+╭─ Network ────────────────────────────────────────────╮
+│ qhost-proxy-demo-stack  qhost file                   │
+│ Services: app                                        │
+│ File: /var/lib/qhost/join/demo-stack.yaml            │
+│ To keep the join in the compose file instead, merge  │
+│ these lines into it:                                 │
+│   services:                                          │
+│     app:                                             │
+│       networks:                                      │
+│         - qhost-proxy-demo-stack                     │
+╰──────────────────────────────────────────────────────╯
+╭─ Changelog ──────────────────────────────────────────╮
+│ APP_VERSION  1.4.2 -> 1.5.0                          │
+│   source example/app                                 │
+│   1.5.0  Spring release  2026-10-29                  │
+│     Adds a dark theme.                               │
+│                                                      │
+│     - faster start                                   │
+│     - fixes the upload limit                         │
+│   1.4.3  2026-10-20                                  │
+│     Fixes a crash on empty input.                    │
+│   more at https://example.invalid/app/releases       │
+╰──────────────────────────────────────────────────────╯
+╭─ Secrets ────────────────────────────────────────────╮
+│ API_SIGNING_KEY                                      │
+│ DB_PASSWORD                                          │
+╰──────────────────────────────────────────────────────╯
+╭─ Webhooks ───────────────────────────────────────────╮
+G check registries  R reload  q quit  ? help  k actions 
