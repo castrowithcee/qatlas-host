@@ -45,8 +45,9 @@ type number struct {
 // with this package's error and leave the file byte-identical, except the four that existed without a number.
 var stores = []store{
 	{"notifier", "notifier/store.go", "notify.json", "schema", false, number{Const: "settingsSchema", Current: 5, Older: []int{1, 2, 3, 4}, Tests: map[int]string{1: "TestSettingsInFormat1GiveFailedChannelsTheReadinessEvents", 2: "TestSettingsInFormat2GiveUpdateAvailableChannelsCheckFailed", 3: "TestSettingsInFormat3HaveContainerLogsOffAndFormat4RoundTrips", 4: "TestSettingsInFormat4LoadWithoutImmediateEvents"}}},
-	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 3, Older: []int{1, 2}, Tests: map[int]string{1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack"}}},
+	{"notifier", "notifier/hoststore.go", "notify-channels.json (host service)", "schema", true, number{Const: "hostSettingsSchema", Current: 4, Older: []int{1, 2, 3}, Tests: map[int]string{1: "TestHostChannelWithAllEventsGetsRebootRequiredOnUpdate", 2: "TestHostChannelFormat2GetsChangeTakenBack", 3: "TestHostChannelOfFormat3GetsTheAlertEventsOnUpdate"}}},
 	{"hostservice", "hostservice/rebootwatch.go", "reboot-notified (host service)", "schema", true, number{Const: "rebootSeenSchema", Current: 1}},
+	{"hostservice", "hostservice/alertwatch.go", "host-alerts.json (host service)", "schema", true, number{Const: "alertSchema", Current: 1}},
 	{"notifier", "notifier/follow.go", "notify-follow.json", "schema", true, number{Const: "followSchema", Current: 1}},
 	{"notifier", "notifier/followallow.go", "notify-follow-allow.json (host service)", "schema", true, number{Const: "followAllowSchema", Current: 1}},
 	{"notifier", "notifier/hostimport.go", "notify-import.json (host service, handed over by the update)", "schema", true, number{Const: "hostImportSchema", Current: 1}},

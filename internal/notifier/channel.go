@@ -56,6 +56,12 @@ const (
 	// its deadline, or tried to and failed (CauseRevertFailed). Only the channels of the host select it; it comes
 	// at once from the host service when the root helper reports the take-back.
 	EventChangeTakenBack = "change-taken-back"
+	// EventOOMKilled is a process the kernel ended because the memory was full, EventServiceFailed a system service
+	// that went into the failed state and EventServiceRecovered one that is no longer failed. They are events of
+	// the host as well, sent at once, see urgentEvents.
+	EventOOMKilled        = "oom-killed"
+	EventServiceFailed    = "service-failed"
+	EventServiceRecovered = "service-recovered"
 )
 
 // The causes an event carries in addition to its type.
@@ -87,7 +93,7 @@ var AllEvents = []string{EventSucceeded, EventFailed, EventRolledBack, EventRoll
 	EventRecoveryFailed, EventUpdateAvailable, EventPatchAvailable, EventNotReady, EventReady, EventCheckFailed}
 
 // HostEvents are the events a channel of the host can select: those of AllEvents and the ones of the host itself.
-var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack)
+var HostEvents = append(slices.Clone(AllEvents), EventRebootRequired, EventChangeTakenBack, EventOOMKilled, EventServiceFailed, EventServiceRecovered)
 
 // The security of an SMTP channel.
 const (

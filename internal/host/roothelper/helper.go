@@ -21,6 +21,8 @@ type Helper struct {
 	Host *hostadmin.Host
 	// Journal reads the entries of sshd from the system journal.
 	Journal Journal
+	// KernelJournal reads the messages of the kernel from the system journal.
+	KernelJournal Journal
 	// Now supplies the time a request is checked against.
 	Now func() time.Time
 	// Log receives one line per run, without the result itself.
@@ -42,7 +44,7 @@ type Helper struct {
 
 // New returns a Helper for the real host that logs to log and serves root and the users in allowed.
 func New(log io.Writer, allowed ...uint32) *Helper {
-	return &Helper{Host: hostadmin.NewHost(true), Journal: ReadJournal, Now: time.Now, Log: log,
+	return &Helper{Host: hostadmin.NewHost(true), Journal: ReadJournal, KernelJournal: ReadKernelJournal, Now: time.Now, Log: log,
 		Restrict: RestrictCapabilities, Peer: PeerUID, Allowed: allowed}
 }
 
@@ -51,6 +53,7 @@ type task func(h *Helper, ctx context.Context, args json.RawMessage) (any, error
 // tasks is the fixed list of the helper.
 var tasks = map[string]task{
 	TaskAuthEvents:   (*Helper).authEvents,
+	TaskOOMEvents:    (*Helper).oomEvents,
 	TaskSSHKeys:      (*Helper).sshKeys,
 	TaskStationPair:  (*Helper).stationPair,
 	TaskStationSweep: (*Helper).stationSweep,

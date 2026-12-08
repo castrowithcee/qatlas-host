@@ -24,6 +24,14 @@ func (c Client) AuthEvents(ctx context.Context, since time.Time) (AuthEvents, er
 	return res, err
 }
 
+// OOMEvents asks for the processes the kernel ended because the memory was full, since a point in time.
+func (c Client) OOMEvents(ctx context.Context, since time.Time) (OOMEvents, error) {
+	var res OOMEvents
+	s := since.Unix()
+	err := c.call(ctx, TaskOOMEvents, oomEventsArgs{Since: &s}, &res)
+	return res, err
+}
+
 // SSHKeys asks for the fingerprints in the authorized_keys files of all local users.
 func (c Client) SSHKeys(ctx context.Context) (SSHKeys, error) {
 	var res SSHKeys

@@ -58,6 +58,8 @@ type Options struct {
 	HostUsage HostUsage
 	// HostStorage reads the stores of the host service for Settings; nil leaves them out.
 	HostStorage HostStorage
+	// HostAlerts reads the processes the kernel ended for lack of memory for the Overview; nil leaves them out.
+	HostAlerts HostAlerts
 	// Orders reads the changes that wait for a confirmation before their deadline; nil leaves the notice out.
 	Orders OpenOrders
 }
@@ -100,6 +102,7 @@ func Run(opts Options) error {
 		m.usage.sample = s.Sample
 	}
 	m.rebootSrc = readRebootNeeded
+	m.alerts.src = readAlertsFrom(opts.HostAlerts)
 	if opts.In != nil {
 		// A command that takes the screen over, such as sudo asking for the password, reads the real terminal.
 		m.root.in = opts.In

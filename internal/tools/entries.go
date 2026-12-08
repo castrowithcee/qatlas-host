@@ -249,6 +249,8 @@ var entries = []Entry{
 	hostCmd("auth.events", ClassRead, "Read the SSH login attempts of the host since a time (RFC 3339, default 24 hours back, at most 31 days): time, user, "+
 		"address, key fingerprint, success and whether the login was for root. Read by the root helper; never a log line or a key.",
 		object(nil, props{"since": timestamp()}), "host auth-events"),
+	hostCmd("alerts.read", ClassRead, "Read the processes the kernel ended because the memory was full in the last 24 hours, as the host service saw them: "+
+		"time, program and the system service it ran in. Does not ask the root helper; never a log line.", none),
 	hostCmd("ssh.keys", ClassRead, "Read the fingerprints of the SSH keys in the authorized_keys files of the local users, by user. Read by the root helper; never a key.",
 		none, "host ssh-keys"),
 	hostCmd("usage.stream", ClassRead, "Stream the load of the host as host.usage reads it: one request answers with one measurement right away "+

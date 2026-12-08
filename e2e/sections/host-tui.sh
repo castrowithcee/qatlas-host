@@ -13,7 +13,8 @@
 # undoes it, and getfacl and the access of the user show both. System > Updates installs the security update of a
 # dummy package and then the rest from the local package source through sudo qhost host apply, and the action log
 # names the administrator. A restart marker of the host shows on the Overview and on System > Updates, and the
-# question of B is cancelled.
+# question of B is cancelled. A test service of systemd that fails is reported to a channel of the host at once and
+# named on the Overview, and its recovery is reported too.
 # Needs install: the host service and the group qhost of the installation. No other section needs this one.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -1104,4 +1105,67 @@ scenario_tui_reboot_needed() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	docker exec "$host" rm -f /run/reboot-required /run/reboot-required.pkgs
 	log "scenario: the interface showed the restart of $rn_pkg on the Overview and on Updates and cancelled the question of B"
+}
+
+# fs_hook_count prints how many signed requests the webhook receiver recorded for the event $1 about the test service
+# $2.
+fs_hook_count() {
+	docker exec "$prefix-hooks" cat /data/requests.jsonl 2>/dev/null | grep -F '"path":"/notify"' |
+		grep -F "\"X-Qhost-Event\":\"$1\"" | grep -F '"X-Qhost-Signature":"' | grep -cF -- "\\\"unit\\\":\\\"$2\\\"" || true
+}
+
+# fs_overview_clear succeeds when the screen of the interface no longer names the service $1.
+fs_overview_clear() {
+	! tui_has "$1"
+}
+
+# scenario_tui_service_failed proves the report of a failed system service. A channel of the host that selected the
+# events of the host hears service-failed at once, once for the failure, and the Overview names the service without
+# any deployment. After the service starts again and runs, the channel hears service-recovered and the line leaves
+# the Overview. A process ended for lack of memory is not made here: the simulated host is a container whose
+# kernel log the root helper cannot read, and the section runs before the root helper is set up, so that case is proven
+# by the unit tests with test data.
+scenario_tui_service_failed() {
+	tui_log=$work/tui-service-failed-screens.log
+	: >"$tui_log"
+	fs_unit=e2e-failing.service fs_channel=alerts
+	docker exec "$host" sh -ec "{ systemctl stop '$fs_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$fs_unit'
+		printf '[Unit]\nDescription=E2e failing test service\n[Service]\nType=oneshot\nExecStart=/bin/false\n' >'/etc/systemd/system/$fs_unit'
+		systemctl daemon-reload" || fail "cannot make the test service $fs_unit"
+
+	step 'a channel of the host selects the events of the host, and the host service does not report anything yet'
+	out=$(qd_in "$hook_url
+$hook_signing_value
+" notify add "$fs_channel" --type webhook --events oom-killed,service-failed,service-recovered) || fail "notify add $fs_channel failed: $out"
+	qd notify list | grep -q "^$fs_channel .*service-failed" || fail "notify list does not show the events: $(qd notify list)"
+	[ "$(fs_hook_count service-failed "$fs_unit")" = 0 ] || fail 'the failure was reported before it happened'
+
+	step 'a service that fails is reported at once and named on the Overview'
+	docker exec "$host" systemctl start "$fs_unit" >/dev/null 2>&1 || true
+	[ "$(docker exec "$host" systemctl is-failed "$fs_unit")" = failed ] || fail "the test service $fs_unit is not failed"
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
+		fail 'cannot start tmux for the interface'
+	tui_wait "1 $tui_icon_overview Overview" 30
+	wait_for 'the webhook for the failed service' 90 hook_has /notify service-failed "\\\"unit\\\":\\\"$fs_unit\\\""
+	tui_wait 'Failed services' 45
+	tui_has "$fs_unit" || fail "the Overview does not name $fs_unit: $(tui_screen)"
+
+	step 'the service runs again: the channel hears the recovery and the Overview drops the line'
+	docker exec "$host" sh -ec "sed -i 's|/bin/false|/bin/true|' '/etc/systemd/system/$fs_unit' && systemctl daemon-reload && systemctl start '$fs_unit'" ||
+		fail "cannot start $fs_unit again"
+	[ "$(docker exec "$host" systemctl is-failed "$fs_unit" || true)" != failed ] || fail "$fs_unit is still failed"
+	wait_for 'the webhook for the recovered service' 90 hook_has /notify service-recovered "\\\"unit\\\":\\\"$fs_unit\\\""
+	# Other services of the simulated host may stay failed, so only the line of the test service must go.
+	tui_wait "$fs_unit" 60 fs_overview_clear
+	# Each failure is reported once, however often the host service looked.
+	[ "$(fs_hook_count service-failed "$fs_unit")" = 1 ] || fail "the failure was reported $(fs_hook_count service-failed "$fs_unit") times"
+	[ "$(fs_hook_count service-recovered "$fs_unit")" = 1 ] || fail "the recovery was reported $(fs_hook_count service-recovered "$fs_unit") times"
+
+	tui_send q
+	tui_wait 'qhost-exit=0' 10
+	tui_tmux kill-server >/dev/null 2>&1 || true
+	docker exec "$host" sh -ec "{ systemctl stop '$fs_unit' >/dev/null 2>&1 || true; }; rm -f '/etc/systemd/system/$fs_unit'; systemctl daemon-reload; systemctl reset-failed '$fs_unit' >/dev/null 2>&1 || true"
+	out=$(qd notify remove "$fs_channel" --yes) || fail "notify remove $fs_channel failed: $out"
+	log "scenario: $fs_unit failed and the channel of the host and the Overview heard of it once, then of its recovery"
 }

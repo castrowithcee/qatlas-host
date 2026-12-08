@@ -34,6 +34,10 @@ type Event struct {
 	Action, Sentence, JournalID string
 	// Packages are the packages that ask for the restart, for EventRebootRequired, when the system names them.
 	Packages []string
+	// Unit is the system service of EventServiceFailed, EventServiceRecovered and, when the kernel names it,
+	// EventOOMKilled; Program is the process the kernel ended, for EventOOMKilled. Since is when a service failed,
+	// zero when systemd does not tell, and the time of the kill for EventOOMKilled.
+	Unit, Program string
 	// Kind, Container and Since describe a container failure, for EventContainerFailed, EventRecovered and
 	// EventRecoveryFailed; on a recovery Kind is the kind of the ended failure. Time is when the transition was
 	// found.
@@ -97,6 +101,9 @@ type body struct {
 	JournalID string `json:"journal_id,omitempty"`
 	// Packages is set on reboot-required.
 	Packages []string `json:"packages,omitempty"`
+	// Unit and Program are set on oom-killed, service-failed and service-recovered.
+	Unit    string `json:"unit,omitempty"`
+	Program string `json:"program,omitempty"`
 	// The fields of a container failure; since and at are RFC 3339 times in UTC.
 	Kind      string `json:"kind,omitempty"`
 	Container string `json:"container,omitempty"`
@@ -277,6 +284,14 @@ func webhookBody(ev Event) body {
 	switch ev.Type {
 	case EventChangeTakenBack:
 		b.Action, b.Sentence, b.JournalID, b.At = ev.Action, ev.Sentence, ev.JournalID, utc(ev.Time)
+	case EventOOMKilled, EventServiceFailed, EventServiceRecovered:
+		b.Unit, b.Program = ev.Unit, ev.Program
+		if !ev.Since.IsZero() {
+			b.Since = utc(ev.Since)
+		}
+		if ev.Type == EventServiceRecovered {
+			b.At = utc(ev.Time)
+		}
 	case EventRolledBack, EventRollbackFailed:
 		b.Findings, b.FindingsMore = safeFindings(ev), ev.FindingsMore
 	case EventContainerFailed, EventRecovered, EventRecoveryFailed:

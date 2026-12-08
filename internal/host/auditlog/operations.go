@@ -56,6 +56,8 @@ const (
 	// cleanup of expired data.
 	OperationStorageRead    = "storage.read"
 	OperationStorageCleanup = "storage.cleanup"
+	// OperationAlertsRead is the read of the kills for lack of memory the host service saw, for the Overview.
+	OperationAlertsRead = "alerts.read"
 
 	// OperationHelperAuthEvents and OperationHelperSSHKeys are one run of the root helper for the task of that
 	// name. The entry holds the result and its error code, never the arguments or the answer.
@@ -73,7 +75,7 @@ var knownOperations = map[string]bool{
 	OperationProposalApprove: true, OperationProposalReject: true, OperationProposalResult: true, OperationProposalCommands: true, OperationUsageRead: true,
 	OperationUsageHistorySettings: true, OperationNotifyRead: true, OperationNotifyChange: true, OperationNotifyTest: true,
 	OperationVaultRead: true, OperationVaultUnlock: true, OperationVaultChange: true,
-	OperationStorageRead: true, OperationStorageCleanup: true,
+	OperationStorageRead: true, OperationStorageCleanup: true, OperationAlertsRead: true,
 	OperationHelperAuthEvents: true, OperationHelperSSHKeys: true, OperationHelperStationSweep: true, OperationControlPair: true,
 	OperationControlRedeem: true,
 }

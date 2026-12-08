@@ -12,6 +12,8 @@ func laterMessage(ev Event) (string, []string) {
 		return rebootMessage(ev)
 	case EventChangeTakenBack:
 		return takenBackMessage(ev)
+	case EventOOMKilled, EventServiceFailed, EventServiceRecovered:
+		return hostAlertMessage(ev)
 	case EventCheckFailed:
 	default:
 		return readinessMessage(ev)

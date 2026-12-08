@@ -58,11 +58,11 @@ func (s *server) helperError(err error) error {
 	return control.NewError(control.CodeHelperFailed, "the root helper failed")
 }
 
-// authEvents reads the logins since the time of the request, 24 hours back by default.
-func (s *server) authEvents(c *call) (any, error) {
+// helperSince is the time of the request, 24 hours back by default.
+func (s *server) helperSince(c *call) (time.Time, error) {
 	var a control.HostAuthEventsArgs
 	if len(c.args) > 0 && json.Unmarshal(c.args, &a) != nil {
-		return nil, badRequest()
+		return time.Time{}, badRequest()
 	}
 	now := time.Now()
 	if s.now != nil {
@@ -72,9 +72,18 @@ func (s *server) authEvents(c *call) (any, error) {
 	if a.Since != "" {
 		t, err := time.Parse(time.RFC3339, a.Since)
 		if err != nil {
-			return nil, badRequest()
+			return time.Time{}, badRequest()
 		}
 		since = t
+	}
+	return since, nil
+}
+
+// authEvents reads the logins since the time of the request.
+func (s *server) authEvents(c *call) (any, error) {
+	since, err := s.helperSince(c)
+	if err != nil {
+		return nil, err
 	}
 	ctx, cancel := helperContext()
 	defer cancel()
@@ -90,6 +99,24 @@ func (s *server) authEvents(c *call) (any, error) {
 		e.User, e.From, e.Fingerprint = maskText(e.User), maskText(e.From), maskText(e.Fingerprint)
 	}
 	return res, nil
+}
+
+// alertsRead answers with the kills for lack of memory the watch saw in the last day. It never asks the root
+// helper: the watch is the only place that does.
+func (s *server) alertsRead(*call) (any, error) {
+	res := control.HostAlertsResult{OOM: []roothelper.OOMEvent{}}
+	if s.alerts != nil {
+		res.OOM = s.alerts.recentKills()
+		maskOOM(res.OOM)
+	}
+	return res, nil
+}
+
+// maskOOM replaces what a terminal would act on in the text of the kernel's entries.
+func maskOOM(events []roothelper.OOMEvent) {
+	for i := range events {
+		events[i].Program, events[i].Service = maskText(events[i].Program), maskText(events[i].Service)
+	}
 }
 
 // sshKeys reads the fingerprints of the SSH keys of the local users.

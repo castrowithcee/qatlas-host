@@ -14,11 +14,18 @@ const (
 	// HostSettingsFile is the file of the channels of the host in the state directory of the host service.
 	HostSettingsFile = "notify-channels.json"
 	// hostSettingsSchema is the format number of notify-channels.json. Number 1 had no reboot-required event and
-	// number 2 no change-taken-back event. Both are still read, see upgradeHostDoc; only the newest is written.
-	hostSettingsSchema = 3
+	// number 2 no change-taken-back and number 3 no oom-killed, service-failed and service-recovered; all are still
+	// read, see upgradeHostDoc, and only the newest is written.
+	hostSettingsSchema = 4
 )
 
-var hostFileOlder = []int{1, 2}
+var hostFileOlder = []int{1, 2, 3}
+
+// The events each format added to the channels of the host.
+var (
+	format3Events = []string{EventChangeTakenBack}
+	format4Events = []string{EventOOMKilled, EventServiceFailed, EventServiceRecovered}
+)
 
 // OpenHostSettings prepares the file of the channels of the host in stateDir. A channel of the host has the
 // settings of a channel of an instance, in a file and format of its own, so neither format holds the other
@@ -56,42 +63,32 @@ func CheckHostFormat(stateDir string) error {
 	return formatnum.CheckFile(filepath.Join(stateDir, HostSettingsFile), "schema", hostSettingsSchema, hostFileOlder...)
 }
 
-// upgradeHostDoc turns format 1 and 2 into the newest, see withRebootRequired and withChangeTakenBack.
+// upgradeHostDoc turns the older formats into the newest, see withHostEvents.
 func upgradeHostDoc(d settingsDoc) settingsDoc {
+	had := slices.Clone(AllEvents)
 	if d.Schema == 1 {
-		d.Channels = withRebootRequired(d.Channels)
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, EventRebootRequired), 2
 	}
-	if d.Schema <= 2 {
-		d.Channels, d.Schema = withChangeTakenBack(d.Channels), 3
+	had = append(had, EventRebootRequired)
+	if d.Schema == 2 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format3Events...), 3
+	}
+	had = append(had, format3Events...)
+	if d.Schema == 3 {
+		d.Channels, d.Schema = withHostEvents(d.Channels, had, format4Events...), 4
 	}
 	return d
 }
 
-// withRebootRequired gives reboot-required to every channel that selected every event there was before it, which
-// is what a channel added without events holds. A channel with a chosen subset is left as it is.
-func withRebootRequired(list []Channel) []Channel {
+// withHostEvents gives the events in add to every channel that selected every event of had, which is what a channel
+// added without events holds. A channel with a chosen subset is left as it is.
+func withHostEvents(list []Channel, had []string, add ...string) []Channel {
 	list = slices.Clone(list)
 	for i, c := range list {
-		if slices.ContainsFunc(AllEvents, func(e string) bool { return !c.Subscribes(e) }) {
+		if slices.ContainsFunc(had, func(e string) bool { return !c.Subscribes(e) }) {
 			continue
 		}
-		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), EventRebootRequired)); err == nil {
-			list[i].Events = ev
-		}
-	}
-	return list
-}
-
-// withChangeTakenBack gives change-taken-back to every channel that selected every event there was before it, the
-// same way as withRebootRequired.
-func withChangeTakenBack(list []Channel) []Channel {
-	list = slices.Clone(list)
-	before := append(slices.Clone(AllEvents), EventRebootRequired)
-	for i, c := range list {
-		if slices.ContainsFunc(before, func(e string) bool { return !c.Subscribes(e) }) {
-			continue
-		}
-		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), EventChangeTakenBack)); err == nil {
+		if ev, err := NormalizeHostEvents(append(slices.Clone(c.Events), add...)); err == nil {
 			list[i].Events = ev
 		}
 	}
