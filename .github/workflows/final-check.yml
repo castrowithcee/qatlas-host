@@ -44,7 +44,7 @@ jobs:
           - part: e2e-tui
             sections: tui-sudo access host-key host-tui software packages
           - part: e2e-docker
-            sections: docker
+            sections: docker docker-stack
           - part: e2e-rootless
             sections: rootless tui-proposals
           - part: e2e-sources
@@ -57,10 +57,10 @@ jobs:
             sections: old-release
           - part: e2e-rocky9
             host: rocky9
-            sections: install packages software
+            sections: install packages software docker
           - part: e2e-rocky10
             host: rocky10
-            sections: install packages software
+            sections: install packages software docker
           - part: acceptance
     steps:
       # Full history: deps and the section old-release build the old releases from their tags.

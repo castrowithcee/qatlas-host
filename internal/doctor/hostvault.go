@@ -46,11 +46,11 @@ func (e Env) vaultStatus(ctx context.Context) ([]kit.Finding, error) {
 	case res.State == control.VaultLocked:
 		return []kit.Finding{{ID: "host-vault.locked", Severity: kit.SeverityWarning, Subject: vaultTitle,
 			Cause:    "the vault is locked (" + lockedWhy(res) + "), so the functions that need the credentials of the host fail, such as the host's notification channels",
-			NextStep: "Open it at a terminal with 'qhost vault unlock' or in 'qhost tui' under Settings, Host channels." + lockedStep(res)}}, nil
+			NextStep: "Open it at a terminal with 'qhost vault unlock' or in 'qhost tui' under Platform > Host channels." + lockedStep(res)}}, nil
 	case res.State == control.VaultNone && res.Plain > 0:
 		return []kit.Finding{{ID: "host-vault.plain", Severity: kit.SeverityInfo, Subject: vaultTitle,
 			Cause:    "the credentials of the host service lie without a vault, readable by the host service only",
-			NextStep: "Encrypt them with 'sudo qhost vault setup' or in 'qhost tui' under Settings, Host channels."}}, nil
+			NextStep: "Encrypt them with 'sudo qhost vault setup' or in 'qhost tui' under Platform > Host channels."}}, nil
 	}
 	return nil, nil
 }

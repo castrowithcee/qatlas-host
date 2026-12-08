@@ -215,11 +215,11 @@ func (m *Model) modalMouse(res kittui.MouseResult) tea.Cmd {
 	return nil
 }
 
-// answerTargets are the targets of ts that give an answer of the dialog; the rest of a frame behind a
-// question takes no click.
-func answerTargets(d *kittui.Dialog, ts []kittui.Target) []kittui.Target {
+// answerTargets are the targets of ts that give one of hints; the rest of a frame behind a dialog or the help
+// takes no click.
+func answerTargets(hints []kittui.Hint, ts []kittui.Target) []kittui.Target {
 	var out []kittui.Target
-	for _, h := range d.Hints() {
+	for _, h := range hints {
 		for _, t := range ts {
 			if t.Action == h.Action {
 				out = append(out, t)
