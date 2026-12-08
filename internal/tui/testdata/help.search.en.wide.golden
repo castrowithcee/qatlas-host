@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────╔═ Help ═══════════════════════════════════════════════════════════════════╗────────────          
@@ -9,6 +10,5 @@
   [ ] photo-album  2.0║                                                                          ║  1 error             
   [ ] web-shop     5.2║ enter choose  esc back                                      ↑ up  ↓ down ║  none                
   [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝  2 warnings          
-                                                                                                                        
                                                                                                                         
 enter details  F9 help  F4 actions                                                                       ↑/↓ choose  1/6

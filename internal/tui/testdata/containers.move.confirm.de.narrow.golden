@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen  [Container]  Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Das Projekt legacy-blog in die Quelle /srv/stacks-example verschieben, als  
     Ordner /srv/stacks-example/demo-foreign?                                    
@@ -28,7 +29,6 @@
                                                                                 
     $ sudo qhost source move --into /srv/stacks-example --yes --output json --  
       /srv/demo-foreign                                                         
-                                                                                
                                                                                 
                                                                                 
                                                                                 

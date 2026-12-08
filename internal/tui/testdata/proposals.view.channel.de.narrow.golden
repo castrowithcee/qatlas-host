@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Benachrichtigungskanal                                                  p-0014
@@ -20,5 +21,4 @@
     to[0]: "ops@example.test"                                                   
     to[1]: "dev@example.test"                                                   
     type: "smtp"                                                                
-    user: "qd"                                                                  
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/23
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/23

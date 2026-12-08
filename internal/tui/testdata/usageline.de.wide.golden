@@ -1,6 +1,7 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
                                                                       CPU  12%   RAM  83%⚠  Disk  96%✗  Net ↓2.0K ↑100B 
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
@@ -10,5 +11,4 @@
   [ ] old-tool     -            ungeprüft      -             entfernt  erfolgreich                          keine       
   [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  Rollback fehlgeschlagen 10-29 03:10  1 Fehler    
   [ ] web-shop     5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     zurückgerollt 10-30 12:00            keine       
-  [ ] wiki         1.41.0       ungeprüft      keiner        gepinnt   erfolgreich 10-27 03:10              2 Warnungen 
 enter Details  / Suchen  space markieren  n hinzufügen  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen          1/6

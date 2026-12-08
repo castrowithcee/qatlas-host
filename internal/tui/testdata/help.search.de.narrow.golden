@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
   ╔═ Hilfe ══════════════════════════════════════════╗──
@@ -9,6 +10,5 @@
   ║                                                  ║er
   ║ enter Auswählen  esc Zurück     ↑ Hoch  ↓ Runter ║  
   ╚══════════════════════════════════════════════════╝u…
-                                                        
                                                         
 enter Details  F9 Hilfe  F4 Aktionen  ↑/↓ Auswählen  1/6

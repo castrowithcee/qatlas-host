@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Webhook entfernen                                                                                               h-0060
@@ -17,7 +18,6 @@
     binnen zehn Sekunden 404 und lässt sich nicht zurückholen. Ein Mensch kann einen neuen Webhook anlegen.             
     WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den Stack demo danach nicht mehr. Weitere Webhooks des
     Stacks, die bleiben: 1.                                                                                             
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

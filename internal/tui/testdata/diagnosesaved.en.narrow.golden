@@ -1,12 +1,12 @@
 ◆ qhost       ⠋ Run web-shop 3:00:00  v1.2.3  [esc] back
-  Overview Stacks[Runs]Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+  Stacks(Runs)Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   Service log                                 all levels
   INFO service started version=1.2.3                    
   DEBUG poll tick                                       
   WARN maintenance window without a bound source window…
   ERROR registry unreachable                            
-                                                        
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-4 of 4
 Diagnostic package saved to /home/demo/qhost/qhost-     
 diagnose-demo-20261030-170000.tar.gz. It holds the host 

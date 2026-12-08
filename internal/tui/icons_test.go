@@ -66,8 +66,8 @@ func TestIconsShowBeforeTheNamesInUnicode(t *testing.T) {
 		m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 		m.prefs.Icons = name
 		screen := m.render()
-		for _, want := range []string{set.logo + " " + productName, set.areas[areaOverview] + " Overview", set.areas[areaStacks] + " Stacks",
-			set.areas[areaRuns] + " Runs", set.areas[areaContainers] + " Containers"} {
+		for _, want := range []string{set.logo + " " + productName, set.areas[areaOverview] + " Overview", set.areas[areaHost] + " Host",
+			set.areas[areaDeployment] + " Deployment", set.areas[areaPlatform] + " Platform"} {
 			if !strings.Contains(screen, want) {
 				t.Errorf("%s: the screen lacks %q:\n%s", name, want, screen)
 			}
@@ -97,7 +97,7 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	m.prefs.Icons = uiprefs.IconsUnicode
 	send(m, toGeneral...)
 	contains(t, m, "Icons", "Unicode")
-	if !strings.Contains(m.render(), unicodeIcons.areas[areaStacks]+" Stacks") {
+	if !strings.Contains(m.render(), unicodeIcons.areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the unicode icons are not shown before the change:\n%s", m.render())
 	}
 	send(m, "down", "down", "down", "down", "right") // nerd font
@@ -105,7 +105,7 @@ func TestGeneralIconsFieldSavesAndTakesEffectAtOnce(t *testing.T) {
 	if len(s.calls) != 1 || s.calls[0].Icons != uiprefs.IconsNerdFont {
 		t.Fatalf("saved %+v", s.calls)
 	}
-	if m.prefs.Icons != uiprefs.IconsNerdFont || !strings.Contains(m.render(), nerdFontIcons.areas[areaStacks]+" Stacks") {
+	if m.prefs.Icons != uiprefs.IconsNerdFont || !strings.Contains(m.render(), nerdFontIcons.areas[areaDeployment]+" Deployment") {
 		t.Fatalf("the nerd font icons are not shown at once:\n%s", m.render())
 	}
 	send(m, "down", "down", "down", "down", "right") // none

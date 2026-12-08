@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   storage cleanup                                                                                                 p-0040
@@ -18,7 +19,6 @@
     Expired logs and history entries of the deploy service of this engine (action log, service log, release note cache) 
     are deleted for good, as each store would delete them itself at its next write. Entries inside their retention are  
     kept. A deleted entry cannot be restored. Backups, run history, channels and settings are not touched.              
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

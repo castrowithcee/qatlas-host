@@ -1,5 +1,6 @@
 ◆ qhost                                                                                               v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   data directories                                                                                                p-0021
@@ -22,7 +23,6 @@
     No existing directory is changed and nothing outside the stack folder is touched. Then a run of the stack starts at 
     the commit of the working copy. A deployed stack with backup rules is stopped for its backup and offline meanwhile, 
     and a failed run is rolled back.                                                                                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

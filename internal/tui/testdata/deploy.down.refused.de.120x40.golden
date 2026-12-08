@@ -1,12 +1,12 @@
 ◆ qhost                                                                                             ⠋ Lauf web-shop 0:42
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst hat diese Verbindung abgelehnt: Besitzer oder Modus seines Kanalordners oder der Benutzer, als der  
   der Dienst läuft, entspricht nicht dem, was der Host erwartet.                                                        
   O öffnet die Befunde des Doctors, mit der Ursache und einer Reparatur, die erst nach deiner Bestätigung läuft; :doctor
   öffnet sie in jedem Bereich. Auch das Dienstlog nennt den Grund: System, Log zeigt es (I wählt den Dienst).           
   Auf der Kommandozeile: qhost doctor, journalctl -u qhost-deploy                                                       
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

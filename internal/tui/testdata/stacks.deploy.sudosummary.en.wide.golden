@@ -1,11 +1,11 @@
 ◆ qhost                                                      ⠋ Run web-shop 0:42  ● Deploy demo-stack: succeeded  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   deploy finished: 1 ok, 0 failed                                                                                       
                                                                                                                         
   demo-stack  ok                                                                                                        
     run 20261030T160000Z-0123abcd started at commit 0123456789ab                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,14 +1,14 @@
 ◆ qhost                                                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example                                                                    
-  [ Unterschied ]  [ verwerfen ]  [ committen ]                                                                         
-                            ╔═ Committen ══════════════════════════════════════════════════╗                            
-  DATEI                    A║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
-  ──────────────────────────║                                                              ║                            
-> demo-stack/.env          g║ qhost prüft, dass jeder Stack der Dateien noch lädt und kein ║                            
-  demo-stack/compose.yaml  g║ Secret mitgeht, committet sie, wie sie jetzt sind, und pusht ║                            
-                            ║ den Commit. Danach rollt der normale Lauf ihre Stacks aus.   ║                            
+  [ Unterschied ]  [ verwerf╔═ Committen ══════════════════════════════════════════════════╗                            
+                            ║ ⚠ 2 Dateien von /srv/stacks-example committen?               ║                            
+  DATEI                    A║                                                              ║                            
+  ──────────────────────────║ qhost prüft, dass jeder Stack der Dateien noch lädt und kein ║                            
+> demo-stack/.env          g║ Secret mitgeht, committet sie, wie sie jetzt sind, und pusht ║                            
+  demo-stack/compose.yaml  g║ den Commit. Danach rollt der normale Lauf ihre Stacks aus.   ║                            
                             ║ demo-stack/.env                                              ║                            
                             ║ demo-stack/compose.yaml                                      ║                            
                             ║ $ sudo qhost source commit --head                            ║                            

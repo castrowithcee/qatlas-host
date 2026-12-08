@@ -1,7 +1,6 @@
 package tui
 
 import (
-	"strings"
 	"testing"
 
 	"github.com/castrowithcee/qatlas-kit/i18n"
@@ -46,8 +45,8 @@ func TestPathFormsMoveTheFocusBetweenTheNavigationAndTheWork(t *testing.T) {
 		if m.frameSpec().Focus != kittui.ZoneRows {
 			t.Fatalf("%s: the frame keeps the path focus", form)
 		}
-		send(m, "up")
-		wantZone(t, m, kittui.ZoneTabs)
+		send(m, "up") // the tab section of Deployment
+		wantZone(t, m, kittui.ZoneSubtabs)
 		send(m, "go:settings", "up") // settings: its tab section
 		send(m, "esc")
 		if m.frameSpec().Focus != kittui.ZonePath {
@@ -93,8 +92,8 @@ func TestChoiceFormEnterOpensTheAreasAndLeftRightStepThem(t *testing.T) {
 	}
 	send(m, "esc")
 	send(m, "right")
-	if m.area != areaRuns {
-		t.Fatalf("right: area %s", m.area)
+	if m.tabArea() != areaPlatform {
+		t.Fatalf("right: area %s", m.tabArea())
 	}
 	send(m, "m")
 	if !m.navOpen() {
@@ -110,22 +109,17 @@ func TestTabsOpenTheMenuAndEnterGoesDown(t *testing.T) {
 	}
 	send(m, "esc")
 	send(m, "enter")
-	wantZone(t, m, kittui.ZoneRows)
+	wantZone(t, m, kittui.ZoneSubtabs)
 }
 
 func TestMenuChoiceSwitchesTheAreaOnTabs(t *testing.T) {
 	// Two rows more than the golden size: the action bar of Stacks and the Overview take two of the menu's rows.
 	m := formModelRows(t, uiprefs.NavigationTabs, goldenRows+2)
 	send(m, "m")
-	// The tab line behind the overlay also says Runs: click the last occurrence, which is the overlay's.
-	var x, y int
-	for row, line := range strings.Split(m.render(), "\n") {
-		if i := strings.Index(line, "Runs"); i >= 0 {
-			x, y = len([]rune(line[:i])), row
-		}
-	}
+	// The overlay shows the pages around the current one; a page of another area switches to that area.
+	x, y := cellOf(t, m, "Control stations")
 	clickAt(m, x, y)
-	if m.navOpen() || m.area != areaRuns {
+	if m.navOpen() || m.area != areaSystem || m.sys.page != pageStations {
 		t.Fatalf("open %v, area %s", m.navOpen(), m.area)
 	}
 	m = formModel(t, uiprefs.NavigationTabs)
@@ -154,7 +148,7 @@ func TestAClickOnThePathOpensTheOverviewAndAChoiceSwitchesTheArea(t *testing.T) 
 
 func TestAClickOnTheChoiceFieldOpensTheAreas(t *testing.T) {
 	m := formModel(t, uiprefs.NavigationHeaderChoice)
-	x, y := cellOf(t, m, "Stacks")
+	x, y := cellOf(t, m, "Deployment")
 	clickAt(m, x, y)
 	if !m.navOpen() {
 		t.Fatal("the click on the field opened nothing")

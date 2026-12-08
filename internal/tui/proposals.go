@@ -15,8 +15,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// areaProposals lists the proposals of the setup that people without root submitted; it is the last area so
-// the keys of the others stay.
+// areaProposals lists the proposals of the setup that people without root submitted.
 const areaProposals kittui.AreaID = "proposals"
 
 // proposalShownLimit is how many characters of a proposed value are shown before the rest is only counted.

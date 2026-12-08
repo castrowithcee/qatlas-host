@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ ssh://git.example.test/ops/stacks.git nach /srv/new-example klonen?                                                 
                                                                                                                         
@@ -18,7 +19,6 @@
     $ sudo qhost source add --url ssh://git.example.test/ops/stacks.git --fingerprint                                   
       SHA256:ExampleFingerprintForTestsOnly0000000000 --expect-effect                                                   
       sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes --output json -- /srv/new-example         
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

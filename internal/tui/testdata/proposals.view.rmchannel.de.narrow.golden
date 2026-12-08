@@ -1,5 +1,6 @@
 ◆ qhost                                                     v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Kanal entfernen                                                         p-0050
@@ -20,5 +21,4 @@
     sich nicht zurückholen. Er sendete an: die im Zugangsspeicher abgelegte     
     Adresse, die hier nicht angezeigt wird. Ein Mensch kann den Kanal wieder    
     anlegen.                                                                    
-    WARNUNG: Danach erreichen diese Ereignisse keinen Kanal mehr: failed.       
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/19

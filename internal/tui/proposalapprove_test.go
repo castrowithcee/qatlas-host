@@ -21,7 +21,7 @@ func approveBackend() *fakeBackend {
 // proposalOpen opens the proposal at row (0 is the newest) in the list of the Proposals area.
 func proposalOpen(t *testing.T, b *fakeBackend, root bool, row int) *Model {
 	t.Helper()
-	m := proposalModel(t, i18n.English, b, root, 120, 40)
+	m := proposalModel(t, i18n.English, b, root, 120, 41)
 	send(m, "go:proposals")
 	for range row {
 		send(m, "down")

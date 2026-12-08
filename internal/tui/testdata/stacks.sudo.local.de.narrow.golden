@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ Das Repository /srv/repo-example als lokalen Stack- 
     Ordner übernehmen?                                  
@@ -25,7 +26,6 @@
       sha256:example-effect-for-tests-only-0000000000000
       000000000000000 --yes --output json --            
       /srv/repo-example                                 
-                                                        
                                                         
                                                         
                                                         

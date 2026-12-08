@@ -29,30 +29,17 @@ var (
 	defaultMakeDirs = datadir.Create
 )
 
-// The areas of the tab line, in its order; areaOverview is declared in overview.go and comes first.
+// The screens of the interface besides the Overview, the stack detail, Proposals and System; see navareas.go for
+// the area of the tab line each stands under.
 const (
 	areaStacks kittui.AreaID = "stacks"
 	areaRuns   kittui.AreaID = "runs"
 	// areaSettings holds the preferences of the device, the credentials, the maintenance window and the
 	// notifications.
 	areaSettings kittui.AreaID = "settings"
-	// areaContainers lists every container of the host; it is the last area so the keys of the others stay.
+	// areaContainers lists every container of the host.
 	areaContainers kittui.AreaID = "containers"
-	// areaProposals is declared with its state in proposals.go; it follows Containers. areaSystem is declared
-	// with its state in system.go; it follows Proposals.
 )
-
-func areas() []kittui.Area {
-	return []kittui.Area{
-		{ID: areaOverview, Title: textAreaOverview},
-		{ID: areaStacks, Title: textAreaStacks},
-		{ID: areaRuns, Title: textAreaRuns},
-		{ID: areaSettings, Title: textAreaSettings, Tabs: settingsTabs()},
-		{ID: areaContainers, Title: textAreaContainers},
-		{ID: areaProposals, Title: textAreaProposals},
-		{ID: areaSystem, Title: textAreaSystem, Tabs: systemTabs()},
-	}
-}
 
 // refreshInterval is how often the interface reads the service again on its own; the reload key reads at once.
 const refreshInterval = 30 * time.Second
@@ -141,7 +128,9 @@ type Model struct {
 	haveFG, haveBG bool
 	styles         kittui.Styles
 	width, height  int
-	area           kittui.AreaID
+	// area is the screen shown; lastTab is the sub-tab each area of the tab line showed when it was left.
+	area    kittui.AreaID
+	lastTab map[kittui.AreaID]kittui.TabID
 	// zone is the focus zone the person chose; focus falls back to the content zone when the screen has no such zone.
 	zone kittui.FocusZone
 	list *kittui.List
@@ -854,7 +843,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		if m.area == areaContainers && m.ctv.open {
 			if id == actUp && m.ctv.top <= 0 {
-				m.setZone(kittui.ZoneTabs)
+				m.setZone(m.above())
 				return nil
 			}
 			m.ctv.top = scrolled(m.ctv.top, m.ctv.total, m.ctv.rows, id)
@@ -862,7 +851,7 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		if m.area == areaProposals && m.pv.open {
 			if id == actUp && m.pv.top <= 0 {
-				m.setZone(kittui.ZoneTabs)
+				m.setZone(m.above())
 				return nil
 			}
 			m.pv.top = scrolled(m.pv.top, m.pv.total, m.pv.rows, id)
@@ -905,9 +894,9 @@ func (m *Model) key(msg tea.KeyPressMsg) tea.Cmd {
 	return nil
 }
 
-// above is the zone over the content: the sub-tab line where the area has one, else the tab line.
+// above is the zone over the content: the sub-tab line where the screen leads to it, else the tab line.
 func (m *Model) above() kittui.FocusZone {
-	if m.area == areaSettings || m.area == areaSystem || m.area == areaDetail {
+	if slices.Contains(m.zones(), kittui.ZoneSubtabs) {
 		return kittui.ZoneSubtabs
 	}
 	return kittui.ZoneTabs
@@ -921,11 +910,17 @@ func (m *Model) topEdge(handled bool, msg tea.KeyPressMsg) {
 	}
 }
 
-// back is Esc in a list of an area: it clears a search first, and leads to the zone above the content once none
-// is left.
+// back is Esc in a list of an area: it clears a search first, and leads one line up once none is left, from the
+// content to the line above it and from the sub-tab line to the tab line.
 func (m *Model) back(l *kittui.List, msg tea.KeyPressMsg) {
 	if _, handled := l.Update(msg); !handled {
-		m.setZone(m.above())
+		switch m.focus() {
+		case kittui.ZoneTabs:
+		case kittui.ZoneSubtabs:
+			m.setZone(kittui.ZoneTabs)
+		default:
+			m.setZone(m.above())
+		}
 	}
 }
 
@@ -962,6 +957,7 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 		// A form belongs to its area and must not stay open behind another one.
 		return m.leaveForm(func() tea.Cmd { m.dropForm(); return m.enter(area) })
 	}
+	m.keepTab()
 	m.setZone(kittui.ZoneRows)
 	if m.clog.open && area != m.clog.area {
 		m.closeContainerLog()
@@ -995,19 +991,17 @@ func (m *Model) zones() []kittui.FocusZone {
 		return m.set.form.pageZones()
 	case m.formShown():
 		return []kittui.FocusZone{kittui.ZoneForm}
+	case m.area == areaOverview:
+		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
 	case m.clogShown(), m.doctorShown():
-	case m.area == areaSettings && m.set.activeList() == nil:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
-	case m.area == areaSettings, m.area == areaSystem:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneRows}
-	case m.area == areaDetail && m.pick == nil:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
-	case m.area == areaStacks && m.set.keyOpen,
+	case m.area == areaSettings && m.set.activeList() == nil,
+		m.area == areaDetail && m.pick == nil,
+		m.area == areaStacks && m.set.keyOpen,
 		m.area == areaContainers && m.ctv.open,
 		m.area == areaProposals && m.pv.open:
-		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneDetail}
+		return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneDetail}
 	}
-	return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneRows}
+	return []kittui.FocusZone{kittui.ZoneTabs, kittui.ZoneSubtabs, kittui.ZoneRows}
 }
 
 // focus is the zone that has the focus: the chosen one, or the content when the screen has no such zone.
@@ -1391,6 +1385,10 @@ func (m *Model) activeTab() kittui.TabID {
 		return kittui.TabID(m.sys.page)
 	case areaDetail:
 		return kittui.TabID(m.detailTab())
+	case areaSettings:
+		return kittui.TabID(m.set.page)
+	case areaOverview:
+		return ""
 	}
-	return kittui.TabID(m.set.page)
+	return kittui.TabID(m.area)
 }

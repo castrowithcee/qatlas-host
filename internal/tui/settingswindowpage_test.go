@@ -42,7 +42,7 @@ func TestTheBarOfTheWindowPageActs(t *testing.T) {
 }
 
 func TestSchedulePageShowsTheFormWithTheFocusOutside(t *testing.T) {
-	m := windowPageModel(t, toSchedule[:4]...)
+	m := windowPageModel(t, toSchedule[:1]...)
 	contains(t, m, "Anchor", "Gap", "Days", "Duration", "Time zone", "01:00")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	if m.formFocused() {
@@ -62,7 +62,7 @@ func TestSchedulePageShowsTheFormWithTheFocusOutside(t *testing.T) {
 }
 
 func TestAClickIntoTheScheduleFormGivesItTheFocus(t *testing.T) {
-	m := windowPageModel(t, toSchedule[:4]...)
+	m := windowPageModel(t, toSchedule[:1]...)
 	clickOn(t, m, "Duration")
 	wantZone(t, m, kittui.ZoneForm)
 }

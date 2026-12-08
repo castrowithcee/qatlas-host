@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  ‹+1 Stacks Runs Settings Containers[Proposals]System  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+  Stacks Runs Containers(Proposals)| Credentials +4›    
 ────────────────────────────────────────────────────────
   Reject a proposal                                     
                                                         
@@ -8,7 +9,6 @@
          ╚═════════════════════════════════════════════╝
          optional, at most 300 characters; the submitter
          reads it with qhost proposal show              
-                                                        
                                                         
                                                         
                                                         

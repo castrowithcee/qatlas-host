@@ -1,11 +1,11 @@
 ◆ qhost       ⠋ Run web-shop 3:00:00  v1.2.3  [esc] back
-  ‹+1 Stacks Runs Settings[Containers]Proposals System  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+  Stacks Runs(Containers)Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   demo-stack-app-1                                      
   app started on port 8080                              
   GET /health 200                                       
   token is ***                                          
-                                                        
                                                         
                                                         
 [ L on ]  [ / ]  [ T all ]  [ w off ]     lines 1-3 of 3

@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen  [▦ Container]  ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?                                               
                                                                                                                         
@@ -33,7 +34,6 @@
     Das Repository wird als lokaler Stack-Ordner übernommen.                                                            
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

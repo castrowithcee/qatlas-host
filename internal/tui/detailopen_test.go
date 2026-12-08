@@ -17,8 +17,8 @@ func wantDetail(t *testing.T, m *Model, engine, name string, from kittui.AreaID)
 	if m.area != areaDetail || !ok || r.name != name || r.engine != engine {
 		t.Fatalf("area %s, stack %q of %q, want the detail of %q of %q", m.area, r.name, r.engine, name, engine)
 	}
-	if got := m.frameSpec().ActiveArea; got != from {
-		t.Fatalf("the tab line marks %s, want %s", got, from)
+	if got, want := m.frameSpec().ActiveArea, m.areaOf(from); got != want || m.detailOrigin() != from {
+		t.Fatalf("the tab line marks %s, want %s, opened from %s", got, want, m.detailOrigin())
 	}
 }
 

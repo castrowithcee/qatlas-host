@@ -18,17 +18,17 @@ func startedModel(t *testing.T, b Backend, width, height int) *Model {
 }
 
 func TestTheInterfaceStartsOnTheTabLine(t *testing.T) {
-	m, err := newModel(config{backend: demoBackend(), lang: i18n.English, start: areaRuns})
+	m, err := newModel(config{backend: demoBackend(), lang: i18n.English, start: areaHost})
 	if err != nil {
 		t.Fatal(err)
 	}
 	wantZone(t, m, kittui.ZoneTabs)
-	if m.area != areaRuns {
+	if m.area != areaSystem {
 		t.Fatalf("area %s", m.area)
 	}
 	m = startedModel(t, demoBackend(), wideWidth, goldenRows)
 	send(m, "right")
-	if m.area != areaRuns {
+	if m.area != areaSettings || m.tabArea() != areaPlatform {
 		t.Fatalf("right after the start: area %s", m.area)
 	}
 	wantZone(t, m, kittui.ZoneTabs)
@@ -54,8 +54,8 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 		}{
 			"list": {nil, kittui.ZoneRows},
 			// The detail of a stack, back to the tab line; its pages stand on the sub-tab line below.
-			"text": {[]string{"down", "enter", "tab"}, kittui.ZoneSubtabs},
-			"log":  {[]string{"right"}, kittui.ZoneRows},
+			"text": {[]string{"down", "down", "enter", "tab"}, kittui.ZoneDetail},
+			"log":  {[]string{"go:runs"}, kittui.ZoneRows},
 		} {
 			m := startedModel(t, demoBackend(), wideWidth, detailRows)
 			send(m, v.keys...)
@@ -63,6 +63,9 @@ func TestDownAndEnterLeadFromTheTabLineIntoEveryKindOfView(t *testing.T) {
 				send(m, "down", "enter", "tab") // open a run log, back to the tab line
 			}
 			wantZone(t, m, kittui.ZoneTabs)
+			// The sub-tab line lies between the tab line and the content.
+			send(m, key)
+			wantZone(t, m, kittui.ZoneSubtabs)
 			send(m, key)
 			wantZone(t, m, v.zone)
 		}
@@ -84,9 +87,11 @@ func TestUpInTheFirstRowLeadsToTheTabLine(t *testing.T) {
 			send(m, "up")
 			wantZone(t, m, kittui.ZoneRows) // only the cursor moved
 			// The Containers list has group rows above the first container.
-			for i := 0; i < 3 && m.focus() != kittui.ZoneTabs; i++ {
+			for i := 0; i < 3 && m.focus() == kittui.ZoneRows; i++ {
 				send(m, "up")
 			}
+			wantZone(t, m, kittui.ZoneSubtabs)
+			send(m, "up")
 			wantZone(t, m, kittui.ZoneTabs)
 		})
 	}
@@ -108,12 +113,12 @@ func TestUpInASettingsListLeadsToTheSubtabLineAndUpAgainToTheTabLine(t *testing.
 	}
 }
 
-func TestUpInAnEmptyListLeadsToTheTabLine(t *testing.T) {
+func TestUpInAnEmptyListLeadsToTheSubtabLine(t *testing.T) {
 	b := containersBackend()
 	b.containers = control.ContainerListResult{}
 	m := newTestModel(t, i18n.English, b, ctWide, ctWideRows)
 	send(m, "go:containers", "up")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSubtabs)
 }
 
 func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
@@ -144,6 +149,8 @@ func TestUpAtTheTopOfATextLeadsToTheTabLine(t *testing.T) {
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneDetail)
 	send(m, "up")
+	wantZone(t, m, kittui.ZoneSubtabs)
+	send(m, "up")
 	wantZone(t, m, kittui.ZoneTabs)
 	if !m.ctv.open {
 		t.Fatal("the container view closed")
@@ -169,11 +176,9 @@ func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			m := newTestModel(t, i18n.English, containersBackend(), ctWide, ctWideRows)
 			send(m, area.key, "esc")
-			if area.area == areaSettings {
-				// The sub-tab line lies between the content and the tab line.
-				wantZone(t, m, kittui.ZoneSubtabs)
-				send(m, "esc")
-			}
+			// The sub-tab line lies between the content and the tab line.
+			wantZone(t, m, kittui.ZoneSubtabs)
+			send(m, "esc")
 			wantZone(t, m, kittui.ZoneTabs)
 			if m.area != area.area {
 				t.Fatalf("area %s", m.area)
@@ -187,14 +192,14 @@ func TestEscInAnAreaListLeadsToTheTabLineAndStaysInTheArea(t *testing.T) {
 	}
 }
 
-func TestEscClearsAFilterBeforeItLeadsToTheTabLine(t *testing.T) {
+func TestEscClearsAFilterBeforeItLeadsToTheSubtabLine(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "go:runs", "/", "x", "enter")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "esc")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSubtabs)
 	if m.area != areaRuns {
 		t.Fatalf("area %s", m.area)
 	}

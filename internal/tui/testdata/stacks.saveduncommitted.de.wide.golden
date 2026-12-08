@@ -1,5 +1,6 @@
 ◆ qhost                                             ● wird aktualisiert  ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                         [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ N Änderungen ] [ u update ] [ a deploy ]
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
@@ -12,7 +13,6 @@
       [ ] photo-album              2.0.1        Fehler         auto · major  Rollback  1 Fehler                         
       [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                            
       [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen                      
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   Add a remote                                          
                                                         
@@ -8,7 +9,6 @@
           ╚════════════════════════════════════════════╝
           address of the repository for the marked stack
           folder; it is compared before anything changes
-                                                        
                                                         
                                                         
                                                         

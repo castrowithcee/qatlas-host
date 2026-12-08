@@ -1,5 +1,6 @@
 ◆ qhost            ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   lokale Änderungen                                                       p-0030
@@ -20,5 +21,4 @@
                                                                                 
   Wirkung bei Anwendung jetzt                                                   
     betroffene Stacks: demo-stack                                               
-    Nach dem Commit rollt ein Lauf die betroffenen Stacks mit diesen Dateien neu
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/24
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/24

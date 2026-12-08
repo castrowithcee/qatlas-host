@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
           STACK                    VERSION  VERFÜGBAR  Z
           ──────────────────────────────────────────────
@@ -16,8 +17,7 @@
   ║                                                  ║  
   ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
   ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
-  ╚══════════════════════════════════════════════════╝  
-╭─ /srv/stacks-example ────────────────────────────────╮
+╭─╚══════════════════════════════════════════════════╝─╮
 │ Adresse: ssh://git.example.test/ops/stacks.git       │
 │ letzter Abruf: Fr 2026-10-30 14:30                   │
 ╰──────────────────────────────────────────────────────╯

@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Update demo-stack?                                  
                                                         
@@ -12,7 +13,6 @@
     APP_VERSION  example/app                            
       1.4.2 -> 1.5.0  update available                  
                                                         
-  Changelog                                             
   ╔═ Actions ════════════════════════════════════════╗  
   ║ / search…                                        ║  
   ║                                                  ║  

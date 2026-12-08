@@ -2,7 +2,7 @@
 title: Update progress
 order: 15
 keywords: [update, progress, step, run, log]
-screens: [stacks/progress, title:title.updatedone]
+screens: [deployment/stacks/progress, title:title.updatedone]
 ---
 # Update progress
 

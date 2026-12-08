@@ -1,5 +1,6 @@
 ◆ qhost                                                                                             v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Versionen übernehmen                                                                                      p-0020
@@ -25,7 +26,6 @@
     dieser Zeit offline. Alle Versionen kommen in einem Commit in seine .env und werden gepusht, der Stack wird         
     gestartet und geprüft. Scheitert ein Schritt, wird der Lauf zurückgerollt und die Daten aus dem Backup des Laufs    
     wiederhergestellt.                                                                                                  
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

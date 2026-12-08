@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example    
   [ Unterschied ]  [ verwerfen ]  [ committen ]         
@@ -8,7 +9,6 @@
   ─────────────────────────────────────────────         
 > demo-stack/.env          geändert  demo-stack         
   demo-stack/compose.yaml  geändert  demo-stack         
-                                                        
                                                         
                                                         
                                                         

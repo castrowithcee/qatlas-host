@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                                                                    p-0005
@@ -36,5 +37,4 @@
       funktioniert: deploy                                                                                              
       funktioniert nicht: backup                                                                                        
       warning secrets-env-not-ignored: secrets.env is not listed in .gitignore                                          
-      nicht auflösbar: env_file "${CONF_DIR}/app.env": variable CONF_DIR has no value in .env                           
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  35/44
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  34/44

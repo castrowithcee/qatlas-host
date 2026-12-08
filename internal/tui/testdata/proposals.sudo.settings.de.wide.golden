@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Vorschlag p-0011 freigeben und diese Einstellungen auf den Stack demo anwenden?                                     
                                                                                                                         
@@ -27,7 +28,6 @@
     !! Der Backup-Befehl läuft später auf dem Host, vor jedem Update. Lies jedes Wort davon.                            
                                                                                                                         
     $ sudo qhost proposal approve p-0011 --fingerprint fp-p-0011 --confirm --output json                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

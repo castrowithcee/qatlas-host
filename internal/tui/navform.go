@@ -199,7 +199,7 @@ func (m *Model) stepLine(id kittui.ActionID, sub bool) tea.Cmd {
 	if sub {
 		return m.stepTab(step)
 	}
-	cmd := m.enter(kittui.StepArea(m.shownAreas(), m.tabArea(), step))
+	cmd := m.enterArea(kittui.StepArea(m.shownAreas(), m.tabArea(), step))
 	m.setZone(kittui.ZoneTabs)
 	return cmd
 }
@@ -234,17 +234,12 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 	if c.Area == "" {
 		return nil
 	}
-	// A page of the detail is a tab of the area the detail marks; choosing it stays in the detail.
-	area := c.Area
-	if m.area == areaDetail && c.Area == m.tabArea() && c.Tab != "" {
-		area = areaDetail
-	}
-	var cmds []tea.Cmd
-	if area != m.area {
-		cmds = append(cmds, m.areaClick(c.Area))
-	}
-	if c.Tab != "" && area == m.area && m.modal == nil {
-		cmds = append(cmds, m.selectTab(c.Tab))
+	var cmd tea.Cmd
+	switch {
+	case c.Tab != "":
+		cmd = m.openTab(c.Area, c.Tab)
+	case c.Area != m.tabArea() || m.area == areaDetail:
+		cmd = m.areaClick(c.Area)
 	}
 	if m.modal == nil {
 		m.setZone(kittui.ZoneTabs)
@@ -252,7 +247,7 @@ func (m *Model) choose(c kittui.PathChoice) tea.Cmd {
 			m.setZone(kittui.ZoneSubtabs)
 		}
 	}
-	return tea.Batch(cmds...)
+	return cmd
 }
 
 // navMouse is the mouse of the navigation forms: the open overlay takes every click, and a click on the

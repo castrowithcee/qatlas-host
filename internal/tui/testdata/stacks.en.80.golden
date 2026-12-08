@@ -1,5 +1,6 @@
 ◆ qhost                                   ⠋ Run a-running-media-srv 0:42  v1.2.3
-   Overview  [Stacks]  Runs   Settings   Containers   Proposals   System        
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
    [ G check registries ] [ ! cancel run ] [ p pause ] [ u update ] [ a deploy ]
       STACK                 CURRENT         AVAILABLE      STATE     FINDINGS   
@@ -17,7 +18,6 @@
   [ ] k-deployed-media-srv  1.41.0, 16.4.2  unchecked      deployed  none       
   [ ] l-new-media-srv       1.41.0, 16.4.2  unchecked      new       none       
   [ ] m-dirs-media-srv      1.41.0, 16.4.2  unchecked      no dirs   none       
-                                                                                
                                                                                 
                                                                                 
                                                                                 

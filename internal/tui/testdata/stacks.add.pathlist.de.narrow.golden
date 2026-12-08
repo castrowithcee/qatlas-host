@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Stack-Ordner hinzufügen                               
                                                         
@@ -10,7 +11,6 @@
            ● /srv/example/wiki/                         
          absoluter Pfad; er wird nur geprüft, vor den   
          Fragen ändert sich nichts                      
-                                                        
                                                         
                                                         
                                                         

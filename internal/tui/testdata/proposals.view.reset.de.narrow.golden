@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Fenster zurücksetzen                                                    p-0032
@@ -18,7 +19,6 @@
     entfernt. Ihre Wartungsläufe folgen dann dem Fenster des Hosts, oder dem    
     Standardfenster, solange der Host keines hat. Das Fenster des Hosts bleibt  
     unberührt.                                                                  
-                                                                                
                                                                                 
                                                                                 
 esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen

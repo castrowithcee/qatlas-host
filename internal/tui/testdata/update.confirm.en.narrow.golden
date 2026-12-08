@@ -1,5 +1,6 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   ⚠ Update demo-stack?                                  
                                                         
@@ -23,7 +24,6 @@
       1.4.3  2026-10-20                                 
         Fixes a crash on empty input.                   
       more at https://example.invalid/app/releases      
-                                                        
                                                         
                                                         
                                                         

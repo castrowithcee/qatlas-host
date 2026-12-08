@@ -2,7 +2,7 @@
 title: System
 order: 9
 keywords: [system, host, users, groups, folders, permissions, journal, updates]
-screens: [system]
+screens: [host]
 ---
 # System
 

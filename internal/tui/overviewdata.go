@@ -154,9 +154,9 @@ func (m *Model) overviewCards(rows []stackRow, read bool) []ovCard {
 		}
 	}
 	proposals, propsRead := m.openProposalCount()
-	// Open proposals of the host service only are in System, not in Proposals.
+	// Open proposals of the host service only, or all while Deployment is hidden, are in System, not in Proposals.
 	propArea := areaProposals
-	if hp := &m.sys.prop; openProposals(m.prop.list) == 0 && hp.read && hp.err == nil && openProposals(hp.items) > 0 {
+	if hp := &m.sys.prop; !m.deployShown() || openProposals(m.prop.list) == 0 && hp.read && hp.err == nil && openProposals(hp.items) > 0 {
 		propArea = areaSystem
 	}
 	if !m.deployShown() {

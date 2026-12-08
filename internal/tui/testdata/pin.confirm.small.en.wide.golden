@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT  ╔═ pin ════════════════════════════════════════════════════════╗        FINDINGS            
       ──────────────────────║ ⚠ Pin demo-stack?                                            ║──────────────────          
@@ -10,5 +11,4 @@
   [ ] web-shop     5.2.0, 16║ [ yes, do it ]  [ enter cancel ]                             ║00      none                
   [ ] wiki         1.41.0   ║ y yes, do it  n/esc/enter cancel                             ║        2 warnings          
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
 ? help  k actions                                                                                                    1/6

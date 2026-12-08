@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Adresse des zu klonenden Repositorys                  
                                                         
@@ -8,7 +9,6 @@
           ╚════════════════════════════════════════════╝
           user@host:pfad oder                           
           ssh://[user@]host[:port]/pfad                 
-                                                        
                                                         
                                                         
                                                         

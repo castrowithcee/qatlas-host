@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Adresse des zu klonenden Repositorys                                                                                  
                                                                                                                         
@@ -7,7 +8,6 @@
 > SSH-URL ║ ssh://git.example.test/ops/stacks.git_                                                                     ║
           ╚════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
           user@host:pfad oder ssh://[user@]host[:port]/pfad                                                             
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

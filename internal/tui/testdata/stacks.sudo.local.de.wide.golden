@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Das Repository /srv/repo-example als lokalen Stack-Ordner übernehmen?                                               
                                                                                                                         
@@ -18,7 +19,6 @@
                                                                                                                         
     $ sudo qhost source add --expect-effect sha256:example-effect-for-tests-only-0000000000000000000000000000 --yes     
       --output json -- /srv/repo-example                                                                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

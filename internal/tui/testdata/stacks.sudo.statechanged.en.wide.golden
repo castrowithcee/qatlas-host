@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -23,7 +24,6 @@
                             ║ [ enter close ]                                              ║                            
                             ║ n/esc/enter close                                            ║                            
                             ╚══════════════════════════════════════════════════════════════╝                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

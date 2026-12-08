@@ -5,7 +5,6 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // The texts of the Settings area. Technical words of the service (types, events, commands) stay English in
 // every language.
 const (
-	textAreaSettings          kittui.TextID = "area.settings"
 	textKeyNext               kittui.TextID = "key.next"
 	textKeyPrev               kittui.TextID = "key.prev"
 	textKeySave               kittui.TextID = "key.save"
@@ -314,7 +313,6 @@ const (
 
 func settingsEnglish() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAreaSettings:          "Settings",
 		textKeyNext:               "next field",
 		textKeyPrev:               "previous field",
 		textKeySave:               "save",
@@ -626,7 +624,6 @@ func settingsEnglish() map[kittui.TextID]string {
 
 func settingsGerman() map[kittui.TextID]string {
 	return map[kittui.TextID]string{
-		textAreaSettings:          "Einstellungen",
 		textKeyNext:               "nächstes Feld",
 		textKeyPrev:               "voriges Feld",
 		textKeySave:               "speichern",

@@ -2,7 +2,7 @@
 title: Areas
 order: 7
 keywords: [areas, deployment, hide, show, deploy service]
-screens: ["settings/areas", "title:title.areas"]
+screens: ["platform/areas", "title:title.areas"]
 ---
 # Areas
 

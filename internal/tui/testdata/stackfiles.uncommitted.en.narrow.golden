@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
 [ d release ] [ e deploy key ] [ F fetch now ] [ n add ]
           STACK                    CURRENT  AVAILABLE  S
@@ -12,7 +13,6 @@
       [ ] photo-album              2.0.1    error      …
       [ ] web-shop                 5.2.0,…  6.0.0 (n…  …
       [ ] wiki                     1.41.0   unchecked  …
-                                                        
                                                         
                                                         
 ╭─ /srv/stacks-example ────────────────────────────────╮

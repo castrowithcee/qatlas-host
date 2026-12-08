@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen  [Container]  Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   Das Projekt legacy-blog kann nicht übernommen werden.                         
                                                                                 
@@ -13,7 +14,6 @@
     Env-Dateien (Labels): /srv/elsewhere/blog.env                               
     Grund: /srv/elsewhere/blog.env liegt außerhalb des Arbeitsverzeichnisses    
     /srv/demo-foreign; ein Stack-Ordner enthält alle Dateien seines Stacks      
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -5,25 +5,28 @@ import kittui "github.com/castrowithcee/qatlas-kit/tui"
 // The pages of the key table, as page names them. An action with pages acts there only, and its key is free on
 // every other page; an action without pages acts on every screen.
 const (
-	onStacks        = string(areaStacks)
+	onDeploy        = string(areaDeployment) + "/"
+	onHost          = string(areaHost) + "/"
+	onPlatform      = string(areaPlatform) + "/"
+	onStacks        = onDeploy + string(areaStacks)
 	onDetail        = string(areaDetail)
-	onRuns          = string(areaRuns)
-	onContainers    = string(areaContainers)
-	onProposals     = string(areaProposals)
-	onCreds         = string(areaSettings) + "/" + string(pageCreds)
-	onWindow        = string(areaSettings) + "/" + string(pageWindow)
-	onNotify        = string(areaSettings) + "/" + string(pageNotify)
-	onHostNotify    = string(areaSettings) + "/" + string(pageHostNotify)
-	onStorage       = string(areaSettings) + "/" + string(pageStorage)
-	onUsers         = string(areaSystem) + "/" + string(pageUsers)
-	onGroups        = string(areaSystem) + "/" + string(pageGroups)
-	onJournal       = string(areaSystem) + "/" + string(pageChanges)
-	onHostProposals = string(areaSystem) + "/" + string(pageProposals)
-	onHostLog       = string(areaSystem) + "/" + string(pageLog)
-	onStations      = string(areaSystem) + "/" + string(pageStations)
-	onUpdates       = string(areaSystem) + "/" + string(pageUpdates)
-	onServices      = string(areaSystem) + "/" + string(pageServices)
-	onFolders       = string(areaSystem) + "/" + string(pageFolders)
+	onRuns          = onDeploy + string(areaRuns)
+	onContainers    = onDeploy + string(areaContainers)
+	onProposals     = onDeploy + string(areaProposals)
+	onCreds         = onDeploy + string(pageCreds)
+	onWindow        = onDeploy + string(pageWindow)
+	onNotify        = onDeploy + string(pageNotify)
+	onHostNotify    = onPlatform + string(pageHostNotify)
+	onStorage       = onPlatform + string(pageStorage)
+	onUsers         = onHost + string(pageUsers)
+	onGroups        = onHost + string(pageGroups)
+	onJournal       = onHost + string(pageChanges)
+	onHostProposals = onHost + string(pageProposals)
+	onHostLog       = onHost + string(pageLog)
+	onStations      = onHost + string(pageStations)
+	onUpdates       = onHost + string(pageUpdates)
+	onServices      = onHost + string(pageServices)
+	onFolders       = onHost + string(pageFolders)
 )
 
 // actionPages are the pages of the actions of qhost that do not act on every screen. The moves, the answers of a
@@ -120,13 +123,13 @@ func newKeymaps(charset kittui.CharsetMode) (*kittui.Keymap, error) {
 	return kittui.NewKeymap(keyTable(), charset)
 }
 
-// page is the page of the key table the screen belongs to: its area, and in Settings and System the page of the
-// tab.
+// page is the page of the key table the screen belongs to: the area of the tab line and its sub-tab, or the
+// Overview or the stack detail alone.
 func (m *Model) page() string {
-	if m.area == areaSettings || m.area == areaSystem {
-		return string(m.area) + "/" + string(m.activeTab())
+	if m.area == areaOverview || m.area == areaDetail {
+		return string(m.area)
 	}
-	return string(m.area)
+	return string(m.tabArea()) + "/" + string(m.activeTab())
 }
 
 // pageKeys is the view of the key table the screen reads its keys from.

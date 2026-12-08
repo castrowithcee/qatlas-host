@@ -1,17 +1,17 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
-          ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-  ▾ [ ] ■ /srv/local-example╔═ Stack-Ordner hinzufügen ════════════════════════════════════╗ fehlgeschlagen: the workin…
-  ▾ [ ] ■ /srv/stacks-exampl║ ⚠ Diesem Hostschlüssel für                                   ║ufen 2026-10-30 14:30       
->     [ ] demo-stack        ║   ssh://git.example.test/ops/stacks.git vertrauen?           ║nung                        
-      [ ] mail-relay        ║                                                              ║                            
-      [ ] old-tool          ║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║                            
-      [ ] photo-album       ║ Noch wird nichts gespeichert; der Schlüssel wird erst nach   ║ler                         
-      [ ] web-shop          ║ der letzten Frage weitergegeben.                             ║                            
-      [ ] wiki              ║ Host: example.test                                           ║nungen                      
-                            ║ Schlüsseltyp: ssh-ed25519                                    ║                            
+          ──────────────────╔═ Stack-Ordner hinzufügen ════════════════════════════════════╗────────────────────────────
+  ▾ [ ] ■ /srv/local-example║ ⚠ Diesem Hostschlüssel für                                   ║ fehlgeschlagen: the workin…
+  ▾ [ ] ■ /srv/stacks-exampl║   ssh://git.example.test/ops/stacks.git vertrauen?           ║ufen 2026-10-30 14:30       
+>     [ ] demo-stack        ║                                                              ║nung                        
+      [ ] mail-relay        ║ Vergleiche den Fingerabdruck zuerst mit der Git-Plattform.   ║                            
+      [ ] old-tool          ║ Noch wird nichts gespeichert; der Schlüssel wird erst nach   ║                            
+      [ ] photo-album       ║ der letzten Frage weitergegeben.                             ║ler                         
+      [ ] web-shop          ║ Host: example.test                                           ║                            
+      [ ] wiki              ║ Schlüsseltyp: ssh-ed25519                                    ║nungen                      
                             ║ Fingerabdruck:                                               ║                            
                             ║ SHA256:ExampleFingerprintForTestsOnly0000000000              ║                            
                             ║ Ordner: /srv/clone-example                                   ║                            

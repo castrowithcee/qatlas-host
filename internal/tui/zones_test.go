@@ -14,15 +14,15 @@ func wantZone(t *testing.T, m *Model, want kittui.FocusZone) {
 	}
 }
 
-// Tab walks the zones of a list, a text view and a log with wrap-around, and shift+tab walks back. The detail of
-// a stack has its pages on the sub-tab line between the tab line and its text.
+// Tab walks the zones of a list, a text view and a log with wrap-around, and shift+tab walks back. The sub-tab line
+// of the area, or the pages of the stack detail, stand between the tab line and the content.
 func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 	views := map[string]struct {
 		model   func(t *testing.T) *Model
 		content kittui.FocusZone
 		subtabs bool
 	}{
-		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows, false},
+		"list": {func(t *testing.T) *Model { return newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows) }, kittui.ZoneRows, true},
 		"text": {func(t *testing.T) *Model {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, detailRows)
 			send(m, "enter")
@@ -32,8 +32,8 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 			m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 			send(m, "go:runs", "down", "enter")
 			return m
-		}, kittui.ZoneRows, false},
-		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, false},
+		}, kittui.ZoneRows, true},
+		"container log": {func(t *testing.T) *Model { return openAppLog(t, clogBackend()) }, kittui.ZoneRows, true},
 	}
 	for name, v := range views {
 		t.Run(name, func(t *testing.T) {
@@ -58,29 +58,29 @@ func TestTabCyclesTheZonesOfEachKindOfView(t *testing.T) {
 func TestLeftAndRightStepThroughAllAreasWithWrapAround(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "tab")
-	for _, want := range []kittui.AreaID{areaRuns, areaSettings, areaContainers, areaProposals, areaSystem, areaOverview} {
+	for _, want := range []kittui.AreaID{areaPlatform, areaOverview, areaHost, areaDeployment} {
 		send(m, "right")
-		if m.area != want {
-			t.Fatalf("right: area %s, want %s", m.area, want)
+		if m.tabArea() != want {
+			t.Fatalf("right: area %s, want %s", m.tabArea(), want)
 		}
 		wantZone(t, m, kittui.ZoneTabs)
 	}
-	send(m, "left")
-	if m.area != areaSystem {
-		t.Fatalf("left from the first area: %s", m.area)
+	send(m, "left", "left", "left")
+	if m.tabArea() != areaPlatform {
+		t.Fatalf("left from the first area: %s", m.tabArea())
 	}
 }
 
 func TestLeftAndRightLeaveAnOpenLog(t *testing.T) {
 	m := openAppLog(t, clogBackend())
 	send(m, "tab", "right")
-	if m.area != areaProposals || m.clog.open {
-		t.Fatalf("area %s, log open %v", m.area, m.clog.open)
+	if m.tabArea() != areaPlatform || m.clog.open {
+		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
 	}
 	m = openAppLog(t, clogBackend())
 	send(m, "tab", "left")
-	if m.area != areaSettings || m.clog.open {
-		t.Fatalf("area %s, log open %v", m.area, m.clog.open)
+	if m.tabArea() != areaHost || m.clog.open {
+		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
 	}
 	// The log of a whole stack opens from the stack detail.
 	m = newTestModel(t, i18n.English, clogBackend(), ctWide, ctWideRows)
@@ -89,19 +89,19 @@ func TestLeftAndRightLeaveAnOpenLog(t *testing.T) {
 		t.Fatalf("no stack log: %+v", m.clog)
 	}
 	send(m, "tab", "right")
-	if m.area != areaRuns || m.clog.open {
-		t.Fatalf("area %s, log open %v", m.area, m.clog.open)
+	if m.tabArea() != areaPlatform || m.clog.open {
+		t.Fatalf("area %s, log open %v", m.tabArea(), m.clog.open)
 	}
 }
 
 func TestEnterAndDownInTheTabLineDoNotOpenARow(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
-	send(m, "tab", "enter")
+	send(m, "tab", "enter", "enter")
 	if m.area != areaStacks {
 		t.Fatalf("enter opened a row: area %s", m.area)
 	}
 	wantZone(t, m, kittui.ZoneRows)
-	send(m, "tab", "down")
+	send(m, "tab", "down", "down")
 	wantZone(t, m, kittui.ZoneRows)
 	if m.area != areaStacks {
 		t.Fatalf("area %s", m.area)
@@ -145,7 +145,7 @@ func TestSettingsSchedulePageIsAFormZone(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
 	send(m, "go:settings")
 	wantZone(t, m, kittui.ZoneForm)
-	send(m, toSchedule[1:]...)
+	send(m, toSchedule...)
 	if m.set.page != pageSchedule || m.set.activeList() != nil {
 		t.Fatalf("page %q is not a form page", m.set.page)
 	}

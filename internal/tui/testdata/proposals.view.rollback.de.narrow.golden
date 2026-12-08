@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Rückweg                                                                 p-0030
@@ -20,5 +21,4 @@
     Diese Versionen würden gesetzt:                                             
        APP_VERSION: 2.0.0 -> 1.9.0                                              
        DB_VERSION: 16.2 -> 16.1                                                 
-    Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und kein
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/22
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/22

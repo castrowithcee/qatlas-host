@@ -2,7 +2,7 @@
 title: Storage
 order: 7
 keywords: [storage, stored data, size, oldest entry, retention, clean up, disk space]
-screens: ["settings/storage", "title:title.storageclean"]
+screens: ["platform/storage", "title:title.storageclean"]
 ---
 # Storage
 

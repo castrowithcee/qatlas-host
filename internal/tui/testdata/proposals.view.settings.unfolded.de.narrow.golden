@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                     p-0011
@@ -20,5 +21,4 @@
     !! backup.command[2]                                                        
        - vorher:  -                                                             
        + nachher: "tar czf /backup/demo.tgz /srv/demo && curl -T                
-       /backup/demo.tgz https://backup.example.test/upload/end-of-the-command"  
 esc Zurück  space Inhalt ausblenden  R Neu laden  q Beenden  ? Hilfe  k Aktionen

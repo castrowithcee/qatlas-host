@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs  [⚙ Settings]  ▦ Containers   ◈ Proposals   ◎ System                                  
-  General Credentials Schedule Maintenance window Notifications Webhooks Backups Host channels(Storage)Areas            
+   ◉ Overview   ◎ Host   ▤ Deployment  [⚙ Platform]                                                                     
+   General   Schedule   Host channels  (Storage)  Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                           [ u clean up ]
   Deploy rootless:alice could not be read: cannot talk to the service: not running. Its stores are not shown.           

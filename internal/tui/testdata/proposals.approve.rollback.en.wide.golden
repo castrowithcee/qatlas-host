@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   rollback                                                                                                        p-0030
@@ -9,21 +10,20 @@
   from       ana (1001)                                                                                                 
   submitted  10-30 18:00                                                                                                
   expires    11-13 18:00                                                                                                
-  state      open                                                                                                       
-                            ╔═ Approve a proposal ═════════════════════════════════════════╗                            
-  Proposed                  ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
-    stack: demo             ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
-    update run: r-0001      ║   back?                                                      ║                            
-                            ║                                                              ║                            
-  Effect if applied now     ║ Choose what happens to the data. Cancel changes nothing.     ║                            
-    The stack demo would go ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
-    These versions would be ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
-       APP_VERSION: 2.0.0 ->║ Keep data: the data stays as it is. The older version may    ║                            
-       DB_VERSION: 16.2 -> 1║ not understand data that a newer one migrated.               ║                            
-    Afterwards the stack is ║ Restore data: the stack is stopped, its current data is      ║ves it on until you release 
-    it.                     ║ backed up if it has backup rules, and the backup of that     ║                            
-    You choose what happens ║ update is put back.                                          ║none is preselected.        
-                            ║ !! Restoring discards everything written to the data since   ║                            
+  state      open           ╔═ Approve a proposal ═════════════════════════════════════════╗                            
+                            ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+  Proposed                  ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+    stack: demo             ║   back?                                                      ║                            
+    update run: r-0001      ║                                                              ║                            
+                            ║ Choose what happens to the data. Cancel changes nothing.     ║                            
+  Effect if applied now     ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║                            
+    The stack demo would go ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+    These versions would be ║ Keep data: the data stays as it is. The older version may    ║                            
+       APP_VERSION: 2.0.0 ->║ not understand data that a newer one migrated.               ║                            
+       DB_VERSION: 16.2 -> 1║ Restore data: the stack is stopped, its current data is      ║                            
+    Afterwards the stack is ║ backed up if it has backup rules, and the backup of that     ║ves it on until you release 
+    it.                     ║ update is put back.                                          ║                            
+    You choose what happens ║ !! Restoring discards everything written to the data since   ║none is preselected.        
                             ║ that update. This cannot be undone.                          ║                            
                             ║                                                              ║                            
                             ║ [ Restore data ]  [ Keep data ]  [ enter cancel ]            ║                            

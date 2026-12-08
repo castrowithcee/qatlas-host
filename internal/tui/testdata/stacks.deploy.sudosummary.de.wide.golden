@@ -1,11 +1,11 @@
 ◆ qhost                                                   ⠋ Lauf web-shop 0:42  ● Deploy demo-stack: erfolgreich  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   deploy beendet: 1 ok, 0 fehlgeschlagen                                                                                
                                                                                                                         
   demo-stack  ok                                                                                                        
     Lauf 20261030T160000Z-0123abcd bei Commit 0123456789ab gestartet                                                    
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   stack folder                                                                                                    p-0005
@@ -14,11 +15,10 @@
   Proposed                                                                                                              
     path: /srv/files-example                                                                                            
     address: none proposed                                                                                              
-                                                                                                                        
-  Effect if applied now     ╔═ Approve a proposal ═════════════════════════════════════════╗                            
-    The effect of this propo║ The folder /srv/files-example or its remote changed since    ║sword and changes nothing   
-    until you confirm.      ║ you reviewed the proposal. Nothing was applied.              ║                            
-                            ║                                                              ║                            
+                            ╔═ Approve a proposal ═════════════════════════════════════════╗                            
+  Effect if applied now     ║ The folder /srv/files-example or its remote changed since    ║                            
+    The effect of this propo║ you reviewed the proposal. Nothing was applied.              ║sword and changes nothing   
+    until you confirm.      ║                                                              ║                            
                             ║ Approve the proposal again to review it as it is now.        ║                            
                             ║                                                              ║                            
                             ║ [ enter close ]                                              ║                            

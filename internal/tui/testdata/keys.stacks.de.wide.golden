@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
       STACK        V╔═ Aktionen ═══════════════════════════════════════════════════════════════════╗        BEFUNDE     
@@ -39,7 +40,6 @@
                     ║ Überall                                                                      ║                    
                     ║   ?/F9       Hilfe               Öffnet die Hilfe mit Themen und den Tasten  ║                    
                     ║                                  dieses Bildschirms.                         ║                    
-                    ║   :          Befehle             Öffnet die Befehlszeile, um einen Befehl    ║                    
                     ║ 1-17 von 24                                                                  ║                    
                     ║                                                                              ║                    
                     ║ enter ausführen  / Suchen  esc/k Schließen                  ↑ Hoch  ↓ Runter ║                    

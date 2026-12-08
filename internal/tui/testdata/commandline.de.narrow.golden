@@ -1,14 +1,14 @@
 ◆ ╔═ Befehle ════════════════════════════════════════╗.3
   ║ : Befehl suchen oder ausführen…                  ║  
-──║                                                  ║──
-  ║ > go übersicht      Den Bereich Übersicht öffn…  ║ ]
-  ║   go stacks         Den Bereich Stacks öffnen    ║E 
-  ║   go läufe          Den Bereich Läufe öffnen     ║──
-> ║   go einstellungen  Den Bereich Einstellungen …  ║u…
-  ║   go container      Den Bereich Container öffn…  ║  
-  ║   go vorschläge     Den Bereich Vorschläge öff…  ║  
-  ║   go system         Den Bereich System öffnen    ║er
-  ║ 1-7 von 105                                      ║  
-  ║                                                  ║u…
-  ║ enter Öffnen oder bestätigen  esc Zurück         ║  
+ (║                                                  ║  
+──║ > go übersicht      Den Bereich Übersicht öffn…  ║──
+  ║   go host           Den Bereich Host öffnen      ║ ]
+  ║   go deployment     Den Bereich Deployment öff…  ║E 
+  ║   go plattform      Den Bereich Plattform öffn…  ║──
+> ║   go host benutzer  Die Seite Benutzer des Ber…  ║u…
+  ║   go host gruppen   Die Seite Gruppen des Bere…  ║  
+  ║   go host ordner    Die Seite Ordner des Berei…  ║  
+  ║ 1-7 von 106                                      ║er
+  ║                                                  ║  
+  ║ enter Öffnen oder bestätigen  esc Zurück         ║u…
 en╚══════════════════════════════════════════════════╝  

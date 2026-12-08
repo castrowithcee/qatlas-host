@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Fenster zurücksetzen                                                                                            p-0032
@@ -16,7 +17,6 @@
     Das eigene Wartungsfenster dieser Engine (mon,thu 02:30 / 2h / UTC) wird entfernt. Ihre Wartungsläufe folgen dann   
     dem Fenster des Hosts, oder dem Standardfenster, solange der Host keines hat. Das Fenster des Hosts bleibt          
     unberührt.                                                                                                          
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

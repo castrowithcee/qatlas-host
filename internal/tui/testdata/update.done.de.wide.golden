@@ -1,15 +1,15 @@
 ◆ qhost                                                 ⠋ Lauf web-shop 19:00:30  ● Update 2 Stacks: erfolgreich  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
 > [ ] demo-stack   1.4.2        1.5.0          auto · minor  läuft     erfolgreich 10-30 14:02              1 Warnung   
   [ ] mail-relay   3.1          aktuell        man · major   offen     erfolgreich 10-28 03:10              keine       
   [ ] old-tool     -            ungeprüft      -             entfernt  erfolgreich                          keine       
-  [ ] photo-album  2.0.1        Fehler         auto · major  Rollback  Rollback fehlgeschlagen 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16╔═ Update beendet ═════════════════════════════════════════════╗2:00            keine       
-  [ ] wiki         1.41.0   ║ Update von 2 Stacks beendet: 2 ok, 0 fehlgeschlagen          ║10              2 Warnungen 
-                            ║                                                              ║                            
+  [ ] photo-album  2.0.1    ╔═ Update beendet ═════════════════════════════════════════════╗en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║ Update von 2 Stacks beendet: 2 ok, 0 fehlgeschlagen          ║2:00            keine       
+  [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
                             ║ Log zeigen öffnet das Lauflog in Läufe.                      ║                            
                             ║ demo-stack: ok                                               ║                            
                             ║ mail-relay: ok                                               ║                            

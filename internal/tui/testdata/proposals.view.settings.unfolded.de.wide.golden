@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Stack-Einstellungen                                                                                             p-0011
@@ -36,5 +37,4 @@
     !! backup.command[1]: "-c"                                                                                          
     !! backup.command[2]: "tar czf /backup/demo.tgz /srv/demo && curl -T /backup/demo.tgz                               
     https://backup.example.test/upload/end-of-the-command"                                                              
-    backup.paths[0]: "data"                                                                                             
-esc Zurück  space Inhalt ausblenden  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen             ↑/↓ Scrollen  35/39
+esc Zurück  space Inhalt ausblenden  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen             ↑/↓ Scrollen  34/39

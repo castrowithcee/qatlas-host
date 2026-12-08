@@ -1,5 +1,6 @@
 ◆ qhost                                             ⠋ Lauf web-shop 0:42  v1.2.3
-   Übersicht  [Stacks]  Läufe   Einstellungen   Container   Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      ZUSTAND   BEFUNDE                
       ──────────────────────────────────────────────────────────────            
@@ -17,7 +18,6 @@
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
                                                                                 
                                                                                 
                                                                                 

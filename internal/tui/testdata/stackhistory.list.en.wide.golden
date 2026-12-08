@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   History of /srv/stacks-example                                                                                        
                                                                                                                         
@@ -7,7 +8,6 @@
   ───────────────────────────────────────────────────                                                                   
 > 2026-11-02 09:30  Ada Example  Update the app image                                                                   
   2026-10-30 16:05  Ben Example  Add the demo stack                                                                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

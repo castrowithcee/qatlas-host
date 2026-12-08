@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ /srv/empty-example als leeren Stack-Ordner anlegen oder ein Repository hineinklonen?                                
                                                                                                                         
@@ -20,5 +21,4 @@
     angelegt und als lokaler Stack-Ordner gebunden. Es wird keine Datei geschrieben.                                    
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                                                            
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal neu startet.                            
-                                                                                                                        
 y leer anlegen  w Repository klonen  n/esc/enter abbrechen  ? Hilfe  k Aktionen                             ↑/↓ Scrollen

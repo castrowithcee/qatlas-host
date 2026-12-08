@@ -1,14 +1,14 @@
 ◆ qhost     ⠋ Lauf mail-relay 1:42 +2  v1.2.3  ● Wartung
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-  ╔═ Laufende Arbeit ════════════════════════════════╗E 
-  ║ 3 laufend                                        ║──
-> ║                                                  ║u…
-  ║ Lauf mail-relay 1:42                             ║  
-  ║ Lauf web-shop 0:42                               ║  
-  ║ Wartungsfenster 5:00                             ║er
-  ║                                                  ║  
-  ║ [ enter schließen ]                              ║u…
-  ║ n/esc/enter schließen                            ║  
-  ╚══════════════════════════════════════════════════╝  
-? Hilfe  k Aktionen                                  1/6
+  3 laufend                                             
+                                                        
+  Lauf mail-relay 1:42                                  
+  Lauf web-shop 0:42                                    
+  Wartungsfenster 5:00                                  
+                                                        
+                                                        
+                                                        
+                                                        
+n/esc/enter schließen  k Aktionen                       

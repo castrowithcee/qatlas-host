@@ -2,7 +2,7 @@
 title: Host channels
 order: 7
 keywords: [host, channels, vault, passphrase, recovery key, locked, notifications, webhook, slack, telegram, smtp, events, test]
-screens: ["settings/hostnotifications", "title:title.vaultsetup", "title:title.vaultunlock", "title:title.vaultchange"]
+screens: ["platform/hostnotifications", "title:title.vaultsetup", "title:title.vaultunlock", "title:title.vaultchange"]
 ---
 # Host channels
 

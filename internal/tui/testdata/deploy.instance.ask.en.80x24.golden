@@ -1,15 +1,15 @@
 ◆ qhost                                                      ⠋ Run web-shop 0:42
-   Overview  [Stacks]  Runs   Settings   Containers   Proposals   System        
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
-      STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
-      ──╔═ Deploy service ═════════════════════════════════════════════╗        
-> [ ] de║ ⚠ Set up the deploy service for the rootless engine of       ║        
-  [ ] ma║   demo_ops now?                                              ║        
-  [ ] ol║                                                              ║        
-  [ ] ph║ It runs as demo_ops with its own unit, channel and state,    ║        
-  [ ] we║ uses only that user's engine and starts at boot. No user is  ║        
-  [ ] wi║ created and no group changes.                                ║        
-        ║ ! demo_ops is an administrator: the damage of a taken-over   ║        
+      ST╔═ Deploy service ═════════════════════════════════════════════╗        
+      ──║ ⚠ Set up the deploy service for the rootless engine of       ║        
+> [ ] de║   demo_ops now?                                              ║        
+  [ ] ma║                                                              ║        
+  [ ] ol║ It runs as demo_ops with its own unit, channel and state,    ║        
+  [ ] ph║ uses only that user's engine and starts at boot. No user is  ║        
+  [ ] we║ created and no group changes.                                ║        
+  [ ] wi║ ! demo_ops is an administrator: the damage of a taken-over   ║        
         ║   instance is not limited.                                   ║        
         ║ These steps run as root:                                     ║        
         ║ $ loginctl enable-linger demo_ops                            ║        

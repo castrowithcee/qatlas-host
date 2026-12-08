@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Update auf eine Version                                                 p-0030
@@ -20,5 +21,4 @@
     !! Diese Version liegt über der Obergrenze des Stacks. Die Update-Regeln    
     würden sie von allein nicht nehmen.                                         
     !! qhost erkennt keine Änderungen daran, wie die App aufgebaut oder         
-    konfiguriert ist, etwa neue Einstellungen, umbenannte Volumes oder eine     
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/25
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/25

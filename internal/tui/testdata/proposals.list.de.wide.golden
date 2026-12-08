@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ART           VON  BEGRÜNDUNG                                    EINGEREICHT  LÄUFT AB     ZUSTAND                    
   ──────────────────────────────────────────────────────────────────────────────────────────────────────                
@@ -8,7 +9,6 @@
   network-rule  ana  -                                             10-29 12:00  11-12 12:00  offen                      
   Stack-Ordner  ben  -                                             10-28 08:00  11-11 08:00  abgelehnt                  
   Stack-Ordner  ana  -                                             10-27 15:00  11-10 15:00  gescheitert                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

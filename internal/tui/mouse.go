@@ -174,7 +174,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 			}
 		}
 	case res.Tab != "":
-		return m.selectTab(res.Tab)
+		return m.openTab(res.Area, res.Tab)
 	case res.Area != "":
 		return m.areaClick(res.Area)
 	case res.Action != "":
@@ -195,7 +195,7 @@ func (m *Model) mouse(msg tea.MouseMsg) tea.Cmd {
 func (m *Model) areaClick(area kittui.AreaID) tea.Cmd {
 	m.sel.Clear()
 	m.notice, m.result, m.keep = "", "", ""
-	return m.enter(area)
+	return m.enterArea(area)
 }
 
 // modalMouse is the mouse while a question or sheet is open: only the answers of its dialog take clicks, and

@@ -2,7 +2,7 @@
 title: Groups
 order: 5
 keywords: [groups, members, sudo, docker, rename, delete]
-screens: [system/groups]
+screens: [host/groups]
 ---
 # Groups
 

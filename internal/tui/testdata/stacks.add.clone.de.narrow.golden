@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ Ein Repository nach /srv/new-example klonen?        
                                                         
@@ -20,5 +21,4 @@
     Der Ordner wird mit Eigentümer root:root und Modus  
     0755 angelegt.                                      
     Der Hostschlüssel wird gespeichert und das          
-    Repository in den Ordner geklont.                   
 y weiter  n/esc/enter abbrechen  ? Hilfe  k Aktionen    

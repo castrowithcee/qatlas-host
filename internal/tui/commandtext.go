@@ -15,8 +15,8 @@ const (
 	textCmdOpenDetail kittui.TextID = "cmd.opendetail"
 )
 
-// commandRow is one command: the action it runs, the area where that action usually acts, and its names and
-// description in English and in German.
+// commandRow is one command: the action it runs, the area or the list of Deployment where that action usually
+// acts, and its names and description in English and in German.
 type commandRow struct {
 	id                     kittui.ActionID
 	home                   kittui.AreaID
@@ -74,9 +74,9 @@ var commandRows = []commandRow{
 	{actSetupDeploy, areaStacks, "set up deploy service", "Set up the deploy service where it does not exist yet", "deploy-dienst einrichten|set up deploy service", "Den Deploy-Dienst einrichten, wo es ihn noch nicht gibt"},
 	{actApprove, areaProposals, "approve", "Approve the open proposal", "freigeben|approve", "Den geöffneten Vorschlag freigeben"},
 	{actReject, areaProposals, "reject", "Reject the open proposal", "ablehnen|reject", "Den geöffneten Vorschlag ablehnen"},
-	{actPair, areaSystem, "pair|pair with host", "Pair this host with another host by a token", "koppeln|mit host koppeln|pair", "Diesen Host mit einem anderen Host per Token koppeln"},
-	{actInstance, areaSettings, "instance", "Choose the deploy service whose settings are shown", "instanz|instance", "Den Deploy-Dienst wählen, dessen Einstellungen gezeigt werden"},
-	{actVault, areaSettings, "vault", "Set up, open or change the vault of the host credentials", "tresor|vault", "Den Tresor der Host-Zugangsdaten einrichten, öffnen oder ändern"},
+	{actPair, areaHost, "pair|pair with host", "Pair this host with another host by a token", "koppeln|mit host koppeln|pair", "Diesen Host mit einem anderen Host per Token koppeln"},
+	{actInstance, areaDeployment, "instance", "Choose the deploy service whose settings are shown", "instanz|instance", "Den Deploy-Dienst wählen, dessen Einstellungen gezeigt werden"},
+	{actVault, areaPlatform, "vault", "Set up, open or change the vault of the host credentials", "tresor|vault", "Den Tresor der Host-Zugangsdaten einrichten, öffnen oder ändern"},
 	{actHookAdd, areaDetail, "add hook", "Add a webhook for the stack", "hook anlegen|add hook", "Einen Webhook für den Stack anlegen"},
 	{actCancelRun, "", "cancel run", "Cancel the run of the marked stack that is going", "lauf abbrechen|cancel run",
 		"Den laufenden Lauf des markierten Stacks abbrechen"},

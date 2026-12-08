@@ -53,10 +53,10 @@ func keys(k ...string) []string { return k }
 var (
 	toSubtabs  = keys("go:settings", "up")
 	toGeneral  = keys("go:settings")
-	toCreds    = keys("go:settings", "up", "right", "down")
-	toSchedule = keys("go:settings", "up", "right", "right", "down")
-	toWindow   = keys("go:settings", "up", "right", "right", "right")
-	toNotify   = keys("go:settings", "up", "right", "right", "right", "right", "down")
+	toCreds    = keys("tab:deployment/credentials", "down")
+	toSchedule = keys("tab:platform/schedule", "down")
+	toWindow   = keys("tab:deployment/window")
+	toNotify   = keys("tab:deployment/notifications", "down")
 )
 
 // The ways to the folders in the Stacks area: the area itself, and the key view of the first folder.
@@ -101,7 +101,9 @@ func contains(t *testing.T, m *Model, want ...string) {
 func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	send(m, "go:settings")
-	contains(t, m, "General", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups", "Host channels", "Storage", "Areas", "Theme")
+	contains(t, m, "General", "Schedule", "Host channels", "Storage", "Areas", "Theme")
+	send(m, "tab:deployment/credentials")
+	contains(t, m, "Stacks", "Runs", "Containers", "Proposals", "Credentials", "Maintenance window", "Notifications", "Webhooks", "Backups")
 	if screen := m.render(); strings.Contains(screen, "Stack folders") || strings.Contains(screen, "Deploy key") {
 		t.Fatalf("a sub-tab offers a page that lives in Stacks:\n%s", screen)
 	}
@@ -109,17 +111,16 @@ func TestSettingsAreaShowsItsPagesAsSubtabs(t *testing.T) {
 		t.Fatalf("%d pages", n)
 	}
 	// Every page shows its content as soon as its sub-tab is chosen, without enter.
-	send(m, "up")
 	for _, c := range []struct {
 		step string
 		page settingsPage
 		want string
-	}{{"right", pageCreds, "registry.docker.io"}, {"right", pageSchedule, "Anchor"}, {"right", pageWindow, "Maintenance window"}, {"right", pageNotify, "ops-hook"},
-		{"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"}, {"right", pageHostNotify, "ops-hook"},
+	}{{"tab:platform/general", pageGeneral, "Theme"}, {"right", pageSchedule, "Anchor"}, {"right", pageHostNotify, "ops-hook"},
 		{"right", pageStorage, "No store could be read"}, {"right", pageAreas, "Deployment"}, {"right", pageGeneral, "Theme"},
-		{"left", pageAreas, "Deployment"}, {"left", pageStorage, "No store could be read"},
-		{"left", pageHostNotify, "ops-hook"}, {"left", pageBackups, "Before a run"}, {"left", pageHooks, "not set up"},
-		{"left", pageNotify, "ops-mail"}} {
+		{"left", pageAreas, "Deployment"}, {"left", pageStorage, "No store could be read"}, {"left", pageHostNotify, "ops-hook"},
+		{"tab:deployment/credentials", pageCreds, "registry.docker.io"}, {"right", pageWindow, "Maintenance window"},
+		{"right", pageNotify, "ops-hook"}, {"right", pageHooks, "not set up"}, {"right", pageBackups, "Before a run"},
+		{"left", pageHooks, "not set up"}, {"left", pageNotify, "ops-mail"}} {
 		send(m, c.step)
 		if m.set.page != c.page || m.focus() != kittui.ZoneSubtabs {
 			t.Fatalf("page %q, zone %s", m.set.page, m.focus())
@@ -418,7 +419,7 @@ func TestSettingsKeysDoNothingOutsideTheirPage(t *testing.T) {
 		t.Fatal("a settings key acted in the Stacks area")
 	}
 	send(m, toSubtabs...)
-	send(m, "right", "right")
+	send(m, "right")
 	send(m, "b", "F", "O", "s")
 	if m.modal != nil || m.set.form != nil && m.set.form.kind != formSchedule || len(b.actions()) != 0 || m.set.page != pageSchedule {
 		t.Fatalf("a settings key acted outside its page: page %q", m.set.page)

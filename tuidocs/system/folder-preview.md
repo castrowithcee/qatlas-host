@@ -2,7 +2,7 @@
 title: File preview
 order: 8
 keywords: [file, preview, search, wrap, line numbers, secrets, edit]
-screens: ["system/folders/preview"]
+screens: ["host/folders/preview"]
 ---
 # File preview
 

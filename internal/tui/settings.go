@@ -33,7 +33,8 @@ type settingsEntry struct {
 	title kittui.TextID
 }
 
-// settingsPages are the pages in the order of the sub-tabs, with the text of their title.
+// settingsPages are the pages in the order of their sub-tabs under Deployment and Platform, with the text of their
+// title.
 var settingsPages = []settingsEntry{
 	{pageGeneral, textPageGeneral},
 	{pageCreds, textPageCreds},
@@ -45,15 +46,6 @@ var settingsPages = []settingsEntry{
 	{pageHostNotify, textPageHostNotify},
 	{pageStorage, textPageStorage},
 	{pageAreas, textPageAreas},
-}
-
-// settingsTabs are the sub-tabs of the Settings area.
-func settingsTabs() []kittui.Tab {
-	tabs := make([]kittui.Tab, len(settingsPages))
-	for i, p := range settingsPages {
-		tabs[i] = kittui.Tab{ID: kittui.TabID(p.page), Title: p.title}
-	}
-	return tabs
 }
 
 // settingsState is what the Settings area holds. page is the sub-tab shown; it stays while the area is left.
@@ -243,12 +235,6 @@ func (m *Model) showPage(force bool) tea.Cmd {
 // selectTab shows the page of a sub-tab and gives the focus to the sub-tab line. Unsaved changes of the open
 // form are asked about first; the focus moves only once they are answered.
 func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
-	switch m.area {
-	case areaSystem:
-		return m.selectSystemTab(id)
-	case areaDetail:
-		return m.selectDetailTab(id)
-	}
 	page := settingsPage(id)
 	if !slices.ContainsFunc(settingsPages, func(e settingsEntry) bool { return e.page == page }) || m.pageHidden(page) {
 		return nil
@@ -262,22 +248,6 @@ func (m *Model) selectTab(id kittui.TabID) tea.Cmd {
 		m.set.page, m.set.form = page, nil
 		return m.showPage(true)
 	})
-}
-
-// stepTab shows the sub-tab step places after the one shown, with wrap-around.
-func (m *Model) stepTab(step int) tea.Cmd {
-	switch m.area {
-	case areaSystem:
-		return m.stepSystemTab(step)
-	case areaDetail:
-		return m.stepDetailTab(step)
-	}
-	for _, a := range m.shownAreas() {
-		if a.ID == areaSettings {
-			return m.selectTab(kittui.StepTab(a, kittui.TabID(m.set.page), step))
-		}
-	}
-	return nil
 }
 
 // loadPage reads what the page shows. The folder page shows the status the refresh reads.

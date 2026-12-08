@@ -2,7 +2,7 @@
 title: Proposals
 order: 8
 keywords: [proposals, submitter, approve, reject, review]
-screens: [proposals]
+screens: [deployment/proposals]
 ---
 # Proposals
 

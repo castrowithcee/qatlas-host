@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs  [⚙ Settings]  ▦ Containers   ◈ Proposals   ◎ System                                  
-  General Credentials Schedule Maintenance window Notifications Webhooks Backups(Host channels)Storage Areas            
+   ◉ Overview   ◎ Host   ▤ Deployment  [⚙ Platform]                                                                     
+   General   Schedule  (Host channels)  Storage   Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                            [ $ vault ] [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Credentials without a vault: 2 credential(s) of the host lie unencrypted. $ sets up a vault that encrypts them.     

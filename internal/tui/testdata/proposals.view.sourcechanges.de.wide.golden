@@ -1,5 +1,6 @@
 ◆ qhost                                                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   lokale Änderungen                                                                                               p-0030
@@ -36,5 +37,4 @@
        --- a/demo-stack/compose.yaml                                                                                    
        +++ b/demo-stack/compose.yaml                                                                                    
        @@ -1 +1 @@                                                                                                      
-       -image: web:1                                                                                                    
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  35/36
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen                                      ↑/↓ Scrollen  34/36

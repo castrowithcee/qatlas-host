@@ -1,11 +1,11 @@
 ◆ qhost                                          ⠋ Run web-shop 0:42  ● Deploy demo-stack: failed  v1.2.3  ● uncommitted
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   deploy finished: 0 ok, 1 failed                                                                                       
                                                                                                                         
   demo-stack  failed                                                                                                    
     the service refused the request: the stack has local changes in the working copy and is skipped                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

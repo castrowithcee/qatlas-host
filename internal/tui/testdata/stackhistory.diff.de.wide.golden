@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   222222222222 Update the app image                                                                                     
   diff --git a/demo-stack/compose.yaml b/demo-stack/compose.yaml                                                        
@@ -9,7 +10,6 @@
   @@ -1 +1 @@                                                                                                           
   -image: example.invalid/app:1.4.2                                                                                     
   +image: example.invalid/app:1.5.0                                                                                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

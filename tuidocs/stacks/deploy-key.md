@@ -2,7 +2,7 @@
 title: Deploy key
 order: 7
 keywords: [deploy key, public key, fingerprint, git platform]
-screens: [stacks/key]
+screens: [deployment/stacks/key]
 ---
 # Deploy key
 

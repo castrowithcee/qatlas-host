@@ -1,5 +1,6 @@
 ◆ qhost                                           v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
                    [ p pause ] [ u update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════╗
@@ -20,7 +21,6 @@
 │ Engine rootless:bob wurde nicht geprüft: its deploy  │
 │ service is not running                               │
 ╰──────────────────────────────────────────────────────╯
-                                                        
                                                         
                                                         
                                                         

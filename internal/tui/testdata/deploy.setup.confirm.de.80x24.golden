@@ -1,11 +1,11 @@
 ◆ qhost                                                                         
-   Übersicht  [Stacks]  Läufe   Einstellungen   Container   Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist noch nicht eingerichtet. Er rollt deine Stacks aus und  
-  hält sie aktuell, läuft als eigener Systembenutzer getrennt vom Host-Dienst   
-  und ha╔═ Deploy-Dienst ══════════════════════════════════════════════╗sudo    
-  qhost ║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║        
-        ║                                                              ║        
+  hält s╔═ Deploy-Dienst ══════════════════════════════════════════════╗ienst   
+  und ha║ ⚠ Den Deploy-Dienst jetzt einrichten?                        ║sudo    
+  qhost ║                                                              ║        
         ║ Das legt seinen Kanal und seine Unit an und startet den      ║        
         ║ Dienst als root, von systemd auf die Stack-Ordner und den    ║        
         ║ eigenen Zustand begrenzt. Der Host-Dienst bekommt keinen     ║        

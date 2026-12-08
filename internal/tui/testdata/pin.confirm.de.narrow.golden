@@ -1,15 +1,15 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
       STACK        VERSION  VERFÜGBAR  ZUSTAND  BEFUNDE 
       ──────────────────────────────────────────────────
-> [ ] demo-stack   1.4.2    1.5.0      deployt  1 Warnu…
-  ╔═ pin ════════════════════════════════════════════╗  
+> ╔═ pin ════════════════════════════════════════════╗u…
   ║ ⚠ demo-stack pinnen?                             ║  
-  ║                                                  ║er
-  ║ Wartungsfenster und update lassen die Image-     ║  
-  ║ Versionen des Stacks unverändert, bis du den Pin ║u…
-  ║ aufhebst.                                        ║  
+  ║                                                  ║  
+  ║ Wartungsfenster und update lassen die Image-     ║er
+  ║ Versionen des Stacks unverändert, bis du den Pin ║  
+  ║ aufhebst.                                        ║u…
   ║                                                  ║  
   ║ [ ja, ausführen ]  [ enter abbrechen ]           ║  
   ║ y ja, ausführen  n/esc/enter abbrechen           ║  

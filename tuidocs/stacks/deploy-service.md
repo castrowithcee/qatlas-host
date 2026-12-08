@@ -2,7 +2,7 @@
 title: Set up the deploy service
 order: 9
 keywords: [deploy service, setup, repair, doctor, findings, not running, rootless, system engine, root]
-screens: [stacks/setup, detail/setup, runs/setup, containers/setup, proposals/setup, title:setup.title]
+screens: [deployment/stacks/setup, detail/setup, deployment/runs/setup, deployment/containers/setup, deployment/proposals/setup, title:setup.title]
 ---
 # Set up the deploy service
 

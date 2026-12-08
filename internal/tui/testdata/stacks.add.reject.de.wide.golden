@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   /srv/reject-example kann nicht übernommen werden.                                                                     
                                                                                                                         
@@ -9,7 +10,6 @@
     Fall: reject (der Ordner kann nicht übernommen werden)                                                              
     Grund: the folder is a repository whose origin is no SSH address                                                    
     Lösung: Set an SSH origin, or choose another folder.                                                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

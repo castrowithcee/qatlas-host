@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Add a stack folder                                                                                                    
                                                                                                                         
@@ -9,7 +10,6 @@
          > ● /srv/example/blog/                                                                                         
            ● /srv/example/wiki/                                                                                         
          absolute path; it is only inspected, nothing changes before the questions                                      
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

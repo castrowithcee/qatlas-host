@@ -2,7 +2,7 @@
 title: Settings
 order: 6
 keywords: [settings, tabs, instance]
-screens: ["settings"]
+screens: ["platform"]
 ---
 # Settings
 

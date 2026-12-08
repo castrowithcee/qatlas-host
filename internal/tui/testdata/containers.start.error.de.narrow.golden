@@ -1,11 +1,11 @@
 ◆ qhost      ⠋ Lauf web-shop 0:42  ● Start demo-stack-app-1: gescheitert  v1.2.3
-   Übersicht   Stacks   Läufe   Einstellungen  [Container]  Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   start beendet: 0 ok, 1 fehlgeschlagen                                         
                                                                                 
   demo-stack-app-1  fehlgeschlagen                                              
     ein Lauf des Stacks ist aktiv; versuche es nach seinem Ende erneut          
-                                                                                
                                                                                 
                                                                                 
                                                                                 

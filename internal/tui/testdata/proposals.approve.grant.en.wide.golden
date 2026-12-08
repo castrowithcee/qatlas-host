@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Approve proposal p-0020 and add this grant?                                                                         
                                                                                                                         
@@ -17,7 +18,6 @@
     !! An update started with this grant commits and pushes to the source of the stack.                                 
                                                                                                                         
     $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires 2030-01-15 --confirm --output json           
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

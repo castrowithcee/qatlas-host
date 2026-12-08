@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Vorschlag p-0020 freigeben und diese Freigabe anlegen?                                                              
                                                                                                                         
@@ -17,7 +18,6 @@
     !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des Stacks.                       
                                                                                                                         
     $ sudo qhost proposal approve p-0020 --fingerprint fp-p-0020 --expires 2030-01-15 --confirm --output json           
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

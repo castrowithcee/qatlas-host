@@ -1,5 +1,6 @@
 ◆ qhost                                                     v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Stack halten                                                            p-0021
@@ -20,5 +21,4 @@
     gescheiterte Commit bleibt markiert.                                        
     Die Pause wurde gesetzt, weil: rollback of demo failed (Lauf                
     20261029T031000Z-0000000a)                                                  
-                                                                                
 esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen

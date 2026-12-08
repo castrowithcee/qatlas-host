@@ -1,17 +1,17 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks  [▶ Läufe]  ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks  (Läufe)  Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                          [ f dieser Stack ] [ v Dienstlog ] [ B zurück auf Stand davor ]
-  STACK        START        ERGEBNIS                 AUSLÖSER  DAUER  LAUF                                              
-  ──────────────────────────╔═ Zurück auf den Stand davor ═════════════════════════════════╗───                         
-  web-shop     10-30 15:00  ║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║00b                         
-> demo-stack   10-30 14:02  ║   20261030T140200Z-0000000c zurücksetzen?                    ║00c                         
-  web-shop     10-30 12:00  ║                                                              ║00d                         
-  photo-album  10-29 03:10  ║ Danach ist der Stack festgehalten, kein Update und kein      ║00a                         
-  demo-stack   10-29 02:00  ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║010                         
-  mail-relay   10-28 03:10  ║ geschieht.                                                   ║00e                         
-  wiki         10-27 03:10  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║00f                         
-                            ║ DB_VERSION: 16.2 -> 16.1                                     ║                            
+  STACK        START        ╔═ Zurück auf den Stand davor ═════════════════════════════════╗                            
+  ──────────────────────────║ ⚠ demo-stack auf den Stand vor dem Update-Lauf               ║───                         
+  web-shop     10-30 15:00  ║   20261030T140200Z-0000000c zurücksetzen?                    ║00b                         
+> demo-stack   10-30 14:02  ║                                                              ║00c                         
+  web-shop     10-30 12:00  ║ Danach ist der Stack festgehalten, kein Update und kein      ║00d                         
+  photo-album  10-29 03:10  ║ Fenster bewegt ihn weiter. Wähle, was mit seinen Daten       ║00a                         
+  demo-stack   10-29 02:00  ║ geschieht.                                                   ║010                         
+  mail-relay   10-28 03:10  ║ APP_VERSION: 2.0.0 -> 1.9.0                                  ║00e                         
+  wiki         10-27 03:10  ║ DB_VERSION: 16.2 -> 16.1                                     ║00f                         
                             ║ Mit Daten: Alles seit diesem Update Geschriebene geht        ║                            
                             ║ verloren.                                                    ║                            
                             ║ Nur Version: Die Daten bleiben, die alte Version versteht    ║                            

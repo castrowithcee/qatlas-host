@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Stack-Ordner                                                            p-0005
@@ -19,6 +20,5 @@
   Wirkung bei Anwendung jetzt                                                   
     Die Wirkung dieses Vorschlags wird bei der Freigabe berechnet. Dafür fragt  
     sudo nach deinem Passwort, und bis zu deiner Bestätigung ändert sich nichts.
-                                                                                
                                                                                 
 esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen

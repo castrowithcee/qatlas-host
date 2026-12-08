@@ -2,7 +2,7 @@
 title: Stack list
 order: 1
 keywords: [list, folder, stack, fetch, release, add, deploy key, remote]
-screens: [stacks]
+screens: [deployment/stacks]
 ---
 # Stack list
 

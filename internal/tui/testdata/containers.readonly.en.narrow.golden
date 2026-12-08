@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Stacks   Runs   Settings  [Containers]  Proposals   System        
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
+  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                                [ n adopt ] [ s start ] [ o log ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════╗
@@ -7,7 +8,6 @@
 ║       ────────────────────────────────────────────────────────────────────── ║
 ║   ▾ ■ foreign project legacy-blog (2)                                        ║
 ║ >     legacy-blog-db-1   stopped     example.invalid/db:15  -       0        ║
-║       legacy-blog-web-1  ok          example.invalid/blog…  5d1h    0        ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────╮
 │       NAME               STATE  IMAGE                       UPTIME  RESTARTS │

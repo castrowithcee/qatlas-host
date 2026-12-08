@@ -1,15 +1,15 @@
 ◆ qhost                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
   [x] demo-stack   1.4.2        1.5.0          auto · minor  deployt   erfolgreich 10-30 14:02              1 Warnung   
 > [x] mail-relay   3.1          aktuell        man · major   offen     erfolgreich 10-28 03:10              keine       
-  [ ] old-tool     -            ungeprüft      -             entfernt  erfolgreich                          keine       
-  [ ] photo-album  2.0.1    ╔═ Beenden ════════════════════════════════════════════════════╗en 10-29 03:10  1 Fehler    
-  [ ] web-shop     5.2.0, 16║ ⚠ Trotzdem beenden?                                          ║2:00            keine       
-  [ ] wiki         1.41.0   ║                                                              ║10              2 Warnungen 
-                            ║ Das Beenden verliert oder bricht ab, was hier steht.         ║                            
+  [ ] old-tool     -        ╔═ Beenden ════════════════════════════════════════════════════╗                keine       
+  [ ] photo-album  2.0.1    ║ ⚠ Trotzdem beenden?                                          ║en 10-29 03:10  1 Fehler    
+  [ ] web-shop     5.2.0, 16║                                                              ║2:00            keine       
+  [ ] wiki         1.41.0   ║ Das Beenden verliert oder bricht ab, was hier steht.         ║10              2 Warnungen 
                             ║ Stacks, die die Aktion deploy noch nicht gestartet hat: 1.   ║                            
                             ║ Ohne die Oberfläche starten sie nicht.                       ║                            
                             ║                                                              ║                            

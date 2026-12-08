@@ -1,6 +1,7 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
       CPU  12%   RAM  83%⚠  Disk  96%✗  Net ↓2.0K ↑100B 
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
                    [ p pause ] [ u update ] [ a deploy ]
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
@@ -10,5 +11,4 @@
   [ ] old-tool     -        unchecked  remo…  none      
   [ ] photo-album  2.0.1    error      roll…  1 error   
   [ ] web-shop     5.2.0,…  6.0.0 (n…  runn…  none      
-  [ ] wiki         1.41.0   unchecked  pinn…  2 warnings
 enter details  / search  space tick  ? help  k actions  

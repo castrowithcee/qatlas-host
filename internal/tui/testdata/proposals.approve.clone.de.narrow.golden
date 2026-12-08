@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Clone the shared demo stacks \x1b[31mso the team can deploy    
     them.“ Vorschlag p-0004 freigeben und diese Änderungen an /srv/new-example  
@@ -20,5 +21,4 @@
     Der Hostschlüssel wird gespeichert und das Repository in den Ordner geklont.
     Keine Rechteänderung: Der Dienst kann bereits schreiben.                    
     Der Ordner wird in das systemd-Drop-in des Dienstes eingetragen, der einmal 
-    neu startet.                                                                
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen         ↑/↓ Scrollen
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/20

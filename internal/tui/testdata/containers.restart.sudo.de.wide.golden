@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen  [▦ Container]  ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                  [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS                                       
@@ -11,10 +12,9 @@
 >     example-cache      ok        example.invalid/cache:7    45s       0                                               
   ▾ ■ fremdes Projekt legacy-blog (2)                                                                                   
       legacy-blog-db-1   gestoppt  example.invalid/db:15      -         0                                               
-      legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                                               
-  ▾ ■ fremdes Projekt wiki [╔═ restart ════════════════════════════════════════════════════╗                            
-      wiki-app-1         Neu║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
-                            ║   (restart)?                                                 ║                            
+      legacy-blog-web-1  ok ╔═ restart ════════════════════════════════════════════════════╗                            
+  ▾ ■ fremdes Projekt wiki [║ ⚠ Container example-cache (einzelner Container) neu starten  ║                            
+      wiki-app-1         Neu║   (restart)?                                                 ║                            
                             ║                                                              ║                            
                             ║ Stoppt den Container wie stop, startet ihn wieder und wartet ║                            
                             ║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║                            

@@ -1,14 +1,14 @@
 ◆ qhost                                                           ⠋ Run web-shop 0:42  v1.2.3  ● uncommitted  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Uncommitted changes of /srv/stacks-example                                                                            
-  [ diff ]  [ discard ]  [ commit ]                                                                                     
-                            ╔═ Commit ═════════════════════════════════════════════════════╗                            
-  FILE                     K║ ⚠ Commit 2 files of /srv/stacks-example?                     ║                            
-  ──────────────────────────║                                                              ║                            
-> demo-stack/.env          m║ qhost checks that every stack of the files still loads and   ║                            
-  demo-stack/compose.yaml  m║ that no secret goes along, commits them as they are now and  ║                            
-                            ║ pushes the commit. The normal run then deploys their stacks. ║                            
+  [ diff ]  [ discard ]  [ c╔═ Commit ═════════════════════════════════════════════════════╗                            
+                            ║ ⚠ Commit 2 files of /srv/stacks-example?                     ║                            
+  FILE                     K║                                                              ║                            
+  ──────────────────────────║ qhost checks that every stack of the files still loads and   ║                            
+> demo-stack/.env          m║ that no secret goes along, commits them as they are now and  ║                            
+  demo-stack/compose.yaml  m║ pushes the commit. The normal run then deploys their stacks. ║                            
                             ║ demo-stack/.env                                              ║                            
                             ║ demo-stack/compose.yaml                                      ║                            
                             ║ $ sudo qhost source commit --head                            ║                            

@@ -132,17 +132,17 @@ func (m *Model) overviewClick(res kittui.MouseResult) tea.Cmd {
 	return nil
 }
 
-// keyFromOverview presses a key and, when it is esc that led from the area opened from the overview to the tab
-// line, shows the overview instead, so esc leads back to where the person came from.
+// keyFromOverview presses a key and, when it is esc that led from the content of the area opened from the overview
+// to the tab line or the sub-tab line, shows the overview instead, so esc leads back to where the person came from.
 func (m *Model) keyFromOverview(msg tea.KeyPressMsg) tea.Cmd {
 	from := m.ov.from
 	if from == "" || m.area != from {
 		return m.key(msg)
 	}
 	id, ok := m.pageKeys().Match(msg, m.input())
-	onTabs := m.focus() == kittui.ZoneTabs
+	onNav := m.onNavLine()
 	cmd := m.key(msg)
-	if ok && id == actBack && !onTabs && m.area == from && m.focus() == kittui.ZoneTabs {
+	if ok && id == actBack && !onNav && m.area == from && m.onNavLine() {
 		return tea.Batch(cmd, m.enter(areaOverview))
 	}
 	return cmd

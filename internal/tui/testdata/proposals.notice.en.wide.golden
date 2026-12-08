@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                             [ K check all ] [ G check registries ] [ p pause ] [ u update ] [ a deploy ]
           STACK                    CURRENT      AVAILABLE      MODE          STATE     FINDINGS                         
@@ -12,7 +13,6 @@
       [ ] photo-album              2.0.1        error          auto · major  rollback  1 error                          
       [ ] web-shop                 5.2.0, 16.4  6.0.0 (newer)  automatic     running   none                             
       [ ] wiki                     1.41.0       unchecked      none          pinned    2 warnings                       
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen   Container  [Vorschläge]  System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-  
     0030 freigeben und den Stack demo-stack auf diese Version aktualisieren?    
@@ -20,5 +21,4 @@
     gesichert, wenn er Backup-Regeln hat, die Änderung der .env-Datei wird      
     committet und gepusht, dann wird der Stack gestartet und geprüft. Ein       
     Schritt, der fehlschlägt, wird zurückgesetzt.                               
-    Release Notes: https://example.invalid/app/releases                         
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  20/23
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/23

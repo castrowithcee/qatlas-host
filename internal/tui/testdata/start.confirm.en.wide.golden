@@ -1,15 +1,15 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-  [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-> [ ] mail-relay   3.1      ╔═ start ══════════════════════════════════════════════════════╗        none                
-  [ ] old-tool     -        ║ ⚠ Start mail-relay?                                          ║        none                
-  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ Starts the existing containers of the stack, removes the     ║00      none                
-  [ ] wiki         1.41.0   ║ stopped mark and checks the stack. It creates no containers; ║        2 warnings          
-                            ║ a stack that was never deployed needs a deploy.              ║                            
+  [ ] demo-stack   1.4.2    ╔═ start ══════════════════════════════════════════════════════╗        1 warning           
+> [ ] mail-relay   3.1      ║ ⚠ Start mail-relay?                                          ║        none                
+  [ ] old-tool     -        ║                                                              ║        none                
+  [ ] photo-album  2.0.1    ║ Starts the existing containers of the stack, removes the     ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ stopped mark and checks the stack. It creates no containers; ║00      none                
+  [ ] wiki         1.41.0   ║ a stack that was never deployed needs a deploy.              ║        2 warnings          
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            

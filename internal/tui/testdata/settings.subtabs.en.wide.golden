@@ -1,24 +1,24 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs  [⚙ Settings]  ▦ Containers   ◈ Proposals   ◎ System                                  
-> General(Credentials)Schedule Maintenance window Notifications Webhooks Backups Host channels Storage Areas            
+   ◉ Overview   ◎ Host   ▤ Deployment  [⚙ Platform]                                                                     
+>  General  (Schedule)  Host channels   Storage   Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-                                                                                                  [ d remove ] [ n add ]
-  NAME                STORED                                                                                            
-  ────────────────────────────────────                                                                                  
-  registry.docker.io  2026-10-30 09:00                                                                                  
-  github.com          2026-10-29 09:00                                                                                  
+    Schedule of the host: anchor 01:00, gap 2h, time zone UTC                                                           
+      Backup: 01:00, sun, not set up yet                                                                                
+      Deployment: 03:00, sun, duration: 2h                                                                              
+      Updates of the host: 05:00, sun, not set up yet                                                                   
+                                                                                                                        
+            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Anchor    │ 01:00                                                                                                    │
+            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Gap       │ 2h                                                                                                       │
+            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+            ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+  Days      │ sun                                                                                                      │
+            ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+  …                                                                                                                     
                                                                                                                         
                                                                                                                         
                                                                                                                         
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-                                                                                                                        
-← previous page  → next page  esc back  m menu  R reload  q quit  ? help  k actions                      ↑/↓ choose  1/2
+[ F2 save ]  [ esc discard ]                                                                                            
+← previous page  → next page  e edit  esc back  m menu  R reload  q quit  ? help  k actions                             

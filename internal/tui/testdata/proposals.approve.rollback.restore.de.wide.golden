@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Rückweg                                                                                                         p-0030
@@ -7,23 +8,22 @@
   Begründung: The update of the demo app broke the login.                                                               
                                                                                                                         
   von          ana (1001)                                                                                               
-  eingereicht  10-30 18:00                                                                                              
-  läuft ab     11-13 18:00  ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
-  Zustand      offen        ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
-                            ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
-  Vorgeschlagen             ║   zurücksetzen? Danach ist er festgehalten.                  ║                            
-    Stack: demo             ║                                                              ║                            
-    Update-Lauf: r-0001     ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║                            
-                            ║ als freigegeben und setzt dann den Stack mit der gewählten   ║                            
-  Wirkung bei Anwendung jetz║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║                            
-    Der Stack demo würde auf║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║                            
-    Diese Versionen würden g║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║                            
-       APP_VERSION: 2.0.0 ->║ Vorschlag.                                                   ║                            
-       DB_VERSION: 16.2 -> 1║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
-    Danach ist der Stack auf║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║ster bewegt ihn weiter, bis 
-    du ihn freigibst.       ║ und das Backup dieses Updates wird eingespielt.              ║                            
-    Du wählst bei der Freiga║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║l, und keine ist vorgewählt.
-                            ║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║                            
+  eingereicht  10-30 18:00  ╔═ Vorschlag freigeben ════════════════════════════════════════╗                            
+  läuft ab     11-13 18:00  ║ ⚠ Begründung: „The update of the demo app broke the login.“  ║                            
+  Zustand      offen        ║   Vorschlag p-0030 freigeben und den Stack demo              ║                            
+                            ║   zurücksetzen? Danach ist er festgehalten.                  ║                            
+  Vorgeschlagen             ║                                                              ║                            
+    Stack: demo             ║ Ja führt den gezeigten Befehl aus. Er markiert den Vorschlag ║                            
+    Update-Lauf: r-0001     ║ als freigegeben und setzt dann den Stack mit der gewählten   ║                            
+                            ║ Datenbehandlung zurück, so wie qhost stack rollback es tut.  ║                            
+  Wirkung bei Anwendung jetz║ Er lehnt ab und wendet nichts an, wenn der Vorschlag oder    ║                            
+    Der Stack demo würde auf║ der Rückweg nicht der gezeigte ist. Das Ergebnis bleibt am   ║                            
+    Diese Versionen würden g║ Vorschlag.                                                   ║                            
+       APP_VERSION: 2.0.0 ->║ Daten wiederherstellen: Der Stack wird gestoppt, seine       ║                            
+       DB_VERSION: 16.2 -> 1║ aktuellen Daten werden gesichert, wenn er Backup-Regeln hat, ║                            
+    Danach ist der Stack auf║ und das Backup dieses Updates wird eingespielt.              ║ster bewegt ihn weiter, bis 
+    du ihn freigibst.       ║ !! Das Wiederherstellen verwirft alles, was seit diesem      ║                            
+    Du wählst bei der Freiga║ Update in die Daten geschrieben wurde. Das lässt sich nicht  ║l, und keine ist vorgewählt.
                             ║ rückgängig machen.                                           ║                            
                             ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                             ║   --restore-data --confirm --output json                     ║                            

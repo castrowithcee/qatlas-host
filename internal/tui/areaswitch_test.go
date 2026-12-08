@@ -34,7 +34,7 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 	if m.area != areaOverview {
 		t.Fatalf("the interface starts on the hidden area %q", m.area)
 	}
-	want := []kittui.AreaID{areaOverview, areaSettings, areaProposals, areaSystem}
+	want := []kittui.AreaID{areaOverview, areaHost, areaPlatform}
 	if got := areaIDs(m); !slices.Equal(got, want) {
 		t.Fatalf("areas %v, want %v", got, want)
 	}
@@ -43,14 +43,18 @@ func TestHiddenDeploymentTakesItsScreensOutAndTouchesNothing(t *testing.T) {
 			t.Errorf("the page %s is shown", page)
 		}
 	}
+	// The proposals of the stacks go with Deployment.
+	if !m.areaHidden(areaProposals) {
+		t.Error("the proposals of the stacks are shown")
+	}
 	// The arrow keys follow the areas that are shown.
 	m.setZone(kittui.ZoneTabs)
 	send(m, "right")
-	if m.area != areaSettings {
+	if m.area != areaSystem {
 		t.Fatalf("right opens %q", m.area)
 	}
 	screen := m.render()
-	for _, hidden := range []string{"Stacks", "Runs", "Containers", "Credentials", "Webhooks", "Backups"} {
+	for _, hidden := range []string{"Deployment", "Stacks", "Runs", "Containers", "Credentials", "Webhooks", "Backups"} {
 		if strings.Contains(screen, hidden) {
 			t.Errorf("the screen shows %q:\n%s", hidden, screen)
 		}

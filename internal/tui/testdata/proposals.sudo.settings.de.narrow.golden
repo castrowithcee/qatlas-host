@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+2 Läufe Einstellungen Container[Vorschläge]System   
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ Vorschlag p-0011 freigeben und diese Einstellungen  
     auf den Stack demo anwenden?                        
@@ -35,6 +36,5 @@
                                                         
     $ sudo qhost proposal approve p-0011 --fingerprint  
       fp-p-0011 --confirm --output json                 
-                                                        
                                                         
 y ja, ausfü…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

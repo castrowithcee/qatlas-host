@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „The demo stacks live in this folder and should be deployed from it.“ Vorschlag p-0005 freigeben und    
     diese Änderungen an /srv/files-example anwenden?                                                                    
@@ -36,5 +37,4 @@
       Konflikt: Der Container demo-app-1 des Projekts old-demo läuft im Ordner, in der Engine system                    
       Konflikt: Der Container demo-web-1 des Projekts demo läuft im Ordner, in der Engine system                        
                                                                                                                         
-  Änderungen nach Ja                                                                                                    
-y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen                            ↑/↓ Scrollen  36/42
+y ja, ausführen  w mit Remote  n/esc/enter abbrechen  ? Hilfe  k Aktionen                            ↑/↓ Scrollen  35/42

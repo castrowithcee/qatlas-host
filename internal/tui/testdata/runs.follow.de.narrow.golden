@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks[Läufe]Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
                                      [ A Log speichern ]
   web-shop              läuft  20261030T150000Z-0000000b
@@ -9,6 +10,5 @@
   info backup 20261030T150001Z-0123abcd, 48.0 MiB       
   step deploy                                           
   info pull example/shop:5.2.0                          
-                                                        
 [ L an ]  [ / ]  [ T alle ]  [ w aus ]  Zeilen 1-6 von 6
 / Suchen  L mitlaufen  q Beenden  ? Hilfe  k Aktionen   

@@ -1,15 +1,15 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
       ──────────────────────────────────────────────────
-> [ ] demo-stack   1.4.2    1.5.0      depl…  1 warning 
-  ╔═ pin ════════════════════════════════════════════╗  
+> ╔═ pin ════════════════════════════════════════════╗g 
   ║ ⚠ Pin demo-stack?                                ║  
   ║                                                  ║  
   ║ The maintenance window and update leave the      ║  
-  ║ image versions of the stack as they are until    ║gs
-  ║ you unpin it.                                    ║  
+  ║ image versions of the stack as they are until    ║  
+  ║ you unpin it.                                    ║gs
   ║                                                  ║  
   ║ [ yes, do it ]  [ enter cancel ]                 ║  
   ║ y yes, do it  n/esc/enter cancel                 ║  

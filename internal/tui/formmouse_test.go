@@ -161,9 +161,9 @@ func TestAClickInTheValueListOfTheModeShowsInTheConfirmation(t *testing.T) {
 
 // areaEntries are the three ways to show another area that are not a key press.
 var areaEntries = map[string]func(t *testing.T, m *Model){
-	"click":   func(t *testing.T, m *Model) { clickOn(t, m, "Runs") },
-	"overlay": func(_ *testing.T, m *Model) { drain(m, m.choose(kittui.PathChoice{Area: areaRuns})) },
-	"command": func(_ *testing.T, m *Model) { drain(m, m.commandDone(kittui.Command{Area: areaRuns}, true)) },
+	"click":   func(t *testing.T, m *Model) { clickOn(t, m, "Host") },
+	"overlay": func(_ *testing.T, m *Model) { drain(m, m.choose(kittui.PathChoice{Area: areaHost})) },
+	"command": func(_ *testing.T, m *Model) { drain(m, m.commandDone(kittui.Command{Area: areaHost}, true)) },
 }
 
 func TestAnAreaEntryFromAChangedFormAsksAndTypesNothing(t *testing.T) {
@@ -183,7 +183,7 @@ func TestAnAreaEntryFromAChangedFormAsksAndTypesNothing(t *testing.T) {
 			}
 			enter(t, m)
 			send(m, "y")
-			if m.area != areaRuns || formOpen(m) {
+			if m.area != areaSystem || formOpen(m) {
 				t.Fatalf("area = %s, form open %v", m.area, formOpen(m))
 			}
 		})
@@ -195,12 +195,12 @@ func TestAnAreaEntryFromAnUnchangedFormClosesItWithoutAsking(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			m := newFormMouseModel(t, seq(toFolders, keys("n"))...)
 			enter(t, m)
-			if m.modal != nil || m.area != areaRuns || formOpen(m) {
+			if m.modal != nil || m.area != areaSystem || formOpen(m) {
 				t.Fatalf("modal %v, area = %s, form open %v", m.modal != nil, m.area, formOpen(m))
 			}
 			m = newFormMouseModel(t)
 			enter(t, m) // the General form
-			if m.modal != nil || m.area != areaRuns || formOpen(m) {
+			if m.modal != nil || m.area != areaSystem || formOpen(m) {
 				t.Fatalf("General: modal %v, area = %s, form open %v", m.modal != nil, m.area, formOpen(m))
 			}
 		})
@@ -226,21 +226,21 @@ func TestATabClickFromAFocusedTextFieldOfTheUpdateRulesKeepsItsValue(t *testing.
 	m := newFormMouseModel(t, toObserve...)
 	form := m.set.form
 	values := form.form.Values()
-	clickOn(t, m, "Runs")
-	if m.modal != nil || m.area != areaRuns || formOpen(m) || !equalValues(values, form.form.Values()) {
+	clickOn(t, m, "Host")
+	if m.modal != nil || m.area != areaSystem || formOpen(m) || !equalValues(values, form.form.Values()) {
 		t.Fatalf("modal %v, area = %s, form open %v, observe = %q", m.modal != nil, m.area, formOpen(m), form.form.Values()["observe"].Text)
 	}
 
 	m = newFormMouseModel(t, seq(toObserve, keys("backspace"))...)
 	form = m.set.form
 	values = form.form.Values()
-	clickOn(t, m, "Runs")
+	clickOn(t, m, "Host")
 	m.render()
 	if m.modal == nil || m.area != areaDetail || !equalValues(values, form.form.Values()) {
 		t.Fatalf("a changed form was not asked about, or the click reached the field: observe = %q", form.form.Values()["observe"].Text)
 	}
 	send(m, "y")
-	if m.area != areaRuns || formOpen(m) {
+	if m.area != areaSystem || formOpen(m) {
 		t.Fatalf("area = %s, form open %v", m.area, formOpen(m))
 	}
 }

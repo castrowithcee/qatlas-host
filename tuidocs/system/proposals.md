@@ -2,7 +2,7 @@
 title: Proposals
 order: 12
 keywords: [proposals, approve, reject, free commands]
-screens: [system/proposals]
+screens: [host/proposals]
 ---
 # Proposals
 

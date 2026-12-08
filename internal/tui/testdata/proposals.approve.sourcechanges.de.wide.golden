@@ -1,5 +1,6 @@
 ◆ qhost                                                    ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „Our bot changed the version of the demo stack.“ Vorschlag p-0030 freigeben und die lokalen Änderungen  
     dieser Dateien LÖSCHEN?                                                                                             
@@ -18,7 +19,6 @@
     qhost source diff aus.                                                                                              
                                                                                                                         
     $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

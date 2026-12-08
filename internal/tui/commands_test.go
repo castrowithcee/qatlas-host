@@ -39,8 +39,8 @@ func commandStates() []commandState {
 	for area, backend := range map[string]func() *fakeBackend{"settings": settingsBackend, "system": demoBackend} {
 		for _, page := range []int{1, 2} {
 			keys := append([]string{"go:" + area, "up"}, slices.Repeat([]string{"right"}, page)...)
-			// The window page of Settings is a form: down gives it the text focus.
-			text := area == "settings" && page == 2
+			// The schedule page of Platform is a form: down gives it the text focus.
+			text := area == "settings" && page == 1
 			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "down"), text})
 		}
 	}
@@ -192,12 +192,17 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 // An area opens as its tab does, and the line is closed for the screen it opens.
 func TestAreaCommandOpensTheArea(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
-	runCommand(m, "runs")
+	runCommand(m, "deployment runs")
 	if m.cmdline != nil || m.area != areaRuns {
 		t.Fatalf("area %s, command line open %v", m.area, m.cmdline != nil)
 	}
-	runCommand(m, "stacks")
-	if m.area != areaStacks {
+	runCommand(m, "host")
+	if m.area != areaSystem {
+		t.Fatalf("area %s", m.area)
+	}
+	// An area opens on the page it showed last.
+	runCommand(m, "deployment")
+	if m.area != areaRuns {
 		t.Fatalf("area %s", m.area)
 	}
 }
@@ -257,7 +262,7 @@ func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
 		found       bool
 	}{
 		{"update stacks", "update stacks", true}, {"do update stacks", "update stacks", true},
-		{"go update stacks", "update stacks", false}, {"go runs", "runs", true}, {"do runs", "runs", false},
+		{"go update stacks", "update stacks", false}, {"go deployment runs", "deployment runs", true}, {"do deployment runs", "deployment runs", false},
 		{"go doctor", "doctor", true}, {"do wrap lines", "wrap lines", true}, {"go wrap lines", "wrap lines", false},
 	} {
 		send(m, ":")

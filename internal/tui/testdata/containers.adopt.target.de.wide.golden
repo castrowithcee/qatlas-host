@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen  [▦ Container]  ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Fremdes Projekt übernehmen                                                                                            
                                                                                                                         
@@ -8,7 +9,6 @@
                  ╚═════════════════════════════════════════════════════════════════════════════════════════════════════╝
                  eigene Quelle; kein Stack-Ordner dieser Engine kann es aufnehmen, weil es keinen gibt oder jeder selbst
                  ein Stack im Wurzelordner ist: lege unter Stacks > Stack-Ordner hinzufügen einen leeren an             
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

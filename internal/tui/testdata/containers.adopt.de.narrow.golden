@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen  [Container]  Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Das Repository /srv/demo-foreign als lokalen Stack-Ordner übernehmen?       
                                                                                 
@@ -20,5 +21,4 @@
   Stacks (1)                                                                    
     legacy-blog (Ordner .)                                                      
       funktioniert: deploy                                                      
-      funktioniert nicht: backup                                                
-y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  20/26
+y ja, ausführen  n/esc/enter abbrechen  ? Hilfe  k Aktionen  ↑/↓ Scrollen  19/26

@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks[Läufe]Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+  Stacks(Läufe)Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
             [ v Dienstlog ] [ B zurück auf Stand davor ]
   Nur Läufe von demo-stack. f zeigt alle Stacks.        
@@ -7,7 +8,6 @@
   ─────────────────────────────────────────────────     
 > demo-stack  10-30 14:02  erfolgreich     update       
   demo-stack  10-29 02:00  fehlgeschlagen  poll         
-                                                        
                                                         
                                                         
                                                         

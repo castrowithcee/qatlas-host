@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Nicht committete Änderungen in /srv/stacks-example    
   ╔═ Committen ══════════════════════════════════════╗  
@@ -15,10 +16,9 @@
   ║   1111111111111111111111111111111111111111       ║  
   ║   --output json -- /srv/stacks-example           ║  
   ║   demo-stack/.env demo-stack/compose.yaml        ║  
-  ║                                                  ║  
-  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║, 
-  ║ y ja, mit sudo  n/esc/enter abbrechen            ║  
-  ╚══════════════════════════════════════════════════╝l 
-  davon. Neue Dateien in einem schreibgeschützt         
+  ║                                                  ║, 
+  ║ [ ja, mit sudo ]  [ enter abbrechen ]            ║  
+  ║ y ja, mit sudo  n/esc/enter abbrechen            ║l 
+  ╚══════════════════════════════════════════════════╝  
   eingebundenen Konfigurationsordner gehören dazu.      
 ? Hilfe  k Aktionen                                     

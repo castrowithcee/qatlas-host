@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Verlauf von /srv/stacks-example                                                                                       
                                                                                                                         
@@ -7,7 +8,6 @@
   ───────────────────────────────────────────────────                                                                   
 > 2026-11-02 09:30  Ada Example  Update the app image                                                                   
   2026-10-30 16:05  Ben Example  Add the demo stack                                                                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -1,20 +1,20 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen  [Container]  Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                          [ S stop ] [ ctrl+r restart ] [ o Log ]
-      NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──╔═ stop ═══════════════════════════════════════════════════════╗────────
-  ▾ ■ ei║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║        
->     de║   stoppen (stop)?                                            ║        
-      de║                                                              ║        
-  ▾ ■ ei║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
-      ex║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
-  ▾ ■ fr║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
-      le║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
+      NA╔═ stop ═══════════════════════════════════════════════════════╗EUSTARTS
+      ──║ ⚠ Container demo-stack-app-1 (eigener Stack demo-stack)      ║────────
+  ▾ ■ ei║   stoppen (stop)?                                            ║        
+>     de║                                                              ║        
+      de║ Signalisiert dem Container das Ende und beendet ihn nach 10  ║        
+  ▾ ■ ei║ Sekunden gewaltsam. Was er bereitstellt, ist nicht           ║        
+      ex║ erreichbar, bis er wieder gestartet wird. Der Stack wird     ║        
+  ▾ ■ fr║ nicht als gestoppt markiert: ein Lauf des Stacks (deploy,    ║        
       le║ update oder das Wartungsfenster) kann den Container wieder   ║        
-  ▾ ■ fr║ starten.                                                     ║ (1)    
-      wi║ Zustand: ok (running)                                        ║4       
-        ║ $ sudo qhost container stop --yes --output json --           ║        
+      le║ starten.                                                     ║        
+  ▾ ■ fr║ Zustand: ok (running)                                        ║ (1)    
+      wi║ $ sudo qhost container stop --yes --output json --           ║4       
         ║   0123456789ab                                               ║        
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        

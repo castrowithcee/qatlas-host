@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
     [ d lösen ] [ A Remote hinzufügen ] [ n hinzufügen ]
           STACK                    VERSION  VERFÜGBAR  Z
@@ -12,7 +13,6 @@
       [ ] photo-album              2.0.1    Fehler     …
       [ ] web-shop                 5.2.0,…  6.0.0 (n…  …
       [ ] wiki                     1.41.0   ungeprüft  …
-                                                        
                                                         
                                                         
                                                         

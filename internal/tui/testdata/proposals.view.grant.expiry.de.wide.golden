@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                              [ e Ablauf ] [ N ablehnen ] [ A freigeben ]
   Dauerfreigabe                                                                                                   p-0020
@@ -21,7 +22,6 @@
     Backup des Stacks: eingerichtet                                                                                     
     Prüfung des Stacks: nicht eingerichtet                                                                              
     !! Ein Update, das mit dieser Freigabe startet, committet und pusht in die Quelle des Stacks.                       
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

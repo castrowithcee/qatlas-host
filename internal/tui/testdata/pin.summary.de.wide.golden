@@ -1,5 +1,6 @@
 ◆ qhost                                                        ⠋ Lauf web-shop 0:42  ● Pin 3 Stacks: gescheitert  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   pin beendet: 2 ok, 1 fehlgeschlagen                                                                                   
                                                                                                                         
@@ -11,7 +12,6 @@
                                                                                                                         
   wiki  ok                                                                                                              
     gepinnt                                                                                                             
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

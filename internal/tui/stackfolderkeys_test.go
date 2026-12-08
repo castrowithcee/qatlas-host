@@ -186,7 +186,7 @@ func TestTheMarkStaysOnTheFolderPathWhenTheListChanges(t *testing.T) {
 	}
 }
 
-func TestUpOnTheFirstFolderRowLeadsToTheTabLine(t *testing.T) {
+func TestUpOnTheFirstFolderRowLeadsToTheSubtabLine(t *testing.T) {
 	m := folderModel(t, threeFoldersBackend())
 	send(m, "home")
 	if _, ok := m.selectedFolder(); !ok {
@@ -194,10 +194,10 @@ func TestUpOnTheFirstFolderRowLeadsToTheTabLine(t *testing.T) {
 	}
 	wantZone(t, m, kittui.ZoneRows)
 	send(m, "up")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSubtabs)
 	// Esc in the folder rows leads there too.
 	send(m, "down", "esc")
-	wantZone(t, m, kittui.ZoneTabs)
+	wantZone(t, m, kittui.ZoneSubtabs)
 }
 
 func TestTheKeyViewBelongsToTheStacksAreaAndLeavesWithEsc(t *testing.T) {

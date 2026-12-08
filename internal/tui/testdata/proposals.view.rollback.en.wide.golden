@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   rollback                                                                                                        p-0030
@@ -23,7 +24,6 @@
     Afterwards the stack is pinned on these versions: no update and no maintenance window moves it on until you release 
     it.                                                                                                                 
     You choose what happens to the data when you approve. The proposal holds no choice, and none is preselected.        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

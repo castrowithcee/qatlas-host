@@ -2,7 +2,7 @@
 title: Log
 order: 11
 keywords: [log, action log, audit, chain of hashes, service]
-screens: [system/log]
+screens: [host/log]
 ---
 # Log
 

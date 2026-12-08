@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Speicher aufräumen                                                                                              p-0040
@@ -20,7 +21,6 @@
     Zwischenspeicher der Release-Notes) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem nächsten        
     Schreiben selbst löschen würde. Einträge innerhalb ihrer Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich    
     nicht wiederherstellen. Backups, Run-Historie, Kanäle und Einstellungen bleiben unberührt.                          
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

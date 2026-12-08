@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Unklare Dateien wählen                                                                                                
                                                                                                                         
@@ -8,7 +9,6 @@
                      ╚═════════════════════════════════════════════════════════════════════════════════════════════════╝
                      Leertaste wählt eine Datei; gewählte Dateien kommen in den ersten Commit, die anderen bleiben      
                      draußen                                                                                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

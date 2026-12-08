@@ -1,24 +1,24 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe[Einstellungen]Container +2›    
-> Allgemein(Zugangsdaten)Zeitplan Wartungsfenster +6›   
+   ◉ Übersicht   ◎ Host   ▤ Deployment  [⚙ Plattform]   
+> Allgemein(Zeitplan)Host-Kanäle Speicher Bereiche      
 ────────────────────────────────────────────────────────
-                        [ d entfernen ] [ n hinzufügen ]
-  NAME                GESPEICHERT                       
-  ────────────────────────────────────                  
-  registry.docker.io  2026-10-30 09:00                  
-  github.com          2026-10-29 09:00                  
+    Zeitplan des Hosts: Anker 01:00, Abstand 2h, Zeitzo…
+      Backup: 01:00, so, noch nicht eingerichtet        
+      Deployment: 03:00, so, Dauer: 2h                  
+      Updates des Hosts: 05:00, so, noch nicht eingeric…
+                                                        
+           ╭───────────────────────────────────────────╮
+  Anker    │ 01:00                                     │
+           ╰───────────────────────────────────────────╯
+           ╭───────────────────────────────────────────╮
+  Abstand  │ 2h                                        │
+           ╰───────────────────────────────────────────╯
+           ╭───────────────────────────────────────────╮
+  Tage     │ sun                                       │
+           ╰───────────────────────────────────────────╯
+  …                                                     
                                                         
                                                         
                                                         
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
-                                                        
+[ F2 speichern ]  [ esc Verwerfen ]                     
 esc Zurück  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

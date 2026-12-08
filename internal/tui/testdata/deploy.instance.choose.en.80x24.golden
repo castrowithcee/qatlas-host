@@ -1,15 +1,15 @@
 ◆ qhost                                                      ⠋ Run web-shop 0:42
-   Overview  [Stacks]  Runs   Settings   Containers   Proposals   System        
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
       ─────────────────────────────────────────────────────────────             
 > [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning              
   [ ] mail-relay   3.1          up to date     pending   none                   
-  [ ] old-tool     -            unchecked      removed   none                   
-  [ ] ph╔═ Deploy service ═════════════════════════════════════════════╗        
-  [ ] we║ ⚠ Which deploy service do you want to set up?                ║        
-  [ ] wi║                                                              ║        
-        ║ The system engine gets a service with its own system user. A ║        
+  [ ] ol╔═ Deploy service ═════════════════════════════════════════════╗        
+  [ ] ph║ ⚠ Which deploy service do you want to set up?                ║        
+  [ ] we║                                                              ║        
+  [ ] wi║ The system engine gets a service with its own system user. A ║        
         ║ rootless engine gets a service that runs as the user who     ║        
         ║ owns that engine.                                            ║        
         ║                                                              ║        

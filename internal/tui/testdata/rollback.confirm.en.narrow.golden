@@ -1,5 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks[Runs]Settings Containers Proposals +1›
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform      
+  Stacks(Runs)Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
            [ v service log ] [ B back to before update ]
   STACK        STARTED      RESULT           TRIGGER    
@@ -17,7 +18,6 @@
   ║ [ yes, do it ]  [ enter cancel ]                 ║  
   ║ y yes, do it  n/esc/enter cancel                 ║  
   ╚══════════════════════════════════════════════════╝  
-                                                        
                                                         
                                                         
                                                         

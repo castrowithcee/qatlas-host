@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   Overview   Stacks   Runs   Settings   Containers  [Proposals]  System        
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                              
+  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   window reset                                                            p-0032
@@ -17,7 +18,6 @@
     The own maintenance window of this engine (mon,thu 02:30 / 2h / UTC) is     
     removed. Its maintenance runs then follow the host window, or the default   
     window while the host has none. The host window is not touched.             
-                                                                                
                                                                                 
                                                                                 
                                                                                 

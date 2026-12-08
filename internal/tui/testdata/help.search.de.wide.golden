@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System                           
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                                                                    
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        VERSION      VERFÜGBAR      MODUS         ZUSTAND   LETZTER LAUF                         BEFUNDE     
       ────────────────╔═ Hilfe ══════════════════════════════════════════════════════════════════╗───────────────────── 
@@ -9,6 +10,5 @@
   [ ] photo-album  2.0║                                                                          ║29 03:10  1 Fehler    
   [ ] web-shop     5.2║ enter Auswählen  esc Zurück                             ↑ Hoch  ↓ Runter ║          keine       
   [ ] wiki         1.4╚══════════════════════════════════════════════════════════════════════════╝          2 Warnungen 
-                                                                                                                        
                                                                                                                         
 enter Details  F9 Hilfe  F4 Aktionen                                                                  ↑/↓ Auswählen  1/6

@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   Übersicht   Stacks   Läufe   Einstellungen  [Container]  Vorschläge   System 
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform                            
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                           [ n übernehmen ] [ s start ] [ o Log ]
   legacy-blog-db-1                                                              
@@ -20,5 +21,4 @@
 ╭─ Healthcheck ────────────────────────────────────────────────────────────────╮
 │ kein Healthcheck                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────╯
-╭─ Ports ──────────────────────────────────────────────────────────────────────╮
 esc Zurück  S stop  ctrl+r restart  R Neu laden  q Beenden  ? Hilfe  k Aktionen 

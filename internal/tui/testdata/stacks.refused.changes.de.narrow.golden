@@ -1,12 +1,12 @@
 ◆ qhost  ⠋ Lauf web-shop 0:42  v1.2.3  ● nicht committet
-  Übersicht[Stacks]Läufe Einstellungen Container +2›    
+   ◉ Übersicht   ◎ Host  [▤ Deployment]  ⚙ Plattform    
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   deploy beendet: 0 ok, 1 fehlgeschlagen                
                                                         
   demo-stack  fehlgeschlagen                            
     der Dienst hat die Anfrage abgelehnt: the stack has 
     local changes in the working copy and is skipped    
-                                                        
                                                         
                                                         
                                                         

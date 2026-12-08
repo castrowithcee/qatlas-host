@@ -1,15 +1,15 @@
 ◆ qhost                                                                         ⠋ Deploy 1/2: demo-stack 0:00 +1  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System                                  
+   ◉ Overview   ◎ Host  [▤ Deployment]  ⚙ Platform                                                                      
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
   [x] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
 > [x] mail-relay   3.1          up to date     man · major   pending   succeeded 10-28 03:10        none                
-  [ ] old-tool     -            unchecked      -             removed   succeeded                    none                
-  [ ] photo-album  2.0.1    ╔═ Quit ═══════════════════════════════════════════════════════╗ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ ⚠ Quit anyway?                                               ║00      none                
-  [ ] wiki         1.41.0   ║                                                              ║        2 warnings          
-                            ║ Quitting now loses or breaks off what is listed.             ║                            
+  [ ] old-tool     -        ╔═ Quit ═══════════════════════════════════════════════════════╗        none                
+  [ ] photo-album  2.0.1    ║ ⚠ Quit anyway?                                               ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║                                                              ║00      none                
+  [ ] wiki         1.41.0   ║ Quitting now loses or breaks off what is listed.             ║        2 warnings          
                             ║ Stacks the action deploy has not started yet: 1. Without the ║                            
                             ║ interface they do not start.                                 ║                            
                             ║                                                              ║                            
