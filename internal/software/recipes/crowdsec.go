@@ -36,10 +36,12 @@ func crowdsecRecipe() recipe.Recipe {
 			EN: "Watches the logs of this host for attacks such as guessed SSH passwords and blocks the addresses of attackers in the firewall (nftables). " +
 				"Installs CrowdSec and its firewall bouncer from the package source of CrowdSec. Its local API answers only on this host. " +
 				"Like every CrowdSec, it registers with the central service of CrowdSec, reports the addresses it blocks there and receives the shared block list. " +
+				"qhost registers a read access of its own (the bouncer qhost-reader) and keeps its key in the vault of the host service, never in a file. " +
 				"A CrowdSec that is already there is taken over, not changed.",
 			DE: "Überwacht die Protokolle dieses Hosts auf Angriffe wie erratene SSH-Passwörter und sperrt die Adressen der Angreifer in der Firewall (nftables). " +
 				"Installiert CrowdSec und seinen Firewall-Bouncer aus der Paketquelle von CrowdSec. Seine lokale Schnittstelle antwortet nur auf diesem Host. " +
 				"Wie jedes CrowdSec meldet es sich beim zentralen Dienst von CrowdSec an, meldet dort die gesperrten Adressen und erhält die gemeinsame Sperrliste. " +
+				"qhost richtet einen eigenen Lesezugang ein (den Bouncer qhost-reader) und bewahrt dessen Schlüssel im Tresor des Host-Dienstes auf, nie in einer Datei. " +
 				"Ein vorhandenes CrowdSec wird übernommen, nicht verändert.",
 		},
 		Settings: crowdsecSettings(),
@@ -58,6 +60,8 @@ func crowdsecRecipe() recipe.Recipe {
 			recipe.File{Path: "/etc/crowdsec/parsers/s02-enrich/qhost-whitelist.yaml", Template: "crowdsec-whitelist.yaml.tmpl"},
 			recipe.Service{Unit: "crowdsec.service"},
 			recipe.Service{Unit: "crowdsec-firewall-bouncer.service"},
+			recipe.CrowdSecCollections{Setting: "collections"},
+			recipe.CrowdSecReader{},
 			recipe.Verify{Units: []string{"crowdsec.service", "crowdsec-firewall-bouncer.service"}},
 		},
 		Templates: sub,
@@ -69,8 +73,12 @@ func crowdsecSettings() []recipe.Setting {
 		{Key: "collections", Kind: tui.FieldChoice, Choices: []string{"ssh"}, Default: "ssh",
 			Label: recipe.Text{EN: "What to watch", DE: "Was überwacht wird"},
 			Help: recipe.Text{
-				EN: "ssh: logins over SSH, with the collections crowdsecurity/linux and crowdsecurity/sshd of the CrowdSec Hub. An address that fails too often is blocked for a while.",
-				DE: "ssh: Anmeldungen über SSH, mit den Sammlungen crowdsecurity/linux und crowdsecurity/sshd aus dem CrowdSec Hub. Eine Adresse, die zu oft scheitert, wird eine Zeit lang gesperrt.",
+				EN: "ssh: logins over SSH, with the collection crowdsecurity/sshd of the CrowdSec Hub. An address that fails too often is blocked for a while. " +
+					"qhost runs 'cscli collections install crowdsecurity/sshd' and reloads CrowdSec. The package of CrowdSec usually has it already, as part of crowdsecurity/linux; " +
+					"otherwise cscli fetches it from the CrowdSec Hub on the internet.",
+				DE: "ssh: Anmeldungen über SSH, mit der Sammlung crowdsecurity/sshd aus dem CrowdSec Hub. Eine Adresse, die zu oft scheitert, wird eine Zeit lang gesperrt. " +
+					"qhost führt 'cscli collections install crowdsecurity/sshd' aus und lädt CrowdSec neu. Meist bringt das Paket von CrowdSec sie schon mit, als Teil von crowdsecurity/linux; " +
+					"sonst lädt cscli sie aus dem CrowdSec Hub im Internet.",
 			}},
 		{Key: "lapi-address", Kind: tui.FieldText, Default: "127.0.0.1:8080", Valid: validLAPIAddress,
 			Label: recipe.Text{EN: "Local API address", DE: "Adresse der lokalen Schnittstelle"},

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -413,20 +414,36 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	check(w.runner.Registry, w.recipe.Name)
 }
 
-// isBlockCommand reports whether c is what a block of a recipe runs: a file, state or sign-out step of qhost, the sign-in of the TailscaleUp block, a systemctl
-// verb for a service block, or the non-interactive apt-get line of the package manager layer.
+// isBlockCommand reports whether c is what a block of a recipe runs: a file, state, sign-out or CrowdSec reader step of qhost, the sign-in of the TailscaleUp
+// block, cscli with collections of the fixed table, a systemctl verb for a service block, or the non-interactive apt-get line of the package manager layer.
 func isBlockCommand(c Command) bool {
 	const aptHead = "env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get"
 	switch {
+	case c.Builtin && (c.Argv[0] == stepCrowdSecReaderAdd || c.Argv[0] == stepCrowdSecReaderDelete), c.Argv[0] == "cscli":
+		return isCrowdSecBlockCommand(c)
 	case c.Builtin:
 		return c.Argv[0] == stepFileWrite || c.Argv[0] == stepRecipeState || c.Argv[0] == stepTailscaleLogout
 	case c.Argv[0] == "tailscale":
 		// the TailscaleUp block: the key comes on standard input, never as an argument
 		return strings.Join(c.Argv[:3], " ") == "tailscale up --auth-key=file:/dev/stdin" && len(c.Secret) > 0
 	case c.Argv[0] == "systemctl":
-		return slicesContains([]string{"enable", "disable", "try-restart"}, c.Argv[1])
+		return slicesContains([]string{"enable", "disable", "try-restart", "try-reload-or-restart"}, c.Argv[1])
 	}
 	return len(c.Argv) > 4 && strings.Join(c.Argv[:4], " ") == aptHead
+}
+
+// isCrowdSecBlockCommand reports whether c is a reader step with its fixed cscli command or cscli with collections
+// of the fixed table.
+func isCrowdSecBlockCommand(c Command) bool {
+	if c.Builtin {
+		want := readerAddArgv
+		if c.Argv[0] == stepCrowdSecReaderDelete {
+			want = readerDeleteArgv
+		}
+		return len(c.Argv) > 2 && recipe.NamePattern.MatchString(c.Argv[1]) && slices.Equal(c.Argv[2:], want)
+	}
+	return len(c.Argv) > 3 && c.Argv[1] == "collections" && (c.Argv[2] == "install" || c.Argv[2] == "remove") &&
+		!slices.ContainsFunc(c.Argv[3:], func(n string) bool { return !recipe.IsCrowdSecCollection(n) })
 }
 
 func (w *recipeWorld) aptCalls() []string {

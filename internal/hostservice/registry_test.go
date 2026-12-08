@@ -63,6 +63,7 @@ var commandClasses = map[string]control.Class{
 	control.VaultPassphraseCommand:          control.ClassChange,
 	control.VaultRecoveryCommand:            control.ClassChange,
 	control.SoftwareSecretsSetCommand:       control.ClassChange,
+	control.SoftwareSecretsDeleteCommand:    control.ClassChange,
 }
 
 func TestEveryCommandIsClassifiedWithTheHostScope(t *testing.T) {

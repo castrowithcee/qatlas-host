@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"slices"
 	"strings"
 	"testing"
@@ -43,6 +44,17 @@ func TestCrowdSecRecipeIsRegistered(t *testing.T) {
 	if !slices.Equal(rec.Packages(), []string{"crowdsec", "crowdsec-firewall-bouncer-nftables"}) ||
 		!slices.Equal(rec.Units(), []string{"crowdsec.service", "crowdsec-firewall-bouncer.service"}) {
 		t.Fatalf("%v %v", rec.Packages(), rec.Units())
+	}
+	var kinds []string
+	for _, s := range rec.Steps {
+		switch s.(type) {
+		case recipe.Service, recipe.CrowdSecCollections, recipe.CrowdSecReader, recipe.Verify:
+			kinds = append(kinds, fmt.Sprintf("%T", s))
+		}
+	}
+	if !slices.Equal(kinds, []string{"recipe.Service", "recipe.Service", "recipe.CrowdSecCollections", "recipe.CrowdSecReader", "recipe.Verify"}) ||
+		!slices.Equal(rec.MadeSecrets(), []string{recipe.CrowdSecReaderKey}) {
+		t.Fatalf("steps %v, made secrets %v", kinds, rec.MadeSecrets())
 	}
 }
 

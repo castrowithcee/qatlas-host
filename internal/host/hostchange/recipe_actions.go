@@ -182,6 +182,10 @@ func (a recipeActions) installParts(rec recipe.Recipe, s recipe.Step, values map
 		return []recipePart{a.verifyPart(st)}, nil
 	case recipe.TailscaleUp:
 		return []recipePart{loginPart(st, values, false)}, nil
+	case recipe.CrowdSecReader:
+		return []recipePart{readerPart(rec)}, nil
+	case recipe.CrowdSecCollections:
+		return []recipePart{collectionsPart(st, values, true)}, nil
 	}
 	return nil, fmt.Errorf("recipe %s has a step of an unknown kind", rec.Name)
 }
@@ -258,6 +262,8 @@ func (a recipeActions) planConfigure(args []string) (Plan, error) {
 			restarts = append(restarts, restartPart(st.Unit))
 		case recipe.TailscaleUp:
 			restarts = append(restarts, loginPart(st, values, true))
+		case recipe.CrowdSecCollections:
+			restarts = append(restarts, collectionsPart(st, values, false))
 		}
 	}
 	run := &recipeRun{}
@@ -293,8 +299,11 @@ func (a recipeActions) planRemove(args []string) (Plan, error) {
 	run := &recipeRun{}
 	var parts []recipePart
 	for _, s := range rec.Steps {
-		if _, ok := s.(recipe.TailscaleUp); ok {
+		switch s.(type) {
+		case recipe.TailscaleUp:
 			parts = append(parts, logoutPart(run))
+		case recipe.CrowdSecReader:
+			parts = append(parts, readerRemovePart(rec, run))
 		}
 	}
 	units := rec.Units()

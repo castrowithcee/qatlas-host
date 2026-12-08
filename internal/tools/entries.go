@@ -267,9 +267,13 @@ var entries = []Entry{
 	hostCmd("notify.follow.allowed", ClassRead, "List the rootless instances, by user, that may follow the notification channels of the host.", none),
 	hostCmd("notify.follow.allow", ClassChange, "Put a rootless instance on the list of those that may follow the notification channels of the host, or take it off. The host service reads the events of such an instance only while it is on the list.",
 		object([]string{"user", "allowed"}, props{"user": str(), "allowed": boolean()})),
-	hostCmd("software.secrets.set", ClassChange, "Store secret settings of a software recipe in the vault of the host service. Only the secret settings of registered recipes; "+
-		"the values come from a person on standard input of qhost software install or configure, never from an agent.",
+	hostCmd("software.secrets.set", ClassChange, "Store secrets of a software recipe in the vault of the host service. Only the secret settings of registered recipes, "+
+		"whose values come from a person on standard input of qhost software install or configure, never from an agent, and the keys that a step "+
+		"of a recipe makes on the host as root, such as the read key of CrowdSec.",
 		object([]string{"recipe", "secrets"}, props{"recipe": str(), "secrets": anyObject()})),
+	hostCmd("software.secrets.delete", ClassChange, "Remove secrets of a software recipe from the vault of the host service, by the keys that "+
+		"software.secrets.set takes; one that is not there counts as removed. Removing a recipe and its undo run it as root.",
+		object([]string{"recipe", "keys"}, props{"recipe": str(), "keys": strList()})),
 	hostCmd("vault.status", ClassRead, "Show whether the credentials of the host service lie in a vault, whether it is open or locked and why, "+
 		"whether it opens only by a person, and how many credentials lie unencrypted.", none, "vault status"),
 	hostCmd("vault.setup", ClassChange, "Set up the vault of the host service with the passphrase a person typed, take the credentials of the host "+

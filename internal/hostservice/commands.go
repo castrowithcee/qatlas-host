@@ -95,6 +95,7 @@ func (s *server) registry(store *proposals.Store) (*control.Registry, map[string
 		{control.VaultPassphraseCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultPassphrase},
 		{control.VaultRecoveryCommand, auditlog.OperationVaultChange, control.ClassChange, s.vaultRecovery},
 		{control.SoftwareSecretsSetCommand, auditlog.OperationVaultChange, control.ClassChange, s.softwareSecretsSet},
+		{control.SoftwareSecretsDeleteCommand, auditlog.OperationVaultChange, control.ClassChange, s.softwareSecretsDelete},
 		{control.StationListCommand, auditlog.OperationControlStatus, control.ClassRead, s.stationList},
 		{control.StorageCommand, auditlog.OperationStorageRead, control.ClassRead, st.overview},
 		{control.StorageCleanupCommand, auditlog.OperationStorageCleanup, control.ClassChange, st.cleanup},
