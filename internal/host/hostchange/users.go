@@ -58,9 +58,6 @@ const (
 // OptionAdmin is the switch of user.create that makes the new user an administrator with access to qhost.
 const OptionAdmin = "admin"
 
-// fixedGroups have switches of their own; the further groups never include them.
-var fixedGroups = map[string]bool{hostadmin.GroupAdmin: true, hostadmin.GroupDocker: true, hostadmin.GroupQhost: true}
-
 type userActions struct{ h UserHost }
 
 // previewCreateInput and previewKey are the placeholders of the standard input of user.create and user.add-key
@@ -259,7 +256,7 @@ func checkFurtherGroup(g string) error {
 	if err := checkName("group", g); err != nil {
 		return err
 	}
-	if fixedGroups[g] {
+	if fixedGroup(g) {
 		return Argf("%s is set with its own switch (Admin or Docker), not as a further group", g)
 	}
 	return nil
@@ -373,7 +370,7 @@ func (u userActions) planCreate(args []string, secret []byte) (Plan, error) {
 				}
 			}
 			for _, g := range req.groups() {
-				if err := checkGroup(groups, g, !fixedGroups[g]); err != nil {
+				if err := checkGroup(groups, g, !fixedGroup(g)); err != nil {
 					return nil, err
 				}
 			}

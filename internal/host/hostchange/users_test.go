@@ -703,7 +703,7 @@ func TestSetAdminUsesTheAdminGroupOfTheSystem(t *testing.T) {
 	hostadmin.GroupAdmin = "wheel"
 	t.Cleanup(func() { hostadmin.GroupAdmin = old })
 	f := newUserFixture(t, 1000)
-	f.group("sudo").name = "wheel"
+	f.group("sudo").name, f.group("sudo").gid = "wheel", 10 // a system group, as on RHEL
 	f.flush()
 	res := f.apply(t, ActionUserSetAdmin, "", "demo-user", "on")
 	sameList(t, "executed", f.calls, []string{"usermod -aG wheel,qhost demo-user"})
@@ -713,4 +713,25 @@ func TestSetAdminUsesTheAdminGroupOfTheSystem(t *testing.T) {
 	f.calls = nil
 	f.apply(t, ActionUserSetAdmin, "", "demo-user", "off")
 	sameList(t, "executed", f.calls, []string{"gpasswd -d demo-user wheel", "gpasswd -d demo-user qhost"})
+}
+
+// The admin group of a RHEL system is a system group, yet user.create with the admin switch may use it, and as a
+// further group it stays refused.
+func TestCreateAdminUsesTheAdminGroupOfTheSystem(t *testing.T) {
+	old := hostadmin.GroupAdmin
+	hostadmin.GroupAdmin = "wheel"
+	t.Cleanup(func() { hostadmin.GroupAdmin = old })
+	f := newUserFixture(t, 1000)
+	f.group("sudo").name, f.group("sudo").gid = "wheel", 10
+	f.flush()
+	f.apply(t, ActionUserCreate, createInput(t, marker), "demo-new", "admin")
+	for _, g := range []string{"wheel", "qhost"} {
+		if !f.member("demo-new", g) {
+			t.Errorf("not in %s", g)
+		}
+	}
+	_, err := f.runner.Apply(context.Background(), ActionUserCreate, []string{"demo-two", "group=wheel"}, []byte(createInput(t, marker)))
+	if err == nil || !strings.Contains(err.Error(), "own switch") {
+		t.Errorf("wheel as further group: %v", err)
+	}
 }
