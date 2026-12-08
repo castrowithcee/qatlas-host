@@ -1258,7 +1258,7 @@ func (m *Model) render() string {
 		// answers of its footer.
 		targets = nil
 		if m.modal.sheet() {
-			targets = answerTargets(m.modal.dialog, frameTargets)
+			targets = answerTargets(m.modal.dialog.Hints(), frameTargets)
 		}
 	}
 	if m.modal != nil && !m.modal.sheet() {
@@ -1275,7 +1275,7 @@ func (m *Model) render() string {
 			spec.Workspace, wt = m.modal.dialog.View(m.styles, room.Width, room.Height)
 			var ft []kittui.Target
 			view, ft = m.frame().Render(m.styles, spec)
-			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog, ft)...)
+			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.modal.dialog.Hints(), ft)...)
 		}
 	}
 	if lv := m.filteringLogView(); lv != nil {
@@ -1289,8 +1289,9 @@ func (m *Model) render() string {
 			room = m.frame().Workspace(spec)
 			var wt []kittui.Target
 			spec.Workspace, wt = m.helpPart().View(m.styles, room.Width, room.Height)
-			view, _ = m.frame().Render(m.styles, spec)
-			targets = kittui.OffsetTargets(wt, room.X, room.Y)
+			var ft []kittui.Target
+			view, ft = m.frame().Render(m.styles, spec)
+			targets = append(kittui.OffsetTargets(wt, room.X, room.Y), answerTargets(m.helpPart().Hints(), ft)...)
 		}
 	}
 	if m.modal == nil && m.filteringLogView() == nil && !m.helpOpen {

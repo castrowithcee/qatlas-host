@@ -318,8 +318,8 @@ func TestInstanceSetupRefusesUsersThatReachMore(t *testing.T) {
 	}
 	h := newInstanceHost(t)
 	_, err := h.host.PlanInstance(context.Background(), "dave")
-	if err == nil || !strings.Contains(err.Error(), "area System") {
-		t.Fatalf("the refusal does not point to the area System: %v", err)
+	if err == nil || !strings.Contains(err.Error(), "Host > Groups") {
+		t.Fatalf("the refusal does not point to Host > Groups: %v", err)
 	}
 }
 
