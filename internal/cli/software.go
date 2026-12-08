@@ -133,15 +133,19 @@ func softwareList(ctx context.Context, f output.Format) (output.Collection, erro
 			return output.Collection{}, hostError("software list", err)
 		}
 		result.Rows = append(result.Rows, output.Row{"name": name, "title": rec.Title.EN, "status": string(d.Status),
-			"versions": listValueSep(f, versionList(d.Versions), ", "), "summary": rec.Summary.EN})
+			"versions": listValueSep(f, versionList(d), ", "), "summary": rec.Summary.EN})
 	}
 	return result, nil
 }
 
-func versionList(v map[string]string) []string {
-	out := make([]string, 0, len(v))
-	for pkg, ver := range v {
-		out = append(out, pkg+" "+ver)
+func versionList(d recipe.Detection) []string {
+	out := make([]string, 0, len(d.Versions))
+	for pkg, ver := range d.Versions {
+		line := pkg + " " + ver
+		if min, old := d.TooOld[pkg]; old {
+			line += " (too old: needs " + min + " or newer)"
+		}
+		out = append(out, line)
 	}
 	slices.Sort(out)
 	return out
@@ -176,6 +180,7 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 	if err != nil {
 		return output.Object{}, hostError("software show", err)
 	}
+	be := pkgmgr.BackendName(softwareEnv.pkg())
 	origin, settings := "", map[string]string(nil)
 	if d.Entry != nil {
 		origin, settings = string(d.Entry.Origin), d.Entry.Settings
@@ -188,8 +193,9 @@ func softwareShow(ctx context.Context, f output.Format, name string) (output.Obj
 		{Name: "origin", Value: origin},
 		{Name: "stale", Value: d.Stale},
 		{Name: "packages", Value: listValue(f, rec.Packages())},
-		{Name: "versions", Value: listValueSep(f, versionList(d.Versions), ", ")},
-		{Name: "files", Value: listValue(f, recipeFiles(rec, pkgmgr.BackendName(softwareEnv.pkg())))},
+		{Name: "installable", Value: be == "" || rec.InstallableOn(be)},
+		{Name: "versions", Value: listValueSep(f, versionList(d), ", ")},
+		{Name: "files", Value: listValue(f, recipeFiles(rec, be))},
 		{Name: "services", Value: listValue(f, rec.Units())},
 		{Name: "settings", Value: listValueSep(f, settingLines(rec, settings), "; ")},
 	}}, nil

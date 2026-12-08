@@ -79,3 +79,13 @@ func TestTailscaleSettings(t *testing.T) {
 		}
 	}
 }
+
+func TestBackupToolRecipes(t *testing.T) {
+	reg := Default()
+	for name, pkg := range map[string]string{"restic": "restic", "borg": "borgbackup"} {
+		rec, ok := reg.Get(name)
+		if !ok || len(rec.Packages()) != 1 || rec.Packages()[0] != pkg || rec.MinVersions[pkg] == "" || len(rec.Settings) != 0 || rec.InstallableOn("dnf") || !rec.InstallableOn("apt") {
+			t.Errorf("recipe %s is wrong: %+v", name, rec)
+		}
+	}
+}

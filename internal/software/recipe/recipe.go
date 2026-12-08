@@ -39,8 +39,19 @@ type Recipe struct {
 	Settings []Setting
 	// Steps run in this order to install and again, minus the package and source steps, to configure.
 	Steps []Step
+	// Backends lists the package managers ("apt", "dnf") whose package sources of the distribution have the
+	// packages of the recipe; none means all. Installing on another one is refused, taking over stays possible.
+	Backends []string
+	// MinVersions maps a package to the oldest upstream version (digits and dots) that has what the tool is
+	// needed for; an installed version below it is reported, never changed.
+	MinVersions map[string]string
 	// Templates holds the files the File steps name, as text/template files.
 	Templates fs.FS
+}
+
+// InstallableOn says whether the recipe can install its packages with the package manager backend.
+func (r Recipe) InstallableOn(backend string) bool {
+	return len(r.Backends) == 0 || slices.Contains(r.Backends, backend)
 }
 
 // Packages returns the packages of all Package steps, in order, each once.
@@ -80,6 +91,9 @@ func (r Recipe) Validate() error {
 	if len(r.Packages()) == 0 {
 		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
 	}
+	if err := r.checkMinVersions(); err != nil {
+		return err
+	}
 	paths := map[string]bool{}
 	for i, s := range r.Steps {
 		if err := validateStep(r, s); err != nil {
@@ -102,6 +116,15 @@ func validateStep(r Recipe, s Step) error {
 	}
 	if c, ok := s.(interface{ check(Recipe) error }); ok {
 		return c.check(r)
+	}
+	return nil
+}
+
+func (r Recipe) checkMinVersions() error {
+	for pkg, v := range r.MinVersions {
+		if !slices.Contains(r.Packages(), pkg) || !versionPattern.MatchString(v) {
+			return fmt.Errorf("recipe %s: minimum version %q for %q is not valid", r.Name, v, pkg)
+		}
 	}
 	return nil
 }
