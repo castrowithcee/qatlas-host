@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"strings"
 	"time"
 )
@@ -45,6 +46,9 @@ type Runner struct {
 	// SudoUID is the human behind the sudo call, 0 when unknown.
 	SudoUID int
 	Record  Recorder
+	// Live receives the output of the commands of a plan that asks for it (Plan.Live) while they run; nil
+	// keeps the output out of sight, as for every other plan.
+	Live io.Writer
 }
 
 // Apply runs an action. An error means nothing was changed; a change that failed or was taken back is a
@@ -189,7 +193,7 @@ func (r *Runner) runLocked(ctx context.Context, j job) (Result, error) {
 		return Result{}, fmt.Errorf("write the journal: %w", err)
 	}
 
-	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub)
+	problem, failed := r.runCommands(ctx, j.plan.Commands, scrub, j.plan.Live)
 	if j.plan.Seal != nil && (problem == "" || failed > 0) {
 		if sealed, serr := j.plan.Seal(ctx); serr != nil {
 			if problem == "" {
@@ -257,7 +261,7 @@ func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub
 			return err.Error()
 		}
 	}
-	if problem, _ := r.runCommands(ctx, plan.Commands, scrub); problem != "" {
+	if problem, _ := r.runCommands(ctx, plan.Commands, scrub, false); problem != "" {
 		return problem
 	}
 	if plan.Check != nil {
@@ -270,9 +274,9 @@ func (r *Runner) restore(ctx context.Context, j job, prev json.RawMessage, scrub
 
 // runCommands runs the commands in order and stops at the first failure; it returns the problem and the index
 // of the failed command, or "" and -1.
-func (r *Runner) runCommands(ctx context.Context, cmds []Command, scrub func(string) string) (string, int) {
+func (r *Runner) runCommands(ctx context.Context, cmds []Command, scrub func(string) string, live bool) (string, int) {
 	for i, c := range cmds {
-		out, err := r.Exec.Run(ctx, c)
+		out, err := r.runOne(ctx, c, live)
 		if err != nil {
 			text := fmt.Sprintf("command %d (%s) failed: %v", i+1, c.Display(), err)
 			if tail := strings.TrimSpace(string(out)); tail != "" {
@@ -285,6 +289,19 @@ func (r *Runner) runCommands(ctx context.Context, cmds []Command, scrub func(str
 		}
 	}
 	return "", -1
+}
+
+// runOne runs a command, showing its output while it runs when live is set and the runner has a writer.
+func (r *Runner) runOne(ctx context.Context, c Command, live bool) ([]byte, error) {
+	if !live || r.Live == nil {
+		return r.Exec.Run(ctx, c)
+	}
+	if le, ok := r.Exec.(LiveExecutor); ok {
+		return nil, le.RunLive(ctx, c, r.Live)
+	}
+	out, err := r.Exec.Run(ctx, c)
+	_, _ = r.Live.Write(out)
+	return out, err
 }
 
 func displays(cmds []Command) []string {

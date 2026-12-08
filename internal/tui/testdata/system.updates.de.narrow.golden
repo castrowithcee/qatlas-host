@@ -2,6 +2,7 @@
    Übersicht   Stacks   Läufe   Einstellungen   Container   Vorschläge  [System]
   ‹+1 Gruppen Ordner Vorschläge Änderungen Protokoll(Updates)Leitstellen Dienste
 ────────────────────────────────────────────────────────────────────────────────
+       [ s Sicherheit einspielen ] [ I alle einspielen ] [ l Liste auffrischen ]
   Die Paketliste wurde vor 2 Tagen aufgefrischt. Updates, die seitdem erschienen
   sind, fehlen hier.                                                            
   Dieser Host braucht einen Neustart, um bereits installierte Software zu       
@@ -12,7 +13,6 @@
 > libdemo1     1.2.3-1      1.2.4-1    Sicherheit                               
   demo-tools   2.0-1        2.1-1      Update                                   
   demo-server  3.1-2        3.2-1      zurückgehalten: schrittweise verteilt    
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -1,5 +1,5 @@
-// Package pkgmgr is a read-only view of the software updates of the host behind a replaceable package
-// manager backend. It never installs, refreshes or changes anything and needs no root.
+// Package pkgmgr is a view of the software updates of the host behind a replaceable package manager backend.
+// It reads without root and changes nothing itself: Commands only names the command lines that root runs.
 package pkgmgr
 
 import (
@@ -65,6 +65,9 @@ type Backend interface {
 	// ListUpdated returns when the package list was refreshed, or the zero time when unknown.
 	ListUpdated(env Env) time.Time
 	Reboot(env Env) (Reboot, error)
+	// Commands returns the command lines, as argument lists, that run the operation as root. They must not
+	// ask anything and must wait for the lock of the package manager; packages are validated already.
+	Commands(op Operation, packages []string) ([][]string, error)
 }
 
 // Env is what a backend reads from the host. Tests replace both parts.

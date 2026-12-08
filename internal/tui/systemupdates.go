@@ -13,8 +13,8 @@ import (
 )
 
 // System > Updates lists the software updates the host offers. It reads them directly like the other System
-// pages, as the user of the interface and without sudo, and changes nothing: installing updates and restarting
-// the host are not done here.
+// pages, as the user of the interface and without sudo. Refreshing the list and installing updates run as root
+// actions (systemupdatesapply.go); restarting the host is not done here.
 
 // updatesPage is what the updates page holds. gen separates the answer of a read that was overtaken; read says an
 // overview is held, err that the last read failed.
@@ -188,7 +188,7 @@ func (m *Model) updatesView(width, height int) string {
 	return strings.Join(lines[:min(len(lines), height)], "\n")
 }
 
-// updatesFooter are the keys of the updates page: it has only the search of its list.
+// updatesFooter are the keys of the updates page: its actions and the search of its list.
 func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	l := m.sys.updatesList()
 	if l == nil {
@@ -197,7 +197,7 @@ func (m *Model) updatesFooter(own, common, nav []kittui.Hint) []kittui.Hint {
 	if l.Searching() {
 		return []kittui.Hint{{Action: actEnter, Label: textFilterKeep}, {Action: actBack, Label: textFilterClear}}
 	}
-	own = append(own, kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
+	own = append(append(own, updatesHints()...), kittui.Hint{Action: actSearch, Label: kittui.TextKeySearch, Priority: 1})
 	if l.Query() != "" {
 		own = append(own, kittui.Hint{Action: actBack, Label: textFilterClear})
 	}

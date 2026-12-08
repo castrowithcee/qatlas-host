@@ -64,6 +64,8 @@ type fakeRoot struct {
 	execs  []*exec.Cmd
 	bgs    []*exec.Cmd
 	stdins [][]byte
+	// live is what the terminal shows of the standard error of a command that was handed the screen.
+	live bytes.Buffer
 }
 
 func (f *fakeRoot) hook() hostRoot {
@@ -104,6 +106,7 @@ func (f *fakeRoot) exec(c tea.ExecCommand, fn tea.ExecCallback) tea.Cmd {
 		// The password check succeeds; only the command itself ends as the test says.
 		return func() tea.Msg { return fn(nil) }
 	}
+	c.SetStderr(&f.live)
 	_, _ = io.WriteString(cmd.Stdout, f.reportOf(cmd))
 	_, _ = io.WriteString(cmd.Stderr, f.stderr)
 	return func() tea.Msg { return fn(f.runErr) }

@@ -1,0 +1,24 @@
+◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
+   Overview   Stacks   Runs   Settings   Containers   Proposals  [System]       
+  Users Groups Folders Proposals Changes Log(Updates)Control stations Services  
+────────────────────────────────────────────────────────────────────────────────
+                     [ s install security ] [ I install all ] [ l refresh list ]
+  The li╔═ Change the host ════════════════════════════════════════════╗ince are
+  not sh║ ⚠ Install the security updates listed below?                 ║        
+  This h║                                                              ║host    
+  does n║ Only these packages are updated, nothing else. This can take ║        
+        ║ several minutes, and the previous versions are not kept, so  ║        
+  PACKAG║ it cannot be undone. Programs that are updated may restart;  ║        
+  ──────║ some updates only take effect after the host restarts, and   ║        
+> libdem║ this page says so afterwards. The output of the package      ║        
+  demo-t║ manager shows here while it runs. If another update is       ║        
+  demo-s║ running, it waits up to 10 minutes for it to finish.         ║        
+        ║ - libdemo1  1.2.3-1 -> 1.2.4-1                               ║        
+        ║ $ env DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a      ║        
+        ║   apt-get -o DPkg::Lock::Timeout=600 -y -o                   ║        
+        ║ lines 1-3 of 6                                               ║        
+        ║                                                              ║        
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+        ║ y yes, with sudo  n/esc/enter cancel                         ║        
+        ╚══════════════════════════════════════════════════════════════╝        
+? help  k actions                                                            1/3
