@@ -22,6 +22,7 @@ host-tui       scenario_tui_services
 host-tui       scenario_tui_file_edit
 host-tui       scenario_tui_host_proposal
 host-tui       scenario_free_command_proposal
+host-tui       scenario_tui_reboot_needed
 instance       scenario_rootless_instance
 instance       scenario_service_log
 deploy         bind_source
