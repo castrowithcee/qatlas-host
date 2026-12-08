@@ -181,7 +181,7 @@ func TestOnlyRootChangesTheChannelsOfTheHost(t *testing.T) {
 	}
 	peer.Store(0)
 	var list control.NotifyListResult
-	if err := e.do(control.NotifyListCommand, nil, &list); err != nil || len(list.Channels) != 1 || len(list.Channels[0].Events) != len(notifier.AllEvents) {
+	if err := e.do(control.NotifyListCommand, nil, &list); err != nil || len(list.Channels) != 1 || len(list.Channels[0].Events) != len(notifier.HostEvents) {
 		t.Fatalf("list = %+v, %v", list, err)
 	}
 	if len(sender.messages()) != 0 {

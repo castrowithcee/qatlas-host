@@ -8,4 +8,6 @@ const (
 	NotifyEventCheckFailed = "check-failed"
 	// NotifyEventPatchAvailable is a patch of a fixed tag the registry has and no update takes.
 	NotifyEventPatchAvailable = "patch-available"
+	// NotifyEventRebootRequired is the host asking for a restart that finishes its updates.
+	NotifyEventRebootRequired = "reboot-required"
 )

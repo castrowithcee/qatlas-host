@@ -80,6 +80,8 @@ type Config struct {
 	// InstanceEvents holds the drop folders of the deploy instances, whose events go to the channels of the host;
 	// empty turns the pickup off. eventdrop.DefaultRoot in production.
 	InstanceEvents string
+	// RebootCheck tells whether the host needs a restart; nil turns the watch for it off.
+	RebootCheck func() (RebootState, error)
 
 	// HookSetUp tells whether the webhook receiver is set up, by the unit file the setup writes, which everybody may
 	// read; nil means it is not.

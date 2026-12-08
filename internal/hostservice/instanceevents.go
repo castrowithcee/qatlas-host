@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 	"unicode"
@@ -65,9 +66,12 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 	if s.notify = openNotify(cfg, s.vault, secrets, s.log); s.notify == nil {
 		return func() {}
 	}
-	done := make(chan struct{})
-	go func() {
-		defer close(done)
+	var wg sync.WaitGroup
+	if cfg.RebootCheck != nil {
+		w := &rebootWatch{check: cfg.RebootCheck, bootID: systemBootID, state: cfg.StateDir, submit: s.notify.submit, log: s.log}
+		wg.Go(func() { w.run(ctx) })
+	}
+	wg.Go(func() {
 		if cfg.InstanceEvents != "" {
 			follow, err := notifier.OpenFollowAllow(cfg.StateDir)
 			if err != nil {
@@ -77,8 +81,8 @@ func (s *server) startNotify(ctx context.Context, cfg Config, secrets *redact.Re
 				quota: map[string]eventQuota{}, stuck: map[string]map[string]bool{}, warned: map[string]bool{}}
 			p.run(ctx)
 		}
-	}()
-	return func() { <-done; s.notify.close() }
+	})
+	return func() { wg.Wait(); s.notify.close() }
 }
 
 // run looks into the drop folders at once, so what waited through a restart goes out first, and then on every

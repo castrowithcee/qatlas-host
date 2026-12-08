@@ -7,8 +7,9 @@ func digestType(t string) bool { return t == TypeSMTP || t == TypeTelegram || t 
 
 // checkImmediate checks the immediate events and puts them in canonical order without repeats.
 func checkImmediate(c Channel) (Channel, error) {
+	all := c.universe()
 	for _, e := range c.ImmediateEvents {
-		if !slices.Contains(AllEvents, e) {
+		if !slices.Contains(all, e) {
 			return c, invalid("an immediate event is not one of the events a channel can receive")
 		}
 		if !c.Subscribes(e) {
@@ -16,7 +17,7 @@ func checkImmediate(c Channel) (Channel, error) {
 		}
 	}
 	var out []string
-	for _, e := range AllEvents {
+	for _, e := range all {
 		if slices.Contains(c.ImmediateEvents, e) {
 			out = append(out, e)
 		}
