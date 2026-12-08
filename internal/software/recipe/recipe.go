@@ -9,11 +9,14 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"maps"
 	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/castrowithcee/qatlas-kit/tui"
+
+	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
 )
 
 // Text is a screen text in both languages of the interface.
@@ -37,6 +40,10 @@ type Recipe struct {
 	Summary Text
 	// Settings are the fields of the form of the recipe, in the kinds of the kit.
 	Settings []Setting
+	// Others are package sets of other builds of the same tool, for example the distribution's own package. A
+	// host that has all packages of one set, and not all of Packages, has the tool: it is Foreign, and qhost
+	// takes it over without replacing a package.
+	Others [][]string
 	// Steps run in this order to install and again, minus the package and source steps, to configure.
 	Steps []Step
 	// Templates holds the files the File steps name, as text/template files.
@@ -80,6 +87,9 @@ func (r Recipe) Validate() error {
 	if len(r.Packages()) == 0 {
 		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
 	}
+	if err := r.validateOthers(); err != nil {
+		return err
+	}
 	paths := map[string]bool{}
 	for i, s := range r.Steps {
 		if err := s.validate(); err != nil {
@@ -93,6 +103,17 @@ func (r Recipe) Validate() error {
 		}
 	}
 	return r.checkTemplates()
+}
+
+func (r Recipe) validateOthers() error {
+	for _, set := range r.Others {
+		for _, n := range set {
+			if err := pkgmgr.ValidPackage(n); err != nil || slices.Contains(r.Packages(), n) {
+				return fmt.Errorf("recipe %s: %q is no package of another build", r.Name, n)
+			}
+		}
+	}
+	return nil
 }
 
 // checkTemplates renders with the defaults, which proves that every template parses and names known
@@ -122,6 +143,7 @@ func (r Recipe) defaults() map[string]string {
 			}
 		}
 	}
+	maps.Copy(v, standInHost)
 	return v
 }
 
