@@ -183,7 +183,7 @@ func TestGoldenSystemAutoUpdatesConfirm(t *testing.T) {
 	})
 }
 
-// A host whose package manager has no automatic updates yet (dnf) lists its updates and says so, without the setup.
+// A host whose package manager has no automatic updates lists its updates and says so, without the setup.
 func TestAutoUpdatesSayUnsupportedOnAPackageManagerWithoutThem(t *testing.T) {
 	m, _ := systemModel(t, i18n.English, wideWidth, 40)
 	m.autoSrc = autoSource(pkgmgr.AutoUpdates{Timers: []pkgmgr.TimerState{}}, nil)

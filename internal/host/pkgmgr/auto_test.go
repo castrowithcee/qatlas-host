@@ -157,10 +157,133 @@ func TestReadAutoWithoutPackageOrBackend(t *testing.T) {
 	if a, err := ReadAuto(context.Background(), env); err != nil || a.Installed || a.Active || !a.Supported {
 		t.Fatalf("%+v, %v", a, err)
 	}
-	for _, osr := range []string{"ID=arch\n", rockyRelease} {
+	for _, osr := range []string{"ID=arch\n"} {
 		env.FS = fstest.MapFS{"etc/os-release": {Data: []byte(osr)}}
 		if a, err := ReadAuto(context.Background(), env); err != nil || a.Supported {
 			t.Fatalf("%s: %+v, %v", osr, a, err)
 		}
+	}
+}
+
+func TestDnfAutoFilesPerSettings(t *testing.T) {
+	spec := dnf{}.AutoSpec()
+	for name, tc := range map[string]struct {
+		set                  AutoSettings
+		wantType, wantReboot string
+	}{
+		"security":        {AutoSettings{SelectSecurity, false}, "security", "never"},
+		"all":             {AutoSettings{SelectAll, false}, "default", "never"},
+		"security reboot": {AutoSettings{SelectSecurity, true}, "security", "when-needed"},
+	} {
+		files := spec.Files(tc.set, "Mon *-*-* 03:00:00")
+		if len(files) != 3 {
+			t.Fatalf("%s: %d files", name, len(files))
+		}
+		if files[0].Path != "/etc/dnf/qhost-automatic.conf" ||
+			!strings.Contains(files[0].Content, "upgrade_type = "+tc.wantType+"\n") ||
+			!strings.Contains(files[0].Content, "reboot = "+tc.wantReboot+"\n") ||
+			!strings.Contains(files[0].Content, "apply_updates = yes\n") ||
+			!strings.Contains(files[0].Content, "emit_via = stdio\n") ||
+			strings.Contains(files[0].Content, "reboot_command = shutdown -r now \"") != tc.set.Reboot {
+			t.Errorf("%s: settings file\n%s", name, files[0].Content)
+		}
+		if got := files[1]; got.Path != "/etc/systemd/system/dnf-automatic.timer.d/50-qhost.conf" ||
+			!strings.Contains(got.Content, "[Timer]\nOnCalendar=\nOnCalendar=Mon *-*-* 03:00:00\nRandomizedDelaySec=0\nPersistent=false\n") {
+			t.Errorf("%s: timer drop-in %+v", name, got)
+		}
+		if got := files[2]; got.Path != "/etc/systemd/system/dnf-automatic.service.d/50-qhost.conf" ||
+			!strings.Contains(got.Content, "After="+aptHolder+"\n") ||
+			!strings.Contains(got.Content, "ExecStart=\nExecStart=/usr/bin/dnf-automatic /etc/dnf/qhost-automatic.conf --timer\n") {
+			t.Errorf("%s: service drop-in %+v", name, got)
+		}
+	}
+}
+
+func dnfAutoEnv(files fstest.MapFS, installed bool, timer string) Env {
+	files["etc/os-release"] = &fstest.MapFile{Data: []byte(rockyRelease)}
+	return Env{FS: files, Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
+		switch name {
+		case "rpm":
+			if !installed {
+				return nil, errors.New("package dnf-automatic is not installed")
+			}
+			return []byte("dnf-automatic\n"), nil
+		case "systemctl":
+			return []byte(timer), nil
+		}
+		return nil, errors.New("unexpected command " + name)
+	}}
+}
+
+func TestReadAutoOnDnfShowsThePackageSettings(t *testing.T) {
+	env := dnfAutoEnv(fstest.MapFS{
+		"etc/dnf/automatic.conf": {Data: []byte("[commands]\n# apply_updates = no\napply_updates = yes\n")},
+	}, true, "ActiveState=active\nUnitFileState=enabled\n")
+	a, err := ReadAuto(context.Background(), env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !a.Supported || a.Backend != "dnf" || !a.Installed || !a.PackageConfig || a.Own != nil || a.OwnTimer || !a.Active ||
+		len(a.Timers) != 1 || a.Timers[0] != (TimerState{"dnf-automatic.timer", "active", "enabled"}) {
+		t.Fatalf("%+v", a)
+	}
+	if on, known := a.RunSwitch(); !on || !known {
+		t.Errorf("run switch = %v, %v", on, known)
+	}
+}
+
+func TestReadAutoOnDnfReadsTheOwnFile(t *testing.T) {
+	files := dnfAutoFiles(AutoSettings{SelectSecurity, true}, "*-*-* 03:00:00")
+	env := dnfAutoEnv(fstest.MapFS{
+		"etc/dnf/automatic.conf":                                 {Data: []byte("[commands]\napply_updates = no\n")},
+		"etc/dnf/qhost-automatic.conf":                           {Data: []byte(files[0].Content)},
+		"etc/systemd/system/dnf-automatic.timer.d/50-qhost.conf": {Data: []byte(files[1].Content)},
+	}, true, "ActiveState=inactive\nUnitFileState=disabled\n")
+	a, err := ReadAuto(context.Background(), env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if a.Own == nil || *a.Own != (AutoSettings{SelectSecurity, true}) || !a.OwnTimer || a.Active {
+		t.Fatalf("%+v", a)
+	}
+	if on, _ := a.RunSwitch(); !on {
+		t.Error("the file of qhost switches the run on, over the file of the package")
+	}
+}
+
+func TestReadAutoOnDnfWithoutThePackage(t *testing.T) {
+	a, err := ReadAuto(context.Background(), dnfAutoEnv(fstest.MapFS{}, false, ""))
+	if err != nil || !a.Supported || a.Installed || a.Active || a.Package != "dnf-automatic" {
+		t.Fatalf("%+v, %v", a, err)
+	}
+	if _, known := a.RunSwitch(); known {
+		t.Error("a switch is known without any settings file")
+	}
+}
+
+func TestAutoPathsOfEachBackend(t *testing.T) {
+	if got := AutoPathsOf("dnf"); len(got) != 3 || got[0] != "/etc/dnf/qhost-automatic.conf" {
+		t.Errorf("dnf paths %q", got)
+	}
+	if got := AutoPaths(); len(got) != 6 {
+		t.Errorf("all paths %q", got)
+	}
+}
+
+func TestReadAutoOnDnfSeesARunningVariantAsTheExistingSetup(t *testing.T) {
+	env := dnfAutoEnv(fstest.MapFS{"etc/dnf/automatic.conf": {Data: []byte("[commands]\napply_updates = no\n")}}, true, "")
+	base := env.Run
+	env.Run = func(ctx context.Context, name string, args ...string) ([]byte, error) {
+		if name == "systemctl" && args[len(args)-1] == "dnf-automatic-install.timer" {
+			return []byte("ActiveState=active\nUnitFileState=enabled\n"), nil
+		}
+		return base(ctx, name, args...)
+	}
+	a, err := ReadAuto(context.Background(), env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !a.Active || a.Own != nil || len(a.Variants) != 3 || a.Variants[0] != (TimerState{"dnf-automatic-install.timer", "active", "enabled"}) {
+		t.Fatalf("%+v", a)
 	}
 }

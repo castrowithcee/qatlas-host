@@ -170,21 +170,28 @@ func (m *Model) autoShort(width int) []string {
 	return append(m.wrapped(detailMargin, found.style, line, width), "")
 }
 
-// runTimer is the timer that starts the run, the last of the timers the backend lists.
+// runTimer is the timer that starts the run, the last of the timers the backend lists. Where that one does not
+// run but a variant of it does, the variant is the one in use.
 func (m *Model) runTimer(a pkgmgr.AutoUpdates) pkgmgr.TimerState {
 	if len(a.Timers) == 0 {
 		return pkgmgr.TimerState{}
 	}
-	return a.Timers[len(a.Timers)-1]
+	run := a.Timers[len(a.Timers)-1]
+	for _, v := range a.Variants {
+		if run.Active != "active" && v.Active == "active" {
+			return v
+		}
+	}
+	return run
 }
 
 // periodicWord is whether the system's own setting switches the daily run on.
 func (m *Model) periodicWord(a pkgmgr.AutoUpdates) string {
-	v, ok := a.Periodic["Unattended-Upgrade"]
-	if !ok {
+	on, known := a.RunSwitch()
+	if !known {
 		return m.text.Lookup(textAutoUnknown)
 	}
-	return m.onOff(v != "" && v != "0")
+	return m.onOff(on)
 }
 
 func (m *Model) timerWord(s pkgmgr.TimerState) string {
@@ -255,8 +262,13 @@ func (m *Model) submitAutoUpdates(f *settingsForm, v map[kittui.FieldID]kittui.F
 		Days: place.Days, Start: hour*60 + minute, Zone: p.sched.Zone, Install: !p.auto.Installed}
 	lead := []kittui.DialogLine{{Text: t.Lookup(textAskAutoWhen, m.dayList(place.Days), place.Start, req.Zone)},
 		{Text: t.Lookup(textAskAutoFiles)}}
-	for _, path := range pkgmgr.AutoPaths() {
+	for _, path := range pkgmgr.AutoPathsOf(p.auto.Backend) {
 		lead = append(lead, kittui.DialogLine{Prefix: "  ", Text: path, Style: kittui.StyleHint})
+	}
+	for _, v := range p.auto.Variants {
+		if v.Active == "active" || v.Enabled == "enabled" {
+			lead = append(lead, kittui.DialogLine{Text: t.Lookup(textAskAutoVariant, v.Unit), Style: kittui.StyleWarn})
+		}
 	}
 	switch {
 	case req.Install:
