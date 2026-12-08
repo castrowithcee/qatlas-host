@@ -130,6 +130,7 @@ func TestRefusedProposals(t *testing.T) {
 		"service enable":                 {hostchange.ActionServiceEnable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"service disable":                {hostchange.ActionServiceDisable, []string{"demo-web.service"}, nil, "cannot be proposed"},
 		"recipe take-over":               {hostchange.ActionRecipeTakeOver, []string{"test-tool"}, nil, "cannot be proposed"},
+		"recipe tmux config":             {hostchange.ActionRecipeTmuxConfig, []string{"system", "base"}, nil, "cannot be proposed"},
 		"recipe secret setting":          {hostchange.ActionRecipeInstall, []string{"test-tool", "token=demo-secret-value"}, nil, "vault"},
 		"recipe unknown":                 {hostchange.ActionRecipeInstall, []string{"no-such-recipe"}, nil, "not a recipe"},
 		"recipe bad choice":              {hostchange.ActionRecipeConfigure, []string{"test-tool", "mode=--force"}, nil, "do not fit"},

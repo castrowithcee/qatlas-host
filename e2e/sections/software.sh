@@ -5,8 +5,10 @@
 # with sudo, set up, set up again and removed, each as a journal entry with the person behind sudo, and the undo of
 # a new setting and of the removal brings the previous state back. A package that is already there is read as
 # foreign, stays unchanged until it is taken over, and removing a taken-over tool ends only the lead of qhost.
-# restic and borg install their package on Debian; on the Rocky hosts, where the packages are only in EPEL, the
-# install is refused. It runs on Debian and on the Rocky Linux hosts, each with the package source of its family (lib/packages.sh).
+# The tmux recipe is taken over from the tmux of the image and imports a configuration for a user and for the system,
+# undone each time. restic and borg install their package on Debian; on the Rocky hosts, where the packages are only
+# in EPEL, the install is refused. It runs on Debian and on the Rocky Linux hosts, each with the package source of its
+# family (lib/packages.sh).
 # Needs install: the host service, the release with the test recipe and the journal of the host changes.
 # Sourced by run.sh; defines only functions and constants.
 
@@ -168,6 +170,50 @@ scenario_software() {
 		software_apply remove "$recipe" >/dev/null
 		[ -z "$(package_version "$pkg")" ] || fail "$pkg is still installed after software remove $recipe"
 	done
+
+	step 'the tmux recipe: tmux is on the host, so it is foreign and is taken over, a configuration is imported for a user and for the system, and the undo restores the old files'
+	# The package source of the test host has no tmux, which the image carries for the interface sections, so the
+	# step starts from the foreign tool and leaves it installed.
+	out=$(as_admin 'qhost --output json software list 2>&1') || fail "qhost software list failed: $out"
+	printf '%s' "$out" | tr -d ' \n' | grep -q '"name":"tmux"[^}]*"status":"foreign"' || fail "software list does not show tmux as foreign: $out"
+	flat=$(software_apply take-over tmux)
+	printf '%s' "$flat" | grep -q '"action":"recipe.take-over"' || fail "software take-over tmux does not name its action: $flat"
+	admin_home=$(docker exec "$host" getent passwd "$admin" | cut -d: -f6)
+	[ -n "$admin_home" ] || fail "cannot read the home folder of $admin"
+	as_admin "printf 'set -g mouse off\n' >~/.tmux.conf && chmod 0600 ~/.tmux.conf" || fail 'cannot write the old .tmux.conf'
+	if out=$(printf 'set -g mouse on\n' | as_admin "sudo qhost host apply recipe.tmux-config user no-such-user-e2e --confirm 2>&1"); then
+		fail "recipe.tmux-config for a user that does not exist succeeded: $out"
+	fi
+	if out=$(printf 'set -g mouse on\n' | as_admin "qhost host apply recipe.tmux-config user $admin --confirm 2>&1"); then
+		fail "recipe.tmux-config without root succeeded: $out"
+	fi
+	printf '%s' "$out" | grep -q 'must run as root' || fail "recipe.tmux-config without root does not say that it needs root: $out"
+	out=$(printf 'set -g mouse on\n' | as_admin "sudo qhost --output json host apply recipe.tmux-config user $admin --confirm 2>&1") ||
+		fail "recipe.tmux-config for a user failed: $out"
+	flat=$(printf '%s' "$out" | tr -d ' \n')
+	import_id=$(json_value "$flat" journal_id)
+	[ -n "$import_id" ] || fail "recipe.tmux-config reports no journal entry: $out"
+	printf '%s' "$flat" | grep -q '"result":"applied"' || fail "recipe.tmux-config does not report the result applied: $out"
+	[ "$(docker exec "$host" cat "$admin_home/.tmux.conf")" = 'set -g mouse on' ] || fail 'the imported configuration is not in ~/.tmux.conf'
+	[ "$(docker exec "$host" stat -c %U:%a "$admin_home/.tmux.conf")" = "$admin:600" ] ||
+		fail "~/.tmux.conf is $(docker exec "$host" stat -c %U:%a "$admin_home/.tmux.conf"), want $admin:600"
+	software_journal_has "$import_id" recipe.tmux-config
+	out=$(as_admin "sudo qhost --output json host undo $import_id --confirm 2>&1") || fail "undo of recipe.tmux-config failed: $out"
+	[ "$(docker exec "$host" cat "$admin_home/.tmux.conf")" = 'set -g mouse off' ] || fail 'the undo did not bring the old ~/.tmux.conf back'
+	as_admin "rm -f ~/.tmux.conf"
+	out=$(as_admin "sudo qhost --output json host apply recipe.tmux-config user $admin base --confirm 2>&1 </dev/null") ||
+		fail "recipe.tmux-config with the base configuration failed: $out"
+	docker exec "$host" grep -q '^set -g mouse on' "$admin_home/.tmux.conf" || fail 'the base configuration is not in ~/.tmux.conf'
+	as_admin "rm -f ~/.tmux.conf"
+	docker exec "$host" test ! -e /etc/tmux.conf || fail '/etc/tmux.conf exists before the import'
+	out=$(printf 'set -g mouse on\n' | as_admin "sudo qhost --output json host apply recipe.tmux-config system --confirm 2>&1") ||
+		fail "recipe.tmux-config for the system failed: $out"
+	system_id=$(json_value "$(printf '%s' "$out" | tr -d ' \n')" journal_id)
+	docker exec "$host" grep -qx 'set -g mouse on' /etc/tmux.conf || fail 'the imported configuration is not in /etc/tmux.conf'
+	as_admin "sudo qhost --output json host undo $system_id --confirm 2>&1" >/dev/null || fail 'undo of the system import failed'
+	docker exec "$host" test ! -e /etc/tmux.conf || fail 'the undo did not remove the new /etc/tmux.conf'
+	software_apply remove tmux >/dev/null
+	[ -n "$(docker exec "$host" tmux -V 2>/dev/null)" ] || fail 'software remove of a taken-over tmux removed tmux'
 
 	step 'the action log names the person behind sudo for every recipe change'
 	rows=$(host_audit_rows)
