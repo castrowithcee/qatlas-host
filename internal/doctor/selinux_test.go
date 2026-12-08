@@ -9,6 +9,8 @@ import (
 	"testing"
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
+
+	"github.com/castrowithcee/qatlas-host/internal/selinux"
 )
 
 const sshFolder = "/var/lib/qhost-control/.ssh"
@@ -112,4 +114,33 @@ func TestStackFoldersWithoutSELinuxHaveNoFinding(t *testing.T) {
 	f := newFoldersFixture(t)
 	f.env.SELinux.Label = func(string) (string, error) { t.Fatal("a label was read without SELinux"); return "", nil }
 	f.want("folders-system-selinux", kit.SeverityOK)
+}
+
+func TestAMissingPolicyModuleOfADeployServiceIsInstalledByTheRepair(t *testing.T) {
+	f := newFoldersFixture(t)
+	c := f.withSELinux("1", "ssh_home_t")
+	f.env.SELinux.Label = func(string) (string, error) { return "system_u:object_r:container_file_t:s0", nil }
+	got := f.want("selinux.module", kit.SeverityError)
+	if !strings.Contains(got.Cause, "NoNewPrivileges") || strings.Contains(strings.ToLower(got.NextStep), "disable") {
+		t.Errorf("finding %+v", got)
+	}
+	_, rep := f.repair("selinux.module")
+	if len(rep.Display) != 1 || !strings.HasPrefix(rep.Display[0], "semodule --install qhost.cil ") {
+		t.Fatalf("display %q", rep.Display)
+	}
+	if err := rep.Run(context.Background()); err != nil || len(*c) != 1 || !strings.HasPrefix((*c)[0], "semodule --install /") {
+		t.Fatalf("run %v, ran %q", err, *c)
+	}
+	f.write("/var/lib/selinux/targeted/active/modules/400/qhost/hll", selinux.QhostModule.CIL, 0o600)
+	if _, ok := f.run().Find("selinux.module"); ok {
+		t.Fatal("the installed module is still reported")
+	}
+}
+
+func TestAHostWithoutADeployServiceNeedsNoPolicyModule(t *testing.T) {
+	f := newFixture(t)
+	f.withSELinux("1", "ssh_home_t")
+	if _, ok := f.run().Find("selinux.module"); ok {
+		t.Fatal("a host without a deploy service is asked for the module")
+	}
 }

@@ -145,7 +145,9 @@ func newMigrateCommand(program *cobracli.Program) *cobra.Command {
 			"afterwards. It then makes the drop folders for events below /var/spool/qhost-events and their tmpfiles rule for the\n" +
 			"services that are set up, which the update does before they restart; a failure there is a warning. It then writes the units of the root helper, qhost-helper.socket and qhost-helper@.service, where\n" +
 			"they are missing or differ, reloads systemd and enables and starts the socket, restarting it when a unit changed; a\n" +
-			"failure there is a warning too. Where SELinux is active (enforcing or permissive), it then sets the permanent rule\n" +
+			"failure there is a warning too. Where SELinux is active (enforcing or permissive), it then installs the policy\n" +
+			"module qhost where it is missing or differs (semodule --install), which lets the deploy services start the docker\n" +
+			"client under NoNewPrivileges, and sets the permanent rule\n" +
 			"of the SELinux label that sshd needs for the keys of the control stations in /var/lib/qhost-control/.ssh\n" +
 			"(semanage fcontext, type ssh_home_t) and relabels that folder with restorecon where its labels differ; it names\n" +
 			"the commands it ran, leaves the mode of SELinux as it is, and a failure there is a warning. It then renews the installed manpages that differ from those of the program, all pages, not only\n" +

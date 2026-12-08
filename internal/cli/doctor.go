@@ -238,7 +238,9 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                 /var/lib/qhost-control/.ssh with the keys of the control stations that sshd reads (type\n" +
 	"                 ssh_home_t), has its permanent rule in the local file contexts and carries the type in the whole\n" +
 	"                 folder. Another type is an error under enforcing and a warning under permissive, a missing rule\n" +
-	"                 alone a warning, since a relabel of the file system would take the type away\n" +
+	"                 alone a warning, since a relabel of the file system would take the type away. Where a deploy\n" +
+	"                 service or instance is set up, the policy module qhost is installed as this release has it (an\n" +
+	"                 error under enforcing, a warning under permissive; unchecked without root)\n" +
 	"  access         a warning for each administrator account (in qhost and sudo) that may run every command as root\n" +
 	"                 with sudo without a password or is in the group docker; a rule without a password for some\n" +
 	"                 commands is an info finding with the rule; without root only the own account's sudo rules are\n" +
@@ -298,7 +300,8 @@ const doctorLong = "doctor checks the host without asking a service that may not
 	"                   deploy service runs at its start by a restart of that service\n" +
 	"  program          a restart of each service that runs a replaced program file\n" +
 	"  SELinux          'semanage fcontext --add' (or --modify) with the type of the path, which needs the package\n" +
-	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the mode of SELinux stays\n" +
+	"                   policycoreutils-python-utils, then 'restorecon -R' on the folder; the policy module qhost with\n" +
+	"                   'semodule --install' from a copy in a new temporary folder; the mode of SELinux stays\n" +
 	"  credential store owner and mode of the folder and files without following a link, then a restart of the\n" +
 	"                   service; a link is moved to aside-<name>.aside-<UTC time stamp> in the state directory, kept and\n" +
 	"                   never followed, and the value is to be set again; a file with a second name is replaced by a\n" +

@@ -34,6 +34,8 @@ type sudoInspection struct {
 		Summary []string `json:"summary"`
 	} `json:"permissions"`
 	Effect string `json:"effect"`
+	// SELinux is the mode of SELinux where it is active, in which adding labels the folder.
+	SELinux string `json:"selinux"`
 }
 
 // noPermissions says adding the folder changes no permission. A plan read through sudo has no handle, so its lines
@@ -84,7 +86,7 @@ func (m *Model) inspectSudoURL(path, url string, foreign *foreignSource, proposa
 func (m *Model) sudoFlow(got sudoInspection, url string, foreign *foreignSource, proposal *proposalCtx, include []string, engine string) *addFlow {
 	flow := &addFlow{res: got.SourceInspectResult, effect: got.Effect, foreign: foreign,
 		missing: got.Missing && freshCase(got.Case), proposal: proposal, include: include,
-		engine: m.flowEngine(engine), engineSet: proposal != nil || engine != ""}
+		engine: m.flowEngine(engine), engineSet: proposal != nil || engine != "", selinux: got.SELinux}
 	if got.Case == control.SourceCaseClone {
 		flow.url = url
 	}

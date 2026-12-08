@@ -10,6 +10,7 @@ import (
 
 	kit "github.com/castrowithcee/qatlas-kit/doctor"
 
+	"github.com/castrowithcee/qatlas-host/internal/deploysetup"
 	"github.com/castrowithcee/qatlas-host/internal/selinux"
 )
 
@@ -43,11 +44,46 @@ func (e Env) checkSELinux(rules []selinux.Rule) ([]kit.Finding, error) {
 		return nil, nil
 	}
 	out := []kit.Finding{{ID: "selinux.mode", Severity: kit.SeverityInfo, Subject: "SELinux", Cause: modeText(mode)}}
-	slugs := slugger{"mode": true}
+	if f, err := e.moduleFinding(h, mode); err != nil {
+		return nil, err
+	} else if f != nil {
+		out = append(out, *f)
+	}
+	slugs := slugger{"mode": true, "module": true}
 	for _, p := range problems {
 		out = append(out, selinuxFinding(h, mode, p, "selinux."+slugs.of(p.Rule.Path)))
 	}
 	return out, nil
+}
+
+// moduleFinding reports the policy module of qhost where a deploy service is set up and the module is missing or
+// differs from the one of this release; a host without a deploy service starts no docker client and needs none.
+func (e Env) moduleFinding(h selinux.Host, mode selinux.Mode) (*kit.Finding, error) {
+	if instances, _ := deploysetup.Instances(e.Root); !e.deploySetUp() && len(instances) == 0 {
+		return nil, nil
+	}
+	m := selinux.QhostModule
+	subject := "SELinux policy module " + m.Name
+	_, current, err := h.CheckModule(m)
+	switch {
+	case errors.Is(err, fs.ErrPermission) && !e.isRoot():
+		return &kit.Finding{ID: "selinux.module", Severity: kit.SeverityUnchecked, Subject: subject, Reason: NoRootReason}, nil
+	case err != nil:
+		return nil, err
+	case current:
+		return nil, nil
+	}
+	severity := kit.SeverityWarning
+	if mode == selinux.Enforcing {
+		severity = kit.SeverityError
+	}
+	plan := h.ModulePlan(m)
+	return &kit.Finding{ID: "selinux.module", Severity: severity, Subject: subject,
+		Cause: "the module is missing or differs from the one of this release; the deploy services run with NoNewPrivileges, " +
+			"and without the module SELinux denies them the move of the docker client into container_runtime_t, which the audit log shows",
+		NextStep: "Run 'sudo qhost doctor --fix', which installs the module with semodule. It changes no rule of SELinux beyond that move and leaves SELinux enforcing.",
+		Repair: &kit.Repair{Summary: "Install the SELinux policy module " + m.Name + " of this release", Display: plan.Commands(),
+			NeedsRoot: true, Run: plan.Apply}}, nil
 }
 
 func modeText(mode selinux.Mode) string {

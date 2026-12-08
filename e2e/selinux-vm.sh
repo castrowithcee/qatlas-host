@@ -251,6 +251,7 @@ install_qhost() {
 	printf '%s' "$out" | grep -q '"host_version": *"v0.1.0"' || fail "qhost status does not show the version v0.1.0: $out"
 
 	out=$(vm 'qhost --output json deploy-service setup --confirm --yes 2>&1') || fail "the setup of the deploy service failed: $out"
+	printf '%s' "$out" | grep -q 'semodule --install qhost.cil' || fail "the setup of the deploy service did not install the policy module: $out"
 	printf '%s' "$out" | grep -q '"changed": *true' || fail "the setup of the deploy service reported no change: $out"
 	wait_vm 'the deploy service channel' 30 'ls /run/qhost-deploy | grep -q sock'
 	[ "$(vm systemctl is-active qhost-deploy)" = active ] || fail 'the deploy service is not active'
@@ -300,11 +301,14 @@ bind_stack() {
 	log "the stack web writes into its bound folder from a container labelled $label"
 }
 
-# check_labels requires the permanent rules and the types of the key folder of the control stations, which the update
+# check_labels requires the policy module qhost, which lets the deploy services start the docker client under
+# NoNewPrivileges, and the permanent rules and the types of the key folder of the control stations, which the update
 # made, and of the stack folder after the update, the files the container made included.
 check_labels() {
 	vm 'command -v semanage' >/dev/null 2>&1 ||
 		fail 'semanage is missing on the image with Docker CE (package policycoreutils-python-utils), so no permanent rule can be set'
+	modules=$(vm 'semodule -l 2>&1') || fail "cannot list the policy modules: $modules"
+	printf '%s\n' "$modules" | grep -qx 'qhost' || fail "the policy module qhost is not loaded: $modules"
 	rules=$(vm 'semanage fcontext -l -C 2>&1') || fail "cannot list the local rules: $rules"
 	printf '%s\n' "$rules" | grep -F '/var/lib/qhost-control/\.ssh(/.*)?' | grep -q ssh_home_t ||
 		fail "the rule of the key folder of the control stations is missing: $rules"

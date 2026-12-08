@@ -1,11 +1,8 @@
 package selinux
 
 import (
-	"context"
 	"errors"
-	"fmt"
 	"io/fs"
-	"os/exec"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -129,70 +126,4 @@ func depth(top, p string) int {
 		return 0
 	}
 	return strings.Count(rel, string(filepath.Separator)) + 1
-}
-
-// Plan is the commands that bring the host to the rules.
-type Plan struct {
-	host     Host
-	commands [][]string
-}
-
-// Plan returns the commands for the problems: semanage adds or changes each rule that is missing, then restorecon
-// relabels each tree with an entry of another type. restorecon changes the type only, as the rule asks.
-func (h Host) Plan(problems []Problem) Plan {
-	plan := Plan{host: h}
-	for _, p := range problems {
-		switch {
-		case p.RuleType == "":
-			plan.commands = append(plan.commands, []string{"semanage", "fcontext", "--add", "--type", p.Rule.Type, p.Rule.Pattern})
-		case p.RuleMissing():
-			plan.commands = append(plan.commands, []string{"semanage", "fcontext", "--modify", "--type", p.Rule.Type, p.Rule.Pattern})
-		}
-	}
-	for _, p := range problems {
-		if len(p.Wrong) > 0 {
-			plan.commands = append(plan.commands, []string{"restorecon", "-R", p.Rule.Path})
-		}
-	}
-	return plan
-}
-
-// Empty reports whether nothing is to do.
-func (p Plan) Empty() bool { return len(p.commands) == 0 }
-
-// Commands returns the exact commands, in order, as shown to the person.
-func (p Plan) Commands() []string {
-	out := make([]string, len(p.commands))
-	for i, c := range p.commands {
-		out[i] = display(c)
-	}
-	return out
-}
-
-// Apply runs the commands in order and stops at the first failure.
-func (p Plan) Apply(ctx context.Context) error {
-	for _, c := range p.commands {
-		err := p.host.run(ctx, c[0], c[1:]...)
-		if errors.Is(err, exec.ErrNotFound) {
-			return fmt.Errorf("%s: %s is not installed: %w", display(c), c[0], err)
-		}
-		if err != nil {
-			return fmt.Errorf("%s: %w", display(c), err)
-		}
-	}
-	return nil
-}
-
-var plainWord = regexp.MustCompile(`^[A-Za-z0-9_@%+=:,./-]+$`)
-
-func display(argv []string) string {
-	parts := make([]string, len(argv))
-	for i, a := range argv {
-		if plainWord.MatchString(a) {
-			parts[i] = a
-		} else {
-			parts[i] = "'" + strings.ReplaceAll(a, "'", `'\''`) + "'"
-		}
-	}
-	return strings.Join(parts, " ")
 }

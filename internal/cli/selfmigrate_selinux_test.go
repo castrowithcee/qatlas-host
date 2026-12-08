@@ -41,7 +41,9 @@ func TestMigrateLabelsTheKeyFolderOfTheControlAccountUnderSELinux(t *testing.T) 
 	commands := useSELinux(t, h.dir, "1\n", "var_lib_t")
 	code, _, stderr := run(t, "update", "migrate")
 	want := []string{`semanage fcontext --add --type ssh_home_t /var/lib/qhost-control/\.ssh(/.*)?`, "restorecon -R /var/lib/qhost-control/.ssh"}
-	if code != 0 || !slices.Equal(*commands, want) ||
+	if code != 0 || len(*commands) != 3 || !strings.HasPrefix((*commands)[0], "semodule --install ") ||
+		!strings.HasSuffix((*commands)[0], "/qhost.cil") || !slices.Equal((*commands)[1:], want) ||
+		!strings.Contains(stderr, "selinux: semodule --install qhost.cil (") ||
 		!strings.Contains(stderr, `selinux: semanage fcontext --add --type ssh_home_t '/var/lib/qhost-control/\.ssh(/.*)?'; restorecon -R /var/lib/qhost-control/.ssh`+"\n") {
 		t.Fatalf("code %d, commands %q, stderr %q", code, *commands, stderr)
 	}
