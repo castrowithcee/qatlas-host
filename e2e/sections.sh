@@ -33,6 +33,7 @@ host-tui       scenario_tui_network
 host-tui       scenario_ssh_harden
 software       scenario_software
 docker         scenario_docker
+docker         scenario_software_stack
 fail2ban       scenario_fail2ban
 instance       scenario_rootless_instance
 instance       scenario_service_log

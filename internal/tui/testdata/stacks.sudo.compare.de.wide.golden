@@ -1,5 +1,6 @@
 ◆ qhost                                                                                     ⠋ Lauf web-shop 0:42  v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
           STACK                    VERSION      VERFÜGBAR      MODUS         ZUSTAND   BEFUNDE                          
           ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -10,8 +11,7 @@
       [ ] old-tool                 -            ungeprüft      -             entfernt  keine                            
       [ ] photo-album              2.0.1        Fehler         auto · major  Rollback  1 Fehler                         
       [ ] web-shop                 5.2.0, 16.4  6.0.0 (neuer)  automatisch   läuft     keine                            
-      [ ] wiki                     1.41.0       ungeprüft      keiner        gepinnt   2 Warnungen                      
-                            ╔═ Remote hinzufügen ══════════════════════════════════════════╗                            
+      [ ] wiki              ╔═ Remote hinzufügen ══════════════════════════════════════════╗nungen                      
                             ║ ⚠ /srv/local-example mit dem Repository unter                ║                            
                             ║   ssh://git.example.test/ops/local-example.git vergleichen?  ║                            
                             ║                                                              ║                            

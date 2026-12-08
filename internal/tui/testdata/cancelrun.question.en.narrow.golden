@@ -1,15 +1,15 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
       STACK        CURRENT  AVAILABLE  STATE  FINDINGS  
       ──────────────────────────────────────────────────
   [ ] demo-stack   1.4.2    1.5.0      depl…  1 warning 
   [ ] mail-relay   3.1      up to da…  pend…  none      
-  [ ] old-tool     -        unchecked  remo…  none      
   ╔═ Cancel run ═════════════════════════════════════╗  
-> ║ ⚠ Cancel the run of stack web-shop?              ║  
-  ║                                                  ║gs
-  ║ The run ends as cancelled. The stack is rolled   ║  
+  ║ ⚠ Cancel the run of stack web-shop?              ║  
+> ║                                                  ║  
+  ║ The run ends as cancelled. The stack is rolled   ║gs
   ║ back if the run already changed it, and its data ║  
   ║ is restored from the backup of the run.          ║  
   ║                                                  ║  

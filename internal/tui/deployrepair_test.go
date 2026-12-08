@@ -35,8 +35,8 @@ func TestUnreachableServiceShowsTheCauseInEveryDockerArea(t *testing.T) {
 			i18n.German:  {"ist eingerichtet, läuft aber nicht", "O öffnet die Befunde", "journalctl -u qhost-deploy"},
 		},
 		"refused": {
-			i18n.English: {"refused this connection", "O opens the findings", "System, Log"},
-			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde", "System, Log"},
+			i18n.English: {"refused this connection", "O opens the findings", "Host > Log"},
+			i18n.German:  {"diese Verbindung abgelehnt", "O öffnet die Befunde", "Host > Protokoll"},
 		},
 	}
 	for name, cause := range downCauses {

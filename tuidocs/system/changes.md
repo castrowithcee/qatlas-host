@@ -2,7 +2,7 @@
 title: Changes
 order: 10
 keywords: [changes, journal, undo, history]
-screens: [system/changes]
+screens: [host/changes]
 ---
 # Changes
 

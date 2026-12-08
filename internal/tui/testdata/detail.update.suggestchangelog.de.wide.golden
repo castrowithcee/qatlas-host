@@ -1,6 +1,7 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-   Übersicht  (Update-Regeln)  Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   Übersicht   ▸Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Changelog-Repositories                                                                                                
   Die Releases dieses Repositorys werden als Changelog der Variable gezeigt.                                            
@@ -8,7 +9,6 @@
   VARIABLE     REPOSITORY                                                                                               
   ─────────────────────────────────────                                                                                 
 > APP_VERSION  example/app  (Vorschlag)                                                                                 
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

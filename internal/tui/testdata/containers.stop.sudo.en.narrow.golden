@@ -1,20 +1,20 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks Runs Settings[Containers]Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                          [ S stop ] [ ctrl+r restart ] [ o log ]
       NAME               STATE       IMAGE                      UPTIME  RESTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ fo╔═ stop ═══════════════════════════════════════════════════════╗        
-      le║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║0       
+      ──╔═ stop ═══════════════════════════════════════════════════════╗────────
+  ▾ ■ fo║ ⚠ Stop container demo-stack-app-1 (own stack demo-stack)?    ║        
       le║                                                              ║0       
-  ▾ ■ fo║ Signals the container to end and kills it after 10 seconds.  ║        
-      wi║ Whatever it serves is unavailable until it is started again. ║14      
-  ▾ ■ ow║ The stack is not marked as stopped: a run of the stack       ║        
->     de║ (deploy, update or the maintenance window) can start the     ║0       
-      de║ container again.                                             ║2       
-  ▾ ■ si║ State: ok (running)                                          ║        
-      ex║ $ sudo qhost container stop --yes --output json --           ║0       
-        ║   0123456789ab                                               ║        
+      le║ Signals the container to end and kills it after 10 seconds.  ║0       
+  ▾ ■ fo║ Whatever it serves is unavailable until it is started again. ║        
+      wi║ The stack is not marked as stopped: a run of the stack       ║14      
+  ▾ ■ ow║ (deploy, update or the maintenance window) can start the     ║        
+>     de║ container again.                                             ║0       
+      de║ State: ok (running)                                          ║2       
+  ▾ ■ si║ $ sudo qhost container stop --yes --output json --           ║        
+      ex║   0123456789ab                                               ║0       
         ║                                                              ║        
         ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
         ║ y yes, with sudo  n/esc/enter cancel                         ║        

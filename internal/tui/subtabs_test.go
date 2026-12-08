@@ -28,26 +28,18 @@ func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
 	send(m, "down")
 	wantZone(t, m, kittui.ZoneSubtabs)
 	// The arrows walk the sub-tabs with wrap-around, and each page is shown at once.
-	for _, want := range []settingsPage{pageCreds, pageSchedule, pageWindow, pageNotify, pageHooks, pageBackups, pageHostNotify, pageStorage, pageAreas, pageGeneral} {
+	for _, want := range []settingsPage{pageSchedule, pageHostNotify, pageStorage, pageAreas, pageGeneral} {
 		send(m, "right")
 		if m.set.page != want {
 			t.Fatalf("page %q, want %q", m.set.page, want)
 		}
 		wantZone(t, m, kittui.ZoneSubtabs)
 	}
-	for _, want := range []settingsPage{pageAreas, pageStorage, pageHostNotify, pageBackups} {
+	for _, want := range []settingsPage{pageAreas, pageStorage, pageHostNotify} {
 		send(m, "left")
 		if m.set.page != want {
 			t.Fatalf("page %q after left, want %q", m.set.page, want)
 		}
-	}
-	send(m, "left")
-	if m.set.page != pageHooks {
-		t.Fatalf("page %q after left", m.set.page)
-	}
-	send(m, "left")
-	if m.set.page != pageNotify {
-		t.Fatalf("page %q after left", m.set.page)
 	}
 	send(m, "down")
 	wantZone(t, m, kittui.ZoneRows)
@@ -58,17 +50,16 @@ func TestArrowsAloneLeadThroughTheLinesAndTheContent(t *testing.T) {
 	send(m, "up")
 	wantZone(t, m, kittui.ZoneTabs)
 	// Left and right on the tab line still switch the area.
-	send(m, "right")
-	if m.area != areaContainers {
-		t.Fatalf("area %s", m.area)
+	send(m, "left")
+	if m.tabArea() != areaDeployment {
+		t.Fatalf("area %s", m.tabArea())
 	}
 }
 
 func TestEnterAndTabLeadFromTheSubtabLineIntoThePage(t *testing.T) {
 	for _, key := range []string{"enter", "down", "tab"} {
 		m := newSubtabModel(t)
-		send(m, toSubtabs...)
-		send(m, "right", key)
+		send(m, "tab:deployment/window", "right", key)
 		wantZone(t, m, kittui.ZoneRows)
 		send(m, "shift+tab")
 		wantZone(t, m, kittui.ZoneSubtabs)
@@ -114,7 +105,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
 	send(m, "right")
-	x, y := cellOf(t, m, "Credentials")
+	x, y := cellOf(t, m, "Schedule")
 	clickAt(m, x, y)
 	if m.modal == nil || m.set.page != pageGeneral {
 		t.Fatalf("a click changed the page without a question: page %q", m.set.page)
@@ -126,7 +117,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 	wantZone(t, m, kittui.ZoneForm)
 	clickAt(m, x, y)
 	send(m, "y")
-	if m.set.page != pageCreds || m.set.form != nil {
+	if m.set.page != pageSchedule || m.set.form == nil || m.set.form.kind != formSchedule {
 		t.Fatalf("page %q", m.set.page)
 	}
 	wantZone(t, m, kittui.ZoneSubtabs)
@@ -145,7 +136,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherSubtab(t *testing.T) {
 		t.Fatal("cancelling did not keep the form")
 	}
 	send(m, "right", "y")
-	if m.set.page != pageCreds {
+	if m.set.page != pageSchedule {
 		t.Fatalf("page %q", m.set.page)
 	}
 }
@@ -154,7 +145,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
 	send(m, "right")
-	x, y := cellOf(t, m, "Runs")
+	x, y := cellOf(t, m, "Host")
 	clickAt(m, x, y)
 	if m.modal == nil || m.area != areaSettings {
 		t.Fatalf("a click left the area without a question: area %s", m.area)
@@ -165,7 +156,7 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 	}
 	clickAt(m, x, y)
 	send(m, "y")
-	if m.area != areaRuns {
+	if m.area != areaSystem {
 		t.Fatalf("area %s", m.area)
 	}
 	// The General form does not show in the other areas.
@@ -177,9 +168,9 @@ func TestUnsavedGeneralChangesAreAskedAboutBeforeAnotherArea(t *testing.T) {
 func TestAnUnchangedGeneralFormIsLeftWithoutAQuestion(t *testing.T) {
 	m := newSubtabModel(t)
 	send(m, toGeneral...)
-	x, y := cellOf(t, m, "Runs")
+	x, y := cellOf(t, m, "Host")
 	clickAt(m, x, y)
-	if m.modal != nil || m.area != areaRuns || m.set.form != nil {
+	if m.modal != nil || m.area != areaSystem || m.set.form != nil {
 		t.Fatalf("area %s, modal %v", m.area, m.modal)
 	}
 }

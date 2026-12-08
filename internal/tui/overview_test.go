@@ -198,7 +198,7 @@ func TestRunsListsActiveAndRecordedRunsNewestFirst(t *testing.T) {
 }
 
 func TestRunsCanBeLimitedToTheChosenStack(t *testing.T) {
-	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows)
+	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, goldenRows+1)
 	send(m, "go:runs", "f")
 	if m.runsOnly || !strings.Contains(m.render(), "mail-relay") {
 		t.Fatal("the limit was set without a chosen stack")
@@ -399,13 +399,13 @@ func TestLogKeys(t *testing.T) {
 	if m.log.view.Query() != "" || !m.log.open {
 		t.Fatal("esc did not clear the search first")
 	}
-	// Esc leaves the log, then leads to the tab line.
+	// Esc leaves the log, then leads to the sub-tab line.
 	press(m, "esc")
 	if m.log.open || m.area != areaRuns {
 		t.Fatalf("open %v, area %s", m.log.open, m.area)
 	}
 	press(m, "esc")
-	if m.area != areaRuns || m.focus() != kittui.ZoneTabs {
+	if m.area != areaRuns || m.focus() != kittui.ZoneSubtabs {
 		t.Fatalf("area %s, zone %s", m.area, m.focus())
 	}
 	send(m, "go:runs", "enter")
@@ -517,7 +517,7 @@ func TestDetailSectionsStandInClosedPanelsAndTheCounterFollowsTheScroll(t *testi
 	}
 	// The wheel takes the whole area, a border row included.
 	send(m, "home")
-	wheelAt(m, 10, 5, tea.MouseWheelDown)
+	wheelAt(m, 10, 6, tea.MouseWheelDown)
 	if m.detail.top != kittui.WheelTextLines {
 		t.Fatalf("wheel moved to %d", m.detail.top)
 	}

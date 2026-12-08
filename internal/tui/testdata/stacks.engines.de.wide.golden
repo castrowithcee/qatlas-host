@@ -1,5 +1,6 @@
 ◆ qhost                                                                                                           v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                          [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════════════════════════════════════════════╗
@@ -16,7 +17,6 @@
 │       [ ] photo-album                     -        -          automatisch  offen    keine                            │
 │       [ ] wiki                            -        -          keiner       deployt  keine                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

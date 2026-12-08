@@ -1,5 +1,6 @@
 ◆ qhost         ⠋ Update 1/2: demo-stack 0:00 +1  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
   Update of 2 stacks                         running 1/2
                                                         
@@ -17,7 +18,6 @@
   info backup 20261031T100001Z-0123abcd, 12.0 MiB       
   step pull                                             
   info pulling example/app:1.5.0                        
-                                                        
                                                         
                                                         
                                                         

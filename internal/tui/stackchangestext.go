@@ -74,7 +74,7 @@ func stackChangesEnglish() map[kittui.TextID]string {
 		textWhatCommitLocal: "qhost checks that every stack of the files still loads and commits them as they are now. The " +
 			"normal run then deploys their stacks.",
 		textDoneCommitted:      "Committed %d files as %s.",
-		textCommitRuns:         "The run of their stacks starts now. Show runs opens the area Runs.",
+		textCommitRuns:         "The run of their stacks starts now. Show runs opens Deployment > Runs.",
 		textTitleCommitRefused: "Commit refused",
 		textRefusedSecrets: "Nothing was committed: the commit would push secret-like files to the remote. Keep secret " +
 			"values in secrets.env, which never leaves the host.",
@@ -126,7 +126,7 @@ func stackChangesGerman() map[kittui.TextID]string {
 		textWhatCommitLocal: "qhost prüft, dass jeder Stack der Dateien noch lädt, und committet sie, wie sie jetzt sind. " +
 			"Danach rollt der normale Lauf ihre Stacks aus.",
 		textDoneCommitted:      "%d Dateien als %s committet.",
-		textCommitRuns:         "Der Lauf ihrer Stacks beginnt jetzt. Läufe zeigen öffnet den Bereich Läufe.",
+		textCommitRuns:         "Der Lauf ihrer Stacks beginnt jetzt. Läufe zeigen öffnet Deployment > Läufe.",
 		textTitleCommitRefused: "Commit abgelehnt",
 		textRefusedSecrets: "Nichts wurde committet: Der Commit würde Secret-artige Dateien ins Remote pushen. Halte " +
 			"geheime Werte in secrets.env, die den Host nie verlässt.",

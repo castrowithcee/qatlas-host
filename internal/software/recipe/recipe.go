@@ -96,10 +96,7 @@ func (r Recipe) Validate() error {
 		}
 		keys[s.Key] = true
 	}
-	if len(r.Packages()) == 0 {
-		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
-	}
-	if err := r.validateOthers(); err != nil {
+	if err := r.checkDetectable(); err != nil {
 		return err
 	}
 	paths := map[string]bool{}
@@ -115,6 +112,15 @@ func (r Recipe) Validate() error {
 		}
 	}
 	return r.checkTemplates()
+}
+
+// checkDetectable refuses a recipe that installs no package and is no container recipe: nothing would show that
+// it is there.
+func (r Recipe) checkDetectable() error {
+	if _, container := r.Stack(); len(r.Packages()) == 0 && !container {
+		return fmt.Errorf("recipe %s installs no package, so it cannot be detected", r.Name)
+	}
+	return r.validateOthers()
 }
 
 // validateOthers checks the other builds and the minimum versions, which both name packages of the recipe.

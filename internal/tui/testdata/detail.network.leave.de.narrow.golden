@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
@@ -20,5 +21,4 @@
 │ qhost-proxy-demo-stack  Datei von qhost              │
 │ Dienste: app                                         │
 │ Datei: /var/lib/qhost/join/demo-stack.yaml           │
-│ Um den Beitritt stattdessen in der Compose-Datei zu  │
-? Hilfe  k Aktionen                                18/83
+? Hilfe  k Aktionen                                17/83

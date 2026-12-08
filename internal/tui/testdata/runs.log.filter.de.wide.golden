@@ -1,11 +1,11 @@
 ◆ qhost                                                                    ⠋ Lauf web-shop 3:00:00  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks  [▶ Läufe]  ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks  (Läufe)  Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                      [ A Log speichern ]
   demo-stack                                                                      erfolgreich  20261030T140200Z-0000000c
   info middle line                                                                                                      
   info late line                                                                                                        
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

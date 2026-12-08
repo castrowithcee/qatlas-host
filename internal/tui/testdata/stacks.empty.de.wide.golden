@@ -1,8 +1,8 @@
 ◆ qhost                                                                                                           v1.2.3
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Noch keine Stack-Ordner. n fügt einen hinzu; auf der Kommandozeile: sudo qhost source add <path>                      
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

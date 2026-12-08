@@ -1,10 +1,10 @@
 ---
-title: Einstellungen
-keywords: [Einstellungen, Reiter, Instanz]
+title: Plattform
+keywords: [Plattform, Einstellungen, Reiter, Instanz]
 ---
-# Einstellungen
+# Plattform
 
-Die Einstellungen haben für jede Aufgabe einen Reiter: Allgemein, Zugangsdaten, Zeitplan, Wartungsfenster, Benachrichtigungen, Webhooks, Backups, Host-Kanäle, Speicher und Bereiche. Bei der Ankunft liegt der Fokus auf der Reiterzeile.
+Die Plattform hat für jede Aufgabe, die für den ganzen Host gilt, einen Reiter: Allgemein, Zeitplan, Kanäle des Hosts, Speicher und Bereiche. Die Einstellungen der Instanzen des Deploy-Dienstes (Zugangsdaten, Wartungsfenster, Benachrichtigungen, Webhooks und Backups) funktionieren ebenso und stehen in Deployment. Bei der Ankunft liegt der Fokus auf der Reiterzeile.
 
 - {left} und {right} wechseln zwischen den Reitern, {next} führt in die Seite eines Reiters.
 - {reload} liest die Seite neu. {back} verlässt das Formular oder die Seite, auf der du bist.

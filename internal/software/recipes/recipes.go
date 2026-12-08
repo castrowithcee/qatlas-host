@@ -19,12 +19,15 @@ var templates embed.FS
 // release, it leaves the recipe out. Nothing at run time sets it.
 var testPackage string
 
+// testImage is the image of the container test recipe, set the same way; empty leaves that recipe out too.
+var testImage string
+
 // TestRecipeName is the name of the test recipe.
 const TestRecipeName = "test-tool"
 
 // Default returns the registry of the recipes of this build.
 func Default() *recipe.Registry {
-	reg, err := NewRegistry(testPackage)
+	reg, err := NewRegistryWith(testPackage, testImage)
 	if err != nil {
 		panic(err)
 	}
@@ -34,9 +37,17 @@ func Default() *recipe.Registry {
 // NewRegistry returns the registry of the production recipes and, when testPackage is not empty, the test
 // recipe for that package.
 func NewRegistry(testPackage string) (*recipe.Registry, error) {
+	return NewRegistryWith(testPackage, "")
+}
+
+// NewRegistryWith is NewRegistry that also adds the container test recipe for testImage when it is not empty.
+func NewRegistryWith(testPackage, testImage string) (*recipe.Registry, error) {
 	list := []recipe.Recipe{DockerRecipe(), Fail2ban(), TmuxRecipe(), Restic(), Borg(), tailscaleRecipe(), FZF(), MC(), Micro()}
 	if testPackage != "" {
 		list = append(list, TestRecipe(testPackage))
+	}
+	if testImage != "" {
+		list = append(list, TestStackRecipe(testImage))
 	}
 	return recipe.NewRegistry(list...)
 }

@@ -8,7 +8,7 @@ Dieser Dialog meldet, was ein mit sudo ausgeführter Befehl getan hat: Erledigt,
 
 - {no} und {enter} schließen den Dialog. Die Listen dahinter werden neu gelesen.
 
-Erledigt nennt den Journaleintrag, und System > Änderungen nimmt ihn zurück. Eine Änderung, die sich nicht rückgängig machen lässt, sagt das stattdessen.
+Erledigt nennt den Journaleintrag, und Host > Änderungen nimmt ihn zurück. Eine Änderung, die sich nicht rückgängig machen lässt, sagt das stattdessen.
 
 Gab der Lauf keine brauchbare Antwort, nennt der Dialog den Grund: sudo fehlt, die Passwortabfrage wurde abgebrochen oder abgelehnt, der Befehl endete mit einem Exit-Code, oder seine Antwort ließ sich nicht lesen. Eine abgebrochene Abfrage heißt, dass nichts geändert wurde.
 

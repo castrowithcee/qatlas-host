@@ -1,20 +1,20 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
-  (Overview)  Update rules   Backup   Compose   Check                           
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
+   ▸Overview   Update rules   Backup   Compose   Check                          
 ────────────────────────────────────────────────────────────────────────────────
   Grant an action                                                               
                                                                                 
            ╔═══════════════════════════════════════════════════════════════════╗
-> User     ║ ada                                                             ▾ ║
-        ╔═ Grant an action ════════════════════════════════════════════╗═══════╝
-        ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║        
-        ║                                                              ║───────╮
-  Action║ The stack has neither a backup nor a check set up.           ║     ▾ │
-        ║ The grant does not expire.                                   ║───────╯
-        ║ $ sudo qhost grant add --confirm --output json -- ada        ║───────╮
-  Last d║   stack.restart demo-stack                                   ║       │
-        ║                                                              ║───────╯
-        ║ [ yes, with sudo ]  [ enter cancel ]                         ║        
+> User  ╔═ Grant an action ════════════════════════════════════════════╗     ▾ ║
+        ║ ⚠ Allow ada to restart the stack (demo-stack) without sudo?  ║═══════╝
+        ║                                                              ║        
+        ║ The stack has neither a backup nor a check set up.           ║───────╮
+  Action║ The grant does not expire.                                   ║     ▾ │
+        ║ $ sudo qhost grant add --confirm --output json -- ada        ║───────╯
+        ║   stack.restart demo-stack                                   ║───────╮
+  Last d║                                                              ║       │
+        ║ [ yes, with sudo ]  [ enter cancel ]                         ║───────╯
         ║ y yes, with sudo  n/esc/enter cancel                         ║        
         ╚══════════════════════════════════════════════════════════════╝        
                                                                                 

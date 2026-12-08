@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ Den Stand des Hosts in /srv/local-example als einen 
     Commit auf Branch main von                          
@@ -20,5 +21,4 @@
   Abweichende Pfade (12)                                
     demo/compose.yaml                                   
     demo/.env                                           
-    wiki/compose.yaml                                   
 y setzen un…  n/esc/enter abbrechen  ? Hilfe  k Aktionen

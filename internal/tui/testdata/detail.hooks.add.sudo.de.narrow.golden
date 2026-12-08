@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
@@ -25,19 +26,19 @@
 │     - faster start                                   │
 │     - fixes the upload limit                         │
 │   1.4.3  2026-10-20                                  │
-│     Fixes a crash on empty input.                    │
 │ ╔═ Webhook anlegen ════════════════════════════════╗ │
-╰─║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║─╯
-╭─║                                                  ║─╮
-│ ║ Es entsteht eine geheime Adresse. Sie wird       ║ │
-│ ║ danach einmal gezeigt und ist nicht wieder       ║ │
-╰─║ lesbar.                                          ║─╯
-╭─║ $ sudo qhost hook add --output json --           ║─╮
-│ ║   demo-stack                                     ║ │
+│ ║ ⚠ Dem Stack demo-stack einen Webhook geben?      ║ │
 ╰─║                                                  ║─╯
-╭─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╮
-│ ║ y ja, mit sudo  n/esc/enter abbrechen            ║ │
+╭─║ Es entsteht eine geheime Adresse. Sie wird       ║─╮
+│ ║ danach einmal gezeigt und ist nicht wieder       ║ │
+│ ║ lesbar.                                          ║ │
+╰─║ $ sudo qhost hook add --output json --           ║─╯
+╭─║   demo-stack                                     ║─╮
+│ ║                                                  ║ │
+╰─║ [ ja, mit sudo ]  [ enter abbrechen ]            ║─╯
+╭─║ y ja, mit sudo  n/esc/enter abbrechen            ║─╮
 │ ╚══════════════════════════════════════════════════╝ │
+│ Agenten, der unter seinem Konto arbeitet.            │
 │ Keine Freigaben für diesen Stack.                    │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Backups ────────────────────────────────────────────╮
@@ -60,5 +61,4 @@
 │   Compose starts the stack from compose.yaml         │
 │ Update  geht, automatisch                            │
 │   the maintenance window updates APP_VERSION by      │
-│   itself                                             │
-? Hilfe  k Aktionen                                58/71
+? Hilfe  k Aktionen                                57/71

@@ -1,6 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe  [⚙ Einstellungen]  ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-  Allgemein Zugangsdaten Zeitplan Wartungsfenster Benachrichtigungen Webhooks(Backups)Host-Kanäle Speicher Bereiche     
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks  (Backups)
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ╭─ Backups ─────────────────────────────────────────────────────────────────────────────────────────────────────── an ─╮
 │ Backups auf diesem Host sind an. Vor einem Lauf, der einen Stack ändert, werden seine Daten gesichert. Ein Stack     │

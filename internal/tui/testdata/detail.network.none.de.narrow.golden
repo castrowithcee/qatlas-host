@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
      [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                            
@@ -38,10 +39,9 @@
 ╰──────────────────────────────────────────────────────╯
 ╭─ Webhooks ───────────────────────────────────────────╮
 │ Kein Webhook-Empfänger eingerichtet. Richte ihn      │
-│ unter Einstellungen, Webhooks ein.                   │
+│ unter Deployment > Webhooks ein.                     │
 ╰──────────────────────────────────────────────────────╯
 ╭─ Freigaben ──────────────────────────────────────────╮
 │ Eine Freigabe gilt für den Benutzer und für jeden    │
 │ Agenten, der unter seinem Konto arbeitet.            │
-│ Keine Freigaben für diesen Stack.                    │
 R Neu laden  q Beenden  ? Hilfe  k Aktionen             

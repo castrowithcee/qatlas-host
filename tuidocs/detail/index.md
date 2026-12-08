@@ -6,11 +6,11 @@ screens: [detail]
 ---
 # Stack detail
 
-The detail is the view of one stack, not an area. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
+The detail is the view of one stack and stands under Deployment > Stacks, whichever page you opened it from. It shows the stack you chose in Stacks with {enter}, or in Containers and Runs with {stackdetail}: its mode, state and findings, then one panel each for Image versions, Containers, Network, Changelog, Major, Secrets, Webhooks, Grants, Backups, Size, Last runs and Functions. Marks above the panels show, while they apply, a stopped stack, missing data directories, a failure, a repair, an observation and skipped versions. The line Last window gives the result of the last maintenance window for the stack, with its time, the reason of a skip and the windows skipped in a row; it is absent until a window gave the stack a result.
 
-- {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to the area you opened it from.
+- {up}, {down}, {pageup}, {pagedown}, {first} and {last} scroll, and {up} at the top leads to the sub-tab line. {reload} reads everything again. {back} returns to where you opened it from.
 
-The sub-tab line holds the pages Overview, Update rules, Backup, Compose and Check. Overview is the view described here. Each other page is the form of that part of the settings: its fields show at once, and {down} or a click leads into it. {left} and {right} on the sub-tab line change the page. {edit}, {backupform}, {composeform} and {checkform} open their page with the focus in the form. A change of page with unsaved changes asks first.
+The sections of the third level hold the pages Overview, Update rules, Backup, Compose and Check. Overview is the view described here. Each other page is the form of that part of the settings: its fields show at once, and {down} or a click leads into it. {left} and {right} on the sub-tab line change the page. {edit}, {backupform}, {composeform} and {checkform} open their page with the focus in the form. A change of page with unsaved changes asks first.
 
 On the overview these keys open a form, a list or a question. Nothing changes before its answer:
 

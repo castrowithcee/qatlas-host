@@ -1,6 +1,6 @@
 ◆ qhost          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks Runs[Settings]Containers Proposals +2›
-  ‹+5 Webhooks Backups(Host channels)Storage Areas      
+   Overview   Host   Security   Deployment  [Platform]  
+   General   Schedule  (Host channels)  Storage   Areas 
 ────────────────────────────────────────────────────────
        [ d remove ] [ s send test ] [ e edit ] [ n add ]
     Vault: LOCKED, only a person opens it. The          

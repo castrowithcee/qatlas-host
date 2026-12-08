@@ -18,7 +18,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/host/hostproposal"
 )
 
-// System > Proposals lists the proposals of changes to the host that administrators submitted. It reads them from
+// Host > Proposals lists the proposals of changes to the host that administrators submitted. It reads them from
 // the host service like the log page does, so it needs neither sudo nor the deploy service. A proposal is viewed
 // with the sentence, the exact commands and the keys it names; approving it runs `host apply --proposal` through
 // sudo with the same confirmation as a change typed by hand, and rejecting it runs `proposal reject` the same way.

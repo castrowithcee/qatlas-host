@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Speicher aufräumen                                                      p-0040
@@ -20,5 +21,4 @@
     Engine (Aktionsprotokoll, Dienstprotokoll, Zwischenspeicher der Release-    
     Notes) werden endgültig gelöscht, so wie jeder Speicher sie bei seinem      
     nächsten Schreiben selbst löschen würde. Einträge innerhalb ihrer           
-    Aufbewahrung bleiben. Ein gelöschter Eintrag lässt sich nicht               
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/21
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/21

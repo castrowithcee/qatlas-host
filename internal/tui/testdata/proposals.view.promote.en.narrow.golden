@@ -1,5 +1,6 @@
 ◆ qhost                                                       v1.2.3  [esc] back
-  Overview Stacks Runs Settings Containers[Proposals]System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   stack promote                                                           p-0020
@@ -20,5 +21,4 @@
     last, not from its working copy. If it deploys another commit before the    
     approval runs, nothing is applied.                                          
     APP_VERSION: 1.4.2 -> 1.5.0                                                 
-    The image fingerprints are not compared (setting promote.compare_images is  
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/26
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/26

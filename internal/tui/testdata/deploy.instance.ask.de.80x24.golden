@@ -1,5 +1,6 @@
 ◆ qhost                                                     ⠋ Lauf web-shop 0:42
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
       ST╔═ Deploy-Dienst ══════════════════════════════════════════════╗        
       ──║ ⚠ Den Deploy-Dienst für die rootless Engine von demo_ops     ║        
@@ -20,5 +21,4 @@
         ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║        
         ║ y ja, ausführen  n/esc/enter abbrechen                       ║        
         ╚══════════════════════════════════════════════════════════════╝        
-                                                                                
 ? Hilfe  k Aktionen                                                          1/6

@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Update auf eine Version                                                                                         p-0030
@@ -24,7 +25,6 @@
     Änderung der .env-Datei wird committet und gepusht, dann wird der Stack gestartet und geprüft. Ein Schritt, der     
     fehlschlägt, wird zurückgesetzt.                                                                                    
     Release Notes: https://example.invalid/app/releases                                                                 
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

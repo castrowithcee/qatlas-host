@@ -1,20 +1,20 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen[Container]Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                          [ S stop ] [ ctrl+r restart ] [ o Log ]
       NAME               ZUSTAND   IMAGE                     LAUFZEIT  NEUSTARTS
-      ──────────────────────────────────────────────────────────────────────────
-  ▾ ■ ei╔═ restart ════════════════════════════════════════════════════╗        
-      de║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
+      ──╔═ restart ════════════════════════════════════════════════════╗────────
+  ▾ ■ ei║ ⚠ Container example-cache (einzelner Container) neu starten  ║        
       de║   (restart)?                                                 ║        
-  ▾ ■ ei║                                                              ║        
->     ex║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
-  ▾ ■ fr║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
-      le║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
+      de║                                                              ║        
+  ▾ ■ ei║ Stoppt den Container wie stop, startet ihn wieder und wartet ║        
+>     ex║ bis zu eine Minute, bis er läuft und, falls er einen Health- ║        
+  ▾ ■ fr║ Check hat, gesund ist. Was er bereitstellt, ist solange      ║        
       le║ nicht erreichbar.                                            ║        
-  ▾ ■ fr║ Zustand: ok (running)                                        ║ (1)    
-      wi║ $ sudo qhost container restart --yes --output json --        ║4       
-        ║   feedfacecafe                                               ║        
+      le║ Zustand: ok (running)                                        ║        
+  ▾ ■ fr║ $ sudo qhost container restart --yes --output json --        ║ (1)    
+      wi║   feedfacecafe                                               ║4       
         ║                                                              ║        
         ║ [ ja, mit sudo ]  [ enter abbrechen ]                        ║        
         ║ y ja, mit sudo  n/esc/enter abbrechen                        ║        

@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Webhook entfernen                                                       h-0060
@@ -18,7 +19,6 @@
     lässt sich nicht zurückholen. Ein Mensch kann einen neuen Webhook anlegen.  
     WARNUNG: Die geheime Adresse dieses Webhooks funktioniert für den Stack demo
     danach nicht mehr. Weitere Webhooks des Stacks, die bleiben: 1.             
-                                                                                
                                                                                 
                                                                                 
 esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen     ↑/↓ Scrollen

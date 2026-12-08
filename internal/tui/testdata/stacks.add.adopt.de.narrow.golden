@@ -1,5 +1,6 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   ⚠ Den Klon /srv/clone-example mit der Adresse         
     ssh://git.example.test/ops/stacks.git übernehmen?   
@@ -20,5 +21,4 @@
     wiki (Ordner wiki)                                  
       funktioniert: deploy                              
                                                         
-  Änderungen nach Ja                                    
 y weiter  n/esc/enter abbrechen  ? Hilfe  k Aktionen    

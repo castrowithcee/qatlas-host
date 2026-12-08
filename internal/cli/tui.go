@@ -55,39 +55,43 @@ func newTUICommand() *cobra.Command {
 	return &cobra.Command{
 		Use:   "tui",
 		Short: "Open the terminal interface",
-		Long: "tui opens the terminal interface. It has seven areas, switched with the left and right keys on the tab line,\n" +
+		Long: "tui opens the terminal interface. Its main points are Overview, Host, Security, Network (only where a\n" +
+			"Tailscale client is found), Deployment and Platform, switched with the left and right keys on the tab line,\n" +
 			"where the interface starts, or with the menu (m) or the command line (:). It starts by default in\n" +
-			"Overview (Settings, General changes the start area). Down or enter lead into the content; up in the first\n" +
+			"Overview (Platform > General changes the start point). Down or enter lead into the content; up in the first\n" +
 			"row or at the top of a text, and esc in a list, lead back to the tab line. Tab moves the focus between the two as well. " + tuiLongOverview +
-			"Stacks lists every stack with its current and available version, update mode, state, last run and\n" +
-			"findings, under a row for each stack folder with its kind and last poll, and enter opens the detail of a\n" +
-			"stack with its image versions, changelog, backups and last runs, which . also opens on its container in\n" +
-			"Containers or its run in Runs, and esc leaves for where it opened; Runs lists the runs, and enter opens\n" +
-			"the log of a run, which follows a run in progress; Settings holds what applies to the whole host or this\n" +
-			"device, on five sub-tabs below the tab line: General (the preferences of this device), Credentials,\n" +
-			"Maintenance window, Webhooks and Notifications; Containers lists every container of the host; Proposals\n" +
-			"lists the proposals of agents; System lists the users and groups of the host, its latest changes and the\n" +
-			"action log of the host service and of each deploy service (H chooses the service, W saves its entries).\n" +
+			"Deployment (shown only where a deploy service is wanted) holds the stacks and what belongs to them, on\n" +
+			"sub-tabs below the tab line: Stacks lists every stack with its current and available version, update\n" +
+			"mode, state, last run and findings, under a row for each stack folder with its kind and last poll, and\n" +
+			"enter opens the detail of a stack with its image versions, changelog, backups and last runs, as sections\n" +
+			"under Stacks, which . also opens on its container in Containers or its run in Runs, and esc leaves for\n" +
+			"where it opened; Runs lists the runs, and enter opens the log of a run, which follows a run in progress;\n" +
+			"Containers lists every container of the host; Proposals lists the proposals of agents; behind them stand\n" +
+			"the settings of the deploy service instances: Credentials, Maintenance window, Notifications, Webhooks\n" +
+			"and Backups. Platform holds what applies to the whole host or this device: General (the preferences of\n" +
+			"this device), Schedule, Host channels, Storage and Areas. Host lists the users and groups of the host,\n" +
+			"its latest changes and the action log of the host service and of each deploy service (H chooses the\n" +
+			"service, W saves its entries).\n" +
 			"? opens the help, r reads the service again, q quits. 'qhost' without a command at a terminal opens it too.\n\n" +
-			"The sub-tabs of Settings are a second line under the tab line. From the tab line, down leads to it, and\n" +
+			"The sub-tabs of an area are a second line under the tab line. From the tab line, down leads to it, and\n" +
 			"there left and right choose the sub-tab with wrap-around and show its content at once; down, enter or\n" +
 			"tab lead into the content, and up in its first row or field, at the top of a text, or esc lead back to\n" +
 			"the sub-tab line, and up or esc again to the tab line. Leaving the General form with unsaved changes,\n" +
 			"or choosing another sub-tab or area, first asks whether to discard them. Click a sub-tab to choose it.\n\n" +
-			"In Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
+			"In Deployment > Stacks the keys act on the stack under the cursor, or on the stacks ticked with space, one stack\n" +
 			"after another: u update, a deploy, p pause, P unpause, y pin, Y unpin, g resume (only for a stack paused\n" +
 			"after a failed rollback), ^ asking the registries about the stack and $ about all stacks. Every action first asks:\n" +
 			"y runs it, n, esc and enter cancel. The update question lists the version change of each variable and\n" +
 			"the changelog, and a newer major version is flagged as not installed automatically. A failed stack does\n" +
 			"not stop the others; the result lists every stack, the stacks that failed stay ticked, and l opens the\n" +
-			"log of the run an action started, or the Runs list when it started several. One action runs at a time.\n\n" +
-			"B sets a stack back to the versions before a successful update run: in Runs on the run under the cursor, in\n" +
+			"log of the run an action started, or Deployment > Runs when it started several. One action runs at a time.\n\n" +
+			"B sets a stack back to the versions before a successful update run: in Deployment > Runs on the run under the cursor, in\n" +
 			"the stack detail on the newest such run of the stack. The dialog lists the versions it sets (as root; otherwise they\n" +
 			"stand in the result) and offers with data, which restores the backup\n" +
 			"that update made and loses everything written since, or version only, which keeps the data and may leave\n" +
 			"it to a version that does not understand it; without a backup of the run only version only is offered. y\n" +
 			"then runs qhost stack rollback through sudo, and the stack stays pinned until I unpins it.\n\n" +
-			"The stack folders are managed in Stacks too: a adds a folder (with the steps of qhost source add; an\n" +
+			"The stack folders are managed in Deployment > Stacks too: a adds a folder (with the steps of qhost source add; an\n" +
 			"empty host starts there), and on a folder row F fetches it, d releases it after a question and e shows,\n" +
 			"generates or stores its deploy key; a folder with no remote has no key to offer. The private key is\n" +
 			"never shown. On the row of a local folder O adds a remote: it asks for the SSH address, the host key and\n" +
@@ -96,12 +100,12 @@ func newTUICommand() *cobra.Command {
 			"the paths are listed and the state of the host is put on it as one commit after your answer. Secret-like\n" +
 			"files in what would be pushed stop it, with no way around. Adding a folder of files offers the same\n" +
 			"comparison with an address. Without sudo, adding a folder, adding a remote and taking over a foreign\n" +
-			"project in Containers run through sudo: the folder is read with sudo qhost source inspect at once, the host\n" +
+			"project in Deployment > Containers run through sudo: the folder is read with sudo qhost source inspect at once, the host\n" +
 			"key and the comparison ask the git server and are asked first with their command, and the last question\n" +
 			"shows the exact sudo qhost source add or source remote with the confirmed fingerprint. That command\n" +
 			"changes nothing and says so when the folder or its remote changed since it was shown.\n\n" +
-			"System lists the local users and groups of the host, read from its account files, so it works without the\n" +
-			"deploy service; Users, Groups, Folders, Proposals, Changes, Log and Services are its sub-tabs. On Users, a creates a user with an initial\n" +
+			"Host lists the local users and groups of the host, read from its account files, so it works without the\n" +
+			"deploy service; Users, Groups, Folders, Proposals, Changes, Log, Updates, Control stations and Services are its sub-tabs. On Users, a creates a user with an initial\n" +
 			"password that must be changed at the first login, e or enter offers the changes of the marked user\n" +
 			"(administrator, Docker, groups, password, SSH keys, lock and unlock) and x deletes it, keeping its home\n" +
 			"unless deleting it is chosen. On Groups, a creates a group, e or enter adds and removes members of the\n" +
@@ -122,8 +126,8 @@ func newTUICommand() *cobra.Command {
 			"the check of its chain of hashes; it is read when the page opens for the first time, after a change and on r.\n\n" +
 			"The mouse works too: click a tab, a key in the header or footer, or a row, and turn the wheel to scroll.\n" +
 			"A click does what the key does, so every action still asks first. The mouse is on by default; with it\n" +
-			"on, hold Shift to select text. Settings, General switches it off.\n\n" +
-			"A small icon stands before the product name and before each area on the tab line. Settings, General\n" +
+			"on, hold Shift to select text. Platform > General switches it off.\n\n" +
+			"A small icon stands before the product name and before each area on the tab line. Platform > General\n" +
 			"chooses them under Icons: unicode (the default), nerdfont (needs a Nerd Font patched terminal font) or\n" +
 			"none. A terminal without Unicode shows no icons.\n\n" +
 			"It needs a terminal on both standard input and output. Root and administrators in\n" +
@@ -133,12 +137,12 @@ func newTUICommand() *cobra.Command {
 			"rootless engine, the interface reads all of them and sends an action to the service that has the stack; a service\n" +
 			"that cannot be asked is named, and the others are still shown. A host with only instances of rootless engines\n" +
 			"counts as set up. The interface always starts. A deploy service that does not exist, is set up but not\n" +
-			"running, or refuses the channel is no failure: Stacks, the stack detail, Runs, Containers and Proposals say\n" +
-			"which of the three it is, and Settings and System stay usable. With y after a question the interface can set it up\n" +
+			"running, or refuses the channel is no failure: the Deployment pages say\n" +
+			"which of the three it is, and Host and Platform stay usable. With y after a question the interface can set it up\n" +
 			"(G; without sudo through sudo qhost deploy-service setup). For a service that is set up and does not answer, G opens the findings of the doctor on the deploy service instead.\n" +
-			"The command :doctor opens the findings of every check of qhost doctor in any area; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log of System names why the service does not answer.\n" +
+			"The command :doctor opens the findings of every check of qhost doctor on every page; the key in its footer repairs the marked finding after a question with its plan, through sudo qhost doctor --fix without root, and R checks again. The service log in Host names why the service does not answer.\n" +
 			"Missing rights, such as no access to the channel, still end before the interface draws. Device-local preferences are read from ~/.qatlas/qhost/tui.yaml; a missing file means\n" +
-			"the defaults. Change them in Settings under General (theme, start area, language, icons and mouse)\n" +
+			"the defaults. Change them in Platform > General (theme, start area, language, icons and mouse)\n" +
 			"instead of editing the file by hand." + tuiLongMore,
 		Args: cobra.NoArgs,
 		RunE: func(c *cobra.Command, _ []string) error {
@@ -192,7 +196,7 @@ var (
 )
 
 // hostRunner builds `sudo <this program> <command> ...` for the changes the interface makes as root, such as `host
-// apply` in the System area or `container restart` in the Containers area. sudo prompts on the terminal, so the
+// apply` on a Host page or `container restart` on Deployment > Containers. sudo prompts on the terminal, so the
 // password never reaches this program. Standard input belongs to that prompt, so a request with a secret runs in
 // two steps: the interface first runs the Validate request (sudo -v) on the terminal, then this one with sudo -n,
 // which never prompts, and the secret on the standard input of the command. The secret goes into no argument and no

@@ -124,7 +124,8 @@ func TestHookSectionListsTheHooksOfTheStack(t *testing.T) {
 	send(m, toDetail...)
 	contains(t, m, "Webhooks", "h-a1b2c3d0", "h-a1b2c3d1")
 	contains(t, m, "h-a1b2c3d0  2026-01-02 03:04", "h-a1b2c3d1  -")
-	if strings.Contains(m.render(), "Maintenance window") {
+	// Below the navigation lines: the sub-tab line of Deployment names the Maintenance window page.
+	if body := strings.Join(strings.Split(m.render(), "\n")[sectionRow+2:], "\n"); strings.Contains(body, "Maintenance window") {
 		t.Fatalf("the trigger webhook gets the note about the window:\n%s", m.render())
 	}
 }
@@ -136,7 +137,7 @@ func TestHookSectionStates(t *testing.T) {
 		want    string
 	}{
 		{"no hooks", hookStackFor(hookRunning, nil, "webhook"), "No webhook for this stack."},
-		{"no receiver", hookStackFor(HookServiceInfo{}, nil, "webhook"), "No webhook receiver is set up. Set it up under Settings, Webhooks."},
+		{"no receiver", hookStackFor(HookServiceInfo{}, nil, "webhook"), "No webhook receiver is set up. Set it up under Deployment > Webhooks."},
 		{"window", hookStackFor(hookRunning, oneHook, "window"), "a hook acts only with the trigger Polling or Webhook only"},
 		{"default trigger is the window", hookStackFor(hookRunning, nil, ""), "The update trigger is Maintenance window"},
 	} {

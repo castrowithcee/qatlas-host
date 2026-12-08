@@ -8,14 +8,14 @@ import (
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 )
 
-// The purpose area Deployment is shown or hidden as a whole. Hiding it only takes its screens out of the interface:
-// the stacks, runs and containers areas and the Settings tabs of the deploy service instances. No service stops
+// The purpose area Deployment is shown or hidden as a whole. Hiding it only takes it and its screens out of the
+// interface: Stacks, Runs, Containers, Proposals and the settings of the deploy service instances. No service stops
 // and nothing is removed. The choice is the file only root writes (see DeploySetup); without a deploy setup in the
 // model, as in tests of other screens, Deployment is always shown.
 
-// deployAreas are the areas that belong to Deployment, the stack detail among them; deployPages are its Settings tabs.
+// deployAreas are Deployment and its screens, the stack detail among them; deployPages are its Settings pages.
 var (
-	deployAreas = []kittui.AreaID{areaStacks, areaRuns, areaContainers, areaDetail}
+	deployAreas = []kittui.AreaID{areaDeployment, areaStacks, areaRuns, areaContainers, areaProposals, areaDetail}
 	deployPages = []settingsPage{pageCreds, pageWindow, pageNotify, pageHooks, pageBackups}
 )
 
@@ -47,27 +47,23 @@ func (m *Model) readChoice() {
 	}
 }
 
-// startArea reads the choice and shows the area the interface starts in, when it is shown.
+// startArea reads the choice and shows the area the interface starts in on its first sub-tab, when it is shown.
 func (m *Model) startArea(id kittui.AreaID) {
 	m.readChoice()
-	if slices.ContainsFunc(m.shownAreas(), func(a kittui.Area) bool { return a.ID == id }) {
-		m.area = id
+	for _, a := range m.shownAreas() {
+		switch {
+		case a.ID != id:
+		case len(a.Tabs) > 0:
+			m.area = screenOf(id, a.Tabs[0].ID)
+		default:
+			m.area = id
+		}
 	}
 }
 
-// filterAreas takes the hidden areas and Settings tabs out of as, in place of a copy of the full list.
+// filterAreas takes the hidden areas out of as.
 func (m *Model) filterAreas(as []kittui.Area) []kittui.Area {
-	out := make([]kittui.Area, 0, len(as))
-	for _, a := range as {
-		if m.areaHidden(a.ID) {
-			continue
-		}
-		if a.ID == areaSettings {
-			a.Tabs = slices.DeleteFunc(slices.Clone(a.Tabs), func(t kittui.Tab) bool { return m.pageHidden(settingsPage(t.ID)) })
-		}
-		out = append(out, a)
-	}
-	return out
+	return slices.DeleteFunc(as, func(a kittui.Area) bool { return m.areaHidden(a.ID) })
 }
 
 // shownAreas are the areas of the tab line.

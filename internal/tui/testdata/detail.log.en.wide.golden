@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                                                              all containers
   demo-stack-app-1 app started on port 8080                                                                             
@@ -8,7 +9,6 @@
   demo-stack-app-1 GET /health 200                                                                                      
   demo-stack-db-1  checkpoint complete                                                                                  
   demo-stack-app-1 token is ***                                                                                         
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -7,21 +7,28 @@
 # The icons of the tab line in the default setting (unicode), which the pane's UTF-8 locale draws; an icon
 # stands before the name.
 tui_icon_overview='◉'
-tui_icon_stacks='▤'
-tui_icon_runs='▶'
-tui_icon_settings='⚙'
-tui_icon_containers='▦'
+tui_icon_host='◎'
+tui_icon_security='▣'
+tui_icon_network='◌'
+tui_icon_deployment='▤'
+tui_icon_platform='⚙'
 
-# tui_subtab_click clicks the text $1 on the sub-tab line, the line under the area tab line; the usage line may
-# stand between the header and the tab line. $2 names the line in the failure. Columns count as in tui_click.
-tui_subtab_click() {
-	cell=$(tui_screen | LC_ALL=C awk -v t="$1" -v tab="$tui_icon_overview " '
-		under { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }
-		index($0, tab) { under = 1 }')
-	[ -n "$cell" ] || fail "cannot click the $2 '$1', it is not on the sub-tab line: $(tui_screen)"
+# tui_line_click clicks the text $2 on the line $1 rows under the main point line (0 is that line, 1 the sub-tab
+# line, 2 the section line of the stack detail); the usage line may stand between the header and the main point
+# line. $3 names the line in the failure. Columns count as in tui_click.
+tui_line_click() {
+	cell=$(tui_screen | LC_ALL=C awk -v t="$2" -v d="$1" -v tab="$tui_icon_overview " '
+		!n && index($0, tab) { n = NR }
+		n && NR == n + d { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 1, NR }; exit }')
+	[ -n "$cell" ] || fail "cannot click the $3 '$2', it is not on its line: $(tui_screen)"
 	set -- $cell
 	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
 	sleep 0.4
+}
+
+# tui_subtab_click clicks the text $1 on the sub-tab line, the line under the main point line. $2 names it.
+tui_subtab_click() {
+	tui_line_click 1 "$1" "$2"
 }
 
 # tui_area_marked tells whether the marked row of the open menu holds the area title matched by the pattern $1; the
@@ -42,59 +49,145 @@ tui_menu_open() {
 	tui_screen | grep -qE 'All areas|Alle Bereiche'
 }
 
-# tui_area opens the area $1 (overview, stacks, runs, settings, containers, proposals, network or system) from the menu: m
-# opens it with the mark on the open area, Home goes to its first row and Down walks to the title, in English or
-# German. Enter on an area with pages would only fold it, so there the mark moves on to its first page, which the
-# menu shows unfolded, and Enter opens that page. In the stack detail the menu shows the area the detail was opened
-# from with the pages of the detail, and choosing one of them stays in the detail. So an area without pages of its own
-# that shows a triangle is reached by leaving the detail with Escape and walking to it again. The menu must be gone
-# afterwards, and the focus ends in the content.
-tui_area() {
+# tui_place sets the icon, the title and the sub-tab title of the place $1, which is overview, security, network or
+# main/page: host/
+# users, groups, folders, proposals, changes, log, updates, stations or services; deployment/ stacks, runs,
+# containers, proposals, creds, window, notify, hooks or backups; platform/ general, schedule, hostnotify, storage
+# or areas. The titles are those of the language on the screen: the main point line shows Übersicht in German.
+tui_place() {
+	tp_de=
+	tui_has "$tui_icon_overview Übersicht" && tp_de=1
+	tp_page=${1#*/}
 	case $1 in
-	overview) ta_title='Overview|Übersicht' ta_pages= ;;
-	stacks) ta_title='Stacks' ta_pages= ;;
-	runs) ta_title='Runs|Läufe' ta_pages= ;;
-	settings) ta_title='Settings|Einstellungen' ta_pages=1 ;;
-	containers) ta_title='Containers|Container' ta_pages= ;;
-	proposals) ta_title='Proposals|Vorschläge' ta_pages= ;;
-	network) ta_title='Network|Netzwerk' ta_pages= ;;
-	system) ta_title='System' ta_pages=1 ;;
-	*) fail "tui_area: unknown area '$1'" ;;
+	overview) tp_icon=$tui_icon_overview tp_title='Overview|Übersicht' tp_page= ;;
+	security) tp_icon=$tui_icon_security tp_title='Security|Sicherheit' tp_page= ;;
+	network) tp_icon=$tui_icon_network tp_title='Network|Netzwerk' tp_page= ;;
+	host/*) tp_icon=$tui_icon_host tp_title=Host ;;
+	deployment/*) tp_icon=$tui_icon_deployment tp_title=Deployment ;;
+	platform/*) tp_icon=$tui_icon_platform tp_title='Platform|Plattform' ;;
+	*) fail "tui_place: unknown place '$1'" ;;
 	esac
+	case $1 in
+	host/users) tp_sub='Users|Benutzer' ;;
+	host/groups) tp_sub='Groups|Gruppen' ;;
+	host/folders) tp_sub='Folders|Ordner' ;;
+	host/proposals | deployment/proposals) tp_sub='Proposals|Vorschläge' ;;
+	host/changes) tp_sub='Changes|Änderungen' ;;
+	host/log) tp_sub='Log|Protokoll' ;;
+	host/updates) tp_sub=Updates ;;
+	host/stations) tp_sub='Control stations|Leitstellen' ;;
+	host/services) tp_sub='Services|Dienste' ;;
+	deployment/stacks) tp_sub=Stacks ;;
+	deployment/runs) tp_sub='Runs|Läufe' ;;
+	deployment/containers) tp_sub='Containers|Container' ;;
+	deployment/creds) tp_sub='Credentials|Zugangsdaten' ;;
+	deployment/window) tp_sub='Maintenance window|Wartungsfenster' ;;
+	deployment/notify) tp_sub='Notifications|Benachrichtigungen' ;;
+	deployment/hooks) tp_sub=Webhooks ;;
+	deployment/backups) tp_sub=Backups ;;
+	platform/general) tp_sub='General|Allgemein' ;;
+	platform/schedule) tp_sub='Schedule|Zeitplan' ;;
+	platform/hostnotify) tp_sub='Host channels|Host-Kanäle' ;;
+	platform/storage) tp_sub='Storage|Speicher' ;;
+	platform/areas) tp_sub='Areas|Bereiche' ;;
+	overview | security | network) tp_sub= ;;
+	*) fail "tui_place: unknown place '$1'" ;;
+	esac
+	# The text to click: the title of the language on the screen.
+	tp_click_title=${tp_title%%|*} tp_click_sub=${tp_sub%%|*}
+	if [ -n "$tp_de" ]; then
+		tp_click_title=${tp_title##*|} tp_click_sub=${tp_sub##*|}
+	fi
+}
+
+# tui_area opens the place $1, see tui_place, by clicks on the main point line and the sub-tab line and leads the
+# focus into the content. A main point opens on the sub-tab it showed last, so the click on the sub-tab follows
+# at once. In the stack detail the click leaves the detail.
+tui_area() {
+	tui_place "$1"
+	tui_tab_click "$tp_icon"
+	# The sub-tab line below is that of the old main point until the click has drawn the new one. The active tab
+	# is marked by its style alone, so the line under the main point line tells which main point is shown.
+	tui_wait "${1%%/*}" 10 tui_main_shown
+	[ -z "$tp_page" ] || tui_subtab_click "$tp_click_sub" sub-tab
+	tui_send Down
+	sleep 0.3
+}
+
+# tui_page_shown tells whether the page $1 (containers or stacks) is shown, by the head row of its list in either
+# language: the selected sub-tab is marked by its style alone.
+tui_page_shown() {
+	case $1 in
+	containers) tui_screen | grep -qE 'NAME .*(UPTIME|LAUFZEIT)' ;;
+	stacks) tui_screen | grep -qE 'STACK .*(CURRENT|VERSION)' ;;
+	*) fail "tui_page_shown: unknown page '$1'" ;;
+	esac
+}
+
+# tui_main_shown tells whether the main point $1 (host, deployment or platform; any other has no sub-tabs) is
+# shown, by the line under the main point line: the sub-tab line of that main point, which names its first two
+# pages, or the rule under the main point line where the main point has no sub-tabs.
+tui_main_shown() {
+	case $1 in
+	host) tm_want='(Users|Benutzer) .*(Groups|Gruppen)' ;;
+	deployment) tm_want='Stacks .*(Runs|Läufe)' ;;
+	platform) tm_want='(General|Allgemein) .*(Schedule|Zeitplan)' ;;
+	*) tm_want='^─' ;;
+	esac
+	tui_screen | awk -v tab="$tui_icon_overview " '!n && index($0, tab) { n = NR; next } n { print; exit }' |
+		sed 's/^ *//' | grep -qE "$tm_want"
+}
+
+# tui_tab_click clicks the main point whose icon is $1, on its first letter: the icon is the same in both
+# languages, the title is not.
+tui_tab_click() {
+	cell=$(tui_screen | LC_ALL=C awk -v t="$1" -v tab="$tui_icon_overview " '
+		!n && index($0, tab) { n = NR }
+		n && NR == n { if (i = index($0, t)) { p = substr($0, 1, i - 1); gsub(/[\200-\277]/, "", p); print length(p) + 3, NR }; exit }')
+	[ -n "$cell" ] || fail "cannot click the main point with the icon '$1', it is not on the main point line: $(tui_screen)"
+	set -- $cell
+	tui_send -l "$(printf '\033[<0;%d;%dM\033[<0;%d;%dm' "$1" "$2" "$1" "$2")"
+	sleep 0.4
+}
+
+# tui_area_menu opens the place $1, see tui_place, from the menu: m opens it, Home goes to its first row and Down
+# walks to the title of the main point and then to the title of the sub-tab below it, both unfolded in the menu.
+# Enter chooses it. The menu must be gone afterwards, and the focus ends in the content. The detail of a stack
+# shows its sections for the Stacks entry, so the detail is left with Escape before.
+tui_area_menu() {
+	tui_place "$1"
 	tui_send m
 	tui_wait 'the menu' 10 tui_menu_open
-	tui_send Home
-	sleep 0.3
-	tui_walk_down "the area $1 in the menu" tui_area_marked "$ta_title"
-	if [ -z "$ta_pages" ] && tui_screen | tui_area_folded "$ta_title"; then
+	if [ "$tp_page" = stacks ] && tui_screen | grep -qE 'Stacks > '; then
 		tui_send Escape
 		sleep 0.5
 		tui_send Escape
 		sleep 0.5
 		tui_send m
 		tui_wait 'the menu' 10 tui_menu_open
-		tui_send Home
-		sleep 0.3
-		tui_walk_down "the area $1 in the menu after leaving the detail" tui_area_marked "$ta_title"
 	fi
-	[ -z "$ta_pages" ] || {
+	tui_send Home
+	sleep 0.3
+	tui_walk_down "the main point $1 in the menu" tui_area_marked "$tp_title"
+	if [ -n "$tp_page" ]; then
 		tui_send Down
 		sleep 0.3
-	}
+		tui_walk_down "the sub-tab $1 in the menu" tui_area_marked "$tp_sub"
+	fi
 	tui_send Enter
 	i=0
 	while tui_menu_open; do
 		i=$((i + 1))
-		[ "$i" -lt 20 ] || fail "the menu stays open after the choice of the area $1: $(tui_screen)"
+		[ "$i" -lt 20 ] || fail "the menu stays open after the choice of $1: $(tui_screen)"
 		sleep 0.25
 	done
-	# The choice leaves the focus on the tab line or the sub-tab line; down leads it into the content.
+	# The choice leaves the focus on the main point line or the sub-tab line; down leads it into the content.
 	tui_send Down
 	sleep 0.3
 }
 
-# tui_system_tab clicks the sub-tab $1 of the System area and leads the focus into its content.
-tui_system_tab() {
+# tui_page clicks the sub-tab $1 of the main point that is open and leads the focus into its content.
+tui_page() {
 	tui_subtab_click "$1" sub-tab
 	tui_send Down
 	sleep 0.3
@@ -156,6 +249,28 @@ tui_keep_engine() {
 	done
 	tui_screen | grep -qE '> Engine +│ system' || fail "the choice of the engine does not preselect system: $(tui_screen)"
 	tui_send F2
+}
+
+# tui_cursor_on_screen tells whether a list draws its cursor row; a list draws none while a line above it has the
+# focus. Only the rows under the rule below the navigation lines count: a navigation line with the focus starts
+# with the same mark.
+tui_cursor_on_screen() {
+	tui_screen | awk '!r && /^─/ { r = 1; next } r' | grep -qE '(^|[│║] )> '
+}
+
+# tui_cursor_shown waits up to ten seconds for the cursor row of a list.
+tui_cursor_shown() {
+	tui_wait 'the cursor row of the list' 10 tui_cursor_on_screen
+}
+
+# tui_cursor_gone waits up to ten seconds until no list draws its cursor row.
+tui_cursor_gone() {
+	i=0
+	while tui_cursor_on_screen; do
+		i=$((i + 1))
+		[ "$i" -lt 40 ] || fail "a list still draws its cursor row, so the focus did not leave it: $(tui_screen)"
+		sleep 0.25
+	done
 }
 
 # tui_wait waits up to $2 seconds for the text $1 on the screen and shows the screen when it does not appear.
@@ -327,21 +442,10 @@ tui_clear() {
 	tui_send BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace BSpace
 }
 
-# tui_detail_tab clicks the page $1 of the stack detail on its sub-tab line. The focus stays on that line, outside
-# the form of the page.
+# tui_detail_tab clicks the page $1 of the stack detail on its section line, the third line under the main point
+# line. The focus stays on that line, outside the form of the page.
 tui_detail_tab() {
-	tui_subtab_click "$1" page
-}
-
-# tui_subtab opens the sub-tab of the Settings area that is named $1, whatever page was open, and leads the focus
-# into its content. Opening the area puts the focus in the content, so the sub-tab line is not focused and
-# draws no mark before its first tab. The name is clicked, as the page stands where only spaces precede it.
-tui_subtab() {
-	tui_area settings
-	sleep 0.4
-	tui_subtab_click "$1" sub-tab
-	tui_send Down
-	sleep 0.3
+	tui_line_click 2 "$1" page
 }
 
 # tui_key_generate runs the form of the deploy key view and chooses to generate; the question is answered with y,

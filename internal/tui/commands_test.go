@@ -39,12 +39,12 @@ func commandStates() []commandState {
 	for area, backend := range map[string]func() *fakeBackend{"settings": settingsBackend, "system": demoBackend} {
 		for _, page := range []int{1, 2} {
 			keys := append([]string{"go:" + area, "up"}, slices.Repeat([]string{"right"}, page)...)
-			// The window page of Settings is a form: down gives it the text focus.
-			text := area == "settings" && page == 2
+			// The schedule page of Platform is a form: down gives it the text focus.
+			text := area == "settings" && page == 1
 			states = append(states, commandState{"page " + area + "/" + string(rune('0'+page)), backend, append(keys, "down"), text})
 		}
 	}
-	// The file browser of System > Folders and the preview of a text file, over the invented tree.
+	// The file browser of Host > Folders and the preview of a text file, over the invented tree.
 	browser := []string{"go:system", "esc", "right", "right", "down"}
 	preview := slices.Clone(browser)
 	for _, name := range []string{"etc", "demo-app", "app.yaml"} {
@@ -75,7 +75,7 @@ func release(ms ...*Model) {
 func commandModel(t *testing.T, lang i18n.Lang, st commandState) *Model {
 	t.Helper()
 	m := newTestModel(t, lang, st.backend(), wideWidth, 30)
-	// System > Folders and the stack folders browse the invented trees, not the machine.
+	// Host > Folders and the stack folders browse the invented trees, not the machine.
 	fakeHostFolders(m, 1)
 	fakeStackFiles(m)
 	if st.name == "stack diff" {
@@ -192,12 +192,17 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 // An area opens as its tab does, and the line is closed for the screen it opens.
 func TestAreaCommandOpensTheArea(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
-	runCommand(m, "runs")
+	runCommand(m, "deployment runs")
 	if m.cmdline != nil || m.area != areaRuns {
 		t.Fatalf("area %s, command line open %v", m.area, m.cmdline != nil)
 	}
-	runCommand(m, "stacks")
-	if m.area != areaStacks {
+	runCommand(m, "host")
+	if m.area != areaSystem {
+		t.Fatalf("area %s", m.area)
+	}
+	// An area opens on the page it showed last.
+	runCommand(m, "deployment")
+	if m.area != areaRuns {
 		t.Fatalf("area %s", m.area)
 	}
 }
@@ -206,7 +211,7 @@ func TestAreaCommandOpensTheArea(t *testing.T) {
 func TestUnavailableCommandNamesTheNextStep(t *testing.T) {
 	m := newTestModel(t, i18n.English, demoBackend(), wideWidth, 30)
 	runCommand(m, "rollback")
-	if m.cmdline == nil || !strings.Contains(m.render(), "rollback: open the area Runs first") {
+	if m.cmdline == nil || !strings.Contains(m.render(), "rollback: open Deployment > Runs first") {
 		t.Fatalf("no refusal:\n%s", m.render())
 	}
 	send(m, "esc")
@@ -214,7 +219,7 @@ func TestUnavailableCommandNamesTheNextStep(t *testing.T) {
 	send(m, "esc")
 	m = newTestModel(t, i18n.German, demoBackend(), wideWidth, 30)
 	runCommand(m, "zurücksetzen")
-	if !strings.Contains(m.render(), "zurücksetzen: öffne zuerst den Bereich Läufe") {
+	if !strings.Contains(m.render(), "zurücksetzen: öffne zuerst Deployment > Läufe") {
 		t.Fatalf("no German refusal:\n%s", m.render())
 	}
 }
@@ -257,7 +262,7 @@ func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
 		found       bool
 	}{
 		{"update stacks", "update stacks", true}, {"do update stacks", "update stacks", true},
-		{"go update stacks", "update stacks", false}, {"go runs", "runs", true}, {"do runs", "runs", false},
+		{"go update stacks", "update stacks", false}, {"go deployment runs", "deployment runs", true}, {"do deployment runs", "deployment runs", false},
 		{"go doctor", "doctor", true}, {"do wrap lines", "wrap lines", true}, {"go wrap lines", "wrap lines", false},
 	} {
 		send(m, ":")
@@ -273,12 +278,13 @@ func TestCommandsCarryAKindAndThePrefixFilters(t *testing.T) {
 }
 
 // Every sub-tab is a go target that opens its page, with no key in its key column, and only while its area is
-// shown. English covers the Settings area and German the System area, so each page is run once in one language.
+// shown. Every area is run in both languages.
 func TestSubTabCommandsOpenThePage(t *testing.T) {
 	for _, tc := range []struct {
 		lang i18n.Lang
 		area kittui.AreaID
-	}{{i18n.English, areaSettings}, {i18n.German, areaSystem}, {i18n.German, areaSettings}, {i18n.English, areaSystem}} {
+	}{{i18n.English, areaHost}, {i18n.German, areaHost}, {i18n.English, areaDeployment}, {i18n.German, areaDeployment},
+		{i18n.English, areaPlatform}, {i18n.German, areaPlatform}} {
 		for _, a := range areas() {
 			if a.ID != tc.area {
 				continue
@@ -294,16 +300,33 @@ func TestSubTabCommandsOpenThePage(t *testing.T) {
 				if c.Name == "" || c.Kind != kittui.CommandGo || c.Action != "" {
 					t.Fatalf("%s %s: command %+v", a.ID, tab.ID, c)
 				}
+				drain(m, m.enter(areaOverview))
 				runCommand(m, "go "+c.Name)
 				if m.cmdline == nil {
 					t.Fatalf("%q ran from outside its area", c.Name)
 				}
 				send(m, "esc")
-				drain(m, m.enter(a.ID))
+				drain(m, m.enterArea(a.ID))
 				runCommand(m, "go "+c.Name)
 				if m.cmdline != nil || m.activeTab() != tab.ID {
 					t.Errorf("%q: line open %v, tab %q, want %q", c.Name, m.cmdline != nil, m.activeTab(), tab.ID)
 				}
+			}
+		}
+	}
+}
+
+// No command opens a main point of the tab line that no longer exists: a page is named after its area.
+func TestNoCommandNamesAFormerMainPoint(t *testing.T) {
+	former := []string{"stacks", "runs", "läufe", "containers", "container", "proposals", "vorschläge", "settings", "einstellungen", "system"}
+	for _, lang := range []i18n.Lang{i18n.English, i18n.German} {
+		m := newTestModel(t, lang, demoBackend(), wideWidth, 30)
+		for _, c := range m.commands() {
+			if c.Kind != kittui.CommandGo || c.Area == "" {
+				continue
+			}
+			if first, _, _ := strings.Cut(c.Name, " "); slices.Contains(former, first) {
+				t.Errorf("%q names a former main point", c.Name)
 			}
 		}
 	}

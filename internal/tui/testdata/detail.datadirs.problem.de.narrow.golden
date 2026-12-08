@@ -1,6 +1,7 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
- (Übersicht)Update-Regeln Backup Compose Prüfung        
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
+  ▸Übersicht Update-Regeln Backup Compose Prüfung       
 ────────────────────────────────────────────────────────
   Datenordner anlegen                                   
                                                         
@@ -19,7 +20,6 @@
            ╭───────────────────────────────────────────╮
   Modus    │ 0750                                      │
            ╰───────────────────────────────────────────╯
-                                                        
                                                         
                                                         
                                                         

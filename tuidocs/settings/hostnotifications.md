@@ -2,7 +2,7 @@
 title: Host channels
 order: 7
 keywords: [host, channels, vault, passphrase, recovery key, locked, notifications, webhook, slack, telegram, smtp, events, test]
-screens: ["settings/hostnotifications", "title:title.vaultsetup", "title:title.vaultunlock", "title:title.vaultchange"]
+screens: ["platform/hostnotifications", "title:title.vaultsetup", "title:title.vaultunlock", "title:title.vaultchange"]
 ---
 # Host channels
 
@@ -10,8 +10,8 @@ This tab lists the notification channels of the host itself. They belong to the 
 
 - {up} and {down} choose a channel.
 - {new} adds a channel, {edit} changes the chosen one, {test} sends one test message through it and {delete} removes it with its stored secrets. The forms and questions are those of Notifications, and so is the rule for when a message is sent: important events at once, the rest collected for 5 minutes into one table, a webhook one message per event.
-- Besides the events of Notifications, a channel of the host can select reboot-required, change-taken-back, oom-killed, service-failed and service-recovered. reboot-required: the host needs a restart to use updates that are already installed; it is sent once for each time the host needs one, with the packages that ask for it. Restart the host on System, Updates. change-taken-back: a change made with a deadline was not confirmed from a new login in time and was taken back; it is sent at once, as is the message that taking it back failed. oom-killed: the kernel ended a program because the memory was full, with the time, the program and the service it ran in. service-failed: a system service is in the failed state; service-recovered: it is not failed any more. These three are sent at once, also to a channel that otherwise collects, and the Overview shows them until they are over. A channel that received every event before still receives every event, these included.
-- Without root, the question shows the `sudo qhost notify` command that runs. A proposal of an agent for a channel of the host is approved on System, Proposals.
+- Besides the events of Notifications, a channel of the host can select reboot-required, change-taken-back, oom-killed, service-failed and service-recovered. reboot-required: the host needs a restart to use updates that are already installed; it is sent once for each time the host needs one, with the packages that ask for it. Restart the host on Host > Updates. change-taken-back: a change made with a deadline was not confirmed from a new login in time and was taken back; it is sent at once, as is the message that taking it back failed. oom-killed: the kernel ended a program because the memory was full, with the time, the program and the service it ran in. service-failed: a system service is in the failed state; service-recovered: it is not failed any more. These three are sent at once, also to a channel that otherwise collects, and the Overview shows them until they are over. A channel that received every event before still receives every event, these included.
+- Without root, the question shows the `sudo qhost notify` command that runs. A proposal of an agent for a channel of the host is approved on Host > Proposals.
 - {reload} reads the list again.
 
 The secret parts of a channel are hidden and never shown again.

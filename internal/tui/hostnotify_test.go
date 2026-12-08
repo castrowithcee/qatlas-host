@@ -12,7 +12,7 @@ import (
 )
 
 // The way to the page of the host channels: the last sub-tab, reached by left from the first.
-var toHostNotify = keys("go:settings", "up", "left", "left", "left", "down") // Areas is the last tab, Storage and Host channels the ones before
+var toHostNotify = keys("tab:platform/hostnotifications", "down")
 
 func hostChannelBackend() *fakeBackend {
 	b := settingsBackend()
@@ -42,7 +42,7 @@ func TestHostChannelsPageListsOnlyTheChannelsOfTheHost(t *testing.T) {
 func TestHostChannelsPageDoesNotKeepTheListOfAnInstancePage(t *testing.T) {
 	m := newSettingsModel(t, hostChannelBackend())
 	send(m, toNotify...)
-	send(m, "up", "right", "right", "right") // hooks, backups, host channels
+	send(m, "tab:platform/hostnotifications")
 	contains(t, m, "host-hook")
 	if strings.Contains(m.render(), "ops-hook") {
 		t.Fatalf("the host page shows the channels read for the instance page:\n%s", m.render())

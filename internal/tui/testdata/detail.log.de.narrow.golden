@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   demo-stack                                                      alle Container
   demo-stack-app-1 app started on port 8080                                     
@@ -8,7 +9,6 @@
   demo-stack-app-1 GET /health 200                                              
   demo-stack-db-1  checkpoint complete                                          
   demo-stack-app-1 token is ***                                                 
-                                                                                
                                                                                 
                                                                                 
                                                                                 

@@ -1,15 +1,15 @@
 ◆ qhost                                              ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+ (Stacks)Runs Containers Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      STATE     FINDINGS               
       ─────────────────────────────────────────────────────────────             
 > [ ] demo-stack   1.4.2        1.5.0          deployed  1 warning              
-  [ ] mail-relay   3.1          up to date     pending   none                   
-  [ ] ol╔═ check all ══════════════════════════════════════════════════╗        
-  [ ] ph║ ⚠ Ask the registries now about all stacks?                   ║        
-  [ ] we║                                                              ║        
-  [ ] wi║ This asks the registries of the images, so the requests      ║        
-        ║ leave the host. Asks the registries for newer image versions ║        
+  [ ] ma╔═ check all ══════════════════════════════════════════════════╗        
+  [ ] ol║ ⚠ Ask the registries now about all stacks?                   ║        
+  [ ] ph║                                                              ║        
+  [ ] we║ This asks the registries of the images, so the requests      ║        
+  [ ] wi║ leave the host. Asks the registries for newer image versions ║        
         ║ now. This can take minutes and changes nothing in the        ║        
         ║ stacks.                                                      ║        
         ║ $ sudo qhost stack updates --refresh --output json           ║        

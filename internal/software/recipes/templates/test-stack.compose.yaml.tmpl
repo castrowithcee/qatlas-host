@@ -1,0 +1,9 @@
+# Written by qhost.
+name: test-stack
+services:
+  app:
+    image: ${IMAGE}
+    restart: unless-stopped
+    environment:
+      GREETING: ${GREETING}
+      TOKEN: ${TOKEN:-}

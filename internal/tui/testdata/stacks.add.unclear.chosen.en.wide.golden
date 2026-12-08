@@ -1,5 +1,6 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Start a git repository in /srv/files-example and take it over?                                                      
                                                                                                                         
@@ -20,5 +21,4 @@
   Unclear files (2), data or a secret may be in them                                                                    
     They stay out unless you choose them; choosing replans the folder. A chosen file with secret content is still       
     checked before anything is pushed.                                                                                  
-    [x] demo/acme.json: writable-file                                                                                   
-y yes, do it  w with a remote  c choose files  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll  20/41
+y yes, do it  w with a remote  c choose files  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll  19/41

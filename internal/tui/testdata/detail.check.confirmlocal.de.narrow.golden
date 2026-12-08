@@ -1,24 +1,24 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
-   Übersicht   Update-Regeln   Backup   Compose  (Prüfung)                      
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+   Übersicht   Update-Regeln   Backup   Compose   ▸Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Prüfung eines Stacks                                                          
                                                                                 
   Prüfung des Stacks demo-stack. Update-Regeln, Backup und Compose-Dateien      
-  bleiben unverändert.                                                          
-        ╔═ Prüfung eines Stacks ═══════════════════════════════════════╗        
-        ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║═══════╗
-> Contai║                                                              ║     ▾ ║
-        ║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║═══════╝
-        ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║alle    
-        ║ Vergleich bei der nächsten Übernahme.                        ║        
-        ║ check.containers: true -> false                              ║───────╮
-  HTTP-P║                                                              ║     ▾ │
-        ║ [ ja, ausführen ]  [ enter abbrechen ]                       ║───────╯
-        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╮
-  Adress╚══════════════════════════════════════════════════════════════╝       │
-                             ╰─────────────────────────────────────────────────╯
-  …                                                                             
+  bleibe╔═ Prüfung eines Stacks ═══════════════════════════════════════╗        
+        ║ ⚠ Die Prüfung des Stacks demo-stack speichern?               ║        
+        ║                                                              ║═══════╗
+> Contai║ Im lokalen Stack-Ordner entsteht ein Commit mit den neuen    ║     ▾ ║
+        ║ Einstellungen. Die Prüfung wirkt beim nächsten Deploy, der   ║═══════╝
+        ║ Vergleich bei der nächsten Übernahme.                        ║alle    
+        ║ check.containers: true -> false                              ║        
+        ║                                                              ║───────╮
+  HTTP-P║ [ ja, ausführen ]  [ enter abbrechen ]                       ║     ▾ │
+        ║ y ja, ausführen  n/esc/enter abbrechen                       ║───────╯
+  …     ╚══════════════════════════════════════════════════════════════╝        
+                                                                                
+                                                                                
                                                                                 
 [ F2 speichern ]  [ esc Verwerfen ]                                             
 ? Hilfe  k Aktionen                                                             

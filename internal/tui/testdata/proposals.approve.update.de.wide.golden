@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   ⚠ Begründung: „The new major version fixes the export we need.“ Vorschlag p-0030 freigeben und den Stack demo-stack   
     auf diese Version aktualisieren?                                                                                    
@@ -19,7 +20,6 @@
     Release Notes: https://example.invalid/app/releases                                                                 
                                                                                                                         
     $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 --confirm --output json                                
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

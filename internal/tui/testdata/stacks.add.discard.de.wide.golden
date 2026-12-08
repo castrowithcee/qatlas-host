@@ -1,13 +1,13 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Stack-Ordner hinzufügen                                                                                               
                                                                                                                         
          ╔═════════════════════════════════════════════════════════════════════════════════════════════════════════════╗
 > Ordner ║ /srv/stacks-example_                                                                                        ║
          ╚═════════════════════════════════════════════════════════════════════════════════════════════════════════════╝
-         absoluter Pfad; er wird nur geprüft, vor den Fragen ändert sich nichts                                         
-                            ╔═ Änderungen verwerfen ═══════════════════════════════════════╗                            
+         absoluter Pfad; er ╔═ Änderungen verwerfen ═══════════════════════════════════════╗                            
                             ║ ⚠ Die Änderungen an diesem Formular verwerfen?               ║                            
                             ║                                                              ║                            
                             ║ Die Änderungen, die Sie hier gemacht haben, gehen verloren.  ║                            

@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   rollback                                                                                                        p-0030
@@ -8,22 +9,21 @@
                                                                                                                         
   from       ana (1001)                                                                                                 
   submitted  10-30 18:00                                                                                                
-  expires    11-13 18:00                                                                                                
-  state      open           ╔═ Approve a proposal ═════════════════════════════════════════╗                            
-                            ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
-  Proposed                  ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
-    stack: demo             ║   back? It is pinned afterwards.                             ║                            
-    update run: r-0001      ║                                                              ║                            
-                            ║ Yes runs the command shown. It marks the proposal as         ║                            
-  Effect if applied now     ║ approved and then sets the stack back with the data handling ║                            
-    The stack demo would go ║ you chose, the way qhost stack rollback does. It refuses and ║                            
-    These versions would be ║ applies nothing if the proposal or the way back is not the   ║                            
-       APP_VERSION: 2.0.0 ->║ one you see. The result is kept on the proposal.             ║                            
-       DB_VERSION: 16.2 -> 1║ Restore data: the stack is stopped, its current data is      ║                            
-    Afterwards the stack is ║ backed up if it has backup rules, and the backup of that     ║ves it on until you release 
-    it.                     ║ update is put back.                                          ║                            
-    You choose what happens ║ !! Restoring discards everything written to the data since   ║none is preselected.        
-                            ║ that update. This cannot be undone.                          ║                            
+  expires    11-13 18:00    ╔═ Approve a proposal ═════════════════════════════════════════╗                            
+  state      open           ║ ⚠ Why proposed: “The update of the demo app broke the        ║                            
+                            ║   login.” Approve proposal p-0030 and set the stack demo     ║                            
+  Proposed                  ║   back? It is pinned afterwards.                             ║                            
+    stack: demo             ║                                                              ║                            
+    update run: r-0001      ║ Yes runs the command shown. It marks the proposal as         ║                            
+                            ║ approved and then sets the stack back with the data handling ║                            
+  Effect if applied now     ║ you chose, the way qhost stack rollback does. It refuses and ║                            
+    The stack demo would go ║ applies nothing if the proposal or the way back is not the   ║                            
+    These versions would be ║ one you see. The result is kept on the proposal.             ║                            
+       APP_VERSION: 2.0.0 ->║ Restore data: the stack is stopped, its current data is      ║                            
+       DB_VERSION: 16.2 -> 1║ backed up if it has backup rules, and the backup of that     ║                            
+    Afterwards the stack is ║ update is put back.                                          ║ves it on until you release 
+    it.                     ║ !! Restoring discards everything written to the data since   ║                            
+    You choose what happens ║ that update. This cannot be undone.                          ║none is preselected.        
                             ║ $ sudo qhost proposal approve p-0030 --fingerprint fp-p-0030 ║                            
                             ║   --restore-data --confirm --output json                     ║                            
                             ║                                                              ║                            

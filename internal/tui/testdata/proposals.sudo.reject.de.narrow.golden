@@ -1,5 +1,6 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  ‹+3 Einstellungen Container[Vorschläge]System +1›     
+  Übersicht Host Sicherheit[Deployment]Plattform        
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
   Vorschlag ablehnen                                    
                                                         
@@ -8,7 +9,6 @@
         ╚══════════════════════════════════════════════╝
         optional, höchstens 300 Zeichen; der Einreicher 
         liest ihn mit qhost proposal show               
-                                                        
                                                         
                                                         
                                                         

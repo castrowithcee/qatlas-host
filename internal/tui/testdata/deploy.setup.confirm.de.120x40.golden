@@ -1,10 +1,10 @@
 ◆ qhost                                                                                                                 
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Der Deploy-Dienst ist noch nicht eingerichtet. Er rollt deine Stacks aus und hält sie aktuell, läuft als eigener      
   Systembenutzer getrennt vom Host-Dienst und hat Zugriff auf Docker. O richtet ihn ein; auf der Kommandozeile: sudo    
   qhost deploy-service setup                                                                                            
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

@@ -247,7 +247,7 @@ func TestTheRunsListTakesTheRowUnderThePointer(t *testing.T) {
 func TestASubtabClickShowsItsPageAndTheListTakesTheRowUnderThePointer(t *testing.T) {
 	m := newSettingsModel(t, settingsBackend())
 	m.mouseOn = true
-	send(m, "go:settings")
+	send(m, "go:stacks")
 	x, y := cellOf(t, m, "Credentials")
 	clickAt(m, x, y)
 	if m.set.page != pageCreds {
@@ -309,8 +309,8 @@ func TestOnlyTheHelpTakesClicksAndTheWheelWhileItIsOpen(t *testing.T) {
 	if m.area != areaStacks || m.helpOpen {
 		t.Fatalf("a click outside did not just close the help: area %s, open %v", m.area, m.helpOpen)
 	}
-	// The start page is short; the wheel needs a screen it does not fit on.
-	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: 14})
+	// The start page is short; the wheel needs a screen it does not fit on, with room for the help as an overlay.
+	m.Update(tea.WindowSizeMsg{Width: wideWidth, Height: 15})
 	send(m, "?")
 	m.render()
 	before := m.render()

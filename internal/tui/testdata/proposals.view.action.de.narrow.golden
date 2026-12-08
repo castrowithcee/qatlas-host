@@ -1,5 +1,6 @@
 ◆ qhost                                                     v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen Container[Vorschläge]System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe Container(Vorschläge)| Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                                   [ N ablehnen ] [ A freigeben ]
   Stack-Aktion                                                            p-0024
@@ -20,5 +21,4 @@
     unverändert weiter. Ein Lauf, der den Stack schon gestoppt hat oder weiter  
     ist, wird ZURÜCKGEROLLT: Seine Daten werden aus dem Backup des Laufs        
     wiederhergestellt, und ein Commit, der den Stack-Ordner zurücksetzt, wird in
-    den Branch gepusht. Dieser Commit gilt als gescheitert, darum startet dafür 
-esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            19/21
+esc Zurück  m Menü  R Neu laden  q Beenden  ? Hilfe  k Aktionen            18/21

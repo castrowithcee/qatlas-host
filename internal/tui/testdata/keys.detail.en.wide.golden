@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
@@ -39,9 +40,8 @@
 │ A grant applies to║                                                                              ║                   │
 │ No grants for this║ Everywhere                                                                   ║                   │
 ╰───────────────────║   ?/F9       help                Opens the help with topics and the keys of  ║───────────────────╯
-╭─ Backups ─────────║                                  this screen.                                ║───────────────────╮
-│ 20261030T140100Z-0║ 1-18 of 25                                                                   ║                   │
-│   10-30 14:01  12.║                                                                              ║                   │
-│ 20261023T031000Z-4║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
-│   10-23 03:10  11.╚══════════════════════════════════════════════════════════════════════════════╝                   │
+╭─ Backups ─────────║ 1-17 of 25                                                                   ║───────────────────╮
+│ 20261030T140100Z-0║                                                                              ║                   │
+│   10-30 14:01  12.║ enter run  / search  esc/k close                                ↑ up  ↓ down ║                   │
+│ 20261023T031000Z-4╚══════════════════════════════════════════════════════════════════════════════╝                   │
 e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

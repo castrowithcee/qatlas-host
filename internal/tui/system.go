@@ -16,8 +16,7 @@ import (
 )
 
 // areaSystem holds the users, groups, files and folder permissions of the host. It reads them from the account files
-// and the file system of the host, not over a service, so it works while the deploy service is not set up; it is
-// the last area so the keys of the others stay.
+// and the file system of the host, not over a service, so it works while the deploy service is not set up.
 const areaSystem kittui.AreaID = "system"
 
 // systemPage is one page of the System area, shown under its sub-tab.
@@ -53,7 +52,7 @@ var systemPages = []systemEntry{
 	{pageServices, textPageServices},
 }
 
-// systemTabs are the sub-tabs of the System area.
+// systemTabs are the sub-tabs of the System screen, the area Host.
 func systemTabs() []kittui.Tab {
 	tabs := make([]kittui.Tab, len(systemPages))
 	for i, p := range systemPages {
@@ -288,16 +287,6 @@ func (m *Model) selectSystemTab(id kittui.TabID) tea.Cmd {
 		m.sys.page, m.sys.changes = page, nil
 		return m.showSystemPage()
 	})
-}
-
-// stepSystemTab shows the sub-tab step places after the one shown, with wrap-around.
-func (m *Model) stepSystemTab(step int) tea.Cmd {
-	for _, a := range areas() {
-		if a.ID == areaSystem {
-			return m.selectSystemTab(kittui.StepTab(a, kittui.TabID(m.sys.page), step))
-		}
-	}
-	return nil
 }
 
 // systemInput is the input focus of the System area.

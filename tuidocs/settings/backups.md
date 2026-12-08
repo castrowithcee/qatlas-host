@@ -2,7 +2,7 @@
 title: Backups
 order: 6
 keywords: [backups, host, switch off, switch on, rollback, automatic]
-screens: ["settings/backups", "title:title.hostbackups"]
+screens: ["deployment/backups", "title:title.hostbackups"]
 ---
 # Backups
 

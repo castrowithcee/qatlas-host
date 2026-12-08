@@ -56,10 +56,10 @@ func TestPrefsWithAStoredAreaBindingLoadWithoutWarning(t *testing.T) {
 		t.Fatal(err)
 	}
 	path := filepath.Join(t.TempDir(), "tui.yaml")
-	if err := os.WriteFile(path, []byte("start: runs\nkeys:\n  area: \"1\"\n"), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte("start: deployment\nkeys:\n  area: \"1\"\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if got, warnings := uiprefs.Load(path, schema); len(warnings) != 0 || got.Start != "runs" {
+	if got, warnings := uiprefs.Load(path, schema); len(warnings) != 0 || got.Start != "deployment" {
 		t.Fatalf("start %q, warnings %v", got.Start, warnings)
 	}
 }

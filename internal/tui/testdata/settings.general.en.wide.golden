@@ -1,13 +1,13 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs  [⚙ Settings]  ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
- (General)Credentials Schedule Maintenance window Notifications Webhooks Backups Host channels Storage Areas            
+   ◉ Overview   ◎ Host   ▣ Security   ▤ Deployment  [⚙ Platform]                                                        
+  (General)  Schedule   Host channels   Storage   Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                          ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
 > Theme                  ║ terminal                                                                                  ▾ ║
                          ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
                          the colors of the interface                                                                    
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
-  Start area             │ Stacks                                                                                    ▾ │
+  Start area             │ Deployment                                                                                ▾ │
                          ╰─────────────────────────────────────────────────────────────────────────────────────────────╯
                          ╭─────────────────────────────────────────────────────────────────────────────────────────────╮
   Language               │ English                                                                                   ▾ │

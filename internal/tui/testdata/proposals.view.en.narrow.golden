@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks Runs Settings Containers[Proposals]System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs Containers(Proposals)| Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
                                                       [ N reject ] [ A approve ]
   stack folder                                                            p-0005
@@ -20,5 +21,4 @@
                                                                                 
     folder: /srv/files-example                                                  
     case: files (files without a repository; a first commit takes the listed    
-    files)                                                                      
-esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  19/51
+esc back  m menu  R reload  q quit  ? help  k actions          ↑/↓ scroll  18/51

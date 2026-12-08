@@ -26,7 +26,7 @@ func (s *savedPrefs) save(p uiprefs.Prefs) error {
 func generalModel(t *testing.T, s *savedPrefs) *Model {
 	t.Helper()
 	m := newSettingsModel(t, settingsBackend())
-	m.prefs = uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaRuns), Icons: uiprefs.IconsNerdFont,
+	m.prefs = uiprefs.Prefs{Theme: kittui.ThemeTerminal, Start: string(areaHost), Icons: uiprefs.IconsNerdFont,
 		Language: uiprefs.LanguageEnglish, MouseEnabled: true, Keys: map[kittui.ActionID]string{"reload": "x"}}
 	m.mouseOn = true
 	if s != nil {
@@ -48,7 +48,7 @@ func TestGeneralPageIsFirstAndShowsTheLoadedValues(t *testing.T) {
 	if m.set.page != pageGeneral {
 		t.Fatalf("the first page is %q", m.set.page)
 	}
-	contains(t, m, "General", "Theme", "Start area", "Language", "Mouse", "terminal", "Runs", "English", "off",
+	contains(t, m, "General", "Theme", "Start area", "Language", "Mouse", "terminal", "Host", "English", "off",
 		"the colors of the interface")
 	send(m, "down", "down", "down")
 	contains(t, m, "hold Shift to select text")
@@ -82,7 +82,7 @@ func TestGeneralSaveWritesTheChosenValuesAndKeepsTheRest(t *testing.T) {
 	// The form and the message are in the new language in the next frame.
 	contains(t, m, "Allgemein", "Sprache", "Maus", "Deutsch", "Die Einstellungen sind gespeichert.")
 	send(m, "esc")
-	contains(t, m, "Allgemein", "Zugangsdaten")
+	contains(t, m, "Allgemein", "Zeitplan")
 }
 
 func TestGeneralLanguageRebuildsTheListsAndKeepsTheirState(t *testing.T) {

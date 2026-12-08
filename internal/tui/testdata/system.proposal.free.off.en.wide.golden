@@ -1,10 +1,10 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals  [◎ System]  ▣ Security                     
+   ◉ Overview  [◎ Host]  ▣ Security   ▤ Deployment   ⚙ Platform                                                         
    Users   Groups   Folders  (Proposals)  Changes   Log   Updates   Control stations   Services                         
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
   Proposal h-0005 from ben                                                                                              
                                                                                                                         
-  Running is off: turn on Free proposals under Settings, General.                                                       
+  Running is off: turn on Free proposals under Platform > General.                                                      
   ⚠ unchecked, no computed effect, no undo                                                                              
                                                                                                                         
   from       ben (1001)                                                                                                 
@@ -20,7 +20,7 @@
      2. echo cleanup done                                                                                               
      3. rm -f /var/tmp/demo-cache.tmp                                                                                   
                                                                                                                         
-  Running is off: turn on Free proposals under Settings, General.                                                       
+  Running is off: turn on Free proposals under Platform > General.                                                      
                                                                                                                         
                                                                                                                         
                                                                                                                         

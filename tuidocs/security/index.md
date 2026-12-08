@@ -6,7 +6,7 @@ screens: [security]
 ---
 # Security
 
-The area for what protects the host from the outside. Its first page is SSH: how people may log in to this host, and the button that allows SSH keys only.
+The main point for what protects the host from the outside. Its first page is SSH: how people may log in to this host, and the button that allows SSH keys only.
 
 The page shows the four settings the SSH server uses now, as `sshd -T` reports them: login with a password, login with a typed answer (keyboard-interactive), login as root and login with a key. Reading them needs root. Where the interface does not run as root, {reload} asks for the sudo password and reads them.
 

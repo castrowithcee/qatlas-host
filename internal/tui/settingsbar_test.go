@@ -24,7 +24,7 @@ func TestSettingsBarOffersOnlyTheActionsOfTheRowAndPage(t *testing.T) {
 	if got := barKeys(m); got != nil {
 		t.Fatalf("General has a bar: %v", got)
 	}
-	send(m, toCreds[1:]...)
+	send(m, toCreds...)
 	if got := barKeys(m); !slices.Equal(got, []kittui.ActionID{actAdd, actRemove}) {
 		t.Fatalf("credentials: %v", got)
 	}

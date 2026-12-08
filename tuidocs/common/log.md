@@ -2,7 +2,7 @@
 title: Container and service log
 order: 2
 keywords: [log, output, container, service, level, diagnose, follow, period, save]
-screens: [containers/clog, detail/clog, runs/clog]
+screens: [deployment/containers/clog, detail/clog, deployment/runs/clog]
 ---
 # Container and service log
 

@@ -8,7 +8,7 @@ import (
 	"github.com/castrowithcee/qatlas-host/internal/control"
 )
 
-// The texts of System > Control stations. Ids and fingerprints come from the host service and are escaped where
+// The texts of Host > Control stations. Ids and fingerprints come from the host service and are escaped where
 // they are drawn.
 const (
 	textPageStations     kittui.TextID = "system.page.stations"

@@ -1,6 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs  [⚙ Settings]  ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-  General Credentials Schedule Maintenance window Notifications Webhooks Backups(Host channels)Storage Areas            
+   ◉ Overview   ◎ Host   ▣ Security   ▤ Deployment  [⚙ Platform]                                                        
+   General   Schedule  (Host channels)  Storage   Areas                                                                 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                                    [ $ vault ] [ n add ]
     Vault: open. It encrypts the credentials of the host and opens by itself after a restart.                           

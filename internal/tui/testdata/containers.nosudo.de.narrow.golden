@@ -1,5 +1,6 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht Stacks Läufe Einstellungen[Container]Vorschläge System Sicherheit   
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+  Stacks Läufe(Container)Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
                                          [ S stop ] [ ctrl+r restart ] [ o Log ]
 ╔═ Engine system ══════════════════════════════════════════════════════════════╗
@@ -13,7 +14,6 @@
 ║   ▾ ■ fremdes Projekt legacy-blog (2)                                        ║
 ║       legacy-blog-db-1   gestoppt  example.invalid/db:…  -         0         ║
 ║       legacy-blog-web-1  ok        example.invalid/blo…  5d1h      0         ║
-║   ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1) ║
 ╚══════════════════════════════════════════════════════════════════════════════╝
 ╭─ Engine rootless:alice ──────────────────────────────────────────────────────╮
 │       NAME               ZUSTAND  IMAGE                  LAUFZEIT  NEUSTARTS │

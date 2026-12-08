@@ -1,24 +1,24 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht  [▤ Stacks]  ▶ Läufe   ⚙ Einstellungen   ▦ Container   ◈ Vorschläge   ◎ System   ▣ Sicherheit            
-  (Übersicht)  Update-Regeln   Backup   Compose   Prüfung                                                               
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+  (Stacks)  Läufe   Container   Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
+   ▸Übersicht   Update-Regeln   Backup   Compose   Prüfung                                                              
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
              [ s Einstellungen entfernen ] [ D Datenordner anlegen ] [ B zurück auf Stand davor ] [ u update ] [ o Log ]
   demo-stack                                                                                                            
                                                                                                                         
-  Modus    automatisch                                                                                                  
-  Zustand  Datenordner fehle╔═ Erledigt ═══════════════════════════════════════════════════╗                            
-  Befunde  1 Warnung        ║ Datenordner für den Stack demo-stack angelegt.               ║                            
-                            ║                                                              ║                            
-╭─ Fehlende Datenordner ────║ angelegt: data/db                                            ║───────────────────────────╮
-│ data/db  Besitzer 1000:100║ Elternordner: data                                           ║                           │
-│ data/files  Besitzer 1000:║ bereits vorhanden: data/files                                ║                           │
-│ Der Stack wartet, bis dies║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║ Modus an und rollt den    │
-│ Stack danach aus.         ║ gestartet                                                    ║                           │
-╰───────────────────────────║                                                              ║───────────────────────────╯
-╭─ Image-Versionen ─────────║ [ enter schließen ]                                          ║───────────────────────────╮
-│ APP_VERSION  example/app  ║ n/esc/enter schließen                                        ║                           │
-│   1.4.2 -> 1.5.0  Update v╚══════════════════════════════════════════════════════════════╝                           │
+  Modus    automatisch      ╔═ Erledigt ═══════════════════════════════════════════════════╗                            
+  Zustand  Datenordner fehle║ Datenordner für den Stack demo-stack angelegt.               ║                            
+  Befunde  1 Warnung        ║                                                              ║                            
+                            ║ angelegt: data/db                                            ║                            
+╭─ Fehlende Datenordner ────║ Elternordner: data                                           ║───────────────────────────╮
+│ data/db  Besitzer 1000:100║ bereits vorhanden: data/files                                ║                           │
+│ data/files  Besitzer 1000:║ Lauf 20261031T100000Z-demo-stack bei Commit 222222222222     ║                           │
+│ Der Stack wartet, bis dies║ gestartet                                                    ║ Modus an und rollt den    │
+│ Stack danach aus.         ║                                                              ║                           │
+╰───────────────────────────║ [ enter schließen ]                                          ║───────────────────────────╯
+╭─ Image-Versionen ─────────║ n/esc/enter schließen                                        ║───────────────────────────╮
+│ APP_VERSION  example/app  ╚══════════════════════════════════════════════════════════════╝                           │
+│   1.4.2 -> 1.5.0  Update verfügbar                                                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭─ Container ──────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ Keine Container dieses Stacks.                                                                                       │
-? Hilfe  k Aktionen                                                                                                18/72
+? Hilfe  k Aktionen                                                                                                17/72

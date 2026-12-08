@@ -1,5 +1,6 @@
 ◆ qhost                                  ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-  Overview Stacks Runs Settings[Containers]Proposals System Security            
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                 
+  Stacks Runs(Containers)Proposals | Credentials Maintenance window +3›         
 ────────────────────────────────────────────────────────────────────────────────
   ⚠ Move the project legacy-blog into the source /srv/stacks-example as the     
     folder /srv/stacks-example/demo-foreign?                                    
@@ -34,7 +35,6 @@
                                                                                 
     $ sudo qhost source move --into /srv/stacks-example --yes --output json --  
       /srv/demo-foreign                                                         
-                                                                                
                                                                                 
                                                                                 
 y yes, do it  n/esc/enter cancel  ? help  k actions                   ↑/↓ scroll

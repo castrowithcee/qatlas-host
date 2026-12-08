@@ -1,5 +1,6 @@
 ◆ qhost                                                     ⠋ Lauf web-shop 0:42
-> Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
+>  ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
 ────────────────────────────────────────────────────────────────────────────────
  [ K Alle prüfen ] [ G Registries prüfen ] [ p pause ] [ u update ] [ a deploy ]
           STACK                    VERSION     VERFÜGBAR  ZUSTAND   BEFUNDE     
@@ -18,7 +19,6 @@
                                                                                 
                                                                                 
                                                                                 
-                                                                                
-Warnung: 5 offene Vorschläge warten auf dich: 3 unter Vorschläge, 2 unter       
-System. Öffne sie im Menü (m).                                                  
+Warnung: 5 offene Vorschläge warten auf dich: 3 unter Deployment > Vorschläge, 2
+unter Host > Vorschläge. Öffne sie im Menü (m).                                 
 enter Details  / Suchen  space markieren  q Beenden  ? Hilfe  k Aktionen        

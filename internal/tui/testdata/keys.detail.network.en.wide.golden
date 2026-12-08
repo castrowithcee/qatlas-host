@@ -1,6 +1,7 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
-  (Overview)  Update rules   Backup   Compose   Check                                                                   
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
+   ▸Overview   Update rules   Backup   Compose   Check                                                                  
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                           [ G check registries ] [ s clear settings ] [ B back to before update ] [ u update ] [ o log ]
   demo-stack        ╔═ Actions ════════════════════════════════════════════════════════════════════╗                    
@@ -39,9 +40,8 @@
 │   more at https://║   Network                                                                    ║                   │
 ╰───────────────────║   +          join network        Lets a service of the stack join its        ║───────────────────╯
 ╭─ Secrets ─────────║                                  network with the reverse proxy, after       ║───────────────────╮
-│ API_SIGNING_KEY   ║                                  asking.                                     ║                   │
-│ DB_PASSWORD       ║ 1-18 of 27                                                                   ║                   │
-╰───────────────────║                                                                              ║───────────────────╯
-╭─ Webhooks ────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╮
-│ No webhook receive╚══════════════════════════════════════════════════════════════════════════════╝                   │
+│ API_SIGNING_KEY   ║ 1-17 of 27                                                                   ║                   │
+│ DB_PASSWORD       ║                                                                              ║                   │
+╰───────────────────║ enter run  / search  esc/k close                                ↑ up  ↓ down ║───────────────────╯
+╭─ Webhooks ────────╚══════════════════════════════════════════════════════════════════════════════╝───────────────────╮
 e update rules  b backup  p compose  n set secret  d delete secret  R reload  q quit  ? help  k actions                 

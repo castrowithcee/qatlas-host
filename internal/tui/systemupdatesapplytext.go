@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of the actions of System > Updates.
+// The texts of the actions of Host > Updates.
 const (
 	textKeyUpdRefresh  kittui.TextID = "key.updrefresh"
 	textKeyUpdInstall  kittui.TextID = "key.updinstall"

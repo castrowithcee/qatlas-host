@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen   ▦ Container  [◈ Vorschläge]  ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe   Container  (Vorschläge) |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                           [ N ablehnen ] [ A freigeben ]
   Rückweg                                                                                                         p-0030
@@ -23,7 +24,6 @@
     Danach ist der Stack auf diesen Versionen festgehalten: Kein Update und kein Wartungsfenster bewegt ihn weiter, bis 
     du ihn freigibst.                                                                                                   
     Du wählst bei der Freigabe, was mit den Daten geschieht. Der Vorschlag enthält keine Wahl, und keine ist vorgewählt.
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

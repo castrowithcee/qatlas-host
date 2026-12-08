@@ -1,15 +1,15 @@
 ◆ qhost                                                                                      ⠋ Run web-shop 0:42  v1.2.3
-   ◉ Overview  [▤ Stacks]  ▶ Runs   ⚙ Settings   ▦ Containers   ◈ Proposals   ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+  (Stacks)  Runs   Containers   Proposals  |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       STACK        CURRENT      AVAILABLE      MODE          STATE     LAST RUN                     FINDINGS            
       ────────────────────────────────────────────────────────────────────────────────────────────────────────          
-> [ ] demo-stack   1.4.2        1.5.0          auto · minor  deployed  succeeded 10-30 14:02        1 warning           
-  [ ] mail-relay   3.1      ╔═ stop ═══════════════════════════════════════════════════════╗        none                
-  [ ] old-tool     -        ║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║        none                
-  [ ] photo-album  2.0.1    ║                                                              ║ 03:10  1 error             
-  [ ] web-shop     5.2.0, 16║ Stops the containers of the stack without removing them. The ║00      none                
-  [ ] wiki         1.41.0   ║ stack stays stopped until it is started: commits, the        ║        2 warnings          
-                            ║ maintenance window and updates leave it out.                 ║                            
+> [ ] demo-stack   1.4.2    ╔═ stop ═══════════════════════════════════════════════════════╗        1 warning           
+  [ ] mail-relay   3.1      ║ ⚠ Stop demo-stack and keep it stopped until it is started?   ║        none                
+  [ ] old-tool     -        ║                                                              ║        none                
+  [ ] photo-album  2.0.1    ║ Stops the containers of the stack without removing them. The ║ 03:10  1 error             
+  [ ] web-shop     5.2.0, 16║ stack stays stopped until it is started: commits, the        ║00      none                
+  [ ] wiki         1.41.0   ║ maintenance window and updates leave it out.                 ║        2 warnings          
                             ║                                                              ║                            
                             ║ [ yes, do it ]  [ enter cancel ]                             ║                            
                             ║ y yes, do it  n/esc/enter cancel                             ║                            

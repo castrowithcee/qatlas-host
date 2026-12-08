@@ -1,5 +1,6 @@
 ◆ qhost                                                                          ⠋ Run web-shop 0:42  v1.2.3  [esc] back
-   ◉ Overview   ▤ Stacks   ▶ Runs   ⚙ Settings   ▦ Containers  [◈ Proposals]  ◎ System   ▣ Security                     
+   ◉ Overview   ◎ Host   ▣ Security  [▤ Deployment]  ⚙ Platform                                                         
+   Stacks   Runs   Containers  (Proposals) |  Credentials   Maintenance window   Notifications   Webhooks   Backups     
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
                                                                                               [ N reject ] [ A approve ]
   channel test                                                                                                    p-0031
@@ -15,7 +16,6 @@
   Effect if applied now                                                                                                 
     One short test message is sent through the channel ops (smtp), once and without retries. Target: mail to            
     ops@example.test through mail.example.test. The message leaves this host. Nothing else changes.                     
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

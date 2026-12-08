@@ -1,7 +1,7 @@
 ◆ qhost                     ⠋ Lauf web-shop 0:42  v1.2.3
-  Übersicht[Stacks]Läufe Einstellungen Container +3›    
+  Übersicht Host Sicherheit[Deployment]Plattform        
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten +4›  
 ────────────────────────────────────────────────────────
-  Die Dateien unterscheiden sich. Ja fügt einen Commit  
   mit den Dateien des Hosts auf die Historie des Remotes
   und pusht ihn; die Historie des Remotes bleibt        
   erhalten und wird nie überschrieben.                  

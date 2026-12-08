@@ -2,7 +2,7 @@ package tui
 
 import kittui "github.com/castrowithcee/qatlas-kit/tui"
 
-// The texts of proposals of free commands: the switch in Settings > General, the marks in the list, the view, the
+// The texts of proposals of free commands: the switch in Platform > General, the marks in the list, the view, the
 // question and the result of running one. What a submitter wrote comes in as an argument and is never a text of
 // this catalog.
 const (
@@ -70,7 +70,7 @@ func freeEnglish() map[kittui.TextID]string {
 		textFreeNotice:       "unchecked, no computed effect, no undo",
 		textFreeHeadReason:   "Reason of the submitter, as written",
 		textFreeHeadCommands: "Commands of the submitter, as written",
-		textFreeSwitchOff:    "Running is off: turn on Free proposals under Settings, General.",
+		textFreeSwitchOff:    "Running is off: turn on Free proposals under Platform > General.",
 		textFreeWhat:         "Yes goes on to the question that names the number of commands. Nothing runs before you answer that one.",
 		textFreeAnswerRun:    "run",
 		textFreeKeyRun:       "run",
@@ -116,7 +116,7 @@ func freeGerman() map[kittui.TextID]string {
 		textFreeNotice:       "ungeprüft, keine berechnete Wirkung, kein Rückgängig",
 		textFreeHeadReason:   "Begründung des Einreichers, wie geschrieben",
 		textFreeHeadCommands: "Befehle des Einreichers, wie geschrieben",
-		textFreeSwitchOff:    "Das Ausführen ist aus: Schalte Freie Vorschläge unter Einstellungen, Allgemein ein.",
+		textFreeSwitchOff:    "Das Ausführen ist aus: Schalte Freie Vorschläge unter Plattform > Allgemein ein.",
 		textFreeWhat:         "Ja führt zur Rückfrage mit der Zahl der Befehle. Vorher läuft nichts.",
 		textFreeAnswerRun:    "ausführen",
 		textFreeKeyRun:       "ausführen",

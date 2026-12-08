@@ -34,13 +34,9 @@ func (m *Model) open(id kittui.ItemID) tea.Cmd {
 // detailOrigin is the area the detail was opened from.
 func (m *Model) detailOrigin() kittui.AreaID { return cmp.Or(m.detailFrom, areaStacks) }
 
-// tabArea is the area the tab line marks: the detail marks the area it was opened from.
-func (m *Model) tabArea() kittui.AreaID {
-	if m.area == areaDetail {
-		return m.detailOrigin()
-	}
-	return m.area
-}
+// tabArea is the area the tab line marks: the area of the screen, for the detail that of the screen it was opened
+// from.
+func (m *Model) tabArea() kittui.AreaID { return m.areaOf(m.area) }
 
 // stackDetailTarget is the stack whose detail the key of actStackDetail opens: in Containers the stack of the
 // open container or of the marked container or group, in Runs the stack of the marked run.

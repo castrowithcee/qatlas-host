@@ -335,7 +335,7 @@ scenario_tui() {
 	out=$(qd --output json stack changelog demo-cache --major) || fail "changelog --major failed: $out"
 	printf '%s' "$out" | jq -e 'length > 0 and all(.[]; .kind == "major")' >/dev/null || fail "changelog --major shows more than the major notes: $out"
 
-	step 'sudo qhost opens the interface on the overview, and Right on the tab line lists the demo stacks'
+	step 'sudo qhost opens the interface on the overview, and Right three times on the tab line lists the demo stacks under Deployment'
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
@@ -343,16 +343,20 @@ scenario_tui() {
 	tui_wait 'Usage' 10
 	tui_wait 'Attention' 10
 	tui_send Right
+	tui_wait host 10 tui_main_shown
+	tui_send Right
+	tui_wait security 10 tui_main_shown
+	tui_send Right
 	for name in demo-stack demo-cache demo-paused demo-pinned; do tui_wait "$name" 30; done
 	tui_wait 'q quit' 10
 	# The interface opens with the focus on the tab line.
 	tui_wait 'previous area' 10
 	log 'scenario: interface open, stacks listed'
 
-	step 'a click on a tab switches the area and a click on a stack row marks it'
-	tui_click "$tui_icon_runs Runs"
+	step 'a click on a sub-tab switches the page and a click on a stack row marks it'
+	tui_subtab_click Runs sub-tab
 	tui_wait 'TRIGGER' 10
-	tui_click "$tui_icon_stacks Stacks"
+	tui_subtab_click Stacks sub-tab
 	tui_wait 'CURRENT' 10
 	tui_click_row demo-pinned
 	# tui_cursor_to only moves down, so the cursor goes back to the first row.
@@ -411,7 +415,7 @@ scenario_tui() {
 	step 'a click on the answer runs the update as y does and opens its progress; while it runs the Runs area lists the run and opens its log, which follows it'
 	tui_click 'yes, do it'
 	tui_wait 'Update of demo-cache' 15
-	tui_area runs
+	tui_area deployment/runs
 	# The list is read again on R. The run lasts a few seconds, long enough for a poll every 0.3 seconds.
 	i=0
 	until tui_screen | grep -qE 'demo-cache +[0-9-]+ +[0-9:]+ +running'; do
@@ -473,7 +477,7 @@ scenario_tui() {
 	step 'two ticked stacks are updated with one question, one after another, and the open progress view shows the result'
 	head_before=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
 	# The progress view of the update of demo-cache stays open in Stacks until esc closes it.
-	tui_area stacks
+	tui_area deployment/stacks
 	tui_wait 'Update of demo-cache' 10
 	tui_send Escape
 	tui_wait '[ ] demo-paused' 10
@@ -523,7 +527,7 @@ scenario_tui() {
 	step 'S asks first and stops demo-cache; status, stack list and the interface show it as stopped'
 	# The progress view of the update above is still open; esc closes it.
 	tui_send Escape
-	tui_area stacks
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-cache' 10
 	tui_send Home
 	tui_cursor_to demo-cache
@@ -602,8 +606,8 @@ scenario_tui() {
 		fail 'cannot start the single container for the Containers area'
 	wait_for 'the single container' 30 health_is "$single" healthy
 	tui_send Escape
-	tui_area containers
-	tui_wait "$tui_icon_containers Containers" 10
+	tui_area deployment/containers
+	tui_wait containers 10 tui_page_shown
 	tui_wait 'single containers' 15
 	running_seen=0 stopped_seen=0
 	tui_screen | grep -qE " $single +ok " && running_seen=1
@@ -629,7 +633,7 @@ scenario_tui() {
 	docker exec "$host" docker restart "$ctname" >/dev/null || fail 'cannot restart the container for the log of the interface'
 	wait_for 'demo-stack healthy' 60 stack_healthy demo-stack
 	tui_send Escape
-	tui_area containers
+	tui_area deployment/containers
 	tui_wait 'own stack demo-stack' 15
 	tui_send Home
 	tui_walk_down "$ctname" tui_ct_cursor_on "$ctname"
@@ -660,7 +664,7 @@ scenario_tui() {
 	tui_send Escape
 	tui_wait 'own stack demo-stack' 10
 	tui_has 'demo tick' && fail "the log is still open after Escape: $(tui_screen)"
-	tui_area stacks
+	tui_area deployment/stacks
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_cursor_to demo-stack
@@ -684,8 +688,8 @@ scenario_tui() {
 		fail 'cannot start the foreign container for the container actions'
 	wait_for 'the foreign container' 30 health_is "$foreign" healthy
 	tui_send Escape
-	tui_area containers
-	tui_wait "$tui_icon_containers Containers" 10
+	tui_area deployment/containers
+	tui_wait containers 10 tui_page_shown
 	tui_wait 'foreign project demo-foreign-tui' 15
 	# ct_action presses the action key $1 on the row of $foreign (the group order depends on the language, so the
 	# cursor is found by name), confirms the question that starts with $2 and closes the result sheet of the
@@ -701,7 +705,7 @@ scenario_tui() {
 		tui_wait "$3 finished: 1 ok, 0 failed" 60
 		tui_has "$foreign" || fail "the result sheet of $3 does not name $foreign: $(tui_screen)"
 		tui_send Escape
-		tui_wait "$tui_icon_containers Containers" 10
+		tui_wait containers 10 tui_page_shown
 	}
 	# ct_expect waits without a key press for the row of $foreign to show the state $1 and checks the engine state $2.
 	ct_expect() {
@@ -732,56 +736,68 @@ scenario_tui() {
 	docker exec "$host" docker rm -f "$foreign" >/dev/null 2>&1
 	log "scenario: the restart through the Containers area left $foreign ok in the list and running in docker with a new start time"
 
-	step 'Tab focuses the tab line, Right and Left switch the area without digits, and Tab leads back to the content'
+	step 'Tab focuses the tab line, Right and Left switch the main point and the page without digits, and Tab leads back to the content'
 	tui_send Escape
 	# An earlier step left a run log open in Runs; close it so Runs shows its list.
-	tui_area runs
+	tui_area deployment/runs
 	tui_send Escape
 	tui_wait 'STARTED' 10
-	tui_area stacks
-	tui_wait "$tui_icon_stacks Stacks" 10
-	# The tab line has the focus while the footer offers "previous area"; the area shows in its content: the
-	# Stacks list has the CURRENT column, Runs the STARTED column.
+	tui_area deployment/stacks
+	tui_wait stacks 10 tui_page_shown
+	# The tab line has the focus while the footer offers "previous area"; Right and Left switch the main point
+	# and open it on the page it showed last. The content shows the page: the Stacks list has the CURRENT
+	# column, Runs the STARTED column, and Platform opens on General.
 	tui_send Tab
 	tui_wait 'previous area' 10
-	tui_has 'CURRENT' || fail "the Stacks area is not shown with the focus on the tab line: $(tui_screen)"
+	tui_has 'CURRENT' || fail "the Stacks page is not shown with the focus on the tab line: $(tui_screen)"
+	tui_send Right
+	tui_wait 'Start area' 10
+	tui_send Left
+	tui_wait 'CURRENT' 10
+	tui_has 'previous area' || fail "the tab line lost the focus while switching: $(tui_screen)"
+	# Tab leads on to the sub-tab line, where Right and Left switch the page, and then to the content.
+	tui_send Tab
+	sleep 0.5
+	tui_has 'previous area' && fail "Tab does not lead from the tab line to the sub-tab line: $(tui_screen)"
 	tui_send Right
 	tui_wait 'STARTED' 10
 	tui_send Left
 	tui_wait 'CURRENT' 10
-	tui_has 'previous area' || fail "the tab line lost the focus while switching: $(tui_screen)"
 	tui_send Tab
 	sleep 0.5
 	tui_has 'previous area' && fail "Tab does not lead back to the content: $(tui_screen)"
-	tui_has 'CURRENT' || fail "the area changed with Tab: $(tui_screen)"
-	log 'scenario: Tab, Right and Left switched the area without digits and Tab led back to the content'
+	tui_has 'CURRENT' || fail "the page changed with Tab: $(tui_screen)"
+	log 'scenario: Tab, Right and Left switched the main point and the page without digits and Tab led back to the content'
 
-	step 'the arrows lead between the tab line and the content: Down into the list, Up in the first row back, Escape in Runs stays in Runs'
-	tui_area stacks
+	step 'the arrows lead between the lines and the content: Down into the list, Up in the first row back to the sub-tab line, Escape in Runs stays in Runs'
+	tui_area deployment/stacks
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_send Up
-	tui_wait 'previous area' 10
+	# The sub-tab line has the focus: Right shows the next page, and the list shows no cursor row.
 	tui_send Right
 	tui_wait 'STARTED' 10
-	tui_has 'previous area' || fail "Right did not keep the focus on the tab line: $(tui_screen)"
+	tui_has 'previous area' && fail "Up from the first row went past the sub-tab line: $(tui_screen)"
+	tui_cursor_gone
 	tui_send Down
-	sleep 0.5
-	tui_has 'previous area' && fail "Down did not lead into the Runs list: $(tui_screen)"
+	tui_cursor_shown
+	tui_has 'STARTED' || fail "Down did not lead into the Runs list: $(tui_screen)"
 	tui_send Home
 	tui_send Up
-	tui_wait 'previous area' 10
+	tui_cursor_gone
 	tui_send Down
-	sleep 0.5
-	tui_has 'previous area' && fail "Down did not lead into the Runs list again: $(tui_screen)"
+	tui_cursor_shown
+	# Escape in the list leads one line up; the page stays, and a second Escape leads to the tab line.
+	tui_send Escape
+	tui_cursor_gone
+	tui_has 'STARTED' || fail "Escape in Runs left the page: $(tui_screen)"
 	tui_send Escape
 	tui_wait 'previous area' 10
-	tui_has 'STARTED' || fail "Escape in Runs left the area: $(tui_screen)"
-	log 'scenario: the arrows and Escape led between the tab line and the content'
+	tui_has 'STARTED' || fail "the second Escape in Runs left the page: $(tui_screen)"
+	log 'scenario: the arrows and Escape led between the lines and the content'
 
-	step 'Settings General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
-	tui_send Escape
-	tui_subtab General
+	step 'Platform > General: Deutsch is saved and the interface switches at once, keeps it after a restart, and English is saved back'
+	tui_area platform/general
 	tui_wait 'Start area' 10
 	# The language names stand only in the language field, so they are matched without its frame.
 	tui_wait 'English' 10
@@ -791,11 +807,11 @@ scenario_tui() {
 	tui_wait 'Deutsch' 10
 	tui_send F2
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
-	tui_wait "$tui_icon_settings Einstellungen" 10
+	tui_wait "$tui_icon_platform Plattform" 10
 	tui_send Escape
-	tui_wait 'Zugangsdaten' 10
-	tui_area stacks
-	tui_wait "$tui_icon_runs Läufe" 10
+	tui_wait 'Zeitplan' 10
+	tui_area deployment/stacks
+	tui_wait 'Läufe' 10
 	tui_wait 'q Beenden' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
 	tui_excerpt 'qhost' 4
@@ -804,10 +820,10 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "$tui_icon_runs Läufe" 30
+	tui_wait "$tui_icon_overview Übersicht" 30
 	tui_wait 'Auslastung' 30
 	tui_wait 'q Beenden' 10
-	tui_subtab Allgemein
+	tui_area platform/general
 	tui_wait 'Startbereich' 10
 	tui_send Tab Tab
 	tui_wait '> Sprache' 10
@@ -816,23 +832,23 @@ scenario_tui() {
 	tui_send F2
 	tui_wait 'The settings are saved.' 10
 	tui_send Escape
-	tui_wait 'Credentials' 10
-	tui_area stacks
-	tui_wait "$tui_icon_runs Runs" 10
+	tui_wait 'Schedule' 10
+	tui_area deployment/stacks
+	tui_wait "$tui_icon_overview Overview" 10
 	tui_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_screen)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
-	step 'the navigation form chosen on Settings, General applies at once, stays after a restart and tabs come back'
-	# Opening Settings shows the General page with the focus on its first field.
-	tui_area settings
+	step 'the navigation form chosen on Platform > General applies at once, stays after a restart and tabs come back'
+	# Opening Platform > General from the menu puts the focus on the first field of the page.
+	tui_area_menu platform/general
 	tui_wait '> Theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
 	tui_send Right
 	tui_wait '│ path line' 10
 	tui_send F2
 	tui_wait 'The settings are saved.' 10
-	tui_wait 'Settings ▾ ›' 10
-	tui_has "$tui_icon_stacks Stacks" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
+	tui_wait 'Platform ▾ ›' 10
+	tui_has "$tui_icon_deployment Deployment" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
 	tui_wait 'm menu' 10
 	tui_send q
@@ -841,8 +857,8 @@ scenario_tui() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait 'Usage' 30
-	tui_area settings
-	tui_wait 'Settings ▾ ›' 10
+	tui_area_menu platform/general
+	tui_wait 'Platform ▾ ›' 10
 	tui_wait '> Theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
 	tui_wait '│ path line' 10
@@ -850,12 +866,12 @@ scenario_tui() {
 	tui_wait '│ tabs' 10
 	tui_send F2
 	tui_wait 'The settings are saved.' 10
-	tui_wait "$tui_icon_stacks Stacks" 10
+	tui_wait "$tui_icon_deployment Deployment" 10
 	log 'scenario: the path line stayed after the restart of the interface and tabs were saved back'
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape
-	tui_area stacks
+	tui_area deployment/stacks
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10

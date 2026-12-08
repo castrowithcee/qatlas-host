@@ -1,5 +1,6 @@
 ◆ qhost                                                                       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-   ◉ Übersicht   ▤ Stacks   ▶ Läufe   ⚙ Einstellungen  [▦ Container]  ◈ Vorschläge   ◎ System   ▣ Sicherheit            
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform                                                     
+   Stacks   Läufe  (Container)  Vorschläge  |  Zugangsdaten   Wartungsfenster   Benachrichtigungen   Webhooks   Backups 
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
       NAME               ZUSTAND   IMAGE                      LAUFZEIT  NEUSTARTS                                       
       ───────────────────────────────────────────────────────────────────────────                                       
@@ -11,7 +12,6 @@
       legacy-blog-web-1  ok        example.invalid/blog:2     5d1h      0                                               
   ▾ ■ fremdes Projekt wiki [Konflikt: Name eines Stacks, anderer Ordner] (1)                                            
       wiki-app-1         Neustart  example.invalid/wiki:1     -         14                                              
-                                                                                                                        
                                                                                                                         
                                                                                                                         
                                                                                                                         

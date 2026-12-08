@@ -2,7 +2,7 @@
 title: Permissions of a folder
 order: 9
 keywords: [permissions, rights, owner, group, mode, acl, change]
-screens: ["system/folders/rights", "title:title.changefolder"]
+screens: ["host/folders/rights", "title:title.changefolder"]
 ---
 # Permissions of a folder
 

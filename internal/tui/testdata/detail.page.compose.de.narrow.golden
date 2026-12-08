@@ -1,6 +1,7 @@
 ◆ qhost                               ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
-  Übersicht[Stacks]Läufe Einstellungen Container Vorschläge System Sicherheit   
->  Übersicht   Update-Regeln   Backup  (Compose)  Prüfung                       
+   ◉ Übersicht   ◎ Host   ▣ Sicherheit  [▤ Deployment]  ⚙ Plattform             
+ (Stacks)Läufe Container Vorschläge | Zugangsdaten Wartungsfenster +3›          
+>  Übersicht   Update-Regeln   Backup   ▸Compose   Prüfung                      
 ────────────────────────────────────────────────────────────────────────────────
   Compose-Dateien eines Stacks                                                  
                                                                                 
@@ -10,7 +11,6 @@
           ╭────────────────────────────────────────────────────────────────────╮
   Dateien │ compose.yaml, compose.prod.yaml                                    │
           ╰────────────────────────────────────────────────────────────────────╯
-                                                                                
                                                                                 
                                                                                 
                                                                                 

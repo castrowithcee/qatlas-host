@@ -13,7 +13,7 @@
 # password between two commands (timestamp_timeout=0); the rule that asks is the one of the group sudo. A Ctrl-C at
 # the password prompt of a deploy changes nothing and the interface says so. Then a deploy of demo-cache, the
 # restart of a single container and a change of the maintenance window each run with the password typed in the
-# terminal, with the effect read from the service. A Ctrl-C at the password prompt of a change in the System area
+# terminal, with the effect read from the service. A Ctrl-C at the password prompt of a change in the Host area
 # changes nothing either and is reported as an interruption. The rule and the password are put back at the end.
 scenario_tui_sudo() {
 	tui_log=$work/tui-sudo-screens.log
@@ -36,7 +36,7 @@ scenario_tui_sudo() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-cache' 30
 	tui_send Home
 	tui_cursor_to demo-cache
@@ -83,8 +83,8 @@ scenario_tui_sudo() {
 		fail 'cannot start the single container for the restart'
 	wait_for 'the single container' 30 health_is "$sa_single" healthy
 	sa_started=$(docker exec "$host" docker inspect -f '{{.State.StartedAt}}' "$sa_single")
-	tui_area containers
-	tui_wait "$tui_icon_containers Containers" 10
+	tui_area deployment/containers
+	tui_wait containers 10 tui_page_shown
 	tui_wait "$sa_single" 15
 	tui_send Home
 	tui_walk_down "$sa_single" tui_ct_cursor_on "$sa_single"
@@ -104,10 +104,10 @@ scenario_tui_sudo() {
 	docker exec "$host" docker rm -f "$sa_single" >/dev/null 2>&1
 	log "scenario: the interface restarted $sa_single through sudo"
 
-	step 'Settings changes the maintenance window after the password is typed in the terminal'
+	step 'Platform > Schedule changes the maintenance window after the password is typed in the terminal'
 	sa_start=$(date -u -d '+11 hours' +%H:%M)
 	[ "$sa_start" != "$(window_field start)" ] || sa_start=$(date -u -d '+10 hours' +%H:%M)
-	tui_subtab 'Schedule'
+	tui_area platform/schedule
 	# The page is the form of the schedule; a click takes the focus of its first field, wherever the focus
 	# stood before. The deployment place is the anchor plus the gap, so the anchor is two hours before the start.
 	tui_wait 'Time zone' 10
@@ -141,13 +141,11 @@ scenario_tui_sudo() {
 	tui_send Escape
 	log "scenario: the interface set the maintenance window to $sa_start through sudo"
 
-	step 'a Ctrl-C at the password prompt of a change in the System area changes nothing and says the run was interrupted'
+	step 'a Ctrl-C at the password prompt of a change in the Host area changes nothing and says the run was interrupted'
 	sa_group=e2e-sudogroup
 	docker exec "$host" sh -c "getent group $sa_group >/dev/null && groupdel $sa_group; true"
 	sa_entries=$(docker exec "$host" sh -c 'ls /var/lib/qhost-host/journal 2>/dev/null | wc -l')
-	tui_area system
-	tui_wait 'DOCKER' 15
-	tui_system_tab Groups
+	tui_area host/groups
 	tui_wait 'MEMBERS' 10
 	tui_send n
 	tui_wait 'The system gives the group a regular group number.' 10
@@ -169,7 +167,7 @@ scenario_tui_sudo() {
 	tui_send q
 	tui_wait 'qhost-exit=0' 10
 	tui_tmux kill-server >/dev/null 2>&1 || true
-	log 'scenario: a Ctrl-C at the password prompt of a change in the System area changed nothing and the interface said so'
+	log 'scenario: a Ctrl-C at the password prompt of a change in the Host area changed nothing and the interface said so'
 
 	step 'quitting the interface makes sudo forget the password it remembered'
 	# Here sudo remembers a password for 30 minutes. The pane shell asks for it, starts the interface and, once the
@@ -256,7 +254,7 @@ EOF2
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area proposals
+	tui_area deployment/proposals
 	tui_wait 'maintenance window' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -292,7 +290,7 @@ EOF2
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area proposals
+	tui_area deployment/proposals
 	tui_wait 'maintenance window' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -323,7 +321,7 @@ EOF2
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait "[ ] $ds_stack" 30
 	tui_send Home
 	tui_cursor_to "$ds_stack"
@@ -624,7 +622,7 @@ ts_watch_stop() {
 }
 
 # scenario_tui_secrets proves the forms with a secret of the interface started without sudo: the stack detail sets a
-# stack secret and Settings stores a registry login. Each asks with the exact command without the value, hands the
+# stack secret and Deployment > Credentials stores a registry login. Each asks with the exact command without the value, hands the
 # terminal to the real sudo for the password (sudo -v) and runs the command without a prompt (sudo -n) with the value
 # on standard input. The scenario sets it up like scenario_tui_system and unlike scenario_tui_sudo: the rule of
 # $admin stays, so sudo -v asks (the account is also in the group sudo) and sudo -n runs after it; the timestamp of
@@ -663,7 +661,7 @@ scenario_tui_secrets() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_send Home
 	tui_cursor_to demo-stack
@@ -692,11 +690,11 @@ scenario_tui_secrets() {
 	qd stack secret list demo-stack | grep -q "$ts_key" || fail "the key is not listed: $(qd stack secret list demo-stack)"
 	log "scenario: the interface set $ts_key of demo-stack through sudo"
 
-	step 'Settings stores a registry login without sudo the same way and qhost credential list shows it'
+	step 'Deployment > Credentials stores a registry login without sudo the same way and qhost credential list shows it'
 	docker exec -u "$admin" "$host" sudo -K || fail "cannot remove the sudo timestamp of $admin"
 	tui_send Escape
 	tui_wait 'CURRENT' 10
-	tui_subtab Credentials
+	tui_area deployment/creds
 	tui_wait 'd remove' 10
 	tui_send n
 	tui_wait 'Set a credential' 10
@@ -799,7 +797,7 @@ scenario_tui_stack_files() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$sf_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
 	tui_send I
@@ -853,7 +851,7 @@ scenario_tui_stack_files() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 VISUAL=$sf_editor sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
 	tui_send I
@@ -935,7 +933,7 @@ scenario_tui_stack_changes() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_folder_to /opt/stacks
 	tui_wait 'This folder has uncommitted changes' 30
@@ -978,7 +976,7 @@ scenario_tui_stack_changes() {
 
 	step 'a further change of .env is discarded through sudo'
 	docker exec "$host" sh -ec "printf '%s\n' '$sc_more' >>'$sc_env'" || fail "cannot change $sc_env"
-	tui_area stacks
+	tui_area deployment/stacks
 	tui_wait 'Uncommitted changes of /opt/stacks' 15
 	tui_send R
 	tui_wait 'demo-stack/.env' 30
@@ -1027,7 +1025,7 @@ scenario_tui_stack_network() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_send Right
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-stack' 30
 	tui_send Home
 	tui_cursor_to demo-stack
@@ -1120,7 +1118,7 @@ scenario_tui_folder_sudo() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area stacks
+	tui_area deployment/stacks
 	tui_wait '[ ] demo-cache' 30
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -1190,7 +1188,7 @@ EOF2
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait "$tui_icon_overview Overview" 30
-	tui_area containers
+	tui_area deployment/containers
 	tui_wait "foreign project $fs_proj" 30
 	tui_ct_cursor_to "$fs_proj-app-1"
 	tui_send Enter

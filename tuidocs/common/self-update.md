@@ -6,7 +6,7 @@ screens: [title:title.selfupdate]
 ---
 # Update qhost
 
-{update} in any area updates qhost itself. It first asks the release server whether a newer release exists, without root and without changing anything. Without a newer release the message line says so.
+{update} on any page updates qhost itself. It first asks the release server whether a newer release exists, without root and without changing anything. Without a newer release the message line says so.
 
 - With a newer release a question names both versions and the exact command, qhost update --confirm --yes --output json, through sudo, or as root without it. The question says that a release is downloaded from GitHub and that the deploy service restarts.
 - {yes} installs it, {no} and {enter} cancel.

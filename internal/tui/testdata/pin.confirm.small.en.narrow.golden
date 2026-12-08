@@ -1,14 +1,14 @@
 ◆ qhost                      ⠋ Run web-shop 0:42  v1.2.3
-  Overview[Stacks]Runs Settings Containers Proposals +2›
+   Overview   Host   Security  [Deployment]  Platform   
+ (Stacks)Runs Containers Proposals | Credentials +4›    
 ────────────────────────────────────────────────────────
-  ╔═ pin ════════════════════════════════════════════╗  
-  ║ ⚠ Pin demo-stack?                                ║──
-> ║                                                  ║g 
-  ║ The maintenance window and update leave the      ║  
-  ║ image versions of the stack as they are until    ║  
-  ║ you unpin it.                                    ║  
-  ║                                                  ║  
-  ║ [ yes, do it ]  [ enter cancel ]                 ║gs
-  ║ y yes, do it  n/esc/enter cancel                 ║  
-  ╚══════════════════════════════════════════════════╝  
-? help  k actions                                    1/6
+  ⚠ Pin demo-stack?                                     
+                                                        
+  The maintenance window and update leave the image     
+  versions of the stack as they are until you unpin it. 
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
+y yes, do it  n/esc/enter cancel  k actions             
