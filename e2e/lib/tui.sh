@@ -252,9 +252,10 @@ tui_keep_engine() {
 }
 
 # tui_cursor_on_screen tells whether a list draws its cursor row; a list draws none while a line above it has the
-# focus.
+# focus. Only the rows under the rule below the navigation lines count: a navigation line with the focus starts
+# with the same mark.
 tui_cursor_on_screen() {
-	tui_screen | grep -qE '(^|[│║] )> '
+	tui_screen | awk '!r && /^─/ { r = 1; next } r' | grep -qE '(^|[│║] )> '
 }
 
 # tui_cursor_shown waits up to ten seconds for the cursor row of a list.
