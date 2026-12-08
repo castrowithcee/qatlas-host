@@ -76,7 +76,23 @@ func PrefsSchema() (uiprefs.Schema, error) {
 	}
 	return uiprefs.Schema{Themes: themes.Names(), Areas: ids, DefaultArea: string(areaOverview),
 		Navigations: navigations(), DefaultNavigation: uiprefs.NavigationTabs, UsageLine: true, ReleaseCheck: true,
-		Rewrite: dropAreaBinding}, nil
+		Rewrite: rewritePrefs}, nil
+}
+
+// formerStarts maps the start values of the areas the tab line had before it was grouped to their new area.
+var formerStarts = map[string]kittui.AreaID{
+	"stacks": areaDeployment, "runs": areaDeployment, "containers": areaDeployment, "proposals": areaDeployment,
+	"system": areaHost, "settings": areaPlatform,
+}
+
+// rewritePrefs lets a file written by an earlier version load without a warning.
+func rewritePrefs(raw map[string]any) {
+	if start, ok := raw["start"].(string); ok {
+		if area, ok := formerStarts[start]; ok {
+			raw["start"] = string(area)
+		}
+	}
+	dropAreaBinding(raw)
 }
 
 // dropAreaBinding takes the binding of the former action "area", which switched the areas by digit, out of a
