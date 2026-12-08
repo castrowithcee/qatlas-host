@@ -339,7 +339,7 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "$tui_icon_overview Overview" 30
 	tui_wait 'Usage' 10
 	tui_wait 'Attention' 10
 	tui_send Right
@@ -350,9 +350,9 @@ scenario_tui() {
 	log 'scenario: interface open, stacks listed'
 
 	step 'a click on a tab switches the area and a click on a stack row marks it'
-	tui_click "3 $tui_icon_runs Runs"
+	tui_click "$tui_icon_runs Runs"
 	tui_wait 'TRIGGER' 10
-	tui_click "2 $tui_icon_stacks Stacks"
+	tui_click "$tui_icon_stacks Stacks"
 	tui_wait 'CURRENT' 10
 	tui_click_row demo-pinned
 	# tui_cursor_to only moves down, so the cursor goes back to the first row.
@@ -411,7 +411,7 @@ scenario_tui() {
 	step 'a click on the answer runs the update as y does and opens its progress; while it runs the Runs area lists the run and opens its log, which follows it'
 	tui_click 'yes, do it'
 	tui_wait 'Update of demo-cache' 15
-	tui_send 3
+	tui_area runs
 	# The list is read again on R. The run lasts a few seconds, long enough for a poll every 0.3 seconds.
 	i=0
 	until tui_screen | grep -qE 'demo-cache +[0-9-]+ +[0-9:]+ +running'; do
@@ -473,7 +473,7 @@ scenario_tui() {
 	step 'two ticked stacks are updated with one question, one after another, and the open progress view shows the result'
 	head_before=$(as_admin 'cd ~/stacks && git rev-parse HEAD')
 	# The progress view of the update of demo-cache stays open in Stacks until esc closes it.
-	tui_send 2
+	tui_area stacks
 	tui_wait 'Update of demo-cache' 10
 	tui_send Escape
 	tui_wait '[ ] demo-paused' 10
@@ -523,7 +523,7 @@ scenario_tui() {
 	step 'S asks first and stops demo-cache; status, stack list and the interface show it as stopped'
 	# The progress view of the update above is still open; esc closes it.
 	tui_send Escape
-	tui_send 2
+	tui_area stacks
 	tui_wait '[ ] demo-cache' 10
 	tui_send Home
 	tui_cursor_to demo-cache
@@ -602,8 +602,8 @@ scenario_tui() {
 		fail 'cannot start the single container for the Containers area'
 	wait_for 'the single container' 30 health_is "$single" healthy
 	tui_send Escape
-	tui_send 5
-	tui_wait "5 $tui_icon_containers Containers" 10
+	tui_area containers
+	tui_wait "$tui_icon_containers Containers" 10
 	tui_wait 'single containers' 15
 	running_seen=0 stopped_seen=0
 	tui_screen | grep -qE " $single +ok " && running_seen=1
@@ -629,7 +629,7 @@ scenario_tui() {
 	docker exec "$host" docker restart "$ctname" >/dev/null || fail 'cannot restart the container for the log of the interface'
 	wait_for 'demo-stack healthy' 60 stack_healthy demo-stack
 	tui_send Escape
-	tui_send 5
+	tui_area containers
 	tui_wait 'own stack demo-stack' 15
 	tui_send Home
 	tui_walk_down "$ctname" tui_ct_cursor_on "$ctname"
@@ -660,7 +660,7 @@ scenario_tui() {
 	tui_send Escape
 	tui_wait 'own stack demo-stack' 10
 	tui_has 'demo tick' && fail "the log is still open after Escape: $(tui_screen)"
-	tui_send 2
+	tui_area stacks
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_cursor_to demo-stack
@@ -684,8 +684,8 @@ scenario_tui() {
 		fail 'cannot start the foreign container for the container actions'
 	wait_for 'the foreign container' 30 health_is "$foreign" healthy
 	tui_send Escape
-	tui_send 5
-	tui_wait "5 $tui_icon_containers Containers" 10
+	tui_area containers
+	tui_wait "$tui_icon_containers Containers" 10
 	tui_wait 'foreign project demo-foreign-tui' 15
 	# ct_action presses the action key $1 on the row of $foreign (the group order depends on the language, so the
 	# cursor is found by name), confirms the question that starts with $2 and closes the result sheet of the
@@ -701,7 +701,7 @@ scenario_tui() {
 		tui_wait "$3 finished: 1 ok, 0 failed" 60
 		tui_has "$foreign" || fail "the result sheet of $3 does not name $foreign: $(tui_screen)"
 		tui_send Escape
-		tui_wait "5 $tui_icon_containers Containers" 10
+		tui_wait "$tui_icon_containers Containers" 10
 	}
 	# ct_expect waits without a key press for the row of $foreign to show the state $1 and checks the engine state $2.
 	ct_expect() {
@@ -735,11 +735,11 @@ scenario_tui() {
 	step 'Tab focuses the tab line, Right and Left switch the area without digits, and Tab leads back to the content'
 	tui_send Escape
 	# An earlier step left a run log open in Runs; close it so Runs shows its list.
-	tui_send 3
+	tui_area runs
 	tui_send Escape
 	tui_wait 'STARTED' 10
-	tui_send 2
-	tui_wait "2 $tui_icon_stacks Stacks" 10
+	tui_area stacks
+	tui_wait "$tui_icon_stacks Stacks" 10
 	# The tab line has the focus while the footer offers "previous area"; the area shows in its content: the
 	# Stacks list has the CURRENT column, Runs the STARTED column.
 	tui_send Tab
@@ -757,7 +757,7 @@ scenario_tui() {
 	log 'scenario: Tab, Right and Left switched the area without digits and Tab led back to the content'
 
 	step 'the arrows lead between the tab line and the content: Down into the list, Up in the first row back, Escape in Runs stays in Runs'
-	tui_send 2
+	tui_area stacks
 	tui_wait 'CURRENT' 10
 	tui_send Home
 	tui_send Up
@@ -791,11 +791,11 @@ scenario_tui() {
 	tui_wait 'Deutsch' 10
 	tui_send F2
 	tui_wait 'Die Einstellungen sind gespeichert.' 10
-	tui_wait "4 $tui_icon_settings Einstellungen" 10
+	tui_wait "$tui_icon_settings Einstellungen" 10
 	tui_send Escape
 	tui_wait 'Zugangsdaten' 10
-	tui_send 2
-	tui_wait "3 $tui_icon_runs Läufe" 10
+	tui_area stacks
+	tui_wait "$tui_icon_runs Läufe" 10
 	tui_wait 'q Beenden' 10
 	log 'scenario: the interface switched to Deutsch when the General page was saved:'
 	tui_excerpt 'qhost' 4
@@ -804,7 +804,7 @@ scenario_tui() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "3 $tui_icon_runs Läufe" 30
+	tui_wait "$tui_icon_runs Läufe" 30
 	tui_wait 'Auslastung' 30
 	tui_wait 'q Beenden' 10
 	tui_subtab Allgemein
@@ -817,14 +817,14 @@ scenario_tui() {
 	tui_wait 'The settings are saved.' 10
 	tui_send Escape
 	tui_wait 'Credentials' 10
-	tui_send 2
-	tui_wait "3 $tui_icon_runs Runs" 10
+	tui_area stacks
+	tui_wait "$tui_icon_runs Runs" 10
 	tui_has 'Läufe' && fail "the interface still shows German after English was saved: $(tui_screen)"
 	log 'scenario: Deutsch stayed after the restart of the interface and English was saved back'
 
 	step 'the navigation form chosen on Settings, General applies at once, stays after a restart and tabs come back'
-	# The digit opens Settings on the General page with the focus on its first field.
-	tui_send 4
+	# Opening Settings shows the General page with the focus on its first field.
+	tui_area settings
 	tui_wait '> Theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
 	tui_send Right
@@ -832,7 +832,7 @@ scenario_tui() {
 	tui_send F2
 	tui_wait 'The settings are saved.' 10
 	tui_wait 'Settings ▾ ›' 10
-	tui_has "2 $tui_icon_stacks Stacks" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
+	tui_has "$tui_icon_stacks Stacks" && fail "the tab line stays after the path line was chosen: $(tui_screen)"
 	tui_send Escape
 	tui_wait 'm menu' 10
 	tui_send q
@@ -841,7 +841,7 @@ scenario_tui() {
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
 	tui_wait 'Usage' 30
-	tui_send 4
+	tui_area settings
 	tui_wait 'Settings ▾ ›' 10
 	tui_wait '> Theme' 10
 	tui_walk_down 'the Navigation field' grep -qF '> Navigation'
@@ -850,12 +850,12 @@ scenario_tui() {
 	tui_wait '│ tabs' 10
 	tui_send F2
 	tui_wait 'The settings are saved.' 10
-	tui_wait "2 $tui_icon_stacks Stacks" 10
+	tui_wait "$tui_icon_stacks Stacks" 10
 	log 'scenario: the path line stayed after the restart of the interface and tabs were saved back'
 
 	step 'q ends the interface with exit code 0'
 	tui_send Escape
-	tui_send 2
+	tui_area stacks
 	sleep 0.3
 	tui_send q
 	tui_wait 'qhost-exit=0' 10

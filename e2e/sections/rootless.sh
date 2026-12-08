@@ -360,8 +360,8 @@ scenario_tui_engine_choice() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'trap : INT; qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_wait "Engine $tc_engine" 30
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -410,7 +410,7 @@ scenario_tui_engine_choice() {
 	tc_id=$(printf '%s' "$out" | sed -n 's/.*"id": *"\(p-[0-9a-f]*\)".*/\1/p' | head -n 1)
 	[ -n "$tc_id" ] || fail "qhost proposal submit printed no id: $out"
 	prop_tui
-	tui_send 6
+	tui_area proposals
 	tui_wait 'stack folder' 15
 	tui_send Enter
 	tui_wait 'Effect if applied now' 30
@@ -807,7 +807,7 @@ scenario_tui_engine() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
+	tui_wait "$tui_icon_overview Overview" 30
 	tui_send Right
 	tui_wait "Engine $te_engine" 30
 	tui_wait 'demo-rootless' 30
@@ -869,9 +869,9 @@ scenario_tui_containers_engine() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'qhost tui; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 5
-	tui_wait "5 $tui_icon_containers Containers" 10
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area containers
+	tui_wait "$tui_icon_containers Containers" 10
 	tui_wait "Engine $tc_engine" 30
 	tui_wait 'Engine system' 30
 	tui_send Home

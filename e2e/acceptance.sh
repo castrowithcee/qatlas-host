@@ -172,8 +172,8 @@ acc_first_setup() {
 	tui_tmux kill-server >/dev/null 2>&1 || true
 	tui_tmux new-session -d -s qdtui -x 120 -y 40 "env LANG=C.UTF-8 sh -c 'sudo qhost; echo qhost-exit=\$?; sleep 600'" ||
 		fail 'cannot start tmux for the interface'
-	tui_wait "1 $tui_icon_overview Overview" 30
-	tui_send 2
+	tui_wait "$tui_icon_overview Overview" 30
+	tui_area stacks
 	tui_wait 'No stack folders yet' 30
 
 	step 'Stacks: adding the clone stops at the missing deploy key; the key is generated and registered on the git server'
@@ -227,7 +227,7 @@ acc_first_setup() {
 	tui_send y
 	tui_wait 'The maintenance window is changed' 20
 	tui_send Enter
-	# The saved form keeps the focus; Escape leaves it, so the digit of the next step switches the area.
+	# The saved form keeps the focus; Escape leaves it, so the next step can open another area.
 	tui_send Escape
 	sleep 0.3
 
@@ -258,7 +258,7 @@ acc_first_setup() {
 	acc 'webhook channel added through the interface; the test message reached the receiver'
 
 	step 'Stacks: the repository is cloned into a new stack folder after the host key is shown and confirmed'
-	tui_send 2
+	tui_area stacks
 	tui_wait 'No stack folders yet' 10
 	tui_send n
 	tui_wait 'Add a stack folder' 10
@@ -285,7 +285,7 @@ acc_first_setup() {
 	acc "repository bound through the interface, host key $expected confirmed"
 
 	step 'the Stacks area lists n8n and bookstack; their first runs end without secrets'
-	tui_send 2
+	tui_area stacks
 	tui_wait 'n8n' 60
 	tui_wait 'bookstack' 60
 	# The commit starts bookstack first; n8n waits for its turn.
@@ -315,7 +315,7 @@ acc_first_setup() {
 	step 'Stack detail: the secrets of secrets.example.env are set through the interface'
 	for stack in n8n bookstack; do
 		values=$(as_admin "cat ~/stacks/$stack/secrets.example.env")
-		tui_send 2
+		tui_area stacks
 		tui_wait 'CURRENT' 10
 		acc_cursor_to "$stack"
 		tui_send Enter
@@ -336,13 +336,13 @@ VALUES_END
 	acc 'secrets of n8n and bookstack set through the interface (mode 600, owner qhost)'
 
 	step 'Stacks: bookstack is deployed without asking'
-	tui_send 2
+	tui_area stacks
 	acc_deploy_via_tui bookstack
 	[ -z "$(stack_field bookstack findings)" ] || fail "bookstack has findings: $(stack_field bookstack findings)"
 	acc 'bookstack deployed without a finding'
 
 	step 'Stack detail: the data directory of n8n is created through the interface with the proposed owner'
-	tui_send 2
+	tui_area stacks
 	tui_wait 'no dirs' 30
 	acc_cursor_to n8n
 	prev=$(newest_run n8n)
