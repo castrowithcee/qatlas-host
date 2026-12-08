@@ -29,11 +29,17 @@ RUN apt-get update \
 # like the Debian archive so that apt and unattended-upgrades treat bookworm-security as security updates. e2e/lib
 # adds the source to apt and resets it. The files are trusted by the source entry, so no key is needed. A third
 # dummy package, qhost-e2e-recipe, is not installed in the image: it is the package of the test recipe and sits in
-# the regular suite only.
+# the regular suite only. The packages of the recipe fail2ban sit there too, not installed: only those the image
+# lacks are downloaded, so no installed package gets an update, and with the recommendations, as apt installs them.
 RUN set -eu; \
 	arch=$(dpkg --print-architecture); \
 	repo=/srv/e2e-apt; old=/var/lib/qhost-e2e/old; \
 	mkdir -p "$repo/pool/security" "$repo/pool/updates" "$old"; \
+	cache=/tmp/qhost-e2e-debs; mkdir -p "$cache/partial"; chown _apt "$cache/partial"; \
+	apt-get update -qq; \
+	apt-get install -qq -y --download-only -o "Dir::Cache::archives=$cache" fail2ban python3-systemd nftables >/dev/null; \
+	mv "$cache"/*.deb "$repo/pool/updates/"; \
+	rm -rf "$cache" /var/lib/apt/lists/*; \
 	for spec in "qhost-e2e-security 1.0 $old" "qhost-e2e-security 1.1 $repo/pool/security" \
 		"qhost-e2e-regular 1.0 $old" "qhost-e2e-regular 1.1 $repo/pool/updates" "qhost-e2e-recipe 1.0 $repo/pool/updates"; do \
 		set -- $spec; \
