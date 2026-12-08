@@ -142,13 +142,20 @@ func TestTheServiceSweepsExpiredInvitationsAtTheStartAndOnEveryTick(t *testing.T
 	tick <- time.Time{} // taken once the sweep at the start is done
 	tick <- time.Time{} // taken once the sweep of the first tick is done
 	e.stop()
-	if len(seen) < 2 {
-		t.Fatalf("the helper was asked %d times", len(seen))
-	}
+	sweeps := 0
 	for len(seen) > 0 {
-		if req := <-seen; req.Task != roothelper.TaskStationSweep || len(req.Args) != 0 {
+		req := <-seen
+		switch {
+		case req.Task == "" && len(req.Args) == 0:
+			// The stop cut a third sweep short before its request was written.
+		case req.Task != roothelper.TaskStationSweep || len(req.Args) != 0:
 			t.Fatalf("request = %s %s", req.Task, req.Args)
+		default:
+			sweeps++
 		}
+	}
+	if sweeps < 2 {
+		t.Fatalf("the helper was asked %d times", sweeps)
 	}
 	// The stop may cut a third sweep short, which leaves an entry without a station.
 	done := 0
