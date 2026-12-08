@@ -50,6 +50,7 @@ func areas() []kittui.Area {
 		{ID: areaSettings, Title: textAreaSettings, Tabs: settingsTabs()},
 		{ID: areaContainers, Title: textAreaContainers},
 		{ID: areaProposals, Title: textAreaProposals},
+		{ID: areaNetwork, Title: textAreaNetwork},
 		{ID: areaSystem, Title: textAreaSystem, Tabs: systemTabs()},
 	}
 }
@@ -228,6 +229,7 @@ type Model struct {
 	rebootSrc  func() (pkgmgr.Reboot, error)                     // whether the host needs a restart, for the Overview; nil in tests
 	reboot     rebootState
 	alerts     alertState // the failed services and the kills for lack of memory for the Overview
+	ts         tailscaleState
 	human      func() int
 	// hostLog reads the action log of the host service; nil when the interface cannot reach it.
 	hostLog HostLog
@@ -355,7 +357,7 @@ func (m *Model) newContainerList(text kittui.Translator) (*kittui.List, error) {
 }
 
 func (m *Model) Init() tea.Cmd {
-	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert()}
+	cmds := []tea.Cmd{m.reload(), m.tick(), m.readHostProposals(), m.listEngines(), m.syncOverview(), m.usageCmd(), m.readReboot(), m.releaseCmd(), m.releaseTick(), m.sudoArm(), m.readRevert(), m.readTailscale()}
 	if m.area == areaContainers {
 		cmds = append(cmds, m.startContainers())
 	}
@@ -947,6 +949,8 @@ func (m *Model) reloadAll() tea.Cmd {
 		cmds = append(cmds, m.loadPage(true))
 	case m.area == areaSystem:
 		cmds = append(cmds, m.loadSystem(true), m.reloadSystemPage())
+	case m.area == areaNetwork:
+		cmds = append(cmds, m.readTailscale())
 	case m.area == areaRuns && m.log.open && !m.log.busy:
 		m.log.busy = true
 		cmds = append(cmds, m.readLog())
@@ -983,6 +987,8 @@ func (m *Model) enter(area kittui.AreaID) tea.Cmd {
 		return m.showPage(false)
 	case areaSystem:
 		return tea.Batch(m.loadSystem(true), m.showSystemPage())
+	case areaNetwork:
+		return m.readTailscale()
 	}
 	return nil
 }

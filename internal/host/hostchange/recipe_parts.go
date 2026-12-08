@@ -69,6 +69,8 @@ func (a recipeActions) inversePart(ps recipePartState) (Plan, error) {
 		return a.pkgPlan(op, st.Names, ps.Kind == partPkgRemove)
 	case partServiceUp, partServiceDown, partRestart:
 		return a.inverseService(ps)
+	case partLogin:
+		return inverseLogin(ps)
 	}
 	return Plan{}, fmt.Errorf("the recorded state holds the unknown part %q", ps.Kind)
 }

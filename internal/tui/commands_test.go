@@ -144,7 +144,7 @@ func TestCommandsActWhereTheirKeyActs(t *testing.T) {
 		send(probe, ":")
 		commands := probe.cmdline.Matches()
 		release(probe)
-		if len(commands) != len(areas())+len(subTabs())+len(commandRows)+1 { // the usage command has no key
+		if len(commands) != len(probe.shownAreas())+len(subTabs())+len(commandRows)+1 { // the usage command has no key
 			t.Fatalf("%s: %d commands listed", st.name, len(commands))
 		}
 		// A key that changes nothing leaves the model as it was, so the next key tries the same screen.
