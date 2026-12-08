@@ -13,7 +13,7 @@ const DockerRecipeName = "docker"
 var dockerPackages = []string{"docker-ce", "docker-ce-cli", "containerd.io", "docker-buildx-plugin", "docker-compose-plugin"}
 
 // DockerRecipe installs Docker CE from the package source of Docker. A Docker that is there already, also the
-// distribution's docker.io, is taken over as it is: no package is replaced, and take-over only merges settings
+// distribution's docker.io, is taken over as it is: no package is replaced, and take-over merges the settings of its template
 // into /etc/docker/daemon.json. The key is the public release key of Docker; a test pins it.
 func DockerRecipe() recipe.Recipe {
 	sub, err := fs.Sub(templates, "templates")

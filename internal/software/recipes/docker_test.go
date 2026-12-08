@@ -52,13 +52,13 @@ func TestDockerSourceUsesTheReleaseOfTheHostAndTheKeyIsPinned(t *testing.T) {
 	}
 }
 
-func TestDockerPatchIsAnObjectWithoutIptablesOff(t *testing.T) {
+func TestDockerPatchChangesNoSetting(t *testing.T) {
 	files, err := DockerRecipe().Files("apt", map[string]string{recipe.HostDistro: "debian", recipe.HostCodename: "bookworm"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	daemon := files[2]
-	if daemon.Path != "/etc/docker/daemon.json" || strings.Contains(string(daemon.Content), "iptables") {
+	if daemon.Path != "/etc/docker/daemon.json" || strings.TrimSpace(string(daemon.Content)) != "{}" {
 		t.Fatalf("%s %q", daemon.Path, daemon.Content)
 	}
 }

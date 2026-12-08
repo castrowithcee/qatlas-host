@@ -47,7 +47,7 @@ var ErrIptablesOff = errors.New(`"iptables" is false: Docker would not set up th
 
 // MergeJSON adds the keys of patch that existing lacks and returns the result. Existing wins on every key it has,
 // except that two objects are merged key by key. Empty existing counts as {}. When nothing is added, the existing
-// bytes come back unchanged, so the file is not reformatted for no reason. A result with "iptables": false is
+// bytes come back unchanged (none, for no file), so a file is neither reformatted nor created for no reason. A result with "iptables": false is
 // refused, whether it comes from the file or the patch.
 func MergeJSON(existing, patch []byte) ([]byte, error) {
 	base, err := parseObject(existing)
@@ -62,7 +62,7 @@ func MergeJSON(existing, patch []byte) ([]byte, error) {
 	if v, ok := merged["iptables"].(bool); ok && !v {
 		return nil, ErrIptablesOff
 	}
-	if reflect.DeepEqual(merged, base) && len(bytes.TrimSpace(existing)) > 0 {
+	if reflect.DeepEqual(merged, base) {
 		return existing, nil
 	}
 	var b bytes.Buffer

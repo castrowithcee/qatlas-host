@@ -70,7 +70,7 @@ func mergePart(path string, patch []byte) ([]recipePart, error) {
 			return json.Marshal(state)
 		},
 		Resolve: func(context.Context) ([]Command, error) {
-			if skip || (state.Existed && bytes.Equal(merged, state.Content)) {
+			if skip || bytes.Equal(merged, state.Content) {
 				return nil, nil
 			}
 			w, err := planFileWrite(FileArgs(path), merged)
@@ -88,7 +88,7 @@ func mergePart(path string, patch []byte) ([]recipePart, error) {
 			return json.Marshal(state)
 		},
 		Check: func(context.Context) error {
-			if skip || (state.Existed && bytes.Equal(merged, state.Content)) {
+			if skip || bytes.Equal(merged, state.Content) {
 				return nil
 			}
 			return checkWritten(state, merged)

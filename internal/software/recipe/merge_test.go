@@ -14,6 +14,7 @@ func TestMergeJSONKeepsWhatIsThereAndAddsWhatIsMissing(t *testing.T) {
 		"nested objects": {`{"log-opts": {"max-size": "1m"}}`, `{"log-opts": {"max-size": "9m", "max-file": "3"}}`, "{\n  \"log-opts\": {\n    \"max-file\": \"3\",\n    \"max-size\": \"1m\"\n  }\n}\n"},
 		"type clash":     {`{"a": 1}`, `{"a": {"b": 2}}`, `{"a": 1}`},
 		"numbers intact": {`{"n": 12345678901234567890}`, `{"x": 1}`, "{\n  \"n\": 12345678901234567890,\n  \"x\": 1\n}\n"},
+		"nothing to add": {"", `{}`, ""},
 		"unchanged":      {`{ "live-restore":true }`, `{"live-restore": true}`, `{ "live-restore":true }`},
 	} {
 		got, err := MergeJSON([]byte(c.existing), []byte(c.patch))
