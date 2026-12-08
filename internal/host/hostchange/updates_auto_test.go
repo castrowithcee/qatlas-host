@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 	"time"
 
 	"github.com/castrowithcee/qatlas-host/internal/host/pkgmgr"
@@ -353,12 +354,12 @@ func TestAutoSetupRefusesMissingPackageWithoutInstall(t *testing.T) {
 	}
 }
 
-func TestAutoSetupRefusesOnADnfHost(t *testing.T) {
+func TestAutoSetupRefusesOnAHostWithoutABackend(t *testing.T) {
 	f := newAutoFixture(t, true)
-	f.write(t, "/etc/os-release", "ID=rocky\nID_LIKE=\"rhel centos fedora\"\n")
+	f.write(t, "/etc/os-release", "ID=arch\n")
 	res, err := f.runner.Apply(t.Context(), ActionUpdatesAutoSetup, AutoSetupArgs(weekdays), nil)
 	if err == nil && res.Entry.Result == ResultApplied {
-		t.Fatalf("applied on a dnf host: %+v", res.Entry)
+		t.Fatalf("applied on a host without a backend: %+v", res.Entry)
 	}
 	if len(f.calls) != 0 {
 		t.Errorf("commands ran: %q", f.calls)
@@ -448,5 +449,92 @@ func TestAutoSetupUndoRefusesAChangedFileBeforeAnyStep(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// On a host of the RHEL family the setup installs dnf-automatic when asked, writes the settings file next to the
+// files of the package, and enables the one timer.
+func TestAutoSetupPlanOnADnfHost(t *testing.T) {
+	root := t.TempDir()
+	h := AutoHost{Root: root, Env: pkgmgr.Env{
+		FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=rocky\nID_LIKE=\"rhel centos fedora\"\n")}},
+		Run: func(_ context.Context, name string, _ ...string) ([]byte, error) {
+			return nil, errors.New("not found: " + name) // rpm -q: the package is missing; systemctl: unknown
+		}}}
+	req := AutoSetupRequest{Select: pkgmgr.SelectAll, Days: []string{"mon"}, Start: 3 * 60, Zone: "local", Install: true}
+	plan, err := h.planSetup(AutoSetupArgs(req), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var shown []string
+	for _, c := range plan.Commands {
+		shown = append(shown, c.Display())
+	}
+	got := strings.Join(shown, "\n")
+	for _, want := range []string{
+		"dnf -y install dnf-automatic",
+		"file-write " + root + "/etc/dnf/qhost-automatic.conf",
+		"file-write " + root + "/etc/systemd/system/dnf-automatic.timer.d/50-qhost.conf",
+		"file-write " + root + "/etc/systemd/system/dnf-automatic.service.d/50-qhost.conf",
+		"systemctl enable --now -- dnf-automatic.timer",
+		"systemctl restart -- dnf-automatic.timer",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the plan lacks %q:\n%s", want, got)
+		}
+	}
+}
+
+// A running variant timer of dnf-automatic is stopped and switched off before qhost's own timer is enabled, and
+// the undo brings it back.
+func TestAutoSetupStopsARunningDnfVariantAndTheUndoRestoresIt(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "etc/systemd/system"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	h := AutoHost{Root: root, Env: pkgmgr.Env{
+		FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=rocky\nID_LIKE=\"rhel centos fedora\"\n")}},
+		Run: func(_ context.Context, name string, args ...string) ([]byte, error) {
+			switch {
+			case name == "rpm":
+				return []byte("dnf-automatic\n"), nil
+			case args[len(args)-1] == "dnf-automatic-install.timer":
+				return []byte("ActiveState=active\nUnitFileState=enabled\n"), nil
+			}
+			return []byte("ActiveState=inactive\nUnitFileState=disabled\n"), nil
+		}}}
+	req := AutoSetupRequest{Select: pkgmgr.SelectSecurity, Days: []string{"mon"}, Start: 3 * 60, Zone: "local"}
+	plan, err := h.planSetup(AutoSetupArgs(req), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var shown []string
+	for _, c := range plan.Commands {
+		shown = append(shown, c.Display())
+	}
+	got := strings.Join(shown, "\n")
+	off, on := strings.Index(got, "systemctl disable --now -- dnf-automatic-install.timer"), strings.Index(got, "systemctl enable --now -- dnf-automatic.timer")
+	if off < 0 || on < off {
+		t.Errorf("the plan does not switch the variant off before its own timer on:\n%s", got)
+	}
+	if strings.Contains(got, "dnf-automatic-download.timer") || !strings.Contains(plan.Sentence, "dnf-automatic-install.timer") {
+		t.Errorf("the plan names a variant that is off, or the sentence does not name the one that runs:\n%s\n%s", got, plan.Sentence)
+	}
+	raw, err := plan.Capture(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	inv, err := h.inverseSetup(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var undo []string
+	for _, c := range inv.Commands {
+		undo = append(undo, c.Display())
+	}
+	for _, want := range []string{"systemctl enable -- dnf-automatic-install.timer", "systemctl restart -- dnf-automatic-install.timer"} {
+		if !slices.Contains(undo, want) {
+			t.Errorf("the undo lacks %q: %q", want, undo)
+		}
 	}
 }
