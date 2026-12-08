@@ -390,7 +390,7 @@ func TestEveryRecipeCommandBelongsToABlock(t *testing.T) {
 	}
 	w := newRecipeWorld(t)
 	r := NewRegistry()
-	env := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\n")}}}
+	env := pkgmgr.Env{FS: fstest.MapFS{"etc/os-release": {Data: []byte("ID=debian\nVERSION_CODENAME=bookworm\n")}}}
 	if err := RegisterRecipeActions(r, RecipeHost{Env: env, Recipes: shipped}); err != nil {
 		t.Fatal(err)
 	}

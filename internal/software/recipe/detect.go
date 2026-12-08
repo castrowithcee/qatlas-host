@@ -3,6 +3,7 @@ package recipe
 import (
 	"context"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -46,13 +47,19 @@ type Detection struct {
 // without an entry is a foreign tool, only some of them is partial, none is missing.
 func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, error) {
 	names := r.Packages()
-	versions, err := rd.Installed(ctx, names)
+	versions, err := rd.Installed(ctx, slices.Concat(append([][]string{names}, r.Others...)...))
 	if err != nil {
 		return Detection{}, err
 	}
 	d := Detection{Versions: versions, Status: Missing}
 	if e, ok := st.Recipes[r.Name]; ok {
 		d.Entry = &e
+	}
+	have := 0
+	for _, n := range names {
+		if _, ok := versions[n]; ok {
+			have++
+		}
 	}
 	for pkg, min := range r.MinVersions {
 		if v, ok := versions[pkg]; ok && versionLess(v, min) {
@@ -65,7 +72,7 @@ func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, erro
 	switch {
 	case len(versions) == 0:
 		d.Stale = d.Entry != nil
-	case len(versions) < len(names):
+	case have < len(names) && !r.hasOther(versions):
 		d.Status = Partial
 	case d.Entry != nil:
 		d.Status = Status(d.Entry.Origin)
@@ -73,6 +80,16 @@ func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, erro
 		d.Status = Foreign
 	}
 	return d, nil
+}
+
+// hasOther says all packages of one of the other builds are installed.
+func (r Recipe) hasOther(versions map[string]string) bool {
+	for _, set := range r.Others {
+		if !slices.ContainsFunc(set, func(n string) bool { _, ok := versions[n]; return !ok }) {
+			return true
+		}
+	}
+	return false
 }
 
 // versionPattern is the form of a minimum version: digits and dots.

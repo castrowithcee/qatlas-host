@@ -56,7 +56,7 @@ func (e Env) checkDockerGroup(context.Context) ([]kit.Finding, error) {
 	}
 	return []kit.Finding{{Severity: kit.SeverityInfo, Subject: "group " + deploysetup.DockerGroup,
 		Cause:    "the group docker does not exist, so no system Docker engine is installed and none is checked",
-		NextStep: "Install Docker, if you want a system engine; qhost does not install it."}}, nil
+		NextStep: "Install Docker with the recipe docker, if you want a system engine: sudo qhost software install docker. An existing Docker is taken over with sudo qhost software take-over docker."}}, nil
 }
 
 // checkDockerSocket connects to the socket of the system engine and sends nothing.

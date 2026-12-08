@@ -150,7 +150,7 @@ func (h Host) Plan(ctx context.Context) (Plan, error) {
 	}
 	ep := control.DeployEndpoint()
 	if _, ok := groups[dockerGroup]; !ok {
-		return Plan{}, fmt.Errorf("the group %s does not exist; install the container engine first", dockerGroup)
+		return Plan{}, fmt.Errorf("the group %s does not exist; install Docker first with the recipe docker (sudo qhost software install docker)", dockerGroup)
 	}
 	if _, ok := groups[ep.Group]; !ok {
 		return Plan{}, fmt.Errorf("the group %s does not exist; install qhost with its installer first", ep.Group)
