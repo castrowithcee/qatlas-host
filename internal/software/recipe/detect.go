@@ -2,7 +2,10 @@ package recipe
 
 import (
 	"context"
+	"regexp"
 	"slices"
+	"strconv"
+	"strings"
 )
 
 // Status is what qhost finds of a tool on the host, read live.
@@ -33,6 +36,8 @@ type Detection struct {
 	Status Status
 	// Versions are the installed versions of the packages that are there.
 	Versions map[string]string
+	// TooOld maps each installed package that is older than the minimum version of the recipe to that minimum.
+	TooOld map[string]string
 	// Stale says the state file leads the recipe but the packages are gone from the host.
 	Stale bool
 	Entry *Entry
@@ -56,6 +61,14 @@ func Detect(ctx context.Context, rd Reader, r Recipe, st State) (Detection, erro
 			have++
 		}
 	}
+	for pkg, min := range r.MinVersions {
+		if v, ok := versions[pkg]; ok && versionLess(v, min) {
+			if d.TooOld == nil {
+				d.TooOld = map[string]string{}
+			}
+			d.TooOld[pkg] = min
+		}
+	}
 	switch {
 	case len(versions) == 0:
 		d.Stale = d.Entry != nil
@@ -77,4 +90,39 @@ func (r Recipe) hasOther(versions map[string]string) bool {
 		}
 	}
 	return false
+}
+
+// versionPattern is the form of a minimum version: digits and dots.
+var versionPattern = regexp.MustCompile(`^[0-9]+(\.[0-9]+){0,3}$`)
+
+// upstream matches the upstream part of a package version after an optional epoch, such as 0.16.4 in
+// "1:0.16.4-2ubuntu0.24.04.3". The text comes from the package database, so only this prefix is trusted.
+var upstream = regexp.MustCompile(`^(?:[0-9]+:)?([0-9]+(?:\.[0-9]+){0,3})`)
+
+// versionLess reports whether the installed version is below min. A version that does not start with digits
+// counts as below, because it cannot be shown to be enough.
+func versionLess(installed, min string) bool {
+	m := upstream.FindStringSubmatch(installed)
+	if m == nil {
+		return true
+	}
+	a, b := strings.Split(m[1], "."), strings.Split(min, ".")
+	for i := 0; i < max(len(a), len(b)); i++ {
+		x, y := part(a, i), part(b, i)
+		if x != y {
+			return x < y
+		}
+	}
+	return false
+}
+
+func part(p []string, i int) int {
+	if i >= len(p) {
+		return 0
+	}
+	n, err := strconv.Atoi(p[i])
+	if err != nil {
+		return 1 << 30 // a number too large for int is far above any minimum
+	}
+	return n
 }

@@ -274,3 +274,30 @@ func TestDetectKnowsAnotherBuildOfTheTool(t *testing.T) {
 		t.Errorf("taken over: %+v", d)
 	}
 }
+
+func TestMinVersionIsDetected(t *testing.T) {
+	r := Recipe{Name: "demo", Steps: []Step{Package{Names: []string{"demo"}}}, MinVersions: map[string]string{"demo": "0.12.0"}}
+	for ver, old := range map[string]bool{
+		"0.14.0-1": false, "0.12.0": false, "0.11.9-3": true, "1:0.16.4-2ubuntu0.24.04.3": false,
+		"0.9": true, "1.0": false, "0.12": false, "garbage": true, "": true, "99999999999999999999.1": false,
+		"0.12.0~rc1": false, "0:0.11.0-1": true,
+	} {
+		d, err := Detect(context.Background(), fakeReader{"demo": ver}, r, NewState())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, got := d.TooOld["demo"]; got != old {
+			t.Errorf("version %q: too old is %v, want %v", ver, got, old)
+		}
+	}
+	ok := Recipe{Name: "demo", Title: Text{"D", "D"}, Summary: Text{"D", "D"}, Steps: r.Steps, MinVersions: r.MinVersions}
+	if err := ok.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for _, bad := range []map[string]string{{"other": "1.0"}, {"demo": "1.x"}, {"demo": ""}} {
+		ok.MinVersions = bad
+		if err := ok.Validate(); err == nil {
+			t.Errorf("minimum %v was accepted", bad)
+		}
+	}
+}
