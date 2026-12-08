@@ -1,14 +1,14 @@
 ◆ qhost       ⠋ Lauf web-shop 0:42  v1.2.3  [esc] Zurück
  [Übersicht]Host Sicherheit Deployment Plattform        
 ────────────────────────────────────────────────────────
-  Auslastung                                            
-  Die Auslastung des Hosts kann nicht gelesen werden.   
+  Host ─────────────────────────────────────────────────
   Wartet auf deine Bestätigung                          
-  Bestätigt niemand, nimmt der Host die Änderung zur    
-  Frist von selbst zurück. Das Bestätigen zeigt, dass du
-  dich noch anmelden kannst. Es geht deshalb nur aus    
-  einer neuen SSH-Anmeldung, die nach der Änderung      
-  begann, nicht aus tmux, screen, der Konsole oder der  
-  Sitzung, die die Änderung gemacht hat.                
 > Änderung 10-30 14:50  noch 8 Min.  Enter: bestätigen  
+  Überwachung ──────────────────────────────────────────
+  Die Auslastung des Hosts kann nicht gelesen werden.   
+                                                        
+                                                        
+                                                        
+                                                        
+                                                        
 enter öffnen  esc Zurück  q Beenden  ? Hilfe  k Aktionen

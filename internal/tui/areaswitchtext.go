@@ -24,7 +24,6 @@ const (
 	textWhatAreaOnSetup      kittui.TextID = "what.areaonsetup"
 	textDoneAreaOff          kittui.TextID = "done.areaoff"
 	textDoneAreaOn           kittui.TextID = "done.areaon"
-	textOvDeploymentOff      kittui.TextID = "overview.deployment.off"
 )
 
 func areasEnglish() map[kittui.TextID]string {
@@ -50,9 +49,8 @@ func areasEnglish() map[kittui.TextID]string {
 		textWhatAreaOn:           "Stacks, runs, containers, proposals and the settings of the instances are shown again.",
 		textWhatAreaOnSetup: "Stacks, runs, containers, proposals and the settings of the instances are shown. No deploy service is set up yet, so the " +
 			"setup follows.",
-		textDoneAreaOff:     "Deployment is hidden.",
-		textDoneAreaOn:      "Deployment is shown.",
-		textOvDeploymentOff: "hidden, see Platform > Areas",
+		textDoneAreaOff: "Deployment is hidden.",
+		textDoneAreaOn:  "Deployment is shown.",
 	}
 }
 
@@ -79,8 +77,7 @@ func areasGerman() map[kittui.TextID]string {
 		textWhatAreaOn:           "Stacks, Läufe, Container, Vorschläge und die Einstellungen der Instanzen werden wieder eingeblendet.",
 		textWhatAreaOnSetup: "Stacks, Läufe, Container, Vorschläge und die Einstellungen der Instanzen werden eingeblendet. Es ist noch kein Deploy-Dienst " +
 			"eingerichtet, daher folgt die Einrichtung.",
-		textDoneAreaOff:     "Deployment ist ausgeblendet.",
-		textDoneAreaOn:      "Deployment ist eingeblendet.",
-		textOvDeploymentOff: "ausgeblendet, siehe Plattform > Bereiche",
+		textDoneAreaOff: "Deployment ist ausgeblendet.",
+		textDoneAreaOn:  "Deployment ist eingeblendet.",
 	}
 }

@@ -5,6 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/charmbracelet/x/ansi"
+
 	"github.com/castrowithcee/qatlas-kit/i18n"
 	kittui "github.com/castrowithcee/qatlas-kit/tui"
 
@@ -22,9 +24,21 @@ func overviewModel(t *testing.T, lang i18n.Lang, width, rows int) *Model {
 	return m
 }
 
+// groupOf is the first group of a section with the rank; the zero group when there is none.
+func groupOf(d ovData, area kittui.AreaID, rank int) ovGroup {
+	for _, s := range d.sections {
+		for _, g := range s.groups {
+			if s.area == area && g.rank == rank {
+				return g
+			}
+		}
+	}
+	return ovGroup{}
+}
+
 func cardValues(m *Model) map[string]string {
 	out := map[string]string{}
-	for _, c := range m.overviewData().cards {
+	for _, c := range groupOf(m.overviewData(), areaDeployment, rankCards).cards {
 		out[c.key] = c.value
 	}
 	return out
@@ -37,11 +51,15 @@ func TestOverviewCardsCountTheData(t *testing.T) {
 	m.ct.loaded = true
 	m.prop.list = []control.ProposalInfo{{ID: "p1", State: control.ProposalOpen}, {ID: "p2", State: "approved"}}
 	m.sys.prop.read, m.sys.prop.err, m.sys.prop.items = true, nil, []control.ProposalInfo{{ID: "h1", State: control.ProposalOpen}}
-	want := map[string]string{"running": "4", "stopped": "0", "paused": "1", "findings": "3", "updates": "2", "unhealthy": "2", "proposals": "2"}
+	want := map[string]string{"running": "4", "stopped": "0", "paused": "1", "findings": "3", "updates": "2", "unhealthy": "2", "proposals": "1"}
 	for k, v := range want {
 		if got := cardValues(m)[k]; got != v {
 			t.Errorf("card %s = %q, want %q", k, got, v)
 		}
+	}
+	// The open proposals of the host service count in the Host section, not in the cards of Deployment.
+	if l := groupOf(m.overviewData(), areaHost, rankCards).lines; len(l) != 2 || l[1].key != "host:proposals" || l[1].word != "1" || l[1].area != areaSystem {
+		t.Errorf("host lines: %+v", l)
 	}
 	// Nothing read yet is no zero.
 	m.ct.loaded, m.loaded = false, false
@@ -52,7 +70,7 @@ func TestOverviewCardsCountTheData(t *testing.T) {
 
 func TestOverviewHintsNameTheStacksWithTheirReason(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
-	hints := m.overviewData().hints
+	hints := groupOf(m.overviewData(), areaDeployment, rankAttention).lines
 	// The errors come first, the stacks with only a check warning follow.
 	if len(hints) != 3 || hints[0].stack.name != "photo-album" || hints[0].word != "rollback" ||
 		hints[1].stack.name != "demo-stack" || hints[1].tone != kittui.StyleWarn || hints[2].stack.name != "wiki" {
@@ -63,7 +81,7 @@ func TestOverviewHintsNameTheStacksWithTheirReason(t *testing.T) {
 	}
 	m.snap.status.Engine.Stacks[0].Failure = &control.FailureInfo{Kind: "exited"}
 	m.fillStacks()
-	if got := m.overviewData().hints; len(got) != 3 || got[0].word != "container" {
+	if got := groupOf(m.overviewData(), areaDeployment, rankAttention).lines; len(got) != 3 || got[0].word != "container" {
 		t.Errorf("a failed container is no hint: %+v", got)
 	}
 }
@@ -80,10 +98,7 @@ func selectKey(t *testing.T, m *Model, key string) {
 
 func TestEnterOnACardOpensItsAreaAndEscComesBack(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
-	send(m, "right", "right", "right", "right", "right")
-	if m.ov.key != "card:unhealthy" {
-		t.Fatalf("selected %s", m.ov.key)
-	}
+	selectKey(t, m, "card:unhealthy")
 	send(m, "enter")
 	if m.area != areaContainers || m.ov.from != areaContainers {
 		t.Fatalf("area %s from %s", m.area, m.ov.from)
@@ -113,6 +128,7 @@ func TestEscKeepsItsOtherMeaningBeforeItLeadsBack(t *testing.T) {
 
 func TestAnotherChangeOfAreaForgetsTheOrigin(t *testing.T) {
 	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	selectKey(t, m, "card:running")
 	send(m, "enter", "go:runs")
 	if m.area != areaRuns || m.ov.from != "" {
 		t.Fatalf("area %s from %q", m.area, m.ov.from)
@@ -168,10 +184,10 @@ func TestServicesNameEachDeployServiceAndRunsPutTheActiveFirst(t *testing.T) {
 	m := newTestModel(t, i18n.English, twoEnginesDown(), wideWidth, overviewRows)
 	send(m, "go:overview")
 	var got []string
-	for _, l := range m.overviewData().services {
+	for _, l := range groupOf(m.overviewData(), areaDeployment, rankServices).lines {
 		got = append(got, l.label+"="+l.word)
 	}
-	want := []string{"Host service=-", "Deploy service system=reachable", "Deploy service rootless:alice=reachable",
+	want := []string{"Deploy service system=reachable", "Deploy service rootless:alice=reachable",
 		"Deploy service rootless:bob=unreachable"}
 	if !slices.Equal(got, want) {
 		t.Errorf("services %v, want %v", got, want)
@@ -187,12 +203,12 @@ func TestAMissingDeployServiceIsAHintAndTheRestStays(t *testing.T) {
 	m.usageSrc = nil
 	m.notSetUp = true
 	screen := m.render()
-	for _, want := range []string{"Usage", "Services", "Deploy service  missing", "Attention", "Recent runs"} {
+	for _, want := range []string{"Monitoring", "Services", "Deploy service  missing", "Attention", "Recent runs"} {
 		if !strings.Contains(screen, want) {
 			t.Errorf("the screen lacks %q:\n%s", want, screen)
 		}
 	}
-	if hints := m.overviewData().hints; len(hints) == 0 || hints[0].key != "hint:deploy" {
+	if hints := groupOf(m.overviewData(), areaDeployment, rankAttention).lines; len(hints) == 0 || hints[0].key != "hint:deploy" {
 		t.Errorf("hints: %+v", hints)
 	}
 	if got := cardValues(m)["running"]; got != "-" {
@@ -204,7 +220,7 @@ func TestASmallTerminalDropsSectionsInAFixedOrder(t *testing.T) {
 	for _, width := range []int{narrowWidth, wideWidth} {
 		m := overviewModel(t, i18n.English, width, overviewRows)
 		d := m.overviewData()
-		titles := []string{"Usage", "Attention", "Running", "Services", "Recent runs"} // in the order they are kept
+		titles := []string{"Monitoring", "Attention", "Host service", "Running", "Services", "Recent runs"} // in the order they are kept
 		prev := len(titles)
 		for height := 60; height >= 1; height-- {
 			block := m.overviewLayout(d, width, height, "")
@@ -269,4 +285,71 @@ func TestGoldenOverview(t *testing.T) { goldenOverviewScreens(t, "overview", nil
 
 func TestGoldenOverviewWithoutDeployService(t *testing.T) {
 	goldenOverviewScreens(t, "overview.nodeploy", func(m *Model) { m.notSetUp = true })
+}
+
+func sectionTitles(m *Model, width, height int) []string {
+	d := m.overviewData()
+	var got []string
+	for _, line := range m.overviewLayout(d, width, height, "").lines {
+		for _, id := range []kittui.TextID{textAreaHost, textOvAreaMonitoring, textAreaDeployment} {
+			if strings.HasPrefix(ansi.Strip(line), "  "+m.text.Lookup(id)+" ─") {
+				got = append(got, m.text.Lookup(id))
+			}
+		}
+	}
+	return got
+}
+
+func TestOverviewShowsASectionPerAreaInTheOrderOfTheAreas(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	if got := sectionTitles(m, wideWidth, overviewRows); !slices.Equal(got, []string{"Host", "Monitoring", "Deployment"}) {
+		t.Errorf("sections %v", got)
+	}
+	m.deploy, m.choice = &fakeDeploy{hidden: true}, AreaInfo{On: false, Chosen: true}
+	got := sectionTitles(m, wideWidth, overviewRows)
+	if !slices.Equal(got, []string{"Host", "Monitoring"}) {
+		t.Errorf("sections without Deployment %v", got)
+	}
+	screen := m.render()
+	for _, gone := range []string{"Deployment", "Deploy service", "Recent runs", "Running"} {
+		if strings.Contains(screen, gone) {
+			t.Errorf("Deployment is off but the screen has %q:\n%s", gone, screen)
+		}
+	}
+}
+
+func TestEveryItemOfASectionLeadsIntoItsArea(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	d := m.overviewData()
+	n := 0
+	for _, s := range d.sections {
+		for _, g := range s.groups {
+			if g.kind == ovRevert || g.kind == ovUsage {
+				continue
+			}
+			lines := g.lines
+			for _, c := range g.cards {
+				lines = append(lines, ovLine{key: c.key, area: c.area})
+			}
+			for _, l := range lines {
+				n++
+				if got := m.areaOf(l.area); got != s.area {
+					t.Errorf("%s in %s leads into %s", l.key, s.area, got)
+				}
+			}
+		}
+	}
+	if n < 10 {
+		t.Errorf("only %d items checked", n)
+	}
+}
+
+func TestTheLoadOfMonitoringLeadsNowhere(t *testing.T) {
+	m := overviewModel(t, i18n.English, wideWidth, overviewRows)
+	m.ov.usage.cur = ptr(sample())
+	for _, it := range m.overviewLayout(m.overviewData(), wideWidth, overviewRows, "").items {
+		if strings.Contains(it.key, "usage") || strings.Contains(it.key, "cpu") {
+			t.Errorf("the load has an item: %s", it.key)
+		}
+	}
 }
