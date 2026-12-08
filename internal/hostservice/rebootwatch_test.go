@@ -4,6 +4,8 @@ import (
 	"context"
 	"io"
 	"log/slog"
+	"os"
+	"path/filepath"
 	"slices"
 	"testing"
 
@@ -69,5 +71,32 @@ func TestRebootWatchNamesTheKernel(t *testing.T) {
 	r.w.look(context.Background())
 	if len(r.sent) != 1 || r.sent[0].Cause != notifier.CauseKernel {
 		t.Fatalf("sent = %+v", r.sent)
+	}
+}
+
+func TestRebootRecordWithUnknownFormatNumberIsKeptAndTheRestartStillReported(t *testing.T) {
+	cases := map[string]string{
+		"higher":  `{"schema":2,"boot":"boot-one","added_later":true}`,
+		"missing": `{"boot":"boot-one"}`,
+		"plain":   "boot-one\n",
+	}
+	for name, doc := range cases {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			path := filepath.Join(dir, rebootSeenFile)
+			if err := os.WriteFile(path, []byte(doc), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			r := newRebootRig(t, dir)
+			r.state = RebootState{Required: true, Reason: "file"}
+			r.w.look(context.Background())
+			r.w.look(context.Background())
+			if len(r.sent) != 1 {
+				t.Fatalf("sent = %d", len(r.sent))
+			}
+			if got, _ := os.ReadFile(path); string(got) != doc {
+				t.Fatalf("the record changed: %q", got)
+			}
+		})
 	}
 }
