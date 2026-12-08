@@ -309,3 +309,17 @@ func TestTheServiceGoesOnWhenTheChannelsOfTheHostCannotBeUsed(t *testing.T) {
 		t.Fatalf("the log does not say why: %s", e.logs)
 	}
 }
+
+func TestChannelOfTheHostTakesRebootRequiredOnlyThere(t *testing.T) {
+	var peer atomic.Uint32
+	e := startNotify(t, &peer, &fakeSender{})
+	a := inventedWebhook("ops")
+	a.Events = []string{notifier.EventRebootRequired}
+	var added control.NotifyChannelInfo
+	if err := e.do(control.NotifyAddCommand, a, &added); err != nil || len(added.Events) != 1 || added.Events[0] != notifier.EventRebootRequired {
+		t.Fatalf("add = %+v, %v", added, err)
+	}
+	if _, err := notifier.NormalizeEvents([]string{notifier.EventRebootRequired}); err == nil {
+		t.Fatal("a channel of a deploy service accepted reboot-required")
+	}
+}
